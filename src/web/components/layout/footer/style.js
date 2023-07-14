@@ -28,6 +28,10 @@ const FooterContentWrapper = styled.div`
   padding: 32px 0 48px 0;
   user-select: none;
 
+  ul {
+    list-style: none;
+  }
+
   ${device.down.md`
     padding: 24px 16px;
   `}
@@ -39,27 +43,7 @@ const ColumnWrapper = styled.div`
   gap: 8px;
 `;
 
-const FooterRightMenuList = styled.ul`
-  list-style: none;
-`;
-
-const FooterRightMenuItemWrapper = styled.li`
-  padding-bottom: 8px;
-  a {
-    font-size: 14px;
-    line-height: 20px;
-  }
-  ${device.down.md`
-    padding-bottom: 6px;
-    a {
-      font-size: 12px;
-      line-height: 16px;
-    }
-  `}
-`;
-
 const AppAndConnectionList = styled.ul`
-  list-style: none;
   display: flex;
   gap: 13px;
 
@@ -71,14 +55,25 @@ const AppAndConnectionList = styled.ul`
   `}
 `;
 
-const FooterRightDMCA = styled.div`
-  margin-top: 10px;
+const FooterRightMenuItemWrapper = styled.li`
+  a {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  ${device.down.md`
+    a {
+      font-size: 12px;
+      line-height: 18px;
+    }
+  `}
 `;
 
-const FooterRightMenuItemRender = item => {
+const FooterMenuItem = item => {
   const att = {};
   if (item.target_blank) att.target = "_blank";
   if (item.no_follow) att.rel = "nofollow noreferrer";
+
   return (
     <FooterRightMenuItemWrapper key={item.id}>
       <a href={item.url} {...att}>
@@ -87,16 +82,20 @@ const FooterRightMenuItemRender = item => {
     </FooterRightMenuItemWrapper>
   );
 };
-const FooterRightMenuItem = ({ items }) => {
-  return (
-    <FooterRightMenuList>
-      {items.map(item => FooterRightMenuItemRender(item))}
-    </FooterRightMenuList>
-  );
-};
+
+const FooterMenuListWrapper = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const FooterMenuList = ({ items }) => (
+  <FooterMenuListWrapper>
+    {items.map(item => FooterMenuItem(item))}
+  </FooterMenuListWrapper>
+);
 
 const DMCAAndRegister = styled.ul`
-  list-style: none;
   display: flex;
   flex-direction: column;
 `;
@@ -154,21 +153,19 @@ const AppAndConnection = () => {
 
       <DMCAAndRegister>
         <li>
-          <FooterRightDMCA>
-            <a
-              href={`//www.dmca.com/Protection/Status.aspx?ID=123e32a1-48c0-4151-aa3b-3e80b4d96192&amp;refurl=${refurl}`}
-              title="DMCA.com Protection Status"
-              className="dmca-badge"
-              rel="nofollow noreferrer"
-              target="_blank"
-            >
-              <BackgroundImageStatic
-                widthSize={"121px"}
-                heightSize={"24px"}
-                position={"-779px -119px"}
-              />
-            </a>
-          </FooterRightDMCA>
+          <a
+            href={`//www.dmca.com/Protection/Status.aspx?ID=123e32a1-48c0-4151-aa3b-3e80b4d96192&amp;refurl=${refurl}`}
+            title="DMCA.com Protection Status"
+            className="dmca-badge"
+            rel="nofollow noreferrer"
+            target="_blank"
+          >
+            <BackgroundImageStatic
+              widthSize={"121px"}
+              heightSize={"24px"}
+              position={"-779px -119px"}
+            />
+          </a>
         </li>
 
         <li>
@@ -265,7 +262,7 @@ const AboutAndSupportColumnWrapper = styled(ColumnWrapper)`
 
   ${device.down.md`
     justify-content: unset;
-    gap: 8px;
+    gap: 16px;
   `}
 `;
 
@@ -352,7 +349,6 @@ const SocialNetwork = () => (
 );
 
 const ContactColumn = styled.ul`
-  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -409,12 +405,12 @@ export const FooterContent = ({ about, info, help }) => (
       <AboutAndSupportColumnWrapper>
         <AboutColumn>
           <ColumnTitle>Về chúng tôi</ColumnTitle>
-          {about?.length > 0 && <FooterRightMenuItem items={about} />}
+          {about?.length > 0 && <FooterMenuList items={about} />}
         </AboutColumn>
 
         <HelpColumn>
           <ColumnTitle>Hỗ trợ</ColumnTitle>
-          {help?.length > 0 && <FooterRightMenuItem items={help} />}
+          {help?.length > 0 && <FooterMenuList items={help} />}
         </HelpColumn>
       </AboutAndSupportColumnWrapper>
 
