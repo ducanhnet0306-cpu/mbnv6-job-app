@@ -1,4 +1,5 @@
-import { createContext, useState, useContext } from "react";
+import { defaultLayout } from "components/layout";
+import { createContext, useState, useContext, useEffect } from "react";
 
 export const AppContext = createContext({
   state: {},
@@ -253,7 +254,78 @@ const defaultState = {
       }
     ],
     menuHome: [],
-    menuBottom: [],
+    menuBottom: [
+      {
+        id: 21,
+        parent_id: 20,
+        code: "home",
+        ga_category: "bottom",
+        ga_action: "home",
+        icon_url: "/images/icon/20/house/fill.svg",
+        url: "/",
+        action: "link",
+        auth_type: "",
+        is_auth: true,
+        is_anonymous: true,
+        name: "Trang chủ"
+      },
+      {
+        id: 22,
+        parent_id: 20,
+        code: "notify",
+        ga_category: "bottom",
+        ga_action: "notify",
+        icon_url: "/images/icon/20/bell/bell.svg",
+        url: "/account/notification",
+        action: "link",
+        auth_type: "",
+        is_auth: true,
+        is_anonymous: true,
+        name: "Thông báo"
+      },
+      {
+        id: 23,
+        parent_id: 20,
+        code: "add_posting",
+        ga_category: "bottom",
+        ga_action: "add-posting",
+        icon_url: "/images/icon/24/edit/lineal.svg",
+        url: "/dang-tin",
+        action: "link",
+        auth_type: "",
+        is_auth: true,
+        is_anonymous: true,
+        name: "Tuyển dụng"
+      },
+      {
+        id: 24,
+        parent_id: 20,
+        code: "manage_listing",
+        ga_category: "bottom",
+        ga_action: "manage-listing",
+        icon_url: "/images/icon/20/manage/manage.svg",
+        url: "/dashboard/manage-listing",
+        action: "link",
+        auth_type: "",
+        is_auth: true,
+        is_anonymous: true,
+        name: "Quản lý tin"
+      },
+      {
+        id: 25,
+        parent_id: 20,
+        code: "personal",
+        ga_category: "bottom",
+        ga_action: "personal",
+        icon_url: "/images/icon/20/profile/profile.svg",
+        url: "/account",
+        action: "layer",
+        auth_type: "",
+        is_auth: true,
+        is_anonymous: true,
+        name: "Cá nhân"
+      }
+    ],
     menuPersonal: [],
     viewLayout: "row",
     jobConfig: {}
@@ -263,11 +335,18 @@ const defaultState = {
     ward: [],
     street: []
   },
-  filter: { resultFilter: {} }
+  filter: { resultFilter: {} },
+  layoutConfig: { ...defaultLayout }
 };
 
-export const AppContextProvider = props => {
+export const AppContextProvider = ({ children, layoutConfig }) => {
   const [providerState, setProviderState] = useState(defaultState);
+
+  console.log("providerState :>> ", providerState);
+
+  useEffect(() => {
+    setProviderState({ ...providerState, layoutConfig });
+  }, [layoutConfig]);
 
   const setPartialProviderState = partialState => {
     setProviderState({ ...providerState, ...partialState });
@@ -280,7 +359,7 @@ export const AppContextProvider = props => {
         setState: setPartialProviderState
       }}
     >
-      {props.children}
+      {children}
     </AppContext.Provider>
   );
 };

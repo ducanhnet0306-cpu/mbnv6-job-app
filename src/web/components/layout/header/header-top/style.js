@@ -12,7 +12,7 @@ export const HeaderTopWrapper = styled.div`
   padding: 16px 40px;
   height: 80px;
 
-  @media screen and (max-width: ${size.md}px) {
+  @media (max-width: ${size.md}px) {
     height: 50px;
     padding: 0 16px;
     justify-content: ${props =>

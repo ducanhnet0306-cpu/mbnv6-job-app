@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import GlobalStyle from "styles/global-style";
 import { storage } from "browser/storage";
-import { Resources } from "resources";
+import { Constant, Resources } from "resources";
 import { useAppContext } from "hooks";
 
 const Header = dynamic(() => import("./header"), { ssr: true });
@@ -11,11 +11,36 @@ const Toast = dynamic(() => import("components/common/toast.js"), {
   ssr: false
 });
 
-const Layout = ({ children, layoutConfig }) => {
+export const defaultLayout = {
+  auth: false,
+  layout: Constant.layout.style.account,
+  isPage: "",
+  desktop: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: true
+    },
+    footer: true,
+    onTop: false
+  },
+  mobile: {
+    header: {
+      main: false,
+      mobile: false,
+      showSearch: true
+    },
+    footer: false,
+    onTop: false
+  }
+};
+
+const Layout = ({ children }) => {
   const {
     state: {
       authorize: { authorized },
-      common: { footer }
+      common: { footer },
+      layoutConfig
     }
   } = useAppContext();
 
@@ -41,12 +66,12 @@ const Layout = ({ children, layoutConfig }) => {
   }, [token, authorized]);
 
   const memoizedHeader = useMemo(() => {
-    return <Header layoutConfig={layoutConfig} />;
+    return <Header />;
   }, [layoutConfig, authorized]);
 
   const showFooter = layoutConfig.desktop.footer || layoutConfig.mobile.footer;
   const memoizedFooter = useMemo(() => {
-    return <Footer layoutConfig={layoutConfig} />;
+    return <Footer />;
   }, [layoutConfig, footer]);
 
   return (

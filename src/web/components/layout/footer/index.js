@@ -8,11 +8,12 @@ const ChatWidgetScroll = dynamic(
   { ssr: false }
 );
 
-function Footer({ layoutConfig }) {
+function Footer() {
   const {
     state: {
       common: { footer },
-      authorize: { authorized }
+      authorize: { authorized },
+      layoutConfig
     }
   } = useAppContext();
 

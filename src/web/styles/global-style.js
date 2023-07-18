@@ -48,7 +48,7 @@ const GlobalStyle = createGlobalStyle`
   --lightest: #fff1eb;
   --lighter: #ffc7ad;
   --light: #ff9362;
-  --default: #d14200;
+  --default: #084ab9;
   --dark: #cc4100;
   --darker: #7a2700;
   --darkest: #290d00;

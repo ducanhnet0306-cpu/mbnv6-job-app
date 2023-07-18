@@ -1,32 +1,9 @@
-import { AppContextProvider, useAppContext } from "hooks";
-import Layout from "components/layout";
-import { Constant } from "resources";
+import { AppContextProvider } from "hooks";
+import Layout, { defaultLayout } from "components/layout";
 import Head from "next/head";
 import { getCommonConfig } from "services";
 
-const defaultLayout = {
-  auth: false,
-  layout: Constant.layout.style.account,
-  isPage: "",
-  desktop: {
-    header: {
-      main: true,
-      mobile: false,
-      showSearch: true
-    },
-    footer: true,
-    onTop: false
-  },
-  mobile: {
-    header: {
-      main: false,
-      mobile: false,
-      showSearch: true
-    },
-    footer: false,
-    onTop: false
-  }
-};
+
 
 const oneSignalAppId = process.env.NEXT_PUBLIC_ONESIGNAL_APPID;
 const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.push(function() {OneSignal.init({appId: "${oneSignalAppId}",safari_web_id: "web.onesignal.auto.27841aa0-90c9-472e-b116-e68b5f82c9c6",notifyButton: {enable: false },});});`;
@@ -69,8 +46,8 @@ function MyApp({ Component, pageProps }) {
           data-delayedscript="data:text/javascript;base64,IWZ1bmN0aW9uKCl7dmFyIGU9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic2NyaXB0Iik7ZS5zZXRBdHRyaWJ1dGUoImNyb3Nzb3JpZ2luIiwiYW5vbnltb3VzIiksZS5zZXRBdHRyaWJ1dGUoImRhdGEtYWQtY2xpZW50IiwiY2EtcHViLTMwMDA0MjY5ODM1MzcyMDYiKSxlLmFzeW5jPSEwLGUuc3JjPSJodHRwczovL3BhZ2VhZDIuZ29vZ2xlc3luZGljYXRpb24uY29tL3BhZ2VhZC9qcy9hZHNieWdvb2dsZS5qcyI7dmFyIHQ9ZG9jdW1lbnQuZ2V0RWxlbWVudHNCeVRhZ05hbWUoInNjcmlwdCIpWzBdO3QucGFyZW50Tm9kZS5pbnNlcnRCZWZvcmUoZSx0KX0oKTs="
         ></script>
       </Head>
-      <AppContextProvider>
-        <Layout layoutConfig={layoutConfig}>
+      <AppContextProvider layoutConfig={layoutConfig}>
+        <Layout>
           <Component {...pageProps} />
         </Layout>
       </AppContextProvider>

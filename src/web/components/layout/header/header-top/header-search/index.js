@@ -1,7 +1,12 @@
 import BackgroundImageStatic from "components/common/background-image";
 import { SearchButton, SearchInner, SearchInput, SearchWrapper } from "./style";
+import { useAppContext } from "hooks";
 
-const HeaderSearch = ({ layoutConfig }) => {
+const HeaderSearch = () => {
+  const {
+    state: { layoutConfig }
+  } = useAppContext();
+
   return (
     <SearchWrapper layoutConfig={layoutConfig}>
       <SearchInner>

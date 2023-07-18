@@ -3,7 +3,7 @@ import styled from "styled-components";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { bodyOverflow } from "utils/common";
-import { device } from 'styles/break-points'
+import { device } from "styles/break-points";
 import { CommonIcon } from "components/common";
 // import { jobApi } from "apis/job-api";
 
@@ -11,7 +11,7 @@ export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
     display: block;
     width: 100%;
-    height: 80px;
+    height: 74px;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -20,6 +20,7 @@ export const MenuMobileWrapper = styled.div`
     box-shadow: 0px -2px 8px rgb(130 130 130 / 16%);
     z-index: 200;
   `}
+
   ${device.up.lg`
     display: none;
   `}
@@ -27,46 +28,43 @@ export const MenuMobileWrapper = styled.div`
 
 export const MenuMobileListWrapper = styled.ul`
   display: flex;
+  align-items: center;
   height: 100%;
-  padding: 0;
+  padding: 12px 16px;
   margin: 0;
   list-style: none;
-  align-items: center;
 `;
 
 export const MenuMobileItemWrapper = styled.li`
-  height: 100%;
   flex: 1;
   cursor: pointer;
   position: relative;
+
   &.activeMenu {
     &:after {
       content: "";
       position: absolute;
       width: 100%;
-      border-top: 2px solid var(--default);
       left: 0px;
       top: -1px;
     }
-    a {
-      color: var(--default);
-    }
+
     span {
       color: var(--default);
     }
   }
-  > a, .personal {
+
+  > a,
+  .personal {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    height: 100%;
     align-items: center;
     color: var(--cement-dark);
-    padding: 15px 0;
   }
+
   span {
-    font-size: 13px;
-    line-height: 16px;
+    font-size: 10px;
+    line-height: 15px;
     text-align: center;
   }
 `;
@@ -86,17 +84,17 @@ const StaticImage = styled(CommonIcon)`
   height: 22px;
   margin-bottom: 8px;
   background-position: ${props => props.position};
-`
+`;
 
 const NotiNum = styled.div`
   position: absolute;
   font-size: 10px;
-  color: #FFFFFF;
+  color: #ffffff;
   border-radius: 50%;
   padding: 0px 6px;
   width: 20px;
   height: 20px;
-  background-color: #FF424E;
+  background-color: #ff424e;
   top: 2px;
   right: 12px;
   text-overflow: ellipsis;
@@ -104,28 +102,34 @@ const NotiNum = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-`
+`;
 
 /* Header Components */
-export const MenuMobileItem = ({ item, setShowPersonal, active, setActive, listPosition }) => {
+export const MenuMobileItem = ({
+  item,
+  setShowPersonal,
+  active,
+  setActive,
+  listPosition
+}) => {
   const [totalUnread, setTotalUnread] = useState(0);
 
   useEffect(() => {
-    getBadge()
-  }, [])
+    getBadge();
+  }, []);
 
-  const getBadge = async() => {
-    const res ={}// await jobApi.getUnread()
+  const getBadge = async () => {
+    const res = {}; // await jobApi.getUnread()
     if (res.success) {
       setTotalUnread(res.response.total);
     }
-  }
+  };
 
   const router = useRouter();
   const routerActive = () => {
     setTimeout(() => {
-      if (router.asPath === '/dashboard/personal') {
-        handleClickPersonal({ code: 'personal' }, true);
+      if (router.asPath === "/dashboard/personal") {
+        onClickMenuItem({ code: "personal" }, true);
       } else {
         setShowPersonal(false);
         if (router.pathname == item.url) {
@@ -134,46 +138,66 @@ export const MenuMobileItem = ({ item, setShowPersonal, active, setActive, listP
         bodyOverflow(false);
       }
     }, 100);
-  }
+  };
   useEffect(() => {
     routerActive();
-  }, [router.pathname])
+  }, [router.pathname]);
 
-  const handleClickPersonal = (item, show) => {
+  const onClickMenuItem = (item, showPersonal) => {
     setActive(item.code);
-    setShowPersonal(show);
-    bodyOverflow(show);
-    if (show) {
-      router.push('/dashboard/personal')
+    setShowPersonal(showPersonal);
+    bodyOverflow(showPersonal);
+    if (showPersonal) {
+      router.push("/dashboard/personal");
     }
-  }
+  };
 
   return (
     <MenuMobileItemWrapper className={active == item.code ? "activeMenu" : ""}>
-      {item.action == "link" ?
-        <Link href={item.url} prefetch={false}>
+      {item.action == "link" ? (
+        <>
           {item.code == "add_posting" ? (
-            <>
+            <Link href={item.url} prefetch={false}>
               <PrimeIcon />
               <span>{item.name}</span>
-            </>
+            </Link>
           ) : (
-            <a onClick={() => { handleClickPersonal(item, false); }}>
+            <Link
+              href={item.url}
+              prefetch={false}
+              onClick={() => {
+                onClickMenuItem(item, false);
+              }}
+            >
               <StaticImage
-                position={listPosition[item.code][active == item.code ? 'active' : 'unactive']}
+                position={
+                  listPosition[item.code][
+                    active == item.code ? "active" : "unactive"
+                  ]
+                }
               />
               <span>{item.name}</span>
-            </a>
+            </Link>
           )}
-        </Link>
-        : <div className="personal" onClick={() => { handleClickPersonal(item, true); }}>
+        </>
+      ) : (
+        <div
+          className="personal"
+          onClick={() => {
+            onClickMenuItem(item, true);
+          }}
+        >
           <StaticImage
-            position={listPosition[item.code][active == item.code ? 'active' : 'unactive']}
+            position={
+              listPosition[item.code][
+                active == item.code ? "active" : "unactive"
+              ]
+            }
           />
           <span>{item.name}</span>
           {totalUnread > 0 && <NotiNum>{totalUnread}</NotiNum>}
         </div>
-      }
+      )}
     </MenuMobileItemWrapper>
   );
 };

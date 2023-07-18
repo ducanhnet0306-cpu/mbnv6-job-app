@@ -7,14 +7,9 @@ const DynamicHeaderMobile = dynamic(() => import("../header/header-mobile"), {
   ssr: false
 });
 
-const Header = props => {
-  const { layoutConfig } = props;
-
+const Header = () => {
   const {
-    state: {
-      config: { menuBottom, menuPersonal },
-      authorize: { authorized, self, loginInfo }
-    }
+    state: { layoutConfig }
   } = useAppContext();
 
   return (
@@ -25,14 +20,7 @@ const Header = props => {
         </HeaderMain>
       </HeaderWrapper>
 
-      <DynamicHeaderMobile
-        layoutConfig={layoutConfig}
-        items={menuBottom}
-        self={self}
-        menuSub={menuPersonal}
-        authorized={authorized}
-        loginInfo={loginInfo}
-      />
+      <DynamicHeaderMobile />
     </>
   );
 };
