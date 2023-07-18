@@ -11,7 +11,8 @@ const defaultLayout = {
   desktop: {
     header: {
       main: true,
-      mobile: false
+      mobile: false,
+      showSearch: true
     },
     footer: true,
     onTop: false
@@ -19,7 +20,8 @@ const defaultLayout = {
   mobile: {
     header: {
       main: false,
-      mobile: false
+      mobile: false,
+      showSearch: true
     },
     footer: false,
     onTop: false
@@ -31,8 +33,6 @@ const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.p
 
 function MyApp({ Component, pageProps }) {
   const layoutConfig = Component.layoutConfig || defaultLayout;
-
-  console.log("layoutConfig :>> ", layoutConfig);
 
   return (
     <>

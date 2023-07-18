@@ -72,31 +72,30 @@ const Header = props => {
     <>
       <HeaderWrapper layoutConfig={layoutConfig}>
         <HeaderMain layoutConfig={layoutConfig}>
-          <Container>
-            <HeaderTop
-              layoutConfig={layoutConfig}
-              authorized={authorized}
-              self={self}
-              mainMenu={menuTop}
-              menuMobile={menuBottom}
-              menuSub={menuPersonal}
-              loginInfo={loginInfo}
-              inboxes={inboxes}
-              dispatchInboxesPrivate={dispatchInboxesPrivate}
-              isCanShowNoData={isCanShowNoData}
-              spinner={spinner}
-            />
-            <HeaderBot
+          <HeaderTop
+            layoutConfig={layoutConfig}
+            authorized={authorized}
+            self={self}
+            mainMenu={menuTop}
+            menuMobile={menuBottom}
+            menuSub={menuPersonal}
+            loginInfo={loginInfo}
+            inboxes={inboxes}
+            dispatchInboxesPrivate={dispatchInboxesPrivate}
+            isCanShowNoData={isCanShowNoData}
+            spinner={spinner}
+          />
+          {/* <HeaderBot
               listPopular={listPopular}
               layoutConfig={layoutConfig}
               authorized={authorized}
               resultFilter={resultFilter}
               self={self}
               categoryConfig={categoryConfig}
-            />
-          </Container>
+            /> */}
         </HeaderMain>
       </HeaderWrapper>
+      
       <DynamicHeaderMobile
         layoutConfig={layoutConfig}
         items={menuBottom}

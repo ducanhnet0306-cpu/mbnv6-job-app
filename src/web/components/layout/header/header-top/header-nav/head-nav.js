@@ -12,14 +12,18 @@ import {
   TotalNotification,
   MenuWrapper,
   MenuItemWrapper,
-  ButtonRouting
+  ButtonRouting,
+  TopbarIcon,
+  ButtonWrapper,
+  OutlineButtonRouting,
+  UserWrapper
 } from "./style";
 // import ModalNotifyDetail from "components/account/notification/modal-detail";
 import { useRouter } from "next/router";
 
-const HeadNav = (props) => {
+const HeadNav = props => {
   const { menuSub, setActiveLogout, openNav, self } = props;
-  const listItem = menuSub.map((item) => {
+  const listItem = menuSub.map(item => {
     return (
       <Fragment key={item.id}>
         {item.code != "sign_out" ? (
@@ -39,7 +43,30 @@ const HeadNav = (props) => {
   return <NavbarWrapper>{listItem}</NavbarWrapper>;
 };
 
-const HeadMenuControl = (props) => {
+const RightTopbarIcon = ({ icon, onClick }) => (
+  <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
+);
+
+const TopbarUser = ({ authorized, self }) => {
+  if (authorized) {
+    return (
+      <UserWrapper>
+        <span className="avatar">
+          <img src={self.image_url} alt="avatar" />
+        </span>
+        <BackgroundImageStatic
+          widthSize="20px"
+          heightSize="20px"
+          position="-19px -18px"
+        />
+      </UserWrapper>
+    );
+  }
+
+  return <OutlineButtonRouting>Đăng nhập</OutlineButtonRouting>;
+};
+
+const HeadMenuControl = props => {
   const {
     listMenuAuth,
     useLogout,
@@ -58,125 +85,76 @@ const HeadMenuControl = (props) => {
   const navRef = useRef(null);
   const notifyRef = useRef(null);
   const [isOpenNav, setOpenNav] = handleOutSideClickMenu(navRef, false);
-  const [isOpenNotify, setIsOpenNotify] = handleOutSideClickMenu(notifyRef, false);
-  const [activeModalNotifyDetail, setActiveModalNotifyDetail] = useState(null)
-  const [selectedItem, setSelectedItem]  = useState({})
-  const router = useRouter()
+  const [isOpenNotify, setIsOpenNotify] = handleOutSideClickMenu(
+    notifyRef,
+    false
+  );
+  const [activeModalNotifyDetail, setActiveModalNotifyDetail] = useState(null);
+  const [selectedItem, setSelectedItem] = useState({});
+  const router = useRouter();
 
   useEffect(() => {
-    setIsOpenNotify(false)
-  }, [router])
+    setIsOpenNotify(false);
+  }, [router]);
 
   useEffect(() => {
-    bodyOverflow(activeModalNotifyDetail)
+    bodyOverflow(activeModalNotifyDetail);
     if (!activeModalNotifyDetail && activeModalNotifyDetail != null) {
-      setIsOpenNotify(true)
+      setIsOpenNotify(true);
     }
-  }, [activeModalNotifyDetail])
+  }, [activeModalNotifyDetail]);
 
-  const handleClickNotify = (item) => {
+  const handleClickNotify = item => {
     if (item.action == "popup") {
-      setActiveModalNotifyDetail(true)
-      setSelectedItem(item)
+      setActiveModalNotifyDetail(true);
+      setSelectedItem(item);
     } else {
-      item.target_url ? window.location.href = item.target_url : router.push(Resources.pages.accountNotification)
+      item.target_url
+        ? (window.location.href = item.target_url)
+        : router.push(Resources.pages.accountNotification);
     }
-  }
+  };
 
   const openNav = () => {
     setOpenNav(!isOpenNav);
-  }
+  };
 
-  const listMenu = listMenuAuth.map((item) => {
-    return (
-      <MenuItemWrapper key={item.id}>
-        {(() => {
-          if (item.code == Constant.menu.code.personal) {
-            return (
-              <>
-                <ButtonRouting onClick={openNav}>
-                  <BackgroundImageStatic
-                    widthSize={'20px'}
-                    heightSize={'20px'}
-                    margin="margin-right: 5px;"
-                    position={"-144px -80px"}
-                  />
-                  {authorized ? self.full_name || self.phone : item.name}
-                </ButtonRouting>
-                {isOpenNav && (
-                  <div ref={navRef}>
-                    <HeadNav
-                      openNav={openNav}
-                      menuSub={menuListItem}
-                      setActiveLogout={setActiveLogout}
-                      self={self}
-                    />
-                  </div>
-                )}
-                {/* {(useLogout && isActiveLogout) && (
-                  <AccountLogout
-                    isActive={isActiveLogout}
-                    setActive={setActiveLogout}
-                  />
-                )} */}
-              </>
-            );
-          } else if (item.code == Constant.menu.code.notification) {
-            return (
-              <>
-                <ButtonRouting onClick={() => setIsOpenNotify(!isOpenNotify)}>
-                  <BackgroundImageStatic
-                    widthSize={'20px'}
-                    heightSize={'20px'}
-                    margin="margin-right: 5px;"
-                    position={"-144px -50px"}
-                  />
-                  {item.name}
-                  {inboxes.total > 0 ? (
-                    <TotalNotification
-                      total={inboxes.total > 99 ? "99+" : inboxes.total}
-                    />
-                  ) : null}
-                </ButtonRouting>
-                {isOpenNotify && (
-                  <div ref={notifyRef}>
-                    <HeaderNotify
-                      inboxes={inboxes}
-                      spinner={spinner}
-                      isCanShowNoData={isCanShowNoData}
-                      dispatchInboxesPrivate={dispatchInboxesPrivate}
-                      handleClickNotify={handleClickNotify}
-                    />
-                    {/* {activeModalNotifyDetail &&
-                      <ModalNotifyDetail
-                        isActive={activeModalNotifyDetail}
-                        setIsActive={setActiveModalNotifyDetail}
-                        selectedItem={selectedItem}
-                      />
-                    } */}
-                  </div>
-                )}
-              </>
-            );
-          } else {
-            return (
-              <ButtonRouting onClick={() => onClickRouter(item)} key={item.id}>
-                <BackgroundImageStatic
-                  widthSize={'20px'}
-                  heightSize={'20px'}
-                  margin="margin-right: 5px;"
-                  position={item.code == "sign_in" ? "-144px -110px" : "-144px -20px"}
-                />
-                {item.name}
-              </ButtonRouting>
-            );
-          }
-        })()}
-      </MenuItemWrapper>
-    );
-  });
+  return (
+    <MenuWrapper>
+      <RightTopbarIcon
+        icon={
+          <BackgroundImageStatic
+            widthSize="20px"
+            heightSize="20px"
+            position="-373px -196px"
+          />
+        }
+      />
 
-  return <MenuWrapper>{listMenu}</MenuWrapper>;
+      <RightTopbarIcon
+        icon={
+          <BackgroundImageStatic
+            widthSize="20px"
+            heightSize="20px"
+            position="-373px -196px"
+          />
+        }
+      />
+
+      <ButtonWrapper>
+        <TopbarUser authorized={authorized} self={self} />
+
+        <ButtonRouting>
+          Đăng tin
+          <BackgroundImageStatic
+            widthSize="20px"
+            heightSize="20px"
+            position="-287px -198px"
+          />
+        </ButtonRouting>
+      </ButtonWrapper>
+    </MenuWrapper>
+  );
 };
 
 export default HeadMenuControl;

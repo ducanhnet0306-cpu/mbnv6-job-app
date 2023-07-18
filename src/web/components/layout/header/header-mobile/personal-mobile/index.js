@@ -13,7 +13,7 @@ import {
   AccountManageWrapper,
   SocialWrapper
 } from "./style";
-import { NavBar, Logo } from 'components/layout/header/header-top/style';
+import { HeaderTopWrapper, Logo } from 'components/layout/header/header-top/style';
 // import AccountLogout from 'components/account/account-logout';
 import { bodyOverflow } from "utils/common";
 import { Resources } from 'resources';
@@ -66,9 +66,9 @@ const PersonalMobile = ({showPersonal, setShowPersonal, menuSub, authorized, sel
   })
   return (
     <PersonalWrapper showPersonal={showPersonal}>
-      <NavBar onClick={() => {setShowPersonal(false)}}>
+      <HeaderTopWrapper onClick={() => {setShowPersonal(false)}}>
         <Logo/>
-      </NavBar>
+      </HeaderTopWrapper>
       {authorized ?
         <>
           <PersonalInfoWapper>

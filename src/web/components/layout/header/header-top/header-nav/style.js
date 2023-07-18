@@ -3,7 +3,6 @@ import { device } from "styles/break-points";
 import { Resources } from "resources";
 import Link from "next/link";
 
-
 /* Nav Styled */
 export const NavbarWrapper = styled.div`
   position: absolute;
@@ -81,7 +80,7 @@ const IconLeft = styled.div`
   width: 24px;
   height: 24px;
   opacity: 0.6;
-  background: url(${(props) => props.url}) no-repeat;
+  background: url(${props => props.url}) no-repeat;
 `;
 
 export const ButtonArrow = styled.button`
@@ -91,7 +90,8 @@ export const ButtonArrow = styled.button`
   border: none;
   outline: none;
   background-color: transparent;
-  background: url(${Resources.icon.staticUrl}/images/icon/16/arrow/right/lineal.svg) no-repeat center;
+  background: url(${Resources.icon.staticUrl}/images/icon/16/arrow/right/lineal.svg)
+    no-repeat center;
   opacity: 0.6;
 `;
 
@@ -115,7 +115,6 @@ export const NavbarSubWrapper = styled.ul`
 `;
 
 /* Nav Components */
-
 
 export const NavbarItemLogout = ({ item }) => {
   return (
@@ -157,41 +156,37 @@ const CircleWrapper = styled.div`
     color: var(--state-white);
     font-size: 11px;
   }
-`
+`;
 
-export const TotalNotification = ({total}) => {
+export const TotalNotification = ({ total }) => {
   return (
     <CircleWrapper>
       <span>{total}</span>
     </CircleWrapper>
-  )
-}
+  );
+};
 
-export const MenuWrapper = styled.ul`
+export const MenuWrapper = styled.div`
   display: flex;
-  flex: 9;
+  gap: 16px;
   align-items: center;
   justify-content: flex-end;
-  list-style: none;
-
   padding: 0;
   margin: 0;
+
   ${device.down.lg`
     display: none;
     flex: 0;
   `};
-
-  ${device.up.lg`
-    height: 48px;
-  `};
 `;
+
 export const MenuItemWrapper = styled.li`
   display: flex;
   padding: 0;
   margin: 0;
   position: relative;
-  cursor:pointer;
-  margin-right: 50px;
+  cursor: pointer;
+
   a {
     display: flex;
     align-items: center;
@@ -201,13 +196,61 @@ export const MenuItemWrapper = styled.li`
     margin-right: 0;
   }
 `;
+
 export const ButtonRouting = styled.button`
   display: flex;
+  gap: 8px;
   align-items: center;
   position: relative;
-  font-size: 16px;
-  background: transparent;
+  height: 40px;
+  background-color: #084ab9;
+  border: solid 1px #084ab9;
+  border-radius: 8px;
+  padding: 8px 16px;
+
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22.5px;
+
   &:hover {
     color: var(--default);
   }
-`
+`;
+
+export const OutlineButtonRouting = styled(ButtonRouting)`
+  border-color: rgba(0, 0, 0, 0.2);
+  background-color: #FFFFFF;
+  color: #212325;
+`;
+
+export const ButtonWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+`;
+
+export const TopbarIcon = styled.span`
+  height: 40px;
+  width: 40px;
+  border-radius: 40px;
+  padding: 8px;
+  background-color: #ecedef;
+`;
+
+export const UserWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+`;

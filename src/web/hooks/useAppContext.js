@@ -8,7 +8,11 @@ export const AppContext = createContext({
 const defaultState = {
   authorize: {
     token: null,
-    self: { id: 0 },
+    self: {
+      id: 0,
+      image_url:
+        "https://cloud.muaban.net/images/thumb-avatar/2023/02/28/206/d4dbcf7c269b4ef89022720b19ad01a3.jpg"
+    },
     roles: [],
     setting: {},
     authorized: false,
@@ -119,7 +123,8 @@ const defaultState = {
           target_blank: true,
           sort: 1,
           updated: "2023-02-23T20:23:19.177828+07:00"
-        },{
+        },
+        {
           id: 3,
           parent_id: 0,
           link_type_id: 1,
@@ -133,7 +138,8 @@ const defaultState = {
           target_blank: true,
           sort: 1,
           updated: "2023-02-23T20:23:19.177828+07:00"
-        },{
+        },
+        {
           id: 4,
           parent_id: 0,
           link_type_id: 1,
@@ -147,7 +153,8 @@ const defaultState = {
           target_blank: true,
           sort: 1,
           updated: "2023-02-23T20:23:19.177828+07:00"
-        },{
+        },
+        {
           id: 5,
           parent_id: 0,
           link_type_id: 1,
@@ -171,16 +178,17 @@ const defaultState = {
       {
         id: 2,
         parent_id: 1,
-        code: "manage_listing",
+        code: "favorite",
         ga_category: "menu",
         ga_action: "manage-lising",
         icon_url: "/images/icon/20/manage/manage.svg",
         url: "/dashboard/manage-listing",
         action: "link",
         auth_type: "",
-        is_auth: true,
-        is_anonymous: false,
-        name: "Quản lý tin"
+        is_auth: false,
+        is_anonymous: true,
+        name: "Yêu thích",
+        show_title: false
       },
       {
         id: 3,
@@ -193,7 +201,8 @@ const defaultState = {
         auth_type: "",
         is_auth: true,
         is_anonymous: true,
-        name: "Thông báo"
+        name: "Thông báo",
+        show_title: false
       },
       {
         id: 4,
@@ -207,7 +216,9 @@ const defaultState = {
         auth_type: "",
         is_auth: false,
         is_anonymous: true,
-        name: "Đăng nhập"
+        name: "Đăng nhập",
+        show_title: true,
+        is_button: true
       },
       {
         id: 5,
@@ -221,7 +232,24 @@ const defaultState = {
         auth_type: "",
         is_auth: true,
         is_anonymous: true,
-        name: "Cá nhân"
+        name: "Cá nhân",
+        show_title: false
+      },
+      {
+        id: 6,
+        parent_id: 1,
+        code: "post",
+        ga_category: "menu",
+        ga_action: "personal",
+        icon_url: "/images/icon/20/profile/profile.svg",
+        url: "/dang-tin",
+        action: "link",
+        auth_type: "",
+        is_auth: true,
+        is_anonymous: true,
+        name: "Đăng tin",
+        show_title: true,
+        is_button: true
       }
     ],
     menuHome: [],
@@ -244,7 +272,6 @@ export const AppContextProvider = props => {
   const setPartialProviderState = partialState => {
     setProviderState({ ...providerState, ...partialState });
   };
-
 
   return (
     <AppContext.Provider

@@ -10,7 +10,8 @@ Home.layoutConfig = {
   desktop: {
     header: {
       main: true,
-      mobile: false
+      mobile: false,
+      showSearch: false
     },
     footer: true,
     onTop: true
@@ -18,7 +19,8 @@ Home.layoutConfig = {
   mobile: {
     header: {
       main: true,
-      mobile: true
+      mobile: true,
+      showSearch: false
     },
     footer: true,
     onTop: false

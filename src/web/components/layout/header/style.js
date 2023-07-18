@@ -19,10 +19,7 @@ const headerDesktopSticky = `
 export const HeaderWrapper = styled.header`
   background: var(--state-white);
   border-bottom: 1px solid var(--cement-lighter);
-  ${device.up.md`
-    padding-bottom: 10px;
-    width: 100%;
-  `}
+
   ${(props) => props.layoutConfig.desktop.header.sticky ? headerDesktopSticky : null}  
   ${(props) => !props.layoutConfig.mobile.header.main ? headerMobileMainDisplay : null}
 `;
