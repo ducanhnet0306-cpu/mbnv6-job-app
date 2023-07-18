@@ -75,7 +75,7 @@ export const SearchButton = styled.button`
   }
 
   ${device.down.md`
-    background-color: #084AB9;
+    background-color: #084ab9;
     width: 41px;
     padding: 0;
 

@@ -1,7 +1,15 @@
+import Banner from "components/common/banner";
 import { Constant } from "resources";
 
 const Home = () => {
-  return <></>;
+  return (
+    <>
+      <Banner
+        cover="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/297/a0308993db3f4b9397641f213bc075d7.png"
+        coverMobile="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/364/410cc3d20c1148238fdd4947db24864a.png"
+      />
+    </>
+  );
 };
 
 Home.layoutConfig = {
