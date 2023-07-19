@@ -1,7 +1,6 @@
 import { AppProvider } from "@/context";
 import Layout, { defaultLayout } from "components/layout";
 import Head from "next/head";
-import { getCommonConfig } from "services";
 import { StyleSheetManager } from "styled-components";
 import isPropValid from "@emotion/is-prop-valid";
 
@@ -10,7 +9,8 @@ const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.p
 
 function MyApp({ Component, pageProps }) {
   const config = Component.config || defaultLayout;
-
+  const { footer } = pageProps;
+  
   return (
     <>
       <Head>
@@ -47,52 +47,14 @@ function MyApp({ Component, pageProps }) {
         ></script>
       </Head>
       <StyleSheetManager shouldForwardProp={isPropValid}>
-        <AppContextProvider values={{ ...commonConfig, layoutConfig }}>
-          <Layout>
-            <Component {...rest} />
+        <AppProvider>
+          <Layout config={config} footer={footer}>
+            <Component {...pageProps} config={config} />
           </Layout>
-        </AppContextProvider>
+        </AppProvider>
       </StyleSheetManager>
-      <AppProvider>
-        <Layout config={config}>
-          <Component {...pageProps} config={config} />
-        </Layout>
-      </AppProvider>
     </>
   );
 }
-
-MyApp.getInitialProps = async context => {
-  const { Component } = context;
-
-  const resp = await getCommonConfig();
-
-  const config = {
-    menuTop: resp.config.menu_top,
-    menuHome: resp.config.menu_home,
-    menuBottom: resp.config.menu_bottom,
-    menuPersonal: resp.config.menu_personal
-  };
-
-  const footer = {
-    about: resp.footer.about,
-    info: resp.footer.info,
-    help: resp.footer.help
-  };
-  const categoryConfig = resp.categoryConfig;
-  const common = { footer, categoryConfig };
-
-  const location = { cities: resp.cities };
-
-  const commonConfig = { config, common, location };
-
-  const pageProps = Component.getInitialProps
-    ? await Component.getInitialProps(context)
-    : {};
-
-  pageProps.commonConfig = commonConfig;
-
-  return { pageProps };
-};
 
 export default MyApp;
