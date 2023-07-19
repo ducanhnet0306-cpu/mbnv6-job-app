@@ -1,95 +1,60 @@
-import Image from 'next/image'
-import styles from './page.module.css'
+import styles from '@/app/page.module.css'
+import fetcher from '@/libs/fetcher';
+import Link from 'next/link';
+import UserInfo from '@/app/components/user-info';
 
-export default function Home() {
+// export const dynamic = 'auto'
+// export const dynamicParams = true
+// export const revalidate = 'force-cache'
+// export const fetchCache = 'force-cache'
+// //export const runtime = 'edge'
+// export const preferredRegion = 'auto'
+
+
+const API = 'http://localhost:3000/api/categories';
+
+export default async function Home(props) {
+  console.log('======props:', props)
+  const { data } = await getData(props.searchParams);
+
+
+
   return (
     <main className={styles.main}>
       <div className={styles.description}>
         <p>
-          Get started by editing&nbsp;
-          <code className={styles.code}>app/page.js</code>
+          Hello
         </p>
         <div>
-          <a
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{' '}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className={styles.vercelLogo}
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+          <Link href="/" prefetch={false}>Home</Link>
+          <Link href="/test" prefetch={false}>Test</Link>
+          <Link href="/test/test2" prefetch={false}>Test 2</Link>
+          <Link href="/test3" prefetch={false}>Test 3</Link>
         </div>
-      </div>
-
-      <div className={styles.center}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
-
-      <div className={styles.grid}>
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Docs <span>-&gt;</span>
-          </h2>
-          <p>Find in-depth information about Next.js features and API.</p>
-        </a>
-
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Learn <span>-&gt;</span>
-          </h2>
-          <p>Learn about Next.js in an interactive course with&nbsp;quizzes!</p>
-        </a>
-
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Templates <span>-&gt;</span>
-          </h2>
-          <p>Explore the Next.js 13 playground.</p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Deploy <span>-&gt;</span>
-          </h2>
-          <p>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
+        <div>
+          {
+            data ? data.map((item, index) => {
+              return (
+                <div
+                  key={index}
+                  item={item.name}
+                >{item.name}</div>
+              )
+            }) : null
+          }
+        </div>
+        <UserInfo />
       </div>
     </main>
   )
+}
+
+async function getData(p) {
+  let q = p ? `?v=${p.v}` : '';
+  q = '';
+  //const data = await fetcher({url:'http://localhost:3000/api/categories'+q});
+
+  const res = await fetch('http://localhost:3000/api/categories' + q, { next: { revalidate: 60 } })
+  const data = await res.json();
+  return { data, isServer: true }
 }

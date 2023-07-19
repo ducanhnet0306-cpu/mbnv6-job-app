@@ -1,12 +1,12 @@
-import { defaultLayout } from "components/layout";
-import { createContext, useState, useContext, useEffect } from "react";
+"use client";
 
-export const AppContext = createContext({
-  state: {},
-  setState: state => {}
-});
+import { useReducer, createContext, useContext, useEffect } from "react";
+import userReducer from "./reducers/user-reducer";
+import commmonReducer from "./reducers/common-reducer";
+import { defaultLayout } from "@/components/layout";
 
-const defaultState = {
+const initialState = {
+  user: {},
   authorize: {
     token: null,
     self: {
@@ -338,29 +338,23 @@ const defaultState = {
   layoutConfig: { ...defaultLayout }
 };
 
-export const AppContextProvider = ({ children, values }) => {
-  const [providerState, setProviderState] = useState(defaultState);
+const AppContext = createContext({});
 
-  useEffect(() => {
-    setProviderState({ ...providerState, ...values });
-  }, [values]);
-
-  const setPartialProviderState = partialState => {
-    setProviderState({ ...providerState, ...partialState });
-  };
-
-  return (
-    <AppContext.Provider
-      value={{
-        state: providerState,
-        setState: setPartialProviderState
-      }}
-    >
-      {children}
-    </AppContext.Provider>
-  );
+const combineReducers = (...reducers) => (state, action) => {
+  for (let i = 0; i < reducers.length; i++) state = reducers[i](state, action);
+  return state;
 };
 
-export const useAppContext = props => {
-  return useContext(AppContext);
+const AppProvider = ({ children, values }) => {
+  const [state, dispatch] = useReducer(combineReducers(commmonReducer, userReducer), initialState);
+
+  // useEffect(() => {
+  //   dispatch({ type: "LAYOUT_SUCCESS", payload: values })
+  // }, [values]);
+
+  return <AppContext.Provider value={{state, dispatch}}>{children}</AppContext.Provider>;
 };
+
+const useAppContext = () => useContext(AppContext);
+
+export { AppContext, AppProvider, useAppContext };

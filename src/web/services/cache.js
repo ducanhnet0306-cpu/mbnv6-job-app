@@ -56,12 +56,12 @@ export async function getCommonConfig() {
     locationServices.getCities
   );
 
-  const [config, footer, categoryConfig, cities] = await Promise.all([
+  const [config, footer, categories, cities] = await Promise.all([
     configTask,
     footerTask,
     categoryTask,
     citiesTask
   ]);
 
-  return { config, footer, categoryConfig, cities };
+  return { config, footer, categories, cities };
 }

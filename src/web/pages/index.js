@@ -2,8 +2,9 @@ import { SplitLine } from "components/common";
 import Banner from "components/home/banner";
 import Category from "components/home/category";
 import { Constant } from "resources";
+import { getCommonConfig } from "services";
 
-const Home = () => {
+const Home = (props) => {
   return (
     <>
       <Banner
@@ -18,9 +19,10 @@ const Home = () => {
   );
 };
 
-Home.layoutConfig = {
+Home.config = {
   auth: false,
   layout: Constant.layout.style.common,
+  footer: true,
   desktop: {
     header: {
       main: true,
@@ -39,7 +41,31 @@ Home.layoutConfig = {
     footer: true,
     onTop: false
   },
-  isBgr: true
+  isBgr: true,
+  test: true
+};
+
+
+
+Home.getInitialProps = async () => {
+
+  const resp = await getCommonConfig();
+
+  const menu = {
+    menuTop: resp.config.menu_top,
+    menuHome: resp.config.menu_home,
+    menuBottom: resp.config.menu_bottom,
+    menuPersonal: resp.config.menu_personal
+  };
+
+  const footer = {
+    about: resp.footer.about,
+    info: resp.footer.info,
+    help: resp.footer.help
+  };
+  const {categories, cities} = resp;
+
+  return { menu, footer, categories, cities };
 };
 
 export default Home;

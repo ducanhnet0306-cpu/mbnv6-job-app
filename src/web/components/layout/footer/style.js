@@ -12,13 +12,13 @@ import BackgroundImageStatic from "components/common/background-image";
 export const FooterWrapper = styled.div`
   background-color: var(
     ${props =>
-      props.layoutConfig.layout == Constant.layout.style.account
+      props.config.layout == Constant.layout.style.account
         ? "--state-base"
         : "--state-white"}
   );
   display: none;
-  ${props => (props.layoutConfig.desktop.footer ? displayPC : null)}
-  ${props => (props.layoutConfig.mobile.footer ? displayMobile : null)}
+  ${props => (props.config.desktop.footer ? displayPC : null)}
+  ${props => (props.config.mobile.footer ? displayMobile : null)}
 `;
 
 const FooterContentWrapper = styled.div`

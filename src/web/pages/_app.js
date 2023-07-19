@@ -1,7 +1,6 @@
-import { AppContextProvider } from "hooks";
+import { AppProvider } from "@/context";
 import Layout, { defaultLayout } from "components/layout";
 import Head from "next/head";
-import { getCommonConfig } from "services";
 import { StyleSheetManager } from "styled-components";
 import isPropValid from "@emotion/is-prop-valid";
 
@@ -9,10 +8,9 @@ const oneSignalAppId = process.env.NEXT_PUBLIC_ONESIGNAL_APPID;
 const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.push(function() {OneSignal.init({appId: "${oneSignalAppId}",safari_web_id: "web.onesignal.auto.27841aa0-90c9-472e-b116-e68b5f82c9c6",notifyButton: {enable: false },});});`;
 
 function MyApp({ Component, pageProps }) {
-  const layoutConfig = Component.layoutConfig || defaultLayout;
-
-  const { commonConfig, ...rest } = pageProps;
-
+  const config = Component.config || defaultLayout;
+  const { footer } = pageProps;
+  
   return (
     <>
       <Head>
@@ -20,7 +18,7 @@ function MyApp({ Component, pageProps }) {
           name="viewport"
           content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes"
         />
-        {layoutConfig.isLockMobile && (
+        {config.isLockMobile && (
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1, maximum-scale=1"
@@ -49,47 +47,14 @@ function MyApp({ Component, pageProps }) {
         ></script>
       </Head>
       <StyleSheetManager shouldForwardProp={isPropValid}>
-        <AppContextProvider values={{ ...commonConfig, layoutConfig }}>
-          <Layout>
-            <Component {...rest} />
+        <AppProvider>
+          <Layout config={config} footer={footer}>
+            <Component {...pageProps} config={config} />
           </Layout>
-        </AppContextProvider>
+        </AppProvider>
       </StyleSheetManager>
     </>
   );
 }
-
-MyApp.getInitialProps = async context => {
-  const { Component } = context;
-
-  const resp = await getCommonConfig();
-
-  const config = {
-    menuTop: resp.config.menu_top,
-    menuHome: resp.config.menu_home,
-    menuBottom: resp.config.menu_bottom,
-    menuPersonal: resp.config.menu_personal
-  };
-
-  const footer = {
-    about: resp.footer.about,
-    info: resp.footer.info,
-    help: resp.footer.help
-  };
-  const categoryConfig = resp.categoryConfig;
-  const common = { footer, categoryConfig };
-
-  const location = { cities: resp.cities };
-
-  const commonConfig = { config, common, location };
-
-  const pageProps = Component.getInitialProps
-    ? await Component.getInitialProps(context)
-    : {};
-
-  pageProps.commonConfig = commonConfig;
-
-  return { pageProps };
-};
 
 export default MyApp;

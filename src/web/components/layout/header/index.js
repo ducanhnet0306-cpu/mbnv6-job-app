@@ -1,22 +1,15 @@
 import dynamic from "next/dynamic";
 import HeaderTop from "./header-top";
 import { HeaderWrapper, HeaderMain } from "./style";
-import { useAppContext } from "hooks";
 
-const DynamicHeaderMobile = dynamic(() => import("../header/header-mobile"), {
-  ssr: false
-});
+const DynamicHeaderMobile = dynamic(() => import("../header/header-mobile"), { ssr: false });
 
-const Header = () => {
-  const {
-    state: { layoutConfig }
-  } = useAppContext();
-
+const Header = ({ config }) => {
   return (
     <>
-      <HeaderWrapper layoutConfig={layoutConfig}>
-        <HeaderMain layoutConfig={layoutConfig}>
-          <HeaderTop layoutConfig={layoutConfig} />
+      <HeaderWrapper config={config}>
+        <HeaderMain config={config}>
+          <HeaderTop config={config} />
         </HeaderMain>
       </HeaderWrapper>
 
