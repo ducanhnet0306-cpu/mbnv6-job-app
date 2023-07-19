@@ -1,18 +1,14 @@
 import { HeaderTopWrapper, Logo } from "./style";
 import HeadNavBlock from "./header-nav";
 import HeaderSearch from "./header-search";
-import { useAppContext } from "hooks";
 
-const HeaderTop = () => {
-  const {
-    state: { layoutConfig }
-  } = useAppContext();
-
+const HeaderTop = ({ config}) => {
+  
   return (
-    <HeaderTopWrapper layoutConfig={layoutConfig}>
+    <HeaderTopWrapper config={config}>
       <Logo />
 
-      <HeaderSearch layoutConfig={layoutConfig} />
+      <HeaderSearch config={config} />
 
       <HeadNavBlock />
     </HeaderTopWrapper>

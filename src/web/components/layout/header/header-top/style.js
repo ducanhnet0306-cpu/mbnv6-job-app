@@ -16,7 +16,7 @@ export const HeaderTopWrapper = styled.div`
     height: 50px;
     padding: 0 16px;
     justify-content: ${props =>
-      props.layoutConfig.mobile.header.showSearch ? "space-between" : "center"};
+      props.config.mobile.header.showSearch ? "space-between" : "center"};
   }
 `;
 

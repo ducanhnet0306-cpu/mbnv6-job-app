@@ -3,13 +3,12 @@ import { userAction } from "../actions/user-action";
 const initialState = { user: {} };
 
 function userReducer(state = initialState, action) {
-  console.log(userAction.SUCCESS, action)
-  const resp = action.response;
-  if (!resp) return state;
+  const payload = action.payload;
+  if (!payload) return state;
 
   switch (action.type) {
     case userAction.SUCCESS: {
-      return { ...state, user: resp };
+      return { ...state, user: payload };
     }
     default:
       return state;

@@ -3,7 +3,7 @@ import Banner from "components/home/banner";
 import Category from "components/home/category";
 import { Constant } from "resources";
 
-const Home = () => {
+const Home = (props) => {
   return (
     <>
       <Banner
@@ -18,9 +18,10 @@ const Home = () => {
   );
 };
 
-Home.layoutConfig = {
+Home.config = {
   auth: false,
   layout: Constant.layout.style.common,
+  footer: true,
   desktop: {
     header: {
       main: true,
@@ -39,7 +40,8 @@ Home.layoutConfig = {
     footer: true,
     onTop: false
   },
-  isBgr: true
+  isBgr: true,
+  test: true
 };
 
 export default Home;

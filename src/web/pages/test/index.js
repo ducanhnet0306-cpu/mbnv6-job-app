@@ -1,6 +1,4 @@
-import { cache } from 'react'
-import styles from '@/app/page.module.css'
-import fetcher from '@/libs/fetcher';
+import fetcher from 'libs/fetcher';
 import Link from 'next/link';
 import { useAppContext } from '@/context/app-context';
 
@@ -15,8 +13,8 @@ export default function Home({ fallbackData, isServer }) {
   
   console.log(state)
   return (
-    <main className={styles.main}>
-      <div className={styles.description}>
+    <main>
+      <div>
         <p>
           Hello {state?.user?.name}
         </p>
