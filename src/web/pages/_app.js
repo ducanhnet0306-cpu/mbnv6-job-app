@@ -56,8 +56,7 @@ function MyApp({ Component, pageProps }) {
 }
 
 MyApp.getInitialProps = async context => {
-  const { Component, ctx } = context;
-  const { req, res, query, asPath } = ctx;
+  const { Component } = context;
 
   const resp = await getCommonConfig();
 
@@ -81,7 +80,7 @@ MyApp.getInitialProps = async context => {
   const commonConfig = { config, common, location };
 
   const pageProps = Component.getInitialProps
-    ? await Component.getInitialProps({ store, ctx, req, res, query, asPath })
+    ? await Component.getInitialProps(context)
     : {};
 
   pageProps.commonConfig = commonConfig;
