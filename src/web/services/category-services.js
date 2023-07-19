@@ -1,18 +1,21 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useApi, getApiUrl } from "./api";
-import { isBrowser, getBrowserCacheValue } from './cache';
-
-const usePublicApi = () => {
-  return useApi(getApiUrl('/listing'), false);
-};
+import { Constant } from "resources";
+import { callApi } from "./api";
+import { isBrowser, getBrowserCacheValue } from "./cache";
 
 export const categoryServices = {
-  getByParent: (p) => usePublicApi().get(`/v1/categories/${p.id}/by-parent`),
-  getConfig: (p) => {
+  getByParent: p =>
+    callApi(
+      `/listing/v1/categories/${p.id}/by-parent`,
+      Constant.apiMethod.get
+    ),
+  getConfig: p => {
     if (isBrowser && Object.keys(window._categories || {}).length) {
-      return { success: true, response:  window._categories };
+      return { success: true, response: window._categories };
     }
-    const url = '/v1/categories/config';
-    return getBrowserCacheValue(url, () => usePublicApi().get(url));
+    const url = "/listing/v1/categories/config";
+    return getBrowserCacheValue(url, () =>
+      callApi(url, Constant.apiMethod.get)
+    );
   }
 };

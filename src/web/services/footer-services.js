@@ -1,14 +1,13 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useApi, getApiUrl } from "./api";
+import { Constant } from "resources";
 import { getBrowserCacheValue } from "./cache";
-
-const usePublicApi = () => {
-  return useApi(getApiUrl("/seo"), false);
-};
+import { callApi } from "./api";
 
 export const footerServices = {
   getFooter: () => {
-    const url = "/v1/common/footer";
-    return getBrowserCacheValue(url, () => usePublicApi().get(url));
+    const url = "/seo/v1/common/footer";
+    return getBrowserCacheValue(url, () =>
+      callApi(url, Constant.apiMethod.get)
+    );
   }
 };

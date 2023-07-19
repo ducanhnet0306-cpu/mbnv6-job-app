@@ -17,5 +17,11 @@ export const Constant = {
   },
   storageKey: {
     token: "token"
+  },
+  apiMethod: {
+    get: "get",
+    post: "post",
+    put: "put",
+    delete: "delete"
   }
 };

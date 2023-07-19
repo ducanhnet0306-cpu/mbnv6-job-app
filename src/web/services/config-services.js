@@ -1,13 +1,12 @@
-import { useApi, getApiUrl } from "./api";
+import { Constant } from "resources";
+import { callApi } from "./api";
 import { getBrowserCacheValue } from "./cache";
-
-const usePublicApi = () => {
-  return useApi(getApiUrl("/listing"), false);
-};
 
 export const configServices = {
   getConfig: () => {
-    const url = "/v1/common/config";
-    return getBrowserCacheValue(url, () => usePublicApi().get(url));
+    const url = "/listing/v1/common/config";
+    return getBrowserCacheValue(url, () =>
+      callApi(url, Constant.apiMethod.get)
+    );
   }
 };
