@@ -335,18 +335,15 @@ const defaultState = {
     ward: [],
     street: []
   },
-  filter: { resultFilter: {} },
   layoutConfig: { ...defaultLayout }
 };
 
-export const AppContextProvider = ({ children, layoutConfig }) => {
+export const AppContextProvider = ({ children, values }) => {
   const [providerState, setProviderState] = useState(defaultState);
 
-  console.log("providerState :>> ", providerState);
-
   useEffect(() => {
-    setProviderState({ ...providerState, layoutConfig });
-  }, [layoutConfig]);
+    setProviderState({ ...providerState, ...values });
+  }, [values]);
 
   const setPartialProviderState = partialState => {
     setProviderState({ ...providerState, ...partialState });

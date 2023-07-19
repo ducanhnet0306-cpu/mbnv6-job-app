@@ -8,7 +8,7 @@ import {
   SearchButton,
   Sologan
 } from "./style";
-import BackgroundImageStatic from "../background-image";
+import BackgroundImageStatic from "../../common/background-image";
 
 const Banner = ({ cover, coverMobile }) => {
   const [input, setInput] = useState({ keyword: "", location: {} });

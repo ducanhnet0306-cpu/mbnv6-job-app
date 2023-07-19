@@ -1,5 +1,5 @@
 import { displayMobile, displayPC } from "components/common";
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { device } from "styles/break-points";
 
 export const SearchWrapper = styled.div`

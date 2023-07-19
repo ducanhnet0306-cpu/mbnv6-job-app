@@ -1,6 +1,6 @@
-import { styled } from "styled-components";
 import { device, size } from "styles/break-points";
-import BackgroundImageStatic from "../background-image";
+import BackgroundImageStatic from "../../common/background-image";
+import styled from "styled-components";
 
 export const BannerWrapper = styled.div`
   display: flex;
