@@ -14,7 +14,7 @@ const options = {
   allowStale: true,
   updateAgeOnGet: false,
   updateAgeOnHas: false,
-  fetch: async (key, staleValue, { options, signal }) => {}
+  fetch: async (key, staleValue, { options, signal }) => { }
 };
 
 const cache = new LRUCache(options);
@@ -23,7 +23,11 @@ export async function setCache(k, v, o) {
   cache.set(k, v, o);
 }
 
-export async function getCacheValue(k, f, o) {
+export async function getCache(k, f, o) {
+  if (!isBrowser) {
+    return await f();
+  }
+
   let resp = cache.get(k);
   if (resp) return resp;
   resp = await f();
@@ -33,25 +37,20 @@ export async function getCacheValue(k, f, o) {
   return resp;
 }
 
-export async function getBrowserCacheValue(k, f, o) {
-  if (isBrowser) return await getCacheValue(k, f, o);
-  return await f();
-}
-
 export async function getCommonConfig() {
-  const configTask = getCacheValue(
+  const configTask = getCache(
     "configServices.getConfig",
     configServices.getConfig
   );
-  const footerTask = getCacheValue(
+  const footerTask = getCache(
     "footerServices.getFooter",
     footerServices.getFooter
   );
-  const categoryTask = getCacheValue(
+  const categoryTask = getCache(
     "categoryServices.getConfig",
     categoryServices.getConfig
   );
-  const citiesTask = getCacheValue(
+  const citiesTask = getCache(
     "locationServices.getCities",
     locationServices.getCities
   );
@@ -63,5 +62,5 @@ export async function getCommonConfig() {
     citiesTask
   ]);
 
-  return { config, footer, categories, cities };
+  return { config: config.data, footer: footer.data, categories: categories.data, cities: cities.data };
 }

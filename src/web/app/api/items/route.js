@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 export async function GET(request) {
-  console.log('route')
+  
   const res = await fetch('http://localhost:3000/api/categories', {
     next: { revalidate: 60 }, // Revalidate every 60 seconds
   })

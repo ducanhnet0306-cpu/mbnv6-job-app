@@ -1,7 +1,5 @@
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 
-console.log('process.env.NEXT_PUBLIC_ROOT :>> ', process.env.NEXT_PUBLIC_ROOT);
-
 export const Resources = {
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
   icon: {

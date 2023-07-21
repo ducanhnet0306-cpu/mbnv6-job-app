@@ -14,7 +14,7 @@ import UserInfo from '@/app/components/user-info';
 const API = 'http://localhost:3000/api/categories';
 
 export default async function Home(props) {
-  console.log('======props:', props)
+  
   const { data } = await getData(props.searchParams);
 
 
