@@ -3,7 +3,7 @@
 
 export default function UserInfo() {
   //const  {state, dispatch }  = useAppContext();
-  console.log("UserInfo Render")
+  
   return (
     
       <div>

@@ -11,7 +11,7 @@ export default function Home({ fallbackData, isServer }) {
   const  {state, dispatch }  = useAppContext();
   
   
-  console.log(state)
+
   return (
     <main>
       <div>
@@ -65,7 +65,7 @@ Home.getInitialProps = async (ctx) => {
 
 
 async function getData(p){
-  console.log('getdata')
+  
   let q = p?`?v=${p.v}`:'';
   q='';
 

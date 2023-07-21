@@ -63,7 +63,7 @@ Home.getInitialProps = async (ctx) => {
 
 
 async function getData(p){
-  console.log('getdata')
+  
   let q = p?`?v=${p.v}`:'';
   q='';
 
