@@ -8,9 +8,10 @@ import SlickStyle from "@/styles/slick";
 import Banner from "@/components/home/banner";
 import SpecialJob from "@/components/home/special-job";
 import UrgentJob from "@/components/home/urgent-job";
+import LatestJob from "@/components/home/latest-job";
 
 const Home = props => {
-  const { quickJobs, banners, specialJobs, urgentJobs } = props;
+  const { quickJobs, banners, specialJobs, urgentJobs, latestJobs } = props;
 
   return (
     <>
@@ -49,6 +50,15 @@ const Home = props => {
         items={urgentJobs?.items || []}
         total={urgentJobs?.total}
         next_total={urgentJobs?.next_total}
+      />
+
+      <SplitLine heightMobile={15} heightDesktop={20} />
+
+      <LatestJob
+        title="Việc làm mới nhất"
+        items={latestJobs?.items || []}
+        total={latestJobs?.total}
+        next_total={latestJobs?.next_total}
       />
     </>
   );
@@ -213,6 +223,41 @@ const getUrgentJobs = async () => {
   return { total: 20, next_total: 12345, items };
 };
 
+const getLatestJobs = async () => {
+  const items = [];
+
+  for (let i = 0; i < 6; i++) {
+    items.push({
+      id: i + 1,
+      city_id: 30,
+      district_id: 377,
+      category_id: 33,
+      subcategory_id: 169,
+      category_ids: [33, 169, 43, 2521],
+      property_type: 43,
+      property_subtype: 2521,
+      brand_id: 0,
+      title: "Tuyển Nhân Viên Bán Hàng Tiện Lợi Vinmart",
+      covers: [
+        "https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg"
+      ],
+      total_images: 9,
+      price: 22900000000,
+      price_display: "Từ 9 triệu",
+      url: "/bat-dong-san/ban-nha-mat-tien/ban-nha-goc-2-mat-tien-so-150-le-duc-tho-p6-gv-id64706708",
+      service_id: 16,
+      publish_at: "2023-07-21T09:25:30.014+07:00",
+      publish_display: "Hôm nay",
+      location: "Phường 6, Quận Gò Vấp",
+      recruiter_name: "CTCP Mua Bán",
+      attributes: [],
+      sort: 0,
+      recruiter_verified: i % 2 === 0
+    });
+  }
+  return { total: 20, next_total: 12345, items };
+};
+
 Home.getInitialProps = async () => {
   const resp = await getCommonConfig();
   const menuConfig = resp.config;
@@ -221,6 +266,7 @@ Home.getInitialProps = async () => {
   const banners = await getBanners();
   const specialJobs = await getSpecialJobs();
   const urgentJobs = await getUrgentJobs();
+  const latestJobs = await getLatestJobs();
 
   return {
     menuConfig,
@@ -228,7 +274,8 @@ Home.getInitialProps = async () => {
     quickJobs,
     banners,
     specialJobs,
-    urgentJobs
+    urgentJobs,
+    latestJobs
   };
 };
 
