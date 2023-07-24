@@ -1,0 +1,296 @@
+import BackgroundImageStatic from "@/components/common/background-image";
+import { Resources } from "@/resources";
+import { device } from "@/styles/break-points";
+import Link from "next/link";
+import { styled } from "styled-components";
+
+export const SpecialJobWrapper = styled.div`
+  position: relative;
+`;
+
+export const SpecialJobBackground = styled.div`
+  position: absolute;
+  width: 1206px;
+  height: 460px;
+  left: -108px;
+  border-radius: 40px;
+  background-image: linear-gradient(#084ab9, #6b9ff6);
+  z-index: 0;
+
+  ${device.down.lg`
+    left: 0;
+    border-radius: 0;
+    width: 100%;
+  `}
+`;
+
+export const SpecialJobContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+  z-index: 1;
+  position: relative;
+
+  ${device.down.lg`
+    gap: 0;
+  `}
+`;
+
+export const SpecialJobTitle = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  h2 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 46px;
+    text-align: center;
+    color: #fff;
+  }
+
+  ${device.down.lg`
+    h2 {
+      font-size: 28px;
+      line-height: 42px;
+    }
+  `}
+`;
+
+export const SpecialJobListWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  border-radius: 32px;
+  padding: 32px 8px;
+  background-color: #74a1ed66;
+  box-shadow: -2px -2px 10px 0px #ffffff85 inset;
+
+  ${device.down.lg`
+    padding: 32px 4px;
+    border-radius: 0;
+  `}
+`;
+
+export const SpecialJobList = styled.div`
+  display: flex;
+  flex-flow: row wrap;
+  row-gap: 16px;
+  column-gap: 8px;
+`;
+
+export const SpecialJobViewMore = styled.button`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #084ab9;
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+`;
+
+const JobCardWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 188px;
+  border-radius: 2px;
+  border: solid 1px #ecedef;
+  padding: 8px;
+  background-color: #fff;
+  position: relative;
+
+  &:hover {
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
+  }
+
+  ${device.down.lg`
+    width: 172px;
+    padding: 4px;
+  `}
+`;
+
+const SpecialBadge = styled.span`
+  position: absolute;
+  z-index: 10;
+  top: -1px;
+  left: -1px;
+  width: 69px;
+  height: 20px;
+  padding: 0 6px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  background-color: #bf1d28;
+
+  span {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    color: #fff;
+  }
+`;
+
+const FavoriteIcon = styled.span`
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-image: url(${Resources.icon.backgroundIcons});
+  background-position: -372px -196px;
+  z-index: 5;
+
+  &:hover {
+    background-color: rgba(255, 147, 98, 0.3);
+  }
+`;
+
+const Cover = styled.div`
+  position: relative;
+  border: solid 1px;
+  background-clip: padding-box;
+  border-radius: 2px;
+  width: 172px;
+  height: 138px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: -1px;
+    background-image: linear-gradient(#bf1d28, #ffc400);
+    border-radius: inherit;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 3;
+  }
+
+  ${device.down.lg`
+    width: 164px;
+    height: 118px;
+  `}
+`;
+
+const Content = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+const Title = styled.span`
+  font-size: 15px;
+  line-height: 23px;
+
+  ${device.down.lg`
+    font-size: 13px;
+    line-height: 21px;
+  `}
+`;
+
+const RecruiterName = styled.span`
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  color: #808089;
+
+  ${device.down.lg`
+    font-size: 13px;
+    line-height: 19.5px;
+  `}
+`;
+
+const Salary = styled.span`
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+  color: #d14200;
+`;
+
+const TimeAndLocationWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+`;
+
+const TimeAndLocationItem = styled.div`
+  display: flex;
+  gap: 2px;
+  align-items: center;
+
+  .icon {
+    flex: 0 0 16px;
+  }
+
+  span {
+    font-size: 13px;
+    line-height: 20px;
+  }
+`;
+
+export const SpecialJobItem = item => (
+  <Link href={Resources.url.rootUrl + item.url}>
+    <JobCardWrapper>
+      <SpecialBadge>
+        <span>Nổi bật</span>
+        <BackgroundImageStatic
+          widthSize="18px"
+          heightSize="18px"
+          position="-639px -181px"
+        />
+      </SpecialBadge>
+
+      <Cover>
+        <FavoriteIcon />
+        <img src={item.covers[0]} />
+      </Cover>
+
+      <Content>
+        <Title>{item.title}</Title>
+        <RecruiterName>{item.recruiter_name}</RecruiterName>
+        <Salary>{item.price_display}</Salary>
+        <TimeAndLocationWrapper>
+          <TimeAndLocationItem>
+            <BackgroundImageStatic
+              className="icon"
+              widthSize="16px"
+              heightSize="16px"
+              position="-45px -73px"
+            />
+            <span>{item.publish_display}</span>
+          </TimeAndLocationItem>
+
+          <TimeAndLocationItem>
+            <BackgroundImageStatic
+              className="icon"
+              widthSize="16px"
+              heightSize="16px"
+              position="-19px -72px"
+            />
+            <span>{item.location}</span>
+          </TimeAndLocationItem>
+        </TimeAndLocationWrapper>
+      </Content>
+    </JobCardWrapper>
+  </Link>
+);

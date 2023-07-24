@@ -1,4 +1,4 @@
-import { Container } from "@/components/common";
+import { Container, SplitLine } from "@/components/common";
 import Slider from "react-slick";
 import { BannerItem, BannerWrapper } from "./style";
 
@@ -19,6 +19,7 @@ const Banner = ({ items }) => {
   return (
     <Container>
       <BannerWrapper>
+        <SplitLine heightMobile={15} heightDesktop={20} />
         <Slider {...slideSettings}>
           {items.map(item => (
             <BannerItem key={item.id}>
