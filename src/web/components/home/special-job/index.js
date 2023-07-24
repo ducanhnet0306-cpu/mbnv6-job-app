@@ -9,6 +9,7 @@ import {
   SpecialJobViewMore
 } from "./style";
 import BackgroundImageStatic from "@/components/common/background-image";
+import { numberWithDots } from "@/utils/common";
 
 const SpecialJob = ({ title, items, next_total }) => {
   return (
@@ -31,9 +32,10 @@ const SpecialJob = ({ title, items, next_total }) => {
               <SpecialJobItem key={item.id} {...item} />
             ))}
           </SpecialJobList>
+
           {next_total > 0 && (
             <SpecialJobViewMore>
-              {`Xem thêm ${next_total} tin`}
+              {`Xem thêm ${numberWithDots(next_total)} tin`}
 
               <BackgroundImageStatic
                 widthSize="24px"
@@ -41,7 +43,7 @@ const SpecialJob = ({ title, items, next_total }) => {
                 position="-18px -16px"
               />
             </SpecialJobViewMore>
-          )}{" "}
+          )}
         </SpecialJobListWrapper>
       </SpecialJobContent>
     </Container>
