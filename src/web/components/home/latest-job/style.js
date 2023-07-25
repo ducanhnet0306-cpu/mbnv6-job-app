@@ -74,13 +74,14 @@ export const LatestJobList = styled.div`
   `}
 `;
 
-const LatestJobCardWrapper = styled(Link)`
+const LatestJobCardWrapper = styled.div`
   display: flex;
   gap: 8px;
   flex: 1;
   padding: 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
+  position: relative;
 
   &:hover {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
@@ -135,10 +136,17 @@ const JobOverview = styled.div`
   gap: 2px;
 `;
 
-const Title = styled.span`
+const JobTitle = styled.span`
   font-size: 15px;
   line-height: 23px;
   color: #010203;
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 
   ${device.down.lg`
     font-size: 14px;
@@ -214,6 +222,9 @@ const FavoriteIcon = styled.span`
   background-repeat: no-repeat;
   background-image: url(${Resources.icon.backgroundIcons});
   background-position: -372px -196px;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
 
   &:hover {
     background-color: rgba(255, 147, 98, 0.3);
@@ -221,7 +232,7 @@ const FavoriteIcon = styled.span`
 `;
 
 export const UrgentJobItem = item => (
-  <LatestJobCardWrapper href={Resources.url.rootUrl + item.url}>
+  <LatestJobCardWrapper>
     <DesktopWrapper>
       <Cover>
         <img src={item.covers[0]} alt="picture" />
@@ -229,7 +240,9 @@ export const UrgentJobItem = item => (
 
       <Content>
         <JobOverview>
-          <Title>{item.title}</Title>
+          <JobTitle>
+            <Link href={Resources.url.rootUrl + item.url}>{item.title}</Link>
+          </JobTitle>
           <RecruiterName>
             {item.recruiter_verified && <span className="verified" />}
             <span>{item.recruiter_name}</span>

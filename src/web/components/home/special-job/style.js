@@ -197,9 +197,16 @@ const Content = styled.div`
   gap: 4px;
 `;
 
-const Title = styled.span`
+const JobTitle = styled.div`
   font-size: 15px;
   line-height: 23px;
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
 
   ${device.down.lg`
     font-size: 13px;
@@ -249,48 +256,51 @@ const TimeAndLocationItem = styled.div`
 `;
 
 export const SpecialJobItem = item => (
-  <Link href={Resources.url.rootUrl + item.url}>
-    <JobCardWrapper>
-      <SpecialBadge>
-        <span>Nổi bật</span>
-        <BackgroundImageStatic
-          widthSize="18px"
-          heightSize="18px"
-          position="-639px -181px"
-        />
-      </SpecialBadge>
+  <JobCardWrapper>
+    <SpecialBadge>
+      <span>Nổi bật</span>
+      <BackgroundImageStatic
+        widthSize="18px"
+        heightSize="18px"
+        position="-639px -181px"
+      />
+    </SpecialBadge>
 
-      <Cover>
-        <FavoriteIcon />
-        <img src={item.covers[0]} />
-      </Cover>
+    <Cover>
+      <FavoriteIcon />
+      <img src={item.covers[0]} />
+    </Cover>
 
-      <Content>
-        <Title>{item.title}</Title>
-        <RecruiterName>{item.recruiter_name}</RecruiterName>
-        <Salary>{item.price_display}</Salary>
-        <TimeAndLocationWrapper>
-          <TimeAndLocationItem>
-            <BackgroundImageStatic
-              className="icon"
-              widthSize="16px"
-              heightSize="16px"
-              position="-45px -73px"
-            />
-            <span>{item.publish_display}</span>
-          </TimeAndLocationItem>
+    <Content>
+      <JobTitle>
+        <Link href={Resources.url.rootUrl + item.url}>{item.title}</Link>
+      </JobTitle>
 
-          <TimeAndLocationItem>
-            <BackgroundImageStatic
-              className="icon"
-              widthSize="16px"
-              heightSize="16px"
-              position="-19px -72px"
-            />
-            <span>{item.location}</span>
-          </TimeAndLocationItem>
-        </TimeAndLocationWrapper>
-      </Content>
-    </JobCardWrapper>
-  </Link>
+      <RecruiterName>{item.recruiter_name}</RecruiterName>
+
+      <Salary>{item.price_display}</Salary>
+
+      <TimeAndLocationWrapper>
+        <TimeAndLocationItem>
+          <BackgroundImageStatic
+            className="icon"
+            widthSize="16px"
+            heightSize="16px"
+            position="-45px -73px"
+          />
+          <span>{item.publish_display}</span>
+        </TimeAndLocationItem>
+
+        <TimeAndLocationItem>
+          <BackgroundImageStatic
+            className="icon"
+            widthSize="16px"
+            heightSize="16px"
+            position="-19px -72px"
+          />
+          <span>{item.location}</span>
+        </TimeAndLocationItem>
+      </TimeAndLocationWrapper>
+    </Content>
+  </JobCardWrapper>
 );
