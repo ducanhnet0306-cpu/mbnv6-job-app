@@ -10,6 +10,7 @@ import SpecialJob from "@/components/home/special-job";
 import UrgentJob from "@/components/home/urgent-job";
 import LatestJob from "@/components/home/latest-job";
 import PotentialCandidate from "@/components/home/potential-candidate";
+import Recruiter from "@/components/home/recruiter";
 
 const Home = props => {
   const {
@@ -18,7 +19,8 @@ const Home = props => {
     specialJobs,
     urgentJobs,
     latestJobs,
-    potentialCandidates
+    potentialCandidates,
+    recruiters
   } = props;
 
   return (
@@ -77,6 +79,17 @@ const Home = props => {
         total={potentialCandidates?.total}
         next_total={potentialCandidates?.next_total}
       />
+
+      <SplitLine heightMobile={15} heightDesktop={20} />
+
+      <Recruiter
+        title="Doanh nghiệp đang tuyển"
+        items={recruiters?.items || []}
+        total={recruiters?.total}
+        next_total={recruiters?.next_total}
+      />
+
+      <SplitLine heightMobile={15} heightDesktop={20} />
     </>
   );
 };
@@ -294,6 +307,22 @@ const getPotentialCandidates = async () => {
   return { total: 20, next_total: 12345, items };
 };
 
+const getRecruiters = async () => {
+  const items = [];
+
+  for (let i = 0; i < 7; i++) {
+    items.push({
+      id: i + 1,
+      full_name: "Nguyễn Đặng Thanh Tùng",
+      url: "/recruiters/" + (i + 1),
+      total_job: i + 1,
+      avatar:
+        "https://stagingcdn.muaban.net/banners/2022/12/05/139/eb99c772ec504729959a9fe35a6a4de9.jpg"
+    });
+  }
+  return { total: 20, next_total: 12345, items };
+};
+
 Home.getInitialProps = async () => {
   const resp = await getCommonConfig();
   const menuConfig = resp.config;
@@ -304,6 +333,7 @@ Home.getInitialProps = async () => {
   const urgentJobs = await getUrgentJobs();
   const latestJobs = await getLatestJobs();
   const potentialCandidates = await getPotentialCandidates();
+  const recruiters = await getRecruiters();
 
   return {
     menuConfig,
@@ -313,7 +343,8 @@ Home.getInitialProps = async () => {
     specialJobs,
     urgentJobs,
     latestJobs,
-    potentialCandidates
+    potentialCandidates,
+    recruiters
   };
 };
 
