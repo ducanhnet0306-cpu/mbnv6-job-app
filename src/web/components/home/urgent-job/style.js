@@ -85,7 +85,7 @@ export const UrgentJobList = styled.div`
   `}
 `;
 
-const UrgentJobCardWrapper = styled(Link)`
+const UrgentJobCardWrapper = styled.div`
   display: flex;
   gap: 8px;
   flex: 1;
@@ -93,6 +93,7 @@ const UrgentJobCardWrapper = styled(Link)`
   border: solid 1px #b7efc3;
   border-radius: 4px;
   background: #f2fbf6;
+  position: relative;
 
   &:hover {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
@@ -137,37 +138,42 @@ const DesktopWrapper = styled.div`
 const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  position: relative;
   flex: 1;
 `;
 
 const UrgentBadge = styled.div`
-  position: absolute;
+  position: relative;
   top: 1px;
   left: -9px;
   display: flex;
   align-items: center;
   gap: 4px;
-  padding-left: 6px;
+  padding: 1px 0 1px 6px;
   background-color: #078959;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
   color: #fff;
+  width: fit-content;
 `;
 
 const JobOverview = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-top: 24px;
 `;
 
 const Title = styled.span`
   font-size: 15px;
   line-height: 23px;
   color: #010203;
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 
   ${device.down.lg`
     font-size: 14px;
@@ -200,8 +206,12 @@ const RecruiterName = styled.div`
 const Salary = styled.span`
   font-size: 15px;
   font-weight: 700;
-  line-height: 23px;
+  line-height: 22.5px;
   color: #d14200;
+
+  ${device.down.lg`
+    font-size
+  `}
 `;
 
 const JobExtend = styled.div`
@@ -243,6 +253,9 @@ const FavoriteIcon = styled.span`
   background-repeat: no-repeat;
   background-image: url(${Resources.icon.backgroundIcons});
   background-position: -372px -196px;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
 
   &:hover {
     background-color: rgba(255, 147, 98, 0.3);
@@ -250,7 +263,7 @@ const FavoriteIcon = styled.span`
 `;
 
 export const UrgentJobItem = item => (
-  <UrgentJobCardWrapper href={Resources.url.rootUrl + item.url}>
+  <UrgentJobCardWrapper>
     <DesktopWrapper>
       <Cover>
         <img src={item.covers[0]} alt="picture" />
@@ -267,7 +280,10 @@ export const UrgentJobItem = item => (
         </UrgentBadge>
 
         <JobOverview>
-          <Title>{item.title}</Title>
+          <Title>
+            <Link href={Resources.url.rootUrl + item.url}>{item.title}</Link>
+          </Title>
+
           <RecruiterName>
             {item.recruiter_verified && <span className="verified" />}
             <span>{item.recruiter_name}</span>
