@@ -9,9 +9,17 @@ import Banner from "@/components/home/banner";
 import SpecialJob from "@/components/home/special-job";
 import UrgentJob from "@/components/home/urgent-job";
 import LatestJob from "@/components/home/latest-job";
+import PotentialCandidate from "@/components/home/potential-candidate";
 
 const Home = props => {
-  const { quickJobs, banners, specialJobs, urgentJobs, latestJobs } = props;
+  const {
+    quickJobs,
+    banners,
+    specialJobs,
+    urgentJobs,
+    latestJobs,
+    potentialCandidates
+  } = props;
 
   return (
     <>
@@ -59,6 +67,15 @@ const Home = props => {
         items={latestJobs?.items || []}
         total={latestJobs?.total}
         next_total={latestJobs?.next_total}
+      />
+
+      <SplitLine heightMobile={15} heightDesktop={20} />
+
+      <PotentialCandidate
+        title="Ứng viên tiềm năng"
+        items={potentialCandidates?.items || []}
+        total={potentialCandidates?.total}
+        next_total={potentialCandidates?.next_total}
       />
     </>
   );
@@ -258,6 +275,25 @@ const getLatestJobs = async () => {
   return { total: 20, next_total: 12345, items };
 };
 
+const getPotentialCandidates = async () => {
+  const items = [];
+
+  for (let i = 0; i < 6; i++) {
+    items.push({
+      id: i + 1,
+      full_name: "Nguyễn Đặng Thanh Tùng",
+      job_types: "Bán hàng và 2 ngành khác",
+      age: 25,
+      updated: "21/07/2023",
+      locations: ["Quận 7", "Quận 4", "Bình Chánh"],
+      url: "/candidates/" + (i + 1),
+      avatar:
+        "https://stagingcdn.muaban.net/banners/2022/12/05/139/eb99c772ec504729959a9fe35a6a4de9.jpg"
+    });
+  }
+  return { total: 20, next_total: 12345, items };
+};
+
 Home.getInitialProps = async () => {
   const resp = await getCommonConfig();
   const menuConfig = resp.config;
@@ -267,6 +303,7 @@ Home.getInitialProps = async () => {
   const specialJobs = await getSpecialJobs();
   const urgentJobs = await getUrgentJobs();
   const latestJobs = await getLatestJobs();
+  const potentialCandidates = await getPotentialCandidates();
 
   return {
     menuConfig,
@@ -275,7 +312,8 @@ Home.getInitialProps = async () => {
     banners,
     specialJobs,
     urgentJobs,
-    latestJobs
+    latestJobs,
+    potentialCandidates
   };
 };
 
