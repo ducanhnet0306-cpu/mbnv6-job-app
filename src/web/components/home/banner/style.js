@@ -7,11 +7,19 @@ export const BannerWrapper = styled.div`
   `}
 `;
 
-export const BannerItem = styled.div`
-  width: 990px;
+export const SlideWrapper = styled.div`
   height: 250px;
 
-  img {
+  .slick-list {
     border-radius: 16px;
+    overflow: hidden;
+  }
+`;
+
+export const BannerItem = styled.div`
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 `;

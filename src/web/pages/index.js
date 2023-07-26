@@ -3,7 +3,13 @@ import QuickJob from "@/components/home/quick-job";
 import HomeSearch from "@/components/home/search";
 import Category from "components/home/category";
 import { Constant } from "resources";
-import { getCommonConfig, jobServices } from "services";
+import {
+  bannerServices,
+  candidateServices,
+  getCommonConfig,
+  jobServices,
+  recruiterServices
+} from "services";
 import SlickStyle from "@/styles/slick";
 import Banner from "@/components/home/banner";
 import SpecialJob from "@/components/home/special-job";
@@ -116,163 +122,26 @@ Home.config = {
   test: true
 };
 
-const getBanners = async () => {
-  const resp = [];
-  for (let i = 0; i < 5; i++) {
-    resp.push({
-      id: i + 1,
-      site_id: 1,
-      page: "home",
-      code: "home-top",
-      name: "tăng x15 lần khả năng tiếp cận",
-      title: "tăng x15 lần khả năng tiếp cận",
-      url: "https://muaban.net/wiki/dich-vu-day-tin-muabannet/?itm_source=Banner&itm_medium=Promotion&itm_campaign=TB",
-      ga_category: "",
-      ga_action: "",
-      no_follow: false,
-      target_blank: true,
-      publish: true,
-      publish_at: "0001-01-01T00:00:00+07:06",
-      expired_at: "0001-01-01T00:00:00+07:06",
-      sort: 0,
-      media_type: "image",
-      media_url:
-        "https://cloud.muaban.net/banners/2023/05/31/177/3d29c2a935684f248ee53f31b9d226bc.jpg",
-      media_tablet_url:
-        "https://cloud.muaban.net/banners/2023/05/31/173/bc9e252a2ef3461e83500c7456bbf2c9.jpg",
-      media_mobile_url:
-        "https://cloud.muaban.net/banners/2023/05/31/177/03fb1b36ed404675929e37b34ddef656.jpg",
-      width: 100,
-      height: 100,
-      description: "tăng x15 lần khả năng tiếp cận",
-      created_by: 3085458,
-      updated_by: 0,
-      created: "2023-05-31T14:17:40.901488+07:00",
-      updated: "2023-05-31T17:10:38.813759+07:00"
-    });
-  }
-  return resp;
-};
-
-const getUrgentJobs = async () => {
-  const items = [];
-
-  for (let i = 0; i < 6; i++) {
-    items.push({
-      id: i + 1,
-      city_id: 30,
-      district_id: 377,
-      category_id: 33,
-      subcategory_id: 169,
-      category_ids: [33, 169, 43, 2521],
-      property_type: 43,
-      property_subtype: 2521,
-      brand_id: 0,
-      title: "Tuyển Nhân Viên Bán Hàng Tiện Lợi Vinmart",
-      covers: [
-        "https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg"
-      ],
-      total_images: 9,
-      price: 22900000000,
-      price_display: "Từ 9 triệu",
-      url: "/bat-dong-san/ban-nha-mat-tien/ban-nha-goc-2-mat-tien-so-150-le-duc-tho-p6-gv-id64706708",
-      service_id: 16,
-      publish_at: "2023-07-21T09:25:30.014+07:00",
-      publish_display: "Hôm nay",
-      location: "Phường 6, Quận Gò Vấp",
-      recruiter_name: "CTCP Mua Bán",
-      attributes: [],
-      sort: 0,
-      recruiter_verified: i % 2 === 0
-    });
-  }
-  return { total: 20, next_total: 12345, items };
-};
-
-const getLatestJobs = async () => {
-  const items = [];
-
-  for (let i = 0; i < 6; i++) {
-    items.push({
-      id: i + 1,
-      city_id: 30,
-      district_id: 377,
-      category_id: 33,
-      subcategory_id: 169,
-      category_ids: [33, 169, 43, 2521],
-      property_type: 43,
-      property_subtype: 2521,
-      brand_id: 0,
-      title: "Tuyển Nhân Viên Bán Hàng Tiện Lợi Vinmart",
-      covers: [
-        "https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg"
-      ],
-      total_images: 9,
-      price: 22900000000,
-      price_display: "Từ 9 triệu",
-      url: "/bat-dong-san/ban-nha-mat-tien/ban-nha-goc-2-mat-tien-so-150-le-duc-tho-p6-gv-id64706708",
-      service_id: 16,
-      publish_at: "2023-07-21T09:25:30.014+07:00",
-      publish_display: "Hôm nay",
-      location: "Phường 6, Quận Gò Vấp",
-      recruiter_name: "CTCP Mua Bán",
-      attributes: [],
-      sort: 0,
-      recruiter_verified: i % 2 === 0
-    });
-  }
-  return { total: 20, next_total: 12345, items };
-};
-
-const getPotentialCandidates = async () => {
-  const items = [];
-
-  for (let i = 0; i < 6; i++) {
-    items.push({
-      id: i + 1,
-      full_name: "Nguyễn Đặng Thanh Tùng",
-      job_types: "Bán hàng và 2 ngành khác",
-      age: 25,
-      updated: "21/07/2023",
-      locations: ["Quận 7", "Quận 4", "Bình Chánh"],
-      url: "/candidates/" + (i + 1),
-      avatar:
-        "https://stagingcdn.muaban.net/banners/2022/12/05/139/eb99c772ec504729959a9fe35a6a4de9.jpg"
-    });
-  }
-  return { total: 20, next_total: 12345, items };
-};
-
-const getRecruiters = async () => {
-  const items = [];
-
-  for (let i = 0; i < 7; i++) {
-    items.push({
-      id: i + 1,
-      full_name: "Nguyễn Đặng Thanh Tùng",
-      url: "/recruiters/" + (i + 1),
-      total_job: i + 1,
-      avatar:
-        "https://stagingcdn.muaban.net/banners/2022/12/05/139/eb99c772ec504729959a9fe35a6a4de9.jpg"
-    });
-  }
-  return { total: 20, next_total: 12345, items };
-};
-
 Home.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
   const quickJobs = await jobServices.getQuickJobs({ offset: 0, limit: 20 });
-  const banners = await getBanners();
+  const banners = await bannerServices.getBanners({ offset: 0, limit: 5 });
   const specialJobs = await jobServices.getSpecialJobs({
     offset: 0,
     limit: 10
   });
-  const urgentJobs = await getUrgentJobs();
-  const latestJobs = await getLatestJobs();
-  const potentialCandidates = await getPotentialCandidates();
-  const recruiters = await getRecruiters();
+  const urgentJobs = await jobServices.getUrgentJobs({ offset: 0, limit: 6 });
+  const latestJobs = await jobServices.getLatestJobs({ offset: 0, limit: 6 });
+  const potentialCandidates = await candidateServices.getPotentialCandidates({
+    offset: 0,
+    limit: 6
+  });
+  const recruiters = await recruiterServices.getRecruiters({
+    offset: 0,
+    limit: 7
+  });
 
   return {
     menuConfig,

@@ -1,6 +1,6 @@
 import { Container, SplitLine } from "@/components/common";
 import Slider from "react-slick";
-import { BannerItem, BannerWrapper } from "./style";
+import { BannerItem, BannerWrapper, SlideWrapper } from "./style";
 
 const slideSettings = {
   dots: true,
@@ -20,13 +20,16 @@ const Banner = ({ items }) => {
     <Container>
       <BannerWrapper>
         <SplitLine heightMobile={15} heightDesktop={20} />
-        <Slider {...slideSettings}>
-          {items.map(item => (
-            <BannerItem key={item.id}>
-              <img src={item.media_url} />
-            </BannerItem>
-          ))}
-        </Slider>
+
+        <SlideWrapper>
+          <Slider {...slideSettings}>
+            {items.map(item => (
+              <BannerItem key={item.id}>
+                <img src={item.media_url} />
+              </BannerItem>
+            ))}
+          </Slider>
+        </SlideWrapper>
       </BannerWrapper>
     </Container>
   );
