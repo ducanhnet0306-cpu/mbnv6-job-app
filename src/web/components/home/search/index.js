@@ -9,6 +9,7 @@ import {
   Sologan
 } from "./style";
 import BackgroundImageStatic from "../../common/background-image";
+import Link from "next/link";
 
 const HomeSearch = ({ cover, coverMobile }) => {
   const [input, setInput] = useState({ keyword: "", location: {} });
@@ -37,7 +38,9 @@ const HomeSearch = ({ cover, coverMobile }) => {
         </FilterWrapper>
 
         <Sologan>
-          <span className="slogan">"Có hồ sơ - Có việc làm"</span>{" "}
+          <Link href="/candidates" className="slogan">
+            "Có hồ sơ - Có việc làm"
+          </Link>{" "}
           <span className="only-pc">
             Tạo hồ sơ ứng viên ngay, chỉ mất vài phút
           </span>

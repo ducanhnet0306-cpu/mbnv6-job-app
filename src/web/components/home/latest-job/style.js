@@ -241,7 +241,7 @@ export const UrgentJobItem = item => (
       <Content>
         <JobOverview>
           <JobTitle>
-            <Link href={Resources.url.rootUrl + item.url}>{item.title}</Link>
+            <Link href={item.url}>{item.title}</Link>
           </JobTitle>
           <RecruiterName>
             {item.recruiter_verified && <span className="verified" />}

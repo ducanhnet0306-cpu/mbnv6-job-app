@@ -281,7 +281,7 @@ export const UrgentJobItem = item => (
 
         <JobOverview>
           <Title>
-            <Link href={Resources.url.rootUrl + item.url}>{item.title}</Link>
+            <Link href={item.url}>{item.title}</Link>
           </Title>
 
           <RecruiterName>

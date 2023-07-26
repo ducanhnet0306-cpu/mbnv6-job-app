@@ -294,7 +294,7 @@ export const UrgentJobItem = item => (
 
       <Content>
         <CandidateNameWrapper>
-          <Link href={Resources.url.rootUrl + item.url}>
+          <Link href={item.url}>
             <span className="full-name">{item.full_name}</span>
           </Link>
           <FavoriteIcon className="favorite" />

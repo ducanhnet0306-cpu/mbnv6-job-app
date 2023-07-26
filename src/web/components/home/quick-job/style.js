@@ -2,7 +2,6 @@ import styled from "styled-components";
 import Link from "next/link";
 import { device } from "@/styles/break-points";
 import { numberWithDots } from "@/utils/common";
-import { Resources } from "@/resources";
 
 export const QuickJobContainer = styled.div`
   display: flex;
@@ -117,7 +116,7 @@ export const QuickJobItem = ({ icon_url, title, jobCount, url }) => (
   <JobItemWrapper>
     <img src={icon_url} />
     <JobDescription>
-      <Link href={Resources.url.rootUrl + url}>
+      <Link href={url}>
         <JobItemTitle>{title}</JobItemTitle>
       </Link>
       <JobItemCount>{numberWithDots(jobCount)} công việc</JobItemCount>

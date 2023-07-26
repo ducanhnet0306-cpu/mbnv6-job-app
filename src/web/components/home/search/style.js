@@ -33,12 +33,15 @@ export const FilterWrapper = styled.div`
 `;
 
 export const Sologan = styled.div`
-  text-align: center;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
   color: #ffffff;
 
   .slogan {
     font-weight: 700;
     text-decoration: underline;
+    color: #ffffff;
   }
 
   ${device.down.lg`

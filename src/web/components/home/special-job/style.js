@@ -202,7 +202,7 @@ const JobTitle = styled.div`
   line-height: 23px;
 
   a::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: 3;
@@ -273,7 +273,7 @@ export const SpecialJobItem = item => (
 
     <Content>
       <JobTitle>
-        <Link href={Resources.url.rootUrl + item.url}>{item.title}</Link>
+        <Link href={item.url}>{item.title}</Link>
       </JobTitle>
 
       <RecruiterName>{item.recruiter_name}</RecruiterName>

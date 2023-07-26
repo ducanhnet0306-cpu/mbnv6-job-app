@@ -46,14 +46,6 @@ const MenuMobileItemWrapper = styled.li`
   height: 74px;
 
   &.activeMenu {
-    &:after {
-      content: "";
-      position: absolute;
-      width: 100%;
-      left: 0px;
-      top: -1px;
-    }
-
     span {
       color: var(--default);
     }
