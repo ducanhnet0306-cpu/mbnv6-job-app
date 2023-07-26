@@ -78,6 +78,7 @@ const JobDescription = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  justify-content: center;
 
   a::after {
     content: "";
@@ -88,6 +89,7 @@ const JobDescription = styled.div`
 `;
 
 const JobItemTitle = styled.span`
+  display: flex;
   font-size: 15px;
   font-weight: 700;
   line-height: 22.5px;
