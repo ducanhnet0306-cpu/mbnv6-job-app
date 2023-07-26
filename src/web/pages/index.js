@@ -3,7 +3,7 @@ import QuickJob from "@/components/home/quick-job";
 import HomeSearch from "@/components/home/search";
 import Category from "components/home/category";
 import { Constant } from "resources";
-import { getCommonConfig } from "services";
+import { getCommonConfig, jobServices } from "services";
 import SlickStyle from "@/styles/slick";
 import Banner from "@/components/home/banner";
 import SpecialJob from "@/components/home/special-job";
@@ -47,11 +47,7 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <SpecialJob
-        title="Việc làm nổi bật"
-        items={specialJobs?.items || []}
-        next_total={specialJobs?.next_total}
-      />
+      <SpecialJob initSpecialJobs={specialJobs} />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
@@ -174,50 +170,6 @@ const getBanners = async () => {
   return resp;
 };
 
-const getSpecialJobs = async () => {
-  const items = [];
-
-  for (let i = 0; i < 10; i++) {
-    items.push({
-      id: i + 1,
-      city_id: 30,
-      district_id: 377,
-      category_id: 33,
-      subcategory_id: 169,
-      category_ids: [33, 169, 43, 2521],
-      property_type: 43,
-      property_subtype: 2521,
-      brand_id: 0,
-      title: "CẦN TUYỂN KẾ TOÁN KHO- NỘI BỘ",
-      covers: [
-        "https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg"
-      ],
-      total_images: 9,
-      price: 22900000000,
-      price_display: "20 triệu",
-      url: "/bat-dong-san/ban-nha-mat-tien/ban-nha-goc-2-mat-tien-so-150-le-duc-tho-p6-gv-id64706708",
-      service_id: 16,
-      publish_at: "2023-07-21T09:25:30.014+07:00",
-      publish_display: "Hôm nay",
-      location: "Phường 6, Quận Gò Vấp",
-      recruiter_name: "CTCP Mua Bán",
-      attributes: [
-        {
-          value: "69 m²"
-        },
-        {
-          value: "6 PN"
-        },
-        {
-          value: "6 WC"
-        }
-      ],
-      sort: 0
-    });
-  }
-  return { total: 20, next_total: 72, items };
-};
-
 const getUrgentJobs = async () => {
   const items = [];
 
@@ -324,12 +276,15 @@ const getRecruiters = async () => {
 };
 
 Home.getInitialProps = async () => {
-  const resp = await getCommonConfig();
-  const menuConfig = resp.config;
+  const commonConfig = await getCommonConfig();
+  const menuConfig = commonConfig.config;
 
   const quickJobs = await getQuickJobs();
   const banners = await getBanners();
-  const specialJobs = await getSpecialJobs();
+  const specialJobs = await jobServices.getSpecialJobs({
+    offset: 0,
+    limit: 10
+  });
   const urgentJobs = await getUrgentJobs();
   const latestJobs = await getLatestJobs();
   const potentialCandidates = await getPotentialCandidates();
@@ -337,7 +292,7 @@ Home.getInitialProps = async () => {
 
   return {
     menuConfig,
-    footer: resp.footer,
+    footer: commonConfig.footer,
     quickJobs,
     banners,
     specialJobs,
