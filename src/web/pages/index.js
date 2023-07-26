@@ -116,22 +116,6 @@ Home.config = {
   test: true
 };
 
-const getQuickJobs = async () => {
-  const items = [];
-  const formatter = new Intl.NumberFormat();
-  for (let i = 0; i < 10; i++) {
-    items.push({
-      id: i + 1,
-      title: "Việc làm thời vụ",
-      jobCount: formatter.format(1000 + i),
-      url: "/jobs",
-      icon_url:
-        "https://stagingcdn.muaban.net/banners/thumb-list/2023/07/20/349/4e1433a547a749a8bbf4be34267ec719.png"
-    });
-  }
-  return { total: 20, items };
-};
-
 const getBanners = async () => {
   const resp = [];
   for (let i = 0; i < 5; i++) {
@@ -279,7 +263,7 @@ Home.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
-  const quickJobs = await getQuickJobs();
+  const quickJobs = await jobServices.getQuickJobs({ offset: 0, limit: 20 });
   const banners = await getBanners();
   const specialJobs = await jobServices.getSpecialJobs({
     offset: 0,

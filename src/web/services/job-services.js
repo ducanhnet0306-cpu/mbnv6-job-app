@@ -34,5 +34,19 @@ export const jobServices = {
     }
     return { total: 20, next_total: 72, items };
     // return callApi(`/jobs/v1/jobs/special-jobs?offset=${p.offset}&limit=${p.limit}`);
+  },
+  getQuickJobs: async p => {
+    const items = [];
+    for (let i = 0; i < p.limit; i++) {
+      items.push({
+        id: i + 1,
+        title: "Việc làm thời vụ",
+        jobCount: 1000 + i,
+        url: "/jobs",
+        icon_url:
+          "https://stagingcdn.muaban.net/banners/thumb-list/2023/07/20/349/4e1433a547a749a8bbf4be34267ec719.png"
+      });
+    }
+    return { total: 20, items };
   }
 };
