@@ -1,15 +1,37 @@
 import { userAction } from "../actions/user-action";
 
-const initialState = { user: {} };
+export const userInitialState = {
+  user: {},
+  token: null,
+  self: null,
+  roles: [],
+  setting: {},
+  authorized: false,
+  loginInfo: {}
+};
 
-function userReducer(state = initialState, action) {
+function userReducer(state = userInitialState, action) {
   const payload = action.payload;
+
   if (!payload) return state;
 
   switch (action.type) {
     case userAction.SUCCESS: {
       return { ...state, user: payload };
     }
+
+    case userAction.LOGIN: {
+      return {
+        ...state,
+        ...payload,
+        authorized: true
+      };
+    }
+
+    case userAction.LOGOUT: {
+      return userInitialState;
+    }
+
     default:
       return state;
   }

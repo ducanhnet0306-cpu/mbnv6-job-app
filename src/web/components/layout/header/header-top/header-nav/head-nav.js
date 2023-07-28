@@ -16,7 +16,7 @@ const RightTopbarIcon = ({ icon, onClick }) => (
 const TopbarUser = () => {
   const {
     state: {
-      authorize: { authorized, self }
+      user: { authorized, self }
     }
   } = useAppContext();
 

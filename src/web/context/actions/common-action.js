@@ -1,7 +1,8 @@
-import { ActionType } from './action';
+import { ActionType } from "./action";
 
-const PREFIX = "COMMON";
+const PREFIX = "COMMON_";
 
 export const commonAction = {
-  LAYOUT: ActionType.Success("LAYOUT")
+  LAYOUT_MODE: ActionType.Success(PREFIX + "LAYOUT_MODE"),
+  RESIZE: ActionType.Success(PREFIX + "RESIZE")
 };
