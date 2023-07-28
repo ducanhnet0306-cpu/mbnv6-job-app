@@ -4,7 +4,7 @@ import Category from "components/home/category";
 import { Constant } from "resources";
 import { getCommonConfig } from "services";
 
-const Home = (props) => {
+const Home = props => {
   return (
     <>
       <Banner
@@ -45,27 +45,11 @@ Home.config = {
   test: true
 };
 
-
-
 Home.getInitialProps = async () => {
+  const commonConfig = await getCommonConfig();
+  const menuConfig = commonConfig.config;
 
-  const resp = await getCommonConfig();
-
-  const menu = {
-    menuTop: resp.config.menu_top,
-    menuHome: resp.config.menu_home,
-    menuBottom: resp.config.menu_bottom,
-    menuPersonal: resp.config.menu_personal
-  };
-
-  const footer = {
-    about: resp.footer.about,
-    info: resp.footer.info,
-    help: resp.footer.help
-  };
-  const {categories, cities} = resp;
-
-  return { menu, footer, categories, cities };
+  return { menuConfig, footer: commonConfig.footer };
 };
 
 export default Home;

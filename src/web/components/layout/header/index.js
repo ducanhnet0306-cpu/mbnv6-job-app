@@ -2,9 +2,11 @@ import dynamic from "next/dynamic";
 import HeaderTop from "./header-top";
 import { HeaderWrapper, HeaderMain } from "./style";
 
-const DynamicHeaderMobile = dynamic(() => import("../header/header-mobile"), { ssr: false });
+const DynamicHeaderMobile = dynamic(() => import("../header/header-mobile"), {
+  ssr: false
+});
 
-const Header = ({ config }) => {
+const Header = ({ config, menuConfig }) => {
   return (
     <>
       <HeaderWrapper config={config}>
@@ -13,7 +15,7 @@ const Header = ({ config }) => {
         </HeaderMain>
       </HeaderWrapper>
 
-      <DynamicHeaderMobile />
+      <DynamicHeaderMobile config={config} menuConfig={menuConfig} />
     </>
   );
 };

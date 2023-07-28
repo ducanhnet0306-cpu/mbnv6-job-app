@@ -2,8 +2,7 @@ import { HeaderTopWrapper, Logo } from "./style";
 import HeadNavBlock from "./header-nav";
 import HeaderSearch from "./header-search";
 
-const HeaderTop = ({ config}) => {
-  
+const HeaderTop = ({ config }) => {
   return (
     <HeaderTopWrapper config={config}>
       <Logo />
