@@ -8,9 +8,8 @@ const Category = () => {
       <CategoryWrapper>
         <Link href="/job">
           <CardCategory className="job">
-            <span className="icon">
-              <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
-            </span>
+            <div className="icon-background" />
+            <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
             <span>
               Việc làm <br />
               đang tuyển
@@ -20,9 +19,8 @@ const Category = () => {
 
         <Link href="/candidate">
           <CardCategory className="candidate">
-            <span className="icon">
-              <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
-            </span>
+            <div className="icon-background" />
+            <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
             <span>
               Hồ sơ
               <br />
@@ -33,9 +31,8 @@ const Category = () => {
 
         <Link href="/company">
           <CardCategory className="company">
-            <span className="icon">
-              <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
-            </span>
+            <div className="icon-background" />
+            <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
             <span>
               Thông tin
               <br /> doanh nghiệp

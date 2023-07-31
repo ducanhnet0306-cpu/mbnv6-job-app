@@ -7,7 +7,7 @@ import {
   OutlineButtonRouting,
   UserWrapper
 } from "./style";
-import { useAppContext } from "hooks";
+import { useAppContext } from "context";
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -16,7 +16,7 @@ const RightTopbarIcon = ({ icon, onClick }) => (
 const TopbarUser = () => {
   const {
     state: {
-      authorize: { authorized, self }
+      user: { authorized, self }
     }
   } = useAppContext();
 

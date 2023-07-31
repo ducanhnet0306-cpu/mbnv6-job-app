@@ -1,11 +1,12 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import GlobalStyle from "styles/global-style";
-import { storage } from "browser/storage";
-import { Constant, Resources } from "resources";
-import { useAppContext } from "hooks";
+import { Constant } from "resources";
+import Header from "./header";
+import ChatSupport from "./footer/chat-support";
+import { useAppContext } from "@/context";
+import { commonAction } from "@/context/actions/common-action";
 
-const Header = dynamic(() => import("./header"), { ssr: true });
 const Footer = dynamic(() => import("./footer"), { ssr: true });
 const Toast = dynamic(() => import("components/common/toast.js"), {
   ssr: false
@@ -14,6 +15,7 @@ const Toast = dynamic(() => import("components/common/toast.js"), {
 export const defaultLayout = {
   auth: false,
   layout: Constant.layout.style.account,
+  footer: true,
   isPage: "",
   desktop: {
     header: {
@@ -35,52 +37,38 @@ export const defaultLayout = {
   }
 };
 
-const Layout = ({ children }) => {
-  const {
-    state: {
-      authorize: { authorized },
-      common: { footer },
-      layoutConfig
-    }
-  } = useAppContext();
+const Layout = ({ children, config, footer, menuConfig }) => {
+  const { dispatch } = useAppContext();
 
-  let token = storage.getCache("token");
-  const [logged, setLogged] = useState(false);
+  function handleResize() {
+    const size = { width: window.innerWidth, height: window.innerHeight };
+    const isMobile = size.width < Constant.layout.width.lg;
+    setIsMobile(isMobile);
+  }
+
+  const setIsMobile = isMobile =>
+    dispatch({ type: commonAction.RESIZE, payload: { isMobile } });
 
   useEffect(() => {
-    if (authorized && !logged) {
-      setLogged(true);
-    }
-    if (layoutConfig.auth) {
-      setTimeout(() => {
-        token = storage.getCache("token");
-        if (!token && !authorized) {
-          window.location.href = `${Resources.pages.login}?returnUrl=${window.location.href}`;
-        }
-      }, 100);
-    } else {
-      if (logged && !authorized) {
-        location.reload();
-      }
-    }
-  }, [token, authorized]);
+    const isMobile = window.innerWidth < Constant.layout.width.lg;
+    setIsMobile(isMobile);
 
-  const memoizedHeader = useMemo(() => {
-    return <Header />;
-  }, [layoutConfig, authorized]);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-  const showFooter = layoutConfig.desktop.footer || layoutConfig.mobile.footer;
   const memoizedFooter = useMemo(() => {
-    return <Footer />;
-  }, [layoutConfig, footer]);
+    return <Footer config={config} data={footer} />;
+  }, [config, footer]);
 
   return (
     <>
-      <GlobalStyle isBgr={layoutConfig.isBgr} />
-      {memoizedHeader}
+      <GlobalStyle isBgr={config.isBgr} />
+      <Header config={config} menuConfig={menuConfig} />
       {children}
-      {showFooter ? memoizedFooter : null}
+      {config.footer ? memoizedFooter : null}
       <Toast />
+      <ChatSupport />
     </>
   );
 };

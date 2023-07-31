@@ -1,15 +1,15 @@
-import { AppContextProvider } from "hooks";
+import { AppProvider } from "@/context";
 import Layout, { defaultLayout } from "components/layout";
 import Head from "next/head";
-import { getCommonConfig } from "services";
+import { StyleSheetManager } from "styled-components";
+import isPropValid from "@emotion/is-prop-valid";
 
 const oneSignalAppId = process.env.NEXT_PUBLIC_ONESIGNAL_APPID;
 const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.push(function() {OneSignal.init({appId: "${oneSignalAppId}",safari_web_id: "web.onesignal.auto.27841aa0-90c9-472e-b116-e68b5f82c9c6",notifyButton: {enable: false },});});`;
 
 function MyApp({ Component, pageProps }) {
-  const layoutConfig = Component.layoutConfig || defaultLayout;
-
-  const { commonConfig, ...rest } = pageProps;
+  const config = Component.config || defaultLayout;
+  const { menuConfig, footer } = pageProps;
 
   return (
     <>
@@ -18,7 +18,7 @@ function MyApp({ Component, pageProps }) {
           name="viewport"
           content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes"
         />
-        {layoutConfig.isLockMobile && (
+        {config.isLockMobile && (
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1, maximum-scale=1"
@@ -46,47 +46,15 @@ function MyApp({ Component, pageProps }) {
           data-delayedscript="data:text/javascript;base64,IWZ1bmN0aW9uKCl7dmFyIGU9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic2NyaXB0Iik7ZS5zZXRBdHRyaWJ1dGUoImNyb3Nzb3JpZ2luIiwiYW5vbnltb3VzIiksZS5zZXRBdHRyaWJ1dGUoImRhdGEtYWQtY2xpZW50IiwiY2EtcHViLTMwMDA0MjY5ODM1MzcyMDYiKSxlLmFzeW5jPSEwLGUuc3JjPSJodHRwczovL3BhZ2VhZDIuZ29vZ2xlc3luZGljYXRpb24uY29tL3BhZ2VhZC9qcy9hZHNieWdvb2dsZS5qcyI7dmFyIHQ9ZG9jdW1lbnQuZ2V0RWxlbWVudHNCeVRhZ05hbWUoInNjcmlwdCIpWzBdO3QucGFyZW50Tm9kZS5pbnNlcnRCZWZvcmUoZSx0KX0oKTs="
         ></script>
       </Head>
-      <AppContextProvider values={{ ...commonConfig, layoutConfig }}>
-        <Layout>
-          <Component {...rest} />
-        </Layout>
-      </AppContextProvider>
+      <StyleSheetManager shouldForwardProp={isPropValid}>
+        <AppProvider>
+          <Layout config={config} footer={footer} menuConfig={menuConfig}>
+            <Component {...pageProps} config={config} />
+          </Layout>
+        </AppProvider>
+      </StyleSheetManager>
     </>
   );
 }
-
-MyApp.getInitialProps = async context => {
-  const { Component, ctx } = context;
-  const { req, res, query, asPath } = ctx;
-
-  const resp = await getCommonConfig();
-
-  const config = {
-    menuTop: resp.config.menu_top,
-    menuHome: resp.config.menu_home,
-    menuBottom: resp.config.menu_bottom,
-    menuPersonal: resp.config.menu_personal
-  };
-
-  const footer = {
-    about: resp.footer.about,
-    info: resp.footer.info,
-    help: resp.footer.help
-  };
-  const categoryConfig = resp.categoryConfig;
-  const common = { footer, categoryConfig };
-
-  const location = { cities: resp.cities };
-
-  const commonConfig = { config, common, location };
-
-  const pageProps = Component.getInitialProps
-    ? await Component.getInitialProps({ store, ctx, req, res, query, asPath })
-    : {};
-
-  pageProps.commonConfig = commonConfig;
-
-  return { pageProps };
-};
 
 export default MyApp;

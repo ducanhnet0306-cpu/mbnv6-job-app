@@ -5,7 +5,7 @@ import {
   MenuMobileListWrapper,
   MenuMobileItem
 } from "./style";
-import { useAppContext } from "hooks";
+import { useAppContext } from "context";
 
 const listPosition = {
   home: {
@@ -25,24 +25,25 @@ const listPosition = {
     unactive: "-593px -241px"
   }
 };
-const HeaderMobile = () => {
+
+const HeaderMobile = ({ menuConfig, config }) => {
+  const { menu_bottom, menu_personal } = menuConfig;
+
   const {
     state: {
-      authorize: { authorized, self, loginInfo },
-      config: { menuBottom, menuPersonal },
-      layoutConfig
+      user: { authorized }
     }
   } = useAppContext();
 
-  if (!layoutConfig.mobile.header.mobile) return <></>;
+  if (!config.mobile.header.mobile) return <></>;
 
   const [showPersonal, setShowPersonal] = useState(false);
   const [active, setActive] = useState("home");
 
   return (
-    <MenuMobileWrapper layoutConfig={layoutConfig}>
+    <MenuMobileWrapper config={config}>
       <MenuMobileListWrapper>
-        {menuBottom.map(item => (
+        {menu_bottom.map(item => (
           <MenuMobileItem
             key={item.id}
             item={item}
@@ -59,7 +60,7 @@ const HeaderMobile = () => {
         <PersonalMobile
           showPersonal={showPersonal}
           setShowPersonal={setShowPersonal}
-          menuSub={menuPersonal}
+          menuSub={menu_personal}
           authorized={authorized}
           self={self}
           loginInfo={loginInfo}

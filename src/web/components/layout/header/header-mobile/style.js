@@ -29,26 +29,23 @@ export const MenuMobileWrapper = styled.div`
 export const MenuMobileListWrapper = styled.ul`
   display: flex;
   align-items: center;
-  height: 100%;
-  padding: 12px 16px;
+  height: 74px;
   margin: 0;
   list-style: none;
 `;
 
-export const MenuMobileItemWrapper = styled.li`
+const MenuMobileItemWrapper = styled.li`
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex: 1;
+  padding-bottom: 10px;
   cursor: pointer;
   position: relative;
+  width: 72px;
+  height: 74px;
 
   &.activeMenu {
-    &:after {
-      content: "";
-      position: absolute;
-      width: 100%;
-      left: 0px;
-      top: -1px;
-    }
-
     span {
       color: var(--default);
     }
@@ -58,6 +55,7 @@ export const MenuMobileItemWrapper = styled.li`
   .personal {
     display: flex;
     flex-direction: column;
+    gap: 3px;
     align-items: center;
     color: var(--cement-dark);
   }
@@ -69,20 +67,21 @@ export const MenuMobileItemWrapper = styled.li`
   }
 `;
 
-export const PrimeIcon = styled(CommonIcon)`
-  border-radius: 50%;
+const AddPostItem = styled(Link)`
+  position: relative;
+  top: -12px;
+`;
+
+const AddPostIcon = styled(CommonIcon)`
   background-color: var(--rug-default);
-  width: 32px;
-  height: 32px;
-  background-position: -280px -193px;
-  margin-top: -8px;
-  margin-bottom: 6px;
+  width: 48px;
+  height: 48px;
+  background-position: -274px -185px;
 `;
 
 const StaticImage = styled(CommonIcon)`
   width: 22px;
   height: 22px;
-  margin-bottom: 8px;
   background-position: ${props => props.position};
 `;
 
@@ -139,6 +138,7 @@ export const MenuMobileItem = ({
       }
     }, 100);
   };
+
   useEffect(() => {
     routerActive();
   }, [router.pathname]);
@@ -157,10 +157,10 @@ export const MenuMobileItem = ({
       {item.action == "link" ? (
         <>
           {item.code == "add_posting" ? (
-            <Link href={item.url} prefetch={false}>
-              <PrimeIcon />
-              <span>{item.name}</span>
-            </Link>
+            <AddPostItem href={item.url} prefetch={false}>
+              <AddPostIcon />
+              <span className="title">{item.name}</span>
+            </AddPostItem>
           ) : (
             <Link
               href={item.url}
