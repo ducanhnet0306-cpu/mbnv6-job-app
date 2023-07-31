@@ -1,49 +1,37 @@
-import { useState } from "react";
-import {
-  BannerContent,
-  BannerWrapper,
-  FilterWrapper,
-  Input,
-  Location,
-  SearchButton,
-  Sologan
-} from "./style";
-import BackgroundImageStatic from "../../common/background-image";
+import { Container, SplitLine } from "@/components/common";
+import Slider from "react-slick";
+import { BannerItem, BannerWrapper, SlideWrapper } from "./style";
 
-const Banner = ({ cover, coverMobile }) => {
-  const [input, setInput] = useState({ keyword: "", location: {} });
+const slideSettings = {
+  dots: true,
+  infinite: false,
+  speed: 500,
+  initialSlide: 0,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  lazyLoad: false,
+  autoplay: true,
+  variableWidth: true,
+  swipe: true
+};
 
+const Banner = ({ items }) => {
   return (
-    <BannerWrapper cover={cover} coverMobile={coverMobile}>
-      <BannerContent>
-        <FilterWrapper>
-          <Input
-            placeholder="Nhập tên công việc, công ty..."
-            value={input.keyword}
-            onChange={e => setInput({ ...input, keyword: e.target.value })}
-            icon={
-              <BackgroundImageStatic
-                className="search-icon"
-                widthSize="24px"
-                heightSize="24px"
-                position="-548px -109px"
-              />
-            }
-          />
+    <Container>
+      <BannerWrapper>
+        <SplitLine heightMobile={15} heightDesktop={20} />
 
-          <Location />
-
-          <SearchButton>Tìm ngay</SearchButton>
-        </FilterWrapper>
-
-        <Sologan>
-          <span className="slogan">"Có hồ sơ - Có việc làm"</span>{" "}
-          <span className="only-pc">
-            Tạo hồ sơ ứng viên ngay, chỉ mất vài phút
-          </span>
-        </Sologan>
-      </BannerContent>
-    </BannerWrapper>
+        <SlideWrapper>
+          <Slider {...slideSettings}>
+            {items.map(item => (
+              <BannerItem key={item.id}>
+                <img src={item.media_url} />
+              </BannerItem>
+            ))}
+          </Slider>
+        </SlideWrapper>
+      </BannerWrapper>
+    </Container>
   );
 };
 
