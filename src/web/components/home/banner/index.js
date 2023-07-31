@@ -1,6 +1,6 @@
 import { Container, SplitLine } from '@/components/common'
 import Slider from 'react-slick'
-import { BannerItem, BannerWrapper, SlideWrapper } from './style'
+import { BannerWrapper, SlideWrapper, BannerItem } from './style'
 
 const slideSettings = {
   dots: true,
