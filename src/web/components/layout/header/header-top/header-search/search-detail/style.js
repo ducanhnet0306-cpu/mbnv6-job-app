@@ -15,7 +15,7 @@ export const ItemSearch = styled.span`
   display: block;
   padding: 12px 16px;
   cursor: pointer;
-  :hover {
+  &:hover {
     background-color: #dbeeff;
     border-radius: 8px;
   }
