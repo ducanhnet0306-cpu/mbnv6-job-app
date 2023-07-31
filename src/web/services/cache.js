@@ -1,0 +1,66 @@
+import { LRUCache } from "lru-cache";
+import {
+  categoryServices,
+  configServices,
+  footerServices,
+  locationServices
+} from "./";
+
+export const isBrowser = typeof window !== "undefined";
+
+const options = {
+  max: 1000,
+  ttl: 1000 * 60 * 30,
+  allowStale: true,
+  updateAgeOnGet: false,
+  updateAgeOnHas: false,
+  fetch: async (key, staleValue, { options, signal }) => { }
+};
+
+const cache = new LRUCache(options);
+
+export async function setCache(k, v, o) {
+  cache.set(k, v, o);
+}
+
+export async function getCache(k, f, o) {
+  if (!isBrowser) {
+    return await f();
+  }
+
+  let resp = cache.get(k);
+  if (resp) return resp;
+  resp = await f();
+  if (resp && resp.success) {
+    cache.set(k, resp, o);
+  }
+  return resp;
+}
+
+export async function getCommonConfig() {
+  const configTask = getCache(
+    "configServices.getConfig",
+    configServices.getConfig
+  );
+  const footerTask = getCache(
+    "footerServices.getFooter",
+    footerServices.getFooter
+  );
+  const categoryTask = getCache(
+    "categoryServices.getConfig",
+    categoryServices.getConfig
+  );
+  const citiesTask = getCache(
+    "locationServices.getCities",
+    locationServices.getCities
+  );
+
+  const [config, footer, categories, cities] = await Promise.all([
+    configTask,
+    footerTask,
+    categoryTask,
+    citiesTask
+  ]);
+
+  return { config: config.data, footer: footer.data, categories: categories.data, cities: cities.data };
+}
