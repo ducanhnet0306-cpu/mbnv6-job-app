@@ -39,7 +39,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
 
         <Sologan>
           <Link href="/candidates" className="slogan">
-            "Có hồ sơ - Có việc làm"
+            {'"Có hồ sơ - Có việc làm"'}
           </Link>{" "}
           <span className="only-pc">
             Tạo hồ sơ ứng viên ngay, chỉ mất vài phút
