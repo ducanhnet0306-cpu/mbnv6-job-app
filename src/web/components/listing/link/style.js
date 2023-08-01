@@ -1,5 +1,5 @@
 import { Resources } from "@/resources";
-import { device } from "@/styles/break-points";
+import { device, size } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
 
@@ -31,10 +31,29 @@ export const ListingLinkWrapper = styled.div`
       }
     }
   }
+
+  @media (max-width: ${size.lg}px) {
+    .slick-slider {
+      padding: 16px 0 34px 0;
+
+      .slick-slide {
+        padding: 0 4px;
+
+        > div {
+          display: flex;
+          gap: 6px;
+
+          &:nth-child(2) {
+            margin-top: 8px;
+          }
+        }
+      }
+    }
+  }
 `;
 
 const ListingLinkItemWrapper = styled(Link)`
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   gap: 8px;
   width: 132px;
@@ -43,6 +62,10 @@ const ListingLinkItemWrapper = styled(Link)`
   line-height: 24px;
   color: #212325;
   text-align: center;
+
+  ${device.down.lg`
+    width: 82px;
+  `}
 `;
 
 const BackgroundImage = styled.div`

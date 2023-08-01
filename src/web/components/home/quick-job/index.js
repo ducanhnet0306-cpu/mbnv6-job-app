@@ -8,7 +8,6 @@ import Slider from "react-slick";
 import { Container } from "@/components/common";
 
 const slideSettings = {
-  mobileFirst: true,
   dots: false,
   infinite: false,
   speed: 500,

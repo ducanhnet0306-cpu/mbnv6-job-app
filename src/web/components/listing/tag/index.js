@@ -3,7 +3,6 @@ import { ListingTagItem, ListingTagWrapper } from "./style";
 import Slider from "react-slick";
 
 const slideSettings = {
-  mobileFirst: true,
   dots: false,
   infinite: false,
   speed: 500,

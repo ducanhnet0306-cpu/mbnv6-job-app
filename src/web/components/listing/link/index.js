@@ -3,7 +3,6 @@ import { ListingLinkItem, ListingLinkWrapper } from "./style";
 import { Container } from "@/components/common";
 
 const slideSettings = {
-  mobileFirst: true,
   dots: true,
   infinite: false,
   speed: 500,
@@ -19,7 +18,11 @@ const slideSettings = {
     {
       breakpoint: 992,
       settings: {
-        arrows: false
+        arrows: false,
+        slidesToShow: 1,
+        rows: 2,
+        slidesPerRow: 4,
+        slidesToScroll: 1
       }
     }
   ]
