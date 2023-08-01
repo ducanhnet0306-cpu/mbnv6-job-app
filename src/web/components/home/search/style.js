@@ -106,7 +106,7 @@ export const SearchButton = styled.button`
   justify-content: center;
   padding: 8px 16px;
   color: #fff;
-  background-color: #084ab9;
+  background-color: var(--default);
   border-radius: 8px;
 
   font-weight: 700;

@@ -62,7 +62,7 @@ export const SearchButton = styled.button`
   padding: 8px 16px;
   border: solid 1px #ecedef;
   border-radius: 0px 4px 4px 0px;
-  color: #084ab9;
+  color: var(--default);
   background-color: #fff;
 
   font-size: 15px;
@@ -75,7 +75,7 @@ export const SearchButton = styled.button`
   }
 
   ${device.down.md`
-    background-color: #084ab9;
+    background-color: var(--default);
     width: 41px;
     padding: 0;
 

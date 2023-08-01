@@ -45,7 +45,7 @@ export const UrgentJobViewMore = styled.button`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: #084ab9;
+  color: var(--default);
 `;
 
 export const UrgentJobTitleWrapper = styled.div`

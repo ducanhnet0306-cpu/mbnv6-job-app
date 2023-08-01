@@ -14,7 +14,7 @@ export const SpecialJobBackground = styled.div`
   height: 460px;
   left: -108px;
   border-radius: 40px;
-  background-image: linear-gradient(#084ab9, #6b9ff6);
+  background-image: linear-gradient(var(--default), #6b9ff6);
   z-index: 0;
 
   ${device.down.lg`
@@ -91,7 +91,7 @@ export const SpecialJobViewMore = styled.button`
   height: 40px;
   padding: 8px 16px;
   border-radius: 8px;
-  background-color: #084ab9;
+  background-color: var(--default);
   color: #fff;
 
   font-size: 15px;

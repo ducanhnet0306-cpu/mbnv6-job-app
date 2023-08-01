@@ -1,0 +1,44 @@
+import Slider from "react-slick";
+import { ListingLinkItem, ListingLinkWrapper } from "./style";
+import { Container } from "@/components/common";
+
+const slideSettings = {
+  mobileFirst: true,
+  dots: true,
+  infinite: false,
+  speed: 500,
+  initialSlide: 0,
+  slidesToShow: 5,
+  slidesToScroll: 5,
+  lazyLoad: false,
+  autoplay: false,
+  variableWidth: true,
+  swipe: false,
+  arrows: true,
+  responsive: [
+    {
+      breakpoint: 992,
+      settings: {
+        arrows: false
+      }
+    }
+  ]
+};
+
+const ListingLink = ({ items, filters }) => {
+  const catId = filters.category_id.id;
+
+  return (
+    <Container>
+      <ListingLinkWrapper>
+        <Slider {...slideSettings}>
+          {items.map(item => (
+            <ListingLinkItem key={item.id} item={item} catId={catId} />
+          ))}
+        </Slider>
+      </ListingLinkWrapper>
+    </Container>
+  );
+};
+
+export default ListingLink;

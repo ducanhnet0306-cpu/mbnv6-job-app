@@ -1,0 +1,42 @@
+import { publicApi } from "./api";
+import { getCache } from "./cache";
+
+export const classifiedServices = {
+  getQuickLinks: p => {
+    const url = `https://api-v6.muaban.net/listing/v1/classifieds/quicklinks?${p.param}`;
+    return getCache(url, () => publicApi(url));
+  },
+  getClassified: async p => {
+    const url = `https://api-v6.muaban.net/listing/v1/classifieds/listing?${p.param}&limit=${p.limit}&offset=${p.offset}`;
+    var resp = await getCache(url, () => publicApi(url));
+    if (resp.success) {
+      var mockup = { ...resp };
+      mockup.data.items = resp.data.items.map((item, index) => ({
+        ...item,
+        recruiter_verified: index % 2 === 0,
+        recruiter_name: "CTCP MBN",
+        salary_display: "9 triệu/ tháng",
+        is_urgent: index % 2 === 0
+      }));
+      return mockup;
+    }
+    return resp;
+  },
+  getSpecial: async p => {
+    const url =
+      `https://api-v6.muaban.net/listing/v1/classifieds/special?offset=${p.offset}${p.param}` +
+      (p.limit ? `&limit=${p.limit}` : "");
+    var resp = await getCache(url, () => publicApi(url));
+    if (resp.success) {
+      var mockup = { ...resp };
+      mockup.data.items = resp.data.items.map(item => ({
+        ...item,
+        recruiter_verified: true,
+        recruiter_name: "CTCP MBN",
+        salary_display: "9 triệu/ tháng"
+      }));
+      return mockup;
+    }
+    return resp;
+  }
+};

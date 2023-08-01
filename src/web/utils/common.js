@@ -1,6 +1,8 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useEffect, useState } from "react";
-import { Constant } from "resources";
+import { Constant, Resources } from "resources";
+
+export const isBrowser = typeof window !== "undefined";
 
 export const bodyOverflow = active => {
   if (active) {
@@ -90,6 +92,100 @@ export const getHash = hashStr => {
   return hash;
 };
 
+export const convertObjectToParamSpecial = p => {
+  let arr = [
+    "category_id",
+    "subcategory_id",
+    "property_type",
+    "property_subtype",
+    "job_type",
+    "brand_id",
+    "city_id",
+    "district_id"
+  ];
+  let str = "";
+  if (p) {
+    arr.forEach(e => {
+      if (p[e]) str += `&${e}=${p[e].id}`;
+    });
+  }
+  return str;
+};
+
+export const convertObjectToParamByID = records => {
+  const keysRecord = Object.keys(records);
+  if (keysRecord.length) {
+    return keysRecord.map(key => `${key}=${records[key].id ?? ""}`).join("&");
+  }
+  return "";
+};
+
+export const convertObjectToParamSeo = query => {
+  let array = [
+    "category_id",
+    "subcategory_id",
+    "city_id",
+    "district_id",
+    "ward_id",
+    "street_id",
+    "project_id",
+    "property_type",
+    "property_subtype",
+    "job_type",
+    "job_types",
+    "brand_id",
+    "model_id",
+    "tag_id"
+  ];
+  let str = "";
+
+  const keysQuery = Object.keys(query);
+  if (keysQuery.length > 0) {
+    let count = 0;
+    array.forEach(element => {
+      if (query[element]) {
+        str +=
+          count == 0
+            ? `${element}=${query[element]}`
+            : `&${element}=${query[element]}`;
+        count++;
+      }
+    });
+    return str;
+  }
+  return "";
+};
+
+export const convertQueryToParam = query => {
+  delete query["cat"];
+  delete query["sub"];
+  let str = "";
+  const keysQuery = Object.keys(query);
+  if (keysQuery.length > 0) {
+    for (const key in query) {
+      if (key == "q") {
+        str += `&${key}=${encodeURI(query[key])}`;
+      } else {
+        str += `&${key}=${query[key]}`;
+      }
+    }
+    return str;
+  } else return "";
+};
+
 export const numberWithDots = x => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+};
+
+/** Get cover của bài đăng, nếu k tồn tại sẽ lấy cover mặc định. */
+export const extraListingCover = item => {
+  if (!item) return "";
+
+  let cover =
+    Resources.images.staticUrl +
+    `/images/default/category-${item.category_id}.png`;
+  if (item.covers?.length > 0) {
+    cover = item.covers[0];
+  }
+  return cover;
 };

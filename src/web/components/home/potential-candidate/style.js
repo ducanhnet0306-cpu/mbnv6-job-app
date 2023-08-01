@@ -46,7 +46,7 @@ export const PotentialCandidateViewMore = styled.button`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: #084ab9;
+  color: var(--default);
 `;
 
 export const PotentialCandidateTitle = styled.h2`
@@ -122,7 +122,7 @@ const GoodCandidateBadge = styled.div`
   justify-content: center;
   gap: 4px;
   border-radius: 0 0 4px 4px;
-  background-color: #084ab9;
+  background-color: var(--default);
   padding: 2px;
 
   position: absolute;

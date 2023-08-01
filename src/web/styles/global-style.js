@@ -1,5 +1,5 @@
-import { createGlobalStyle } from 'styled-components';
-import { device } from 'styles/break-points';
+import { createGlobalStyle } from "styled-components";
+import { device } from "styles/break-points";
 
 const GlobalStyle = createGlobalStyle`
 * {
@@ -79,6 +79,7 @@ const GlobalStyle = createGlobalStyle`
   --solid-turquoise: #2ecbbe;
   --solid-blue: #62b7ed;
   --solid-purple: #8384e3;
+  --gray30: #ecedef;
 }
 
 
@@ -110,7 +111,7 @@ body {
   font-family: Arial;
   font-weight: 400;
   line-height: 22px;
-  ${(props) => props.isBgr ? 'background: #F5F7F9' : null}
+  ${props => (props.isBgr ? "background: #F5F7F9" : null)}
 }
 
 h1 {

@@ -203,8 +203,8 @@ export const ButtonRouting = styled.button`
   align-items: center;
   position: relative;
   height: 40px;
-  background-color: #084ab9;
-  border: solid 1px #084ab9;
+  background-color: var(--default);
+  border: solid 1px var(--default);
   border-radius: 8px;
   padding: 8px 16px;
 
