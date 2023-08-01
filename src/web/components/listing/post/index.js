@@ -24,8 +24,7 @@ const QuickLinkCreateCVIndex = 9;
 const ListingPosting = ({ classifieds, similars, specials, total }) => {
   const [sortBy, setSortBy] = useState(SortBy.default);
 
-  const classifiedLength = classifieds.length || 0;
-  const showSimilar = classifiedLength <= 5 && similars && similars.length;
+  const showSimilar = classifieds.length <= 5 && similars.length > 0;
 
   const onChangeSortBy = sortBy => {
     setSortBy(sortBy);
