@@ -1,5 +1,3 @@
-//import styles from '@/app/page.module.css'
-import fetcher from '@/libs/fetcher';
 import Link from 'next/link';
 import UserInfo from '@/app/components/user-info';
 
