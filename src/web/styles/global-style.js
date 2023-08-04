@@ -80,6 +80,8 @@ const GlobalStyle = createGlobalStyle`
   --solid-blue: #62b7ed;
   --solid-purple: #8384e3;
   --gray30: #ecedef;
+  --green-default: #23A95D;
+  --blue70: #0B74E5;
 }
 
 

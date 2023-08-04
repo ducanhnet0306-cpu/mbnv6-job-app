@@ -1,7 +1,6 @@
 import { Container } from "@/components/common";
 import {
   LatestJobListWrapper,
-  UrgentJobItem,
   LatestJobList,
   LatestJobTitle,
   LatestJobViewMore,
@@ -9,6 +8,7 @@ import {
 } from "./style";
 import BackgroundImageStatic from "@/components/common/background-image";
 import { numberWithDots } from "@/utils/common";
+import CommonJobItem from "@/components/common/common-job-item";
 
 const LatestJob = ({ title, items, next_total }) => {
   return (
@@ -19,7 +19,7 @@ const LatestJob = ({ title, items, next_total }) => {
 
           <LatestJobList>
             {items.map(item => (
-              <UrgentJobItem key={item.id} {...item} />
+              <CommonJobItem key={item.id} {...item} />
             ))}
           </LatestJobList>
         </LatestJobListWrapper>

@@ -11,3 +11,4 @@ export * from "./recruiter-services";
 export * from "./classified-services";
 export * from "./filter-services";
 export * from "./seo-services";
+export * from "./user-services";

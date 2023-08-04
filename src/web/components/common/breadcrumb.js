@@ -30,6 +30,10 @@ const BreadcrumbList = styled.ol`
   height: 100%;
   gap: 8px;
   padding: 12px 0;
+
+  ${device.down.lg`
+    gap: 4px;
+  `}
 `;
 
 const BreadcrumbItem = styled.li`
@@ -99,7 +103,9 @@ export const Breadcrumb = ({ data }) => {
               <meta property="position" content={index + 1}></meta>
             </BreadcrumbItem>
 
-            {index < data.length - 1 && <ArrowIcon />}
+            {index < data.length - 1 && (
+              <img src="/icons/arrow-right.svg" alt="arrow" />
+            )}
           </Fragment>
         ))}
       </BreadcrumbList>

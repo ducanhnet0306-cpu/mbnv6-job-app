@@ -1,31 +1,90 @@
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
+import styled, { css } from "styled-components";
+import PropTypes from "prop-types";
+import { device, size } from "@/styles/break-points";
 
-const ButtonStyled = styled.button`
+const largeCss = css`
+  height: 40px;
+  padding: 8px 16px;
+  font-size: 15px;
+  line-height: 22.5px;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+`;
+
+const mediumCss = css`
+  height: 32px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 21px;
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+const smallCss = css`
+  height: 24px;
+  padding: 3px 12px;
+  font-size: 12px;
+  line-height: 18px;
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+const StyledButton = styled.button`
   display: flex;
+  gap: 8px;
   align-items: center;
   justify-content: center;
   outline: none;
-  border-radius: 24px;
-  font-size: 16px;
-  font-weight: 400;
+  border-radius: 8px;
+  font-weight: 700;
   width: 100%;
-  height: 48px;
   border: 1px solid var(--cement-light);
   box-sizing: border-box;
-  span {
-    margin-left: 14px;
-    margin-right: 14px;
+
+  ${props => {
+    switch (props.desktopSize) {
+      case "large":
+        return largeCss;
+      case "medium":
+        return mediumCss;
+      case "small":
+        return smallCss;
+    }
+  }}
+
+  @media (max-width: ${size.lg}px) {
+    ${props => {
+      switch (props.mobileSize) {
+        case "large":
+          return largeCss;
+        case "medium":
+          return mediumCss;
+        case "small":
+          return smallCss;
+      }
+    }}
   }
+
   &.button-spinner {
     position: relative;
   }
+
   &.button-spinner * {
     visibility: hidden;
   }
+
   &.button-spinner::after {
     visibility: visible;
-    content: '';
+    content: "";
     position: absolute;
     width: 16px;
     height: 16px;
@@ -39,6 +98,7 @@ const ButtonStyled = styled.button`
     border-radius: 50%;
     animation: button-spinner-rotate 1s ease infinite;
   }
+
   @keyframes button-spinner-rotate {
     from {
       transform: rotate(0turn);
@@ -48,11 +108,25 @@ const ButtonStyled = styled.button`
       transform: rotate(1turn);
     }
   }
+
+  /* ${device.down.lg`
+    height: 32px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    padding: 6px 12px;
+
+    img {
+      width: 16.67px;
+      height: 16.67px;
+    }
+  `} */
 `;
 
-const ButtonOutline = styled(ButtonStyled)`
+const OutlineButton = styled(StyledButton)`
   background-color: var(--state-white);
-  border: 1px solid var(--cement-light);
+  color: var(--default);
+  border: solid 1px var(--default);
   &:hover {
     background-color: var(--cement-lightest);
   }
@@ -66,15 +140,11 @@ const ButtonOutline = styled(ButtonStyled)`
   }
 `;
 
-const ButtonDefault = styled(ButtonStyled)`
-  background-color: var(--default);
-  border: 1px solid var(--default);
-  font-weight: 700;
-  color: var(--state-white);
-  &:hover {
-    background-color: var(--dark);
-    border-color: var(--dark);
-  }
+const DefaultButton = styled(StyledButton)`
+  background-color: var(--gray30);
+  color: #212325;
+  border: none;
+
   &:disabled {
     border: none;
     background-color: var(--lighter);
@@ -85,232 +155,56 @@ const ButtonDefault = styled(ButtonStyled)`
   }
 `;
 
-const ButtonPrimary = styled(ButtonStyled)`
-  background-color: var(--rug-default);
-  border: 1px solid var(--rug-default);
-  font-weight: 700;
+const SolidGreenButton = styled(StyledButton)`
+  background-color: var(--green-default);
   color: var(--state-white);
+
   &:hover {
-    background-color: var(--rug-dark);
-  }
-  &:disabled {
-    border: none;
-    background-color: var(--rug-lighter) !important;
-    cursor: not-allowed;
-    img {
-      opacity: 0.5;
-    }
+    background-color: #23a95db3;
   }
 `;
 
-const ButtonPrimaryOutline = styled(ButtonStyled)`
-  background-color: var(--state-white);
-  border: 1px solid var(--rug-default);
-  color: var(--rug-default);
-  &:hover {
-    background-color: var(--cement-lightest);
-  }
-  &:disabled {
-    border: none;
-    background-color: var(--state-white) !important;
-    color: var(--rug-lighter) !important;
-    cursor: not-allowed;
-    img {
-      opacity: 0.5;
-    }
-  }
-`;
+export const ButtonVariant = {
+  default: "default",
+  outline: "outline",
+  solidGreen: "solidGreen"
+};
 
-const ButtonYellow = styled(ButtonStyled)`
-  background-color: var(--solid-yellow);
-  border: 1px solid var(--solid-yellow);
-  font-weight: 700;
-  color: var(--state-white);
-  &:hover {
-    background-color: #dea343;
-  }
-  &:disabled {
-    border: none;
-    background-color: var(--cement-lighter) !important;
-    cursor: not-allowed;
-    img {
-      opacity: 0.5;
-    }
-  }
-`;
+const Buttons = {
+  [ButtonVariant.default]: DefaultButton,
+  [ButtonVariant.outline]: OutlineButton,
+  [ButtonVariant.solidGreen]: SolidGreenButton
+};
 
-const ButtonPurple = styled(ButtonStyled)`
-  background-color: var(--solid-purple);
-  border: 1px solid var(--solid-purple);
-  font-weight: 700;
-  color: var(--state-white);
-  &:hover {
-    background-color: #7576cc;
-  }
-  &:disabled {
-    border: none;
-    background-color: var(--cement-lighter) !important;
-    cursor: not-allowed;
-    img {
-      opacity: 0.5;
-    }
-  }
-`;
+export const Button = props => {
+  const { spinner, variant, disabled, size } = props;
+  const className = spinner ? "button-spinner" : "";
+  const RenderButton = Buttons[variant];
 
-const ButtonPlan = styled(ButtonStyled)`
-  flex-direction: column;
-  &:hover {
-    opacity: 0.8;
-  }
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-`;
-
-const ButtonPlanLighter = styled(ButtonStyled)`
-  background-color: var(--rug-lightest);
-  font-weight: 700;
-  color: var(--rug-default);
-  border: none;
-  &:disabled {
-    border: none;
-    background-color: var(--cement-lighter) !important;
-    cursor: not-allowed;
-    img {
-      opacity: 0.5;
-    }
-  }
-`
-
-const ButtonDisable = styled(ButtonStyled)`
-  background: #DADCDF;
-  color: var(--state-white);
-  display: block;
-`
-
-const ButtonPlanBasic = styled(ButtonPlan)`
-  background-color: var(--rug-default);
-  border: 1px solid var(--rug-default);
-  font-weight: 700;
-  color: var(--state-white);
-`;
-const ButtonPlanBronze = styled(ButtonPlan)`
-  background-color: var(--rug-default);
-  border: 1px solid var(--rug-default);
-  color: #ffffff;
-`;
-const ButtonPlanSilver = styled(ButtonPlan)`
-  background-color: #8384E3;
-  border: 1px solid #8384E3;
-  color: #ffffff;
-`;
-const ButtonPlanGold = styled(ButtonPlan)`
-  background-color: #F7B64B;
-  border: 1px solid #F7B64B;
-  color: #ffffff;
-`;
-
-export const Button = (props) => {
-  const show = () => {
-    const colorStyle = props.colorStyle;
-    const spinner = props.spinner;
-    switch (colorStyle) {
-      case 'primary':
-        return (
-          <ButtonPrimary className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonPrimary>
-        );
-
-      case 'outline':
-        return (
-          <ButtonOutline className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonOutline>
-        );
-
-      case 'primary-outline':
-        return (
-          <ButtonPrimaryOutline
-            className={spinner ? 'button-spinner' : ''}
-            {...props}
-            disabled={spinner || props.disabled}
-          >
-            {props.children}
-          </ButtonPrimaryOutline>
-        );
-
-      case 'yellow':
-        return (
-          <ButtonYellow className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonYellow>
-        );
-
-      case 'purple':
-        return (
-          <ButtonPurple className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonPurple>
-        );
-
-      case 'plan-basic':
-        return (
-          <ButtonPlanBasic className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonPlanBasic>
-        );
-      case 'plan-2':
-        return (
-          <ButtonPlanBronze className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonPlanBronze>
-        );
-      case 'plan-3':
-        return (
-          <ButtonPlanSilver className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonPlanSilver>
-        );
-      case 'plan-4':
-        return (
-          <ButtonPlanGold className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonPlanGold>
-        );
-      case 'plan-5':
-        return (
-          <ButtonPlanLighter className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonPlanLighter>
-        );
-      case 'disable-button':
-        return (
-          <ButtonDisable className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonDisable>
-        );
-      default:
-        return (
-          <ButtonDefault className={spinner ? 'button-spinner' : ''} {...props} disabled={spinner || props.disabled}>
-            {props.children}
-          </ButtonDefault>
-        );
-    }
-  };
-
-  return <>{show()}</>;
+  return (
+    <RenderButton
+      className={className}
+      {...props}
+      disabled={spinner || disabled}
+      size={size}
+    >
+      {props.children}
+    </RenderButton>
+  );
 };
 
 Button.propTypes = {
-  colorStyle: PropTypes.string,
+  variant: PropTypes.string,
   spinner: PropTypes.bool,
   disabled: PropTypes.bool,
+  desktopSize: PropTypes.string,
+  mobileSize: PropTypes.string
 };
 
 Button.defaultProps = {
-  colorStyle: '',
+  variant: "default",
   spinner: false,
   disabled: false,
+  desktopSize: "large",
+  mobileSize: "large"
 };

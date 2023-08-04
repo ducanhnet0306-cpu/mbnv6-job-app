@@ -38,5 +38,23 @@ export const classifiedServices = {
       return mockup;
     }
     return resp;
+  },
+  getDetail: async p => {
+    const url = `https://api-v6.muaban.net/listing/v1/classifieds/${p.id}/detail`;
+    const resp = await getCache(url, () => publicApi(url));
+    if (resp.success) {
+      resp.data.submission_expired_display = "20/11/2023";
+      resp.data.company_avatar =
+        "https://cloud.muaban.net/images/thumb-avatar/2023/07/24/256/8725773517a4463b84adbff2d8644521.jpg";
+      resp.data.company_name = "CÔNG TY CP MBN";
+      resp.data.compary_verified = true;
+      resp.data.company_url = "http://localhost";
+    }
+
+    return resp;
+  },
+  getSimilar: p => {
+    const url = `https://api-v6.muaban.net/listing/v1/classifieds/similar${p.param}`;
+    return getCache(url, () => publicApi(url));
   }
 };

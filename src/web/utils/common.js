@@ -189,3 +189,36 @@ export const extraListingCover = item => {
   }
   return cover;
 };
+
+export const convertToObjectDefault = (object, remove) => {
+  let temp = {};
+  const listField = [
+    "city_id",
+    "category_id",
+    "subcategory_id",
+    "district_id",
+    "property_type",
+    "property_subtype",
+    "job_type",
+    "brand_id",
+    "offset",
+    "price",
+    "model_id"
+  ];
+  listField.forEach(field => {
+    if (!remove.includes(field) && object[field]) {
+      temp[field] = object[field];
+    }
+  });
+
+  return temp;
+};
+
+export const copyPhone = el => {
+  const textArea = document.createElement("textarea");
+  textArea.value = el.textContent;
+  document.body.appendChild(textArea);
+  textArea.select();
+  document.execCommand("Copy");
+  textArea.remove();
+};

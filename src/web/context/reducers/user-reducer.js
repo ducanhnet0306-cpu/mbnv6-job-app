@@ -7,7 +7,8 @@ export const userInitialState = {
   roles: [],
   setting: {},
   authorized: false,
-  loginInfo: {}
+  loginInfo: {},
+  favorites: []
 };
 
 function userReducer(state = userInitialState, action) {

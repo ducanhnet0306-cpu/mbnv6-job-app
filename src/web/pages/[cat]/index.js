@@ -40,8 +40,7 @@ ListingLevel1.config = {
     footer: true,
     onTop: false
   },
-  isBgr: true,
-  test: true
+  isBgr: true
 };
 
 ListingLevel1.getInitialProps = async ({ query }) => {
