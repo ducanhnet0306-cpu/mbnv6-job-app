@@ -15,7 +15,6 @@ import {
 import { Constant } from "resources";
 import { SplitLine } from "@/components/common";
 import { numberWithDots } from "@/utils/common";
-import BackgroundImageStatic from "@/components/common/background-image";
 
 const SortBy = { default: "default", urgent: "urgent", company: "company" };
 
@@ -96,11 +95,7 @@ const ListingPosting = ({ classifieds, similars, specials, total }) => {
         {total > Constant.pagination.limit && (
           <ViewMoreButton>
             {`Xem thêm ${numberWithDots(total - classifieds.length)} tin`}
-            <BackgroundImageStatic
-              widthSize="24px"
-              heightSize="24px"
-              position="-41px -16px"
-            />
+            <img src="/icons/arrow-right-green.svg" />
           </ViewMoreButton>
         )}
       </JobListWrapper>

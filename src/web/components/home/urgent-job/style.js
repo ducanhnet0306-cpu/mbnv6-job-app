@@ -1,5 +1,3 @@
-import BackgroundImageStatic from "@/components/common/background-image";
-import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -149,12 +147,13 @@ const UrgentBadge = styled.div`
   align-items: center;
   gap: 4px;
   padding: 1px 0 1px 6px;
-  background-color: #078959;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
   color: #fff;
-  width: fit-content;
+  width: 82px;
+  background-image: url("/images/urgent-bg.png");
+  background-repeat: no-repeat;
 `;
 
 const JobOverview = styled.div`
@@ -188,15 +187,6 @@ const RecruiterName = styled.div`
   font-size: 14px;
   line-height: 21px;
   color: #64646d;
-
-  span.verified {
-    width: 16px;
-    height: 16px;
-    background-position: -596px -110px;
-    border-radius: 50%;
-    background-repeat: no-repeat;
-    background-image: url(${Resources.icon.backgroundIcons});
-  }
 
   ${device.down.lg`
     gap: 4px;
@@ -249,10 +239,11 @@ const TimeAndLocationItem = styled.div`
 const FavoriteIcon = styled.span`
   width: 24px;
   height: 24px;
+  padding: 4px;
   border-radius: 50%;
   background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
+  background-image: url("/icons/heart-outline.svg");
+  background-position: center;
   cursor: pointer;
   position: relative;
   z-index: 2;
@@ -272,11 +263,7 @@ export const UrgentJobItem = item => (
       <Content>
         <UrgentBadge>
           <span>Tuyển gấp</span>
-          <BackgroundImageStatic
-            widthSize="18px"
-            heightSize="18px"
-            position="-639px -215px"
-          />
+          <img src="/icons/urgent-job.svg" width={18} height={18} />
         </UrgentBadge>
 
         <JobOverview>
@@ -285,7 +272,9 @@ export const UrgentJobItem = item => (
           </Title>
 
           <RecruiterName>
-            {item.recruiter_verified && <span className="verified" />}
+            {item.recruiter_verified && (
+              <img src="/icons/check-blue.svg" width={16} height={16} />
+            )}
             <span>{item.recruiter_name}</span>
           </RecruiterName>
           <Salary>{item.price_display}</Salary>
@@ -294,20 +283,12 @@ export const UrgentJobItem = item => (
         <JobExtend className="only-desktop">
           <TimeAndLocationWrapper>
             <TimeAndLocationItem>
-              <BackgroundImageStatic
-                widthSize="16px"
-                heightSize="16px"
-                position="-45px -73px"
-              />
+              <img src="/icons/clock.svg" width={16} height={16} />
               <span>{item.publish_display}</span>
             </TimeAndLocationItem>
 
             <TimeAndLocationItem>
-              <BackgroundImageStatic
-                widthSize="16px"
-                heightSize="16px"
-                position="-19px -72px"
-              />
+              <img src="/icons/location.svg" width={16} height={16} />
               <span>{item.location}</span>
             </TimeAndLocationItem>
           </TimeAndLocationWrapper>
@@ -320,20 +301,12 @@ export const UrgentJobItem = item => (
     <JobExtend className="only-mobile">
       <TimeAndLocationWrapper>
         <TimeAndLocationItem>
-          <BackgroundImageStatic
-            widthSize="16px"
-            heightSize="16px"
-            position="-45px -73px"
-          />
+          <img src="/icons/clock.svg" width={16} height={16} />
           <span>{item.publish_display}</span>
         </TimeAndLocationItem>
 
         <TimeAndLocationItem>
-          <BackgroundImageStatic
-            widthSize="16px"
-            heightSize="16px"
-            position="-19px -72px"
-          />
+          <img src="/icons/location.svg" width={16} height={16} />
           <span>{item.location}</span>
         </TimeAndLocationItem>
       </TimeAndLocationWrapper>

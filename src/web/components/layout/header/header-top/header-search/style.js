@@ -28,6 +28,7 @@ export const SearchInput = styled.div`
   border-radius: 4px 0px 0px 4px;
 
   input {
+    height: 100%;
     width: 100%;
     color: #b1b3b5;
     font-size: 16px;

@@ -3,7 +3,6 @@ const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 export const Resources = {
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
   icon: {
-    backgroundIcons: staticUrl + "/images/static/common.png",
     logo: staticUrl + "/logo/vieclam.svg",
     staticUrl: staticUrl
   },

@@ -160,7 +160,6 @@ const SlickStyle = createGlobalStyle`
   outline: none;
   background: transparent;
   opacity: .85;
-  background: url(${Resources.icon.backgroundIcons}) center no-repeat;
   background-color: var(--state-white);
   box-shadow: 0px 1px 4px 0px #00000033;
   z-index: 1;

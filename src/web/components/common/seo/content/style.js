@@ -97,7 +97,7 @@ export const ButtonMoreWrapper = ({ more, setMore }) => {
         <span>{more ? "Mở rộng" : "Thu nhỏ"}</span>
         <img
           className={more ? "" : "icon-close"}
-          src={Resources.icon.staticUrl + "/images/icon/12/arrow/down/lineal-blue.svg"}
+          src={"/icons/chevron-down.svg"}
           alt=""
           width={"12px"}
           height={"12px"}

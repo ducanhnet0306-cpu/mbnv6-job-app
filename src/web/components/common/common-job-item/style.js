@@ -1,4 +1,3 @@
-import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import { styled } from "styled-components";
 
@@ -91,15 +90,6 @@ export const RecruiterName = styled.div`
   line-height: 21px;
   color: #64646d;
 
-  span.verified {
-    width: 16px;
-    height: 16px;
-    background-position: -596px -110px;
-    border-radius: 50%;
-    background-repeat: no-repeat;
-    background-image: url(${Resources.icon.backgroundIcons});
-  }
-
   ${device.down.lg`
     gap: 4px;
   `}
@@ -147,10 +137,11 @@ export const TimeAndLocationItem = styled.div`
 export const FavoriteIcon = styled.span`
   width: 24px;
   height: 24px;
+  padding: 4px;
   border-radius: 50%;
   background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
+  background-image: url("/icons/heart-outline.svg");
+  background-position: center;
   cursor: pointer;
   position: relative;
   z-index: 2;

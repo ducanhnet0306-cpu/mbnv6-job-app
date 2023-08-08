@@ -68,14 +68,6 @@ const BreadcrumbItem = styled.li`
   }
 `;
 
-const arrowIconUrl = `${Resources.icon.staticUrl}/images/icon/16/arrow/right/lineal.svg`;
-
-const ArrowIcon = styled.span`
-  width: 16px;
-  height: 16px;
-  background: url(${arrowIconUrl}) no-repeat center;
-`;
-
 const BreadcrumbLinkItem = ({ item, index, total }) => {
   if (item.url === "" || total - index === 1) {
     return <span property="name">{item.name}</span>;

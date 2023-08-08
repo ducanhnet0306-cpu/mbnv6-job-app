@@ -8,7 +8,6 @@ import {
   SpecialJobTitle,
   SpecialJobViewMore
 } from "./style";
-import BackgroundImageStatic from "@/components/common/background-image";
 import { numberWithDots } from "@/utils/common";
 import { useState } from "react";
 import { jobServices } from "@/services";
@@ -38,11 +37,7 @@ const SpecialJob = ({ initSpecialJobs }) => {
       <SpecialJobContent>
         <SpecialJobTitle>
           <h2>Việc làm nổi bật</h2>
-          <BackgroundImageStatic
-            widthSize="32px"
-            heightSize="32px"
-            position="-1110px -19px"
-          />
+          <img src="/icons/special-job.svg" width={32} height={32} />
         </SpecialJobTitle>
 
         <SpecialJobListWrapper>
@@ -56,11 +51,7 @@ const SpecialJob = ({ initSpecialJobs }) => {
             <SpecialJobViewMore onClick={onViewMore}>
               {`Xem thêm ${numberWithDots(next_total)} tin`}
 
-              <BackgroundImageStatic
-                widthSize="24px"
-                heightSize="24px"
-                position="-18px -16px"
-              />
+              <img src="/icons/special-down.svg" width={24} height={24} />
             </SpecialJobViewMore>
           )}
         </SpecialJobListWrapper>

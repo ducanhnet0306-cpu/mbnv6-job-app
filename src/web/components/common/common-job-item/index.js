@@ -3,7 +3,6 @@ import {
   Content,
   Cover,
   DesktopWrapper,
-  FavoriteIcon,
   JobExtend,
   JobOverview,
   JobTitle,
@@ -11,9 +10,9 @@ import {
   RecruiterName,
   Salary,
   TimeAndLocationItem,
-  TimeAndLocationWrapper
+  TimeAndLocationWrapper,
+  FavoriteIcon
 } from "./style";
-import BackgroundImageStatic from "../background-image";
 import { Resources } from "@/resources";
 
 const CommonJobItem = item => {
@@ -39,63 +38,38 @@ const CommonJobItem = item => {
               <Link href={item.url}>{item.title}</Link>
             </JobTitle>
             <RecruiterName>
-              {item.recruiter_verified && <span className="verified" />}
+              {item.recruiter_verified && (
+                <img src="/icons/check-blue.svg" width={16} height={16} />
+              )}
               <span>{item.recruiter_name}</span>
             </RecruiterName>
             <Salary>{item.price_display}</Salary>
           </JobOverview>
 
-          <JobExtend className="only-desktop">
-            <TimeAndLocationWrapper>
-              <TimeAndLocationItem>
-                <BackgroundImageStatic
-                  widthSize="16px"
-                  heightSize="16px"
-                  position="-45px -73px"
-                />
-                <span>{item.publish_display}</span>
-              </TimeAndLocationItem>
-
-              <TimeAndLocationItem>
-                <BackgroundImageStatic
-                  widthSize="16px"
-                  heightSize="16px"
-                  position="-19px -72px"
-                />
-                <span>{item.location}</span>
-              </TimeAndLocationItem>
-            </TimeAndLocationWrapper>
-
-            <FavoriteIcon />
-          </JobExtend>
+          <RenderExtend className="only-desktop" item={item} />
         </Content>
       </DesktopWrapper>
 
-      <JobExtend className="only-mobile">
-        <TimeAndLocationWrapper>
-          <TimeAndLocationItem>
-            <BackgroundImageStatic
-              widthSize="16px"
-              heightSize="16px"
-              position="-45px -73px"
-            />
-            <span>{item.publish_display}</span>
-          </TimeAndLocationItem>
-
-          <TimeAndLocationItem>
-            <BackgroundImageStatic
-              widthSize="16px"
-              heightSize="16px"
-              position="-19px -72px"
-            />
-            <span>{item.location}</span>
-          </TimeAndLocationItem>
-        </TimeAndLocationWrapper>
-
-        <FavoriteIcon />
-      </JobExtend>
+      <RenderExtend className="only-mobile" item={item} />
     </JobCardWrapper>
   );
 };
+
+const RenderExtend = ({ item, className }) => (
+  <JobExtend className={className}>
+    <TimeAndLocationWrapper>
+      <TimeAndLocationItem>
+        <img src="/icons/clock.svg" width={16} height={16} />
+        <span>{item.publish_display}</span>
+      </TimeAndLocationItem>
+
+      <TimeAndLocationItem>
+        <img src="/icons/location.svg" width={16} height={16} />
+        <span>{item.location}</span>
+      </TimeAndLocationItem>
+    </TimeAndLocationWrapper>
+    <FavoriteIcon />
+  </JobExtend>
+);
 
 export default CommonJobItem;

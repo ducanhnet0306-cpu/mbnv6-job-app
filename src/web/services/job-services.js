@@ -108,6 +108,7 @@ export const jobServices = {
         publish_display: "Hôm nay",
         location: "Phường 6, Quận Gò Vấp",
         recruiter_name: "CTCP Mua Bán",
+        recruiter_verified: i % 2 === 0,
         attributes: [],
         sort: 0
       });

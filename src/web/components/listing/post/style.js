@@ -1,10 +1,8 @@
 import Link from "next/link";
 import styled from "styled-components";
 import { Container } from "components/common";
-import { Resources } from "resources";
-import { device, size } from "styles/break-points";
+import { device } from "styles/break-points";
 import { extraListingCover } from "@/utils/common";
-import BackgroundImageStatic from "@/components/common/background-image";
 
 export const JobContainer = styled(Container)``;
 
@@ -106,12 +104,13 @@ const JobItemUrgentBadge = styled.div`
   align-items: center;
   gap: 4px;
   padding: 1px 0 1px 6px;
-  background-color: #078959;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
   color: #fff;
-  width: fit-content;
+  width: 82px;
+  background-image: url("/images/urgent-bg.png");
+  background-repeat: no-repeat;
 `;
 
 const JobItemTitle = styled.span`
@@ -138,15 +137,6 @@ const JobItemRecruiterName = styled.div`
   font-size: 14px;
   line-height: 21px;
   color: #64646d;
-
-  span.verified {
-    width: 16px;
-    height: 16px;
-    background-position: -596px -110px;
-    border-radius: 50%;
-    background-repeat: no-repeat;
-    background-image: url(${Resources.icon.backgroundIcons});
-  }
 
   ${device.down.lg`
     gap: 4px;
@@ -181,10 +171,11 @@ const JobItemLocationAndTime = styled.div`
 const JobItemFavoriteIcon = styled.span`
   width: 24px;
   height: 24px;
+  padding: 4px;
   border-radius: 50%;
   background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
+  background-image: url("/icons/heart-outline.svg");
+  background-position: center;
   cursor: pointer;
   position: relative;
   z-index: 20;
@@ -217,11 +208,7 @@ export const JobItem = ({ item, isUrgent, hasSplit }) => (
             {isUrgent && (
               <JobItemUrgentBadge>
                 <span>Tuyển gấp</span>
-                <BackgroundImageStatic
-                  widthSize="18px"
-                  heightSize="18px"
-                  position="-639px -215px"
-                />
+                <img src="/icons/urgent-job.svg" width={18} height={18} />
               </JobItemUrgentBadge>
             )}
 
@@ -230,7 +217,9 @@ export const JobItem = ({ item, isUrgent, hasSplit }) => (
             </JobItemTitle>
 
             <JobItemRecruiterName>
-              {item.recruiter_verified && <span className="verified" />}
+              {item.recruiter_verified && (
+                <img src="/icons/check-blue.svg" width={16} height={16} />
+              )}
               <span>{item.recruiter_name}</span>
             </JobItemRecruiterName>
 
@@ -240,20 +229,12 @@ export const JobItem = ({ item, isUrgent, hasSplit }) => (
 
         <JobItemExtra>
           <JobItemLocationAndTime>
-            <BackgroundImageStatic
-              widthSize="16px"
-              heightSize="16px"
-              position="-45px -73px"
-            />
+            <img src="/icons/clock.svg" width={16} height={16} />
             <span>{item.publish_display}</span>
           </JobItemLocationAndTime>
 
           <JobItemLocationAndTime>
-            <BackgroundImageStatic
-              widthSize="16px"
-              heightSize="16px"
-              position="-19px -72px"
-            />
+            <img src="/icons/location.svg" width={16} height={16} />
             <span>{item.location}</span>
           </JobItemLocationAndTime>
 
@@ -467,11 +448,13 @@ const SpecialJobBadge = styled.div`
   left: 0;
   top: 0;
   z-index: 99;
-  background-color: #bf1d28;
   display: flex;
   align-items: center;
   gap: 2px;
   padding: 2px 6px;
+  width: 69px;
+  background-image: url("/images/special-bg.png");
+  background-repeat: no-repeat;
 
   font-size: 10px;
   font-weight: 700;
@@ -564,15 +547,6 @@ const SpecialJobCompany = styled.div`
   align-items: center;
   font-size: 14px;
   line-height: 21px;
-
-  span.verified {
-    width: 16px;
-    height: 16px;
-    background-position: -596px -110px;
-    border-radius: 50%;
-    background-repeat: no-repeat;
-    background-image: url(${Resources.icon.backgroundIcons});
-  }
 `;
 
 const SpecialJobSalary = styled.span`
@@ -614,20 +588,12 @@ const SpecialJobTimeAndLocationItem = styled.div`
 const SpecialJobTimeAndLocation = item => (
   <>
     <SpecialJobTimeAndLocationItem>
-      <BackgroundImageStatic
-        widthSize="16px"
-        heightSize="16px"
-        position="-45px -73px"
-      />
+      <img src="/icons/clock.svg" width={16} height={16} />
       <span>{item.publish_display}</span>
     </SpecialJobTimeAndLocationItem>
 
     <SpecialJobTimeAndLocationItem>
-      <BackgroundImageStatic
-        widthSize="16px"
-        heightSize="16px"
-        position="-19px -72px"
-      />
+      <img src="/icons/location.svg" width={16} height={16} />
       <span>{item.location}</span>
     </SpecialJobTimeAndLocationItem>
 
@@ -638,10 +604,11 @@ const SpecialJobTimeAndLocation = item => (
 const SpecialJobFavoriteIcon = styled.span`
   width: 24px;
   height: 24px;
+  padding: 4px;
   border-radius: 50%;
   background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
+  background-image: url("/icons/heart-outline.svg");
+  background-position: center;
   cursor: pointer;
   position: relative;
   z-index: 20;
@@ -656,11 +623,7 @@ export const SpecialJobItem = item => (
   <SpecialJobItemWrapper>
     <SpecialJobBadge>
       <span>Nổi bật</span>
-      <BackgroundImageStatic
-        widthSize="18px"
-        heightSize="18px"
-        position="-639px -181px"
-      />
+      <img src="/icons/special-job.svg" width={18} height={18} />
     </SpecialJobBadge>
 
     <SpecialJobContentWrapper>
@@ -675,7 +638,9 @@ export const SpecialJobItem = item => (
           </SpecialJobTitle>
 
           <SpecialJobCompany>
-            {item.recruiter_verified && <span className="verified" />}
+            {item.recruiter_verified && (
+              <img src="/icons/check-blue.svg" width={16} height={16} />
+            )}
             {item.recruiter_name}
           </SpecialJobCompany>
 

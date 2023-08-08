@@ -1,5 +1,3 @@
-import BackgroundImageStatic from "@/components/common/background-image";
-import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -131,7 +129,8 @@ const SpecialBadge = styled.span`
   display: flex;
   gap: 2px;
   align-items: center;
-  background-color: #bf1d28;
+  background-image: url("/images/special-bg.png");
+  background-repeat: no-repeat;
 
   span {
     font-size: 10px;
@@ -148,10 +147,11 @@ const FavoriteIcon = styled.span`
   width: 24px;
   height: 24px;
   cursor: pointer;
+  padding: 4px;
   border-radius: 50%;
   background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
+  background-image: url("/icons/heart-outline.svg");
+  background-position: center;
   z-index: 5;
 
   &:hover {
@@ -259,11 +259,7 @@ export const SpecialJobItem = item => (
   <JobCardWrapper>
     <SpecialBadge>
       <span>Nổi bật</span>
-      <BackgroundImageStatic
-        widthSize="18px"
-        heightSize="18px"
-        position="-639px -181px"
-      />
+      <img src="/icons/special-job.svg" width={18} height={18} />
     </SpecialBadge>
 
     <Cover>
@@ -282,22 +278,12 @@ export const SpecialJobItem = item => (
 
       <TimeAndLocationWrapper>
         <TimeAndLocationItem>
-          <BackgroundImageStatic
-            className="icon"
-            widthSize="16px"
-            heightSize="16px"
-            position="-45px -73px"
-          />
+          <img src="/icons/clock.svg" width={16} height={16} />
           <span>{item.publish_display}</span>
         </TimeAndLocationItem>
 
         <TimeAndLocationItem>
-          <BackgroundImageStatic
-            className="icon"
-            widthSize="16px"
-            heightSize="16px"
-            position="-19px -72px"
-          />
+          <img src="/icons/location.svg" width={16} height={16} />
           <span>{item.location}</span>
         </TimeAndLocationItem>
       </TimeAndLocationWrapper>

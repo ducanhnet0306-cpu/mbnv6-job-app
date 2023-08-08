@@ -1,5 +1,3 @@
-export * from "./background-image";
-export * from "./icon";
 export * from "./container";
 export * from "./display";
 export * from "./split-line";

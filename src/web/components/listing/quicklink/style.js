@@ -2,7 +2,6 @@ import styled from "styled-components";
 import { device } from "styles/break-points";
 import Link from "next/link";
 import { useState } from "react";
-import BackgroundImageStatic from "components/common/background-image";
 
 const QuickLinkWrapper = styled.div`
   background: var(--state-white);
@@ -83,20 +82,12 @@ export const QuickLinkBlock = ({ item }) => {
           {wrap ? (
             <>
               <span>Xem thêm</span>
-              <BackgroundImageStatic
-                widthSize={"16px"}
-                heightSize={"16px"}
-                position={"-20px -20px"}
-              />
+              <img src="/icons/chevron-down.svg" width={16} height={16} />
             </>
           ) : (
             <>
               <span>Thu gọn</span>
-              <BackgroundImageStatic
-                widthSize={"16px"}
-                heightSize={"16px"}
-                position={"-98px -20px"}
-              />
+              <img src="/icons/chevron-up.svg" width={16} height={16} />
             </>
           )}
         </ButtonWatchMore>

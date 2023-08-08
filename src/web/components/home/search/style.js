@@ -1,5 +1,4 @@
 import { device, size } from "styles/break-points";
-import BackgroundImageStatic from "../../common/background-image";
 import styled from "styled-components";
 
 export const HomeSearchWrapper = styled.div`
@@ -69,6 +68,7 @@ const InputWrapper = styled.div`
 `;
 
 const StyledInput = styled.input`
+  height: 100%;
   width: 100%;
   font-size: 16px;
   color: #b1b3b5;
@@ -117,21 +117,13 @@ export const SearchButton = styled.button`
 export const Location = () => {
   return (
     <InputWrapper>
-      <BackgroundImageStatic
-        className="search-icon"
-        widthSize="24px"
-        heightSize="24px"
-        position="-18px -69px"
-      />
+      <img src="/icons/home-location.svg" width={24} height={24} />
+
       <StyledSelect>
         <option>Toàn quốc</option>
       </StyledSelect>
-      <BackgroundImageStatic
-        className="search-icon"
-        widthSize="24px"
-        heightSize="24px"
-        position="-18px -17px"
-      />
+
+      <img src="/icons/chevron-down.svg" width={24} height={24} />
     </InputWrapper>
   );
 };

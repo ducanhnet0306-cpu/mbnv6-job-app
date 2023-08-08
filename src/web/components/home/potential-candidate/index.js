@@ -7,7 +7,6 @@ import {
   PotentialCandidateViewMore,
   PotentialCandidateWrapper
 } from "./style";
-import BackgroundImageStatic from "@/components/common/background-image";
 import { numberWithDots } from "@/utils/common";
 
 const PotentialCandidate = ({ title, items, next_total }) => {
@@ -27,11 +26,7 @@ const PotentialCandidate = ({ title, items, next_total }) => {
         {next_total > 0 && (
           <PotentialCandidateViewMore>
             {`Xem thêm ${numberWithDots(next_total)} hồ sơ`}
-            <BackgroundImageStatic
-              widthSize="24px"
-              heightSize="24px"
-              position="-41px -16px"
-            />
+            <img src="/icons/arrow-right-green.svg" />
           </PotentialCandidateViewMore>
         )}
       </PotentialCandidateWrapper>

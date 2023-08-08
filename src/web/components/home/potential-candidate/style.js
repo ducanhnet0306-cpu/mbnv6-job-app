@@ -1,5 +1,3 @@
-import BackgroundImageStatic from "@/components/common/background-image";
-import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -100,7 +98,7 @@ const Cover = styled.div`
   height: 118px;
   position: relative;
 
-  img {
+  img.avatar {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -264,10 +262,11 @@ const LocationItem = styled.span`
 const FavoriteIcon = styled.span`
   width: 24px;
   height: 24px;
+  padding: 4px;
   border-radius: 50%;
   background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
+  background-image: url("/icons/heart-outline.svg");
+  background-position: center;
   cursor: pointer;
 
   &:hover {
@@ -279,14 +278,10 @@ export const UrgentJobItem = item => (
   <PotentialCandidateCardWrapper>
     <DesktopWrapper>
       <Cover>
-        <img src={item.avatar} alt="avatar" />
+        <img className="avatar" src={item.avatar} alt="avatar" />
 
         <GoodCandidateBadge>
-          <BackgroundImageStatic
-            widthSize="16px"
-            heightSize="16px"
-            position="-675px -182px"
-          />
+          <img src="/icons/good-candidate.svg" width={16} height={16} />
 
           <span>Hồ sơ tốt</span>
         </GoodCandidateBadge>

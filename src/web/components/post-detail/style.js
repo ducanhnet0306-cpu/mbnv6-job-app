@@ -1,4 +1,3 @@
-import { Resources } from "@/resources";
 import { device, size } from "@/styles/break-points";
 import { styled } from "styled-components";
 
@@ -164,6 +163,8 @@ const RoundedButton = styled.button`
   height: 40px;
   border-radius: 50%;
   background-color: #dadcdfb2;
+  background-repeat: no-repeat;
+  background-position: center;
 
   &:hover {
     background-color: #dadcdf;
@@ -171,13 +172,11 @@ const RoundedButton = styled.button`
 `;
 
 export const ShareButton = styled(RoundedButton)`
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -497px -101px;
+  background-image: url('/icons/share.svg');
 `;
 
 export const LikeButton = styled(RoundedButton)`
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -320px -188px;
+  background-image: url('/icons/heart-white.svg');
   background-color: ${props => (props.liked ? "var(--default)" : "#dadcdfb2")};
 
   &:hover {
