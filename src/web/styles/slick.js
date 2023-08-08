@@ -183,12 +183,17 @@ const SlickStyle = createGlobalStyle`
 .slick-prev
 {
   left: -21px;
-  background-position: -368px -233px;
+  &::after {
+    content:  url('/icons/arrow-left.svg');
+  }
 }
 .slick-next
 {
   right: -21px;
-  background-position: -320px -233px;
+
+  &::after {
+    content:  url('/icons/arrow-right.svg');
+  }
 }
 
 /* Dots */

@@ -15,12 +15,10 @@ export const ListingLinkWrapper = styled.div`
       height: 32px;
 
       &.slick-next {
-        background-position: -38px -13px;
         right: -15px;
       }
 
       &.slick-prev {
-        background-position: -66px -13px;
         left: -15px;
       }
     }
