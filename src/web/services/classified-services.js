@@ -49,6 +49,8 @@ export const classifiedServices = {
       resp.data.company_name = "CÔNG TY CP MBN";
       resp.data.compary_verified = true;
       resp.data.company_url = "http://localhost";
+      resp.data.allow_message = true;
+      resp.data.allow_call = true;
     }
 
     return resp;

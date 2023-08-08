@@ -1,5 +1,5 @@
 import { device, size } from "@/styles/break-points";
-import { styled } from "styled-components";
+import { css, styled } from "styled-components";
 
 export const PostInfoWrapper = styled.div`
   display: flex;
@@ -78,6 +78,95 @@ export const PostSidebarButtonWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  ${device.down.lg`
+    display: none;
+  `}
+`;
+
+const groupedButtonWrapperCss = css`
+  width: 100%;
+  padding: 0;
+  gap: 0;
+  height: 67px;
+
+  button {
+    flex-direction: column;
+    gap: 4px;
+    border: none;
+    height: 100%;
+    border-radius: 0;
+  }
+`;
+
+export const PostSidebarMobileWrapper = styled.div`
+  position: fixed;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  width: 100%;
+  height: 76px;
+  background-color: var(--state-white);
+  box-shadow: 0px 1px 4px 0px #00000033;
+
+  ${device.up.lg`
+    display: none;
+  `}
+
+  ${props => props.grouped && groupedButtonWrapperCss};
+`;
+
+const MobileButton = styled.button`
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  flex: 1;
+  padding: 8px 16px;
+  border: solid 1px currentColor;
+  border-radius: 8px;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const MessageButton = styled(MobileButton)`
+  color: #0671ca;
+  background-color: var(--state-white);
+  order: 1;
+
+  &::before {
+    content: url("/icons/message.svg");
+  }
+`;
+
+export const ApplyButton = styled(MobileButton)`
+  color: var(--state-white);
+  background-color: var(--green-default);
+  order: 2;
+
+  &::before {
+    content: url("/icons/apply.svg");
+  }
+`;
+
+export const CallButton = styled(MobileButton)`
+  color: #0671ca;
+  background-color: var(--state-white);
+  order: ${props => props.order};
+  position: relative;
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &::before {
+    content: url("/icons/phone.svg");
+  }
 `;
 
 export const UserInfoWrapper = styled.div`
@@ -172,11 +261,11 @@ const RoundedButton = styled.button`
 `;
 
 export const ShareButton = styled(RoundedButton)`
-  background-image: url('/icons/share.svg');
+  background-image: url("/icons/share.svg");
 `;
 
 export const LikeButton = styled(RoundedButton)`
-  background-image: url('/icons/heart-white.svg');
+  background-image: url("/icons/heart-white.svg");
   background-color: ${props => (props.liked ? "var(--default)" : "#dadcdfb2")};
 
   &:hover {

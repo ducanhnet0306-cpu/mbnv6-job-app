@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import {
+  ApplyButton,
+  CallButton,
+  MessageButton,
   PostSidebarButtonWrapper,
+  PostSidebarMobileWrapper,
   PostSidebarWrapper,
   UserInfoWrapper
 } from "./style";
@@ -49,45 +53,66 @@ const PostSidebar = ({ detail }) => {
     }
   };
 
+  const onApply = () => {};
+
   const getHiddenPhone = (phone = "") => `${phone.substring(0, 4)}******`;
 
   const avatar =
     userInfo.image_url ??
     `${Resources.icon.staticUrl}/images/account/avatar-default.png`;
 
+  // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
+  const grouped = detail.allow_message && detail.allow_call;
+
   return (
-    <PostSidebarWrapper>
-      <UserInfoWrapper>
-        <img alt="avatar" src={avatar} />
-        <span>{userInfo.full_name}</span>
-      </UserInfoWrapper>
+    <>
+      <PostSidebarWrapper>
+        <UserInfoWrapper>
+          <img alt="avatar" src={avatar} />
+          <span>{userInfo.full_name}</span>
+        </UserInfoWrapper>
 
-      <SplitLine
-        heightDesktop={1}
-        heightMobile={0}
-        bgrcolor="var(--cement-lighter)"
-      />
+        <PostSidebarButtonWrapper>
+          <SplitLine
+            heightDesktop={1}
+            heightMobile={0}
+            bgrcolor="var(--cement-lighter)"
+          />
 
-      <PostSidebarButtonWrapper>
-        <Button variant={ButtonVariant.solidGreen}>
-          <img src="/icons/apply.svg" />
-          <span>Ứng tuyển ngay</span>
-        </Button>
-
-        {userInfo.phone && (
-          <Button variant={ButtonVariant.outline} onClick={onShowPhone}>
-            <img src="/icons/phone.svg" />
-            <span>
-              {showPhone ? (
-                userInfo.phone
-              ) : (
-                <>{getHiddenPhone(userInfo.phone)} Bấm để hiện số</>
-              )}
-            </span>
+          <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
+            <img src="/icons/apply.svg" />
+            <span>Ứng tuyển ngay</span>
           </Button>
+
+          {userInfo.phone && (
+            <Button variant={ButtonVariant.outline} onClick={onShowPhone}>
+              <img src="/icons/phone.svg" />
+              <span>
+                {showPhone ? (
+                  userInfo.phone
+                ) : (
+                  <span className="show-phone">
+                    {getHiddenPhone(userInfo.phone)} Bấm để hiện số
+                  </span>
+                )}
+              </span>
+            </Button>
+          )}
+        </PostSidebarButtonWrapper>
+      </PostSidebarWrapper>
+
+      <PostSidebarMobileWrapper grouped={grouped}>
+        {detail.allow_message && <MessageButton>Nhắn tin</MessageButton>}
+
+        <ApplyButton onClick={onApply}>Ứng tuyển</ApplyButton>
+
+        {detail.allow_call && (
+          <CallButton order={grouped ? 3 : 1}>
+            <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
+          </CallButton>
         )}
-      </PostSidebarButtonWrapper>
-    </PostSidebarWrapper>
+      </PostSidebarMobileWrapper>
+    </>
   );
 };
 

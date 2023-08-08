@@ -194,7 +194,7 @@ const PostDetail = ({ detail, similars }) => {
                 <span>{liked ? "Đã lưu tin" : "Lưu tin"}</span>
               </Button>
               <Button onclick={onShare} mobileSize="medium">
-                <img alt="share" src="/icons/share.svg" />
+                <img alt="share" src="/icons/share-arrow.svg" />
                 <span>Chia sẻ</span>
               </Button>
               <Button onclick={onReport} mobileSize="medium">
