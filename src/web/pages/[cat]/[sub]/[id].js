@@ -82,7 +82,8 @@ Detail.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showBack: true
     },
     footer: true,
     onTop: false

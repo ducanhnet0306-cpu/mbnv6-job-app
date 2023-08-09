@@ -292,6 +292,11 @@ export const JobInfoWrapper = styled.div`
   border: solid 1px var(--gray30);
   border-radius: 8px;
   background-color: var(--state-white);
+
+  ${device.down.lg`
+    border-radius: 0;
+    gap: 8px;
+  `}
 `;
 
 export const JobInfoItem = styled.div`
