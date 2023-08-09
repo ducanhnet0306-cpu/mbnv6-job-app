@@ -4,7 +4,7 @@ import {
   convertObjectToParam,
   convertObjectToParamByID,
   convertObjectToParamSeo,
-  convertObjectToParamSpecial,
+  convertFilterValues,
   convertQueryToParam
 } from "utils/common";
 import ListingBase from "components/listing/listing-base";
@@ -73,7 +73,7 @@ ListingLevelN.getInitialProps = async ({ query }) => {
   if (filterResult.filters && "category_id" in filterResult.filters) {
     const filters = filterResult.filters;
     const objFilter = convertObjectToObjectByID(filters);
-    const specialFilter = convertObjectToParamSpecial(filters);
+    const specialFilter = convertFilterValues(filters);
 
     const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
       param: convertObjectToParamByID(filters)
@@ -86,7 +86,7 @@ ListingLevelN.getInitialProps = async ({ query }) => {
     });
     const specialTask = getApiResp(classifiedServices.getSpecial, {
       offset: 0,
-      param: specialFilter
+      ...specialFilter
     });
     const seoTask = getApiResp(seoServices.getSeo, {
       page: `listing?${convertObjectToParamSeo(objFilter)}`

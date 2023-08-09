@@ -92,24 +92,11 @@ export const getHash = hashStr => {
   return hash;
 };
 
-export const convertObjectToParamSpecial = p => {
-  let arr = [
-    "category_id",
-    "subcategory_id",
-    "property_type",
-    "property_subtype",
-    "job_type",
-    "brand_id",
-    "city_id",
-    "district_id"
-  ];
-  let str = "";
-  if (p) {
-    arr.forEach(e => {
-      if (p[e]) str += `&${e}=${p[e].id}`;
-    });
-  }
-  return str;
+/** { cat: { id: 2 }} -> { cat: 2 }. */
+export const convertFilterValues = p => {
+  const resp = {};
+  Object.keys(p).forEach(key => (resp[key] = p[key].id));
+  return resp;
 };
 
 export const convertObjectToParamByID = records => {

@@ -11,9 +11,10 @@ import {
   Salary,
   TimeAndLocationItem,
   TimeAndLocationWrapper,
-  FavoriteIcon
+  FavoriteIconWrapper
 } from "./style";
 import { Resources } from "@/resources";
+import FavoriteIcon from "../favorite-icon";
 
 const CommonJobItem = item => {
   let imgSrc = "";
@@ -68,7 +69,9 @@ const RenderExtend = ({ item, className }) => (
         <span>{item.location}</span>
       </TimeAndLocationItem>
     </TimeAndLocationWrapper>
-    <FavoriteIcon />
+    <FavoriteIconWrapper>
+      <FavoriteIcon id={item.id} />
+    </FavoriteIconWrapper>
   </JobExtend>
 );
 

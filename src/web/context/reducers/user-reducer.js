@@ -8,7 +8,8 @@ export const userInitialState = {
   setting: {},
   authorized: false,
   loginInfo: {},
-  favorites: []
+  favoriteClassifieds: [],
+  favoriteCandidates: []
 };
 
 function userReducer(state = userInitialState, action) {
@@ -31,6 +32,49 @@ function userReducer(state = userInitialState, action) {
 
     case userAction.LOGOUT: {
       return userInitialState;
+    }
+
+    case userAction.ADD_FAVORITE_CLASSIFIEDS: {
+      return { ...state, favoriteClassifieds: payload.favorites };
+    }
+
+    case userAction.ADD_FAVORITE_CLASSIFIED: {
+      return {
+        ...state,
+        favoriteClassifieds: [
+          ...state.favoriteClassifieds,
+          payload.classified_id
+        ]
+      };
+    }
+
+    case userAction.DELETE_FAVORITE_CLASSIFIED: {
+      return {
+        ...state,
+        favoriteClassifieds: state.favoriteClassifieds.filter(
+          f => f !== payload.classified_id
+        )
+      };
+    }
+
+    case userAction.ADD_FAVORITE_CANDIDATES: {
+      return { ...state, favoriteCandidates: payload.favorites };
+    }
+
+    case userAction.ADD_FAVORITE_CANDIDATE: {
+      return {
+        ...state,
+        favoriteCandidates: [...state.favoriteCandidates, payload.id]
+      };
+    }
+
+    case userAction.DELETE_FAVORITE_CANDIDATE: {
+      return {
+        ...state,
+        favoriteCandidates: state.favoriteCandidates.filter(
+          f => f !== payload.id
+        )
+      };
     }
 
     default:

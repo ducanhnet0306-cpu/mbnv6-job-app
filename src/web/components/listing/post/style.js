@@ -1,6 +1,6 @@
 import Link from "next/link";
 import styled from "styled-components";
-import { Container } from "components/common";
+import { Container, FavoriteIcon } from "components/common";
 import { device } from "styles/break-points";
 import { extraListingCover } from "@/utils/common";
 
@@ -168,22 +168,10 @@ const JobItemLocationAndTime = styled.div`
   }
 `;
 
-const JobItemFavoriteIcon = styled.span`
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-image: url("/icons/heart-outline.svg");
-  background-position: center;
-  cursor: pointer;
+const FavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 20;
   margin-left: auto;
-
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
-  }
 `;
 
 const SplitLine = styled.div`
@@ -238,7 +226,9 @@ export const JobItem = ({ item, isUrgent, hasSplit }) => (
             <span>{item.location}</span>
           </JobItemLocationAndTime>
 
-          <JobItemFavoriteIcon />
+          <FavoriteIconWrapper>
+            <FavoriteIcon id={item.id} />
+          </FavoriteIconWrapper>
         </JobItemExtra>
       </JobItemContent>
     </JobItemWrapper>
@@ -597,26 +587,16 @@ const SpecialJobTimeAndLocation = item => (
       <span>{item.location}</span>
     </SpecialJobTimeAndLocationItem>
 
-    <SpecialJobFavoriteIcon />
+    <SpecialJobFavoriteIconWrapper>
+      <FavoriteIcon id={item.id} />
+    </SpecialJobFavoriteIconWrapper>
   </>
 );
 
-const SpecialJobFavoriteIcon = styled.span`
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-image: url("/icons/heart-outline.svg");
-  background-position: center;
-  cursor: pointer;
+const SpecialJobFavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 20;
   margin-left: auto;
-
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
-  }
 `;
 
 export const SpecialJobItem = item => (

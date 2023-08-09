@@ -10,22 +10,25 @@ import {
 } from "./style";
 import { numberWithDots } from "@/utils/common";
 import { useState } from "react";
-import { jobServices } from "@/services";
+import { classifiedServices } from "@/services";
 
-const SpecialJob = ({ initSpecialJobs }) => {
+const SpecialJob = ({ data }) => {
   const [specialJobs, setSpecialJobs] = useState(
-    initSpecialJobs || { items: [], next_total: 0 }
+    data || { items: [], next_total: 0 }
   );
 
   const onViewMore = async () => {
-    const resp = await jobServices.getSpecialJobs({
+    const resp = await classifiedServices.getSpecial({
       offset: specialJobs.items.length,
-      limit: 10
+      limit: 10,
+      category_id: 3
     });
-    setSpecialJobs({
-      next_total: resp.next_total,
-      items: [...specialJobs.items, ...resp.items]
-    });
+    if (resp.success) {
+      setSpecialJobs({
+        next_total: resp.data.next_total,
+        items: [...specialJobs.items, ...resp.data.items]
+      });
+    }
   };
 
   const { items, next_total } = specialJobs;

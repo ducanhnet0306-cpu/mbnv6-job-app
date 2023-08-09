@@ -1,3 +1,5 @@
+import { FavoriteIcon } from "@/components/common";
+import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -140,23 +142,11 @@ const SpecialBadge = styled.span`
   }
 `;
 
-const FavoriteIcon = styled.span`
+const FavoriteIconWrapper = styled.div`
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-image: url("/icons/heart-outline.svg");
-  background-position: center;
   z-index: 5;
-
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
-  }
 `;
 
 const Cover = styled.div`
@@ -177,7 +167,7 @@ const Cover = styled.div`
     border-radius: inherit;
   }
 
-  img {
+  img.cover {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -255,38 +245,51 @@ const TimeAndLocationItem = styled.div`
   }
 `;
 
-export const SpecialJobItem = item => (
-  <JobCardWrapper>
-    <SpecialBadge>
-      <span>Nổi bật</span>
-      <img src="/icons/special-job.svg" width={18} height={18} />
-    </SpecialBadge>
+export const SpecialJobItem = item => {
+  let imgSrc = "";
+  if (item.covers && item.covers.length > 0) {
+    imgSrc = item.covers[0];
+  } else {
+    imgSrc =
+      Resources.images.staticUrl +
+      `/images/default/category-${item.category_id}.png`;
+  }
 
-    <Cover>
-      <FavoriteIcon />
-      <img src={item.covers[0]} />
-    </Cover>
+  return (
+    <JobCardWrapper>
+      <SpecialBadge>
+        <span>Nổi bật</span>
+        <img src="/icons/special-job.svg" width={18} height={18} />
+      </SpecialBadge>
 
-    <Content>
-      <JobTitle>
-        <Link href={item.url}>{item.title}</Link>
-      </JobTitle>
+      <Cover>
+        <FavoriteIconWrapper>
+          <FavoriteIcon id={item.id} />
+        </FavoriteIconWrapper>
+        <img className="cover" src={imgSrc} alt="cover" />
+      </Cover>
 
-      <RecruiterName>{item.recruiter_name}</RecruiterName>
+      <Content>
+        <JobTitle>
+          <Link href={item.url}>{item.title}</Link>
+        </JobTitle>
 
-      <Salary>{item.price_display}</Salary>
+        <RecruiterName>{item.recruiter_name}</RecruiterName>
 
-      <TimeAndLocationWrapper>
-        <TimeAndLocationItem>
-          <img src="/icons/clock.svg" width={16} height={16} />
-          <span>{item.publish_display}</span>
-        </TimeAndLocationItem>
+        <Salary>{item.price_display}</Salary>
 
-        <TimeAndLocationItem>
-          <img src="/icons/location.svg" width={16} height={16} />
-          <span>{item.location}</span>
-        </TimeAndLocationItem>
-      </TimeAndLocationWrapper>
-    </Content>
-  </JobCardWrapper>
-);
+        <TimeAndLocationWrapper>
+          <TimeAndLocationItem>
+            <img src="/icons/clock.svg" width={16} height={16} />
+            <span>{item.publish_display}</span>
+          </TimeAndLocationItem>
+
+          <TimeAndLocationItem>
+            <img src="/icons/location.svg" width={16} height={16} />
+            <span>{item.location}</span>
+          </TimeAndLocationItem>
+        </TimeAndLocationWrapper>
+      </Content>
+    </JobCardWrapper>
+  );
+};

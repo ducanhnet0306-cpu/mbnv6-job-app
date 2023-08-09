@@ -6,8 +6,9 @@ import { Constant } from "resources";
 import {
   bannerServices,
   candidateServices,
+  classifiedServices,
+  getApiResp,
   getCommonConfig,
-  jobServices,
   recruiterServices
 } from "services";
 import SlickStyle from "@/styles/slick";
@@ -17,6 +18,10 @@ import UrgentJob from "@/components/home/urgent-job";
 import LatestJob from "@/components/home/latest-job";
 import PotentialCandidate from "@/components/home/potential-candidate";
 import Recruiter from "@/components/home/recruiter";
+import {
+  loadFavoriteCandidates,
+  loadFavoriteClassifieds
+} from "@/utils/favorites";
 
 const Home = props => {
   const {
@@ -28,6 +33,9 @@ const Home = props => {
     potentialCandidates,
     recruiters
   } = props;
+
+  loadFavoriteClassifieds();
+  loadFavoriteCandidates();
 
   return (
     <>
@@ -53,7 +61,7 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <SpecialJob initSpecialJobs={specialJobs} />
+      <SpecialJob data={specialJobs} />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
@@ -126,22 +134,56 @@ Home.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
-  const quickJobs = await jobServices.getQuickJobs({ offset: 0, limit: 20 });
-  const banners = await bannerServices.getBanners({ offset: 0, limit: 5 });
-  const specialJobs = await jobServices.getSpecialJobs({
+  const quickJobTask = getApiResp(classifiedServices.getQuickJobs, {
     offset: 0,
-    limit: 10
+    limit: 20
   });
-  const urgentJobs = await jobServices.getUrgentJobs({ offset: 0, limit: 6 });
-  const latestJobs = await jobServices.getLatestJobs({ offset: 0, limit: 6 });
-  const potentialCandidates = await candidateServices.getPotentialCandidates({
+  const bannerTask = getApiResp(bannerServices.getBanners, {
+    offset: 0,
+    limit: 5
+  });
+  const specialJobTask = getApiResp(classifiedServices.getSpecial, {
+    offset: 0,
+    limit: 10,
+    category_id: 3
+  });
+  const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {
     offset: 0,
     limit: 6
   });
-  const recruiters = await recruiterServices.getRecruiters({
+  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, {
+    offset: 0,
+    limit: 6
+  });
+  const potentialCandidateTask = getApiResp(
+    candidateServices.getPotentialCandidates,
+    {
+      offset: 0,
+      limit: 6
+    }
+  );
+  const recruiterTask = getApiResp(recruiterServices.getRecruiters, {
     offset: 0,
     limit: 7
   });
+
+  const [
+    quickJobs,
+    banners,
+    specialJobs,
+    urgentJobs,
+    latestJobs,
+    potentialCandidates,
+    recruiters
+  ] = await Promise.all([
+    quickJobTask,
+    bannerTask,
+    specialJobTask,
+    urgentJobTask,
+    latestJobTask,
+    potentialCandidateTask,
+    recruiterTask
+  ]);
 
   return {
     menuConfig,

@@ -3,7 +3,7 @@ import { Constant, Resources } from "resources";
 import Meta from "components/common/seo/meta";
 import { convertObjectToParam, convertToObjectDefault } from "utils/common";
 import SlickStyle from "styles/slick";
-import { favoritesAll } from "utils/favorites";
+import { loadFavoriteClassifieds } from "utils/favorites";
 import { useRouter } from "next/router";
 import { classifiedServices, getCommonConfig } from "@/services";
 import { redirect } from "next/dist/server/api-utils";
@@ -11,7 +11,7 @@ import { Breadcrumb, SplitLine } from "@/components/common";
 import PostDetail from "@/components/post-detail";
 
 const Detail = props => {
-  favoritesAll();
+  loadFavoriteClassifieds();
   const router = useRouter();
 
   const [detail, setDetail] = useState(props.detail ?? {});

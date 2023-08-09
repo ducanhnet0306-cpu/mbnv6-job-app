@@ -134,19 +134,7 @@ export const TimeAndLocationItem = styled.div`
   color: #64646d;
 `;
 
-export const FavoriteIcon = styled.span`
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-image: url("/icons/heart-outline.svg");
-  background-position: center;
-  cursor: pointer;
+export const FavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 2;
-
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
-  }
 `;

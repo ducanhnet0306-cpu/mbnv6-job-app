@@ -1,3 +1,4 @@
+import { FavoriteIcon, favoriteType } from "@/components/common";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -174,17 +175,17 @@ const CandidateNameWrapper = styled.div`
     z-index: 1;
   }
 
-  .favorite {
-    position: relative;
-    z-index: 2;
-  }
-
   ${device.down.lg`
     span {
       font-size: 14px;
       line-height: 21px;
     }
   `}
+`;
+
+const FavoriteIconWrapper = styled.div`
+  position: relative;
+  z-index: 2;
 `;
 
 const DetailWrapper = styled.div`
@@ -259,21 +260,6 @@ const LocationItem = styled.span`
   background-color: #ecedef;
 `;
 
-const FavoriteIcon = styled.span`
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-image: url("/icons/heart-outline.svg");
-  background-position: center;
-  cursor: pointer;
-
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
-  }
-`;
-
 export const UrgentJobItem = item => (
   <PotentialCandidateCardWrapper>
     <DesktopWrapper>
@@ -292,7 +278,9 @@ export const UrgentJobItem = item => (
           <Link href={item.url}>
             <span className="full-name">{item.full_name}</span>
           </Link>
-          <FavoriteIcon className="favorite" />
+          <FavoriteIconWrapper>
+            <FavoriteIcon id={item.id} type={favoriteType.candidate} />
+          </FavoriteIconWrapper>
         </CandidateNameWrapper>
 
         <Detail label="Ngành nghề" value={item.job_types} />
