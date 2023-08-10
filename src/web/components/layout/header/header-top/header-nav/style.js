@@ -83,7 +83,7 @@ const IconLeft = styled.div`
   background: url(${props => props.url}) no-repeat;
 `;
 
-export const ButtonArrow = styled.button`
+const ButtonArrow = styled.button`
   cursor: pointer;
   width: 16px;
   height: 16px;

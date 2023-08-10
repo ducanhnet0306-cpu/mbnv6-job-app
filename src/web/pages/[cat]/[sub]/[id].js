@@ -24,7 +24,7 @@ const Detail = props => {
   }, [router]);
 
   const canonical = Resources.url.rootUrl + detail.url;
-  const imgDefaultSrc = `${Resources.images.staticUrl}/images/default-detail/category-${detail.category_id}.png`;
+  const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;
   const preloads = [];
   let firstImg = imgDefaultSrc;
   if (detail.images && detail.images.length > 0) {

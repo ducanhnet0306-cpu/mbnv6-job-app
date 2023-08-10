@@ -80,7 +80,7 @@ const BackgroundImage = styled.div`
     width: 72px !important;
     height: 72px !important;
     padding: 5px;
-    background-image: url('${Resources.images.staticUrl}/images/static/${props.category}-desktop.png');
+    background-image: url('${Resources.images.staticUrl}/images/${props.category}-desktop.png');
   `);
   }}
 
@@ -89,7 +89,7 @@ const BackgroundImage = styled.div`
     width: 56px !important;
     height: 56px !important;
     padding: 7px;
-    background-image: url('${Resources.images.staticUrl}/images/static/${props.category}-mobile.png');
+    background-image: url('${Resources.images.staticUrl}/images/${props.category}-mobile.png');
   `);
   }}
 `;

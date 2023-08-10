@@ -170,7 +170,7 @@ export const extraListingCover = item => {
 
   let cover =
     Resources.images.staticUrl +
-    `/images/default/category-${item.category_id}.png`;
+    `/images/category-${item.category_id}.png`;
   if (item.covers?.length > 0) {
     cover = item.covers[0];
   }

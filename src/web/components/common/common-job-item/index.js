@@ -23,7 +23,7 @@ const CommonJobItem = item => {
   } else {
     imgSrc =
       Resources.images.staticUrl +
-      `/images/default/category-${item.category_id}.png`;
+      `/images/category-${item.category_id}.png`;
   }
 
   return (

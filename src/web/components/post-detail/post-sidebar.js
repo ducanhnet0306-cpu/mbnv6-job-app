@@ -59,7 +59,7 @@ const PostSidebar = ({ detail }) => {
 
   const avatar =
     userInfo.image_url ??
-    `${Resources.icon.staticUrl}/images/account/avatar-default.png`;
+    `${Resources.icon.staticUrl}/images/avatar-default.png`;
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
   const grouped = detail.allow_message && detail.allow_call;
