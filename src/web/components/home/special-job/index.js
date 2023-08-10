@@ -13,11 +13,15 @@ import { useState } from "react";
 import { classifiedServices } from "@/services";
 
 const SpecialJob = ({ data }) => {
+  const [loading, setLoading] = useState(false);
+
   const [specialJobs, setSpecialJobs] = useState(
     data || { items: [], next_total: 0 }
   );
 
   const onViewMore = async () => {
+    setLoading(true);
+
     const resp = await classifiedServices.getSpecial({
       offset: specialJobs.items.length,
       limit: 10,
@@ -29,6 +33,8 @@ const SpecialJob = ({ data }) => {
         items: [...specialJobs.items, ...resp.data.items]
       });
     }
+
+    setLoading(false);
   };
 
   const { items, next_total } = specialJobs;
@@ -51,7 +57,7 @@ const SpecialJob = ({ data }) => {
           </SpecialJobList>
 
           {next_total > 0 && (
-            <SpecialJobViewMore onClick={onViewMore}>
+            <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
               {`Xem thêm ${numberWithDots(next_total)} tin`}
 
               <img src="/icons/special-down.svg" width={24} height={24} />

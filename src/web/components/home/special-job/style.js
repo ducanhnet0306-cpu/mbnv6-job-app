@@ -2,7 +2,7 @@ import { FavoriteClassifiedIcon } from "@/components/common";
 import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
-import { styled } from "styled-components";
+import { css, styled } from "styled-components";
 
 export const SpecialJobWrapper = styled.div`
   position: relative;
@@ -82,6 +82,12 @@ export const SpecialJobList = styled.div`
   column-gap: 8px;
 `;
 
+const disableButton = css`
+  background-color: var(--bg-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+`;
+
 export const SpecialJobViewMore = styled.button`
   display: flex;
   gap: 8px;
@@ -97,6 +103,8 @@ export const SpecialJobViewMore = styled.button`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
+
+  ${props => props.disabled && disableButton};
 `;
 
 const JobCardWrapper = styled.div`
@@ -251,8 +259,7 @@ export const SpecialJobItem = item => {
     imgSrc = item.covers[0];
   } else {
     imgSrc =
-      Resources.images.staticUrl +
-      `/images/category-${item.category_id}.png`;
+      Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
   }
 
   return (

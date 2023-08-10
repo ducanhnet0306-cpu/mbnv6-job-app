@@ -82,6 +82,8 @@ const GlobalStyle = createGlobalStyle`
   --gray30: #ecedef;
   --green-default: #23A95D;
   --blue70: #0B74E5;
+  --bg-disabled: #0000001F;
+  --text-disabled: #00000061;
 }
 
 
