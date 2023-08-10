@@ -36,8 +36,6 @@ const PostDetail = ({ detail, similars }) => {
   const [liked, setLiked] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
 
-  console.log("liked :>> ", liked);
-
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
   }, [detail, favoriteClassifieds]);
