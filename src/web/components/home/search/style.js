@@ -117,7 +117,7 @@ export const SearchButton = styled.button`
 export const Location = () => {
   return (
     <InputWrapper>
-      <img src="/icons/home-location.svg" width={24} height={24} />
+      <img src="/icons/search-location.svg" width={24} height={24} />
 
       <StyledSelect>
         <option>Toàn quốc</option>
