@@ -1,4 +1,4 @@
-import { FavoriteIcon } from "@/components/common";
+import { FavoriteClassifiedIcon } from "@/components/common";
 import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
@@ -264,7 +264,7 @@ export const SpecialJobItem = item => {
 
       <Cover>
         <FavoriteIconWrapper>
-          <FavoriteIcon id={item.id} />
+          <FavoriteClassifiedIcon id={item.id} />
         </FavoriteIconWrapper>
         <img className="cover" src={imgSrc} alt="cover" />
       </Cover>

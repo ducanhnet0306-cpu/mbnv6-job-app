@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Container, SplitLine } from "../common";
 import ImageSlide from "./image-slide";
 import PostSidebar from "./post-sidebar";
@@ -17,24 +17,40 @@ import {
 } from "./style";
 import { copyPhone } from "@/utils/common";
 import { Button } from "../common/form";
-import { useAppContext } from "@/context";
 import SimilarPost from "./similar-post";
 import Link from "next/link";
+import { useAppContext } from "@/context";
+import {
+  addFavoriteClassified,
+  deleteFavoriteClassified
+} from "@/utils/favorites";
 
 const PostDetail = ({ detail, similars }) => {
   const {
     state: {
-      user: { favorites }
-    }
+      user: { authorized, favoriteClassifieds }
+    },
+    dispatch
   } = useAppContext();
 
-  const liked = favorites.includes(detail.id);
-
+  const [liked, setLiked] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
 
-  const onLike = () => {};
+  console.log("liked :>> ", liked);
 
-  const onShare = () => {};
+  useEffect(() => {
+    setLiked(favoriteClassifieds.includes(detail.id));
+  }, [detail, favoriteClassifieds]);
+
+  const onLike = () => {
+    liked
+      ? deleteFavoriteClassified(detail.id, authorized, dispatch)
+      : addFavoriteClassified(detail.id, authorized, dispatch);
+  };
+
+  const onShare = () => {
+    console.log("share");
+  };
 
   const onReport = () => {};
 
@@ -189,15 +205,15 @@ const PostDetail = ({ detail, similars }) => {
             </div>
 
             <ButtonWrapper>
-              <Button onclick={onLike} mobileSize="medium">
+              <Button onClick={onLike} mobileSize="medium">
                 <img alt="save" src="/icons/favorite.svg" />
                 <span>{liked ? "Đã lưu tin" : "Lưu tin"}</span>
               </Button>
-              <Button onclick={onShare} mobileSize="medium">
+              <Button onClick={onShare} mobileSize="medium">
                 <img alt="share" src="/icons/share-arrow.svg" />
                 <span>Chia sẻ</span>
               </Button>
-              <Button onclick={onReport} mobileSize="medium">
+              <Button onClick={onReport} mobileSize="medium">
                 <img alt="report" src="/icons/report.svg" />
                 <span>Báo vi phạm</span>
               </Button>

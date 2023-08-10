@@ -1,6 +1,6 @@
 import Link from "next/link";
 import styled from "styled-components";
-import { Container, FavoriteIcon } from "components/common";
+import { Container, FavoriteClassifiedIcon } from "components/common";
 import { device } from "styles/break-points";
 import { extraListingCover } from "@/utils/common";
 
@@ -227,7 +227,7 @@ export const JobItem = ({ item, isUrgent, hasSplit }) => (
           </JobItemLocationAndTime>
 
           <FavoriteIconWrapper>
-            <FavoriteIcon id={item.id} />
+            <FavoriteClassifiedIcon id={item.id} />
           </FavoriteIconWrapper>
         </JobItemExtra>
       </JobItemContent>
@@ -588,7 +588,7 @@ const SpecialJobTimeAndLocation = item => (
     </SpecialJobTimeAndLocationItem>
 
     <SpecialJobFavoriteIconWrapper>
-      <FavoriteIcon id={item.id} />
+      <FavoriteClassifiedIcon id={item.id} />
     </SpecialJobFavoriteIconWrapper>
   </>
 );

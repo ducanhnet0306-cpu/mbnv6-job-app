@@ -4,6 +4,9 @@ import { userAction } from "@/context/actions/user-action";
 import { Constant } from "@/resources";
 import { userServices } from "@/services";
 import { useEffect } from "react";
+import { toast } from "react-toastify";
+
+export const favoriteType = { candidate: 1, classified: 2 };
 
 export const loadFavoriteClassifieds = () => {
   const {
@@ -81,4 +84,138 @@ export const loadFavoriteCandidates = () => {
       getLocalFavorites();
     }
   }, [authorized]);
+};
+
+export const addFavoriteClassified = async (
+  classified_id,
+  authorized,
+  dispatch
+) => {
+  let success = false;
+
+  if (authorized) {
+    const resp = await userServices.addFavoriteClassified({ classified_id });
+    if (resp.success) {
+      success = true;
+      toast.success(resp.data.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+  } else {
+    addLocalFavorite(classified_id, favoriteType.classified);
+    success = true;
+    toast.success(Constant.favorites.add_classified);
+  }
+
+  if (success) {
+    dispatch({
+      type: userAction.ADD_FAVORITE_CLASSIFIED,
+      payload: { classified_id }
+    });
+  }
+};
+
+export const deleteFavoriteClassified = async (id, authorized, dispatch) => {
+  let success = false;
+
+  if (authorized) {
+    const resp = await userServices.deleteFavoriteClassified({ id });
+    if (resp.success) {
+      success = true;
+      toast.success(resp.data.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+  } else {
+    deleteLocalFavorite(id, favoriteType.classified);
+    success = true;
+    toast.success(Constant.favorites.delete_classified);
+  }
+
+  if (success) {
+    dispatch({
+      type: userAction.DELETE_FAVORITE_CLASSIFIED,
+      payload: { classified_id: id }
+    });
+  }
+};
+
+export const addFavoriteCandidate = async (id, authorized, dispatch) => {
+  let success = false;
+
+  if (authorized) {
+    const resp = await userServices.addFavoriteCandidate({ id });
+    if (resp.success) {
+      success = true;
+      toast.success(resp.data.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+  } else {
+    addLocalFavorite(id, favoriteType.candidate);
+    success = true;
+    toast.success(Constant.favorites.add_candidate);
+  }
+
+  if (success) {
+    dispatch({
+      type: userAction.ADD_FAVORITE_CANDIDATE,
+      payload: { id }
+    });
+  }
+};
+
+export const deleteFavoriteCandidate = async (id, authorized, dispatch) => {
+  let success = false;
+
+  if (authorized) {
+    const resp = await userServices.deleteFavoriteCandidate({ id });
+    if (resp.success) {
+      success = true;
+      toast.success(resp.data.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+  } else {
+    deleteLocalFavorite(id, favoriteType.candidate);
+    success = true;
+    toast.success(Constant.favorites.delete_candidate);
+  }
+
+  if (success) {
+    dispatch({
+      type: userAction.DELETE_FAVORITE_CANDIDATE,
+      payload: { id }
+    });
+  }
+};
+
+const addLocalFavorite = (id, type) => {
+  const key =
+    type === favoriteType.classified
+      ? Constant.storageKey.favorite_classifieds
+      : Constant.storageKey.favorite_candidates;
+  const favorites = storage.getCache(key);
+  let newFavorites = [];
+  if (!favorites) {
+    newFavorites.push(id);
+  } else {
+    newFavorites = [...favorites, id];
+  }
+
+  storage.setCache(key, newFavorites);
+};
+
+const deleteLocalFavorite = (id, type) => {
+  const key =
+    type === favoriteType.classified
+      ? Constant.storageKey.favorite_classifieds
+      : Constant.storageKey.favorite_candidates;
+  const favorites = storage.getCache(key);
+  let newFavorites = [];
+  if (favorites?.length > 0) {
+    newFavorites = favorites.filter(f => f !== id);
+  }
+
+  storage.setCache(key, newFavorites);
 };

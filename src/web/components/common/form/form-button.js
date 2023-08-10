@@ -198,7 +198,8 @@ Button.propTypes = {
   spinner: PropTypes.bool,
   disabled: PropTypes.bool,
   desktopSize: PropTypes.string,
-  mobileSize: PropTypes.string
+  mobileSize: PropTypes.string,
+  onClick: PropTypes.func
 };
 
 Button.defaultProps = {

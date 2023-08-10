@@ -1,4 +1,4 @@
-import { FavoriteIcon, favoriteType } from "@/components/common";
+import { FavoriteClassifiedIcon } from "@/components/common";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -283,7 +283,7 @@ export const UrgentJobItem = item => (
           </TimeAndLocationWrapper>
 
           <FavoriteIconWrapper>
-            <FavoriteIcon id={item.id} />
+            <FavoriteClassifiedIcon id={item.id} />
           </FavoriteIconWrapper>
         </JobExtend>
       </Content>
@@ -303,7 +303,7 @@ export const UrgentJobItem = item => (
       </TimeAndLocationWrapper>
 
       <FavoriteIconWrapper>
-        <FavoriteIcon id={item.id} />
+        <FavoriteClassifiedIcon id={item.id} />
       </FavoriteIconWrapper>
     </JobExtend>
   </UrgentJobCardWrapper>

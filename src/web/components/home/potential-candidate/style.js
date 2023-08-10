@@ -1,4 +1,4 @@
-import { FavoriteIcon, favoriteType } from "@/components/common";
+import { FavoriteCandidateIcon } from "@/components/common";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -279,7 +279,7 @@ export const UrgentJobItem = item => (
             <span className="full-name">{item.full_name}</span>
           </Link>
           <FavoriteIconWrapper>
-            <FavoriteIcon id={item.id} type={favoriteType.candidate} />
+            <FavoriteCandidateIcon id={item.id} />
           </FavoriteIconWrapper>
         </CandidateNameWrapper>
 

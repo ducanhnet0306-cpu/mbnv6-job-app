@@ -266,10 +266,10 @@ export const ShareButton = styled(RoundedButton)`
 
 export const LikeButton = styled(RoundedButton)`
   background-image: url("/icons/heart-white.svg");
-  background-color: ${props => (props.liked ? "var(--default)" : "#dadcdfb2")};
+  background-color: ${props => (props.liked ? "#FF641E" : "#dadcdfb2")};
 
   &:hover {
-    background-color: ${props => (props.liked ? "#3d83f4" : "#dadcdf")};
+    background-color: ${props => (props.liked ? "#f99d75" : "#dadcdf")};
   }
 `;
 

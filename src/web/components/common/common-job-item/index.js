@@ -14,7 +14,7 @@ import {
   FavoriteIconWrapper
 } from "./style";
 import { Resources } from "@/resources";
-import FavoriteIcon from "../favorite-icon";
+import { FavoriteClassifiedIcon } from "../favorite-icon";
 
 const CommonJobItem = item => {
   let imgSrc = "";
@@ -70,7 +70,7 @@ const RenderExtend = ({ item, className }) => (
       </TimeAndLocationItem>
     </TimeAndLocationWrapper>
     <FavoriteIconWrapper>
-      <FavoriteIcon id={item.id} />
+      <FavoriteClassifiedIcon id={item.id} />
     </FavoriteIconWrapper>
   </JobExtend>
 );
