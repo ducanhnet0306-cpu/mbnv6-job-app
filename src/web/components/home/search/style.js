@@ -4,7 +4,8 @@ import styled from "styled-components";
 export const HomeSearchWrapper = styled.div`
   display: flex;
   height: 320px;
-  background-image: url(${props => props.cover});
+  background: url(${props => props.cover}) no-repeat;
+  background-size: cover;
 
   @media (max-width: ${size.lg}px) {
     height: 295px;

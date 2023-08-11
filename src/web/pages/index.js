@@ -42,8 +42,8 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/297/a0308993db3f4b9397641f213bc075d7.png"
-        coverMobile="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/364/410cc3d20c1148238fdd4947db24864a.png"
+        cover="/images/bg-search-desktop.png"
+        coverMobile="/images/bg-search-mobile.png"
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
