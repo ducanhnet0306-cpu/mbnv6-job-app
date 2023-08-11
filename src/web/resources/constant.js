@@ -32,5 +32,7 @@ export const Constant = {
     delete_classified: "Xóa tin yêu thích thành công",
     add_candidate: "Lưu ứng viên yêu thích thành công",
     delete_candidate: "Xóa ứng viên yêu thích thành công"
-  }
+  },
+  /** Category id cho `viec-lam/viec-tim-nguoi`. */
+  catId: 3
 };

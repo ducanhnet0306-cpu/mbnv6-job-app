@@ -10,7 +10,8 @@ import {
   SpecialJobWrapper,
   SpecialJobItem,
   QuickLinkCreateCV,
-  ViewMoreButton
+  ViewMoreButton,
+  SilimarList
 } from "./style";
 import { Constant } from "resources";
 import { SplitLine } from "@/components/common";
@@ -20,10 +21,39 @@ const SortBy = { default: "default", urgent: "urgent", company: "company" };
 
 const QuickLinkCreateCVIndex = 9;
 
+export const SpecialJob = ({ specials }) => (
+  <SpecialJobWrapper>
+    {specials.map(item => (
+      <SpecialJobItem key={item.id} {...item} />
+    ))}
+  </SpecialJobWrapper>
+);
+
+export const Similar = ({ similars = [] }) => {
+  const showSimilar = similars.length > 0;
+  if (!showSimilar) return null;
+
+  return (
+    <SimilarWrapper>
+      <h2 className="panel-title">Có thể bạn đang tìm</h2>
+
+      <SilimarList>
+        {similars.map(item => (
+          <JobItem
+            key={item.id}
+            item={item}
+            isUrgent={item.is_urgent}
+            hasSplit={false}
+            mobileHasBorder
+          />
+        ))}
+      </SilimarList>
+    </SimilarWrapper>
+  );
+};
+
 const ListingPosting = ({ classifieds, similars, specials, total }) => {
   const [sortBy, setSortBy] = useState(SortBy.default);
-
-  const showSimilar = classifieds.length <= 5 && similars.length > 0;
 
   const onChangeSortBy = sortBy => {
     setSortBy(sortBy);
@@ -61,11 +91,7 @@ const ListingPosting = ({ classifieds, similars, specials, total }) => {
         </SortByRadioWrapper>
       </SortByWrapper>
 
-      <SpecialJobWrapper>
-        {specials.map(item => (
-          <SpecialJobItem key={item.id} {...item} />
-        ))}
-      </SpecialJobWrapper>
+      <SpecialJob specials={specials} />
 
       <SplitLine heightMobile={8} heightDesktop={8} />
 
@@ -100,16 +126,7 @@ const ListingPosting = ({ classifieds, similars, specials, total }) => {
         )}
       </JobListWrapper>
 
-      {showSimilar && (
-        <SimilarWrapper>
-          <div className="title-similar">
-            <h2 className="title-title">Có thể bạn đang tìm</h2>
-          </div>
-          {similars.map(item => (
-            <JobItem key={item.id} item={item} />
-          ))}
-        </SimilarWrapper>
-      )}
+      <Similar similars={similars} />
     </JobContainer>
   );
 };

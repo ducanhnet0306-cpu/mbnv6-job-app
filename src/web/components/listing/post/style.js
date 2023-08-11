@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styled from "styled-components";
 import { Container, FavoriteClassifiedIcon } from "components/common";
-import { device } from "styles/break-points";
+import { device, size } from "styles/break-points";
 import { extraListingCover } from "@/utils/common";
 
 export const JobContainer = styled(Container)``;
@@ -49,10 +49,15 @@ const JobItemWrapper = styled.div`
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
   }
 
-  ${device.down.lg`
-    border-radius: 0;
-    border: none;
-`}
+  @media (max-width: ${size.lg}px) {
+    border: ${props =>
+      props.mobileHasBorder
+        ? props.isUrgent
+          ? "solid 1px #B7EFC3"
+          : "solid 1px #DADCDF"
+        : "none"};
+    border-radius: ${props => (props.mobileHasBorder ? "4px" : "0")};
+  }
 `;
 
 const JobItemContent = styled.div`
@@ -183,9 +188,9 @@ const SplitLine = styled.div`
   `}
 `;
 
-export const JobItem = ({ item, isUrgent, hasSplit }) => (
+export const JobItem = ({ item, isUrgent, hasSplit, mobileHasBorder }) => (
   <>
-    <JobItemWrapper isUrgent={isUrgent}>
+    <JobItemWrapper isUrgent={isUrgent} mobileHasBorder={mobileHasBorder}>
       <JobItemContent>
         <JobItemMain>
           <JobItemCover isUrgent={isUrgent}>
@@ -286,36 +291,36 @@ export const QuickLinkCreateCV = () => (
 );
 
 export const SimilarWrapper = styled.div`
-  width: 100%;
-  .title-similar {
-    ${device.up.lg`
-      border-top-left-radius: 8px;
-      border-top-right-radius: 8px;
-    `}
-    border: 1px solid var(--cement-lighter);
-    padding: 16px;
-    border-bottom: 4px solid var(--cement-lightest);
-    background-color: var(--state-white);
-    .title-title {
-      color: var(--cement-darkest);
-      font-size: 20px;
-      line-height: 30px;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
-    }
+  background-color: var(--state-white);
+  border-radius: 2px;
+  padding: 16px;
+
+  h2.panel-title {
+    margin-bottom: 16px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 32px;
+    color: var(--cement-darkest);
   }
 
   ${device.down.lg`
-    .title-title {
+    padding: 16px 8px;
+
+    h2.panel-title {
       font-size: 18px;
-      padding: 0 10px;
+      line-height: 27px;
     }
   `}
 `;
 
-export const NotFoundWrapper = styled(Container)`
-  padding: 64px 0;
+export const SilimarList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  ${device.down.lg`
+    gap: 8px;
+  `}
 `;
 
 export const SortByWrapper = styled.div`

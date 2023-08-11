@@ -1,7 +1,6 @@
 import { Constant } from "resources";
 import {
   convertObjectToObjectByID,
-  convertObjectToParam,
   convertObjectToParamByID,
   convertObjectToParamSeo,
   convertFilterValues,
@@ -66,7 +65,17 @@ ListingLevelN.getInitialProps = async ({ query }) => {
   }
 
   if (!filterResult.filters) {
-    return { notfound: true };
+    const specialResp = await classifiedServices.getSpecial({
+      offset: 0,
+      category_id: Constant.catId
+    });
+    const specials = specialResp.success ? specialResp.data : null;
+    return {
+      menuConfig,
+      footer: commonConfig.footer,
+      notfound: true,
+      specials
+    };
   }
 
   let listingConfig = {};
@@ -79,7 +88,7 @@ ListingLevelN.getInitialProps = async ({ query }) => {
       param: convertObjectToParamByID(filters)
     });
     const classifiedTask = getApiResp(classifiedServices.getClassified, {
-      param: convertObjectToParam(objFilter),
+      ...objFilter,
       offset: 0,
       sort: 0,
       limit: 20

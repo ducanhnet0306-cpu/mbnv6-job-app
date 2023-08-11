@@ -8,11 +8,24 @@ export const classifiedServices = {
     return getCache(url, () => publicApi(url));
   },
   getClassified: async p => {
-    const url = `https://api-v6.muaban.net/listing/v1/classifieds/listing?${p.param}&limit=${p.limit}&offset=${p.offset}`;
+    const url = `https://api-v6.muaban.net/listing/v1/classifieds/listing?${query.stringify(
+      p
+    )}`;
     var resp = await getCache(url, () => publicApi(url));
-    if (resp.success) {
+    if (resp.success && resp.data.items.length > 0) {
       var mockup = { ...resp };
       mockup.data.items = resp.data.items.map((item, index) => ({
+        ...item,
+        recruiter_verified: index % 2 === 0,
+        recruiter_name: "CTCP MBN",
+        salary_display: "9 triệu/ tháng",
+        is_urgent: index % 2 === 0
+      }));
+      return mockup;
+    }
+    if (resp.success && resp.data.similars.length > 0) {
+      var mockup = { ...resp };
+      mockup.data.similars = resp.data.similars.map((item, index) => ({
         ...item,
         recruiter_verified: index % 2 === 0,
         recruiter_name: "CTCP MBN",

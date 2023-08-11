@@ -1,64 +1,50 @@
-import styled from "styled-components"
-import { device } from "styles/break-points"
+import styled from "styled-components";
+import { device } from "styles/break-points";
 
 export const ContentClassifiedEmpty = styled.div`
   display: flex;
-  flex-direction: row;
+  gap: 16px;
   align-items: center;
-  background: #FFF1EB;
-  border-radius: 8px;
-  img {
-    margin-right: 16px;
-    width: 80px;
-    height: 80px;
-  }
-  ${props => {
-    if(props.isEmpty) {
-      return device.up.lg`
-        margin-top: 8px;
-      `
-    }
-  }}
-  ${device.up.lg`
-    padding: 16px;
-    margin-bottom: 16px;
-  `}
+  padding: 16px;
+  margin: 8px 0;
+  border-radius: 4px;
+  background-color: var(--state-white);
+
   ${device.down.lg`
+    padding: 8px 16px;
+    gap: 8px;
+    
     img {
-      margin-right: 10px;
-      width: 60px;
-      height: 60px;
+      width: 98px;
+      height: 98px;
     }
   `}
-`
+`;
+
 export const ExpireText = styled.p`
   margin-top: 12px;
-  color: #C8152B;
+  color: #c8152b;
   font-size: 16px;
-`
+`;
 
 export const EmptyText = styled.div`
-  margin-top: 12px;
+  color: var(--cement-darkest);
+  font-size: 15px;
+
   h3 {
-    line-height: 24px;
-    font-size: 17px;
-    color: var(--cement-darkest);
+    line-height: 22.5px;
+
     font-weight: 700;
+    margin-bottom: 6px;
   }
-  span {
-    font-size : 15px;
-    color: var(--cement-darkest);
-    line-height: 22px;
-    display: inline-block;
-    margin-top: 4px;
-  }
+
   ${device.down.lg`
+    font-size: 14px;
+    line-height: 21px;
+
     h3 {
-      font-size: 18px;
-    }
-    span {
       font-size: 14px;
-      line-height: 20px;
+      line-height: 21px;
     }
   `}
-`
+`;

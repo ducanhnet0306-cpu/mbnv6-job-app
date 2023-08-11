@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { loadFavoriteClassifieds } from "@/utils/favorites";
-import { convertObjectToObjectByID } from "@/utils/common";
 import { Breadcrumb, Container, SplitLine } from "../common";
 import Meta from "../common/seo/meta";
 import SlickStyle from "@/styles/slick";
@@ -12,12 +11,11 @@ import {
 } from "./style";
 import { Constant } from "@/resources";
 import ClassifiedNote from "./note";
-import ListingPosting from "./post";
+import ListingPosting, { Similar, SpecialJob } from "./post";
 import ListingQuickLink from "./quicklink";
 import SEO from "../common/seo";
 import ListingTag from "./tag";
 import ListingLink from "./link";
-import { NotFoundWrapper } from "./post/style";
 
 const ListingBase = props => {
   loadFavoriteClassifieds();
@@ -35,9 +33,6 @@ const ListingBase = props => {
   const [quickLinks, setQuickLinks] = useState(quicklink);
 
   /* Record filter */
-  const [recordFilter, setRecordFilter] = useState(
-    convertObjectToObjectByID(props.filterResult?.filters)
-  );
   const [resultsFilterList, setResultsFilterList] = useState(
     filterResult ?? {
       url: "",
@@ -56,7 +51,6 @@ const ListingBase = props => {
     setSeoData(seo);
     setQuickLinks(quicklink);
 
-    setRecordFilter(convertObjectToObjectByID(filterResult.filters));
     setResultsFilterList(filterResult);
   }, [props.id]);
 
@@ -72,8 +66,14 @@ const ListingBase = props => {
     resultsFilterList.links?.length > 0;
 
   if (props.notfound) {
-    return renderNotFound();
+    return (
+      <Container>
+        <ClassifiedNote status="404" />
+      </Container>
+    );
   }
+
+  const empty = classifiedList.items.length === 0;
 
   return (
     <>
@@ -104,16 +104,22 @@ const ListingBase = props => {
               />
             )}
 
-            {classifiedList.total === 0 && (
-              <ClassifiedNote status="empty" searchTerm={recordFilter.q} />
+            {empty ? (
+              <>
+                <ClassifiedNote status="empty" />
+                <SpecialJob specials={specialList.items} />
+                <Similar similars={classifiedList.similars} />
+              </>
+            ) : (
+              <>
+                <ListingPosting
+                  classifieds={classifiedList.items}
+                  similars={classifiedList.similars}
+                  specials={specialList.items}
+                  total={classifiedList.total}
+                />
+              </>
             )}
-
-            <ListingPosting
-              classifieds={classifiedList.items}
-              similars={classifiedList.similars}
-              specials={specialList.items}
-              total={classifiedList.total}
-            />
           </ListingMain>
 
           <ListingSidebar>
@@ -132,14 +138,8 @@ const ListingBase = props => {
 };
 
 ListingBase.defaultProps = {
-  classified: { total: 0, items: [] }
+  classified: { total: 0, items: [] },
+  specials: { total: 0, items: [] }
 };
 
-const renderNotFound = () => {
-  return (
-    <NotFoundWrapper>
-      <ClassifiedNote status="404" />
-    </NotFoundWrapper>
-  );
-};
 export default ListingBase;

@@ -58,7 +58,7 @@ ListingLevel1.getInitialProps = async ({ query }) => {
   }
 
   if (!filterResult.filters) {
-    return { notfound: true };
+    return { menuConfig, footer: commonConfig.footer, notfound: true };
   }
 
   let listingConfig = {};
