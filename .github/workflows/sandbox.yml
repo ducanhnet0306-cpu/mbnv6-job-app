@@ -1,0 +1,33 @@
+name: Sandbox
+concurrency: sandbox_environment
+on:
+  push:
+    branches:
+      - 'sandbox'
+
+env:
+  REGISTRY: mbcr.muaban.net
+  IMAGE_NAME: mbnv6_job_app_sandbox
+
+jobs:
+  build:
+    runs-on: [self-hosted, sandbox]
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 16
+          registry-url: https://npm.pkg.github.com/
+      - name: Docker build
+        run: |
+          cp /ansible/deployments/.env.sandbox.local ./src/web/.env.local
+          docker build --tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest -f ./src/web/Dockerfile .
+      - name: Push Image
+        run: |
+          docker login ${{ env.REGISTRY }} -u ${{secrets.MBN_USER}} -p ${{secrets.MBN_TOKEN}}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+      - name: Clean up
+        run: |
+          docker system prune -f
+          docker logout ${{ env.REGISTRY }}
