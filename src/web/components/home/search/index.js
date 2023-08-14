@@ -8,7 +8,6 @@ import {
   SearchButton,
   Sologan
 } from "./style";
-import BackgroundImageStatic from "../../common/background-image";
 import Link from "next/link";
 
 const HomeSearch = ({ cover, coverMobile }) => {
@@ -22,14 +21,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
             placeholder="Nhập tên công việc, công ty..."
             value={input.keyword}
             onChange={e => setInput({ ...input, keyword: e.target.value })}
-            icon={
-              <BackgroundImageStatic
-                className="search-icon"
-                widthSize="24px"
-                heightSize="24px"
-                position="-548px -109px"
-              />
-            }
+            icon={<img src="/icons/search.svg" />}
           />
 
           <Location />

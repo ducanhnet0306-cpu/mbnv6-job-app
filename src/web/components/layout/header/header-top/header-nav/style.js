@@ -83,7 +83,7 @@ const IconLeft = styled.div`
   background: url(${props => props.url}) no-repeat;
 `;
 
-export const ButtonArrow = styled.button`
+const ButtonArrow = styled.button`
   cursor: pointer;
   width: 16px;
   height: 16px;
@@ -203,12 +203,12 @@ export const ButtonRouting = styled.button`
   align-items: center;
   position: relative;
   height: 40px;
-  background-color: #084ab9;
-  border: solid 1px #084ab9;
+  background-color: var(--default);
+  border: solid 1px var(--default);
   border-radius: 8px;
   padding: 8px 16px;
 
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 700;
   font-size: 15px;
   line-height: 22.5px;
@@ -220,7 +220,7 @@ export const ButtonRouting = styled.button`
 
 export const OutlineButtonRouting = styled(ButtonRouting)`
   border-color: rgba(0, 0, 0, 0.2);
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   color: #212325;
 `;
 
@@ -235,6 +235,9 @@ export const TopbarIcon = styled.span`
   border-radius: 40px;
   padding: 8px;
   background-color: #ecedef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 export const UserWrapper = styled.div`

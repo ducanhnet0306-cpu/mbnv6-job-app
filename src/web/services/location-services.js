@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { isBrowser, getCache } from "./cache";
+import { getCache } from "./cache";
 import { publicApi } from "./api";
+import { isBrowser } from "@/utils/common";
 
 export const locationServices = {
   getCities: () => {
@@ -8,8 +9,6 @@ export const locationServices = {
       return { success: true, response: window._cities };
     }
     const url = "/listing/v1/cities/config";
-    return getCache(url, () =>
-      publicApi(url)
-    );
+    return getCache(url, () => publicApi(url));
   }
 };

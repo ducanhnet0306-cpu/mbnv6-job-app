@@ -1,27 +1,25 @@
-import BackgroundImageStatic from "components/common/background-image";
 import { SearchButton, SearchInner, SearchInput, SearchWrapper } from "./style";
 
 const HeaderSearch = ({ config }) => {
-
   return (
     <SearchWrapper config={config}>
       <SearchInner>
         <SearchInput>
-          <BackgroundImageStatic
+          <img
+            src="/icons/search.svg"
             className="search-icon"
-            widthSize="24px"
-            heightSize="24px"
-            position="-548px -109px"
+            width="24px"
+            height="24px"
           />
           <input type="text" placeholder="Tìm kiếm" />
         </SearchInput>
         <SearchButton>
           <span>Tìm ngay</span>
-          <BackgroundImageStatic
+          <img
+            src="/icons/search-white.svg"
             className="mobile-search-icon"
-            widthSize="20px"
-            heightSize="20px"
-            position="-550px -109px"
+            width="20px"
+            height="20px"
           />
         </SearchButton>
       </SearchInner>

@@ -1,11 +1,11 @@
 import { device, size } from "styles/break-points";
-import BackgroundImageStatic from "../../common/background-image";
 import styled from "styled-components";
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
   height: 320px;
-  background-image: url(${props => props.cover});
+  background: url(${props => props.cover}) no-repeat;
+  background-size: cover;
 
   @media (max-width: ${size.lg}px) {
     height: 295px;
@@ -69,6 +69,7 @@ const InputWrapper = styled.div`
 `;
 
 const StyledInput = styled.input`
+  height: 100%;
   width: 100%;
   font-size: 16px;
   color: #b1b3b5;
@@ -106,7 +107,7 @@ export const SearchButton = styled.button`
   justify-content: center;
   padding: 8px 16px;
   color: #fff;
-  background-color: #084ab9;
+  background-color: var(--default);
   border-radius: 8px;
 
   font-weight: 700;
@@ -117,21 +118,13 @@ export const SearchButton = styled.button`
 export const Location = () => {
   return (
     <InputWrapper>
-      <BackgroundImageStatic
-        className="search-icon"
-        widthSize="24px"
-        heightSize="24px"
-        position="-18px -69px"
-      />
+      <img src="/icons/search-location.svg" width={24} height={24} />
+
       <StyledSelect>
         <option>Toàn quốc</option>
       </StyledSelect>
-      <BackgroundImageStatic
-        className="search-icon"
-        widthSize="24px"
-        heightSize="24px"
-        position="-18px -17px"
-      />
+
+      <img src="/icons/chevron-down.svg" width={24} height={24} />
     </InputWrapper>
   );
 };

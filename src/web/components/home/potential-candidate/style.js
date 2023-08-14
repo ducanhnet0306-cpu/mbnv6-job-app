@@ -1,5 +1,4 @@
-import BackgroundImageStatic from "@/components/common/background-image";
-import { Resources } from "@/resources";
+import { FavoriteCandidateIcon } from "@/components/common";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -46,7 +45,7 @@ export const PotentialCandidateViewMore = styled.button`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: #084ab9;
+  color: var(--default);
 `;
 
 export const PotentialCandidateTitle = styled.h2`
@@ -100,7 +99,7 @@ const Cover = styled.div`
   height: 118px;
   position: relative;
 
-  img {
+  img.avatar {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -122,7 +121,7 @@ const GoodCandidateBadge = styled.div`
   justify-content: center;
   gap: 4px;
   border-radius: 0 0 4px 4px;
-  background-color: #084ab9;
+  background-color: var(--default);
   padding: 2px;
 
   position: absolute;
@@ -176,17 +175,17 @@ const CandidateNameWrapper = styled.div`
     z-index: 1;
   }
 
-  .favorite {
-    position: relative;
-    z-index: 2;
-  }
-
   ${device.down.lg`
     span {
       font-size: 14px;
       line-height: 21px;
     }
   `}
+`;
+
+const FavoriteIconWrapper = styled.div`
+  position: relative;
+  z-index: 2;
 `;
 
 const DetailWrapper = styled.div`
@@ -261,32 +260,14 @@ const LocationItem = styled.span`
   background-color: #ecedef;
 `;
 
-const FavoriteIcon = styled.span`
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
-  }
-`;
-
 export const UrgentJobItem = item => (
   <PotentialCandidateCardWrapper>
     <DesktopWrapper>
       <Cover>
-        <img src={item.avatar} alt="avatar" />
+        <img className="avatar" src={item.avatar} alt="avatar" />
 
         <GoodCandidateBadge>
-          <BackgroundImageStatic
-            widthSize="16px"
-            heightSize="16px"
-            position="-675px -182px"
-          />
+          <img src="/icons/good-candidate.svg" width={16} height={16} />
 
           <span>Hồ sơ tốt</span>
         </GoodCandidateBadge>
@@ -297,7 +278,9 @@ export const UrgentJobItem = item => (
           <Link href={item.url}>
             <span className="full-name">{item.full_name}</span>
           </Link>
-          <FavoriteIcon className="favorite" />
+          <FavoriteIconWrapper>
+            <FavoriteCandidateIcon id={item.id} />
+          </FavoriteIconWrapper>
         </CandidateNameWrapper>
 
         <Detail label="Ngành nghề" value={item.job_types} />

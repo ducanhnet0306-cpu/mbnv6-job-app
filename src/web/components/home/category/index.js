@@ -6,7 +6,7 @@ const Category = () => {
   return (
     <Container>
       <CategoryWrapper>
-        <Link href="/job">
+        <Link href="/viec-lam/viec-tim-nguoi">
           <CardCategory className="job">
             <div className="icon-background" />
             <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />

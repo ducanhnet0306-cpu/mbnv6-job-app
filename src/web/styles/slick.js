@@ -160,7 +160,6 @@ const SlickStyle = createGlobalStyle`
   outline: none;
   background: transparent;
   opacity: .85;
-  background: url(${Resources.icon.backgroundIcons}) center no-repeat;
   background-color: var(--state-white);
   box-shadow: 0px 1px 4px 0px #00000033;
   z-index: 1;
@@ -184,12 +183,17 @@ const SlickStyle = createGlobalStyle`
 .slick-prev
 {
   left: -21px;
-  background-position: -368px -233px;
+  &::after {
+    content:  url('/icons/arrow-left.svg');
+  }
 }
 .slick-next
 {
   right: -21px;
-  background-position: -320px -233px;
+
+  &::after {
+    content:  url('/icons/arrow-right.svg');
+  }
 }
 
 /* Dots */

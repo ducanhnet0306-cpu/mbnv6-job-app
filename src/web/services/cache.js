@@ -5,8 +5,7 @@ import {
   footerServices,
   locationServices
 } from "./";
-
-export const isBrowser = typeof window !== "undefined";
+import { isBrowser } from "@/utils/common";
 
 const options = {
   max: 1000,
@@ -14,7 +13,7 @@ const options = {
   allowStale: true,
   updateAgeOnGet: false,
   updateAgeOnHas: false,
-  fetch: async (key, staleValue, { options, signal }) => { }
+  fetchMethod: async (key, staleValue, { options, signal }) => {}
 };
 
 const cache = new LRUCache(options);
@@ -62,5 +61,10 @@ export async function getCommonConfig() {
     citiesTask
   ]);
 
-  return { config: config.data, footer: footer.data, categories: categories.data, cities: cities.data };
+  return {
+    config: config.data,
+    footer: footer.data,
+    categories: categories.data,
+    cities: cities.data
+  };
 }

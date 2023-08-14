@@ -9,7 +9,6 @@ import {
   Divider
 } from "./style";
 import { numberWithDots } from "@/utils/common";
-import BackgroundImageStatic from "@/components/common/background-image";
 
 const Recruiter = ({ title, items, next_total }) => (
   <Container>
@@ -31,11 +30,7 @@ const Recruiter = ({ title, items, next_total }) => (
       {next_total > 0 && (
         <RecruiterViewMore>
           {`Xem thêm ${numberWithDots(next_total)} doanh nghiệp`}
-          <BackgroundImageStatic
-            widthSize="24px"
-            heightSize="24px"
-            position="-41px -16px"
-          />
+          <img src="/icons/arrow-right-green.svg" />
         </RecruiterViewMore>
       )}
     </RecruiterWrapper>

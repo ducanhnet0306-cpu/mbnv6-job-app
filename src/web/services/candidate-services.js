@@ -16,6 +16,6 @@ export const candidateServices = {
           "https://stagingcdn.muaban.net/banners/2022/12/05/139/eb99c772ec504729959a9fe35a6a4de9.jpg"
       });
     }
-    return { total: 20, next_total: 12345, items };
+    return { success: true, data: { total: 20, next_total: 12345, items } };
   }
 };
