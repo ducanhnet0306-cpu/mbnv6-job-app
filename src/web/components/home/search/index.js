@@ -88,7 +88,9 @@ const HomeSearch = ({ cover, coverMobile }) => {
             )}
           </InputWrapper>
 
-          <Location value={input.location} setValue={setInput} />
+          <InputWrapper>
+            <Location value={input.location} setValue={setInput} />
+          </InputWrapper>
 
           <SearchButton>Tìm ngay</SearchButton>
         </FilterWrapper>

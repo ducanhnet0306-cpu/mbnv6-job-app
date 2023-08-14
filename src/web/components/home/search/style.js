@@ -293,11 +293,10 @@ export const Location = (props) => {
 
   const handleBack = () => {
     setExpand(null)
-    setActive(0)
   }
 
   return (
-    <InputWrapper>
+    <>
       <BackgroundImageStatic
         className='search-icon'
         widthSize='24px'
@@ -395,6 +394,6 @@ export const Location = (props) => {
           </DropdownLocation>
         </>
       )}
-    </InputWrapper>
+    </>
   )
 }
