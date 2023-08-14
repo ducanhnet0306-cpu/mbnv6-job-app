@@ -16,7 +16,10 @@ export const HeaderTopWrapper = styled.div`
     height: 50px;
     padding: 0 16px;
     justify-content: ${props =>
-      props.config.mobile.header.showSearch ? "space-between" : "center"};
+      props.config.mobile.header.showSearch ||
+      props.config.mobile.header.showBack
+        ? "space-between"
+        : "center"};
   }
 `;
 
@@ -51,3 +54,13 @@ export const Logo = () => {
     </LogoWrapper>
   );
 };
+
+export const BackIcon = styled.img`
+  width: 20px;
+  height: 20px;
+  display: none;
+
+  @media (max-width: ${size.lg}px) {
+    display: ${props => (props.showBack ? "block" : "none")};
+  }
+`;

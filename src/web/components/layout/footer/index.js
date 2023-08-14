@@ -6,7 +6,7 @@ function Footer({ config, data }) {
     <FooterWrapper config={config}>
       <Container>
         <FooterContent
-          about={data?.about}
+          about={data?.about_us}
           help={data?.help}
           info={data?.info}
         />

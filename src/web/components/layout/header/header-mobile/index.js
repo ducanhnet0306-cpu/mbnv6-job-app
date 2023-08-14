@@ -35,10 +35,10 @@ const HeaderMobile = ({ menuConfig, config }) => {
     }
   } = useAppContext();
 
-  if (!config.mobile.header.mobile) return <></>;
-
   const [showPersonal, setShowPersonal] = useState(false);
   const [active, setActive] = useState("home");
+
+  if (!config.mobile.header.mobile) return <></>;
 
   return (
     <MenuMobileWrapper config={config}>

@@ -1,44 +1,12 @@
 import { device, size } from 'styles/break-points'
-import BackgroundImageStatic from '../../common/background-image'
-import styled, { css } from 'styled-components'
-import { createRef, useEffect, useState } from 'react'
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style'
-
-const data = [
-  {
-    id: 1,
-    name: 'Hồ Chí Minh',
-    value: 1,
-    districts: [
-      { id: 11, name: 'Quận 1' },
-      { id: 12, name: 'Quận 2' },
-      { id: 13, name: 'Quận 3' },
-      { id: 14, name: 'Quận 4' },
-      { id: 15, name: 'Quận 5' },
-    ],
-  },
-  {
-    id: 2,
-    name: 'Hồ Chí Minh 2',
-    value: 2,
-    districts: [
-      { id: 21, name: 'Quận 21' },
-      { id: 22, name: 'Quận 22' },
-      { id: 23, name: 'Quận 23' },
-      { id: 24, name: 'Quận 24' },
-      { id: 25, name: 'Quận 25' },
-    ],
-  },
-  { id: 3, name: 'Hồ Chí Minh 3', value: 3 },
-  { id: 4, name: 'Hồ Chí Minh 4', value: 4 },
-  { id: 5, name: 'Hồ Chí Minh 5', value: 5 },
-  { id: 6, name: 'Hồ Chí Minh 6', value: 6 },
-]
+import styled from 'styled-components'
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
   height: 320px;
   background-image: url(${(props) => props.cover});
+  background: url(${(props) => props.cover}) no-repeat;
+  background-size: cover;
 
   @media (max-width: ${size.lg}px) {
     height: 295px;
@@ -102,10 +70,8 @@ export const InputWrapper = styled.div`
   `}
 `
 
-export const Input = styled.input.attrs((props) => ({
-  type: 'text',
-  placeholder: props.placeholder,
-}))`
+const StyledInput = styled.input`
+  height: 100%;
   width: 100%;
   font-size: 16px;
   ${(props) => props.pointer && 'cursor: pointer'}
@@ -117,7 +83,7 @@ export const SearchButton = styled.button`
   justify-content: center;
   padding: 8px 16px;
   color: #fff;
-  background-color: #084ab9;
+  background-color: var(--default);
   border-radius: 8px;
 
   font-weight: 700;
@@ -296,104 +262,14 @@ export const Location = (props) => {
   }
 
   return (
-    <>
-      <BackgroundImageStatic
-        className='search-icon'
-        widthSize='24px'
-        heightSize='24px'
-        position='-18px -69px'
-      />
+    <InputWrapper>
+      <img src='/icons/search-location.svg' width={24} height={24} />
 
-      <Input
-        pointer={true}
-        onFocus={handleFocus}
-        value={valueLocation}
-        readOnly
-      />
+      <StyledSelect>
+        <option>Toàn quốc</option>
+      </StyledSelect>
 
-      <BackgroundImageStatic
-        className='search-icon'
-        widthSize='24px'
-        heightSize='24px'
-        position='-18px -17px'
-      />
-
-      {checkDropdown && (
-        <>
-          <DropdownLocation
-            tabIndex={1}
-            ref={ref}
-            onFocus={() => {}}
-            onBlur={handleBlur}
-          >
-            <Title>
-              {expand !== null ? (
-                <IconBack pointer={true} onClick={handleBack}>
-                  <BackgroundImageStatic
-                    className='search-icon'
-                    widthSize='24px'
-                    heightSize='24px'
-                    position='-69px -17px'
-                  />
-                </IconBack>
-              ) : (
-                <IconBack></IconBack>
-              )}
-
-              <TitleDropdownLocation>Chọn khu vực</TitleDropdownLocation>
-              <div></div>
-            </Title>
-
-            <LocationItems>
-              {data.map((item, index) => (
-                <>
-                  <LocationItem
-                    key={item.id}
-                    onClick={() => handleExpand(item, index)}
-                    active={active == index ? true : false}
-                  >
-                    <div>{item.name}</div>
-                    <div>
-                      {active == index ? (
-                        <BackgroundImageStatic
-                          className='search-icon'
-                          widthSize='24px'
-                          heightSize='24px'
-                          position='-467px -17px'
-                        />
-                      ) : (
-                        <BackgroundImageStatic
-                          className='search-icon'
-                          widthSize='24px'
-                          heightSize='24px'
-                          position='-48px -17px'
-                        />
-                      )}
-                    </div>
-                  </LocationItem>
-
-                  {expand === index && (
-                    <>
-                      {item.districts &&
-                        item.districts.map((district) => (
-                          <>
-                            <DistrictsItem
-                              key={district.id}
-                              onClick={() => handleClickDistrict(district)}
-                            >
-                              {district.name}
-                            </DistrictsItem>
-                            <LineHR />
-                          </>
-                        ))}
-                    </>
-                  )}
-                </>
-              ))}
-            </LocationItems>
-          </DropdownLocation>
-        </>
-      )}
-    </>
+      <img src='/icons/chevron-down.svg' width={24} height={24} />
+    </InputWrapper>
   )
 }

@@ -8,25 +8,33 @@ import {
   SpecialJobTitle,
   SpecialJobViewMore
 } from "./style";
-import BackgroundImageStatic from "@/components/common/background-image";
 import { numberWithDots } from "@/utils/common";
 import { useState } from "react";
-import { jobServices } from "@/services";
+import { classifiedServices } from "@/services";
 
-const SpecialJob = ({ initSpecialJobs }) => {
+const SpecialJob = ({ data }) => {
+  const [loading, setLoading] = useState(false);
+
   const [specialJobs, setSpecialJobs] = useState(
-    initSpecialJobs || { items: [], next_total: 0 }
+    data || { items: [], next_total: 0 }
   );
 
   const onViewMore = async () => {
-    const resp = await jobServices.getSpecialJobs({
+    setLoading(true);
+
+    const resp = await classifiedServices.getSpecial({
       offset: specialJobs.items.length,
-      limit: 10
+      limit: 10,
+      category_id: 3
     });
-    setSpecialJobs({
-      next_total: resp.next_total,
-      items: [...specialJobs.items, ...resp.items]
-    });
+    if (resp.success) {
+      setSpecialJobs({
+        next_total: resp.data.next_total,
+        items: [...specialJobs.items, ...resp.data.items]
+      });
+    }
+
+    setLoading(false);
   };
 
   const { items, next_total } = specialJobs;
@@ -38,11 +46,7 @@ const SpecialJob = ({ initSpecialJobs }) => {
       <SpecialJobContent>
         <SpecialJobTitle>
           <h2>Việc làm nổi bật</h2>
-          <BackgroundImageStatic
-            widthSize="32px"
-            heightSize="32px"
-            position="-1110px -19px"
-          />
+          <img src="/icons/special-job.svg" width={32} height={32} />
         </SpecialJobTitle>
 
         <SpecialJobListWrapper>
@@ -53,14 +57,10 @@ const SpecialJob = ({ initSpecialJobs }) => {
           </SpecialJobList>
 
           {next_total > 0 && (
-            <SpecialJobViewMore onClick={onViewMore}>
+            <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
               {`Xem thêm ${numberWithDots(next_total)} tin`}
 
-              <BackgroundImageStatic
-                widthSize="24px"
-                heightSize="24px"
-                position="-18px -16px"
-              />
+              <img src="/icons/special-down.svg" width={24} height={24} />
             </SpecialJobViewMore>
           )}
         </SpecialJobListWrapper>

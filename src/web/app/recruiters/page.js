@@ -1,5 +1,3 @@
-import styles from '@/app/page.module.css'
-import fetcher from '@/libs/fetcher';
 import Link from 'next/link';
 import UserInfo from '@/app/components/user-info';
 
@@ -20,8 +18,8 @@ export default async function Home(props) {
 
 
   return (
-    <main className={styles.main}>
-      <div className={styles.description}>
+    <main>
+      <div>
         <p>
           Hello
         </p>

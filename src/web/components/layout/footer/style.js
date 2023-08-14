@@ -6,7 +6,6 @@ import { device } from "styles/break-points";
 import { Resources, Constant } from "resources";
 import { displayMobile, displayPC } from "components/common/display";
 import Image from "next/image";
-import BackgroundImageStatic from "components/common/background-image";
 
 /* Footer styled */
 export const FooterWrapper = styled.div`
@@ -112,40 +111,27 @@ const AppAndConnection = () => {
     <>
       <AppAndConnectionList>
         <li>
-          <BackgroundImageStatic
-            className="img-qr"
-            widthSize={"88px"}
-            heightSize={"88px"}
-            position={"-636px -20px"}
-          />
+          <img src="/images/qr.png" className="img-qr" width={84} height={84} />
         </li>
 
         <li>
           <ColumnWrapper>
-            <Link
-              href="https://apps.apple.com/vn/app/mua-ban-%C4%91%C4%83ng-tin-rao-v%E1%BA%B7t/id1034726283"
-              rel="nofollow noreferrer"
-              target="_blank"
-              aria-label="Tải Muaban.net trên App Store"
-            >
-              <BackgroundImageStatic
-                widthSize={"136px"}
-                heightSize={"40px"}
-                position={"-736px -70px"}
-              />
-            </Link>
-
             <Link
               href="https://play.google.com/store/apps/details?id=net.muaban.docbao"
               rel="nofollow noreferrer"
               target="_blank"
               aria-label="Tải Muaban.net trên Google Play"
             >
-              <BackgroundImageStatic
-                widthSize={"136px"}
-                heightSize={"40px"}
-                position={"-736px -20px"}
-              />
+              <img src="/images/chplay.png" width={123} height={36} />
+            </Link>
+
+            <Link
+              href="https://apps.apple.com/vn/app/mua-ban-%C4%91%C4%83ng-tin-rao-v%E1%BA%B7t/id1034726283"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Tải Muaban.net trên App Store"
+            >
+              <img src="/images/apple-store.png" width={123} height={36} />
             </Link>
           </ColumnWrapper>
         </li>
@@ -160,11 +146,7 @@ const AppAndConnection = () => {
             rel="nofollow noreferrer"
             target="_blank"
           >
-            <BackgroundImageStatic
-              widthSize={"121px"}
-              heightSize={"24px"}
-              position={"-779px -119px"}
-            />
+            <img src="/images/dmca_protected.png" width={124} height={24} />
           </a>
         </li>
 
@@ -175,11 +157,7 @@ const AppAndConnection = () => {
             target="_blank"
             aria-label="Bộ Công Thương"
           >
-            <BackgroundImageStatic
-              widthSize={"132px"}
-              heightSize={"49px"}
-              position={"-640px -121px"}
-            />
+            <img src="/images/gov.png" width={127} height={49} />
           </Link>
         </li>
       </DMCAAndRegister>
@@ -278,8 +256,18 @@ const SocialNetworkList = styled.div`
   flex-direction: row;
   gap: 8px;
 
+  img {
+    width: 40px;
+    height: 40px;
+  }
+
   ${device.down.md`
     gap: 16px;
+
+     img {
+      width: 24px;
+      height: 24px;
+    }
   `}
 `;
 
@@ -294,14 +282,7 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang Zalo của Muaban.net"
         >
-          <BackgroundImageStatic
-            widthSize="48px"
-            heightSize="48px"
-            widthMobile="32px"
-            heightMobile="32px"
-            position="-950px -20px"
-            positionMobile="-935px -78px"
-          />
+          <img src="/images/zalo.png" />
         </Link>
 
         <Link
@@ -310,14 +291,7 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang Youtube của Muaban.net"
         >
-          <BackgroundImageStatic
-            widthSize="48px"
-            widthMobile="32px"
-            heightSize="48px"
-            heightMobile="32px"
-            position="-1009px -20px"
-            positionMobile="-977px -78px"
-          />
+          <img src="/images/youtube.png" />
         </Link>
 
         <Link
@@ -326,25 +300,12 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang facebook của Muaban.net"
         >
-          <BackgroundImageStatic
-            widthSize="48px"
-            widthMobile="32px"
-            heightSize="48px"
-            heightMobile="32px"
-            position="-893px -20px"
-            positionMobile="-893px -78px"
-          />
+          <img src="/images/facebook.png" />
         </Link>
       </SocialNetworkList>
     </ColumnWrapper>
 
-    <BackgroundImageStatic
-      className="img-qr-mobi"
-      widthSize={"88px"}
-      heightSize={"88px"}
-      position={"-636px -20px"}
-      category={"common"}
-    />
+    <img src="/images/qr.png" className="img-qr-mobi" width={84} height={84} />
   </SocialNetwordWrapper>
 );
 

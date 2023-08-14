@@ -36,6 +36,6 @@ export const bannerServices = {
         updated: "2023-05-31T17:10:38.813759+07:00"
       });
     }
-    return resp;
+    return { success: true, data: resp };
   }
 };

@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
+import { isBrowser } from "@/utils/common";
 import { publicApi } from "./api";
-import { isBrowser, getCache } from "./cache";
+import { getCache } from "./cache";
 
 export const categoryServices = {
   getByParent: p => publicApi(`/listing/v1/categories/${p.id}/by-parent`),

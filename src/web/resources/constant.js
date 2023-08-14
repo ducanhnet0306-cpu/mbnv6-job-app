@@ -16,6 +16,23 @@ export const Constant = {
     }
   },
   storageKey: {
-    token: "token"
-  }
+    token: "token",
+    favorite_classifieds: "favorite_classifieds",
+    favorite_candidates: "favorite_candidates"
+  },
+  pagination: {
+    dots: "...",
+    max_limit: 100,
+    limit: 20,
+    boundary: 5,
+    boundary_listing: 9
+  },
+  favorites: {
+    add_classified: "Lưu tin yêu thích thành công",
+    delete_classified: "Xóa tin yêu thích thành công",
+    add_candidate: "Lưu ứng viên yêu thích thành công",
+    delete_candidate: "Xóa ứng viên yêu thích thành công"
+  },
+  /** Category id cho `viec-lam/viec-tim-nguoi`. */
+  catId: 3
 };
