@@ -9,7 +9,6 @@ import {
   Sologan,
   InputWrapper,
 } from './style'
-import BackgroundImageStatic from '../../common/background-image'
 import Link from 'next/link'
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail'
 
@@ -59,12 +58,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
       <HomeSearchContent>
         <FilterWrapper>
           <InputWrapper>
-            <BackgroundImageStatic
-              className='search-icon'
-              widthSize='24px'
-              heightSize='24px'
-              position='-548px -109px'
-            />
+            <img src='/icons/chevron-down.svg' width={24} height={24} />
             <Input
               placeholder='Nhập tên công việc, công ty...'
               value={input.keyword}

@@ -262,14 +262,94 @@ export const Location = (props) => {
   }
 
   return (
-    <InputWrapper>
+    <>
       <img src='/icons/search-location.svg' width={24} height={24} />
 
-      <StyledSelect>
-        <option>Toàn quốc</option>
-      </StyledSelect>
+      <Input
+        pointer={true}
+        onFocus={handleFocus}
+        value={valueLocation}
+        readOnly
+      />
 
       <img src='/icons/chevron-down.svg' width={24} height={24} />
-    </InputWrapper>
+
+      {checkDropdown && (
+        <>
+          <DropdownLocation
+            tabIndex={1}
+            ref={ref}
+            onFocus={() => {}}
+            onBlur={handleBlur}
+          >
+            <Title>
+              {expand !== null ? (
+                <IconBack pointer={true} onClick={handleBack}>
+                  <BackgroundImageStatic
+                    className='search-icon'
+                    widthSize='24px'
+                    heightSize='24px'
+                    position='-69px -17px'
+                  />
+                </IconBack>
+              ) : (
+                <IconBack></IconBack>
+              )}
+
+              <TitleDropdownLocation>Chọn khu vực</TitleDropdownLocation>
+              <div></div>
+            </Title>
+
+            <LocationItems>
+              {data.map((item, index) => (
+                <>
+                  <LocationItem
+                    key={item.id}
+                    onClick={() => handleExpand(item, index)}
+                    active={active == index ? true : false}
+                  >
+                    <div>{item.name}</div>
+                    <div>
+                      {active == index ? (
+                        <BackgroundImageStatic
+                          className='search-icon'
+                          widthSize='24px'
+                          heightSize='24px'
+                          position='-467px -17px'
+                        />
+                      ) : (
+                        <BackgroundImageStatic
+                          className='search-icon'
+                          widthSize='24px'
+                          heightSize='24px'
+                          position='-48px -17px'
+                        />
+                      )}
+                    </div>
+                  </LocationItem>
+
+                  {expand === index && (
+                    <>
+                      {item.districts &&
+                        item.districts.map((district) => (
+                          <>
+                            <DistrictsItem
+                              key={district.id}
+                              onClick={() => handleClickDistrict(district)}
+                            >
+                              {district.name}
+                            </DistrictsItem>
+                            <LineHR />
+                          </>
+                        ))}
+                    </>
+                  )}
+                </>
+              ))}
+            </LocationItems>
+          </DropdownLocation>
+        </>
+      )}
+    </>
   )
 }
