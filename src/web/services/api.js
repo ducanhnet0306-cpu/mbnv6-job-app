@@ -19,37 +19,35 @@ const messages = {
 
 const callApi = async (path, method, headers, body) => {
   const url = path.startsWith("https") ? path : `${API_ROOT}${path}`;
-
-  const resp = await fetch(url, { method, headers, body });
-
-  const status = resp.status;
-  let data = {};
   try {
-    data = await resp.json();
+    const resp = await fetch(url, { method, headers, body });
+
+    const status = resp.status;
+    let data = await resp.json();
+
+    let success = false;
+    let error = { code: "error", message: messages.general };
+
+    if (resp.ok) {
+      success = true;
+    } else if (status === 400) {
+      error = data;
+    } else if (status === 401) {
+      error = data;
+    } else if (status === 403) {
+      error = data;
+    } else if (status === 404) {
+      error = data;
+    } else if (status >= 500) {
+    }
+
+    return success ? { success, data } : { success, error };
   } catch (err) {
     return {
       success: false,
       error: { code: "error", message: err.message || messages.general }
     };
   }
-
-  let success = false;
-  let error = { code: "error", message: messages.general };
-
-  if (resp.ok) {
-    success = true;
-  } else if (status === 400) {
-    error = data;
-  } else if (status === 401) {
-    error = data;
-  } else if (status === 403) {
-    error = data;
-  } else if (status === 404) {
-    error = data;
-  } else if (status >= 500) {
-  }
-
-  return success ? { success, data } : { success, error };
 };
 
 export const publicApi = async (path, method = "get") => {
