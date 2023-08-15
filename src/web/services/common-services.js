@@ -15,7 +15,7 @@ export const commonServices = {
     return getCache(url, () => publicApi(url));
   },
   getFilterValues: p => {
-    const url = `/job/v1/common/filter-value?path=${p.path}`;
+    const url = `/job/v1/common/filter-values?path=${p.path}`;
     return getCache(url, () => publicApi(url));
   }
 };
