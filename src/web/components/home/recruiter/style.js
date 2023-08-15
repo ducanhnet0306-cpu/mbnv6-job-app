@@ -129,10 +129,10 @@ const RecruiterName = styled.span`
 export const RecruiterItem = item => (
   <RecruiterItemWrapper>
     <Avatar>
-      <img src={item.avatar} alt="avatar" />
+      <img src={item.avatar || "/images/avatar-default.png"} alt="avatar" />
     </Avatar>
 
-    <Link href={item.url}>
+    <Link href={"/recruiters/" + item.id}>
       <RecruiterName>{numberWithDots(item.total_job)} công việc</RecruiterName>
     </Link>
   </RecruiterItemWrapper>

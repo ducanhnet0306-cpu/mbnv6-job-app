@@ -31,7 +31,7 @@ const FooterContentWrapper = styled.div`
     list-style: none;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     padding: 24px 16px;
   `}
 `;
@@ -46,7 +46,7 @@ const AppAndConnectionList = styled.ul`
   display: flex;
   gap: 13px;
 
-  ${device.down.md`
+  ${device.down.lg`
     flex-direction: column;
     .img-qr {
       display: none;
@@ -60,7 +60,7 @@ const FooterRightMenuItemWrapper = styled.li`
     line-height: 20px;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     a {
       font-size: 12px;
       line-height: 18px;
@@ -178,7 +178,7 @@ const FooterLogoWrapper = styled.div`
     line-height: 18px;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     gap: 8px;
   `}
 `;
@@ -208,7 +208,7 @@ const FooterInfoWrapper = styled.div`
   display: flex;
   flex-flow: row wrap;
 
-  ${device.down.md`
+  ${device.down.lg`
     flex-direction: column;
     gap: 24px;
   `}
@@ -222,7 +222,7 @@ const ContactColumnWrapper = styled(ColumnWrapper)`
     display: none;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     .social-network {
       display: none;
     }
@@ -238,7 +238,7 @@ const AboutAndSupportColumnWrapper = styled(ColumnWrapper)`
   flex-direction: row;
   justify-content: space-around;
 
-  ${device.down.md`
+  ${device.down.lg`
     justify-content: unset;
     gap: 16px;
   `}
@@ -261,7 +261,7 @@ const SocialNetworkList = styled.div`
     height: 40px;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     gap: 16px;
 
      img {
@@ -336,7 +336,7 @@ const AppAndConnectionColumn = styled.div`
     display: none;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     .social-network {
       display: flex;
     }

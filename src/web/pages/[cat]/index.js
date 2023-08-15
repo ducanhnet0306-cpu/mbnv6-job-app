@@ -2,19 +2,12 @@ import ListingBase from "@/components/listing/listing-base";
 import { Constant } from "@/resources";
 import {
   classifiedServices,
-  filterServices,
+  commonServices,
   getApiResp,
   getCommonConfig,
   seoServices
 } from "@/services";
-import {
-  convertObjectToObjectByID,
-  convertObjectToParam,
-  convertObjectToParamByID,
-  convertObjectToParamSeo,
-  convertFilterValues,
-  convertQueryToParam
-} from "@/utils/common";
+import { convertObjectToObjectByID, convertFilterValues } from "@/utils/common";
 
 const ListingLevel1 = props => <ListingBase {...props} />;
 
@@ -43,15 +36,15 @@ ListingLevel1.config = {
   isBgr: true
 };
 
-ListingLevel1.getInitialProps = async ({ query }) => {
+ListingLevel1.getInitialProps = async ({ asPath }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterResult = {};
-  const getFilterValuesResp = await filterServices.getValues({
-    path: `/${query.cat}${convertQueryToParam(query)}`
+  const getFilterValuesResp = await commonServices.getFilterValues({
+    path: asPath
   });
   if (getFilterValuesResp.success) {
     filterResult = getFilterValuesResp.data || {};
@@ -68,21 +61,19 @@ ListingLevel1.getInitialProps = async ({ query }) => {
     const specialFilter = convertFilterValues(filters);
 
     const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
-      param: convertObjectToParamByID(filters)
+      ...objFilter
     });
-    const classifiedTask = getApiResp(classifiedServices.getClassified, {
-      param: convertObjectToParam(objFilter),
+    const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
+      ...objFilter,
       offset: 0,
       sort: 0,
       limit: 20
     });
-    const specialTask = getApiResp(classifiedServices.getSpecial, {
+    const specialTask = getApiResp(classifiedServices.getSpecials, {
       offset: 0,
       ...specialFilter
     });
-    const seoTask = getApiResp(seoServices.getSeo, {
-      page: `listing?${convertObjectToParamSeo(objFilter)}`
-    });
+    const seoTask = getApiResp(seoServices.getSeo, null);
 
     const [classified, quicklink, specials, seo] = await Promise.all([
       classifiedTask,

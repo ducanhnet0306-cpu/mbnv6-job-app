@@ -10,31 +10,35 @@ import {
 } from "./style";
 import { numberWithDots } from "@/utils/common";
 
-const Recruiter = ({ title, items, next_total }) => (
-  <Container>
-    <RecruiterWrapper>
-      <RecrutierListWrapper>
-        <RecruiterTitle>
-          <h2>{title}</h2>
-        </RecruiterTitle>
+const Recruiter = ({ title, items, total }) => {
+  const nextTotal = total - items.length;
 
-        <Divider />
+  return (
+    <Container>
+      <RecruiterWrapper>
+        <RecrutierListWrapper>
+          <RecruiterTitle>
+            <h2>{title}</h2>
+          </RecruiterTitle>
 
-        <RecruiterList>
-          {items?.map(item => (
-            <RecruiterItem key={item.id} {...item} />
-          ))}
-        </RecruiterList>
-      </RecrutierListWrapper>
+          <Divider />
 
-      {next_total > 0 && (
-        <RecruiterViewMore>
-          {`Xem thêm ${numberWithDots(next_total)} doanh nghiệp`}
-          <img src="/icons/arrow-right-green.svg" />
-        </RecruiterViewMore>
-      )}
-    </RecruiterWrapper>
-  </Container>
-);
+          <RecruiterList>
+            {items?.map(item => (
+              <RecruiterItem key={item.id} {...item} />
+            ))}
+          </RecruiterList>
+        </RecrutierListWrapper>
+
+        {nextTotal > 0 && (
+          <RecruiterViewMore>
+            {`Xem thêm ${numberWithDots(nextTotal)} doanh nghiệp`}
+            <img src="/icons/arrow-right-green.svg" />
+          </RecruiterViewMore>
+        )}
+      </RecruiterWrapper>
+    </Container>
+  );
+};
 
 export default Recruiter;

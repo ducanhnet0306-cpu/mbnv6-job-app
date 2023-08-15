@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Constant, Resources } from "resources";
 import Meta from "components/common/seo/meta";
-import { convertObjectToParam, convertToObjectDefault } from "utils/common";
+import { getClassifiedProperties } from "utils/common";
 import SlickStyle from "styles/slick";
 import { loadFavoriteClassifieds } from "utils/favorites";
 import { useRouter } from "next/router";
@@ -104,10 +104,8 @@ Detail.getInitialProps = async ({ res, query }) => {
   if (resp.success) {
     const detail = resp.data;
     let similar = {};
-    const param = `?${convertObjectToParam(
-      convertToObjectDefault(detail, [])
-    )}`;
-    const similarResp = await classifiedServices.getSimilar({ param });
+    const similarParams = getClassifiedProperties(detail, []);
+    const similarResp = await classifiedServices.getSimilars(similarParams);
     if (similarResp.success) {
       similar = similarResp.data;
       const index = similar.items.findIndex(i => i.id == classified_id);

@@ -12,7 +12,7 @@ export const HeaderTopWrapper = styled.div`
   padding: 16px 40px;
   height: 80px;
 
-  @media (max-width: ${size.md}px) {
+  @media (max-width: ${size.lg}px) {
     height: 50px;
     padding: 0 16px;
     justify-content: ${props =>
@@ -29,7 +29,7 @@ const LogoWrapper = styled.div`
   justify-content: start;
   height: 100%;
 
-  ${device.down.md`
+  ${device.down.lg`
     a, img {
       width: 123px;
       height: 20px;

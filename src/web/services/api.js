@@ -18,7 +18,7 @@ const messages = {
 };
 
 const callApi = async (path, method, headers, body) => {
-  const url = path.startsWith("http") ? path : `${API_ROOT}${path}`;
+  const url = path.startsWith("https") ? path : `${API_ROOT}${path}`;
 
   const resp = await fetch(url, { method, headers, body });
 

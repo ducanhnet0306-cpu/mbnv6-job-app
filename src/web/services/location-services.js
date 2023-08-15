@@ -8,7 +8,7 @@ export const locationServices = {
     if (isBrowser && Object.keys(window._cities || {}).length) {
       return { success: true, response: window._cities };
     }
-    const url = "/listing/v1/cities/config";
+    const url = "/job/v1/cities/config";
     return getCache(url, () => publicApi(url));
   }
 };

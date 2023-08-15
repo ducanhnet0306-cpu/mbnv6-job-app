@@ -11,6 +11,7 @@ export const CategoryWrapper = styled.div`
   ${device.down.lg`
     padding: 16px 8px;
     gap: 8px;
+    justify-content: space-around;
   `}
 `;
 

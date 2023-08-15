@@ -1,6 +1,10 @@
 import { commonAction } from "../actions/common-action";
 
-export const commonInitialState = { isMobile: true };
+export const commonInitialState = {
+  isMobile: true,
+  jobConfig: {},
+  citiesConfig: {}
+};
 
 function commmonReducer(state = commonInitialState, action) {
   const payload = action.payload;
@@ -13,6 +17,14 @@ function commmonReducer(state = commonInitialState, action) {
       }
 
       return { ...state, isMobile: payload.isMobile };
+    }
+
+    case commonAction.JOB_CONFIG: {
+      return { ...state, jobConfig: payload.jobConfig };
+    }
+
+    case commonAction.CITIES_CONFIG: {
+      return { ...state, citiesConfig: payload.citiesConfig };
     }
 
     default:
