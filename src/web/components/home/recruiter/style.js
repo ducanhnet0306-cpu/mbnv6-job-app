@@ -1,3 +1,4 @@
+import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import { numberWithDots } from "@/utils/common";
 import Link from "next/link";
@@ -132,7 +133,7 @@ export const RecruiterItem = item => (
       <img src={item.avatar || "/images/avatar-default.png"} alt="avatar" />
     </Avatar>
 
-    <Link href={"/recruiters/" + item.id}>
+    <Link href={`${Resources.pages.recruiters}/${item.id}`}>
       <RecruiterName>{numberWithDots(item.total_job)} công việc</RecruiterName>
     </Link>
   </RecruiterItemWrapper>

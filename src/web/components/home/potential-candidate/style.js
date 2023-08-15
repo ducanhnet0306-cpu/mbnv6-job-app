@@ -1,5 +1,6 @@
 import { FavoriteCandidateIcon } from "@/components/common";
 import { useGetCityName, useGetJobName } from "@/hooks";
+import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import Link from "next/link";
 import { styled } from "styled-components";
@@ -296,7 +297,7 @@ export const PotentialCandidateItem = item => {
 
         <Content>
           <CandidateNameWrapper>
-            <Link href={"/candidates/" + item.user_id}>
+            <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
               <span className="full-name">{item.full_name}</span>
             </Link>
             <FavoriteIconWrapper>

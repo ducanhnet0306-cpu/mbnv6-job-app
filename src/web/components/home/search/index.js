@@ -9,6 +9,7 @@ import {
   Sologan
 } from "./style";
 import Link from "next/link";
+import { Resources } from "@/resources";
 
 const HomeSearch = ({ cover, coverMobile }) => {
   const [input, setInput] = useState({ keyword: "", location: {} });
@@ -30,7 +31,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
         </FilterWrapper>
 
         <Sologan>
-          <Link href="/candidates" className="slogan">
+          <Link href={Resources.pages.candidates} className="slogan">
             {'"Có hồ sơ - Có việc làm"'}
           </Link>{" "}
           <span className="only-pc">

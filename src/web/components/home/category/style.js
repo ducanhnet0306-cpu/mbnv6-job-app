@@ -89,7 +89,7 @@ export const CardCategory = styled.div`
 
     img {
       width: 60px;
-      heigth: 60px;
+      height: 60px;
     }
 
     span {
