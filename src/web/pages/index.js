@@ -52,12 +52,9 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <QuickJob
-        title="Tìm việc nhanh theo ngành nghề"
-        items={quickJobs?.items || []}
-      />
+      <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
-      <Banner items={banners || []} />
+      {banners?.length > 0 && <Banner items={banners} />}
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
@@ -65,12 +62,12 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <UrgentJob
+      {/* <UrgentJob
         title="Tuyển gấp"
         items={urgentJobs?.items || []}
         total={urgentJobs?.total}
         next_total={urgentJobs?.next_total}
-      />
+      /> */}
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
@@ -87,7 +84,6 @@ const Home = props => {
         title="Ứng viên tiềm năng"
         items={potentialCandidates?.items || []}
         total={potentialCandidates?.total}
-        next_total={potentialCandidates?.next_total}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -96,7 +92,6 @@ const Home = props => {
         title="Doanh nghiệp đang tuyển"
         items={recruiters?.items || []}
         total={recruiters?.total}
-        next_total={recruiters?.next_total}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -131,44 +126,33 @@ Home.config = {
 };
 
 Home.getInitialProps = async () => {
-  const commonConfig = await getCommonConfig();
-  const menuConfig = commonConfig.config;
-
-  const quickJobTask = getApiResp(classifiedServices.getQuickJobs, {
-    offset: 0,
-    limit: 20
-  });
+  const commonConfigTask = getCommonConfig();
+  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {});
   const bannerTask = getApiResp(bannerServices.getBanners, {
-    offset: 0,
-    limit: 5
+    code: "job-home"
   });
-  const specialJobTask = getApiResp(classifiedServices.getSpecial, {
+  const specialJobTask = getApiResp(classifiedServices.getSpecials, {
     offset: 0,
     limit: 10,
-    category_id: 3
+    category_id: Constant.catId
   });
   const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {
     offset: 0,
     limit: 6
   });
-  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, {
-    offset: 0,
-    limit: 6
-  });
+  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, null);
   const potentialCandidateTask = getApiResp(
     candidateServices.getPotentialCandidates,
-    {
-      offset: 0,
-      limit: 6
-    }
+    null
   );
-  const recruiterTask = getApiResp(recruiterServices.getRecruiters, {
-    offset: 0,
-    limit: 7
-  });
+  const recruiterTask = getApiResp(
+    recruiterServices.getRecruiterJobPosting,
+    null
+  );
 
   const [
-    quickJobs,
+    commonConfig,
+    quicklinks,
     banners,
     specialJobs,
     urgentJobs,
@@ -176,7 +160,8 @@ Home.getInitialProps = async () => {
     potentialCandidates,
     recruiters
   ] = await Promise.all([
-    quickJobTask,
+    commonConfigTask,
+    quicklinkTask,
     bannerTask,
     specialJobTask,
     urgentJobTask,
@@ -184,6 +169,10 @@ Home.getInitialProps = async () => {
     potentialCandidateTask,
     recruiterTask
   ]);
+
+  const menuConfig = commonConfig.config;
+
+  const quickJobs = quicklinks?.category?.items || [];
 
   return {
     menuConfig,

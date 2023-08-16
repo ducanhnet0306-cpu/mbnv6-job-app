@@ -1,3 +1,4 @@
+import { Resources } from "@/resources";
 import { device } from "@/styles/break-points";
 import { numberWithDots } from "@/utils/common";
 import Link from "next/link";
@@ -129,10 +130,10 @@ const RecruiterName = styled.span`
 export const RecruiterItem = item => (
   <RecruiterItemWrapper>
     <Avatar>
-      <img src={item.avatar} alt="avatar" />
+      <img src={item.avatar || "/images/avatar-default.png"} alt="avatar" />
     </Avatar>
 
-    <Link href={item.url}>
+    <Link href={`${Resources.pages.recruiters}/${item.id}`}>
       <RecruiterName>{numberWithDots(item.total_job)} công việc</RecruiterName>
     </Link>
   </RecruiterItemWrapper>

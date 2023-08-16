@@ -1,7 +1,7 @@
 import { Container } from "@/components/common";
 import {
   PotentialCandidateListWrapper,
-  UrgentJobItem,
+  PotentialCandidateItem,
   PotentialCandidateList,
   PotentialCandidateTitle,
   PotentialCandidateViewMore,
@@ -9,7 +9,9 @@ import {
 } from "./style";
 import { numberWithDots } from "@/utils/common";
 
-const PotentialCandidate = ({ title, items, next_total }) => {
+const PotentialCandidate = ({ title, items, total }) => {
+  const next_total = total - items.length;
+
   return (
     <Container>
       <PotentialCandidateWrapper>
@@ -18,7 +20,7 @@ const PotentialCandidate = ({ title, items, next_total }) => {
 
           <PotentialCandidateList>
             {items.map(item => (
-              <UrgentJobItem key={item.id} {...item} />
+              <PotentialCandidateItem key={item.user_id} {...item} />
             ))}
           </PotentialCandidateList>
         </PotentialCandidateListWrapper>
