@@ -58,7 +58,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
       <HomeSearchContent>
         <FilterWrapper>
           <InputWrapper>
-            <img src='/icons/chevron-down.svg' width={24} height={24} />
+            <img src='/icons/search-icon.svg' width={24} height={24} />
             <Input
               placeholder='Nhập tên công việc, công ty...'
               value={input.keyword}

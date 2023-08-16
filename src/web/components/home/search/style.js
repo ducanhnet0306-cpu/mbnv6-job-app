@@ -1,5 +1,38 @@
 import { device, size } from 'styles/break-points'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
+import { createRef, useEffect, useState } from 'react'
+import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style'
+
+const data = [
+  {
+    id: 1,
+    name: 'Hồ Chí Minh',
+    value: 1,
+    districts: [
+      { id: 11, name: 'Quận 1' },
+      { id: 12, name: 'Quận 2' },
+      { id: 13, name: 'Quận 3' },
+      { id: 14, name: 'Quận 4' },
+      { id: 15, name: 'Quận 5' },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Hồ Chí Minh 2',
+    value: 2,
+    districts: [
+      { id: 21, name: 'Quận 21' },
+      { id: 22, name: 'Quận 22' },
+      { id: 23, name: 'Quận 23' },
+      { id: 24, name: 'Quận 24' },
+      { id: 25, name: 'Quận 25' },
+    ],
+  },
+  { id: 3, name: 'Hồ Chí Minh 3', value: 3 },
+  { id: 4, name: 'Hồ Chí Minh 4', value: 4 },
+  { id: 5, name: 'Hồ Chí Minh 5', value: 5 },
+  { id: 6, name: 'Hồ Chí Minh 6', value: 6 },
+]
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
@@ -70,8 +103,10 @@ export const InputWrapper = styled.div`
   `}
 `
 
-const StyledInput = styled.input`
-  height: 100%;
+export const Input = styled.input.attrs((props) => ({
+  type: 'text',
+  placeholder: props.placeholder,
+}))`
   width: 100%;
   font-size: 16px;
   ${(props) => props.pointer && 'cursor: pointer'}
@@ -285,12 +320,7 @@ export const Location = (props) => {
             <Title>
               {expand !== null ? (
                 <IconBack pointer={true} onClick={handleBack}>
-                  <BackgroundImageStatic
-                    className='search-icon'
-                    widthSize='24px'
-                    heightSize='24px'
-                    position='-69px -17px'
-                  />
+                  <img src='/icons/arrow-left.svg' width={24} height={24} />
                 </IconBack>
               ) : (
                 <IconBack></IconBack>
@@ -311,18 +341,16 @@ export const Location = (props) => {
                     <div>{item.name}</div>
                     <div>
                       {active == index ? (
-                        <BackgroundImageStatic
-                          className='search-icon'
-                          widthSize='24px'
-                          heightSize='24px'
-                          position='-467px -17px'
+                        <img
+                          src='/icons/tick-blue.svg'
+                          width={16}
+                          height={11}
                         />
                       ) : (
-                        <BackgroundImageStatic
-                          className='search-icon'
-                          widthSize='24px'
-                          heightSize='24px'
-                          position='-48px -17px'
+                        <img
+                          src='/icons/arrow-right.svg'
+                          width={24}
+                          height={24}
                         />
                       )}
                     </div>
