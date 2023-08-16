@@ -39,7 +39,7 @@ const QuickJob = ({ title, items }) => {
 
         <Slider {...slideSettings}>
           {items.map(item => (
-            <QuickJobItem key={item.id} item={...item} />
+            <QuickJobItem key={item.id} item={{ ...item }} />
           ))}
         </Slider>
       </QuickJobContainer>

@@ -6,9 +6,10 @@ import { KeywordTopWrapper, KeywordTopContentBlock, KeywordTopContentWrapper, Bu
 
 function SEOKeyword(props) {
   const { links } = props;
-  if( !links || links.length == 0 ) return (<></>);
 
   const [more, setMore] = useState(true);
+
+  if( !links || links.length == 0 ) return (<></>);
 
   const listLink = links.map((item, index) => {
     return (
@@ -19,6 +20,7 @@ function SEOKeyword(props) {
       </KeywordTopContentBlock>
     )
   })
+  
   return (
     <Container>
       <KeywordTopWrapper>
