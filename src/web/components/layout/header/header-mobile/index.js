@@ -70,4 +70,8 @@ const HeaderMobile = ({ menuConfig, config }) => {
   );
 };
 
+HeaderMobile.defaultProps = {
+  menuConfig: { menu_bottom: [] }
+};
+
 export default HeaderMobile;

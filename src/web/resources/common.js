@@ -16,7 +16,9 @@ export const Resources = {
   pages: {
     register: `${process.env.NEXT_PUBLIC_REGISTER_PAGE}`,
     login: `${process.env.NEXT_PUBLIC_LOGIN_PAGE}`,
-    classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`
+    classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
+    candidates: "candidates",
+    recruiters: "recruiters"
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

@@ -22,7 +22,7 @@ const SpecialJob = ({ data }) => {
   const onViewMore = async () => {
     setLoading(true);
 
-    const resp = await classifiedServices.getSpecial({
+    const resp = await classifiedServices.getSpecials({
       offset: specialJobs.items.length,
       limit: 10,
       category_id: 3

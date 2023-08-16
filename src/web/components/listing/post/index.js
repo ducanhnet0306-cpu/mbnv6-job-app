@@ -21,13 +21,14 @@ const SortBy = { default: "default", urgent: "urgent", company: "company" };
 
 const QuickLinkCreateCVIndex = 9;
 
-export const SpecialJob = ({ specials }) => (
-  <SpecialJobWrapper>
-    {specials.map(item => (
-      <SpecialJobItem key={item.id} {...item} />
-    ))}
-  </SpecialJobWrapper>
-);
+export const SpecialJob = ({ specials }) =>
+  specials?.length > 0 && (
+    <SpecialJobWrapper>
+      {specials.map(item => (
+        <SpecialJobItem key={item.id} {...item} />
+      ))}
+    </SpecialJobWrapper>
+  );
 
 export const Similar = ({ similars = [] }) => {
   const showSimilar = similars.length > 0;

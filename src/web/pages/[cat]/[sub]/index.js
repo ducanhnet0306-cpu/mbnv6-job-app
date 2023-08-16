@@ -1,28 +1,16 @@
 import { Constant } from "resources";
-import {
-  convertObjectToObjectByID,
-  convertObjectToParamByID,
-  convertObjectToParamSeo,
-  convertFilterValues,
-  convertQueryToParam
-} from "utils/common";
+import { convertObjectToObjectByID, convertFilterValues } from "utils/common";
 import ListingBase from "components/listing/listing-base";
 import {
   classifiedServices,
-  filterServices,
+  commonServices,
   getApiResp,
   getCommonConfig,
   seoServices
 } from "@/services";
 
 const ListingLevelN = props => {
-  return (
-    <ListingBase
-      {...props}
-      // onFilterChanged={ListingLevelN.onFilterChanged}
-      // setCache={ListingLevelN.setCache}
-    />
-  );
+  return <ListingBase {...props} />;
 };
 
 ListingLevelN.config = {
@@ -50,31 +38,25 @@ ListingLevelN.config = {
   isBgr: true
 };
 
-ListingLevelN.getInitialProps = async ({ query }) => {
+ListingLevelN.getInitialProps = async ({ asPath }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterResult = {};
-  const getFilterValuesResp = await filterServices.getValues({
-    path: `/${query.cat}/${query.sub}${convertQueryToParam(query)}`
+  const getFilterValuesResp = await commonServices.getFilterValues({
+    path: asPath
   });
   if (getFilterValuesResp.success) {
     filterResult = getFilterValuesResp.data || {};
   }
 
   if (!filterResult.filters) {
-    const specialResp = await classifiedServices.getSpecial({
-      offset: 0,
-      category_id: Constant.catId
-    });
-    const specials = specialResp.success ? specialResp.data : null;
     return {
       menuConfig,
       footer: commonConfig.footer,
-      notfound: true,
-      specials
+      notfound: true
     };
   }
 
@@ -85,21 +67,19 @@ ListingLevelN.getInitialProps = async ({ query }) => {
     const specialFilter = convertFilterValues(filters);
 
     const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
-      param: convertObjectToParamByID(filters)
+      ...objFilter
     });
-    const classifiedTask = getApiResp(classifiedServices.getClassified, {
+    const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...objFilter,
       offset: 0,
       sort: 0,
       limit: 20
     });
-    const specialTask = getApiResp(classifiedServices.getSpecial, {
+    const specialTask = getApiResp(classifiedServices.getSpecials, {
       offset: 0,
       ...specialFilter
     });
-    const seoTask = getApiResp(seoServices.getSeo, {
-      page: `listing?${convertObjectToParamSeo(objFilter)}`
-    });
+    const seoTask = getApiResp(seoServices.getSeo, null);
 
     const [classified, quicklink, specials, seo] = await Promise.all([
       classifiedTask,

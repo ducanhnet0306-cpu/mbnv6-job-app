@@ -10,6 +10,7 @@ import {
   InputWrapper,
 } from './style'
 import Link from 'next/link'
+import { Resources } from '@/resources'
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail'
 
 const history = [
@@ -90,7 +91,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
         </FilterWrapper>
 
         <Sologan>
-          <Link href='/candidates' className='slogan'>
+          <Link href={Resources.pages.candidates} className='slogan'>
             "Có hồ sơ - Có việc làm"
           </Link>{' '}
           <span className='only-pc'>
