@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { FilterMain, FilterWrapper } from './style'
-import { Container } from '@/components/common'
+import { FilterContainer, FilterMain, FilterSub, FilterWrapper } from './style'
 import ModalMain from './modals'
+import { Container } from '@/components/common'
 
 const Filter = () => {
   const [input, setInput] = useState()
@@ -17,12 +17,14 @@ const Filter = () => {
 
   return (
     <>
-      <Container>
-        <FilterWrapper>
-          <FilterMain onClick={() => openModal('all')}>Lọc</FilterMain>
-          <FilterMain onClick={() => openModal('group')}>Địa điểm</FilterMain>
-        </FilterWrapper>
-      </Container>
+      <FilterContainer>
+        <Container>
+          <FilterWrapper>
+            <FilterMain handleClick={() => openModal('all')} />
+            <FilterSub handleClick={() => openModal('group')} />
+          </FilterWrapper>
+        </Container>
+      </FilterContainer>
 
       {active && (
         <ModalMain
@@ -41,6 +43,7 @@ const Filter = () => {
           input={inputSub}
           setInput={setInputSub}
           isActive={activeSubModal}
+          isActiveSubModal={activeSubModal}
           setActive={setActive}
           setActiveSubModal={setActiveSubModal}
           label={label}

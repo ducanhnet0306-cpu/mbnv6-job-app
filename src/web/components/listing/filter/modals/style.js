@@ -168,9 +168,9 @@ export const InputSelect = (props) => {
 /** Modal footer */
 const FooterWrapper = styled.div`
   display: flex;
+  padding: 8px 8px 29px 8px;
   position: absolute;
   bottom: 0;
-  padding: 8px 8px 29px 8px;
   width: 100%;
   justify-content: space-between;
   border-top: 1px solid #ebebf0;

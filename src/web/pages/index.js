@@ -49,8 +49,6 @@ const Home = (props) => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <Filter />
-
       <Category />
 
       <SplitLine heightMobile={15} heightDesktop={20} />

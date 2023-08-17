@@ -24,6 +24,12 @@ const ModalBackDrop = styled.div`
       opacity: 0.3;
     }
   }
+
+  ${(props) =>
+    props.isActiveSubModal &&
+    `${device.down.md`
+    z-index: 9001;
+  `}`}
 `
 
 const ModalWrapper = styled.div`
@@ -43,6 +49,15 @@ const ModalWrapper = styled.div`
     width: 100vw;
     height: 100vh;
   `}
+
+  ${(props) =>
+    props.isActiveSubModal &&
+    `${device.down.md`
+    margin-top: 50px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    z-index: 9002;
+  `}`}
 `
 
 const modalDialogFullMobile = `
@@ -103,18 +118,33 @@ const ModalBody = styled.div`
 const Modal = (props) => {
   const ref = useRef()
 
-  const { isActive, mobileFull, renderContent, setActive, setActiveSubModal } =
-    props
+  const {
+    isActive,
+    isActiveSubModal,
+    mobileFull,
+    renderContent,
+    setActive,
+    setActiveSubModal,
+  } = props
 
   //** Effects */
   useEffect(() => {
-    bodyOverflow(isActive)
+    if (isActive) {
+      if (isActiveSubModal) {
+        bodyOverflow(isActiveSubModal)
+      } else {
+        bodyOverflow(isActive)
+      }
+    }
   }, [isActive])
 
   useEffect(() => {
-    return () => {
-      bodyOverflow(false)
+    if (isActive == false) {
+      return () => {
+        bodyOverflow(isActive)
+      }
     }
+    return () => bodyOverflow(false)
   }, [])
 
   // Click outside modal will close modal
@@ -131,9 +161,9 @@ const Modal = (props) => {
 
   return (
     <>
-      <ModalBackDrop isVisible={isActive} />
+      <ModalBackDrop isVisible={isActive} isActiveSubModal={isActiveSubModal} />
 
-      <ModalWrapper isVisible={isActive}>
+      <ModalWrapper isVisible={isActive} isActiveSubModal={isActiveSubModal}>
         <ModalDialog mobileFull={mobileFull} ref={ref}>
           <ModalContent mobileFull={mobileFull}>
             <ModalBody>{_renderContent()}</ModalBody>
