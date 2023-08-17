@@ -1,15 +1,16 @@
-import { styled } from "styled-components";
-import { ModalAll } from "./modal-type/all";
-import { device } from "@/styles/break-points";
-import { useState } from "react";
-import { ModalList } from "./modal-type/list";
-import ModalGroup from "./modal-type/group";
-import { ModalListGroup } from "./modal-type/list-group";
+import { styled } from 'styled-components'
+import { ModalAll } from './modal-type/all'
+import { device } from '@/styles/break-points'
+import { useState } from 'react'
+import { ModalList } from './modal-type/list'
+import ModalGroup from './modal-type/group'
+import { ModalListGroup } from './modal-type/list-group'
+import ModalCheckbox from './modal-type/checkbox'
 
 export const ModalWrapper = styled.div`
   display: flex;
   flex-direction: column;
-`;
+`
 
 //** Modal header */
 const TitleWrapper = styled.div`
@@ -25,18 +26,18 @@ const TitleWrapper = styled.div`
     font-weight: bold;
     line-height: 24px;
   }
-`;
+`
 
 const CloseButton = styled.button`
-  background: url("/icons/x-button.svg");
+  background: url('/icons/x-button.svg');
   border: 0;
   cursor: pointer;
   width: 24px;
   height: 24px;
-`;
+`
 
-export const ModalHeader = props => {
-  const { label, onClose } = props;
+export const ModalHeader = (props) => {
+  const { label, onClose } = props
   return (
     <>
       <TitleWrapper>
@@ -45,8 +46,8 @@ export const ModalHeader = props => {
         <CloseButton onClick={onClose} />
       </TitleWrapper>
     </>
-  );
-};
+  )
+}
 
 //** Modal content */
 export const InputWrapper = styled.div`
@@ -69,11 +70,11 @@ export const InputWrapper = styled.div`
   input:-webkit-autofill:active {
     transition: background-color 5000s ease-in-out 0s;
   }
-`;
+`
 
 export const InputPlaceholder = styled.span`
   position: absolute;
-  ${props =>
+  ${(props) =>
     props.isShow
       ? `
       left: 0;
@@ -81,7 +82,7 @@ export const InputPlaceholder = styled.span`
       background: #fff;
       font-size: 12px;
       color: #B1B3B5;
-    ${props.isDisable ? "cursor: not-allowed;" : ""}
+    ${props.isDisable ? 'cursor: not-allowed;' : ''}
   `
       : `
     left: 0;
@@ -90,7 +91,8 @@ export const InputPlaceholder = styled.span`
   `}
   transform: translate(14px, -12px);
   transform-origin: left top;
-  transition: color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+  transition:
+    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
     transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
     max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
   z-index: 1;
@@ -106,7 +108,7 @@ export const InputPlaceholder = styled.span`
       color: rgba(0, 0, 0, 0.15);
     }
   }
-`;
+`
 
 const InputSelectWrapper = styled.div`
   padding: 13px 0px 13px 13px;
@@ -125,10 +127,10 @@ const InputSelectWrapper = styled.div`
     text-overflow: ellipsis;
     font-size: 14px;
     width: 100%;
-    ${props => props.isDisable && "color: rgba(0, 0, 0, 0.15);"}
+    ${(props) => props.isDisable && 'color: rgba(0, 0, 0, 0.15);'}
   }
-  ${props => props.isDisable && "cursor: not-allowed;"}
-`;
+  ${(props) => props.isDisable && 'cursor: not-allowed;'}
+`
 
 const IconWrapper = styled.button`
   border: 0;
@@ -145,25 +147,25 @@ const IconWrapper = styled.button`
     pointer-events: none;
     width: 15px;
     height: 15px;
-    background: url("/icons/arrow-right.svg") center center no-repeat;
+    background: url('/icons/arrow-right.svg') center center no-repeat;
   }
 
-  ${props => props.disabled && "cursor: not-allowed;"}
-`;
+  ${(props) => props.disabled && 'cursor: not-allowed;'}
+`
 
-export const InputSelect = props => {
-  const { value, handleClick, item, isDisable } = props;
+export const InputSelect = (props) => {
+  const { value, handleClick, item, isDisable } = props
 
   return (
     <InputSelectWrapper onClick={handleClick} isDisable={isDisable}>
-      <span className="value">{value}</span>
+      <span className='value'>{value}</span>
 
       <IconWrapper disabled={isDisable}>
-        <span className="icon"></span>
+        <span className='icon'></span>
       </IconWrapper>
     </InputSelectWrapper>
-  );
-};
+  )
+}
 
 /** Modal footer */
 const FooterWrapper = styled.div`
@@ -177,7 +179,13 @@ const FooterWrapper = styled.div`
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 16px;
   z-index: 10;
-`;
+
+  ${(props) =>
+    props.isActiveSubModal &&
+    `${device.down.md`
+      margin-bottom: 50px;
+  `}`}
+`
 
 const BtnReset = styled.button`
   border: 1px solid #0671ca;
@@ -196,7 +204,7 @@ const BtnReset = styled.button`
     opacity: 0.2;
     cursor: not-allowed;
   }
-`;
+`
 
 const BtnSubmit = styled.button`
   border: 1px solid #0671ca;
@@ -210,23 +218,32 @@ const BtnSubmit = styled.button`
   align-items: center;
   padding: 8px;
   width: calc(100% - 128px);
-`;
+`
 
-export const ModalFooter = props => {
+export const ModalFooter = (props) => {
+  const { isActiveSubModal } = props
+
   return (
     <>
-      <FooterWrapper>
+      <FooterWrapper isActiveSubModal={isActiveSubModal}>
         <BtnReset>Đặt lại</BtnReset>
         <BtnSubmit>Áp dụng</BtnSubmit>
       </FooterWrapper>
     </>
-  );
-};
+  )
+}
 
 /** Modal type */
-export const InputType = props => {
-  const { input, setInput, setActive, setActiveSubModal, label, setLabel } =
-    props;
+export const InputType = (props) => {
+  const {
+    input,
+    setInput,
+    setActive,
+    setActiveSubModal,
+    label,
+    setLabel,
+    isActiveSubModal,
+  } = props
 
   return (
     <>
@@ -261,23 +278,29 @@ export const InputType = props => {
               label={label}
               setActiveSubModal={setActiveSubModal}
             />
-          )
+          ),
+          checkbox: (
+            <ModalCheckbox
+              isActiveSubModal={isActiveSubModal}
+              setActiveSubModal={setActiveSubModal}
+            />
+          ),
         }[input]
       }
     </>
-  );
-};
+  )
+}
 
 //** Filter item */
-export const FilterItem = props => {
-  const { setInput, item, label, setActiveSubModal, setLabel } = props;
+export const FilterItem = (props) => {
+  const { setInput, item, label, setActiveSubModal, setLabel } = props
 
   //** Functions */
   const handleClick = () => {
-    setInput("list");
-    setActiveSubModal(true);
-    setLabel(label);
-  };
+    setInput('checkbox')
+    setActiveSubModal(true)
+    setLabel(label)
+  }
 
   return (
     <>
@@ -290,8 +313,8 @@ export const FilterItem = props => {
         />
       </InputWrapper>
     </>
-  );
-};
+  )
+}
 
 //** Ability component */
 const AbilityWrapper = styled.div`
@@ -299,7 +322,7 @@ const AbilityWrapper = styled.div`
   gap: 8px;
   flex-wrap: wrap;
   padding-bottom: 16px;
-`;
+`
 
 const AbilityItemDetail = styled.div`
   width: fit-content;
@@ -320,33 +343,33 @@ const AbilityItemDetail = styled.div`
     background: #edf8fc;
     color: #084ab9;
   }
-`;
+`
 
-const AbilityItem = props => {
-  const { item, handleClick, active, index } = props;
+const AbilityItem = (props) => {
+  const { item, handleClick, active, index } = props
 
   return (
     <>
       <AbilityItemDetail
-        className={active && "active"}
+        className={active && 'active'}
         onClick={() => handleClick(index)}
         key={item.id}
       >
         {item.name}
       </AbilityItemDetail>
     </>
-  );
-};
+  )
+}
 
-export const Ability = props => {
-  const { data } = props;
+export const Ability = (props) => {
+  const { data } = props
 
-  const [isIndex, setIsIndex] = useState(-1);
+  const [isIndex, setIsIndex] = useState(-1)
 
   /** Function */
-  const handleClick = index => {
-    setIsIndex(index);
-  };
+  const handleClick = (index) => {
+    setIsIndex(index)
+  }
 
   return (
     <>
@@ -361,8 +384,8 @@ export const Ability = props => {
         ))}
       </AbilityWrapper>
     </>
-  );
-};
+  )
+}
 
 //** Filter classified component */
 const CheckboxWrapper = styled.ul`
@@ -373,16 +396,16 @@ const CheckboxWrapper = styled.ul`
   ${device.down.md`
     flex-direction: column;
   `}
-`;
+`
 
 const CheckboxItem = styled.li`
   cursor: pointer;
   font-size: 16px;
   line-height: 22px;
-  background: url("/icons/radio-uncheck.svg") left center no-repeat;
+  background: url('/icons/radio-uncheck.svg') left center no-repeat;
 
   &.active {
-    background: url("/icons/radio-check.svg") left center no-repeat;
+    background: url('/icons/radio-check.svg') left center no-repeat;
   }
 
   span {
@@ -390,17 +413,17 @@ const CheckboxItem = styled.li`
     font-size: 14px;
     line-height: 21px;
   }
-`;
+`
 
-export const FilterClassified = props => {
-  const { data } = props;
+export const FilterClassified = (props) => {
+  const { data } = props
 
-  const [isIndex, setIsIndex] = useState(-1);
+  const [isIndex, setIsIndex] = useState(-1)
 
   /** Function */
-  const handleClick = index => {
-    setIsIndex(index);
-  };
+  const handleClick = (index) => {
+    setIsIndex(index)
+  }
 
   return (
     <>
@@ -410,7 +433,7 @@ export const FilterClassified = props => {
             <CheckboxItem
               key={item.id}
               onClick={() => handleClick(index)}
-              className={isIndex == index && "active"}
+              className={isIndex == index && 'active'}
             >
               <span>{item.name}</span>
             </CheckboxItem>
@@ -418,5 +441,5 @@ export const FilterClassified = props => {
         ))}
       </CheckboxWrapper>
     </>
-  );
-};
+  )
+}
