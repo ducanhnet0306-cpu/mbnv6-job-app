@@ -1,8 +1,8 @@
-import { SplitLine } from "components/common";
-import QuickJob from "@/components/home/quick-job";
-import HomeSearch from "@/components/home/search";
-import Category from "components/home/category";
-import { Constant } from "resources";
+import { SplitLine } from 'components/common';
+import QuickJob from '@/components/home/quick-job';
+import HomeSearch from '@/components/home/search';
+import Category from 'components/home/category';
+import { Constant } from 'resources';
 import {
   bannerServices,
   candidateServices,
@@ -10,25 +10,25 @@ import {
   getApiResp,
   getCommonConfig,
   recruiterServices
-} from "services";
-import SlickStyle from "@/styles/slick";
-import Banner from "@/components/home/banner";
-import SpecialJob from "@/components/home/special-job";
-import UrgentJob from "@/components/home/urgent-job";
-import LatestJob from "@/components/home/latest-job";
-import PotentialCandidate from "@/components/home/potential-candidate";
-import Recruiter from "@/components/home/recruiter";
+} from 'services';
+import SlickStyle from '@/styles/slick';
+import Banner from '@/components/home/banner';
+import SpecialJob from '@/components/home/special-job';
+import UrgentJob from '@/components/home/urgent-job';
+import LatestJob from '@/components/home/latest-job';
+import PotentialCandidate from '@/components/home/potential-candidate';
+import Recruiter from '@/components/home/recruiter';
 import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
-} from "@/utils/favorites";
+} from '@/utils/favorites';
 
 const Home = props => {
   const {
     quickJobs,
     banners,
     specialJobs,
-    urgentJobs,
+    // urgentJobs,
     latestJobs,
     potentialCandidates,
     recruiters
@@ -129,7 +129,7 @@ Home.getInitialProps = async () => {
   const commonConfigTask = getCommonConfig();
   const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {});
   const bannerTask = getApiResp(bannerServices.getBanners, {
-    code: "job-home"
+    code: 'job-home'
   });
   const specialJobTask = getApiResp(classifiedServices.getSpecials, {
     offset: 0,
