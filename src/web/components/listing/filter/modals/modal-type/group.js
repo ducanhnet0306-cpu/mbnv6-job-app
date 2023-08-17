@@ -1,32 +1,31 @@
-import React from 'react'
+import React from "react";
 import {
   InputPlaceholder,
   InputSelect,
   InputWrapper,
   ModalFooter,
-  ModalHeader,
-  ModalWrapper,
-} from '../style'
-import { styled } from 'styled-components'
+  ModalHeader
+} from "../style";
+import { styled } from "styled-components";
 
 const ModalContent = styled.div`
   padding: 8px 16px;
-`
+`;
 
 const GroupWrapper = styled.div`
   height: 100%;
   padding-top: 16px;
-`
+`;
 
-const GroupItem = (props) => {
-  const { item, label, setActiveSubModal, setInput, setLabel } = props
+const GroupItem = props => {
+  const { item, label, setActiveSubModal, setInput, setLabel } = props;
 
   /** Functions */
   const handleClick = () => {
-    setInput('list_group')
-    setActiveSubModal(true)
-    setLabel(label)
-  }
+    setInput("list_group");
+    setActiveSubModal(true);
+    setLabel(label);
+  };
 
   return (
     <>
@@ -35,16 +34,16 @@ const GroupItem = (props) => {
         <InputSelect handleClick={handleClick} />
       </InputWrapper>
     </>
-  )
-}
+  );
+};
 
-const ModalGroup = (props) => {
-  const { item, setActive, setActiveSubModal, setInput, setLabel } = props
+const ModalGroup = props => {
+  const { item, setActive, setActiveSubModal, setInput, setLabel } = props;
 
   return (
     <>
       <ModalHeader
-        label='Khu vực'
+        label="Khu vực"
         setActive={setActive}
         onClose={() => setActive(false)}
       />
@@ -54,14 +53,14 @@ const ModalGroup = (props) => {
           <GroupItem
             setActiveSubModal={setActiveSubModal}
             setInput={setInput}
-            label='Tỉnh thành'
+            label="Tỉnh thành"
             setLabel={setLabel}
           />
 
           <GroupItem
             setActiveSubModal={setActiveSubModal}
             setInput={setInput}
-            label='Quận huyện'
+            label="Quận huyện"
             setLabel={setLabel}
           />
         </GroupWrapper>
@@ -69,7 +68,7 @@ const ModalGroup = (props) => {
 
       <ModalFooter />
     </>
-  )
-}
+  );
+};
 
-export default ModalGroup
+export default ModalGroup;

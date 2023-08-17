@@ -1,12 +1,11 @@
-import { createRef, useEffect } from 'react'
 import {
   ItemSearch,
   ItemSearchContainer,
   LineHR,
-  SearchContainer,
-} from './style'
+  SearchContainer
+} from "./style";
 
-const SearchDetail = (props) => {
+const SearchDetail = props => {
   const {
     valueInput,
     setValueInput,
@@ -14,29 +13,22 @@ const SearchDetail = (props) => {
     keyListSearch,
     setCheck,
     check,
-    isHaveInput,
-  } = props
-
-  // const ref = createRef(null)
+    isHaveInput
+  } = props;
 
   // /** Effect */
-  // useEffect(() => {
-  //   if (check) {
-  //     ref.current?.focus()
-  //   }
-  // }, [check])
 
   /** Function */
   const handleClick = () => {
-    setCheck(false)
-  }
+    setCheck(false);
+  };
 
   return (
     <SearchContainer>
       {isHaveInput ? (
         <>
           <ItemSearchContainer>
-            {keyListSearch.map((key) => (
+            {keyListSearch.map(key => (
               <ItemSearch key={key.id} onClick={handleClick}>
                 {key.name}
               </ItemSearch>
@@ -49,7 +41,7 @@ const SearchDetail = (props) => {
             <ItemSearchContainer>
               <h3>Lịch sử tìm kiếm</h3>
               <>
-                {historyListSearch.map((history) => (
+                {historyListSearch.map(history => (
                   <ItemSearch key={history.id} onClick={handleClick}>
                     {history.name}
                   </ItemSearch>
@@ -64,7 +56,7 @@ const SearchDetail = (props) => {
             <ItemSearchContainer>
               <h3>Kết quả tìm kiếm</h3>
               <>
-                {keyListSearch.map((key) => (
+                {keyListSearch.map(key => (
                   <ItemSearch key={key.id} onClick={handleClick}>
                     {key.name}
                   </ItemSearch>
@@ -75,7 +67,7 @@ const SearchDetail = (props) => {
         </>
       )}
     </SearchContainer>
-  )
-}
+  );
+};
 
-export default SearchDetail
+export default SearchDetail;

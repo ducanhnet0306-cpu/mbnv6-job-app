@@ -1,9 +1,9 @@
-import Modal from '@/components/common/modal'
-import React from 'react'
-import { InputType } from './style'
+import Modal from "@/components/common/modal";
+import React from "react";
+import { InputType } from "./style";
 
-const ModalMain = (props) => {
-  const { isActive, setActive, isActiveSubModal, setActiveSubModal } = props
+const ModalMain = props => {
+  const { isActive, setActive, isActiveSubModal, setActiveSubModal } = props;
   return (
     <Modal
       isActive={isActive}
@@ -12,10 +12,10 @@ const ModalMain = (props) => {
       setActiveSubModal={setActiveSubModal}
       mobileFull={true}
       renderContent={() => {
-        return <InputType {...props} />
+        return <InputType {...props} />;
       }}
     />
-  )
-}
+  );
+};
 
-export default ModalMain
+export default ModalMain;

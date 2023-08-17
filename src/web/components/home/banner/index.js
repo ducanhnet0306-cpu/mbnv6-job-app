@@ -1,6 +1,6 @@
-import { Container, SplitLine } from '@/components/common'
-import Slider from 'react-slick'
-import { BannerWrapper, SlideWrapper, BannerItem } from './style'
+import { Container, SplitLine } from "@/components/common";
+import Slider from "react-slick";
+import { BannerItem, BannerWrapper, SlideWrapper } from "./style";
 
 const slideSettings = {
   dots: true,
@@ -12,8 +12,8 @@ const slideSettings = {
   lazyLoad: false,
   autoplay: true,
   variableWidth: true,
-  swipe: true,
-}
+  swipe: true
+};
 
 const Banner = ({ items }) => {
   return (
@@ -23,7 +23,7 @@ const Banner = ({ items }) => {
 
         <SlideWrapper>
           <Slider {...slideSettings}>
-            {items.map((item) => (
+            {items.map(item => (
               <BannerItem key={item.id}>
                 <img src={item.media_url} />
               </BannerItem>
@@ -32,7 +32,7 @@ const Banner = ({ items }) => {
         </SlideWrapper>
       </BannerWrapper>
     </Container>
-  )
-}
+  );
+};
 
-export default Banner
+export default Banner;

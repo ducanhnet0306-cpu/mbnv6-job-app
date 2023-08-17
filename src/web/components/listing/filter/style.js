@@ -1,10 +1,10 @@
-const { styled } = require('styled-components')
+const { styled } = require("styled-components");
 
 export const FilterWrapper = styled.div`
   display: flex;
   gap: 16px;
   margin: 0 auto;
-`
+`;
 
 const FilterMainWrapper = styled.div`
   position: relative;
@@ -23,13 +23,13 @@ const FilterMainWrapper = styled.div`
     font-size: 14px;
     line-height: 20px;
   }
-`
+`;
 
 const FilterIcon = styled.div`
-  background: url('/icons/filter-icon.svg') center center no-repeat;
+  background: url("/icons/filter-icon.svg") center center no-repeat;
   width: 20px;
   height: 20px;
-`
+`;
 
 const FilterSubWrapper = styled.div`
   width: 280px;
@@ -41,7 +41,7 @@ const FilterSubWrapper = styled.div`
   border-radius: 8px;
   padding: 16px 8px;
   cursor: pointer;
-`
+`;
 
 const FilterSubContent = styled.div`
   display: flex;
@@ -53,27 +53,27 @@ const FilterSubContent = styled.div`
     line-height: 20px;
     color: #64646d;
   }
-`
+`;
 
 const LocationIcon = styled.div`
-  background: url('/icons/location-icon.svg') center center no-repeat;
+  background: url("/icons/location-icon.svg") center center no-repeat;
   width: 20px;
   height: 20px;
-`
+`;
 
 const ArrowDown = styled.div`
-  background: url('/icons/chevron-down.svg') center center no-repeat;
+  background: url("/icons/chevron-down.svg") center center no-repeat;
   width: 20px;
   height: 20px;
-`
+`;
 
 export const FilterContainer = styled.div`
   background-color: var(--state-white);
   padding: 12px 0px 12px 0px;
-`
+`;
 
-export const FilterMain = (props) => {
-  const { handleClick } = props
+export const FilterMain = props => {
+  const { handleClick } = props;
 
   return (
     <>
@@ -82,11 +82,11 @@ export const FilterMain = (props) => {
         <span>Bộ lọc</span>
       </FilterMainWrapper>
     </>
-  )
-}
+  );
+};
 
-export const FilterSub = (props) => {
-  const { handleClick, value } = props
+export const FilterSub = props => {
+  const { handleClick, value } = props;
 
   return (
     <>
@@ -100,5 +100,5 @@ export const FilterSub = (props) => {
         <ArrowDown />
       </FilterSubWrapper>
     </>
-  )
-}
+  );
+};

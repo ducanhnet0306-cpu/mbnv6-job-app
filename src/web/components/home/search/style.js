@@ -1,51 +1,51 @@
-import { device, size } from 'styles/break-points'
-import styled, { css } from 'styled-components'
-import { createRef, useEffect, useState } from 'react'
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style'
+import { device, size } from "styles/break-points";
+import styled, { css } from "styled-components";
+import { createRef, useEffect, useState } from "react";
+import { LineHR } from "@/components/layout/header/header-top/header-search/search-detail/style";
 
 const data = [
   {
     id: 1,
-    name: 'Hồ Chí Minh',
+    name: "Hồ Chí Minh",
     value: 1,
     districts: [
-      { id: 11, name: 'Quận 1' },
-      { id: 12, name: 'Quận 2' },
-      { id: 13, name: 'Quận 3' },
-      { id: 14, name: 'Quận 4' },
-      { id: 15, name: 'Quận 5' },
-    ],
+      { id: 11, name: "Quận 1" },
+      { id: 12, name: "Quận 2" },
+      { id: 13, name: "Quận 3" },
+      { id: 14, name: "Quận 4" },
+      { id: 15, name: "Quận 5" }
+    ]
   },
   {
     id: 2,
-    name: 'Hồ Chí Minh 2',
+    name: "Hồ Chí Minh 2",
     value: 2,
     districts: [
-      { id: 21, name: 'Quận 21' },
-      { id: 22, name: 'Quận 22' },
-      { id: 23, name: 'Quận 23' },
-      { id: 24, name: 'Quận 24' },
-      { id: 25, name: 'Quận 25' },
-    ],
+      { id: 21, name: "Quận 21" },
+      { id: 22, name: "Quận 22" },
+      { id: 23, name: "Quận 23" },
+      { id: 24, name: "Quận 24" },
+      { id: 25, name: "Quận 25" }
+    ]
   },
-  { id: 3, name: 'Hồ Chí Minh 3', value: 3 },
-  { id: 4, name: 'Hồ Chí Minh 4', value: 4 },
-  { id: 5, name: 'Hồ Chí Minh 5', value: 5 },
-  { id: 6, name: 'Hồ Chí Minh 6', value: 6 },
-]
+  { id: 3, name: "Hồ Chí Minh 3", value: 3 },
+  { id: 4, name: "Hồ Chí Minh 4", value: 4 },
+  { id: 5, name: "Hồ Chí Minh 5", value: 5 },
+  { id: 6, name: "Hồ Chí Minh 6", value: 6 }
+];
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
   height: 320px;
-  background-image: url(${(props) => props.cover});
-  background: url(${(props) => props.cover}) no-repeat;
+  background-image: url(${props => props.cover});
+  background: url(${props => props.cover}) no-repeat;
   background-size: cover;
 
   @media (max-width: ${size.lg}px) {
     height: 295px;
-    background-image: url(${(props) => props.coverMobile});
+    background-image: url(${props => props.coverMobile});
   }
-`
+`;
 
 export const HomeSearchContent = styled.div`
   display: flex;
@@ -55,7 +55,7 @@ export const HomeSearchContent = styled.div`
   padding: 8px;
   border-radius: 8px;
   background-color: rgba(1, 2, 3, 0.4);
-`
+`;
 
 export const FilterWrapper = styled.div`
   display: flex;
@@ -64,7 +64,7 @@ export const FilterWrapper = styled.div`
   ${device.down.lg`
     flex-direction: column;
   `}
-`
+`;
 
 export const Sologan = styled.div`
   display: flex;
@@ -83,7 +83,7 @@ export const Sologan = styled.div`
       display: none;
     }
   `}
-`
+`;
 
 export const InputWrapper = styled.div`
   position: relative;
@@ -101,16 +101,16 @@ export const InputWrapper = styled.div`
     height: 40px;
     width: 320px;
   `}
-`
+`;
 
-export const Input = styled.input.attrs((props) => ({
-  type: 'text',
-  placeholder: props.placeholder,
+export const Input = styled.input.attrs(props => ({
+  type: "text",
+  placeholder: props.placeholder
 }))`
   width: 100%;
   font-size: 16px;
-  ${(props) => props.pointer && 'cursor: pointer'}
-`
+  ${props => props.pointer && "cursor: pointer"}
+`;
 
 export const SearchButton = styled.button`
   display: flex;
@@ -124,7 +124,7 @@ export const SearchButton = styled.button`
   font-weight: 700;
   font-size: 15px;
   line-height: 22.5px;
-`
+`;
 
 export const DropdownSearch = styled.div`
   width: 100%;
@@ -136,7 +136,7 @@ export const DropdownSearch = styled.div`
   border-radius: 8px;
   border: 1px solid;
   z-index: 100;
-`
+`;
 
 const DropdownLocation = styled.div`
   width: 100%;
@@ -152,11 +152,11 @@ const DropdownLocation = styled.div`
   ${device.down.lg`
     top: 46px;
   `}
-`
+`;
 
 const TitleDropdownLocation = styled.h2`
   font-weight: 600;
-`
+`;
 
 const LocationItems = styled.div`
   width: 100%;
@@ -182,7 +182,7 @@ const LocationItems = styled.div`
     border-radius: 8px;
     background-clip: padding-box;
   }
-`
+`;
 
 const LocationItem = styled.div`
   width: 100%;
@@ -206,7 +206,7 @@ const LocationItem = styled.div`
       : css`
           color: black;
         `}
-`
+`;
 
 const DistrictsItem = styled.div`
   display: flex;
@@ -218,14 +218,14 @@ const DistrictsItem = styled.div`
   &:hover {
     color: #5cb3ff;
   }
-`
+`;
 
 const Title = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0px 12px 16px;
-`
+`;
 
 const IconBack = styled.div`
   width: 20px;
@@ -234,71 +234,71 @@ const IconBack = styled.div`
   text-align: center;
   transition: all 0.2s;
 
-  ${(props) =>
+  ${props =>
     props.pointer &&
     css`
       cursor: pointer;
     `}
-`
+`;
 
-export const Location = (props) => {
-  const { value, setValue } = props
+export const Location = props => {
+  const { value, setValue } = props;
 
-  const [checkDropdown, setCheckDropdown] = useState(false)
-  const [valueLocation, setValueLocation] = useState(data[0].name)
-  const [expand, setExpand] = useState(null)
-  const [active, setActive] = useState(0)
+  const [checkDropdown, setCheckDropdown] = useState(false);
+  const [valueLocation, setValueLocation] = useState(data[0].name);
+  const [expand, setExpand] = useState(null);
+  const [active, setActive] = useState(0);
 
-  const ref = createRef(null)
+  const ref = createRef(null);
 
   //** Effect */
   useEffect(() => {
     if (value?.city) {
-      setValueLocation(value?.city)
+      setValueLocation(value?.city);
     } else if (value?.district) {
-      setValueLocation(value?.district)
+      setValueLocation(value?.district);
     }
-  }, [value])
+  }, [value]);
 
   useEffect(() => {
     if (checkDropdown) {
-      ref.current.focus()
+      ref.current.focus();
     }
-  }, [checkDropdown])
+  }, [checkDropdown]);
 
   /** Function */
   const handleFocus = () => {
-    setCheckDropdown(true)
-  }
+    setCheckDropdown(true);
+  };
 
-  const handleClickDistrict = (district) => {
-    setValue({ ...value, location: { district: district.name } })
-    setCheckDropdown(false)
-  }
+  const handleClickDistrict = district => {
+    setValue({ ...value, location: { district: district.name } });
+    setCheckDropdown(false);
+  };
 
   const handleExpand = (city, v) => {
-    setValue({ ...value, location: { city: city.name } })
+    setValue({ ...value, location: { city: city.name } });
 
     if (expand === v) {
-      setExpand(null)
-      setActive(null)
+      setExpand(null);
+      setActive(null);
     } else {
-      setExpand(v)
-      setActive(v)
+      setExpand(v);
+      setActive(v);
     }
-  }
+  };
 
   const handleBlur = () => {
-    setCheckDropdown(false)
-  }
+    setCheckDropdown(false);
+  };
 
   const handleBack = () => {
-    setExpand(null)
-  }
+    setExpand(null);
+  };
 
   return (
     <>
-      <img src='/icons/search-location.svg' width={24} height={24} />
+      <img src="/icons/search-location.svg" width={24} height={24} />
 
       <Input
         pointer={true}
@@ -307,7 +307,7 @@ export const Location = (props) => {
         readOnly
       />
 
-      <img src='/icons/chevron-down.svg' width={24} height={24} />
+      <img src="/icons/chevron-down.svg" width={24} height={24} />
 
       {checkDropdown && (
         <>
@@ -320,7 +320,7 @@ export const Location = (props) => {
             <Title>
               {expand !== null ? (
                 <IconBack pointer={true} onClick={handleBack}>
-                  <img src='/icons/arrow-left.svg' width={24} height={24} />
+                  <img src="/icons/arrow-left.svg" width={24} height={24} />
                 </IconBack>
               ) : (
                 <IconBack></IconBack>
@@ -342,13 +342,13 @@ export const Location = (props) => {
                     <div>
                       {active == index ? (
                         <img
-                          src='/icons/tick-blue.svg'
+                          src="/icons/tick-blue.svg"
                           width={16}
                           height={11}
                         />
                       ) : (
                         <img
-                          src='/icons/arrow-right.svg'
+                          src="/icons/arrow-right.svg"
                           width={24}
                           height={24}
                         />
@@ -359,7 +359,7 @@ export const Location = (props) => {
                   {expand === index && (
                     <>
                       {item.districts &&
-                        item.districts.map((district) => (
+                        item.districts.map(district => (
                           <>
                             <DistrictsItem
                               key={district.id}
@@ -379,5 +379,5 @@ export const Location = (props) => {
         </>
       )}
     </>
-  )
-}
+  );
+};

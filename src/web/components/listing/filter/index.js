@@ -1,27 +1,27 @@
-import React, { useState } from 'react'
-import { FilterContainer, FilterMain, FilterSub, FilterWrapper } from './style'
-import ModalMain from './modals'
-import { Container } from '@/components/common'
+import React, { useState } from "react";
+import { FilterContainer, FilterMain, FilterSub, FilterWrapper } from "./style";
+import ModalMain from "./modals";
+import { Container } from "@/components/common";
 
 const Filter = () => {
-  const [input, setInput] = useState()
-  const [inputSub, setInputSub] = useState()
-  const [active, setActive] = useState(false)
-  const [activeSubModal, setActiveSubModal] = useState(false)
-  const [label, setLabel] = useState()
+  const [input, setInput] = useState();
+  const [inputSub, setInputSub] = useState();
+  const [active, setActive] = useState(false);
+  const [activeSubModal, setActiveSubModal] = useState(false);
+  const [label, setLabel] = useState();
 
-  const openModal = (input) => {
-    setInput(input)
-    setActive(true)
-  }
+  const openModal = input => {
+    setInput(input);
+    setActive(true);
+  };
 
   return (
     <>
       <FilterContainer>
         <Container>
           <FilterWrapper>
-            <FilterMain handleClick={() => openModal('all')} />
-            <FilterSub handleClick={() => openModal('group')} />
+            <FilterMain handleClick={() => openModal("all")} />
+            <FilterSub handleClick={() => openModal("group")} />
           </FilterWrapper>
         </Container>
       </FilterContainer>
@@ -51,7 +51,7 @@ const Filter = () => {
         />
       )}
     </>
-  )
-}
+  );
+};
 
-export default Filter
+export default Filter;

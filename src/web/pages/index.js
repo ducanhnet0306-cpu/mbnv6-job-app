@@ -1,30 +1,29 @@
-import { SplitLine } from 'components/common'
-import QuickJob from '@/components/home/quick-job'
-import HomeSearch from '@/components/home/search'
-import Category from 'components/home/category'
-import { Constant } from 'resources'
+import { SplitLine } from "components/common";
+import QuickJob from "@/components/home/quick-job";
+import HomeSearch from "@/components/home/search";
+import Category from "components/home/category";
+import { Constant } from "resources";
 import {
   bannerServices,
   candidateServices,
   classifiedServices,
   getApiResp,
   getCommonConfig,
-  recruiterServices,
-} from 'services'
-import SlickStyle from '@/styles/slick'
-import Banner from '@/components/home/banner'
-import SpecialJob from '@/components/home/special-job'
-import UrgentJob from '@/components/home/urgent-job'
-import LatestJob from '@/components/home/latest-job'
-import PotentialCandidate from '@/components/home/potential-candidate'
-import Recruiter from '@/components/home/recruiter'
+  recruiterServices
+} from "services";
+import SlickStyle from "@/styles/slick";
+import Banner from "@/components/home/banner";
+import SpecialJob from "@/components/home/special-job";
+import UrgentJob from "@/components/home/urgent-job";
+import LatestJob from "@/components/home/latest-job";
+import PotentialCandidate from "@/components/home/potential-candidate";
+import Recruiter from "@/components/home/recruiter";
 import {
   loadFavoriteCandidates,
-  loadFavoriteClassifieds,
-} from '@/utils/favorites'
-import Filter from '@/components/listing/filter'
+  loadFavoriteClassifieds
+} from "@/utils/favorites";
 
-const Home = (props) => {
+const Home = props => {
   const {
     quickJobs,
     banners,
@@ -32,19 +31,19 @@ const Home = (props) => {
     urgentJobs,
     latestJobs,
     potentialCandidates,
-    recruiters,
-  } = props
+    recruiters
+  } = props;
 
-  loadFavoriteClassifieds()
-  loadFavoriteCandidates()
+  loadFavoriteClassifieds();
+  loadFavoriteCandidates();
 
   return (
     <>
       <SlickStyle />
 
       <HomeSearch
-        cover='/images/bg-search-desktop.png'
-        coverMobile='/images/bg-search-mobile.png'
+        cover="/images/bg-search-desktop.png"
+        coverMobile="/images/bg-search-mobile.png"
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -53,7 +52,7 @@ const Home = (props) => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <QuickJob title='Tìm việc nhanh theo ngành nghề' items={quickJobs} />
+      <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
       {banners?.length > 0 && <Banner items={banners} />}
 
@@ -73,7 +72,7 @@ const Home = (props) => {
       <SplitLine heightMobile={15} heightDesktop={20} />
 
       <LatestJob
-        title='Việc làm mới nhất'
+        title="Việc làm mới nhất"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
         next_total={latestJobs?.next_total}
@@ -82,7 +81,7 @@ const Home = (props) => {
       <SplitLine heightMobile={15} heightDesktop={20} />
 
       <PotentialCandidate
-        title='Ứng viên tiềm năng'
+        title="Ứng viên tiềm năng"
         items={potentialCandidates?.items || []}
         total={potentialCandidates?.total}
       />
@@ -90,15 +89,15 @@ const Home = (props) => {
       <SplitLine heightMobile={15} heightDesktop={20} />
 
       <Recruiter
-        title='Doanh nghiệp đang tuyển'
+        title="Doanh nghiệp đang tuyển"
         items={recruiters?.items || []}
         total={recruiters?.total}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
     </>
-  )
-}
+  );
+};
 
 Home.config = {
   auth: false,
@@ -108,48 +107,48 @@ Home.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false,
+      showSearch: false
     },
     footer: true,
-    onTop: true,
+    onTop: true
   },
   mobile: {
     header: {
       main: true,
       mobile: true,
-      showSearch: false,
+      showSearch: false
     },
     footer: true,
-    onTop: false,
+    onTop: false
   },
   isBgr: true,
-  test: true,
-}
+  test: true
+};
 
 Home.getInitialProps = async () => {
-  const commonConfigTask = getCommonConfig()
-  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {})
+  const commonConfigTask = getCommonConfig();
+  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {});
   const bannerTask = getApiResp(bannerServices.getBanners, {
-    code: 'job-home',
-  })
+    code: "job-home"
+  });
   const specialJobTask = getApiResp(classifiedServices.getSpecials, {
     offset: 0,
     limit: 10,
-    category_id: Constant.catId,
-  })
+    category_id: Constant.catId
+  });
   const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {
     offset: 0,
-    limit: 6,
-  })
-  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, null)
+    limit: 6
+  });
+  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, null);
   const potentialCandidateTask = getApiResp(
     candidateServices.getPotentialCandidates,
     null
-  )
+  );
   const recruiterTask = getApiResp(
     recruiterServices.getRecruiterJobPosting,
     null
-  )
+  );
 
   const [
     commonConfig,
@@ -159,7 +158,7 @@ Home.getInitialProps = async () => {
     urgentJobs,
     latestJobs,
     potentialCandidates,
-    recruiters,
+    recruiters
   ] = await Promise.all([
     commonConfigTask,
     quicklinkTask,
@@ -168,12 +167,12 @@ Home.getInitialProps = async () => {
     urgentJobTask,
     latestJobTask,
     potentialCandidateTask,
-    recruiterTask,
-  ])
+    recruiterTask
+  ]);
 
-  const menuConfig = commonConfig.config
+  const menuConfig = commonConfig.config;
 
-  const quickJobs = quicklinks?.category?.items || []
+  const quickJobs = quicklinks?.category?.items || [];
 
   return {
     menuConfig,
@@ -184,10 +183,10 @@ Home.getInitialProps = async () => {
     urgentJobs,
     latestJobs,
     potentialCandidates,
-    recruiters,
-  }
-}
+    recruiters
+  };
+};
 
-export default Home
+export default Home;
 
-1
+1;
