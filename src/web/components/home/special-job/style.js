@@ -1,8 +1,8 @@
-import { FavoriteClassifiedIcon } from "@/components/common";
-import { Resources } from "@/resources";
-import { device } from "@/styles/break-points";
-import Link from "next/link";
-import { css, styled } from "styled-components";
+import { FavoriteClassifiedIcon } from '@/components/common';
+import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
+import Link from 'next/link';
+import { css, styled } from 'styled-components';
 
 export const SpecialJobWrapper = styled.div`
   position: relative;
@@ -14,7 +14,7 @@ export const SpecialJobBackground = styled.div`
   height: 460px;
   left: -108px;
   border-radius: 40px;
-  background-image: linear-gradient(var(--default), #6b9ff6);
+  background-image: linear-gradient(#6b9ff6, #dcf4fd);
   z-index: 0;
 
   ${device.down.lg`
@@ -123,7 +123,7 @@ const JobCardWrapper = styled.div`
   }
 
   ${device.down.lg`
-    width: 172px;
+    width: calc(50% - 4px);
     padding: 4px;
   `}
 `;
@@ -139,7 +139,7 @@ const SpecialBadge = styled.span`
   display: flex;
   gap: 2px;
   align-items: center;
-  background-image: url("/images/special-bg.png");
+  background-image: url('/images/special-bg.png');
   background-repeat: no-repeat;
 
   span {
@@ -162,11 +162,9 @@ const Cover = styled.div`
   border: solid 1px;
   background-clip: padding-box;
   border-radius: 2px;
-  width: 172px;
-  height: 138px;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -178,15 +176,9 @@ const Cover = styled.div`
   img.cover {
     width: 100%;
     height: 100%;
-    object-fit: cover;
     position: relative;
     z-index: 3;
   }
-
-  ${device.down.lg`
-    width: 164px;
-    height: 118px;
-  `}
 `;
 
 const Content = styled.div`
@@ -200,7 +192,7 @@ const JobTitle = styled.div`
   line-height: 23px;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 3;
@@ -254,7 +246,7 @@ const TimeAndLocationItem = styled.div`
 `;
 
 export const SpecialJobItem = item => {
-  let imgSrc = "";
+  let imgSrc = '';
   if (item.covers && item.covers.length > 0) {
     imgSrc = item.covers[0];
   } else {
