@@ -1,4 +1,4 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   SpecialJobBackground,
   SpecialJobContent,
@@ -7,10 +7,11 @@ import {
   SpecialJobListWrapper,
   SpecialJobTitle,
   SpecialJobViewMore
-} from "./style";
-import { numberWithDots } from "@/utils/common";
-import { useState } from "react";
-import { classifiedServices } from "@/services";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import { useState } from 'react';
+import { classifiedServices } from '@/services';
+import { Constant } from '@/resources';
 
 const SpecialJob = ({ data }) => {
   const [loading, setLoading] = useState(false);
@@ -25,7 +26,7 @@ const SpecialJob = ({ data }) => {
     const resp = await classifiedServices.getSpecials({
       offset: specialJobs.items.length,
       limit: 10,
-      category_id: 3
+      category_id: Constant.catId
     });
     if (resp.success) {
       setSpecialJobs({
