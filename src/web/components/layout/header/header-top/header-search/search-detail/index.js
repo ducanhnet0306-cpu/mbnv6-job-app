@@ -3,7 +3,7 @@ import {
   ItemSearchContainer,
   LineHR,
   SearchContainer
-} from "./style";
+} from './style';
 
 const SearchDetail = props => {
   const {

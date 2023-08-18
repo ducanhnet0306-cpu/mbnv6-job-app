@@ -1,9 +1,11 @@
-import React, { useState } from "react";
-import { FilterContainer, FilterMain, FilterSub, FilterWrapper } from "./style";
-import ModalMain from "./modals";
-import { Container } from "@/components/common";
+import React, { useState } from 'react';
+import { FilterContainer, FilterMain, FilterSub, FilterWrapper } from './style';
+import ModalMain from './modals';
+import { Container } from '@/components/common';
 
-const Filter = () => {
+const Filter = props => {
+  const { filterConfig, recordFilter } = props;
+
   const [input, setInput] = useState();
   const [inputSub, setInputSub] = useState();
   const [active, setActive] = useState(false);
@@ -20,8 +22,8 @@ const Filter = () => {
       <FilterContainer>
         <Container>
           <FilterWrapper>
-            <FilterMain handleClick={() => openModal("all")} />
-            <FilterSub handleClick={() => openModal("group")} />
+            <FilterMain handleClick={() => openModal('all')} />
+            <FilterSub handleClick={() => openModal('group')} />
           </FilterWrapper>
         </Container>
       </FilterContainer>
@@ -35,6 +37,8 @@ const Filter = () => {
           setActiveSubModal={setActiveSubModal}
           label={label}
           setLabel={setLabel}
+          filterConfig={filterConfig}
+          recordFilter={recordFilter}
         />
       )}
 
@@ -48,6 +52,8 @@ const Filter = () => {
           setActiveSubModal={setActiveSubModal}
           label={label}
           setLabel={setLabel}
+          filterConfig={filterConfig}
+          recordFilter={recordFilter}
         />
       )}
     </>

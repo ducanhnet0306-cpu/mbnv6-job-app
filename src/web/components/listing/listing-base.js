@@ -1,80 +1,86 @@
-import { useEffect, useState } from 'react'
-import { loadFavoriteClassifieds } from '@/utils/favorites'
-import { Breadcrumb, Container, SplitLine } from '../common'
-import Meta from '../common/seo/meta'
-import SlickStyle from '@/styles/slick'
+import { useEffect, useState } from 'react';
+import { loadFavoriteClassifieds } from '@/utils/favorites';
+import { Breadcrumb, Container, SplitLine } from '../common';
+import Meta from '../common/seo/meta';
+import SlickStyle from '@/styles/slick';
 import {
   ListingContent,
   ListingMain,
   ListingSidebar,
-  ListingTitleWrapper,
-} from './style'
-import { Constant } from '@/resources'
-import ClassifiedNote from './note'
-import ListingPosting, { Similar, SpecialJob } from './post'
-import ListingQuickLink from './quicklink'
-import SEO from '../common/seo'
-import ListingTag from './tag'
-import ListingLink from './link'
-import Filter from './filter'
+  ListingTitleWrapper
+} from './style';
+import { Constant } from '@/resources';
+import ClassifiedNote from './note';
+import ListingPosting, { Similar, SpecialJob } from './post';
+import ListingQuickLink from './quicklink';
+import SEO from '../common/seo';
+import ListingTag from './tag';
+import ListingLink from './link';
+import Filter from './filter';
+import { convertObjectToObjectByID } from '@/utils/common';
 
-const ListingBase = (props) => {
-  loadFavoriteClassifieds()
+const ListingBase = props => {
+  loadFavoriteClassifieds();
 
-  const { filterResult, classified, quicklink, specials, seo } = props
+  const { filterResult, classified, quicklink, specials, seo, filterConfig } =
+    props;
 
   /* Config */
-  const [currentId, setCurrentId] = useState(props.id)
+  const [currentId, setCurrentId] = useState(props.id);
 
   /* Classified */
-  const [classifiedList, setClassifiedList] = useState(classified)
-  const [specialList, setSpecialList] = useState(specials)
+  const [classifiedList, setClassifiedList] = useState(classified);
+  const [specialList, setSpecialList] = useState(specials);
 
-  const [seoData, setSeoData] = useState(seo)
-  const [quickLinks, setQuickLinks] = useState(quicklink)
+  const [seoData, setSeoData] = useState(seo);
+  const [quickLinks, setQuickLinks] = useState(quicklink);
 
   /* Record filter */
+  const [recordFilter, setRecordFilter] = useState(
+    convertObjectToObjectByID(filterResult?.filters)
+  );
   const [resultsFilterList, setResultsFilterList] = useState(
     filterResult ?? {
       url: '',
       query: '',
       filters: {},
       links: [],
-      breadcrumbs: [],
+      breadcrumbs: []
     }
-  )
+  );
 
   useEffect(() => {
-    if (props.id === currentId) return
-    setCurrentId(props.id)
-    setClassifiedList(classified)
-    setSpecialList(specials)
-    setSeoData(seo)
-    setQuickLinks(quicklink)
+    if (props.id === currentId) return;
+    setCurrentId(props.id);
+    setClassifiedList(classified);
+    setSpecialList(specials);
+    setSeoData(seo);
+    setQuickLinks(quicklink);
 
-    setResultsFilterList(filterResult)
-  }, [props.id])
+    setRecordFilter(filterResult.filters);
+    setResultsFilterList(filterResult);
+  }, [props.id]);
 
-  const tagId = resultsFilterList?.filters?.tag_id || 0
-  const hasClassified = classifiedList.total > 0
+  const tagId = resultsFilterList?.filters?.tag_id || 0;
+  const hasClassified = classifiedList.total > 0;
 
-  const showTags = hasClassified && resultsFilterList.tags?.length > 0
+  const showTags = hasClassified && resultsFilterList.tags?.length > 0;
 
   const showLinks =
     hasClassified &&
     !showTags &&
     tagId == 0 &&
-    resultsFilterList.links?.length > 0
+    resultsFilterList.links?.length > 0;
 
   if (props.notfound) {
     return (
       <Container>
-        <ClassifiedNote status='404' />
+        <ClassifiedNote status="404" />
       </Container>
-    )
+    );
   }
 
-  const empty = classifiedList.items.length === 0
+  const empty = classifiedList.items.length === 0;
 
   return (
     <>
@@ -82,7 +88,7 @@ const ListingBase = (props) => {
 
       <SlickStyle />
 
-      <Filter />
+      <Filter filterConfig={filterConfig} recordFilter={recordFilter} />
 
       <Container>
         <Breadcrumb
@@ -109,7 +115,7 @@ const ListingBase = (props) => {
 
             {empty ? (
               <>
-                <ClassifiedNote status='empty' />
+                <ClassifiedNote status="empty" />
                 <SpecialJob specials={specialList.items} />
                 <Similar similars={classifiedList.similars} />
               </>
@@ -137,12 +143,12 @@ const ListingBase = (props) => {
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>
     </>
-  )
-}
+  );
+};
 
 ListingBase.defaultProps = {
   classified: { total: 0, items: [] },
-  specials: { total: 0, items: [] },
-}
+  specials: { total: 0, items: [] }
+};
 
-export default ListingBase
+export default ListingBase;
