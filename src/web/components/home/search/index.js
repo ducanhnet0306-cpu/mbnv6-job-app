@@ -14,14 +14,6 @@ import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
 import { locationServices, searchServices } from '@/services';
 
-const history = [
-  { id: 1, name: 'Mua nhà quận 1' },
-  { id: 2, name: 'Mua nhà quận 2' },
-  { id: 3, name: 'Mua nhà quận 3' },
-  { id: 4, name: 'Mua nhà quận 4' },
-  { id: 5, name: 'Mua nhà quận 5' }
-];
-
 const HomeSearch = ({ cover, coverMobile }) => {
   const [input, setInput] = useState();
   const [location, setLocation] = useState();
