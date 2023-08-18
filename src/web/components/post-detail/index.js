@@ -86,6 +86,7 @@ const PostDetail = ({ detail, similars }) => {
   };
 
   const compary_verified = detail.compary_verified;
+  const company_avatar = detail.company_avatar || '/images/company-default.png';
 
   return (
     <Container>
@@ -121,7 +122,7 @@ const PostDetail = ({ detail, similars }) => {
           </JobInfoWrapper>
           <SplitLine heightDesktop={8} heightMobile={8} />
           <JobCompanyWrapper>
-            <img className="avatar" alt="avatar" src={detail.company_avatar} />
+            <img className="avatar" alt="avatar" src={company_avatar} />
             <div>
               <div className="flex-middle">
                 <span>{detail.company_name}</span>
