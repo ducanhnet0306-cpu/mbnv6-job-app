@@ -1,4 +1,4 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   PotentialCandidateListWrapper,
   PotentialCandidateItem,
@@ -6,11 +6,19 @@ import {
   PotentialCandidateTitle,
   PotentialCandidateViewMore,
   PotentialCandidateWrapper
-} from "./style";
-import { numberWithDots } from "@/utils/common";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import { useRouter } from 'next/router';
+import { Resources } from '@/resources';
 
 const PotentialCandidate = ({ title, items, total }) => {
+  const router = useRouter();
+
   const next_total = total - items.length;
+
+  const onViewMore = () => {
+    router.push(Resources.pages.candidates);
+  };
 
   return (
     <Container>
@@ -26,7 +34,7 @@ const PotentialCandidate = ({ title, items, total }) => {
         </PotentialCandidateListWrapper>
 
         {next_total > 0 && (
-          <PotentialCandidateViewMore>
+          <PotentialCandidateViewMore onClick={onViewMore}>
             {`Xem thêm ${numberWithDots(next_total)} hồ sơ`}
             <img src="/icons/arrow-right-green.svg" />
           </PotentialCandidateViewMore>

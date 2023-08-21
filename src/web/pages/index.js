@@ -75,7 +75,6 @@ const Home = props => {
         title="Việc làm mới nhất"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
-        next_total={latestJobs?.next_total}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
