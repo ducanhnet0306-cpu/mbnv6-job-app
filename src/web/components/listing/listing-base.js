@@ -1,26 +1,28 @@
-import { useEffect, useState } from "react";
-import { loadFavoriteClassifieds } from "@/utils/favorites";
-import { Breadcrumb, Container, SplitLine } from "../common";
-import Meta from "../common/seo/meta";
-import SlickStyle from "@/styles/slick";
+import { useEffect, useState } from 'react';
+import { loadFavoriteClassifieds } from '@/utils/favorites';
+import { Breadcrumb, Container, SplitLine } from '../common';
+import Meta from '../common/seo/meta';
+import SlickStyle from '@/styles/slick';
 import {
   ListingContent,
   ListingMain,
   ListingSidebar,
   ListingTitleWrapper
-} from "./style";
-import { Constant } from "@/resources";
-import ClassifiedNote from "./note";
-import ListingPosting, { Similar, SpecialJob } from "./post";
-import ListingQuickLink from "./quicklink";
-import SEO from "../common/seo";
-import ListingTag from "./tag";
-import ListingLink from "./link";
+} from './style';
+import { Constant } from '@/resources';
+import ClassifiedNote from './note';
+import ListingPosting, { Similar, SpecialJob } from './post';
+import ListingQuickLink from './quicklink';
+import SEO from '../common/seo';
+import ListingTag from './tag';
+import ListingLink from './link';
+import { classifiedServices, getApiResp } from '@/services';
+import { convertObjectToObjectByID } from '@/utils/common';
 
 const ListingBase = props => {
   loadFavoriteClassifieds();
 
-  const { filterResult, classified, quicklink, specials, seo } = props;
+  const { filterValues, classified, quicklink, specials, seo } = props;
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
@@ -33,15 +35,21 @@ const ListingBase = props => {
   const [quickLinks, setQuickLinks] = useState(quicklink);
 
   /* Record filter */
-  const [resultsFilterList, setResultsFilterList] = useState(
-    filterResult ?? {
-      url: "",
-      query: "",
+  const [offset, setOffset] = useState(Constant.pagination.limit);
+  const [filters, setFilters] = useState(
+    convertObjectToObjectByID(filterValues?.filters)
+  );
+  const [currentFilterValues, setCurrentFilterValues] = useState(
+    filterValues ?? {
+      url: '',
+      query: '',
       filters: {},
       links: [],
       breadcrumbs: []
     }
   );
+
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (props.id === currentId) return;
@@ -51,19 +59,20 @@ const ListingBase = props => {
     setSeoData(seo);
     setQuickLinks(quicklink);
 
-    setResultsFilterList(filterResult);
+    setFilters(convertObjectToObjectByID(filterValues?.filterValues));
+    setCurrentFilterValues(filterValues);
   }, [props.id]);
 
-  const tagId = resultsFilterList?.filters?.tag_id || 0;
+  const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList.total > 0;
 
-  const showTags = hasClassified && resultsFilterList.tags?.length > 0;
+  const showTags = hasClassified && currentFilterValues.tags?.length > 0;
 
   const showLinks =
     hasClassified &&
     !showTags &&
     tagId == 0 &&
-    resultsFilterList.links?.length > 0;
+    currentFilterValues.links?.length > 0;
 
   if (props.notfound) {
     return (
@@ -72,6 +81,21 @@ const ListingBase = props => {
       </Container>
     );
   }
+
+  const onViewMore = async () => {
+    setLoading(true);
+    const params = { ...filters, offset, limit: Constant.pagination.limit };
+    const resp = await getApiResp(classifiedServices.getClassifieds, params);
+    console.log('resp :>> ', resp);
+    if (resp?.items) {
+      setOffset(offset + Constant.pagination.limit);
+      setClassifiedList({
+        total: resp.total,
+        items: [...classifiedList.items, ...resp.items]
+      });
+    }
+    setLoading(false);
+  };
 
   const empty = classifiedList.items.length === 0;
 
@@ -83,24 +107,24 @@ const ListingBase = props => {
 
       <Container>
         <Breadcrumb
-          data={resultsFilterList.breadcrumbs}
+          data={currentFilterValues.breadcrumbs}
           layoutStyle={Constant.layout.style.common}
         />
 
         <ListingTitleWrapper>
-          <h2>{seoData?.title || ""}</h2>
+          <h2>{seoData?.title || ''}</h2>
         </ListingTitleWrapper>
 
         <SplitLine heightMobile={12} heightDesktop={18} />
 
         <ListingContent>
           <ListingMain>
-            {showTags && <ListingTag items={resultsFilterList.tags} />}
+            {showTags && <ListingTag items={currentFilterValues.tags} />}
 
             {showLinks && (
               <ListingLink
-                items={resultsFilterList.links}
-                filters={resultsFilterList.filters}
+                items={currentFilterValues.links}
+                filters={currentFilterValues.filters}
               />
             )}
 
@@ -115,8 +139,10 @@ const ListingBase = props => {
                 <ListingPosting
                   classifieds={classifiedList.items}
                   similars={classifiedList.similars}
-                  specials={specialList.items}
                   total={classifiedList.total}
+                  specials={specialList.items}
+                  onViewMore={onViewMore}
+                  loading={loading}
                 />
               </>
             )}

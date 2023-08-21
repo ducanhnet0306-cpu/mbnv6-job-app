@@ -1,14 +1,14 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   RecruiterItem,
   RecruiterList,
   RecruiterTitle,
-  RecruiterViewMore,
   RecruiterWrapper,
   RecrutierListWrapper,
   Divider
-} from "./style";
-import { numberWithDots } from "@/utils/common";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import { ViewMoreButton } from '@/components/common/form';
 
 const Recruiter = ({ title, items, total }) => {
   const nextTotal = total - items.length;
@@ -31,10 +31,10 @@ const Recruiter = ({ title, items, total }) => {
         </RecrutierListWrapper>
 
         {nextTotal > 0 && (
-          <RecruiterViewMore>
+          <ViewMoreButton>
             {`Xem thêm ${numberWithDots(nextTotal)} doanh nghiệp`}
             <img src="/icons/arrow-right-green.svg" />
-          </RecruiterViewMore>
+          </ViewMoreButton>
         )}
       </RecruiterWrapper>
     </Container>

@@ -32,24 +32,6 @@ export const PotentialCandidateListWrapper = styled.div`
   `}
 `;
 
-export const PotentialCandidateViewMore = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  align-self: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: #edf8fc;
-
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: var(--default);
-`;
-
 export const PotentialCandidateTitle = styled.h2`
   padding: 0 16px;
   display: flex;

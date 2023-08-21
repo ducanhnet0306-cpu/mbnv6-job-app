@@ -4,17 +4,17 @@ import {
   PotentialCandidateItem,
   PotentialCandidateList,
   PotentialCandidateTitle,
-  PotentialCandidateViewMore,
   PotentialCandidateWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
+import { ViewMoreButton } from '@/components/common/form';
 
 const PotentialCandidate = ({ title, items, total }) => {
   const router = useRouter();
 
-  const next_total = total - items.length;
+  const nextTotal = total - items.length;
 
   const onViewMore = () => {
     router.push(Resources.pages.candidates);
@@ -33,11 +33,11 @@ const PotentialCandidate = ({ title, items, total }) => {
           </PotentialCandidateList>
         </PotentialCandidateListWrapper>
 
-        {next_total > 0 && (
-          <PotentialCandidateViewMore onClick={onViewMore}>
-            {`Xem thêm ${numberWithDots(next_total)} hồ sơ`}
+        {nextTotal > 0 && (
+          <ViewMoreButton onClick={onViewMore}>
+            {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
             <img src="/icons/arrow-right-green.svg" />
-          </PotentialCandidateViewMore>
+          </ViewMoreButton>
         )}
       </PotentialCandidateWrapper>
     </Container>

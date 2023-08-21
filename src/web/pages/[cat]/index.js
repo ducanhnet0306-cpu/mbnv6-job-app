@@ -1,13 +1,13 @@
-import ListingBase from "@/components/listing/listing-base";
-import { Constant } from "@/resources";
+import ListingBase from '@/components/listing/listing-base';
+import { Constant } from '@/resources';
 import {
   classifiedServices,
   commonServices,
   getApiResp,
   getCommonConfig,
   seoServices
-} from "@/services";
-import { convertObjectToObjectByID, convertFilterValues } from "@/utils/common";
+} from '@/services';
+import { convertObjectToObjectByID, convertFilterValues } from '@/utils/common';
 
 const ListingLevel1 = props => <ListingBase {...props} />;
 
@@ -42,21 +42,21 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
   const menuConfig = commonConfig.config;
 
   // Load specific configs for listing page (classified, quicklink, seo, ...).
-  let filterResult = {};
+  let filterValues = {};
   const getFilterValuesResp = await commonServices.getFilterValues({
     path: asPath
   });
   if (getFilterValuesResp.success) {
-    filterResult = getFilterValuesResp.data || {};
+    filterValues = getFilterValuesResp.data || {};
   }
 
-  if (!filterResult.filters) {
+  if (!filterValues.filters) {
     return { menuConfig, footer: commonConfig.footer, notfound: true };
   }
 
   let listingConfig = {};
-  if (filterResult.filters && "category_id" in filterResult.filters) {
-    const filters = filterResult.filters;
+  if (filterValues.filters && 'category_id' in filterValues.filters) {
+    const filters = filterValues.filters;
     const objFilter = convertObjectToObjectByID(filters);
     const specialFilter = convertFilterValues(filters);
 
@@ -67,7 +67,7 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
       ...objFilter,
       offset: 0,
       sort: 0,
-      limit: 20
+      limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       offset: 0,
@@ -82,7 +82,7 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
       seoTask
     ]);
 
-    const id = filterResult.key_query;
+    const id = filterValues.key_query;
 
     listingConfig = {
       id,
@@ -90,7 +90,7 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
       quicklink,
       specials,
       seo,
-      filterResult
+      filterValues
     };
   }
 

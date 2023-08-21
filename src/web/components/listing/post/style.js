@@ -1,27 +1,18 @@
-import Link from "next/link";
-import styled from "styled-components";
-import { Container, FavoriteClassifiedIcon } from "components/common";
-import { device, size } from "styles/break-points";
-import { extraListingCover } from "@/utils/common";
+import Link from 'next/link';
+import styled from 'styled-components';
+import { Container, FavoriteClassifiedIcon } from 'components/common';
+import { device, size } from 'styles/break-points';
+import { extraListingCover } from '@/utils/common';
 
 export const JobContainer = styled(Container)``;
 
-export const ViewMoreButton = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
+export const ViewMoreWrapper = styled.div`
   align-self: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: #edf8fc;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: #084ab9;
-  margin: 16px 0;
+  margin-bottom: 8px;
+
+  ${device.down.lg`
+    margin: 16px 0 24px;
+  `}
 `;
 
 export const JobListWrapper = styled.div`
@@ -40,8 +31,8 @@ export const JobListWrapper = styled.div`
 const JobItemWrapper = styled.div`
   position: relative;
   border: solid 1px;
-  border-color: ${props => (props.isUrgent ? "#B7EFC3" : "#DADCDF")};
-  background-color: ${props => (props.isUrgent ? "#f2fbf6" : "#fff")};
+  border-color: ${props => (props.isUrgent ? '#B7EFC3' : '#DADCDF')};
+  background-color: ${props => (props.isUrgent ? '#f2fbf6' : '#fff')};
   border-radius: 8px;
   padding: 16px;
 
@@ -53,10 +44,10 @@ const JobItemWrapper = styled.div`
     border: ${props =>
       props.mobileHasBorder
         ? props.isUrgent
-          ? "solid 1px #B7EFC3"
-          : "solid 1px #DADCDF"
-        : "none"};
-    border-radius: ${props => (props.mobileHasBorder ? "4px" : "0")};
+          ? 'solid 1px #B7EFC3'
+          : 'solid 1px #DADCDF'
+        : 'none'};
+    border-radius: ${props => (props.mobileHasBorder ? '4px' : '0')};
   }
 `;
 
@@ -78,13 +69,12 @@ const JobItemMain = styled.div`
 const JobItemCover = styled.div`
   width: 116px;
   height: 116px;
-  border: ${props => (props.isUrgent ? "solid 1px #dfe7eb" : "none")};
+  border: ${props => (props.isUrgent ? 'solid 1px #dfe7eb' : 'none')};
   border-radius: 2px;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
     border-radius: 2px;
   }
 
@@ -99,6 +89,11 @@ const JobItemDescription = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
+  gap: 2px;
+
+  ${device.down.lg`
+    gap: 0;
+  `}
 `;
 
 const JobItemUrgentBadge = styled.div`
@@ -114,7 +109,7 @@ const JobItemUrgentBadge = styled.div`
   line-height: 14px;
   color: #fff;
   width: 82px;
-  background-image: url("/images/urgent-bg.png");
+  background-image: url('/images/urgent-bg.png');
   background-repeat: no-repeat;
 `;
 
@@ -123,7 +118,7 @@ const JobItemTitle = styled.span`
   line-height: 22.5px;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 5;
@@ -149,7 +144,6 @@ const JobItemRecruiterName = styled.div`
 `;
 
 const JobItemSalary = styled.span`
-  margin-top: auto;
   font-size: 15px;
   font-weight: 700;
   line-height: 22.5px;
@@ -216,7 +210,7 @@ export const JobItem = ({ item, isUrgent, hasSplit, mobileHasBorder }) => (
               <span>{item.recruiter_name}</span>
             </JobItemRecruiterName>
 
-            <JobItemSalary>{item.salary_display}</JobItemSalary>
+            <JobItemSalary>{item.price_display}</JobItemSalary>
           </JobItemDescription>
         </JobItemMain>
 
@@ -363,18 +357,18 @@ const RadioWrapper = styled.label`
   `}
 `;
 
-const StyledRadio = styled.input.attrs({ type: "radio" })`
+const StyledRadio = styled.input.attrs({ type: 'radio' })`
   width: 24px;
   height: 24px;
   border: solid 1px;
   border-radius: 50%;
-  border-color: ${props => (props.checked ? "var(--default)" : "#dadcdf")};
+  border-color: ${props => (props.checked ? 'var(--default)' : '#dadcdf')};
   display: grid;
   place-content: center;
   cursor: pointer;
 
   &:checked:before {
-    content: "";
+    content: '';
     width: 14.4px;
     height: 14.4px;
     background: var(--default);
@@ -448,7 +442,7 @@ const SpecialJobBadge = styled.div`
   gap: 2px;
   padding: 2px 6px;
   width: 69px;
-  background-image: url("/images/special-bg.png");
+  background-image: url('/images/special-bg.png');
   background-repeat: no-repeat;
 
   font-size: 10px;
@@ -486,7 +480,7 @@ const SpecialJobCover = styled.div`
   position: relative;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -498,7 +492,6 @@ const SpecialJobCover = styled.div`
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
     border-radius: 4px;
     position: relative;
     z-index: 2;
@@ -529,7 +522,7 @@ const SpecialJobTitle = styled.span`
   line-height: 23px;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 10;
@@ -629,7 +622,7 @@ export const SpecialJobItem = item => (
             {item.recruiter_name}
           </SpecialJobCompany>
 
-          <SpecialJobSalary>{item.salary_display}</SpecialJobSalary>
+          <SpecialJobSalary>{item.price_display}</SpecialJobSalary>
 
           <SpecialJobTimeAndLocationWrapper className="only-desktop">
             <SpecialJobTimeAndLocation {...item} />

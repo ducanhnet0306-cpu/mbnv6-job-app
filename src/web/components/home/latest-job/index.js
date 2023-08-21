@@ -3,13 +3,13 @@ import {
   LatestJobListWrapper,
   LatestJobList,
   LatestJobTitle,
-  LatestJobViewMore,
   LatestJobWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
 import CommonJobItem from '@/components/common/common-job-item';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
+import { ViewMoreButton } from '@/components/common/form';
 
 const LatestJob = ({ title, items, total }) => {
   const router = useRouter();
@@ -34,10 +34,10 @@ const LatestJob = ({ title, items, total }) => {
         </LatestJobListWrapper>
 
         {nextTotal > 0 && (
-          <LatestJobViewMore onClick={onViewMore}>
+          <ViewMoreButton onClick={onViewMore}>
             {`Xem thêm ${numberWithDots(nextTotal)} tin`}
             <img src="/icons/arrow-right-green.svg" />
-          </LatestJobViewMore>
+          </ViewMoreButton>
         )}
       </LatestJobWrapper>
     </Container>
