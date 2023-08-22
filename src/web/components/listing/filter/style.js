@@ -92,8 +92,8 @@ export const FilterContainer = styled.div`
 
 export const CountRecordStyle = styled.span`
   position: absolute;
-  right: -5px;
-  top: -5px;
+  right: -8px;
+  top: -8px;
   width: 16px;
   height: 16px;
   background: red;
