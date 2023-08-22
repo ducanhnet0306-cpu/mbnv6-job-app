@@ -8,7 +8,6 @@ import Slider from "react-slick";
 import { Container } from "@/components/common";
 
 const slideSettings = {
-  mobileFirst: true,
   dots: false,
   infinite: false,
   speed: 500,
@@ -40,7 +39,7 @@ const QuickJob = ({ title, items }) => {
 
         <Slider {...slideSettings}>
           {items.map(item => (
-            <QuickJobItem key={item.id} {...item} />
+            <QuickJobItem key={item.id} item={{ ...item }} />
           ))}
         </Slider>
       </QuickJobContainer>

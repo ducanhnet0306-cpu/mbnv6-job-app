@@ -11,6 +11,7 @@ export const CategoryWrapper = styled.div`
   ${device.down.lg`
     padding: 16px 8px;
     gap: 8px;
+    justify-content: space-around;
   `}
 `;
 
@@ -88,7 +89,7 @@ export const CardCategory = styled.div`
 
     img {
       width: 60px;
-      heigth: 60px;
+      height: 60px;
     }
 
     span {

@@ -1,15 +1,16 @@
 import { Container } from "components/common";
 import { CardCategory, CategoryWrapper } from "./style";
 import Link from "next/link";
+import { Resources } from "@/resources";
 
 const Category = () => {
   return (
     <Container>
       <CategoryWrapper>
-        <Link href="/job">
+        <Link href="/viec-lam/viec-tim-nguoi">
           <CardCategory className="job">
             <div className="icon-background" />
-            <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
+            <img src="/icons/category-3.svg" />
             <span>
               Việc làm <br />
               đang tuyển
@@ -17,10 +18,10 @@ const Category = () => {
           </CardCategory>
         </Link>
 
-        <Link href="/candidate">
+        <Link href={Resources.pages.candidates}>
           <CardCategory className="candidate">
             <div className="icon-background" />
-            <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
+            <img src="/icons/ho-so-ung-vien.svg" />
             <span>
               Hồ sơ
               <br />
@@ -29,10 +30,10 @@ const Category = () => {
           </CardCategory>
         </Link>
 
-        <Link href="/company">
+        <Link href={Resources.pages.recruiters}>
           <CardCategory className="company">
             <div className="icon-background" />
-            <img src="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/334/4390919f107344e490572c7f406066f1.png" />
+            <img src="/icons/thong-tin-doanh-nghiep.svg" />
             <span>
               Thông tin
               <br /> doanh nghiệp

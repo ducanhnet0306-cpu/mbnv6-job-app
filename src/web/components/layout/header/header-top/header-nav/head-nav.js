@@ -1,4 +1,3 @@
-import BackgroundImageStatic from "components/common/background-image";
 import {
   MenuWrapper,
   ButtonRouting,
@@ -26,11 +25,7 @@ const TopbarUser = () => {
         <span className="avatar">
           <img src={self.image_url} alt="avatar" />
         </span>
-        <BackgroundImageStatic
-          widthSize="20px"
-          heightSize="20px"
-          position="-19px -18px"
-        />
+        <img src="/icons/chevron-down.svg" width="20px" height="20px" />
       </UserWrapper>
     );
   }
@@ -42,23 +37,11 @@ const HeadMenuControl = ({ authorized, self }) => {
   return (
     <MenuWrapper>
       <RightTopbarIcon
-        icon={
-          <BackgroundImageStatic
-            widthSize="20px"
-            heightSize="20px"
-            position="-373px -196px"
-          />
-        }
+        icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
       />
 
       <RightTopbarIcon
-        icon={
-          <BackgroundImageStatic
-            widthSize="20px"
-            heightSize="20px"
-            position="-373px -196px"
-          />
-        }
+        icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
       />
 
       <ButtonWrapper>
@@ -66,11 +49,7 @@ const HeadMenuControl = ({ authorized, self }) => {
 
         <ButtonRouting>
           Đăng tin
-          <BackgroundImageStatic
-            widthSize="20px"
-            heightSize="20px"
-            position="-287px -198px"
-          />
+          <img src="/icons/post.svg" width="20px" height="20px" />
         </ButtonRouting>
       </ButtonWrapper>
     </MenuWrapper>

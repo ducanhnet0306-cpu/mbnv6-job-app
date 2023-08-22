@@ -1,16 +1,25 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   LatestJobListWrapper,
-  UrgentJobItem,
   LatestJobList,
   LatestJobTitle,
-  LatestJobViewMore,
   LatestJobWrapper
-} from "./style";
-import BackgroundImageStatic from "@/components/common/background-image";
-import { numberWithDots } from "@/utils/common";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import CommonJobItem from '@/components/common/common-job-item';
+import { useRouter } from 'next/router';
+import { Resources } from '@/resources';
+import { ViewMoreButton } from '@/components/common/form';
 
-const LatestJob = ({ title, items, next_total }) => {
+const LatestJob = ({ title, items, total }) => {
+  const router = useRouter();
+
+  const nextTotal = total - items.length;
+
+  const onViewMore = () => {
+    router.push(Resources.pages.listing);
+  };
+
   return (
     <Container>
       <LatestJobWrapper>
@@ -19,20 +28,16 @@ const LatestJob = ({ title, items, next_total }) => {
 
           <LatestJobList>
             {items.map(item => (
-              <UrgentJobItem key={item.id} {...item} />
+              <CommonJobItem key={item.id} {...item} />
             ))}
           </LatestJobList>
         </LatestJobListWrapper>
 
-        {next_total > 0 && (
-          <LatestJobViewMore>
-            {`Xem thêm ${numberWithDots(next_total)} tin`}
-            <BackgroundImageStatic
-              widthSize="24px"
-              heightSize="24px"
-              position="-41px -16px"
-            />
-          </LatestJobViewMore>
+        {nextTotal > 0 && (
+          <ViewMoreButton onClick={onViewMore}>
+            {`Xem thêm ${numberWithDots(nextTotal)} tin`}
+            <img src="/icons/arrow-right-green.svg" />
+          </ViewMoreButton>
         )}
       </LatestJobWrapper>
     </Container>

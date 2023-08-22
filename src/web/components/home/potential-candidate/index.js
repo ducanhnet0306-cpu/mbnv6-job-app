@@ -1,16 +1,25 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   PotentialCandidateListWrapper,
-  UrgentJobItem,
+  PotentialCandidateItem,
   PotentialCandidateList,
   PotentialCandidateTitle,
-  PotentialCandidateViewMore,
   PotentialCandidateWrapper
-} from "./style";
-import BackgroundImageStatic from "@/components/common/background-image";
-import { numberWithDots } from "@/utils/common";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import { useRouter } from 'next/router';
+import { Resources } from '@/resources';
+import { ViewMoreButton } from '@/components/common/form';
 
-const PotentialCandidate = ({ title, items, next_total }) => {
+const PotentialCandidate = ({ title, items, total }) => {
+  const router = useRouter();
+
+  const nextTotal = total - items.length;
+
+  const onViewMore = () => {
+    router.push(Resources.pages.candidates);
+  };
+
   return (
     <Container>
       <PotentialCandidateWrapper>
@@ -19,20 +28,16 @@ const PotentialCandidate = ({ title, items, next_total }) => {
 
           <PotentialCandidateList>
             {items.map(item => (
-              <UrgentJobItem key={item.id} {...item} />
+              <PotentialCandidateItem key={item.user_id} {...item} />
             ))}
           </PotentialCandidateList>
         </PotentialCandidateListWrapper>
 
-        {next_total > 0 && (
-          <PotentialCandidateViewMore>
-            {`Xem thêm ${numberWithDots(next_total)} hồ sơ`}
-            <BackgroundImageStatic
-              widthSize="24px"
-              heightSize="24px"
-              position="-41px -16px"
-            />
-          </PotentialCandidateViewMore>
+        {nextTotal > 0 && (
+          <ViewMoreButton onClick={onViewMore}>
+            {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
+            <img src="/icons/arrow-right-green.svg" />
+          </ViewMoreButton>
         )}
       </PotentialCandidateWrapper>
     </Container>

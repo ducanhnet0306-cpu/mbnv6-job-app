@@ -1,20 +1,19 @@
-import { useState, useEffect } from "react";
-import styled from "styled-components";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import { device } from "styles/break-points";
-import { Resources, Constant } from "resources";
-import { displayMobile, displayPC } from "components/common/display";
-import Image from "next/image";
-import BackgroundImageStatic from "components/common/background-image";
+import { useState, useEffect } from 'react';
+import styled from 'styled-components';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { device } from 'styles/break-points';
+import { Resources, Constant } from 'resources';
+import { displayMobile, displayPC } from 'components/common/display';
+import Image from 'next/image';
 
 /* Footer styled */
 export const FooterWrapper = styled.div`
   background-color: var(
     ${props =>
       props.config.layout == Constant.layout.style.account
-        ? "--state-base"
-        : "--state-white"}
+        ? '--state-base'
+        : '--state-white'}
   );
   display: none;
   ${props => (props.config.desktop.footer ? displayPC : null)}
@@ -32,8 +31,9 @@ const FooterContentWrapper = styled.div`
     list-style: none;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     padding: 24px 16px;
+    padding-bottom: 80px;
   `}
 `;
 
@@ -47,7 +47,7 @@ const AppAndConnectionList = styled.ul`
   display: flex;
   gap: 13px;
 
-  ${device.down.md`
+  ${device.down.lg`
     flex-direction: column;
     .img-qr {
       display: none;
@@ -61,7 +61,7 @@ const FooterRightMenuItemWrapper = styled.li`
     line-height: 20px;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     a {
       font-size: 12px;
       line-height: 18px;
@@ -71,8 +71,8 @@ const FooterRightMenuItemWrapper = styled.li`
 
 const FooterMenuItem = item => {
   const att = {};
-  if (item.target_blank) att.target = "_blank";
-  if (item.no_follow) att.rel = "nofollow noreferrer";
+  if (item.target_blank) att.target = '_blank';
+  if (item.no_follow) att.rel = 'nofollow noreferrer';
 
   return (
     <FooterRightMenuItemWrapper key={item.id}>
@@ -102,7 +102,7 @@ const DMCAAndRegister = styled.ul`
 
 const AppAndConnection = () => {
   const router = useRouter();
-  const [refurl, setRefurl] = useState("");
+  const [refurl, setRefurl] = useState('');
 
   useEffect(() => {
     setRefurl(window.location.href);
@@ -112,40 +112,27 @@ const AppAndConnection = () => {
     <>
       <AppAndConnectionList>
         <li>
-          <BackgroundImageStatic
-            className="img-qr"
-            widthSize={"88px"}
-            heightSize={"88px"}
-            position={"-636px -20px"}
-          />
+          <img src="/images/qr.png" className="img-qr" width={84} height={84} />
         </li>
 
         <li>
           <ColumnWrapper>
-            <Link
-              href="https://apps.apple.com/vn/app/mua-ban-%C4%91%C4%83ng-tin-rao-v%E1%BA%B7t/id1034726283"
-              rel="nofollow noreferrer"
-              target="_blank"
-              aria-label="Tải Muaban.net trên App Store"
-            >
-              <BackgroundImageStatic
-                widthSize={"136px"}
-                heightSize={"40px"}
-                position={"-736px -70px"}
-              />
-            </Link>
-
             <Link
               href="https://play.google.com/store/apps/details?id=net.muaban.docbao"
               rel="nofollow noreferrer"
               target="_blank"
               aria-label="Tải Muaban.net trên Google Play"
             >
-              <BackgroundImageStatic
-                widthSize={"136px"}
-                heightSize={"40px"}
-                position={"-736px -20px"}
-              />
+              <img src="/images/chplay.png" width={123} height={36} />
+            </Link>
+
+            <Link
+              href="https://apps.apple.com/vn/app/mua-ban-%C4%91%C4%83ng-tin-rao-v%E1%BA%B7t/id1034726283"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Tải Muaban.net trên App Store"
+            >
+              <img src="/images/apple-store.png" width={123} height={36} />
             </Link>
           </ColumnWrapper>
         </li>
@@ -160,11 +147,7 @@ const AppAndConnection = () => {
             rel="nofollow noreferrer"
             target="_blank"
           >
-            <BackgroundImageStatic
-              widthSize={"121px"}
-              heightSize={"24px"}
-              position={"-779px -119px"}
-            />
+            <img src="/images/dmca_protected.png" width={124} height={24} />
           </a>
         </li>
 
@@ -175,11 +158,7 @@ const AppAndConnection = () => {
             target="_blank"
             aria-label="Bộ Công Thương"
           >
-            <BackgroundImageStatic
-              widthSize={"132px"}
-              heightSize={"49px"}
-              position={"-640px -121px"}
-            />
+            <img src="/images/gov.png" width={127} height={49} />
           </Link>
         </li>
       </DMCAAndRegister>
@@ -200,7 +179,7 @@ const FooterLogoWrapper = styled.div`
     line-height: 18px;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     gap: 8px;
   `}
 `;
@@ -230,21 +209,20 @@ const FooterInfoWrapper = styled.div`
   display: flex;
   flex-flow: row wrap;
 
-  ${device.down.md`
+  ${device.down.lg`
     flex-direction: column;
     gap: 24px;
   `}
 `;
 
 const ContactColumnWrapper = styled(ColumnWrapper)`
-  flex-grow: 1;
   gap: 16px;
 
   .img-qr-mobi {
     display: none;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     .social-network {
       display: none;
     }
@@ -258,11 +236,15 @@ const ContactColumnWrapper = styled(ColumnWrapper)`
 const AboutAndSupportColumnWrapper = styled(ColumnWrapper)`
   flex-grow: 2;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: space-evenly;
 
-  ${device.down.md`
+  ${device.down.lg`
     justify-content: unset;
     gap: 16px;
+
+    > div {
+      width: calc(50% - 8px);
+    }
   `}
 `;
 
@@ -278,8 +260,18 @@ const SocialNetworkList = styled.div`
   flex-direction: row;
   gap: 8px;
 
-  ${device.down.md`
+  img {
+    width: 40px;
+    height: 40px;
+  }
+
+  ${device.down.lg`
     gap: 16px;
+
+     img {
+      width: 24px;
+      height: 24px;
+    }
   `}
 `;
 
@@ -294,14 +286,7 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang Zalo của Muaban.net"
         >
-          <BackgroundImageStatic
-            widthSize="48px"
-            heightSize="48px"
-            widthMobile="32px"
-            heightMobile="32px"
-            position="-950px -20px"
-            positionMobile="-935px -78px"
-          />
+          <img src="/images/zalo.png" />
         </Link>
 
         <Link
@@ -310,14 +295,7 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang Youtube của Muaban.net"
         >
-          <BackgroundImageStatic
-            widthSize="48px"
-            widthMobile="32px"
-            heightSize="48px"
-            heightMobile="32px"
-            position="-1009px -20px"
-            positionMobile="-977px -78px"
-          />
+          <img src="/images/youtube.png" />
         </Link>
 
         <Link
@@ -326,25 +304,12 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang facebook của Muaban.net"
         >
-          <BackgroundImageStatic
-            widthSize="48px"
-            widthMobile="32px"
-            heightSize="48px"
-            heightMobile="32px"
-            position="-893px -20px"
-            positionMobile="-893px -78px"
-          />
+          <img src="/images/facebook.png" />
         </Link>
       </SocialNetworkList>
     </ColumnWrapper>
 
-    <BackgroundImageStatic
-      className="img-qr-mobi"
-      widthSize={"88px"}
-      heightSize={"88px"}
-      position={"-636px -20px"}
-      category={"common"}
-    />
+    <img src="/images/qr.png" className="img-qr-mobi" width={84} height={84} />
   </SocialNetwordWrapper>
 );
 
@@ -359,14 +324,6 @@ const ContactColumn = styled.ul`
   }
 `;
 
-const AboutColumn = styled(ColumnWrapper)`
-  width: 156px;
-`;
-
-const HelpColumn = styled(ColumnWrapper)`
-  width: 156px;
-`;
-
 const AppAndConnectionColumn = styled.div`
   display: flex;
   gap: 16px;
@@ -375,9 +332,13 @@ const AppAndConnectionColumn = styled.div`
     display: none;
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     .social-network {
       display: flex;
+    }
+
+    > div {
+      width: calc(50% - 8px);
     }
   `}
 `;
@@ -394,7 +355,7 @@ export const FooterContent = ({ about, info, help }) => (
             <b>Hotline:</b> 1900 6868
           </span>
           <span>
-            <b>Email:</b>{" "}
+            <b>Email:</b>{' '}
             <a href="mailto:trogiup@muaban.net">trogiup@muaban.net</a>
           </span>
         </ContactColumn>
@@ -403,15 +364,15 @@ export const FooterContent = ({ about, info, help }) => (
       </ContactColumnWrapper>
 
       <AboutAndSupportColumnWrapper>
-        <AboutColumn>
+        <div>
           <ColumnTitle>Về chúng tôi</ColumnTitle>
           {about?.length > 0 && <FooterMenuList items={about} />}
-        </AboutColumn>
+        </div>
 
-        <HelpColumn>
+        <div>
           <ColumnTitle>Hỗ trợ</ColumnTitle>
           {help?.length > 0 && <FooterMenuList items={help} />}
-        </HelpColumn>
+        </div>
       </AboutAndSupportColumnWrapper>
 
       <AppAndConnectionColumn>
