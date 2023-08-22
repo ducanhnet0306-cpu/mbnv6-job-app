@@ -9,7 +9,6 @@ export const BannerWrapper = styled.div`
 
 export const SlideWrapper = styled.div`
   height: 250px;
-
   .slick-list {
     border-radius: 16px;
     overflow: hidden;

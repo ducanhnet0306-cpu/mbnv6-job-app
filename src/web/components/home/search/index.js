@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from 'react';
 import {
   HomeSearchContent,
   HomeSearchWrapper,
@@ -6,26 +6,110 @@ import {
   Input,
   Location,
   SearchButton,
-  Sologan
-} from "./style";
-import Link from "next/link";
-import { Resources } from "@/resources";
+  Sologan,
+  InputWrapper
+} from './style';
+import Link from 'next/link';
+import { Resources } from '@/resources';
+import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
+import { locationServices, searchServices } from '@/services';
 
 const HomeSearch = ({ cover, coverMobile }) => {
-  const [input, setInput] = useState({ keyword: "", location: {} });
+  const [input, setInput] = useState();
+  const [citiesConfig, setCitiesConfig] = useState();
+  const [isHaveInput, setIsHaveInput] = useState(false);
+  const [check, setCheck] = useState(false);
+  const [listKeyword, setListKeyword] = useState([]);
+
+  //** Effect */
+  useEffect(() => {
+    if (input) {
+      setIsHaveInput(true);
+    } else {
+      setIsHaveInput(false);
+    }
+  }, [input]);
+
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      findKeyword(input);
+    }, 300);
+
+    return () => clearTimeout(debouncing);
+  }, [input]);
+
+  useEffect(() => {
+    getLocation();
+  }, []);
+
+  //** Function */
+  const onFocusInput = () => {
+    setCheck(true);
+  };
+
+  const onBlur = () => {
+    setTimeout(() => {
+      setCheck(false);
+    }, 200);
+  };
+
+  const findKeyword = async q => {
+    const resp = await searchServices.getSuggests({ q: q });
+    if (resp.success) {
+      if (resp.data) {
+        setListKeyword(resp.data);
+        return resp;
+      }
+    }
+    return null;
+  };
+
+  const handleChangeInput = e => {
+    setInput(e.target.value);
+  };
+
+  const getLocation = async () => {
+    const resp = await locationServices.getCities();
+    if (resp.success) {
+      if (resp.data) {
+        setCitiesConfig(resp.data);
+        return resp;
+      }
+    }
+    return null;
+  };
 
   return (
     <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
       <HomeSearchContent>
         <FilterWrapper>
-          <Input
-            placeholder="Nhập tên công việc, công ty..."
-            value={input.keyword}
-            onChange={e => setInput({ ...input, keyword: e.target.value })}
-            icon={<img src="/icons/search.svg" />}
-          />
+          <InputWrapper>
+            <img src="/icons/search-icon.svg" width={24} height={24} />
+            <Input
+              placeholder="Nhập tên công việc, công ty..."
+              value={input}
+              onChange={e => handleChangeInput(e)}
+              onFocus={onFocusInput}
+              onBlur={onBlur}
+            />
 
-          <Location />
+            {check && (
+              <>
+                <SearchDetail
+                  valueInput={input}
+                  setValueInput={setInput}
+                  historyListSearch={history}
+                  keyListSearch={listKeyword}
+                  setCheck={setCheck}
+                  isHaveInput={isHaveInput}
+                />
+              </>
+            )}
+          </InputWrapper>
+
+          <InputWrapper>
+            <Location citiesConfig={citiesConfig} />
+          </InputWrapper>
 
           <SearchButton>Tìm ngay</SearchButton>
         </FilterWrapper>
@@ -33,7 +117,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
         <Sologan>
           <Link href={Resources.pages.candidates} className="slogan">
             {'"Có hồ sơ - Có việc làm"'}
-          </Link>{" "}
+          </Link>{' '}
           <span className="only-pc">
             Tạo hồ sơ ứng viên ngay, chỉ mất vài phút
           </span>

@@ -16,13 +16,17 @@ import ListingQuickLink from './quicklink';
 import SEO from '../common/seo';
 import ListingTag from './tag';
 import ListingLink from './link';
+import Filter from './filter';
 import { classifiedServices, getApiResp } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
+import { useRouter } from 'next/router';
 
 const ListingBase = props => {
   loadFavoriteClassifieds();
+  const router = useRouter();
 
-  const { filterValues, classified, quicklink, specials, seo } = props;
+  const { filterValues, classified, quicklink, specials, seo, filterConfig } =
+    props;
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
@@ -59,7 +63,7 @@ const ListingBase = props => {
     setSeoData(seo);
     setQuickLinks(quicklink);
 
-    setFilters(convertObjectToObjectByID(filterValues?.filterValues));
+    setFilters(convertObjectToObjectByID(filterValues?.filters));
     setCurrentFilterValues(filterValues);
   }, [props.id]);
 
@@ -97,6 +101,19 @@ const ListingBase = props => {
     setLoading(false);
   };
 
+  const onFilterChanged = async f => {
+    setFilters(f);
+
+    // const qs = convertObjectToParam(f);
+    // const resp = await callApi(filterApi.getFilter, { param: qs });
+    // if (resp && resp.key_query != resultsFilterList.key_query) {
+    //   props.onFilterChanged(f, resp);
+    //   setCurrentPage(1);
+    //   const newUrl = getUrl(resp);
+    //   router.push(newUrl, undefined, { shallow: false, scroll: true });
+    // }
+  };
+
   const empty = classifiedList.items.length === 0;
 
   return (
@@ -104,6 +121,13 @@ const ListingBase = props => {
       <Meta {...seoData} />
 
       <SlickStyle />
+
+      <Filter
+        filterConfig={filterConfig}
+        recordFilter={filters}
+        setRecordFilter={onFilterChanged}
+        resultsFilter={currentFilterValues}
+      />
 
       <Container>
         <Breadcrumb

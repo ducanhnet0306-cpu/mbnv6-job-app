@@ -155,3 +155,28 @@ export const getGender = gender => {
       return 'Khác';
   }
 };
+
+// Remove Accents VietNamese
+// Ex : Nguyễn Văn Cỏ => Nguyen Van Co
+export const removeAccents = str => {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replaceAll('Đ', 'D')
+    .replaceAll('đ', 'd')
+    .toLowerCase();
+};
+
+export const convertObjectToParam = records => {
+  const keys = Object.keys(records);
+  if (keys.length) {
+    return keys
+      .map(key =>
+        records[key] && typeof records[key] == 'object' && records[key].max
+          ? `${key}=${records[key].min}-${records[key].max}`
+          : `${key}=${encodeURIComponent(records[key])}`
+      )
+      .join('&');
+  }
+  return '';
+};

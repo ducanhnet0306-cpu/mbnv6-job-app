@@ -9,7 +9,9 @@ import {
 } from '@/services';
 import { convertObjectToObjectByID, convertFilterValues } from '@/utils/common';
 
-const ListingLevel1 = props => <ListingBase {...props} />;
+const ListingLevel1 = props => (
+  <ListingBase {...props} onFilterChanged={ListingLevel1.onFilterChanged} />
+);
 
 ListingLevel1.config = {
   auth: false,
@@ -36,6 +38,11 @@ ListingLevel1.config = {
   isBgr: true
 };
 
+ListingLevel1.record = {};
+ListingLevel1.onFilterChanged = (filters, filterResult) => {
+  ListingLevel1.record = { filters, filterResult };
+};
+
 ListingLevel1.getInitialProps = async ({ asPath }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
@@ -55,8 +62,8 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
   }
 
   let listingConfig = {};
-  if (filterValues.filters && 'category_id' in filterValues.filters) {
-    const filters = filterValues.filters;
+  if (filterResult.filters && 'category_id' in filterResult.filters) {
+    const filters = filterResult.filters;
     const objFilter = convertObjectToObjectByID(filters);
     const specialFilter = convertFilterValues(filters);
 
@@ -74,13 +81,16 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
       ...specialFilter
     });
     const seoTask = getApiResp(seoServices.getSeo, null);
+    const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
 
-    const [classified, quicklink, specials, seo] = await Promise.all([
-      classifiedTask,
-      quicklinkTask,
-      specialTask,
-      seoTask
-    ]);
+    const [classified, quicklink, specials, seo, filterConfig] =
+      await Promise.all([
+        classifiedTask,
+        quicklinkTask,
+        specialTask,
+        seoTask,
+        filterConfigTask
+      ]);
 
     const id = filterValues.key_query;
 
@@ -90,7 +100,8 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
       quicklink,
       specials,
       seo,
-      filterValues
+      filterValues,
+      filterConfig
     };
   }
 

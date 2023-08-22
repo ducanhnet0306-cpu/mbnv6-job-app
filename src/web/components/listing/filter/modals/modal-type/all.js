@@ -1,0 +1,164 @@
+import React, { useEffect, useState } from 'react';
+import { Ability, FilterItem, ModalFooter, ModalHeader, Sort } from '../style';
+import { styled } from 'styled-components';
+import ModalMain from '..';
+import { getResultFilter } from '@/components/listing/style';
+
+const fieldRenderBox = ['job_type', 'contract_type', 'salary'];
+const fieldRenderItem = ['experience', 'gender', 'education'];
+const fieldRenderSort = ['sort'];
+
+const Wrapper = styled.ul`
+  list-style: none;
+  padding: 16px;
+`;
+
+const Title = styled.div`
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22.5px;
+  padding-bottom: ${props => (props.isPadding ? '16px;' : '5px;')};
+`;
+
+export const ModalAll = props => {
+  const {
+    setActive,
+    recordFilter,
+    setRecordFilter,
+    filterConfig,
+    options,
+    apiCodeGetData,
+    resultsFilter
+  } = props;
+
+  const [activeSubModal, setActiveSubModal] = useState(false);
+  const [inputSub, setInputSub] = useState();
+  const [currentItem, setCurrentItem] = useState();
+  const [recordFilterTotal, setRecordFilterTotal] = useState(recordFilter);
+  const [resultsFilterTotal, setResultsFilterTotal] = useState(resultsFilter);
+  const [countTotal, setCountTotal] = useState(0);
+
+  const listFilterAll = filterConfig.filters;
+
+  //** Effects */
+  useEffect(() => {
+    setRecordFilterTotal(recordFilter);
+  }, [recordFilter]);
+
+  useEffect(() => {
+    let recordTemp = { ...recordFilterTotal };
+    const qs = recordTemp;
+    getResultFilter(qs, setResultsFilterTotal);
+
+    if (filterConfig.ids.length > 0) {
+      let count = 0;
+      for (const key in listFilterAll) {
+        let field = listFilterAll[key].field;
+        if (field in recordFilterTotal && listFilterAll[key].popup) {
+          count++;
+        }
+      }
+      setCountTotal(count);
+    }
+  }, [recordFilterTotal]);
+
+  //** Functions */
+  const listAll = filterConfig.ids.map(id => {
+    const item = listFilterAll[id];
+
+    if (fieldRenderBox.includes(item.field)) {
+      return (
+        <FilterItem
+          key={id}
+          listFilterAll={listFilterAll}
+          item={item}
+          setInput={setInputSub}
+          setCurrentItem={setCurrentItem}
+          setActiveSubModal={setActiveSubModal}
+          filterConfig={filterConfig}
+          recordFilterTotal={recordFilterTotal}
+          setRecordFilterTotal={setRecordFilterTotal}
+          resultsFilterTotal={resultsFilterTotal}
+        />
+      );
+    }
+
+    if (fieldRenderItem.includes(item.field)) {
+      return (
+        <>
+          <Title>{item.label}</Title>
+
+          <Ability
+            data={item?.items}
+            recordFilterTotal={recordFilterTotal}
+            setRecordFilterTotal={setRecordFilterTotal}
+            item={item}
+          />
+        </>
+      );
+    }
+
+    if (fieldRenderSort.includes(item.field)) {
+      return (
+        <>
+          <Title>{item.label}</Title>
+          <Sort
+            data={item.items}
+            recordFilterTotal={recordFilterTotal}
+            setRecordFilterTotal={setRecordFilterTotal}
+            item={item}
+          />
+        </>
+      );
+    }
+
+    return null;
+  });
+
+  const onSubmit = () => {
+    setRecordFilter({ ...recordFilterTotal });
+    setActive(false);
+  };
+
+  const onReset = () => {
+    let temp = { ...recordFilterTotal };
+    Object.keys(listFilterAll).forEach(key => {
+      if (listFilterAll[key].popup) {
+        let field = listFilterAll[key].field;
+        delete temp[field];
+      }
+    });
+    setRecordFilterTotal(temp);
+  };
+
+  return (
+    <>
+      <ModalHeader label="Bộ lọc" onClose={() => setActive(false)} />
+
+      <Wrapper>
+        <Title isPadding={true}>Thông tin công việc</Title>
+        {listAll}
+      </Wrapper>
+
+      <ModalFooter onSubmit={onSubmit} onReset={onReset} count={countTotal} />
+
+      {activeSubModal && (
+        <ModalMain
+          input={inputSub}
+          setInput={setInputSub}
+          isActive={activeSubModal}
+          isActiveSubModal={activeSubModal}
+          setActive={setActive}
+          setActiveSubModal={setActiveSubModal}
+          filterConfig={filterConfig}
+          recordFilter={recordFilterTotal}
+          setRecordFilter={setRecordFilterTotal}
+          item={currentItem}
+          options={options}
+          apiCodeGetData={apiCodeGetData}
+          resultsFilter={resultsFilterTotal}
+        />
+      )}
+    </>
+  );
+};
