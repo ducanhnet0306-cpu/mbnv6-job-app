@@ -17,12 +17,15 @@ import SEO from '../common/seo';
 import ListingTag from './tag';
 import ListingLink from './link';
 import Filter from './filter';
+import { classifiedServices, getApiResp } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
+import { useRouter } from 'next/router';
 
 const ListingBase = props => {
   loadFavoriteClassifieds();
+  const router = useRouter();
 
-  const { filterResult, classified, quicklink, specials, seo, filterConfig } =
+  const { filterValues, classified, quicklink, specials, seo, filterConfig } =
     props;
 
   /* Config */
@@ -36,11 +39,12 @@ const ListingBase = props => {
   const [quickLinks, setQuickLinks] = useState(quicklink);
 
   /* Record filter */
-  const [recordFilter, setRecordFilter] = useState(
-    convertObjectToObjectByID(filterResult?.filters)
+  const [offset, setOffset] = useState(Constant.pagination.limit);
+  const [filters, setFilters] = useState(
+    convertObjectToObjectByID(filterValues?.filters)
   );
-  const [resultsFilterList, setResultsFilterList] = useState(
-    filterResult ?? {
+  const [currentFilterValues, setCurrentFilterValues] = useState(
+    filterValues ?? {
       url: '',
       query: '',
       filters: {},
@@ -48,6 +52,8 @@ const ListingBase = props => {
       breadcrumbs: []
     }
   );
+
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (props.id === currentId) return;
@@ -57,24 +63,20 @@ const ListingBase = props => {
     setSeoData(seo);
     setQuickLinks(quicklink);
 
-    setRecordFilter(convertObjectToObjectByID(filterResult.filters));
-    setResultsFilterList(filterResult);
+    setFilters(convertObjectToObjectByID(filterValues?.filters));
+    setCurrentFilterValues(filterValues);
   }, [props.id]);
 
-  const onFilterChanged = async f => {
-    setRecordFilter(f);
-  };
-
-  const tagId = resultsFilterList?.filters?.tag_id || 0;
+  const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList.total > 0;
 
-  const showTags = hasClassified && resultsFilterList.tags?.length > 0;
+  const showTags = hasClassified && currentFilterValues.tags?.length > 0;
 
   const showLinks =
     hasClassified &&
     !showTags &&
     tagId == 0 &&
-    resultsFilterList.links?.length > 0;
+    currentFilterValues.links?.length > 0;
 
   if (props.notfound) {
     return (
@@ -83,6 +85,38 @@ const ListingBase = props => {
       </Container>
     );
   }
+
+  const onViewMore = async () => {
+    setLoading(true);
+    const params = { ...filters, offset, limit: Constant.pagination.limit };
+    const resp = await getApiResp(classifiedServices.getClassifieds, params);
+    console.log('resp :>> ', resp);
+    if (resp?.items) {
+      setOffset(offset + Constant.pagination.limit);
+      setClassifiedList({
+        total: resp.total,
+        items: [...classifiedList.items, ...resp.items]
+      });
+    }
+    setLoading(false);
+  };
+
+  const onFilterChanged = async f => {
+    setFilters(f);
+
+    // const qs = convertObjectToParam(f);
+    // const resp = await callApi(filterApi.getFilter, { param: qs });
+    // if (resp && resp.key_query != resultsFilterList.key_query) {
+    //   props.onFilterChanged(f, resp);
+    //   setCurrentPage(1);
+    //   const newUrl = getUrl(resp);
+    //   router.push(newUrl, undefined, { shallow: false, scroll: true });
+    // }
+  };
+
+  console.log('filterConfig: ', filterConfig);
+  console.log('filters: ', filters);
+  console.log('currentFilterValues: ', currentFilterValues);
 
   const empty = classifiedList.items.length === 0;
 
@@ -94,14 +128,14 @@ const ListingBase = props => {
 
       <Filter
         filterConfig={filterConfig}
-        recordFilter={recordFilter}
+        recordFilter={filters}
         setRecordFilter={onFilterChanged}
-        resultsFilter={resultsFilterList}
+        resultsFilter={currentFilterValues}
       />
 
       <Container>
         <Breadcrumb
-          data={resultsFilterList.breadcrumbs}
+          data={currentFilterValues.breadcrumbs}
           layoutStyle={Constant.layout.style.common}
         />
 
@@ -113,12 +147,12 @@ const ListingBase = props => {
 
         <ListingContent>
           <ListingMain>
-            {showTags && <ListingTag items={resultsFilterList.tags} />}
+            {showTags && <ListingTag items={currentFilterValues.tags} />}
 
             {showLinks && (
               <ListingLink
-                items={resultsFilterList.links}
-                filters={resultsFilterList.filters}
+                items={currentFilterValues.links}
+                filters={currentFilterValues.filters}
               />
             )}
 
@@ -133,8 +167,10 @@ const ListingBase = props => {
                 <ListingPosting
                   classifieds={classifiedList.items}
                   similars={classifiedList.similars}
-                  specials={specialList.items}
                   total={classifiedList.total}
+                  specials={specialList.items}
+                  onViewMore={onViewMore}
+                  loading={loading}
                 />
               </>
             )}

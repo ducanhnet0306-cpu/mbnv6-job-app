@@ -1,9 +1,9 @@
-import { FavoriteCandidateIcon } from "@/components/common";
-import { useGetCityName, useGetJobName } from "@/hooks";
-import { Resources } from "@/resources";
-import { device } from "@/styles/break-points";
-import Link from "next/link";
-import { styled } from "styled-components";
+import { FavoriteCandidateIcon } from '@/components/common';
+import { useGetCityName, useGetJobName } from '@/hooks';
+import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
+import Link from 'next/link';
+import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
   display: flex;
@@ -30,24 +30,6 @@ export const PotentialCandidateListWrapper = styled.div`
   ${device.down.lg`
     gap: 0;
   `}
-`;
-
-export const PotentialCandidateViewMore = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  align-self: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: #edf8fc;
-
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: var(--default);
 `;
 
 export const PotentialCandidateTitle = styled.h2`
@@ -78,8 +60,7 @@ export const PotentialCandidateList = styled.div`
 const PotentialCandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
-  flex: 1;
-  max-width: calc(50% - 16px);
+  width: calc(50% - 16px);
   padding: 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -94,7 +75,7 @@ const PotentialCandidateCardWrapper = styled.div`
     padding: 12px;
     border: 0;
     border-bottom: solid 1px #e5e5e5;
-    max-width: 100%;
+    width: 100%;
   `}
 `;
 
@@ -173,7 +154,7 @@ const CandidateNameWrapper = styled.div`
   }
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -269,7 +250,7 @@ export const PotentialCandidateItem = item => {
   const getJobName = useGetJobName();
   const getCityName = useGetCityName();
 
-  let jobName = "";
+  let jobName = '';
   if (item.job_types?.length === 1) {
     jobName = getJobName(item.job_types[0]);
   } else if (item.job_types?.length > 1) {
@@ -285,7 +266,7 @@ export const PotentialCandidateItem = item => {
         <Cover>
           <img
             className="avatar"
-            src={item.avatar || "/images/avatar-default.png"}
+            src={item.avatar || '/images/avatar-default.png'}
             alt="avatar"
           />
 
@@ -309,7 +290,7 @@ export const PotentialCandidateItem = item => {
 
           <Age>
             <Detail label="Tuổi" value={item.age} />
-            {"-"}
+            {'-'}
             <Detail label="Ngày cập nhật" value={item.updated} />
           </Age>
 

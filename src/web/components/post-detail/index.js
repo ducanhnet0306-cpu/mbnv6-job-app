@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { Container, SplitLine } from "../common";
-import ImageSlide from "./image-slide";
-import PostSidebar from "./post-sidebar";
+import { useEffect, useState } from 'react';
+import { Container, SplitLine } from '../common';
+import ImageSlide from './image-slide';
+import PostSidebar from './post-sidebar';
 import {
   JobInfoWrapper,
   JobInfoItem,
@@ -14,16 +14,16 @@ import {
   JobDescription,
   JobDescriptionContent,
   ButtonWrapper
-} from "./style";
-import { copyPhone } from "@/utils/common";
-import { Button } from "../common/form";
-import SimilarPost from "./similar-post";
-import Link from "next/link";
-import { useAppContext } from "@/context";
+} from './style';
+import { copyPhone } from '@/utils/common';
+import { Button } from '../common/form';
+import SimilarPost from './similar-post';
+import Link from 'next/link';
+import { useAppContext } from '@/context';
 import {
   addFavoriteClassified,
   deleteFavoriteClassified
-} from "@/utils/favorites";
+} from '@/utils/favorites';
 
 const PostDetail = ({ detail, similars }) => {
   const {
@@ -47,21 +47,21 @@ const PostDetail = ({ detail, similars }) => {
   };
 
   const onShare = () => {
-    console.log("share");
+    console.log('share');
   };
 
   const onReport = () => {};
 
   const showPhoneHandle = child => {
-    child.querySelectorAll("span").forEach(item => {
+    child.querySelectorAll('span').forEach(item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyPhone(item);
       }
-      if (item.classList.value == "tool-tips") {
-        item.classList.add("show");
+      if (item.classList.value == 'tool-tips') {
+        item.classList.add('show');
         setTimeout(() => {
-          item.classList.remove("show");
+          item.classList.remove('show');
         }, 6000);
       }
     });
@@ -70,7 +70,7 @@ const PostDetail = ({ detail, similars }) => {
   const detectPhone = el => {
     let f = false;
     if (!el) return f;
-    el.querySelectorAll("div.phone-wrapper").forEach(child => {
+    el.querySelectorAll('div.phone-wrapper').forEach(child => {
       child.onclick = () => {
         showPhoneHandle(child);
       };
@@ -86,20 +86,22 @@ const PostDetail = ({ detail, similars }) => {
   };
 
   const compary_verified = detail.compary_verified;
+  const company_avatar = detail.company_avatar || '/images/company-default.png';
 
   return (
     <Container>
       <PostInfoWrapper>
         <MainInfo>
-          <ImageSlide
-            items={detail.images}
-            onShare={onShare}
-            onLike={onLike}
-            liked={liked}
-          />
+          {detail.images?.length > 0 && (
+            <ImageSlide
+              items={detail.images}
+              onShare={onShare}
+              onLike={onLike}
+              liked={liked}
+            />
+          )}
 
           <SplitLine heightDesktop={8} />
-
           <JobInfoWrapper>
             <JobInfoItem>
               <h1 className="title">{detail.title}</h1>
@@ -108,21 +110,19 @@ const PostDetail = ({ detail, similars }) => {
 
             <JobInfoItem>
               <div className="flex-middle">
-                <img src="/icons/location.svg" />
+                <img src="/icons/post-detail-location.svg" />
                 {detail.location}
               </div>
 
               <div className="flex-middle">
-                <img src="/icons/submission_expired.svg" />
+                <img src="/icons/post-detail-submission-expired.svg" />
                 <div>{detail.submission_expired_display}</div>
               </div>
             </JobInfoItem>
           </JobInfoWrapper>
-
           <SplitLine heightDesktop={8} heightMobile={8} />
-
           <JobCompanyWrapper>
-            <img className="avatar" alt="avatar" src={detail.company_avatar} />
+            <img className="avatar" alt="avatar" src={company_avatar} />
             <div>
               <div className="flex-middle">
                 <span>{detail.company_name}</span>
@@ -142,9 +142,7 @@ const PostDetail = ({ detail, similars }) => {
               )}
             </div>
           </JobCompanyWrapper>
-
           <SplitLine heightDesktop={8} heightMobile={8} />
-
           <ParameterWrapper>
             <h1>Thông tin tuyển dụng</h1>
 
@@ -164,9 +162,7 @@ const PostDetail = ({ detail, similars }) => {
               ))}
             </ParameterList>
           </ParameterWrapper>
-
           <SplitLine heightDesktop={8} heightMobile={8} />
-
           <JobDescription>
             <div>
               <h5 className="title">Mô tả công việc</h5>
@@ -205,7 +201,7 @@ const PostDetail = ({ detail, similars }) => {
             <ButtonWrapper>
               <Button onClick={onLike} mobileSize="medium">
                 <img alt="save" src="/icons/favorite.svg" />
-                <span>{liked ? "Đã lưu tin" : "Lưu tin"}</span>
+                <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
               </Button>
               <Button onClick={onShare} mobileSize="medium">
                 <img alt="share" src="/icons/share-arrow.svg" />

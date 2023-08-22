@@ -130,6 +130,32 @@ export const copyPhone = el => {
   textArea.remove();
 };
 
+export const toVnDate = (dateString, noDay) => {
+  if (!dateString) return '';
+  const dateConvert = new Date(dateString);
+  const yyyy = dateConvert.getFullYear();
+  let mm = dateConvert.getMonth() + 1; // Months start at 0!
+  let dd = dateConvert.getDate();
+
+  if (dd < 10) dd = '0' + dd;
+  if (mm < 10) mm = '0' + mm;
+  if (noDay) {
+    return mm + '/' + yyyy;
+  }
+  return dd + '/' + mm + '/' + yyyy;
+};
+
+export const getGender = gender => {
+  switch (gender) {
+    case 0:
+      return 'Nam';
+    case 1:
+      return 'Nữ';
+    default:
+      return 'Khác';
+  }
+};
+
 // Remove Accents VietNamese
 // Ex : Nguyễn Văn Cỏ => Nguyen Van Co
 export const removeAccents = str => {

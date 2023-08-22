@@ -1,19 +1,19 @@
-import { useState, useEffect } from "react";
-import styled from "styled-components";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import { device } from "styles/break-points";
-import { Resources, Constant } from "resources";
-import { displayMobile, displayPC } from "components/common/display";
-import Image from "next/image";
+import { useState, useEffect } from 'react';
+import styled from 'styled-components';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { device } from 'styles/break-points';
+import { Resources, Constant } from 'resources';
+import { displayMobile, displayPC } from 'components/common/display';
+import Image from 'next/image';
 
 /* Footer styled */
 export const FooterWrapper = styled.div`
   background-color: var(
     ${props =>
       props.config.layout == Constant.layout.style.account
-        ? "--state-base"
-        : "--state-white"}
+        ? '--state-base'
+        : '--state-white'}
   );
   display: none;
   ${props => (props.config.desktop.footer ? displayPC : null)}
@@ -33,6 +33,7 @@ const FooterContentWrapper = styled.div`
 
   ${device.down.lg`
     padding: 24px 16px;
+    padding-bottom: 80px;
   `}
 `;
 
@@ -70,8 +71,8 @@ const FooterRightMenuItemWrapper = styled.li`
 
 const FooterMenuItem = item => {
   const att = {};
-  if (item.target_blank) att.target = "_blank";
-  if (item.no_follow) att.rel = "nofollow noreferrer";
+  if (item.target_blank) att.target = '_blank';
+  if (item.no_follow) att.rel = 'nofollow noreferrer';
 
   return (
     <FooterRightMenuItemWrapper key={item.id}>
@@ -101,7 +102,7 @@ const DMCAAndRegister = styled.ul`
 
 const AppAndConnection = () => {
   const router = useRouter();
-  const [refurl, setRefurl] = useState("");
+  const [refurl, setRefurl] = useState('');
 
   useEffect(() => {
     setRefurl(window.location.href);
@@ -215,7 +216,6 @@ const FooterInfoWrapper = styled.div`
 `;
 
 const ContactColumnWrapper = styled(ColumnWrapper)`
-  flex-grow: 1;
   gap: 16px;
 
   .img-qr-mobi {
@@ -236,11 +236,15 @@ const ContactColumnWrapper = styled(ColumnWrapper)`
 const AboutAndSupportColumnWrapper = styled(ColumnWrapper)`
   flex-grow: 2;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: space-evenly;
 
   ${device.down.lg`
     justify-content: unset;
     gap: 16px;
+
+    > div {
+      width: calc(50% - 8px);
+    }
   `}
 `;
 
@@ -320,14 +324,6 @@ const ContactColumn = styled.ul`
   }
 `;
 
-const AboutColumn = styled(ColumnWrapper)`
-  width: 156px;
-`;
-
-const HelpColumn = styled(ColumnWrapper)`
-  width: 156px;
-`;
-
 const AppAndConnectionColumn = styled.div`
   display: flex;
   gap: 16px;
@@ -339,6 +335,10 @@ const AppAndConnectionColumn = styled.div`
   ${device.down.lg`
     .social-network {
       display: flex;
+    }
+
+    > div {
+      width: calc(50% - 8px);
     }
   `}
 `;
@@ -355,7 +355,7 @@ export const FooterContent = ({ about, info, help }) => (
             <b>Hotline:</b> 1900 6868
           </span>
           <span>
-            <b>Email:</b>{" "}
+            <b>Email:</b>{' '}
             <a href="mailto:trogiup@muaban.net">trogiup@muaban.net</a>
           </span>
         </ContactColumn>
@@ -364,15 +364,15 @@ export const FooterContent = ({ about, info, help }) => (
       </ContactColumnWrapper>
 
       <AboutAndSupportColumnWrapper>
-        <AboutColumn>
+        <div>
           <ColumnTitle>Về chúng tôi</ColumnTitle>
           {about?.length > 0 && <FooterMenuList items={about} />}
-        </AboutColumn>
+        </div>
 
-        <HelpColumn>
+        <div>
           <ColumnTitle>Hỗ trợ</ColumnTitle>
           {help?.length > 0 && <FooterMenuList items={help} />}
-        </HelpColumn>
+        </div>
       </AboutAndSupportColumnWrapper>
 
       <AppAndConnectionColumn>

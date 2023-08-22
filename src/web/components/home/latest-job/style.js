@@ -1,5 +1,5 @@
-import { device } from "@/styles/break-points";
-import { styled } from "styled-components";
+import { device } from '@/styles/break-points';
+import { styled } from 'styled-components';
 
 export const LatestJobWrapper = styled.div`
   display: flex;
@@ -26,24 +26,6 @@ export const LatestJobListWrapper = styled.div`
   ${device.down.lg`
     gap: 0;
   `}
-`;
-
-export const LatestJobViewMore = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  align-self: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: #edf8fc;
-
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: var(--default);
 `;
 
 export const LatestJobTitle = styled.h2`

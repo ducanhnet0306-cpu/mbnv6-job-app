@@ -1,13 +1,13 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   UrgentJobListWrapper,
   UrgentJobItem,
   UrgentJobList,
   UrgentJobTitleWrapper,
-  UrgentJobViewMore,
   UrgentJobWrapper
-} from "./style";
-import { numberWithDots } from "@/utils/common";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import { ViewMoreButton } from '@/components/common/form';
 
 const UrgentJob = ({ title, items, next_total }) => {
   return (
@@ -27,10 +27,10 @@ const UrgentJob = ({ title, items, next_total }) => {
         </UrgentJobListWrapper>
 
         {next_total > 0 && (
-          <UrgentJobViewMore>
+          <ViewMoreButton>
             {`Xem thêm ${numberWithDots(next_total)} tin`}
             <img src="/icons/arrow-right-green.svg" />
-          </UrgentJobViewMore>
+          </ViewMoreButton>
         )}
       </UrgentJobWrapper>
     </Container>
