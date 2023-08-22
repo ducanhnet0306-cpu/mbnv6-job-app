@@ -114,10 +114,6 @@ const ListingBase = props => {
     // }
   };
 
-  console.log('filterConfig: ', filterConfig);
-  console.log('filters: ', filters);
-  console.log('currentFilterValues: ', currentFilterValues);
-
   const empty = classifiedList.items.length === 0;
 
   return (
