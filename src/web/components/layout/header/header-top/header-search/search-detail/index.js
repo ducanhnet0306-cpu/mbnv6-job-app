@@ -37,7 +37,7 @@ const SearchDetail = props => {
         </>
       ) : (
         <>
-          {historyListSearch && (
+          {/* {historyListSearch && (
             <ItemSearchContainer>
               <h3>Lịch sử tìm kiếm</h3>
               <>
@@ -48,7 +48,7 @@ const SearchDetail = props => {
                 ))}
               </>
             </ItemSearchContainer>
-          )}
+          )} */}
 
           <LineHR />
 

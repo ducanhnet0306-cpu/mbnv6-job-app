@@ -16,7 +16,7 @@ import { locationServices, searchServices } from '@/services';
 
 const HomeSearch = ({ cover, coverMobile }) => {
   const [input, setInput] = useState();
-  const [location, setLocation] = useState();
+  const [citiesConfig, setCitiesConfig] = useState();
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
@@ -72,7 +72,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
     const resp = await locationServices.getCities();
     if (resp.success) {
       if (resp.data) {
-        setLocation(resp.data);
+        setCitiesConfig(resp.data);
         return resp;
       }
     }
@@ -108,7 +108,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
           </InputWrapper>
 
           <InputWrapper>
-            <Location value={location} />
+            <Location citiesConfig={citiesConfig} />
           </InputWrapper>
 
           <SearchButton>Tìm ngay</SearchButton>

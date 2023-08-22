@@ -57,9 +57,13 @@ const ListingBase = props => {
     setSeoData(seo);
     setQuickLinks(quicklink);
 
-    setRecordFilter(filterResult.filters);
+    setRecordFilter(convertObjectToObjectByID(filterResult.filters));
     setResultsFilterList(filterResult);
   }, [props.id]);
+
+  const onFilterChanged = async f => {
+    setRecordFilter(f);
+  };
 
   const tagId = resultsFilterList?.filters?.tag_id || 0;
   const hasClassified = classifiedList.total > 0;
@@ -88,7 +92,12 @@ const ListingBase = props => {
 
       <SlickStyle />
 
-      <Filter filterConfig={filterConfig} recordFilter={recordFilter} />
+      <Filter
+        filterConfig={filterConfig}
+        recordFilter={recordFilter}
+        setRecordFilter={onFilterChanged}
+        resultsFilter={resultsFilterList}
+      />
 
       <Container>
         <Breadcrumb

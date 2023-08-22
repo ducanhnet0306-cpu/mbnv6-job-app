@@ -11,7 +11,9 @@ import {
 } from '@/services';
 
 const ListingLevelN = props => {
-  return <ListingBase {...props} />;
+  return (
+    <ListingBase {...props} onFilterChanged={ListingLevelN.onFilterChanged} />
+  );
 };
 
 ListingLevelN.config = {
@@ -37,6 +39,11 @@ ListingLevelN.config = {
     onTop: false
   },
   isBgr: true
+};
+
+ListingLevelN.record = {};
+ListingLevelN.onFilterChanged = (filters, filterResult) => {
+  ListingLevelN.record = { filters, filterResult };
 };
 
 ListingLevelN.getInitialProps = async ({ asPath }) => {

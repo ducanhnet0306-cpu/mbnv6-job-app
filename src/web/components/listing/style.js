@@ -1,5 +1,6 @@
-import styled from "styled-components";
-import { device } from "styles/break-points";
+import { commonServices } from '@/services';
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
 
 export const ListingContent = styled.div`
   display: flex;
@@ -25,7 +26,7 @@ export const ListingSidebar = styled.div`
   width: 300px;
   display: flex;
   flex-direction: column;
-  
+
   ${device.down.lg`
     display: none;
   `}
@@ -46,3 +47,11 @@ export const ListingTitleWrapper = styled.div`
     color: var(--cement-darkest);
   }
 `;
+
+export const getResultFilter = async (qs, setResultFilter) => {
+  const res = await commonServices.getFilterValues({ ...qs });
+  if (res.success) {
+    let result = res.data;
+    setResultFilter(result);
+  }
+};

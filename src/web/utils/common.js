@@ -1,20 +1,20 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useEffect, useState } from "react";
-import { Constant, Resources } from "resources";
+import { useEffect, useState } from 'react';
+import { Constant, Resources } from 'resources';
 
-export const isBrowser = typeof window !== "undefined";
+export const isBrowser = typeof window !== 'undefined';
 
 export const bodyOverflow = active => {
   if (active) {
-    document.body.style.setProperty("overflow", "hidden");
+    document.body.style.setProperty('overflow', 'hidden');
     if (
       window.innerWidth > Constant.layout.width.lg &&
       document.body.scrollHeight > document.documentElement.clientHeight
     ) {
-      document.body.style.setProperty("padding-right", "18px");
+      document.body.style.setProperty('padding-right', '18px');
     }
   } else {
-    document.body.removeAttribute("style");
+    document.body.removeAttribute('style');
   }
 };
 
@@ -24,13 +24,13 @@ export const convertObjectToObjectByID = records => {
     if (keysRecord.length) {
       let temp = { ...records };
       for (var key in records) {
-        if ("id" in records[key]) {
+        if ('id' in records[key]) {
           temp[key] = records[key].id;
-        } else if ("max" in records[key]) {
+        } else if ('max' in records[key]) {
           temp[key] = { max: records[key].max, min: records[key].min };
-        } else if ("ids" in records[key]) {
-          temp[key] = [...records[key].ids.split(",").map(Number)];
-        } else if (key == "q") {
+        } else if ('ids' in records[key]) {
+          temp[key] = [...records[key].ids.split(',').map(Number)];
+        } else if (key == 'q') {
           temp[key] = records[key].value;
         }
       }
@@ -51,11 +51,11 @@ export const handleOutSideClickMenu = (el, initialState) => {
     };
 
     if (isActive) {
-      window.addEventListener("click", onClick);
+      window.addEventListener('click', onClick);
     }
 
     return () => {
-      window.removeEventListener("click", onClick);
+      window.removeEventListener('click', onClick);
     };
   }, [isActive, el]);
 
@@ -64,13 +64,13 @@ export const handleOutSideClickMenu = (el, initialState) => {
 
 export const getHash = hashStr => {
   let hash = {};
-  const hashIndex = hashStr.indexOf("#");
+  const hashIndex = hashStr.indexOf('#');
   if (hashIndex >= 0) {
-    let hashClean = hashStr.substring(hashStr.indexOf("#")).replace("#", "");
+    let hashClean = hashStr.substring(hashStr.indexOf('#')).replace('#', '');
     if (hashClean) {
-      let items = hashClean.split("&");
+      let items = hashClean.split('&');
       items.forEach(item => {
-        const splits = item.split("=");
+        const splits = item.split('=');
         hash[splits[0]] = splits[1];
       });
     }
@@ -86,12 +86,12 @@ export const convertFilterValues = p => {
 };
 
 export const numberWithDots = x => {
-  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 
 /** Get cover của bài đăng, nếu k tồn tại sẽ lấy cover mặc định. */
 export const extraListingCover = item => {
-  if (!item) return "";
+  if (!item) return '';
 
   let cover =
     Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
@@ -105,12 +105,12 @@ export const extraListingCover = item => {
 export const getClassifiedProperties = (src, remove) => {
   let temp = {};
   const listField = [
-    "city_id",
-    "category_id",
-    "subcategory_id",
-    "district_id",
-    "job_type",
-    "offset"
+    'city_id',
+    'category_id',
+    'subcategory_id',
+    'district_id',
+    'job_type',
+    'offset'
   ];
   listField.forEach(field => {
     if (!remove.includes(field) && src[field]) {
@@ -122,10 +122,35 @@ export const getClassifiedProperties = (src, remove) => {
 };
 
 export const copyPhone = el => {
-  const textArea = document.createElement("textarea");
+  const textArea = document.createElement('textarea');
   textArea.value = el.textContent;
   document.body.appendChild(textArea);
   textArea.select();
-  document.execCommand("Copy");
+  document.execCommand('Copy');
   textArea.remove();
+};
+
+// Remove Accents VietNamese
+// Ex : Nguyễn Văn Cỏ => Nguyen Van Co
+export const removeAccents = str => {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replaceAll('Đ', 'D')
+    .replaceAll('đ', 'd')
+    .toLowerCase();
+};
+
+export const convertObjectToParam = records => {
+  const keys = Object.keys(records);
+  if (keys.length) {
+    return keys
+      .map(key =>
+        records[key] && typeof records[key] == 'object' && records[key].max
+          ? `${key}=${records[key].min}-${records[key].max}`
+          : `${key}=${encodeURIComponent(records[key])}`
+      )
+      .join('&');
+  }
+  return '';
 };

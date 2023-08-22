@@ -1,11 +1,14 @@
 import { styled } from 'styled-components';
-import { ModalAll } from './modal-type/all';
 import { device } from '@/styles/break-points';
-import { useState } from 'react';
-import { ModalList } from './modal-type/list';
-import ModalGroup from './modal-type/group';
-import { ModalListGroup } from './modal-type/list-group';
-import ModalCheckbox from './modal-type/checkbox';
+import { useEffect, useState } from 'react';
+import {
+  ModalAll,
+  ModalGroup,
+  ModalList,
+  ModalListGroup,
+  ModalSlider
+} from './modal-type';
+import { updateLabel } from '../style';
 
 export const ModalWrapper = styled.div`
   display: flex;
@@ -78,8 +81,8 @@ export const InputPlaceholder = styled.span`
     props.isShow
       ? `
       left: 0;
-      top: 16px;
-      background: #fff;
+      top: 12px;
+      background: none;
       font-size: 12px;
       color: #B1B3B5;
     ${props.isDisable ? 'cursor: not-allowed;' : ''}
@@ -100,7 +103,8 @@ export const InputPlaceholder = styled.span`
   user-select: none;
   transition: all 0.2s;
   span {
-    color: #c8152b;
+    color: red;
+    margin-left: 2px;
   }
   &.disable {
     color: rgba(0, 0, 0, 0.15);
@@ -127,6 +131,8 @@ const InputSelectWrapper = styled.div`
     text-overflow: ellipsis;
     font-size: 14px;
     width: 100%;
+    margin-top: 12px;
+    line-height: 21px;
     ${props => props.isDisable && 'color: rgba(0, 0, 0, 0.15);'}
   }
   ${props => props.isDisable && 'cursor: not-allowed;'}
@@ -221,13 +227,17 @@ const BtnSubmit = styled.button`
 `;
 
 export const ModalFooter = props => {
-  const { isActiveSubModal } = props;
+  const { isActiveSubModal, onSubmit, onReset, count } = props;
 
   return (
     <>
       <FooterWrapper isActiveSubModal={isActiveSubModal}>
-        <BtnReset>Đặt lại</BtnReset>
-        <BtnSubmit>Áp dụng</BtnSubmit>
+        <BtnReset onClick={onReset} disabled={count == 0}>
+          Đặt lại
+        </BtnReset>
+        <BtnSubmit onClick={onSubmit}>
+          Áp dụng {count > 0 && `(${count})`}
+        </BtnSubmit>
       </FooterWrapper>
     </>
   );
@@ -238,13 +248,20 @@ export const InputType = props => {
   const {
     input,
     setInput,
+    inputSub,
     setActive,
-    setActiveSubModal,
-    label,
-    setLabel,
     isActiveSubModal,
+    setActiveSubModal,
     filterConfig,
-    recordFilter
+    resultsFilter,
+    recordFilter,
+    setRecordFilter,
+    item,
+    apiCodeGetData,
+    options,
+    citiesConfig,
+    listName,
+    setListName
   } = props;
 
   return (
@@ -256,9 +273,14 @@ export const InputType = props => {
               setInput={setInput}
               setActive={setActive}
               setActiveSubModal={setActiveSubModal}
-              setLabel={setLabel}
               filterConfig={filterConfig}
               recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              inputSub={inputSub}
+              isActiveSubModal={isActiveSubModal}
+              options={options}
+              apiCodeGetData={apiCodeGetData}
+              resultsFilter={resultsFilter}
             />
           ),
           list: (
@@ -266,9 +288,12 @@ export const InputType = props => {
               setInput={setInput}
               input={input}
               setActiveSubModal={setActiveSubModal}
-              label={label}
               filterConfig={filterConfig}
               recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              item={item}
+              options={options}
+              apiCodeGetData={apiCodeGetData}
             />
           ),
           group: (
@@ -276,25 +301,38 @@ export const InputType = props => {
               setInput={setInput}
               setActive={setActive}
               setActiveSubModal={setActiveSubModal}
-              setLabel={setLabel}
               filterConfig={filterConfig}
               recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              item={item}
+              options={options}
+              apiCodeGetData={apiCodeGetData}
+              citiesConfig={citiesConfig}
+              resultsFilter={resultsFilter}
             />
           ),
           list_group: (
             <ModalListGroup
-              label={label}
               setActiveSubModal={setActiveSubModal}
               filterConfig={filterConfig}
               recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              options={options}
+              item={item}
+              citiesConfig={citiesConfig}
+              apiCodeGetData={apiCodeGetData}
+              listName={listName}
+              setListName={setListName}
             />
           ),
-          checkbox: (
-            <ModalCheckbox
+          slider: (
+            <ModalSlider
               isActiveSubModal={isActiveSubModal}
               setActiveSubModal={setActiveSubModal}
               filterConfig={filterConfig}
               recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              item={item}
             />
           )
         }[input]
@@ -305,21 +343,59 @@ export const InputType = props => {
 
 //** Filter item */
 export const FilterItem = props => {
-  const { setInput, item, label, setActiveSubModal, setLabel } = props;
+  const {
+    setInput,
+    item,
+    filterConfig,
+    setActiveSubModal,
+    setCurrentItem,
+    recordFilterTotal,
+    setRecordFilterTotal,
+    resultsFilterTotal
+  } = props;
+
+  const [label, setLabel] = useState('');
+
+  /** Effects */
+  useEffect(() => {
+    updateLabel(
+      resultsFilterTotal?.filters,
+      item,
+      filterConfig,
+      recordFilterTotal,
+      setLabel,
+      true
+    );
+  }, [resultsFilterTotal, recordFilterTotal]);
 
   //** Functions */
   const handleClick = () => {
-    setInput('checkbox');
+    setInput(item.input);
     setActiveSubModal(true);
-    setLabel(label);
+    setCurrentItem(item);
+    updateLabel(
+      resultsFilterTotal?.filters,
+      item,
+      filterConfig,
+      recordFilterTotal,
+      setLabel,
+      true
+    );
   };
+
+  if (!item.popup) {
+    return null;
+  }
 
   return (
     <>
       <InputWrapper>
-        <InputPlaceholder isShow={false}>{label}</InputPlaceholder>
+        <InputPlaceholder isShow={label != ''}>
+          {item.label}
+          <span>*</span>
+        </InputPlaceholder>
         <InputSelect
-          value={item?.label}
+          value={label}
           isDisable={false}
           handleClick={handleClick}
         />
@@ -358,13 +434,13 @@ const AbilityItemDetail = styled.div`
 `;
 
 const AbilityItem = props => {
-  const { item, handleClick, active, index } = props;
+  const { item, handleClick, active } = props;
 
   return (
     <>
       <AbilityItemDetail
         className={active && 'active'}
-        onClick={() => handleClick(index)}
+        onClick={handleClick}
         key={item.id}
       >
         {item.name}
@@ -374,24 +450,23 @@ const AbilityItem = props => {
 };
 
 export const Ability = props => {
-  const { data } = props;
-
-  const [isIndex, setIsIndex] = useState(-1);
+  const { data, recordFilterTotal, setRecordFilterTotal, item } = props;
 
   /** Function */
-  const handleClick = index => {
-    setIsIndex(index);
+  const handleClick = (child, index) => {
+    let recordFilterTemp = { ...recordFilterTotal };
+    recordFilterTemp[item.field] = child.id;
+    setRecordFilterTotal(recordFilterTemp);
   };
 
   return (
     <>
       <AbilityWrapper>
-        {data.map((item, index) => (
+        {data.map(child => (
           <AbilityItem
-            item={item}
-            handleClick={handleClick}
-            active={isIndex == index}
-            index={index}
+            item={child}
+            handleClick={() => handleClick(child)}
+            active={recordFilterTotal[item.field] == child.id ? true : false}
           />
         ))}
       </AbilityWrapper>
@@ -427,27 +502,27 @@ const CheckboxItem = styled.li`
   }
 `;
 
-export const FilterClassified = props => {
-  const { data } = props;
-
-  const [isIndex, setIsIndex] = useState(-1);
+export const Sort = props => {
+  const { data, recordFilterTotal, setRecordFilterTotal, item } = props;
 
   /** Function */
-  const handleClick = index => {
-    setIsIndex(index);
+  const handleClick = child => {
+    let recordFilterTemp = { ...recordFilterTotal };
+    recordFilterTemp[item.field] = child.id;
+    setRecordFilterTotal(recordFilterTemp);
   };
 
   return (
     <>
       <CheckboxWrapper>
-        {data.map((item, index) => (
+        {data.map(child => (
           <>
             <CheckboxItem
-              key={item.id}
-              onClick={() => handleClick(index)}
-              className={isIndex == index && 'active'}
+              key={child.id}
+              onClick={() => handleClick(child)}
+              className={recordFilterTotal[item.field] == child.id && 'active'}
             >
-              <span>{item.name}</span>
+              <span>{child.name}</span>
             </CheckboxItem>
           </>
         ))}

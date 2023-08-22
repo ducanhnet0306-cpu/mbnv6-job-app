@@ -77,7 +77,9 @@ export const Input = styled.input.attrs(props => ({
   placeholder: props.placeholder
 }))`
   width: 100%;
-  font-size: 16px;
+  font-size: 14px;
+  line-height: 21px;
+  margin-left: 4px;
   ${props => props.pointer && 'cursor: pointer'}
 `;
 
@@ -155,6 +157,7 @@ const LocationItems = styled.div`
 
 const LocationItem = styled.div`
   width: 100%;
+  height: 48px;
   border-bottom: 1px solid #dddde3;
   display: flex;
   align-items: center;
@@ -178,8 +181,10 @@ const LocationItem = styled.div`
 `;
 
 const DistrictsItem = styled.div`
+  width: 100%;
+  height: 48px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   padding: 12px 16px;
   cursor: pointer;
   transition: all 0.25s linear;
@@ -210,24 +215,41 @@ const IconBack = styled.div`
     `}
 `;
 
+const InputLocationWrapper = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+`;
+
+let city = [];
+
 export const Location = props => {
-  const { value, setValue } = props;
+  const { citiesConfig } = props;
 
   const [checkDropdown, setCheckDropdown] = useState(false);
-  const [valueLocation, setValueLocation] = useState(data[0].name);
+  const [cities, setCities] = useState([]);
+  const [districtOptions, setDistrictOptions] = useState();
+  const [valueInput, setValueInput] = useState();
   const [expand, setExpand] = useState(null);
   const [active, setActive] = useState(0);
+  const [openDistrict, setOpenDistrict] = useState(false);
 
   const ref = createRef(null);
 
   //** Effect */
   useEffect(() => {
-    if (value?.city) {
-      setValueLocation(value?.city);
-    } else if (value?.district) {
-      setValueLocation(value?.district);
+    if (citiesConfig) {
+      city = [{ id: 0, name: 'Toàn quốc' }];
+      const cityIds = citiesConfig['0']?.childs || [];
+      cityIds.forEach(cityId => {
+        city.push(citiesConfig[cityId]);
+      });
+      setCities(city);
+      setValueInput(city[0].name);
     }
-  }, [value?.city, value?.district]);
+  }, [citiesConfig]);
 
   useEffect(() => {
     if (checkDropdown) {
@@ -238,15 +260,23 @@ export const Location = props => {
   /** Function */
   const handleFocus = () => {
     setCheckDropdown(true);
+    setExpand(null);
   };
 
   const handleClickDistrict = district => {
-    setValue({ ...value, district: district.name });
     setCheckDropdown(false);
+    setValueInput(district.name);
   };
 
-  const handleExpand = (city, v) => {
-    setValue({ ...value, city: city.name });
+  const handleClickCity = (city, v) => {
+    const districts = [{ id: 0, name: 'Tất cả quận/ huyện' }];
+    const districtIds = citiesConfig[city.id]?.childs || [];
+    districtIds.forEach(districtId => {
+      districts.push(citiesConfig[districtId]);
+    });
+
+    setDistrictOptions(districts);
+    setValueInput(city.name);
 
     if (expand === v) {
       setExpand(null);
@@ -255,28 +285,34 @@ export const Location = props => {
       setExpand(v);
       setActive(v);
     }
+
+    if (v == 0) {
+      setExpand(null);
+      setActive(0);
+    }
+
+    setOpenDistrict(true);
   };
 
   const handleBlur = () => {
     setCheckDropdown(false);
+    setExpand(null);
   };
 
   const handleBack = () => {
     setExpand(null);
+    setOpenDistrict(false);
   };
 
   return (
     <>
-      <img src="/icons/search-location.svg" width={24} height={24} />
+      <InputLocationWrapper onFocus={handleFocus} tabIndex={1}>
+        <img src="/icons/search-location.svg" width={24} height={24} />
 
-      <Input
-        pointer={true}
-        onFocus={handleFocus}
-        value={valueLocation}
-        readOnly
-      />
+        <Input pointer={true} readOnly value={valueInput} />
 
-      <img src="/icons/chevron-down.svg" width={24} height={24} />
+        <img src="/icons/chevron-down.svg" width={24} height={24} />
+      </InputLocationWrapper>
 
       {checkDropdown && (
         <>
@@ -299,51 +335,62 @@ export const Location = props => {
               <div></div>
             </Title>
 
-            <LocationItems>
-              {data.map((item, index) => (
-                <>
-                  <LocationItem
-                    key={item.id}
-                    onClick={() => handleExpand(item, index)}
-                    active={active == index ? true : false}
-                  >
-                    <div>{item.name}</div>
-                    <div>
-                      {active == index ? (
-                        <img
-                          src="/icons/tick-blue.svg"
-                          width={16}
-                          height={11}
-                        />
-                      ) : (
-                        <img
-                          src="/icons/arrow-right.svg"
-                          width={24}
-                          height={24}
-                        />
-                      )}
-                    </div>
-                  </LocationItem>
-
-                  {expand === index && (
-                    <>
-                      {item.districts &&
-                        item.districts.map(district => (
-                          <>
-                            <DistrictsItem
-                              key={district.id}
-                              onClick={() => handleClickDistrict(district)}
-                            >
-                              {district.name}
-                            </DistrictsItem>
-                            <LineHR />
-                          </>
-                        ))}
-                    </>
-                  )}
-                </>
-              ))}
-            </LocationItems>
+            {openDistrict && expand != null ? (
+              <LocationItems>
+                {expand == active && (
+                  <>
+                    {districtOptions &&
+                      districtOptions.map((district, index) => (
+                        <>
+                          <DistrictsItem
+                            key={district.id}
+                            onClick={() => handleClickDistrict(district)}
+                          >
+                            {district.name}
+                            {active == index && (
+                              <img
+                                src="/icons/tick-blue.svg"
+                                width={16}
+                                height={11}
+                              />
+                            )}
+                          </DistrictsItem>
+                          <LineHR />
+                        </>
+                      ))}
+                  </>
+                )}
+              </LocationItems>
+            ) : (
+              <LocationItems>
+                {cities.map((item, index) => (
+                  <>
+                    <LocationItem
+                      key={item.id}
+                      onClick={() => handleClickCity(item, index)}
+                      active={active == index ? true : false}
+                    >
+                      <div>{item.name}</div>
+                      <div>
+                        {active == index ? (
+                          <img
+                            src="/icons/tick-blue.svg"
+                            width={16}
+                            height={11}
+                          />
+                        ) : (
+                          <img
+                            src="/icons/arrow-right.svg"
+                            width={24}
+                            height={24}
+                          />
+                        )}
+                      </div>
+                    </LocationItem>
+                  </>
+                ))}
+              </LocationItems>
+            )}
           </DropdownLocation>
         </>
       )}
