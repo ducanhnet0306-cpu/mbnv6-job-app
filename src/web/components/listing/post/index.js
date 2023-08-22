@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -10,14 +10,14 @@ import {
   SpecialJobWrapper,
   SpecialJobItem,
   QuickLinkCreateCV,
-  ViewMoreButton,
-  SilimarList
-} from "./style";
-import { Constant } from "resources";
-import { SplitLine } from "@/components/common";
-import { numberWithDots } from "@/utils/common";
+  SilimarList,
+  ViewMoreWrapper
+} from './style';
+import { SplitLine } from '@/components/common';
+import { numberWithDots } from '@/utils/common';
+import { ViewMoreButton } from '@/components/common/form';
 
-const SortBy = { default: "default", urgent: "urgent", company: "company" };
+const SortBy = { default: 'default', urgent: 'urgent', company: 'company' };
 
 const QuickLinkCreateCVIndex = 9;
 
@@ -53,7 +53,14 @@ export const Similar = ({ similars = [] }) => {
   );
 };
 
-const ListingPosting = ({ classifieds, similars, specials, total }) => {
+const ListingPosting = ({
+  classifieds,
+  similars,
+  specials,
+  total,
+  onViewMore,
+  loading
+}) => {
   const [sortBy, setSortBy] = useState(SortBy.default);
 
   const onChangeSortBy = sortBy => {
@@ -62,6 +69,8 @@ const ListingPosting = ({ classifieds, similars, specials, total }) => {
 
   const top10Classifieds = classifieds.slice(0, QuickLinkCreateCVIndex);
   const restClassifieds = classifieds.slice(QuickLinkCreateCVIndex + 1);
+
+  const nextTotal = total - classifieds.length;
 
   return (
     <JobContainer>
@@ -119,11 +128,13 @@ const ListingPosting = ({ classifieds, similars, specials, total }) => {
           />
         ))}
 
-        {total > Constant.pagination.limit && (
-          <ViewMoreButton>
-            {`Xem thêm ${numberWithDots(total - classifieds.length)} tin`}
-            <img src="/icons/arrow-right-green.svg" />
-          </ViewMoreButton>
+        {nextTotal > 0 && (
+          <ViewMoreWrapper>
+            <ViewMoreButton onClick={onViewMore} disabled={loading}>
+              {`Xem thêm ${numberWithDots(nextTotal)} tin`}
+              {!loading && <img src="/icons/arrow-right-green.svg" />}
+            </ViewMoreButton>
+          </ViewMoreWrapper>
         )}
       </JobListWrapper>
 

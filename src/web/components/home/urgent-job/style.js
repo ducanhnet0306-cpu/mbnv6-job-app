@@ -1,7 +1,7 @@
-import { FavoriteClassifiedIcon } from "@/components/common";
-import { device } from "@/styles/break-points";
-import Link from "next/link";
-import { styled } from "styled-components";
+import { FavoriteClassifiedIcon } from '@/components/common';
+import { device } from '@/styles/break-points';
+import Link from 'next/link';
+import { styled } from 'styled-components';
 
 export const UrgentJobWrapper = styled.div`
   display: flex;
@@ -27,24 +27,6 @@ export const UrgentJobListWrapper = styled.div`
   ${device.down.lg`
     gap: 0;
   `}
-`;
-
-export const UrgentJobViewMore = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  align-self: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: #edf8fc;
-
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: var(--default);
 `;
 
 export const UrgentJobTitleWrapper = styled.div`
@@ -153,7 +135,7 @@ const UrgentBadge = styled.div`
   line-height: 14px;
   color: #fff;
   width: 82px;
-  background-image: url("/images/urgent-bg.png");
+  background-image: url('/images/urgent-bg.png');
   background-repeat: no-repeat;
 `;
 
@@ -169,7 +151,7 @@ const Title = styled.span`
   color: #010203;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;

@@ -110,12 +110,12 @@ const PostDetail = ({ detail, similars }) => {
 
             <JobInfoItem>
               <div className="flex-middle">
-                <img src="/icons/location.svg" />
+                <img src="/icons/post-detail-location.svg" />
                 {detail.location}
               </div>
 
               <div className="flex-middle">
-                <img src="/icons/submission_expired.svg" />
+                <img src="/icons/post-detail-submission-expired.svg" />
                 <div>{detail.submission_expired_display}</div>
               </div>
             </JobInfoItem>

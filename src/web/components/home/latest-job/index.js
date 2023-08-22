@@ -1,15 +1,25 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   LatestJobListWrapper,
   LatestJobList,
   LatestJobTitle,
-  LatestJobViewMore,
   LatestJobWrapper
-} from "./style";
-import { numberWithDots } from "@/utils/common";
-import CommonJobItem from "@/components/common/common-job-item";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import CommonJobItem from '@/components/common/common-job-item';
+import { useRouter } from 'next/router';
+import { Resources } from '@/resources';
+import { ViewMoreButton } from '@/components/common/form';
 
-const LatestJob = ({ title, items, next_total }) => {
+const LatestJob = ({ title, items, total }) => {
+  const router = useRouter();
+
+  const nextTotal = total - items.length;
+
+  const onViewMore = () => {
+    router.push(Resources.pages.listing);
+  };
+
   return (
     <Container>
       <LatestJobWrapper>
@@ -23,11 +33,11 @@ const LatestJob = ({ title, items, next_total }) => {
           </LatestJobList>
         </LatestJobListWrapper>
 
-        {next_total > 0 && (
-          <LatestJobViewMore>
-            {`Xem thêm ${numberWithDots(next_total)} tin`}
+        {nextTotal > 0 && (
+          <ViewMoreButton onClick={onViewMore}>
+            {`Xem thêm ${numberWithDots(nextTotal)} tin`}
             <img src="/icons/arrow-right-green.svg" />
-          </LatestJobViewMore>
+          </ViewMoreButton>
         )}
       </LatestJobWrapper>
     </Container>

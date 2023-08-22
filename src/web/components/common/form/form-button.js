@@ -1,6 +1,6 @@
-import styled, { css } from "styled-components";
-import PropTypes from "prop-types";
-import { device, size } from "@/styles/break-points";
+import styled, { css } from 'styled-components';
+import PropTypes from 'prop-types';
+import { device, size } from '@/styles/break-points';
 
 const largeCss = css`
   height: 40px;
@@ -52,11 +52,11 @@ const StyledButton = styled.button`
 
   ${props => {
     switch (props.desktopSize) {
-      case "large":
+      case 'large':
         return largeCss;
-      case "medium":
+      case 'medium':
         return mediumCss;
-      case "small":
+      case 'small':
         return smallCss;
     }
   }}
@@ -64,11 +64,11 @@ const StyledButton = styled.button`
   @media (max-width: ${size.lg}px) {
     ${props => {
       switch (props.mobileSize) {
-        case "large":
+        case 'large':
           return largeCss;
-        case "medium":
+        case 'medium':
           return mediumCss;
-        case "small":
+        case 'small':
           return smallCss;
       }
     }}
@@ -84,7 +84,7 @@ const StyledButton = styled.button`
 
   &.button-spinner::after {
     visibility: visible;
-    content: "";
+    content: '';
     position: absolute;
     width: 16px;
     height: 16px;
@@ -165,9 +165,9 @@ const SolidGreenButton = styled(StyledButton)`
 `;
 
 export const ButtonVariant = {
-  default: "default",
-  outline: "outline",
-  solidGreen: "solidGreen"
+  default: 'default',
+  outline: 'outline',
+  solidGreen: 'solidGreen'
 };
 
 const Buttons = {
@@ -178,7 +178,7 @@ const Buttons = {
 
 export const Button = props => {
   const { spinner, variant, disabled, size } = props;
-  const className = spinner ? "button-spinner" : "";
+  const className = spinner ? 'button-spinner' : '';
   const RenderButton = Buttons[variant];
 
   return (
@@ -193,6 +193,32 @@ export const Button = props => {
   );
 };
 
+const disableButton = css`
+  background-color: var(--bg-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+`;
+
+export const ViewMoreButton = styled.button`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 250px;
+  height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--blue-lightest);
+  color: var(--default);
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+
+  ${props => props.disabled && disableButton};
+`;
+
 Button.propTypes = {
   variant: PropTypes.string,
   spinner: PropTypes.bool,
@@ -203,9 +229,9 @@ Button.propTypes = {
 };
 
 Button.defaultProps = {
-  variant: "default",
+  variant: 'default',
   spinner: false,
   disabled: false,
-  desktopSize: "large",
-  mobileSize: "large"
+  desktopSize: 'large',
+  mobileSize: 'large'
 };

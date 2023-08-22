@@ -1,7 +1,7 @@
-import { Resources } from "@/resources";
-import { device, size } from "@/styles/break-points";
-import Link from "next/link";
-import { styled } from "styled-components";
+import { Resources } from '@/resources';
+import { device, size } from '@/styles/break-points';
+import Link from 'next/link';
+import { styled } from 'styled-components';
 
 export const ListingLinkWrapper = styled.div`
   border-radius: 8px 8px 2px 2px;
@@ -40,6 +40,7 @@ export const ListingLinkWrapper = styled.div`
         > div {
           display: flex;
           gap: 6px;
+          justify-content: center;
 
           &:nth-child(2) {
             margin-top: 8px;

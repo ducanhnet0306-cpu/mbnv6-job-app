@@ -60,8 +60,9 @@ const SpecialJob = ({ data }) => {
           {next_total > 0 && (
             <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
               {`Xem thêm ${numberWithDots(next_total)} tin`}
-
-              <img src="/icons/special-down.svg" width={24} height={24} />
+              {!loading && (
+                <img src="/icons/special-down.svg" width={24} height={24} />
+              )}
             </SpecialJobViewMore>
           )}
         </SpecialJobListWrapper>

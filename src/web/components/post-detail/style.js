@@ -1,5 +1,5 @@
-import { device, size } from "@/styles/break-points";
-import { css, styled } from "styled-components";
+import { device, size } from '@/styles/break-points';
+import { css, styled } from 'styled-components';
 
 export const PostInfoWrapper = styled.div`
   display: flex;
@@ -137,7 +137,7 @@ export const MessageButton = styled(MobileButton)`
   order: 1;
 
   &::before {
-    content: url("/icons/message.svg");
+    content: url('/icons/message.svg');
   }
 `;
 
@@ -147,7 +147,7 @@ export const ApplyButton = styled(MobileButton)`
   order: 2;
 
   &::before {
-    content: url("/icons/apply.svg");
+    content: url('/icons/apply.svg');
   }
 `;
 
@@ -165,7 +165,7 @@ export const CallButton = styled(MobileButton)`
   }
 
   &::before {
-    content: url("/icons/phone.svg");
+    content: url('/icons/phone.svg');
   }
 `;
 
@@ -186,7 +186,7 @@ export const UserInfoWrapper = styled.div`
 `;
 
 export const SliderWrapper = styled.div`
-  width: 652px;
+  /* width: 652px; */
   height: 495px;
   position: relative;
 
@@ -207,7 +207,6 @@ export const SliderWrapper = styled.div`
   }
 
   @media (max-width: ${size.lg}px) {
-    max-width: 360px;
     height: 281px;
 
     .slick-slider {
@@ -223,7 +222,7 @@ export const SliderWrapper = styled.div`
 `;
 
 export const ImageItemWrapper = styled.div`
-  width: 652px;
+  /* width: 652px; */
   height: 495px;
   background-color: #ecedef;
 
@@ -234,8 +233,8 @@ export const ImageItemWrapper = styled.div`
   }
 
   @media (max-width: ${size.lg}px) {
-    max-width: 360px;
     height: 281px;
+    width: 100%;
   }
 `;
 
@@ -261,15 +260,15 @@ const RoundedButton = styled.button`
 `;
 
 export const ShareButton = styled(RoundedButton)`
-  background-image: url("/icons/share.svg");
+  background-image: url('/icons/share.svg');
 `;
 
 export const LikeButton = styled(RoundedButton)`
-  background-image: url("/icons/heart-white.svg");
-  background-color: ${props => (props.liked ? "#FF641E" : "#dadcdfb2")};
+  background-image: url('/icons/heart-white.svg');
+  background-color: ${props => (props.liked ? '#FF641E' : '#dadcdfb2')};
 
   &:hover {
-    background-color: ${props => (props.liked ? "#f99d75" : "#dadcdf")};
+    background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
   }
 `;
 
@@ -322,6 +321,15 @@ export const JobInfoItem = styled.div`
     margin-right: 8px;
     width: 16px;
     height: 16px;
+  }
+
+  span {
+    font-size: 16px;
+    line-height: 24px;
+
+    &.expired {
+      font-weight: 700;
+    }
   }
 `;
 
@@ -399,7 +407,7 @@ export const ParameterItem = styled.div`
     font-weight: 700;
 
     &::after {
-      content: ":";
+      content: ':';
     }
   }
 
