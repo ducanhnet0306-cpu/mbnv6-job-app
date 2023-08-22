@@ -1,7 +1,7 @@
-import { useAppContext } from "@/context";
-import { commonAction } from "@/context/actions/common-action";
-import { commonServices } from "@/services";
-import { useCallback, useEffect } from "react";
+import { useAppContext } from '@/context';
+import { commonAction } from '@/context/actions/common-action';
+import { commonServices } from '@/services';
+import { useCallback, useEffect } from 'react';
 
 export const useGetJobName = () => {
   const {

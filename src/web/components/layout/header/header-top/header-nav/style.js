@@ -1,7 +1,7 @@
-import styled from "styled-components";
-import { device } from "styles/break-points";
-import { Resources } from "resources";
-import Link from "next/link";
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+import { Resources } from 'resources';
+import Link from 'next/link';
 
 /* Nav Styled */
 export const NavbarWrapper = styled.div`
@@ -14,7 +14,7 @@ export const NavbarWrapper = styled.div`
   box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.08);
   z-index: 101;
   :before {
-    content: "";
+    content: '';
     cursor: pointer;
     position: absolute;
     top: -12px;
@@ -90,7 +90,8 @@ const ButtonArrow = styled.button`
   border: none;
   outline: none;
   background-color: transparent;
-  background: url(${Resources.icon.staticUrl}/images/icon/16/arrow/right/lineal.svg)
+  background: url(${Resources.icon
+      .staticUrl}/images/icon/16/arrow/right/lineal.svg)
     no-repeat center;
   opacity: 0.6;
 `;
@@ -129,7 +130,7 @@ export const NavbarItemLogout = ({ item }) => {
 export const NavbarItem = ({ item, onClickNav }) => {
   return (
     <NavbarItemWrapper onClick={onClickNav}>
-      <Link href={item.url ? item.url : "#"}>
+      <Link href={item.url ? item.url : '#'}>
         <NavbarItemHead>
           <IconLeft url={item.icon_url} />
           <p>{item.name}</p>

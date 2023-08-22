@@ -1,2 +1,2 @@
-export * from './common.js'
-export * from './constant'
+export * from './common.js';
+export * from './constant';

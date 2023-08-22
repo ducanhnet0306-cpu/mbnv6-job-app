@@ -1,3 +1,3 @@
-import { callApi } from "./api";
+import { callApi } from './api';
 
 export const jobServices = {};

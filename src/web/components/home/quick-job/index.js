@@ -3,9 +3,9 @@ import {
   QuickJobItem,
   QuickJobContainer,
   QuickJobSplitLine
-} from "./style";
-import Slider from "react-slick";
-import { Container } from "@/components/common";
+} from './style';
+import Slider from 'react-slick';
+import { Container } from '@/components/common';
 
 const slideSettings = {
   dots: false,

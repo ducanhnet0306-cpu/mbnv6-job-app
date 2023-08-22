@@ -1,6 +1,6 @@
-import Slider from "react-slick";
-import { ListingLinkItem, ListingLinkWrapper } from "./style";
-import { Container } from "@/components/common";
+import Slider from 'react-slick';
+import { ListingLinkItem, ListingLinkWrapper } from './style';
+import { Container } from '@/components/common';
 
 const slideSettings = {
   dots: true,

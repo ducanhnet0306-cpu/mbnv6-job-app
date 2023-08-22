@@ -1,7 +1,7 @@
-import { method, privateApi, publicApi } from './api'
+import { method, privateApi, publicApi } from './api';
 
 export const searchServices = {
-  getSuggests: (p) => publicApi(`/job/v1/suggests?q=${p.q}`),
-  getSaveSearch: (p) => publicApi(`/job/v1/saved-searches`),
-  saveSearch: (p) => privateApi(`/job/v1/save-searches`, method.post, p),
-}
+  getSuggests: p => publicApi(`/job/v1/suggests?q=${p.q}`),
+  getSaveSearch: p => publicApi(`/job/v1/saved-searches`),
+  saveSearch: p => privateApi(`/job/v1/save-searches`, method.post, p)
+};

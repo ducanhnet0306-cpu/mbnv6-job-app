@@ -1,6 +1,6 @@
-import styled from "styled-components";
-import { device } from "styles/break-points";
-import { Resources } from "resources";
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+import { Resources } from 'resources';
 
 export const KeywordTopWrapper = styled.div`
   padding: 30px 0px 20px 0px;
@@ -23,7 +23,7 @@ export const KeywordTopContentWrapper = styled.ul`
   color: var(--cement-dark);
   font-size: 12px;
   list-style: disc inside;
-  ${(props) => (props.more ? "max-height: 200px" : "")};
+  ${props => (props.more ? 'max-height: 200px' : '')};
   ${device.up.lg`
     max-height: unset;
     margin-top: 30px;
@@ -50,11 +50,15 @@ const ButtonKeywordTopWrapper = styled.div`
   display: none;
   position: relative;
   :after {
-    content: "";
+    content: '';
     width: 100%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 31.36%);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.8) 31.36%
+    );
     position: absolute;
-    display: ${(props) => (props.more ? "unset" : "none")};
+    display: ${props => (props.more ? 'unset' : 'none')};
     height: 30px;
     bottom: 35px;
   }
@@ -87,10 +91,10 @@ export const ButtonKeywordTop = ({ more, setMore }) => {
   return (
     <ButtonKeywordTopWrapper more={more}>
       <ButtonKeywordTopBlock onClick={() => setMore(!more)}>
-        <span>{more ? "Mở rộng" : "Thu nhỏ"}</span>
+        <span>{more ? 'Mở rộng' : 'Thu nhỏ'}</span>
         <img
-          className={more ? "" : "icon-close"}
-          src={"/icons/chevron-down.svg"}
+          className={more ? '' : 'icon-close'}
+          src={'/icons/chevron-down.svg'}
           alt=""
         />
       </ButtonKeywordTopBlock>

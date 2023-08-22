@@ -1,15 +1,20 @@
-import { useState } from "react";
-import Link from "next/link";
+import { useState } from 'react';
+import Link from 'next/link';
 
-import { Container } from "components/common";
-import { KeywordTopWrapper, KeywordTopContentBlock, KeywordTopContentWrapper, ButtonKeywordTop } from "./style";
+import { Container } from 'components/common';
+import {
+  KeywordTopWrapper,
+  KeywordTopContentBlock,
+  KeywordTopContentWrapper,
+  ButtonKeywordTop
+} from './style';
 
 function SEOKeyword(props) {
   const { links } = props;
 
   const [more, setMore] = useState(true);
 
-  if( !links || links.length == 0 ) return (<></>);
+  if (!links || links.length == 0) return <></>;
 
   const listLink = links.map((item, index) => {
     return (
@@ -18,9 +23,9 @@ function SEOKeyword(props) {
           <a>{item.title}</a>
         </Link>
       </KeywordTopContentBlock>
-    )
-  })
-  
+    );
+  });
+
   return (
     <Container>
       <KeywordTopWrapper>
@@ -28,10 +33,7 @@ function SEOKeyword(props) {
         <KeywordTopContentWrapper more={more}>
           {listLink}
         </KeywordTopContentWrapper>
-        <ButtonKeywordTop
-          more={more}
-          setMore={setMore}
-        />
+        <ButtonKeywordTop more={more} setMore={setMore} />
       </KeywordTopWrapper>
     </Container>
   );

@@ -7,17 +7,16 @@ const nextConfig = {
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=11',
+            value: 'public, max-age=11'
           },
           {
             key: 'Cache-Control-Config',
-            value: 'public, max-age=10',
-          },
-        ],
-      },
-      
-    ]
-  },
-}
+            value: 'public, max-age=10'
+          }
+        ]
+      }
+    ];
+  }
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

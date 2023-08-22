@@ -1,7 +1,7 @@
-import { Constant } from "resources";
+import { Constant } from 'resources';
 
 export const getCategoryList = (config, id) => {
-  let catid = id
+  let catid = id;
   let list = [];
   if (!config || !config[catid]) return list;
   list.unshift(config[catid].name);
@@ -12,43 +12,48 @@ export const getCategoryList = (config, id) => {
   }
 
   return list;
-}
+};
 
 export const getListPost = (list, config, post_list_name) => {
   let newList = list.map(item => {
-    return getPost(item, config, post_list_name)
-  })
-  return newList
-}
+    return getPost(item, config, post_list_name);
+  });
+  return newList;
+};
 
 export const getPost = (item, config, post_list_name) => {
-  let listCat = getCategoryList(config, item.gacategory_id ?? item.subcategory_id)
+  let listCat = getCategoryList(
+    config,
+    item.gacategory_id ?? item.subcategory_id
+  );
   return {
-    'post_name': item.title,
-    'post_id': item.id,
-    'post_category': listCat[0] ?? null,
-    'post_category2': listCat[1] ?? null,
-    'post_category3': listCat[2] ?? null,
-    'post_list_name': post_list_name,
-    'post_list_position': item.position
-  }
-}
+    post_name: item.title,
+    post_id: item.id,
+    post_category: listCat[0] ?? null,
+    post_category2: listCat[1] ?? null,
+    post_category3: listCat[2] ?? null,
+    post_list_name: post_list_name,
+    post_list_position: item.position
+  };
+};
 
-export const getChangeServiceGA = (result) => {
-  return [{
-    'item_name': result.to_type.name,
-    'item_id': result.id,
-    'coupon': null,
-    'currency': 'VND',
-    'discount': null,
-    'price': result.fee,
-    'item_category': null,
-    'item_variant': result.from_type.name
-  }];
-}
+export const getChangeServiceGA = result => {
+  return [
+    {
+      item_name: result.to_type.name,
+      item_id: result.id,
+      coupon: null,
+      currency: 'VND',
+      discount: null,
+      price: result.fee,
+      item_category: null,
+      item_variant: result.from_type.name
+    }
+  ];
+};
 
 export const getPurchaseGA = (cart, config, result) => {
-  let category = []
+  let category = [];
   if (config && cart.category_id) {
     category = getCategoryList(config, cart.category_id);
   }
@@ -57,26 +62,25 @@ export const getPurchaseGA = (cart, config, result) => {
       item_name: cart.name ?? null,
       item_id: cart.id ?? null,
       coupon: cart.coupon ? cart.coupon.code : null,
-      currency: "VND",
+      currency: 'VND',
       discount: cart.price.discount ?? null,
       price: cart.price.amount ?? null,
       item_category: category[0] ?? null,
-      item_variant: cart.price.description ?? null,
-    },
+      item_variant: cart.price.description ?? null
+    }
   ];
-  let actionField = {}
+  let actionField = {};
   if (result) {
     actionField = {
       transaction_id: result.id ?? null,
       value: 0,
-      currency: "VND",
-      coupon: cart.coupon ? cart.coupon.code : null,
+      currency: 'VND',
+      coupon: cart.coupon ? cart.coupon.code : null
     };
   }
 
-
-  return { itemPurchasedArray, actionField }
-}
+  return { itemPurchasedArray, actionField };
+};
 
 export const getPostGAFirst = (list, trackedList, page) => {
   let list_post = [];
@@ -87,14 +91,22 @@ export const getPostGAFirst = (list, trackedList, page) => {
     }
   });
 
-  return list_post
-}
+  return list_post;
+};
 
 export const getBoundary = () => {
-  return window.innerWidth < Constant.layout.width.lg ? Constant.ga.boundary.mobile : Constant.ga.boundary.desktop
-}
+  return window.innerWidth < Constant.layout.width.lg
+    ? Constant.ga.boundary.mobile
+    : Constant.ga.boundary.desktop;
+};
 
-export const trackingGAList = (list, listGA, setListGA, post_view_name, categoryConfig) => {
+export const trackingGAList = (
+  list,
+  listGA,
+  setListGA,
+  post_view_name,
+  categoryConfig
+) => {
   if (list && list.length == 0) return;
   let arr = [];
   while (list.length > 0) {
@@ -102,11 +114,11 @@ export const trackingGAList = (list, listGA, setListGA, post_view_name, category
   }
   if (arr.length > 0) {
     dataLayer.push({
-      'event': 'view_post_list',
-      'impressions': getListPost(arr, categoryConfig, post_view_name)
-    })
+      event: 'view_post_list',
+      impressions: getListPost(arr, categoryConfig, post_view_name)
+    });
   }
-}
+};
 
 export const getKeywordImpressions = (keyword, type, position, cat, config) => {
   dataLayer.push({
@@ -114,11 +126,18 @@ export const getKeywordImpressions = (keyword, type, position, cat, config) => {
     searchSuggest: keyword,
     searchCategory: config ? config[cat].name : null,
     searchTermPosition: position + 1,
-    searchSuggestionType: type,
-  })
-}
+    searchSuggestionType: type
+  });
+};
 
-export const getKeywordClick = (keyword, type, position, cat, config, value) => {
+export const getKeywordClick = (
+  keyword,
+  type,
+  position,
+  cat,
+  config,
+  value
+) => {
   dataLayer.push({
     event: 'keyword_click',
     searchTerm: value ?? null,
@@ -126,11 +145,11 @@ export const getKeywordClick = (keyword, type, position, cat, config, value) => 
     searchCategory: config && config[cat] ? config[cat].name : null,
     searchTermPosition: position + 1,
     searchSuggestionType: type
-  })
-}
+  });
+};
 
 export const addToWishlist = (item, isLike, config, index) => {
-  let category = []
+  let category = [];
   if (config && item.category_id) {
     category = getCategoryList(config, item.subcategory_id ?? item.category_id);
   }
@@ -144,6 +163,6 @@ export const addToWishlist = (item, isLike, config, index) => {
       post_category3: category[2] ?? null,
       post_list_name: Constant.ga.post_list_name.favorites,
       post_list_position: index ?? null
-    })
+    });
   }
-}
+};

@@ -1,9 +1,9 @@
-import styled from "styled-components";
-import { device } from "styles/break-points";
-import { Resources } from "resources";
-import { Container } from "components/common";
-import Link from "next/link";
-import { Fragment } from "react";
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+import { Resources } from 'resources';
+import { Container } from 'components/common';
+import Link from 'next/link';
+import { Fragment } from 'react';
 
 const BreadcrumbWrapper = styled(Container)`
   background-color: transparent;
@@ -69,7 +69,7 @@ const BreadcrumbItem = styled.li`
 `;
 
 const BreadcrumbLinkItem = ({ item, index, total }) => {
-  if (item.url === "" || total - index === 1) {
+  if (item.url === '' || total - index === 1) {
     return <span property="name">{item.name}</span>;
   }
   const url = Resources.url.rootUrl + item.url;
