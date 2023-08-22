@@ -1,4 +1,4 @@
-import { SearchButton, SearchInner, SearchInput, SearchWrapper } from "./style";
+import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
 
 const HeaderSearch = ({ config }) => {
   return (

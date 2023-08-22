@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 import {
   ApplyButton,
   CallButton,
@@ -7,12 +7,12 @@ import {
   PostSidebarMobileWrapper,
   PostSidebarWrapper,
   UserInfoWrapper
-} from "./style";
-import { userServices } from "@/services";
-import { Resources } from "@/resources";
-import { SplitLine } from "../common";
-import { Button, ButtonVariant } from "../common/form";
-import { toast } from "react-toastify";
+} from './style';
+import { userServices } from '@/services';
+import { Resources } from '@/resources';
+import { SplitLine } from '../common';
+import { Button, ButtonVariant } from '../common/form';
+import { toast } from 'react-toastify';
 
 const PostSidebar = ({ detail }) => {
   const [userInfo, setUserInfo] = useState({});
@@ -49,13 +49,13 @@ const PostSidebar = ({ detail }) => {
     if (!showPhone) {
       setShowPhone(true);
       navigator.clipboard.writeText(userInfo.phone);
-      toast.info("Đã sao chép số điện thoại");
+      toast.info('Đã sao chép số điện thoại');
     }
   };
 
   const onApply = () => {};
 
-  const getHiddenPhone = (phone = "") => `${phone.substring(0, 4)}******`;
+  const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
 
   const avatar =
     userInfo.image_url ??

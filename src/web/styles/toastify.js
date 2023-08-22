@@ -615,5 +615,5 @@ const ToastifyStyle = createGlobalStyle`
     }
   }
   
-  `
-export default ToastifyStyle
+  `;
+export default ToastifyStyle;

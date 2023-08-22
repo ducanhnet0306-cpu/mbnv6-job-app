@@ -1,4 +1,4 @@
-import Slider from "react-slick";
+import Slider from 'react-slick';
 import {
   ImageReaction,
   ImageItemWrapper,
@@ -6,8 +6,8 @@ import {
   ShareButton,
   SliderWrapper,
   ImageCount
-} from "./style";
-import { useState } from "react";
+} from './style';
+import { useState } from 'react';
 
 const slideSettings = {
   dots: false,

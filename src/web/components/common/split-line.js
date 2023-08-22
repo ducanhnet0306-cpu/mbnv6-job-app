@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 export const SplitLine = ({ heightDesktop, heightMobile, bgrcolor }) => (
   <StyledSplitLine
@@ -19,5 +19,5 @@ const StyledSplitLine = styled.div`
     background-color: #f5f7f9;
   }
   ${props =>
-    props.bgrcolor ? `background-color: ${props.bgrcolor} !important;` : ""}
+    props.bgrcolor ? `background-color: ${props.bgrcolor} !important;` : ''}
 `;

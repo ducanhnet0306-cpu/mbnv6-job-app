@@ -1,6 +1,6 @@
-import Script from "next/script";
-import styled from "styled-components";
-import { device } from "styles/break-points";
+import Script from 'next/script';
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
 
 const ChatWrapper = styled.div`
   ${device.down.md`
@@ -9,9 +9,9 @@ const ChatWrapper = styled.div`
 `;
 
 const ChatWidget = ({ user }) => {
-  let name = "";
+  let name = '';
   if (user) {
-    name = user?.full_name + (user.phone ? ` - ${user.phone}` : "");
+    name = user?.full_name + (user.phone ? ` - ${user.phone}` : '');
     if (user.manage_name) {
       name += ` - NVCS: ${user.manage_name} - ${user.manage_mobile}`;
     }
@@ -19,7 +19,7 @@ const ChatWidget = ({ user }) => {
 
   return (
     <ChatWrapper id="chat-wrapper">
-      <Script id="chat-tawk" key={"chat-tawk"}>
+      <Script id="chat-tawk" key={'chat-tawk'}>
         {`
       var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
       Tawk_API.visitor = {

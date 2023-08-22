@@ -1,19 +1,28 @@
-import Head from 'next/head'
+import Head from 'next/head';
 import { Resources } from 'resources';
 
-const renderPreloads = (items) => {
+const renderPreloads = items => {
   return items.map((item, index) => {
-    const v = `${item.mobile} 800w, ${item.desktop} 1024w`
-    return (<link key={index} rel="preload" as="image" imagesrcset={v} imagesizes="100vw"></link>);
+    const v = `${item.mobile} 800w, ${item.desktop} 1024w`;
+    return (
+      <link
+        key={index}
+        rel="preload"
+        as="image"
+        imagesrcset={v}
+        imagesizes="100vw"
+      ></link>
+    );
   });
-}
-const Meta = (props) => {
+};
+const Meta = props => {
   const { description, keyword, preloads, fontCss } = props;
   const title = props.title || 'Mua bán nhà đất';
   const robots = props.robots || 'index,follow';
   const og_image = props.og_image || Resources.images.og_image;
   let canonical = props.canonical || '';
-  canonical = (canonical.startsWith('http') ? '' : Resources.url.rootUrl) + canonical;
+  canonical =
+    (canonical.startsWith('http') ? '' : Resources.url.rootUrl) + canonical;
   return (
     <Head>
       <title>{title} - Muaban.net</title>
@@ -42,7 +51,7 @@ const Meta = (props) => {
       {renderPreloads(preloads || [])}
       {fontCss && <link href="/css/font-icons.css" rel="stylesheet" />}
     </Head>
-  )
-}
+  );
+};
 
-export default Meta
+export default Meta;

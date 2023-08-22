@@ -1,9 +1,9 @@
-import dynamic from "next/dynamic";
-import ToastifyStyle from "styles/toastify";
+import dynamic from 'next/dynamic';
+import ToastifyStyle from 'styles/toastify';
 
 const ToastContainer = dynamic(
   async () => {
-    const { ToastContainer, toast } = await import("react-toastify");
+    const { ToastContainer, toast } = await import('react-toastify');
     window.toast = toast;
     return ToastContainer;
   },

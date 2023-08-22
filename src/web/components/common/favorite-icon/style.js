@@ -1,4 +1,4 @@
-const { styled } = require("styled-components");
+const { styled } = require('styled-components');
 
 export const FavoriteWrapper = styled.div`
   position: relative;
@@ -8,7 +8,7 @@ export const FavoriteWrapper = styled.div`
   padding: 4px;
   border-radius: 50%;
 
-  background-color: ${props => (props.liked ? "#FF641E" : "transparent")};
+  background-color: ${props => (props.liked ? '#FF641E' : 'transparent')};
 
   img {
     width: 100%;

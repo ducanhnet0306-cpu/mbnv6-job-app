@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from 'next/image';
 // import { useRef, useState } from 'react';
 
 const myLoader = ({ src, width, quality }) => {
@@ -6,10 +6,10 @@ const myLoader = ({ src, width, quality }) => {
     return src.replace('thumb-glist', 'thumb-xs');
   }
   return src + `#w=${width}`;
-}
+};
 export const LazyLoadImage = ({ src, title, lazyCss, lazy, preload }) => {
   if (lazy) {
-    lazyCss = "lazyload" + (lazyCss ? " " + lazyCss : "");
+    lazyCss = 'lazyload' + (lazyCss ? ' ' + lazyCss : '');
     return (
       <img
         // src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="

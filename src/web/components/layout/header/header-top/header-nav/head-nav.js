@@ -5,8 +5,8 @@ import {
   ButtonWrapper,
   OutlineButtonRouting,
   UserWrapper
-} from "./style";
-import { useAppContext } from "context";
+} from './style';
+import { useAppContext } from 'context';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>

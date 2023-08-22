@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { device } from "styles/break-points";
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
 
 export const ItemSearchContainer = styled.div`
   display: flex;

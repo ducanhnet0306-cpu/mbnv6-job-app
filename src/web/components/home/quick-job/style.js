@@ -1,7 +1,7 @@
-import styled from "styled-components";
-import Link from "next/link";
-import { device } from "@/styles/break-points";
-import { numberWithDots } from "@/utils/common";
+import styled from 'styled-components';
+import Link from 'next/link';
+import { device } from '@/styles/break-points';
+import { numberWithDots } from '@/utils/common';
 
 export const QuickJobContainer = styled.div`
   display: flex;
@@ -81,7 +81,7 @@ const JobDescription = styled.div`
   text-align: center;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
