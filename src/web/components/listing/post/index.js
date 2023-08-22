@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -16,8 +16,7 @@ import {
 import { SplitLine } from '@/components/common';
 import { numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
-
-const SortBy = { default: 'default', urgent: 'urgent', company: 'company' };
+import { Constant } from '@/resources';
 
 const QuickLinkCreateCVIndex = 9;
 
@@ -59,13 +58,22 @@ const ListingPosting = ({
   specials,
   total,
   onViewMore,
-  loading
+  loading,
+  filterConfig,
+  sortBy,
+  onChangeSort
 }) => {
-  const [sortBy, setSortBy] = useState(SortBy.default);
+  const [sorts, setSorts] = useState([]);
 
-  const onChangeSortBy = sortBy => {
-    setSortBy(sortBy);
-  };
+  useEffect(() => {
+    if (filterConfig?.filters) {
+      for (const [key, value] of Object.entries(filterConfig.filters)) {
+        if (value.field === Constant.filters.field.sort) {
+          setSorts(value.items || []);
+        }
+      }
+    }
+  }, [filterConfig]);
 
   const top10Classifieds = classifieds.slice(0, QuickLinkCreateCVIndex);
   const restClassifieds = classifieds.slice(QuickLinkCreateCVIndex + 1);
@@ -77,27 +85,16 @@ const ListingPosting = ({
       <SortByWrapper>
         <span>Lọc tin theo:</span>
         <SortByRadioWrapper>
-          <Radio
-            id={SortBy.default}
-            label="Mặc định"
-            value={SortBy.default}
-            checked={sortBy === SortBy.default}
-            onCheck={onChangeSortBy}
-          />
-          <Radio
-            id={SortBy.urgent}
-            label="Tuyển gấp"
-            value={SortBy.urgent}
-            checked={sortBy === SortBy.urgent}
-            onCheck={onChangeSortBy}
-          />
-          <Radio
-            id={SortBy.company}
-            label="Tin công ty"
-            value={SortBy.company}
-            checked={sortBy === SortBy.company}
-            onCheck={onChangeSortBy}
-          />
+          {sorts.map(s => (
+            <Radio
+              key={s.id}
+              id={s.id}
+              value={s.id}
+              label={s.name}
+              checked={sortBy === s.id}
+              onCheck={onChangeSort}
+            />
+          ))}
         </SortByRadioWrapper>
       </SortByWrapper>
 

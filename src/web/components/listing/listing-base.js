@@ -121,6 +121,10 @@ const ListingBase = props => {
     }
   };
 
+  const onChangeSort = sortBy => {
+    onFilterChanged({ ...filters, sort: sortBy });
+  };
+
   const empty = classifiedList.items.length === 0;
 
   return (
@@ -174,6 +178,9 @@ const ListingBase = props => {
                   specials={specialList.items}
                   onViewMore={onViewMore}
                   loading={loading}
+                  sortBy={filters?.sort}
+                  filterConfig={filterConfig}
+                  onChangeSort={onChangeSort}
                 />
               </>
             )}
