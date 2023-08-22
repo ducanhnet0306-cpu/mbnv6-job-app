@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ButtonMoreWrapper, Content } from "./style";
+import { useEffect, useState } from 'react';
+import { ButtonMoreWrapper, Content } from './style';
 
 const SEOContent = props => {
   const { data } = props;

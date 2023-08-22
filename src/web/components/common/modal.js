@@ -1,8 +1,8 @@
-import useOnClickOutside from '@/hook/useOnClickOutside'
-import { device } from '@/styles/break-points'
-import { bodyOverflow } from '@/utils/common'
-import React, { useEffect, useRef } from 'react'
-import { styled } from 'styled-components'
+import useOnClickOutside from '@/hook/useOnClickOutside';
+import { device } from '@/styles/break-points';
+import { bodyOverflow } from '@/utils/common';
+import React, { useEffect, useRef } from 'react';
+import { styled } from 'styled-components';
 
 const ModalBackDrop = styled.div`
   position: fixed;
@@ -12,8 +12,8 @@ const ModalBackDrop = styled.div`
   width: 100vw;
   height: 100vh;
   background-color: #000;
-  visibility: ${(props) => (props.isVisible ? 'visible' : 'hidden')};
-  opacity: ${(props) => (props.isVisible ? '0.3' : '0')};
+  visibility: ${props => (props.isVisible ? 'visible' : 'hidden')};
+  opacity: ${props => (props.isVisible ? '0.3' : '0')};
   animation: fadeIn 1s;
 
   @keyframes fadeIn {
@@ -25,20 +25,20 @@ const ModalBackDrop = styled.div`
     }
   }
 
-  ${(props) =>
+  ${props =>
     props.isActiveSubModal &&
     `${device.down.md`
     z-index: 9001;
   `}`}
-`
+`;
 
 const ModalWrapper = styled.div`
   position: fixed;
   top: 0;
   left: 0;
   z-index: 9001;
-  visibility: ${(props) => (props.isVisible ? 'visible' : 'hidden')};
-  opacity: ${(props) => (props.isVisible ? '1' : '0')};
+  visibility: ${props => (props.isVisible ? 'visible' : 'hidden')};
+  opacity: ${props => (props.isVisible ? '1' : '0')};
   width: 100%;
   height: 100%;
   outline: 0;
@@ -50,7 +50,7 @@ const ModalWrapper = styled.div`
     height: 100vh;
   `}
 
-  ${(props) =>
+  ${props =>
     props.isActiveSubModal &&
     `${device.down.md`
     margin-top: 50px;
@@ -58,7 +58,7 @@ const ModalWrapper = styled.div`
     border-top-right-radius: 16px;
     z-index: 9002;
   `}`}
-`
+`;
 
 const modalDialogFullMobile = `
   ${device.down.lg`
@@ -67,13 +67,13 @@ const modalDialogFullMobile = `
     margin: 0 auto;
     min-height: 100%;
   `}
-`
+`;
 
 const modalDialogFullContent = `
   ${device.down.lg`
     min-height: 100vh;
   `}
-`
+`;
 
 const ModalDialog = styled.div`
   transform: none;
@@ -90,8 +90,8 @@ const ModalDialog = styled.div`
     margin: 16px auto;
     min-height: calc(100% - 32px);
   `};
-  ${(props) => (props.mobileFull ? modalDialogFullMobile : null)}
-`
+  ${props => (props.mobileFull ? modalDialogFullMobile : null)}
+`;
 
 const ModalContent = styled.div`
   position: relative;
@@ -107,16 +107,16 @@ const ModalContent = styled.div`
         border-radius: 16px;
     `}
 
-  ${(props) =>
+  ${props =>
     props.mobileFull ? modalDialogFullContent : `border-radius: 16px;`}
-`
+`;
 
 const ModalBody = styled.div`
   height: 723px;
-`
+`;
 
-const Modal = (props) => {
-  const ref = useRef()
+const Modal = props => {
+  const ref = useRef();
 
   const {
     isActive,
@@ -124,28 +124,28 @@ const Modal = (props) => {
     mobileFull,
     renderContent,
     setActive,
-    setActiveSubModal,
-  } = props
+    setActiveSubModal
+  } = props;
 
   //** Effects */
   useEffect(() => {
     if (isActive) {
       if (isActiveSubModal) {
-        bodyOverflow(isActiveSubModal)
+        bodyOverflow(isActiveSubModal);
       } else {
-        bodyOverflow(isActive)
+        bodyOverflow(isActive);
       }
     }
-  }, [isActive])
+  }, [isActive]);
 
   useEffect(() => {
     if (isActive == false) {
       return () => {
-        bodyOverflow(isActive)
-      }
+        bodyOverflow(isActive);
+      };
     }
-    return () => bodyOverflow(false)
-  }, [])
+    return () => bodyOverflow(false);
+  }, []);
 
   // Click outside modal will close modal
   // useOnClickOutside(ref, () => setActive(false))
@@ -153,11 +153,11 @@ const Modal = (props) => {
   //** Functions */
   const _renderContent = () => {
     if (renderContent) {
-      return renderContent()
+      return renderContent();
     }
 
-    return null
-  }
+    return null;
+  };
 
   return (
     <>
@@ -171,7 +171,7 @@ const Modal = (props) => {
         </ModalDialog>
       </ModalWrapper>
     </>
-  )
-}
+  );
+};
 
-export default Modal
+export default Modal;

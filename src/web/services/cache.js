@@ -1,6 +1,6 @@
-import { LRUCache } from "lru-cache";
-import { categoryServices, commonServices, locationServices } from "./";
-import { isBrowser } from "@/utils/common";
+import { LRUCache } from 'lru-cache';
+import { categoryServices, commonServices, locationServices } from './';
+import { isBrowser } from '@/utils/common';
 
 const options = {
   max: 1000,
@@ -33,19 +33,19 @@ export async function getCache(k, f, o) {
 
 export async function getCommonConfig() {
   const configTask = getCache(
-    "commonServices.getMenuConfig",
+    'commonServices.getMenuConfig',
     commonServices.getMenuConfig
   );
   const footerTask = getCache(
-    "commonServices.getFooter",
+    'commonServices.getFooter',
     commonServices.getFooter
   );
   const categoryTask = getCache(
-    "categoryServices.getConfig",
+    'categoryServices.getConfig',
     categoryServices.getConfig
   );
   const citiesTask = getCache(
-    "locationServices.getCities",
+    'locationServices.getCities',
     locationServices.getCities
   );
 

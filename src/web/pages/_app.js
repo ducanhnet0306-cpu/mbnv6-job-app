@@ -1,8 +1,8 @@
-import { AppProvider } from "@/context";
-import Layout, { defaultLayout } from "components/layout";
-import Head from "next/head";
-import { StyleSheetManager } from "styled-components";
-import isPropValid from "@emotion/is-prop-valid";
+import { AppProvider } from '@/context';
+import Layout, { defaultLayout } from 'components/layout';
+import Head from 'next/head';
+import { StyleSheetManager } from 'styled-components';
+import isPropValid from '@emotion/is-prop-valid';
 
 const oneSignalAppId = process.env.NEXT_PUBLIC_ONESIGNAL_APPID;
 const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.push(function() {OneSignal.init({appId: "${oneSignalAppId}",safari_web_id: "web.onesignal.auto.27841aa0-90c9-472e-b116-e68b5f82c9c6",notifyButton: {enable: false },});});`;

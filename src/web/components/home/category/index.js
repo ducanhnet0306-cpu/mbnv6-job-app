@@ -1,7 +1,7 @@
-import { Container } from "components/common";
-import { CardCategory, CategoryWrapper } from "./style";
-import Link from "next/link";
-import { Resources } from "@/resources";
+import { Container } from 'components/common';
+import { CardCategory, CategoryWrapper } from './style';
+import Link from 'next/link';
+import { Resources } from '@/resources';
 
 const Category = () => {
   return (

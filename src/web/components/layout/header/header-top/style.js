@@ -1,8 +1,8 @@
-import styled from "styled-components";
-import Link from "next/link";
-import Image from "next/image";
-import { Resources } from "resources";
-import { device, size } from "styles/break-points";
+import styled from 'styled-components';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Resources } from 'resources';
+import { device, size } from 'styles/break-points';
 
 /* Header Styled */
 export const HeaderTopWrapper = styled.div`
@@ -18,8 +18,8 @@ export const HeaderTopWrapper = styled.div`
     justify-content: ${props =>
       props.config.mobile.header.showSearch ||
       props.config.mobile.header.showBack
-        ? "space-between"
-        : "center"};
+        ? 'space-between'
+        : 'center'};
   }
 `;
 
@@ -61,6 +61,6 @@ export const BackIcon = styled.img`
   display: none;
 
   @media (max-width: ${size.lg}px) {
-    display: ${props => (props.showBack ? "block" : "none")};
+    display: ${props => (props.showBack ? 'block' : 'none')};
   }
 `;

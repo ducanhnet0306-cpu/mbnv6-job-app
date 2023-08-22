@@ -1,10 +1,10 @@
-import { storage } from "@/browser/storage";
-import { useAppContext } from "@/context";
-import { userAction } from "@/context/actions/user-action";
-import { Constant } from "@/resources";
-import { userServices } from "@/services";
-import { useEffect } from "react";
-import { toast } from "react-toastify";
+import { storage } from '@/browser/storage';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
+import { Constant } from '@/resources';
+import { userServices } from '@/services';
+import { useEffect } from 'react';
+import { toast } from 'react-toastify';
 
 export const favoriteType = { candidate: 1, classified: 2 };
 

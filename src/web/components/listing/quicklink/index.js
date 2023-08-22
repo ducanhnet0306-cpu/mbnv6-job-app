@@ -1,6 +1,6 @@
-import { QuickLinkBlock } from "./style";
+import { QuickLinkBlock } from './style';
 
-const ListingQuickLink = (props) => {
+const ListingQuickLink = props => {
   const { quicklink } = props;
   const keys = Object.keys(quicklink);
   if (!keys.length) return <></>;

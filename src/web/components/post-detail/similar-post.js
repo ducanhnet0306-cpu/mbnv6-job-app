@@ -1,10 +1,10 @@
-import CommonJobItem from "../common/common-job-item";
+import CommonJobItem from '../common/common-job-item';
 import {
   SimilarPostHeader,
   SimilarPostItemWrapper,
   SimilarPostList,
   SimilarPostWrapper
-} from "./style";
+} from './style';
 
 const SimilarPost = ({ items = [] }) => {
   return (

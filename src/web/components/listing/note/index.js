@@ -1,11 +1,11 @@
-import { Resources } from "resources";
-import { ContentClassifiedEmpty, EmptyText, ExpireText } from "./style";
+import { Resources } from 'resources';
+import { ContentClassifiedEmpty, EmptyText, ExpireText } from './style';
 
 const ClassifiedNote = ({ status }) => {
   return (
-    <ContentClassifiedEmpty isEmpty={status == "empty"}>
+    <ContentClassifiedEmpty isEmpty={status == 'empty'}>
       <img src={`${Resources.icon.staticUrl}/images/error.png`} alt="error" />
-      {status == "404" ? (
+      {status == '404' ? (
         <EmptyText>
           <h3>
             Rất tiếc trang bạn muốn tìm kiếm không tồn tại hoặc tin đăng đã hết
@@ -13,7 +13,7 @@ const ClassifiedNote = ({ status }) => {
           </h3>
           <span>Bạn hãy thử từ khoá tìm kiếm hoặc chọn bộ lọc khác</span>
         </EmptyText>
-      ) : status == "empty" ? (
+      ) : status == 'empty' ? (
         <EmptyText>
           <h3>Không tìm thấy kết quả phù hợp!</h3>
           <span>Bạn hãy thử từ khoá tìm kiếm hoặc chọn bộ lọc khác</span>

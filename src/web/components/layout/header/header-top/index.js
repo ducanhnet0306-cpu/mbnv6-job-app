@@ -1,7 +1,7 @@
-import { BackIcon, HeaderTopWrapper, Logo } from "./style";
-import HeadNavBlock from "./header-nav";
-import HeaderSearch from "./header-search";
-import { useRouter } from "next/router";
+import { BackIcon, HeaderTopWrapper, Logo } from './style';
+import HeadNavBlock from './header-nav';
+import HeaderSearch from './header-search';
+import { useRouter } from 'next/router';
 
 const HeaderTop = ({ config }) => {
   const router = useRouter();

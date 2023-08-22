@@ -1,12 +1,11 @@
-import Document, { Html, Head, Main, NextScript } from 'next/document'
+import Document, { Html, Head, Main, NextScript } from 'next/document';
 import { Resources } from 'resources';
 import { ServerStyleSheet } from 'styled-components';
 
-const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT || ''
-const CDN_URL = process.env.NEXT_PUBLIC_CDN_URL || ''
+const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT || '';
+const CDN_URL = process.env.NEXT_PUBLIC_CDN_URL || '';
 
 class MyDocument extends Document {
-
   // static getInitialProps({ renderPage }) {
   //   // Step 1: Create an instance of ServerStyleSheet
   //   const sheet = new ServerStyleSheet();
@@ -25,28 +24,28 @@ class MyDocument extends Document {
 
   static async getInitialProps(ctx) {
     const sheet = new ServerStyleSheet();
-    const originalRenderPage = ctx.renderPage
+    const originalRenderPage = ctx.renderPage;
     try {
       ctx.renderPage = () =>
         originalRenderPage({
           // useful for wrapping the whole react tree
-          enhanceApp: (App) => (props) => sheet.collectStyles(<App {...props} />),
+          enhanceApp: App => props => sheet.collectStyles(<App {...props} />),
           // useful for wrapping in a per-page basis
-          enhanceComponent: (Component) => Component,
-        })
+          enhanceComponent: Component => Component
+        });
 
       // Run the parent `getInitialProps`, it now includes the custom `renderPage`
-      const initialProps = await Document.getInitialProps(ctx)
+      const initialProps = await Document.getInitialProps(ctx);
 
       return {
-        ...initialProps, styles: (
+        ...initialProps,
+        styles: (
           <>
             {initialProps.styles}
             {sheet.getStyleElement()}
           </>
-        ),
-      }
-
+        )
+      };
     } finally {
       sheet.seal();
     }
@@ -57,23 +56,51 @@ class MyDocument extends Document {
       <Html lang="vi">
         <Head>
           {/* <meta httpEquiv="x-dns-prefetch-control" content="on" /> */}
-          <link rel="preconnect" href={API_ROOT} crossOrigin="use-credentials" />
+          <link
+            rel="preconnect"
+            href={API_ROOT}
+            crossOrigin="use-credentials"
+          />
           <link rel="dns-prefetch" href={API_ROOT} />
           <link rel="preconnect" href={CDN_URL} crossOrigin="" />
           <link rel="dns-prefetch" href={CDN_URL} />
-          <link rel="preconnect" href="https://www.googleadservices.com" crossOrigin="" />
+          <link
+            rel="preconnect"
+            href="https://www.googleadservices.com"
+            crossOrigin=""
+          />
           <link rel="dns-prefetch" href="https://www.googleadservices.com" />
           <link rel="preconnect" href="https://www.google.com" crossOrigin="" />
           <link rel="dns-prefetch" href="https://www.google.com" />
-          <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossOrigin="" />
+          <link
+            rel="preconnect"
+            href="https://googleads.g.doubleclick.net"
+            crossOrigin=""
+          />
           <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
-          <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
+          <link
+            rel="preconnect"
+            href="https://www.googletagmanager.com"
+            crossOrigin=""
+          />
           <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-          <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="" />
+          <link
+            rel="preconnect"
+            href="https://www.google-analytics.com"
+            crossOrigin=""
+          />
           <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-          <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="" />
+          <link
+            rel="preconnect"
+            href="https://connect.facebook.net"
+            crossOrigin=""
+          />
           <link rel="dns-prefetch" href="https://connect.facebook.net" />
-          <link rel="preconnect" href="https://bid.g.doubleclick.net" crossOrigin="" />
+          <link
+            rel="preconnect"
+            href="https://bid.g.doubleclick.net"
+            crossOrigin=""
+          />
           <link rel="dns-prefetch" href="https://bid.g.doubleclick.net" />
           {/* <script
             id="adsense-id"
@@ -100,8 +127,8 @@ class MyDocument extends Document {
           <NextScript />
         </body>
       </Html>
-    )
+    );
   }
 }
 
-export default MyDocument
+export default MyDocument;

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useReducer, createContext, useContext } from "react";
-import { appInitialState, rootReducer } from "./reducers";
+import { useReducer, createContext, useContext } from 'react';
+import { appInitialState, rootReducer } from './reducers';
 
 const AppContext = createContext({});
 

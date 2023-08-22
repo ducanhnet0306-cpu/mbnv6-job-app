@@ -1,26 +1,26 @@
-import { ActionType } from "./action";
+import { ActionType } from './action';
 
-const PREFIX = "USER_";
+const PREFIX = 'USER_';
 
 export const userAction = {
   REQUEST: ActionType.Request(PREFIX),
   SUCCESS: ActionType.Success(PREFIX),
-  LOGIN: ActionType.Success(PREFIX + "AUTH"),
-  LOGOUT: ActionType.Success(PREFIX + "REMOVE_AUTH"),
+  LOGIN: ActionType.Success(PREFIX + 'AUTH'),
+  LOGOUT: ActionType.Success(PREFIX + 'REMOVE_AUTH'),
   ADD_FAVORITE_CLASSIFIEDS: ActionType.Success(
-    PREFIX + "ADD_FAVORITE_CLASSIFIEDS"
+    PREFIX + 'ADD_FAVORITE_CLASSIFIEDS'
   ),
   ADD_FAVORITE_CLASSIFIED: ActionType.Success(
-    PREFIX + "ADD_FAVORITE_CLASSIFIED"
+    PREFIX + 'ADD_FAVORITE_CLASSIFIED'
   ),
   DELETE_FAVORITE_CLASSIFIED: ActionType.Success(
-    PREFIX + "DELETE_FAVORITE_CLASSIFIED"
+    PREFIX + 'DELETE_FAVORITE_CLASSIFIED'
   ),
   ADD_FAVORITE_CANDIDATES: ActionType.Success(
-    PREFIX + "ADD_FAVORITE_CANDIDATES"
+    PREFIX + 'ADD_FAVORITE_CANDIDATES'
   ),
-  ADD_FAVORITE_CANDIDATE: ActionType.Success(PREFIX + "ADD_FAVORITE_CANDIDATE"),
+  ADD_FAVORITE_CANDIDATE: ActionType.Success(PREFIX + 'ADD_FAVORITE_CANDIDATE'),
   DELETE_FAVORITE_CANDIDATE: ActionType.Success(
-    PREFIX + "DELETE_FAVORITE_CANDIDATE"
+    PREFIX + 'DELETE_FAVORITE_CANDIDATE'
   )
 };

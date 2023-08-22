@@ -1,7 +1,7 @@
-import styled from "styled-components";
-import { device } from "styles/break-points";
-import Link from "next/link";
-import { useState } from "react";
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+import Link from 'next/link';
+import { useState } from 'react';
 
 const QuickLinkWrapper = styled.div`
   background: var(--state-white);
@@ -69,7 +69,7 @@ export const QuickLinkBlock = ({ item }) => {
           if (index < max) {
             return (
               <li key={item.id}>
-                <Link href={item.url ?? "#"} prefetch={false} scroll={true}>
+                <Link href={item.url ?? '#'} prefetch={false} scroll={true}>
                   {item.name}
                 </Link>
               </li>
