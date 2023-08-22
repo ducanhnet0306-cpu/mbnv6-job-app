@@ -178,7 +178,6 @@ const FooterWrapper = styled.div`
   display: flex;
   padding: 8px 8px 29px 8px;
   position: absolute;
-  bottom: 0;
   width: 100%;
   justify-content: space-between;
   border-top: 1px solid #ebebf0;
@@ -190,6 +189,7 @@ const FooterWrapper = styled.div`
     props.isActiveSubModal &&
     `${device.down.md`
       margin-bottom: 50px;
+      bottom: 0;
   `}`}
 `;
 

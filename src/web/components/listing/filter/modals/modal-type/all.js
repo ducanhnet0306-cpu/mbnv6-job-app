@@ -85,30 +85,32 @@ export const ModalAll = props => {
 
     if (fieldRenderItem.includes(item.field)) {
       return (
-        <>
+        <div>
           <Title>{item.label}</Title>
 
           <Ability
+            key={id}
             data={item?.items}
             recordFilterTotal={recordFilterTotal}
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
           />
-        </>
+        </div>
       );
     }
 
     if (fieldRenderSort.includes(item.field)) {
       return (
-        <>
+        <div>
           <Title>{item.label}</Title>
           <Sort
+            key={id}
             data={item.items}
             recordFilterTotal={recordFilterTotal}
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
           />
-        </>
+        </div>
       );
     }
 

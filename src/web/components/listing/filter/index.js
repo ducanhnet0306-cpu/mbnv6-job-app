@@ -70,6 +70,7 @@ const Filter = props => {
 
     return (
       <FilterSub
+        key={id}
         handleClick={() => openModal(item, item.input)}
         item={item}
         resultsFilter={resultsFilter}
