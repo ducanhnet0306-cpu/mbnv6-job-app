@@ -199,6 +199,7 @@ export const ModalGroup = props => {
           input={inputSub}
           setInput={setInputSub}
           isActive={activeSubModal}
+          isActiveSubModal={activeSubModal}
           setActive={setActive}
           setActiveSubModal={setActiveSubModal}
           filterConfig={filterConfig}

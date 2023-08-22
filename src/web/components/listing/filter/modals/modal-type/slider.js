@@ -90,8 +90,8 @@ const NoteText = styled.div`
     props.isShow
       ? `
       left: 16px;
-      top: 12px;
-      background: none;
+      top: -10px;
+      background: #fff;
       font-size: 12px;
       color: #B1B3B5;
     ${props.isDisable ? 'cursor: not-allowed;' : ''}
