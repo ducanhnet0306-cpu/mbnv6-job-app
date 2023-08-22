@@ -17,9 +17,13 @@ import SEO from '../common/seo';
 import ListingTag from './tag';
 import ListingLink from './link';
 import Filter from './filter';
-import { classifiedServices, getApiResp } from '@/services';
+import { classifiedServices, commonServices, getApiResp } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
 import { useRouter } from 'next/router';
+
+const getUrl = f => {
+  return f.url + (f.query !== '' && !f.filters.tag_id ? '?' + f.query : '');
+};
 
 const ListingBase = props => {
   loadFavoriteClassifieds();
@@ -90,7 +94,6 @@ const ListingBase = props => {
     setLoading(true);
     const params = { ...filters, offset, limit: Constant.pagination.limit };
     const resp = await getApiResp(classifiedServices.getClassifieds, params);
-    console.log('resp :>> ', resp);
     if (resp?.items) {
       setOffset(offset + Constant.pagination.limit);
       setClassifiedList({
@@ -101,17 +104,21 @@ const ListingBase = props => {
     setLoading(false);
   };
 
-  const onFilterChanged = async f => {
-    setFilters(f);
+  const onFilterChanged = async filter => {
+    setFilters(filter);
 
-    // const qs = convertObjectToParam(f);
-    // const resp = await callApi(filterApi.getFilter, { param: qs });
-    // if (resp && resp.key_query != resultsFilterList.key_query) {
-    //   props.onFilterChanged(f, resp);
-    //   setCurrentPage(1);
-    //   const newUrl = getUrl(resp);
-    //   router.push(newUrl, undefined, { shallow: false, scroll: true });
-    // }
+    const filterValuesResp = await getApiResp(
+      commonServices.getFilterValues,
+      filter
+    );
+    if (
+      filterValuesResp &&
+      filterValuesResp.key_query != currentFilterValues.key_query
+    ) {
+      setOffset(Constant.pagination.offset);
+      const newUrl = getUrl(filterValuesResp);
+      router.push(newUrl, undefined, { shallow: false, scroll: true });
+    }
   };
 
   const empty = classifiedList.items.length === 0;

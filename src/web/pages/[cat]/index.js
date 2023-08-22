@@ -9,9 +9,7 @@ import {
 } from '@/services';
 import { convertObjectToObjectByID, convertFilterValues } from '@/utils/common';
 
-const ListingLevel1 = props => (
-  <ListingBase {...props} onFilterChanged={ListingLevel1.onFilterChanged} />
-);
+const ListingLevel1 = props => <ListingBase {...props} />;
 
 ListingLevel1.config = {
   auth: false,
@@ -36,11 +34,6 @@ ListingLevel1.config = {
     onTop: false
   },
   isBgr: true
-};
-
-ListingLevel1.record = {};
-ListingLevel1.onFilterChanged = (filters, filterResult) => {
-  ListingLevel1.record = { filters, filterResult };
 };
 
 ListingLevel1.getInitialProps = async ({ asPath }) => {
