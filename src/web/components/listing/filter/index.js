@@ -1,9 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FilterContainer, FilterMain, FilterSub, FilterWrapper } from './style';
+import {
+  FilterContainer,
+  FilterLeft,
+  FilterMain,
+  FilterRight,
+  FilterSub,
+  FilterWrapper
+} from './style';
 import ModalMain from './modals';
 import { Container } from '@/components/common';
 import { Constant } from '@/resources';
 import { categoryServices, locationServices } from '@/services';
+import Slider from 'react-slick';
+
+const settings = {
+  dots: false,
+  infinite: false,
+  speed: 500,
+  slidesToShow: 3,
+  slidesToScroll: 1
+};
 
 const getCountRecord = (listFilter, recordFilter) => {
   if (!listFilter.ids.length > 0) return 0;
@@ -11,12 +27,7 @@ const getCountRecord = (listFilter, recordFilter) => {
   let count = 0;
   for (const key in filters) {
     let field = filters[key].field;
-    if (
-      field in recordFilter &&
-      filters[key].popup
-      // field != Constant.filters.field.city &&
-      // field != Constant.filters.field.district
-    ) {
+    if (field in recordFilter && filters[key].popup) {
       count++;
     }
   }
@@ -150,11 +161,17 @@ const Filter = props => {
       <FilterContainer>
         <Container>
           <FilterWrapper>
-            <FilterMain
-              count={countRecord}
-              handleClick={() => openModal(filterConfig, 'all')}
-            />
-            {filterItem}
+            <FilterLeft>
+              <FilterMain
+                count={countRecord}
+                handleClick={() => openModal(filterConfig, 'all')}
+              />
+              {filterItem}
+            </FilterLeft>
+
+            <FilterRight>
+              <Slider {...settings}></Slider>
+            </FilterRight>
           </FilterWrapper>
         </Container>
       </FilterContainer>

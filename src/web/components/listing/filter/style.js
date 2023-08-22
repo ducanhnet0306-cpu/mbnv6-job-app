@@ -1,13 +1,34 @@
 import { Constant } from '@/resources';
 import { useEffect, useState } from 'react';
 import { getResultFilter } from '../style';
+import { device } from '@/styles/break-points';
 
 const { styled } = require('styled-components');
 
 export const FilterWrapper = styled.div`
   display: flex;
   gap: 16px;
+  width: 100%;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
+`;
+
+export const FilterLeft = styled.div`
+  display: flex;
+  gap: 16px;
   margin: 0 auto;
+`;
+
+export const FilterRight = styled.div`
+  width: 100%;
+  max-width: 578px;
+`;
+
+export const FilterItemAccess = styled.div`
+  display: flex;
+  align-items: center;
 `;
 
 const FilterMainWrapper = styled.div`
@@ -199,8 +220,6 @@ export const updateLabel = (
   if (item.field == Constant.filters.field.salary) {
     if (recordFilter.salary?.name) {
       setLabel(recordFilter.salary.name);
-    } else {
-      setLabel('');
     }
   }
 

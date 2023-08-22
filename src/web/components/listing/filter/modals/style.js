@@ -259,9 +259,7 @@ export const InputType = props => {
     item,
     apiCodeGetData,
     options,
-    citiesConfig,
-    listName,
-    setListName
+    citiesConfig
   } = props;
 
   return (
@@ -321,8 +319,6 @@ export const InputType = props => {
               item={item}
               citiesConfig={citiesConfig}
               apiCodeGetData={apiCodeGetData}
-              listName={listName}
-              setListName={setListName}
             />
           ),
           slider: (
