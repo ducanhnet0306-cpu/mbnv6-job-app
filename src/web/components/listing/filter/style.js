@@ -260,7 +260,13 @@ export const SelectedFilter = props => {
   }, [resultsSelectedFilter, recordFilter]);
 
   //** Functions */
-  const deleteRecordFilter = () => {};
+  const deleteRecordFilter = () => {
+    let temp = { ...recordFilter };
+    let field = item.field;
+    delete temp[field];
+
+    setRecordFilter(temp);
+  };
 
   return (
     <>
