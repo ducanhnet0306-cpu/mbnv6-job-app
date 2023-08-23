@@ -67,10 +67,9 @@ const ListingPosting = ({
 
   useEffect(() => {
     if (filterConfig?.filters) {
-      for (const [key, value] of Object.entries(filterConfig.filters)) {
-        if (value.field === Constant.filters.field.sort) {
-          setSorts(value.items || []);
-        }
+      const sortFieldId = filterConfig?.fields[Constant.filters.field.sort];
+      if (sortFieldId > 0) {
+        setSorts(filterConfig.filters[sortFieldId]?.items || []);
       }
     }
   }, [filterConfig]);

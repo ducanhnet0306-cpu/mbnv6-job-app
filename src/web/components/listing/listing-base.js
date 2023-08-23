@@ -178,7 +178,10 @@ const ListingBase = props => {
                   specials={specialList.items}
                   onViewMore={onViewMore}
                   loading={loading}
-                  sortBy={filters?.sort}
+                  sortBy={
+                    currentFilterValues?.filters[Constant.filters.field.sort] ||
+                    0
+                  }
                   filterConfig={filterConfig}
                   onChangeSort={onChangeSort}
                 />
