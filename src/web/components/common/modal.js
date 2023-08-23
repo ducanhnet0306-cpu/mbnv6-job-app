@@ -43,7 +43,8 @@ const ModalWrapper = styled.div`
   height: 100%;
   outline: 0;
   transition: 0.1s linear;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 
   ${device.down.md` 
     width: 100vw;
@@ -81,10 +82,11 @@ const ModalDialog = styled.div`
   position: relative;
   width: 522px;
   pointer-events: none;
-  margin: 150px auto;
+  margin: 50px auto;
   max-width: calc(100% - 32px);
   display: flex;
   align-items: center;
+  min-height: calc(100% - 120px);
 
   ${device.down.md`
     margin: 16px auto;
@@ -113,6 +115,7 @@ const ModalContent = styled.div`
 
 const ModalBody = styled.div`
   height: 723px;
+  overflow: auto;
 `;
 
 const Modal = props => {
@@ -136,19 +139,22 @@ const Modal = props => {
         bodyOverflow(isActive);
       }
     }
-  }, [isActive]);
+  }, [isActive, isActiveSubModal]);
 
   useEffect(() => {
-    if (isActive == false) {
-      return () => {
-        bodyOverflow(isActive);
-      };
-    }
-    return () => bodyOverflow(false);
+    return () => {
+      if (!isActiveSubModal) {
+        bodyOverflow(false);
+      }
+    };
   }, []);
 
   // Click outside modal will close modal
-  // useOnClickOutside(ref, () => setActive(false))
+  useOnClickOutside(ref, () => {
+    if (isActiveSubModal) {
+      setActiveSubModal(false);
+    }
+  });
 
   //** Functions */
   const _renderContent = () => {

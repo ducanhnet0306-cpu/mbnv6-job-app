@@ -13,6 +13,7 @@ import { getResultFilter } from '@/components/listing/style';
 
 const ModalContent = styled.div`
   padding: 8px 16px;
+  height: 590px;
 `;
 
 const GroupWrapper = styled.div`
@@ -83,7 +84,7 @@ const GroupItem = props => {
 
   return (
     <>
-      <InputWrapper>
+      <InputWrapper key={item.field} isDisable={isDisable}>
         <InputPlaceholder
           isShow={inputValue != ''}
           className={isDisable ? 'disable' : ''}
