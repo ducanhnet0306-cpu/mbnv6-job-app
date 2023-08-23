@@ -1,6 +1,6 @@
 import { styled } from 'styled-components';
 import { device } from '@/styles/break-points';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import {
   ModalAll,
   ModalGroup,
@@ -523,7 +523,7 @@ export const Sort = props => {
     <>
       <CheckboxWrapper>
         {data.map(child => (
-          <>
+          <Fragment key={child.id}>
             <CheckboxItem
               key={child.id}
               onClick={() => handleClick(child)}
@@ -531,7 +531,7 @@ export const Sort = props => {
             >
               <span>{child.name}</span>
             </CheckboxItem>
-          </>
+          </Fragment>
         ))}
       </CheckboxWrapper>
     </>

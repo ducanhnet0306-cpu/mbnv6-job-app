@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Ability, FilterItem, ModalFooter, ModalHeader, Sort } from '../style';
 import { styled } from 'styled-components';
 import ModalMain from '..';
@@ -86,7 +86,7 @@ export const ModalAll = props => {
 
     if (fieldRenderItem.includes(item.field)) {
       return (
-        <div>
+        <Fragment key={id}>
           <Title>{item.label}</Title>
 
           <Ability
@@ -96,13 +96,13 @@ export const ModalAll = props => {
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
           />
-        </div>
+        </Fragment>
       );
     }
 
     if (fieldRenderSort.includes(item.field)) {
       return (
-        <div>
+        <Fragment key={id}>
           <Title>{item.label}</Title>
           <Sort
             key={id}
@@ -111,7 +111,7 @@ export const ModalAll = props => {
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
           />
-        </div>
+        </Fragment>
       );
     }
 
