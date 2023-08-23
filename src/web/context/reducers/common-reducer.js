@@ -1,4 +1,4 @@
-import { commonAction } from "../actions/common-action";
+import { commonAction } from '../actions/common-action';
 
 export const commonInitialState = {
   isMobile: true,

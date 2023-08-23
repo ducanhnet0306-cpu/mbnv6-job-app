@@ -1,5 +1,5 @@
-import { publicApi } from "./api";
-import { getCache } from "./cache";
+import { publicApi } from './api';
+import { getCache } from './cache';
 
 export const candidateServices = {
   getPotentialCandidates: () => {

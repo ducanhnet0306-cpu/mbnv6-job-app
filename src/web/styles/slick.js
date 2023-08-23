@@ -1,6 +1,6 @@
-import { createGlobalStyle } from "styled-components";
-import { Resources } from "../resources";
-import { device } from "./break-points";
+import { createGlobalStyle } from 'styled-components';
+import { Resources } from '../resources';
+import { device } from './break-points';
 
 const SlickStyle = createGlobalStyle`
 .slick-slider

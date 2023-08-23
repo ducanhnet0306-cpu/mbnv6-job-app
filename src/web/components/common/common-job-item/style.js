@@ -1,5 +1,5 @@
-import { device } from "@/styles/break-points";
-import { styled } from "styled-components";
+import { device } from '@/styles/break-points';
+import { styled } from 'styled-components';
 
 export const JobCardWrapper = styled.div`
   display: flex;
@@ -70,7 +70,7 @@ export const JobTitle = styled.span`
   color: #010203;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;

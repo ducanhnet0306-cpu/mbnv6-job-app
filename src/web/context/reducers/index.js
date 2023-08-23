@@ -1,5 +1,5 @@
-import commmonReducer, { commonInitialState } from "./common-reducer";
-import userReducer, { userInitialState } from "./user-reducer";
+import commmonReducer, { commonInitialState } from './common-reducer';
+import userReducer, { userInitialState } from './user-reducer';
 
 const combineReducers =
   (reducers = {}) =>

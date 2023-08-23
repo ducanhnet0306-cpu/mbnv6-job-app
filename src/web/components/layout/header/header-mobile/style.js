@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import styled from "styled-components";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import { bodyOverflow } from "utils/common";
-import { device } from "styles/break-points";
+import { useEffect, useState } from 'react';
+import styled from 'styled-components';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { bodyOverflow } from 'utils/common';
+import { device } from 'styles/break-points';
 
 export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
@@ -71,13 +71,13 @@ const AddPostItem = styled(Link)`
 `;
 
 const AddPostIcon = styled.span`
-  background: url("/icons/add_posting.svg") no-repeat center;
+  background: url('/icons/add_posting.svg') no-repeat center;
   width: 48px;
   height: 48px;
 `;
 
 const mobileIconDefault = (icon, active) =>
-  `/icons/${icon}${active ? "-active" : ""}.svg`;
+  `/icons/${icon}${active ? '-active' : ''}.svg`;
 const Icon = styled.span`
   width: 20px;
   height: 20px;
@@ -126,8 +126,8 @@ export const MenuMobileItem = ({
   const router = useRouter();
   const routerActive = () => {
     setTimeout(() => {
-      if (router.asPath === "/dashboard/personal") {
-        onClickMenuItem({ code: "personal" }, true);
+      if (router.asPath === '/dashboard/personal') {
+        onClickMenuItem({ code: 'personal' }, true);
       } else {
         setShowPersonal(false);
         if (router.pathname == item.url) {
@@ -147,15 +147,15 @@ export const MenuMobileItem = ({
     setShowPersonal(showPersonal);
     bodyOverflow(showPersonal);
     if (showPersonal) {
-      router.push("/dashboard/personal");
+      router.push('/dashboard/personal');
     }
   };
 
   return (
-    <MenuMobileItemWrapper className={active == item.code ? "activeMenu" : ""}>
-      {item.action == "link" ? (
+    <MenuMobileItemWrapper className={active == item.code ? 'activeMenu' : ''}>
+      {item.action == 'link' ? (
         <>
-          {item.code == "add_posting" ? (
+          {item.code == 'add_posting' ? (
             <AddPostItem href={item.url} prefetch={false}>
               <AddPostIcon />
               <span className="title">{item.name}</span>

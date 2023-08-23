@@ -3,7 +3,7 @@ export const storage = {
     localStorage.setItem(key, JSON.stringify(v));
   },
 
-  getCache: (key) => {
+  getCache: key => {
     try {
       let s = localStorage.getItem(key);
       return JSON.parse(s);
@@ -12,7 +12,7 @@ export const storage = {
     }
   },
 
-  removeCache: (key) => {
+  removeCache: key => {
     localStorage.removeItem(key);
-  },
+  }
 };

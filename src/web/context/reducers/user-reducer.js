@@ -1,4 +1,4 @@
-import { userAction } from "../actions/user-action";
+import { userAction } from '../actions/user-action';
 
 export const userInitialState = {
   user: {},

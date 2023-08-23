@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
-import { Constant, Resources } from "resources";
-import Meta from "components/common/seo/meta";
-import { getClassifiedProperties } from "utils/common";
-import SlickStyle from "styles/slick";
-import { loadFavoriteClassifieds } from "utils/favorites";
-import { useRouter } from "next/router";
-import { classifiedServices, getCommonConfig } from "@/services";
-import { redirect } from "next/dist/server/api-utils";
-import { Breadcrumb, SplitLine } from "@/components/common";
-import PostDetail from "@/components/post-detail";
+import { useEffect, useState } from 'react';
+import { Constant, Resources } from 'resources';
+import Meta from 'components/common/seo/meta';
+import { getClassifiedProperties } from 'utils/common';
+import SlickStyle from 'styles/slick';
+import { loadFavoriteClassifieds } from 'utils/favorites';
+import { useRouter } from 'next/router';
+import { classifiedServices, getCommonConfig } from '@/services';
+import { redirect } from 'next/dist/server/api-utils';
+import { Breadcrumb, SplitLine } from '@/components/common';
+import PostDetail from '@/components/post-detail';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -31,7 +31,7 @@ const Detail = props => {
     detail.images.slice(0, 1).map(i => {
       firstImg = i.thumb_url.replace(
         /\/images\/thumb-(g?)list\//g,
-        "/images/thumb-detail/"
+        '/images/thumb-detail/'
       );
       preloads.push({ desktop: firstImg, mobile: firstImg });
     });
@@ -40,7 +40,7 @@ const Detail = props => {
   return (
     <>
       <Meta
-        robots={"index,follow"}
+        robots={'index,follow'}
         title={detail.title}
         description={detail.summary}
         canonical={canonical}
@@ -116,8 +116,8 @@ Detail.getInitialProps = async ({ res, query }) => {
 
     if (res) {
       res?.setHeader(
-        "Cache-Control",
-        process.env.NEXT_PUBLIC_CACHE_DETAIL || "no-cache"
+        'Cache-Control',
+        process.env.NEXT_PUBLIC_CACHE_DETAIL || 'no-cache'
       );
     }
 
