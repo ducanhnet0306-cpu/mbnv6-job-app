@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from 'next/link';
 import {
   Content,
   Cover,
@@ -12,18 +12,17 @@ import {
   TimeAndLocationItem,
   TimeAndLocationWrapper,
   FavoriteIconWrapper
-} from "./style";
-import { Resources } from "@/resources";
-import { FavoriteClassifiedIcon } from "../favorite-icon";
+} from './style';
+import { Resources } from '@/resources';
+import { FavoriteClassifiedIcon } from '../favorite-icon';
 
 const CommonJobItem = item => {
-  let imgSrc = "";
+  let imgSrc = '';
   if (item.covers && item.covers.length > 0) {
     imgSrc = item.covers[0];
   } else {
     imgSrc =
-      Resources.images.staticUrl +
-      `/images/category-${item.category_id}.png`;
+      Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
   }
 
   return (

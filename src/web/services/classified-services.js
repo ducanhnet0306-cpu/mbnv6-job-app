@@ -1,6 +1,6 @@
-import query from "query-string";
-import { publicApi } from "./api";
-import { getCache } from "./cache";
+import query from 'query-string';
+import { publicApi } from './api';
+import { getCache } from './cache';
 
 export const classifiedServices = {
   getQuickLinks: p => {
@@ -36,19 +36,19 @@ export const classifiedServices = {
         property_type: 43,
         property_subtype: 2521,
         brand_id: 0,
-        title: "Tuyển Nhân Viên Bán Hàng Tiện Lợi Vinmart",
+        title: 'Tuyển Nhân Viên Bán Hàng Tiện Lợi Vinmart',
         covers: [
-          "https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg"
+          'https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg'
         ],
         total_images: 9,
         price: 22900000000,
-        price_display: "Từ 9 triệu",
-        url: "/bat-dong-san/ban-nha-mat-tien/ban-nha-goc-2-mat-tien-so-150-le-duc-tho-p6-gv-id64706708",
+        price_display: 'Từ 9 triệu',
+        url: '/bat-dong-san/ban-nha-mat-tien/ban-nha-goc-2-mat-tien-so-150-le-duc-tho-p6-gv-id64706708',
         service_id: 16,
-        publish_at: "2023-07-21T09:25:30.014+07:00",
-        publish_display: "Hôm nay",
-        location: "Phường 6, Quận Gò Vấp",
-        recruiter_name: "CTCP Mua Bán",
+        publish_at: '2023-07-21T09:25:30.014+07:00',
+        publish_display: 'Hôm nay',
+        location: 'Phường 6, Quận Gò Vấp',
+        recruiter_name: 'CTCP Mua Bán',
         attributes: [],
         sort: 0,
         recruiter_verified: i % 2 === 0

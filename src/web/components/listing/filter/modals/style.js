@@ -470,6 +470,7 @@ export const Ability = props => {
       <AbilityWrapper>
         {data.map(child => (
           <AbilityItem
+            key={child.id}
             item={child}
             handleClick={() => handleClick(child)}
             active={recordFilterTotal[item.field] == child.id ? true : false}

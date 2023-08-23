@@ -1,12 +1,12 @@
-import { useAppContext } from "@/context";
-import { useEffect, useState } from "react";
-import { FavoriteWrapper } from "./style";
+import { useAppContext } from '@/context';
+import { useEffect, useState } from 'react';
+import { FavoriteWrapper } from './style';
 import {
   addFavoriteCandidate,
   addFavoriteClassified,
   deleteFavoriteCandidate,
   deleteFavoriteClassified
-} from "@/utils/favorites";
+} from '@/utils/favorites';
 
 const FavoriteClassifiedIcon = ({ id, width, height }) => {
   const {
@@ -36,7 +36,7 @@ const FavoriteClassifiedIcon = ({ id, width, height }) => {
       height={height}
     >
       <img
-        src={liked ? "/icons/heart-white.svg" : "/icons/heart-outline.svg"}
+        src={liked ? '/icons/heart-white.svg' : '/icons/heart-outline.svg'}
         alt="favorite"
       />
     </FavoriteWrapper>
@@ -71,7 +71,7 @@ const FavoriteCandidateIcon = ({ id, width, height }) => {
       height={height}
     >
       <img
-        src={liked ? "/icons/heart-white.svg" : "/icons/heart-outline.svg"}
+        src={liked ? '/icons/heart-white.svg' : '/icons/heart-outline.svg'}
         alt="favorite"
       />
     </FavoriteWrapper>

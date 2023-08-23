@@ -1,6 +1,6 @@
-import { device } from "@/styles/break-points";
-import Link from "next/link";
-import { styled } from "styled-components";
+import { device } from '@/styles/break-points';
+import Link from 'next/link';
+import { styled } from 'styled-components';
 
 export const ListingTagWrapper = styled.div`
   padding: 16px;
@@ -22,7 +22,7 @@ const ListingTagItemWrapper = styled.span`
   border: solid 1px var(--gray30);
   border-radius: 2px;
 
-  ${props => (props.bgColor ? `background-color: ${props.bgColor}` : "")};
+  ${props => (props.bgColor ? `background-color: ${props.bgColor}` : '')};
 
   a {
     font-size: 15px;
@@ -36,11 +36,11 @@ const ListingTagItemWrapper = styled.span`
 `;
 
 const bgColors = {
-  1: "#FFFCED",
-  2: "#ECF6FE",
-  3: "#EFFFF4",
-  4: "#FFFFFF",
-  5: "#F3F0F9"
+  1: '#FFFCED',
+  2: '#ECF6FE',
+  3: '#EFFFF4',
+  4: '#FFFFFF',
+  5: '#F3F0F9'
 };
 
 export const ListingTagItem = item => (

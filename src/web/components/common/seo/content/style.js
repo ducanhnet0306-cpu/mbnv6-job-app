@@ -1,27 +1,41 @@
-import styled from "styled-components";
-import { Container } from "components/common";
-import { device } from "styles/break-points";
-import { Resources } from "resources";
+import styled from 'styled-components';
+import { Container } from 'components/common';
+import { device } from 'styles/break-points';
+import { Resources } from 'resources';
 
 /* Content Styled */
 const ContentWrapper = styled(Container)`
   background-color: var(--state-white);
-  ${(props) => (props.more ? "max-height: 848px;" : "")}
+  ${props => (props.more ? 'max-height: 848px;' : '')}
   padding: 16px;
   overflow: hidden;
   > div {
     * {
-      font-family: Arial!Important;
+      font-family: Arial !important;
       font-size: 14px;
     }
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
       margin: 16px 0 10px 0;
       font-weight: bold;
       line-height: 1.42857;
     }
-    h1, h2, h1>*, h2>* { font-size: 18px!Important;}
-    h3, h3>* { font-size: 16px!Important;}
-    ul, ol {
+    h1,
+    h2,
+    h1 > *,
+    h2 > * {
+      font-size: 18px !important;
+    }
+    h3,
+    h3 > * {
+      font-size: 16px !important;
+    }
+    ul,
+    ol {
       padding-left: 16px;
       margin-bottom: 16px;
     }
@@ -34,13 +48,17 @@ const ContentWrapper = styled(Container)`
     }
   }
   &:after {
-    content: "";
+    content: '';
     width: 100%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 31.36%);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 1) 31.36%
+    );
     position: absolute;
     height: 30px;
     bottom: 0;
-    ${(props) => (props.more ? "" : "display:none;")};
+    ${props => (props.more ? '' : 'display:none;')};
   }
 
   ${device.up.lg`
@@ -58,15 +76,16 @@ const ButtonContentWrapper = styled(Container)`
   justify-content: center;
   position: relative;
   top: -30px;
-  background-color: ${(props) => (props.more ? "rgba(251,251,254,0.7)" : "var(--state-white)")};
+  background-color: ${props =>
+    props.more ? 'rgba(251,251,254,0.7)' : 'var(--state-white)'};
   ::after {
-    content: "";
+    content: '';
     width: 100%;
     position: absolute;
-    display: ${(props) => (props.more ? "unset" : "none")};
+    display: ${props => (props.more ? 'unset' : 'none')};
     height: 95px;
-    top: ${(props) => (props.more ? "-95px" : "0")};
-    background-color: rgba(251,251,254,0.7);
+    top: ${props => (props.more ? '-95px' : '0')};
+    background-color: rgba(251, 251, 254, 0.7);
   }
   ${device.up.lg`
     border-bottom-left-radius: 12px;
@@ -94,18 +113,18 @@ export const ButtonMoreWrapper = ({ more, setMore }) => {
   return (
     <ButtonContentWrapper more={more}>
       <ButtonBlock onClick={() => setMore(!more)}>
-        <span>{more ? "Mở rộng" : "Thu nhỏ"}</span>
+        <span>{more ? 'Mở rộng' : 'Thu nhỏ'}</span>
         <img
-          className={more ? "" : "icon-close"}
-          src={"/icons/chevron-down.svg"}
+          className={more ? '' : 'icon-close'}
+          src={'/icons/chevron-down.svg'}
           alt=""
-          width={"12px"}
-          height={"12px"}
+          width={'12px'}
+          height={'12px'}
         />
       </ButtonBlock>
     </ButtonContentWrapper>
-  )
-}
+  );
+};
 export const Content = ({ data, more }) => {
   return (
     <ContentWrapper more={more}>

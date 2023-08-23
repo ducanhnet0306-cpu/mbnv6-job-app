@@ -1,24 +1,24 @@
-import { isBrowser } from "@/utils/common";
-import { storage } from "../browser/storage";
-import { Constant } from "../resources";
+import { isBrowser } from '@/utils/common';
+import { storage } from '../browser/storage';
+import { Constant } from '../resources';
 
 const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT;
 
 export const method = {
-  get: "get",
-  post: "post",
-  put: "put",
-  delete: "delete"
+  get: 'get',
+  post: 'post',
+  put: 'put',
+  delete: 'delete'
 };
 
 const messages = {
-  general: "Có lỗi xảy ra trong quá trình xử lý!",
-  notFound: "Không tìm thấy dữ liệu",
-  badRequest: "Dữ liệu yêu cầu không hợp lệ"
+  general: 'Có lỗi xảy ra trong quá trình xử lý!',
+  notFound: 'Không tìm thấy dữ liệu',
+  badRequest: 'Dữ liệu yêu cầu không hợp lệ'
 };
 
 const callApi = async (path, method, headers, body) => {
-  const url = path.startsWith("https") ? path : `${API_ROOT}${path}`;
+  const url = path.startsWith('https') ? path : `${API_ROOT}${path}`;
   try {
     const resp = await fetch(url, { method, headers, body });
 
@@ -26,7 +26,7 @@ const callApi = async (path, method, headers, body) => {
     let data = await resp.json();
 
     let success = false;
-    let error = { code: "error", message: messages.general };
+    let error = { code: 'error', message: messages.general };
 
     if (resp.ok) {
       success = true;
@@ -45,21 +45,21 @@ const callApi = async (path, method, headers, body) => {
   } catch (err) {
     return {
       success: false,
-      error: { code: "error", message: err.message || messages.general }
+      error: { code: 'error', message: err.message || messages.general }
     };
   }
 };
 
-export const publicApi = async (path, method = "get") => {
-  const headers = { "Content-Type": "application/json" };
+export const publicApi = async (path, method = 'get') => {
+  const headers = { 'Content-Type': 'application/json' };
   return await callApi(path, method, headers, null);
 };
 
 export const privateApi = async (path, method, body = null) => {
-  const headers = { "Content-Type": "application/json" };
+  const headers = { 'Content-Type': 'application/json' };
   if (isBrowser) {
     const token = storage.getCache(Constant.storageKey.token);
-    headers["Authorization"] = `Bearer ${token}`;
+    headers['Authorization'] = `Bearer ${token}`;
   }
   return await callApi(path, method, headers, body);
 };

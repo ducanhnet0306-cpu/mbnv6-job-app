@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 const ChatWidgetScroll = () => {
   let lastScrollTop;
@@ -8,7 +8,7 @@ const ChatWidgetScroll = () => {
     try {
       if (Tawk_API) {
         let scrollTop = getYOffset();
-        if (window.location.href.indexOf("manage-listing") > -1) {
+        if (window.location.href.indexOf('manage-listing') > -1) {
           if (lastScrollTop > scrollTop || scrollTop <= 100) {
             Tawk_API.showWidget();
           } else {
@@ -24,9 +24,9 @@ const ChatWidgetScroll = () => {
 
   useEffect(() => {
     lastScrollTop = getYOffset();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () =>
-      window.removeEventListener("scroll", handleScroll, { passive: true });
+      window.removeEventListener('scroll', handleScroll, { passive: true });
   });
 
   return <></>;
