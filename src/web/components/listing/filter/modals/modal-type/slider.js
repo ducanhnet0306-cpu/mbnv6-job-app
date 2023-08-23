@@ -29,6 +29,7 @@ const InputPriceWrapper = styled.div`
 const ContentWrapper = styled.ul`
   list-style: none;
   max-height: 70vh;
+  height: 495px;
   padding: 0px 0px 0px 16px;
 `;
 
@@ -173,17 +174,15 @@ export const ModalSlider = props => {
       delete recordTemp[item.field];
     } else {
       if (minValConvert > maxValConvert) {
-        recordTemp[item.field] = {
-          min: parseInt(maxValConvert) * UNIT_PROFIX,
-          max: parseInt(minValConvert) * UNIT_PROFIX,
-          name: salaryName
-        };
+        recordTemp[item.field] =
+          (parseInt(maxValConvert) * UNIT_PROFIX).toString() +
+          '-' +
+          (parseInt(minValConvert) * UNIT_PROFIX).toString();
       } else {
-        recordTemp[item.field] = {
-          min: parseInt(minValConvert) * UNIT_PROFIX,
-          max: parseInt(maxValConvert) * UNIT_PROFIX,
-          name: salaryName
-        };
+        recordTemp[item.field] =
+          (parseInt(minValConvert) * UNIT_PROFIX).toString() +
+          '-' +
+          (parseInt(maxValConvert) * UNIT_PROFIX).toString();
       }
     }
 

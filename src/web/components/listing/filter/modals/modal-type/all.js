@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Ability, FilterItem, ModalFooter, ModalHeader, Sort } from '../style';
 import { styled } from 'styled-components';
 import ModalMain from '..';
@@ -11,6 +11,7 @@ const fieldRenderSort = ['sort'];
 const Wrapper = styled.ul`
   list-style: none;
   padding: 16px;
+  max-height: 590px;
 `;
 
 const Title = styled.div`
@@ -85,30 +86,32 @@ export const ModalAll = props => {
 
     if (fieldRenderItem.includes(item.field)) {
       return (
-        <>
+        <Fragment key={id}>
           <Title>{item.label}</Title>
 
           <Ability
+            key={id}
             data={item?.items}
             recordFilterTotal={recordFilterTotal}
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
           />
-        </>
+        </Fragment>
       );
     }
 
     if (fieldRenderSort.includes(item.field)) {
       return (
-        <>
+        <Fragment key={id}>
           <Title>{item.label}</Title>
           <Sort
+            key={id}
             data={item.items}
             recordFilterTotal={recordFilterTotal}
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
           />
-        </>
+        </Fragment>
       );
     }
 
