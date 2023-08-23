@@ -73,6 +73,8 @@ export const InputWrapper = styled.div`
   input:-webkit-autofill:active {
     transition: background-color 5000s ease-in-out 0s;
   }
+
+  ${props => props.isDisable && 'cursor: not-allowed;'}
 `;
 
 export const InputPlaceholder = styled.span`
@@ -135,7 +137,7 @@ const InputSelectWrapper = styled.div`
     line-height: 21px;
     ${props => props.isDisable && 'color: rgba(0, 0, 0, 0.15);'}
   }
-  ${props => props.isDisable && 'cursor: not-allowed;'}
+  ${props => props.isDisable && 'pointer-events: none;'}
 `;
 
 const IconWrapper = styled.button`
@@ -156,17 +158,17 @@ const IconWrapper = styled.button`
     background: url('/icons/arrow-right.svg') center center no-repeat;
   }
 
-  ${props => props.disabled && 'cursor: not-allowed;'}
+  ${props => props.isDisable && 'cursor: not-allowed;'}
 `;
 
 export const InputSelect = props => {
-  const { value, handleClick, item, isDisable } = props;
+  const { value, handleClick, isDisable } = props;
 
   return (
     <InputSelectWrapper onClick={handleClick} isDisable={isDisable}>
       <span className="value">{value}</span>
 
-      <IconWrapper disabled={isDisable}>
+      <IconWrapper isDisable={isDisable}>
         <span className="icon"></span>
       </IconWrapper>
     </InputSelectWrapper>
@@ -191,6 +193,10 @@ const FooterWrapper = styled.div`
       margin-bottom: 50px;
       bottom: 0;
   `}`}
+
+  ${device.down.md`
+    bottom: 0;
+  `}
 `;
 
 const BtnReset = styled.button`

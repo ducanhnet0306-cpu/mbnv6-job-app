@@ -139,19 +139,22 @@ const Modal = props => {
         bodyOverflow(isActive);
       }
     }
-  }, [isActive]);
+  }, [isActive, isActiveSubModal]);
 
   useEffect(() => {
-    if (isActive == false) {
-      return () => {
-        bodyOverflow(isActive);
-      };
-    }
-    return () => bodyOverflow(false);
+    return () => {
+      if (!isActiveSubModal) {
+        bodyOverflow(false);
+      }
+    };
   }, []);
 
   // Click outside modal will close modal
-  // useOnClickOutside(ref, () => setActive(false))
+  useOnClickOutside(ref, () => {
+    if (isActiveSubModal) {
+      setActiveSubModal(false);
+    }
+  });
 
   //** Functions */
   const _renderContent = () => {

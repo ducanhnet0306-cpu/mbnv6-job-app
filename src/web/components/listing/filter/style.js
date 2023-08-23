@@ -7,11 +7,12 @@ const { styled } = require('styled-components');
 
 export const FilterWrapper = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 36px;
   width: 100%;
 
   ${device.down.md`
     flex-direction: column;
+    gap: 10px;
   `}
 `;
 
@@ -19,6 +20,10 @@ export const FilterLeft = styled.div`
   display: flex;
   gap: 16px;
   margin: 0 auto;
+
+  ${device.down.md`
+    gap: 10px;
+  `}
 `;
 
 export const FilterRight = styled.div`
@@ -80,6 +85,10 @@ const FilterSubWrapper = styled.div`
   border-radius: 8px;
   padding: 16px 8px;
   cursor: pointer;
+
+  ${device.down.md`
+    width: 270px;
+  `}
 `;
 
 const FilterSubContent = styled.div`
@@ -109,6 +118,10 @@ const ArrowDown = styled.div`
 export const FilterContainer = styled.div`
   background-color: var(--state-white);
   padding: 12px 0px 12px 0px;
+
+  ${device.down.md`
+    padding: 8px;
+  `}
 `;
 
 export const CountRecordStyle = styled.span`
@@ -177,6 +190,86 @@ export const FilterSub = props => {
 
         <ArrowDown />
       </FilterSubWrapper>
+    </>
+  );
+};
+
+/** Selected filter component */
+const SelectedWrapper = styled.div`
+  position: relative;
+  margin-right: 8px;
+  background: #f4f3f6;
+  width: fit-content;
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9.5px 8px 9.5px 8px;
+`;
+
+const SelectedItem = styled.div`
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    z-index: 1;
+    cursor: pointer;
+  }
+`;
+
+const CLoseIcon = styled.div`
+  width: 20px;
+  height: 20px;
+  background: url('/icons/close-icon.svg') center center no-repeat;
+  z-index: 51;
+  cursor: pointer;
+`;
+
+export const SelectedFilter = props => {
+  const {
+    item,
+    handleClick,
+    recordFilter,
+    setRecordFilter,
+    resultsFilter,
+    filterConfig
+  } = props;
+
+  const [resultsSelectedFilter, setResultsSelectedFilter] =
+    useState(resultsFilter);
+  const [label, setLabel] = useState('');
+
+  /** Effects */
+  useEffect(() => {
+    let recordTemp = { ...recordFilter };
+    const qs = recordTemp;
+    getResultFilter(qs, setResultsSelectedFilter);
+  }, [recordFilter]);
+
+  useEffect(() => {
+    updateLabel(
+      resultsSelectedFilter?.filters,
+      item,
+      filterConfig,
+      recordFilter,
+      setLabel,
+      true
+    );
+  }, [resultsSelectedFilter, recordFilter]);
+
+  //** Functions */
+  const deleteRecordFilter = () => {};
+
+  return (
+    <>
+      {label && (
+        <SelectedWrapper>
+          <SelectedItem onClick={handleClick}>{label}</SelectedItem>
+          <CLoseIcon onClick={deleteRecordFilter}></CLoseIcon>
+        </SelectedWrapper>
+      )}
     </>
   );
 };

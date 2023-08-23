@@ -7,7 +7,8 @@ import {
   ListingContent,
   ListingMain,
   ListingSidebar,
-  ListingTitleWrapper
+  ListingTitleWrapper,
+  getResultFilter
 } from './style';
 import { Constant } from '@/resources';
 import ClassifiedNote from './note';

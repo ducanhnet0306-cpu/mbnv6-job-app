@@ -5,7 +5,8 @@ import {
   FilterMain,
   FilterRight,
   FilterSub,
-  FilterWrapper
+  FilterWrapper,
+  SelectedFilter
 } from './style';
 import ModalMain from './modals';
 import { Container } from '@/components/common';
@@ -13,12 +14,15 @@ import { Constant } from '@/resources';
 import { categoryServices, locationServices } from '@/services';
 import Slider from 'react-slick';
 
+const fieldNotRender = ['category_id', 'subcategory_id'];
+
 const settings = {
   dots: false,
   infinite: false,
   speed: 500,
   slidesToShow: 3,
-  slidesToScroll: 1
+  slidesToScroll: 5,
+  variableWidth: true
 };
 
 const getCountRecord = (listFilter, recordFilter) => {
@@ -87,6 +91,26 @@ const Filter = props => {
         resultsFilter={resultsFilter}
         filterConfig={filterConfig}
         recordFilter={recordFilter}
+      />
+    );
+  });
+
+  const selectedFilter = filterConfig.ids.map(id => {
+    const item = filterConfig.filters[id];
+
+    if (fieldNotRender.includes(item.field)) {
+      return null;
+    }
+
+    return (
+      <SelectedFilter
+        key={id}
+        handleClick={() => openModal(item, item.input)}
+        item={item}
+        resultsFilter={resultsFilter}
+        filterConfig={filterConfig}
+        recordFilter={recordFilter}
+        setRecordFilter={setRecordFilter}
       />
     );
   });
@@ -170,7 +194,7 @@ const Filter = props => {
             </FilterLeft>
 
             <FilterRight>
-              <Slider {...settings}></Slider>
+              <Slider {...settings}>{selectedFilter}</Slider>
             </FilterRight>
           </FilterWrapper>
         </Container>
@@ -183,6 +207,7 @@ const Filter = props => {
           input={input}
           setInput={setInput}
           setActive={setActive}
+          setActiveSubModal={setActive}
           filterConfig={filterConfig}
           recordFilter={recordFilter}
           setRecordFilter={setRecordFilter}

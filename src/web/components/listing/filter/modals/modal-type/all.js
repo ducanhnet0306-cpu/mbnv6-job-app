@@ -11,6 +11,7 @@ const fieldRenderSort = ['sort'];
 const Wrapper = styled.ul`
   list-style: none;
   padding: 16px;
+  max-height: 590px;
 `;
 
 const Title = styled.div`
