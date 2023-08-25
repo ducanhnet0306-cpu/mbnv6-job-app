@@ -22,7 +22,16 @@ const settings = {
   speed: 500,
   slidesToShow: 3,
   slidesToScroll: 5,
-  variableWidth: true
+  variableWidth: true,
+  responsive: [
+    {
+      breakpoint: 768,
+      settings: {
+        arrows: false,
+        swipe: false
+      }
+    }
+  ]
 };
 
 const getCountRecord = (listFilter, recordFilter) => {
