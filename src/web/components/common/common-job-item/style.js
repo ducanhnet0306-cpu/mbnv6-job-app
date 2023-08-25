@@ -4,7 +4,7 @@ import { styled } from 'styled-components';
 export const JobCardWrapper = styled.div`
   display: flex;
   gap: 8px;
-  flex: 1;
+  width: calc(50% - 8px);
   padding: 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -21,6 +21,7 @@ export const JobCardWrapper = styled.div`
     border: 0;
     border-bottom: solid 1px #e5e5e5;
     gap: 0;
+    width: 100%;
   `}
 `;
 
