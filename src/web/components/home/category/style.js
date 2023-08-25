@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device, size } from 'styles/break-points';
 
 export const CategoryWrapper = styled.div`
   display: flex;
@@ -71,7 +71,7 @@ export const CardCategory = styled.div`
     color: #212325;
   }
 
-  ${device.down.lg`
+  @media (max-width: ${size.lg}px) {
     width: 108px;
     height: 118px;
     flex-direction: column;
@@ -84,7 +84,18 @@ export const CardCategory = styled.div`
       top: 0;
       width: 80px;
       height: 52px;
-      border-radius: 0 0 32px 32px;
+    }
+
+    &.job .icon-background {
+      background: url('/icons/bg-job-cat.svg') no-repeat center;
+    }
+
+    &.candidate .icon-background {
+      background: url('/icons/bg-candidate-cat.svg') no-repeat center;
+    }
+
+    &.company .icon-background {
+      background: url('/icons/bg-company-cat.svg') no-repeat center;
     }
 
     img {
@@ -97,5 +108,5 @@ export const CardCategory = styled.div`
       line-height: 16.8px;
       text-align: center;
     }
-  `}
+  }
 `;

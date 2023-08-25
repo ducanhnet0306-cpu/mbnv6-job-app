@@ -20,7 +20,7 @@ export const HomeSearchContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin: auto;
+  margin: 54px auto auto;
   padding: 8px;
   border-radius: 8px;
   background-color: rgba(1, 2, 3, 0.4);

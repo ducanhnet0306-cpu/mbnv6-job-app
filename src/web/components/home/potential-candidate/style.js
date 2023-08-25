@@ -208,10 +208,6 @@ const Age = styled.div`
 `;
 
 const JobExtend = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
   &.only-desktop {
     ${device.down.lg`
       display: none;
@@ -225,7 +221,7 @@ const JobExtend = styled.div`
   }
 `;
 
-const LocationWrapper = styled.div`
+const JobTypesWrapper = styled.div`
   display: flex;
   gap: 8px;
 
@@ -238,7 +234,7 @@ const LocationWrapper = styled.div`
   }
 `;
 
-const LocationItem = styled.span`
+const JobTypeItem = styled.span`
   padding: 0 8px;
   border-radius: 4px;
   height: 20px;
@@ -246,9 +242,24 @@ const LocationItem = styled.span`
   white-space: nowrap;
 `;
 
+const LocationWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
+
+const Location = ({ location, user_id }) => (
+  <LocationWrapper>
+    <Detail label="Địa điểm" value={location} />
+
+    <FavoriteIconWrapper>
+      <FavoriteCandidateIcon id={user_id} />
+    </FavoriteIconWrapper>
+  </LocationWrapper>
+);
+
 export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
   const [jobName, setJobName] = useState('');
-  const [locations, setLocations] = useState([]);
+  const [location, setLocation] = useState([]);
 
   useEffect(() => {
     if (jobConfig) {
@@ -267,8 +278,7 @@ export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
 
   useEffect(() => {
     if (citiesConfig) {
-      const locations = item.locations?.map(l => getCityName(l));
-      setLocations(locations);
+      setLocation(getCityName(item.city_id));
     }
   }, [item, citiesConfig]);
 
@@ -298,9 +308,6 @@ export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
             <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
               <span className="full-name">{item.full_name}</span>
             </Link>
-            <FavoriteIconWrapper>
-              <FavoriteCandidateIcon id={item.user_id} />
-            </FavoriteIconWrapper>
           </CandidateNameWrapper>
 
           <Detail label="Ngành nghề" value={jobName} />
@@ -312,23 +319,13 @@ export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
           </Age>
 
           <JobExtend className="only-desktop">
-            <LocationWrapper>
-              <span className="label">Địa điểm:</span>
-              {locations?.map(location => (
-                <LocationItem key={location}>{location}</LocationItem>
-              ))}
-            </LocationWrapper>
+            <Location location={location} user_id={item.user_id} />
           </JobExtend>
         </Content>
       </DesktopWrapper>
 
       <JobExtend className="only-mobile">
-        <LocationWrapper>
-          <span className="label">Địa điểm</span>
-          {locations?.map(location => (
-            <LocationItem key={location}>{location}</LocationItem>
-          ))}
-        </LocationWrapper>
+        <Location location={location} user_id={item.user_id} />
       </JobExtend>
     </PotentialCandidateCardWrapper>
   );

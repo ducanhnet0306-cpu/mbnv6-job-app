@@ -57,6 +57,7 @@ export const Content = styled.div`
   flex-direction: column;
   gap: 2px;
   flex: 1;
+  justify-content: space-between;
 `;
 
 export const JobOverview = styled.div`
