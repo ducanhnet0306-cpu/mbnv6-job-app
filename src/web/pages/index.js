@@ -7,6 +7,7 @@ import {
   bannerServices,
   candidateServices,
   classifiedServices,
+  commonServices,
   getApiResp,
   getCommonConfig,
   recruiterServices
@@ -31,7 +32,9 @@ const Home = props => {
     // urgentJobs,
     latestJobs,
     potentialCandidates,
-    recruiters
+    recruiters,
+    citiesConfig,
+    jobConfig
   } = props;
 
   loadFavoriteClassifieds();
@@ -83,6 +86,8 @@ const Home = props => {
         title="Ứng viên tiềm năng"
         items={potentialCandidates?.items || []}
         total={potentialCandidates?.total}
+        citiesConfig={citiesConfig}
+        jobConfig={jobConfig}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -148,6 +153,7 @@ Home.getInitialProps = async () => {
     recruiterServices.getRecruiterJobPosting,
     null
   );
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
   const [
     commonConfig,
@@ -157,7 +163,8 @@ Home.getInitialProps = async () => {
     urgentJobs,
     latestJobs,
     potentialCandidates,
-    recruiters
+    recruiters,
+    jobConfig
   ] = await Promise.all([
     commonConfigTask,
     quicklinkTask,
@@ -166,7 +173,8 @@ Home.getInitialProps = async () => {
     urgentJobTask,
     latestJobTask,
     potentialCandidateTask,
-    recruiterTask
+    recruiterTask,
+    jobConfigTask
   ]);
 
   const menuConfig = commonConfig.config;
@@ -176,6 +184,8 @@ Home.getInitialProps = async () => {
   return {
     menuConfig,
     footer: commonConfig.footer,
+    citiesConfig: commonConfig.cities,
+    jobConfig,
     quickJobs,
     banners,
     specialJobs,

@@ -1,8 +1,8 @@
 import { FavoriteCandidateIcon } from '@/components/common';
-import { useGetCityName, useGetJobName } from '@/hooks';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
@@ -246,19 +246,36 @@ const LocationItem = styled.span`
   white-space: nowrap;
 `;
 
-export const PotentialCandidateItem = item => {
-  const getJobName = useGetJobName();
-  const getCityName = useGetCityName();
+export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
+  const [jobName, setJobName] = useState('');
+  const [locations, setLocations] = useState([]);
 
-  let jobName = '';
-  if (item.job_types?.length === 1) {
-    jobName = getJobName(item.job_types[0]);
-  } else if (item.job_types?.length > 1) {
-    jobName = `${getJobName(item.job_types[0])} và ${
-      item.job_types.length - 1
-    } ngành nghề khác`;
-  }
-  const locations = item.locations?.map(l => getCityName(l));
+  useEffect(() => {
+    if (jobConfig) {
+      let jobName = '';
+      if (item.job_types?.length === 1) {
+        jobName = getJobName(item.job_types[0]);
+      } else if (item.job_types?.length > 1) {
+        jobName = `${getJobName(item.job_types[0])} và ${
+          item.job_types.length - 1
+        } ngành nghề khác`;
+      }
+
+      setJobName(jobName);
+    }
+  }, [item, jobConfig]);
+
+  useEffect(() => {
+    if (citiesConfig) {
+      const locations = item.locations?.map(l => getCityName(l));
+      setLocations(locations);
+    }
+  }, [item, citiesConfig]);
+
+  const getCityName = id => citiesConfig[id]?.name || id;
+
+  const getJobName = id =>
+    jobConfig.job_types.find(i => i.id === id)?.name || id;
 
   return (
     <PotentialCandidateCardWrapper>
