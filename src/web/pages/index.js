@@ -47,6 +47,7 @@ const Home = props => {
       <HomeSearch
         cover="/images/bg-search-desktop.png"
         coverMobile="/images/bg-search-mobile.png"
+        citiesConfig={citiesConfig}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
