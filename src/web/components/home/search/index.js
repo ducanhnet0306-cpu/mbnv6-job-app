@@ -12,11 +12,10 @@ import {
 import Link from 'next/link';
 import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
-import { locationServices, searchServices } from '@/services';
+import { searchServices } from '@/services';
 
-const HomeSearch = ({ cover, coverMobile }) => {
+const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const [input, setInput] = useState();
-  const [citiesConfig, setCitiesConfig] = useState();
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
@@ -37,10 +36,6 @@ const HomeSearch = ({ cover, coverMobile }) => {
 
     return () => clearTimeout(debouncing);
   }, [input]);
-
-  useEffect(() => {
-    getLocation();
-  }, []);
 
   //** Function */
   const onFocusInput = () => {
@@ -66,17 +61,6 @@ const HomeSearch = ({ cover, coverMobile }) => {
 
   const handleChangeInput = e => {
     setInput(e.target.value);
-  };
-
-  const getLocation = async () => {
-    const resp = await locationServices.getCities();
-    if (resp.success) {
-      if (resp.data) {
-        setCitiesConfig(resp.data);
-        return resp;
-      }
-    }
-    return null;
   };
 
   return (

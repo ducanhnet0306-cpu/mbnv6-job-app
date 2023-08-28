@@ -16,6 +16,8 @@ export const SlideWrapper = styled.div`
 `;
 
 export const BannerItem = styled.div`
+  height: 250px;
+
   img {
     width: 100%;
     height: 100%;

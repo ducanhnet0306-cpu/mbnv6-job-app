@@ -111,7 +111,7 @@ const RecruiterName = styled.span`
 export const RecruiterItem = item => (
   <RecruiterItemWrapper>
     <Avatar>
-      <img src={item.avatar || '/images/avatar-default.png'} alt="avatar" />
+      <img src={item.avatar || '/icons/default-company.svg'} alt="avatar" />
     </Avatar>
 
     <Link href={`${Resources.pages.recruiters}/${item.id}`}>

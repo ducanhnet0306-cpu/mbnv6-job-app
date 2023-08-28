@@ -167,10 +167,6 @@ a {
   color: var(--cement-darkest);
 }
 
-a:hover {
-  color: var(--default);
-}
-
 a, button, select {
   cursor: pointer;
 }

@@ -1,3 +1,4 @@
+import { toastUnimplementFeature } from '@/utils/common';
 import {
   MenuWrapper,
   ButtonRouting,
@@ -30,7 +31,11 @@ const TopbarUser = () => {
     );
   }
 
-  return <OutlineButtonRouting>Đăng nhập</OutlineButtonRouting>;
+  return (
+    <OutlineButtonRouting onClick={toastUnimplementFeature}>
+      Đăng nhập
+    </OutlineButtonRouting>
+  );
 };
 
 const HeadMenuControl = ({ authorized, self }) => {
@@ -47,7 +52,7 @@ const HeadMenuControl = ({ authorized, self }) => {
       <ButtonWrapper>
         <TopbarUser authorized={authorized} self={self} />
 
-        <ButtonRouting>
+        <ButtonRouting onClick={toastUnimplementFeature}>
           Đăng tin
           <img src="/icons/post.svg" width="20px" height="20px" />
         </ButtonRouting>
