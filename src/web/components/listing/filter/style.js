@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { getResultFilter } from '../style';
 import { device } from '@/styles/break-points';
 import { styled } from 'styled-components';
-import { useIsMobile } from '@/hooks';
+import { useAppContext } from '@/context';
 
 export const FilterWrapper = styled.div`
   display: flex;
@@ -150,14 +150,15 @@ export const CountRecordStyle = styled.span`
 
 export const FilterMain = props => {
   const { handleClick, count } = props;
-
-  const isMobile = useIsMobile();
+  const {
+    state: { common }
+  } = useAppContext();
 
   return (
     <>
       <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
         <FilterIcon count={count ? true : false}></FilterIcon>
-        {isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
+        {common.isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
 
         {count == 0 ? null : <CountRecordStyle>{count}</CountRecordStyle>}
       </FilterMainWrapper>

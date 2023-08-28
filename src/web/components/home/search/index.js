@@ -16,9 +16,8 @@ import { searchServices } from '@/services';
 
 const limit = 6;
 
-const HomeSearch = ({ cover, coverMobile }) => {
+const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const [input, setInput] = useState('');
-  const [citiesConfig, setCitiesConfig] = useState();
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
