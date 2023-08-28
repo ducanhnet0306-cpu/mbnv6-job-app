@@ -60,7 +60,7 @@ export const PotentialCandidateList = styled.div`
 const PotentialCandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
-  width: calc(50% - 16px);
+  width: calc(50% - 8px);
   padding: 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -223,7 +223,8 @@ const JobExtend = styled.div`
 
 const JobTypesWrapper = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 4px;
+  flex-wrap: wrap;
 
   font-size: 13px;
   font-weight: 400;

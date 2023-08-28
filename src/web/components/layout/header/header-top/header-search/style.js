@@ -5,8 +5,8 @@ import { device } from 'styles/break-points';
 export const SearchWrapper = styled.div`
   display: none;
 
-  ${props => (props.config.desktop.header.showSearch ? displayPC : null)}
-  ${props => (props.config.mobile.header.showSearch ? displayMobile : null)}
+  ${props => (props.showSearchPC ? displayPC : null)}
+  ${props => (props.showSearchMobile ? displayMobile : null)}
 `;
 
 export const SearchInner = styled.div`
