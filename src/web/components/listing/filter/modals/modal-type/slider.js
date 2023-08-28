@@ -48,10 +48,11 @@ const InputNumberWrapper = styled.div`
     padding: 13px 9px 0px 13px;
     text-align: left;
     width: 100%;
-    margin-top: 12px;
+    height: 100%;
     font-weight: 400;
     font-size: 14px;
     font-family: Arial;
+    background: none;
   }
 `;
 
@@ -200,7 +201,9 @@ export const ModalSlider = props => {
                 allowNegative={false}
                 onValueChange={values => onChangeValue(setMaxVal, values)}
               />
-              <NoteText isShow={maxVal > 0}>Lương tối đa</NoteText>
+              <NoteText isShow={maxVal !== '' && maxVal >= 0}>
+                Lương tối đa
+              </NoteText>
             </InputNumberWrapper>
           </InputWrapper>
         </TopContent>
