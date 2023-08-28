@@ -11,13 +11,13 @@ import {
 import { ModalHeader } from '../style';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { removeAccents } from '@/utils/common';
+import { Constant } from '@/resources';
 
 export const ModalListGroup = props => {
   const {
     options,
     setActiveSubModal,
     item,
-    citiesConfig,
     apiCodeGetData,
     recordFilter,
     setRecordFilter,
@@ -26,9 +26,9 @@ export const ModalListGroup = props => {
     filterConfig
   } = props;
 
-  const [isIndex, setIsIndex] = useState(0);
   const [dataSearch, setDataSearch] = useState([]);
   const [listSearch, setListSearch] = useState([]);
+  const [valueInput, setValueInput] = useState();
 
   /** Effects */
   useLayoutEffect(() => {
@@ -48,8 +48,7 @@ export const ModalListGroup = props => {
   }, [options]);
 
   /** Function */
-  const handleClick = (index, child) => {
-    setIsIndex(index);
+  const handleClick = child => {
     let recordTemp = { ...recordFilter };
     let listTemp = { ...listName };
     if (item.dependents) {
@@ -66,6 +65,35 @@ export const ModalListGroup = props => {
     setActiveSubModal(false);
   };
 
+  const handleClickAll = () => {
+    let recordTemp = { ...recordFilter };
+    if (item.dependents) {
+      item.dependents.forEach(id => {
+        let field = filterConfig.filters[id].field;
+        delete recordTemp[field];
+      });
+    }
+    delete recordTemp[item.field];
+    setRecordFilter(recordTemp);
+    setListName('');
+    setActiveSubModal(false);
+  };
+
+  const handleClickAllDistrict = () => {
+    let recordTemp = { ...recordFilter };
+    if (item.dependents) {
+      item.dependents.forEach(id => {
+        let field = filterConfig.filters[id].field;
+        // setListName('');
+        delete recordTemp[field];
+      });
+    }
+    delete recordTemp[item.field];
+    setRecordFilter(recordTemp);
+    setListName({ ...listName, district_id: '' });
+    setActiveSubModal(false);
+  };
+
   const search = e => {
     const keyword = removeAccents(e.target.value);
     let findingList = dataSearch.filter(element => {
@@ -73,11 +101,20 @@ export const ModalListGroup = props => {
       return name.includes(keyword);
     });
     setListSearch(findingList);
+    setValueInput(e.target.value);
   };
 
   return (
     <>
-      <ModalHeader label="Khu vực" onClose={() => setActiveSubModal(false)} />
+      <ModalHeader
+        label={
+          item.field == Constant.filters.field.city
+            ? 'Chọn tỉnh thành'
+            : 'Chọn quận/huyện'
+        }
+        onClose={() => setActiveSubModal(false)}
+        isAll={false}
+      />
 
       <InputWrapper>
         <ButtonSearch />
@@ -85,21 +122,55 @@ export const ModalListGroup = props => {
       </InputWrapper>
 
       <ContentWrapper>
-        {listSearch.map((child, index) => (
+        {/** Ở đây check field = city_id thì sẽ có opt [Toàn quốc] vì api filter-config không trả về is_all = true */}
+        {item.field == Constant.filters.field.city && !valueInput && (
           <>
-            <ImageWrapper
-              key={child.id}
-              onClick={() => handleClick(index, child)}
-            >
-              <Content className={isIndex == index && 'active'}>
-                {child.name}
+            <ImageWrapper onClick={handleClickAll}>
+              <Content className={recordFilter[item.field] ? '' : 'active'}>
+                Toàn quốc
               </Content>
               <ImageTickBlue
-                className={isIndex == index && 'active'}
+                className={recordFilter[item.field] ? '' : 'active'}
               ></ImageTickBlue>
             </ImageWrapper>
 
             <LineHR />
+          </>
+        )}
+        {/** Ở đây check field = district_id thì sẽ có opt [Tất cả quận/ huyện] vì api filter-config không trả về is_all = true */}
+        {item.field == Constant.filters.field.district && !valueInput && (
+          <>
+            <ImageWrapper onClick={handleClickAllDistrict}>
+              <Content className={recordFilter[item.field] ? '' : 'active'}>
+                Tất cả quận/ huyện
+              </Content>
+              <ImageTickBlue
+                className={recordFilter[item.field] ? '' : 'active'}
+              ></ImageTickBlue>
+            </ImageWrapper>
+
+            <LineHR />
+          </>
+        )}
+
+        {listSearch.map((child, index) => (
+          <>
+            <ImageWrapper key={child.id} onClick={() => handleClick(child)}>
+              <Content
+                className={
+                  recordFilter[item.field] == child.id ? 'active' : null
+                }
+              >
+                {child.name}
+              </Content>
+              <ImageTickBlue
+                className={
+                  recordFilter[item.field] == child.id ? 'active' : null
+                }
+              ></ImageTickBlue>
+            </ImageWrapper>
+
+            {index + 1 != listSearch.length && <LineHR />}
           </>
         ))}
       </ContentWrapper>

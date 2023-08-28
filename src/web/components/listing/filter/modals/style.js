@@ -32,7 +32,15 @@ const TitleWrapper = styled.div`
 `;
 
 const CloseButton = styled.button`
-  background: url('/icons/x-button.svg');
+  background: url('/icons/x-button.svg') center center no-repeat;
+  border: 0;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+`;
+
+const BackButton = styled.button`
+  background: url('/icons/chevron-left.svg') center center no-repeat;
   border: 0;
   cursor: pointer;
   width: 24px;
@@ -40,13 +48,14 @@ const CloseButton = styled.button`
 `;
 
 export const ModalHeader = props => {
-  const { label, onClose } = props;
+  const { label, onClose, isAll } = props;
   return (
     <>
       <TitleWrapper>
-        <div></div>
+        <div>{!isAll && <BackButton onClick={onClose} />}</div>
+
         <h6>{label}</h6>
-        <CloseButton onClick={onClose} />
+        <div>{isAll && <CloseButton onClick={onClose} />}</div>
       </TitleWrapper>
     </>
   );
@@ -57,7 +66,7 @@ export const InputWrapper = styled.div`
   width: 100%;
   margin-bottom: 16px;
   cursor: pointer;
-  height: 46px;
+  height: 51px;
   border: 1px solid #dadcdf;
   border-radius: 4px;
   position: relative;
@@ -75,6 +84,7 @@ export const InputWrapper = styled.div`
   }
 
   ${props => props.isDisable && 'cursor: not-allowed;'}
+  ${props => props.isDisable && 'background: #e3e3e5;'}
 `;
 
 export const InputPlaceholder = styled.span`
@@ -83,15 +93,17 @@ export const InputPlaceholder = styled.span`
     props.isShow
       ? `
       left: 0;
-      top: 12px;
+      top: 14px;
       background: none;
       font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
       color: #B1B3B5;
     ${props.isDisable ? 'cursor: not-allowed;' : ''}
   `
       : `
     left: 0;
-    top: 24px;
+    top: 25px;
     font-size: 14px;
   `}
   transform: translate(14px, -12px);
@@ -109,10 +121,7 @@ export const InputPlaceholder = styled.span`
     margin-left: 2px;
   }
   &.disable {
-    color: rgba(0, 0, 0, 0.15);
-    span {
-      color: rgba(0, 0, 0, 0.15);
-    }
+    color: #212325;
   }
 `;
 
@@ -124,7 +133,6 @@ const InputSelectWrapper = styled.div`
   width: 100%;
   height: 100%;
   border: 0px;
-  background: transparent;
   cursor: pointer;
 
   .value {
@@ -133,9 +141,9 @@ const InputSelectWrapper = styled.div`
     text-overflow: ellipsis;
     font-size: 14px;
     width: 100%;
-    margin-top: 12px;
+    margin-top: 16px;
     line-height: 21px;
-    ${props => props.isDisable && 'color: rgba(0, 0, 0, 0.15);'}
+    ${props => props.isDisable && 'color: #212325;'}
   }
   ${props => props.isDisable && 'pointer-events: none;'}
 `;
@@ -178,24 +186,22 @@ export const InputSelect = props => {
 /** Modal footer */
 const FooterWrapper = styled.div`
   display: flex;
-  padding: 8px 8px 29px 8px;
-  position: absolute;
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px;
   width: 100%;
+  background: #fff;
   justify-content: space-between;
   border-top: 1px solid #ebebf0;
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 16px;
   z-index: 10;
-
-  ${props =>
-    props.isActiveSubModal &&
-    `${device.down.md`
-      margin-bottom: 50px;
-      bottom: 0;
-  `}`}
+  ${device.down.lg`
+    position: fixed;
+  `}
 
   ${device.down.md`
-    bottom: 0;
+      width: 100vw;
   `}
 `;
 
@@ -211,6 +217,7 @@ const BtnReset = styled.button`
   align-items: center;
   padding: 8px;
   width: 120px;
+  height: 39px;
 
   &:disabled {
     opacity: 0.2;
@@ -230,6 +237,7 @@ const BtnSubmit = styled.button`
   align-items: center;
   padding: 8px;
   width: calc(100% - 128px);
+  height: 39px;
 `;
 
 export const ModalFooter = props => {
@@ -512,22 +520,25 @@ const CheckboxItem = styled.li`
 export const Sort = props => {
   const { data, recordFilterTotal, setRecordFilterTotal, item } = props;
 
+  const [isIndex, setIsIndex] = useState(0);
+
   /** Function */
-  const handleClick = child => {
+  const handleClick = (child, index) => {
     let recordFilterTemp = { ...recordFilterTotal };
     recordFilterTemp[item.field] = child.id;
     setRecordFilterTotal(recordFilterTemp);
+    setIsIndex(index);
   };
 
   return (
     <>
       <CheckboxWrapper>
-        {data.map(child => (
+        {data.map((child, index) => (
           <Fragment key={child.id}>
             <CheckboxItem
               key={child.id}
-              onClick={() => handleClick(child)}
-              className={recordFilterTotal[item.field] == child.id && 'active'}
+              onClick={() => handleClick(child, index)}
+              className={isIndex == index && 'active'}
             >
               <span>{child.name}</span>
             </CheckboxItem>

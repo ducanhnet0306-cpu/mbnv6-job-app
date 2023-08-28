@@ -3,6 +3,7 @@ import { Ability, FilterItem, ModalFooter, ModalHeader, Sort } from '../style';
 import { styled } from 'styled-components';
 import ModalMain from '..';
 import { getResultFilter } from '@/components/listing/style';
+import { device } from '@/styles/break-points';
 
 const fieldRenderBox = ['job_type', 'contract_type', 'salary'];
 const fieldRenderItem = ['experience', 'gender', 'education'];
@@ -11,7 +12,12 @@ const fieldRenderSort = ['sort'];
 const Wrapper = styled.ul`
   list-style: none;
   padding: 16px;
-  max-height: 590px;
+  overflow: auto;
+  height: 620px;
+
+  ${device.down.md`
+    max-height: 70vh;
+  `}
 `;
 
 const Title = styled.div`
@@ -136,7 +142,11 @@ export const ModalAll = props => {
 
   return (
     <>
-      <ModalHeader label="Bộ lọc" onClose={() => setActive(false)} />
+      <ModalHeader
+        label="Bộ lọc"
+        onClose={() => setActive(false)}
+        isAll={true}
+      />
 
       <Wrapper>
         <Title isPadding={true}>Thông tin công việc</Title>

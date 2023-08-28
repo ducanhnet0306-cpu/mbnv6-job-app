@@ -14,8 +14,10 @@ import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
 import { locationServices, searchServices } from '@/services';
 
+const limit = 6;
+
 const HomeSearch = ({ cover, coverMobile }) => {
-  const [input, setInput] = useState();
+  const [input, setInput] = useState('');
   const [citiesConfig, setCitiesConfig] = useState();
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
@@ -54,7 +56,7 @@ const HomeSearch = ({ cover, coverMobile }) => {
   };
 
   const findKeyword = async q => {
-    const resp = await searchServices.getSuggests({ q: q });
+    const resp = await searchServices.getSuggests({ q: q, limit: limit });
     if (resp.success) {
       if (resp.data) {
         setListKeyword(resp.data);

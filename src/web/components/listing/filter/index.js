@@ -13,26 +13,9 @@ import { Container } from '@/components/common';
 import { Constant } from '@/resources';
 import { categoryServices, locationServices } from '@/services';
 import Slider from 'react-slick';
+import { styled } from 'styled-components';
 
-const fieldNotRender = ['category_id', 'subcategory_id'];
-
-const settings = {
-  dots: false,
-  infinite: false,
-  speed: 500,
-  slidesToShow: 3,
-  slidesToScroll: 5,
-  variableWidth: true,
-  responsive: [
-    {
-      breakpoint: 768,
-      settings: {
-        arrows: false,
-        swipe: false
-      }
-    }
-  ]
-};
+const fieldNotRender = ['category_id', 'subcategory_id', 'sort', 'city_id'];
 
 const getCountRecord = (listFilter, recordFilter) => {
   if (!listFilter.ids.length > 0) return 0;
@@ -124,6 +107,24 @@ const Filter = props => {
     );
   });
 
+  const settings = {
+    dots: false,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 3,
+    variableWidth: true,
+    arrows: countRecord >= 3 ? true : false,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          arrows: false
+        }
+      }
+    ]
+  };
+
   const getCitesConfig = async () => {
     const resp = await locationServices.getCities();
     if (resp.success) {
@@ -203,7 +204,7 @@ const Filter = props => {
             </FilterLeft>
 
             <FilterRight>
-              <Slider {...settings}>{selectedFilter}</Slider>
+              <Slider {...settings}>{selectedFilter && selectedFilter}</Slider>
             </FilterRight>
           </FilterWrapper>
         </Container>

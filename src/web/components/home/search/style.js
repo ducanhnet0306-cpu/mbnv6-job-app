@@ -116,7 +116,7 @@ const DropdownLocation = styled.div`
   top: 56px;
   left: 0;
   border-radius: 8px;
-  border: 1px solid;
+  box-shadow: 0px 1px 4px 0px #00000033;
   padding: 16px 8px 16px 0px;
   z-index: 100;
 
@@ -192,6 +192,15 @@ const DistrictsItem = styled.div`
   &:hover {
     color: #5cb3ff;
   }
+
+  ${({ active }) =>
+    active
+      ? css`
+          color: #5cb3ff;
+        `
+      : css`
+          color: black;
+        `}
 `;
 
 const Title = styled.div`
@@ -234,7 +243,10 @@ export const Location = props => {
   const [valueInput, setValueInput] = useState();
   const [expand, setExpand] = useState(null);
   const [active, setActive] = useState(0);
+  const [activeDistrict, setActiveDistrict] = useState(0);
   const [openDistrict, setOpenDistrict] = useState(false);
+  const [cityName, setCityName] = useState('');
+  const [districtName, setDistrictName] = useState('');
 
   const ref = createRef(null);
 
@@ -260,12 +272,21 @@ export const Location = props => {
   /** Function */
   const handleFocus = () => {
     setCheckDropdown(true);
-    setExpand(null);
+
+    if (!districtName || !activeDistrict) {
+      setExpand(null);
+    }
   };
 
-  const handleClickDistrict = district => {
+  const handleClickDistrict = (district, index) => {
     setCheckDropdown(false);
     setValueInput(district.name);
+    setDistrictName(district.name);
+    setActiveDistrict(index);
+
+    if (index == 0) {
+      setValueInput(cityName);
+    }
   };
 
   const handleClickCity = (city, v) => {
@@ -277,6 +298,7 @@ export const Location = props => {
 
     setDistrictOptions(districts);
     setValueInput(city.name);
+    setCityName(city.name);
 
     if (expand === v) {
       setExpand(null);
@@ -289,6 +311,11 @@ export const Location = props => {
     if (v == 0) {
       setExpand(null);
       setActive(0);
+      setActiveDistrict(0);
+    }
+
+    if (cityName != city.name) {
+      setActiveDistrict(0);
     }
 
     setOpenDistrict(true);
@@ -344,10 +371,11 @@ export const Location = props => {
                         <>
                           <DistrictsItem
                             key={district.id}
-                            onClick={() => handleClickDistrict(district)}
+                            onClick={() => handleClickDistrict(district, index)}
+                            active={activeDistrict == index ? true : false}
                           >
                             {district.name}
-                            {active == index && (
+                            {activeDistrict == index && (
                               <img
                                 src="/icons/tick-blue.svg"
                                 width={16}
