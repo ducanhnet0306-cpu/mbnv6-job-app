@@ -2,7 +2,10 @@ import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
 
 const HeaderSearch = ({ config }) => {
   return (
-    <SearchWrapper config={config}>
+    <SearchWrapper
+      showSearchPC={config?.desktop?.header?.showSearch}
+      showSearchMobile={config?.mobile?.header?.showSearch}
+    >
       <SearchInner>
         <SearchInput>
           <img

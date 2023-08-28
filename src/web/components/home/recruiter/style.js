@@ -16,6 +16,7 @@ export const RecruiterWrapper = styled.div`
 
   ${device.down.lg`
     gap: 24px;
+    border-radius: 0;
   `}
 `;
 
@@ -55,7 +56,7 @@ export const RecruiterList = styled.div`
   gap: 8px;
 
   ${device.down.lg`
-   
+    justify-content: space-between;
   `}
 `;
 
@@ -68,6 +69,7 @@ const RecruiterItemWrapper = styled.div`
   border-radius: 8px;
   align-items: center;
   position: relative;
+  box-shadow: 0px 4px 12px 0px #00000014;
 
   a::after {
     content: '';

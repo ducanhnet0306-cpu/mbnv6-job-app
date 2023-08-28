@@ -150,10 +150,9 @@ Home.getInitialProps = async () => {
     candidateServices.getPotentialCandidates,
     null
   );
-  const recruiterTask = getApiResp(
-    recruiterServices.getRecruiterJobPosting,
-    null
-  );
+  const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
+    limit: 7
+  });
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
   const [
