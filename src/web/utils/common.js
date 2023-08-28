@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { Constant, Resources } from 'resources';
 
 export const isBrowser = typeof window !== 'undefined';
@@ -180,3 +181,6 @@ export const convertObjectToParam = records => {
   }
   return '';
 };
+
+export const toastUnimplementFeature = () =>
+  toast.info('Tính năng đang được phát triển');

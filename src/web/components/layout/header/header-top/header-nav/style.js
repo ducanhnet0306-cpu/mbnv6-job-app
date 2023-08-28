@@ -90,9 +90,7 @@ const ButtonArrow = styled.button`
   border: none;
   outline: none;
   background-color: transparent;
-  background: url(${Resources.icon
-      .staticUrl}/images/icon/16/arrow/right/lineal.svg)
-    no-repeat center;
+  background: url('/icons/arrow-right.svg') no-repeat center;
   opacity: 0.6;
 `;
 
@@ -213,10 +211,6 @@ export const ButtonRouting = styled.button`
   font-weight: 700;
   font-size: 15px;
   line-height: 22.5px;
-
-  &:hover {
-    color: var(--default);
-  }
 `;
 
 export const OutlineButtonRouting = styled(ButtonRouting)`

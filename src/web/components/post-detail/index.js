@@ -86,7 +86,7 @@ const PostDetail = ({ detail, similars }) => {
   };
 
   const compary_verified = detail.compary_verified;
-  const company_avatar = detail.company_avatar || '/images/company-default.png';
+  const company_avatar = detail.company_avatar || '/icons/default-company.svg';
 
   return (
     <Container>

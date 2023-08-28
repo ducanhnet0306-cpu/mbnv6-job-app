@@ -1,12 +1,9 @@
-import { Container } from '@/components/common';
 import {
-  SpecialJobBackground,
-  SpecialJobContent,
   SpecialJobItem,
   SpecialJobList,
-  SpecialJobListWrapper,
   SpecialJobTitle,
-  SpecialJobViewMore
+  SpecialJobViewMore,
+  SpecialJobWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
 import { useState } from 'react';
@@ -41,33 +38,27 @@ const SpecialJob = ({ data }) => {
   const { items, next_total } = specialJobs;
 
   return (
-    <Container>
-      <SpecialJobBackground />
+    <SpecialJobWrapper>
+      <SpecialJobTitle>
+        <h2>Việc làm nổi bật</h2>
+        <img src="/icons/special-job.svg" width={32} height={32} />
+      </SpecialJobTitle>
 
-      <SpecialJobContent>
-        <SpecialJobTitle>
-          <h2>Việc làm nổi bật</h2>
-          <img src="/icons/special-job.svg" width={32} height={32} />
-        </SpecialJobTitle>
+      <SpecialJobList>
+        {items.map(item => (
+          <SpecialJobItem key={item.id} {...item} />
+        ))}
+      </SpecialJobList>
 
-        <SpecialJobListWrapper>
-          <SpecialJobList>
-            {items.map(item => (
-              <SpecialJobItem key={item.id} {...item} />
-            ))}
-          </SpecialJobList>
-
-          {next_total > 0 && (
-            <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
-              {`Xem thêm ${numberWithDots(next_total)} tin`}
-              {!loading && (
-                <img src="/icons/special-down.svg" width={24} height={24} />
-              )}
-            </SpecialJobViewMore>
+      {next_total > 0 && (
+        <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
+          {`Xem thêm ${numberWithDots(next_total)} tin`}
+          {!loading && (
+            <img src="/icons/special-down.svg" width={24} height={24} />
           )}
-        </SpecialJobListWrapper>
-      </SpecialJobContent>
-    </Container>
+        </SpecialJobViewMore>
+      )}
+    </SpecialJobWrapper>
   );
 };
 

@@ -1,8 +1,8 @@
 import { FavoriteCandidateIcon } from '@/components/common';
-import { useGetCityName, useGetJobName } from '@/hooks';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
@@ -208,10 +208,6 @@ const Age = styled.div`
 `;
 
 const JobExtend = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
   &.only-desktop {
     ${device.down.lg`
       display: none;
@@ -225,7 +221,7 @@ const JobExtend = styled.div`
   }
 `;
 
-const LocationWrapper = styled.div`
+const JobTypesWrapper = styled.div`
   display: flex;
   gap: 8px;
 
@@ -238,7 +234,7 @@ const LocationWrapper = styled.div`
   }
 `;
 
-const LocationItem = styled.span`
+const JobTypeItem = styled.span`
   padding: 0 8px;
   border-radius: 4px;
   height: 20px;
@@ -246,19 +242,50 @@ const LocationItem = styled.span`
   white-space: nowrap;
 `;
 
-export const PotentialCandidateItem = item => {
-  const getJobName = useGetJobName();
-  const getCityName = useGetCityName();
+const LocationWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
 
-  let jobName = '';
-  if (item.job_types?.length === 1) {
-    jobName = getJobName(item.job_types[0]);
-  } else if (item.job_types?.length > 1) {
-    jobName = `${getJobName(item.job_types[0])} và ${
-      item.job_types.length - 1
-    } ngành nghề khác`;
-  }
-  const locations = item.locations?.map(l => getCityName(l));
+const Location = ({ location, user_id }) => (
+  <LocationWrapper>
+    <Detail label="Địa điểm" value={location} />
+
+    <FavoriteIconWrapper>
+      <FavoriteCandidateIcon id={user_id} />
+    </FavoriteIconWrapper>
+  </LocationWrapper>
+);
+
+export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
+  const [jobName, setJobName] = useState('');
+  const [location, setLocation] = useState([]);
+
+  useEffect(() => {
+    if (jobConfig) {
+      let jobName = '';
+      if (item.job_types?.length === 1) {
+        jobName = getJobName(item.job_types[0]);
+      } else if (item.job_types?.length > 1) {
+        jobName = `${getJobName(item.job_types[0])} và ${
+          item.job_types.length - 1
+        } ngành nghề khác`;
+      }
+
+      setJobName(jobName);
+    }
+  }, [item, jobConfig]);
+
+  useEffect(() => {
+    if (citiesConfig) {
+      setLocation(getCityName(item.city_id));
+    }
+  }, [item, citiesConfig]);
+
+  const getCityName = id => citiesConfig[id]?.name || id;
+
+  const getJobName = id =>
+    jobConfig.job_types.find(i => i.id === id)?.name || id;
 
   return (
     <PotentialCandidateCardWrapper>
@@ -281,9 +308,6 @@ export const PotentialCandidateItem = item => {
             <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
               <span className="full-name">{item.full_name}</span>
             </Link>
-            <FavoriteIconWrapper>
-              <FavoriteCandidateIcon id={item.user_id} />
-            </FavoriteIconWrapper>
           </CandidateNameWrapper>
 
           <Detail label="Ngành nghề" value={jobName} />
@@ -295,23 +319,13 @@ export const PotentialCandidateItem = item => {
           </Age>
 
           <JobExtend className="only-desktop">
-            <LocationWrapper>
-              <span className="label">Địa điểm:</span>
-              {locations?.map(location => (
-                <LocationItem key={location}>{location}</LocationItem>
-              ))}
-            </LocationWrapper>
+            <Location location={location} user_id={item.user_id} />
           </JobExtend>
         </Content>
       </DesktopWrapper>
 
       <JobExtend className="only-mobile">
-        <LocationWrapper>
-          <span className="label">Địa điểm</span>
-          {locations?.map(location => (
-            <LocationItem key={location}>{location}</LocationItem>
-          ))}
-        </LocationWrapper>
+        <Location location={location} user_id={item.user_id} />
       </JobExtend>
     </PotentialCandidateCardWrapper>
   );

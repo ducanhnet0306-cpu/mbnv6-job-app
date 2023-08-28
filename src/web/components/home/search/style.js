@@ -1,6 +1,6 @@
 import { device, size } from 'styles/break-points';
 import styled, { css } from 'styled-components';
-import { createRef, useEffect, useState } from 'react';
+import { Fragment, createRef, useEffect, useState } from 'react';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 
 export const HomeSearchWrapper = styled.div`
@@ -20,7 +20,7 @@ export const HomeSearchContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin: auto;
+  margin: 54px auto auto;
   padding: 8px;
   border-radius: 8px;
   background-color: rgba(1, 2, 3, 0.4);
@@ -70,17 +70,6 @@ export const InputWrapper = styled.div`
     height: 40px;
     width: 320px;
   `}
-`;
-
-export const Input = styled.input.attrs(props => ({
-  type: 'text',
-  placeholder: props.placeholder
-}))`
-  width: 100%;
-  font-size: 14px;
-  line-height: 21px;
-  margin-left: 4px;
-  ${props => props.pointer && 'cursor: pointer'}
 `;
 
 export const SearchButton = styled.button`
@@ -170,14 +159,7 @@ const LocationItem = styled.div`
     color: #5cb3ff;
   }
 
-  ${({ active }) =>
-    active
-      ? css`
-          color: #5cb3ff;
-        `
-      : css`
-          color: black;
-        `}
+  color: ${props => (props.active ? '#5cb3ff' : '#000')};
 `;
 
 const DistrictsItem = styled.div`
@@ -201,6 +183,10 @@ const Title = styled.div`
   padding: 0px 12px 16px;
 `;
 
+const pointerCss = css`
+  cursor: pointer;
+`;
+
 const IconBack = styled.div`
   width: 20px;
   height: 20px;
@@ -208,11 +194,7 @@ const IconBack = styled.div`
   text-align: center;
   transition: all 0.2s;
 
-  ${props =>
-    props.pointer &&
-    css`
-      cursor: pointer;
-    `}
+  ${props => props.pointer && pointerCss}
 `;
 
 const InputLocationWrapper = styled.div`
@@ -308,9 +290,12 @@ export const Location = props => {
     <>
       <InputLocationWrapper onFocus={handleFocus} tabIndex={1}>
         <img src="/icons/search-location.svg" width={24} height={24} />
-
-        <Input pointer={true} readOnly value={valueInput} />
-
+        <Input
+          pointer
+          readOnly
+          onChange={() => void 0}
+          value={valueInput || ''}
+        />
         <img src="/icons/chevron-down.svg" width={24} height={24} />
       </InputLocationWrapper>
 
@@ -328,7 +313,7 @@ export const Location = props => {
                   <img src="/icons/arrow-left.svg" width={24} height={24} />
                 </IconBack>
               ) : (
-                <IconBack></IconBack>
+                <IconBack />
               )}
 
               <TitleDropdownLocation>Chọn khu vực</TitleDropdownLocation>
@@ -341,9 +326,8 @@ export const Location = props => {
                   <>
                     {districtOptions &&
                       districtOptions.map((district, index) => (
-                        <>
+                        <Fragment key={district.id}>
                           <DistrictsItem
-                            key={district.id}
                             onClick={() => handleClickDistrict(district)}
                           >
                             {district.name}
@@ -356,7 +340,7 @@ export const Location = props => {
                             )}
                           </DistrictsItem>
                           <LineHR />
-                        </>
+                        </Fragment>
                       ))}
                   </>
                 )}
@@ -364,30 +348,28 @@ export const Location = props => {
             ) : (
               <LocationItems>
                 {cities.map((item, index) => (
-                  <>
-                    <LocationItem
-                      key={item.id}
-                      onClick={() => handleClickCity(item, index)}
-                      active={active == index ? true : false}
-                    >
-                      <div>{item.name}</div>
-                      <div>
-                        {active == index ? (
-                          <img
-                            src="/icons/tick-blue.svg"
-                            width={16}
-                            height={11}
-                          />
-                        ) : (
-                          <img
-                            src="/icons/arrow-right.svg"
-                            width={24}
-                            height={24}
-                          />
-                        )}
-                      </div>
-                    </LocationItem>
-                  </>
+                  <LocationItem
+                    key={item.id}
+                    onClick={() => handleClickCity(item, index)}
+                    active={active == index ? true : false}
+                  >
+                    <div>{item.name}</div>
+                    <div>
+                      {active == index ? (
+                        <img
+                          src="/icons/tick-blue.svg"
+                          width={16}
+                          height={11}
+                        />
+                      ) : (
+                        <img
+                          src="/icons/arrow-right.svg"
+                          width={24}
+                          height={24}
+                        />
+                      )}
+                    </div>
+                  </LocationItem>
                 ))}
               </LocationItems>
             )}
@@ -397,3 +379,14 @@ export const Location = props => {
     </>
   );
 };
+
+export const Input = styled.input.attrs(props => ({
+  type: 'text',
+  placeholder: props.placeholder
+}))`
+  width: 100%;
+  font-size: 14px;
+  line-height: 21px;
+  margin-left: 4px;
+  ${props => props.pointer && 'cursor: pointer'}
+`;

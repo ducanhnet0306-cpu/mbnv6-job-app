@@ -11,7 +11,13 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 
-const PotentialCandidate = ({ title, items, total }) => {
+const PotentialCandidate = ({
+  title,
+  items,
+  total,
+  citiesConfig,
+  jobConfig
+}) => {
   const router = useRouter();
 
   const nextTotal = total - items.length;
@@ -27,8 +33,13 @@ const PotentialCandidate = ({ title, items, total }) => {
           <PotentialCandidateTitle>{title}</PotentialCandidateTitle>
 
           <PotentialCandidateList>
-            {items.map(item => (
-              <PotentialCandidateItem key={item.user_id} {...item} />
+            {items?.map(item => (
+              <PotentialCandidateItem
+                key={item.user_id}
+                item={{ ...item }}
+                citiesConfig={citiesConfig}
+                jobConfig={jobConfig}
+              />
             ))}
           </PotentialCandidateList>
         </PotentialCandidateListWrapper>
