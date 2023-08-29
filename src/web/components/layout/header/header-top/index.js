@@ -23,8 +23,6 @@ const HeaderTop = ({ config }) => {
 
       <HeaderSearch config={config} />
 
-      <span />
-
       <HeadNavBlock />
     </HeaderTopWrapper>
   );

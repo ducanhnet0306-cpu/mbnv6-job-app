@@ -6,9 +6,10 @@ import { styled } from 'styled-components';
 export const ListingLinkWrapper = styled.div`
   border-radius: 8px 8px 2px 2px;
   background-color: #fff;
+  height: 216px;
 
   .slick-slider {
-    padding: 32px 0;
+    padding: 16px 0;
 
     button.slick-arrow {
       width: 32px;
@@ -27,10 +28,14 @@ export const ListingLinkWrapper = styled.div`
       li:not(.slick-active) > button::before {
         color: #ecedef;
       }
+
+      bottom: 16px;
     }
   }
 
   @media (max-width: ${size.lg}px) {
+    height: 100%;
+
     .slick-slider {
       padding: 16px 0 34px 0;
 
@@ -40,7 +45,6 @@ export const ListingLinkWrapper = styled.div`
         > div {
           display: flex;
           gap: 6px;
-          justify-content: center;
 
           &:nth-child(2) {
             margin-top: 8px;

@@ -71,8 +71,9 @@ ListingLevel1.getInitialProps = async ({ asPath }) => {
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
+      ...specialFilter,
       offset: 0,
-      ...specialFilter
+      limit: 3
     });
     const seoTask = getApiResp(seoServices.getSeo, null);
     const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
