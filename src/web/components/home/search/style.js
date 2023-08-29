@@ -217,7 +217,7 @@ const InputLocationWrapper = styled.div`
 let city = [];
 
 export const Location = props => {
-  const { citiesConfig } = props;
+  const { citiesConfig, setDistrictId, setCityId } = props;
 
   const [checkDropdown, setCheckDropdown] = useState(false);
   const [cities, setCities] = useState([]);
@@ -265,6 +265,7 @@ export const Location = props => {
     setValueInput(district.name);
     setDistrictName(district.name);
     setActiveDistrict(index);
+    setDistrictId(district.id);
 
     if (index == 0) {
       setValueInput(cityName);
@@ -281,6 +282,7 @@ export const Location = props => {
     setDistrictOptions(districts);
     setValueInput(city.name);
     setCityName(city.name);
+    setCityId(city.id);
 
     if (expand === v) {
       setExpand(null);
@@ -414,6 +416,7 @@ export const Input = styled.input.attrs(props => ({
   placeholder: props.placeholder
 }))`
   width: 100%;
+  height: 100%;
   font-size: 14px;
   line-height: 21px;
   margin-left: 4px;

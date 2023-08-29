@@ -28,8 +28,8 @@ const SearchDetail = props => {
       {isHaveInput ? (
         <>
           <ItemSearchContainer>
-            {keyListSearch.map(key => (
-              <ItemSearch key={key.id} onClick={() => handleClick(key)}>
+            {keyListSearch.map((key, index) => (
+              <ItemSearch key={index} onClick={() => handleClick(key)}>
                 {key.name}
               </ItemSearch>
             ))}
@@ -56,8 +56,8 @@ const SearchDetail = props => {
             <ItemSearchContainer>
               <h3>Nhiều người cũng tìm</h3>
               <>
-                {keyListSearch.map(key => (
-                  <ItemSearch key={key.id} onClick={() => handleClick(key)}>
+                {keyListSearch.map((key, index) => (
+                  <ItemSearch key={index} onClick={() => handleClick(key)}>
                     {key.name}
                   </ItemSearch>
                 ))}

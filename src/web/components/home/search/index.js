@@ -12,7 +12,7 @@ import {
 import Link from 'next/link';
 import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
-import { searchServices } from '@/services';
+import { classifiedServices, searchServices } from '@/services';
 
 const limit = 6;
 
@@ -21,6 +21,8 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
+  const [cityId, setCityId] = useState();
+  const [districtId, setDistrictId] = useState();
 
   //** Effect */
   useEffect(() => {
@@ -38,6 +40,10 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
     return () => clearTimeout(debouncing);
   }, [input]);
+
+  useEffect(() => {
+    let params = {};
+  }, []);
 
   //** Function */
   const onFocusInput = () => {
@@ -65,6 +71,8 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     setInput(e.target.value);
   };
 
+  const handleSearch = () => {};
+
   return (
     <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
       <HomeSearchContent>
@@ -82,7 +90,6 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
             {check && (
               <>
                 <SearchDetail
-                  valueInput={input}
                   setValueInput={setInput}
                   historyListSearch={history}
                   keyListSearch={listKeyword}
@@ -94,10 +101,14 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
           </InputWrapper>
 
           <InputWrapper>
-            <Location citiesConfig={citiesConfig} />
+            <Location
+              citiesConfig={citiesConfig}
+              setCityId={setCityId}
+              setDistrictId={setDistrictId}
+            />
           </InputWrapper>
 
-          <SearchButton>Tìm ngay</SearchButton>
+          <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
         </FilterWrapper>
 
         <Sologan>

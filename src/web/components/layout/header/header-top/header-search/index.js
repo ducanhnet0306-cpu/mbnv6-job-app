@@ -43,6 +43,7 @@ const HeaderSearch = ({ config }) => {
             placeholder="Tìm kiếm"
             onChange={onChangeInput}
             value={valueInput}
+            onFocus={onFocusInput}
           />
         </SearchInput>
         <SearchButton>
@@ -56,7 +57,13 @@ const HeaderSearch = ({ config }) => {
         </SearchButton>
       </SearchInner>
 
-      {isMobile && <>{isShowSearch && <ModalSearch />}</>}
+      {isMobile && (
+        <>
+          {isShowSearch && (
+            <ModalSearch isActive={isShowSearch} setActive={setIsShowSearch} />
+          )}
+        </>
+      )}
     </SearchWrapper>
   );
 };

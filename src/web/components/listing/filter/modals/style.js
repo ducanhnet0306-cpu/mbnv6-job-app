@@ -9,6 +9,7 @@ import {
   ModalSlider
 } from './modal-type';
 import { updateLabel } from '../style';
+import { Logo } from '@/components/layout/header/header-top/style';
 
 export const ModalWrapper = styled.div`
   display: flex;
@@ -53,8 +54,8 @@ export const ModalHeader = props => {
     <>
       <TitleWrapper>
         <div>{!isAll && <BackButton onClick={onClose} />}</div>
+        {label ? <h6>{label}</h6> : <Logo />}
 
-        <h6>{label}</h6>
         <div>{isAll && <CloseButton onClick={onClose} />}</div>
       </TitleWrapper>
     </>
