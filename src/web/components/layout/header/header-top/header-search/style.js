@@ -29,7 +29,7 @@ export const SearchInput = styled.div`
   input {
     height: 100%;
     width: 100%;
-    color: #b1b3b5;
+    color: #000000;
     font-size: 16px;
     font-weight: 400;
     line-height: 22px;

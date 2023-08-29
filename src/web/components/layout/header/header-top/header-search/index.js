@@ -1,6 +1,30 @@
+import { useState } from 'react';
 import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
+import { useAppContext } from '@/context';
+import ModalSearch from './modal-search';
 
 const HeaderSearch = ({ config }) => {
+  const {
+    state: { common }
+  } = useAppContext();
+  const { isMobile } = common;
+
+  const [isShowSearch, setIsShowSearch] = useState(false);
+  const [valueInput, setValueInput] = useState();
+
+  /** Functions */
+  const onFocusInput = () => {
+    if (isMobile) {
+      setIsShowSearch(true);
+    }
+  };
+
+  const onChangeInput = e => {
+    setValueInput(e.target.value);
+  };
+
+  const onSubmit = () => {};
+
   return (
     <SearchWrapper
       showSearchPC={config?.desktop?.header?.showSearch}
@@ -14,10 +38,15 @@ const HeaderSearch = ({ config }) => {
             width="24px"
             height="24px"
           />
-          <input type="text" placeholder="Tìm kiếm" />
+          <input
+            type="text"
+            placeholder="Tìm kiếm"
+            onChange={onChangeInput}
+            value={valueInput}
+          />
         </SearchInput>
         <SearchButton>
-          <span>Tìm ngay</span>
+          <span onClick={onSubmit}>Tìm ngay</span>
           <img
             src="/icons/search-white.svg"
             className="mobile-search-icon"
@@ -26,6 +55,8 @@ const HeaderSearch = ({ config }) => {
           />
         </SearchButton>
       </SearchInner>
+
+      {isMobile && <>{isShowSearch && <ModalSearch />}</>}
     </SearchWrapper>
   );
 };

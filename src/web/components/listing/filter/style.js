@@ -195,7 +195,7 @@ export const FilterSub = props => {
       <FilterSubWrapper onClick={handleClick}>
         <FilterSubContent>
           <LocationIcon />
-          <span>Đặc điểm: </span>
+          <span>Địa điểm: </span>
           {label ? label : 'Toàn quốc'}
         </FilterSubContent>
 
