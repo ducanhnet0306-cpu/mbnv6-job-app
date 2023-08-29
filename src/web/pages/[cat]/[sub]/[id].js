@@ -105,7 +105,10 @@ Detail.getInitialProps = async ({ res, query }) => {
     const detail = resp.data;
     let similar = {};
     const similarParams = getClassifiedProperties(detail, []);
-    const similarResp = await classifiedServices.getSimilars(similarParams);
+    const similarResp = await classifiedServices.getSimilars({
+      ...similarParams,
+      limit: 4
+    });
     if (similarResp.success) {
       similar = similarResp.data;
       const index = similar.items.findIndex(i => i.id == classified_id);
