@@ -48,10 +48,11 @@ const InputNumberWrapper = styled.div`
     padding: 13px 9px 0px 13px;
     text-align: left;
     width: 100%;
-    margin-top: 12px;
+    height: 100%;
     font-weight: 400;
     font-size: 14px;
     font-family: Arial;
+    background: none;
   }
 `;
 
@@ -100,6 +101,8 @@ export const ModalSlider = props => {
   const [minVal, setMinVal] = useState('');
   const [maxVal, setMaxVal] = useState('');
   const [count, setCount] = useState(0);
+  const [isFocusMinVal, setIsFocusMinVal] = useState(false);
+  const [isFocusMaxVal, setIsFocusMaxVal] = useState(false);
 
   let minValConvert = minVal == '' ? 0 : minVal;
   let maxValConvert = maxVal == '' ? 0 : maxVal;
@@ -168,6 +171,22 @@ export const ModalSlider = props => {
     callback(values.value);
   };
 
+  const onFocusInput = type => {
+    if (type == 'minVal') {
+      setIsFocusMinVal(true);
+    } else if (type == 'maxVal') {
+      setIsFocusMaxVal(true);
+    }
+  };
+
+  const onBlurInput = type => {
+    if (type == 'minVal') {
+      setIsFocusMinVal(false);
+    } else if (type == 'maxVal') {
+      setIsFocusMaxVal(false);
+    }
+  };
+
   return (
     <>
       <ModalHeader label="Mức lương" onClose={onClose} isAll={false} />
@@ -184,8 +203,12 @@ export const ModalSlider = props => {
                 value={minVal}
                 allowNegative={false}
                 onValueChange={values => onChangeValue(setMinVal, values)}
+                onFocus={() => onFocusInput('minVal')}
+                onBlur={() => onBlurInput('minVal')}
               />
-              <NoteText isShow={minVal !== '' && minVal >= 0}>
+              <NoteText
+                isShow={isFocusMinVal || (minVal !== '' && minVal >= 0)}
+              >
                 Lương tối thiểu
               </NoteText>
             </InputNumberWrapper>
@@ -199,8 +222,14 @@ export const ModalSlider = props => {
                 value={maxVal}
                 allowNegative={false}
                 onValueChange={values => onChangeValue(setMaxVal, values)}
+                onFocus={() => onFocusInput('maxVal')}
+                onBlur={() => onBlurInput('maxVal')}
               />
-              <NoteText isShow={maxVal > 0}>Lương tối đa</NoteText>
+              <NoteText
+                isShow={isFocusMaxVal || (maxVal !== '' && maxVal >= 0)}
+              >
+                Lương tối đa
+              </NoteText>
             </InputNumberWrapper>
           </InputWrapper>
         </TopContent>
