@@ -39,7 +39,7 @@ const ImageSlide = ({ items, onLike, onShare, liked }) => {
     <SliderWrapper>
       <Slider
         {...slideSettings}
-        beforeChange={(current, next) => setCurrentSlide(next)}
+        beforeChange={(current, next) => setCurrentSlide(next + 1)}
       >
         {items?.map(item => (
           <ImageItemWrapper key={item.id}>

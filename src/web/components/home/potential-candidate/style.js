@@ -1,6 +1,7 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
+import { toVnDate } from '@/utils/common';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
@@ -316,7 +317,7 @@ export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
           <Age>
             <Detail label="Tuổi" value={item.age} />
             {'-'}
-            <Detail label="Ngày cập nhật" value={item.updated} />
+            <Detail label="Ngày cập nhật" value={toVnDate(item.changed_at)} />
           </Age>
 
           <JobExtend className="only-desktop">

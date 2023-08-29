@@ -132,7 +132,10 @@ Home.config = {
 
 Home.getInitialProps = async () => {
   const commonConfigTask = getCommonConfig();
-  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {});
+  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
+    category_id: 2,
+    subcategory_id: 3
+  });
   const bannerTask = getApiResp(bannerServices.getBanners, {
     code: 'job-home'
   });
