@@ -1,7 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
 import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
+import SearchDetail from './search-detail';
+import { searchServices } from '@/services';
+
+const limit = 6;
 
 const HeaderSearch = ({ config }) => {
   const {
@@ -10,20 +14,52 @@ const HeaderSearch = ({ config }) => {
   const { isMobile } = common;
 
   const [isShowSearch, setIsShowSearch] = useState(false);
-  const [valueInput, setValueInput] = useState();
+  const [valueInput, setValueInput] = useState('');
+  const [isHaveInput, setIsHaveInput] = useState(false);
+  const [listKeyword, setListKeyword] = useState([]);
+
+  /** Effects */
+  useEffect(() => {
+    if (valueInput) {
+      setIsHaveInput(true);
+    } else {
+      setIsHaveInput(false);
+    }
+  }, [valueInput]);
+
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      findKeyword(valueInput);
+    }, 300);
+
+    return () => clearTimeout(debouncing);
+  }, [valueInput]);
 
   /** Functions */
   const onFocusInput = () => {
-    if (isMobile) {
-      setIsShowSearch(true);
-    }
+    setIsShowSearch(true);
+  };
+
+  const onBlurInput = () => {
+    setTimeout(() => {
+      setIsShowSearch(false);
+    }, 200);
   };
 
   const onChangeInput = e => {
     setValueInput(e.target.value);
   };
 
-  const onSubmit = () => {};
+  const findKeyword = async q => {
+    const resp = await searchServices.getSuggests({ q: q, limit: limit });
+    if (resp.success) {
+      if (resp.data) {
+        setListKeyword(resp.data);
+        return resp;
+      }
+    }
+    return null;
+  };
 
   return (
     <SearchWrapper
@@ -44,10 +80,25 @@ const HeaderSearch = ({ config }) => {
             onChange={onChangeInput}
             value={valueInput}
             onFocus={onFocusInput}
+            onBlur={!isMobile ? onBlurInput : () => {}}
           />
+
+          {!isMobile && (
+            <>
+              {isShowSearch && (
+                <SearchDetail
+                  setValueInput={setValueInput}
+                  keyListSearch={listKeyword}
+                  setCheck={setIsShowSearch}
+                  isHaveInput={isHaveInput}
+                  isListing={true}
+                />
+              )}
+            </>
+          )}
         </SearchInput>
         <SearchButton>
-          <span onClick={onSubmit}>Tìm ngay</span>
+          <span>Tìm ngay</span>
           <img
             src="/icons/search-white.svg"
             className="mobile-search-icon"
@@ -60,7 +111,14 @@ const HeaderSearch = ({ config }) => {
       {isMobile && (
         <>
           {isShowSearch && (
-            <ModalSearch isActive={isShowSearch} setActive={setIsShowSearch} />
+            <ModalSearch
+              isActive={isShowSearch}
+              setActive={setIsShowSearch}
+              valueInput={valueInput}
+              setValueInput={setValueInput}
+              listKeyword={listKeyword}
+              isHaveInput={isHaveInput}
+            />
           )}
         </>
       )}

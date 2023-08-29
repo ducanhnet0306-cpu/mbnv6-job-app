@@ -19,6 +19,7 @@ export const SearchInner = styled.div`
 `;
 
 export const SearchInput = styled.div`
+  position: relative;
   display: flex;
   gap: 8px;
   padding: 6px 16px;

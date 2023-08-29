@@ -40,29 +40,18 @@ const TitleSearch = styled.div`
 `;
 
 export const ModalInputSearch = props => {
-  const { isActive, setActive } = props;
+  const {
+    isActive,
+    setActive,
+    setValueInput,
+    listKeyword,
+    isHaveInput,
+    valueInput
+  } = props;
 
-  const [input, setInput] = useState('');
   const [isShowSuggest, setIsShowSuggest] = useState(false);
-  const [isHaveInput, setIsHaveInput] = useState(false);
-  const [listKeyword, setListKeyword] = useState([]);
 
   //** Effect */
-  useEffect(() => {
-    if (input) {
-      setIsHaveInput(true);
-    } else {
-      setIsHaveInput(false);
-    }
-  }, [input]);
-
-  useEffect(() => {
-    const debouncing = setTimeout(() => {
-      findKeyWord(input);
-    }, 300);
-
-    return () => clearTimeout(debouncing);
-  }, [input]);
 
   /** Functions */
   const onCloseModal = () => {
@@ -70,7 +59,7 @@ export const ModalInputSearch = props => {
   };
 
   const onChangeInput = e => {
-    setInput(e.target.value);
+    setValueInput(e.target.value);
   };
 
   const onFocusInput = () => {
@@ -83,18 +72,6 @@ export const ModalInputSearch = props => {
     }, 200);
   };
 
-  const findKeyWord = async q => {
-    const resp = await searchServices.getSuggests({ q: q, limit: limit });
-    if (resp.success) {
-      if (resp.data) {
-        setListKeyword(resp.data);
-        return resp;
-      }
-    }
-
-    return null;
-  };
-
   return (
     <>
       <ModalHeader onClose={onCloseModal} isAll={true} />
@@ -105,7 +82,7 @@ export const ModalInputSearch = props => {
 
           <Input
             placeholder="Nhập tên công việc, công ty..."
-            value={input}
+            value={valueInput}
             onChange={onChangeInput}
             onFocus={onFocusInput}
             onBlur={onBlurInput}
@@ -114,7 +91,7 @@ export const ModalInputSearch = props => {
           {isShowSuggest && (
             <>
               <SearchDetail
-                setValueInput={setInput}
+                setValueInput={setValueInput}
                 setCheck={setIsShowSuggest}
                 isHaveInput={isHaveInput}
                 keyListSearch={listKeyword}
@@ -125,7 +102,7 @@ export const ModalInputSearch = props => {
 
         {listKeyword.length == 0 && isHaveInput && (
           <TitleSearch>
-            Tìm kiếm từ khóa <span>{input}</span>
+            Tìm kiếm từ khóa <span>{valueInput}</span>
           </TitleSearch>
         )}
       </SearchWrapper>

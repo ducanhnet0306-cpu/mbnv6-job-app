@@ -45,6 +45,8 @@ export const SearchContainer = styled.div`
   box-shadow: 0px 1px 4px 0px #00000033;
   z-index: 50;
 
+  ${props => props.isListing && 'top: 50px;'}
+
   ${device.down.lg`
     top: 45px;
   `}

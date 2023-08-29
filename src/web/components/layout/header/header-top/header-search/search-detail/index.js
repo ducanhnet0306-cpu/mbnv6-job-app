@@ -11,8 +11,8 @@ const SearchDetail = props => {
     historyListSearch,
     keyListSearch,
     setCheck,
-    check,
-    isHaveInput
+    isHaveInput,
+    isListing
   } = props;
 
   // /** Effect */
@@ -24,7 +24,7 @@ const SearchDetail = props => {
   };
 
   return (
-    <SearchContainer>
+    <SearchContainer isListing={isListing}>
       {isHaveInput ? (
         <>
           <ItemSearchContainer>
