@@ -10,11 +10,9 @@ export const HeaderTopWrapper = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 16px 40px;
-  height: 80px;
 
   @media (max-width: ${size.lg}px) {
-    height: 50px;
-    padding: 0 16px;
+    padding: 16px 12px;
     justify-content: ${props =>
       props.config.mobile.header.showSearch ||
       props.config.mobile.header.showBack
