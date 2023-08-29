@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   HomeSearchContent,
   HomeSearchWrapper,
@@ -12,11 +13,13 @@ import {
 import Link from 'next/link';
 import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
-import { classifiedServices, searchServices } from '@/services';
+import { searchServices } from '@/services';
 
 const limit = 6;
 
 const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
+  const router = useRouter();
+
   const [input, setInput] = useState('');
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
@@ -71,7 +74,11 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     setInput(e.target.value);
   };
 
-  const handleSearch = () => {};
+  const handleSearch = () => {
+    router.push(
+      `${Resources.pages.listing}?q=${input}&city_id=${cityId}&district_id=${districtId}`
+    );
+  };
 
   return (
     <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
