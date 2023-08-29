@@ -55,10 +55,6 @@ const JobItemContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-
-  ${device.down.lg`
-    gap: 0;
-  `}
 `;
 
 const JobItemMain = styled.div`
@@ -124,6 +120,13 @@ const JobItemTitle = styled.span`
     z-index: 5;
   }
 
+  a > span {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
   ${device.down.lg`
     font-size: 14px;
     line-height: 21px;
@@ -153,9 +156,13 @@ const JobItemSalary = styled.span`
 const JobItemExtra = styled.div`
   display: flex;
   gap: 16px;
+
+  ${device.down.lg`
+    gap: 8px;
+  `}
 `;
 
-const JobItemLocationAndTime = styled.div`
+const ExtraItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
@@ -164,6 +171,15 @@ const JobItemLocationAndTime = styled.div`
     font-size: 13px;
     line-height: 20px;
     color: #64646d;
+    white-space: nowrap;
+  }
+`;
+
+const Location = styled(ExtraItem)`
+  overflow: hidden;
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 `;
 
@@ -200,7 +216,9 @@ export const JobItem = ({ item, isUrgent, hasSplit, mobileHasBorder }) => (
             )}
 
             <JobItemTitle>
-              <Link href={item.url}>{item.title}</Link>
+              <Link href={item.url}>
+                <span>{item.title}</span>
+              </Link>
             </JobItemTitle>
 
             <JobItemRecruiterName>
@@ -215,15 +233,15 @@ export const JobItem = ({ item, isUrgent, hasSplit, mobileHasBorder }) => (
         </JobItemMain>
 
         <JobItemExtra>
-          <JobItemLocationAndTime>
+          <ExtraItem>
             <img src="/icons/clock.svg" width={16} height={16} />
             <span>{item.publish_display}</span>
-          </JobItemLocationAndTime>
+          </ExtraItem>
 
-          <JobItemLocationAndTime>
+          <Location>
             <img src="/icons/location.svg" width={16} height={16} />
             <span>{item.location}</span>
-          </JobItemLocationAndTime>
+          </Location>
 
           <FavoriteIconWrapper>
             <FavoriteClassifiedIcon id={item.id} />
@@ -241,9 +259,8 @@ const CreateCVWrapper = styled.div`
   flex-direction: column;
   gap: 4px;
   align-items: center;
-  padding: 16px;
+  padding: 24px;
   border-radius: 4px;
-  margin: 8px 0;
   background-color: #fff;
 
   h2 {
