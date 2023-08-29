@@ -44,10 +44,6 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     return () => clearTimeout(debouncing);
   }, [input]);
 
-  useEffect(() => {
-    let params = {};
-  }, []);
-
   //** Function */
   const onFocusInput = () => {
     setCheck(true);
