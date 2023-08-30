@@ -15,7 +15,7 @@ import {
   JobDescriptionContent,
   ButtonWrapper
 } from './style';
-import { copyPhone } from '@/utils/common';
+import { copyPhone, toVnDate } from '@/utils/common';
 import { Button } from '../common/form';
 import SimilarPost from './similar-post';
 import Link from 'next/link';
@@ -85,8 +85,10 @@ const PostDetail = ({ detail, similars }) => {
     }
   };
 
-  const compary_verified = detail.compary_verified;
-  const company_avatar = detail.company_avatar || '/icons/default-company.svg';
+  const is_company = detail.job_is_company;
+  const compary_verified = detail.job_compary_verified;
+  const company_avatar =
+    detail.job_company_avatar || '/icons/default-company.svg';
 
   return (
     <Container>
@@ -102,6 +104,7 @@ const PostDetail = ({ detail, similars }) => {
           )}
 
           <SplitLine heightDesktop={8} />
+
           <JobInfoWrapper>
             <JobInfoItem>
               <h1 className="title">{detail.title}</h1>
@@ -116,16 +119,18 @@ const PostDetail = ({ detail, similars }) => {
 
               <div className="flex-middle">
                 <img src="/icons/post-detail-submission-expired.svg" />
-                <div>{detail.submission_expired_display}</div>
+                <div>{toVnDate(detail.job_submission_expired)}</div>
               </div>
             </JobInfoItem>
           </JobInfoWrapper>
+
           <SplitLine heightDesktop={8} heightMobile={8} />
+
           <JobCompanyWrapper>
             <img className="avatar" alt="avatar" src={company_avatar} />
             <div>
               <div className="flex-middle">
-                <span>{detail.company_name}</span>
+                <span>{detail.job_company_name}</span>
                 {compary_verified && (
                   <img
                     className="verified"
@@ -142,7 +147,9 @@ const PostDetail = ({ detail, similars }) => {
               )}
             </div>
           </JobCompanyWrapper>
+
           <SplitLine heightDesktop={8} heightMobile={8} />
+
           <ParameterWrapper>
             <h1>Thông tin tuyển dụng</h1>
 
@@ -153,6 +160,14 @@ const PostDetail = ({ detail, similars }) => {
             />
 
             <ParameterList>
+              {is_company === false && (
+                <ParameterItem>
+                  <img alt="icon" src="/icons/job-detail-personal.svg" />
+                  <span className="label">Nhà tuyển dụng</span>
+                  <span className="value">Nhà tuyển dụng cá nhân</span>
+                </ParameterItem>
+              )}
+
               {detail.parameters?.map((item, index) => (
                 <ParameterItem key={index}>
                   <img alt="icon" src={item.icon} />

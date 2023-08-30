@@ -46,14 +46,6 @@ export const SimilarPostList = styled.div`
   }
 `;
 
-export const SimilarPostItemWrapper = styled.div`
-  flex-basis: calc(50% - 16px);
-
-  ${device.down.lg`
-    flex-basis: 100%;
-  `}
-`;
-
 export const MainInfo = styled.div`
   width: calc(100% - 24px - 314px);
 

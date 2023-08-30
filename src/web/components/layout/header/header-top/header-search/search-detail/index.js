@@ -7,29 +7,29 @@ import {
 
 const SearchDetail = props => {
   const {
-    valueInput,
     setValueInput,
     historyListSearch,
     keyListSearch,
     setCheck,
-    check,
-    isHaveInput
+    isHaveInput,
+    isListing
   } = props;
 
   // /** Effect */
 
   /** Function */
-  const handleClick = () => {
+  const handleClick = value => {
     setCheck(false);
+    setValueInput(value.name);
   };
 
   return (
-    <SearchContainer>
+    <SearchContainer isListing={isListing}>
       {isHaveInput ? (
         <>
           <ItemSearchContainer>
-            {keyListSearch.map(key => (
-              <ItemSearch key={key.id} onClick={handleClick}>
+            {keyListSearch.map((key, index) => (
+              <ItemSearch key={index} onClick={() => handleClick(key)}>
                 {key.name}
               </ItemSearch>
             ))}
@@ -54,10 +54,10 @@ const SearchDetail = props => {
 
           {keyListSearch && (
             <ItemSearchContainer>
-              <h3>Kết quả tìm kiếm</h3>
+              <h3>Nhiều người cũng tìm</h3>
               <>
-                {keyListSearch.map(key => (
-                  <ItemSearch key={key.id} onClick={handleClick}>
+                {keyListSearch.map((key, index) => (
+                  <ItemSearch key={index} onClick={() => handleClick(key)}>
                     {key.name}
                   </ItemSearch>
                 ))}

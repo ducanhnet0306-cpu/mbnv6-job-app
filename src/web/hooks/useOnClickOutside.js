@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export default function useOnClickOutside(ref, handle) {
+export function useOnClickOutside(ref, handle) {
   useEffect(() => {
     const listener = e => {
       if (!ref.current || ref.current.contains(e.target)) {

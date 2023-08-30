@@ -1,8 +1,71 @@
+import { useEffect, useState } from 'react';
 import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
+import { useAppContext } from '@/context';
+import ModalSearch from './modal-search';
+import SearchDetail from './search-detail';
+import { searchServices } from '@/services';
+
+const limit = 6;
 
 const HeaderSearch = ({ config }) => {
+  const {
+    state: { common }
+  } = useAppContext();
+  const { isMobile } = common;
+
+  const [isShowSearch, setIsShowSearch] = useState(false);
+  const [valueInput, setValueInput] = useState('');
+  const [isHaveInput, setIsHaveInput] = useState(false);
+  const [listKeyword, setListKeyword] = useState([]);
+
+  /** Effects */
+  useEffect(() => {
+    if (valueInput) {
+      setIsHaveInput(true);
+    } else {
+      setIsHaveInput(false);
+    }
+  }, [valueInput]);
+
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      findKeyword(valueInput);
+    }, 300);
+
+    return () => clearTimeout(debouncing);
+  }, [valueInput]);
+
+  /** Functions */
+  const onFocusInput = () => {
+    setIsShowSearch(true);
+  };
+
+  const onBlurInput = () => {
+    setTimeout(() => {
+      setIsShowSearch(false);
+    }, 200);
+  };
+
+  const onChangeInput = e => {
+    setValueInput(e.target.value);
+  };
+
+  const findKeyword = async q => {
+    const resp = await searchServices.getSuggests({ q: q, limit: limit });
+    if (resp.success) {
+      if (resp.data) {
+        setListKeyword(resp.data);
+        return resp;
+      }
+    }
+    return null;
+  };
+
   return (
-    <SearchWrapper config={config}>
+    <SearchWrapper
+      showSearchPC={config?.desktop?.header?.showSearch}
+      showSearchMobile={config?.mobile?.header?.showSearch}
+    >
       <SearchInner>
         <SearchInput>
           <img
@@ -11,7 +74,28 @@ const HeaderSearch = ({ config }) => {
             width="24px"
             height="24px"
           />
-          <input type="text" placeholder="Tìm kiếm" />
+          <input
+            type="text"
+            placeholder="Tìm kiếm"
+            onChange={onChangeInput}
+            value={valueInput}
+            onFocus={onFocusInput}
+            onBlur={!isMobile ? onBlurInput : () => {}}
+          />
+
+          {!isMobile && (
+            <>
+              {isShowSearch && (
+                <SearchDetail
+                  setValueInput={setValueInput}
+                  keyListSearch={listKeyword}
+                  setCheck={setIsShowSearch}
+                  isHaveInput={isHaveInput}
+                  isListing={true}
+                />
+              )}
+            </>
+          )}
         </SearchInput>
         <SearchButton>
           <span>Tìm ngay</span>
@@ -23,6 +107,21 @@ const HeaderSearch = ({ config }) => {
           />
         </SearchButton>
       </SearchInner>
+
+      {isMobile && (
+        <>
+          {isShowSearch && (
+            <ModalSearch
+              isActive={isShowSearch}
+              setActive={setIsShowSearch}
+              valueInput={valueInput}
+              setValueInput={setValueInput}
+              listKeyword={listKeyword}
+              isHaveInput={isHaveInput}
+            />
+          )}
+        </>
+      )}
     </SearchWrapper>
   );
 };

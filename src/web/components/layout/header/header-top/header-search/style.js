@@ -5,8 +5,8 @@ import { device } from 'styles/break-points';
 export const SearchWrapper = styled.div`
   display: none;
 
-  ${props => (props.config.desktop.header.showSearch ? displayPC : null)}
-  ${props => (props.config.mobile.header.showSearch ? displayMobile : null)}
+  ${props => (props.showSearchPC ? displayPC : null)}
+  ${props => (props.showSearchMobile ? displayMobile : null)}
 `;
 
 export const SearchInner = styled.div`
@@ -19,6 +19,7 @@ export const SearchInner = styled.div`
 `;
 
 export const SearchInput = styled.div`
+  position: relative;
   display: flex;
   gap: 8px;
   padding: 6px 16px;
@@ -29,7 +30,7 @@ export const SearchInput = styled.div`
   input {
     height: 100%;
     width: 100%;
-    color: #b1b3b5;
+    color: #000000;
     font-size: 16px;
     font-weight: 400;
     line-height: 22px;

@@ -1,6 +1,7 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
+import { toVnDate } from '@/utils/common';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { styled } from 'styled-components';
@@ -60,7 +61,7 @@ export const PotentialCandidateList = styled.div`
 const PotentialCandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
-  width: calc(50% - 16px);
+  width: calc(50% - 8px);
   padding: 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -223,7 +224,8 @@ const JobExtend = styled.div`
 
 const JobTypesWrapper = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 4px;
+  flex-wrap: wrap;
 
   font-size: 13px;
   font-weight: 400;
@@ -315,7 +317,7 @@ export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
           <Age>
             <Detail label="Tuổi" value={item.age} />
             {'-'}
-            <Detail label="Ngày cập nhật" value={item.updated} />
+            <Detail label="Ngày cập nhật" value={toVnDate(item.changed_at)} />
           </Age>
 
           <JobExtend className="only-desktop">

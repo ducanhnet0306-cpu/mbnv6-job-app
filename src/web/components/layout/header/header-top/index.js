@@ -21,9 +21,9 @@ const HeaderTop = ({ config }) => {
 
       <Logo />
 
-      <HeaderSearch config={config} />
-
       <span />
+
+      <HeaderSearch config={config} />
 
       <HeadNavBlock />
     </HeaderTopWrapper>
