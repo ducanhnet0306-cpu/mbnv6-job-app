@@ -211,13 +211,11 @@ const SelectedWrapper = styled.div`
   position: relative;
   margin-right: 8px;
   background: #f4f3f6;
-  width: fit-content;
+  width: max-content;
   border-radius: 16px;
-
   display: flex;
   align-items: center;
   gap: 8px;
-
   padding: 9.5px 8px 9.5px 8px;
 `;
 
