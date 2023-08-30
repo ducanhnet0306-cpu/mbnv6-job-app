@@ -22,7 +22,8 @@ const slideSettings = {
         slidesToShow: 1,
         rows: 2,
         slidesPerRow: 4,
-        slidesToScroll: 1
+        slidesToScroll: 1,
+        swipe: true
       }
     }
   ]
