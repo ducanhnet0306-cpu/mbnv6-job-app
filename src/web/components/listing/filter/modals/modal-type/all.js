@@ -4,6 +4,7 @@ import { styled } from 'styled-components';
 import ModalMain from '..';
 import { getResultFilter } from '@/components/listing/style';
 import { device } from '@/styles/break-points';
+import { convertObjectToParam } from '@/utils/common';
 
 const fieldRenderBox = ['job_type', 'contract_type', 'salary'];
 const fieldRenderItem = ['experience', 'gender', 'education'];
@@ -54,7 +55,7 @@ export const ModalAll = props => {
 
   useEffect(() => {
     let recordTemp = { ...recordFilterTotal };
-    const qs = recordTemp;
+    const qs = convertObjectToParam(recordTemp);
     getResultFilter(qs, setResultsFilterTotal);
 
     if (filterConfig.ids.length > 0) {

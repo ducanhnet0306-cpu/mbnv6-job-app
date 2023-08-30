@@ -7,8 +7,7 @@ import {
   ListingContent,
   ListingMain,
   ListingSidebar,
-  ListingTitleWrapper,
-  getResultFilter
+  ListingTitleWrapper
 } from './style';
 import { Constant } from '@/resources';
 import ClassifiedNote from './note';
@@ -19,7 +18,10 @@ import ListingTag from './tag';
 import ListingLink from './link';
 import Filter from './filter';
 import { classifiedServices, commonServices, getApiResp } from '@/services';
-import { convertObjectToObjectByID } from '@/utils/common';
+import {
+  convertObjectToObjectByID,
+  convertObjectToParam
+} from '@/utils/common';
 import { useRouter } from 'next/router';
 
 const getUrl = f => {
@@ -110,7 +112,7 @@ const ListingBase = props => {
 
     const filterValuesResp = await getApiResp(
       commonServices.getFilterValues,
-      filter
+      convertObjectToParam(filter)
     );
     if (
       filterValuesResp &&

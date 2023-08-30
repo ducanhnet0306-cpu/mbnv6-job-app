@@ -49,7 +49,7 @@ export const ListingTitleWrapper = styled.div`
 `;
 
 export const getResultFilter = async (qs, setResultFilter) => {
-  const res = await commonServices.getFilterValues({ ...qs });
+  const res = await commonServices.getFilterValues(qs);
   if (res.success) {
     let result = res.data;
     setResultFilter(result);

@@ -4,6 +4,7 @@ import { getResultFilter } from '../style';
 import { device } from '@/styles/break-points';
 import { styled } from 'styled-components';
 import { useAppContext } from '@/context';
+import { convertObjectToParam } from '@/utils/common';
 
 export const FilterWrapper = styled.div`
   display: flex;
@@ -175,7 +176,7 @@ export const FilterSub = props => {
 
   useEffect(() => {
     let recordTemp = { ...recordFilter };
-    const qs = recordTemp;
+    const qs = convertObjectToParam(recordTemp);
     getResultFilter(qs, setResultsFilterSub);
   }, [recordFilter]);
 
@@ -255,7 +256,7 @@ export const SelectedFilter = props => {
   /** Effects */
   useEffect(() => {
     let recordTemp = { ...recordFilter };
-    const qs = recordTemp;
+    const qs = convertObjectToParam(recordTemp);
     getResultFilter(qs, setResultsSelectedFilter);
   }, [recordFilter]);
 
