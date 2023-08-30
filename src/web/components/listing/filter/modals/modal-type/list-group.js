@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { Fragment, useEffect, useLayoutEffect, useState } from 'react';
 import {
   ButtonSearch,
   Content,
@@ -154,8 +154,8 @@ export const ModalListGroup = props => {
         )}
 
         {listSearch.map((child, index) => (
-          <>
-            <ImageWrapper key={child.id} onClick={() => handleClick(child)}>
+          <Fragment key={child.id}>
+            <ImageWrapper onClick={() => handleClick(child)}>
               <Content
                 className={
                   recordFilter[item.field] == child.id ? 'active' : null
@@ -171,7 +171,7 @@ export const ModalListGroup = props => {
             </ImageWrapper>
 
             {index + 1 != listSearch.length && <LineHR />}
-          </>
+          </Fragment>
         ))}
       </ContentWrapper>
     </>
