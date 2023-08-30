@@ -63,15 +63,16 @@ const ListingBase = props => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (props.id === currentId) return;
-    setCurrentId(props.id);
-    setClassifiedList(classified);
-    setSpecialList(specials);
-    setSeoData(seo);
-    setQuickLinks(quicklink);
+    if (props.id && props.id !== currentId) {
+      setCurrentId(props.id);
+      setClassifiedList(classified);
+      setSpecialList(specials);
+      setSeoData(seo);
+      setQuickLinks(quicklink);
 
-    setFilters(convertObjectToObjectByID(filterValues?.filters));
-    setCurrentFilterValues(filterValues);
+      setFilters(convertObjectToObjectByID(filterValues?.filters));
+      setCurrentFilterValues(filterValues);
+    }
   }, [props.id]);
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
