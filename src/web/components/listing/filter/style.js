@@ -30,6 +30,11 @@ export const FilterLeft = styled.div`
 export const FilterRight = styled.div`
   width: 100%;
   max-width: 578px;
+
+  .slick-arrow {
+    width: 32px !important;
+    height: 32px !important;
+  }
 `;
 
 export const FilterItemAccess = styled.div`
