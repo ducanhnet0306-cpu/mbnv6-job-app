@@ -13,9 +13,14 @@ import { Container } from '@/components/common';
 import { Constant } from '@/resources';
 import { categoryServices, locationServices } from '@/services';
 import Slider from 'react-slick';
-import { styled } from 'styled-components';
 
-const fieldNotRender = ['category_id', 'subcategory_id', 'sort', 'city_id'];
+/** Danh sách filter active không render vì đã thể hiện ở component khác (location, sort). */
+const selectedFiltersNotRender = [
+  'category_id',
+  'subcategory_id',
+  'sort',
+  'city_id'
+];
 
 const getCountRecord = (listFilter, recordFilter) => {
   if (!listFilter.ids.length > 0) return 0;
@@ -28,6 +33,25 @@ const getCountRecord = (listFilter, recordFilter) => {
     }
   }
   return count;
+};
+
+const settings = {
+  dots: false,
+  infinite: false,
+  speed: 500,
+  slidesToShow: 3,
+  slidesToScroll: 3,
+  variableWidth: true,
+  arrows: true,
+  swipe: false,
+  responsive: [
+    {
+      breakpoint: 768,
+      settings: {
+        arrows: false
+      }
+    }
+  ]
 };
 
 const Filter = props => {
@@ -87,43 +111,26 @@ const Filter = props => {
     );
   });
 
-  const selectedFilter = filterConfig.ids.map(id => {
+  const selectedFilter = [];
+  filterConfig.ids.forEach(id => {
     const item = filterConfig.filters[id];
-
-    if (fieldNotRender.includes(item.field)) {
-      return null;
+    if (
+      recordFilter[item.field] !== undefined &&
+      !selectedFiltersNotRender.includes(item.field)
+    ) {
+      selectedFilter.push(
+        <SelectedFilter
+          key={id}
+          handleClick={() => openModal(item, item.input)}
+          item={item}
+          resultsFilter={resultsFilter}
+          filterConfig={filterConfig}
+          recordFilter={recordFilter}
+          setRecordFilter={setRecordFilter}
+        />
+      );
     }
-
-    return (
-      <SelectedFilter
-        key={id}
-        handleClick={() => openModal(item, item.input)}
-        item={item}
-        resultsFilter={resultsFilter}
-        filterConfig={filterConfig}
-        recordFilter={recordFilter}
-        setRecordFilter={setRecordFilter}
-      />
-    );
   });
-
-  const settings = {
-    dots: false,
-    infinite: false,
-    speed: 500,
-    slidesToShow: 3,
-    slidesToScroll: 3,
-    variableWidth: true,
-    arrows: countRecord >= 3 ? true : false,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          arrows: false
-        }
-      }
-    ]
-  };
 
   const getCitesConfig = async () => {
     const resp = await locationServices.getCities();
@@ -204,7 +211,7 @@ const Filter = props => {
             </FilterLeft>
 
             <FilterRight>
-              <Slider {...settings}>{selectedFilter && selectedFilter}</Slider>
+              <Slider {...settings}>{selectedFilter}</Slider>
             </FilterRight>
           </FilterWrapper>
         </Container>
