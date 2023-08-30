@@ -176,25 +176,18 @@ export const FilterSub = props => {
   const { handleClick, item, resultsFilter, recordFilter, filterConfig } =
     props;
 
-  const [resultsFilterSub, setResultsFilterSub] = useState(resultsFilter);
   const [label, setLabel] = useState('');
 
   useEffect(() => {
-    let recordTemp = { ...recordFilter };
-    const qs = convertObjectToParam(recordTemp);
-    getResultFilter(qs, setResultsFilterSub);
-  }, [recordFilter]);
-
-  useEffect(() => {
     updateLabel(
-      resultsFilterSub?.filters,
+      resultsFilter?.filters,
       item,
       filterConfig,
       recordFilter,
       setLabel,
       true
     );
-  }, [resultsFilterSub, recordFilter]);
+  }, [resultsFilter, recordFilter]);
 
   return (
     <>
@@ -252,27 +245,18 @@ export const SelectedFilter = props => {
     filterConfig
   } = props;
 
-  const [resultsSelectedFilter, setResultsSelectedFilter] =
-    useState(resultsFilter);
   const [label, setLabel] = useState('');
-
-  /** Effects */
-  useEffect(() => {
-    let recordTemp = { ...recordFilter };
-    const qs = convertObjectToParam(recordTemp);
-    getResultFilter(qs, setResultsSelectedFilter);
-  }, [recordFilter]);
 
   useEffect(() => {
     updateLabel(
-      resultsSelectedFilter?.filters,
+      resultsFilter?.filters,
       item,
       filterConfig,
       recordFilter,
       setLabel,
       true
     );
-  }, [resultsSelectedFilter, recordFilter]);
+  }, [resultsFilter, recordFilter]);
 
   //** Functions */
   const deleteRecordFilter = () => {
