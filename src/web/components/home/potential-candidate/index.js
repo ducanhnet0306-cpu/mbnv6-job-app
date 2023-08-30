@@ -38,7 +38,7 @@ const PotentialCandidate = ({
                 key={item.user_id}
                 item={{ ...item }}
                 citiesConfig={citiesConfig}
-                jobConfig={jobConfig}
+                jobTypes={jobConfig?.job_types}
               />
             ))}
           </PotentialCandidateList>

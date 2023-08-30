@@ -79,7 +79,7 @@ export const getHash = hashStr => {
   return hash;
 };
 
-/** { cat: { id: 2 }} -> { cat: 2 }. */
+/** `{ cat: { id: 2, name: "abc" } } -> { cat: 2 }`. */
 export const convertFilterValues = p => {
   const resp = {};
   Object.keys(p).forEach(key => (resp[key] = p[key].id));
