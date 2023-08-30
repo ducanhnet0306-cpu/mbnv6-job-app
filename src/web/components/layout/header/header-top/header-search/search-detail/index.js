@@ -22,7 +22,9 @@ const SearchDetail = props => {
   const handleClick = value => {
     setCheck(false);
     setValueInput(value.name);
-    selectFindingItem(value);
+    if (isListing) {
+      selectFindingItem(value);
+    }
   };
 
   return (
