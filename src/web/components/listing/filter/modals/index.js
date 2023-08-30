@@ -11,6 +11,9 @@ const ModalMain = props => {
       isActiveSubModal={isActiveSubModal}
       setActiveSubModal={setActiveSubModal}
       mobileFull={true}
+      cssBody={`
+        max-width: 522px;
+      `}
       renderContent={() => {
         return <InputType {...props} />;
       }}

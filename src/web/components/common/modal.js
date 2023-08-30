@@ -1,4 +1,4 @@
-import useOnClickOutside from '@/hook/useOnClickOutside';
+import { useOnClickOutside } from '@/hooks/useOnClickOutside';
 import { device } from '@/styles/break-points';
 import { bodyOverflow } from '@/utils/common';
 import React, { useEffect, useRef } from 'react';
@@ -45,6 +45,7 @@ const ModalWrapper = styled.div`
   transition: 0.1s linear;
   overflow-x: hidden;
   overflow-y: auto;
+  transition: 0.1s linear;
 
   ${device.down.md` 
     width: 100vw;
@@ -80,17 +81,17 @@ const ModalDialog = styled.div`
   transform: none;
   transition: transform 0.3s ease-out;
   position: relative;
-  width: 522px;
+  width: auto;
   pointer-events: none;
-  margin: 50px auto;
   max-width: calc(100% - 32px);
+  margin: 50px auto;
   display: flex;
   align-items: center;
   min-height: calc(100% - 120px);
+  ${props => (props.cssBody ??= null)}
 
   ${device.down.md`
     margin: 16px auto;
-    min-height: calc(100% - 32px);
   `};
   ${props => (props.mobileFull ? modalDialogFullMobile : null)}
 `;
@@ -113,10 +114,7 @@ const ModalContent = styled.div`
     props.mobileFull ? modalDialogFullContent : `border-radius: 16px;`}
 `;
 
-const ModalBody = styled.div`
-  height: 723px;
-  overflow: auto;
-`;
+const ModalBody = styled.div``;
 
 const Modal = props => {
   const ref = useRef();
@@ -127,7 +125,8 @@ const Modal = props => {
     mobileFull,
     renderContent,
     setActive,
-    setActiveSubModal
+    setActiveSubModal,
+    cssBody
   } = props;
 
   //** Effects */
@@ -170,7 +169,7 @@ const Modal = props => {
       <ModalBackDrop isVisible={isActive} isActiveSubModal={isActiveSubModal} />
 
       <ModalWrapper isVisible={isActive} isActiveSubModal={isActiveSubModal}>
-        <ModalDialog mobileFull={mobileFull} ref={ref}>
+        <ModalDialog cssBody={cssBody} mobileFull={mobileFull} ref={ref}>
           <ModalContent mobileFull={mobileFull}>
             <ModalBody>{_renderContent()}</ModalBody>
           </ModalContent>

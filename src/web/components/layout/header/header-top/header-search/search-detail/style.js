@@ -5,20 +5,29 @@ export const ItemSearchContainer = styled.div`
   display: flex;
   flex-direction: column;
   h3 {
-    color: #5cb3ff;
-    font-weight: 600;
+    color: #0c7699;
+    font-weight: 700;
+    font-size: 14px;
     padding: 12px 16px 5px 16px;
   }
 `;
 
 export const ItemSearch = styled.span`
   display: block;
-  padding: 12px 16px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22.5px;
   cursor: pointer;
   &:hover {
     background-color: #dbeeff;
     border-radius: 8px;
   }
+
+  ${device.down.md`
+    font-size: 14px;
+    line-height: 21px;
+  `}
 `;
 
 export const LineHR = styled.div`
@@ -33,10 +42,12 @@ export const SearchContainer = styled.div`
   background-color: white;
   border-top: none;
   border-radius: 8px;
-  border: 1px solid;
+  box-shadow: 0px 1px 4px 0px #00000033;
   z-index: 50;
 
+  ${props => props.isListing && 'top: 50px;'}
+
   ${device.down.lg`
-    top: 40px;
+    top: 45px;
   `}
 `;

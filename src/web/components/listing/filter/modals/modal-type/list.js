@@ -5,10 +5,11 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 import { CheckboxItem } from './slider';
 import { removeAccents } from '@/utils/common';
 import { Constant } from '@/resources';
+import { device } from '@/styles/break-points';
 
 export const InputWrapper = styled.div`
   padding: 0px 16px;
-  margin: 16px;
+  margin: 16px 16px 0 16px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -18,6 +19,7 @@ export const InputWrapper = styled.div`
   border: 1px solid var(--cement-light);
   border-radius: 8px;
   transition: all 0.1s;
+  height: 40px;
 `;
 
 export const Input = styled.input.attrs(props => ({
@@ -25,7 +27,7 @@ export const Input = styled.input.attrs(props => ({
   placeholder: props.placeholder
 }))`
   width: 100%;
-  height: 48px;
+  height: 35px;
   background-color: #f7f7f7;
   font-size: 14px;
   color: #777777;
@@ -40,13 +42,20 @@ export const ButtonSearch = styled.button`
 `;
 
 export const ContentWrapper = styled.div`
-  height: calc(100% - 155px);
   display: flex;
+  margin-top: 16px;
   flex-direction: column;
   overflow: auto;
   margin-right: 10px;
   padding-right: 10px;
   list-style: none;
+  height: 620px;
+
+  ${device.down.lg`
+    max-height: 60vh;
+  `}
+
+  ${props => !props.isHeight && `height: calc(620px + 45px);`}
 
   &::-webkit-scrollbar {
     width: 5px;
@@ -66,8 +75,8 @@ export const ContentWrapper = styled.div`
 `;
 
 export const Content = styled.div`
-  font-size: 13px;
-  line-height: 19.5px;
+  font-size: 14px;
+  line-height: 21px;
   font-weight: 400;
 
   &.active {
@@ -78,7 +87,7 @@ export const Content = styled.div`
 export const ImageWrapper = styled.div`
   display: flex;
   justify-content: space-between;
-  padding: 10px 16px;
+  padding: 12px 16px;
   cursor: pointer;
   height: 40px;
   min-height: 40px;
@@ -108,7 +117,7 @@ export const ModalList = props => {
     setRecordFilter
   } = props;
 
-  const [isIndex, setIsIndex] = useState(-1);
+  const [valueInput, setValueInput] = useState();
   const [dataSearch, setDataSearch] = useState([]);
   const [listSearch, setListSearch] = useState([]);
 
@@ -134,12 +143,24 @@ export const ModalList = props => {
     setActiveSubModal(false);
   };
 
-  const handleClick = (child, index) => {
-    setIsIndex(index);
+  const handleClick = child => {
     let recordFilterTemp = { ...recordFilter };
     recordFilterTemp[item.field] = child.id;
     setRecordFilter(recordFilterTemp);
 
+    setActiveSubModal(false);
+  };
+
+  const handleClickAll = () => {
+    let recordTemp = { ...recordFilter };
+    if (item.dependents) {
+      item.dependents.forEach(id => {
+        let field = filters.filters[id].field;
+        delete recordTemp[field];
+      });
+    }
+    delete recordTemp[item.field];
+    setRecordFilter(recordTemp);
     setActiveSubModal(false);
   };
 
@@ -150,6 +171,7 @@ export const ModalList = props => {
       return name.includes(keyword);
     });
     setListSearch(findingList);
+    setValueInput(e.target.value);
   };
 
   return (
@@ -158,17 +180,20 @@ export const ModalList = props => {
         label={item.label}
         setActive={setActive}
         onClose={closeModal}
+        isAll={false}
       />
 
-      <InputWrapper>
-        <ButtonSearch />
-        <Input placeholder={`Tìm ${item.label}`} onChange={search} />
-      </InputWrapper>
+      {dataSearch.length > 10 && (
+        <InputWrapper>
+          <ButtonSearch />
+          <Input placeholder={`Tìm ${item.label}`} onChange={search} />
+        </InputWrapper>
+      )}
 
-      <ContentWrapper>
-        {item.is_all && (
+      <ContentWrapper isHeight={dataSearch.length > 10 ? true : false}>
+        {item.is_all && !valueInput && (
           <>
-            <ImageWrapper>
+            <ImageWrapper onClick={handleClickAll}>
               <Content className={recordFilter[item.field] ? '' : 'active'}>
                 Tất cả
               </Content>
@@ -182,7 +207,7 @@ export const ModalList = props => {
         )}
         {listSearch.map((child, index) => (
           <>
-            {listSearch.length > 10 ? (
+            {dataSearch.length > 10 ? (
               <>
                 <ImageWrapper
                   key={child.id}
@@ -214,7 +239,7 @@ export const ModalList = props => {
                   ></ImageTickBlue>
                 </ImageWrapper>
 
-                <LineHR />
+                {index + 1 != listSearch.length && <LineHR />}
               </>
             ) : (
               <CheckboxWrapper>

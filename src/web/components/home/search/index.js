@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   HomeSearchContent,
   HomeSearchWrapper,
@@ -14,11 +15,17 @@ import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
 import { searchServices } from '@/services';
 
+const limit = 6;
+
 const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
-  const [input, setInput] = useState();
+  const router = useRouter();
+
+  const [input, setInput] = useState('');
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
+  const [cityId, setCityId] = useState();
+  const [districtId, setDistrictId] = useState();
 
   //** Effect */
   useEffect(() => {
@@ -49,7 +56,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   };
 
   const findKeyword = async q => {
-    const resp = await searchServices.getSuggests({ q: q });
+    const resp = await searchServices.getSuggests({ q: q, limit: limit });
     if (resp.success) {
       if (resp.data) {
         setListKeyword(resp.data);
@@ -61,6 +68,12 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
   const handleChangeInput = e => {
     setInput(e.target.value);
+  };
+
+  const handleSearch = () => {
+    router.push(
+      `${Resources.pages.listing}?q=${input}&city_id=${cityId}&district_id=${districtId}`
+    );
   };
 
   return (
@@ -80,7 +93,6 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
             {check && (
               <>
                 <SearchDetail
-                  valueInput={input}
                   setValueInput={setInput}
                   historyListSearch={history}
                   keyListSearch={listKeyword}
@@ -92,10 +104,14 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
           </InputWrapper>
 
           <InputWrapper>
-            <Location citiesConfig={citiesConfig} />
+            <Location
+              citiesConfig={citiesConfig}
+              setCityId={setCityId}
+              setDistrictId={setDistrictId}
+            />
           </InputWrapper>
 
-          <SearchButton>Tìm ngay</SearchButton>
+          <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
         </FilterWrapper>
 
         <Sologan>

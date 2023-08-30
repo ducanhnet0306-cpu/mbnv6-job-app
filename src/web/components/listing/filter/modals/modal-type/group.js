@@ -8,12 +8,21 @@ import {
 } from '../style';
 import { styled } from 'styled-components';
 import ModalMain from '..';
-import { updateLabel } from '../../style';
-import { getResultFilter } from '@/components/listing/style';
+import { device } from '@/styles/break-points';
 
 const ModalContent = styled.div`
-  padding: 8px 16px;
-  height: 590px;
+  padding: 16px 16px;
+  height: 620px;
+
+  ${device.down.md`
+    height: 60vh;
+  `}
+
+  h3 {
+    font-size: 15px;
+    line-height: 22.5px;
+    font-weight: 700;
+  }
 `;
 
 const GroupWrapper = styled.div`
@@ -42,23 +51,21 @@ const GroupItem = props => {
     setCurrentItem,
     setActiveSubModal,
     recordFilter,
-    resultsFilterGroup
+    resultsFilterGroup,
+    listName
   } = props;
 
   const [isDisable, setIsDisable] = useState(item.group_name ? false : true);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState(listName[item.field]);
 
   /** Effect */
   useEffect(() => {
-    updateLabel(
-      resultsFilterGroup?.filters,
-      item,
-      filterConfig,
-      recordFilter,
-      setInputValue,
-      true
-    );
-  }, [resultsFilterGroup, recordFilter]);
+    if (listName[item.field]) {
+      setInputValue(listName[item.field]);
+    } else {
+      setInputValue('');
+    }
+  }, [listName]);
 
   useEffect(() => {
     if (item.parent) {
@@ -72,14 +79,6 @@ const GroupItem = props => {
     setInput('list_group');
     setCurrentItem(item);
     setActiveSubModal(true);
-    updateLabel(
-      resultsFilterGroup?.filters,
-      item,
-      filterConfig,
-      recordFilter,
-      setInputValue,
-      true
-    );
   };
 
   return (
@@ -117,11 +116,9 @@ export const ModalGroup = props => {
 
   const [activeSubModal, setActiveSubModal] = useState(false);
   const [recordGroup, setRecordGroup] = useState({ ...recordFilter });
-  const [resultsFilterGroup, setResultsFilterGroup] = useState(resultsFilter);
   const [inputSub, setInputSub] = useState();
   const [currentItem, setCurrentItem] = useState();
   const [listName, setListName] = useState({});
-  const [count, setCount] = useState(0);
 
   /** Effects */
   useEffect(() => {
@@ -129,16 +126,15 @@ export const ModalGroup = props => {
   }, [item]);
 
   // useEffect(() => {
-
   useEffect(() => {
-    let recordTemp = { ...recordGroup };
-    const qs = recordTemp;
-    getResultFilter(qs, setResultsFilterGroup);
-  }, [recordGroup]);
-
-  useEffect(() => {
-    setCount(recordGroup[item.field] ? 1 : 0);
-  }, [recordGroup]);
+    if (resultsFilter.filters) {
+      let temp = { ...listName };
+      Object.keys(resultsFilter.filters).forEach(field => {
+        temp[field] = resultsFilter.filters[field].value;
+      });
+      setListName(temp);
+    }
+  }, [recordFilter]);
 
   /** Functions */
   const listRender = getListRender(item, filterConfig);
@@ -160,6 +156,7 @@ export const ModalGroup = props => {
   };
 
   const onReset = () => {
+    setListName({});
     let recordTemp = { ...recordGroup };
     delete recordTemp[item.field];
     item.dependents.forEach(id => {
@@ -171,12 +168,14 @@ export const ModalGroup = props => {
   return (
     <>
       <ModalHeader
-        label={item.group_name}
+        label={'Địa điểm'}
         setActive={setActive}
         onClose={() => setActive(false)}
+        isAll={true}
       />
 
       <ModalContent>
+        <h3>Chọn địa điểm</h3>
         <GroupWrapper>
           {listRender.map(item => (
             <GroupItem
@@ -187,13 +186,14 @@ export const ModalGroup = props => {
               setCurrentItem={setCurrentItem}
               setActiveSubModal={setActiveSubModal}
               recordFilter={recordGroup}
-              resultsFilterGroup={resultsFilterGroup}
+              listName={listName}
+              setListName={setListName}
             />
           ))}
         </GroupWrapper>
       </ModalContent>
 
-      <ModalFooter onSubmit={onSubmit} onReset={onReset} count={count} />
+      <ModalFooter onSubmit={onSubmit} onReset={onReset} />
 
       {activeSubModal && (
         <ModalMain

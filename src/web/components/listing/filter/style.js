@@ -2,8 +2,8 @@ import { Constant } from '@/resources';
 import { useEffect, useState } from 'react';
 import { getResultFilter } from '../style';
 import { device } from '@/styles/break-points';
-
-const { styled } = require('styled-components');
+import { styled } from 'styled-components';
+import { useAppContext } from '@/context';
 
 export const FilterWrapper = styled.div`
   display: flex;
@@ -61,12 +61,18 @@ const FilterMainWrapper = styled.div`
     color: #0C7699;
     border: 1px solid #A1D6E7;
   `}
+
+  ${device.down.md`
+    width: 64px;
+    height: 32px;
+  `}
 `;
 
 const FilterIcon = styled.div`
   background: url('/icons/filter-icon.svg') center center no-repeat;
   width: 20px;
   height: 20px;
+  padding: 10px;
 
   ${props =>
     props.count &&
@@ -88,6 +94,7 @@ const FilterSubWrapper = styled.div`
 
   ${device.down.md`
     width: 270px;
+    height: 32px;
   `}
 `;
 
@@ -119,9 +126,9 @@ export const FilterContainer = styled.div`
   background-color: var(--state-white);
   padding: 12px 0px 12px 0px;
 
-  ${device.down.md`
+  ${device.down.lg`
     padding: 8px;
-  `}
+  `};
 `;
 
 export const CountRecordStyle = styled.span`
@@ -143,12 +150,16 @@ export const CountRecordStyle = styled.span`
 
 export const FilterMain = props => {
   const { handleClick, count } = props;
+  const {
+    state: { common }
+  } = useAppContext();
 
   return (
     <>
       <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
         <FilterIcon count={count ? true : false}></FilterIcon>
-        <span>Bộ lọc</span>
+        {common.isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
+
         {count == 0 ? null : <CountRecordStyle>{count}</CountRecordStyle>}
       </FilterMainWrapper>
     </>
@@ -184,7 +195,7 @@ export const FilterSub = props => {
       <FilterSubWrapper onClick={handleClick}>
         <FilterSubContent>
           <LocationIcon />
-          <span>Đặc điểm: </span>
+          <span>Địa điểm: </span>
           {label ? label : 'Toàn quốc'}
         </FilterSubContent>
 
@@ -297,7 +308,7 @@ export const updateLabel = (
   if (typeof filters !== 'undefined' && filters[item.field]) {
     v = filters[item.field].value;
     if (
-      item.input == Constant.filters.field.district &&
+      item.input == Constant.filters.input.group &&
       recordFilter &&
       listFilter
     ) {
@@ -309,18 +320,6 @@ export const updateLabel = (
     }
   }
   if (setLabel) setLabel(v);
-  if (
-    item.field == Constant.filters.field.sort &&
-    !recordFilter[Constant.filters.field.sort]
-  ) {
-    setLabel(item.items[0].name);
-  }
-
-  if (item.field == Constant.filters.field.salary) {
-    if (recordFilter.salary?.name) {
-      setLabel(recordFilter.salary.name);
-    }
-  }
 
   return v;
 };

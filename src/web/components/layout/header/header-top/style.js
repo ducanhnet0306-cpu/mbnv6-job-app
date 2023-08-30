@@ -10,11 +10,9 @@ export const HeaderTopWrapper = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 16px 40px;
-  height: 80px;
 
   @media (max-width: ${size.lg}px) {
-    height: 50px;
-    padding: 0 16px;
+    padding: 16px 12px;
     justify-content: ${props =>
       props.config.mobile.header.showSearch ||
       props.config.mobile.header.showBack
@@ -27,7 +25,6 @@ const LogoWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: start;
-  height: 100%;
 
   ${device.down.lg`
     a, img {
@@ -45,8 +42,8 @@ export const Logo = () => {
           src={Resources.icon.logo}
           alt="Mua bán bất động sản"
           title="Mua bán bất động sản"
-          width={252}
-          height={42}
+          width={180}
+          height={30}
           unoptimized={true}
           priority={true}
         />
