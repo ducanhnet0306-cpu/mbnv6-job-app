@@ -6,12 +6,12 @@ const DynamicHeaderMobile = dynamic(() => import('../header/header-mobile'), {
   ssr: false
 });
 
-const Header = ({ config, menuConfig }) => {
+const Header = ({ config, menuConfig, filterValues }) => {
   return (
     <>
       <HeaderWrapper config={config}>
         <HeaderMain config={config}>
-          <HeaderTop config={config} />
+          <HeaderTop config={config} filterValues={filterValues} />
         </HeaderMain>
       </HeaderWrapper>
 

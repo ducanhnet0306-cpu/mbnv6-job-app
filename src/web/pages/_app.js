@@ -9,7 +9,7 @@ const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.p
 
 function MyApp({ Component, pageProps }) {
   const config = Component.config || defaultLayout;
-  const { menuConfig, footer } = pageProps;
+  const { menuConfig, footer, filterValues } = pageProps;
 
   return (
     <>
@@ -43,7 +43,12 @@ function MyApp({ Component, pageProps }) {
       </Head>
       <StyleSheetManager shouldForwardProp={isPropValid}>
         <AppProvider>
-          <Layout config={config} footer={footer} menuConfig={menuConfig}>
+          <Layout
+            config={config}
+            footer={footer}
+            menuConfig={menuConfig}
+            filterValues={filterValues}
+          >
             <Component {...pageProps} config={config} />
           </Layout>
         </AppProvider>
