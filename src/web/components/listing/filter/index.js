@@ -40,15 +40,17 @@ const settings = {
   infinite: false,
   speed: 500,
   slidesToShow: 3,
-  slidesToScroll: 3,
+  slidesToScroll: 2,
   variableWidth: true,
   arrows: true,
-  swipe: false,
+  swipe: true,
   responsive: [
     {
       breakpoint: 768,
       settings: {
-        arrows: false
+        arrows: false,
+        slidesToScroll: 1,
+        slidesToShow: 2
       }
     }
   ]

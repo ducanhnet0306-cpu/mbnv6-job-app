@@ -144,17 +144,10 @@ export const ModalSlider = props => {
     if (minValConvert == 0 && maxValConvert == 0) {
       delete recordTemp[item.field];
     } else {
-      if (minValConvert > maxValConvert) {
-        recordTemp[item.field] = {
-          min: parseInt(maxValConvert),
-          max: parseInt(minValConvert)
-        };
-      } else {
-        recordTemp[item.field] = recordTemp[item.field] = {
-          min: parseInt(minValConvert),
-          max: parseInt(maxValConvert)
-        };
-      }
+      recordTemp[item.field] = {
+        min: parseInt(minValConvert),
+        max: parseInt(maxValConvert)
+      };
     }
 
     setRecordFilter(recordTemp);
