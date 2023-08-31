@@ -85,7 +85,7 @@ export const InputWrapper = styled.div`
   }
 
   ${props => props.isDisable && 'cursor: not-allowed;'}
-  ${props => props.isDisable && 'background: #e3e3e5;'}
+  ${props => props.isDisable && 'background: #F4F3F6;'}
 `;
 
 export const InputPlaceholder = styled.span`

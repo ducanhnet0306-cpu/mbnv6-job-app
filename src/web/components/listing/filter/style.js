@@ -4,6 +4,7 @@ import { getResultFilter } from '../style';
 import { device } from '@/styles/break-points';
 import { styled } from 'styled-components';
 import { useAppContext } from '@/context';
+import { convertObjectToParam } from '@/utils/common';
 
 export const FilterWrapper = styled.div`
   display: flex;
@@ -29,6 +30,11 @@ export const FilterLeft = styled.div`
 export const FilterRight = styled.div`
   width: 100%;
   max-width: 578px;
+
+  .slick-arrow {
+    width: 32px !important;
+    height: 32px !important;
+  }
 `;
 
 export const FilterItemAccess = styled.div`
@@ -170,25 +176,18 @@ export const FilterSub = props => {
   const { handleClick, item, resultsFilter, recordFilter, filterConfig } =
     props;
 
-  const [resultsFilterSub, setResultsFilterSub] = useState(resultsFilter);
   const [label, setLabel] = useState('');
 
   useEffect(() => {
-    let recordTemp = { ...recordFilter };
-    const qs = recordTemp;
-    getResultFilter(qs, setResultsFilterSub);
-  }, [recordFilter]);
-
-  useEffect(() => {
     updateLabel(
-      resultsFilterSub?.filters,
+      resultsFilter?.filters,
       item,
       filterConfig,
       recordFilter,
       setLabel,
       true
     );
-  }, [resultsFilterSub, recordFilter]);
+  }, [resultsFilter, recordFilter]);
 
   return (
     <>
@@ -210,13 +209,11 @@ const SelectedWrapper = styled.div`
   position: relative;
   margin-right: 8px;
   background: #f4f3f6;
-  width: fit-content;
+  width: max-content;
   border-radius: 16px;
-
   display: flex;
   align-items: center;
   gap: 8px;
-
   padding: 9.5px 8px 9.5px 8px;
 `;
 
@@ -248,27 +245,18 @@ export const SelectedFilter = props => {
     filterConfig
   } = props;
 
-  const [resultsSelectedFilter, setResultsSelectedFilter] =
-    useState(resultsFilter);
   const [label, setLabel] = useState('');
-
-  /** Effects */
-  useEffect(() => {
-    let recordTemp = { ...recordFilter };
-    const qs = recordTemp;
-    getResultFilter(qs, setResultsSelectedFilter);
-  }, [recordFilter]);
 
   useEffect(() => {
     updateLabel(
-      resultsSelectedFilter?.filters,
+      resultsFilter?.filters,
       item,
       filterConfig,
       recordFilter,
       setLabel,
       true
     );
-  }, [resultsSelectedFilter, recordFilter]);
+  }, [resultsFilter, recordFilter]);
 
   //** Functions */
   const deleteRecordFilter = () => {

@@ -37,7 +37,7 @@ export const defaultLayout = {
   }
 };
 
-const Layout = ({ children, config, footer, menuConfig }) => {
+const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   const { dispatch } = useAppContext();
 
   function handleResize() {
@@ -64,7 +64,11 @@ const Layout = ({ children, config, footer, menuConfig }) => {
   return (
     <>
       <GlobalStyle isBgr={config.isBgr} />
-      <Header config={config} menuConfig={menuConfig} />
+      <Header
+        config={config}
+        menuConfig={menuConfig}
+        filterValues={filterValues}
+      />
       {children}
       {config.footer ? memoizedFooter : null}
       <Toast />

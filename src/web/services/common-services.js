@@ -1,6 +1,6 @@
 import { getCache } from './cache';
 import { publicApi } from './api';
-import { convertObjectToParam } from '@/utils/common';
+import queryString from 'query-string';
 
 export const commonServices = {
   getFooter: () => {
@@ -16,8 +16,7 @@ export const commonServices = {
     return getCache(url, () => publicApi(url));
   },
   getFilterValues: p => {
-    const qs = convertObjectToParam(p);
-    const url = `/job/v1/common/filter-values?${qs}`;
+    const url = `/job/v1/common/filter-values?${queryString.stringify(p)}`;
     return getCache(url, () => publicApi(url));
   }
 };

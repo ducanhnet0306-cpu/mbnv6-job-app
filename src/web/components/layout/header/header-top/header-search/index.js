@@ -3,18 +3,21 @@ import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
 import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
-import { searchServices } from '@/services';
+import { commonServices, searchServices } from '@/services';
+import { convertObjectToParam } from '@/utils/common';
 
 const limit = 6;
 
-const HeaderSearch = ({ config }) => {
+const HeaderSearch = ({ config, filterValues }) => {
   const {
     state: { common }
   } = useAppContext();
   const { isMobile } = common;
 
   const [isShowSearch, setIsShowSearch] = useState(false);
-  const [valueInput, setValueInput] = useState('');
+  const [valueInput, setValueInput] = useState(
+    filterValues?.filters?.q?.value || ''
+  );
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
 
@@ -61,6 +64,35 @@ const HeaderSearch = ({ config }) => {
     return null;
   };
 
+  const handleClickSearch = () => {
+    let keyword = valueInput;
+    keyword = (keyword ?? '').trim();
+    const obj = { id: 0, name: keyword };
+    selectFindingItem(obj);
+  };
+
+  const selectFindingItem = async item => {
+    if (item.url && item.url !== '') {
+      location.href = item.url;
+    } else {
+      let filters = { ...filterValues };
+      filters.q = item.name.replace(/<[^>]*>?/gm, '');
+
+      const resp = await commonServices.getFilterValues(
+        convertObjectToParam(filters)
+      );
+      if (resp.success) {
+        const result = resp.data;
+        let url = result.url;
+        if (result.query) {
+          url += '?' + result.query;
+        }
+
+        location.href = url;
+      }
+    }
+  };
+
   return (
     <SearchWrapper
       showSearchPC={config?.desktop?.header?.showSearch}
@@ -92,12 +124,13 @@ const HeaderSearch = ({ config }) => {
                   setCheck={setIsShowSearch}
                   isHaveInput={isHaveInput}
                   isListing={true}
+                  selectFindingItem={selectFindingItem}
                 />
               )}
             </>
           )}
         </SearchInput>
-        <SearchButton>
+        <SearchButton onClick={handleClickSearch}>
           <span>Tìm ngay</span>
           <img
             src="/icons/search-white.svg"
@@ -118,6 +151,7 @@ const HeaderSearch = ({ config }) => {
               setValueInput={setValueInput}
               listKeyword={listKeyword}
               isHaveInput={isHaveInput}
+              selectFindingItem={selectFindingItem}
             />
           )}
         </>

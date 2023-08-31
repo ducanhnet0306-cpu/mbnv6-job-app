@@ -79,7 +79,7 @@ export const getHash = hashStr => {
   return hash;
 };
 
-/** { cat: { id: 2 }} -> { cat: 2 }. */
+/** `{ cat: { id: 2, name: "abc" } } -> { cat: 2 }`. */
 export const convertFilterValues = p => {
   const resp = {};
   Object.keys(p).forEach(key => (resp[key] = p[key].id));
@@ -168,18 +168,18 @@ export const removeAccents = str => {
     .toLowerCase();
 };
 
-export const convertObjectToParam = records => {
+/** `{ salary: { min: 1, max: 5 }, cat: 3 } --> { salary: '1-5', cat: 3 }`. */
+export const convertObjectToParam = (records = {}) => {
   const keys = Object.keys(records);
+  const result = {};
   if (keys.length) {
-    return keys
-      .map(key =>
-        records[key] && typeof records[key] == 'object' && records[key].max
-          ? `${key}=${records[key].min}-${records[key].max}`
-          : `${key}=${encodeURIComponent(records[key])}`
-      )
-      .join('&');
+    keys.forEach(key =>
+      records[key] && typeof records[key] == 'object' && records[key].max
+        ? (result[key] = `${records[key].min}-${records[key].max}`)
+        : (result[key] = `${encodeURIComponent(records[key])}`)
+    );
   }
-  return '';
+  return result;
 };
 
 export const toastUnimplementFeature = () =>

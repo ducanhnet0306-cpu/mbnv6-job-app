@@ -37,15 +37,17 @@ ListingLevel1.config = {
   isBgr: true
 };
 
-ListingLevel1.getInitialProps = async ({ asPath }) => {
+ListingLevel1.getInitialProps = async ({ query }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterValues = {};
+  const { cat, ...queryParams } = query;
   const getFilterValuesResp = await commonServices.getFilterValues({
-    path: asPath
+    path: `/${cat}`,
+    ...queryParams
   });
   if (getFilterValuesResp.success) {
     filterValues = getFilterValuesResp.data || {};
