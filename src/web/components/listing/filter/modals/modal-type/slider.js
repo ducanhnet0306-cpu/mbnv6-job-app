@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { ModalFooter, ModalHeader } from '../style';
 import { styled } from 'styled-components';
 import { Constant } from '@/resources';
@@ -236,15 +236,14 @@ export const ModalSlider = props => {
 
         <ContentWrapper>
           {item.ranges.map((child, index) => (
-            <>
+            <Fragment key={index}>
               <CheckboxItem
-                key={child.id}
                 onClick={() => handleClick(index, child)}
                 className={isIndex == index && 'active'}
               >
                 <span>{child.name}</span>
               </CheckboxItem>
-            </>
+            </Fragment>
           ))}
         </ContentWrapper>
       </ContentSliderWrapper>

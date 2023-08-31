@@ -24,8 +24,8 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [check, setCheck] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
-  const [cityId, setCityId] = useState();
-  const [districtId, setDistrictId] = useState();
+  const [cityId, setCityId] = useState(0);
+  const [districtId, setDistrictId] = useState(0);
 
   //** Effect */
   useEffect(() => {
@@ -98,6 +98,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                   keyListSearch={listKeyword}
                   setCheck={setCheck}
                   isHaveInput={isHaveInput}
+                  isListing={false}
                 />
               </>
             )}

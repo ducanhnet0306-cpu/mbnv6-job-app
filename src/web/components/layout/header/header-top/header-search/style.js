@@ -71,6 +71,11 @@ export const SearchButton = styled.button`
   line-height: 23px;
   letter-spacing: 0em;
 
+  &:hover {
+    color: #fff;
+    background-color: #084ab9;
+  }
+
   .mobile-search-icon {
     display: none;
   }

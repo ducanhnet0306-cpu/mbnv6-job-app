@@ -12,7 +12,8 @@ const SearchDetail = props => {
     keyListSearch,
     setCheck,
     isHaveInput,
-    isListing
+    isListing,
+    selectFindingItem
   } = props;
 
   // /** Effect */
@@ -21,6 +22,9 @@ const SearchDetail = props => {
   const handleClick = value => {
     setCheck(false);
     setValueInput(value.name);
+    if (isListing) {
+      selectFindingItem(value);
+    }
   };
 
   return (

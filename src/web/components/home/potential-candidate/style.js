@@ -3,7 +3,7 @@ import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { toVnDate } from '@/utils/common';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { createRef, useEffect, useState } from 'react';
 import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
@@ -224,7 +224,7 @@ const JobExtend = styled.div`
 
 const JobTypesWrapper = styled.div`
   display: flex;
-  gap: 4px;
+  gap: ${props => props.gap}px;
   flex-wrap: wrap;
 
   font-size: 13px;
@@ -239,7 +239,7 @@ const JobTypesWrapper = styled.div`
 const JobTypeItem = styled.span`
   padding: 0 8px;
   border-radius: 4px;
-  height: 20px;
+  height: ${props => props.height}px;
   background-color: #ecedef;
   white-space: nowrap;
 `;
@@ -259,24 +259,28 @@ const Location = ({ location, user_id }) => (
   </LocationWrapper>
 );
 
-export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
-  const [jobName, setJobName] = useState('');
+const JobTypeConfig = {
+  maxItem: 5,
+  maxRow: 2,
+  itemHeight: 20,
+  itemGap: 4
+};
+
+const maxJobTypeHeight =
+  JobTypeConfig.itemHeight * JobTypeConfig.maxRow + JobTypeConfig.itemGap;
+
+export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
   const [location, setLocation] = useState([]);
+  const [jobTags, setJobTags] = useState([]);
+  const [overflow, setOverflow] = useState(false);
 
   useEffect(() => {
-    if (jobConfig) {
-      let jobName = '';
-      if (item.job_types?.length === 1) {
-        jobName = getJobName(item.job_types[0]);
-      } else if (item.job_types?.length > 1) {
-        jobName = `${getJobName(item.job_types[0])} và ${
-          item.job_types.length - 1
-        } ngành nghề khác`;
-      }
-
-      setJobName(jobName);
+    if (jobTypes && item) {
+      const jobs = item.job_types?.map(i => getJobItem(i)) || [];
+      setJobTags(jobs.slice(0, JobTypeConfig.maxItem));
+      setOverflow(jobs.length > JobTypeConfig.maxItem);
     }
-  }, [item, jobConfig]);
+  }, [item, jobTypes]);
 
   useEffect(() => {
     if (citiesConfig) {
@@ -284,10 +288,21 @@ export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
     }
   }, [item, citiesConfig]);
 
-  const getCityName = id => citiesConfig[id]?.name || id;
+  useEffect(() => {
+    if (jobTypesRef.current && jobTags.length > 0) {
+      const jobTypeInput = jobTypesRef.current;
+      const { offsetHeight: height } = jobTypeInput;
+      // Khi overflow thì xóa bớt 1 tag.
+      if (height > maxJobTypeHeight) {
+        setOverflow(true);
+        setJobTags(s => s.splice(0, jobTags.length - 1));
+      }
+    }
+  }, [jobTags]);
 
-  const getJobName = id =>
-    jobConfig.job_types.find(i => i.id === id)?.name || id;
+  const getCityName = id => citiesConfig[id]?.name || id;
+  const getJobItem = id => jobTypes.find(i => i.id === id);
+  const jobTypesRef = createRef(null);
 
   return (
     <PotentialCandidateCardWrapper>
@@ -312,7 +327,17 @@ export const PotentialCandidateItem = ({ item, jobConfig, citiesConfig }) => {
             </Link>
           </CandidateNameWrapper>
 
-          <Detail label="Ngành nghề" value={jobName} />
+          <JobTypesWrapper ref={jobTypesRef} gap={JobTypeConfig.itemGap}>
+            <span className="label">Ngành nghề:</span>
+            {jobTags.map(job => (
+              <JobTypeItem key={job.id} height={JobTypeConfig.itemHeight}>
+                {job.name}
+              </JobTypeItem>
+            ))}
+            {overflow && (
+              <JobTypeItem height={JobTypeConfig.itemHeight}>...</JobTypeItem>
+            )}
+          </JobTypesWrapper>
 
           <Age>
             <Detail label="Tuổi" value={item.age} />

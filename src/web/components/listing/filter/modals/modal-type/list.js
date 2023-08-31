@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { ModalHeader } from '../style';
 import { styled } from 'styled-components';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
@@ -206,13 +206,10 @@ export const ModalList = props => {
           </>
         )}
         {listSearch.map((child, index) => (
-          <>
+          <Fragment key={child.id}>
             {dataSearch.length > 10 ? (
               <>
-                <ImageWrapper
-                  key={child.id}
-                  onClick={() => handleClick(child, index)}
-                >
+                <ImageWrapper onClick={() => handleClick(child, index)}>
                   <Content
                     className={
                       recordFilter[item.field] == child.id
@@ -244,7 +241,6 @@ export const ModalList = props => {
             ) : (
               <CheckboxWrapper>
                 <CheckboxItem
-                  key={child.id}
                   onClick={() => handleClick(child, index)}
                   className={
                     recordFilter[item.field] == child.id
@@ -260,7 +256,7 @@ export const ModalList = props => {
                 </CheckboxItem>
               </CheckboxWrapper>
             )}
-          </>
+          </Fragment>
         ))}
       </ContentWrapper>
     </>
