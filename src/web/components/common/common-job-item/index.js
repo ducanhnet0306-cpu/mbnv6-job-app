@@ -3,15 +3,15 @@ import {
   Content,
   Cover,
   DesktopWrapper,
-  JobExtend,
   JobOverview,
   JobTitle,
   JobCardWrapper,
   RecruiterName,
   Salary,
-  TimeAndLocationItem,
-  TimeAndLocationWrapper,
-  FavoriteIconWrapper
+  FavoriteIconWrapper,
+  JobItemExtra,
+  ExtraItem,
+  Location
 } from './style';
 import { Resources } from '@/resources';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
@@ -46,32 +46,31 @@ const CommonJobItem = item => {
             <Salary>{item.price_display}</Salary>
           </JobOverview>
 
-          <RenderExtend className="only-desktop" item={item} />
+          <RenderExtend className="pc-only" item={item} />
         </Content>
       </DesktopWrapper>
 
-      <RenderExtend className="only-mobile" item={item} />
+      <RenderExtend className="mobile-only" item={item} />
     </JobCardWrapper>
   );
 };
 
 const RenderExtend = ({ item, className }) => (
-  <JobExtend className={className}>
-    <TimeAndLocationWrapper>
-      <TimeAndLocationItem>
-        <img src="/icons/clock.svg" width={16} height={16} />
-        <span>{item.publish_display}</span>
-      </TimeAndLocationItem>
+  <JobItemExtra className={className}>
+    <ExtraItem>
+      <img src="/icons/clock.svg" width={16} height={16} />
+      <span>{item.publish_display}</span>
+    </ExtraItem>
 
-      <TimeAndLocationItem>
-        <img src="/icons/location.svg" width={16} height={16} />
-        <span>{item.location}</span>
-      </TimeAndLocationItem>
-    </TimeAndLocationWrapper>
+    <Location>
+      <img src="/icons/location.svg" width={16} height={16} />
+      <span>{item.location}</span>
+    </Location>
+
     <FavoriteIconWrapper>
       <FavoriteClassifiedIcon id={item.id} />
     </FavoriteIconWrapper>
-  </JobExtend>
+  </JobItemExtra>
 );
 
 export default CommonJobItem;
