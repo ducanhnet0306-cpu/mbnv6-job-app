@@ -47,16 +47,20 @@ export const Cover = styled.div`
 export const DesktopWrapper = styled.div`
   display: flex;
   flex-direction: row;
-  gap: 8px;
-  flex: 1;
+  width: 100%;
 `;
 
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
-  flex: 1;
+  width: calc(100% - 118px);
   justify-content: space-between;
+  padding-left: 8px;
+
+  ${device.down.lg`
+    width: calc(100% - 86px);
+  `}
 `;
 
 export const JobOverview = styled.div`
@@ -103,39 +107,38 @@ export const Salary = styled.span`
   color: #d14200;
 `;
 
-export const JobExtend = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  &.only-desktop {
-    ${device.down.lg`
-      display: none;
-    `}
-  }
-
-  &.only-mobile {
-    ${device.up.lg`
-      display: none;
-    `}
-  }
-`;
-
-export const TimeAndLocationWrapper = styled.div`
+export const JobItemExtra = styled.div`
   display: flex;
   gap: 16px;
+
+  ${device.down.lg`
+    gap: 8px;
+  `}
 `;
 
-export const TimeAndLocationItem = styled.div`
+export const ExtraItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
-  font-size: 13px;
-  line-height: 19.5px;
-  color: #64646d;
+
+  span {
+    font-size: 13px;
+    line-height: 20px;
+    color: #64646d;
+    white-space: nowrap;
+  }
+`;
+
+export const Location = styled(ExtraItem)`
+  overflow: hidden;
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 `;
 
 export const FavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 2;
+  margin-left: auto;
 `;
