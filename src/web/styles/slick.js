@@ -1,5 +1,6 @@
 import { createGlobalStyle } from 'styled-components';
 import { Resources } from '../resources';
+import { device } from './break-points';
 
 const SlickStyle = createGlobalStyle`
 /* Slider */
@@ -29,6 +30,23 @@ const SlickStyle = createGlobalStyle`
   overflow: hidden;
   margin: 0;
   padding: 0;
+  
+  ${device.down.lg`
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 var(--state-white);
+    &::-webkit-scrollbar {
+      width: 0px;
+      height: 0px;
+    }
+    &::-webkit-scrollbar-track {
+      background: var(--state-white);
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--state-white);
+      border: 0;
+    }
+  `}
 }
 .slick-list:focus {
   outline: none;
@@ -48,9 +66,7 @@ const SlickStyle = createGlobalStyle`
   top: 0;
   left: 0;
 
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
+  display: flex;
 }
 .slick-track:before,
 .slick-track:after {
