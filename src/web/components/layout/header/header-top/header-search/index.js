@@ -103,7 +103,6 @@ const HeaderSearch = ({ config, filterValues }) => {
     <SearchWrapper
       showSearchPC={config?.desktop?.header?.showSearch}
       showSearchMobile={config?.mobile?.header?.showSearch}
-      s
     >
       <SearchInner>
         <SearchInput>
