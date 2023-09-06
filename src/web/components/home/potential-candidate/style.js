@@ -208,20 +208,6 @@ const Age = styled.div`
   `}
 `;
 
-const JobExtend = styled.div`
-  &.only-desktop {
-    ${device.down.lg`
-      display: none;
-    `}
-  }
-
-  &.only-mobile {
-    ${device.up.lg`
-      display: none;
-    `}
-  }
-`;
-
 const JobTypesWrapper = styled.div`
   display: flex;
   gap: ${props => props.gap}px;
@@ -242,6 +228,10 @@ const JobTypeItem = styled.span`
   height: ${props => props.height}px;
   background-color: #ecedef;
   white-space: nowrap;
+`;
+
+const LocatonDesktop = styled.div`
+  margin-top: auto;
 `;
 
 const LocationWrapper = styled.div`
@@ -345,15 +335,15 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
             <Detail label="Ngày cập nhật" value={toVnDate(item.changed_at)} />
           </Age>
 
-          <JobExtend className="only-desktop">
+          <LocatonDesktop className="pc-only">
             <Location location={location} user_id={item.user_id} />
-          </JobExtend>
+          </LocatonDesktop>
         </Content>
       </DesktopWrapper>
 
-      <JobExtend className="only-mobile">
+      <div className="mobile-only">
         <Location location={location} user_id={item.user_id} />
-      </JobExtend>
+      </div>
     </PotentialCandidateCardWrapper>
   );
 };
