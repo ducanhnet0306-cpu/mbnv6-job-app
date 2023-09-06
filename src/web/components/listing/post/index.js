@@ -17,6 +17,7 @@ import { SplitLine } from '@/components/common';
 import { numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { Constant } from '@/resources';
+import { SortItems } from '@/utils/listing';
 
 const QuickLinkCreateCVIndex = 9;
 
@@ -67,16 +68,16 @@ const ListingPosting = ({
   sortBy,
   onChangeSort
 }) => {
-  const [sorts, setSorts] = useState([]);
+  const [sorts, setSorts] = useState(SortItems);
 
-  useEffect(() => {
-    if (filterConfig?.filters) {
-      const sortFieldId = filterConfig?.fields[Constant.filters.field.sort];
-      if (sortFieldId > 0) {
-        setSorts(filterConfig.filters[sortFieldId]?.items || []);
-      }
-    }
-  }, [filterConfig]);
+  // useEffect(() => {
+  //   if (filterConfig?.filters) {
+  //     const sortFieldId = filterConfig?.fields[Constant.filters.field.sort];
+  //     if (sortFieldId > 0) {
+  //       setSorts(filterConfig.filters[sortFieldId]?.items || []);
+  //     }
+  //   }
+  // }, [filterConfig]);
 
   const top10Classifieds = classifieds.slice(0, QuickLinkCreateCVIndex);
   const restClassifieds = classifieds.slice(QuickLinkCreateCVIndex + 1);
