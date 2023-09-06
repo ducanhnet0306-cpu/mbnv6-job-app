@@ -22,11 +22,15 @@ const QuickLinkCreateCVIndex = 9;
 
 export const SpecialJob = ({ specials }) =>
   specials?.length > 0 && (
-    <SpecialJobWrapper>
-      {specials.map(item => (
-        <SpecialJobItem key={item.id} {...item} />
-      ))}
-    </SpecialJobWrapper>
+    <>
+      <SpecialJobWrapper>
+        {specials.map(item => (
+          <SpecialJobItem key={item.id} {...item} />
+        ))}
+      </SpecialJobWrapper>
+
+      <SplitLine heightMobile={8} heightDesktop={8} />
+    </>
   );
 
 export const Similar = ({ similars = [] }) => {
@@ -98,8 +102,6 @@ const ListingPosting = ({
       </SortByWrapper>
 
       <SpecialJob specials={specials} />
-
-      <SplitLine heightMobile={8} heightDesktop={8} />
 
       <JobListWrapper>
         {top10Classifieds.map((item, index) => (
