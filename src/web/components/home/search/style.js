@@ -5,7 +5,7 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
-  height: 320px;
+  height: 380px;
   background-image: url(${props => props.cover});
   background: url(${props => props.cover}) no-repeat;
   background-size: cover;
