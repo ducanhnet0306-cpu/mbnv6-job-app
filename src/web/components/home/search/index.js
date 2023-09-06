@@ -13,7 +13,7 @@ import {
 import Link from 'next/link';
 import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
-import { searchServices } from '@/services';
+import { commonServices, searchServices } from '@/services';
 
 const limit = 5;
 
@@ -70,10 +70,20 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     setInput(e.target.value);
   };
 
-  const handleSearch = () => {
-    router.push(
-      `${Resources.pages.listing}?q=${input}&city_id=${cityId}&district_id=${districtId}`
-    );
+  const handleSearch = async () => {
+    const res = await commonServices.getFilterValues({
+      q: input,
+      city_id: cityId,
+      district_id: districtId
+    });
+    if (res.success) {
+      let url = res.data.url;
+      if (res.data.query) {
+        url += `?q=${res.data.query}`;
+      }
+
+      router.push(url);
+    }
   };
 
   return (
