@@ -15,7 +15,7 @@ import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
 import { searchServices } from '@/services';
 
-const limit = 6;
+const limit = 5;
 
 const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const router = useRouter();

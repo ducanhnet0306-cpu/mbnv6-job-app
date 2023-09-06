@@ -6,7 +6,7 @@ import SearchDetail from './search-detail';
 import { commonServices, searchServices } from '@/services';
 import { convertObjectToParam } from '@/utils/common';
 
-const limit = 6;
+const limit = 5;
 
 const HeaderSearch = ({ config, filterValues }) => {
   const {

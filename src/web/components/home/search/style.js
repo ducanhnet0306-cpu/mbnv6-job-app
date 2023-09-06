@@ -156,10 +156,10 @@ const LocationItem = styled.div`
   transition: all 0.25s linear;
 
   :hover {
-    color: #5cb3ff;
+    color: #003a9b;
   }
 
-  color: ${props => (props.active ? '#5cb3ff' : '#000')};
+  color: ${props => (props.active ? '#003A9B' : '#000')};
 `;
 
 const DistrictsItem = styled.div`
@@ -172,13 +172,13 @@ const DistrictsItem = styled.div`
   transition: all 0.25s linear;
 
   &:hover {
-    color: #5cb3ff;
+    color: #003a9b;
   }
 
   ${({ active }) =>
     active
       ? css`
-          color: #5cb3ff;
+          color: #003a9b;
         `
       : css`
           color: black;
