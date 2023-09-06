@@ -47,7 +47,9 @@ export const ModalInputSearch = props => {
     listKeyword,
     isHaveInput,
     valueInput,
-    selectFindingItem
+    isListing,
+    selectFindingItem,
+    handleKeyDown
   } = props;
 
   const [isShowSuggest, setIsShowSuggest] = useState(false);
@@ -87,6 +89,7 @@ export const ModalInputSearch = props => {
             onChange={onChangeInput}
             onFocus={onFocusInput}
             onBlur={onBlurInput}
+            onKeyDown={handleKeyDown}
           />
 
           {isShowSuggest && (
@@ -96,6 +99,7 @@ export const ModalInputSearch = props => {
                 setCheck={setIsShowSuggest}
                 isHaveInput={isHaveInput}
                 keyListSearch={listKeyword}
+                isListing={isListing}
                 selectFindingItem={selectFindingItem}
               />
             </>

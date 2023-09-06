@@ -93,6 +93,12 @@ const HeaderSearch = ({ config, filterValues }) => {
     }
   };
 
+  const handleKeyDown = e => {
+    if (e.key === 'Enter') {
+      handleClickSearch();
+    }
+  };
+
   return (
     <SearchWrapper
       showSearchPC={config?.desktop?.header?.showSearch}
@@ -113,6 +119,7 @@ const HeaderSearch = ({ config, filterValues }) => {
             value={valueInput}
             onFocus={onFocusInput}
             onBlur={!isMobile ? onBlurInput : () => {}}
+            onKeyDown={handleKeyDown}
           />
 
           {!isMobile && (
@@ -151,7 +158,9 @@ const HeaderSearch = ({ config, filterValues }) => {
               setValueInput={setValueInput}
               listKeyword={listKeyword}
               isHaveInput={isHaveInput}
+              isListing={true}
               selectFindingItem={selectFindingItem}
+              handleKeyDown={handleKeyDown}
             />
           )}
         </>
