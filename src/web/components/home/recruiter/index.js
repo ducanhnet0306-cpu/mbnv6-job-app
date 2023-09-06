@@ -1,4 +1,3 @@
-import { Container } from '@/components/common';
 import {
   RecruiterItem,
   RecruiterList,
@@ -7,7 +6,6 @@ import {
   RecrutierListWrapper,
   Divider
 } from './style';
-import { numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
@@ -35,30 +33,28 @@ const Recruiter = ({ title, items, total }) => {
   const nextTotal = total - recruiters.length;
 
   return (
-    <Container>
-      <RecruiterWrapper>
-        <RecrutierListWrapper>
-          <RecruiterTitle>
-            <h2>{title}</h2>
-          </RecruiterTitle>
+    <RecruiterWrapper>
+      <RecrutierListWrapper>
+        <RecruiterTitle>
+          <h2>{title}</h2>
+        </RecruiterTitle>
 
-          <Divider />
+        <Divider />
 
-          <RecruiterList>
-            {recruiters?.map(item => (
-              <RecruiterItem key={item.id} {...item} />
-            ))}
-          </RecruiterList>
-        </RecrutierListWrapper>
+        <RecruiterList>
+          {recruiters?.map(item => (
+            <RecruiterItem key={item.id} {...item} />
+          ))}
+        </RecruiterList>
+      </RecrutierListWrapper>
 
-        {nextTotal > 0 && (
-          <ViewMoreButton>
-            {`Xem thêm doanh nghiệp`}
-            <img src="/icons/arrow-right-green.svg" />
-          </ViewMoreButton>
-        )}
-      </RecruiterWrapper>
-    </Container>
+      {nextTotal > 0 && (
+        <ViewMoreButton>
+          {`Xem thêm doanh nghiệp`}
+          <img src="/icons/arrow-right-green.svg" />
+        </ViewMoreButton>
+      )}
+    </RecruiterWrapper>
   );
 };
 
