@@ -35,6 +35,11 @@ export const FilterRight = styled.div`
     width: 32px !important;
     height: 32px !important;
   }
+
+  .slick-track {
+    display: flex !important;
+    margin: 0 !important;
+  }
 `;
 
 export const FilterItemAccess = styled.div`
