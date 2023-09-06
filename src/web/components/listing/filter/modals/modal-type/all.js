@@ -1,11 +1,13 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Ability, FilterItem, ModalFooter, ModalHeader, Sort } from '../style';
+import { ModalFooter, ModalHeader, Sort } from '../style';
 import { styled } from 'styled-components';
 import ModalMain from '..';
 import { getResultFilter } from '@/components/listing/style';
 import { device } from '@/styles/break-points';
 import { convertObjectToParam } from '@/utils/common';
 import { SortItems } from '@/utils/listing';
+import { InputItem, InputOption } from '@/components/common/form';
+import { Title } from '@/components/common/form/style';
 
 const fieldRenderBox = ['job_type', 'contract_type', 'salary'];
 const fieldRenderItem = ['experience', 'gender', 'education'];
@@ -20,13 +22,6 @@ const Wrapper = styled.ul`
   ${device.down.md`
     max-height: 70vh;
   `}
-`;
-
-const Title = styled.div`
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 22.5px;
-  padding-bottom: ${props => (props.isPadding ? '16px;' : '5px;')};
 `;
 
 export const ModalAll = props => {
@@ -46,6 +41,7 @@ export const ModalAll = props => {
   const [recordFilterTotal, setRecordFilterTotal] = useState(recordFilter);
   const [resultsFilterTotal, setResultsFilterTotal] = useState(resultsFilter);
   const [countTotal, setCountTotal] = useState(0);
+  const [isIndex, setIsIndex] = useState(0);
 
   const listFilterAll = filterConfig.filters;
 
@@ -77,7 +73,7 @@ export const ModalAll = props => {
 
     if (fieldRenderBox.includes(item.field)) {
       return (
-        <FilterItem
+        <InputOption
           key={id}
           listFilterAll={listFilterAll}
           item={item}
@@ -97,7 +93,7 @@ export const ModalAll = props => {
         <Fragment key={id}>
           <Title>{item.label}</Title>
 
-          <Ability
+          <InputItem
             key={id}
             data={item?.items}
             recordFilterTotal={recordFilterTotal}
@@ -112,12 +108,15 @@ export const ModalAll = props => {
       return (
         <Fragment key={id}>
           <Title>{item.label}</Title>
+
           <Sort
             key={id}
             data={SortItems}
             recordFilterTotal={recordFilterTotal}
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
+            isIndex={isIndex}
+            setIsIndex={setIsIndex}
           />
         </Fragment>
       );
@@ -140,6 +139,7 @@ export const ModalAll = props => {
       }
     });
     setRecordFilterTotal(temp);
+    setIsIndex(0);
   };
 
   return (
