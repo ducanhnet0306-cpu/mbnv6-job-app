@@ -141,6 +141,8 @@ const Cover = styled.div`
   border: solid 1px transparent;
   background-clip: padding-box;
   border-radius: 2px;
+  width: 172px;
+  height: 138px;
 
   &::before {
     content: '';
