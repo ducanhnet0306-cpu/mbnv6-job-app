@@ -211,12 +211,22 @@ export const ButtonRouting = styled.button`
   font-weight: 700;
   font-size: 15px;
   line-height: 22.5px;
+
+  &:hover {
+    background-color: #0671cacc;
+    border-color: #0671cacc;
+  }
 `;
 
-export const OutlineButtonRouting = styled(ButtonRouting)`
-  border-color: rgba(0, 0, 0, 0.2);
-  background-color: #ffffff;
+export const LoginButton = styled(ButtonRouting)`
+  border-color: #00000033;
+  background-color: #fff;
   color: #212325;
+
+  &:hover {
+    background-color: #00000026;
+    border-color: #00000026;
+  }
 `;
 
 export const ButtonWrapper = styled.div`
