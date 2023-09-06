@@ -1,0 +1,216 @@
+import { useEffect, useState } from 'react';
+import { loadFavoriteClassifieds } from '@/utils/favorites';
+import { Breadcrumb, Container, SplitLine } from '../common';
+import Meta from '../common/seo/meta';
+import SlickStyle from '@/styles/slick';
+import {
+  ListingContent,
+  ListingMain,
+  ListingSidebar,
+  ListingTitleWrapper
+} from './style';
+import { Constant } from '@/resources';
+import ClassifiedNote from './note';
+import ListingPosting, { Similar, SpecialJob } from './post';
+import ListingQuickLink from './quicklink';
+import SEO from '../common/seo';
+import ListingTag from './tag';
+import ListingLink from './link';
+import Filter from './filter';
+import { classifiedServices, commonServices, getApiResp } from '@/services';
+import {
+  convertObjectToObjectByID,
+  convertObjectToParam
+} from '@/utils/common';
+import { useRouter } from 'next/router';
+
+const getUrl = f => {
+  return f.url + (f.query !== '' && !f.filters.tag_id ? '?' + f.query : '');
+};
+
+const ListingBase = props => {
+  loadFavoriteClassifieds();
+  const router = useRouter();
+
+  const { filterValues, classified, quicklink, specials, seo, filterConfig } =
+    props;
+
+  /* Config */
+  const [currentId, setCurrentId] = useState(props.id);
+
+  /* Classified */
+  const [classifiedList, setClassifiedList] = useState(classified);
+  const [specialList, setSpecialList] = useState(specials);
+
+  const [seoData, setSeoData] = useState(seo);
+  const [quickLinks, setQuickLinks] = useState(quicklink);
+
+  /* Record filter */
+  const [offset, setOffset] = useState(Constant.pagination.limit);
+  const [filters, setFilters] = useState(
+    convertObjectToObjectByID(filterValues?.filters)
+  );
+  const [currentFilterValues, setCurrentFilterValues] = useState(
+    filterValues ?? {
+      url: '',
+      query: '',
+      filters: {},
+      links: [],
+      breadcrumbs: []
+    }
+  );
+
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (props.id && props.id !== currentId) {
+      setCurrentId(props.id);
+      setClassifiedList(classified);
+      setSpecialList(specials);
+      setSeoData(seo);
+      setQuickLinks(quicklink);
+
+      setFilters(convertObjectToObjectByID(filterValues?.filters));
+      setCurrentFilterValues(filterValues);
+    }
+  }, [props.id]);
+
+  const tagId = currentFilterValues?.filters?.tag_id || 0;
+  const hasClassified = classifiedList.total > 0;
+
+  const showTags = hasClassified && currentFilterValues.tags?.length > 0;
+
+  const showLinks =
+    hasClassified &&
+    !showTags &&
+    tagId == 0 &&
+    currentFilterValues.links?.length > 0;
+
+  if (props.notfound) {
+    return (
+      <Container>
+        <ClassifiedNote status="404" />
+      </Container>
+    );
+  }
+
+  const onViewMore = async () => {
+    setLoading(true);
+    const params = { ...filters, offset, limit: Constant.pagination.limit };
+    const resp = await getApiResp(classifiedServices.getClassifieds, params);
+    if (resp?.items) {
+      setOffset(offset + Constant.pagination.limit);
+      setClassifiedList({
+        total: resp.total,
+        items: [...classifiedList.items, ...resp.items]
+      });
+    }
+    setLoading(false);
+  };
+
+  const onFilterChanged = async filter => {
+    setFilters(filter);
+
+    const filterValuesResp = await getApiResp(
+      commonServices.getFilterValues,
+      convertObjectToParam(filter)
+    );
+    if (
+      filterValuesResp &&
+      filterValuesResp.key_query != currentFilterValues.key_query
+    ) {
+      setOffset(Constant.pagination.offset);
+      const newUrl = getUrl(filterValuesResp);
+      router.push(newUrl, undefined, { shallow: false, scroll: true });
+    }
+  };
+
+  const onChangeSort = sortBy => {
+    onFilterChanged({ ...filters, sort: sortBy });
+  };
+
+  const empty = classifiedList.items.length === 0;
+
+  return (
+    <>
+      <Meta {...seoData} />
+
+      <SlickStyle />
+
+      <Filter
+        filterConfig={filterConfig}
+        recordFilter={filters}
+        setRecordFilter={onFilterChanged}
+        resultsFilter={currentFilterValues}
+      />
+
+      <Container>
+        <Breadcrumb
+          data={currentFilterValues.breadcrumbs}
+          layoutStyle={Constant.layout.style.common}
+        />
+
+        <ListingTitleWrapper>
+          <h2>{seoData?.title || ''}</h2>
+        </ListingTitleWrapper>
+
+        <SplitLine heightMobile={12} heightDesktop={18} />
+
+        <ListingContent>
+          <ListingMain>
+            {showTags && <ListingTag items={currentFilterValues.tags} />}
+
+            {showLinks && (
+              <ListingLink
+                items={currentFilterValues.links}
+                filters={currentFilterValues.filters}
+              />
+            )}
+
+            {empty ? (
+              <>
+                <ClassifiedNote status="empty" />
+                <SpecialJob specials={specialList.items} />
+                <Similar similars={classifiedList.similars} />
+              </>
+            ) : (
+              <>
+                <ListingPosting
+                  classifieds={classifiedList.items}
+                  similars={classifiedList.similars}
+                  total={classifiedList.total}
+                  specials={specialList.items}
+                  onViewMore={onViewMore}
+                  loading={loading}
+                  sortBy={
+                    currentFilterValues?.filters[Constant.filters.field.sort] ||
+                    0
+                  }
+                  filterConfig={filterConfig}
+                  onChangeSort={onChangeSort}
+                />
+              </>
+            )}
+          </ListingMain>
+
+          <ListingSidebar>
+            <ListingQuickLink quicklink={quickLinks} />
+          </ListingSidebar>
+        </ListingContent>
+
+        <SplitLine heightMobile={12} heightDesktop={22} />
+
+        <SEO data={seoData} />
+
+        <SplitLine heightMobile={14} heightDesktop={30} />
+      </Container>
+    </>
+  );
+};
+
+ListingBase.defaultProps = {
+  classified: { total: 0, items: [] },
+  specials: { total: 0, items: [] }
+};
+
+export default ListingBase;

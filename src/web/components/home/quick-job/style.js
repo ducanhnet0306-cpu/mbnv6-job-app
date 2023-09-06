@@ -1,7 +1,7 @@
-import styled from "styled-components";
-import Link from "next/link";
-import { device } from "@/styles/break-points";
-import { numberWithDots } from "@/utils/common";
+import styled from 'styled-components';
+import Link from 'next/link';
+import { device } from '@/styles/break-points';
+import { numberWithDots } from '@/utils/common';
 
 export const QuickJobContainer = styled.div`
   display: flex;
@@ -78,9 +78,10 @@ const JobDescription = styled.div`
   flex-direction: column;
   gap: 4px;
   justify-content: center;
+  text-align: center;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -88,11 +89,9 @@ const JobDescription = styled.div`
 `;
 
 const JobItemTitle = styled.span`
-  display: flex;
   font-size: 15px;
   font-weight: 700;
   line-height: 22.5px;
-  text-align: center;
 
   ${device.down.lg`
     font-size: 14px;
@@ -112,14 +111,17 @@ const JobItemCount = styled.span`
   `}
 `;
 
-export const QuickJobItem = ({ icon_url, title, jobCount, url }) => (
-  <JobItemWrapper>
-    <img src={icon_url} />
-    <JobDescription>
-      <Link href={url}>
-        <JobItemTitle>{title}</JobItemTitle>
-      </Link>
-      <JobItemCount>{numberWithDots(jobCount)} công việc</JobItemCount>
-    </JobDescription>
-  </JobItemWrapper>
-);
+export const QuickJobItem = ({ item }) => {
+  const iconUrl = `/icons/category-${item.id}.svg`;
+  return (
+    <JobItemWrapper>
+      <img src={iconUrl} alt="icon" />
+      <JobDescription>
+        <Link href={item.url}>
+          <JobItemTitle>{item.name}</JobItemTitle>
+        </Link>
+        <JobItemCount>{numberWithDots(item.total)} công việc</JobItemCount>
+      </JobDescription>
+    </JobItemWrapper>
+  );
+};

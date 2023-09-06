@@ -1,13 +1,12 @@
-import { displayMobile, displayPC } from "components/common";
-import styled from "styled-components";
-import { device } from "styles/break-points";
+import { displayMobile, displayPC } from 'components/common';
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
 
 export const SearchWrapper = styled.div`
   display: none;
 
-  ${props => (props.config.desktop.header.showSearch ? displayPC : null)}
-  ${props =>
-    props.config.mobile.header.showSearch ? displayMobile : null}
+  ${props => (props.showSearchPC ? displayPC : null)}
+  ${props => (props.showSearchMobile ? displayMobile : null)}
 `;
 
 export const SearchInner = styled.div`
@@ -20,6 +19,7 @@ export const SearchInner = styled.div`
 `;
 
 export const SearchInput = styled.div`
+  position: relative;
   display: flex;
   gap: 8px;
   padding: 6px 16px;
@@ -28,8 +28,9 @@ export const SearchInput = styled.div`
   border-radius: 4px 0px 0px 4px;
 
   input {
+    height: 100%;
     width: 100%;
-    color: #b1b3b5;
+    color: #000000;
     font-size: 16px;
     font-weight: 400;
     line-height: 22px;
@@ -62,7 +63,7 @@ export const SearchButton = styled.button`
   padding: 8px 16px;
   border: solid 1px #ecedef;
   border-radius: 0px 4px 4px 0px;
-  color: #084ab9;
+  color: var(--default);
   background-color: #fff;
 
   font-size: 15px;
@@ -70,12 +71,17 @@ export const SearchButton = styled.button`
   line-height: 23px;
   letter-spacing: 0em;
 
+  &:hover {
+    color: #fff;
+    background-color: #084ab9;
+  }
+
   .mobile-search-icon {
     display: none;
   }
 
   ${device.down.md`
-    background-color: #084ab9;
+    background-color: var(--default);
     width: 41px;
     padding: 0;
 

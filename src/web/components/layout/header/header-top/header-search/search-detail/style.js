@@ -1,0 +1,53 @@
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+
+export const ItemSearchContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  h3 {
+    color: #0c7699;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 16px 5px 16px;
+  }
+`;
+
+export const ItemSearch = styled.span`
+  display: block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22.5px;
+  cursor: pointer;
+  &:hover {
+    background-color: #dbeeff;
+    border-radius: 8px;
+  }
+
+  ${device.down.md`
+    font-size: 14px;
+    line-height: 21px;
+  `}
+`;
+
+export const LineHR = styled.div`
+  border-bottom: 1px solid #dddde3;
+`;
+
+export const SearchContainer = styled.div`
+  width: 100%;
+  position: absolute;
+  top: 56px;
+  left: 0;
+  background-color: white;
+  border-top: none;
+  border-radius: 8px;
+  box-shadow: 0px 1px 4px 0px #00000033;
+  z-index: 50;
+
+  ${props => props.isListing && 'top: 50px;'}
+
+  ${device.down.lg`
+    top: 45px;
+  `}
+`;

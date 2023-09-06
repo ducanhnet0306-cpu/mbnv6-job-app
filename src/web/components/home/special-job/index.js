@@ -1,71 +1,64 @@
-import { Container } from "@/components/common";
 import {
-  SpecialJobBackground,
-  SpecialJobContent,
   SpecialJobItem,
   SpecialJobList,
-  SpecialJobListWrapper,
   SpecialJobTitle,
-  SpecialJobViewMore
-} from "./style";
-import BackgroundImageStatic from "@/components/common/background-image";
-import { numberWithDots } from "@/utils/common";
-import { useState } from "react";
-import { jobServices } from "@/services";
+  SpecialJobViewMore,
+  SpecialJobWrapper
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import { useState } from 'react';
+import { classifiedServices } from '@/services';
+import { Constant } from '@/resources';
 
-const SpecialJob = ({ initSpecialJobs }) => {
+const SpecialJob = ({ data }) => {
+  const [loading, setLoading] = useState(false);
+
   const [specialJobs, setSpecialJobs] = useState(
-    initSpecialJobs || { items: [], next_total: 0 }
+    data || { items: [], next_total: 0 }
   );
 
   const onViewMore = async () => {
-    const resp = await jobServices.getSpecialJobs({
+    setLoading(true);
+
+    const resp = await classifiedServices.getSpecials({
       offset: specialJobs.items.length,
-      limit: 10
+      limit: 10,
+      category_id: Constant.catId
     });
-    setSpecialJobs({
-      next_total: resp.next_total,
-      items: [...specialJobs.items, ...resp.items]
-    });
+    if (resp.success) {
+      setSpecialJobs({
+        next_total: resp.data.next_total,
+        items: [...specialJobs.items, ...resp.data.items]
+      });
+    }
+
+    setLoading(false);
   };
 
   const { items, next_total } = specialJobs;
 
   return (
-    <Container>
-      <SpecialJobBackground />
+    <SpecialJobWrapper>
+      <SpecialJobTitle>
+        <h2>Việc làm nổi bật</h2>
+        <img src="/icons/special-job.svg" width={32} height={32} />
+      </SpecialJobTitle>
 
-      <SpecialJobContent>
-        <SpecialJobTitle>
-          <h2>Việc làm nổi bật</h2>
-          <BackgroundImageStatic
-            widthSize="32px"
-            heightSize="32px"
-            position="-1110px -19px"
-          />
-        </SpecialJobTitle>
+      <SpecialJobList>
+        {items.map(item => (
+          <SpecialJobItem key={item.id} {...item} />
+        ))}
+      </SpecialJobList>
 
-        <SpecialJobListWrapper>
-          <SpecialJobList>
-            {items.map(item => (
-              <SpecialJobItem key={item.id} {...item} />
-            ))}
-          </SpecialJobList>
-
-          {next_total > 0 && (
-            <SpecialJobViewMore onClick={onViewMore}>
-              {`Xem thêm ${numberWithDots(next_total)} tin`}
-
-              <BackgroundImageStatic
-                widthSize="24px"
-                heightSize="24px"
-                position="-18px -16px"
-              />
-            </SpecialJobViewMore>
+      {next_total > 0 && (
+        <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
+          {`Xem thêm ${numberWithDots(next_total)} tin`}
+          {!loading && (
+            <img src="/icons/special-down.svg" width={24} height={24} />
           )}
-        </SpecialJobListWrapper>
-      </SpecialJobContent>
-    </Container>
+        </SpecialJobViewMore>
+      )}
+    </SpecialJobWrapper>
   );
 };
 

@@ -1,0 +1,57 @@
+import Head from 'next/head';
+import { Resources } from 'resources';
+
+const renderPreloads = items => {
+  return items.map((item, index) => {
+    const v = `${item.mobile} 800w, ${item.desktop} 1024w`;
+    return (
+      <link
+        key={index}
+        rel="preload"
+        as="image"
+        imagesrcset={v}
+        imagesizes="100vw"
+      ></link>
+    );
+  });
+};
+const Meta = props => {
+  const { description, keyword, preloads, fontCss } = props;
+  const title = props.title || 'Mua bán nhà đất';
+  const robots = props.robots || 'index,follow';
+  const og_image = props.og_image || Resources.images.og_image;
+  let canonical = props.canonical || '';
+  canonical =
+    (canonical.startsWith('http') ? '' : Resources.url.rootUrl) + canonical;
+  return (
+    <Head>
+      <title>{title} - Muaban.net</title>
+      {description && <meta name="description" content={description} />}
+      {keyword && <meta name="keywords" content={keyword} />}
+      <meta name="robots" content={robots} />
+      <meta name="msnbot" content={robots} />
+      <meta name="copyright" content="Công ty Cổ phần Mua Bán" />
+      <meta name="author" content="Công ty Cổ phần Mua Bán" />
+      <meta name="generator" content="Công ty Cổ phần Mua Bán" />
+      <meta name="resource-type" content="Document" />
+      <meta name="distribution" content="Global" />
+      <meta name="revisit-after" content="1 days" />
+      {/* <meta httpEquiv="audience" content="General" /> */}
+      <meta name="dcterms.rightsHolder" content="Muaban.net" />
+      <meta name="dcterms.dateCopyrighted" content="2009" />
+      <meta property="og:site_name" content="Mua bán bất động sản" />
+      <meta property="og:locale" content="vi_VN" />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={og_image} />
+      <meta property="og:title" content={`${title} - Muaban.net`} />
+      <meta property="og:description" content={description} />
+      <meta property="fb:app_id" content={Resources.config.FB_APP_ID} />
+      <link rel="canonical" href={canonical} />
+      {renderPreloads(preloads || [])}
+      {fontCss && <link href="/css/font-icons.css" rel="stylesheet" />}
+    </Head>
+  );
+};
+
+export default Meta;

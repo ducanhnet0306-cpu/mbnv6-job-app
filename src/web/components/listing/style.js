@@ -1,0 +1,57 @@
+import { commonServices } from '@/services';
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+
+export const ListingContent = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+`;
+
+export const ListingMain = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  ${device.up.lg`
+    width: calc(100% - 324px);
+  `}
+
+  ${device.down.lg`
+    width: 100%;
+  `}
+`;
+
+export const ListingSidebar = styled.div`
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+
+  ${device.down.lg`
+    display: none;
+  `}
+`;
+
+export const ListingTitleWrapper = styled.div`
+  ${device.down.lg`
+    padding: 0 8px;
+  `}
+
+  h2 {
+    font-size: 18px;
+    line-height: 27px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-weight: 700;
+    color: var(--cement-darkest);
+  }
+`;
+
+export const getResultFilter = async (qs, setResultFilter) => {
+  const res = await commonServices.getFilterValues(qs);
+  if (res.success) {
+    let result = res.data;
+    setResultFilter(result);
+  }
+};

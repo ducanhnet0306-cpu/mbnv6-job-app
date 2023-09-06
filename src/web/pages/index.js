@@ -1,41 +1,53 @@
-import { SplitLine } from "components/common";
-import QuickJob from "@/components/home/quick-job";
-import HomeSearch from "@/components/home/search";
-import Category from "components/home/category";
-import { Constant } from "resources";
+import { SplitLine } from 'components/common';
+import QuickJob from '@/components/home/quick-job';
+import HomeSearch from '@/components/home/search';
+import Category from 'components/home/category';
+import { Constant } from 'resources';
 import {
   bannerServices,
   candidateServices,
+  classifiedServices,
+  commonServices,
+  getApiResp,
   getCommonConfig,
-  jobServices,
   recruiterServices
-} from "services";
-import SlickStyle from "@/styles/slick";
-import Banner from "@/components/home/banner";
-import SpecialJob from "@/components/home/special-job";
-import UrgentJob from "@/components/home/urgent-job";
-import LatestJob from "@/components/home/latest-job";
-import PotentialCandidate from "@/components/home/potential-candidate";
-import Recruiter from "@/components/home/recruiter";
+} from 'services';
+import SlickStyle from '@/styles/slick';
+import Banner from '@/components/home/banner';
+import SpecialJob from '@/components/home/special-job';
+import UrgentJob from '@/components/home/urgent-job';
+import LatestJob from '@/components/home/latest-job';
+import PotentialCandidate from '@/components/home/potential-candidate';
+import Recruiter from '@/components/home/recruiter';
+import {
+  loadFavoriteCandidates,
+  loadFavoriteClassifieds
+} from '@/utils/favorites';
 
 const Home = props => {
   const {
     quickJobs,
     banners,
     specialJobs,
-    urgentJobs,
+    // urgentJobs,
     latestJobs,
     potentialCandidates,
-    recruiters
+    recruiters,
+    citiesConfig,
+    jobConfig
   } = props;
+
+  loadFavoriteClassifieds();
+  loadFavoriteCandidates();
 
   return (
     <>
       <SlickStyle />
 
       <HomeSearch
-        cover="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/297/a0308993db3f4b9397641f213bc075d7.png"
-        coverMobile="https://stagingcdn.muaban.net/banners/thumb-list/2023/07/18/364/410cc3d20c1148238fdd4947db24864a.png"
+        cover="/images/bg-search-desktop.png"
+        coverMobile="/images/bg-search-mobile.png"
+        citiesConfig={citiesConfig}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -44,25 +56,22 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <QuickJob
-        title="Tìm việc nhanh theo ngành nghề"
-        items={quickJobs?.items || []}
-      />
+      <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
-      <Banner items={banners || []} />
+      {banners?.length > 0 && <Banner items={banners} />}
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <SpecialJob initSpecialJobs={specialJobs} />
+      <SpecialJob data={specialJobs} />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <UrgentJob
+      {/* <UrgentJob
         title="Tuyển gấp"
         items={urgentJobs?.items || []}
         total={urgentJobs?.total}
         next_total={urgentJobs?.next_total}
-      />
+      /> */}
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
@@ -70,7 +79,6 @@ const Home = props => {
         title="Việc làm mới nhất"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
-        next_total={latestJobs?.next_total}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -79,7 +87,8 @@ const Home = props => {
         title="Ứng viên tiềm năng"
         items={potentialCandidates?.items || []}
         total={potentialCandidates?.total}
-        next_total={potentialCandidates?.next_total}
+        citiesConfig={citiesConfig}
+        jobConfig={jobConfig}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -88,7 +97,6 @@ const Home = props => {
         title="Doanh nghiệp đang tuyển"
         items={recruiters?.items || []}
         total={recruiters?.total}
-        next_total={recruiters?.next_total}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -123,29 +131,64 @@ Home.config = {
 };
 
 Home.getInitialProps = async () => {
-  const commonConfig = await getCommonConfig();
-  const menuConfig = commonConfig.config;
-
-  const quickJobs = await jobServices.getQuickJobs({ offset: 0, limit: 20 });
-  const banners = await bannerServices.getBanners({ offset: 0, limit: 5 });
-  const specialJobs = await jobServices.getSpecialJobs({
-    offset: 0,
-    limit: 10
+  const commonConfigTask = getCommonConfig();
+  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
+    category_id: 2,
+    subcategory_id: 3
   });
-  const urgentJobs = await jobServices.getUrgentJobs({ offset: 0, limit: 6 });
-  const latestJobs = await jobServices.getLatestJobs({ offset: 0, limit: 6 });
-  const potentialCandidates = await candidateServices.getPotentialCandidates({
+  const bannerTask = getApiResp(bannerServices.getBanners, {
+    code: 'job-home'
+  });
+  const specialJobTask = getApiResp(classifiedServices.getSpecials, {
+    offset: 0,
+    limit: 10,
+    category_id: Constant.catId
+  });
+  const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {
     offset: 0,
     limit: 6
   });
-  const recruiters = await recruiterServices.getRecruiters({
-    offset: 0,
+  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, null);
+  const potentialCandidateTask = getApiResp(
+    candidateServices.getPotentialCandidates,
+    null
+  );
+  const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
     limit: 7
   });
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
+
+  const [
+    commonConfig,
+    quicklinks,
+    banners,
+    specialJobs,
+    urgentJobs,
+    latestJobs,
+    potentialCandidates,
+    recruiters,
+    jobConfig
+  ] = await Promise.all([
+    commonConfigTask,
+    quicklinkTask,
+    bannerTask,
+    specialJobTask,
+    urgentJobTask,
+    latestJobTask,
+    potentialCandidateTask,
+    recruiterTask,
+    jobConfigTask
+  ]);
+
+  const menuConfig = commonConfig.config;
+
+  const quickJobs = quicklinks?.category?.items || [];
 
   return {
     menuConfig,
     footer: commonConfig.footer,
+    citiesConfig: commonConfig.cities,
+    jobConfig,
     quickJobs,
     banners,
     specialJobs,

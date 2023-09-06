@@ -1,14 +1,13 @@
-import { Container } from "@/components/common";
+import { Container } from '@/components/common';
 import {
   UrgentJobListWrapper,
   UrgentJobItem,
   UrgentJobList,
   UrgentJobTitleWrapper,
-  UrgentJobViewMore,
   UrgentJobWrapper
-} from "./style";
-import BackgroundImageStatic from "@/components/common/background-image";
-import { numberWithDots } from "@/utils/common";
+} from './style';
+import { numberWithDots } from '@/utils/common';
+import { ViewMoreButton } from '@/components/common/form';
 
 const UrgentJob = ({ title, items, next_total }) => {
   return (
@@ -17,11 +16,7 @@ const UrgentJob = ({ title, items, next_total }) => {
         <UrgentJobListWrapper>
           <UrgentJobTitleWrapper>
             <h2>{title}</h2>
-            <BackgroundImageStatic
-              widthSize="24px"
-              heightSize="24px"
-              position="-1113px -21px"
-            />
+            <img src="/icons/urgent-job.svg" width="24px" height="24px" />
           </UrgentJobTitleWrapper>
 
           <UrgentJobList>
@@ -32,14 +27,10 @@ const UrgentJob = ({ title, items, next_total }) => {
         </UrgentJobListWrapper>
 
         {next_total > 0 && (
-          <UrgentJobViewMore>
+          <ViewMoreButton>
             {`Xem thêm ${numberWithDots(next_total)} tin`}
-            <BackgroundImageStatic
-              widthSize="24px"
-              heightSize="24px"
-              position="-41px -16px"
-            />
-          </UrgentJobViewMore>
+            <img src="/icons/arrow-right-green.svg" />
+          </ViewMoreButton>
         )}
       </UrgentJobWrapper>
     </Container>

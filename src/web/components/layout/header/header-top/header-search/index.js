@@ -1,30 +1,170 @@
-import BackgroundImageStatic from "components/common/background-image";
-import { SearchButton, SearchInner, SearchInput, SearchWrapper } from "./style";
+import { useEffect, useState } from 'react';
+import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
+import { useAppContext } from '@/context';
+import ModalSearch from './modal-search';
+import SearchDetail from './search-detail';
+import { commonServices, searchServices } from '@/services';
+import { convertObjectToParam } from '@/utils/common';
 
-const HeaderSearch = ({ config }) => {
+const limit = 6;
+
+const HeaderSearch = ({ config, filterValues }) => {
+  const {
+    state: { common }
+  } = useAppContext();
+  const { isMobile } = common;
+
+  const [isShowSearch, setIsShowSearch] = useState(false);
+  const [valueInput, setValueInput] = useState(
+    filterValues?.filters?.q?.value || ''
+  );
+  const [isHaveInput, setIsHaveInput] = useState(false);
+  const [listKeyword, setListKeyword] = useState([]);
+
+  /** Effects */
+  useEffect(() => {
+    if (valueInput) {
+      setIsHaveInput(true);
+    } else {
+      setIsHaveInput(false);
+    }
+  }, [valueInput]);
+
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      findKeyword(valueInput);
+    }, 300);
+
+    return () => clearTimeout(debouncing);
+  }, [valueInput]);
+
+  /** Functions */
+  const onFocusInput = () => {
+    setIsShowSearch(true);
+  };
+
+  const onBlurInput = () => {
+    setTimeout(() => {
+      setIsShowSearch(false);
+    }, 200);
+  };
+
+  const onChangeInput = e => {
+    setValueInput(e.target.value);
+  };
+
+  const findKeyword = async q => {
+    const resp = await searchServices.getSuggests({ q: q, limit: limit });
+    if (resp.success) {
+      if (resp.data) {
+        setListKeyword(resp.data);
+        return resp;
+      }
+    }
+    return null;
+  };
+
+  const handleClickSearch = () => {
+    let keyword = valueInput;
+    keyword = (keyword ?? '').trim();
+    const obj = { id: 0, name: keyword };
+    selectFindingItem(obj);
+  };
+
+  const selectFindingItem = async item => {
+    if (item.url && item.url !== '') {
+      location.href = item.url;
+    } else {
+      let filters = { ...filterValues };
+      filters.q = item.name.replace(/<[^>]*>?/gm, '');
+
+      const resp = await commonServices.getFilterValues(
+        convertObjectToParam(filters)
+      );
+      if (resp.success) {
+        const result = resp.data;
+        let url = result.url;
+        if (result.query) {
+          url += '?' + result.query;
+        }
+
+        location.href = url;
+      }
+    }
+  };
+
+  const handleKeyDown = e => {
+    if (e.key === 'Enter') {
+      handleClickSearch();
+    }
+  };
 
   return (
-    <SearchWrapper config={config}>
+    <SearchWrapper
+      showSearchPC={config?.desktop?.header?.showSearch}
+      showSearchMobile={config?.mobile?.header?.showSearch}
+    >
       <SearchInner>
         <SearchInput>
-          <BackgroundImageStatic
+          <img
+            src="/icons/search.svg"
             className="search-icon"
-            widthSize="24px"
-            heightSize="24px"
-            position="-548px -109px"
+            width="24px"
+            height="24px"
           />
-          <input type="text" placeholder="Tìm kiếm" />
+          <input
+            type="text"
+            placeholder="Tìm kiếm"
+            onChange={onChangeInput}
+            value={valueInput}
+            onFocus={onFocusInput}
+            onBlur={!isMobile ? onBlurInput : () => {}}
+            onKeyDown={handleKeyDown}
+          />
+
+          {!isMobile && (
+            <>
+              {isShowSearch && (
+                <SearchDetail
+                  setValueInput={setValueInput}
+                  keyListSearch={listKeyword}
+                  setCheck={setIsShowSearch}
+                  isHaveInput={isHaveInput}
+                  isListing={true}
+                  selectFindingItem={selectFindingItem}
+                />
+              )}
+            </>
+          )}
         </SearchInput>
-        <SearchButton>
+        <SearchButton onClick={handleClickSearch}>
           <span>Tìm ngay</span>
-          <BackgroundImageStatic
+          <img
+            src="/icons/search-white.svg"
             className="mobile-search-icon"
-            widthSize="20px"
-            heightSize="20px"
-            position="-550px -109px"
+            width="20px"
+            height="20px"
           />
         </SearchButton>
       </SearchInner>
+
+      {isMobile && (
+        <>
+          {isShowSearch && (
+            <ModalSearch
+              isActive={isShowSearch}
+              setActive={setIsShowSearch}
+              valueInput={valueInput}
+              setValueInput={setValueInput}
+              listKeyword={listKeyword}
+              isHaveInput={isHaveInput}
+              isListing={true}
+              selectFindingItem={selectFindingItem}
+              handleKeyDown={handleKeyDown}
+            />
+          )}
+        </>
+      )}
     </SearchWrapper>
   );
 };

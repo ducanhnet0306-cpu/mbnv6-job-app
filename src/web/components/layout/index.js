@@ -1,14 +1,14 @@
-import { useEffect, useMemo } from "react";
-import dynamic from "next/dynamic";
-import GlobalStyle from "styles/global-style";
-import { Constant } from "resources";
-import Header from "./header";
-import ChatSupport from "./footer/chat-support";
-import { useAppContext } from "@/context";
-import { commonAction } from "@/context/actions/common-action";
+import { useEffect, useMemo } from 'react';
+import dynamic from 'next/dynamic';
+import GlobalStyle from 'styles/global-style';
+import { Constant } from 'resources';
+import Header from './header';
+import ChatSupport from './footer/chat-support';
+import { useAppContext } from '@/context';
+import { commonAction } from '@/context/actions/common-action';
 
-const Footer = dynamic(() => import("./footer"), { ssr: true });
-const Toast = dynamic(() => import("components/common/toast.js"), {
+const Footer = dynamic(() => import('./footer'), { ssr: true });
+const Toast = dynamic(() => import('components/common/toast.js'), {
   ssr: false
 });
 
@@ -16,7 +16,7 @@ export const defaultLayout = {
   auth: false,
   layout: Constant.layout.style.account,
   footer: true,
-  isPage: "",
+  isPage: '',
   desktop: {
     header: {
       main: true,
@@ -37,7 +37,7 @@ export const defaultLayout = {
   }
 };
 
-const Layout = ({ children, config, footer, menuConfig }) => {
+const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   const { dispatch } = useAppContext();
 
   function handleResize() {
@@ -53,8 +53,8 @@ const Layout = ({ children, config, footer, menuConfig }) => {
     const isMobile = window.innerWidth < Constant.layout.width.lg;
     setIsMobile(isMobile);
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const memoizedFooter = useMemo(() => {
@@ -64,7 +64,11 @@ const Layout = ({ children, config, footer, menuConfig }) => {
   return (
     <>
       <GlobalStyle isBgr={config.isBgr} />
-      <Header config={config} menuConfig={menuConfig} />
+      <Header
+        config={config}
+        menuConfig={menuConfig}
+        filterValues={filterValues}
+      />
       {children}
       {config.footer ? memoizedFooter : null}
       <Toast />

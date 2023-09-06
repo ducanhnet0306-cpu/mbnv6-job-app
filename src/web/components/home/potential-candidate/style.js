@@ -1,8 +1,10 @@
-import BackgroundImageStatic from "@/components/common/background-image";
-import { Resources } from "@/resources";
-import { device } from "@/styles/break-points";
-import Link from "next/link";
-import { styled } from "styled-components";
+import { FavoriteCandidateIcon } from '@/components/common';
+import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
+import { toVnDate } from '@/utils/common';
+import Link from 'next/link';
+import { createRef, useEffect, useState } from 'react';
+import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
   display: flex;
@@ -29,24 +31,6 @@ export const PotentialCandidateListWrapper = styled.div`
   ${device.down.lg`
     gap: 0;
   `}
-`;
-
-export const PotentialCandidateViewMore = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  align-self: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: #edf8fc;
-
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: #084ab9;
 `;
 
 export const PotentialCandidateTitle = styled.h2`
@@ -77,7 +61,7 @@ export const PotentialCandidateList = styled.div`
 const PotentialCandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
-  flex: 1;
+  width: calc(50% - 8px);
   padding: 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -92,6 +76,7 @@ const PotentialCandidateCardWrapper = styled.div`
     padding: 12px;
     border: 0;
     border-bottom: solid 1px #e5e5e5;
+    width: 100%;
   `}
 `;
 
@@ -100,7 +85,7 @@ const Cover = styled.div`
   height: 118px;
   position: relative;
 
-  img {
+  img.avatar {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -122,7 +107,7 @@ const GoodCandidateBadge = styled.div`
   justify-content: center;
   gap: 4px;
   border-radius: 0 0 4px 4px;
-  background-color: #084ab9;
+  background-color: var(--default);
   padding: 2px;
 
   position: absolute;
@@ -170,15 +155,10 @@ const CandidateNameWrapper = styled.div`
   }
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
-  }
-
-  .favorite {
-    position: relative;
-    z-index: 2;
   }
 
   ${device.down.lg`
@@ -187,6 +167,11 @@ const CandidateNameWrapper = styled.div`
       line-height: 21px;
     }
   `}
+`;
+
+const FavoriteIconWrapper = styled.div`
+  position: relative;
+  z-index: 2;
 `;
 
 const DetailWrapper = styled.div`
@@ -224,10 +209,6 @@ const Age = styled.div`
 `;
 
 const JobExtend = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
   &.only-desktop {
     ${device.down.lg`
       display: none;
@@ -241,9 +222,10 @@ const JobExtend = styled.div`
   }
 `;
 
-const LocationWrapper = styled.div`
+const JobTypesWrapper = styled.div`
   display: flex;
-  gap: 8px;
+  gap: ${props => props.gap}px;
+  flex-wrap: wrap;
 
   font-size: 13px;
   font-weight: 400;
@@ -254,78 +236,124 @@ const LocationWrapper = styled.div`
   }
 `;
 
-const LocationItem = styled.span`
+const JobTypeItem = styled.span`
   padding: 0 8px;
   border-radius: 4px;
-  height: 20px;
+  height: ${props => props.height}px;
   background-color: #ecedef;
+  white-space: nowrap;
 `;
 
-const FavoriteIcon = styled.span`
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-image: url(${Resources.icon.backgroundIcons});
-  background-position: -372px -196px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
-  }
+const LocationWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
 `;
 
-export const UrgentJobItem = item => (
-  <PotentialCandidateCardWrapper>
-    <DesktopWrapper>
-      <Cover>
-        <img src={item.avatar} alt="avatar" />
+const Location = ({ location, user_id }) => (
+  <LocationWrapper>
+    <Detail label="Địa điểm" value={location} />
 
-        <GoodCandidateBadge>
-          <BackgroundImageStatic
-            widthSize="16px"
-            heightSize="16px"
-            position="-675px -182px"
+    <FavoriteIconWrapper>
+      <FavoriteCandidateIcon id={user_id} />
+    </FavoriteIconWrapper>
+  </LocationWrapper>
+);
+
+const JobTypeConfig = {
+  maxItem: 5,
+  maxRow: 2,
+  itemHeight: 20,
+  itemGap: 4
+};
+
+const maxJobTypeHeight =
+  JobTypeConfig.itemHeight * JobTypeConfig.maxRow + JobTypeConfig.itemGap;
+
+export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
+  const [location, setLocation] = useState([]);
+  const [jobTags, setJobTags] = useState([]);
+  const [overflow, setOverflow] = useState(false);
+
+  useEffect(() => {
+    if (jobTypes && item) {
+      const jobs = item.job_types?.map(i => getJobItem(i)) || [];
+      setJobTags(jobs.slice(0, JobTypeConfig.maxItem));
+      setOverflow(jobs.length > JobTypeConfig.maxItem);
+    }
+  }, [item, jobTypes]);
+
+  useEffect(() => {
+    if (citiesConfig) {
+      setLocation(getCityName(item.city_id));
+    }
+  }, [item, citiesConfig]);
+
+  useEffect(() => {
+    if (jobTypesRef.current && jobTags.length > 0) {
+      const jobTypeInput = jobTypesRef.current;
+      const { offsetHeight: height } = jobTypeInput;
+      // Khi overflow thì xóa bớt 1 tag.
+      if (height > maxJobTypeHeight) {
+        setOverflow(true);
+        setJobTags(s => s.splice(0, jobTags.length - 1));
+      }
+    }
+  }, [jobTags]);
+
+  const getCityName = id => citiesConfig[id]?.name || id;
+  const getJobItem = id => jobTypes.find(i => i.id === id);
+  const jobTypesRef = createRef(null);
+
+  return (
+    <PotentialCandidateCardWrapper>
+      <DesktopWrapper>
+        <Cover>
+          <img
+            className="avatar"
+            src={item.avatar || '/images/avatar-default.png'}
+            alt="avatar"
           />
 
-          <span>Hồ sơ tốt</span>
-        </GoodCandidateBadge>
-      </Cover>
+          <GoodCandidateBadge>
+            <img src="/icons/good-candidate.svg" width={16} height={16} />
+            <span>Hồ sơ tốt</span>
+          </GoodCandidateBadge>
+        </Cover>
 
-      <Content>
-        <CandidateNameWrapper>
-          <Link href={item.url}>
-            <span className="full-name">{item.full_name}</span>
-          </Link>
-          <FavoriteIcon className="favorite" />
-        </CandidateNameWrapper>
+        <Content>
+          <CandidateNameWrapper>
+            <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
+              <span className="full-name">{item.full_name}</span>
+            </Link>
+          </CandidateNameWrapper>
 
-        <Detail label="Ngành nghề" value={item.job_types} />
-
-        <Age>
-          <Detail label="Tuổi" value={item.age} />
-          {"-"}
-          <Detail label="Ngày cập nhật" value={item.updated} />
-        </Age>
-
-        <JobExtend className="only-desktop">
-          <LocationWrapper>
-            <span className="label">Địa điểm:</span>
-            {item.locations?.map(location => (
-              <LocationItem key={location}>{location}</LocationItem>
+          <JobTypesWrapper ref={jobTypesRef} gap={JobTypeConfig.itemGap}>
+            <span className="label">Ngành nghề:</span>
+            {jobTags.map(job => (
+              <JobTypeItem key={job.id} height={JobTypeConfig.itemHeight}>
+                {job.name}
+              </JobTypeItem>
             ))}
-          </LocationWrapper>
-        </JobExtend>
-      </Content>
-    </DesktopWrapper>
+            {overflow && (
+              <JobTypeItem height={JobTypeConfig.itemHeight}>...</JobTypeItem>
+            )}
+          </JobTypesWrapper>
 
-    <JobExtend className="only-mobile">
-      <LocationWrapper>
-        <span className="label">Địa điểm</span>
-        {item.locations?.map(location => (
-          <LocationItem key={location}>{location}</LocationItem>
-        ))}
-      </LocationWrapper>
-    </JobExtend>
-  </PotentialCandidateCardWrapper>
-);
+          <Age>
+            <Detail label="Tuổi" value={item.age} />
+            {'-'}
+            <Detail label="Ngày cập nhật" value={toVnDate(item.changed_at)} />
+          </Age>
+
+          <JobExtend className="only-desktop">
+            <Location location={location} user_id={item.user_id} />
+          </JobExtend>
+        </Content>
+      </DesktopWrapper>
+
+      <JobExtend className="only-mobile">
+        <Location location={location} user_id={item.user_id} />
+      </JobExtend>
+    </PotentialCandidateCardWrapper>
+  );
+};

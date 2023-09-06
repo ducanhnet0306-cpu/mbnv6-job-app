@@ -1,7 +1,7 @@
-import styled from "styled-components";
-import { device } from "styles/break-points";
-import { Resources } from "resources";
-import Link from "next/link";
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+import { Resources } from 'resources';
+import Link from 'next/link';
 
 /* Nav Styled */
 export const NavbarWrapper = styled.div`
@@ -14,7 +14,7 @@ export const NavbarWrapper = styled.div`
   box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.08);
   z-index: 101;
   :before {
-    content: "";
+    content: '';
     cursor: pointer;
     position: absolute;
     top: -12px;
@@ -83,15 +83,14 @@ const IconLeft = styled.div`
   background: url(${props => props.url}) no-repeat;
 `;
 
-export const ButtonArrow = styled.button`
+const ButtonArrow = styled.button`
   cursor: pointer;
   width: 16px;
   height: 16px;
   border: none;
   outline: none;
   background-color: transparent;
-  background: url(${Resources.icon.staticUrl}/images/icon/16/arrow/right/lineal.svg)
-    no-repeat center;
+  background: url('/icons/arrow-right.svg') no-repeat center;
   opacity: 0.6;
 `;
 
@@ -129,7 +128,7 @@ export const NavbarItemLogout = ({ item }) => {
 export const NavbarItem = ({ item, onClickNav }) => {
   return (
     <NavbarItemWrapper onClick={onClickNav}>
-      <Link href={item.url ? item.url : "#"}>
+      <Link href={item.url ? item.url : '#'}>
         <NavbarItemHead>
           <IconLeft url={item.icon_url} />
           <p>{item.name}</p>
@@ -203,24 +202,20 @@ export const ButtonRouting = styled.button`
   align-items: center;
   position: relative;
   height: 40px;
-  background-color: #084ab9;
-  border: solid 1px #084ab9;
+  background-color: var(--default);
+  border: solid 1px var(--default);
   border-radius: 8px;
   padding: 8px 16px;
 
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 700;
   font-size: 15px;
   line-height: 22.5px;
-
-  &:hover {
-    color: var(--default);
-  }
 `;
 
 export const OutlineButtonRouting = styled(ButtonRouting)`
   border-color: rgba(0, 0, 0, 0.2);
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   color: #212325;
 `;
 
@@ -235,6 +230,9 @@ export const TopbarIcon = styled.span`
   border-radius: 40px;
   padding: 8px;
   background-color: #ecedef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 export const UserWrapper = styled.div`

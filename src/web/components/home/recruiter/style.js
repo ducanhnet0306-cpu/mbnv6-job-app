@@ -1,7 +1,8 @@
-import { device } from "@/styles/break-points";
-import { numberWithDots } from "@/utils/common";
-import Link from "next/link";
-import { styled } from "styled-components";
+import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
+import { numberWithDots } from '@/utils/common';
+import Link from 'next/link';
+import { styled } from 'styled-components';
 
 export const RecruiterWrapper = styled.div`
   display: flex;
@@ -15,26 +16,8 @@ export const RecruiterWrapper = styled.div`
 
   ${device.down.lg`
     gap: 24px;
+    border-radius: 0;
   `}
-`;
-
-export const RecruiterViewMore = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  align-self: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: #edf8fc;
-  width: fit-content;
-
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: #084ab9;
 `;
 
 export const RecrutierListWrapper = styled.div`
@@ -73,7 +56,7 @@ export const RecruiterList = styled.div`
   gap: 8px;
 
   ${device.down.lg`
-   
+    justify-content: space-between;
   `}
 `;
 
@@ -86,9 +69,10 @@ const RecruiterItemWrapper = styled.div`
   border-radius: 8px;
   align-items: center;
   position: relative;
+  box-shadow: 0px 4px 12px 0px #00000014;
 
   a::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -129,10 +113,10 @@ const RecruiterName = styled.span`
 export const RecruiterItem = item => (
   <RecruiterItemWrapper>
     <Avatar>
-      <img src={item.avatar} alt="avatar" />
+      <img src={item.avatar || '/icons/default-company.svg'} alt="avatar" />
     </Avatar>
 
-    <Link href={item.url}>
+    <Link href={`${Resources.pages.recruiters}/${item.id}`}>
       <RecruiterName>{numberWithDots(item.total_job)} công việc</RecruiterName>
     </Link>
   </RecruiterItemWrapper>

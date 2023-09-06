@@ -1,29 +1,24 @@
-import { AppProvider } from "@/context";
-import Layout, { defaultLayout } from "components/layout";
-import Head from "next/head";
-import { StyleSheetManager } from "styled-components";
-import isPropValid from "@emotion/is-prop-valid";
+import { AppProvider } from '@/context';
+import Layout, { defaultLayout } from 'components/layout';
+import Head from 'next/head';
+import { StyleSheetManager } from 'styled-components';
+import isPropValid from '@emotion/is-prop-valid';
 
 const oneSignalAppId = process.env.NEXT_PUBLIC_ONESIGNAL_APPID;
 const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.push(function() {OneSignal.init({appId: "${oneSignalAppId}",safari_web_id: "web.onesignal.auto.27841aa0-90c9-472e-b116-e68b5f82c9c6",notifyButton: {enable: false },});});`;
 
 function MyApp({ Component, pageProps }) {
   const config = Component.config || defaultLayout;
-  const { menuConfig, footer } = pageProps;
+  const { menuConfig, footer, filterValues } = pageProps;
 
   return (
     <>
       <Head>
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes"
+          content="width=device-width, initial-scale=1, maximum-scale=1"
         />
-        {config.isLockMobile && (
-          <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1, maximum-scale=1"
-          />
-        )}
+
         <script
           dangerouslySetInnerHTML={{
             __html: `(window.dataLayer=window.dataLayer || []);(window.adsbygoogle=window.adsbygoogle || []);${oneSignalConfig}`
@@ -48,7 +43,12 @@ function MyApp({ Component, pageProps }) {
       </Head>
       <StyleSheetManager shouldForwardProp={isPropValid}>
         <AppProvider>
-          <Layout config={config} footer={footer} menuConfig={menuConfig}>
+          <Layout
+            config={config}
+            footer={footer}
+            menuConfig={menuConfig}
+            filterValues={filterValues}
+          >
             <Component {...pageProps} config={config} />
           </Layout>
         </AppProvider>

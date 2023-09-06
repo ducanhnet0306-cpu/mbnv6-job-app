@@ -1,12 +1,6 @@
-import { LRUCache } from "lru-cache";
-import {
-  categoryServices,
-  configServices,
-  footerServices,
-  locationServices
-} from "./";
-
-export const isBrowser = typeof window !== "undefined";
+import { LRUCache } from 'lru-cache';
+import { categoryServices, commonServices, locationServices } from './';
+import { isBrowser } from '@/utils/common';
 
 const options = {
   max: 1000,
@@ -14,7 +8,7 @@ const options = {
   allowStale: true,
   updateAgeOnGet: false,
   updateAgeOnHas: false,
-  fetch: async (key, staleValue, { options, signal }) => { }
+  fetchMethod: async (key, staleValue, { options, signal }) => {}
 };
 
 const cache = new LRUCache(options);
@@ -39,19 +33,19 @@ export async function getCache(k, f, o) {
 
 export async function getCommonConfig() {
   const configTask = getCache(
-    "configServices.getConfig",
-    configServices.getConfig
+    'commonServices.getMenuConfig',
+    commonServices.getMenuConfig
   );
   const footerTask = getCache(
-    "footerServices.getFooter",
-    footerServices.getFooter
+    'commonServices.getFooter',
+    commonServices.getFooter
   );
   const categoryTask = getCache(
-    "categoryServices.getConfig",
+    'categoryServices.getConfig',
     categoryServices.getConfig
   );
   const citiesTask = getCache(
-    "locationServices.getCities",
+    'locationServices.getCities',
     locationServices.getCities
   );
 
@@ -62,5 +56,10 @@ export async function getCommonConfig() {
     citiesTask
   ]);
 
-  return { config: config.data, footer: footer.data, categories: categories.data, cities: cities.data };
+  return {
+    config: config.data,
+    footer: footer.data,
+    categories: categories.data,
+    cities: cities.data
+  };
 }
