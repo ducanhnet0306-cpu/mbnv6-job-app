@@ -189,7 +189,7 @@ const JobTitle = styled.div`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px; // border 1px.
     z-index: 3;
   }
 
@@ -203,6 +203,10 @@ const JobTitle = styled.div`
   ${device.down.lg`
     font-size: 13px;
     line-height: 21px;
+
+    a::after {
+      inset: 0; 
+    }
   `}
 `;
 
