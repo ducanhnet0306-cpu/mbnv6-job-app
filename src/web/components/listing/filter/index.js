@@ -39,7 +39,7 @@ const settings = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 3,
+  slidesToShow: 2,
   slidesToScroll: 2,
   variableWidth: true,
   arrows: true,
