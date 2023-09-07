@@ -1,5 +1,9 @@
 import { Constant } from 'resources';
-import { convertObjectToObjectByID, convertFilterValues } from 'utils/common';
+import {
+  convertObjectToObjectByID,
+  convertFilterValues,
+  convertObjectToParam
+} from 'utils/common';
 import ListingBase from 'components/listing/listing-base';
 import {
   classifiedServices,
@@ -72,8 +76,9 @@ ListingLevelN.getInitialProps = async ({ query }) => {
     const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
       ...objFilter
     });
+    convertObjectToParam(objFilter);
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
-      ...objFilter,
+      ...convertObjectToParam(objFilter),
       offset: 0,
       sort: 0,
       limit: Constant.pagination.limit

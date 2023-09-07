@@ -8,7 +8,11 @@ import {
   getCommonConfig,
   seoServices
 } from '@/services';
-import { convertObjectToObjectByID, convertFilterValues } from '@/utils/common';
+import {
+  convertObjectToObjectByID,
+  convertFilterValues,
+  convertObjectToParam
+} from '@/utils/common';
 
 const ListingLevel1 = props => <ListingBase {...props} />;
 
@@ -67,7 +71,7 @@ ListingLevel1.getInitialProps = async ({ query }) => {
       ...objFilter
     });
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
-      ...objFilter,
+      ...convertObjectToParam(objFilter),
       offset: 0,
       sort: 0,
       limit: Constant.pagination.limit
