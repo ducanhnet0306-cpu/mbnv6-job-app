@@ -13,7 +13,7 @@ import {
 import Link from 'next/link';
 import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
-import { commonServices, searchServices } from '@/services';
+import { filterServices, searchServices } from '@/services';
 
 const limit = 5;
 
@@ -71,7 +71,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   };
 
   const handleSearch = async () => {
-    const res = await commonServices.getFilterValues({
+    const res = await filterServices.getFilterValues({
       q: input,
       city_id: cityId,
       district_id: districtId

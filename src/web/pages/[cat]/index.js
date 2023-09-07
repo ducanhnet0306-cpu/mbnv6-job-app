@@ -2,7 +2,6 @@ import ListingBase from '@/components/listing/listing-base';
 import { Constant } from '@/resources';
 import {
   classifiedServices,
-  commonServices,
   filterServices,
   getApiResp,
   getCommonConfig,
@@ -49,7 +48,7 @@ ListingLevel1.getInitialProps = async ({ query }) => {
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterValues = {};
   const { cat, ...queryParams } = query;
-  const getFilterValuesResp = await commonServices.getFilterValues({
+  const getFilterValuesResp = await filterServices.getFilterValues({
     path: `/${cat}`,
     ...queryParams
   });
