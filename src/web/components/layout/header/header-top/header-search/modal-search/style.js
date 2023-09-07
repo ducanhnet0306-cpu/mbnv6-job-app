@@ -1,11 +1,8 @@
 import { Input } from '@/components/home/search/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import SearchDetail from '../search-detail';
-import { searchServices } from '@/services';
 import { styled } from 'styled-components';
-
-const limit = 6;
 
 const SearchWrapper = styled.div`
   height: 100vh;

@@ -20,7 +20,6 @@ export const FilterWrapper = styled.div`
 export const FilterLeft = styled.div`
   display: flex;
   gap: 16px;
-  margin: 0 auto;
 
   ${device.down.md`
     gap: 10px;
@@ -29,7 +28,7 @@ export const FilterLeft = styled.div`
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 578px;
+  max-width: 542px;
 
   .slick-arrow {
     width: 32px !important;

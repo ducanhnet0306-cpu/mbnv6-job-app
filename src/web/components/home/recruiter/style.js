@@ -1,10 +1,11 @@
+import { Container } from '@/components/common';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
 import Link from 'next/link';
 import { styled } from 'styled-components';
 
-export const RecruiterWrapper = styled.div`
+export const RecruiterWrapper = styled(Container)`
   display: flex;
   flex-direction: column;
   padding-top: 16px;
@@ -17,6 +18,8 @@ export const RecruiterWrapper = styled.div`
   ${device.down.lg`
     gap: 24px;
     border-radius: 0;
+    border-left: none;
+    border-right: none;
   `}
 `;
 
@@ -54,9 +57,11 @@ export const RecruiterList = styled.div`
   flex-flow: row wrap;
   padding: 0 16px;
   gap: 8px;
+  width: 990px;
 
   ${device.down.lg`
     justify-content: space-between;
+    width: 100%;
   `}
 `;
 
@@ -64,7 +69,9 @@ const RecruiterItemWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
+  width: 130px;
+  height: 151px;
+  padding: 9px;
   border: solid 1px #ecedef;
   border-radius: 8px;
   align-items: center;
@@ -81,6 +88,8 @@ const RecruiterItemWrapper = styled.div`
   ${device.down.lg`
     padding: 2px 6px;
     gap: 4px;
+    width: 76px;
+    height: 90px;
   `}
 `;
 
