@@ -91,6 +91,7 @@ const JobCardWrapper = styled.div`
   flex-direction: column;
   gap: 4px;
   width: 188px;
+  height: 281px;
   border-radius: 2px;
   border: solid 1px #ecedef;
   padding: 8px;
@@ -103,6 +104,7 @@ const JobCardWrapper = styled.div`
 
   ${device.down.lg`
     width: calc(50% - 4px);
+    height: 255px;
     padding: 4px;
     border: none;
   `}
