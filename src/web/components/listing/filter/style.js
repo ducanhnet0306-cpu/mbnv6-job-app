@@ -149,7 +149,7 @@ export const CountRecordStyle = styled.span`
   height: 16px;
   background: red;
   color: var(--state-white);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 12px;
   line-height: 18px;
   border-radius: 50%;
