@@ -203,7 +203,7 @@ const Filter = props => {
     <>
       <FilterContainer>
         <Container>
-          <FilterWrapper>
+          <FilterWrapper isGap={selectedFilter.length > 0}>
             <FilterLeft>
               <FilterMain
                 count={countRecord}
