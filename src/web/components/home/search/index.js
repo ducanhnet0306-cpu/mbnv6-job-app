@@ -79,7 +79,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     if (res.success) {
       let url = res.data.url;
       if (res.data.query) {
-        url += `?q=${res.data.query}`;
+        url += `?${res.data.query}`;
       }
 
       router.push(url);
