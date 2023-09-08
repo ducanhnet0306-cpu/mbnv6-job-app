@@ -222,6 +222,9 @@ const Salary = styled.span`
   font-weight: 700;
   line-height: 23px;
   color: #d14200;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
 const TimeAndLocationWrapper = styled.div`
