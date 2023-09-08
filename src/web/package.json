@@ -6,7 +6,7 @@
     "dev": "next dev",
     "dev1": "next dev -H localhost.muaban.net -p 80",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 80",
     "lint": "next lint",
     "prepare": "cd ../.. && husky install src/web/.husky"
   },
