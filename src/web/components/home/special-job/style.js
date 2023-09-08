@@ -91,6 +91,7 @@ const JobCardWrapper = styled.div`
   flex-direction: column;
   gap: 4px;
   width: 188px;
+  height: 281px;
   border-radius: 2px;
   border: solid 1px #ecedef;
   padding: 8px;
@@ -103,6 +104,7 @@ const JobCardWrapper = styled.div`
 
   ${device.down.lg`
     width: calc(50% - 4px);
+    height: 255px;
     padding: 4px;
     border: none;
   `}
@@ -187,7 +189,7 @@ const JobTitle = styled.div`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px; // border 1px.
     z-index: 3;
   }
 
@@ -201,6 +203,10 @@ const JobTitle = styled.div`
   ${device.down.lg`
     font-size: 13px;
     line-height: 21px;
+
+    a::after {
+      inset: 0; 
+    }
   `}
 `;
 

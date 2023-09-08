@@ -81,7 +81,7 @@ const RecruiterItemWrapper = styled.div`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px;
     z-index: 1;
   }
 

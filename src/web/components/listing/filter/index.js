@@ -39,7 +39,7 @@ const settings = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 3,
+  slidesToShow: 2,
   slidesToScroll: 2,
   variableWidth: true,
   arrows: true,
@@ -203,7 +203,7 @@ const Filter = props => {
     <>
       <FilterContainer>
         <Container>
-          <FilterWrapper>
+          <FilterWrapper isGap={selectedFilter.length > 0}>
             <FilterLeft>
               <FilterMain
                 count={countRecord}
