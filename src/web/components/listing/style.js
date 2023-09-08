@@ -1,4 +1,4 @@
-import { commonServices } from '@/services';
+import { filterServices } from '@/services';
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
 
@@ -49,7 +49,7 @@ export const ListingTitleWrapper = styled.div`
 `;
 
 export const getResultFilter = async (qs, setResultFilter) => {
-  const res = await commonServices.getFilterValues(qs);
+  const res = await filterServices.getFilterValues(qs);
   if (res.success) {
     let result = res.data;
     setResultFilter(result);

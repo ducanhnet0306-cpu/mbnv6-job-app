@@ -17,7 +17,7 @@ import SEO from '../common/seo';
 import ListingTag from './tag';
 import ListingLink from './link';
 import Filter from './filter';
-import { classifiedServices, commonServices, getApiResp } from '@/services';
+import { classifiedServices, filterServices, getApiResp } from '@/services';
 import {
   convertObjectToObjectByID,
   convertObjectToParam
@@ -112,7 +112,7 @@ const ListingBase = props => {
     setFilters(filter);
 
     const filterValuesResp = await getApiResp(
-      commonServices.getFilterValues,
+      filterServices.getFilterValues,
       convertObjectToParam(filter)
     );
     if (
