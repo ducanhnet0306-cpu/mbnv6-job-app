@@ -4,7 +4,7 @@ import {
   ButtonRouting,
   TopbarIcon,
   ButtonWrapper,
-  OutlineButtonRouting,
+  LoginButton,
   UserWrapper
 } from './style';
 import { useAppContext } from 'context';
@@ -31,11 +31,7 @@ const TopbarUser = () => {
     );
   }
 
-  return (
-    <OutlineButtonRouting onClick={toastUnimplementFeature}>
-      Đăng nhập
-    </OutlineButtonRouting>
-  );
+  return <LoginButton onClick={toastUnimplementFeature}>Đăng nhập</LoginButton>;
 };
 
 const HeadMenuControl = ({ authorized, self }) => {

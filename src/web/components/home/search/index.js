@@ -13,9 +13,9 @@ import {
 import Link from 'next/link';
 import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
-import { searchServices } from '@/services';
+import { filterServices, searchServices } from '@/services';
 
-const limit = 6;
+const limit = 5;
 
 const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const router = useRouter();
@@ -70,10 +70,20 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     setInput(e.target.value);
   };
 
-  const handleSearch = () => {
-    router.push(
-      `${Resources.pages.listing}?q=${input}&city_id=${cityId}&district_id=${districtId}`
-    );
+  const handleSearch = async () => {
+    const res = await filterServices.getFilterValues({
+      q: input,
+      city_id: cityId,
+      district_id: districtId
+    });
+    if (res.success) {
+      let url = res.data.url;
+      if (res.data.query) {
+        url += `?${res.data.query}`;
+      }
+
+      router.push(url);
+    }
   };
 
   return (
@@ -81,7 +91,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
       <HomeSearchContent>
         <FilterWrapper>
           <InputWrapper>
-            <img src="/icons/search-icon.svg" width={24} height={24} />
+            <img src="/icons/search.svg" width={24} height={24} />
             <Input
               placeholder="Nhập tên công việc, công ty..."
               value={input}

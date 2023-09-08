@@ -94,7 +94,7 @@ const Home = props => {
       <SplitLine heightMobile={15} heightDesktop={20} />
 
       <Recruiter
-        title="Doanh nghiệp đang tuyển"
+        title="Doanh nghiệp đã được xác thực"
         items={recruiters?.items || []}
         total={recruiters?.total}
       />

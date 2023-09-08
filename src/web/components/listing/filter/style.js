@@ -1,26 +1,31 @@
 import { Constant } from '@/resources';
 import { useEffect, useState } from 'react';
-import { getResultFilter } from '../style';
 import { device } from '@/styles/break-points';
 import { styled } from 'styled-components';
 import { useAppContext } from '@/context';
-import { convertObjectToParam } from '@/utils/common';
 
 export const FilterWrapper = styled.div`
   display: flex;
-  gap: 36px;
   width: 100%;
 
-  ${device.down.md`
-    flex-direction: column;
-    gap: 10px;
+  ${device.up.lg`
+    gap: 36px;
   `}
+
+  ${props =>
+    props.isGap
+      ? `${device.down.md`
+        flex-direction: column;
+        gap: 10px;
+      `}`
+      : `${device.down.md`
+        flex-direction: column;
+      `}`}
 `;
 
 export const FilterLeft = styled.div`
   display: flex;
   gap: 16px;
-  margin: 0 auto;
 
   ${device.down.md`
     gap: 10px;
@@ -29,7 +34,7 @@ export const FilterLeft = styled.div`
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 578px;
+  max-width: 542px;
 
   .slick-arrow {
     width: 32px !important;
@@ -97,8 +102,7 @@ const FilterSubWrapper = styled.div`
   height: 40px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border: 1px solid #ecedef;
+  gap: 10px;
   border-radius: 8px;
   padding: 16px 8px;
   cursor: pointer;
@@ -114,10 +118,15 @@ const FilterSubContent = styled.div`
   align-items: center;
   gap: 8px;
 
-  span {
+  .title {
     font-size: 14px;
     line-height: 20px;
     color: #64646d;
+  }
+
+  .content {
+    font-size: 14px;
+    line-height: 20px;
   }
 `;
 
@@ -150,7 +159,7 @@ export const CountRecordStyle = styled.span`
   height: 16px;
   background: red;
   color: var(--state-white);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 12px;
   line-height: 18px;
   border-radius: 50%;
@@ -199,8 +208,8 @@ export const FilterSub = props => {
       <FilterSubWrapper onClick={handleClick}>
         <FilterSubContent>
           <LocationIcon />
-          <span>Địa điểm: </span>
-          {label ? label : 'Toàn quốc'}
+          <span className="title">Địa điểm: </span>
+          <span className="content">{label ? label : 'Toàn quốc'}</span>
         </FilterSubContent>
 
         <ArrowDown />

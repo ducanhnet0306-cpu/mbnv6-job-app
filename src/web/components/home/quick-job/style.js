@@ -20,6 +20,8 @@ export const QuickJobContainer = styled.div`
     .slick-track {
       padding: 0 16px;
     }
+
+    border-radius: 0;
   `}
 `;
 

@@ -2,13 +2,16 @@ import ListingBase from '@/components/listing/listing-base';
 import { Constant } from '@/resources';
 import {
   classifiedServices,
-  commonServices,
   filterServices,
   getApiResp,
   getCommonConfig,
   seoServices
 } from '@/services';
-import { convertObjectToObjectByID, convertFilterValues } from '@/utils/common';
+import {
+  convertObjectToObjectByID,
+  convertFilterValues,
+  convertObjectToParam
+} from '@/utils/common';
 
 const ListingLevel1 = props => <ListingBase {...props} />;
 
@@ -45,7 +48,7 @@ ListingLevel1.getInitialProps = async ({ query }) => {
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterValues = {};
   const { cat, ...queryParams } = query;
-  const getFilterValuesResp = await commonServices.getFilterValues({
+  const getFilterValuesResp = await filterServices.getFilterValues({
     path: `/${cat}`,
     ...queryParams
   });
@@ -67,7 +70,7 @@ ListingLevel1.getInitialProps = async ({ query }) => {
       ...objFilter
     });
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
-      ...objFilter,
+      ...convertObjectToParam(objFilter),
       offset: 0,
       sort: 0,
       limit: Constant.pagination.limit

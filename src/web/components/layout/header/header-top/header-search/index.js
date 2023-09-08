@@ -3,10 +3,10 @@ import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
 import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
-import { commonServices, searchServices } from '@/services';
+import { searchServices } from '@/services';
 import { convertObjectToParam } from '@/utils/common';
 
-const limit = 6;
+const limit = 5;
 
 const HeaderSearch = ({ config, filterValues }) => {
   const {
@@ -78,7 +78,7 @@ const HeaderSearch = ({ config, filterValues }) => {
       let filters = { ...filterValues };
       filters.q = item.name.replace(/<[^>]*>?/gm, '');
 
-      const resp = await commonServices.getFilterValues(
+      const resp = await filterValues.getFilterValues(
         convertObjectToParam(filters)
       );
       if (resp.success) {

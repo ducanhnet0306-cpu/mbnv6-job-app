@@ -91,6 +91,7 @@ const JobCardWrapper = styled.div`
   flex-direction: column;
   gap: 4px;
   width: 188px;
+  height: 281px;
   border-radius: 2px;
   border: solid 1px #ecedef;
   padding: 8px;
@@ -103,7 +104,9 @@ const JobCardWrapper = styled.div`
 
   ${device.down.lg`
     width: calc(50% - 4px);
+    height: 255px;
     padding: 4px;
+    border: none;
   `}
 `;
 
@@ -141,6 +144,8 @@ const Cover = styled.div`
   border: solid 1px transparent;
   background-clip: padding-box;
   border-radius: 2px;
+  width: 172px;
+  height: 138px;
 
   &::before {
     content: '';
@@ -159,12 +164,22 @@ const Cover = styled.div`
     z-index: 3;
     border-radius: 2px;
   }
+
+  ${device.down.lg`
+    width: 100%;
+    height: 118px;
+  `}
 `;
 
 const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  height: 100%;
+
+  ${device.down.lg`
+    padding: 0 4px 8px;
+  `}
 `;
 
 const JobTitle = styled.div`
@@ -174,7 +189,7 @@ const JobTitle = styled.div`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px; // border 1px.
     z-index: 3;
   }
 
@@ -188,6 +203,10 @@ const JobTitle = styled.div`
   ${device.down.lg`
     font-size: 13px;
     line-height: 21px;
+
+    a::after {
+      inset: 0; 
+    }
   `}
 `;
 
@@ -196,11 +215,6 @@ const RecruiterName = styled.span`
   font-size: 13px;
   line-height: 20px;
   color: #808089;
-
-  ${device.down.lg`
-    font-size: 13px;
-    line-height: 19.5px;
-  `}
 `;
 
 const Salary = styled.span`
@@ -266,19 +280,19 @@ export const SpecialJobItem = item => {
         <RecruiterName>{item.recruiter_name}</RecruiterName>
 
         <Salary>{item.price_display}</Salary>
+
+        <TimeAndLocationWrapper>
+          <TimeAndLocationItem>
+            <img src="/icons/clock.svg" width={16} height={16} />
+            <span>{item.publish_display}</span>
+          </TimeAndLocationItem>
+
+          <TimeAndLocationItem>
+            <img src="/icons/location.svg" width={16} height={16} />
+            <span>{item.location}</span>
+          </TimeAndLocationItem>
+        </TimeAndLocationWrapper>
       </Content>
-
-      <TimeAndLocationWrapper>
-        <TimeAndLocationItem>
-          <img src="/icons/clock.svg" width={16} height={16} />
-          <span>{item.publish_display}</span>
-        </TimeAndLocationItem>
-
-        <TimeAndLocationItem>
-          <img src="/icons/location.svg" width={16} height={16} />
-          <span>{item.location}</span>
-        </TimeAndLocationItem>
-      </TimeAndLocationWrapper>
     </JobCardWrapper>
   );
 };
