@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import { styled } from 'styled-components';
 
 //---------Title--------------
@@ -198,4 +199,144 @@ export const CheckboxItem = styled.li`
     font-size: 14px;
     line-height: 21px;
   }
+`;
+//END
+
+//---------Input text--------------
+export const InputTextWrapper = styled.div`
+  /* width: 100%;
+  height: ${props => (props.isArea ? '140px' : '51px')};
+  position: relative;
+  &[aria-invalid='true'] {
+    border: 1px solid var(--state-negative);
+    margin-bottom: 34px !important;
+    opacity: 1 !important;
+  }
+  margin-top: 16px;
+  border: 1px solid #dadcdf;
+  border-radius: 8px;
+  transition: all 0.2s;
+
+  ${props => (props.focused ? 'border-color: #5CB3FF;' : '')}
+
+  .input-number {
+    padding: 13px 9px 13px 13px;
+    display: block;
+    min-width: 0px;
+    width: 100%;
+    height: 100%;
+    border: 0px;
+    background: transparent;
+    cursor: text;
+    ${device.down.lg`
+      font-size: 14px;
+    `}
+  }
+  &.disable {
+    cursor: not-allowed;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+  }
+  .text-disable {
+    padding: 13px 9px 13px 13px;
+    display: block;
+    min-width: 0px;
+    width: 100%;
+    height: 100%;
+    border: 0px;
+    background-color: transparent;
+    padding-right: 40px;
+    text-overflow: ellipsis;
+    color: #b1b3b5;
+    font-size: 14px;
+  } */
+  width: 100%;
+  margin-bottom: 16px;
+  cursor: pointer;
+  height: ${props => (props.isArea ? '140px' : '51px')};
+  border: 1px solid #dadcdf;
+  border-radius: 4px;
+  position: relative;
+  transition: all 0.2s;
+
+  &.disable {
+    cursor: not-allowed;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  ${props => props.isDisable && 'cursor: not-allowed;'}
+  ${props => props.isDisable && 'background: #F4F3F6;'}
+`;
+
+export const InputTextPlaceholder = styled.div`
+  position: absolute;
+  ${props =>
+    props.isShow
+      ? `
+      left: 0;
+      top: 14px;
+      background: none;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+      color: #B1B3B5;
+    ${props.isDisable ? 'cursor: not-allowed;' : ''}
+  `
+      : `
+    left: 0;
+    top: 25px;
+    font-size: 14px;
+  `}
+  ${props => (props.error ? 'color: #C8152B;' : '')}
+  transform: translate(13px, -12px);
+  transform-origin: left top;
+  transition:
+    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.2s;
+  span {
+    color: red;
+    margin-left: 2px;
+  }
+  &.disable {
+    color: #212325;
+  }
+`;
+
+export const InputTypeText = styled.input`
+  padding: 13px 9px 0px 13px;
+  display: block;
+  min-width: 0px;
+  width: 100%;
+  height: 100%;
+  border: 0px;
+  background-color: transparent;
+  padding-right: 40px;
+  text-overflow: ellipsis;
+  &.disable {
+    color: #b1b3b5;
+  }
+  ${device.down.lg`
+    font-size: 14px;
+  `}
+`;
+
+export const ErrorSpan = styled.span`
+  font-size: 12px;
+  color: var(--state-negative);
 `;

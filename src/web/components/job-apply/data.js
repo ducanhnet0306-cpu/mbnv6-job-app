@@ -1,6 +1,6 @@
 export const applyFields = [{}];
 
-export const configDataRecuit = [
+export const configDataRecruit = [
   {
     id: 100,
     label: 'Một vài thông tin về bạn?',
@@ -236,7 +236,7 @@ export const configDataRecuit = [
       {
         id: 5,
         label: 'Giới tính của bạn là gì',
-        input_type: 'option',
+        input_type: 'item',
         is_required: true,
         name: 'gender',
         options: [
@@ -257,7 +257,7 @@ export const configDataRecuit = [
       {
         id: 11,
         label: 'Tình trạng của bạn là gì?',
-        input_type: 'option',
+        input_type: 'item',
         is_required: true,
         name: 'gender',
         options: [
@@ -288,13 +288,13 @@ export const configDataRecuit = [
       {
         id: 8,
         label: 'Số năm kinh nghiệm làm việc?',
-        input_type: 'option',
+        input_type: 'item',
         is_required: true,
         name: 'experience',
         options: [
           {
             id: 601,
-            name: 'Không yêu cầu'
+            name: 'Không có'
           },
           {
             id: 602,
@@ -321,7 +321,7 @@ export const configDataRecuit = [
       {
         id: 9,
         label: 'Trình độ học vấn của bạn là gì?',
-        input_type: 'option',
+        input_type: 'item',
         is_required: true,
         name: 'education',
         options: [

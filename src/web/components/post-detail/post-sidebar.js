@@ -13,10 +13,12 @@ import { Resources } from '@/resources';
 import { SplitLine } from '../common';
 import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
+import JobApply from '../job-apply';
 
 const PostSidebar = ({ detail }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
+  const [activeRecruit, setActiveRecruit] = useState(false);
 
   useEffect(() => {
     if (detail.user_id > 0) {
@@ -53,7 +55,9 @@ const PostSidebar = ({ detail }) => {
     }
   };
 
-  const onApply = () => {};
+  const onApply = () => {
+    setActiveRecruit(true);
+  };
 
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
 
@@ -83,6 +87,10 @@ const PostSidebar = ({ detail }) => {
             <img src="/icons/apply.svg" />
             <span>Ứng tuyển ngay</span>
           </Button>
+
+          {activeRecruit && (
+            <JobApply isActive={activeRecruit} setActive={setActiveRecruit} />
+          )}
 
           {userInfo.phone && (
             <Button variant={ButtonVariant.outline} onClick={onShowPhone}>
