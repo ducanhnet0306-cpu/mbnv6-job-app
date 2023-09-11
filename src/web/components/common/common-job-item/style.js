@@ -19,8 +19,17 @@ export const JobCardWrapper = styled.div`
     flex-direction: column;
     padding: 12px;
     border: 0;
-    border-bottom: solid 1px #e5e5e5;
     width: 100%;
+  `}
+`;
+
+export const Divider = styled.div`
+  width: 100%;
+  height: 1px;
+  background-color: #dadcdf;
+
+  ${device.up.lg`
+    display: none;
   `}
 `;
 
