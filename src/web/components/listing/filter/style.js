@@ -111,6 +111,11 @@ const FilterSubWrapper = styled.div`
     width: 270px;
     height: 32px;
   `}
+
+  ${device.up.lg`
+    justify-content: space-between;
+    border: 1px solid #ecedef;
+  `}
 `;
 
 const FilterSubContent = styled.div`
