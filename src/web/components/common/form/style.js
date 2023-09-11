@@ -299,7 +299,7 @@ export const InputTextPlaceholder = styled.div`
     font-size: 14px;
   `}
   ${props => (props.error ? 'color: #C8152B;' : '')}
-  transform: translate(13px, -12px);
+  transform: translate(16px, -12px);
   transform-origin: left top;
   transition:
     color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
@@ -319,7 +319,7 @@ export const InputTextPlaceholder = styled.div`
 `;
 
 export const InputTypeText = styled.input`
-  padding: 13px 9px 0px 13px;
+  padding: 16px 9px 0px 16px;
   display: block;
   min-width: 0px;
   width: 100%;
