@@ -276,6 +276,10 @@ const CreateCVWrapper = styled.div`
     line-height: 22.5px;
     text-align: center;
   }
+
+  ${device.down.lg`
+    margin: 8px 0;
+  `}
 `;
 
 const CreateCVButton = styled.button`
@@ -493,7 +497,8 @@ const SpecialJobCover = styled.div`
   width: 160px;
   height: 124px;
   border-radius: 4px;
-  border: solid 1px;
+  border: solid 1px transparent;
+  background-clip: padding-box;
   position: relative;
 
   &::before {
@@ -502,7 +507,7 @@ const SpecialJobCover = styled.div`
     inset: 0;
     z-index: 1;
     margin: -1px;
-    background-image: linear-gradient(#bf1d28, #ffc400);
+    background-image: linear-gradient(#ffcc21, #ffc400);
     border-radius: inherit;
   }
 
@@ -518,6 +523,10 @@ const SpecialJobCover = styled.div`
     width: 101px;
     height: 101px;
     border-radius: 2px;
+
+    img {
+      border-radius: 2px;
+    }
   `}
 `;
 
@@ -544,6 +553,13 @@ const SpecialJobTitle = styled.span`
     inset: 0;
     z-index: 10;
   }
+
+  a > span {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
 `;
 
 const SpecialJobCompany = styled.div`
@@ -565,20 +581,7 @@ const SpecialJobTimeAndLocationWrapper = styled.div`
   display: flex;
   gap: 16px;
   align-items: center;
-
-  &.only-mobile {
-    display: none;
-  }
-
-  ${device.down.lg`
-    &.only-mobile {
-      display: flex;
-    }
-
-    &.only-desktop {
-      display: none;
-    }
-  `}
+  margin-top: auto;
 `;
 
 const SpecialJobTimeAndLocationItem = styled.div`
@@ -629,7 +632,9 @@ export const SpecialJobItem = item => (
 
         <SpecialJobDescription>
           <SpecialJobTitle>
-            <Link href={item.url}>{item.title}</Link>
+            <Link href={item.url}>
+              <span>{item.title}</span>
+            </Link>
           </SpecialJobTitle>
 
           <SpecialJobCompany>
@@ -641,13 +646,13 @@ export const SpecialJobItem = item => (
 
           <SpecialJobSalary>{item.price_display}</SpecialJobSalary>
 
-          <SpecialJobTimeAndLocationWrapper className="only-desktop">
+          <SpecialJobTimeAndLocationWrapper className="pc-only">
             <SpecialJobTimeAndLocation {...item} />
           </SpecialJobTimeAndLocationWrapper>
         </SpecialJobDescription>
       </SpecialJobContent>
 
-      <SpecialJobTimeAndLocationWrapper className="only-mobile">
+      <SpecialJobTimeAndLocationWrapper className="mobile-only">
         <SpecialJobTimeAndLocation {...item} />
       </SpecialJobTimeAndLocationWrapper>
     </SpecialJobContentWrapper>

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import Link from 'next/link';
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
 
 export const QuickJobContainer = styled.div`
@@ -20,6 +20,8 @@ export const QuickJobContainer = styled.div`
     .slick-track {
       padding: 0 16px;
     }
+
+    border-radius: 0;
   `}
 `;
 
@@ -111,16 +113,31 @@ const JobItemCount = styled.span`
   `}
 `;
 
+const BackgroundImage = styled.div`
+  width: 56px;
+  height: 56px;
+  background-image: url('/images/2-desktop.png');
+  background-position: ${props => props.position};
+
+  @media (max-width: ${size.lg}px) {
+    width: 48px;
+    height: 48px;
+    background-image: url('/images/2-mobile.png');
+  }
+`;
+
 export const QuickJobItem = ({ item }) => {
-  const iconUrl = `/icons/category-${item.id}.svg`;
   return (
     <JobItemWrapper>
-      <img src={iconUrl} alt="icon" />
+      <BackgroundImage
+        position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
+      />
+
       <JobDescription>
         <Link href={item.url}>
           <JobItemTitle>{item.name}</JobItemTitle>
         </Link>
-        <JobItemCount>{numberWithDots(item.total)} công việc</JobItemCount>
+        <JobItemCount>{numberWithDots(item.total || 0)} công việc</JobItemCount>
       </JobDescription>
     </JobItemWrapper>
   );

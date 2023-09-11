@@ -5,3 +5,9 @@ export const convertURLtoID = url => {
 export const convertURLtoIDNoPage = url => {
   return convertURLtoID(url.split('#')[0]);
 };
+
+export const SortItems = [
+  { id: 0, name: 'Mặc định' },
+  { id: 99, name: 'Tuyển gấp' },
+  { id: 999, name: 'Tin xác thực' }
+];

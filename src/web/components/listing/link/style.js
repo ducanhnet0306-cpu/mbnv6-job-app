@@ -93,7 +93,7 @@ const BackgroundImage = styled.div`
     return device.down.lg(`
     width: 56px !important;
     height: 56px !important;
-    padding: 7px;
+    padding: 5px;
     background-image: url('${Resources.images.staticUrl}/images/${props.category}-mobile.png');
   `);
   }}

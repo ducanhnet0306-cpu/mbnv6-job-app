@@ -1,11 +1,8 @@
 import { Input } from '@/components/home/search/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import SearchDetail from '../search-detail';
-import { searchServices } from '@/services';
 import { styled } from 'styled-components';
-
-const limit = 6;
 
 const SearchWrapper = styled.div`
   height: 100vh;
@@ -47,7 +44,9 @@ export const ModalInputSearch = props => {
     listKeyword,
     isHaveInput,
     valueInput,
-    selectFindingItem
+    isListing,
+    selectFindingItem,
+    handleKeyDown
   } = props;
 
   const [isShowSuggest, setIsShowSuggest] = useState(false);
@@ -87,6 +86,7 @@ export const ModalInputSearch = props => {
             onChange={onChangeInput}
             onFocus={onFocusInput}
             onBlur={onBlurInput}
+            onKeyDown={handleKeyDown}
           />
 
           {isShowSuggest && (
@@ -96,6 +96,7 @@ export const ModalInputSearch = props => {
                 setCheck={setIsShowSuggest}
                 isHaveInput={isHaveInput}
                 keyListSearch={listKeyword}
+                isListing={isListing}
                 selectFindingItem={selectFindingItem}
               />
             </>

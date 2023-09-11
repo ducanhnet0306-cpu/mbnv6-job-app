@@ -20,6 +20,8 @@ export const PotentialCandidateWrapper = styled.div`
     padding-bottom: 24px;
     gap: 16px;
     border-radius: 0;
+    border-left: none;
+    border-right: none;
   `}
 `;
 
@@ -54,7 +56,7 @@ export const PotentialCandidateList = styled.div`
   ${device.down.lg`
     padding: 0;
     flex-direction: column;
-    gap: 1px;
+    gap: 0;
   `}
 `;
 
@@ -77,6 +79,7 @@ const PotentialCandidateCardWrapper = styled.div`
     border: 0;
     border-bottom: solid 1px #e5e5e5;
     width: 100%;
+    height: 153px;
   `}
 `;
 
@@ -135,12 +138,8 @@ const DesktopWrapper = styled.div`
 const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   flex: 1;
-
-  ${device.down.lg`
-    gap: 8px;
-  `}
 `;
 
 const CandidateNameWrapper = styled.div`
@@ -148,7 +147,7 @@ const CandidateNameWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
 
-  span {
+  a {
     font-size: 15px;
     line-height: 23px;
     color: #010203;
@@ -157,14 +156,18 @@ const CandidateNameWrapper = styled.div`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px;
     z-index: 1;
   }
 
   ${device.down.lg`
-    span {
+    a {
       font-size: 14px;
       line-height: 21px;
+    }
+
+    a::after {
+      inset: 0 0 -1px 0;
     }
   `}
 `;
@@ -180,7 +183,7 @@ const DetailWrapper = styled.div`
 
   font-size: 13px;
   font-weight: 400;
-  line-height: 19.5px;
+  line-height: 20px;
 
   .label {
     color: #64646d;
@@ -205,21 +208,8 @@ const Age = styled.div`
 
   ${device.down.lg`
     gap: 12px;
+    line-height: 20px;
   `}
-`;
-
-const JobExtend = styled.div`
-  &.only-desktop {
-    ${device.down.lg`
-      display: none;
-    `}
-  }
-
-  &.only-mobile {
-    ${device.up.lg`
-      display: none;
-    `}
-  }
 `;
 
 const JobTypesWrapper = styled.div`
@@ -229,7 +219,7 @@ const JobTypesWrapper = styled.div`
 
   font-size: 13px;
   font-weight: 400;
-  line-height: 19.5px;
+  line-height: 20px;
 
   .label {
     color: #64646d;
@@ -242,6 +232,10 @@ const JobTypeItem = styled.span`
   height: ${props => props.height}px;
   background-color: #ecedef;
   white-space: nowrap;
+`;
+
+const LocatonDesktop = styled.div`
+  margin-top: auto;
 `;
 
 const LocationWrapper = styled.div`
@@ -275,12 +269,12 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
   const [overflow, setOverflow] = useState(false);
 
   useEffect(() => {
-    if (jobTypes && item) {
+    if (jobTypes && item.job_types) {
       const jobs = item.job_types?.map(i => getJobItem(i)) || [];
       setJobTags(jobs.slice(0, JobTypeConfig.maxItem));
       setOverflow(jobs.length > JobTypeConfig.maxItem);
     }
-  }, [item, jobTypes]);
+  }, [item.job_types, jobTypes]);
 
   useEffect(() => {
     if (citiesConfig) {
@@ -345,15 +339,15 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
             <Detail label="Ngày cập nhật" value={toVnDate(item.changed_at)} />
           </Age>
 
-          <JobExtend className="only-desktop">
+          <LocatonDesktop className="pc-only">
             <Location location={location} user_id={item.user_id} />
-          </JobExtend>
+          </LocatonDesktop>
         </Content>
       </DesktopWrapper>
 
-      <JobExtend className="only-mobile">
+      <div className="mobile-only">
         <Location location={location} user_id={item.user_id} />
-      </JobExtend>
+      </div>
     </PotentialCandidateCardWrapper>
   );
 };

@@ -105,12 +105,12 @@ const BtnReset = styled.button`
 `;
 
 const BtnSubmit = styled.button`
-  border: 1px solid #0671ca;
+  border: 1px solid #084ab9;
   border-radius: 8px;
   font-weight: 700;
   font-size: 16px;
   color: white;
-  background: #0671ca;
+  background: #084ab9;
   display: flex;
   justify-content: center;
   align-items: center;

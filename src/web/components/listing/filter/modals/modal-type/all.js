@@ -5,6 +5,7 @@ import ModalMain from '..';
 import { getResultFilter } from '@/components/listing/style';
 import { device } from '@/styles/break-points';
 import { convertObjectToParam } from '@/utils/common';
+import { SortItems } from '@/utils/listing';
 import { InputItem, InputOption } from '@/components/common/form';
 import { Title } from '@/components/common/form/style';
 
@@ -110,7 +111,7 @@ export const ModalAll = props => {
 
           <Sort
             key={id}
-            data={item.items}
+            data={SortItems}
             recordFilterTotal={recordFilterTotal}
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}

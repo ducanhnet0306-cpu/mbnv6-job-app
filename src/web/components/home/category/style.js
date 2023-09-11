@@ -12,6 +12,7 @@ export const CategoryWrapper = styled.div`
     padding: 16px 8px;
     gap: 8px;
     justify-content: space-around;
+    border-radius: 0;
   `}
 `;
 

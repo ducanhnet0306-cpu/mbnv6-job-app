@@ -13,7 +13,7 @@ const slideSettings = {
   speed: 500,
   initialSlide: 0,
   slidesToShow: 6,
-  slidesToScroll: 3,
+  slidesToScroll: 6,
   lazyLoad: false,
   autoplay: false,
   variableWidth: true,
@@ -23,7 +23,9 @@ const slideSettings = {
       breakpoint: 992,
       settings: {
         arrows: false,
-        swipe: false
+        swipe: true,
+        slidesToShow: 3,
+        slidesToScroll: 3
       }
     }
   ]

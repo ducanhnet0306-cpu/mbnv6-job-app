@@ -3,10 +3,10 @@ import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
 import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
-import { commonServices, searchServices } from '@/services';
+import { searchServices } from '@/services';
 import { convertObjectToParam } from '@/utils/common';
 
-const limit = 6;
+const limit = 5;
 
 const HeaderSearch = ({ config, filterValues }) => {
   const {
@@ -78,7 +78,7 @@ const HeaderSearch = ({ config, filterValues }) => {
       let filters = { ...filterValues };
       filters.q = item.name.replace(/<[^>]*>?/gm, '');
 
-      const resp = await commonServices.getFilterValues(
+      const resp = await filterValues.getFilterValues(
         convertObjectToParam(filters)
       );
       if (resp.success) {
@@ -90,6 +90,12 @@ const HeaderSearch = ({ config, filterValues }) => {
 
         location.href = url;
       }
+    }
+  };
+
+  const handleKeyDown = e => {
+    if (e.key === 'Enter') {
+      handleClickSearch();
     }
   };
 
@@ -113,6 +119,7 @@ const HeaderSearch = ({ config, filterValues }) => {
             value={valueInput}
             onFocus={onFocusInput}
             onBlur={!isMobile ? onBlurInput : () => {}}
+            onKeyDown={handleKeyDown}
           />
 
           {!isMobile && (
@@ -151,7 +158,9 @@ const HeaderSearch = ({ config, filterValues }) => {
               setValueInput={setValueInput}
               listKeyword={listKeyword}
               isHaveInput={isHaveInput}
+              isListing={true}
               selectFindingItem={selectFindingItem}
+              handleKeyDown={handleKeyDown}
             />
           )}
         </>

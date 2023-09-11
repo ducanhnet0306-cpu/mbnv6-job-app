@@ -5,7 +5,7 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
-  height: 320px;
+  height: 380px;
   background-image: url(${props => props.cover});
   background: url(${props => props.cover}) no-repeat;
   background-size: cover;
@@ -156,10 +156,10 @@ const LocationItem = styled.div`
   transition: all 0.25s linear;
 
   :hover {
-    color: #5cb3ff;
+    color: #003a9b;
   }
 
-  color: ${props => (props.active ? '#5cb3ff' : '#000')};
+  color: ${props => (props.active ? '#003A9B' : '#000')};
 `;
 
 const DistrictsItem = styled.div`
@@ -172,13 +172,13 @@ const DistrictsItem = styled.div`
   transition: all 0.25s linear;
 
   &:hover {
-    color: #5cb3ff;
+    color: #003a9b;
   }
 
   ${({ active }) =>
     active
       ? css`
-          color: #5cb3ff;
+          color: #003a9b;
         `
       : css`
           color: black;

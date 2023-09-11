@@ -8,6 +8,7 @@ import {
   candidateServices,
   classifiedServices,
   commonServices,
+  filterServices,
   getApiResp,
   getCommonConfig,
   recruiterServices
@@ -94,7 +95,7 @@ const Home = props => {
       <SplitLine heightMobile={15} heightDesktop={20} />
 
       <Recruiter
-        title="Doanh nghiệp đang tuyển"
+        title="Doanh nghiệp đã được xác thực"
         items={recruiters?.items || []}
         total={recruiters?.total}
       />
@@ -132,7 +133,7 @@ Home.config = {
 
 Home.getInitialProps = async () => {
   const commonConfigTask = getCommonConfig();
-  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
+  const filterValuesTask = getApiResp(filterServices.getFilterValues, {
     category_id: 2,
     subcategory_id: 3
   });
@@ -160,7 +161,7 @@ Home.getInitialProps = async () => {
 
   const [
     commonConfig,
-    quicklinks,
+    filterValues,
     banners,
     specialJobs,
     urgentJobs,
@@ -170,7 +171,7 @@ Home.getInitialProps = async () => {
     jobConfig
   ] = await Promise.all([
     commonConfigTask,
-    quicklinkTask,
+    filterValuesTask,
     bannerTask,
     specialJobTask,
     urgentJobTask,
@@ -182,7 +183,7 @@ Home.getInitialProps = async () => {
 
   const menuConfig = commonConfig.config;
 
-  const quickJobs = quicklinks?.category?.items || [];
+  const quickJobs = filterValues?.links || [];
 
   return {
     menuConfig,

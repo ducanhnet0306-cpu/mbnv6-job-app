@@ -1,11 +1,11 @@
 import { toastUnimplementFeature } from '@/utils/common';
 import {
   MenuWrapper,
-  ButtonRouting,
   TopbarIcon,
   ButtonWrapper,
-  OutlineButtonRouting,
-  UserWrapper
+  LoginButton,
+  UserWrapper,
+  AddPostingButton
 } from './style';
 import { useAppContext } from 'context';
 
@@ -31,11 +31,7 @@ const TopbarUser = () => {
     );
   }
 
-  return (
-    <OutlineButtonRouting onClick={toastUnimplementFeature}>
-      Đăng nhập
-    </OutlineButtonRouting>
-  );
+  return <LoginButton onClick={toastUnimplementFeature}>Đăng nhập</LoginButton>;
 };
 
 const HeadMenuControl = ({ authorized, self }) => {
@@ -52,10 +48,10 @@ const HeadMenuControl = ({ authorized, self }) => {
       <ButtonWrapper>
         <TopbarUser authorized={authorized} self={self} />
 
-        <ButtonRouting onClick={toastUnimplementFeature}>
+        <AddPostingButton onClick={toastUnimplementFeature}>
           Đăng tin
           <img src="/icons/post.svg" width="20px" height="20px" />
-        </ButtonRouting>
+        </AddPostingButton>
       </ButtonWrapper>
     </MenuWrapper>
   );

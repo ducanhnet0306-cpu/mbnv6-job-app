@@ -196,14 +196,13 @@ export const MenuItemWrapper = styled.li`
   }
 `;
 
-export const ButtonRouting = styled.button`
+const ButtonRouting = styled.button`
   display: flex;
   gap: 8px;
   align-items: center;
+  justify-content: center;
   position: relative;
   height: 40px;
-  background-color: var(--default);
-  border: solid 1px var(--default);
   border-radius: 8px;
   padding: 8px 16px;
 
@@ -213,10 +212,26 @@ export const ButtonRouting = styled.button`
   line-height: 22.5px;
 `;
 
-export const OutlineButtonRouting = styled(ButtonRouting)`
-  border-color: rgba(0, 0, 0, 0.2);
-  background-color: #ffffff;
+export const AddPostingButton = styled(ButtonRouting)`
+  background-color: var(--default);
+  width: 140px;
+
+  &:hover {
+    background-color: #043c9a;
+    box-shadow: 0px 1px 2px 1px #00000029;
+  }
+`;
+
+export const LoginButton = styled(ButtonRouting)`
+  border: solid 1px #00000033;
+  background-color: #fff;
   color: #212325;
+  padding: 8px 24px;
+
+  &:hover {
+    background-color: #00000026;
+    border-color: #00000026;
+  }
 `;
 
 export const ButtonWrapper = styled.div`
