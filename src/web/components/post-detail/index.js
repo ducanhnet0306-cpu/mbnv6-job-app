@@ -13,7 +13,9 @@ import {
   ParameterWrapper,
   JobDescription,
   JobDescriptionContent,
-  ButtonWrapper
+  ButtonWrapper,
+  ParameterListWrapper,
+  ParameterLabel
 } from './style';
 import { copyPhone, toVnDate } from '@/utils/common';
 import { Button } from '../common/form';
@@ -35,10 +37,31 @@ const PostDetail = ({ detail, similars }) => {
 
   const [liked, setLiked] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
+  const [leftParams, setLeftParams] = useState([]);
+  const [rightParams, setRightParams] = useState([]);
 
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
   }, [detail, favoriteClassifieds]);
+
+  useEffect(() => {
+    if (detail?.parameters) {
+      const params = detail.parameters;
+      // Nhà tuyển dụng cá nhân.
+      if (detail.job_is_company === false) {
+        params.unshift({
+          label: 'Nhà tuyển dụng',
+          value: 'Nhà tuyển dụng cá nhân',
+          icon: '/icons/job-detail-personal.svg'
+        });
+      }
+
+      const length = params.length;
+      const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
+      setLeftParams(params.slice(0, sliceIndex));
+      setRightParams(params.slice(sliceIndex));
+    }
+  }, [detail?.parameters]);
 
   const onLike = () => {
     liked
@@ -85,7 +108,6 @@ const PostDetail = ({ detail, similars }) => {
     }
   };
 
-  const is_company = detail.job_is_company;
   const compary_verified = detail.job_compary_verified;
   const company_avatar =
     detail.job_company_avatar || '/icons/default-company.svg';
@@ -95,15 +117,16 @@ const PostDetail = ({ detail, similars }) => {
       <PostInfoWrapper>
         <MainInfo>
           {detail.images?.length > 0 && (
-            <ImageSlide
-              items={detail.images}
-              onShare={onShare}
-              onLike={onLike}
-              liked={liked}
-            />
+            <>
+              <ImageSlide
+                items={detail.images}
+                onShare={onShare}
+                onLike={onLike}
+                liked={liked}
+              />
+              <SplitLine heightDesktop={8} />
+            </>
           )}
-
-          <SplitLine heightDesktop={8} />
 
           <JobInfoWrapper>
             <JobInfoItem>
@@ -119,7 +142,9 @@ const PostDetail = ({ detail, similars }) => {
 
               <div className="flex-middle">
                 <img src="/icons/post-detail-submission-expired.svg" />
-                <div>{toVnDate(detail.job_submission_expired)}</div>
+                <div>
+                  Hạn nộp hồ sơ: {toVnDate(detail.job_submission_expired)}
+                </div>
               </div>
             </JobInfoItem>
           </JobInfoWrapper>
@@ -159,25 +184,35 @@ const PostDetail = ({ detail, similars }) => {
               bgrcolor="var(--cement-lighter)"
             />
 
-            <ParameterList>
-              {is_company === false && (
-                <ParameterItem>
-                  <img alt="icon" src="/icons/job-detail-personal.svg" />
-                  <span className="label">Nhà tuyển dụng</span>
-                  <span className="value">Nhà tuyển dụng cá nhân</span>
-                </ParameterItem>
-              )}
+            <ParameterListWrapper>
+              <ParameterList>
+                {leftParams?.map((item, index) => (
+                  <ParameterItem key={index}>
+                    <ParameterLabel>
+                      <img alt="icon" src={item.icon} />
+                      <span className="label">{item.label}</span>
+                    </ParameterLabel>
+                    <span className="value">{item.value}</span>
+                  </ParameterItem>
+                ))}
+              </ParameterList>
 
-              {detail.parameters?.map((item, index) => (
-                <ParameterItem key={index}>
-                  <img alt="icon" src={item.icon} />
-                  <span className="label">{item.label}</span>
-                  <span className="value">{item.value}</span>
-                </ParameterItem>
-              ))}
-            </ParameterList>
+              <ParameterList>
+                {rightParams?.map((item, index) => (
+                  <ParameterItem key={index}>
+                    <ParameterLabel>
+                      <img alt="icon" src={item.icon} />
+                      <span className="label">{item.label}</span>
+                    </ParameterLabel>
+                    <span className="value">{item.value}</span>
+                  </ParameterItem>
+                ))}
+              </ParameterList>
+            </ParameterListWrapper>
           </ParameterWrapper>
+
           <SplitLine heightDesktop={8} heightMobile={8} />
+
           <JobDescription>
             <div>
               <h5 className="title">Mô tả công việc</h5>

@@ -14,10 +14,12 @@ import { SplitLine } from '../common';
 import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
+import JobApply from '../job-apply';
 
 const PostSidebar = ({ detail }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
+  const [activeRecruit, setActiveRecruit] = useState(false);
   const [activeRecruit, setActiveRecruit] = useState(false);
 
   useEffect(() => {
@@ -55,6 +57,9 @@ const PostSidebar = ({ detail }) => {
     }
   };
 
+  const onApply = () => {
+    setActiveRecruit(true);
+  };
   const onApply = () => {
     setActiveRecruit(true);
   };
@@ -118,7 +123,9 @@ const PostSidebar = ({ detail }) => {
 
         <ApplyButton onClick={onApply}>Ứng tuyển</ApplyButton>
 
-        {detail.allow_call && (
+        {/* Luôn hiển thị nút "Gọi ngay", khi nào xong logic cho phép user
+        cấu hình contact method sẽ hiển thị theo logic. */}
+        {(true || detail.allow_call) && (
           <CallButton order={grouped ? 3 : 1}>
             <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
           </CallButton>
