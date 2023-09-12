@@ -6,7 +6,7 @@ export const InputWrapper = styled.div`
   width: 100%;
   margin-bottom: 16px;
   cursor: pointer;
-  height: ${props => (props.isArea ? '140px' : '51px')};
+  height: ${props => (props.isArea ? '120px' : '51px')};
   border: 1px solid #dadcdf;
   border-radius: 4px;
   position: relative;
@@ -25,6 +25,9 @@ export const InputWrapper = styled.div`
 
   ${props => props.isDisable && 'cursor: not-allowed;'}
   ${props => props.isDisable && 'background: #F4F3F6;'}
+    ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
+  ${props =>
+    props.error ? 'border-color: #C8152B; margin-bottom: 34px !important;' : ''}
 `;
 
 export const InputPlaceholder = styled.div`
@@ -140,3 +143,26 @@ export const InputItemDetail = props => {
     </InputItemDetailWrapper>
   );
 };
+
+//-------------------------------------------
+export const InputTextSub = styled.span`
+  position: absolute;
+  right: 20px;
+  top: 0;
+  padding: 0 10px;
+  background: #fff;
+  font-size: 12px;
+  color: #b1b3b5;
+  transform: translate(14px, -12px);
+  transform-origin: left top;
+  transition:
+    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.2s;
+  ${props => (props.focused ? 'color: #52ABF4;' : '')}
+  ${props => (props.error ? 'color: #C8152B;' : '')}
+`;

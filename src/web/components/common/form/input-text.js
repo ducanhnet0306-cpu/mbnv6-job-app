@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ErrorSpan, Input, InputPlaceholder, InputWrapper } from './style';
+import { validationsPostings } from './../../../utils/validation';
 
 export const InputText = props => {
-  const { item, errors, setValue, inputValue, setInputValue } = props;
+  const { item, errors, setValue, inputValue, setInputValue, register } = props;
 
   const [focused, setFocused] = useState(false);
 
@@ -27,7 +28,10 @@ export const InputText = props => {
         </InputPlaceholder>
         <Input
           value={inputValue}
-          onChange={e => handleChangeValue(e.target.value)}
+          {...register(item.name, {
+            ...validationsPostings(item, inputValue),
+            onChange: e => handleChangeValue(e.target.value)
+          })}
           onBlur={() => setFocused(false)}
           onFocus={() => setFocused(true)}
         />

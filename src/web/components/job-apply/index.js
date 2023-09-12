@@ -33,7 +33,6 @@ const JobApply = props => {
             max-width: 522px;
           `}
         `}
-        noPadding={true}
         renderContent={() => {
           return (
             <JobApplyInfo {...props} jobConfig={jobConfig} detail={detail} />

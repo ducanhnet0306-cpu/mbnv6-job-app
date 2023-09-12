@@ -6,10 +6,12 @@ import { useForm } from 'react-hook-form';
 import { configDataRecruit } from './data';
 import { useAppContext } from '@/context';
 import {
+  InputArea,
   InputDisable,
   InputItem,
   InputOption,
-  InputText
+  InputText,
+  InputValidate
 } from '../common/form';
 import { Constant } from '@/resources';
 
@@ -23,9 +25,40 @@ const ModalInputWrapper = styled.div`
   padding: 24px 16px;
   position: relative;
   margin-right: 5px;
-  ${device.up.lg`
-    height: 70vh;
+  height: 620px;
+
+  ${device.down.md`
+    max-height: 70vh;
   `}
+`;
+
+const ModalFooter = styled.div`
+  position: sticky;
+  bottom: 0;
+  background-color: #ffffff;
+  z-index: 999;
+
+  ${device.up.lg`
+    padding: 12px 16px 24px 16px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+  `}
+  ${device.down.lg`
+    width: 100%;
+    position: fixed;
+    padding: 8px 8px 24px 8px;
+  `}
+  button {
+    background-color: #079449;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 22px;
+    color: #ffffff;
+    width: 100%;
+    height: 40px;
+  }
 `;
 
 export const BlockDetail = styled.div`
@@ -66,8 +99,6 @@ const InputRender = props => {
     }
   }, [item, jobConfig]);
 
-  // console.log('jobType: ', jobType);
-
   //** Functions */
   const getValue = data => {
     if (
@@ -107,7 +138,14 @@ const InputRender = props => {
           ),
           item: <InputItem {...props} valueForm={valueForm} />,
           disable: <InputDisable {...props} jobType={jobType} />,
-          textarea: <></>
+          textarea: (
+            <InputArea
+              {...props}
+              inputValue={inputValue}
+              setInputValue={setInputValue}
+            />
+          ),
+          validate: <InputValidate {...props} valueForm={valueForm} />
         }[item.input_type]
       }
     </>
@@ -126,6 +164,7 @@ export const JobApplyInfo = props => {
     setValue,
     getValues,
     clearErrors,
+    register,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
@@ -152,7 +191,11 @@ export const JobApplyInfo = props => {
         />
 
         <ModalInputWrapper className="mb-scroll-y">
-          <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            autoComplete="off"
+            id="my-form"
+          >
             {configDataRecruit.map(ele => {
               return (
                 <BlockDetail key={ele.id}>
@@ -166,6 +209,7 @@ export const JobApplyInfo = props => {
                         setValue={setValue}
                         getValues={getValues}
                         clearErrors={clearErrors}
+                        register={register}
                         openOptions={openOptions}
                         openValidate={openValidate}
                         jobConfig={jobConfig}
@@ -178,6 +222,12 @@ export const JobApplyInfo = props => {
             })}
           </form>
         </ModalInputWrapper>
+
+        <ModalFooter>
+          <button type="submit" form="my-form">
+            Ứng tuyển
+          </button>
+        </ModalFooter>
       </ModalContentWrapper>
     </>
   );

@@ -1,0 +1,65 @@
+import { Constant } from '@/resources';
+import { convertNumberToLetter } from './common';
+
+export const validationsPostings = (item, value) => {
+  let validation = {};
+  if (item.is_pattern && value != '') {
+    validation.pattern = {
+      value:
+        /^(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))((\w|-){11})?$/,
+      message: `Vui lòng nhập đúng đường dẫn`
+    };
+  }
+  if (item.input_type == Constant.posting.number && value != '') {
+    validation.min = {
+      value: 1,
+      message: `${item.label} phải lớn hơn 0 `
+    };
+  }
+  if (item.is_required) {
+    validation.required = `Vui lòng ${
+      item.input_type == Constant.posting.list
+        ? 'chọn'
+        : item.input_type == Constant.posting.phone
+        ? 'nhập'
+        : 'thêm'
+    } ${item.label.toLowerCase()}`;
+  }
+  if (item.is_min_length) {
+    validation.minLength = {
+      value: item.min_length,
+      message: `${item.label} phải nhiều hơn ${item.min_length} ký tự.`
+    };
+  }
+  if (item.is_max_length) {
+    validation.maxLength = {
+      value: item.max_length,
+      message: `${item.label} phải ít hơn ${item.max_length} ký tự.`
+    };
+  }
+
+  if (item.is_min_value) {
+    validation.min = {
+      value: item.min_value,
+      message:
+        item.input_type == Constant.posting.currency
+          ? `${item.label} phải lớn hơn ${convertNumberToLetter(
+              item.min_value
+            )} `
+          : `${item.label.toLowerCase()} phải lớn hơn ${item.min_value} `
+    };
+  }
+
+  if (item.is_max_value) {
+    validation.max = {
+      value: item.max_value,
+      message:
+        item.input_type == Constant.posting.currency
+          ? `${item.label} phải ít hơn ${convertNumberToLetter(
+              item.max_value
+            )} `
+          : `${item.label} phải ít hơn ${item.max_value} `
+    };
+  }
+  return validation;
+};

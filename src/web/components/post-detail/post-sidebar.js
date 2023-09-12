@@ -88,14 +88,6 @@ const PostSidebar = ({ detail }) => {
             <span>Ứng tuyển ngay</span>
           </Button>
 
-          {activeRecruit && (
-            <JobApply
-              isActive={activeRecruit}
-              setActive={setActiveRecruit}
-              detail={detail}
-            />
-          )}
-
           {userInfo.phone && (
             <Button variant={ButtonVariant.outline} onClick={onShowPhone}>
               <img src="/icons/phone.svg" />
@@ -111,6 +103,14 @@ const PostSidebar = ({ detail }) => {
             </Button>
           )}
         </PostSidebarButtonWrapper>
+
+        {activeRecruit && (
+          <JobApply
+            isActive={activeRecruit}
+            setActive={setActiveRecruit}
+            detail={detail}
+          />
+        )}
       </PostSidebarWrapper>
 
       <PostSidebarMobileWrapper grouped={grouped}>

@@ -52,8 +52,27 @@ export const Constant = {
     }
   },
   posting: {
+    preview: 'preview',
+    anonymous: 'is_anonymous',
+    video: 'video_url',
+    media: 'media',
+    images: 'images',
     currency: 'currency',
-    year: 'year'
+    year: 'year',
+    name: 'contact_name',
+    phone: 'phone',
+    title: 'title',
+    list: 'list',
+    number: 'number',
+    body: 'body',
+    price: 'price',
+    city: 'city_id',
+    project: 'project_id',
+    multicheckbox: 'multicheckbox',
+    data: {
+      int: 'int',
+      decima: 'decimal'
+    }
   },
   input_type: {
     select: 'select',
