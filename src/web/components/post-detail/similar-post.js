@@ -10,8 +10,12 @@ const SimilarPost = ({ items = [] }) => {
     <SimilarPostWrapper>
       <SimilarPostHeader>Việc làm tương tự</SimilarPostHeader>
       <SimilarPostList>
-        {items.map(item => (
-          <CommonJobItem key={item.id} {...item} />
+        {items.map((item, index) => (
+          <CommonJobItem
+            key={item.id}
+            item={item}
+            hasSplit={index < items.length - 1}
+          />
         ))}
       </SimilarPostList>
     </SimilarPostWrapper>
