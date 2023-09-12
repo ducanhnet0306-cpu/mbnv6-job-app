@@ -49,13 +49,11 @@ export const ContentWrapper = styled.div`
   margin-right: 10px;
   padding-right: 10px;
   list-style: none;
-  height: 620px;
+  height: ${props => (!props.isHeight ? 'calc(620px + 45px)' : '620px')};
 
   ${device.down.lg`
     max-height: 60vh;
   `}
-
-  ${props => !props.isHeight && `height: calc(620px + 45px);`}
 
   &::-webkit-scrollbar {
     width: 5px;
