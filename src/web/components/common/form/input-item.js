@@ -1,11 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
 import { validationsPostings } from './../../../utils/validation';
 
 export const InputItem = props => {
-  const { item, setValue, errors, register } = props;
+  const {
+    item,
+    setValue,
+    errors,
+    register,
+    valueForm,
+    inputValue,
+    setInputValue
+  } = props;
 
   const [isIndex, setIsIndex] = useState(-1);
+
+  useEffect(() => {
+    let value = item.options.find(ele => ele.id == valueForm);
+    if (value) {
+      setInputValue(value.name);
+    }
+  }, [item]);
 
   //** Functions */
   const handleClick = (value, index) => {
@@ -18,7 +33,7 @@ export const InputItem = props => {
       <Title>
         <h3 className="label">{item.label}</h3>
       </Title>
-      <InputItemWrapper>
+      <InputItemWrapper error={!!errors[item.name]}>
         {item.options.map((child, index) => (
           <InputItemDetail
             key={child.id}
@@ -27,16 +42,13 @@ export const InputItem = props => {
             active={isIndex == index ? true : false}
           />
         ))}
-
-        {errors[item.name] && (
-          <ErrorSpan>{errors[item.name].message}</ErrorSpan>
-        )}
-
-        {/* <input
-          {...register(item.name, { ...validationsPostings(item, inputValue) })}
-          type="hidden"
-        /> */}
       </InputItemWrapper>
+      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
+
+      <input
+        {...register(item.name, { ...validationsPostings(item, inputValue) })}
+        type="hidden"
+      />
     </>
   );
 };

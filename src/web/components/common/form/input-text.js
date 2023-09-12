@@ -32,7 +32,7 @@ const InputText = props => {
     maxLength,
     disabled,
     onKeyDown,
-    saveValue,
+    setValue,
     register
   } = props;
 
@@ -40,7 +40,7 @@ const InputText = props => {
 
   /** Functions */
   const handleChangeValue = value => {
-    saveValue(value);
+    setValue(item.name, value, { shouldValidate: true });
     setInputValue(value);
   };
 

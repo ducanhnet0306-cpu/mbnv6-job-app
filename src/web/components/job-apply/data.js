@@ -229,14 +229,8 @@ export const configDataRecruit = [
         name: 'address',
         max_length: '200',
         is_max_length: true
-      }
-    ]
-  },
-  {
-    id: 103,
-    label: '',
-    block: 'detail',
-    items: [
+      },
+
       {
         id: 5,
         label: 'Giới tính',
@@ -260,10 +254,10 @@ export const configDataRecruit = [
       },
       {
         id: 11,
-        label: 'Tình trạng hiện tại của bạn là gì?',
+        label: 'Tình trạng hiện tại',
         input_type: 'item',
         is_required: true,
-        name: 'gender',
+        name: 'status',
         options: [
           {
             id: 701,
@@ -324,7 +318,7 @@ export const configDataRecruit = [
       },
       {
         id: 9,
-        label: 'Trình độ học vấn của bạn là gì?',
+        label: 'Trình độ học vấn',
         input_type: 'item',
         is_required: true,
         name: 'education',

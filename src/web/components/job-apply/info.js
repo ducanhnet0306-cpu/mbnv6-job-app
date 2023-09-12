@@ -118,10 +118,6 @@ const InputRender = props => {
     }
   };
 
-  const saveValue = value => {
-    setValue(item.name, value, { shouldValidate: true });
-  };
-
   return (
     <>
       {
@@ -131,7 +127,6 @@ const InputRender = props => {
               {...props}
               inputValue={inputValue}
               setInputValue={setInputValue}
-              saveValue={saveValue}
             />
           ),
           option: (
@@ -142,7 +137,14 @@ const InputRender = props => {
               valueForm={valueForm}
             />
           ),
-          item: <InputItem {...props} valueForm={valueForm} />,
+          item: (
+            <InputItem
+              {...props}
+              valueForm={valueForm}
+              inputValue={inputValue}
+              setInputValue={setInputValue}
+            />
+          ),
           disable: <InputDisable {...props} jobType={jobType} />,
           textarea: (
             <InputArea

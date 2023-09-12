@@ -103,7 +103,7 @@ export const InputItemWrapper = styled.div`
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  padding-bottom: 16px;
+  padding-bottom: ${props => (props.error ? '0px' : '16px')};
 `;
 
 const InputItemDetailWrapper = styled.div`
