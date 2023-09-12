@@ -2,15 +2,26 @@ import { commonServices } from '@/services';
 import Modal from '../common/modal';
 import { JobApplyInfo } from './info';
 import { device } from '@/styles/break-points';
+import { useEffect, useState } from 'react';
 
 const JobApply = props => {
-  const { isActive, setActive } = props;
+  const { isActive, setActive, detail } = props;
+
+  const [jobConfig, setJobConfig] = useState({});
+
+  useEffect(() => {
+    if (Object.keys(jobConfig).length == 0) {
+      getJobConfig();
+    }
+  }, [jobConfig]);
 
   const getJobConfig = async () => {
     const res = await commonServices.getJobConfig();
     if (res.success) {
+      setJobConfig(res.data);
     }
   };
+
   return (
     <>
       <Modal
@@ -24,7 +35,9 @@ const JobApply = props => {
         `}
         noPadding={true}
         renderContent={() => {
-          return <JobApplyInfo {...props} />;
+          return (
+            <JobApplyInfo {...props} jobConfig={jobConfig} detail={detail} />
+          );
         }}
       />
     </>

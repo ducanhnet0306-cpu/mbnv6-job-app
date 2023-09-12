@@ -89,7 +89,11 @@ const PostSidebar = ({ detail }) => {
           </Button>
 
           {activeRecruit && (
-            <JobApply isActive={activeRecruit} setActive={setActiveRecruit} />
+            <JobApply
+              isActive={activeRecruit}
+              setActive={setActiveRecruit}
+              detail={detail}
+            />
           )}
 
           {userInfo.phone && (

@@ -235,7 +235,7 @@ export const configDataRecruit = [
     items: [
       {
         id: 5,
-        label: 'Giới tính của bạn là gì',
+        label: 'Giới tính',
         input_type: 'item',
         is_required: true,
         name: 'gender',
@@ -256,7 +256,7 @@ export const configDataRecruit = [
       },
       {
         id: 11,
-        label: 'Tình trạng của bạn là gì?',
+        label: 'Tình trạng hiện tại của bạn là gì?',
         input_type: 'item',
         is_required: true,
         name: 'gender',
@@ -287,7 +287,7 @@ export const configDataRecruit = [
       },
       {
         id: 8,
-        label: 'Số năm kinh nghiệm làm việc?',
+        label: 'Kinh nghiệm',
         input_type: 'item',
         is_required: true,
         name: 'experience',

@@ -54,5 +54,15 @@ export const Constant = {
   posting: {
     currency: 'currency',
     year: 'year'
+  },
+  input_type: {
+    select: 'select',
+    option: 'option',
+    disable: 'disable',
+    phone: 'phone',
+    email: 'email'
+  },
+  input_name: {
+    birth_year: 'birth_year'
   }
 };

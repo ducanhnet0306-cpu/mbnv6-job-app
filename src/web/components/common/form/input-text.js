@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ErrorSpan,
-  InputTextPlaceholder,
-  InputTextWrapper,
-  InputTypeText
-} from './style';
+import { ErrorSpan, Input, InputPlaceholder, InputWrapper } from './style';
 
 export const InputText = props => {
   const { item, errors, setValue, inputValue, setInputValue } = props;
@@ -18,19 +13,19 @@ export const InputText = props => {
   };
   return (
     <>
-      <InputTextWrapper
+      <InputWrapper
         focused={focused}
         aria-invalid={!!errors[item.name]}
         id={item.name}
       >
-        <InputTextPlaceholder
+        <InputPlaceholder
           isShow={inputValue != '' || focused}
           focused={focused}
         >
           {item.label}
           {item.is_required && <span>*</span>}
-        </InputTextPlaceholder>
-        <InputTypeText
+        </InputPlaceholder>
+        <Input
           value={inputValue}
           onChange={e => handleChangeValue(e.target.value)}
           onBlur={() => setFocused(false)}
@@ -39,7 +34,7 @@ export const InputText = props => {
         {errors[item.name] && (
           <ErrorSpan>{errors[item.name].message}</ErrorSpan>
         )}
-      </InputTextWrapper>
+      </InputWrapper>
     </>
   );
 };

@@ -1,11 +1,17 @@
 import { device } from '@/styles/break-points';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { ModalHeader } from '../listing/filter/modals/style';
 import { useForm } from 'react-hook-form';
 import { configDataRecruit } from './data';
-import { InputText } from '../common/form/input-text';
 import { useAppContext } from '@/context';
+import {
+  InputDisable,
+  InputItem,
+  InputOption,
+  InputText
+} from '../common/form';
+import { Constant } from '@/resources';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -16,12 +22,13 @@ const ModalContentWrapper = styled.div`
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
   position: relative;
+  margin-right: 5px;
   ${device.up.lg`
     height: 70vh;
   `}
 `;
 
-const BlockDetail = styled.div`
+export const BlockDetail = styled.div`
   .label {
     color: #000;
     font-size: 14px;
@@ -32,9 +39,52 @@ const BlockDetail = styled.div`
 `;
 
 const InputRender = props => {
-  const { item, setValue, getValues } = props;
+  const { item, jobConfig, getValues, setValue, detail } = props;
 
+  const valueForm = getValues(item.name);
   const [inputValue, setInputValue] = useState('');
+  const [jobType, setJobType] = useState({});
+
+  //** Effects */
+  useEffect(() => {
+    if (valueForm) {
+      getValue(valueForm);
+    }
+  }, [valueForm]);
+
+  useEffect(() => {
+    if (jobConfig) {
+      if (item.input_type == Constant.input_type.disable) {
+        let itemFind = jobConfig.job_types?.find(
+          ele => ele.id == detail.job_types
+        );
+
+        if (itemFind) {
+          setJobType(itemFind);
+        }
+      }
+    }
+  }, [item, jobConfig]);
+
+  // console.log('jobType: ', jobType);
+
+  //** Functions */
+  const getValue = data => {
+    if (
+      item.input_type == Constant.input_type.option ||
+      item.input_type == Constant.input_type.select
+    ) {
+      let valueFind;
+      if (item.name == Constant.input_name.birth_year) {
+        valueFind = item.options.find(ele => ele.id == data);
+      } else {
+        valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
+      }
+      setInputValue(valueFind && valueFind.name);
+    } else {
+      setInputValue(data);
+    }
+  };
 
   return (
     <>
@@ -46,7 +96,17 @@ const InputRender = props => {
               inputValue={inputValue}
               setInputValue={setInputValue}
             />
-          )
+          ),
+          option: (
+            <InputOption
+              {...props}
+              inputValue={inputValue}
+              setInputValue={setInputValue}
+              valueForm={valueForm}
+            />
+          ),
+          item: <InputItem {...props} valueForm={valueForm} />,
+          disable: <InputDisable {...props} jobType={jobType} />
         }[item.input_type]
       }
     </>
@@ -54,14 +114,11 @@ const InputRender = props => {
 };
 
 export const JobApplyInfo = props => {
-  const { isActive, setActive } = props;
+  const { isActive, setActive, jobConfig, detail } = props;
 
-  const {
-    state: {
-      common: { jobConfig }
-    }
-  } = useAppContext();
-  console.log('jobConfig: ', jobConfig);
+  const [itemActive, setItemActive] = useState({ name: '' });
+  const [activeOption, setActiveOption] = useState(false);
+  const [activeValidate, setActiveValidate] = useState(false);
 
   const {
     handleSubmit,
@@ -73,6 +130,16 @@ export const JobApplyInfo = props => {
 
   /** Functions */
   const onSubmit = () => {};
+
+  const openOptions = item => {
+    setItemActive(item);
+    setActiveOption(true);
+  };
+
+  const openValidate = item => {
+    setItemActive(item);
+    setActiveValidate(true);
+  };
 
   return (
     <>
@@ -98,6 +165,10 @@ export const JobApplyInfo = props => {
                         setValue={setValue}
                         getValues={getValues}
                         clearErrors={clearErrors}
+                        openOptions={openOptions}
+                        openValidate={openValidate}
+                        jobConfig={jobConfig}
+                        detail={detail}
                       />
                     );
                   })}
