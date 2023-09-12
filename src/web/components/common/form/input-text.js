@@ -12,7 +12,8 @@ const propTypes = {
   setInputValue: PropTypes.func,
   maxLength: PropTypes.number,
   disabled: PropTypes.bool,
-  onKeyDown: PropTypes.func
+  onKeyDown: PropTypes.func,
+  register: PropTypes.func.isRequired
 };
 
 const defaultProps = {
@@ -26,21 +27,30 @@ const InputText = props => {
   const {
     item,
     errors,
-    setValue,
     inputValue,
     setInputValue,
     maxLength,
     disabled,
-    onKeyDown
+    onKeyDown,
+    saveValue,
+    register
   } = props;
 
   const [focused, setFocused] = useState(false);
 
   /** Functions */
   const handleChangeValue = value => {
-    setValue(item.name, value, { shouldValidate: true });
+    saveValue(value);
     setInputValue(value);
   };
+
+  const isHaveRegister =
+    register &&
+    register(item.name, {
+      ...validationsPostings(item, inputValue),
+      onChange: e => handleChangeValue(e.target.value)
+    });
+
   return (
     <>
       <InputWrapper
@@ -57,10 +67,7 @@ const InputText = props => {
         </InputPlaceholder>
         <Input
           value={inputValue}
-          {...register(item.name, {
-            ...validationsPostings(item, inputValue),
-            onChange: e => handleChangeValue(e.target.value)
-          })}
+          {...isHaveRegister}
           onBlur={() => setFocused(false)}
           onFocus={() => setFocused(true)}
           maxLength={maxLength}

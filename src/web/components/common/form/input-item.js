@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
+import { validationsPostings } from './../../../utils/validation';
 
 export const InputItem = props => {
-  const { item, setValue, errors } = props;
+  const { item, setValue, errors, register } = props;
 
   const [isIndex, setIsIndex] = useState(-1);
 
@@ -30,6 +31,11 @@ export const InputItem = props => {
         {errors[item.name] && (
           <ErrorSpan>{errors[item.name].message}</ErrorSpan>
         )}
+
+        {/* <input
+          {...register(item.name, { ...validationsPostings(item, inputValue) })}
+          type="hidden"
+        /> */}
       </InputItemWrapper>
     </>
   );

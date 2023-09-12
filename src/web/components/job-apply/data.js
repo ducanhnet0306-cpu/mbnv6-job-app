@@ -24,6 +24,10 @@ export const configDataRecruit = [
         is_search: true,
         options: [
           {
+            id: 2006,
+            name: '2006'
+          },
+          {
             id: 2005,
             name: '2005'
           },

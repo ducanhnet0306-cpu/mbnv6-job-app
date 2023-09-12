@@ -14,6 +14,7 @@ import {
   InputValidate
 } from '../common/form';
 import { Constant } from '@/resources';
+import { ModalOptionRecruit } from './sub-modal/option-recruit';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -117,6 +118,10 @@ const InputRender = props => {
     }
   };
 
+  const saveValue = value => {
+    setValue(item.name, value, { shouldValidate: true });
+  };
+
   return (
     <>
       {
@@ -126,6 +131,7 @@ const InputRender = props => {
               {...props}
               inputValue={inputValue}
               setInputValue={setInputValue}
+              saveValue={saveValue}
             />
           ),
           option: (
@@ -169,7 +175,9 @@ export const JobApplyInfo = props => {
   } = useForm({ mode: 'onBlur' });
 
   /** Functions */
-  const onSubmit = () => {};
+  const onSubmit = data => {
+    console.log('data: ', data);
+  };
 
   const openOptions = item => {
     setItemActive(item);
@@ -228,6 +236,18 @@ export const JobApplyInfo = props => {
             Ứng tuyển
           </button>
         </ModalFooter>
+
+        {activeOption && (
+          <ModalOptionRecruit
+            active={activeOption}
+            setActive={setActiveOption}
+            jobConfig={jobConfig}
+            setValue={setValue}
+            getValues={getValues}
+            clearErrors={clearErrors}
+            itemActive={itemActive}
+          />
+        )}
       </ModalContentWrapper>
     </>
   );

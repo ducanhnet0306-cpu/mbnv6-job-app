@@ -18,7 +18,6 @@ import JobApply from '../job-apply';
 const PostSidebar = ({ detail }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
-  const [activeRecruit, setActiveRecruit] = useState(false);
   const [openApply, setOpenApply] = useState(false);
 
   useEffect(() => {
@@ -105,10 +104,10 @@ const PostSidebar = ({ detail }) => {
           )}
         </PostSidebarButtonWrapper>
 
-        {activeRecruit && (
+        {openApply && (
           <JobApply
-            isActive={activeRecruit}
-            setActive={setActiveRecruit}
+            isActive={openApply}
+            setActive={setOpenApply}
             detail={detail}
           />
         )}

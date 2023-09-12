@@ -1,0 +1,246 @@
+import { ModalHeader } from '@/components/listing/filter/modals/style';
+import { device } from '@/styles/break-points';
+import { removeAccents } from '@/utils/common';
+import React, { useEffect, useState } from 'react';
+import styled from 'styled-components';
+
+const SubModalBackdrop = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9002;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  visibility: visible;
+  opacity: 0.3;
+  -webkit-animation: fadeIn 1s;
+  animation: fadeIn 1s;
+`;
+
+const SubModalWrapper = styled.div`
+  position: fixed;
+  left: 0;
+  z-index: 9002;
+  visibility: visible;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  outline: 0;
+  ${props => {
+    if (props.isSearch) {
+      return device.down.lg(`top: 50px;`);
+    }
+    return device.down.lg(`top: 30%;`);
+  }}
+  ${device.up.lg`
+    top: 0;
+  `}
+`;
+
+export const SubModalDialog = styled.div`
+  position: relative;
+  width: auto;
+  display: flex;
+  align-items: center;
+  ${device.up.lg`
+    margin: 20px auto;
+    min-height: calc(100% - 162px);
+    max-width: 572px;
+  `}
+  ${device.down.lg`
+    width: 100%;
+  `}
+`;
+
+export const SubModalContent = styled.div`
+  width: 490px;
+  height: 556px;
+  background-color: var(--state-white);
+  position: relative;
+  border-radius: 16px;
+  ${device.down.lg`
+    width: 100%;
+    height: 100vh;
+  `}
+  ${device.up.lg`
+    margin: 0px auto;
+  `}
+`;
+
+const OptionsContent = styled.div`
+  padding: 16px;
+  background-color: var(--state-white);
+  border-radius: 0 0 16px 16px;
+  margin-bottom: 30px;
+`;
+
+const OptionsWrapper = styled.ul`
+  list-style: none;
+  height: calc(556px - 63px);
+  overflow-y: auto;
+  padding-right: 8px;
+  ${device.down.lg`
+    height: calc(70vh - 100px);
+  `}
+  li {
+    width: 100%;
+    border-bottom: 1px solid var(--cement-lighter);
+    padding: 8px;
+    color: var(--cement-darkest);
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 22px;
+    &:last-child {
+      border-bottom: none;
+    }
+    position: relative;
+    &.active {
+      color: #084ab9;
+      &:before {
+        content: url('/icons/tick-blue.svg');
+        right: 0;
+        position: absolute;
+      }
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #dadcdf;
+    border-left: 2px solid white;
+    border-right: 2px solid white;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #b1b3b5;
+    border-radius: 8px;
+    background-clip: padding-box;
+  }
+`;
+
+const InputWrapper = styled.div`
+  position: relative;
+  width: 100%;
+`;
+
+const Input = styled.input.attrs(props => ({
+  type: 'text',
+  placeholder: props.placeholder
+}))`
+  width: 100%;
+  height: 48px;
+  outline: none;
+  padding-left: 50px;
+  background-color: #f7f7f7;
+  border: 1px solid var(--cement-light);
+  border-radius: 8px;
+  font-size: 16px;
+  color: var(--cement-dark);
+  font-weight: normal;
+  transition: all 0.1s;
+  padding-right: 30px;
+  margin-bottom: 10px;
+`;
+
+const ButtonSearch = styled.button`
+  background: url('/icons/search-icon.svg') no-repeat;
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  cursor: pointer;
+`;
+
+export const ModalOptionRecruit = props => {
+  const {
+    active,
+    setActive,
+    itemActive,
+    jobConfig,
+    setValue,
+    clearErrors,
+    getValues
+  } = props;
+  let value = getValues(itemActive.name);
+
+  const [options, setOptions] = useState([]);
+  const [listFind, setListFind] = useState([]);
+
+  //** Effects */
+  useEffect(() => {
+    setOptions(
+      itemActive.is_search ? itemActive.options : jobConfig[itemActive.name]
+    );
+    setListFind(
+      itemActive.is_search ? itemActive.options : jobConfig[itemActive.name]
+    );
+  }, [itemActive, jobConfig]);
+
+  //** Functions */
+  const onCloseModal = () => {
+    setActive(false);
+  };
+
+  const search = e => {
+    const keyword = removeAccents(e.target.value);
+    let listFinding = options.filter(ele => {
+      const name = removeAccents(ele.name);
+      return name.includes(keyword);
+    });
+
+    setListFind(listFinding);
+  };
+
+  const getOption = value => {
+    setValue(itemActive.name, value);
+    clearErrors(itemActive.name);
+    setActive(false);
+  };
+
+  return (
+    <>
+      <SubModalBackdrop />
+      <SubModalWrapper isSearch={itemActive.is_search}>
+        <SubModalDialog>
+          <SubModalContent>
+            <ModalHeader
+              label={itemActive.label}
+              onClose={onCloseModal}
+              isAll={true}
+            />
+
+            <OptionsContent>
+              {itemActive.is_search && (
+                <InputWrapper>
+                  <ButtonSearch type="button" />
+                  <Input
+                    placeholder={`Tìm ${itemActive.label}`}
+                    onChange={search}
+                  />
+                </InputWrapper>
+              )}
+
+              <OptionsWrapper>
+                {listFind.map((item, index) => (
+                  <li
+                    key={index}
+                    className={item.id == value && 'active'}
+                    onClick={() => getOption(item.id)}
+                  >
+                    {item.name}
+                  </li>
+                ))}
+              </OptionsWrapper>
+            </OptionsContent>
+          </SubModalContent>
+        </SubModalDialog>
+      </SubModalWrapper>
+    </>
+  );
+};

@@ -1,10 +1,18 @@
 import React, { useEffect } from 'react';
 import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
 import { InputSelect } from '../input-select';
+import { validationsPostings } from '@/utils/validation';
 
 export const InputOption = props => {
-  const { item, openOptions, errors, inputValue, setInputValue, valueForm } =
-    props;
+  const {
+    item,
+    openOptions,
+    errors,
+    inputValue,
+    setInputValue,
+    valueForm,
+    register
+  } = props;
 
   useEffect(() => {
     let value = item.options.find(ele => ele.id == valueForm);
@@ -22,13 +30,18 @@ export const InputOption = props => {
         </InputPlaceholder>
         <InputSelect
           value={inputValue}
-          onClick={() => openOptions(item)}
+          handleClick={() => openOptions(item)}
           arrowDown={true}
         />
 
         {errors[item.name] && (
           <ErrorSpan>{errors[item.name].message}</ErrorSpan>
         )}
+
+        <input
+          {...register(item.name, { ...validationsPostings(item, inputValue) })}
+          type="hidden"
+        />
       </InputWrapper>
     </>
   );

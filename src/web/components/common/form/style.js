@@ -12,6 +12,12 @@ export const InputWrapper = styled.div`
   position: relative;
   transition: all 0.2s;
 
+  &[aria-invalid='true'] {
+    border: 1px solid var(--state-negative);
+    margin-bottom: 34px !important;
+    opacity: 1 !important;
+  }
+
   &.disable {
     cursor: not-allowed;
     border: 1px solid rgba(0, 0, 0, 0.05);
