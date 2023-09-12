@@ -1,8 +1,37 @@
 import React, { useState } from 'react';
 import { ErrorSpan, Input, InputPlaceholder, InputWrapper } from './style';
+import PropTypes from 'prop-types';
 
-export const InputText = props => {
-  const { item, errors, setValue, inputValue, setInputValue } = props;
+const propTypes = {
+  item: PropTypes.object,
+  /** `react-hook-form` errors. */
+  errors: PropTypes.object,
+  setValue: PropTypes.func,
+  inputValue: PropTypes.string,
+  setInputValue: PropTypes.func,
+  maxLength: PropTypes.number,
+  disabled: PropTypes.bool,
+  onKeyDown: PropTypes.func
+};
+
+const defaultProps = {
+  item: { label: '', name: 'input' },
+  errors: {},
+  setValue: () => void 0,
+  inputValue: ''
+};
+
+const InputText = props => {
+  const {
+    item,
+    errors,
+    setValue,
+    inputValue,
+    setInputValue,
+    maxLength,
+    disabled,
+    onKeyDown
+  } = props;
 
   const [focused, setFocused] = useState(false);
 
@@ -30,6 +59,9 @@ export const InputText = props => {
           onChange={e => handleChangeValue(e.target.value)}
           onBlur={() => setFocused(false)}
           onFocus={() => setFocused(true)}
+          maxLength={maxLength}
+          disabled={disabled}
+          onKeyDown={onKeyDown}
         />
         {errors[item.name] && (
           <ErrorSpan>{errors[item.name].message}</ErrorSpan>
@@ -38,3 +70,9 @@ export const InputText = props => {
     </>
   );
 };
+
+InputText.propTypes = propTypes;
+InputText.defaultProps = defaultProps;
+
+export default InputText;
+export { InputText };

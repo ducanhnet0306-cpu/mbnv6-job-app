@@ -4,3 +4,4 @@ export * from './input-option';
 export * from './input-item';
 export * from './input-disable';
 export * from './input-textarea';
+export * from './phone-input';
