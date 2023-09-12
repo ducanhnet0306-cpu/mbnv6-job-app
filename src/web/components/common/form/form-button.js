@@ -164,16 +164,28 @@ const SolidGreenButton = styled(StyledButton)`
   }
 `;
 
+const SolidBlueButton = styled(StyledButton)`
+  background-color: var(--default);
+  color: var(--state-white);
+
+  &:hover {
+    background-color: #043c9a;
+    box-shadow: 0px 1px 2px 1px #00000029;
+  }
+`;
+
 export const ButtonVariant = {
   default: 'default',
   outline: 'outline',
-  solidGreen: 'solidGreen'
+  solidGreen: 'solidGreen',
+  solidBlue: 'solidBlue'
 };
 
 const Buttons = {
   [ButtonVariant.default]: DefaultButton,
   [ButtonVariant.outline]: OutlineButton,
-  [ButtonVariant.solidGreen]: SolidGreenButton
+  [ButtonVariant.solidGreen]: SolidGreenButton,
+  [ButtonVariant.solidBlue]: SolidBlueButton
 };
 
 export const Button = props => {

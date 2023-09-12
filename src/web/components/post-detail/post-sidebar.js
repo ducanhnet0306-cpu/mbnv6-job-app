@@ -19,6 +19,7 @@ const PostSidebar = ({ detail }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
   const [activeRecruit, setActiveRecruit] = useState(false);
+  const [openApply, setOpenApply] = useState(false);
 
   useEffect(() => {
     if (detail.user_id > 0) {
@@ -56,7 +57,7 @@ const PostSidebar = ({ detail }) => {
   };
 
   const onApply = () => {
-    setActiveRecruit(true);
+    setOpenApply(true);
   };
 
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
