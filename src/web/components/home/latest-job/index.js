@@ -28,7 +28,7 @@ const LatestJob = ({ title, items, total }) => {
 
           <LatestJobList>
             {items.map(item => (
-              <CommonJobItem key={item.id} {...item} />
+              <CommonJobItem key={item.id} item={item} hasSplit />
             ))}
           </LatestJobList>
         </LatestJobListWrapper>

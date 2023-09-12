@@ -15,8 +15,9 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
+import { Divider } from './style';
 
-const CommonJobItem = item => {
+const CommonJobItem = ({ item, hasSplit }) => {
   let imgSrc = '';
   if (item.covers && item.covers.length > 0) {
     imgSrc = item.covers[0];
@@ -26,32 +27,36 @@ const CommonJobItem = item => {
   }
 
   return (
-    <JobCardWrapper>
-      <DesktopWrapper>
-        <Cover>
-          <img src={imgSrc} alt="picture" />
-        </Cover>
+    <>
+      <JobCardWrapper>
+        <DesktopWrapper>
+          <Cover>
+            <img src={imgSrc} alt="picture" />
+          </Cover>
 
-        <Content>
-          <JobOverview>
-            <JobTitle>
-              <Link href={item.url}>{item.title}</Link>
-            </JobTitle>
-            <RecruiterName>
-              {item.recruiter_verified && (
-                <img src="/icons/check-blue.svg" width={16} height={16} />
-              )}
-              <span>{item.recruiter_name}</span>
-            </RecruiterName>
-            <Salary>{item.price_display}</Salary>
-          </JobOverview>
+          <Content>
+            <JobOverview>
+              <JobTitle>
+                <Link href={item.url}>{item.title}</Link>
+              </JobTitle>
+              <RecruiterName>
+                {item.recruiter_verified && (
+                  <img src="/icons/check-blue.svg" width={16} height={16} />
+                )}
+                <span>{item.recruiter_name}</span>
+              </RecruiterName>
+              <Salary>{item.price_display}</Salary>
+            </JobOverview>
 
-          <RenderExtend className="pc-only" item={item} />
-        </Content>
-      </DesktopWrapper>
+            <RenderExtend className="pc-only" item={item} />
+          </Content>
+        </DesktopWrapper>
 
-      <RenderExtend className="mobile-only" item={item} />
-    </JobCardWrapper>
+        <RenderExtend className="mobile-only" item={item} />
+      </JobCardWrapper>
+
+      {hasSplit && <Divider />}
+    </>
   );
 };
 
