@@ -150,6 +150,7 @@ export const CallButton = styled(MobileButton)`
   background-color: var(--state-white);
   order: ${props => props.order};
   position: relative;
+  border-color: var(--default);
 
   a {
     color: var(--default);
