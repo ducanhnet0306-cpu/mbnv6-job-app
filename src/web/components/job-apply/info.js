@@ -106,7 +106,8 @@ const InputRender = props => {
             />
           ),
           item: <InputItem {...props} valueForm={valueForm} />,
-          disable: <InputDisable {...props} jobType={jobType} />
+          disable: <InputDisable {...props} jobType={jobType} />,
+          textarea: <></>
         }[item.input_type]
       }
     </>
