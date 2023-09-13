@@ -137,6 +137,9 @@ export const ApplyButton = styled(MobileButton)`
   color: var(--state-white);
   background-color: var(--green-default);
   order: 2;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
 
   &::before {
     content: url('/icons/apply.svg');
@@ -144,10 +147,17 @@ export const ApplyButton = styled(MobileButton)`
 `;
 
 export const CallButton = styled(MobileButton)`
-  color: #0671ca;
   background-color: var(--state-white);
   order: ${props => props.order};
   position: relative;
+  border-color: var(--default);
+
+  a {
+    color: var(--default);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 23px;
+  }
 
   a::after {
     content: '';
@@ -379,10 +389,16 @@ export const ParameterWrapper = styled.div`
   `}
 `;
 
+export const ParameterListWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+`;
+
 export const ParameterList = styled.div`
   display: flex;
-  flex-flow: row wrap;
+  flex-flow: column;
   gap: 16px;
+  width: 50%;
 `;
 
 export const ParameterItem = styled.div`
@@ -390,22 +406,39 @@ export const ParameterItem = styled.div`
   flex-wrap: wrap;
   gap: 4px;
   align-items: center;
-  width: calc(50% - 16px);
 
   font-size: 14px;
   line-height: 21px;
 
-  .label {
-    font-weight: 700;
+  ${device.down.lg`
+    display: block;
+  `}
+`;
 
+export const ParameterLabel = styled.div`
+  font-weight: 700;
+  display: flex;
+  gap: 4px;
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .label {
+    white-space: nowrap;
     &::after {
       content: ':';
     }
   }
 
-  img {
-    width: 20px;
-    height: 20px;
+  @media (max-width: ${size.lg}px) {
+    gap: 2px;
+    margin-bottom: 2px;
+
+    .label::after {
+      display: none;
+    }
   }
 `;
 
@@ -506,7 +539,7 @@ export const JobDescription = styled.div`
   }
 
   ${device.down.lg`
-    padding: 16px;
+    padding: 16px 12px;
   `}
 `;
 
@@ -523,6 +556,16 @@ export const ButtonWrapper = styled.div`
   gap: 8px;
 
   ${device.down.lg`
-    gap: 4px;
+    gap: 12px;
+
+    button {
+      padding: 6px 8px !important;
+      width: fit-content;
+      
+      span {
+        font-weight: 400 !important;
+        white-space: pre;
+      }
+    }
   `}
 `;

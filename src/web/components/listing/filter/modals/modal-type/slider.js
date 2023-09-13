@@ -75,6 +75,15 @@ const NoteText = styled.div`
     top: 14px;
     font-size: 14px;
   `}
+
+  transition:
+    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.2s;
 `;
 
 const ContentSliderWrapper = styled.div`
