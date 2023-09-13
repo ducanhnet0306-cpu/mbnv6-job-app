@@ -27,6 +27,9 @@ import {
   deleteFavoriteClassified
 } from '@/utils/favorites';
 
+// TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
+const notRenderParams = ['Chứng chỉ, kỹ năng', 'Các quyền lợi khác'];
+
 const PostDetail = ({ detail, similars }) => {
   const {
     state: {
@@ -46,7 +49,10 @@ const PostDetail = ({ detail, similars }) => {
 
   useEffect(() => {
     if (detail?.parameters) {
-      const params = detail.parameters;
+      // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
+      const params = detail.parameters?.filter(
+        p => notRenderParams.includes(p.label) === false
+      );
       // Nhà tuyển dụng cá nhân.
       if (detail.job_is_company === false) {
         params.unshift({
@@ -237,14 +243,14 @@ const PostDetail = ({ detail, similars }) => {
             <div>
               <h5 className="title">Yêu cầu ứng viên</h5>
               <JobDescriptionContent
-                dangerouslySetInnerHTML={{ __html: detail.skills }}
+                dangerouslySetInnerHTML={{ __html: detail.job_skills }}
               />
             </div>
 
             <div>
               <h5 className="title">Quyền lợi</h5>
               <JobDescriptionContent
-                dangerouslySetInnerHTML={{ __html: detail.benefits }}
+                dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
               />
             </div>
 
