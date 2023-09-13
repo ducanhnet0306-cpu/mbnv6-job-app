@@ -15,6 +15,7 @@ import {
 } from '../common/form';
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
+import { ModalConfirmQuit } from './sub-modal/confirm-quit';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -166,6 +167,7 @@ export const JobApplyInfo = props => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
   const [activeValidate, setActiveValidate] = useState(false);
+  const [isQuit, setIsQuit] = useState(false);
 
   const {
     handleSubmit,
@@ -196,7 +198,7 @@ export const JobApplyInfo = props => {
       <ModalContentWrapper>
         <ModalHeader
           label="Ứng tuyển"
-          onClose={() => setActive(false)}
+          onClose={() => setIsQuit(true)}
           isAll={true}
         />
 
@@ -249,6 +251,10 @@ export const JobApplyInfo = props => {
             clearErrors={clearErrors}
             itemActive={itemActive}
           />
+        )}
+
+        {isQuit && (
+          <ModalConfirmQuit setActive={setActive} setQuit={setIsQuit} />
         )}
       </ModalContentWrapper>
     </>

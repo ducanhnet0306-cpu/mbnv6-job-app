@@ -4,7 +4,7 @@ import { removeAccents } from '@/utils/common';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-const SubModalBackdrop = styled.div`
+export const SubModalBackdrop = styled.div`
   position: fixed;
   top: 0;
   left: 0;
@@ -39,7 +39,7 @@ const SubModalWrapper = styled.div`
   `}
 `;
 
-export const SubModalDialog = styled.div`
+const SubModalDialog = styled.div`
   position: relative;
   width: auto;
   display: flex;
@@ -54,7 +54,7 @@ export const SubModalDialog = styled.div`
   `}
 `;
 
-export const SubModalContent = styled.div`
+const SubModalContent = styled.div`
   width: 490px;
   height: 556px;
   background-color: var(--state-white);
