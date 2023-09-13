@@ -556,7 +556,7 @@ export const ButtonWrapper = styled.div`
   gap: 8px;
 
   ${device.down.lg`
-    gap: 4px;
+    gap: 12px;
 
     button {
       padding: 6px 8px !important;
