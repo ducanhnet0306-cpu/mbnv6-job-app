@@ -323,9 +323,10 @@ export const SimilarWrapper = styled.div`
   }
 
   ${device.down.lg`
-    padding: 16px 8px;
+    padding: 16px 0px;
 
     h2.panel-title {
+      padding: 0 8px;
       font-size: 18px;
       line-height: 27px;
     }
