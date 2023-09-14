@@ -55,6 +55,8 @@ export const MainInfo = styled.div`
 `;
 
 export const PostSidebarWrapper = styled.div`
+  position: sticky;
+  top: 12px;
   flex: 314px;
   display: flex;
   flex-direction: column;
@@ -67,6 +69,7 @@ export const PostSidebarWrapper = styled.div`
 
   ${device.down.lg`
     padding: 16px 12px;
+    position: static;
   `}
 `;
 
