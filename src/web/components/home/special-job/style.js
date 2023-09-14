@@ -107,6 +107,10 @@ const JobCardWrapper = styled.div`
     height: 255px;
     padding: 4px;
     border: none;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 

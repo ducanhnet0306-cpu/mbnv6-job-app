@@ -256,9 +256,11 @@ const RoundedButton = styled.button`
   background-repeat: no-repeat;
   background-position: center;
 
-  &:hover {
-    background-color: #dadcdf;
-  }
+  ${device.up.lg`
+    &:hover {
+      background-color: #dadcdf;
+    }
+  `}
 `;
 
 export const ShareButton = styled(RoundedButton)`
@@ -269,8 +271,10 @@ export const LikeButton = styled(RoundedButton)`
   background-image: url('/icons/heart-white.svg');
   background-color: ${props => (props.liked ? '#FF641E' : '#dadcdfb2')};
 
-  &:hover {
-    background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
+  @media (min-width: ${size.lg}px) {
+    &:hover {
+      background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
+    }
   }
 `;
 

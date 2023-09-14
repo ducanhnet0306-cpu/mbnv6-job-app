@@ -82,6 +82,10 @@ const PotentialCandidateCardWrapper = styled.div`
     border-bottom: solid 1px #e5e5e5;
     width: 100%;
     height: 153px;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 
