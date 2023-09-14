@@ -64,6 +64,10 @@ export const PostSidebarWrapper = styled.div`
   border: solid 1px var(--cement-lighter);
   background-color: var(--state-white);
   height: fit-content;
+
+  ${device.down.lg`
+    padding: 16px 12px;
+  `}
 `;
 
 export const PostSidebarButtonWrapper = styled.div`
@@ -340,7 +344,7 @@ export const JobInfoItem = styled.div`
 `;
 
 export const JobCompanyWrapper = styled.div`
-  padding: 16px 8px;
+  padding: 16px;
   display: flex;
   gap: 16px;
   align-items: center;
@@ -372,10 +376,14 @@ export const JobCompanyWrapper = styled.div`
     font-weight: 700;
     line-height: 23px;
   }
+
+  ${device.down.lg`
+    padding: 16px 12px;
+  `}
 `;
 
 export const ParameterWrapper = styled.div`
-  padding: 16px 8px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -389,7 +397,7 @@ export const ParameterWrapper = styled.div`
   }
 
   ${device.down.lg`
-    padding: 16px;
+    padding: 16px 12px;
   `}
 `;
 
@@ -447,7 +455,7 @@ export const ParameterLabel = styled.div`
 `;
 
 export const JobDescription = styled.div`
-  padding: 16px 8px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
