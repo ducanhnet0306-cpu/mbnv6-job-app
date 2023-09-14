@@ -234,9 +234,17 @@ const SelectedWrapper = styled.div`
   align-items: center;
   gap: 8px;
   padding: 9.5px 8px 9.5px 8px;
+
+  ${device.down.lg`
+    height: 32px;
+  `}
 `;
 
 const SelectedItem = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+
   &::after {
     content: '';
     position: absolute;
