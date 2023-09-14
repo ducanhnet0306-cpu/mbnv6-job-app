@@ -40,6 +40,8 @@ export const PotentialCandidateTitle = styled.h2`
   display: flex;
   gap: 12px;
   align-items: center;
+  font-size: 24px;
+  line-height: 32px;
 
   ${device.down.lg`
     padding: 16px;
