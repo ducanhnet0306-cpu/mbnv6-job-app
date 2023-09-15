@@ -23,7 +23,7 @@ export const validationsPostings = (item, value) => {
         : item.input_type == Constant.posting.phone
         ? 'nhập'
         : 'thêm'
-    } ${item.label.toLowerCase()}`;
+    } ${item.message}`;
   }
   if (item.is_min_length) {
     validation.minLength = {

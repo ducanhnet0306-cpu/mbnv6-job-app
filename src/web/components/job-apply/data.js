@@ -13,7 +13,8 @@ export const configDataRecruit = [
         is_required: true,
         name: 'full_name',
         max_length: '150',
-        is_max_length: true
+        is_max_length: true,
+        message: 'họ và tên'
       },
       {
         id: 4,
@@ -22,6 +23,7 @@ export const configDataRecruit = [
         is_required: true,
         name: 'birth_year',
         is_search: true,
+        message: 'năm sinh',
         options: [
           {
             id: 2006,
@@ -237,6 +239,7 @@ export const configDataRecruit = [
         input_type: 'item',
         is_required: true,
         name: 'gender',
+        message: 'giới tính',
         options: [
           {
             id: 523,
@@ -254,10 +257,11 @@ export const configDataRecruit = [
       },
       {
         id: 11,
-        label: 'Tình trạng hiện tại',
+        label: 'Tình trạng hiện tại của bạn là gì?',
         input_type: 'item',
         is_required: true,
         name: 'status',
+        message: 'tình trạng hiện tại',
         options: [
           {
             id: 701,
@@ -289,6 +293,7 @@ export const configDataRecruit = [
         input_type: 'item',
         is_required: true,
         name: 'experience',
+        message: 'kinh nghiệm',
         options: [
           {
             id: 601,
@@ -318,10 +323,11 @@ export const configDataRecruit = [
       },
       {
         id: 9,
-        label: 'Trình độ học vấn',
+        label: 'Trình độ học vấn của bạn là gì?',
         input_type: 'item',
         is_required: true,
         name: 'education',
+        message: 'trình độ học vấn',
         options: [
           {
             id: 510,
@@ -371,7 +377,8 @@ export const configDataRecruit = [
         input_type: 'validate',
         is_required: true,
         name: 'phone',
-        placeholder: 'Thêm số điện thoại'
+        placeholder: 'Thêm số điện thoại',
+        message: 'số điện thoại'
       },
       {
         id: 3,

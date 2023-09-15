@@ -69,7 +69,7 @@ export const BlockDetail = styled.div`
     font-size: 14px;
     font-weight: 700;
     line-height: 150%;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
   }
 `;
 
