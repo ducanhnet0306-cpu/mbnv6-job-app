@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
-import { InputSelect } from '../input-select';
+import { InputSelect } from '../form/input-select';
 import { validationsPostings } from '@/utils/validation';
 
 export const InputOption = props => {

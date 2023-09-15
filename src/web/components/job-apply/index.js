@@ -13,7 +13,7 @@ const JobApply = props => {
     if (isActive && Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
-  }, [jobConfig]);
+  }, [isActive, jobConfig]);
 
   const getJobConfig = async () => {
     const res = await commonServices.getJobConfig();

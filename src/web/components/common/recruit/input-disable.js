@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { InputPlaceholder, InputWrapper } from './style';
-import { InputSelect } from '../input-select';
+import { InputSelect } from '../form/input-select';
 
 export const InputDisable = props => {
   const { item, jobType, setValue } = props;

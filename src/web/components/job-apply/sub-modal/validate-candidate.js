@@ -3,23 +3,23 @@ import styled from 'styled-components';
 import { Constant, Resources } from 'resources';
 import { device } from 'styles/break-points';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import { Input, InputText, LabelError } from 'components/common/form';
 import { useForm } from 'react-hook-form';
-import { validationsEmail, validationsPhone } from 'utils/validation';
 import { toast } from 'react-toastify';
 import { useCountdown } from 'hooks/useCountdown';
-import { ErrorSpan } from '@/components/common/form/style';
+import { ErrorSpan, Input } from '@/components/common/recruit/style';
 import { otpServices, userServices } from '@/services';
 import { IconWrapper, ModalHeader } from '../style';
 import { numberOnly } from '@/utils/common';
 import { storage } from '@/browser/storage';
 import { userAction } from '@/context/actions/user-action';
+import { InputText } from '@/components/common/recruit';
+import { validationsPhone } from '@/utils/validation';
 
 const SubModalWrapper = styled.div`
   position: fixed;
   left: 0;
   z-index: 9002;
-  visibility: visible;
+  visibility: ${props => (props.active ? 'visible' : 'hidden')};
   opacity: 1;
   width: 100%;
   height: 100%;
@@ -67,7 +67,7 @@ const SubModalBackDrop = styled.div`
   width: 100vw;
   height: 100vh;
   background-color: #000;
-  visibility: visible;
+  visibility: ${props => (props.active ? 'visible' : 'hidden')};
   opacity: 0.3;
   -webkit-animation: fadeIn 1s;
   animation: fadeIn 1s;
@@ -237,16 +237,17 @@ const RenderEmail = ({ item, moveBack, setValueForm }) => {
         <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
           <div className="input-wrap">
             <Input
-              {...register(item.name, {
-                ...validationsEmail,
-                maxLength: {
-                  value: 150,
-                  message: 'Độ dài tối đa là 150 ký tự'
-                },
-                onChange: e => {
-                  onChangeEmail(e.target.value);
-                }
-              })}
+              //-----------Hiện tại chưa có validationsEmail nên tạm thời đóng code lại----------------
+              // {...register(item.name, {
+              //   ...validationsEmail,
+              //   maxLength: {
+              //     value: 150,
+              //     message: 'Độ dài tối đa là 150 ký tự'
+              //   },
+              //   onChange: e => {
+              //     onChangeEmail(e.target.value);
+              //   }
+              // })}
               placeholder="Nhập địa chỉ email"
               aria-invalid={!!errors[item.name]}
             />
@@ -316,7 +317,6 @@ const RenderPhone = ({
   const onLoginSuccess = async token => {
     storage.setCache(Constant.storageKey.token, token);
     const resp = await userServices.getSelf();
-    console.log('self resp :>> ', resp);
     if (resp.success) {
       dispatch(userAction.LOGIN, { self: { ...resp.data } });
     }
@@ -418,7 +418,6 @@ const RenderPhone = ({
       is_candidate: true
     });
 
-    console.log('resp :>> ', resp);
     if (resp.success) {
       setValueForm(item.name, data.phone);
       setIsCandidate(resp.data.is_exists_candidate);
@@ -519,11 +518,11 @@ const RenderPhone = ({
               Mã OTP gồm 6 số được gửi đến{' '}
               <span className="special">{getValues(item.name)}</span>
             </p>
-            {otpError != '' && (
+            {/* {otpError != '' && (
               <div>
                 <LabelError>{otpError}</LabelError>
               </div>
-            )}
+            )} */}
             {verifyPhoneSteps != Constant.otp.type.app && (
               <OTPcountdown>
                 <p>Không nhận được mã?&nbsp;</p>
@@ -575,8 +574,8 @@ export const ValidateCandidateModal = props => {
 
   return (
     <>
-      <SubModalBackDrop />
-      <SubModalWrapper>
+      <SubModalBackDrop active={active} />
+      <SubModalWrapper active={active}>
         <SubModalDialog>
           {item.name == Constant.input_type.phone ? (
             <RenderPhone

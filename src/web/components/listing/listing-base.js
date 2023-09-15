@@ -25,7 +25,7 @@ import {
 import { useRouter } from 'next/router';
 
 const getUrl = f => {
-  return f.url + (f.query !== '' && !f.filters.tag_id ? '?' + f.query : '');
+  return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
 const ListingBase = props => {

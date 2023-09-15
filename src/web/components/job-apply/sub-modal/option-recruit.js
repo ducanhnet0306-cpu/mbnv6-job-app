@@ -12,7 +12,7 @@ export const SubModalBackdrop = styled.div`
   width: 100vw;
   height: 100vh;
   background-color: #000;
-  visibility: visible;
+  visibility: ${props => (props.active ? 'visible' : 'hidden')};
   opacity: 0.3;
   -webkit-animation: fadeIn 1s;
   animation: fadeIn 1s;
@@ -22,7 +22,7 @@ const SubModalWrapper = styled.div`
   position: fixed;
   left: 0;
   z-index: 9002;
-  visibility: visible;
+  visibility: ${props => (props.active ? 'visible' : 'hidden')};
   opacity: 1;
   width: 100%;
   height: 100%;
@@ -205,8 +205,8 @@ export const ModalOptionRecruit = props => {
 
   return (
     <>
-      <SubModalBackdrop />
-      <SubModalWrapper isSearch={itemActive.is_search}>
+      <SubModalBackdrop active={active} />
+      <SubModalWrapper isSearch={itemActive.is_search} active={active}>
         <SubModalDialog>
           <SubModalContent>
             <ModalHeader

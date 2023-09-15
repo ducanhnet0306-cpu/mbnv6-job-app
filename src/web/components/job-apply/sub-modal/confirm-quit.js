@@ -8,7 +8,7 @@ const SubModalWrapper = styled.div`
   left: 0;
   top: 0;
   z-index: 9002;
-  visibility: visible;
+  visibility: ${props => (props.active ? 'visible' : 'hidden')};
   opacity: 1;
   width: 100%;
   height: 100%;
@@ -125,11 +125,17 @@ const ModalFooter = styled.div`
 `;
 
 export const ModalConfirmQuit = props => {
-  const { setQuit, setActive } = props;
+  const { setQuit, setActive, active } = props;
+
+  const handleExit = () => {
+    setActive(false);
+    setQuit(false);
+  };
+
   return (
     <>
-      <SubModalBackdrop />
-      <SubModalWrapper>
+      <SubModalBackdrop active={active} />
+      <SubModalWrapper active={active}>
         <SubModalDialog>
           <SubModalContent>
             <ModalHeader>
@@ -150,11 +156,7 @@ export const ModalConfirmQuit = props => {
             </ConfirmQuitContentWrapper>
 
             <ModalFooter>
-              <button
-                type="button"
-                className="exit"
-                onClick={() => setActive(false)}
-              >
+              <button type="button" className="exit" onClick={handleExit}>
                 Thoát
               </button>
               <button

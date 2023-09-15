@@ -5,4 +5,3 @@ export * from './toast';
 export * from './breadcrumb';
 export * from './lazy-load-image';
 export * from './favorite-icon';
-export * from './input-select';

@@ -5,6 +5,10 @@ import { ModalHeader } from '../listing/filter/modals/style';
 import { useForm } from 'react-hook-form';
 import { applyJobConfig } from './data';
 import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
+import { ModalOptionRecruit } from './sub-modal/option-recruit';
+import { ModalConfirmQuit } from './sub-modal/confirm-quit';
+import { ValidateCandidateModal } from './sub-modal/validate-candidate';
 import {
   InputArea,
   InputDisable,
@@ -12,11 +16,7 @@ import {
   InputOption,
   InputText,
   InputValidate
-} from '../common/form';
-import { Constant } from '@/resources';
-import { ModalOptionRecruit } from './sub-modal/option-recruit';
-import { ModalConfirmQuit } from './sub-modal/confirm-quit';
-import { ValidateCandidateModal } from './sub-modal/validate-candidate';
+} from '../common/recruit';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -189,9 +189,7 @@ export const JobApplyInfo = props => {
   } = useForm({ mode: 'onBlur' });
 
   /** Functions */
-  const onSubmit = data => {
-    console.log('data: ', data);
-  };
+  const onSubmit = data => {};
 
   const openOptions = item => {
     setItemActive(item);
@@ -264,7 +262,11 @@ export const JobApplyInfo = props => {
         )}
 
         {isQuit && (
-          <ModalConfirmQuit setActive={setActive} setQuit={setIsQuit} />
+          <ModalConfirmQuit
+            setActive={setActive}
+            setQuit={setIsQuit}
+            active={isQuit}
+          />
         )}
 
         {activeValidate && (

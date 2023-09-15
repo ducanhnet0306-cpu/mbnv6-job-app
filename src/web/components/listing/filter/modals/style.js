@@ -10,7 +10,7 @@ import {
 } from './modal-type';
 import { updateLabel } from '../style';
 import { Logo } from '@/components/layout/header/header-top/style';
-import { InputSelect } from '@/components/common';
+import { InputSelect } from '@/components/common/form';
 
 export const ModalWrapper = styled.div`
   display: flex;
