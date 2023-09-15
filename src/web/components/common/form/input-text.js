@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ErrorSpan, Input, InputPlaceholder, InputWrapper } from './style';
-import { validationsPostings } from './../../../utils/validation';
+import { validationsPostings } from '@/utils/validation';
 import PropTypes from 'prop-types';
 
 const propTypes = {
