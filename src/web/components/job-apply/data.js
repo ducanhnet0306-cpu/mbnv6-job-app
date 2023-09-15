@@ -1,6 +1,4 @@
-export const applyFields = [{}];
-
-export const configDataRecruit = [
+export const applyJobConfig = [
   {
     id: 100,
     label: 'Một vài thông tin về bạn?',
@@ -378,7 +376,9 @@ export const configDataRecruit = [
         is_required: true,
         name: 'phone',
         placeholder: 'Thêm số điện thoại',
-        message: 'số điện thoại'
+        message: 'số điện thoại',
+        max_length: '10',
+        is_max_length: true
       },
       {
         id: 3,

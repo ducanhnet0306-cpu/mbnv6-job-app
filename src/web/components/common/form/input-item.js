@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
-import { validationsPostings } from './../../../utils/validation';
+import { validationsPostings } from '@/utils/validation';
 
 export const InputItem = props => {
   const {

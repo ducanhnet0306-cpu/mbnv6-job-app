@@ -5,6 +5,8 @@ import { Constant, Resources } from 'resources';
 
 export const isBrowser = typeof window !== 'undefined';
 
+export const numberOnly = value => value.replace(/[^0-9]/g, '');
+
 export const bodyOverflow = active => {
   if (active) {
     document.body.style.setProperty('overflow', 'hidden');

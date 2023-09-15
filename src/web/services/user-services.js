@@ -10,5 +10,10 @@ export const userServices = {
     privateApi(`/tracking/v1/favorites/${p.id}`, method.delete),
   getFavoriteCandidates: p => privateApi(''),
   addFavoriteCandidate: p => privateApi(''),
-  deleteFavoriteCandidate: p => privateApi('')
+  deleteFavoriteCandidate: p => privateApi(''),
+  checkPhoneExist: p =>
+    publicApi(`/identity/v1/users/phone-exist?phone=${p.phone}`),
+  addPhone: p => privateApi('/identity/v1/users/phone', method.post, p),
+  register: p => publicApi('/identity/v1/users/register', method.post, p),
+  getSelf: () => privateApi('/identity/v1/users/self')
 };

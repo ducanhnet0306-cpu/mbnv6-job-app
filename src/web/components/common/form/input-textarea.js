@@ -6,7 +6,7 @@ import {
   InputTextSub,
   InputWrapper
 } from './style';
-import { validationsPostings } from './../../../utils/validation';
+import { validationsPostings } from '@/utils/validation';
 
 const TextAreaWrapper = styled(InputWrapper)`
   textarea {

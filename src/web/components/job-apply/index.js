@@ -3,13 +3,11 @@ import Modal from '../common/modal';
 import { JobApplyInfo } from './info';
 import { device } from '@/styles/break-points';
 import { useEffect, useState } from 'react';
-import AddPhone from './add-phone';
 
 const JobApply = props => {
   const { isActive, setActive, detail } = props;
 
   const [jobConfig, setJobConfig] = useState({});
-  const [openAddPhone, setOpenAddPhone] = useState(false);
 
   useEffect(() => {
     if (isActive && Object.keys(jobConfig).length == 0) {
@@ -41,8 +39,6 @@ const JobApply = props => {
           );
         }}
       />
-
-      <AddPhone open={openAddPhone} onClose={() => void 0} />
     </>
   );
 };

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { ModalHeader } from '../listing/filter/modals/style';
 import { useForm } from 'react-hook-form';
-import { configDataRecruit } from './data';
+import { applyJobConfig } from './data';
 import { useAppContext } from '@/context';
 import {
   InputArea,
@@ -16,6 +16,7 @@ import {
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
 import { ModalConfirmQuit } from './sub-modal/confirm-quit';
+import { ValidateCandidateModal } from './sub-modal/validate-candidate';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -162,12 +163,21 @@ const InputRender = props => {
 };
 
 export const JobApplyInfo = props => {
+  const {
+    state: {
+      user: { self }
+    },
+    dispatch
+  } = useAppContext();
+
   const { isActive, setActive, jobConfig, detail } = props;
 
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
   const [activeValidate, setActiveValidate] = useState(false);
   const [isQuit, setIsQuit] = useState(false);
+  const [isCandidate, setIsCandidate] = useState(false);
+  const [dataAddPassword, setDataAddPassword] = useState(null);
 
   const {
     handleSubmit,
@@ -208,7 +218,7 @@ export const JobApplyInfo = props => {
             autoComplete="off"
             id="my-form"
           >
-            {configDataRecruit.map(ele => {
+            {applyJobConfig.map(ele => {
               return (
                 <BlockDetail key={ele.id}>
                   <h3 className="label">{ele.label}</h3>
@@ -255,6 +265,21 @@ export const JobApplyInfo = props => {
 
         {isQuit && (
           <ModalConfirmQuit setActive={setActive} setQuit={setIsQuit} />
+        )}
+
+        {activeValidate && (
+          <ValidateCandidateModal
+            active={activeValidate}
+            setActive={setActiveValidate}
+            jobConfig={jobConfig}
+            item={itemActive}
+            setValueForm={setValue}
+            clearErrorsForm={clearErrors}
+            setDataAddPassword={setDataAddPassword}
+            setIsCandidate={setIsCandidate}
+            self={self}
+            dispatch={dispatch}
+          />
         )}
       </ModalContentWrapper>
     </>

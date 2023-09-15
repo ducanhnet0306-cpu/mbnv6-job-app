@@ -83,5 +83,12 @@ export const Constant = {
   },
   input_name: {
     birth_year: 'birth_year'
+  },
+  otp: {
+    type: {
+      app: 1,
+      sms: 2,
+      email: 3
+    }
   }
 };

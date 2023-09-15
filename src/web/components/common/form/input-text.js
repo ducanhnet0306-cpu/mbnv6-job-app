@@ -13,14 +13,22 @@ const propTypes = {
   maxLength: PropTypes.number,
   disabled: PropTypes.bool,
   onKeyDown: PropTypes.func,
-  register: PropTypes.func.isRequired
+  register: PropTypes.func.isRequired,
+  /** validation cho input. */
+  validation: PropTypes.func,
+  /** Case không muốn hiển thị `*` cho trường required.
+   * @default true
+   */
+  showRequired: PropTypes.bool
 };
 
 const defaultProps = {
   item: { label: '', name: 'input' },
   errors: {},
   setValue: () => void 0,
-  inputValue: ''
+  inputValue: '',
+  validation: validationsPostings,
+  showRequired: true
 };
 
 const InputText = props => {
@@ -33,7 +41,9 @@ const InputText = props => {
     disabled,
     onKeyDown,
     setValue,
-    register
+    register,
+    validation,
+    showRequired
   } = props;
 
   const [focused, setFocused] = useState(false);
@@ -47,9 +57,11 @@ const InputText = props => {
   const isHaveRegister =
     register &&
     register(item.name, {
-      ...validationsPostings(item, inputValue),
+      ...validation(item, inputValue),
       onChange: e => handleChangeValue(e.target.value)
     });
+
+  const showPlaceholder = inputValue !== '' || focused;
 
   return (
     <>
@@ -58,19 +70,16 @@ const InputText = props => {
         aria-invalid={!!errors[item.name]}
         id={item.name}
       >
-        <InputPlaceholder
-          isShow={inputValue != '' || focused}
-          focused={focused}
-        >
-          {item.label}
-          {item.is_required && <span>*</span>}
+        <InputPlaceholder isShow={showPlaceholder} focused={focused}>
+          {showPlaceholder ? item.placeholder || item.label : item.label}
+          {showRequired && item.is_required && <span>*</span>}
         </InputPlaceholder>
         <Input
           value={inputValue}
           {...isHaveRegister}
           onBlur={() => setFocused(false)}
           onFocus={() => setFocused(true)}
-          maxLength={maxLength}
+          maxLength={item.max_length}
           disabled={disabled}
           onKeyDown={onKeyDown}
         />

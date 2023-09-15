@@ -20,6 +20,9 @@ const messages = {
 const callApi = async (path, method, headers, body) => {
   const url = path.startsWith('https') ? path : `${API_ROOT}${path}`;
   try {
+    if (body) {
+      body = JSON.stringify(body);
+    }
     const resp = await fetch(url, { method, headers, body });
 
     const status = resp.status;
@@ -50,9 +53,9 @@ const callApi = async (path, method, headers, body) => {
   }
 };
 
-export const publicApi = async (path, method = 'get') => {
+export const publicApi = async (path, method = 'get', body = null) => {
   const headers = { 'Content-Type': 'application/json' };
-  return await callApi(path, method, headers, null);
+  return await callApi(path, method, headers, body);
 };
 
 export const privateApi = async (path, method, body = null) => {

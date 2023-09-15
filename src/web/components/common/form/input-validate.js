@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { validationsPostings } from './../../../utils/validation';
+import { validationsPostings } from '@/utils/validation';
 import { ErrorSpan } from './style';
 
 const ValidateWrapper = styled.button`

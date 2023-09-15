@@ -103,15 +103,9 @@ const PostSidebar = ({ detail }) => {
             </Button>
           )}
         </PostSidebarButtonWrapper>
-
-        {openApply && (
-          <JobApply
-            isActive={openApply}
-            setActive={setOpenApply}
-            detail={detail}
-          />
-        )}
       </PostSidebarWrapper>
+
+      <JobApply isActive={openApply} setActive={setOpenApply} detail={detail} />
 
       <PostSidebarMobileWrapper grouped={grouped}>
         {detail.allow_message && <MessageButton>Nhắn tin</MessageButton>}
