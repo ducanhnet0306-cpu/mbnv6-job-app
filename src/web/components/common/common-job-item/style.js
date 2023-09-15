@@ -20,6 +20,10 @@ export const JobCardWrapper = styled.div`
     padding: 12px;
     border: 0;
     width: 100%;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 

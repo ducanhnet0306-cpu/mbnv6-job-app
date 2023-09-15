@@ -57,7 +57,9 @@ const JobItemWrapper = styled.div`
   border: solid 1px #fff;
 
   &:hover {
-    border-color: #ecedef;
+    span {
+      color: var(--default);
+    }
   }
 
   img {

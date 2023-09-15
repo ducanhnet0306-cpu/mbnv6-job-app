@@ -240,19 +240,23 @@ const PostDetail = ({ detail, similars }) => {
               )}
             </div>
 
-            <div>
-              <h5 className="title">Yêu cầu ứng viên</h5>
-              <JobDescriptionContent
-                dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-              />
-            </div>
+            {detail.job_skills && (
+              <div>
+                <h5 className="title">Yêu cầu ứng viên</h5>
+                <JobDescriptionContent
+                  dangerouslySetInnerHTML={{ __html: detail.job_skills }}
+                />
+              </div>
+            )}
 
-            <div>
-              <h5 className="title">Quyền lợi</h5>
-              <JobDescriptionContent
-                dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-              />
-            </div>
+            {detail.job_benefits && (
+              <div>
+                <h5 className="title">Quyền lợi</h5>
+                <JobDescriptionContent
+                  dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
+                />
+              </div>
+            )}
 
             <ButtonWrapper>
               <Button onClick={onLike} mobileSize="medium">
@@ -276,7 +280,7 @@ const PostDetail = ({ detail, similars }) => {
 
       <SplitLine heightDesktop={8} heightMobile={8} />
 
-      <SimilarPost items={similars} />
+      {similars?.length > 0 && <SimilarPost items={similars} />}
     </Container>
   );
 };

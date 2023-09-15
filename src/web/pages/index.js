@@ -35,7 +35,8 @@ const Home = props => {
     potentialCandidates,
     recruiters,
     citiesConfig,
-    jobConfig
+    jobConfig,
+    categoryConfig
   } = props;
 
   loadFavoriteClassifieds();
@@ -63,7 +64,11 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <SpecialJob data={specialJobs} />
+      <SpecialJob
+        title="Việc làm nổi bật"
+        data={specialJobs}
+        categoryConfig={categoryConfig}
+      />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
@@ -80,6 +85,7 @@ const Home = props => {
         title="Việc làm mới nhất"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
+        categoryConfig={categoryConfig}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
@@ -189,6 +195,7 @@ Home.getInitialProps = async () => {
     menuConfig,
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities,
+    categoryConfig: commonConfig.categories,
     jobConfig,
     quickJobs,
     banners,
