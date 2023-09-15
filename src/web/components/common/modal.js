@@ -150,8 +150,12 @@ const Modal = props => {
 
   // Click outside modal will close modal
   useOnClickOutside(ref, () => {
-    if (isActiveSubModal) {
+    if (isActive && isActiveSubModal) {
       setActiveSubModal(false);
+    }
+
+    if (isActive && !isActiveSubModal) {
+      setActive(false);
     }
   });
 

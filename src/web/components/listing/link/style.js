@@ -66,6 +66,12 @@ const ListingLinkItemWrapper = styled(Link)`
   color: #212325;
   text-align: center;
 
+  &:hover {
+    span {
+      color: var(--default);
+    }
+  }
+
   ${device.down.lg`
     width: 82px;
   `}

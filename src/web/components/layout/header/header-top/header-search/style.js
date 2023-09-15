@@ -84,6 +84,7 @@ export const SearchButton = styled.button`
     background-color: var(--default);
     width: 41px;
     padding: 0;
+    border: none;
 
     span {
       display: none;
