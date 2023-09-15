@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 
-const SpecialJob = ({ data }) => {
+const SpecialJob = ({ data, title, categoryConfig }) => {
   const [loading, setLoading] = useState(false);
 
   const [specialJobs, setSpecialJobs] = useState(
@@ -40,13 +40,17 @@ const SpecialJob = ({ data }) => {
   return (
     <SpecialJobWrapper>
       <SpecialJobTitle>
-        <h2>Việc làm nổi bật</h2>
+        <h2>{title}</h2>
         <img src="/icons/special-job.svg" width={32} height={32} />
       </SpecialJobTitle>
 
       <SpecialJobList>
         {items.map(item => (
-          <SpecialJobItem key={item.id} {...item} />
+          <SpecialJobItem
+            key={item.id}
+            item={item}
+            categoryConfig={categoryConfig}
+          />
         ))}
       </SpecialJobList>
 

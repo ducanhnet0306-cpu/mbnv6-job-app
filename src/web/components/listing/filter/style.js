@@ -85,16 +85,13 @@ const FilterMainWrapper = styled.div`
 `;
 
 const FilterIcon = styled.div`
-  background: url('/icons/filter-icon.svg') center center no-repeat;
+  background: ${props =>
+    props.count
+      ? `url('/icons/filter-icon-blue.svg') center center no-repeat`
+      : `url('/icons/filter-icon.svg') center center no-repeat`};
   width: 20px;
   height: 20px;
   padding: 10px;
-
-  ${props =>
-    props.count &&
-    `
-    background: url('/icons/filter-icon-blue.svg') center center no-repeat;
-  `}
 `;
 
 const FilterSubWrapper = styled.div`

@@ -48,6 +48,10 @@ const JobItemWrapper = styled.div`
           : 'solid 1px #DADCDF'
         : 'none'};
     border-radius: ${props => (props.mobileHasBorder ? '4px' : '0')};
+
+    &:hover {
+      box-shadow: none;
+    }
   }
 `;
 
@@ -319,9 +323,10 @@ export const SimilarWrapper = styled.div`
   }
 
   ${device.down.lg`
-    padding: 16px 8px;
+    padding: 16px 0px;
 
     h2.panel-title {
+      padding: 0 8px;
       font-size: 18px;
       line-height: 27px;
     }
@@ -450,6 +455,10 @@ const SpecialJobItemWrapper = styled.div`
 
   ${device.down.lg`
     border-radius: 2px;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 
