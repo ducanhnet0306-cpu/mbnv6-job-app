@@ -55,6 +55,8 @@ export const MainInfo = styled.div`
 `;
 
 export const PostSidebarWrapper = styled.div`
+  position: sticky;
+  top: 12px;
   flex: 314px;
   display: flex;
   flex-direction: column;
@@ -64,6 +66,11 @@ export const PostSidebarWrapper = styled.div`
   border: solid 1px var(--cement-lighter);
   background-color: var(--state-white);
   height: fit-content;
+
+  ${device.down.lg`
+    padding: 16px 12px;
+    position: static;
+  `}
 `;
 
 export const PostSidebarButtonWrapper = styled.div`
@@ -256,9 +263,11 @@ const RoundedButton = styled.button`
   background-repeat: no-repeat;
   background-position: center;
 
-  &:hover {
-    background-color: #dadcdf;
-  }
+  ${device.up.lg`
+    &:hover {
+      background-color: #dadcdf;
+    }
+  `}
 `;
 
 export const ShareButton = styled(RoundedButton)`
@@ -269,8 +278,10 @@ export const LikeButton = styled(RoundedButton)`
   background-image: url('/icons/heart-white.svg');
   background-color: ${props => (props.liked ? '#FF641E' : '#dadcdfb2')};
 
-  &:hover {
-    background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
+  @media (min-width: ${size.lg}px) {
+    &:hover {
+      background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
+    }
   }
 `;
 
@@ -336,7 +347,7 @@ export const JobInfoItem = styled.div`
 `;
 
 export const JobCompanyWrapper = styled.div`
-  padding: 16px 8px;
+  padding: 16px;
   display: flex;
   gap: 16px;
   align-items: center;
@@ -368,10 +379,14 @@ export const JobCompanyWrapper = styled.div`
     font-weight: 700;
     line-height: 23px;
   }
+
+  ${device.down.lg`
+    padding: 16px 12px;
+  `}
 `;
 
 export const ParameterWrapper = styled.div`
-  padding: 16px 8px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -385,7 +400,7 @@ export const ParameterWrapper = styled.div`
   }
 
   ${device.down.lg`
-    padding: 16px;
+    padding: 16px 12px;
   `}
 `;
 
@@ -443,7 +458,7 @@ export const ParameterLabel = styled.div`
 `;
 
 export const JobDescription = styled.div`
-  padding: 16px 8px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;

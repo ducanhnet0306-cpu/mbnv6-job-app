@@ -42,17 +42,16 @@ export const Similar = ({ similars = [] }) => {
     <SimilarWrapper>
       <h2 className="panel-title">Có thể bạn đang tìm</h2>
 
-      <SilimarList>
-        {similars.map(item => (
+      <JobListWrapper>
+        {similars.map((item, index) => (
           <JobItem
             key={item.id}
             item={item}
             isUrgent={item.is_urgent}
-            hasSplit={false}
-            mobileHasBorder
+            hasSplit={index < similars.length - 1}
           />
         ))}
-      </SilimarList>
+      </JobListWrapper>
     </SimilarWrapper>
   );
 };

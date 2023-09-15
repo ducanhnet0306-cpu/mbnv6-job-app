@@ -87,9 +87,6 @@ export const SpecialJobViewMore = styled.button`
 `;
 
 const JobCardWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
   width: 188px;
   height: 281px;
   border-radius: 2px;
@@ -107,6 +104,10 @@ const JobCardWrapper = styled.div`
     height: 255px;
     padding: 4px;
     border: none;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 
@@ -172,13 +173,15 @@ const Cover = styled.div`
 `;
 
 const Content = styled.div`
+  margin-top: 4px;
+  height: 123px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  height: 100%;
 
   ${device.down.lg`
     padding: 0 4px 8px;
+    height: 125px;
   `}
 `;
 
@@ -201,7 +204,7 @@ const JobTitle = styled.div`
   }
 
   ${device.down.lg`
-    font-size: 13px;
+    font-size: 14px;
     line-height: 21px;
 
     a::after {
@@ -213,7 +216,7 @@ const JobTitle = styled.div`
 const RecruiterName = styled.span`
   overflow: hidden;
   font-size: 13px;
-  line-height: 20px;
+  line-height: 21px;
   color: #808089;
 `;
 
@@ -250,7 +253,7 @@ const TimeAndLocationItem = styled.div`
   }
 `;
 
-export const SpecialJobItem = item => {
+export const SpecialJobItem = ({ item, categoryConfig }) => {
   let imgSrc = '';
   if (item.covers && item.covers.length > 0) {
     imgSrc = item.covers[0];
@@ -258,7 +261,6 @@ export const SpecialJobItem = item => {
     imgSrc =
       Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
   }
-
   return (
     <JobCardWrapper>
       <SpecialBadge>
@@ -280,7 +282,9 @@ export const SpecialJobItem = item => {
           </Link>
         </JobTitle>
 
-        <RecruiterName>{item.recruiter_name}</RecruiterName>
+        {item.recruiter_name && (
+          <RecruiterName>{item.recruiter_name}</RecruiterName>
+        )}
 
         <Salary>{item.price_display}</Salary>
 

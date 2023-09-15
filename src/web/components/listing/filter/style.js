@@ -85,16 +85,13 @@ const FilterMainWrapper = styled.div`
 `;
 
 const FilterIcon = styled.div`
-  background: url('/icons/filter-icon.svg') center center no-repeat;
+  background: ${props =>
+    props.count
+      ? `url('/icons/filter-icon-blue.svg') center center no-repeat`
+      : `url('/icons/filter-icon.svg') center center no-repeat`};
   width: 20px;
   height: 20px;
   padding: 10px;
-
-  ${props =>
-    props.count &&
-    `
-    background: url('/icons/filter-icon-blue.svg') center center no-repeat;
-  `}
 `;
 
 const FilterSubWrapper = styled.div`
@@ -234,9 +231,17 @@ const SelectedWrapper = styled.div`
   align-items: center;
   gap: 8px;
   padding: 9.5px 8px 9.5px 8px;
+
+  ${device.down.lg`
+    height: 32px;
+  `}
 `;
 
 const SelectedItem = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+
   &::after {
     content: '';
     position: absolute;

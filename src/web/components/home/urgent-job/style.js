@@ -86,6 +86,10 @@ const UrgentJobCardWrapper = styled.div`
     border: 0;
     border-bottom: solid 1px #e5e5e5;
     gap: 0;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 

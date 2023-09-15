@@ -1,4 +1,5 @@
-const { styled } = require('styled-components');
+import { size } from '@/styles/break-points';
+import styled from 'styled-components';
 
 export const FavoriteWrapper = styled.div`
   position: relative;
@@ -8,14 +9,16 @@ export const FavoriteWrapper = styled.div`
   padding: 4px;
   border-radius: 50%;
 
-  background-color: ${props => (props.liked ? '#FF641E' : 'transparent')};
+  background-color: ${props => (props.liked ? '#FF641E' : 'dadcdfb2')};
 
   img {
     width: 100%;
     height: 100%;
   }
 
-  &:hover {
-    background-color: rgba(255, 147, 98, 0.3);
+  @media (min-width: ${size.lg}px) {
+    &:hover {
+      background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
+    }
   }
 `;

@@ -111,6 +111,7 @@ export const getClassifiedProperties = (src, remove) => {
     'subcategory_id',
     'district_id',
     'job_type',
+    'price',
     'offset'
   ];
   listField.forEach(field => {

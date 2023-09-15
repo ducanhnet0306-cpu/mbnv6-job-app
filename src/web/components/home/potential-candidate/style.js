@@ -40,6 +40,8 @@ export const PotentialCandidateTitle = styled.h2`
   display: flex;
   gap: 12px;
   align-items: center;
+  font-size: 24px;
+  line-height: 32px;
 
   ${device.down.lg`
     padding: 16px;
@@ -80,6 +82,10 @@ const PotentialCandidateCardWrapper = styled.div`
     border-bottom: solid 1px #e5e5e5;
     width: 100%;
     height: 153px;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 
