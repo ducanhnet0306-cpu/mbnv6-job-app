@@ -2,6 +2,7 @@ import { FavoriteClassifiedIcon } from '@/components/common';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { css, styled } from 'styled-components';
 
 export const SpecialJobWrapper = styled.div`
@@ -140,15 +141,15 @@ const FavoriteIconWrapper = styled.div`
   z-index: 5;
 `;
 
-const Cover = styled.div`
+const CoverContainer = styled.div`
   position: relative;
-  border: solid 1px transparent;
-  background-clip: padding-box;
   border-radius: 2px;
   width: 172px;
   height: 138px;
+  background: linear-gradient(180deg, #ffcc21 0%, #ffc400 71.55%);
+  padding: 1px;
 
-  &::before {
+  /* &::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -156,20 +157,45 @@ const Cover = styled.div`
     margin: -1px;
     background-image: linear-gradient(#ffcc21, #ffc400);
     border-radius: inherit;
-  }
-
-  img.cover {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    z-index: 3;
-    border-radius: 2px;
-  }
+  } */
 
   ${device.down.lg`
     width: 100%;
     height: 118px;
   `}
+`;
+
+const Cover = styled.div`
+  background-color: #fff;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 3;
+  border-radius: 2px;
+  display: flex;
+
+  .img-container {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    margin: auto;
+  }
+`;
+
+const defaultCatCss = css`
+  content: url('/images/thumbnail-desktop.png');
+  object-position: ${props => `-${props.position.x}px -${props.position.y}px`};
+
+  ${device.down.lg`
+    content: url('/images/thumbnail-mobile.png');
+  `}
+`;
+
+const CoverImg = styled.img`
+  width: 100%;
+  height: 100%;
+
+  ${props => props.position && defaultCatCss};
 `;
 
 const Content = styled.div`
@@ -254,13 +280,16 @@ const TimeAndLocationItem = styled.div`
 `;
 
 export const SpecialJobItem = ({ item, categoryConfig }) => {
-  let imgSrc = '';
-  if (item.covers && item.covers.length > 0) {
-    imgSrc = item.covers[0];
+  let imgSrc;
+  let position = null;
+  if (item.job_company_avatar) {
+    imgSrc = item.job_company_avatar;
   } else {
-    imgSrc =
-      Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
+    const catId =
+      item.job_types?.length > 0 ? item.job_types[0] : item.subcategory_id;
+    position = categoryConfig[catId]?.pos;
   }
+
   return (
     <JobCardWrapper>
       <SpecialBadge>
@@ -268,12 +297,17 @@ export const SpecialJobItem = ({ item, categoryConfig }) => {
         <img src="/icons/special-job.svg" width={18} height={18} />
       </SpecialBadge>
 
-      <Cover>
+      <CoverContainer>
         <FavoriteIconWrapper>
           <FavoriteClassifiedIcon id={item.id} />
         </FavoriteIconWrapper>
-        <img className="cover" src={imgSrc} alt="cover" />
-      </Cover>
+
+        <Cover>
+          <div className="img-container">
+            <CoverImg src={imgSrc} alt="cover" position={position} />
+          </div>
+        </Cover>
+      </CoverContainer>
 
       <Content>
         <JobTitle>
