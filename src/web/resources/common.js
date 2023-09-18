@@ -20,7 +20,7 @@ export const Resources = {
     classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
     candidates: '/candidates',
     recruiters: '/recruiters',
-    listing: '/viec-tim-nguoi'
+    listing: '/viec-lam'
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,
