@@ -15,7 +15,8 @@ import {
   JobDescriptionContent,
   ButtonWrapper,
   ParameterListWrapper,
-  ParameterLabel
+  ParameterLabel,
+  ParameterIcon
 } from './style';
 import { copyPhone, toVnDate } from '@/utils/common';
 import { Button } from '../common/form';
@@ -53,14 +54,6 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
       const params = detail.parameters?.filter(
         p => notRenderParams.includes(p.label) === false
       );
-      // Nhà tuyển dụng cá nhân.
-      if (detail.job_is_company === false) {
-        params.unshift({
-          label: 'Nhà tuyển dụng',
-          value: 'Nhà tuyển dụng cá nhân',
-          icon: '/icons/job-detail-personal.svg'
-        });
-      }
 
       const length = params.length;
       const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
@@ -195,7 +188,7 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
                 {leftParams?.map((item, index) => (
                   <ParameterItem key={index}>
                     <ParameterLabel>
-                      <img alt="icon" src={item.icon} />
+                      <ParameterIcon position={item.pos} />
                       <span className="label">{item.label}</span>
                     </ParameterLabel>
                     <span className="value">{item.value}</span>
@@ -207,7 +200,7 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
                 {rightParams?.map((item, index) => (
                   <ParameterItem key={index}>
                     <ParameterLabel>
-                      <img alt="icon" src={item.icon} />
+                      <ParameterIcon position={item.pos} />
                       <span className="label">{item.label}</span>
                     </ParameterLabel>
                     <span className="value">{item.value}</span>
