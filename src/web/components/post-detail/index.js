@@ -30,7 +30,7 @@ import {
 // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
 const notRenderParams = ['Chứng chỉ, kỹ năng', 'Các quyền lợi khác'];
 
-const PostDetail = ({ detail, similars }) => {
+const PostDetail = ({ detail, similars, categoryConfig }) => {
   const {
     state: {
       user: { authorized, favoriteClassifieds }
@@ -280,7 +280,9 @@ const PostDetail = ({ detail, similars }) => {
 
       <SplitLine heightDesktop={8} heightMobile={8} />
 
-      {similars?.length > 0 && <SimilarPost items={similars} />}
+      {similars?.length > 0 && (
+        <SimilarPost items={similars} categoryConfig={categoryConfig} />
+      )}
     </Container>
   );
 };

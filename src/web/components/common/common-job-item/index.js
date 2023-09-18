@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   Content,
-  Cover,
+  CoverWrapper,
   DesktopWrapper,
   JobOverview,
   JobTitle,
@@ -13,52 +13,42 @@ import {
   ExtraItem,
   Location
 } from './style';
-import { Resources } from '@/resources';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { Divider } from './style';
+import { ListingCover } from '../listing-cover';
 
-const CommonJobItem = ({ item, hasSplit }) => {
-  let imgSrc = '';
-  if (item.covers && item.covers.length > 0) {
-    imgSrc = item.covers[0];
-  } else {
-    imgSrc =
-      Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
-  }
+const CommonJobItem = ({ item, hasSplit, categoryConfig }) => (
+  <>
+    <JobCardWrapper>
+      <DesktopWrapper>
+        <CoverWrapper>
+          <ListingCover item={item} categoryConfig={categoryConfig} />
+        </CoverWrapper>
 
-  return (
-    <>
-      <JobCardWrapper>
-        <DesktopWrapper>
-          <Cover>
-            <img src={imgSrc} alt="picture" />
-          </Cover>
+        <Content>
+          <JobOverview>
+            <JobTitle>
+              <Link href={item.url}>{item.title}</Link>
+            </JobTitle>
+            <RecruiterName>
+              {item.recruiter_verified && (
+                <img src="/icons/check-blue.svg" width={16} height={16} />
+              )}
+              <span>{item.recruiter_name}</span>
+            </RecruiterName>
+            <Salary>{item.price_display}</Salary>
+          </JobOverview>
 
-          <Content>
-            <JobOverview>
-              <JobTitle>
-                <Link href={item.url}>{item.title}</Link>
-              </JobTitle>
-              <RecruiterName>
-                {item.recruiter_verified && (
-                  <img src="/icons/check-blue.svg" width={16} height={16} />
-                )}
-                <span>{item.recruiter_name}</span>
-              </RecruiterName>
-              <Salary>{item.price_display}</Salary>
-            </JobOverview>
+          <RenderExtend className="pc-only" item={item} />
+        </Content>
+      </DesktopWrapper>
 
-            <RenderExtend className="pc-only" item={item} />
-          </Content>
-        </DesktopWrapper>
+      <RenderExtend className="mobile-only" item={item} />
+    </JobCardWrapper>
 
-        <RenderExtend className="mobile-only" item={item} />
-      </JobCardWrapper>
-
-      {hasSplit && <Divider />}
-    </>
-  );
-};
+    {hasSplit && <Divider />}
+  </>
+);
 
 const RenderExtend = ({ item, className }) => (
   <JobItemExtra className={className}>

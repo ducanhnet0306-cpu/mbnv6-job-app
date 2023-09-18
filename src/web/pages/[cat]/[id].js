@@ -53,7 +53,11 @@ const Detail = props => {
 
       {detail.breadcrumbs && <Breadcrumb data={detail.breadcrumbs} />}
 
-      <PostDetail detail={detail} similars={props.similar.items} />
+      <PostDetail
+        detail={detail}
+        similars={props.similar.items}
+        categoryConfig={props.categoryConfig}
+      />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
     </>
@@ -131,7 +135,8 @@ Detail.getInitialProps = async ({ res, query }) => {
       similar,
       detail,
       menuConfig,
-      footer: commonConfig.footer
+      footer: commonConfig.footer,
+      categoryConfig: commonConfig.categories
     };
   } else if (resp.error && resp.error.url) {
     redirectUrl = resp.error.url;

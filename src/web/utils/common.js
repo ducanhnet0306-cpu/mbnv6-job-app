@@ -90,16 +90,20 @@ export const numberWithDots = x => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 
-/** Get cover của bài đăng, nếu k tồn tại sẽ lấy cover mặc định. */
-export const extraListingCover = item => {
-  if (!item) return '';
-
-  let cover =
-    Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
-  if (item.covers?.length > 0) {
-    cover = item.covers[0];
+export const getListingCover = (item, categoryConfig) => {
+  let imgSrc;
+  let position = null;
+  let hasImg = false;
+  if (item.job_company_avatar) {
+    imgSrc = item.job_company_avatar;
+    hasImg = true;
+  } else {
+    const catId =
+      item.job_types?.length > 0 ? item.job_types[0] : item.subcategory_id;
+    position = categoryConfig[catId]?.pos;
   }
-  return cover;
+
+  return { imgSrc, position, hasImg };
 };
 
 /** Chỉ lấy những key liên quan job. */

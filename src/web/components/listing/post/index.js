@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -10,23 +10,25 @@ import {
   SpecialJobWrapper,
   SpecialJobItem,
   QuickLinkCreateCV,
-  SilimarList,
   ViewMoreWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
 import { numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
-import { Constant } from '@/resources';
 import { SortItems } from '@/utils/listing';
 
 const QuickLinkCreateCVIndex = 9;
 
-export const SpecialJob = ({ specials }) =>
+export const SpecialJob = ({ specials, categoryConfig }) =>
   specials?.length > 0 && (
     <>
       <SpecialJobWrapper>
         {specials.map(item => (
-          <SpecialJobItem key={item.id} {...item} />
+          <SpecialJobItem
+            key={item.id}
+            item={{ ...item }}
+            categoryConfig={categoryConfig}
+          />
         ))}
       </SpecialJobWrapper>
 
@@ -34,7 +36,7 @@ export const SpecialJob = ({ specials }) =>
     </>
   );
 
-export const Similar = ({ similars = [] }) => {
+export const Similar = ({ similars = [], categoryConfig }) => {
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
@@ -49,6 +51,7 @@ export const Similar = ({ similars = [] }) => {
             item={item}
             isUrgent={item.is_urgent}
             hasSplit={index < similars.length - 1}
+            categoryConfig={categoryConfig}
           />
         ))}
       </JobListWrapper>
@@ -65,7 +68,8 @@ const ListingPosting = ({
   loading,
   filterConfig,
   sortBy,
-  onChangeSort
+  onChangeSort,
+  categoryConfig
 }) => {
   const [sorts, setSorts] = useState(SortItems);
 
@@ -101,7 +105,7 @@ const ListingPosting = ({
         </SortByRadioWrapper>
       </SortByWrapper>
 
-      <SpecialJob specials={specials} />
+      <SpecialJob specials={specials} categoryConfig={categoryConfig} />
 
       <JobListWrapper>
         {top10Classifieds.map((item, index) => (
@@ -110,6 +114,7 @@ const ListingPosting = ({
             item={item}
             isUrgent={item.is_urgent}
             hasSplit={index < top10Classifieds.length - 1}
+            categoryConfig={categoryConfig}
           />
         ))}
       </JobListWrapper>
@@ -123,6 +128,7 @@ const ListingPosting = ({
             item={item}
             isUrgent={item.is_urgent}
             hasSplit
+            categoryConfig={categoryConfig}
           />
         ))}
 
@@ -136,7 +142,7 @@ const ListingPosting = ({
         )}
       </JobListWrapper>
 
-      <Similar similars={similars} />
+      <Similar similars={similars} categoryConfig={categoryConfig} />
     </JobContainer>
   );
 };
