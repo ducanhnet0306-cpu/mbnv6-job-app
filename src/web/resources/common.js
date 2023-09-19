@@ -9,7 +9,8 @@ export const Resources = {
   images: {
     staticUrl: staticUrl,
     og_image: staticUrl + '/images/mbn-og-image.png',
-    defaultThumb: '/images/category-2.png'
+    defaultThumb: '/images/category-2.png',
+    defaultCompany: '/icons/default-company.svg'
   },
   url: {
     rootUrl: `${process.env.NEXT_PUBLIC_ROOT}`

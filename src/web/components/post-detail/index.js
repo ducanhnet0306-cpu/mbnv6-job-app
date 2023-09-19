@@ -27,6 +27,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
+import { Resources } from '@/resources';
 
 // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
 const notRenderParams = ['Chứng chỉ, kỹ năng', 'Các quyền lợi khác'];
@@ -109,7 +110,7 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
 
   const compary_verified = detail.job_compary_verified;
   const company_avatar =
-    detail.job_company_avatar || '/icons/default-company.svg';
+    detail.job_company_avatar || Resources.images.defaultCompany;
 
   return (
     <Container>
