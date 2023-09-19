@@ -164,14 +164,22 @@ const SolidGreenButton = styled(StyledButton)`
   }
 `;
 
+const disableSolidBlueCss = css`
+  opacity: 0.4;
+  background-color: #0671ca;
+  cursor: not-allowed;
+`;
+
 const SolidBlueButton = styled(StyledButton)`
   background-color: var(--default);
   color: var(--state-white);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: #043c9a;
     box-shadow: 0px 1px 2px 1px #00000029;
   }
+
+  ${props => props.disabled && disableSolidBlueCss}
 `;
 
 export const ButtonVariant = {

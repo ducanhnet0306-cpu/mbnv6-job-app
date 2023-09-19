@@ -3,17 +3,22 @@ import styled from 'styled-components';
 import { Constant, Resources } from 'resources';
 import { device } from 'styles/break-points';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import {
+  Button,
+  ButtonVariant,
+  Input,
+  InputError
+} from 'components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useCountdown } from 'hooks/useCountdown';
-import { ErrorSpan, Input } from '@/components/common/recruit/style';
 import { otpServices, userServices } from '@/services';
 import { IconWrapper, ModalHeader } from '../style';
 import { numberOnly } from '@/utils/common';
 import { storage } from '@/browser/storage';
 import { userAction } from '@/context/actions/user-action';
-import { InputText } from '@/components/common/recruit';
 import { validationsPhone } from '@/utils/validation';
+import { ErrorSpan } from '@/components/common/recruit/style';
 
 const SubModalWrapper = styled.div`
   position: fixed;
@@ -47,6 +52,7 @@ export const SubModalDialog = styled.div`
 `;
 
 export const SubModalContent = styled.div`
+  padding-bottom: 24px;
   width: 490px;
   background-color: var(--state-white);
   position: relative;
@@ -74,53 +80,42 @@ const SubModalBackDrop = styled.div`
 `;
 
 const ValidateContent = styled.div`
+  margin-top: 24px;
   background-color: var(--state-white);
-  padding: 16px 16px 24px;
+  padding: 0 16px;
   border-radius: 0 0 16px 16px;
-  text-align: center;
+
   ${device.down.lg`
     height: calc(100vh - 100px);
   `}
-  .text-describe {
-    margin: 0 auto;
-    color: #000;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 150%;
-    margin-bottom: 16px;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
+
+  p.text-describle {
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #000;
+  }
+
   .input-wrap {
     text-align: left;
     input {
       height: 40px;
     }
   }
-  .btn-submit {
-    margin-top: 16px;
-    border-radius: 8px;
-    background: #0671ca;
-    width: 100%;
-    padding: 8px;
-    text-align: center;
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 150%;
-    color: var(--state-white);
-    &:disabled {
-      opacity: 0.5;
-    }
-  }
-  .notice {
-    margin-top: 16px;
-    text-align: left;
-    .special {
-      color: #084ab9;
-    }
+
+  p.notice {
     font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 150%;
+    line-height: 21px;
+
+    .phone {
+      color: var(--default);
+    }
   }
 `;
 
@@ -151,11 +146,14 @@ const OTPcountdown = styled.div`
   }
 `;
 
-const IconBack = styled.span`
-  background: url('${Resources.images.staticUrl}/icons/detail/arrow-back.svg');
-  background-repeat: no-repeat;
-  background-size: auto;
-  background-position: center;
+const BackIcon = styled.button`
+  background: url('/icons/chevron-left.svg') center no-repeat;
+  width: 24px;
+  height: 24px;
+`;
+
+const CloseIcon = styled.button`
+  background: url('/icons/x-button.svg') center no-repeat;
   width: 24px;
   height: 24px;
 `;
@@ -230,7 +228,7 @@ const RenderEmail = ({ item, moveBack, setValueForm }) => {
         <IconWrapper type="button" smaller={true}></IconWrapper>
         <p>{item.placeholder}</p>
         <IconWrapper type="button" smaller={true} onClick={moveBack}>
-          <span className="icon-close"></span>
+          <CloseIcon />
         </IconWrapper>
       </ModalHeader>
       <ValidateContent>
@@ -318,7 +316,7 @@ const RenderPhone = ({
     storage.setCache(Constant.storageKey.token, token);
     const resp = await userServices.getSelf();
     if (resp.success) {
-      dispatch(userAction.LOGIN, { self: { ...resp.data } });
+      dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
     }
   };
 
@@ -349,6 +347,7 @@ const RenderPhone = ({
     });
     if (resp.success) {
       setStep(verifyPhoneSteps.otp);
+      setOtpError('');
       resetCounter(60);
     } else {
       toast.error(resp.error.message);
@@ -437,60 +436,49 @@ const RenderPhone = ({
   return (
     <SubModalContent>
       <ModalHeader>
-        {step.name == verifyPhoneSteps.otp.name ? (
-          <IconWrapper
-            type="button"
-            smaller={false}
-            onClick={() => setStep(verifyPhoneSteps.input)}
-          >
-            <span className="icon-arrow-left"></span>
-          </IconWrapper>
+        {step.name === verifyPhoneSteps.otp.name ? (
+          <BackIcon onClick={() => setStep(verifyPhoneSteps.input)} />
         ) : (
-          <IconWrapper type="button" smaller={false}>
-            <span></span>
-          </IconWrapper>
+          <span />
         )}
         <p>{step.label}</p>
-        <IconWrapper type="button" smaller={true} onClick={moveBack}>
-          <span className="icon-close"></span>
-        </IconWrapper>
+
+        <CloseIcon onClick={moveBack} />
       </ModalHeader>
+
       <ValidateContent>
         {step.name == verifyPhoneSteps.input.name ? (
-          <>
-            <p className="text-describe">
+          <form onSubmit={handleSubmit(onCheckPhone)} autoComplete="off">
+            <p className="text-describle">
               Cần xác thực số điện thoại để có thể ứng tuyển và nhận thêm gợi ý
               các việc làm phù hợp mỗi ngày
             </p>
-            <form onSubmit={handleSubmit(onCheckPhone)} autoComplete="off">
-              <div>
-                <InputText
-                  register={register}
-                  validation={validationsPhone}
-                  item={{
-                    ...item,
-                    label: 'Số điện thoại liên hệ',
-                    placeholder: 'Nhập số điện thoại liên hệ'
-                  }}
-                  setInputValue={onChangePhone}
-                  inputValue={watch(item.name)}
-                  errors={errors}
-                  showRequired={false}
-                />
-                <ReCaptcha
-                  onResolved={token => setCaptcha(token)}
-                  executeOnLoad
-                />
-              </div>
-              <button
-                className="btn-submit"
-                type="submit"
-                disabled={disableButton}
-              >
-                {step.buttonText}
-              </button>
-            </form>
-          </>
+
+            <div>
+              <Input
+                {...register(item.name, {
+                  ...validationsPhone(),
+                  onChange: e => {
+                    onChangePhone(e.target.value);
+                  }
+                })}
+                maxLength={item.max_length}
+                placeholder="Nhập số điện thoại liên hệ"
+                aria-invalid={item.is_required ? !!errors[item.name] : false}
+              />
+              {errors[item.name] && (
+                <InputError>{errors[item.name].message}</InputError>
+              )}
+            </div>
+
+            <Button
+              type="submit"
+              disabled={disableButton}
+              variant={ButtonVariant.solidBlue}
+            >
+              {step.buttonText}
+            </Button>
+          </form>
         ) : (
           <form onSubmit={handleSubmit(onVerifyOTP)}>
             <InputWrap>
@@ -514,46 +502,43 @@ const RenderPhone = ({
                 maxLength="6"
               />
             </InputWrap>
-            <p className="notice">
-              Mã OTP gồm 6 số được gửi đến{' '}
-              <span className="special">{getValues(item.name)}</span>
-            </p>
-            {/* {otpError != '' && (
-              <div>
-                <LabelError>{otpError}</LabelError>
-              </div>
-            )} */}
-            {verifyPhoneSteps != Constant.otp.type.app && (
+
+            <div className="notice">
+              <p className="sent-info">
+                Mã OTP gồm 6 số được gửi đến{' '}
+                <span className="phone">{getValues(item.name)}</span>
+              </p>
+
+              {otpError && (
+                <div>
+                  <InputError>{otpError}</InputError>
+                </div>
+              )}
+
               <OTPcountdown>
                 <p>Không nhận được mã?&nbsp;</p>
                 {counter > 0 ? (
                   <span>Gửi lại({counter})</span>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={e => {
-                      reSendOTP();
-                    }}
-                  >
+                  <button type="button" onClick={reSendOTP}>
                     Gửi lại
                   </button>
                 )}
               </OTPcountdown>
-            )}
-            <ReCaptcha
-              onResolved={token => setCaptcha(token)}
-              executeOnLoad={true}
-            />
-            <button
-              className="btn-submit"
+            </div>
+
+            <Button
               type="submit"
               disabled={disableButton}
+              variant={ButtonVariant.solidBlue}
             >
               {step.buttonText}
-            </button>
+            </Button>
           </form>
         )}
       </ValidateContent>
+
+      <ReCaptcha onResolved={token => setCaptcha(token)} executeOnLoad />
     </SubModalContent>
   );
 };

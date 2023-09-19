@@ -65,7 +65,7 @@ export const validationsPostings = (item, value) => {
 };
 
 export const validationsPhone = () => ({
-  required: 'Vui lòng nhập số điện thoại.',
+  required: 'Vui lòng nhập số điện thoại liên hệ.',
   validate: value =>
     /^0\d{9}$/.test(value) ||
     'Số điện thoại phải đủ 10 số và bắt đầu bằng số 0.'

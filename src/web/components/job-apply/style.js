@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 export const ModalHeader = styled.div`
   display: flex;
-  padding: 12px 16px 15px 16px;
+  padding: 16px;
   align-items: center;
   justify-content: space-between;
   width: 100%;

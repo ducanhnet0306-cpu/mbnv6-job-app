@@ -169,6 +169,7 @@ export const JobApplyInfo = props => {
     },
     dispatch
   } = useAppContext();
+  console.log('self :>> ', self);
 
   const { isActive, setActive, jobConfig, detail } = props;
 
