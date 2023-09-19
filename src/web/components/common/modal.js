@@ -126,7 +126,8 @@ const Modal = props => {
     renderContent,
     setActive,
     setActiveSubModal,
-    cssBody
+    cssBody,
+    isRecruit
   } = props;
 
   //** Effects */
@@ -152,12 +153,15 @@ const Modal = props => {
 
   // Click outside modal will close modal
   useOnClickOutside(ref, () => {
-    if (isActive && isActiveSubModal) {
-      setActiveSubModal(false);
-    }
+    // Check nếu là modal [Ứng tuyển] thì click outside sẽ không tắt modal
+    if (!isRecruit) {
+      if (isActive && isActiveSubModal) {
+        setActiveSubModal(false);
+      }
 
-    if (isActive && !isActiveSubModal) {
-      setActive(false);
+      if (isActive && !isActiveSubModal) {
+        setActive(false);
+      }
     }
   });
 

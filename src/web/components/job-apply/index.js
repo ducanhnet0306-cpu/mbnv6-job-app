@@ -33,6 +33,7 @@ const JobApply = props => {
             max-width: 522px;
           `}
         `}
+        isRecruit={true}
         renderContent={() => {
           return (
             <JobApplyInfo {...props} jobConfig={jobConfig} detail={detail} />
