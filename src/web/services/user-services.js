@@ -15,5 +15,9 @@ export const userServices = {
     publicApi(`/identity/v1/users/phone-exist?phone=${p.phone}`),
   addPhone: p => privateApi('/identity/v1/users/phone', method.post, p),
   register: p => publicApi('/identity/v1/users/register', method.post, p),
-  getSelf: () => privateApi('/identity/v1/users/self')
+  getSelf: () => privateApi('/identity/v1/users/self'),
+  getUID: () => publicApi('/identity/v1/users/new-guid'),
+  resetPassword: p =>
+    publicApi('/identity/v1/users/reset-password', method.put, p),
+  login: p => publicApi('/identity/v1/users/login', method.post, p)
 };

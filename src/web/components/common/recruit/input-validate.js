@@ -88,18 +88,11 @@ export const InputValidate = props => {
     }
   } = useAppContext();
 
-  const {
-    item,
-    openValidate,
-    valueForm,
-    setValue,
-    register,
-    errors,
-    dataApplied
-  } = props;
+  const { item, openValidate, valueForm, setValue, register, errors } = props;
 
   const [isDisable, setIsDisable] = useState(false);
   const [showLabel, setShowLabel] = useState(false);
+  const [verified, setVerified] = useState(false);
 
   useEffect(() => {
     if (authorized) {
@@ -107,16 +100,14 @@ export const InputValidate = props => {
         setValue(item.name, numberOnly(self.phone));
         setIsDisable(true);
         setShowLabel(true);
+        setVerified(true);
       }
     }
 
     if (item.name === Constant.input_type.email && !!valueForm) {
       setShowLabel(true);
-      if (dataApplied[item.name]) {
-        setValue(item.name, dataApplied[item.name]);
-      }
     }
-  }, [self, authorized, dataApplied, valueForm]);
+  }, [self, authorized, valueForm]);
 
   return (
     <>
@@ -128,7 +119,7 @@ export const InputValidate = props => {
         <InputLabel isShow={showLabel} focused={false}>
           <span>{item.label}</span>
           {item.is_required && <span className="required"> *</span>}
-          {self?.phone && <span className="verified">Đã xác thực</span>}
+          {verified && <span className="verified">Đã xác thực</span>}
         </InputLabel>
 
         <InputWrapper>

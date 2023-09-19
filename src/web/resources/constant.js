@@ -18,7 +18,8 @@ export const Constant = {
   storageKey: {
     token: 'token',
     favorite_classifieds: 'favorite_classifieds',
-    favorite_candidates: 'favorite_candidates'
+    favorite_candidates: 'favorite_candidates',
+    uid: 'user_uid'
   },
   pagination: {
     dots: '...',

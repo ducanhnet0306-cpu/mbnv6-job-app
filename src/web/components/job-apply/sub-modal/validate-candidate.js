@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import styled from 'styled-components';
-import { Constant, Resources } from 'resources';
+import { Constant } from 'resources';
 import { device } from 'styles/break-points';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
 import {
@@ -13,11 +13,11 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useCountdown } from 'hooks/useCountdown';
 import { otpServices, userServices } from '@/services';
-import { IconWrapper, ModalHeader } from '../style';
+import { CloseIcon, ModalHeader } from '../style';
 import { numberOnly } from '@/utils/common';
 import { storage } from '@/browser/storage';
 import { userAction } from '@/context/actions/user-action';
-import { validationsPhone } from '@/utils/validation';
+import { validationsEmail, validationsPhone } from '@/utils/validation';
 import { ErrorSpan } from '@/components/common/recruit/style';
 
 const SubModalWrapper = styled.div`
@@ -102,13 +102,6 @@ const ValidateContent = styled.div`
     color: #000;
   }
 
-  .input-wrap {
-    text-align: left;
-    input {
-      height: 40px;
-    }
-  }
-
   p.notice {
     font-size: 14px;
     line-height: 21px;
@@ -148,12 +141,6 @@ const OTPcountdown = styled.div`
 
 const BackIcon = styled.button`
   background: url('/icons/chevron-left.svg') center no-repeat;
-  width: 24px;
-  height: 24px;
-`;
-
-const CloseIcon = styled.button`
-  background: url('/icons/x-button.svg') center no-repeat;
   width: 24px;
   height: 24px;
 `;
@@ -205,47 +192,42 @@ const InputStyled = styled.div`
   }
 `;
 
-const RenderEmail = ({ item, moveBack, setValueForm }) => {
+const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
   const {
     register,
     handleSubmit,
     setValue,
     formState: { errors }
-  } = useForm({ mode: 'onBlur' });
+  } = useForm({ mode: 'onBlur', defaultValues: { [item.name]: valueForm } });
 
+  console.log('item :>> ', item);
   const onSubmit = data => {
     setValueForm(item.name, data.email);
     moveBack();
   };
 
-  const onChangeEmail = value => {
-    setValue(item.name, value, { shouldValidate: true });
-  };
-
   return (
     <SubModalContent>
       <ModalHeader>
-        <IconWrapper type="button" smaller={true}></IconWrapper>
-        <p>{item.placeholder}</p>
-        <IconWrapper type="button" smaller={true} onClick={moveBack}>
-          <CloseIcon />
-        </IconWrapper>
+        <span />
+        <p>Thêm email</p>
+        <CloseIcon onClick={moveBack} />
       </ModalHeader>
+
       <ValidateContent>
         <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
-          <div className="input-wrap">
+          <div>
             <Input
-              //-----------Hiện tại chưa có validationsEmail nên tạm thời đóng code lại----------------
-              // {...register(item.name, {
-              //   ...validationsEmail,
-              //   maxLength: {
-              //     value: 150,
-              //     message: 'Độ dài tối đa là 150 ký tự'
-              //   },
-              //   onChange: e => {
-              //     onChangeEmail(e.target.value);
-              //   }
-              // })}
+              {...register(item.name, {
+                ...validationsEmail(),
+                maxLength: {
+                  value: 150,
+                  message: 'Độ dài tối đa là 150 ký tự'
+                },
+                onChange: e => {
+                  setValue(item.name, e.target.value);
+                }
+              })}
               placeholder="Nhập địa chỉ email"
               aria-invalid={!!errors[item.name]}
             />
@@ -253,9 +235,9 @@ const RenderEmail = ({ item, moveBack, setValueForm }) => {
               <ErrorSpan>{errors[item.name].message}</ErrorSpan>
             )}
           </div>
-          <button className="btn-submit" type="submit">
+          <Button type="submit" variant={ButtonVariant.solidBlue}>
             Áp dụng
-          </button>
+          </Button>
         </form>
       </ValidateContent>
     </SubModalContent>
@@ -543,7 +525,7 @@ const RenderPhone = ({
   );
 };
 
-export const ValidateCandidateModal = props => {
+export const AddPhoneModal = props => {
   const {
     active,
     setActive,
@@ -562,24 +544,37 @@ export const ValidateCandidateModal = props => {
       <SubModalBackDrop active={active} />
       <SubModalWrapper active={active}>
         <SubModalDialog>
-          {item.name == Constant.input_type.phone ? (
-            <RenderPhone
-              item={item}
-              moveBack={() => setActive(false)}
-              setValueForm={setValueForm}
-              setDataAddPassword={setDataAddPassword}
-              setIsCandidate={setIsCandidate}
-              clearErrorsForm={clearErrorsForm}
-              self={self}
-              dispatch={dispatch}
-            />
-          ) : (
-            <RenderEmail
-              item={item}
-              moveBack={() => setActive(false)}
-              setValueForm={setValueForm}
-            />
-          )}
+          <RenderPhone
+            item={item}
+            moveBack={() => setActive(false)}
+            setValueForm={setValueForm}
+            setDataAddPassword={setDataAddPassword}
+            setIsCandidate={setIsCandidate}
+            clearErrorsForm={clearErrorsForm}
+            self={self}
+            dispatch={dispatch}
+          />
+        </SubModalDialog>
+      </SubModalWrapper>
+    </>
+  );
+};
+
+export const AddEmailModal = props => {
+  const { active, setActive, item, setValueForm, valueForm } = props;
+  console.log('props :>> ', props);
+
+  return (
+    <>
+      <SubModalBackDrop active={active} />
+      <SubModalWrapper active={active}>
+        <SubModalDialog>
+          <RenderEmail
+            item={item}
+            moveBack={() => setActive(false)}
+            setValueForm={setValueForm}
+            valueForm={valueForm}
+          />
         </SubModalDialog>
       </SubModalWrapper>
     </>

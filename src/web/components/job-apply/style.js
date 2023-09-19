@@ -46,3 +46,9 @@ export const IconWrapper = styled.button`
   }
   ${props => (props.isReadOnly ? 'pointer-events: none; opacity: 0.15;' : '')}
 `;
+
+export const CloseIcon = styled.button`
+  background: url('/icons/x-button.svg') center no-repeat;
+  width: 24px;
+  height: 24px;
+`;

@@ -3,6 +3,7 @@ import { device } from '@/styles/break-points';
 import { bodyOverflow } from '@/utils/common';
 import React, { useEffect, useRef } from 'react';
 import { styled } from 'styled-components';
+import PropTypes from 'prop-types';
 
 const ModalBackDrop = styled.div`
   position: fixed;
@@ -127,7 +128,7 @@ const Modal = props => {
     setActive,
     setActiveSubModal,
     cssBody,
-    isRecruit
+    allowCloseWhenClickOutside
   } = props;
 
   //** Effects */
@@ -153,8 +154,7 @@ const Modal = props => {
 
   // Click outside modal will close modal
   useOnClickOutside(ref, () => {
-    // Check nếu là modal [Ứng tuyển] thì click outside sẽ không tắt modal
-    if (!isRecruit) {
+    if (allowCloseWhenClickOutside) {
       if (isActive && isActiveSubModal) {
         setActiveSubModal(false);
       }
@@ -187,6 +187,29 @@ const Modal = props => {
       </ModalWrapper>
     </>
   );
+};
+
+Modal.propTypes = {
+  /** Cho phép đóng modal khi click ra ngoài modal.
+   * @default true
+   */
+  allowCloseWhenClickOutside: PropTypes.bool,
+  isActive: PropTypes.bool,
+  isActiveSubModal: PropTypes.bool,
+  mobileFull: PropTypes.bool,
+  renderContent: PropTypes.func,
+  setActive: PropTypes.func,
+  setActiveSubModal: PropTypes.func
+};
+
+Modal.defaultProps = {
+  allowCloseWhenClickOutside: true,
+  isActive: false,
+  isActiveSubModal: false,
+  mobileFull: true,
+  renderContent: () => void 0,
+  setActive: () => void 0,
+  setActiveSubModal: () => void 0
 };
 
 export default Modal;

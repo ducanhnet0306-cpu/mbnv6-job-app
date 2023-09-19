@@ -65,8 +65,20 @@ export const validationsPostings = (item, value) => {
 };
 
 export const validationsPhone = () => ({
-  required: 'Vui lòng nhập số điện thoại liên hệ.',
+  required: 'Vui lòng nhập số điện thoại liên hệ',
   validate: value =>
-    /^0\d{9}$/.test(value) ||
-    'Số điện thoại phải đủ 10 số và bắt đầu bằng số 0.'
+    /^0\d{9}$/.test(value) || 'Số điện thoại phải đủ 10 số và bắt đầu bằng số 0'
+});
+
+export const validationsEmail = () => ({
+  required: 'Vui lòng nhập email',
+  validate: value =>
+    value.length == 0 ||
+    /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(value) ||
+    'Địa chỉ email không hợp lệ'
+});
+
+export const validationsPassword = () => ({
+  required: 'Vui lòng nhập mật khẩu',
+  validate: value => value.length >= 6 || 'Mật khẩu phải chứa ít nhất 6 ký tự'
 });

@@ -8,7 +8,7 @@ import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
 import { ModalConfirmQuit } from './sub-modal/confirm-quit';
-import { ValidateCandidateModal } from './sub-modal/validate-candidate';
+import { AddEmailModal, AddPhoneModal } from './sub-modal/validate-candidate';
 import {
   InputArea,
   InputDisable,
@@ -17,6 +17,10 @@ import {
   InputText,
   InputValidate
 } from '../common/recruit';
+import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info';
+import { jobServices, userServices } from '@/services';
+import { storage } from '@/browser/storage';
+import { Button, ButtonVariant } from '../common/form';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -40,6 +44,7 @@ const ModalFooter = styled.div`
   bottom: 0;
   background-color: #ffffff;
   z-index: 999;
+  border-top: solid 1px #ebebf0;
 
   ${device.up.lg`
     padding: 12px 16px 24px 16px;
@@ -51,17 +56,6 @@ const ModalFooter = styled.div`
     position: fixed;
     padding: 8px 8px 24px 8px;
   `}
-  button {
-    background-color: #079449;
-    border-radius: 8px;
-    padding: 11px 16px;
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 22px;
-    color: #ffffff;
-    width: 100%;
-    height: 40px;
-  }
 `;
 
 export const BlockDetail = styled.div`
@@ -164,21 +158,25 @@ const InputRender = props => {
 
 export const JobApplyInfo = props => {
   const {
-    state: {
-      user: { self }
-    },
+    isActive,
+    setActive,
+    jobConfig,
+    detail,
+    setActivePassword,
+    setDataAddPassword,
+    self,
     dispatch
-  } = useAppContext();
-  console.log('self :>> ', self);
-
-  const { isActive, setActive, jobConfig, detail } = props;
+  } = props;
 
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
-  const [activeValidate, setActiveValidate] = useState(false);
+  const [openAddPhone, setOpenAddPhone] = useState(false);
+  const [openAddEmail, setOpenAddEmail] = useState(false);
   const [isQuit, setIsQuit] = useState(false);
   const [isCandidate, setIsCandidate] = useState(false);
-  const [dataAddPassword, setDataAddPassword] = useState(null);
+  const [openApplyExistInfo, setOpenApplyExistInfo] = useState(false);
+  const [uid, setUID] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const {
     handleSubmit,
@@ -186,11 +184,51 @@ export const JobApplyInfo = props => {
     getValues,
     clearErrors,
     register,
+    reset,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
-  /** Functions */
-  const onSubmit = data => {};
+  useEffect(() => {
+    const uid = storage.getCache(Constant.storageKey.uid);
+    if (uid) {
+      setUID(uid);
+    } else {
+      getUid();
+    }
+  }, []);
+
+  const getUid = async () => {
+    const resp = await userServices.getUID();
+    if (resp.success) {
+      setUID(resp.data);
+      const uid = resp.data;
+      storage.setCache(Constant.storageKey.uid, uid);
+      setUID(uid);
+    }
+  };
+
+  const onSubmit = async data => {
+    setLoading(true);
+
+    console.log(data);
+    let applyParams = { ...data };
+    applyParams.classified_id = detail.id;
+    applyParams.recruiter_id = detail.user_id;
+    if (self) {
+      applyParams.user_id = self.id;
+    } else {
+      applyParams.user_uid = uid;
+    }
+    const res = await jobServices.jobApply(applyParams);
+    console.log('res :>> ', res);
+    if (res.success) {
+      toast.success(res.data.message);
+      setActivePassword(!isCandidate);
+      setActive(false);
+    }
+
+    setLoading(false);
+  };
 
   const openOptions = item => {
     setItemActive(item);
@@ -199,7 +237,23 @@ export const JobApplyInfo = props => {
 
   const openValidate = item => {
     setItemActive(item);
-    setActiveValidate(true);
+    if (item.name === 'phone') {
+      setOpenAddPhone(true);
+    } else if (item.name === 'email') {
+      setOpenAddEmail(true);
+    }
+  };
+
+  const getExistInfo = async () => {
+    const resp = await jobServices.getJobseeker({
+      user_id: self.id,
+      classified_id: detail.id,
+      recruiter_id: detail.user_id
+    });
+    if (resp.success) {
+      reset(...resp.data);
+      clearErrors();
+    }
   };
 
   return (
@@ -245,9 +299,14 @@ export const JobApplyInfo = props => {
         </ModalInputWrapper>
 
         <ModalFooter>
-          <button type="submit" form="my-form">
+          <Button
+            type="submit"
+            form="my-form"
+            variant={ButtonVariant.solidGreen}
+            spinner={loading}
+          >
             Ứng tuyển
-          </button>
+          </Button>
         </ModalFooter>
 
         {activeOption && (
@@ -270,10 +329,10 @@ export const JobApplyInfo = props => {
           />
         )}
 
-        {activeValidate && (
-          <ValidateCandidateModal
-            active={activeValidate}
-            setActive={setActiveValidate}
+        {openAddPhone && (
+          <AddPhoneModal
+            active={openAddPhone}
+            setActive={setOpenAddPhone}
             jobConfig={jobConfig}
             item={itemActive}
             setValueForm={setValue}
@@ -282,6 +341,25 @@ export const JobApplyInfo = props => {
             setIsCandidate={setIsCandidate}
             self={self}
             dispatch={dispatch}
+          />
+        )}
+
+        {openAddEmail && (
+          <AddEmailModal
+            active={openAddEmail}
+            setActive={setOpenAddEmail}
+            jobConfig={jobConfig}
+            item={itemActive}
+            setValueForm={setValue}
+            clearErrorsForm={clearErrors}
+            valueForm={getValues('email')}
+          />
+        )}
+
+        {openApplyExistInfo && (
+          <ConfirmApplyExistInfoModal
+            setActive={setOpenApplyExistInfo}
+            callback={getExistInfo}
           />
         )}
       </ModalContentWrapper>
