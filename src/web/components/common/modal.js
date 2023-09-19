@@ -137,6 +137,8 @@ const Modal = props => {
       } else {
         bodyOverflow(isActive);
       }
+    } else {
+      bodyOverflow(false);
     }
   }, [isActive, isActiveSubModal]);
 
