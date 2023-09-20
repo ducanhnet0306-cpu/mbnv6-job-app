@@ -434,6 +434,7 @@ export const ParameterLabel = styled.div`
   font-weight: 700;
   display: flex;
   gap: 4px;
+  align-items: center;
 
   .label {
     white-space: nowrap;
@@ -453,14 +454,14 @@ export const ParameterLabel = styled.div`
 `;
 
 export const ParameterIcon = styled.span`
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   background: url('/images/category-desktop.png') center no-repeat;
   background-position: ${props =>
     `-${props.position.x}px -${props.position.y}px`};
 
   ${device.down.lg`
-    background: url('/images/category-mobile.png') center no-repeat;
+    background-image: url('/images/category-mobile.png');
   `};
 `;
 
