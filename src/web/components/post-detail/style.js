@@ -456,6 +456,7 @@ export const ParameterLabel = styled.div`
 export const ParameterIcon = styled.span`
   width: 24px;
   height: 24px;
+  scale: 0.8;
   background: url('/images/category-desktop.png') center no-repeat;
   background-position: ${props =>
     `-${props.position.x}px -${props.position.y}px`};
