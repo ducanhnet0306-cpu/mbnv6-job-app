@@ -147,7 +147,7 @@ Detail.getInitialProps = async ({ res, query }) => {
     redirect(res, 302, redirectUrl);
     res.end();
   } else {
-    window.location = redirectUrl;
+    window.location.replace(redirectUrl);
   }
 };
 
