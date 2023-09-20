@@ -45,7 +45,7 @@ const JobApply = props => {
             max-width: 522px;
           `}
         `}
-        allowCloseWhenClickOutside={false}
+        closeWhenClickOutside={false}
         renderContent={() => (
           <JobApplyInfo
             {...props}

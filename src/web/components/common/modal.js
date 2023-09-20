@@ -128,7 +128,7 @@ const Modal = props => {
     setActive,
     setActiveSubModal,
     cssBody,
-    allowCloseWhenClickOutside
+    closeWhenClickOutside
   } = props;
 
   //** Effects */
@@ -154,7 +154,7 @@ const Modal = props => {
 
   // Click outside modal will close modal
   useOnClickOutside(ref, () => {
-    if (allowCloseWhenClickOutside) {
+    if (closeWhenClickOutside) {
       if (isActive && isActiveSubModal) {
         setActiveSubModal(false);
       }
@@ -193,7 +193,7 @@ Modal.propTypes = {
   /** Cho phép đóng modal khi click ra ngoài modal.
    * @default true
    */
-  allowCloseWhenClickOutside: PropTypes.bool,
+  closeWhenClickOutside: PropTypes.bool,
   isActive: PropTypes.bool,
   isActiveSubModal: PropTypes.bool,
   mobileFull: PropTypes.bool,
@@ -203,7 +203,7 @@ Modal.propTypes = {
 };
 
 Modal.defaultProps = {
-  allowCloseWhenClickOutside: true,
+  closeWhenClickOutside: true,
   isActive: false,
   isActiveSubModal: false,
   mobileFull: true,
