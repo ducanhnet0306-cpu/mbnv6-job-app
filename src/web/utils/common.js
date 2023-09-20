@@ -189,3 +189,21 @@ export const convertObjectToParam = (records = {}) => {
 
 export const toastUnimplementFeature = () =>
   toast.info('Tính năng đang được phát triển');
+
+const candidateStatus = [
+  {
+    id: 1,
+    name: 'Sẵn sàng đi làm ngay',
+    color: '#23A95D',
+    icon: '/icons/candidate-status-already.svg'
+  },
+  {
+    id: 2,
+    name: 'Tôi cần thời gian chuẩn bị',
+    color: '#23A95D',
+    icon: '/icons/candidate-status-need-prepare.svg'
+  }
+];
+
+export const getCandidateStatus = id =>
+  candidateStatus.find(i => id === i.id) || {};

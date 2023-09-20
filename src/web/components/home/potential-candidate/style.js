@@ -1,9 +1,8 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { Resources } from '@/resources';
-import { device } from '@/styles/break-points';
-import { toVnDate } from '@/utils/common';
+import { device, size } from '@/styles/break-points';
+import { getCandidateStatus, toVnDate } from '@/utils/common';
 import Link from 'next/link';
-import { createRef, useEffect, useState } from 'react';
 import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
@@ -79,9 +78,8 @@ const PotentialCandidateCardWrapper = styled.div`
     flex-direction: column;
     padding: 12px;
     border: 0;
-    border-bottom: solid 1px #e5e5e5;
     width: 100%;
-    height: 153px;
+    height: 148px;
 
     &:hover {
       box-shadow: none;
@@ -98,14 +96,14 @@ const Cover = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 8px;
   }
 
   ${device.down.lg`
-    width: 86px;
-    height: 86px;
+    width: 80px;
+    height: 80px;
     img {
-      border-radius: 2px;
+      border-radius: 4px;
     }
   `}
 `;
@@ -139,13 +137,33 @@ const DesktopWrapper = styled.div`
   flex-direction: row;
   gap: 8px;
   flex: 1;
+  align-items: center;
+  position: relative;
+
+  ${device.down.lg`
+    max-height: 80px;
+  `}
+`;
+
+const Divider = styled.div`
+  height: 1px;
+  width: 100%;
+  background-color: #e5e5e5;
+
+  ${device.up.lg`
+    display: none;
+  `}
 `;
 
 const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   flex: 1;
+
+  ${device.down.lg`
+    gap: 4px;
+  `}
 `;
 
 const CandidateNameWrapper = styled.div`
@@ -156,204 +174,198 @@ const CandidateNameWrapper = styled.div`
   a {
     font-size: 15px;
     line-height: 23px;
-    color: #010203;
+    font-weight: 700;
+    color: #000;
   }
 
   a::after {
     content: '';
     position: absolute;
-    inset: -1px;
+    inset: -17px; // padding: 16, border 1.
     z-index: 1;
   }
 
-  ${device.down.lg`
+  @media (max-width: ${size.lg}px) {
     a {
       font-size: 14px;
       line-height: 21px;
     }
 
     a::after {
-      inset: 0 0 -1px 0;
+      inset: -12px -12px -56px -12px;
+      /* bottom: padding 12, gap: 8, job type height 36 */
     }
-  `}
+  }
 `;
 
 const FavoriteIconWrapper = styled.div`
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
   z-index: 2;
 `;
 
-const DetailWrapper = styled.div`
+const JobStatus = styled.div`
+  height: 24px;
   display: flex;
   gap: 4px;
-
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
-
-  .label {
-    color: #64646d;
-  }
-
-  .value {
-    color: #000000;
-  }
-`;
-
-const Detail = ({ label, value }) => (
-  <DetailWrapper>
-    <span className="label">{label}:</span>
-    <span className="value">{value}</span>
-  </DetailWrapper>
-);
-
-const Age = styled.div`
-  display: flex;
   align-items: center;
-  gap: 16px;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url(${props => props.icon}) center no-repeat;
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+
+    color: ${props => props.color};
+  }
 
   ${device.down.lg`
-    gap: 12px;
-    line-height: 20px;
+    height: 22px;
+    .name {
+      line-height: 18px;
+    }
   `}
 `;
 
-const JobTypesWrapper = styled.div`
+const LocationAndUpdatedWrapper = styled.div`
   display: flex;
-  gap: ${props => props.gap}px;
-  flex-wrap: wrap;
+  gap: 16px;
+`;
 
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
+const Item = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
 
-  .label {
-    color: #64646d;
+  span {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--gray70);
   }
+
+  ${device.down.lg`
+    span {
+      line-height: 18px;
+    }
+  `}
 `;
 
-const JobTypeItem = styled.span`
-  padding: 0 8px;
-  border-radius: 4px;
-  height: ${props => props.height}px;
-  background-color: #ecedef;
-  white-space: nowrap;
-`;
+const LocationAndUpdated = ({ location, updated }) => (
+  <LocationAndUpdatedWrapper>
+    <Item>
+      <img alt="location" src="/icons/potential-candidate-location.svg" />
+      <span className="name">{location}</span>
+    </Item>
 
-const LocatonDesktop = styled.div`
-  margin-top: auto;
-`;
-
-const LocationWrapper = styled.div`
-  display: flex;
-  justify-content: space-between;
-`;
-
-const Location = ({ location, user_id }) => (
-  <LocationWrapper>
-    <Detail label="Địa điểm" value={location} />
-
-    <FavoriteIconWrapper>
-      <FavoriteCandidateIcon id={user_id} />
-    </FavoriteIconWrapper>
-  </LocationWrapper>
+    <Item>
+      <img alt="updated" src="/icons/potential-candidate-time.svg" />
+      <span className="name">{toVnDate(updated)}</span>
+    </Item>
+  </LocationAndUpdatedWrapper>
 );
 
-const JobTypeConfig = {
-  maxItem: 5,
-  maxRow: 2,
-  itemHeight: 20,
-  itemGap: 4
-};
+const JobName = styled.div`
+  display: flex;
+  gap: 4px;
+  height: 40px;
 
-const maxJobTypeHeight =
-  JobTypeConfig.itemHeight * JobTypeConfig.maxRow + JobTypeConfig.itemGap;
+  .icon {
+    min-width: 16px;
+    height: 16px;
+    background: url('/icons/potential-candidate-job.svg') center no-repeat;
+  }
+
+  .title {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  ${device.down.lg`
+    height: 36px;
+    .title {
+      font-size: 12px;
+      line-height: 18px;
+    }
+  `}
+`;
 
 export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
-  const [location, setLocation] = useState([]);
-  const [jobTags, setJobTags] = useState([]);
-  const [overflow, setOverflow] = useState(false);
+  const getJobName = id => jobTypes.find(i => i.id === id)?.name || id;
 
-  useEffect(() => {
-    if (jobTypes && item.job_types) {
-      const jobs = item.job_types?.map(i => getJobItem(i)) || [];
-      setJobTags(jobs.slice(0, JobTypeConfig.maxItem));
-      setOverflow(jobs.length > JobTypeConfig.maxItem);
-    }
-  }, [item.job_types, jobTypes]);
+  const location = citiesConfig[item.city_id]?.name || id;
+  const jobNames = item.job_types?.map(i => getJobName(i)).join(', ');
 
-  useEffect(() => {
-    if (citiesConfig) {
-      setLocation(getCityName(item.city_id));
-    }
-  }, [item, citiesConfig]);
-
-  useEffect(() => {
-    if (jobTypesRef.current && jobTags.length > 0) {
-      const jobTypeInput = jobTypesRef.current;
-      const { offsetHeight: height } = jobTypeInput;
-      // Khi overflow thì xóa bớt 1 tag.
-      if (height > maxJobTypeHeight) {
-        setOverflow(true);
-        setJobTags(s => s.splice(0, jobTags.length - 1));
-      }
-    }
-  }, [jobTags]);
-
-  const getCityName = id => citiesConfig[id]?.name || id;
-  const getJobItem = id => jobTypes.find(i => i.id === id);
-  const jobTypesRef = createRef(null);
+  const candidateStatus = getCandidateStatus(item.candidate_status);
 
   return (
-    <PotentialCandidateCardWrapper>
-      <DesktopWrapper>
-        <Cover>
-          <img
-            className="avatar"
-            src={item.avatar || '/images/avatar-default.png'}
-            alt="avatar"
-          />
+    <>
+      <PotentialCandidateCardWrapper>
+        <DesktopWrapper>
+          <Cover>
+            <img
+              className="avatar"
+              src={item.avatar || '/images/potential-candidate-avatar.png'}
+              alt="avatar"
+            />
 
-          <GoodCandidateBadge>
-            <img src="/icons/good-candidate.svg" width={16} height={16} />
-            <span>Hồ sơ tốt</span>
-          </GoodCandidateBadge>
-        </Cover>
+            <GoodCandidateBadge>
+              <img src="/icons/good-candidate.svg" width={16} height={16} />
+              <span>Hồ sơ tốt</span>
+            </GoodCandidateBadge>
+          </Cover>
 
-        <Content>
-          <CandidateNameWrapper>
-            <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
-              <span className="full-name">{item.full_name}</span>
-            </Link>
-          </CandidateNameWrapper>
+          <Content>
+            <FavoriteIconWrapper>
+              <FavoriteCandidateIcon id={item.user_id} />
+            </FavoriteIconWrapper>
 
-          <JobTypesWrapper ref={jobTypesRef} gap={JobTypeConfig.itemGap}>
-            <span className="label">Ngành nghề:</span>
-            {jobTags.map(job => (
-              <JobTypeItem key={job.id} height={JobTypeConfig.itemHeight}>
-                {job.name}
-              </JobTypeItem>
-            ))}
-            {overflow && (
-              <JobTypeItem height={JobTypeConfig.itemHeight}>...</JobTypeItem>
-            )}
-          </JobTypesWrapper>
+            <CandidateNameWrapper>
+              <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
+                <span className="full-name">{item.full_name}</span>
+              </Link>
+            </CandidateNameWrapper>
 
-          <Age>
-            <Detail label="Tuổi" value={item.age} />
-            {'-'}
-            <Detail label="Ngày cập nhật" value={toVnDate(item.changed_at)} />
-          </Age>
+            <JobStatus
+              icon={candidateStatus.icon}
+              color={candidateStatus.color}
+            >
+              <span className="icon" />
+              <span className="name">{candidateStatus.name}</span>
+            </JobStatus>
 
-          <LocatonDesktop className="pc-only">
-            <Location location={location} user_id={item.user_id} />
-          </LocatonDesktop>
-        </Content>
-      </DesktopWrapper>
+            <LocationAndUpdated location={location} updated={item.changed_at} />
 
-      <div className="mobile-only">
-        <Location location={location} user_id={item.user_id} />
-      </div>
-    </PotentialCandidateCardWrapper>
+            <div className="pc-only">
+              <JobName>
+                <span className="icon" />
+                <span className="title">{jobNames}</span>
+              </JobName>
+            </div>
+          </Content>
+        </DesktopWrapper>
+
+        <div className="mobile-only">
+          <JobName>
+            <span className="icon" />
+            <span className="title">{jobNames}</span>
+          </JobName>
+        </div>
+      </PotentialCandidateCardWrapper>
+
+      <Divider />
+    </>
   );
 };
