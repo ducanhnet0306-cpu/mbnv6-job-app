@@ -21,10 +21,11 @@ const TopbarUser = () => {
   } = useAppContext();
 
   if (authorized) {
+    const avatar = self.image_url || '/images/avatar-default.png';
     return (
       <UserWrapper>
         <span className="avatar">
-          <img src={self.image_url} alt="avatar" />
+          <img src={avatar} alt="avatar" />
         </span>
         <img src="/icons/chevron-down.svg" width="20px" height="20px" />
       </UserWrapper>
