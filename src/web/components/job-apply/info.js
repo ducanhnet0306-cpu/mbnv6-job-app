@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import { ModalHeader } from '../listing/filter/modals/style';
 import { useForm } from 'react-hook-form';
 import { applyJobConfig } from './data';
-import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
 import { ModalConfirmQuit } from './sub-modal/confirm-quit';
@@ -21,6 +20,7 @@ import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info
 import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
 import { Button, ButtonVariant } from '../common/form';
+import PropTypes from 'prop-types';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -156,17 +156,9 @@ const InputRender = props => {
   );
 };
 
-export const JobApplyInfo = props => {
-  const {
-    isActive,
-    setActive,
-    jobConfig,
-    detail,
-    setActivePassword,
-    setDataAddPassword,
-    self,
-    dispatch
-  } = props;
+const JobApplyInfo = props => {
+  const { onClose, jobConfig, detail, setDataAddPassword, self, dispatch } =
+    props;
 
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
@@ -210,7 +202,6 @@ export const JobApplyInfo = props => {
   const onSubmit = async data => {
     setLoading(true);
 
-    console.log(data);
     let applyParams = { ...data };
     applyParams.classified_id = detail.id;
     applyParams.recruiter_id = detail.user_id;
@@ -220,11 +211,10 @@ export const JobApplyInfo = props => {
       applyParams.user_uid = uid;
     }
     const res = await jobServices.jobApply(applyParams);
-    console.log('res :>> ', res);
     if (res.success) {
       toast.success(res.data.message);
-      setActivePassword(!isCandidate);
-      setActive(false);
+      // Nếu k phải ứng viên đã tồn tại -> là user mới cần mở form nhập mật khẩu.
+      onClose(!isCandidate);
     }
 
     setLoading(false);
@@ -323,7 +313,7 @@ export const JobApplyInfo = props => {
 
         {isQuit && (
           <ModalConfirmQuit
-            setActive={setActive}
+            setActive={() => onClose(false)}
             setQuit={setIsQuit}
             active={isQuit}
           />
@@ -366,3 +356,18 @@ export const JobApplyInfo = props => {
     </>
   );
 };
+
+JobApplyInfo.propTypes = {
+  /** callback đóng modal apply, `params (isOpenPasswordModal)`. */
+  onClose: PropTypes.func,
+  jobConfig: PropTypes.object,
+  /** Classified detail. */
+  detail: PropTypes.object,
+  /** Callback set data password khi mở form password. */
+  setDataAddPassword: PropTypes.func,
+  self: PropTypes.object,
+  /** `dispatch` app context. */
+  dispatch: PropTypes.func
+};
+
+export { JobApplyInfo };

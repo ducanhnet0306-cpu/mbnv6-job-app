@@ -13,19 +13,27 @@ const JobApply = props => {
     },
     dispatch
   } = useAppContext();
-  const { isActive, setActive } = props;
+  const { isActive, setActive, detail } = props;
 
+  const [openApply, setOpenApply] = useState(isActive);
   const [jobConfig, setJobConfig] = useState({});
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataPassword, setDataPassword] = useState({});
-
-  console.log('dataPassword :>> ', dataPassword);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
   }, []);
+
+  const onCloseApply = openPassword => {
+    if (!openPassword) {
+      setActive(false);
+    } else {
+      setOpenApply(false);
+      setOpenAddPassword(true);
+    }
+  };
 
   const getJobConfig = async () => {
     const res = await commonServices.getJobConfig();
@@ -37,7 +45,7 @@ const JobApply = props => {
   return (
     <>
       <Modal
-        isActive={isActive}
+        isActive={openApply}
         setActive={setActive}
         mobileFull
         cssBody={`
@@ -48,7 +56,8 @@ const JobApply = props => {
         closeWhenClickOutside={false}
         renderContent={() => (
           <JobApplyInfo
-            {...props}
+            onClose={onCloseApply}
+            detail={detail}
             jobConfig={jobConfig}
             setActivePassword={setOpenAddPassword}
             setDataAddPassword={setDataPassword}

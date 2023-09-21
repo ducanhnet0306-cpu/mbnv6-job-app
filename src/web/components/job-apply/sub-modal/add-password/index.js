@@ -47,24 +47,24 @@ export const AddPasswordModal = ({ setActive, data, dispatch }) => {
   };
 
   const onSubmit = async data => {
-    const resp = await userServices.resetPassword({ ...data });
+    const resetPassResp = await userServices.resetPassword({ ...data });
 
-    if (resp.success) {
-      toast.success(resp.response.message);
-      const resp = await userServices.login({
+    if (resetPassResp.success) {
+      toast.success(resetPassResp.data.message);
+      const loginResp = await userServices.login({
         phone: data.phone,
         password: data.password,
         captcha: captchaPassword
       });
-      if (resp.data.access_token) {
-        toast.success(resp.data.message);
-        onLoginSuccess(resp.data.access_token);
+      if (loginResp.data.access_token) {
+        toast.success(loginResp.data.message);
+        onLoginSuccess(loginResp.data.access_token);
         moveBack();
       } else {
-        toast.error(resp.error.message);
+        toast.error(loginResp.error.message);
       }
     } else {
-      toast.error(resp.error.message);
+      toast.error(resetPassResp.error.message);
     }
   };
 

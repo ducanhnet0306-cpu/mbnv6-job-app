@@ -10,6 +10,13 @@ export const Input = styled.input`
   outline: none;
   border-radius: 4px;
   padding: 8px 16px;
+  font-size: 14px;
+
+  &::placeholder {
+    color: #b1b3b5;
+    font-size: inherit;
+  }
+
   &:disabled {
     background-color: var(--cement-lightest);
     cursor: not-allowed;
@@ -21,16 +28,13 @@ export const Input = styled.input`
   &:focus {
     border: 1px solid var(--rug-light);
   }
-  border: 1px solid var(--cement-light);
+  border: 1px solid #dddde3;
   &[aria-invalid='true'],
   &[aria-valid='false'] {
     border: 1px solid var(--state-negative);
   }
   ${device.down.lg`
-    font-size: 16px;
-    &::placeholder {
-      font-size: 16px;
-    }
+    font-size: 14px;
   `}
 `;
 

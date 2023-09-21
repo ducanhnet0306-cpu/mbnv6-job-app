@@ -1,0 +1,38 @@
+import styled from 'styled-components';
+
+export const OTPContainer = styled.div`
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+`;
+
+export const StyledOTPInput = styled.input`
+  outline: 0 !important;
+  user-select: none !important;
+  width: 40px;
+  height: 40px;
+  font-weight: bold !important;
+  border-radius: 5px;
+  border: solid 1px #dddde3;
+  border-radius: 4px;
+  color: #b1b3b5;
+  line-height: 50px;
+  text-align: center;
+  font-size: 24px;
+  color: #000;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+
+  &::placeholder {
+    color: #b1b3b5;
+  }
+
+  &:focus {
+    border: 1px solid var(--default);
+  }
+
+  &:active {
+    border: 1px solid var(--default);
+  }
+`;

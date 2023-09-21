@@ -19,6 +19,7 @@ import { storage } from '@/browser/storage';
 import { userAction } from '@/context/actions/user-action';
 import { validationsEmail, validationsPhone } from '@/utils/validation';
 import { ErrorSpan } from '@/components/common/recruit/style';
+import OTPInput from '@/components/common/otp-input';
 
 const SubModalWrapper = styled.div`
   position: fixed;
@@ -102,12 +103,18 @@ const ValidateContent = styled.div`
     color: #000;
   }
 
-  p.notice {
-    font-size: 14px;
-    line-height: 21px;
+  .notice {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 
-    .phone {
-      color: var(--default);
+    p.sent-info {
+      font-size: 14px;
+      line-height: 21px;
+
+      .phone {
+        color: var(--default);
+      }
     }
   }
 `;
@@ -115,25 +122,27 @@ const ValidateContent = styled.div`
 const OTPcountdown = styled.div`
   display: flex;
   align-items: center;
-  span {
-    color: #808089;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 150%;
-  }
+  gap: 8px;
+
   p {
     color: #808089;
     font-size: 14px;
-    font-style: normal;
     font-weight: 400;
+    line-height: 21px;
   }
+
+  span {
+    color: #808089;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+
   button {
     color: #0b74e5;
     font-size: 14px;
-    font-style: normal;
     font-weight: 700;
-    line-height: 150%;
+    line-height: 21px;
     background-color: transparent;
     border: none;
   }
@@ -145,53 +154,6 @@ const BackIcon = styled.button`
   height: 24px;
 `;
 
-const InputWrap = styled.div`
-  ${device.down.lg`
-    width: 340px;
-  `}
-  width: 400px;
-  position: relative;
-  display: flex;
-  margin-bottom: 16px;
-  margin: 0 auto;
-  input {
-    width: 100%;
-    height: 40px;
-    font-size: 24px;
-    outline: none;
-    background: transparent;
-    position: absolute;
-    inset: 0px 0px 0px 15px;
-    letter-spacing: 45.5px;
-    font-family: courier;
-    z-index: 1;
-    padding-left: 28.4px;
-    ${device.down.lg`
-      letter-spacing: 37.4px;
-      padding-left: 21.5px;
-      inset: 0px 0px 0px 10px;
-    `}
-  }
-`;
-const InputStyled = styled.div`
-  display: flex;
-  margin: 0 auto;
-  width: 340px;
-  ${device.down.lg`
-    width: 300px;
-  `}
-  position: relative;
-  box-sizing: border-box;
-  justify-content: space-between;
-  div {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    font-size: 24px;
-    border: 1px solid var(--cement-light);
-  }
-`;
-
 const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
   const {
     register,
@@ -200,7 +162,6 @@ const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { [item.name]: valueForm } });
 
-  console.log('item :>> ', item);
   const onSubmit = data => {
     setValueForm(item.name, data.email);
     moveBack();
@@ -271,18 +232,15 @@ const RenderPhone = ({
     register,
     handleSubmit,
     setValue,
-    clearErrors,
     getValues,
     setError,
-    reset,
-    watch,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
   const [captcha, setCaptcha] = useState('');
   const [step, setStep] = useState(verifyPhoneSteps.input);
   const [disableButton, setDisableButton] = useState(false);
-  const [otpError, setOtpError] = useState('');
+  const [otpError] = useState('');
   const [candidate, setCandidate] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
 
@@ -306,6 +264,11 @@ const RenderPhone = ({
     setDisableButton(true);
 
     const resp = await userServices.checkPhoneExist({ phone });
+    /**
+     * Nếu chưa đăng nhập:
+     * - Sđt tồn tại -> is_candidate = true.
+     * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
+     */
     if (resp.success) {
       if (self && resp.data) {
         setError('phone', {
@@ -329,7 +292,6 @@ const RenderPhone = ({
     });
     if (resp.success) {
       setStep(verifyPhoneSteps.otp);
-      setOtpError('');
       resetCounter(60);
     } else {
       toast.error(resp.error.message);
@@ -366,10 +328,9 @@ const RenderPhone = ({
         registerUserByPhone(data, resp.data.otp_verify);
       }
     } else {
-      setDisableButton(false);
-      setValue('otp', '');
-      setOtpError(resp.error.message);
+      setError('otp', { type: 'custom', message: resp.error.message });
     }
+    setDisableButton(false);
   };
 
   const addPhone = async (data, otp_verify) => {
@@ -463,39 +424,20 @@ const RenderPhone = ({
           </form>
         ) : (
           <form onSubmit={handleSubmit(onVerifyOTP)}>
-            <InputWrap>
-              <InputStyled>
-                <div id="___box_1"></div>
-                <div id="___box_2"></div>
-                <div id="___box_3"></div>
-                <div id="___box_4"></div>
-                <div id="___box_5"></div>
-                <div id="___box_6"></div>
-              </InputStyled>
-              <input
-                {...register('otp', {
-                  required: true,
-                  validate: value => value.length == 6 || 'OTP phải đủ 6 số.',
-                  onChange: e => {
-                    setValue(e.target.name, numberOnly(e.target.value));
-                  }
-                })}
-                type="tel"
-                maxLength="6"
-              />
-            </InputWrap>
+            <OTPInput
+              onChange={v => setValue('otp', v)}
+              error={errors?.otp?.message}
+              register={register('otp', {
+                required: 'Thiếu mã OTP',
+                validate: value => value.length == 6 || 'OTP phải đủ 6 số'
+              })}
+            />
 
             <div className="notice">
               <p className="sent-info">
                 Mã OTP gồm 6 số được gửi đến{' '}
                 <span className="phone">{getValues(item.name)}</span>
               </p>
-
-              {otpError && (
-                <div>
-                  <InputError>{otpError}</InputError>
-                </div>
-              )}
 
               <OTPcountdown>
                 <p>Không nhận được mã?&nbsp;</p>
@@ -530,7 +472,6 @@ export const AddPhoneModal = props => {
     active,
     setActive,
     item,
-    jobConfig,
     setValueForm,
     setDataAddPassword,
     setIsCandidate,
@@ -562,7 +503,6 @@ export const AddPhoneModal = props => {
 
 export const AddEmailModal = props => {
   const { active, setActive, item, setValueForm, valueForm } = props;
-  console.log('props :>> ', props);
 
   return (
     <>
