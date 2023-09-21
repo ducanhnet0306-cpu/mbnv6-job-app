@@ -459,7 +459,7 @@ export const ParameterIcon = styled.span`
   scale: 0.8;
   background: url('/images/category-desktop.png') center no-repeat;
   background-position: ${props =>
-    `-${props.position.x}px -${props.position.y}px`};
+    `-${props.position?.x}px -${props.position?.y}px`};
 
   ${device.down.lg`
     background-image: url('/images/category-mobile.png');

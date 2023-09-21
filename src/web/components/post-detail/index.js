@@ -30,7 +30,11 @@ import {
 import { Resources } from '@/resources';
 
 // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
-const notRenderParams = ['Chứng chỉ, kỹ năng', 'Các quyền lợi khác'];
+const notRenderParams = [
+  'Chứng chỉ, kỹ năng',
+  'Các quyền lợi khác',
+  'Tên công ty'
+];
 
 const PostDetail = ({ detail, similars, categoryConfig }) => {
   const {
