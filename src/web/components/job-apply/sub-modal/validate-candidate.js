@@ -240,7 +240,6 @@ const RenderPhone = ({
   const [captcha, setCaptcha] = useState('');
   const [step, setStep] = useState(verifyPhoneSteps.input);
   const [disableButton, setDisableButton] = useState(false);
-  const [otpError] = useState('');
   const [candidate, setCandidate] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
 
