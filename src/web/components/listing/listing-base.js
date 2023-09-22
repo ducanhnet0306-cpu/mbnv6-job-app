@@ -39,7 +39,7 @@ const propTypes = {
 };
 
 const getUrl = f => {
-  return f.url + (f.query !== '' && !f.filters.tag_id ? '?' + f.query : '');
+  return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
 const ListingBase = props => {
@@ -181,7 +181,7 @@ const ListingBase = props => {
           <ListingMain>
             {/* {showTags && <ListingTag items={currentFilterValues.tags} />} */}
 
-            {showLinks && <ListingLink items={currentFilterValues.links} />}
+            {/* {showLinks && <ListingLink items={currentFilterValues.links} />} */}
 
             {empty ? (
               <>

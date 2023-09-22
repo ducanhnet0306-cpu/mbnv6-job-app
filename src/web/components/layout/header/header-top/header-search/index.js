@@ -132,6 +132,7 @@ const HeaderSearch = ({ config, filterValues }) => {
                   isHaveInput={isHaveInput}
                   isListing={true}
                   selectFindingItem={selectFindingItem}
+                  valueInput={valueInput}
                 />
               )}
             </>
