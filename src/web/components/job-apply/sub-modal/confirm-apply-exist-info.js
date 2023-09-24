@@ -1,13 +1,21 @@
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { Resources } from 'resources';
+import { CloseIcon } from '../style';
+import { toVnDate } from '@/utils/common';
+import { Button, ButtonVariant } from '@/components/common/form';
 
 const ModalHeader = styled.div`
   display: flex;
-  padding: 8px;
   align-items: center;
-  justify-content: end;
+  justify-content: space-between;
   width: 100%;
+
+  p {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 27px;
+  }
 `;
 
 const SubModalWrapper = styled.div`
@@ -41,8 +49,7 @@ export const SubModalDialog = styled.div`
     width: 100%;
   `}
 `;
-
-export const SubModalContent = styled.div`
+const SubModalContent = styled.div`
   width: 100%;
   background-color: var(--state-white);
   position: relative;
@@ -51,6 +58,10 @@ export const SubModalContent = styled.div`
     width: calc(100% - 16px);
   `}
   margin: 0 auto;
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 `;
 
 const SubModalBackDrop = styled.div`
@@ -68,57 +79,146 @@ const SubModalBackDrop = styled.div`
 `;
 
 const ConfirmQuitContentWrapper = styled.div`
-  padding: 0px 16px;
-  background-color: var(--state-white);
-  border-radius: 0 0 16px 16px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  img {
-    width: 250px;
-    height: 250px;
-  }
+  gap: 8px;
+
   p {
-    color: #000;
-    font-size: 14px;
-    font-style: normal;
+    text-align: center;
+    font-size: 13px;
     font-weight: 400;
-    line-height: 150%;
-    width: 250px;
+    line-height: 20px;
   }
 `;
 
 const ModalFooter = styled.div`
-  padding: 24px 16px 32px;
-  button {
-    width: 100%;
-    margin-top: 8px;
-    height: 39px;
-    text-align: center;
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 150%;
-    border-radius: 8px;
-  }
-  .accept {
-    color: var(--state-white);
-    background-color: var(--rug-default);
-    border: none;
-  }
-  .exit {
-    color: #27272a;
-    background-color: var(--state-white);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+const CandidateWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0px 1px 4px 0px #00000033;
+`;
+
+const TopColumn = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  img.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
   }
 `;
 
-export const ConfirmApplyExistInfoModal = props => {
-  const { setActive, callback } = props;
+const CandidateInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 69px;
 
-  const handleApply = () => {
-    callback();
-    setActive(false);
+  .full-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+`;
+
+const BottomInfo = styled.div`
+  display: flex;
+  gap: 24px;
+`;
+
+const BottomItem = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  span {
+    color: var(--gray70);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+`;
+
+const Status = styled.div`
+  display: flex;
+  gap: 2px;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url(${props => props.icon}) center no-repeat;
+  }
+
+  .name {
+    color: ${props => props.color};
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+`;
+
+const WarningAddField = styled.div`
+  display: flex;
+  gap: 2px;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/candidate-badge.svg') center no-repeat;
+  }
+
+  .name {
+    color: #ffba00;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+`;
+
+const EditBadge = styled.span`
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #bf1d28;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const missingFieldCount = '03';
+
+export const ConfirmApplyExistInfoModal = ({
+  onClose,
+  onApplyJob,
+  onOpenEditInfo,
+  jobseeker
+}) => {
+  const onApplyExistInfo = () => {
+    onApplyJob(jobseeker);
+    onClose();
+  };
+
+  const avatar = jobseeker?.avatar || Resources.images.defaultAvatar;
+  const candidateStatus = {
+    color: '#23A95D',
+    name: 'Sẵn sàng đi làm ngay',
+    icon: '/icons/candidate-status-already.svg'
   };
 
   return (
@@ -128,35 +228,77 @@ export const ConfirmApplyExistInfoModal = props => {
         <SubModalDialog>
           <SubModalContent>
             <ModalHeader>
-              <IconWrapper
-                type="button"
-                smaller={true}
-                onClick={() => setActive(false)}
-              >
-                <span className="icon-close"></span>
-              </IconWrapper>
+              <span />
+              <p>Xác nhận hồ sơ</p>
+              <CloseIcon onClick={onClose} />
             </ModalHeader>
+
             <ConfirmQuitContentWrapper>
-              <img
-                src={`${Resources.images.staticUrl}/images/account/posting-continue.png`}
-                alt=""
-              />
-              <p>
-                Có hồ sơ ứng tuyển thuộc tài khoản này Bạn có muốn khôi phục
-                thông tin cũ?
-              </p>
+              <p>Bạn có muốn ứng tuyển bằng hồ sơ đã tạo sẵn.</p>
+              <CandidateWrapper>
+                <TopColumn>
+                  <img className="avatar" alt="avatar" src={avatar} />
+
+                  <CandidateInfo>
+                    <div className="full-name">{jobseeker?.full_name}</div>
+                    <Status
+                      icon={candidateStatus.icon}
+                      color={candidateStatus.color}
+                    >
+                      <span className="icon" />
+                      <span className="name">{candidateStatus.name}</span>
+                    </Status>
+
+                    <WarningAddField>
+                      <span className="icon" />
+                      <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
+                    </WarningAddField>
+                  </CandidateInfo>
+                </TopColumn>
+
+                <BottomInfo>
+                  <BottomItem>
+                    <img
+                      alt="date"
+                      src="/icons/clock.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>
+                      {jobseeker &&
+                        toVnDate(
+                          jobseeker.changed_at ||
+                            jobseeker.updated ||
+                            new Date()
+                        )}
+                    </span>
+                  </BottomItem>
+
+                  <BottomItem>
+                    <img
+                      alt="view"
+                      src="/icons/eye.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>{jobseeker?.view || 0}</span>
+                  </BottomItem>
+                </BottomInfo>
+              </CandidateWrapper>
             </ConfirmQuitContentWrapper>
+
             <ModalFooter>
-              <button className="accept" type="button" onClick={handleApply}>
-                Khôi phục
-              </button>
-              <button
-                className="exit"
-                type="button"
-                onClick={() => setActive(false)}
+              <Button
+                variant={ButtonVariant.solidGreen}
+                onClick={onApplyExistInfo}
               >
-                Không, vẫn giữ thông tin mới
-              </button>
+                Ứng tuyển bằng hồ sơ
+              </Button>
+
+              <Button variant={ButtonVariant.ghost} onClick={onOpenEditInfo}>
+                <span>Chỉnh sửa hồ sơ</span>
+                <EditBadge>{missingFieldCount}</EditBadge>
+              </Button>
             </ModalFooter>
           </SubModalContent>
         </SubModalDialog>

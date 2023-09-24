@@ -19,7 +19,7 @@ export const StyledOTPInput = styled.input`
   line-height: 50px;
   text-align: center;
   font-size: 24px;
-  color: #000;
+  color: #212325;
   margin: 0;
   font-size: 16px;
   line-height: 24px;

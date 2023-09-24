@@ -8,7 +8,8 @@ export const Resources = {
   },
   images: {
     staticUrl: staticUrl,
-    og_image: staticUrl + '/images/mbn-og-image.png'
+    og_image: staticUrl + '/images/mbn-og-image.png',
+    defaultAvatar: staticUrl + '/images/avatar-default.png'
   },
   url: {
     rootUrl: `${process.env.NEXT_PUBLIC_ROOT}`

@@ -4,3 +4,6 @@ export * from './input-item';
 export * from './input-disable';
 export * from './input-textarea';
 export * from './input-validate';
+export * from './option-api';
+export * from './input-range';
+export * from './input-radio';

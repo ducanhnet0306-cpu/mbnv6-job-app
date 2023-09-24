@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 const InputSelectWrapper = styled.div`
-  padding: 13px 0px 13px 13px;
+  padding: 13px 0px 13px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;

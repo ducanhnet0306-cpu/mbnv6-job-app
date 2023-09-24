@@ -320,6 +320,7 @@ const RenderPhone = ({
       phone: data.phone,
       otp: data.otp
     });
+
     if (resp.success) {
       if (self && !self.phone) {
         addPhone(data, resp.data.otp_verify);

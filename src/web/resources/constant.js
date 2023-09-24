@@ -80,7 +80,8 @@ export const Constant = {
     option: 'option',
     disable: 'disable',
     phone: 'phone',
-    email: 'email'
+    email: 'email',
+    option_api: 'option_api'
   },
   input_name: {
     birth_year: 'birth_year'

@@ -1,13 +1,26 @@
 import React from 'react';
-import { SubModalBackdrop } from './option-recruit';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
+
+const SubModalBackdrop = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9100;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  visibility: ${props => (props.active ? 'visible' : 'hidden')};
+  opacity: 0.3;
+  -webkit-animation: fadeIn 1s;
+  animation: fadeIn 1s;
+`;
 
 const SubModalWrapper = styled.div`
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 9002;
+  z-index: 9101;
   visibility: ${props => (props.active ? 'visible' : 'hidden')};
   opacity: 1;
   width: 100%;

@@ -13,14 +13,19 @@ import {
   InputDisable,
   InputItem,
   InputOption,
+  InputRadio,
+  InputRange,
   InputText,
-  InputValidate
+  InputValidate,
+  OptionApi
 } from '../common/recruit';
 import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info';
-import { jobServices, userServices } from '@/services';
+import { jobServices, jobseekerServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
 import { Button, ButtonVariant } from '../common/form';
 import PropTypes from 'prop-types';
+import { EditExistInfoModal } from './sub-modal/edit-exist-info/index.js';
+import { toast } from 'react-toastify';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -68,7 +73,7 @@ export const BlockDetail = styled.div`
   }
 `;
 
-const InputRender = props => {
+export const InputRender = props => {
   const { item, jobConfig, getValues, setValue, detail } = props;
 
   const valueForm = getValues(item.name);
@@ -109,6 +114,12 @@ const InputRender = props => {
         valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
       }
       setInputValue(valueFind && valueFind.name);
+    } else if (item.input_type === Constant.input_type.option_api) {
+      if (item.dataSources.from === 'job_config') {
+        const options = jobConfig[item.dataSources.name] || [];
+        let value = options.find(ele => ele.id == valueForm);
+        setInputValue(value?.name || '');
+      }
     } else {
       setInputValue(data);
     }
@@ -149,7 +160,10 @@ const InputRender = props => {
               setInputValue={setInputValue}
             />
           ),
-          validate: <InputValidate {...props} valueForm={valueForm} />
+          validate: <InputValidate {...props} valueForm={valueForm} />,
+          option_api: <OptionApi {...props} inputValue={inputValue} />,
+          range: <InputRange {...item} control={props.control} />,
+          radio: <InputRadio {...item} control={props.control} />
         }[item.input_type]
       }
     </>
@@ -157,8 +171,15 @@ const InputRender = props => {
 };
 
 const JobApplyInfo = props => {
-  const { onClose, jobConfig, detail, setDataAddPassword, self, dispatch } =
-    props;
+  const {
+    onClose,
+    jobConfig,
+    detail,
+    setDataAddPassword,
+    self,
+    dispatch,
+    filterConfig
+  } = props;
 
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
@@ -168,7 +189,9 @@ const JobApplyInfo = props => {
   const [isCandidate, setIsCandidate] = useState(false);
   const [openApplyExistInfo, setOpenApplyExistInfo] = useState(false);
   const [uid, setUID] = useState('');
+  const [openEditInfo, setOpenEditInfo] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [jobseeker, setJobseeker] = useState(null);
 
   const {
     handleSubmit,
@@ -176,7 +199,6 @@ const JobApplyInfo = props => {
     getValues,
     clearErrors,
     register,
-    reset,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
@@ -189,6 +211,21 @@ const JobApplyInfo = props => {
     }
   }, []);
 
+  useEffect(() => {
+    if (isCandidate) {
+      getJobSeeker();
+    }
+  }, [isCandidate]);
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
+    if (resp.success && resp.data) {
+      setJobseeker(resp.data);
+      setOpenApplyExistInfo(true);
+    }
+  };
+
   const getUid = async () => {
     const resp = await userServices.getUID();
     if (resp.success) {
@@ -199,7 +236,7 @@ const JobApplyInfo = props => {
     }
   };
 
-  const onSubmit = async data => {
+  const onApplyJob = async data => {
     setLoading(true);
 
     let applyParams = { ...data };
@@ -215,6 +252,8 @@ const JobApplyInfo = props => {
       toast.success(res.data.message);
       // Nếu k phải ứng viên đã tồn tại -> là user mới cần mở form nhập mật khẩu.
       onClose(!isCandidate);
+    } else {
+      toast.error(res.error.message);
     }
 
     setLoading(false);
@@ -234,18 +273,6 @@ const JobApplyInfo = props => {
     }
   };
 
-  const getExistInfo = async () => {
-    const resp = await jobServices.getJobseeker({
-      user_id: self.id,
-      classified_id: detail.id,
-      recruiter_id: detail.user_id
-    });
-    if (resp.success) {
-      reset(...resp.data);
-      clearErrors();
-    }
-  };
-
   return (
     <>
       <ModalContentWrapper>
@@ -257,34 +284,30 @@ const JobApplyInfo = props => {
 
         <ModalInputWrapper className="mb-scroll-y">
           <form
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(onApplyJob)}
             autoComplete="off"
             id="my-form"
           >
-            {applyJobConfig.map(ele => {
-              return (
-                <BlockDetail key={ele.id}>
-                  <h3 className="label">{ele.label}</h3>
-                  {ele.items.map(item => {
-                    return (
-                      <InputRender
-                        key={item.id}
-                        item={item}
-                        errors={errors}
-                        setValue={setValue}
-                        getValues={getValues}
-                        clearErrors={clearErrors}
-                        register={register}
-                        openOptions={openOptions}
-                        openValidate={openValidate}
-                        jobConfig={jobConfig}
-                        detail={detail}
-                      />
-                    );
-                  })}
-                </BlockDetail>
-              );
-            })}
+            {applyJobConfig.map(ele => (
+              <BlockDetail key={ele.id}>
+                <h3 className="label">{ele.label}</h3>
+                {ele.items.map(item => (
+                  <InputRender
+                    key={item.id}
+                    item={item}
+                    errors={errors}
+                    setValue={setValue}
+                    getValues={getValues}
+                    clearErrors={clearErrors}
+                    register={register}
+                    openOptions={openOptions}
+                    openValidate={openValidate}
+                    jobConfig={jobConfig}
+                    detail={detail}
+                  />
+                ))}
+              </BlockDetail>
+            ))}
           </form>
         </ModalInputWrapper>
 
@@ -298,61 +321,77 @@ const JobApplyInfo = props => {
             Ứng tuyển
           </Button>
         </ModalFooter>
-
-        {activeOption && (
-          <ModalOptionRecruit
-            active={activeOption}
-            setActive={setActiveOption}
-            jobConfig={jobConfig}
-            setValue={setValue}
-            getValues={getValues}
-            clearErrors={clearErrors}
-            itemActive={itemActive}
-          />
-        )}
-
-        {isQuit && (
-          <ModalConfirmQuit
-            setActive={() => onClose(false)}
-            setQuit={setIsQuit}
-            active={isQuit}
-          />
-        )}
-
-        {openAddPhone && (
-          <AddPhoneModal
-            active={openAddPhone}
-            setActive={setOpenAddPhone}
-            jobConfig={jobConfig}
-            item={itemActive}
-            setValueForm={setValue}
-            clearErrorsForm={clearErrors}
-            setDataAddPassword={setDataAddPassword}
-            setIsCandidate={setIsCandidate}
-            self={self}
-            dispatch={dispatch}
-          />
-        )}
-
-        {openAddEmail && (
-          <AddEmailModal
-            active={openAddEmail}
-            setActive={setOpenAddEmail}
-            jobConfig={jobConfig}
-            item={itemActive}
-            setValueForm={setValue}
-            clearErrorsForm={clearErrors}
-            valueForm={getValues('email')}
-          />
-        )}
-
-        {openApplyExistInfo && (
-          <ConfirmApplyExistInfoModal
-            setActive={setOpenApplyExistInfo}
-            callback={getExistInfo}
-          />
-        )}
       </ModalContentWrapper>
+
+      {activeOption && (
+        <ModalOptionRecruit
+          active={activeOption}
+          setActive={setActiveOption}
+          jobConfig={jobConfig}
+          setValue={setValue}
+          getValues={getValues}
+          clearErrors={clearErrors}
+          itemActive={itemActive}
+          filterConfig={filterConfig}
+        />
+      )}
+
+      {isQuit && (
+        <ModalConfirmQuit
+          setActive={() => onClose(false)}
+          setQuit={setIsQuit}
+          active={isQuit}
+        />
+      )}
+
+      {openAddPhone && (
+        <AddPhoneModal
+          active={openAddPhone}
+          setActive={setOpenAddPhone}
+          jobConfig={jobConfig}
+          item={itemActive}
+          setValueForm={setValue}
+          clearErrorsForm={clearErrors}
+          setDataAddPassword={setDataAddPassword}
+          setIsCandidate={setIsCandidate}
+          self={self}
+          dispatch={dispatch}
+        />
+      )}
+
+      {openAddEmail && (
+        <AddEmailModal
+          active={openAddEmail}
+          setActive={setOpenAddEmail}
+          jobConfig={jobConfig}
+          item={itemActive}
+          setValueForm={setValue}
+          clearErrorsForm={clearErrors}
+          valueForm={getValues('email')}
+        />
+      )}
+
+      {openApplyExistInfo && (
+        <ConfirmApplyExistInfoModal
+          onClose={() => setOpenApplyExistInfo(false)}
+          onApplyJob={data => onApplyJob(data)}
+          onOpenEditInfo={() => setOpenEditInfo(true)}
+          jobseeker={jobseeker}
+        />
+      )}
+
+      {openEditInfo && (
+        <EditExistInfoModal
+          onClose={() => setOpenEditInfo(false)}
+          jobConfig={jobConfig}
+          detail={detail}
+          onApply={data => {
+            setOpenApplyExistInfo(false);
+            onApplyJob(data);
+          }}
+          jobseeker={jobseeker}
+        />
+      )}
     </>
   );
 };

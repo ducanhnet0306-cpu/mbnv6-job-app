@@ -4,7 +4,8 @@ import {
   ErrorSpan,
   InputPlaceholder,
   InputTextSub,
-  InputWrapper
+  InputWrapper,
+  SpecialLabel
 } from './style';
 import { validationsPostings } from '@/utils/validation';
 
@@ -56,34 +57,41 @@ export const InputArea = props => {
   };
 
   return (
-    <TextAreaWrapper isArea={true} focused={focused}>
-      <InputPlaceholder isShow={focused}>
-        {item.label} {item.is_required && <span>*</span>}
-      </InputPlaceholder>
+    <div>
+      {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
 
-      <DescriptionNote focused={focused} isHidden={inputValue != ''}>
-        <li>Nhập kinh nghiệm làm việc</li>
-        <li>Thêm mong muốn về việc làm</li>
-      </DescriptionNote>
+      <TextAreaWrapper isArea={true} focused={focused}>
+        <InputPlaceholder isShow={focused || inputValue.length > 0}>
+          {item.label} {item.is_required && <span>*</span>}
+        </InputPlaceholder>
 
-      <InputTextSub error={!!errors[item.name]} focused={focused}>
-        {inputValue.length}/{item.max_length}
-      </InputTextSub>
+        <DescriptionNote focused={focused} isHidden={inputValue != ''}>
+          {item.moreDescs?.map((desc, index) => (
+            <li key={index}>{desc}</li>
+          ))}
+        </DescriptionNote>
 
-      <textarea
-        className="mb-scroll-y"
-        {...register(item.name, {
-          ...validationsPostings(item, inputValue),
-          onChange: e => onChangeText(e.target.value)
-        })}
-        value={inputValue}
-        maxLength={item.max_length}
-        onFocus={onFocus}
-        onBlur={onBlur}
-        aria-invalid={!!errors[item.name]}
-        rows={4}
-      />
-      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
-    </TextAreaWrapper>
+        <InputTextSub error={!!errors[item.name]} focused={focused}>
+          {inputValue.length}/{item.max_length}
+        </InputTextSub>
+
+        <textarea
+          className="mb-scroll-y"
+          {...register(item.name, {
+            ...validationsPostings(item, inputValue),
+            onChange: e => onChangeText(e.target.value)
+          })}
+          value={inputValue}
+          maxLength={item.max_length}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          aria-invalid={!!errors[item.name]}
+          rows={4}
+        />
+        {errors[item.name] && (
+          <ErrorSpan>{errors[item.name].message}</ErrorSpan>
+        )}
+      </TextAreaWrapper>
+    </div>
   );
 };

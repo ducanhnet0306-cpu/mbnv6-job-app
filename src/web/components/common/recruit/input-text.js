@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { ErrorSpan, Input, InputPlaceholder, InputWrapper } from './style';
+import {
+  ErrorSpan,
+  Input,
+  InputPlaceholder,
+  InputWrapper,
+  SpecialLabel
+} from './style';
 import { validationsPostings } from '@/utils/validation';
 import PropTypes from 'prop-types';
 
@@ -65,6 +71,8 @@ const InputText = props => {
 
   return (
     <>
+      {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
+
       <InputWrapper
         focused={focused}
         aria-invalid={!!errors[item.name]}

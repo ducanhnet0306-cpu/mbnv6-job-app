@@ -1,4 +1,5 @@
 import { ModalHeader } from '@/components/listing/filter/modals/style';
+import { categoryServices } from '@/services';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
 import React, { useEffect, useState } from 'react';
@@ -8,7 +9,7 @@ export const SubModalBackdrop = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9002;
+  z-index: 9004;
   width: 100vw;
   height: 100vh;
   background-color: #000;
@@ -21,7 +22,7 @@ export const SubModalBackdrop = styled.div`
 const SubModalWrapper = styled.div`
   position: fixed;
   left: 0;
-  z-index: 9002;
+  z-index: 9005;
   visibility: ${props => (props.active ? 'visible' : 'hidden')};
   opacity: 1;
   width: 100%;
@@ -171,15 +172,26 @@ export const ModalOptionRecruit = props => {
 
   const [options, setOptions] = useState([]);
   const [listFind, setListFind] = useState([]);
+  const [hasSearch, setHasSearch] = useState(false);
 
   //** Effects */
   useEffect(() => {
-    setOptions(
-      itemActive.is_search ? itemActive.options : jobConfig[itemActive.name]
-    );
-    setListFind(
-      itemActive.is_search ? itemActive.options : jobConfig[itemActive.name]
-    );
+    // Case input modal chỉnh sửa hồ sơ.
+    if (itemActive.input_type === 'option_api') {
+      if (itemActive.dataSources) {
+        if (itemActive.dataSources.from === 'job_config') {
+          const options = jobConfig[itemActive.dataSources.name] || [];
+          setOptions([...options]);
+          setListFind([...options]);
+          setHasSearch(options.length > 10);
+        }
+      }
+    } else {
+      // Case input modal Ứng tuyển.
+      setOptions(itemActive.options);
+      setListFind(itemActive.options);
+      setHasSearch(itemActive.options.length > 10);
+    }
   }, [itemActive, jobConfig]);
 
   //** Functions */
@@ -206,7 +218,7 @@ export const ModalOptionRecruit = props => {
   return (
     <>
       <SubModalBackdrop active={active} />
-      <SubModalWrapper isSearch={itemActive.is_search} active={active}>
+      <SubModalWrapper isSearch={hasSearch} active={active}>
         <SubModalDialog>
           <SubModalContent>
             <ModalHeader
@@ -216,7 +228,7 @@ export const ModalOptionRecruit = props => {
             />
 
             <OptionsContent>
-              {itemActive.is_search && (
+              {hasSearch && (
                 <InputWrapper>
                   <ButtonSearch type="button" />
                   <Input

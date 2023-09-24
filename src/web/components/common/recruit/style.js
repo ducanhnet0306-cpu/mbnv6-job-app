@@ -172,3 +172,10 @@ export const InputTextSub = styled.span`
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
   ${props => (props.error ? 'color: #C8152B;' : '')}
 `;
+
+export const SpecialLabel = styled.div`
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+`;

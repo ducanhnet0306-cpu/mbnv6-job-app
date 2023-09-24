@@ -46,6 +46,9 @@ const callApi = async (path, method, headers, body) => {
 
     return success ? { success, data } : { success, error };
   } catch (err) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error('error', url, err);
+    }
     return {
       success: false,
       error: { code: 'error', message: err.message || messages.general }

@@ -14,3 +14,4 @@ export * from './search-services';
 export * from './city-services';
 export * from './filter-services';
 export * from './otp-services';
+export * from './jobseeker-services';

@@ -1,10 +1,19 @@
-import { commonServices } from '@/services';
+import {
+  commonServices,
+  filterServices,
+  jobServices,
+  jobseekerServices
+} from '@/services';
 import Modal from '../common/modal';
 import { JobApplyInfo } from './info';
 import { device } from '@/styles/break-points';
 import { useEffect, useState } from 'react';
 import { AddPasswordModal } from './sub-modal/add-password';
 import { useAppContext } from '@/context';
+import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info';
+import { EditExistInfoModal } from './sub-modal/edit-exist-info';
+import { toast } from 'react-toastify';
+import { bodyOverflow } from '@/utils/common';
 
 const JobApply = props => {
   const {
@@ -13,25 +22,58 @@ const JobApply = props => {
     },
     dispatch
   } = useAppContext();
-  const { isActive, setActive, detail } = props;
+  const { setActive, detail } = props;
 
-  const [openApply, setOpenApply] = useState(isActive);
+  const [openApply, setOpenApply] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
+  const [filterConfig, setFilterConfig] = useState({});
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataPassword, setDataPassword] = useState({});
+  const [openApplyExistInfo, setOpenApplyExistInfo] = useState(false);
+  const [openEditInfo, setOpenEditInfo] = useState(false);
+  const [jobseeker, setJobseeker] = useState(null);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
+
+    if (Object.keys(filterConfig).length === 0) {
+      getFilterConfig();
+    }
   }, []);
 
-  const onCloseApply = openPassword => {
-    if (!openPassword) {
-      setActive(false);
+  useEffect(() => {
+    if (self) {
+      getJobSeeker();
     } else {
+      setOpenApply(true);
+    }
+  }, []);
+
+  // Apply exist info modal k dùng Modal component nên cần kích hoạt overflow.
+  useEffect(() => {
+    bodyOverflow(openApplyExistInfo);
+  }, [openApplyExistInfo]);
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
+    if (resp.success && resp.data) {
+      setJobseeker(resp.data);
+      setOpenApplyExistInfo(true);
+      setOpenApply(false);
+    } else {
+      setOpenApply(true);
+    }
+  };
+
+  const onCloseApply = openPassword => {
+    if (openPassword) {
       setOpenApply(false);
       setOpenAddPassword(true);
+    } else {
+      setActive(false);
     }
   };
 
@@ -42,30 +84,83 @@ const JobApply = props => {
     }
   };
 
+  const getFilterConfig = async () => {
+    const resp = await filterServices.getFilterConfig();
+    if (resp.success) {
+      setFilterConfig(resp.data);
+    }
+  };
+
+  const onApplyJob = async data => {
+    let applyParams = {
+      ...data,
+      classified_id: detail.id,
+      recruiter_id: detail.user_id,
+      user_id: self.id
+    };
+
+    const resp = await jobServices.jobApply(applyParams);
+    if (resp.success) {
+      toast.success(resp.data.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+
+    setActive(false);
+  };
+
   return (
     <>
-      <Modal
-        isActive={openApply}
-        setActive={setActive}
-        mobileFull
-        cssBody={`
+      {openApply && (
+        <Modal
+          isActive={openApply}
+          setActive={setActive}
+          mobileFull
+          cssBody={`
           ${device.up.sm`
             max-width: 522px;
           `}
         `}
-        closeWhenClickOutside={false}
-        renderContent={() => (
-          <JobApplyInfo
-            onClose={onCloseApply}
-            detail={detail}
-            jobConfig={jobConfig}
-            setActivePassword={setOpenAddPassword}
-            setDataAddPassword={setDataPassword}
-            self={self}
-            dispatch={dispatch}
-          />
-        )}
-      />
+          closeWhenClickOutside={false}
+          renderContent={() => (
+            <JobApplyInfo
+              onClose={onCloseApply}
+              detail={detail}
+              jobConfig={jobConfig}
+              setActivePassword={setOpenAddPassword}
+              setDataAddPassword={setDataPassword}
+              self={self}
+              dispatch={dispatch}
+              filterConfig={filterConfig}
+            />
+          )}
+        />
+      )}
+
+      {openApplyExistInfo && (
+        <ConfirmApplyExistInfoModal
+          onClose={() => {
+            setOpenApplyExistInfo(false);
+            setActive(false);
+          }}
+          onApplyJob={onApplyJob}
+          onOpenEditInfo={() => setOpenEditInfo(true)}
+          jobseeker={jobseeker}
+        />
+      )}
+
+      {openEditInfo && (
+        <EditExistInfoModal
+          onClose={() => setOpenEditInfo(false)}
+          jobConfig={jobConfig}
+          detail={detail}
+          onApply={data => {
+            setOpenApplyExistInfo(false);
+            onApplyJob(data);
+          }}
+          jobseeker={jobseeker}
+        />
+      )}
 
       {openAddPassword && (
         <Modal

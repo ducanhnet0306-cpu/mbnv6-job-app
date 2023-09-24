@@ -310,7 +310,7 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
         <Cover>
           <img
             className="avatar"
-            src={item.avatar || '/images/avatar-default.png'}
+            src={item.avatar || Resources.images.defaultAvatar}
             alt="avatar"
           />
 

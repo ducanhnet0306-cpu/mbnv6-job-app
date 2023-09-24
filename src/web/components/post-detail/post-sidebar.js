@@ -61,9 +61,7 @@ const PostSidebar = ({ detail }) => {
 
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
 
-  const avatar =
-    userInfo.image_url ??
-    `${Resources.icon.staticUrl}/images/avatar-default.png`;
+  const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
   const grouped = detail.allow_message && detail.allow_call;
