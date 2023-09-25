@@ -6,3 +6,4 @@ export * from './breadcrumb';
 export * from './lazy-load-image';
 export * from './favorite-icon';
 export * from './tooltip';
+export * from './listing-cover';

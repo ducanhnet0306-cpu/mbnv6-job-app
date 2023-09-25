@@ -9,7 +9,9 @@ export const Resources = {
   images: {
     staticUrl: staticUrl,
     og_image: staticUrl + '/images/mbn-og-image.png',
-    defaultAvatar: staticUrl + '/images/avatar-default.png'
+    defaultAvatar: staticUrl + '/images/avatar-default.png',
+    defaultThumb: '/images/category-2.png',
+    defaultCompany: '/icons/default-company.svg'
   },
   url: {
     rootUrl: `${process.env.NEXT_PUBLIC_ROOT}`
@@ -20,7 +22,7 @@ export const Resources = {
     classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
     candidates: '/candidates',
     recruiters: '/recruiters',
-    listing: '/viec-lam/viec-tim-nguoi'
+    listing: '/viec-lam'
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

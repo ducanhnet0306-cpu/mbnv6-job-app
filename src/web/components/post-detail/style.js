@@ -434,11 +434,7 @@ export const ParameterLabel = styled.div`
   font-weight: 700;
   display: flex;
   gap: 4px;
-
-  img {
-    width: 20px;
-    height: 20px;
-  }
+  align-items: center;
 
   .label {
     white-space: nowrap;
@@ -455,6 +451,19 @@ export const ParameterLabel = styled.div`
       display: none;
     }
   }
+`;
+
+export const ParameterIcon = styled.span`
+  width: 24px;
+  height: 24px;
+  scale: 0.8;
+  background: url('/images/category-desktop.png') center no-repeat;
+  background-position: ${props =>
+    `-${props.position?.x}px -${props.position?.y}px`};
+
+  ${device.down.lg`
+    background-image: url('/images/category-mobile.png');
+  `};
 `;
 
 export const JobDescription = styled.div`

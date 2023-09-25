@@ -29,15 +29,13 @@ const slideSettings = {
   ]
 };
 
-const ListingLink = ({ items, filters }) => {
-  const catId = filters.category_id.id;
-
+const ListingLink = ({ items }) => {
   return (
     <Container>
       <ListingLinkWrapper>
         <Slider {...slideSettings}>
           {items.map(item => (
-            <ListingLinkItem key={item.id} item={item} catId={catId} />
+            <ListingLinkItem key={item.id} item={item} />
           ))}
         </Slider>
       </ListingLinkWrapper>

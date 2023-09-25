@@ -5,7 +5,7 @@ import {
   SimilarPostWrapper
 } from './style';
 
-const SimilarPost = ({ items = [] }) => {
+const SimilarPost = ({ items = [], categoryConfig }) => {
   return (
     <SimilarPostWrapper>
       <SimilarPostHeader>Việc làm tương tự</SimilarPostHeader>
@@ -15,6 +15,7 @@ const SimilarPost = ({ items = [] }) => {
             key={item.id}
             item={item}
             hasSplit={index < items.length - 1}
+            categoryConfig={categoryConfig}
           />
         ))}
       </SimilarPostList>

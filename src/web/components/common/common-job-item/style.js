@@ -37,23 +37,13 @@ export const Divider = styled.div`
   `}
 `;
 
-export const Cover = styled.div`
+export const CoverWrapper = styled.div`
   width: 118px;
   height: 118px;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-  }
 
   ${device.down.lg`
     width: 86px;
     height: 86px;
-    img {
-      border-radius: 2px;
-    }
   `}
 `;
 

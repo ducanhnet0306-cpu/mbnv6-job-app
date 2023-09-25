@@ -34,7 +34,7 @@ export const Constant = {
     add_candidate: 'Lưu ứng viên yêu thích thành công',
     delete_candidate: 'Xóa ứng viên yêu thích thành công'
   },
-  /** Category id cho `viec-lam/viec-tim-nguoi`. */
+  /** `3` - Category id cho `viec-lam/viec-tim-nguoi`. */
   catId: 3,
   filters: {
     field: {
