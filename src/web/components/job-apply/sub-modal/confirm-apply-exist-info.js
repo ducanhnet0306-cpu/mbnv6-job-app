@@ -220,10 +220,10 @@ export const ConfirmApplyExistInfoModal = ({
   };
 
   const missing_fields = jobseeker.missing_fields;
-  const missingFieldCount = null;
+  let missingFieldCount = null;
   if (missing_fields) {
     missingFieldCount =
-      missing_fields > 10 ? '' + missing_fields : '0' + missing_fields;
+      missing_fields >= 10 ? '' + missing_fields : '0' + missing_fields;
   }
 
   return (
