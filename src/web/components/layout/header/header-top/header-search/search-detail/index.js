@@ -2,7 +2,8 @@ import {
   ItemSearch,
   ItemSearchContainer,
   LineHR,
-  SearchContainer
+  SearchContainer,
+  TitleSearch
 } from './style';
 
 const SearchDetail = props => {
@@ -13,7 +14,8 @@ const SearchDetail = props => {
     setCheck,
     isHaveInput,
     isListing,
-    selectFindingItem
+    selectFindingItem,
+    valueInput
   } = props;
 
   // /** Effect */
@@ -32,11 +34,21 @@ const SearchDetail = props => {
       {isHaveInput ? (
         <>
           <ItemSearchContainer>
-            {keyListSearch.map((key, index) => (
-              <ItemSearch key={index} onClick={() => handleClick(key)}>
-                {key.name}
-              </ItemSearch>
-            ))}
+            {isListing && keyListSearch.length == 0 ? (
+              <>
+                <TitleSearch>
+                  Tìm kiếm từ khóa <span>{valueInput}</span>
+                </TitleSearch>
+              </>
+            ) : (
+              <>
+                {keyListSearch.map((key, index) => (
+                  <ItemSearch key={index} onClick={() => handleClick(key)}>
+                    {key.name}
+                  </ItemSearch>
+                ))}
+              </>
+            )}
           </ItemSearchContainer>
         </>
       ) : (
@@ -52,9 +64,9 @@ const SearchDetail = props => {
                 ))}
               </>
             </ItemSearchContainer>
-          )} */}
+          )}
 
-          <LineHR />
+          <LineHR /> */}
 
           {keyListSearch && (
             <ItemSearchContainer>

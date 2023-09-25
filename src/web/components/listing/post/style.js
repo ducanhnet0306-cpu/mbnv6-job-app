@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import styled from 'styled-components';
-import { Container, FavoriteClassifiedIcon } from 'components/common';
+import {
+  Container,
+  FavoriteClassifiedIcon,
+  ListingCover
+} from 'components/common';
 import { device, size } from 'styles/break-points';
-import { extraListingCover } from '@/utils/common';
 
 export const JobContainer = styled(Container)``;
 
@@ -41,13 +44,8 @@ const JobItemWrapper = styled.div`
   }
 
   @media (max-width: ${size.lg}px) {
-    border: ${props =>
-      props.mobileHasBorder
-        ? props.isUrgent
-          ? 'solid 1px #B7EFC3'
-          : 'solid 1px #DADCDF'
-        : 'none'};
-    border-radius: ${props => (props.mobileHasBorder ? '4px' : '0')};
+    border: none;
+    border-radius: 0;
 
     &:hover {
       box-shadow: none;
@@ -71,12 +69,6 @@ const JobItemCover = styled.div`
   height: 116px;
   border: ${props => (props.isUrgent ? 'solid 1px #dfe7eb' : 'none')};
   border-radius: 2px;
-
-  img {
-    width: 100%;
-    height: 100%;
-    border-radius: 2px;
-  }
 
   ${device.down.lg`
     width: 86px;
@@ -202,13 +194,13 @@ const SplitLine = styled.div`
   `}
 `;
 
-export const JobItem = ({ item, isUrgent, hasSplit, mobileHasBorder }) => (
+export const JobItem = ({ item, isUrgent, hasSplit, categoryConfig }) => (
   <>
-    <JobItemWrapper isUrgent={isUrgent} mobileHasBorder={mobileHasBorder}>
+    <JobItemWrapper isUrgent={isUrgent}>
       <JobItemContent>
         <JobItemMain>
           <JobItemCover isUrgent={isUrgent}>
-            <img src={extraListingCover(item)} alt="cover" />
+            <ListingCover item={item} categoryConfig={categoryConfig} />
           </JobItemCover>
 
           <JobItemDescription>
@@ -502,41 +494,26 @@ const SpecialJobContent = styled.div`
   `}
 `;
 
-const SpecialJobCover = styled.div`
+const SpecialJobCoverContainer = styled.div`
   width: 160px;
   height: 124px;
   border-radius: 4px;
-  border: solid 1px transparent;
-  background-clip: padding-box;
   position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    margin: -1px;
-    background-image: linear-gradient(#ffcc21, #ffc400);
-    border-radius: inherit;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    border-radius: 4px;
-    position: relative;
-    z-index: 2;
-  }
+  background: linear-gradient(180deg, #ffcc21 0%, #ffc400 71.55%);
+  padding: 1px;
 
   ${device.down.lg`
     width: 101px;
     height: 101px;
     border-radius: 2px;
-
-    img {
-      border-radius: 2px;
-    }
   `}
+`;
+
+const SpecialJobCover = styled.div`
+  background-color: #fff;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
 `;
 
 const SpecialJobDescription = styled.div`
@@ -626,7 +603,7 @@ const SpecialJobFavoriteIconWrapper = styled.div`
   margin-left: auto;
 `;
 
-export const SpecialJobItem = item => (
+export const SpecialJobItem = ({ item, categoryConfig }) => (
   <SpecialJobItemWrapper>
     <SpecialJobBadge>
       <span>Nổi bật</span>
@@ -635,9 +612,11 @@ export const SpecialJobItem = item => (
 
     <SpecialJobContentWrapper>
       <SpecialJobContent>
-        <SpecialJobCover>
-          <img src={extraListingCover(item)} alt="cover" />
-        </SpecialJobCover>
+        <SpecialJobCoverContainer>
+          <SpecialJobCover>
+            <ListingCover item={item} categoryConfig={categoryConfig} />
+          </SpecialJobCover>
+        </SpecialJobCoverContainer>
 
         <SpecialJobDescription>
           <SpecialJobTitle>

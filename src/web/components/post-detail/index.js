@@ -15,7 +15,8 @@ import {
   JobDescriptionContent,
   ButtonWrapper,
   ParameterListWrapper,
-  ParameterLabel
+  ParameterLabel,
+  ParameterIcon
 } from './style';
 import { copyPhone, toVnDate } from '@/utils/common';
 import { Button } from '../common/form';
@@ -26,11 +27,16 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
+import { Resources } from '@/resources';
 
 // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
-const notRenderParams = ['Chứng chỉ, kỹ năng', 'Các quyền lợi khác'];
+const notRenderParams = [
+  'Chứng chỉ, kỹ năng',
+  'Các quyền lợi khác',
+  'Tên công ty'
+];
 
-const PostDetail = ({ detail, similars }) => {
+const PostDetail = ({ detail, similars, categoryConfig }) => {
   const {
     state: {
       user: { authorized, favoriteClassifieds }
@@ -53,14 +59,6 @@ const PostDetail = ({ detail, similars }) => {
       const params = detail.parameters?.filter(
         p => notRenderParams.includes(p.label) === false
       );
-      // Nhà tuyển dụng cá nhân.
-      if (detail.job_is_company === false) {
-        params.unshift({
-          label: 'Nhà tuyển dụng',
-          value: 'Nhà tuyển dụng cá nhân',
-          icon: '/icons/job-detail-personal.svg'
-        });
-      }
 
       const length = params.length;
       const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
@@ -116,7 +114,7 @@ const PostDetail = ({ detail, similars }) => {
 
   const compary_verified = detail.job_compary_verified;
   const company_avatar =
-    detail.job_company_avatar || '/icons/default-company.svg';
+    detail.job_company_avatar || Resources.images.defaultCompany;
 
   return (
     <Container>
@@ -195,7 +193,7 @@ const PostDetail = ({ detail, similars }) => {
                 {leftParams?.map((item, index) => (
                   <ParameterItem key={index}>
                     <ParameterLabel>
-                      <img alt="icon" src={item.icon} />
+                      <ParameterIcon position={item.pos} />
                       <span className="label">{item.label}</span>
                     </ParameterLabel>
                     <span className="value">{item.value}</span>
@@ -207,7 +205,7 @@ const PostDetail = ({ detail, similars }) => {
                 {rightParams?.map((item, index) => (
                   <ParameterItem key={index}>
                     <ParameterLabel>
-                      <img alt="icon" src={item.icon} />
+                      <ParameterIcon position={item.pos} />
                       <span className="label">{item.label}</span>
                     </ParameterLabel>
                     <span className="value">{item.value}</span>
@@ -280,7 +278,9 @@ const PostDetail = ({ detail, similars }) => {
 
       <SplitLine heightDesktop={8} heightMobile={8} />
 
-      {similars?.length > 0 && <SimilarPost items={similars} />}
+      {similars?.length > 0 && (
+        <SimilarPost items={similars} categoryConfig={categoryConfig} />
+      )}
     </Container>
   );
 };

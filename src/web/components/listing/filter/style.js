@@ -105,7 +105,7 @@ const FilterSubWrapper = styled.div`
   cursor: pointer;
 
   ${device.down.md`
-    width: 270px;
+    width: max-content;
     height: 32px;
   `}
 
