@@ -240,16 +240,16 @@ export const applyJobConfig = [
         message: 'giới tính',
         options: [
           {
-            id: 523,
-            name: 'Không yêu cầu'
-          },
-          {
-            id: 524,
+            id: 800,
             name: 'Nam'
           },
           {
-            id: 525,
+            id: 801,
             name: 'Nữ'
+          },
+          {
+            id: 802,
+            name: 'Khác'
           }
         ]
       },
@@ -636,15 +636,15 @@ export const editExistInfoConfig = [
         message: 'giới tính',
         options: [
           {
-            id: 524,
+            id: 800,
             name: 'Nam'
           },
           {
-            id: 525,
+            id: 801,
             name: 'Nữ'
           },
           {
-            id: 526,
+            id: 802,
             name: 'Khác'
           }
         ]
