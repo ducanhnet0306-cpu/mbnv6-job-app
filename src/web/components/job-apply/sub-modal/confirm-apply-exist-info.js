@@ -201,8 +201,6 @@ const EditBadge = styled.span`
   justify-content: center;
 `;
 
-const missingFieldCount = '03';
-
 export const ConfirmApplyExistInfoModal = ({
   onClose,
   onApplyJob,
@@ -220,6 +218,13 @@ export const ConfirmApplyExistInfoModal = ({
     name: 'Sẵn sàng đi làm ngay',
     icon: '/icons/candidate-status-already.svg'
   };
+
+  const missing_fields = jobseeker.missing_fields;
+  const missingFieldCount = null;
+  if (missing_fields) {
+    missingFieldCount =
+      missing_fields > 10 ? '' + missing_fields : '0' + missing_fields;
+  }
 
   return (
     <>
@@ -249,10 +254,12 @@ export const ConfirmApplyExistInfoModal = ({
                       <span className="name">{candidateStatus.name}</span>
                     </Status>
 
-                    <WarningAddField>
-                      <span className="icon" />
-                      <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
-                    </WarningAddField>
+                    {missingFieldCount && (
+                      <WarningAddField>
+                        <span className="icon" />
+                        <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
+                      </WarningAddField>
+                    )}
                   </CandidateInfo>
                 </TopColumn>
 
@@ -297,7 +304,9 @@ export const ConfirmApplyExistInfoModal = ({
 
               <Button variant={ButtonVariant.ghost} onClick={onOpenEditInfo}>
                 <span>Chỉnh sửa hồ sơ</span>
-                <EditBadge>{missingFieldCount}</EditBadge>
+                {missingFieldCount && (
+                  <EditBadge>{missingFieldCount}</EditBadge>
+                )}
               </Button>
             </ModalFooter>
           </SubModalContent>
