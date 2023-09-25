@@ -60,6 +60,17 @@ const ModalWrapper = styled.div`
     border-top-right-radius: 16px;
     z-index: 9002;
   `}`}
+
+  ${props =>
+    props.cssWrapper &&
+    `
+    ${device.down.md`
+      margin-top: 50px;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      z-index: 9002;
+    `}
+  `}
 `;
 
 const modalDialogFullMobile = `
@@ -126,7 +137,8 @@ const Modal = props => {
     renderContent,
     setActive,
     setActiveSubModal,
-    cssBody
+    cssBody,
+    cssWrapper
   } = props;
 
   //** Effects */
@@ -172,7 +184,11 @@ const Modal = props => {
     <>
       <ModalBackDrop isVisible={isActive} isActiveSubModal={isActiveSubModal} />
 
-      <ModalWrapper isVisible={isActive} isActiveSubModal={isActiveSubModal}>
+      <ModalWrapper
+        isVisible={isActive}
+        isActiveSubModal={isActiveSubModal}
+        cssWrapper={cssWrapper}
+      >
         <ModalDialog cssBody={cssBody} mobileFull={mobileFull} ref={ref}>
           <ModalContent mobileFull={mobileFull}>
             <ModalBody>{_renderContent()}</ModalBody>
