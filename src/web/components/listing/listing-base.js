@@ -186,7 +186,10 @@ const ListingBase = props => {
             {empty ? (
               <>
                 <ClassifiedNote status="empty" />
-                <SpecialJob specials={specialList.items} />
+                <SpecialJob
+                  specials={specialList.items}
+                  categoryConfig={categoryConfig}
+                />
                 <Similar
                   similars={classifiedList.similars}
                   categoryConfig={categoryConfig}
