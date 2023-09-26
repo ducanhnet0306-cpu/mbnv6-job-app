@@ -92,5 +92,15 @@ export const Constant = {
       sms: 2,
       email: 3
     }
+  },
+  upload: {
+    image: {
+      status: {
+        waiting: 0,
+        start: 1,
+        success: 2,
+        error: 3
+      }
+    }
   }
 };
