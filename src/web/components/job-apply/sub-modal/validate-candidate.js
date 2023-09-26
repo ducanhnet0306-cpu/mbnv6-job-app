@@ -391,7 +391,11 @@ const RenderPhone = ({
 
       <ValidateContent>
         {step.name == verifyPhoneSteps.input.name ? (
-          <form onSubmit={handleSubmit(onCheckPhone)} autoComplete="off">
+          <form
+            onSubmit={handleSubmit(onCheckPhone)}
+            autoComplete="off"
+            id="add-phone"
+          >
             <p className="text-describle">
               Cần xác thực số điện thoại để có thể ứng tuyển và nhận thêm gợi ý
               các việc làm phù hợp mỗi ngày
@@ -418,6 +422,7 @@ const RenderPhone = ({
               type="submit"
               disabled={disableButton}
               variant={ButtonVariant.solidBlue}
+              form="add-phone"
             >
               {step.buttonText}
             </Button>

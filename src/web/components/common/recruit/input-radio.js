@@ -53,7 +53,11 @@ const InputRadio = ({ label, name, control, options }) => {
             name={name}
             control={control}
             render={({ field }) => (
-              <Radio {...field} type="radio" value={option.id} />
+              <Radio
+                {...field}
+                type="radio"
+                value={option.value || option.id}
+              />
             )}
           />
 

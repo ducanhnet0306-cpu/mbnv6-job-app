@@ -7,3 +7,6 @@ export * from './input-validate';
 export * from './option-api';
 export * from './input-range';
 export * from './input-radio';
+export * from './input-location';
+export * from './input-phone';
+export * from './input-email';

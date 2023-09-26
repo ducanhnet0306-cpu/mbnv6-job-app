@@ -10,10 +10,12 @@ export const InputItem = props => {
     register,
     valueForm,
     inputValue,
-    setInputValue
+    setInputValue,
+    hiddenFields
   } = props;
 
   const [activeId, setActiveId] = useState(-1);
+  const [options, setOptions] = useState([]);
 
   useEffect(() => {
     let value = item.options.find(ele => ele.id == valueForm);
@@ -21,6 +23,11 @@ export const InputItem = props => {
       setInputValue(value.name);
     }
   }, [item]);
+
+  useEffect(() => {
+    const hiddenIds = hiddenFields[item.name] || [];
+    setOptions(item.options.filter(i => !hiddenIds.includes(i.id)));
+  }, [hiddenFields]);
 
   useEffect(() => {
     setActiveId(valueForm);
@@ -35,10 +42,12 @@ export const InputItem = props => {
   return (
     <div>
       <Title>
-        <h3 className="label">{item.label}</h3>
+        <h3 className="label">
+          {item.label} {item.is_required && <span className="required">*</span>}
+        </h3>
       </Title>
       <InputItemWrapper error={!!errors[item.name]}>
-        {item.options.map(child => (
+        {options.map(child => (
           <InputItemDetail
             key={child.id}
             item={child}

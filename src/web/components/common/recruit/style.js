@@ -135,6 +135,10 @@ export const Title = styled.div`
     line-height: 150%;
     margin-bottom: 8px;
   }
+
+  .required {
+    color: #bf1d28;
+  }
 `;
 
 export const InputItemDetail = props => {
