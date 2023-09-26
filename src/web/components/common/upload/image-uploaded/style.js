@@ -1,5 +1,5 @@
 import { Constant } from '@/resources';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const ImageUploadedBlock = styled.div`
   width: 108px;
@@ -13,6 +13,7 @@ export const ImageUploadedBlock = styled.div`
   overflow: hidden;
   margin-bottom: 10px;
   margin-right: 6px;
+  z-index: 1;
   background-color: ${props =>
     props.status == Constant.upload.image.status.error
       ? 'rgba(237, 111, 103, 0.2)'
@@ -59,7 +60,7 @@ export const ButtonRemove = styled.div`
     position: absolute;
     right: 10px;
     top: 10px;
-    z-index: 2;
+    z-index: 3;
     background: url('/icons/x-button.svg') no-repeat center;
   }
 
@@ -72,7 +73,7 @@ export const ButtonRemove = styled.div`
     right: 4px;
     top: 4px;
     border-radius: 50%;
-    z-index: 1;
+    z-index: 2;
   }
 `;
 
@@ -84,6 +85,7 @@ export const ButtonMove = styled(ButtonRemove)`
     width: 16px;
     height: 16px;
     background-size: 24px;
+    background: url('/images/move.png') no-repeat center;
     position: absolute;
     right: 7px;
     top: 7px;

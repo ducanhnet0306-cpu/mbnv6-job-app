@@ -17,10 +17,10 @@ const messages = {
   badRequest: 'Dữ liệu yêu cầu không hợp lệ'
 };
 
-const callApi = async (path, method, headers, body) => {
+const callApi = async (path, method, headers, body, isUpload = false) => {
   const url = path.startsWith('https') ? path : `${API_ROOT}${path}`;
   try {
-    if (body) {
+    if (body && !isUpload) {
       body = JSON.stringify(body);
     }
     const resp = await fetch(url, { method, headers, body });
@@ -68,6 +68,12 @@ export const privateApi = async (path, method, body = null) => {
     headers['Authorization'] = `Bearer ${token}`;
   }
   return await callApi(path, method, headers, body);
+};
+
+export const uploadApi = async (body = null) => {
+  const headers = {};
+  const url = process.env.NEXT_PUBLIC_CDN_URL + 'images';
+  return await callApi(url, method.post, headers, body, true);
 };
 
 export async function getApiResp(fn, p) {

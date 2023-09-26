@@ -16,7 +16,7 @@ const ImageUploaded = props => {
 
   return (
     <ImageUploadedBlock status={status}>
-      <ButtonMove className="image-ondrag" />
+      {/* <ButtonMove className="image-ondrag" /> */}
       {!disableBtn && <ButtonRemove onClick={e => removeImage(data, e)} />}
 
       {(() => {

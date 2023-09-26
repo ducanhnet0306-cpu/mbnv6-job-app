@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 
 export const UploadWrapper = styled.div`
-  width: 490px;
-  height: 148px;
+  width: ${props => (props.sizeMin ? '108px' : '490px')};
+  height: ${props => (props.sizeMin ? '108px' : '148px')};
   border: 1px solid #ecedef;
   border-radius: 8px;
   cursor: pointer;
