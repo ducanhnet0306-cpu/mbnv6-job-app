@@ -11,7 +11,8 @@ import {
   FavoriteIconWrapper,
   JobItemExtra,
   ExtraItem,
-  Location
+  Location,
+  BackgroundWrapper
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { Divider } from './style';
@@ -21,9 +22,11 @@ const CommonJobItem = ({ item, hasSplit, categoryConfig }) => (
   <>
     <JobCardWrapper>
       <DesktopWrapper>
-        <CoverWrapper>
-          <ListingCover item={item} categoryConfig={categoryConfig} />
-        </CoverWrapper>
+        <BackgroundWrapper>
+          <CoverWrapper>
+            <ListingCover item={item} categoryConfig={categoryConfig} />
+          </CoverWrapper>
+        </BackgroundWrapper>
 
         <Content>
           <JobOverview>

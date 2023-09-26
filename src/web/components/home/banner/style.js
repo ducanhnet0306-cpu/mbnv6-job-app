@@ -1,11 +1,7 @@
 import { device } from '@/styles/break-points';
 import { styled } from 'styled-components';
 
-export const BannerWrapper = styled.div`
-  ${device.down.lg`
-    display: none;
-  `}
-`;
+export const BannerWrapper = styled.div``;
 
 export const SlideWrapper = styled.div`
   height: 250px;
@@ -23,5 +19,13 @@ export const BannerItem = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
+
+    ${device.down.md`
+      object-fit: fill;
+    `}
   }
+
+  ${device.down.md`
+    width: 100vw !important;
+  `}
 `;
