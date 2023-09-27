@@ -143,3 +143,24 @@ export const DateItem = styled.div`
     background: url('/icons/jobseeker-eye.svg') center no-repeat;
   }
 `;
+
+export const ActionWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .button {
+    width: fit-content;
+  }
+`;
+
+export const UpdateStatus = styled.div`
+  display: flex;
+  gap: 4px;
+
+  span {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+`;

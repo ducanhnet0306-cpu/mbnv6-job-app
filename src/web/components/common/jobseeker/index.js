@@ -5,6 +5,7 @@ import { PageContainer } from './style';
 import JobseekerProfile from './profile';
 import { jobseekerServices } from '@/services';
 import { Container } from '../container';
+import { ViewProfileModal } from './view-profile';
 
 const Jobseeker = () => {
   const { dispatch } = useAppContext();
@@ -12,6 +13,8 @@ const Jobseeker = () => {
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataResetPassword, setDataResetPassword] = useState(null);
   const [jobseeker, setJobseeker] = useState();
+  const [openView, setOpenView] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
     getJobSeeker();
@@ -42,7 +45,19 @@ const Jobseeker = () => {
       )}
 
       <PageContainer>
-        <JobseekerProfile jobseeker={jobseeker} />
+        <JobseekerProfile
+          jobseeker={jobseeker}
+          reloadJobseeker={getJobSeeker}
+          onView={() => setOpenView(true)}
+        />
+
+        {openView && (
+          <ViewProfileModal
+            jobseeker={jobseeker}
+            onClose={() => setOpenView(false)}
+          />
+        )}
+
         {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
       </PageContainer>
     </Container>

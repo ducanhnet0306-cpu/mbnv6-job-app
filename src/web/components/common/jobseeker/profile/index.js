@@ -1,5 +1,6 @@
 import { Resources } from '@/resources';
 import {
+  ActionWrapper,
   BadgeWrapper,
   Content,
   DateItem,
@@ -9,18 +10,30 @@ import {
   JobStatus,
   Profile,
   ProfileInfo,
-  ProfileWrapper
+  ProfileWrapper,
+  UpdateStatus
 } from './style';
-import {
-  getCandidateStatus,
-  numberOnly,
-  numberWithDots,
-  toVnDate
-} from '@/utils/common';
+import { getCandidateStatus, numberWithDots, toVnDate } from '@/utils/common';
+import { Button, ButtonVariant, Switch } from '../../form';
+import { jobseekerServices } from '@/services';
+import { toast } from 'react-toastify';
 
-const JobseekerProfile = ({ jobseeker }) => {
+const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView }) => {
   const candidateStatus = getCandidateStatus(jobseeker.is_ready);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
+
+  const onToggleStatus = async () => {
+    const resp = await jobseekerServices.changeStatus({
+      user_id: jobseeker.user_id,
+      publish: !jobseeker.publish
+    });
+    if (resp.success) {
+      reloadJobseeker();
+      toast.success(resp.data.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
 
   return (
     <ProfileWrapper>
@@ -60,7 +73,29 @@ const JobseekerProfile = ({ jobseeker }) => {
             </DateWrapper>
           </ProfileInfo>
         </Profile>
+
         <Divider />
+
+        <ActionWrapper>
+          <UpdateStatus>
+            <span>Bạn có đang tìm việc không</span>
+            <Switch
+              checked={jobseeker.publish || false}
+              isSmall
+              onChange={onToggleStatus}
+            />
+          </UpdateStatus>
+
+          <div className="button">
+            <Button
+              variant={ButtonVariant.solidBlue}
+              desktopSize="small"
+              onClick={onView}
+            >
+              Sửa hồ sơ
+            </Button>
+          </div>
+        </ActionWrapper>
       </Content>
     </ProfileWrapper>
   );
