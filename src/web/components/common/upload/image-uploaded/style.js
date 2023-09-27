@@ -62,6 +62,7 @@ export const ButtonRemove = styled.div`
     top: 10px;
     z-index: 3;
     background: url('/icons/x-button.svg') no-repeat center;
+    cursor: pointer;
   }
 
   &::after {
@@ -126,6 +127,7 @@ export const ButtonEdit = styled(ButtonRemove)`
   top: unset;
   bottom: 10px;
   left: 6px;
+
   &::before {
     content: '';
     width: 14px;
@@ -135,5 +137,6 @@ export const ButtonEdit = styled(ButtonRemove)`
     position: absolute;
     right: 8px;
     top: 8px;
+    cursor: pointer;
   }
 `;

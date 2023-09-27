@@ -199,6 +199,7 @@ const JobApplyInfo = props => {
     getValues,
     clearErrors,
     register,
+    control,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
@@ -304,6 +305,7 @@ const JobApplyInfo = props => {
                     openValidate={openValidate}
                     jobConfig={jobConfig}
                     detail={detail}
+                    control={control}
                   />
                 ))}
               </BlockDetail>

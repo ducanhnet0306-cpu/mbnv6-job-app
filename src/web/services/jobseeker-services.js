@@ -6,7 +6,7 @@ export const jobseekerServices = {
     // return new Promise(resolve => resolve({ success: true, data: null }));
     return privateApi(`/job/v1/jobseekers/self?${queryString.stringify(p)}`);
   },
-  add: p => privateApi('/job/v1/jobseekers', method.post, p),
+  add: p => privateApi('https://localhost:44331/v1/jobseekers', method.post, p),
   edit: p => {
     // return new Promise(resolve =>
     //   resolve({ success: true, data: { message: 'edit sucess' } })

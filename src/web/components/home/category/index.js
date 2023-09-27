@@ -18,7 +18,7 @@ const Category = () => {
           </CardCategory>
         </Link>
 
-        <Link href={Resources.pages.candidates}>
+        <Link href={Resources.pages.jobseeker}>
           <CardCategory className="candidate">
             <div className="icon-background" />
             <img src="/icons/ho-so-ung-vien.svg" />

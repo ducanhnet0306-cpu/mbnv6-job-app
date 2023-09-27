@@ -2,7 +2,7 @@ import React from 'react';
 import { useDropzone } from 'react-dropzone';
 import { IconCamera, UploadWrapper } from './style';
 
-const UploadImage = props => {
+const UploadImage = React.forwardRef((props, ref) => {
   const { onDrop, maxFiles, maxSize, sizeMin } = props;
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
@@ -15,11 +15,11 @@ const UploadImage = props => {
   return (
     <>
       <UploadWrapper sizeMin={sizeMin} {...getRootProps()}>
-        <input {...getInputProps()} />
+        <input {...getInputProps()} ref={ref} />
         <IconCamera />
       </UploadWrapper>
     </>
   );
-};
+});
 
 export default UploadImage;

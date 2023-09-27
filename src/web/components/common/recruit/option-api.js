@@ -2,23 +2,42 @@ import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
 import { InputSelect } from '../form/input-select';
 import { validationsPostings } from '@/utils/validation';
 import Tooltip from '../tooltip';
+import { useEffect, useState } from 'react';
 
 export const OptionApi = props => {
-  const { item, openOptions, errors, inputValue, register } = props;
+  const { item, openOptions, errors, register, getValues, jobConfig } = props;
+
+  // Value input render.
+  const [value, setValue] = useState('');
+
+  const formValue = getValues(item.name);
+
+  useEffect(() => {
+    if (item.dataSources.from === 'job_config') {
+      const options = jobConfig[item.dataSources.name] || [];
+      if (item.multiple) {
+        if (Array.isArray(formValue)) {
+          const values =
+            formValue.map(v => options.find(ele => ele.id === v)?.name) || [];
+          setValue(values.join(', '));
+        }
+      } else {
+        let value = options.find(ele => ele.id === formValue);
+        setValue(value?.name || '');
+      }
+    }
+  }, [formValue]);
 
   return (
     <div>
       <Tooltip title={item.tooltip}>
         <InputWrapper error={!!errors[item.name]}>
-          <InputPlaceholder
-            isShow={inputValue != ''}
-            error={!!errors[item.name]}
-          >
+          <InputPlaceholder isShow={value != ''} error={!!errors[item.name]}>
             {item.label}
             {item.is_required && <span>*</span>}
           </InputPlaceholder>
           <InputSelect
-            value={inputValue}
+            value={value}
             handleClick={() => openOptions(item)}
             arrowDown={true}
           />
@@ -29,7 +48,7 @@ export const OptionApi = props => {
 
           <input
             {...register(item.name, {
-              ...validationsPostings(item, inputValue)
+              ...validationsPostings(item, value)
             })}
             type="hidden"
           />

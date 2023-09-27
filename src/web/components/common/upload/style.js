@@ -2,7 +2,7 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const UploadImageWrapper = styled.div`
-  width: 522px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -36,6 +36,7 @@ export const ImageWrapper = styled.div`
     display: flex;
     flex-wrap: wrap;
     padding-top: 8px;
+    justify-content: center;
   }
 
   ${device.down.md`

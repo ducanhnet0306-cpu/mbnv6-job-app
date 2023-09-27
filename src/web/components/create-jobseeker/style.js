@@ -85,3 +85,49 @@ export const StepButtonWrapper = styled.div`
   flex-direction: column;
   gap: 12px;
 `;
+
+export const GroupWrapper = styled.div`
+  h3.label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+    margin-bottom: 8px;
+  }
+`;
+
+export const SuccessWrapper = styled.div`
+  padding: 16px;
+
+  .toast {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #23a95d;
+    margin-bottom: 16px;
+  }
+
+  .desc {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #212325;
+    margin-bottom: 16px;
+  }
+
+  .count-down {
+    margin-bottom: 24px;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+
+    .time {
+      font-weight: 700;
+    }
+  }
+
+  .img {
+    text-align: center;
+  }
+`;

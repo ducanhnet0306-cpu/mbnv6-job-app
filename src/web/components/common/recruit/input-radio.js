@@ -44,6 +44,22 @@ const Radio = styled.input.attrs({ type: 'radio' })`
 `;
 
 const InputRadio = ({ label, name, control, options }) => {
+  const onChange = (field, option) => {
+    if (option.hasOwnProperty('value')) {
+      field.onChange(option.value);
+    } else {
+      field.onChange(option.id);
+    }
+  };
+
+  const getChecked = (formValue, option) => {
+    if (option.hasOwnProperty('value')) {
+      return option.value === formValue;
+    } else {
+      return option.id === formValue;
+    }
+  };
+
   return (
     <RadioWrapper>
       <Label>{label}</Label>
@@ -56,7 +72,8 @@ const InputRadio = ({ label, name, control, options }) => {
               <Radio
                 {...field}
                 type="radio"
-                value={option.value || option.id}
+                onChange={() => onChange(field, option)}
+                check={getChecked(field.value, option)}
               />
             )}
           />

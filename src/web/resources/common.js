@@ -21,6 +21,7 @@ export const Resources = {
     login: `${process.env.NEXT_PUBLIC_LOGIN_PAGE}`,
     classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
     candidates: '/candidates',
+    jobseeker: '/jobseeker',
     recruiters: '/recruiters',
     listing: '/viec-lam',
     createJobseeker: '/create-jobseeker'

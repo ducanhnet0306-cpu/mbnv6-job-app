@@ -5,25 +5,51 @@ import loadImage from 'blueimp-load-image';
 import { Constant } from '@/resources';
 import { toast } from 'react-toastify';
 import { ReactSortable } from 'react-sortablejs';
-import { mediaServices } from '@/services/media-services';
 import ImageUploaded from './image-uploaded';
 import { dataURItoBlob } from '@/utils/common';
-import { uploadAWSService } from '@/services/upload-aws-service';
-import { storage } from '@/browser/storage';
+import { mediaServices, uploadAWSService } from '@/services';
 
-export const TypeUpload = props => {
-  const {
-    label,
-    tips,
-    onChange,
-    setFiles,
-    files,
-    disableBtn,
-    setDisableBtn,
-    maxFile
-  } = props;
+/** Upload with `react-hook-form`. */
+export const UploadWithRHF = React.forwardRef((props, ref) => {
+  const { label, name, tip, maxFile, setValue } = props;
+  const [disabled, setDisabled] = useState(false);
 
-  const maxSize = 31457280; //30Mb
+  const [files, setFiles] = useState([]);
+
+  const isMulti = maxFile > 1;
+
+  useEffect(() => {
+    if (files) {
+      const uploadedFiles = files.filter(
+        f => f.status === Constant.upload.image.status.success
+      );
+      if (isMulti) {
+      } else {
+        setValue(name, uploadedFiles[0]?.url || '');
+      }
+    }
+  }, [files]);
+
+  return (
+    <>
+      <Upload
+        files={files}
+        setFiles={setFiles}
+        label={label}
+        tip={tip}
+        maxFile={maxFile}
+        disableBtn={disabled}
+        setDisableBtn={setDisabled}
+        ref={ref}
+      />
+    </>
+  );
+});
+
+export const Upload = React.forwardRef((props, ref) => {
+  const { label, tip, setFiles, files, disableBtn, setDisableBtn, maxFile } =
+    props;
+  const maxSize = 30 * 1024 * 1024; // 31457280; //30Mb
 
   const [imageEdit, setImageEdit] = useState(null);
   const [isActive, setIsActive] = useState(false);
@@ -33,13 +59,6 @@ export const TypeUpload = props => {
   useEffect(() => {
     checkingFileChange();
   }, [files]);
-
-  useEffect(() => {
-    storage.setCache(
-      'token',
-      'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwidHlwIjoiSldUIn0..ZFd5zJb0Tq7oECtr0DFTSw.JVYoDMjXfPgvvsUyOh9ErIvQcEHQX8co0qDw4xi3cfsLaYlZ8KhemOwG5gcImUzgnmztrj2n0RV7POT3nfFPi2mhbe6xvMn9aPDVAbbx4o79uxAMl_AGKQf9FkmafVR4OM0t2lJx4iUX2ZN7g5mhRVomCb_kIOBFaRy5nDYRgdYxLwSSOopXmPynH4x6cjc9vTpWbBeyKTJbzvCcaVnEVcXT_eIXu-FmlN5Zj40HNObeFm8QIRrA-sCGTsSMkNo3LEEVuejl7KqI7nV-yMInjOKOuBT9h5xft-iRU6MDyB6wAtQ0YMu39Iseim79iexoDq26DhZnwxfoMaIqKYGjCtenLqkeOY9cQnuGPHHOku1QxbaXXHUp1iRaVgDiXlX0IPAHItKcJiVlarceTTFLcSlA36p7pO3hiBb31V2v6cP5pJz4-P5K1WJwi5JIYZ8NA1PB126ocry-Dp0vFX5G8VppDECgRBnDgHadBIpGlvbojJKlJaUceDWsnQIt5Ja_rdJfKX54C49DYPFH0-wZZyH-WnNvA0UoSFXvrqJBq6yZ5FaFtLg-S-ygMHLmdWCQHm4x3kOzIa9meC81ATwqVOxvJ9WO3rTWv3cRyHPVTTqaerHdev7DxZbphonFzDB5yT17TUlWYeYCQSdiEDEzbFoKfjSz_mYyRJTIvFnpSi-sGzJ-PMDNhZ5gqcobV-pD.LoXf1suQ_RNzwEH0Z18fog'
-    );
-  }, []);
 
   /** Functions */
   const onDrop = useCallback((acceptedFile, rejectFile) => {
@@ -184,15 +203,8 @@ export const TypeUpload = props => {
   return (
     <>
       <UploadImageWrapper>
-        {/* <Label>{label}</Label> */}
-        <Label>Hình ảnh đại diện</Label>
-        {/* <Tips>
-          {tips}
-        </Tips> */}
-        <Tips>
-          Hồ sơ có ảnh đại diện thật có tỉ lệ được chọn cao hơn so với các hồ sơ
-          khác. Bạn có thể bỏ qua bước này
-        </Tips>
+        {label && <Label>{label}</Label>}
+        {tip && <Tips>{tip}</Tips>}
 
         {files?.length > 0 ? (
           <ImageWrapper>
@@ -217,6 +229,7 @@ export const TypeUpload = props => {
                         maxFile={maxFile}
                         maxSize={maxSize}
                         sizeMin={true}
+                        ref={ref}
                       />
                     )}
                   </Fragment>
@@ -230,9 +243,12 @@ export const TypeUpload = props => {
             maxFile={maxFile}
             maxSize={maxSize}
             sizeMin={false}
+            ref={ref}
           />
         )}
       </UploadImageWrapper>
     </>
   );
-};
+});
+
+export default Upload;

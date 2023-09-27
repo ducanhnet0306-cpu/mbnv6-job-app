@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const UploadWrapper = styled.div`
-  width: ${props => (props.sizeMin ? '108px' : '490px')};
+  /* width: ${props => (props.sizeMin ? '108px' : '490px')}; */
   height: ${props => (props.sizeMin ? '108px' : '148px')};
   border: 1px solid #ecedef;
   border-radius: 8px;

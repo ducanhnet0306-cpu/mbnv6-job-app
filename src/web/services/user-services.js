@@ -1,7 +1,7 @@
 import { method, privateApi, publicApi } from './api';
 
 const token =
-  'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwidHlwIjoiSldUIn0..6zmT96DuBAoEtDi_LPI0IA.NR-ITPEJMRwfko9aBAXpnLFDkwmfDB0pOoc8V5C9Ed3FXAf3z9vpx_A05b0496oHJdEYT0mo1-xUMZIp79NlDoeUNz_SjBvDYcjXW9PMUK5N2DJGi6c57gcH7CCtn2gR2zgVSm79HNlykseKmXUD9-bv1QIfxn4GhOudYXQSic8pDlixvNIRt_1UemdkjDYs2VTqtPK8EsvxSkvstX9azJ7of4Ogm0HzFnZLBOXtM8IUjO3L1CVGfUDSV5pE1_f937p-8iQyqSylRUgKTdT7UCAUPqLuhUO91cglJgwhct9lOauHgMA5CAv7-ExGdELh558UtlsBkEhMKWW8zaPffxe9nZaO2QGjmYWil6j8jdNbRzkD9WYTfC8GMkZTFK3cGs9YcISxCttT4LF4JHjrw1LSY5JQhLQkYHi-7QX6J1bP-5jDpBpSMXJoOujjasd8-L5M-Z2n9_sWQBKRkOie_TtR2I0j_3FxxAwFT4juNzeT6_6EnRxT1I4woFTlUR9pGEbcxCpjJ0ZBy7F70FroOcbIAjPdPwAjHH1xmjMzrejFmrDdQ5SEQp38ShfGDy3u9DgFHTLNENumq_t-7Z33nPsHNmWBfbFv1aCNIfi1_Ya8nivYVykQSen3G4K6Kpt1eL6HadH2VIdbHl8XztNjwWvhn5FSpdP6tZtNtgXij9xm5fz36fTfl91qifZyWJuo.0dnz6OXpz_t7cXZu-ToY4g';
+  'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwidHlwIjoiSldUIn0..kSWoLFxQdKj85CDvMr0VLA.cmWk3d2Sn-pYnwv3-_akc1yda73DZaj6hRoSi-OhVzOuHZm48PoVTHFm-5Trlz40PlSPeavRuHJb2QEaX3Io5YEN0lKxbEKjIBehYsInnBTkt6w-cm4qbhn6kJpurOM6uKFOfNqQzU36jhWkx8tBigMJ-oZ1pNjWbepBt_wIf6S2VZzhw3NXD-NAZ1bneYPSMB3d2NsSWcIlSnw5E60x51Uy7j8inemUVH9m5lOnf3km_c8EtvI_ECTyaattZ-n-eKsGhSCEeFol6HSuc1PAdrV1C_a6Ud1kLO6AG8xsFm0fF1MwNgl3gXqCkg1nuSAxq6Jc4nSMQ9iSxo2EnnfR7ivmbbAGB3gMbIhI95am2XRQPNWCeI-L424K82f-CtPKxBDbcnmn3EKGP0QQ8ibZbD_pqAD78qHjYJRLtal0eOlK9eNo7O0C5VIbeS31nDgy-2qWvD6aF9uOGVvNK_fLvlDxnEp4Z_gSnLIEnCLSCxN-jQ-gdi5ke7jyxDYz3VhL4NEXvaiygsGaTJoSM-fprANiwKf5Xqa-lI5TIhPS6ugX-WINWmpfmKoQe6eggX-MxgL12js6YvAPOEXkM91_E_o1Fu7ZUiU-hC0UUK_mP-FoWky7KcCTIcijcrVvuCkVFFN8UV6DguJHUT701VRFXKKp6SkfEWS9pSeeUDpIDvYyW8hZfMeIyV47P0IMABqo.ugwEBemrgEzKz3KaZEeWPw';
 
 const self = {
   id: 1015,
@@ -56,13 +56,13 @@ export const userServices = {
   },
   addPhone: p => privateApi('/identity/v1/users/phone', method.post, p),
   register: p => {
-    // return new Promise(resolve =>
-    //   resolve({
-    //     success: true,
-    //     data: { access_token: token, is_exists_candidate: false }
-    //   })
-    // );
-    return publicApi('/identity/v1/users/register', method.post, p);
+    return new Promise(resolve =>
+      resolve({
+        success: true,
+        data: { access_token: token, is_exists_candidate: false }
+      })
+    );
+    // return publicApi('/identity/v1/users/register', method.post, p);
   },
   getSelf: () => {
     // return new Promise(resolve => resolve({ success: true, data: self }));

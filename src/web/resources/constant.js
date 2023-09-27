@@ -19,7 +19,9 @@ export const Constant = {
     token: 'token',
     favorite_classifieds: 'favorite_classifieds',
     favorite_candidates: 'favorite_candidates',
-    uid: 'user_uid'
+    uid: 'user_uid',
+    open_password: 'open_password',
+    data_reset_password: 'data_reset_password'
   },
   pagination: {
     dots: '...',

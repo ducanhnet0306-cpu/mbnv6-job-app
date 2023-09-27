@@ -210,7 +210,12 @@ export const ModalOptionRecruit = props => {
   };
 
   const getOption = value => {
-    setValue(itemActive.name, value);
+    // TODO: Multiple values.
+    if (itemActive.multiple) {
+      setValue(itemActive.name, [value]);
+    } else {
+      setValue(itemActive.name, value);
+    }
     clearErrors(itemActive.name);
     setActive(false);
   };
