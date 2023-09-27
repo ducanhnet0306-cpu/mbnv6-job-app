@@ -221,23 +221,25 @@ export const convertNumberToLetter = v => {
   return res;
 };
 
-const candidateStatus = [
-  {
-    id: 1,
-    name: 'Sẵn sàng đi làm ngay',
-    color: '#23A95D',
-    icon: '/icons/candidate-status-already.svg'
-  },
-  {
-    id: 2,
-    name: 'Tôi cần thời gian chuẩn bị',
-    color: '#23A95D',
-    icon: '/icons/candidate-status-need-prepare.svg'
-  }
-];
+export const getCandidateStatus = is_ready => {
+  if (is_ready === true)
+    return {
+      id: 1,
+      name: 'Sẵn sàng đi làm ngay',
+      color: '#23A95D',
+      icon: '/icons/candidate-status-already.svg'
+    };
 
-export const getCandidateStatus = id =>
-  candidateStatus.find(i => id === i.id) || {};
+  if (is_ready === false)
+    return {
+      id: 2,
+      name: 'Tôi cần thời gian chuẩn bị',
+      color: '#23A95D',
+      icon: '/icons/candidate-status-need-prepare.svg'
+    };
+
+  return {};
+};
 
 export function dataURItoBlob(dataURI) {
   let byteString;
