@@ -73,8 +73,7 @@ const Jobseeker = props => {
       district_id: jobseeker.district_id,
       job_type: jobseeker.job_type,
       price: jobseeker.price,
-      category_id: 2,
-      subcategory_id: 3
+      category_id: Constant.catId
     });
 
     if (resp.success) {
@@ -89,7 +88,7 @@ const Jobseeker = props => {
   };
 
   const getApplied = async () => {
-    const resp = await classifiedServices.getApplied();
+    const resp = await classifiedServices.getApplied({ offset: 0, limit: 4 });
     if (resp.success) {
       setApplied(resp.data);
     }
@@ -140,7 +139,10 @@ const Jobseeker = props => {
         )}
 
         {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-        <Applied items={applied?.items} categoryConfig={categoryConfig} />
+        {applied?.items.length > 0 && (
+          <Applied items={applied?.items} categoryConfig={categoryConfig} />
+        )}
+
         <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
       </PageContainer>
     </Container>

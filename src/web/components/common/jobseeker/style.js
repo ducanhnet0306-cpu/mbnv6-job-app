@@ -8,6 +8,7 @@ export const PageContainer = styled.div`
   margin: 32px 0;
 
   ${device.down.lg`
+    padding: 0;
     margin: 0;
   `}
 `;

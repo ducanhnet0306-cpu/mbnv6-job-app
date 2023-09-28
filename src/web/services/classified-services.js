@@ -1,31 +1,6 @@
 import query from 'query-string';
-import { publicApi } from './api';
+import { privateApi, publicApi } from './api';
 import { getCache } from './cache';
-
-const dataApplied = [
-  {
-    title: 'abc',
-    price_display: '10 nghìn - 20 nghìn/ngày',
-    publish_display: 'Hôm nay',
-    location: 'Quận Hồng Bàng, Hải Phòng',
-    company: 'Cty TNHH 1 thanh vien',
-    is_read: true,
-    job_types: [14],
-    id: 1,
-    url: '/tim-viec-lam-viec-tim-nguoi/tuyen-nhan-vien-lam-nail-cho-quan-id1728'
-  },
-  {
-    title: 'IT Support - Hỗ Trợ Kỹ Thuật_Thu Nhập Từ 1000$ Trở Lên',
-    price_display: '100 nghìn - 200 nghìn/ngày',
-    publish_display: 'Hôm nay',
-    location: 'Quận Hồng Bàng, Hải Phòng',
-    company: 'Cty TNHH 1 thanh vien',
-    is_read: true,
-    job_types: [14],
-    id: 2,
-    url: '/tim-viec-lam-viec-tim-nguoi/tuyen-nhan-vien-lam-nail-cho-quan-id1728'
-  }
-];
 
 export const classifiedServices = {
   getQuickLinks: p => {
@@ -88,13 +63,6 @@ export const classifiedServices = {
     const url = `/job/v1/classifieds/latest`;
     return getCache(url, () => publicApi(url));
   },
-
-  getApplied: p => {
-    return new Promise(resolve =>
-      resolve({ success: true, data: { total: 10, items: dataApplied } })
-    );
-    // return privateApi(
-    //   `/job/v1/classifieds/applied-listing?${query.stringify(p)}`
-    // );
-  }
+  getApplied: p =>
+    privateApi(`/job/v1/classifieds/applied-listing?${query.stringify(p)}`)
 };
