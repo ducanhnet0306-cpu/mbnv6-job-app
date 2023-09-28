@@ -706,7 +706,7 @@ export const editExistInfoConfig = [
         input_type: 'option_api',
         is_required: false,
         name: 'contract_type',
-        dataSources: { from: 'job_config', name: 'contract_type' },
+        dataSources: { from: 'job_config', name: 'job_contract_type' },
         message: 'loại hình công việc'
       },
       {
@@ -814,7 +814,7 @@ export const editExistInfoConfig = [
         label: 'Mô tả thêm',
         input_type: 'textarea',
         is_required: false,
-        name: 'about',
+        name: 'skills',
         max_length: 2000,
         is_max_length: true
       }

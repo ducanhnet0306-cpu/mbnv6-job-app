@@ -13,7 +13,7 @@ const InputCheck = styled.input`
   transition: 0.3s;
 
   &:checked {
-    background: #d14200;
+    background: var(--default);
   }
 
   &:before {

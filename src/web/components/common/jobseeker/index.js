@@ -3,27 +3,45 @@ import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
 import { PageContainer } from './style';
 import JobseekerProfile from './profile';
-import { jobseekerServices } from '@/services';
+import { commonServices, jobseekerServices } from '@/services';
 import { Container } from '../container';
 import { ViewProfileModal } from './view-profile';
+import { EditInfoModal } from './edit-info';
 
-const Jobseeker = () => {
-  const { dispatch } = useAppContext();
+const Jobseeker = ({ citiesConfig }) => {
+  const {
+    state: {
+      user: { self }
+    },
+    dispatch
+  } = useAppContext();
 
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataResetPassword, setDataResetPassword] = useState(null);
-  const [jobseeker, setJobseeker] = useState();
+  const [jobseeker, setJobseeker] = useState({});
   const [openView, setOpenView] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
+  const [jobConfig, setJobConfig] = useState({});
 
   useEffect(() => {
     getJobSeeker();
+  }, []);
+
+  useEffect(() => {
+    getJobConfig();
   }, []);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success) {
       setJobseeker(resp.data);
+    }
+  };
+
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
     }
   };
 
@@ -55,6 +73,19 @@ const Jobseeker = () => {
           <ViewProfileModal
             jobseeker={jobseeker}
             onClose={() => setOpenView(false)}
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            onEditProfile={() => setOpenEdit(true)}
+          />
+        )}
+
+        {openEdit && (
+          <EditInfoModal
+            onClose={() => setOpenEdit(false)}
+            jobConfig={jobConfig}
+            jobseeker={jobseeker}
+            self={self}
+            dispatch={dispatch}
           />
         )}
 

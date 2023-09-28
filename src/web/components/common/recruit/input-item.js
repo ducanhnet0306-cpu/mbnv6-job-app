@@ -15,8 +15,12 @@ export const InputItem = ({
   const formValue = getValues(item.name);
 
   useEffect(() => {
-    const hiddenIds = hiddenFields[item.name] || [];
-    setOptions(item.options.filter(i => !hiddenIds.includes(i.id)));
+    if (hiddenFields) {
+      const hiddenIds = hiddenFields[item.name] || [];
+      setOptions(item.options.filter(i => !hiddenIds.includes(i.id)));
+    } else {
+      setOptions(item.options);
+    }
   }, [hiddenFields]);
 
   const handleClick = selectedItem => {

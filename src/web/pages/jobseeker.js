@@ -2,12 +2,12 @@ import Jobseeker from '@/components/common/jobseeker';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
-const JobseekerPage = () => {
-  return <Jobseeker />;
+const JobseekerPage = props => {
+  return <Jobseeker citiesConfig={props.citiesConfig} />;
 };
 
 JobseekerPage.config = {
-  auth: true,
+  auth: false,
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {
@@ -38,7 +38,8 @@ JobseekerPage.getInitialProps = async () => {
 
   return {
     menuConfig,
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    citiesConfig: commonConfig.cities
   };
 };
 

@@ -234,8 +234,6 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
 
-  console.log('watch :>> ', watch());
-  console.log('errors :>> ', errors);
   const has_experience = watch('has_experience');
 
   useEffect(() => {
@@ -272,7 +270,6 @@ const CreateJobseekerStep = ({ jobConfig }) => {
 
   const onSubmit = async data => {
     const resp = await jobseekerServices.add(data);
-    console.log('resp :>> ', resp);
     if (resp.success) {
       setAddSuccess(true);
       resetCounter(3);

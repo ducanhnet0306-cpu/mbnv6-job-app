@@ -267,3 +267,49 @@ export const getBirthYears = () => {
   }
   return ages;
 };
+
+export const salaryFormat = (min = 0, max = 0, prefix = ' tháng') => {
+  if (min <= 0 && max <= 0) {
+    return '';
+  }
+
+  if (min > 0 && max > 0) {
+    return readSalary(min) + ' - ' + readSalary(max) + prefix;
+  } else if (min > 0) {
+    return 'Từ ' + readSalary(min) + prefix;
+  } else if (max > 0) {
+    return 'Đến ' + readSalary(max) + prefix;
+  }
+
+  return '';
+};
+
+const readSalary = money => {
+  const oneThousand = 1000;
+  const oneMilion = 1000000;
+  const oneBilion = 1000000000;
+
+  if (money < oneThousand) {
+    return money.ToString('N0');
+  }
+
+  if (money < oneMilion) {
+    // Case 999.999 làm tròn lên 1tr.
+    const thousands = money / oneThousand;
+    return thousands >= oneThousand
+      ? removeTrailDecimalZero(`${(money / oneMilion).toFixed(1)} triệu`)
+      : $`${thousands.toFixed(0)} nghìn`;
+  }
+
+  if (money < oneBilion) {
+    // Case 999.999.999 làm tròn lên 1 tỷ.
+    const milions = money / oneMilion;
+    return milions >= oneThousand
+      ? removeTrailDecimalZero(`${(money / oneBilion).toFixed(1)} tỷ`)
+      : removeTrailDecimalZero(`${(money / oneMilion).toFixed(1)} triệu`);
+  }
+
+  return removeTrailDecimalZero(`${(money / oneBilion).toFixed(1)} tỷ`);
+};
+
+const removeTrailDecimalZero = input => input.replace('.0', '');

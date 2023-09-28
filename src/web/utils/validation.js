@@ -17,13 +17,18 @@ export const validationsPostings = (item, value) => {
     };
   }
   if (item.is_required) {
-    validation.required = `Vui lòng ${
-      item.input_type == Constant.posting.list
-        ? 'chọn'
-        : item.input_type == Constant.posting.phone
-        ? 'nhập'
-        : 'thêm'
-    } ${item.message}`;
+    if (item.input_type === Constant.input_type.option_api) {
+      validation.validate = v =>
+        v > 0 || `Vui lòng chọn ${item.message || item.label}`;
+    } else {
+      validation.required = `Vui lòng ${
+        item.input_type == Constant.posting.list
+          ? 'chọn'
+          : item.input_type == Constant.posting.phone
+          ? 'nhập'
+          : 'thêm'
+      } ${item.message}`;
+    }
   }
   if (item.is_min_length) {
     validation.minLength = {
