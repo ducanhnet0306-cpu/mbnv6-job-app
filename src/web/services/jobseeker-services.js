@@ -34,8 +34,8 @@ const self = {
 
 export const jobseekerServices = {
   getSelf: p => {
-    return new Promise(resolve => resolve({ success: true, data: self }));
-    // return privateApi(`/job/v1/jobseekers/self?${queryString.stringify(p)}`);
+    // return new Promise(resolve => resolve({ success: true, data: self }));
+    return privateApi(`/job/v1/jobseekers/self?${queryString.stringify(p)}`);
   },
   add: p => privateApi('/job/v1/jobseekers', method.post, p),
   edit: p => {
