@@ -10,17 +10,19 @@ const Applied = props => {
       <AppliedHeader>Tin đăng đã ứng tuyển</AppliedHeader>
       <AppliedList>
         {items &&
-          items.map((item, index) => (
-            <>
-              <CommonJobItem
-                key={item.id}
-                item={item}
-                hasSplit={index < item.length - 1}
-                categoryConfig={categoryConfig}
-                isShowRead={true}
-              />
-            </>
-          ))}
+          items.map((item, index) => {
+            return (
+              <>
+                <CommonJobItem
+                  key={item.id}
+                  item={item}
+                  hasSplit={index < items.length - 1}
+                  categoryConfig={categoryConfig}
+                  isShowRead={true}
+                />
+              </>
+            );
+          })}
       </AppliedList>
     </AppliedWrapper>
   );

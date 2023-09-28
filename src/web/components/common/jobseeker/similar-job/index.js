@@ -26,7 +26,7 @@ const SimilarJob = props => {
             <CommonJobItem
               key={item.id}
               item={item}
-              hasSplit={index < item.length - 1}
+              hasSplit={index < items.length - 1}
               categoryConfig={categoryConfig}
             />
           ))}

@@ -3,13 +3,17 @@ import styled from 'styled-components';
 
 export const ProfileWrapper = styled.div`
   width: calc(50% - 16px);
-
+  padding: 16px 16px 0 16px;
   > h3.title {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
     margin-bottom: 16px;
   }
+
+  ${device.down.lg`
+    width: 100%;
+  `}
 `;
 
 export const Content = styled.div`

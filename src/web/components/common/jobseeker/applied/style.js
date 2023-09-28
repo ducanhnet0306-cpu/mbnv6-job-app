@@ -11,6 +11,7 @@ export const AppliedHeader = styled.div`
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
+  padding: 0 16px 0 16px;
 `;
 
 export const AppliedList = styled.div`

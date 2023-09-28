@@ -45,18 +45,19 @@ const CommonJobItem = ({ item, hasSplit, categoryConfig, isShowRead }) => (
             <RenderExtend className="pc-only" item={item} />
           </Content>
         </DesktopWrapper>
+        <RenderExtend className="mobile-only" item={item} />
 
         {isShowRead && (
-          <>
-            <ReadWrapper>
-              <Circle />
-              <Title>Nhà tuyển dụng đã xem</Title>
-            </ReadWrapper>
-          </>
+          <ReadWrapper>
+            <Circle isRead={item.is_read} />
+            <Title isRead={item.is_read}>
+              {item.is_read
+                ? 'Nhà tuyển dụng đã xem'
+                : 'Nhà tuyển dụng chưa xem'}
+            </Title>
+          </ReadWrapper>
         )}
       </FlexStyle>
-
-      <RenderExtend className="mobile-only" item={item} />
     </JobCardWrapper>
 
     {hasSplit && <Divider />}

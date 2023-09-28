@@ -160,7 +160,7 @@ export const ReadWrapper = styled.div`
 `;
 
 export const Circle = styled.div`
-  background-color: #078959;
+  background-color: ${props => (props.isRead ? '#078959' : '#BF1D28')};
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -170,5 +170,5 @@ export const Title = styled.div`
   font-size: 14px;
   font-weight: 400;
   line-height: 21px;
-  color: #078959;
+  color: ${props => (props.isRead ? '#078959' : '#BF1D28')};
 `;
