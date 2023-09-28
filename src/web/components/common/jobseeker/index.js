@@ -82,8 +82,6 @@ const Jobseeker = props => {
     }
   };
 
-  console.log(jobseeker);
-
   const getApplied = async () => {
     const resp = await classifiedServices.getApplied();
     if (resp.success) {
