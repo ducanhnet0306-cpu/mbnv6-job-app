@@ -5,7 +5,7 @@ export const JobCardWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: calc(50% - 8px);
-  padding: 16px;
+  padding: 16px 16px 8px 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
@@ -144,4 +144,31 @@ export const FavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 2;
   margin-left: auto;
+`;
+
+export const FlexStyle = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const ReadWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+`;
+
+export const Circle = styled.div`
+  background-color: #078959;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+`;
+
+export const Title = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #078959;
 `;

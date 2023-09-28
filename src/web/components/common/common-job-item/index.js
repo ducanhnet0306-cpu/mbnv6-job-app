@@ -11,37 +11,50 @@ import {
   FavoriteIconWrapper,
   JobItemExtra,
   ExtraItem,
-  Location
+  Location,
+  FlexStyle,
+  ReadWrapper,
+  Circle,
+  Title
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { Divider } from './style';
 import { ListingCover } from '../listing-cover';
 
-const CommonJobItem = ({ item, hasSplit, categoryConfig }) => (
+const CommonJobItem = ({ item, hasSplit, categoryConfig, isShowRead }) => (
   <>
     <JobCardWrapper>
-      <DesktopWrapper>
-        <CoverWrapper>
-          <ListingCover item={item} categoryConfig={categoryConfig} />
-        </CoverWrapper>
+      <FlexStyle>
+        <DesktopWrapper>
+          <CoverWrapper>
+            <ListingCover item={item} categoryConfig={categoryConfig} />
+          </CoverWrapper>
+          <Content>
+            <JobOverview>
+              <JobTitle>
+                <Link href={item.url}>{item.title}</Link>
+              </JobTitle>
+              <RecruiterName>
+                {item.recruiter_verified && (
+                  <img src="/icons/check-blue.svg" width={16} height={16} />
+                )}
+                <span>{item.recruiter_name}</span>
+              </RecruiterName>
+              <Salary>{item.price_display}</Salary>
+            </JobOverview>
+            <RenderExtend className="pc-only" item={item} />
+          </Content>
+        </DesktopWrapper>
 
-        <Content>
-          <JobOverview>
-            <JobTitle>
-              <Link href={item.url}>{item.title}</Link>
-            </JobTitle>
-            <RecruiterName>
-              {item.recruiter_verified && (
-                <img src="/icons/check-blue.svg" width={16} height={16} />
-              )}
-              <span>{item.recruiter_name}</span>
-            </RecruiterName>
-            <Salary>{item.price_display}</Salary>
-          </JobOverview>
-
-          <RenderExtend className="pc-only" item={item} />
-        </Content>
-      </DesktopWrapper>
+        {isShowRead && (
+          <>
+            <ReadWrapper>
+              <Circle />
+              <Title>Nhà tuyển dụng đã xem</Title>
+            </ReadWrapper>
+          </>
+        )}
+      </FlexStyle>
 
       <RenderExtend className="mobile-only" item={item} />
     </JobCardWrapper>

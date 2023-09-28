@@ -3,12 +3,19 @@ import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
 import { PageContainer } from './style';
 import JobseekerProfile from './profile';
-import { commonServices, jobseekerServices } from '@/services';
+import {
+  classifiedServices,
+  commonServices,
+  jobseekerServices
+} from '@/services';
 import { Container } from '../container';
 import { ViewProfileModal } from './view-profile';
+import SimilarJob from './similar-job';
+import Applied from './applied';
 import { EditInfoModal } from './edit-info';
 
-const Jobseeker = ({ citiesConfig }) => {
+const Jobseeker = props => {
+  const { categoryConfig, citiesConfig } = props;
   const {
     state: {
       user: { self }
@@ -18,18 +25,27 @@ const Jobseeker = ({ citiesConfig }) => {
 
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataResetPassword, setDataResetPassword] = useState(null);
-  const [jobseeker, setJobseeker] = useState({});
+  const [jobseeker, setJobseeker] = useState();
+  const [similar, setSimilar] = useState();
+  const [applied, setApplied] = useState();
   const [openView, setOpenView] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
 
   useEffect(() => {
     getJobSeeker();
+    getApplied();
   }, []);
 
   useEffect(() => {
     getJobConfig();
   }, []);
+
+  useEffect(() => {
+    if (jobseeker) {
+      getSimilar();
+    }
+  }, [jobseeker]);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -42,6 +58,36 @@ const Jobseeker = ({ citiesConfig }) => {
     const resp = await commonServices.getJobConfig();
     if (resp.success) {
       setJobConfig(resp.data);
+    }
+  };
+
+  const getSimilar = async () => {
+    const resp = await classifiedServices.getSimilars({
+      city_id: jobseeker.city_id,
+      district_id: jobseeker.district_id,
+      job_type: jobseeker.job_type,
+      price: jobseeker.price,
+      category_id: 2,
+      subcategory_id: 3
+    });
+
+    if (resp.success) {
+      let similar = resp.data;
+      const limit = 6;
+      if (similar.items.length > limit) {
+        similar.items.splice(limit);
+      }
+
+      setSimilar(similar);
+    }
+  };
+
+  console.log(jobseeker);
+
+  const getApplied = async () => {
+    const resp = await classifiedServices.getApplied();
+    if (resp.success) {
+      setApplied(resp.data);
     }
   };
 
@@ -90,6 +136,8 @@ const Jobseeker = ({ citiesConfig }) => {
         )}
 
         {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
+        <Applied items={applied?.items} categoryConfig={categoryConfig} />
+        <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
       </PageContainer>
     </Container>
   );

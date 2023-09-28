@@ -3,7 +3,7 @@ import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
 const JobseekerPage = props => {
-  return <Jobseeker citiesConfig={props.citiesConfig} />;
+  return <Jobseeker {...props} />;
 };
 
 JobseekerPage.config = {
@@ -39,6 +39,7 @@ JobseekerPage.getInitialProps = async () => {
   return {
     menuConfig,
     footer: commonConfig.footer,
+    categoryConfig: commonConfig.categories,
     citiesConfig: commonConfig.cities
   };
 };
