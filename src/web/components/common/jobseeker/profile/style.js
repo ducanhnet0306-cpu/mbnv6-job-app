@@ -31,11 +31,17 @@ export const Divider = styled.div`
   background-color: #dadcdf;
 `;
 
+export const ContentProfile = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+`;
+
 export const Profile = styled.div`
   display: flex;
   gap: 8px;
 
-  img.avatar {
+  .avatar {
     border-radius: 50%;
     width: 80px;
     height: 80px;
@@ -52,11 +58,17 @@ export const ProfileInfo = styled.div`
     font-weight: 700;
     line-height: 21px;
   }
+
+  ${device.down.lg`
+    gap: 2px;
+  `}
 `;
 
 export const BadgeWrapper = styled.div`
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 2px;
 `;
 
 export const JobStatus = styled.div`

@@ -64,10 +64,10 @@ const ModalContent = styled.div`
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
   position: relative;
-  height: 500px;
 
   ${device.down.lg`
     padding: 16px 12px;
+    margin-bottom: 74px;
   `}
 `;
 
@@ -288,6 +288,7 @@ export const EditInfoModal = ({
                 ))}
               </form>
             </ModalInputWrapper>
+
             <ModalFooter>
               <Button
                 type="submit"

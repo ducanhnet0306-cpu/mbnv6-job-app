@@ -7,11 +7,16 @@ export const ViewProfileContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+
+  ${device.down.lg`
+    margin-bottom: 76px;
+  `}
 `;
 
 export const Profile = styled.div`
   display: flex;
   gap: 8px;
+  align-items: center;
 
   img.avatar {
     border-radius: 50%;
@@ -23,7 +28,7 @@ export const Profile = styled.div`
 export const ProfileInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 
   .name {
     font-size: 14px;
@@ -97,7 +102,7 @@ export const GoodCandidate = styled.div`
 
 export const DateWrapper = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 16px;
 `;
 
 export const DateItem = styled.div`
@@ -121,8 +126,8 @@ export const DateItem = styled.div`
     background: url('/icons/clock.svg') center no-repeat;
   }
 
-  &.view .icon {
-    background: url('/icons/jobseeker-eye.svg') center no-repeat;
+  &.location .icon {
+    background: url('/icons/location.svg') center no-repeat;
   }
 `;
 
@@ -136,6 +141,19 @@ export const BlockWrapper = styled.div`
     font-weight: 700;
     line-height: 20px;
   }
+
+  ${device.down.lg`
+    .title {
+      font-size: 15px;
+    }
+  `}
+`;
+
+export const CopyIcon = styled.button`
+  background: url('/icons/copy.svg');
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
 `;
 
 export const Description = styled.div`
@@ -149,6 +167,17 @@ export const Description = styled.div`
     font-weight: 400;
     line-height: 20px;
     color: #808089;
+
+    &.verify::after {
+      content: 'Đã xác thực';
+      margin-left: 4px;
+      background-color: #078959;
+      border-radius: 4px;
+      padding: 4px;
+      color: #fff;
+      font-size: 10px;
+      line-height: 15px;
+    }
   }
 
   .value {
@@ -176,15 +205,14 @@ export const ModalFooter = styled.div`
   background-color: #ffffff;
   z-index: 999;
   border-top: solid 1px #ebebf0;
+  padding: 12px 16px 24px 16px;
 
   ${device.up.lg`
-    padding: 12px 16px 24px 16px;
     border-bottom-left-radius: 24px;
     border-bottom-right-radius: 24px;
   `}
   ${device.down.lg`
     width: 100%;
     position: fixed;
-    padding: 8px 8px 24px 8px;
   `}
 `;

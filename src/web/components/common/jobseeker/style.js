@@ -1,7 +1,13 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const PageContainer = styled.div`
   background-color: #fff;
-  margin: 32px 0 32px 0;
   border-radius: 8px;
+  padding: 16px;
+  margin: 32px 0;
+
+  ${device.down.lg`
+    margin: 0;
+  `}
 `;

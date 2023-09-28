@@ -3,6 +3,7 @@ import Modal from '../../modal';
 import {
   BadgeWrapper,
   BlockWrapper,
+  CopyIcon,
   DateItem,
   DateWrapper,
   Description,
@@ -21,6 +22,7 @@ import {
 } from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
+import { toast } from 'react-toastify';
 
 const ViewProfile = ({
   jobseeker,
@@ -32,11 +34,25 @@ const ViewProfile = ({
   const candidateStatus = getCandidateStatus(jobseeker.is_ready);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
 
+  const location =
+    jobseeker.district_id > 0
+      ? citiesConfig[jobseeker.district_id]?.name
+      : citiesConfig[jobseeker.city_id]?.name;
+
   const locations = jobseeker.locations?.map(l => citiesConfig[l]?.name);
+
+  const jobTypes = jobseeker.job_types?.map(
+    j => jobConfig.job_types.find(i => i.id === j)?.name
+  );
 
   const onEdit = () => {
     onEditProfile();
     onClose();
+  };
+
+  const onCopy = () => {
+    navigator.clipboard.writeText(jobseeker.phone);
+    toast.info('Đã sao chép số điện thoại');
   };
 
   return (
@@ -68,19 +84,32 @@ const ViewProfile = ({
             </BadgeWrapper>
 
             <DateWrapper>
+              <DateItem className="location">
+                <span className="icon" />
+                <span className="title">{location}</span>
+              </DateItem>
               <DateItem className="updated">
                 <span className="icon" />
                 <span className="title">{toVnDate(jobseeker.updated)}</span>
               </DateItem>
-              <DateItem className="view">
-                <span className="icon" />
-                <span className="title">
-                  {numberWithDots(jobseeker.view || 0)}
-                </span>
-              </DateItem>
             </DateWrapper>
           </ProfileInfo>
         </Profile>
+
+        <BlockWrapper>
+          <div className="title">Liên hệ với tôi qua</div>
+          <Description>
+            <span className="label verify">Số điện thoại</span>
+            <span className="value">
+              {jobseeker.phone}
+              <CopyIcon onClick={onCopy} />
+            </span>
+          </Description>
+          <Description>
+            <span className="label">Email</span>
+            <span className="value">{jobseeker.email}</span>
+          </Description>
+        </BlockWrapper>
 
         <BlockWrapper>
           <div className="title">Thông tin cá nhân của tôi</div>
@@ -92,7 +121,9 @@ const ViewProfile = ({
           <Description>
             <span className="label">Giới tính</span>
             <span className="value">
-              {jobConfig.jobseeker_gender[jobseeker.gender]?.name}
+              {jobConfig.jobseeker_gender
+                ? jobConfig.jobseeker_gender[jobseeker.gender]?.name
+                : ''}
             </span>
           </Description>
 
@@ -111,12 +142,23 @@ const ViewProfile = ({
               ))}
             </span>
           </Description>
+
+          <Description>
+            <span className="label">Ngành nghề ứng tuyển</span>
+            <span className="value tags">
+              {jobTypes.map(j => (
+                <span key={j} className="tag-item">
+                  {j}
+                </span>
+              ))}
+            </span>
+          </Description>
         </BlockWrapper>
 
         <BlockWrapper>
           <div className="title">Mong muốn về công việc của tôi</div>
           <Description>
-            <span className="label"></span>
+            <span className="label">Hình thức trả lương</span>
             <span className="value tags">
               <span className="tag-item">
                 {jobConfig.job_salary_type[jobseeker.salary_type]?.name}
@@ -151,7 +193,7 @@ const ViewProfile = ({
           {jobseeker.has_experience && (
             <>
               <Description>
-                <span className="label">Hình thức trả lương</span>
+                <span className="label"></span>
                 <span className="value">{jobseeker.old_company}</span>
               </Description>
 
@@ -163,8 +205,8 @@ const ViewProfile = ({
           )}
 
           <Description>
-            <span className="label">Quyền lợi mong muốn</span>
-            <span className="value">{jobseeker.benefits}</span>
+            <span className="label">Mô tả năng lực</span>
+            <span className="value">{jobseeker.skills}</span>
           </Description>
         </BlockWrapper>
       </ViewProfileContent>
@@ -189,7 +231,7 @@ export const ViewProfileModal = ({
     <Modal
       isActive
       setActive={onClose}
-      mobileFull
+      mobileFull={false}
       cssBody={`
         max-width: 522px;
       `}
@@ -198,7 +240,7 @@ export const ViewProfileModal = ({
           jobseeker={jobseeker}
           onClose={onClose}
           jobConfig={jobConfig}
-          cityConfig={citiesConfig}
+          citiesConfig={citiesConfig}
           onEditProfile={onEditProfile}
         />
       )}

@@ -3,6 +3,7 @@ import {
   ActionWrapper,
   BadgeWrapper,
   Content,
+  ContentProfile,
   DateItem,
   DateWrapper,
   Divider,
@@ -35,44 +36,52 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView }) => {
     }
   };
 
+  const renderDateRow = () => (
+    <DateWrapper>
+      <DateItem className="updated">
+        <span className="icon" />
+        <span className="title">{toVnDate(jobseeker.updated)}</span>
+      </DateItem>
+      <DateItem className="view">
+        <span className="icon" />
+        <span className="title">{numberWithDots(jobseeker.view || 0)}</span>
+      </DateItem>
+    </DateWrapper>
+  );
+
   return (
     <ProfileWrapper>
       <h3 className="title">Hồ sơ việc làm</h3>
 
       <Content>
-        <Profile>
-          <img alt="avatar" src={avatar} />
-          <ProfileInfo>
-            <h3 className="name">{jobseeker.full_name}</h3>
-            <BadgeWrapper>
-              <JobStatus
-                icon={candidateStatus.icon}
-                color={candidateStatus.color}
-              >
-                <span className="icon" />
-                <span className="name">{candidateStatus.name}</span>
-              </JobStatus>
+        <ContentProfile>
+          <Profile>
+            <div className="avatar">
+              <img alt="avatar" src={avatar} />
+            </div>
+            <ProfileInfo>
+              <h3 className="name">{jobseeker.full_name}</h3>
+              <BadgeWrapper>
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
 
-              <GoodCandidate>
-                <span className="icon" />
-                <span className="name">Hồ sơ tốt</span>
-              </GoodCandidate>
-            </BadgeWrapper>
+                <GoodCandidate>
+                  <span className="icon" />
+                  <span className="name">Hồ sơ tốt</span>
+                </GoodCandidate>
+              </BadgeWrapper>
 
-            <DateWrapper>
-              <DateItem className="updated">
-                <span className="icon" />
-                <span className="title">{toVnDate(jobseeker.updated)}</span>
-              </DateItem>
-              <DateItem className="view">
-                <span className="icon" />
-                <span className="title">
-                  {numberWithDots(jobseeker.view || 0)}
-                </span>
-              </DateItem>
-            </DateWrapper>
-          </ProfileInfo>
-        </Profile>
+              <div className="pc-only">{renderDateRow()}</div>
+            </ProfileInfo>
+          </Profile>
+
+          <div className="mobile-only">{renderDateRow()}</div>
+        </ContentProfile>
 
         <Divider />
 
@@ -90,6 +99,7 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView }) => {
             <Button
               variant={ButtonVariant.solidBlue}
               desktopSize="small"
+              mobileSize="small"
               onClick={onView}
             >
               Sửa hồ sơ

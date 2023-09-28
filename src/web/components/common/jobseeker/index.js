@@ -13,6 +13,8 @@ import { ViewProfileModal } from './view-profile';
 import SimilarJob from './similar-job';
 import Applied from './applied';
 import { EditInfoModal } from './edit-info';
+import { ResetPasswordModal } from './reset-password';
+import { Constant } from '@/resources';
 
 const Jobseeker = props => {
   const { categoryConfig, citiesConfig } = props;
@@ -35,10 +37,14 @@ const Jobseeker = props => {
   useEffect(() => {
     getJobSeeker();
     getApplied();
-  }, []);
-
-  useEffect(() => {
     getJobConfig();
+
+    const openPassword = storage.getCache(Constant.storageKey.open_password);
+    const dataResetPassword = storage.removeCache(
+      Constant.storageKey.data_reset_password
+    );
+    setOpenAddPassword(openPassword);
+    setDataResetPassword(dataResetPassword);
   }, []);
 
   useEffect(() => {

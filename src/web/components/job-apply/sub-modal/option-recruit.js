@@ -168,7 +168,7 @@ export const ModalOptionRecruit = props => {
     clearErrors,
     getValues
   } = props;
-  let value = getValues(itemActive.name);
+  let formValue = getValues(itemActive.name);
 
   const [options, setOptions] = useState([]);
   const [listFind, setListFind] = useState([]);
@@ -209,15 +209,29 @@ export const ModalOptionRecruit = props => {
     setListFind(listFinding);
   };
 
-  const getOption = value => {
+  const onSelect = option => {
     // TODO: Multiple values.
     if (itemActive.multiple) {
-      setValue(itemActive.name, [value]);
+      let newValues = [];
+      if (formValue.includes(option.id)) {
+        newValues = formValue.filter(i => i !== option.id);
+      } else {
+        newValues = [...formValue, option.id];
+      }
+      setValue(itemActive.name, newValues);
     } else {
-      setValue(itemActive.name, value);
+      setValue(itemActive.name, option.id);
     }
     clearErrors(itemActive.name);
     setActive(false);
+  };
+
+  const isActive = option => {
+    if (itemActive.multiple) {
+      return formValue?.includes(option.id);
+    } else {
+      return option.id === formValue;
+    }
   };
 
   return (
@@ -247,8 +261,8 @@ export const ModalOptionRecruit = props => {
                 {listFind.map((item, index) => (
                   <li
                     key={index}
-                    className={item.id == value && 'active'}
-                    onClick={() => getOption(item.id)}
+                    className={isActive(item) && 'active'}
+                    onClick={() => onSelect(item)}
                   >
                     {item.name}
                   </li>

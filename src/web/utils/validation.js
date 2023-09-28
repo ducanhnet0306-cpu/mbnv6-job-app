@@ -18,8 +18,13 @@ export const validationsPostings = (item, value) => {
   }
   if (item.is_required) {
     if (item.input_type === Constant.input_type.option_api) {
-      validation.validate = v =>
-        v > 0 || `Vui lòng chọn ${item.message || item.label}`;
+      if (item.multiple) {
+        validation.validate = v =>
+          v.length > 0 || `Vui lòng chọn ${item.message || item.label}`;
+      } else {
+        validation.validate = v =>
+          v > 0 || `Vui lòng chọn ${item.message || item.label}`;
+      }
     } else {
       validation.required = `Vui lòng ${
         item.input_type == Constant.posting.list
