@@ -13,10 +13,12 @@ import { Resources } from '@/resources';
 import { SplitLine } from '../common';
 import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
+import JobApply from '../job-apply';
 
 const PostSidebar = ({ detail }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
+  const [openApply, setOpenApply] = useState(false);
 
   useEffect(() => {
     if (detail.user_id > 0) {
@@ -53,13 +55,13 @@ const PostSidebar = ({ detail }) => {
     }
   };
 
-  const onApply = () => {};
+  const onApply = () => {
+    setOpenApply(true);
+  };
 
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
 
-  const avatar =
-    userInfo.image_url ??
-    `${Resources.icon.staticUrl}/images/avatar-default.png`;
+  const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
   const grouped = detail.allow_message && detail.allow_call;
@@ -100,6 +102,14 @@ const PostSidebar = ({ detail }) => {
           )}
         </PostSidebarButtonWrapper>
       </PostSidebarWrapper>
+
+      {openApply && (
+        <JobApply
+          isActive={openApply}
+          setActive={setOpenApply}
+          detail={detail}
+        />
+      )}
 
       <PostSidebarMobileWrapper grouped={grouped}>
         {detail.allow_message && <MessageButton>Nhắn tin</MessageButton>}

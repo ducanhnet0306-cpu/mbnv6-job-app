@@ -8,6 +8,7 @@ import {
   AddPostingButton
 } from './style';
 import { useAppContext } from 'context';
+import { Resources } from '@/resources';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -21,10 +22,11 @@ const TopbarUser = () => {
   } = useAppContext();
 
   if (authorized) {
+    const avatar = self.image_url || Resources.images.defaultAvatar;
     return (
       <UserWrapper>
         <span className="avatar">
-          <img src={self.image_url} alt="avatar" />
+          <img src={avatar} alt="avatar" />
         </span>
         <img src="/icons/chevron-down.svg" width="20px" height="20px" />
       </UserWrapper>

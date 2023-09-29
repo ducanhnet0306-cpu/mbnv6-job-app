@@ -6,6 +6,9 @@ import Header from './header';
 import ChatSupport from './footer/chat-support';
 import { useAppContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
+import { storage } from '@/browser/storage';
+import { userServices } from '@/services';
+import { userAction } from '@/context/actions/user-action';
 
 const Footer = dynamic(() => import('./footer'), { ssr: true });
 const Toast = dynamic(() => import('components/common/toast.js'), {
@@ -55,6 +58,21 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
+    if (dispatch) {
+      userServices.validToken().then(async resp => {
+        if (resp && resp.success) {
+          dispatch({
+            type: userAction.LOGIN,
+            payload: { self: { ...resp.data } }
+          });
+        } else {
+          storage.removeCache(Constant.storageKey.token);
+        }
+      });
+    }
   }, []);
 
   const memoizedFooter = useMemo(() => {

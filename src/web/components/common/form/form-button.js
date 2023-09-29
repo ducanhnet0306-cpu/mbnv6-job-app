@@ -93,6 +93,7 @@ const StyledButton = styled.button`
     right: 0;
     bottom: 0;
     margin: auto;
+    margin-right: 8px;
     border: 4px solid transparent;
     border-top-color: #ffffff;
     border-radius: 50%;
@@ -162,18 +163,54 @@ const SolidGreenButton = styled(StyledButton)`
   &:hover {
     background-color: #23a95db3;
   }
+
+  &:disabled {
+    border: none;
+    background-color: #48b977;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
+`;
+
+const disableSolidBlueCss = css`
+  opacity: 0.4;
+  background-color: #0671ca;
+  cursor: not-allowed;
+`;
+
+const SolidBlueButton = styled(StyledButton)`
+  background-color: var(--default);
+  color: var(--state-white);
+
+  &:hover:not(:disabled) {
+    background-color: #043c9a;
+    box-shadow: 0px 1px 2px 1px #00000029;
+  }
+
+  ${props => props.disabled && disableSolidBlueCss}
+`;
+
+const GhostButton = styled(StyledButton)`
+  border: none;
+  background-color: var(--state-white);
 `;
 
 export const ButtonVariant = {
   default: 'default',
   outline: 'outline',
-  solidGreen: 'solidGreen'
+  solidGreen: 'solidGreen',
+  solidBlue: 'solidBlue',
+  ghost: 'ghost'
 };
 
 const Buttons = {
   [ButtonVariant.default]: DefaultButton,
   [ButtonVariant.outline]: OutlineButton,
-  [ButtonVariant.solidGreen]: SolidGreenButton
+  [ButtonVariant.solidGreen]: SolidGreenButton,
+  [ButtonVariant.solidBlue]: SolidBlueButton,
+  [ButtonVariant.ghost]: GhostButton
 };
 
 export const Button = props => {
@@ -233,5 +270,6 @@ Button.defaultProps = {
   spinner: false,
   disabled: false,
   desktopSize: 'large',
-  mobileSize: 'large'
+  mobileSize: 'large',
+  type: 'button'
 };

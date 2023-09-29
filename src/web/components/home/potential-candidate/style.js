@@ -308,7 +308,7 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
   const location = citiesConfig[item.city_id]?.name || id;
   const jobNames = item.job_types?.map(i => getJobName(i)).join(', ');
 
-  const candidateStatus = getCandidateStatus(item.candidate_status);
+  const candidateStatus = getCandidateStatus(item.is_ready);
 
   return (
     <>

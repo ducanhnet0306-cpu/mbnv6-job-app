@@ -2,7 +2,6 @@ import { userAction } from '../actions/user-action';
 
 export const userInitialState = {
   user: {},
-  token: null,
   self: null,
   roles: [],
   setting: {},

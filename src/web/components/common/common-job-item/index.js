@@ -12,41 +12,55 @@ import {
   JobItemExtra,
   ExtraItem,
   Location,
-  BackgroundWrapper
+  BackgroundWrapper,
+  FlexStyle,
+  ReadWrapper,
+  Circle,
+  Title
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { Divider } from './style';
 import { ListingCover } from '../listing-cover';
 
-const CommonJobItem = ({ item, hasSplit, categoryConfig }) => (
+const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
   <>
     <JobCardWrapper>
-      <DesktopWrapper>
-        <BackgroundWrapper>
-          <CoverWrapper>
-            <ListingCover item={item} categoryConfig={categoryConfig} />
-          </CoverWrapper>
-        </BackgroundWrapper>
+      <FlexStyle>
+        <DesktopWrapper>
+          <BackgroundWrapper>
+            <CoverWrapper>
+              <ListingCover item={item} categoryConfig={categoryConfig} />
+            </CoverWrapper>
+          </BackgroundWrapper>
+          <Content>
+            <JobOverview>
+              <JobTitle>
+                <Link href={item.url}>{item.title}</Link>
+              </JobTitle>
+              <RecruiterName>
+                {item.recruiter_verified && (
+                  <img src="/icons/check-blue.svg" width={16} height={16} />
+                )}
+                <span>{item.recruiter_name}</span>
+              </RecruiterName>
+              <Salary>{item.price_display}</Salary>
+            </JobOverview>
+            <RenderExtend className="pc-only" item={item} />
+          </Content>
+        </DesktopWrapper>
+        <RenderExtend className="mobile-only" item={item} />
 
-        <Content>
-          <JobOverview>
-            <JobTitle>
-              <Link href={item.url}>{item.title}</Link>
-            </JobTitle>
-            <RecruiterName>
-              {item.recruiter_verified && (
-                <img src="/icons/check-blue.svg" width={16} height={16} />
-              )}
-              <span>{item.recruiter_name}</span>
-            </RecruiterName>
-            <Salary>{item.price_display}</Salary>
-          </JobOverview>
-
-          <RenderExtend className="pc-only" item={item} />
-        </Content>
-      </DesktopWrapper>
-
-      <RenderExtend className="mobile-only" item={item} />
+        {showIsRead && (
+          <ReadWrapper>
+            <Circle isRead={item.is_read} />
+            <Title isRead={item.is_read}>
+              {item.is_read
+                ? 'Nhà tuyển dụng đã xem'
+                : 'Nhà tuyển dụng chưa xem'}
+            </Title>
+          </ReadWrapper>
+        )}
+      </FlexStyle>
     </JobCardWrapper>
 
     {hasSplit && <Divider />}
