@@ -5,6 +5,8 @@ import { Constant, Resources } from 'resources';
 
 export const isBrowser = typeof window !== 'undefined';
 
+export const numberOnly = value => value.replace(/[^0-9]/g, '');
+
 export const bodyOverflow = active => {
   if (active) {
     document.body.style.setProperty('overflow', 'hidden');
@@ -90,16 +92,20 @@ export const numberWithDots = x => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 
-/** Get cover của bài đăng, nếu k tồn tại sẽ lấy cover mặc định. */
-export const extraListingCover = item => {
-  if (!item) return '';
-
-  let cover =
-    Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
-  if (item.covers?.length > 0) {
-    cover = item.covers[0];
+export const getListingCover = (item, categoryConfig) => {
+  let imgSrc;
+  let position = null;
+  let hasImg = false;
+  if (item.job_company_avatar) {
+    imgSrc = item.job_company_avatar;
+    hasImg = true;
+  } else {
+    const catId =
+      item.job_types?.length > 0 ? item.job_types[0] : item.subcategory_id;
+    position = categoryConfig[catId]?.pos;
   }
-  return cover;
+
+  return { imgSrc, position, hasImg };
 };
 
 /** Chỉ lấy những key liên quan job. */
@@ -185,3 +191,125 @@ export const convertObjectToParam = (records = {}) => {
 
 export const toastUnimplementFeature = () =>
   toast.info('Tính năng đang được phát triển');
+
+export const convertNumberToLetter = v => {
+  var arr = ['tỷ', 'triệu', 'ngàn', 'đồng'];
+  if (v <= 1000) return v + ' đồng';
+
+  var res = '';
+  var d = 0;
+  v = v / 1000;
+  // nghìn
+  d = v % 1000;
+
+  if (d > 0) {
+    res = parseInt(d) + ' ' + arr[2];
+    v = v - d;
+  }
+  // triệu
+  v = v / 1000;
+  d = v % 1000;
+  if (d > 0) {
+    res = d + ' ' + arr[1] + (res == '' ? '' : ' ') + res;
+    v = v - d;
+  }
+  // tỷ
+  d = v / 1000;
+  if (d > 0) {
+    res = d + ' ' + arr[0] + (res == '' ? '' : ' ') + res;
+  }
+  return res;
+};
+
+export const getCandidateStatus = is_ready => {
+  if (is_ready === true)
+    return {
+      id: 1,
+      name: 'Sẵn sàng đi làm ngay',
+      color: '#23A95D',
+      icon: '/icons/candidate-status-already.svg'
+    };
+
+  if (is_ready === false)
+    return {
+      id: 2,
+      name: 'Tôi cần thời gian chuẩn bị',
+      color: '#23A95D',
+      icon: '/icons/candidate-status-need-prepare.svg'
+    };
+
+  return {};
+};
+
+export function dataURItoBlob(dataURI) {
+  let byteString;
+  if (dataURI.split(',')[0].indexOf('base64') >= 0) {
+    byteString = atob(dataURI.split(',')[1]);
+  } else {
+    byteString = unescape(dataURI.split(',')[1]);
+  }
+  let mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+  let ia = new Uint8Array(byteString.length);
+  for (let i = 0; i < byteString.length; i++) {
+    ia[i] = byteString.charCodeAt(i);
+  }
+  return new Blob([ia], { type: mimeString });
+}
+
+const minAge = 18;
+const maxAge = 60;
+export const getBirthYears = () => {
+  const ages = [];
+  const currentYear = new Date().getFullYear();
+  for (let i = minAge; i <= maxAge; i++) {
+    const age = currentYear - i;
+    ages.push({ id: age, name: age.toString() });
+  }
+  return ages;
+};
+
+export const salaryFormat = (min = 0, max = 0, prefix = ' tháng') => {
+  if (min <= 0 && max <= 0) {
+    return '';
+  }
+
+  if (min > 0 && max > 0) {
+    return readSalary(min) + ' - ' + readSalary(max) + prefix;
+  } else if (min > 0) {
+    return 'Từ ' + readSalary(min) + prefix;
+  } else if (max > 0) {
+    return 'Đến ' + readSalary(max) + prefix;
+  }
+
+  return '';
+};
+
+const readSalary = money => {
+  const oneThousand = 1000;
+  const oneMilion = 1000000;
+  const oneBilion = 1000000000;
+
+  if (money < oneThousand) {
+    return money.ToString('N0');
+  }
+
+  if (money < oneMilion) {
+    // Case 999.999 làm tròn lên 1tr.
+    const thousands = money / oneThousand;
+    return thousands >= oneThousand
+      ? removeTrailDecimalZero(`${(money / oneMilion).toFixed(1)} triệu`)
+      : $`${thousands.toFixed(0)} nghìn`;
+  }
+
+  if (money < oneBilion) {
+    // Case 999.999.999 làm tròn lên 1 tỷ.
+    const milions = money / oneMilion;
+    return milions >= oneThousand
+      ? removeTrailDecimalZero(`${(money / oneBilion).toFixed(1)} tỷ`)
+      : removeTrailDecimalZero(`${(money / oneMilion).toFixed(1)} triệu`);
+  }
+
+  return removeTrailDecimalZero(`${(money / oneBilion).toFixed(1)} tỷ`);
+};
+
+const removeTrailDecimalZero = input => input.replace('.0', '');

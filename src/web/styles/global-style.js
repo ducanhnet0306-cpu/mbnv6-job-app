@@ -80,11 +80,13 @@ const GlobalStyle = createGlobalStyle`
   --solid-blue: #62b7ed;
   --solid-purple: #8384e3;
   --gray30: #ecedef;
+  --gray70: #64646D;
   --green-default: #23A95D;
   --blue70: #0B74E5;
   --blue-lightest: #EDF8FC;
   --bg-disabled: #0000001F;
   --text-disabled: #00000061;
+  --text-error: #BF1D28;
 }
 
 

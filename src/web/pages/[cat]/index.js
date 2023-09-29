@@ -105,7 +105,12 @@ ListingLevel1.getInitialProps = async ({ query }) => {
     };
   }
 
-  return { menuConfig, footer: commonConfig.footer, ...listingConfig };
+  return {
+    menuConfig,
+    footer: commonConfig.footer,
+    categoryConfig: commonConfig.categories,
+    ...listingConfig
+  };
 };
 
 export default ListingLevel1;

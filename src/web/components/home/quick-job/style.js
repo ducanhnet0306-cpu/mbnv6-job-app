@@ -116,15 +116,15 @@ const JobItemCount = styled.span`
 `;
 
 const BackgroundImage = styled.div`
-  width: 56px;
-  height: 56px;
-  background-image: url('/images/2-desktop.png');
+  width: 62px;
+  height: 62px;
+  background-image: url('/images/category-desktop.png');
   background-position: ${props => props.position};
 
   @media (max-width: ${size.lg}px) {
-    width: 48px;
-    height: 48px;
-    background-image: url('/images/2-mobile.png');
+    width: 42px;
+    height: 42px;
+    background-image: url('/images/category-mobile.png');
   }
 `;
 

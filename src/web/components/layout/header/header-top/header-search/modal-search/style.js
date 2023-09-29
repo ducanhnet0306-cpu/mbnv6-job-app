@@ -25,7 +25,7 @@ const InputSearchWrapper = styled.div`
 const TitleSearch = styled.div`
   position: relative;
   width: 100%;
-  color: #084ab9;
+  color: var(--default);
   font-size: 14px;
   font-weight: 400;
   line-height: 21px;

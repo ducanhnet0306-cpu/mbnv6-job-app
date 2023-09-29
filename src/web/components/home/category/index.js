@@ -7,7 +7,7 @@ const Category = () => {
   return (
     <Container>
       <CategoryWrapper>
-        <Link href="/viec-lam/viec-tim-nguoi">
+        <Link href={Resources.pages.listing}>
           <CardCategory className="job">
             <div className="icon-background" />
             <img src="/icons/category-3.svg" />
@@ -18,7 +18,7 @@ const Category = () => {
           </CardCategory>
         </Link>
 
-        <Link href={Resources.pages.candidates}>
+        <Link href={Resources.pages.jobseeker}>
           <CardCategory className="candidate">
             <div className="icon-background" />
             <img src="/icons/ho-so-ung-vien.svg" />

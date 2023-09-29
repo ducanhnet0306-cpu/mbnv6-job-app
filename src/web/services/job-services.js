@@ -1,3 +1,5 @@
-import { callApi } from './api';
+import { method, privateApi } from './api';
 
-export const jobServices = {};
+export const jobServices = {
+  jobApply: p => privateApi('/job/v1/candidates/apply', method.post, p)
+};

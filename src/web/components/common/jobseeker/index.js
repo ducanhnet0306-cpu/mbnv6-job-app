@@ -1,0 +1,159 @@
+import { storage } from '@/browser/storage';
+import { useAppContext } from '@/context';
+import { useEffect, useState } from 'react';
+import { PageContainer } from './style';
+import JobseekerProfile from './profile';
+import {
+  classifiedServices,
+  commonServices,
+  jobseekerServices
+} from '@/services';
+import { Container } from '../container';
+import { ViewProfileModal } from './view-profile';
+import SimilarJob from './similar-job';
+import Applied from './applied';
+import { EditInfoModal } from './edit-info';
+import { ResetPasswordModal } from './reset-password';
+import { Constant, Resources } from '@/resources';
+import { useRouter } from 'next/router';
+
+const Jobseeker = props => {
+  const { categoryConfig, citiesConfig } = props;
+  const {
+    state: {
+      user: { self }
+    },
+    dispatch
+  } = useAppContext();
+
+  const router = useRouter();
+
+  const [openAddPassword, setOpenAddPassword] = useState(false);
+  const [dataResetPassword, setDataResetPassword] = useState(null);
+  const [jobseeker, setJobseeker] = useState();
+  const [similar, setSimilar] = useState();
+  const [applied, setApplied] = useState();
+  const [openView, setOpenView] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
+  const [jobConfig, setJobConfig] = useState({});
+
+  useEffect(() => {
+    getJobSeeker();
+    getApplied();
+    getJobConfig();
+
+    const openPassword = storage.getCache(Constant.storageKey.open_password);
+    const dataResetPassword = storage.removeCache(
+      Constant.storageKey.data_reset_password
+    );
+    setOpenAddPassword(openPassword);
+    setDataResetPassword(dataResetPassword);
+  }, []);
+
+  useEffect(() => {
+    if (jobseeker) {
+      getSimilar();
+    }
+  }, [jobseeker]);
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      setJobseeker(resp.data);
+    } else {
+      router.replace(Resources.pages.createJobseeker);
+    }
+  };
+
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
+    }
+  };
+
+  const getSimilar = async () => {
+    const resp = await classifiedServices.getSimilars({
+      city_id: jobseeker.city_id,
+      district_id: jobseeker.district_id,
+      job_type: jobseeker.job_type,
+      price: jobseeker.price,
+      category_id: Constant.catId
+    });
+
+    if (resp.success) {
+      let similar = resp.data;
+      const limit = 6;
+      if (similar.items.length > limit) {
+        similar.items.splice(limit);
+      }
+
+      setSimilar(similar);
+    }
+  };
+
+  const getApplied = async () => {
+    const resp = await classifiedServices.getApplied({ offset: 0, limit: 4 });
+    if (resp.success) {
+      setApplied(resp.data);
+    }
+  };
+
+  const onCloseResetPassword = () => {
+    storage.removeCache(Constant.storageKey.open_password);
+    storage.removeCache(Constant.storageKey.data_reset_password);
+    setOpenAddPassword(false);
+    setDataResetPassword(null);
+  };
+
+  return (
+    <Container>
+      {openAddPassword && (
+        <ResetPasswordModal
+          data={dataResetPassword}
+          onClose={onCloseResetPassword}
+          dispatch={dispatch}
+        />
+      )}
+
+      <PageContainer>
+        {jobseeker && (
+          <JobseekerProfile
+            jobseeker={jobseeker}
+            reloadJobseeker={getJobSeeker}
+            onView={() => setOpenView(true)}
+          />
+        )}
+
+        {openView && (
+          <ViewProfileModal
+            jobseeker={jobseeker}
+            onClose={() => setOpenView(false)}
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            onEditProfile={() => setOpenEdit(true)}
+          />
+        )}
+
+        {openEdit && (
+          <EditInfoModal
+            onClose={() => setOpenEdit(false)}
+            jobConfig={jobConfig}
+            jobseeker={jobseeker}
+            self={self}
+            dispatch={dispatch}
+          />
+        )}
+
+        {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
+        {applied?.items.length > 0 && (
+          <Applied items={applied?.items} categoryConfig={categoryConfig} />
+        )}
+
+        <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
+      </PageContainer>
+    </Container>
+  );
+};
+
+export default Jobseeker;

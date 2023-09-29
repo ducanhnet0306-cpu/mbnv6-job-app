@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   InputPlaceholder,
-  InputSelect,
   InputWrapper,
   ModalFooter,
   ModalHeader
@@ -9,6 +8,7 @@ import {
 import { styled } from 'styled-components';
 import ModalMain from '..';
 import { device } from '@/styles/break-points';
+import { InputSelect } from '@/components/common/form';
 
 const ModalContent = styled.div`
   padding: 16px 16px;

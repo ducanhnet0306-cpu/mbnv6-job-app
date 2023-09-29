@@ -19,7 +19,7 @@ const FavoriteClassifiedIcon = ({ id, width, height }) => {
   const [liked, setLiked] = useState(false);
 
   useEffect(() => {
-    setLiked(favoriteClassifieds.includes(id));
+    setLiked(favoriteClassifieds?.includes(id));
   }, [favoriteClassifieds, id]);
 
   const onLike = () => {
@@ -54,7 +54,7 @@ const FavoriteCandidateIcon = ({ id, width, height }) => {
   const [liked, setLiked] = useState(false);
 
   useEffect(() => {
-    setLiked(favoriteCandidates.includes(id));
+    setLiked(favoriteCandidates?.includes(id));
   }, [favoriteCandidates, id]);
 
   const onLike = () => {
