@@ -117,7 +117,7 @@ const JobItemTitle = styled.span`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px; // border 1px.
     z-index: 5;
   }
 
