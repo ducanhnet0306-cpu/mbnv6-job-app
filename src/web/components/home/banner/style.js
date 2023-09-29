@@ -9,6 +9,12 @@ export const SlideWrapper = styled.div`
     border-radius: 16px;
     overflow: hidden;
   }
+
+  ${device.down.lg`
+    .slick-list {
+      border-radius: 0;
+    }
+  `}
 `;
 
 export const BannerItem = styled.div`
