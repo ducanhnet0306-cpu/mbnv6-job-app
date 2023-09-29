@@ -26,7 +26,8 @@ const CoverContainer = styled.div`
 
 const defaultCatCss = css`
   content: url('/images/thumbnail-desktop.png');
-  object-position: ${props => `-${props.position.x}px -${props.position.y}px`};
+  object-position: ${props =>
+    `-${props.position?.x}px -${props.position?.y}px`};
 
   ${device.down.lg`
     content: url('/images/thumbnail-mobile.png');
