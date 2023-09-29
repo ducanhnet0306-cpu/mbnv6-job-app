@@ -44,16 +44,16 @@ export const editInfoConfig = [
         message: 'giới tính',
         options: [
           {
-            id: 800,
+            id: 524,
             name: 'Nam'
           },
           {
-            id: 801,
+            id: 525,
             name: 'Nữ'
           },
           {
-            id: 802,
-            name: 'Khác'
+            id: 523,
+            name: 'Không muốn tiết lộ'
           }
         ]
       },

@@ -46,6 +46,8 @@ export const UploadWithRHF = React.forwardRef((props, ref) => {
   );
 });
 
+UploadWithRHF.displayName = 'UploadWithRHF';
+
 export const Upload = React.forwardRef((props, ref) => {
   const { label, tip, setFiles, files, disableBtn, setDisableBtn, maxFile } =
     props;
@@ -250,5 +252,7 @@ export const Upload = React.forwardRef((props, ref) => {
     </>
   );
 });
+
+Upload.displayName = 'Upload';
 
 export default Upload;
