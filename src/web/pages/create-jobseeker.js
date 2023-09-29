@@ -1,15 +1,21 @@
+import { Container } from '@/components/common';
 import CreateJobseekerStep from '@/components/create-jobseeker';
-import { Constant } from '@/resources';
-import { commonServices } from '@/services';
+import { Constant, Resources } from '@/resources';
+import { commonServices, jobseekerServices } from '@/services';
+import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 const CreateJobseeker = () => {
+  const router = useRouter();
+
   const [jobConfig, setJobConfig] = useState({});
+  const [checkingJobseeker, setCheckingJobseeker] = useState(true);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
+    getJobseeker();
   }, []);
 
   const getJobConfig = async () => {
@@ -19,9 +25,22 @@ const CreateJobseeker = () => {
     }
   };
 
+  const getJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      router.replace(Resources.pages.jobseeker);
+    } else {
+      setCheckingJobseeker(false);
+    }
+  };
+
   return (
     <>
-      <CreateJobseekerStep jobConfig={jobConfig} />
+      {checkingJobseeker ? (
+        <Container>loading...</Container>
+      ) : (
+        <CreateJobseekerStep jobConfig={jobConfig} />
+      )}
     </>
   );
 };

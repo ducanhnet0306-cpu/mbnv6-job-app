@@ -228,11 +228,12 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   const [activeOption, setActiveOption] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [openAddEmail, setOpenAddEmail] = useState(false);
-  const [isCandidate, setIsCandidate] = useState(false);
+  const [isUserExisted, setUserExisted] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
+  const [firstRender, setFirstRender] = useState(true);
 
   const has_experience = watch('has_experience');
 
@@ -246,13 +247,26 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   }, [has_experience]);
 
   useEffect(() => {
-    // Nếu user chưa tồn tại, cần reset password sau khi tạo mới.
-    let isOpenResetPassword = false;
-    if (!self) {
-      isOpenResetPassword = !isCandidate;
+    if (firstRender) {
+      setFirstRender(false);
+    } else {
+      if (isUserExisted) {
+        storage.removeCache(Constant.storageKey.open_password);
+        if (self) {
+          getJobseeker();
+        }
+      } else {
+        storage.setCache(Constant.storageKey.open_password, true);
+      }
     }
-    storage.setCache(Constant.storageKey.open_password, isOpenResetPassword);
-  }, [isCandidate]);
+  }, [isUserExisted, self]);
+
+  const getJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      redirectJobseeker();
+    }
+  };
 
   const openOptions = item => {
     setItemActive(item);
@@ -295,8 +309,12 @@ const CreateJobseekerStep = ({ jobConfig }) => {
     storage.setCache(Constant.storageKey.data_reset_password, data);
   };
 
+  const redirectJobseeker = () => {
+    router.replace(Resources.pages.jobseeker);
+  };
+
   if (addSuccess && counter === 0) {
-    router.push(Resources.pages.jobseeker);
+    redirectJobseeker();
   }
 
   if (addSuccess) {
@@ -436,7 +454,7 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           setDataAddPassword={onSetDataAddPassword}
-          setIsCandidate={setIsCandidate}
+          setUserExisted={setUserExisted}
           self={self}
           dispatch={dispatch}
         />

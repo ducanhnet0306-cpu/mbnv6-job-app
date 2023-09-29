@@ -18,7 +18,7 @@ const Applied = props => {
                   item={item}
                   hasSplit={index < items.length - 1}
                   categoryConfig={categoryConfig}
-                  isShowRead={true}
+                  showIsRead
                 />
               </>
             );

@@ -14,7 +14,8 @@ import SimilarJob from './similar-job';
 import Applied from './applied';
 import { EditInfoModal } from './edit-info';
 import { ResetPasswordModal } from './reset-password';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
+import { useRouter } from 'next/router';
 
 const Jobseeker = props => {
   const { categoryConfig, citiesConfig } = props;
@@ -24,6 +25,8 @@ const Jobseeker = props => {
     },
     dispatch
   } = useAppContext();
+
+  const router = useRouter();
 
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataResetPassword, setDataResetPassword] = useState(null);
@@ -55,8 +58,10 @@ const Jobseeker = props => {
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
-    if (resp.success) {
+    if (resp.success && resp.data) {
       setJobseeker(resp.data);
+    } else {
+      router.replace(Resources.pages.createJobseeker);
     }
   };
 
@@ -112,11 +117,13 @@ const Jobseeker = props => {
       )}
 
       <PageContainer>
-        <JobseekerProfile
-          jobseeker={jobseeker}
-          reloadJobseeker={getJobSeeker}
-          onView={() => setOpenView(true)}
-        />
+        {jobseeker && (
+          <JobseekerProfile
+            jobseeker={jobseeker}
+            reloadJobseeker={getJobSeeker}
+            onView={() => setOpenView(true)}
+          />
+        )}
 
         {openView && (
           <ViewProfileModal

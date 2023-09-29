@@ -122,7 +122,15 @@ const InputSearch = styled.input`
   margin-bottom: 10px;
 `;
 
-export const InputLocation = ({ errors, item, setValue, getValues }) => {
+/** Input name unique RHF. */
+const hiddenInputName = '_location';
+export const InputLocation = ({
+  errors,
+  item,
+  setValue,
+  getValues,
+  register
+}) => {
   const [cities, setCities] = useState([]);
   const [openDistrict, setOpenDistrict] = useState(false);
   const [citiesConfig, setCitiesConfig] = useState({});
@@ -140,8 +148,12 @@ export const InputLocation = ({ errors, item, setValue, getValues }) => {
   }, []);
 
   useEffect(() => {
+    const hiddenInputValue = district_id > 0 ? district_id : city_id;
+    setValue(hiddenInputName, hiddenInputValue);
+  }, [city_id, district_id]);
+
+  useEffect(() => {
     if (citiesConfig) {
-      const cities = [{ id: 0, name: 'Toàn quốc' }];
       const cityIds = citiesConfig['0']?.childs || [];
       cityIds.forEach(cityId => {
         cities.push(citiesConfig[cityId]);
@@ -218,7 +230,7 @@ export const InputLocation = ({ errors, item, setValue, getValues }) => {
     e?.preventDefault();
   };
 
-  const getActiveId = () => (openDistrict ? district_id : city_id);
+  const getIsActive = id => (openDistrict ? district_id : city_id) === id;
 
   const getInputValue = () => {
     if (district_id > 0) {
@@ -244,10 +256,22 @@ export const InputLocation = ({ errors, item, setValue, getValues }) => {
 
   const inputValue = getInputValue();
 
+  const getValidation = () => {
+    const validation = {};
+    if (item.is_required) {
+      validation.validate = v =>
+        v > 0 || `Vui lòng chọn ${item.message || item.label}`;
+    }
+    return validation;
+  };
+
   return (
     <>
-      <InputWrapper error={!!errors[item.name]}>
-        <InputPlaceholder isShow={inputValue != ''} error={!!errors[item.name]}>
+      <InputWrapper error={!!errors[hiddenInputName]}>
+        <InputPlaceholder
+          isShow={inputValue != ''}
+          error={!!errors[hiddenInputName]}
+        >
           {item.label}
           {item.is_required && <span>*</span>}
         </InputPlaceholder>
@@ -257,9 +281,11 @@ export const InputLocation = ({ errors, item, setValue, getValues }) => {
           arrowDown
         />
 
-        {errors[item.name] && (
-          <ErrorSpan>{errors[item.name].message}</ErrorSpan>
+        {errors[hiddenInputName] && (
+          <ErrorSpan>{errors[hiddenInputName].message}</ErrorSpan>
         )}
+
+        <input {...register(hiddenInputName, getValidation())} type="hidden" />
       </InputWrapper>
 
       <Modal
@@ -296,7 +322,7 @@ export const InputLocation = ({ errors, item, setValue, getValues }) => {
                 {listFind.map(item => (
                   <li
                     key={item.id}
-                    className={getActiveId() === item.id && 'active'}
+                    className={getIsActive(item.id) ? 'active' : ''}
                     onClick={() => onSelect(item)}
                   >
                     {item.name}
@@ -304,8 +330,6 @@ export const InputLocation = ({ errors, item, setValue, getValues }) => {
                 ))}
               </OptionsWrapper>
             </OptionsContent>
-
-            {/* {openCity ? renderCities() : renderDistricts()} */}
           </>
         )}
       />

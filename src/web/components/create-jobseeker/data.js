@@ -32,7 +32,7 @@ export const createJobseekerConfig = [
           id: 3,
           label: 'Địa chỉ',
           input_type: 'text',
-          is_required: false,
+          is_required: true,
           name: 'address',
           max_length: '200',
           is_max_length: true
@@ -198,7 +198,7 @@ export const createJobseekerConfig = [
           id: 2,
           input_type: 'group',
           label: 'Mô tả việc làm cũ',
-          render_condition: { field: 'has_experience', value: 'true' },
+          render_condition: { field: 'has_experience', value: true },
           items: [
             {
               id: 21,

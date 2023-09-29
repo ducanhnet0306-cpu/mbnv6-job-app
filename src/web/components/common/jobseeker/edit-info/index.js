@@ -324,7 +324,7 @@ export const EditInfoModal = ({
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           setDataAddPassword={() => void 0}
-          setIsCandidate={() => void 0}
+          setUserExisted={() => void 0}
           self={self}
           dispatch={dispatch}
         />

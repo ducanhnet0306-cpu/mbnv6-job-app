@@ -21,7 +21,7 @@ import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { Divider } from './style';
 import { ListingCover } from '../listing-cover';
 
-const CommonJobItem = ({ item, hasSplit, categoryConfig, isShowRead }) => (
+const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
   <>
     <JobCardWrapper>
       <FlexStyle>
@@ -47,7 +47,7 @@ const CommonJobItem = ({ item, hasSplit, categoryConfig, isShowRead }) => (
         </DesktopWrapper>
         <RenderExtend className="mobile-only" item={item} />
 
-        {isShowRead && (
+        {showIsRead && (
           <ReadWrapper>
             <Circle isRead={item.is_read} />
             <Title isRead={item.is_read}>
