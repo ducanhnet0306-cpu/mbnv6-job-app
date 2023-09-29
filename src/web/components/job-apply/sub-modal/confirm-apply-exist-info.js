@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { Resources } from 'resources';
 import { CloseIcon } from '../style';
-import { toVnDate } from '@/utils/common';
+import { getCandidateStatus, toVnDate } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 
 const ModalHeader = styled.div`
@@ -213,11 +213,7 @@ export const ConfirmApplyExistInfoModal = ({
   };
 
   const avatar = jobseeker?.avatar || Resources.images.defaultAvatar;
-  const candidateStatus = {
-    color: '#23A95D',
-    name: 'Sẵn sàng đi làm ngay',
-    icon: '/icons/candidate-status-already.svg'
-  };
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
 
   const missing_fields = jobseeker.missing_fields;
   let missingFieldCount = null;

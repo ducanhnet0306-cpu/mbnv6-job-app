@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
-import { commonValidations } from '@/utils/validation';
 
 export const InputItem = ({
   item,
@@ -38,6 +37,18 @@ export const InputItem = ({
     return item.id === formValue;
   };
 
+  const getValidation = () => {
+    const validation = {};
+
+    if (item.is_required) {
+      validation.validate = v =>
+        (v !== '' && v !== undefined && v !== null) ||
+        'Vui lòng chọn ' + (item.message || item.label);
+    }
+
+    return validation;
+  };
+
   return (
     <div>
       <Title>
@@ -58,7 +69,7 @@ export const InputItem = ({
       </InputItemWrapper>
       {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
 
-      <input {...register(item.name, commonValidations(item))} type="hidden" />
+      <input {...register(item.name, getValidation())} type="hidden" />
     </div>
   );
 };

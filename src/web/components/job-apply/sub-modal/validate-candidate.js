@@ -223,7 +223,7 @@ const RenderPhone = ({
   moveBack,
   setValueForm,
   setDataAddPassword,
-  setIsCandidate,
+  setUserExisted,
   clearErrorsForm,
   self,
   dispatch
@@ -240,7 +240,7 @@ const RenderPhone = ({
   const [captcha, setCaptcha] = useState('');
   const [step, setStep] = useState(verifyPhoneSteps.input);
   const [disableButton, setDisableButton] = useState(false);
-  const [candidate, setCandidate] = useState(false);
+  const [isCandidate, setIsCandidate] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
 
   const onChangePhone = value => {
@@ -251,8 +251,12 @@ const RenderPhone = ({
     checkPhoneExist(data.phone);
   };
 
-  const onLoginSuccess = async token => {
+  const onLoginSuccess = token => {
     storage.setCache(Constant.storageKey.token, token);
+    getSelf();
+  };
+
+  const getSelf = async () => {
     const resp = await userServices.getSelf();
     if (resp.success) {
       dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
@@ -275,7 +279,7 @@ const RenderPhone = ({
         });
       } else {
         sendOtp(phone, resp.data);
-        setCandidate(resp.data);
+        setIsCandidate(resp.data);
       }
     }
 
@@ -303,7 +307,7 @@ const RenderPhone = ({
       captcha,
       phone: getValues('phone'),
       is_register: true,
-      is_candidate: candidate
+      is_candidate: isCandidate
     });
     if (res.success) {
       resetCounter(60);
@@ -341,9 +345,10 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
-      // TODO: Get self after add new phone.
       setValueForm(item.name, data.phone);
+      setUserExisted(true);
       clearErrorsForm(item.name);
+      await getSelf();
       moveBack();
     } else {
       toast.error(resp.error.message);
@@ -362,7 +367,7 @@ const RenderPhone = ({
 
     if (resp.success) {
       setValueForm(item.name, data.phone);
-      setIsCandidate(resp.data.is_exists_candidate);
+      setUserExisted(resp.data.is_exists_candidate);
       onLoginSuccess(resp.data.access_token);
       setDataAddPassword({
         otp: data.otp,
@@ -479,7 +484,7 @@ export const AddPhoneModal = props => {
     item,
     setValueForm,
     setDataAddPassword,
-    setIsCandidate,
+    setUserExisted,
     clearErrorsForm,
     self,
     dispatch
@@ -495,7 +500,7 @@ export const AddPhoneModal = props => {
             moveBack={() => setActive(false)}
             setValueForm={setValueForm}
             setDataAddPassword={setDataAddPassword}
-            setIsCandidate={setIsCandidate}
+            setUserExisted={setUserExisted}
             clearErrorsForm={clearErrorsForm}
             self={self}
             dispatch={dispatch}

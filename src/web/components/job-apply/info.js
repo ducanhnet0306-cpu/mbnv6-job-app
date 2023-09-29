@@ -161,7 +161,7 @@ export const InputRender = props => {
             />
           ),
           validate: <InputValidate {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} inputValue={inputValue} />,
+          option_api: <OptionApi {...props} />,
           range: <InputRange {...item} control={props.control} />,
           radio: <InputRadio {...item} control={props.control} />
         }[item.input_type]
@@ -186,7 +186,7 @@ const JobApplyInfo = props => {
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [openAddEmail, setOpenAddEmail] = useState(false);
   const [isQuit, setIsQuit] = useState(false);
-  const [isCandidate, setIsCandidate] = useState(false);
+  const [isUserExisted, setUserExisted] = useState(false);
   const [openApplyExistInfo, setOpenApplyExistInfo] = useState(false);
   const [uid, setUID] = useState('');
   const [openEditInfo, setOpenEditInfo] = useState(false);
@@ -213,10 +213,10 @@ const JobApplyInfo = props => {
   }, []);
 
   useEffect(() => {
-    if (isCandidate) {
+    if (isUserExisted) {
       getJobSeeker();
     }
-  }, [isCandidate]);
+  }, [isUserExisted]);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -251,8 +251,8 @@ const JobApplyInfo = props => {
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
       toast.success(res.data.message);
-      // Nếu k phải ứng viên đã tồn tại -> là user mới cần mở form nhập mật khẩu.
-      onClose(!isCandidate);
+      // Nếu k phải user đã tồn tại -> là user mới cần mở form nhập mật khẩu.
+      onClose(!isUserExisted);
     } else {
       toast.error(res.error.message);
     }
@@ -355,7 +355,7 @@ const JobApplyInfo = props => {
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           setDataAddPassword={setDataAddPassword}
-          setIsCandidate={setIsCandidate}
+          setUserExisted={setUserExisted}
           self={self}
           dispatch={dispatch}
         />

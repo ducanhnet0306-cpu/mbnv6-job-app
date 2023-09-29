@@ -261,7 +261,7 @@ export const ModalOptionRecruit = props => {
                 {listFind.map((item, index) => (
                   <li
                     key={index}
-                    className={isActive(item) && 'active'}
+                    className={isActive(item) ? 'active' : ''}
                     onClick={() => onSelect(item)}
                   >
                     {item.name}
