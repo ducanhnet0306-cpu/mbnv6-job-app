@@ -153,17 +153,6 @@ export const toVnDate = (dateString, noDay) => {
   return dd + '/' + mm + '/' + yyyy;
 };
 
-export const getGender = gender => {
-  switch (gender) {
-    case 0:
-      return 'Nam';
-    case 1:
-      return 'Nữ';
-    default:
-      return 'Khác';
-  }
-};
-
 // Remove Accents VietNamese
 // Ex : Nguyễn Văn Cỏ => Nguyen Van Co
 export const removeAccents = str => {
