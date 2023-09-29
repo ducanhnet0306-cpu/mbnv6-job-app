@@ -17,13 +17,20 @@ import SEO from '../common/seo';
 import ListingTag from './tag';
 import ListingLink from './link';
 import Filter from './filter';
-import { classifiedServices, filterServices, getApiResp } from '@/services';
+import {
+  classifiedServices,
+  filterServices,
+  getApiResp,
+  jobseekerServices
+} from '@/services';
 import {
   convertObjectToObjectByID,
   convertObjectToParam
 } from '@/utils/common';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
+import { JobseekerBox } from './jobseeker';
+import { useAppContext } from '@/context';
 
 const propTypes = {
   /** Filter values. */
@@ -45,6 +52,12 @@ const getUrl = f => {
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const {
     filterValues,
@@ -82,6 +95,7 @@ const ListingBase = props => {
   );
 
   const [loading, setLoading] = useState(false);
+  const [jobseeker, setJobseeker] = useState(null);
 
   useEffect(() => {
     if (props.id && props.id !== currentId) {
@@ -95,6 +109,17 @@ const ListingBase = props => {
       setCurrentFilterValues(filterValues);
     }
   }, [props.id]);
+
+  useEffect(() => {
+    getJobSeeker();
+  }, []);
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success) {
+      setJobseeker(resp.data);
+    }
+  };
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList.total > 0;
@@ -194,6 +219,10 @@ const ListingBase = props => {
               </>
             ) : (
               <>
+                {isMobile && jobseeker && (
+                  <JobseekerBox jobseeker={jobseeker} />
+                )}
+
                 <ListingPosting
                   classifieds={classifiedList.items}
                   similars={classifiedList.similars}
@@ -208,12 +237,14 @@ const ListingBase = props => {
                   filterConfig={filterConfig}
                   onChangeSort={onChangeSort}
                   categoryConfig={categoryConfig}
+                  jobseeker={jobseeker}
                 />
               </>
             )}
           </ListingMain>
 
           <ListingSidebar>
+            {jobseeker && <JobseekerBox jobseeker={jobseeker} />}
             <ListingQuickLink quicklink={quickLinks} />
           </ListingSidebar>
         </ListingContent>

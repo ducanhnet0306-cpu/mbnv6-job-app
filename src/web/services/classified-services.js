@@ -1,5 +1,5 @@
 import query from 'query-string';
-import { publicApi } from './api';
+import { privateApi, publicApi } from './api';
 import { getCache } from './cache';
 
 export const classifiedServices = {
@@ -12,11 +12,14 @@ export const classifiedServices = {
     return getCache(url, () => publicApi(url));
   },
   getSpecials: p => {
-    const url = `/listing/v1/classifieds/special?site_id=3&${query.stringify(p)}`;
+    const url = `/listing/v1/classifieds/special?site_id=3&${query.stringify(
+      p
+    )}`;
     return getCache(url, () => publicApi(url));
   },
   getDetail: p => {
-    const url = `/listing/v1/classifieds/${p.id}/job`;
+    // const url = `/listing/v1/classifieds/${p.id}/job`;
+    const url = `/job/v1/classifieds/${p.id}/detail`;
     return getCache(url, () => publicApi(url));
   },
   getSimilars: p => {
@@ -59,5 +62,7 @@ export const classifiedServices = {
   getLatestJobs: () => {
     const url = `/job/v1/classifieds/latest`;
     return getCache(url, () => publicApi(url));
-  }
+  },
+  getApplied: p =>
+    privateApi(`/job/v1/classifieds/applied-listing?${query.stringify(p)}`)
 };

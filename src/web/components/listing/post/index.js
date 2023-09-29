@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -69,7 +69,8 @@ const ListingPosting = ({
   filterConfig,
   sortBy,
   onChangeSort,
-  categoryConfig
+  categoryConfig,
+  jobseeker
 }) => {
   const [sorts, setSorts] = useState(SortItems);
 
@@ -119,7 +120,7 @@ const ListingPosting = ({
         ))}
       </JobListWrapper>
 
-      <QuickLinkCreateCV />
+      {!jobseeker && <QuickLinkCreateCV />}
 
       <JobListWrapper>
         {restClassifieds.map(item => (
