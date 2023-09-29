@@ -1,3 +1,4 @@
+import { Constant } from '@/resources';
 import { getBirthYears } from '@/utils/common';
 
 export const applyJobConfig = [
@@ -43,20 +44,7 @@ export const applyJobConfig = [
         is_required: true,
         name: 'gender',
         message: 'giới tính',
-        options: [
-          {
-            id: 524,
-            name: 'Nam'
-          },
-          {
-            id: 525,
-            name: 'Nữ'
-          },
-          {
-            id: 523,
-            name: 'Không muốn tiết lộ'
-          }
-        ]
+        dataSources: { from: Constant.dataSources.job_config, name: 'gender' }
       },
       {
         id: 11,
@@ -99,32 +87,10 @@ export const applyJobConfig = [
         is_required: true,
         name: 'experience',
         message: 'kinh nghiệm',
-        options: [
-          {
-            id: 601,
-            name: 'Không có'
-          },
-          {
-            id: 602,
-            name: '1-2 năm'
-          },
-          {
-            id: 603,
-            name: '2-3 năm'
-          },
-          {
-            id: 604,
-            name: '3-5 năm'
-          },
-          {
-            id: 605,
-            name: '5-10 năm'
-          },
-          {
-            id: 606,
-            name: '> 10 năm'
-          }
-        ]
+        dataSources: {
+          from: Constant.dataSources.job_config,
+          name: 'experience'
+        }
       },
       {
         id: 9,
@@ -133,32 +99,10 @@ export const applyJobConfig = [
         is_required: true,
         name: 'education',
         message: 'trình độ học vấn',
-        options: [
-          {
-            id: 510,
-            name: 'Trung học'
-          },
-          {
-            id: 511,
-            name: 'Trung cấp/Nghề'
-          },
-          {
-            id: 512,
-            name: 'Cao đẳng'
-          },
-          {
-            id: 513,
-            name: 'Đại học'
-          },
-          {
-            id: 514,
-            name: 'Sau đại học'
-          },
-          {
-            id: 515,
-            name: 'Khác'
-          }
-        ]
+        dataSources: {
+          from: Constant.dataSources.job_config,
+          name: 'education'
+        }
       },
       {
         id: 10,
@@ -244,20 +188,7 @@ export const editExistInfoConfig = [
         is_required: true,
         name: 'gender',
         message: 'giới tính',
-        options: [
-          {
-            id: 524,
-            name: 'Nam'
-          },
-          {
-            id: 525,
-            name: 'Nữ'
-          },
-          {
-            id: 523,
-            name: 'Không muốn tiết lộ'
-          }
-        ]
+        dataSources: { from: Constant.dataSources.job_config, name: 'gender' }
       },
       {
         id: 5,
@@ -266,32 +197,10 @@ export const editExistInfoConfig = [
         is_required: true,
         name: 'education',
         message: 'trình độ học vấn',
-        options: [
-          {
-            id: 510,
-            name: 'Trung học'
-          },
-          {
-            id: 511,
-            name: 'Trung cấp/Nghề'
-          },
-          {
-            id: 512,
-            name: 'Cao đẳng'
-          },
-          {
-            id: 513,
-            name: 'Đại học'
-          },
-          {
-            id: 514,
-            name: 'Sau đại học'
-          },
-          {
-            id: 515,
-            name: 'Khác'
-          }
-        ]
+        dataSources: {
+          from: Constant.dataSources.job_config,
+          name: 'education'
+        }
       }
     ]
   },
@@ -394,32 +303,10 @@ export const editExistInfoConfig = [
         is_required: true,
         name: 'experience',
         message: 'kinh nghiệm',
-        options: [
-          {
-            id: 601,
-            name: 'Không có'
-          },
-          {
-            id: 602,
-            name: '1-2 năm'
-          },
-          {
-            id: 603,
-            name: '2-3 năm'
-          },
-          {
-            id: 604,
-            name: '3-5 năm'
-          },
-          {
-            id: 605,
-            name: '5-10 năm'
-          },
-          {
-            id: 606,
-            name: '> 10 năm'
-          }
-        ]
+        dataSources: {
+          from: Constant.dataSources.job_config,
+          name: 'experience'
+        }
       },
       {
         id: 10,
