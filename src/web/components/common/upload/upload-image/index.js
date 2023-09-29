@@ -22,4 +22,6 @@ const UploadImage = React.forwardRef((props, ref) => {
   );
 });
 
+UploadImage.displayName = 'UploadImage';
+
 export default UploadImage;
