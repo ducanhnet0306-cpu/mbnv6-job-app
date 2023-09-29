@@ -1,5 +1,4 @@
-import { FavoriteClassifiedIcon } from '@/components/common';
-import { Resources } from '@/resources';
+import { FavoriteClassifiedIcon, ListingCover } from '@/components/common';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { css, styled } from 'styled-components';
@@ -140,30 +139,19 @@ const FavoriteIconWrapper = styled.div`
   z-index: 5;
 `;
 
-const Cover = styled.div`
+const CoverContainer = styled.div`
   position: relative;
-  border: solid 1px transparent;
-  background-clip: padding-box;
   border-radius: 2px;
   width: 172px;
   height: 138px;
+  background: linear-gradient(180deg, #ffcc21 0%, #ffc400 71.55%);
+  padding: 1px;
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    margin: -1px;
-    background-image: linear-gradient(#ffcc21, #ffc400);
-    border-radius: inherit;
-  }
-
-  img.cover {
+  .bgr-img {
     width: 100%;
     height: 100%;
-    position: relative;
-    z-index: 3;
-    border-radius: 2px;
+    background-color: #fff;
+    border-radius: inherit;
   }
 
   ${device.down.lg`
@@ -253,53 +241,47 @@ const TimeAndLocationItem = styled.div`
   }
 `;
 
-export const SpecialJobItem = ({ item, categoryConfig }) => {
-  let imgSrc = '';
-  if (item.covers && item.covers.length > 0) {
-    imgSrc = item.covers[0];
-  } else {
-    imgSrc =
-      Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
-  }
-  return (
-    <JobCardWrapper>
-      <SpecialBadge>
-        <span>Nổi bật</span>
-        <img src="/icons/special-job.svg" width={18} height={18} />
-      </SpecialBadge>
+export const SpecialJobItem = ({ item, categoryConfig }) => (
+  <JobCardWrapper>
+    <SpecialBadge>
+      <span>Nổi bật</span>
+      <img src="/icons/special-job.svg" width={18} height={18} />
+    </SpecialBadge>
 
-      <Cover>
-        <FavoriteIconWrapper>
-          <FavoriteClassifiedIcon id={item.id} />
-        </FavoriteIconWrapper>
-        <img className="cover" src={imgSrc} alt="cover" />
-      </Cover>
+    <CoverContainer>
+      <FavoriteIconWrapper>
+        <FavoriteClassifiedIcon id={item.id} />
+      </FavoriteIconWrapper>
 
-      <Content>
-        <JobTitle>
-          <Link href={item.url}>
-            <span>{item.title}</span>
-          </Link>
-        </JobTitle>
+      <div className="bgr-img">
+        <ListingCover item={item} categoryConfig={categoryConfig} />
+      </div>
+    </CoverContainer>
 
-        {item.recruiter_name && (
-          <RecruiterName>{item.recruiter_name}</RecruiterName>
-        )}
+    <Content>
+      <JobTitle>
+        <Link href={item.url}>
+          <span>{item.title}</span>
+        </Link>
+      </JobTitle>
 
-        <Salary>{item.price_display}</Salary>
+      {item.recruiter_name && (
+        <RecruiterName>{item.recruiter_name}</RecruiterName>
+      )}
 
-        <TimeAndLocationWrapper>
-          <TimeAndLocationItem>
-            <img src="/icons/clock.svg" width={16} height={16} />
-            <span>{item.publish_display}</span>
-          </TimeAndLocationItem>
+      <Salary>{item.price_display}</Salary>
 
-          <TimeAndLocationItem>
-            <img src="/icons/location.svg" width={16} height={16} />
-            <span>{item.location}</span>
-          </TimeAndLocationItem>
-        </TimeAndLocationWrapper>
-      </Content>
-    </JobCardWrapper>
-  );
-};
+      <TimeAndLocationWrapper>
+        <TimeAndLocationItem>
+          <img src="/icons/clock.svg" width={16} height={16} />
+          <span>{item.publish_display}</span>
+        </TimeAndLocationItem>
+
+        <TimeAndLocationItem>
+          <img src="/icons/location.svg" width={16} height={16} />
+          <span>{item.location}</span>
+        </TimeAndLocationItem>
+      </TimeAndLocationWrapper>
+    </Content>
+  </JobCardWrapper>
+);

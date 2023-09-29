@@ -17,23 +17,57 @@ import SEO from '../common/seo';
 import ListingTag from './tag';
 import ListingLink from './link';
 import Filter from './filter';
-import { classifiedServices, filterServices, getApiResp } from '@/services';
+import {
+  classifiedServices,
+  filterServices,
+  getApiResp,
+  jobseekerServices
+} from '@/services';
 import {
   convertObjectToObjectByID,
   convertObjectToParam
 } from '@/utils/common';
 import { useRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import { JobseekerBox } from './jobseeker';
+import { useAppContext } from '@/context';
+
+const propTypes = {
+  /** Filter values. */
+  filterValues: PropTypes.object,
+  /** Danh sách tin đăng có phân trang. */
+  classified: PropTypes.object,
+  /** Tin nổi bật có phân trang */
+  specials: PropTypes.object,
+  /** Filter config. */
+  filterConfig: PropTypes.object,
+  /** Category config. */
+  categoryConfig: PropTypes.object
+};
 
 const getUrl = f => {
-  return f.url + (f.query !== '' && !f.filters.tag_id ? '?' + f.query : '');
+  return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
 
-  const { filterValues, classified, quicklink, specials, seo, filterConfig } =
-    props;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const {
+    filterValues,
+    classified,
+    quicklink,
+    specials,
+    seo,
+    filterConfig,
+    categoryConfig
+  } = props;
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
@@ -61,6 +95,7 @@ const ListingBase = props => {
   );
 
   const [loading, setLoading] = useState(false);
+  const [jobseeker, setJobseeker] = useState(null);
 
   useEffect(() => {
     if (props.id && props.id !== currentId) {
@@ -74,6 +109,17 @@ const ListingBase = props => {
       setCurrentFilterValues(filterValues);
     }
   }, [props.id]);
+
+  useEffect(() => {
+    getJobSeeker();
+  }, []);
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success) {
+      setJobseeker(resp.data);
+    }
+  };
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList.total > 0;
@@ -158,23 +204,25 @@ const ListingBase = props => {
 
         <ListingContent>
           <ListingMain>
-            {showTags && <ListingTag items={currentFilterValues.tags} />}
+            {/* {showTags && <ListingTag items={currentFilterValues.tags} />} */}
 
-            {showLinks && (
-              <ListingLink
-                items={currentFilterValues.links}
-                filters={currentFilterValues.filters}
-              />
-            )}
+            {/* {showLinks && <ListingLink items={currentFilterValues.links} />} */}
 
             {empty ? (
               <>
                 <ClassifiedNote status="empty" />
                 <SpecialJob specials={specialList.items} />
-                <Similar similars={classifiedList.similars} />
+                <Similar
+                  similars={classifiedList.similars}
+                  categoryConfig={categoryConfig}
+                />
               </>
             ) : (
               <>
+                {isMobile && jobseeker && (
+                  <JobseekerBox jobseeker={jobseeker} />
+                )}
+
                 <ListingPosting
                   classifieds={classifiedList.items}
                   similars={classifiedList.similars}
@@ -188,12 +236,15 @@ const ListingBase = props => {
                   }
                   filterConfig={filterConfig}
                   onChangeSort={onChangeSort}
+                  categoryConfig={categoryConfig}
+                  jobseeker={jobseeker}
                 />
               </>
             )}
           </ListingMain>
 
           <ListingSidebar>
+            {jobseeker && <JobseekerBox jobseeker={jobseeker} />}
             <ListingQuickLink quicklink={quickLinks} />
           </ListingSidebar>
         </ListingContent>
@@ -207,6 +258,8 @@ const ListingBase = props => {
     </>
   );
 };
+
+ListingBase.propTypes = propTypes;
 
 ListingBase.defaultProps = {
   classified: { total: 0, items: [] },

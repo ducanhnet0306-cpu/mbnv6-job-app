@@ -51,3 +51,17 @@ export const SearchContainer = styled.div`
     top: 45px;
   `}
 `;
+
+export const TitleSearch = styled.div`
+  position: relative;
+  padding: 8px 16px;
+  width: 100%;
+  color: var(--default);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+
+  span {
+    font-weight: 700;
+  }
+`;

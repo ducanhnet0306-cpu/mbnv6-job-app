@@ -1,0 +1,478 @@
+import { useEffect, useRef, useState } from 'react';
+import { createJobseekerConfig } from './data';
+import {
+  Content,
+  Divider,
+  GroupWrapper,
+  RequiredTip,
+  StepButtonWrapper,
+  StepContent,
+  StepContentWrapper,
+  StepWrapper,
+  SuccessWrapper
+} from './style';
+import {
+  InputArea,
+  InputEmail,
+  InputItem,
+  InputLocation,
+  InputOption,
+  InputPhone,
+  InputRadio,
+  InputRange,
+  InputText,
+  OptionApi
+} from '../common/recruit';
+import { Constant, Resources } from '@/resources';
+import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
+import { Button, ButtonVariant } from '../common/form';
+import {
+  AddEmailModal,
+  AddPhoneModal
+} from '../job-apply/sub-modal/validate-candidate';
+import { useAppContext } from '@/context';
+import { useForm } from 'react-hook-form';
+import { UploadWithRHF } from '../common';
+import { jobseekerServices } from '@/services';
+import { useCountdown } from '@/hooks/useCountdown';
+import { useRouter } from 'next/router';
+import { toast } from 'react-toastify';
+import { storage } from '@/browser/storage';
+
+const UploadStep = ({ getValues, setValue, input, onNext }) => {
+  const uploadInput = input.items[0];
+  const avatar = getValues(uploadInput.name);
+
+  const ref = useRef();
+
+  const onIgnore = () => {
+    setValue(uploadInput.name, '');
+    onNext();
+  };
+
+  return (
+    <>
+      <Content>
+        <h3 className="label">{input.label}</h3>
+        <p className="tip">{input.tip}</p>
+
+        <UploadWithRHF
+          setValue={setValue}
+          name={uploadInput.name}
+          maxFile={1}
+          ref={ref}
+        />
+      </Content>
+
+      <StepButtonWrapper>
+        {avatar ? (
+          <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
+            Tiếp tục
+          </Button>
+        ) : (
+          <Button
+            onClick={() => ref.current?.click()}
+            variant={ButtonVariant.solidBlue}
+          >
+            Thêm ảnh đại diện
+          </Button>
+        )}
+
+        <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
+          Bỏ qua, tôi sẽ làm sau
+        </Button>
+      </StepButtonWrapper>
+    </>
+  );
+};
+
+const InputGroup = props => {
+  const { item, getValues } = props;
+
+  const checkRenderCondition = () => {
+    let isRender = false;
+    const { field, value } = item.render_condition;
+    const values = getValues();
+    if (values[field] === value) {
+      isRender = true;
+    }
+    return isRender;
+  };
+
+  if (item.render_condition && !checkRenderCondition()) {
+    return null;
+  }
+
+  return (
+    <GroupWrapper>
+      <h3 className="label">{item.label}</h3>
+      {item.items.map(item => (
+        <InputRender
+          key={item.id}
+          item={item}
+          errors={props.errors}
+          setValue={props.setValue}
+          getValues={getValues}
+          clearErrors={props.clearErrors}
+          register={props.register}
+          openOptions={props.openOptions}
+          control={props.control}
+          jobConfig={props.jobConfig}
+          hiddenFields={props.hiddenFields}
+        />
+      ))}
+    </GroupWrapper>
+  );
+};
+
+const InputRender = props => {
+  const { item, jobConfig, getValues } = props;
+
+  const valueForm = getValues(item.name);
+  const [inputValue, setInputValue] = useState('');
+
+  useEffect(() => {
+    if (valueForm) {
+      getValue(valueForm);
+    }
+  }, [valueForm]);
+
+  const getValue = data => {
+    if (
+      item.input_type == Constant.input_type.option ||
+      item.input_type == Constant.input_type.select
+    ) {
+      let valueFind;
+      if (item.name == Constant.input_name.birth_year) {
+        valueFind = item.options.find(ele => ele.id == data);
+      } else {
+        valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
+      }
+      setInputValue(valueFind && valueFind.name);
+    } else if (item.input_type === 'group') {
+    } else {
+      setInputValue(data);
+    }
+  };
+
+  return (
+    <>
+      {
+        {
+          text: (
+            <InputText
+              {...props}
+              inputValue={inputValue}
+              setInputValue={setInputValue}
+            />
+          ),
+          option: (
+            <InputOption
+              {...props}
+              inputValue={inputValue}
+              setInputValue={setInputValue}
+              valueForm={valueForm}
+            />
+          ),
+          item: <InputItem {...props} />,
+          textarea: (
+            <InputArea
+              {...props}
+              inputValue={inputValue}
+              setInputValue={setInputValue}
+            />
+          ),
+          phone: <InputPhone {...props} valueForm={valueForm} />,
+          email: <InputEmail {...props} valueForm={valueForm} />,
+          option_api: <OptionApi {...props} />,
+          range: <InputRange {...item} control={props.control} />,
+          radio: <InputRadio {...item} control={props.control} />,
+          location: (
+            <InputLocation
+              {...props}
+              valueForm={valueForm}
+              inputValue={inputValue}
+            />
+          ),
+          group: <InputGroup {...props} />
+        }[item.input_type]
+      }
+    </>
+  );
+};
+
+const formId = 'create-jobseeker';
+const CreateJobseekerStep = ({ jobConfig }) => {
+  const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    },
+    dispatch
+  } = useAppContext();
+
+  const {
+    handleSubmit,
+    setValue,
+    getValues,
+    clearErrors,
+    register,
+    control,
+    trigger,
+    watch,
+    formState: { errors }
+  } = useForm({ mode: 'onBlur' });
+
+  const [step, setStep] = useState(0);
+  const [itemActive, setItemActive] = useState({ name: '' });
+  const [activeOption, setActiveOption] = useState(false);
+  const [openAddPhone, setOpenAddPhone] = useState(false);
+  const [openAddEmail, setOpenAddEmail] = useState(false);
+  const [isUserExisted, setUserExisted] = useState(false);
+  // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
+  const [hiddenFields, setHiddenFields] = useState({});
+  const [addSuccess, setAddSuccess] = useState(false);
+  const { counter, resetCounter } = useCountdown(3);
+  const [firstRender, setFirstRender] = useState(true);
+
+  const has_experience = watch('has_experience');
+
+  useEffect(() => {
+    if (has_experience?.toString() === 'true') {
+      const noExperienceId = 601;
+      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+    } else {
+      setHiddenFields({ ...hiddenFields, experience: [] });
+    }
+  }, [has_experience]);
+
+  useEffect(() => {
+    if (firstRender) {
+      setFirstRender(false);
+    } else {
+      if (isUserExisted) {
+        storage.removeCache(Constant.storageKey.open_password);
+        if (self) {
+          getJobseeker();
+        }
+      } else {
+        storage.setCache(Constant.storageKey.open_password, true);
+      }
+    }
+  }, [isUserExisted, self]);
+
+  const getJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      redirectJobseeker();
+    }
+  };
+
+  const openOptions = item => {
+    setItemActive(item);
+    setActiveOption(true);
+  };
+
+  const openValidate = item => {
+    setItemActive(item);
+    if (item.name === 'phone') {
+      setOpenAddPhone(true);
+    } else if (item.name === 'email') {
+      setOpenAddEmail(true);
+    }
+  };
+
+  const onSubmit = async data => {
+    const resp = await jobseekerServices.add(data);
+    if (resp.success) {
+      setAddSuccess(true);
+      resetCounter(3);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const onNext = () => {
+    if (step < createJobseekerConfig.length - 1) {
+      setStep(step + 1);
+    }
+  };
+
+  const onValidateAndNext = async () => {
+    const isValid = await trigger();
+    if (isValid) {
+      onNext();
+    }
+  };
+
+  const onSetDataAddPassword = data => {
+    storage.setCache(Constant.storageKey.data_reset_password, data);
+  };
+
+  const redirectJobseeker = () => {
+    router.replace(Resources.pages.jobseeker);
+  };
+
+  if (addSuccess && counter === 0) {
+    redirectJobseeker();
+  }
+
+  if (addSuccess) {
+    return (
+      <StepWrapper>
+        <StepContentWrapper>
+          <SuccessWrapper>
+            <h3 className="toast">Thành công</h3>
+            <p className="desc">
+              Chúc nừng bạn đã tạo hồ sơ thành công, Chúng tôi đang tìm kiếm các
+              công việc phù hợp với bạn
+            </p>
+
+            <div className="count-down">
+              Đang đến trang quản lý hồ sơ trong{' '}
+              <span className="time">{counter}s</span>
+            </div>
+
+            <div className="img">
+              <img
+                alt="success"
+                src="/images/create-jobseeker-success.png"
+                width={240}
+                height={240}
+              />
+            </div>
+          </SuccessWrapper>
+        </StepContentWrapper>
+      </StepWrapper>
+    );
+  }
+
+  const stepConfig = createJobseekerConfig[step];
+
+  const showNext =
+    step < createJobseekerConfig.length - 1 && stepConfig.showNextButton;
+  const showSubmit = step === createJobseekerConfig.length - 1;
+
+  return (
+    <StepWrapper>
+      <StepContentWrapper>
+        <StepContent>
+          <h3 className="step-title">Tạo hồ sơ</h3>
+          <Divider />
+          <p className="step-tip">{stepConfig.tip}</p>
+
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            autoComplete="off"
+            id={formId}
+          >
+            {stepConfig.type === 'upload' ? (
+              <UploadStep
+                getValues={getValues}
+                setValue={setValue}
+                input={stepConfig.input}
+                onNext={onNext}
+              />
+            ) : (
+              <Content>
+                <h3 className="label">{stepConfig.input.label}</h3>
+                {stepConfig.input.tip && (
+                  <p className="tip">{stepConfig.input.tip}</p>
+                )}
+
+                {stepConfig.input.items.map(item => (
+                  <InputRender
+                    key={item.id}
+                    item={item}
+                    errors={errors}
+                    setValue={setValue}
+                    getValues={getValues}
+                    clearErrors={clearErrors}
+                    register={register}
+                    openOptions={openOptions}
+                    control={control}
+                    jobConfig={jobConfig}
+                    openValidate={openValidate}
+                    hiddenFields={hiddenFields}
+                  />
+                ))}
+              </Content>
+            )}
+          </form>
+
+          {stepConfig.showRequiredTip && (
+            <RequiredTip>
+              <span className="mark">*</span>
+              <span className="title">Thông tin bắt buộc</span>
+            </RequiredTip>
+          )}
+        </StepContent>
+
+        {/* cheat has footer. */}
+        {!(stepConfig.hasFooter === false) && (
+          <StepButtonWrapper>
+            {showNext && (
+              <Button
+                onClick={onValidateAndNext}
+                variant={ButtonVariant.solidBlue}
+              >
+                Tiếp tục
+              </Button>
+            )}
+
+            {showSubmit && (
+              <Button
+                type="submit"
+                variant={ButtonVariant.solidBlue}
+                form={formId}
+              >
+                Tạo hồ sơ
+              </Button>
+            )}
+          </StepButtonWrapper>
+        )}
+      </StepContentWrapper>
+
+      {activeOption && (
+        <ModalOptionRecruit
+          active={activeOption}
+          setActive={setActiveOption}
+          jobConfig={jobConfig}
+          setValue={setValue}
+          getValues={getValues}
+          clearErrors={clearErrors}
+          itemActive={itemActive}
+        />
+      )}
+
+      {openAddPhone && (
+        <AddPhoneModal
+          active={openAddPhone}
+          setActive={setOpenAddPhone}
+          jobConfig={jobConfig}
+          item={itemActive}
+          setValueForm={setValue}
+          clearErrorsForm={clearErrors}
+          setDataAddPassword={onSetDataAddPassword}
+          setUserExisted={setUserExisted}
+          self={self}
+          dispatch={dispatch}
+        />
+      )}
+
+      {openAddEmail && (
+        <AddEmailModal
+          active={openAddEmail}
+          setActive={setOpenAddEmail}
+          jobConfig={jobConfig}
+          item={itemActive}
+          setValueForm={setValue}
+          clearErrorsForm={clearErrors}
+          valueForm={getValues('email')}
+        />
+      )}
+    </StepWrapper>
+  );
+};
+
+export default CreateJobseekerStep;

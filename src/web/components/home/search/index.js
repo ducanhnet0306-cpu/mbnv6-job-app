@@ -126,7 +126,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
         </FilterWrapper>
 
         <Sologan>
-          <Link href={Resources.pages.candidates} className="slogan">
+          <Link href={Resources.pages.createJobseeker} className="slogan">
             {'"Có hồ sơ - Có việc làm"'}
           </Link>{' '}
           <span className="only-pc">

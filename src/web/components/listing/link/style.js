@@ -91,7 +91,7 @@ const BackgroundImage = styled.div`
     width: 72px !important;
     height: 72px !important;
     padding: 5px;
-    background-image: url('${Resources.images.staticUrl}/images/${props.category}-desktop.png');
+    background-image: url('${Resources.images.staticUrl}/images/category-desktop.png');
   `);
   }}
 
@@ -100,15 +100,14 @@ const BackgroundImage = styled.div`
     width: 56px !important;
     height: 56px !important;
     padding: 5px;
-    background-image: url('${Resources.images.staticUrl}/images/${props.category}-mobile.png');
+    background-image: url('${Resources.images.staticUrl}/images/category-mobile.png');
   `);
   }}
 `;
 
-export const ListingLinkItem = ({ item, catId }) => (
+export const ListingLinkItem = ({ item }) => (
   <ListingLinkItemWrapper href={item.url}>
     <BackgroundImage
-      category={catId}
       position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
     />
     <span>{item.name}</span>

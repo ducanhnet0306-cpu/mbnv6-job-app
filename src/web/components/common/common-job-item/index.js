@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   Content,
-  Cover,
+  CoverWrapper,
   DesktopWrapper,
   JobOverview,
   JobTitle,
@@ -11,29 +11,24 @@ import {
   FavoriteIconWrapper,
   JobItemExtra,
   ExtraItem,
-  Location
+  Location,
+  FlexStyle,
+  ReadWrapper,
+  Circle,
+  Title
 } from './style';
-import { Resources } from '@/resources';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { Divider } from './style';
+import { ListingCover } from '../listing-cover';
 
-const CommonJobItem = ({ item, hasSplit }) => {
-  let imgSrc = '';
-  if (item.covers && item.covers.length > 0) {
-    imgSrc = item.covers[0];
-  } else {
-    imgSrc =
-      Resources.images.staticUrl + `/images/category-${item.category_id}.png`;
-  }
-
-  return (
-    <>
-      <JobCardWrapper>
+const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
+  <>
+    <JobCardWrapper>
+      <FlexStyle>
         <DesktopWrapper>
-          <Cover>
-            <img src={imgSrc} alt="picture" />
-          </Cover>
-
+          <CoverWrapper>
+            <ListingCover item={item} categoryConfig={categoryConfig} />
+          </CoverWrapper>
           <Content>
             <JobOverview>
               <JobTitle>
@@ -47,18 +42,27 @@ const CommonJobItem = ({ item, hasSplit }) => {
               </RecruiterName>
               <Salary>{item.price_display}</Salary>
             </JobOverview>
-
             <RenderExtend className="pc-only" item={item} />
           </Content>
         </DesktopWrapper>
-
         <RenderExtend className="mobile-only" item={item} />
-      </JobCardWrapper>
 
-      {hasSplit && <Divider />}
-    </>
-  );
-};
+        {showIsRead && (
+          <ReadWrapper>
+            <Circle isRead={item.is_read} />
+            <Title isRead={item.is_read}>
+              {item.is_read
+                ? 'Nhà tuyển dụng đã xem'
+                : 'Nhà tuyển dụng chưa xem'}
+            </Title>
+          </ReadWrapper>
+        )}
+      </FlexStyle>
+    </JobCardWrapper>
+
+    {hasSplit && <Divider />}
+  </>
+);
 
 const RenderExtend = ({ item, className }) => (
   <JobItemExtra className={className}>

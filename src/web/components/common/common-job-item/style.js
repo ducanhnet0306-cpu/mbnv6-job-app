@@ -5,7 +5,7 @@ export const JobCardWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: calc(50% - 8px);
-  padding: 16px;
+  padding: 16px 16px 8px 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
@@ -37,23 +37,13 @@ export const Divider = styled.div`
   `}
 `;
 
-export const Cover = styled.div`
+export const CoverWrapper = styled.div`
   width: 118px;
   height: 118px;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-  }
 
   ${device.down.lg`
     width: 86px;
     height: 86px;
-    img {
-      border-radius: 2px;
-    }
   `}
 `;
 
@@ -154,4 +144,31 @@ export const FavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 2;
   margin-left: auto;
+`;
+
+export const FlexStyle = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const ReadWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+`;
+
+export const Circle = styled.div`
+  background-color: ${props => (props.isRead ? '#078959' : '#BF1D28')};
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+`;
+
+export const Title = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: ${props => (props.isRead ? '#078959' : '#BF1D28')};
 `;

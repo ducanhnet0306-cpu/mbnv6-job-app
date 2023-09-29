@@ -18,7 +18,10 @@ export const Constant = {
   storageKey: {
     token: 'token',
     favorite_classifieds: 'favorite_classifieds',
-    favorite_candidates: 'favorite_candidates'
+    favorite_candidates: 'favorite_candidates',
+    uid: 'user_uid',
+    open_password: 'open_password',
+    data_reset_password: 'data_reset_password'
   },
   pagination: {
     dots: '...',
@@ -33,7 +36,7 @@ export const Constant = {
     add_candidate: 'Lưu ứng viên yêu thích thành công',
     delete_candidate: 'Xóa ứng viên yêu thích thành công'
   },
-  /** Category id cho `viec-lam/viec-tim-nguoi`. */
+  /** `3` - Category id cho `viec-lam/viec-tim-nguoi`. */
   catId: 3,
   filters: {
     field: {
@@ -52,7 +55,54 @@ export const Constant = {
     }
   },
   posting: {
+    preview: 'preview',
+    anonymous: 'is_anonymous',
+    video: 'video_url',
+    media: 'media',
+    images: 'images',
     currency: 'currency',
-    year: 'year'
+    year: 'year',
+    name: 'contact_name',
+    phone: 'phone',
+    title: 'title',
+    list: 'list',
+    number: 'number',
+    body: 'body',
+    price: 'price',
+    city: 'city_id',
+    project: 'project_id',
+    multicheckbox: 'multicheckbox',
+    data: {
+      int: 'int',
+      decima: 'decimal'
+    }
+  },
+  input_type: {
+    select: 'select',
+    option: 'option',
+    disable: 'disable',
+    phone: 'phone',
+    email: 'email',
+    option_api: 'option_api'
+  },
+  input_name: {
+    birth_year: 'birth_year'
+  },
+  otp: {
+    type: {
+      app: 1,
+      sms: 2,
+      email: 3
+    }
+  },
+  upload: {
+    image: {
+      status: {
+        waiting: 0,
+        start: 1,
+        success: 2,
+        error: 3
+      }
+    }
   }
 };

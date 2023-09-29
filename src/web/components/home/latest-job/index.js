@@ -11,7 +11,7 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 
-const LatestJob = ({ title, items, total }) => {
+const LatestJob = ({ title, items, total, categoryConfig }) => {
   const router = useRouter();
 
   const nextTotal = total - items.length;
@@ -28,7 +28,12 @@ const LatestJob = ({ title, items, total }) => {
 
           <LatestJobList>
             {items.map(item => (
-              <CommonJobItem key={item.id} item={item} hasSplit />
+              <CommonJobItem
+                key={item.id}
+                item={item}
+                hasSplit
+                categoryConfig={categoryConfig}
+              />
             ))}
           </LatestJobList>
         </LatestJobListWrapper>
