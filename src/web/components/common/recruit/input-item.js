@@ -33,7 +33,7 @@ export const InputItem = ({
     } else {
       setOptions(options);
     }
-  }, [hiddenFields]);
+  }, [hiddenFields, jobConfig]);
 
   const handleClick = selectedItem => {
     const formValue = selectedItem.hasOwnProperty('value')

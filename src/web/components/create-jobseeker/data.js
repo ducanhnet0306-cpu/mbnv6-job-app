@@ -77,7 +77,10 @@ export const createJobseekerConfig = [
           input_type: 'option_api',
           is_required: true,
           name: 'job_types',
-          dataSources: { from: 'job_config', name: 'job_types' },
+          dataSources: {
+            from: Constant.dataSources.job_config,
+            name: 'job_types'
+          },
           message: 'ngành nghề bạn quan tâm',
           multiple: true
         },
@@ -94,7 +97,10 @@ export const createJobseekerConfig = [
           input_type: 'option_api',
           is_required: true,
           name: 'contract_type',
-          dataSources: { from: 'job_config', name: 'job_contract_type' },
+          dataSources: {
+            from: Constant.dataSources.job_config,
+            name: 'job_contract_type'
+          },
           message: 'loại hình công việc'
         },
         {
@@ -181,7 +187,10 @@ export const createJobseekerConfig = [
               input_type: 'option_api',
               is_required: true,
               name: 'old_position',
-              dataSources: { from: 'job_config', name: 'jobseeker_position' },
+              dataSources: {
+                from: Constant.dataSources.job_config,
+                name: 'jobseeker_position'
+              },
               message: 'loại hình công việc'
             },
             {

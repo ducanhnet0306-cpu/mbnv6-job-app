@@ -3,6 +3,7 @@ import { InputSelect } from '../form/input-select';
 import { validationsPostings } from '@/utils/validation';
 import Tooltip from '../tooltip';
 import { useEffect, useState } from 'react';
+import { Constant } from '@/resources';
 
 export const OptionApi = props => {
   const { item, openOptions, errors, register, getValues, jobConfig } = props;
@@ -13,7 +14,7 @@ export const OptionApi = props => {
   const formValue = getValues(item.name);
 
   useEffect(() => {
-    if (item.dataSources.from === 'job_config') {
+    if (item.dataSources.from === Constant.dataSources.job_config) {
       const options = jobConfig[item.dataSources.name] || [];
       if (item.multiple) {
         if (Array.isArray(formValue)) {
