@@ -51,6 +51,11 @@ const JobItemWrapper = styled.div`
       box-shadow: none;
     }
   }
+
+  ${device.up.lg`
+    width: 634px;
+    height: 176px;
+  `}
 `;
 
 const JobItemContent = styled.div`
@@ -112,7 +117,7 @@ const JobItemTitle = styled.span`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px; // border 1px.
     z-index: 5;
   }
 
@@ -304,10 +309,9 @@ export const QuickLinkCreateCV = () => (
 export const SimilarWrapper = styled.div`
   background-color: var(--state-white);
   border-radius: 2px;
-  padding: 16px;
 
   h2.panel-title {
-    margin-bottom: 16px;
+    margin: 16px 16px 0px 16px;
     font-size: 24px;
     font-weight: 400;
     line-height: 32px;
