@@ -38,6 +38,12 @@ const HeaderSearch = ({ config, filterValues }) => {
     return () => clearTimeout(debouncing);
   }, [valueInput]);
 
+  useEffect(() => {
+    if (filterValues?.filters?.q?.value) {
+      setValueInput(filterValues?.filters?.q?.value);
+    }
+  }, [filterValues]);
+
   /** Functions */
   const onFocusInput = () => {
     setIsShowSearch(true);

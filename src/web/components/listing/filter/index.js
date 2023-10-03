@@ -69,6 +69,7 @@ const Filter = props => {
   const [countRecord, setCountRecord] = useState(
     getCountRecord(filterConfig, recordFilter)
   );
+  const [cssWrapper, setCssWrapper] = useState(false);
 
   /** Effects */
   useEffect(() => {
@@ -92,6 +93,14 @@ const Filter = props => {
     setInput(input);
     setActive(true);
     setCurrentItem(item);
+    setCssWrapper(false);
+  };
+
+  const openSubModal = (item, input) => {
+    setInput(input);
+    setActive(true);
+    setCurrentItem(item);
+    setCssWrapper(true);
   };
 
   const filterItem = filterConfig.ids.map(id => {
@@ -123,7 +132,7 @@ const Filter = props => {
       selectedFilter.push(
         <SelectedFilter
           key={id}
-          handleClick={() => openModal(item, item.input)}
+          handleClick={() => openSubModal(item, item.input)}
           item={item}
           resultsFilter={resultsFilter}
           filterConfig={filterConfig}
@@ -235,6 +244,7 @@ const Filter = props => {
           options={options}
           citiesConfig={citiesConfig}
           resultsFilter={resultsFilter}
+          cssWrapper={cssWrapper}
         />
       )}
     </>

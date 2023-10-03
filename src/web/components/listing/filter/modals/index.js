@@ -3,7 +3,13 @@ import React from 'react';
 import { InputType } from './style';
 
 const ModalMain = props => {
-  const { isActive, setActive, isActiveSubModal, setActiveSubModal } = props;
+  const {
+    isActive,
+    setActive,
+    isActiveSubModal,
+    setActiveSubModal,
+    cssWrapper
+  } = props;
   return (
     <Modal
       isActive={isActive}
@@ -14,6 +20,7 @@ const ModalMain = props => {
       cssBody={`
         max-width: 522px;
       `}
+      cssWrapper={cssWrapper}
       renderContent={() => {
         return <InputType {...props} />;
       }}
