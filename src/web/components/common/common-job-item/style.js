@@ -37,13 +37,21 @@ export const Divider = styled.div`
   `}
 `;
 
+export const BackgroundWrapper = styled.div`
+  ${device.down.md`
+    width: 92px;
+    height: 92px;
+    padding: 6px
+  `}
+`;
+
 export const CoverWrapper = styled.div`
   width: 118px;
   height: 118px;
 
   ${device.down.lg`
-    width: 86px;
-    height: 86px;
+    width: 80px;
+    height: 80px;
   `}
 `;
 

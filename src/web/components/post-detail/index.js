@@ -147,7 +147,10 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
               <div className="flex-middle">
                 <img src="/icons/post-detail-submission-expired.svg" />
                 <div>
-                  Hạn nộp hồ sơ: {toVnDate(detail.job_submission_expired)}
+                  Hạn nộp hồ sơ:{' '}
+                  {toVnDate(
+                    detail.job_submission_expired || detail.service_end
+                  )}
                 </div>
               </div>
             </JobInfoItem>

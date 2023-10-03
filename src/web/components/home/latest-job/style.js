@@ -33,7 +33,7 @@ export const LatestJobTitle = styled.h2`
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 24px;
+  font-size: 18px;
   line-height: 32px;
 
   ${device.down.lg`

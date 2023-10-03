@@ -12,6 +12,7 @@ import {
   JobItemExtra,
   ExtraItem,
   Location,
+  BackgroundWrapper,
   FlexStyle,
   ReadWrapper,
   Circle,
@@ -26,9 +27,11 @@ const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
     <JobCardWrapper>
       <FlexStyle>
         <DesktopWrapper>
-          <CoverWrapper>
-            <ListingCover item={item} categoryConfig={categoryConfig} />
-          </CoverWrapper>
+          <BackgroundWrapper>
+            <CoverWrapper>
+              <ListingCover item={item} categoryConfig={categoryConfig} />
+            </CoverWrapper>
+          </BackgroundWrapper>
           <Content>
             <JobOverview>
               <JobTitle>
