@@ -37,7 +37,7 @@ export const StepContent = styled.div`
 export const Divider = styled.div`
   width: 100%;
   height: 1px;
-  background-color: var(--gray-30);
+  background-color: var(--gray30);
 `;
 
 export const Content = styled.div`

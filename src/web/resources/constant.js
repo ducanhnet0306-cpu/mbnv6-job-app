@@ -104,5 +104,9 @@ export const Constant = {
         error: 3
       }
     }
+  },
+  /** Data options cho input. */
+  dataSources: {
+    job_config: 'job_config'
   }
 };

@@ -55,7 +55,6 @@ export const InputPlaceholder = styled.div`
     top: 25px;
     font-size: 14px;
   `}
-  ${props => (props.error ? 'color: #C8152B;' : '')}
   transform: translate(16px, -12px);
   transform-origin: left top;
   transition:

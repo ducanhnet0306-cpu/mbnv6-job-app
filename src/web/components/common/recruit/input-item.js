@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
+import { Constant } from '@/resources';
 
 export const InputItem = ({
   item,
@@ -7,20 +8,32 @@ export const InputItem = ({
   errors,
   register,
   hiddenFields,
-  getValues
+  getValues,
+  jobConfig
 }) => {
   const [options, setOptions] = useState([]);
 
   const formValue = getValues(item.name);
 
   useEffect(() => {
+    const dataSources = item.dataSources;
+    let options = [];
+    if (dataSources) {
+      // Lấy option từ config.
+      if (dataSources.from === Constant.dataSources.job_config) {
+        options = jobConfig[dataSources.name] || [];
+      }
+    } else {
+      options = item.options;
+    }
+
     if (hiddenFields) {
       const hiddenIds = hiddenFields[item.name] || [];
-      setOptions(item.options.filter(i => !hiddenIds.includes(i.id)));
+      setOptions(options.filter(i => !hiddenIds.includes(i.id)));
     } else {
-      setOptions(item.options);
+      setOptions(options);
     }
-  }, [hiddenFields]);
+  }, [hiddenFields, jobConfig]);
 
   const handleClick = selectedItem => {
     const formValue = selectedItem.hasOwnProperty('value')
