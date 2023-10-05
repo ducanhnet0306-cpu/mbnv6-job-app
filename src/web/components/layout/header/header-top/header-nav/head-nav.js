@@ -9,12 +9,15 @@ import {
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
+import { useRouter } from 'next/router';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
 );
 
 const TopbarUser = () => {
+  const router = useRouter();
+
   const {
     state: {
       user: { authorized, self }
@@ -33,7 +36,11 @@ const TopbarUser = () => {
     );
   }
 
-  return <LoginButton onClick={toastUnimplementFeature}>Đăng nhập</LoginButton>;
+  const onLogin = () => {
+    router.push(Resources.pages.login(router.asPath));
+  };
+
+  return <LoginButton onClick={onLogin}>Đăng nhập</LoginButton>;
 };
 
 const HeadMenuControl = ({ authorized, self }) => {

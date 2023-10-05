@@ -18,7 +18,8 @@ export const Resources = {
   },
   pages: {
     register: `${process.env.NEXT_PUBLIC_REGISTER_PAGE}`,
-    login: `${process.env.NEXT_PUBLIC_LOGIN_PAGE}`,
+    login: path =>
+      `${process.env.NEXT_PUBLIC_MUABAN_URL}/account/login?returnUrl=${process.env.NEXT_PUBLIC_ROOT}${path}`,
     classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
     candidates: '/candidates',
     jobseeker: '/jobseeker',
