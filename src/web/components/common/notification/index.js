@@ -12,9 +12,7 @@ const TabIds = {
   candidate: 'recruit'
 };
 
-const Notification = ({}) => {
-  const router = useRouter();
-
+const Notification = () => {
   const {
     state: {
       user: { authorized }

@@ -6,7 +6,7 @@ import { Constant, Resources } from '@/resources';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
-  height: 100vh;
+  max-height: 100vh;
   width: 360px;
 `;
 

@@ -15,7 +15,41 @@ export const UserMenuWrapper = styled.div`
   overflow: hidden;
 
   > .scroll {
-    overflow-y: scroll;
+    overflow-y: auto;
+    height: 100%;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #dadcdf;
+      border-left: 2px solid white;
+      border-right: 2px solid white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #b1b3b5;
+      border-radius: 8px;
+      background-clip: padding-box;
+    }
+  }
+`;
+
+export const NotifyWrapper = styled.div`
+  position: absolute;
+  right: 0;
+  margin-top: 6px;
+  z-index: 10;
+  background-color: #fff;
+  box-shadow: 0px 1px 4px 0px #00000033;
+  /* width: 360px; */
+  height: 620px;
+  border-radius: 16px;
+  overflow: hidden;
+
+  > .scroll {
+    overflow-y: auto;
     height: 100%;
 
     &::-webkit-scrollbar {
@@ -281,9 +315,10 @@ export const TopbarIcon = styled.span`
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 `;
 
-export const UserWrapper = styled.div`
+export const DropdownWrapper = styled.div`
   position: relative;
 `;
 

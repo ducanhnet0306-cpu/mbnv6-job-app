@@ -7,32 +7,29 @@ import {
   UserMenuItem,
   AddPostingButton,
   UserMenuWrapper,
-  UserWrapper
+  DropdownWrapper,
+  NotificationWrapper,
+  NotifyWrapper
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
-import { createRef, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PersonalMenu from '@/components/common/personal-menu';
 import { jobseekerServices } from '@/services';
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
+import Notification from '@/components/common/notification';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
 );
 
-const TopbarUser = () => {
+const TopbarUser = ({ authorized, self }) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
 
   const ref = useRef(null);
-
-  const {
-    state: {
-      user: { authorized, self }
-    }
-  } = useAppContext();
 
   useEffect(() => {
     getJobseeker();
@@ -58,7 +55,7 @@ const TopbarUser = () => {
   if (authorized) {
     const avatar = self.image_url || Resources.images.defaultAvatar;
     return (
-      <UserWrapper>
+      <DropdownWrapper>
         <UserMenuItem onClick={() => setShowMenu(!showMenu)}>
           <span className="avatar">
             <img src={avatar} alt="avatar" />
@@ -77,7 +74,7 @@ const TopbarUser = () => {
             </div>
           </UserMenuWrapper>
         )}
-      </UserWrapper>
+      </DropdownWrapper>
     );
   }
 
@@ -88,19 +85,51 @@ const TopbarUser = () => {
   return <LoginButton onClick={onLogin}>Đăng nhập</LoginButton>;
 };
 
-const HeadMenuControl = () => {
+const TopbarNotification = () => {
+  const [showMenu, setShowMenu] = useState(false);
+  const ref = useRef();
+
+  useOnClickOutside(ref, () => {
+    if (showMenu) {
+      setShowMenu(false);
+    }
+  });
+
+  return (
+    <DropdownWrapper>
+      <RightTopbarIcon
+        onClick={() => setShowMenu(!showMenu)}
+        icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
+      />
+
+      {showMenu && (
+        <NotifyWrapper ref={ref}>
+          <div className="scroll">
+            <Notification />
+          </div>
+        </NotifyWrapper>
+      )}
+    </DropdownWrapper>
+  );
+};
+
+const HeadNav = () => {
+  const {
+    state: {
+      user: { authorized, self }
+    }
+  } = useAppContext();
+
   return (
     <MenuWrapper>
       <RightTopbarIcon
         icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
       />
 
-      <RightTopbarIcon
-        icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
-      />
+      <TopbarNotification authorized={authorized} self={self} />
 
       <ButtonWrapper>
-        <TopbarUser />
+        <TopbarUser authorized={authorized} self={self} />
 
         <AddPostingButton onClick={toastUnimplementFeature}>
           Đăng tin
@@ -111,4 +140,4 @@ const HeadMenuControl = () => {
   );
 };
 
-export default HeadMenuControl;
+export default HeadNav;
