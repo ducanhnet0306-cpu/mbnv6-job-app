@@ -1,0 +1,131 @@
+import { useAppContext } from '@/context';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ButtonIndex,
+  ButtonNext,
+  ButtonPrev,
+  PaginationWrapper
+} from './style';
+import { Constant } from '@/resources';
+
+const Pagination = ({ pagination, onPageChange }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const [listIndexButton, setListIndexButton] = useState([]);
+
+  const { page, rowPerPage, totalRows } = pagination;
+  const totalPages = Math.ceil(totalRows / rowPerPage);
+  const currentInfo = useRef({
+    totalRows,
+    totalPages,
+    rowPerPage
+  });
+
+  const disableBtnNext = page >= totalPages;
+  const disableBtnPrev = page <= 1;
+
+  useEffect(() => {
+    if (
+      currentInfo.current.totalRows != totalRows ||
+      currentInfo.current.totalPages != totalPages ||
+      currentInfo.current.rowPerPage != rowPerPage
+    ) {
+      currentInfo.current = { totalRows, totalPages, rowPerPage };
+      setListIndexButton(genPaginationButton(1, totalPages));
+    }
+
+    if (listIndexButton.length <= 0 && totalPages > 0) {
+      setListIndexButton(genPaginationButton(page, totalPages));
+    }
+  });
+
+  const genPaginationButton = (selectedPage, totalPages) => {
+    const remainBtnLeftRight = isMobile ? 2 : 3;
+    let rangeWithDots = [1];
+    let left = parseFloat(selectedPage) - remainBtnLeftRight;
+    let right = parseFloat(selectedPage) + remainBtnLeftRight;
+    let isNone = true;
+
+    for (let i = 2; i < totalPages; i++) {
+      if (i > left && i < right) {
+        rangeWithDots.push(i);
+        isNone = true;
+      } else if (isNone) {
+        rangeWithDots.push('...');
+        isNone = false;
+      }
+    }
+
+    if (totalPages > 1) {
+      rangeWithDots.push(totalPages);
+    }
+
+    return rangeWithDots;
+  };
+
+  const handlePageChange = newPage => {
+    if (onPageChange) {
+      onPageChange(newPage);
+    }
+
+    if (totalPages > 0) {
+      setListIndexButton(genPaginationButton(newPage, totalPages));
+    }
+  };
+
+  const arrowLeft = `/icons/arrow-left.svg`;
+  const arrowRight = `/icons/arrow-right.svg`;
+
+  return (
+    <PaginationWrapper>
+      <ButtonPrev
+        onClick={e => {
+          e.preventDefault();
+          handlePageChange(page - 1);
+        }}
+        disabled={disableBtnPrev}
+      >
+        <div>
+          <img src={arrowLeft}></img>
+        </div>
+        <div>Trang trước</div>
+      </ButtonPrev>
+
+      {listIndexButton &&
+        listIndexButton.map((btn, index) => (
+          <ButtonIndex
+            key={index}
+            isActive={btn == page}
+            disabled={btn == Constant.pagination.dots || btn == page}
+            onClick={e => {
+              e.preventDefault();
+              if (btn != Constant.pagination.dots) {
+                handlePageChange(btn);
+              }
+            }}
+          >
+            {btn}
+          </ButtonIndex>
+        ))}
+
+      <ButtonNext
+        onClick={e => {
+          e.preventDefault();
+          handlePageChange(page + 1);
+        }}
+        disabled={disableBtnNext}
+      >
+        <div>Tiếp theo</div>
+        <div>
+          <img src={arrowRight}></img>
+        </div>
+      </ButtonNext>
+    </PaginationWrapper>
+  );
+};
+
+export default Pagination;

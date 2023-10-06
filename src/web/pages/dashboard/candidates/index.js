@@ -1,0 +1,206 @@
+import AccountInfoSidebar from '@/components/account/account-info/sidebar';
+import {
+  AccountContainer,
+  AccountContentMain,
+  AccountContentWrapper,
+  AccountNavigator,
+  AccountWrapper,
+  PageSectionGap
+} from '@/components/account/style';
+import CandidatesContent from '@/components/dashboard/candidates';
+import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
+import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
+import { commonServices, jobServices } from '@/services';
+import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
+
+const PAGE_LIMIT = 10;
+
+const Candidates = () => {
+  const router = useRouter();
+  const { query } = router;
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
+
+  const [jobConfig, setJobConfig] = useState({});
+  const [candidateFilterConfig, setCandidateFilterConfig] = useState({});
+  const [listRecruiter, setListRecruiter] = useState([]);
+  const [openSearch, setOpenSearch] = useState(false);
+  const [searchValue, setSearchValue] = useState();
+  const [params, setParams] = useState({
+    job_types: 0,
+    classified_id: 0,
+    status_id: 0,
+    keyword: '',
+    read_type: 0,
+    page: 1
+  });
+  const [pagination, setPagination] = useState({
+    rowPerPage: PAGE_LIMIT,
+    totalRows: 0
+  });
+
+  //** Effects */
+  useEffect(() => {
+    if (Object.keys(jobConfig).length == 0) {
+      getJobConfig();
+    }
+  }, []);
+
+  useEffect(() => {
+    setParams({ ...params, keyword: searchValue });
+  }, [searchValue]);
+
+  useEffect(() => {
+    if (self?.id > 0) {
+      getCandidateFilter();
+    }
+  }, [self]);
+
+  useEffect(() => {
+    let temp = { ...params };
+    setParams({ ...temp, ...query });
+  }, []);
+
+  useEffect(() => {
+    const delayFetchData = setTimeout(() => {
+      let convertParams = resetQuery(params);
+      router.replace(
+        {
+          pathname: '/dashboard/candidates',
+          query: convertParams
+        },
+        undefined,
+        { shallow: true }
+      );
+
+      getListRecruiter(convertParams);
+    }, 300);
+
+    return () => clearTimeout(delayFetchData);
+  }, [params]);
+
+  //** Functions */
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
+    }
+  };
+
+  const getCandidateFilter = async () => {
+    const resp = await jobServices.getCandidateFilter();
+    if (resp.success) {
+      setCandidateFilterConfig(resp.data);
+    }
+  };
+
+  const getListRecruiter = async data => {
+    const resp = await jobServices.getListRecruit({
+      id: self?.id,
+      offset: (params.page - 1) * PAGE_LIMIT,
+      params: data ?? ''
+    });
+
+    if (resp.success) {
+      setListRecruiter(resp.data.items);
+      setPagination({ ...pagination, totalRows: resp.data.total });
+    }
+  };
+
+  const resetQuery = object => {
+    let temp = { ...object };
+    for (const key in temp) {
+      if (!temp[key]) delete temp[key];
+    }
+
+    return temp;
+  };
+
+  const onPageChange = newPage => {
+    setParams({
+      ...params,
+      page: newPage
+    });
+
+    window.scroll(0, 0);
+  };
+
+  const btnRight = () => {
+    return (
+      <ButtonSearchWhite type="button" onClick={() => setOpenSearch(true)} />
+    );
+  };
+
+  const onBack = () => {
+    router.back();
+  };
+
+  return (
+    <>
+      <AccountWrapper bgMobileWhite={true}>
+        <AccountNavigator
+          title="Hồ sơ ứng viên"
+          btnLeft={true}
+          btnRight={btnRight}
+          onPrev={onBack}
+        />
+        <AccountContainer paddingMobileZero={true}>
+          <AccountContentWrapper>
+            <AccountInfoSidebar
+              data={self}
+              displayPC={true}
+              displayMobile={false}
+            />
+
+            <AccountContentMain>
+              <PageSectionGap>
+                <CandidatesContent
+                  jobConfig={jobConfig}
+                  params={params}
+                  setParams={setParams}
+                  listRecruiter={listRecruiter}
+                  setListRecruiter={setListRecruiter}
+                  pagination={pagination}
+                  onPageChange={onPageChange}
+                  candidateFilterConfig={candidateFilterConfig}
+                  openSearch={openSearch}
+                  setOpenSearch={setOpenSearch}
+                  searchValue={searchValue}
+                  setSearchValue={setSearchValue}
+                />
+              </PageSectionGap>
+            </AccountContentMain>
+          </AccountContentWrapper>
+        </AccountContainer>
+      </AccountWrapper>
+    </>
+  );
+};
+
+Candidates.layoutConfig = {
+  auth: true,
+  layout: Constant.layout.style.account,
+  desktop: {
+    header: {
+      main: true,
+      mobile: false
+    },
+    footer: true,
+    onTop: false
+  },
+  mobile: {
+    header: {
+      main: false,
+      mobile: false
+    },
+    footer: false,
+    onTop: false
+  }
+};
+
+export default Candidates;

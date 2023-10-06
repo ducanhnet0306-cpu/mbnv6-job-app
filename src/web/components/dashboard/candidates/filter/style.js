@@ -1,0 +1,223 @@
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
+
+export const CandidatesFilterWrapper = styled.div`
+  margin-bottom: 16px;
+  ${device.down.lg`
+    margin-top: 8px;
+    padding: 0 12px;
+  `}
+`;
+
+const CandidatesFilterAdvanceWrapper = styled.div`
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  .item-filter {
+    width: calc(25% - 8px);
+    border-radius: 8px;
+    border: 1px solid #ecedef;
+    height: 40px;
+    ${device.down.lg`
+      width: calc(33% - 10px);
+    `}
+  }
+  .button-filter {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 8px;
+    color: #000;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    background-color: transparent;
+    text-align: left;
+    position: relative;
+    padding-right: 30px;
+    max-width: 254px;
+    min-width: 115px;
+    &:after {
+      content: url('/icons/chevron-down.svg');
+      position: absolute;
+      width: 14px;
+      height: 8px;
+      right: 8px;
+      top: 9px;
+    }
+  }
+`;
+
+const InputSearchWrapper = styled.div`
+  ${device.down.lg`
+    display: none;
+  `}
+  position: relative;
+  border: none !important;
+  max-width: 254px;
+  min-width: 115px;
+  &:after {
+    position: absolute;
+    content: '';
+    background-image: url('/icons/search-icon.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: var(--state-white);
+    border: none;
+    width: 16px;
+    height: 16px;
+    right: 10px;
+    top: 12px;
+  }
+`;
+
+const Input = styled.input`
+  box-sizing: border-box;
+  outline: none;
+  padding-left: 8px;
+  padding-right: 30px;
+  border-radius: 8px;
+  border: 1px solid #ecedef;
+  width: 100%;
+  height: 100%;
+
+  &:placeholder {
+    text-overflow: ellipsis;
+    color: #b1b3b5;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  &:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+`;
+
+export const CandidatesFilterAdvance = props => {
+  const {
+    list,
+    setActiveFilterModal,
+    setItem,
+    params,
+    setParams,
+    candidateFilterConfig,
+    handleKeyword
+  } = props;
+
+  const handleClick = item => {
+    setItem(item);
+    setActiveFilterModal(true);
+  };
+
+  const showLabel = item => {
+    let objectRender = candidateFilterConfig[item.type];
+    let id = params[item.code];
+    let label = item.label;
+
+    for (const key in objectRender) {
+      if (objectRender[key].id == id) {
+        label = objectRender[key].name;
+      }
+    }
+
+    return label;
+  };
+
+  return (
+    <CandidatesFilterAdvanceWrapper>
+      {list.map(item => (
+        <button
+          key={item.id}
+          type="button"
+          className="item-filter button-filter"
+          onClick={() => handleClick(item)}
+        >
+          {showLabel(item)}
+        </button>
+      ))}
+
+      <InputSearchWrapper className="item-filter">
+        <Input
+          placeholder="Nhập email, số điện thoại"
+          onChange={e => handleKeyword(e.target.value)}
+        />
+      </InputSearchWrapper>
+    </CandidatesFilterAdvanceWrapper>
+  );
+};
+
+const CandidatesFilterQuickWrapper = styled.div`
+  margin-top: 10px;
+  ${device.down.lg`
+  margin-top: 16px;
+`}
+  display: flex;
+  align-items: center;
+  .options-wrapper {
+    display: flex;
+    align-items: center;
+    margin-right: 16px;
+  }
+  input {
+    width: 20px !important;
+    height: 20px !important;
+    background-color: var(--state-white);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: 1px solid var(--cement-light);
+    appearance: none;
+    margin: 0px 4px 0px 0px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    &:checked {
+      background-color: #084ab9;
+      border-color: #084ab9;
+      box-shadow: 0 0 0 1px #084ab9 !important;
+      border: 4px solid var(--state-white) !important;
+    }
+    &:disabled {
+      outline-color: var(--cement-light) !important;
+    }
+  }
+  label {
+    font-size: 14px;
+    margin-left: 4px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+`;
+
+export const CandidateFilterQuick = props => {
+  const { list, params, setParams } = props;
+
+  const handleClick = id => {
+    let temp = { ...params };
+    temp.read_type = id;
+    temp.page = 1;
+    setParams(temp);
+  };
+
+  return (
+    <CandidatesFilterQuickWrapper>
+      {list.map(item => (
+        <div
+          key={item.id}
+          className="options-wrapper"
+          onClick={() => handleClick(item.id)}
+        >
+          <input
+            checked={params.read_type == item.id}
+            name="options"
+            type="radio"
+            id={`item-${item.id}`}
+            onChange={() => {}}
+          />
+          <label htmlFor={`item-${item.id}`}>{item.label}</label>
+        </div>
+      ))}
+    </CandidatesFilterQuickWrapper>
+  );
+};

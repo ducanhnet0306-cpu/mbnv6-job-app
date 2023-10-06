@@ -302,3 +302,9 @@ const readSalary = money => {
 };
 
 const removeTrailDecimalZero = input => input.replace('.0', '');
+
+export const toCommas = value => {
+  if (isNaN(value)) return value;
+
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+};
