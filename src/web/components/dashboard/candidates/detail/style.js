@@ -109,6 +109,7 @@ export const InfoTitleWrapper = styled.div`
 export const InfoContent = styled.div`
   display: flex;
   gap: 4px;
+  position: relative;
 
   .content {
     font-size: 14px;
@@ -120,6 +121,24 @@ export const InfoContent = styled.div`
     background: url('/icons/copy.svg') center no-repeat;
     width: 16px;
     height: 16px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .tips {
+    &::after {
+      content: 'Đã sao chép';
+      position: absolute;
+      top: -30px;
+      right: -100px;
+      padding: 6px 8px;
+      font-size: 12px;
+      background-color: #078959;
+      border-radius: 8px;
+      width: max-content;
+      font-size: 13px;
+      color: #fff;
+    }
   }
 `;
 

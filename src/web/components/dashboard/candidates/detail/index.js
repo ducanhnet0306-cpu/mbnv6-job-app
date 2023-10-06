@@ -57,6 +57,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const [statusId, setStatusId] = useState(1);
   const [detailRecruiter, setDetailRecruiter] = useState([]);
   const [isDisable, setIsDisable] = useState(false);
+  const [activeCopyPhone, setActiveCopyPhone] = useState(false);
 
   const location =
     detailRecruiter.jobseeker?.district_id > 0
@@ -131,6 +132,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     return item;
   };
 
+  const copyPhoneNumber = phone => {
+    navigator.clipboard.writeText(phone);
+    setActiveCopyPhone(true);
+    setTimeout(() => {
+      setActiveCopyPhone(false);
+    }, 500);
+  };
+
   return (
     <CandidateDetailWrapper>
       <HideMobileView>
@@ -184,7 +193,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <span className="content">
                 {detailRecruiter.jobseeker?.phone}
               </span>
-              <span className="icon"></span>
+              <span
+                className="icon"
+                onClick={() =>
+                  copyPhoneNumber(detailRecruiter.jobseeker?.phone)
+                }
+              >
+                {activeCopyPhone && <span className="tips"></span>}
+              </span>
             </InfoContent>
             <LineHR />
           </InfoDetailItemWrapper>
