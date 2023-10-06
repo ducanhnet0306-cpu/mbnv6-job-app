@@ -24,7 +24,7 @@ const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
 );
 
-const TopbarUser = ({ authorized, self }) => {
+const TopbarUser = ({ authorized, self, menuConfig }) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
@@ -70,6 +70,7 @@ const TopbarUser = ({ authorized, self }) => {
                 self={self}
                 authorized={authorized}
                 jobseeker={jobseeker}
+                menuConfig={menuConfig}
               />
             </div>
           </UserMenuWrapper>
@@ -113,7 +114,7 @@ const TopbarNotification = () => {
   );
 };
 
-const HeadNav = () => {
+const HeadNav = ({ menuConfig }) => {
   const {
     state: {
       user: { authorized, self }
@@ -129,7 +130,11 @@ const HeadNav = () => {
       <TopbarNotification authorized={authorized} self={self} />
 
       <ButtonWrapper>
-        <TopbarUser authorized={authorized} self={self} />
+        <TopbarUser
+          authorized={authorized}
+          self={self}
+          menuConfig={menuConfig}
+        />
 
         <AddPostingButton onClick={toastUnimplementFeature}>
           Đăng tin

@@ -315,7 +315,7 @@ export const MenuGroup = ({ self, items, title, authorized }) => {
         <span>{title}</span>
       </MenuGroupTitle>
       <div>
-        {items.map(item => (
+        {items?.map(item => (
           <PersonalMenuItem
             key={item.id}
             menu={item}

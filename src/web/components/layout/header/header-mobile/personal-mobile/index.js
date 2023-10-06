@@ -8,7 +8,7 @@ import PersonalMenu from '@/components/common/personal-menu';
 const PersonalMobile = ({
   showPersonal,
   setShowPersonal,
-  menuSub,
+  menuConfig,
   authorized,
   self,
   config
@@ -41,7 +41,12 @@ const PersonalMobile = ({
 
       <SplitLine heightMobile={1} />
 
-      <PersonalMenu self={self} authorized={authorized} jobseeker={jobseeker} />
+      <PersonalMenu
+        self={self}
+        authorized={authorized}
+        jobseeker={jobseeker}
+        menuConfig={menuConfig}
+      />
     </PersonalWrapper>
   );
 };

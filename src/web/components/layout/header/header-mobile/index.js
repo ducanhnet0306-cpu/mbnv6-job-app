@@ -60,7 +60,7 @@ const HeaderMobile = ({ menuConfig, config }) => {
         <PersonalMobile
           showPersonal={showPersonal}
           setShowPersonal={setShowPersonal}
-          menuSub={menu_personal}
+          menuConfig={menuConfig}
           authorized={authorized}
           self={self}
           config={config}
