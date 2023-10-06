@@ -1,4 +1,5 @@
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
+const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 
 export const Resources = {
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
@@ -19,13 +20,22 @@ export const Resources = {
   pages: {
     register: `${process.env.NEXT_PUBLIC_REGISTER_PAGE}`,
     login: path =>
-      `${process.env.NEXT_PUBLIC_MUABAN_URL}/account/login?returnUrl=${process.env.NEXT_PUBLIC_ROOT}${path}`,
+      `${MBNUrl}/account/login?returnUrl=${process.env.NEXT_PUBLIC_ROOT}${path}`,
     classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
     candidates: '/candidates',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
     listing: '/viec-lam',
-    createJobseeker: '/create-jobseeker'
+    createJobseeker: '/create-jobseeker',
+    personal: '/dashboard/personal'
+  },
+  mbnPages: {
+    deposit: `${MBNUrl}/dashboard/deposit`,
+    coupon: `${MBNUrl}/dashboard/coupon`,
+    transactions: `${MBNUrl}/dashboard/transactions`,
+    invoices: `${MBNUrl}/dashboard/invoices`,
+    profile: `${MBNUrl}/dashboard/profile`,
+    changePassword: `${MBNUrl}/dashboard/change-password`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

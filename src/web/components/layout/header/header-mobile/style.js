@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { bodyOverflow } from 'utils/common';
 import { device } from 'styles/break-points';
+import { Resources } from '@/resources';
 
 export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
@@ -126,7 +127,7 @@ export const MenuMobileItem = ({
   const router = useRouter();
   const routerActive = () => {
     setTimeout(() => {
-      if (router.asPath === '/dashboard/personal') {
+      if (router.asPath === Resources.pages.personal) {
         onClickMenuItem({ code: 'personal' }, true);
       } else {
         setShowPersonal(false);
@@ -147,7 +148,7 @@ export const MenuMobileItem = ({
     setShowPersonal(showPersonal);
     bodyOverflow(showPersonal);
     if (showPersonal) {
-      router.push('/dashboard/personal');
+      router.push(Resources.pages.personal);
     }
   };
 

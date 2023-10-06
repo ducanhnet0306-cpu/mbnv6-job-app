@@ -108,5 +108,6 @@ export const Constant = {
   /** Data options cho input. */
   dataSources: {
     job_config: 'job_config'
-  }
+  },
+  candidates: 'candidates'
 };

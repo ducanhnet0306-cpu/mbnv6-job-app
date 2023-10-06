@@ -1,0 +1,323 @@
+import { Constant, Resources } from '@/resources';
+import { numberWithDots } from '@/utils/common';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
+import styled from 'styled-components';
+import { Button, ButtonVariant } from '../form';
+import { jobseekerServices, userServices } from '@/services';
+import { storage } from '@/browser/storage';
+
+export const PersonalInfoDefaultWapper = styled.div`
+  display: flex;
+  padding: 16px;
+  color: #fff;
+  gap: 10px;
+  align-items: center;
+`;
+
+const JobseekerWrapper = styled.div`
+  padding: 16px;
+`;
+
+const JobseekerContent = styled.div`
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  border: solid 1px #e4e8ea;
+  box-shadow: 0px 2px 4px 0px #00000029;
+`;
+
+const Avatar = styled.img`
+  width: 48px;
+  height: 48px;
+  border-radius: 80px;
+`;
+
+const Info = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 224px;
+  height: 71px;
+
+  span.full-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+`;
+
+const GoodCandidate = styled.div`
+  height: 24px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/jobseeker-good-profile.svg') center no-repeat;
+  }
+
+  .title {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+
+    color: var(--default);
+  }
+`;
+
+const ViewCount = styled.div`
+  height: 24px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/jobseeker-eye.svg') center no-repeat;
+  }
+
+  .title {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+`;
+
+const CreateJobseekerLink = styled(Link)`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--default);
+`;
+
+const JobseekerArrowButton = styled.button`
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: url('/icons/personal/arrow-button.svg') center no-repeat;
+`;
+
+export const JobseekerInfo = ({ self, jobseeker }) => {
+  const avatar =
+    jobseeker?.avatar || self.image_url || Resources.images.defaultAvatar;
+
+  return (
+    <JobseekerWrapper>
+      <JobseekerContent>
+        <Avatar src={avatar} alt="avatar" />
+        <Info>
+          <span className="full-name">
+            {jobseeker?.full_name || self.full_name}
+          </span>
+          {jobseeker ? (
+            <>
+              {jobseeker.is_satisfied && (
+                <GoodCandidate>
+                  <span className="icon" />
+                  <span className="title">Hồ sơ tốt</span>
+                </GoodCandidate>
+              )}
+              <ViewCount>
+                <span className="icon" />
+                <span className="title">Lượt xem hồ sơ:</span>
+                <span className="title">
+                  {numberWithDots(jobseeker.view || 0)}
+                </span>
+              </ViewCount>
+            </>
+          ) : (
+            <CreateJobseekerLink href={Resources.pages.createJobseeker}>
+              Bạn chưa có hồ sơ - Tạo ngay
+            </CreateJobseekerLink>
+          )}
+        </Info>
+
+        <JobseekerArrowButton />
+      </JobseekerContent>
+    </JobseekerWrapper>
+  );
+};
+
+const ButtonWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+`;
+
+export const PersonalButtons = () => {
+  const router = useRouter();
+
+  return (
+    <ButtonWrapper>
+      <Button
+        variant={ButtonVariant.solidBlue}
+        mobileSize="medium"
+        onClick={() => {
+          router.push(Resources.pages.login(Resources.pages.personal));
+        }}
+      >
+        <span>Đăng nhập</span>
+      </Button>
+      <Button
+        variant={ButtonVariant.outline}
+        mobileSize="medium"
+        onClick={() => {
+          router.push(Resources.pages.register);
+        }}
+      >
+        <span>Đăng ký</span>
+      </Button>
+    </ButtonWrapper>
+  );
+};
+
+const MenuGroupTitle = styled.div`
+  background-color: #ecedef;
+  padding: 7px 13px;
+  height: 40px;
+
+  span {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+    color: #717171;
+  }
+`;
+
+const PersonalMenuTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: solid 1px #ecedef;
+  height: 48px;
+  cursor: pointer;
+
+  .label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+`;
+
+const NotiNum = styled.div`
+  display: flex;
+  width: 20px;
+  height: 16px;
+  background-color: #bf1d28;
+  color: #fff;
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+`;
+
+const PersonalMenuItem = ({ menu, self, authorized }) => {
+  const router = useRouter();
+
+  const [totalUnread, setTotalUnread] = useState(0);
+  const isCandidates = menu.code === Constant.candidates;
+
+  useEffect(() => {
+    if (isCandidates) {
+      getBadge();
+    }
+  }, []);
+
+  const getBadge = async () => {
+    const res = await jobseekerServices.getUnread();
+    if (res.success) {
+      setTotalUnread(res.data.total);
+    }
+  };
+
+  const onLogout = async () => {
+    await userServices.logout();
+    storage.removeCache(Constant.storageKey.token);
+    window.location.reload();
+  };
+
+  const onClickMenuItem = item => {
+    if (item.is_auth && item.is_anonymous === false && !authorized) {
+      router.push(Resources.pages.login(router.asPath));
+    } else {
+      router.push(item.url);
+    }
+  };
+
+  if (menu.auth_type == '' || menu.auth_type == self?.auth_type) {
+    return (
+      <>
+        {menu.action == 'link' ? (
+          <PersonalMenuTitle onClick={() => onClickMenuItem(menu)}>
+            <span className="label">
+              <img alt="icon" src={menu.icon_url} />
+              <span>{menu.name}</span>
+              {isCandidates && totalUnread > 0 && (
+                <NotiNum>{totalUnread}</NotiNum>
+              )}
+            </span>
+
+            <img
+              alt="icon"
+              src="/icons/personal-arrow-right.svg"
+              width={16}
+              height={16}
+            />
+          </PersonalMenuTitle>
+        ) : (
+          <PersonalMenuTitle onClick={onLogout}>
+            <span className="label">
+              <img alt="icon" src={menu.icon_url} />
+              <span>{menu.name}</span>
+            </span>
+            <img
+              alt="icon"
+              src="/icons/personal-arrow-right.svg"
+              width={16}
+              height={16}
+            />
+          </PersonalMenuTitle>
+        )}
+      </>
+    );
+  }
+  return <></>;
+};
+
+export const MenuGroup = ({ self, items, title, authorized }) => {
+  return (
+    <div>
+      <MenuGroupTitle>
+        <span>{title}</span>
+      </MenuGroupTitle>
+      <div>
+        {items.map(item => (
+          <PersonalMenuItem
+            key={item.id}
+            menu={item}
+            self={self}
+            authorized={authorized}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};

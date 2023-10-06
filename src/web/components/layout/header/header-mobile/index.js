@@ -31,7 +31,7 @@ const HeaderMobile = ({ menuConfig, config }) => {
 
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
 
@@ -63,7 +63,7 @@ const HeaderMobile = ({ menuConfig, config }) => {
           menuSub={menu_personal}
           authorized={authorized}
           self={self}
-          loginInfo={loginInfo}
+          config={config}
         />
       )}
     </MenuMobileWrapper>

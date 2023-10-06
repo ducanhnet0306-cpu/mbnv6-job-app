@@ -1,7 +1,39 @@
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
-import { Resources } from 'resources';
 import Link from 'next/link';
+
+export const UserMenuWrapper = styled.div`
+  position: absolute;
+  right: 0;
+  margin-top: 6px;
+  z-index: 10;
+  background-color: #fff;
+  box-shadow: 0px 1px 4px 0px #00000033;
+  width: 300px;
+  height: 500px;
+  border-radius: 16px;
+  overflow: hidden;
+
+  > .scroll {
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #dadcdf;
+      border-left: 2px solid white;
+      border-right: 2px solid white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #b1b3b5;
+      border-radius: 8px;
+      background-clip: padding-box;
+    }
+  }
+`;
 
 /* Nav Styled */
 export const NavbarWrapper = styled.div`
@@ -251,9 +283,14 @@ export const TopbarIcon = styled.span`
 `;
 
 export const UserWrapper = styled.div`
+  position: relative;
+`;
+
+export const UserMenuItem = styled.div`
   display: flex;
   align-items: center;
   gap: 4px;
+  cursor: pointer;
 
   .avatar {
     width: 40px;

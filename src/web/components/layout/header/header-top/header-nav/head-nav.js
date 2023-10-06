@@ -4,12 +4,16 @@ import {
   TopbarIcon,
   ButtonWrapper,
   LoginButton,
-  UserWrapper,
-  AddPostingButton
+  UserMenuItem,
+  AddPostingButton,
+  UserMenuWrapper,
+  UserWrapper
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
+import { useState } from 'react';
+import PersonalMenu from '@/components/common/personal-menu';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -17,6 +21,7 @@ const RightTopbarIcon = ({ icon, onClick }) => (
 
 const TopbarUser = () => {
   const router = useRouter();
+  const [showMenu, setShowMenu] = useState(false);
 
   const {
     state: {
@@ -28,10 +33,20 @@ const TopbarUser = () => {
     const avatar = self.image_url || Resources.images.defaultAvatar;
     return (
       <UserWrapper>
-        <span className="avatar">
-          <img src={avatar} alt="avatar" />
-        </span>
-        <img src="/icons/chevron-down.svg" width="20px" height="20px" />
+        <UserMenuItem onClick={() => setShowMenu(!showMenu)}>
+          <span className="avatar">
+            <img src={avatar} alt="avatar" />
+          </span>
+          <img src="/icons/chevron-down.svg" width="20px" height="20px" />
+        </UserMenuItem>
+
+        {showMenu && (
+          <UserMenuWrapper>
+            <div className="scroll">
+              <PersonalMenu self={self} authorized={authorized} />
+            </div>
+          </UserMenuWrapper>
+        )}
       </UserWrapper>
     );
   }
