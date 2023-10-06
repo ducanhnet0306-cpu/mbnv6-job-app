@@ -4,7 +4,6 @@ import { inboxService } from '@/services';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { storage } from '@/browser/storage';
-import { useRouter } from 'next/router';
 import ModalRemoveNotify from './modal-remove';
 
 const TabIds = {
@@ -34,7 +33,11 @@ const Notification = () => {
   }, [authorized]);
 
   const getInboxes = async () => {
-    const resp = await inboxService.getInboxesPrivate();
+    const resp = await inboxService.getInboxesPrivate({
+      id: self.user_id,
+      offset: 0,
+      limit: 10
+    });
     if (resp.success) {
       setCommonInboxes(
         resp.data.filter(i => i.code !== Constant.notify.code.candidate)

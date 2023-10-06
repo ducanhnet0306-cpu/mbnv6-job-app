@@ -203,12 +203,12 @@ const TabContentWrapper = styled.div`
   display: ${props => (props.active ? 'block' : 'none')};
 `;
 
-const AuthWrapper = styled.div`
+const EmptyWrapper = styled.div`
   margin-top: 22px;
   display: flex;
 `;
 
-const AuthContent = styled.div`
+const EmptyContent = styled.div`
   margin: auto;
   width: 336px;
   height: 314px;
@@ -218,7 +218,7 @@ const AuthContent = styled.div`
   gap: 8px;
 `;
 
-const EmptyContent = styled.div`
+const EmptyDescription = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -248,10 +248,10 @@ const NeedAuthorized = ({ description }) => {
   };
 
   return (
-    <AuthWrapper>
-      <AuthContent>
+    <EmptyWrapper>
+      <EmptyContent>
         <img alt="noti" src="/images/inbox/empty.png" />
-        <EmptyContent>
+        <EmptyDescription>
           <div>
             <h2>Chưa có thông báo mới</h2>
             <p>{description}</p>
@@ -260,12 +260,24 @@ const NeedAuthorized = ({ description }) => {
           <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
             Đăng nhập ngay
           </Button>
-        </EmptyContent>
-      </AuthContent>
-    </AuthWrapper>
+        </EmptyDescription>
+      </EmptyContent>
+    </EmptyWrapper>
   );
 };
 
+const Emtpy = () => (
+  <EmptyWrapper>
+    <EmptyContent>
+      <img alt="noti" src="/images/inbox/empty.png" />
+      <EmptyDescription>
+        <div>
+          <h2>Chưa có thông báo mới</h2>
+        </div>
+      </EmptyDescription>
+    </EmptyContent>
+  </EmptyWrapper>
+);
 export const TabContent = ({
   id,
   activeTab,
@@ -276,19 +288,29 @@ export const TabContent = ({
   hiddenModal,
   setActiveModalRemove
 }) => {
+  const isEmpty = !items || items?.length === 0;
+
+  console.log('isEmpty :>> ', isEmpty);
+
   return (
     <TabContentWrapper active={id === activeTab}>
       {authorized ? (
         <>
-          {items?.map((item, index) => (
-            <NotifyItem
-              key={index}
-              item={item}
-              setItemRemove={setItemRemove}
-              hiddenModal={hiddenModal}
-              setActiveModal={setActiveModalRemove}
-            />
-          ))}
+          {isEmpty ? (
+            <Emtpy />
+          ) : (
+            <>
+              {items?.map((item, index) => (
+                <NotifyItem
+                  key={index}
+                  item={item}
+                  setItemRemove={setItemRemove}
+                  hiddenModal={hiddenModal}
+                  setActiveModal={setActiveModalRemove}
+                />
+              ))}
+            </>
+          )}
         </>
       ) : (
         <NeedAuthorized description={needAuthDescription} />
