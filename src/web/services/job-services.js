@@ -13,5 +13,9 @@ export const jobServices = {
       }&limit=10&recruiter_id=${p.id}${
         p.params ? `&${queryString.stringify(p.params)}` : ''
       }`
-    )
+    ),
+  getDetailRecruit: p => privateApi(`/job/v1/candidates/${p}`),
+  updateStatus: p =>
+    privateApi(`/job/v1/candidates/${p.id}/status`, method.put, p),
+  updateRead: p => privateApi(`/job/v1/candidates/${p.id}/read`, method.put, p)
 };

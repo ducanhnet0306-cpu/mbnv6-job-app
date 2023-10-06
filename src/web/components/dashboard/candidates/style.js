@@ -3,7 +3,7 @@ import {
   JobStatus
 } from '@/components/common/jobseeker/profile/style';
 import { device } from '@/styles/break-points';
-import { getCandidateStatus } from '@/utils/common';
+import { getCandidateStatus, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
 export const CandidatesWrapper = styled.div`
@@ -185,7 +185,10 @@ export const LocationItem = styled.div`
   .icon {
     width: 16px;
     height: 16px;
-    background: url('/icons/location-icon-fill.svg') center no-repeat;
+    background: ${props =>
+      props.isFillIcon
+        ? `url('/icons/location-icon-fill.svg') center no-repeat`
+        : `url('/icons/location.svg') center no-repeat`};
   }
 
   .title {
@@ -203,7 +206,10 @@ export const DateItem = styled.div`
   .icon {
     width: 16px;
     height: 16px;
-    background: url('/icons/clock-fill.svg') center no-repeat;
+    background: ${props =>
+      props.isFillIcon
+        ? `url('/icons/clock-fill.svg') center no-repeat`
+        : `url('/icons/clock.svg') center no-repeat`};
   }
 
   .title {
@@ -392,7 +398,7 @@ export const PaginationWrapper = styled.div`
 `;
 
 export const Badge = ({ item }) => {
-  const candidateStatus = getCandidateStatus(item.is_ready);
+  const candidateStatus = getCandidateStatus(item?.is_ready);
   return (
     <BadgeWrapper>
       <JobStatus icon={candidateStatus.icon} color={candidateStatus.color}>
@@ -408,16 +414,16 @@ export const Badge = ({ item }) => {
   );
 };
 
-export const RenderDate = ({ item }) => {
+export const RenderDate = ({ item, location, isFillIcon = true }) => {
   return (
     <DateWrapper>
-      <LocationItem>
+      <LocationItem isFillIcon={isFillIcon}>
         <span className="icon"></span>
-        <span className="title">Tp.HCM</span>
+        <span className="title">{location}</span>
       </LocationItem>
-      <DateItem>
+      <DateItem isFillIcon={isFillIcon}>
         <span className="icon"></span>
-        <span className="title">{item.updated_display}</span>
+        <span className="title">{toVnDate(item?.updated)}</span>
       </DateItem>
     </DateWrapper>
   );
