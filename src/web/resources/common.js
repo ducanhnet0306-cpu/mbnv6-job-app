@@ -18,7 +18,7 @@ export const Resources = {
     rootUrl: `${process.env.NEXT_PUBLIC_ROOT}`
   },
   pages: {
-    register: `${process.env.NEXT_PUBLIC_REGISTER_PAGE}`,
+    register: `${MBNUrl}/account/register`,
     login: path =>
       `${MBNUrl}/account/login?returnUrl=${process.env.NEXT_PUBLIC_ROOT}${path}`,
     classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
