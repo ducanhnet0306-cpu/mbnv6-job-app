@@ -290,8 +290,6 @@ export const TabContent = ({
 }) => {
   const isEmpty = !items || items?.length === 0;
 
-  console.log('isEmpty :>> ', isEmpty);
-
   return (
     <TabContentWrapper active={id === activeTab}>
       {authorized ? (
