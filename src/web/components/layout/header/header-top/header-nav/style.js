@@ -16,6 +16,7 @@ export const UserMenuWrapper = styled.div`
 
   > .scroll {
     overflow-y: scroll;
+    height: 100%;
 
     &::-webkit-scrollbar {
       width: 5px;

@@ -12,8 +12,10 @@ import {
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
-import { useState } from 'react';
+import { createRef, useEffect, useRef, useState } from 'react';
 import PersonalMenu from '@/components/common/personal-menu';
+import { jobseekerServices } from '@/services';
+import { useOnClickOutside } from '@/hooks/useOnClickOutside';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -22,12 +24,36 @@ const RightTopbarIcon = ({ icon, onClick }) => (
 const TopbarUser = () => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
+  const [jobseeker, setJobseeker] = useState(null);
+
+  const ref = useRef(null);
 
   const {
     state: {
       user: { authorized, self }
     }
   } = useAppContext();
+
+  useEffect(() => {
+    getJobseeker();
+  }, []);
+
+  useEffect(() => {
+    setShowMenu(false);
+  }, [router.asPath]);
+
+  const getJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      setJobseeker(resp.data);
+    }
+  };
+
+  useOnClickOutside(ref, () => {
+    if (showMenu) {
+      setShowMenu(false);
+    }
+  });
 
   if (authorized) {
     const avatar = self.image_url || Resources.images.defaultAvatar;
@@ -41,9 +67,13 @@ const TopbarUser = () => {
         </UserMenuItem>
 
         {showMenu && (
-          <UserMenuWrapper>
+          <UserMenuWrapper ref={ref}>
             <div className="scroll">
-              <PersonalMenu self={self} authorized={authorized} />
+              <PersonalMenu
+                self={self}
+                authorized={authorized}
+                jobseeker={jobseeker}
+              />
             </div>
           </UserMenuWrapper>
         )}
@@ -58,7 +88,7 @@ const TopbarUser = () => {
   return <LoginButton onClick={onLogin}>Đăng nhập</LoginButton>;
 };
 
-const HeadMenuControl = ({ authorized, self }) => {
+const HeadMenuControl = () => {
   return (
     <MenuWrapper>
       <RightTopbarIcon
@@ -70,7 +100,7 @@ const HeadMenuControl = ({ authorized, self }) => {
       />
 
       <ButtonWrapper>
-        <TopbarUser authorized={authorized} self={self} />
+        <TopbarUser />
 
         <AddPostingButton onClick={toastUnimplementFeature}>
           Đăng tin

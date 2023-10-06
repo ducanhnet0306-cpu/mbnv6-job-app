@@ -107,8 +107,14 @@ const JobseekerArrowButton = styled.button`
 `;
 
 export const JobseekerInfo = ({ self, jobseeker }) => {
+  const router = useRouter();
+
   const avatar =
     jobseeker?.avatar || self.image_url || Resources.images.defaultAvatar;
+
+  const onViewProfile = () => {
+    router.push(Resources.pages.jobseeker);
+  };
 
   return (
     <JobseekerWrapper>
@@ -141,7 +147,7 @@ export const JobseekerInfo = ({ self, jobseeker }) => {
           )}
         </Info>
 
-        <JobseekerArrowButton />
+        <JobseekerArrowButton onClick={onViewProfile} />
       </JobseekerContent>
     </JobseekerWrapper>
   );

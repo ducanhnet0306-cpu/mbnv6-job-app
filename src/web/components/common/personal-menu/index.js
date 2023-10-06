@@ -5,8 +5,6 @@ import {
   PersonalButtons,
   PersonalInfoDefaultWapper
 } from './style';
-import { useEffect, useState } from 'react';
-import { jobseekerServices } from '@/services';
 
 // Mock data, khi api xong cần gọi api
 const ultilities = [
