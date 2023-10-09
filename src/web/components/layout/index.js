@@ -68,8 +68,6 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
             type: userAction.LOGIN,
             payload: { self: { ...resp.data } }
           });
-        } else {
-          storage.removeCache(Constant.storageKey.token);
         }
       });
     }

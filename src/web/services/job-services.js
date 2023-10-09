@@ -17,5 +17,7 @@ export const jobServices = {
   getDetailRecruit: p => privateApi(`/job/v1/candidates/${p}`),
   updateStatus: p =>
     privateApi(`/job/v1/candidates/${p.id}/status`, method.put, p),
-  updateRead: p => privateApi(`/job/v1/candidates/${p.id}/read`, method.put, p)
+  updateRead: p => privateApi(`/job/v1/candidates/${p.id}/read`, method.put, p),
+  checkRegisterKey: p =>
+    privateApi(`/identity/v1/recruiter_agent/register?register_key=${p}`)
 };

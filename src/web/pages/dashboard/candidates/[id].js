@@ -1,3 +1,4 @@
+import { storage } from '@/browser/storage';
 import AccountInfoSidebar from '@/components/account/account-info/sidebar';
 import {
   AccountContainer,
@@ -8,6 +9,7 @@ import {
   PageSectionGap
 } from '@/components/account/style';
 import CandidateDetailContent from '@/components/dashboard/candidates/detail';
+import { ModalPassword } from '@/components/dashboard/candidates/modal/modal-password';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { commonServices, getCommonConfig } from '@/services';
@@ -22,6 +24,7 @@ const Candidates = ({ citiesConfig }) => {
     }
   } = useAppContext();
 
+  const [openResetPassword, setOpenResetPassword] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
 
   //** Effects */
@@ -32,15 +35,13 @@ const Candidates = ({ citiesConfig }) => {
   }, []);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      pageType: 'Hồ sơ ứng viên',
-      pagePlatform: 'Web',
-      pageCategory: 'Dashboard',
-      pageCategory2: 'Hồ sơ ứng viên',
-      profile_id: router.query.id
-    });
-  }, []);
+    const dataResetPassword = storage.getCache(
+      Constant.storageKey.agent_reset_password
+    );
+    if (self && dataResetPassword?.user_id === self.id) {
+      setOpenResetPassword(true);
+    }
+  }, [self]);
 
   //** Functions */
   const getJobConfig = async () => {
@@ -52,6 +53,11 @@ const Candidates = ({ citiesConfig }) => {
 
   const onBack = () => {
     router.back();
+  };
+
+  const onCompleteResetPassword = () => {
+    storage.removeCache(Constant.storageKey.agent_reset_password);
+    setOpenResetPassword(false);
   };
 
   return (
@@ -78,6 +84,8 @@ const Candidates = ({ citiesConfig }) => {
           </AccountContentWrapper>
         </AccountContainer>
       </AccountWrapper>
+
+      {openResetPassword && <ModalPassword onClose={onCompleteResetPassword} />}
     </>
   );
 };

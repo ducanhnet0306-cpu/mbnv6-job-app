@@ -8,3 +8,4 @@ export * from './favorite-icon';
 export * from './tooltip';
 export * from './listing-cover';
 export * from './upload';
+export * from './loader';

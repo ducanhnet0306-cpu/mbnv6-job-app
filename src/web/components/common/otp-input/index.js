@@ -1,19 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { OTPContainer, StyledOTPInput } from './style';
 import { numberOnly } from '@/utils/common';
 import { InputError } from '../form';
 
 const OTPLength = 6;
 
-const OTPInput = ({ error, onChange, register }) => {
-  const [inputValues, setInputValues] = useState({
-    input1: '',
-    input2: '',
-    input3: '',
-    input4: '',
-    input5: '',
-    input6: ''
-  });
+const inputs = {
+  input1: '',
+  input2: '',
+  input3: '',
+  input4: '',
+  input5: '',
+  input6: ''
+};
+
+const OTPInput = ({ error, value, onChange, register }) => {
+  const [inputValues, setInputValues] = useState(inputs);
+
+  useEffect(() => {
+    if (value && numberOnly(value) && value.length === OTPLength) {
+      const newValues = {};
+      for (let index = 0; index < OTPLength; index++) {
+        newValues['input' + (index + 1)] = value[index] || '';
+      }
+      setInputValues(newValues);
+    } else if (value === '') {
+      setInputValues(inputs);
+    }
+  }, [value]);
 
   const getOtp = values =>
     Object.entries(values)

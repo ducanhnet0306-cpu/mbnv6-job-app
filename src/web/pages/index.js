@@ -133,8 +133,7 @@ Home.config = {
     footer: true,
     onTop: false
   },
-  isBgr: true,
-  test: true
+  isBgr: true
 };
 
 Home.getInitialProps = async () => {
