@@ -1,7 +1,4 @@
-import {
-  handleOutSideClickMenu,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { toastUnimplementFeature } from '@/utils/common';
 import {
   MenuWrapper,
   TopbarIcon,
@@ -9,24 +6,14 @@ import {
   LoginButton,
   UserWrapper,
   AddPostingButton,
-  Notification,
   TopbarWrapper
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
-import { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/router';
 
-const RightTopbarIcon = ({ icon, onClick, isOpen, setIsOpen, notifyRef }) => (
+const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarWrapper>
     <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
-    {isOpen && (
-      <Notification
-        onClose={() => setIsOpen(false)}
-        isOpen={isOpen}
-        notifyRef={notifyRef}
-      />
-    )}
   </TopbarWrapper>
 );
 
@@ -53,28 +40,6 @@ const TopbarUser = () => {
 };
 
 const HeadMenuControl = ({ authorized, self }) => {
-  const notifyRef = useRef(null);
-  const router = useRouter();
-
-  // const [isOpenNotify, setIsOpenNotify] = handleOutSideClickMenu(
-  //   notifyRef,
-  //   false
-  // );
-
-  const [isOpenNotify, setIsOpenNotify] = useState(false);
-
-  // useEffect(() => {
-  //   setIsOpenNotify(false);
-  // }, [router]);
-
-  // useEffect(() => {
-  //   setIsOpenNotify(true);
-  // }, [isOpenNotify]);
-
-  const openNotify = () => {
-    setIsOpenNotify(!isOpenNotify);
-  };
-
   return (
     <MenuWrapper>
       <RightTopbarIcon
@@ -83,10 +48,6 @@ const HeadMenuControl = ({ authorized, self }) => {
 
       <RightTopbarIcon
         icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
-        onClick={openNotify}
-        isOpen={isOpenNotify}
-        setIsOpen={setIsOpenNotify}
-        notifyRef={notifyRef}
       />
 
       <ButtonWrapper>
