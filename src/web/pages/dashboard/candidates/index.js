@@ -67,22 +67,24 @@ const Candidates = ({ citiesConfig, menuConfig }) => {
   }, []);
 
   useEffect(() => {
-    const delayFetchData = setTimeout(() => {
-      let convertParams = resetQuery(params);
-      router.replace(
-        {
-          pathname: '/dashboard/candidates',
-          query: convertParams
-        },
-        undefined,
-        { shallow: true }
-      );
+    if (authorized) {
+      const delayFetchData = setTimeout(() => {
+        let convertParams = resetQuery(params);
+        router.replace(
+          {
+            pathname: '/dashboard/candidates',
+            query: convertParams
+          },
+          undefined,
+          { shallow: true }
+        );
 
-      getListRecruiter(convertParams);
-    }, 300);
+        getListRecruiter(convertParams);
+      }, 300);
 
-    return () => clearTimeout(delayFetchData);
-  }, [params]);
+      return () => clearTimeout(delayFetchData);
+    }
+  }, [params, authorized]);
 
   //** Functions */
   const getJobConfig = async () => {
