@@ -1,0 +1,318 @@
+import { inboxService } from '@/services';
+import styled, { css } from 'styled-components';
+import { Button, ButtonVariant } from '../form';
+import { useRouter } from 'next/router';
+import { Constant, Resources } from '@/resources';
+
+export const NotifyContainer = styled.div`
+  background-color: #fff;
+  max-height: 100vh;
+  width: 360px;
+`;
+
+export const TabWrapper = styled.div`
+  display: flex;
+`;
+
+const activeCss = css`
+  border-color: var(--default);
+
+  span {
+    font-family: Arial;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0px;
+    text-align: left;
+
+    color: var(--default);
+  }
+`;
+
+const TabItemWrapper = styled.div`
+  width: 50%;
+  height: 48px;
+  padding: 4px;
+  display: flex;
+  border-bottom: solid 2px #dadcdf;
+  cursor: pointer;
+
+  span {
+    margin: auto;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #64646d;
+  }
+
+  ${props => props.active && activeCss}
+`;
+
+export const TabItem = ({ activeTab, id, title, onSelect }) => {
+  return (
+    <TabItemWrapper
+      role="tab"
+      active={activeTab === id}
+      onClick={() => onSelect(id)}
+    >
+      <span>{title}</span>
+    </TabItemWrapper>
+  );
+};
+
+const NotifyItemWrapper = styled.div`
+  width: 100%;
+  padding: 16px;
+  cursor: pointer;
+  background-color: var(
+    ${props => (props.read ? '--state-white' : '--blue-lightest')}
+  );
+  position: relative;
+`;
+
+const NotifyItemMain = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+const NotifyIconWrapper = styled.div`
+  margin-right: 16px;
+`;
+
+const NotifyIcon = styled.div`
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  position: relative;
+  img {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+`;
+
+const NotifyInfo = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+`;
+
+const NotifyInfoContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  .title {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+  .content {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  span {
+    font-size: 11px;
+    line-height: 14px;
+    color: #717375;
+  }
+`;
+
+const ButtonRemove = styled.button`
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  background: url('/icons/delete-icon.svg') no-repeat center;
+  opacity: 0.6;
+  padding: 12px;
+`;
+
+const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
+  const router = useRouter();
+
+  const handleMarkRead = async inbox => {
+    if (item.is_read_only) {
+      if (item.action === Constant.notify.action.openNewTab) {
+        window.open(inbox.target_url);
+      } else {
+        router.push(inbox.target_url);
+      }
+    } else {
+      const resp = await inboxService.markReadInboxesPrivate(inbox.id);
+      if (resp.success) {
+        onItemActionFired(inbox);
+      }
+    }
+  };
+
+  const onItemActionFired = item => {
+    if (item.action === Constant.notify.action.popup) {
+    } else {
+      router.push(item.target_url ?? '#');
+    }
+  };
+
+  const removeInboxes = async id => {
+    const resp = await inboxService.deleteInboxesPrivate(id);
+    if (resp.success) {
+      toast.success(resp.message);
+    } else {
+      toast.error(resp.message);
+    }
+  };
+
+  const handleRemove = id => {
+    if (hiddenModal) {
+      removeInboxes(id);
+    } else {
+      setActiveModal(true);
+      setItemRemove(id);
+    }
+  };
+
+  const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
+  const icon = `/images/inbox/${iconName}.png`;
+
+  return (
+    <NotifyItemWrapper read={item.is_read}>
+      <NotifyItemMain onClick={() => handleMarkRead(item)}>
+        <NotifyIconWrapper>
+          <NotifyIcon>
+            <img src={icon} alt="" />
+          </NotifyIcon>
+        </NotifyIconWrapper>
+        <NotifyInfo>
+          <NotifyInfoContent>
+            <p className="title">{item.type_name}</p>
+            <p
+              dangerouslySetInnerHTML={{ __html: item.subject }}
+              className="content"
+            />
+            <span>{item.created_display}</span>
+          </NotifyInfoContent>
+        </NotifyInfo>
+        {!item.is_read_only && (
+          <ButtonRemove onClick={() => handleRemove(item.id)} />
+        )}
+      </NotifyItemMain>
+    </NotifyItemWrapper>
+  );
+};
+
+const TabContentWrapper = styled.div`
+  display: ${props => (props.active ? 'block' : 'none')};
+`;
+
+const EmptyWrapper = styled.div`
+  margin-top: 22px;
+  display: flex;
+`;
+
+const EmptyContent = styled.div`
+  margin: auto;
+  width: 336px;
+  height: 314px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const EmptyDescription = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #454749;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #454749;
+  }
+`;
+
+const NeedAuthorized = ({ description }) => {
+  const router = useRouter();
+
+  const onLogin = () => {
+    router.push(Resources.pages.login(router.asPath));
+  };
+
+  return (
+    <EmptyWrapper>
+      <EmptyContent>
+        <img alt="noti" src="/images/inbox/empty.png" />
+        <EmptyDescription>
+          <div>
+            <h2>Chưa có thông báo mới</h2>
+            <p>{description}</p>
+          </div>
+
+          <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
+            Đăng nhập ngay
+          </Button>
+        </EmptyDescription>
+      </EmptyContent>
+    </EmptyWrapper>
+  );
+};
+
+const Emtpy = () => (
+  <EmptyWrapper>
+    <EmptyContent>
+      <img alt="noti" src="/images/inbox/empty.png" />
+      <EmptyDescription>
+        <div>
+          <h2>Chưa có thông báo mới</h2>
+        </div>
+      </EmptyDescription>
+    </EmptyContent>
+  </EmptyWrapper>
+);
+export const TabContent = ({
+  id,
+  activeTab,
+  items,
+  authorized,
+  needAuthDescription,
+  setItemRemove,
+  hiddenModal,
+  setActiveModalRemove
+}) => {
+  const isEmpty = !items || items?.length === 0;
+
+  return (
+    <TabContentWrapper active={id === activeTab}>
+      {authorized ? (
+        <>
+          {isEmpty ? (
+            <Emtpy />
+          ) : (
+            <>
+              {items?.map((item, index) => (
+                <NotifyItem
+                  key={index}
+                  item={item}
+                  setItemRemove={setItemRemove}
+                  hiddenModal={hiddenModal}
+                  setActiveModal={setActiveModalRemove}
+                />
+              ))}
+            </>
+          )}
+        </>
+      ) : (
+        <NeedAuthorized description={needAuthDescription} />
+      )}
+    </TabContentWrapper>
+  );
+};
