@@ -18,14 +18,14 @@ import NoData from '../no-data';
 const RenderCandidatePCView = ({
   listRecruiter,
   imageDefault,
-  getJobNameByJobId,
+  getJobNames,
   rootDetail
 }) => {
   return (
     <>
       {listRecruiter ? (
         listRecruiter.map(item => (
-          <CandidateWrapper key={item.id} onClick={() => rootDetail(item.id)}>
+          <CandidateWrapper key={item.id} onClick={e => rootDetail(item.id)}>
             <CandidateInfoWrapper>
               <ImageWrapper>
                 <img src={imageDefault} alt="" />
@@ -48,9 +48,7 @@ const RenderCandidatePCView = ({
 
             <JobWrapper>
               <span className="icon"></span>
-              <span className="title">
-                {getJobNameByJobId('job_types', item.job_types[0])}
-              </span>
+              <span className="title">{getJobNames(item.job_types)}</span>
             </JobWrapper>
 
             <Status item={item} />

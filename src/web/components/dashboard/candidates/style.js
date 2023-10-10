@@ -240,6 +240,7 @@ export const ClassifiedWrapper = styled.div`
 
   ${device.down.md`
     width: 100%;
+    max-width: 100%;
   `}
 `;
 
@@ -287,6 +288,7 @@ export const JobWrapper = styled.div`
   max-width: 257px;
 
   ${device.down.md`
+    max-width: 100%;
     width: 100%;
   `}
 

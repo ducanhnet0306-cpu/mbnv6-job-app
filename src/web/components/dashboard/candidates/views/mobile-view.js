@@ -22,7 +22,7 @@ import NoData from '../no-data';
 const RenderCandidateMobileView = ({
   listRecruiter,
   imageDefault,
-  getJobNameByJobId,
+  getJobNames,
   rootDetail
 }) => {
   return (
@@ -48,9 +48,7 @@ const RenderCandidateMobileView = ({
 
               <JobWrapper>
                 <span className="icon"></span>
-                <span className="title">
-                  {getJobNameByJobId('job_types', item.job_types[0])}
-                </span>
+                <span className="title">{getJobNames(item.job_types)}</span>
               </JobWrapper>
 
               <LineHR />
@@ -58,7 +56,7 @@ const RenderCandidateMobileView = ({
               <ClassifiedWrapper>
                 <IconClassified />
                 <ClassifiedContent>
-                  <span>Muaban.net - </span>
+                  <span className="mbn">Muaban.net - </span>
                   <a href={item.classified_url}>{item.classified_title}</a>
                 </ClassifiedContent>
               </ClassifiedWrapper>

@@ -52,10 +52,10 @@ const CandidatesContent = ({
     setParams(temp);
   };
 
-  const getJobNameByJobId = (name, value) => {
-    let item = jobConfig[name]?.find(item => item.id == value).name;
-    return item;
-  };
+  const getJobNames = (job_types = []) =>
+    job_types.map(id => getJobName(id)).join(', ');
+
+  const getJobName = id => jobConfig.job_types.find(i => i.id === id)?.name;
 
   const handleKeyDown = e => {
     if (e.key == 'Enter') {
@@ -91,7 +91,7 @@ const CandidatesContent = ({
               <RenderCandidateMobileView
                 listRecruiter={listRecruiter}
                 imageDefault={imageDefault}
-                getJobNameByJobId={getJobNameByJobId}
+                getJobNames={getJobNames}
                 rootDetail={rootDetail}
               />
             </>
@@ -100,7 +100,7 @@ const CandidatesContent = ({
               <RenderCandidatePCView
                 listRecruiter={listRecruiter}
                 imageDefault={imageDefault}
-                getJobNameByJobId={getJobNameByJobId}
+                getJobNames={getJobNames}
                 rootDetail={rootDetail}
               />
             </>
