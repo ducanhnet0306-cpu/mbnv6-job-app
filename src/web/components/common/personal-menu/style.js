@@ -169,7 +169,7 @@ export const PersonalButtons = () => {
         variant={ButtonVariant.solidBlue}
         mobileSize="medium"
         onClick={() => {
-          router.push(Resources.pages.login(Resources.pages.personal));
+          router.push(Resources.mbnPages.login(Resources.pages.personal));
         }}
       >
         <span>Đăng nhập</span>
@@ -178,7 +178,7 @@ export const PersonalButtons = () => {
         variant={ButtonVariant.outline}
         mobileSize="medium"
         onClick={() => {
-          router.push(Resources.pages.register);
+          router.push(Resources.mbnPages.register);
         }}
       >
         <span>Đăng ký</span>
@@ -262,7 +262,7 @@ const PersonalMenuItem = ({ menu, self, authorized }) => {
 
   const onClickMenuItem = item => {
     if (item.is_auth && item.is_anonymous === false && !authorized) {
-      router.push(Resources.pages.login(router.asPath));
+      router.push(Resources.mbnPages.login(router.asPath));
     } else {
       router.push(item.url);
     }

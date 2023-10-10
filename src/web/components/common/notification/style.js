@@ -244,7 +244,7 @@ const NeedAuthorized = ({ description }) => {
   const router = useRouter();
 
   const onLogin = () => {
-    router.push(Resources.pages.login(router.asPath));
+    router.push(Resources.mbnPages.login(router.asPath));
   };
 
   return (

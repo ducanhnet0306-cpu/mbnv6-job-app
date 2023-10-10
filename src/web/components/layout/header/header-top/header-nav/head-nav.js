@@ -79,7 +79,7 @@ const TopbarUser = ({ authorized, self, menuConfig }) => {
   }
 
   const onLogin = () => {
-    router.push(Resources.pages.login(router.asPath));
+    router.push(Resources.mbnPages.login(router.asPath));
   };
 
   return <LoginButton onClick={onLogin}>Đăng nhập</LoginButton>;
