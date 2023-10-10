@@ -80,7 +80,7 @@ ListingLevel1.getInitialProps = async ({ query }) => {
       offset: 0,
       limit: 3
     });
-    const { city_id, district_id, job_type, tag_id } = filters;
+    const { city_id, district_id, job_type, tag_id } = objFilter;
     const seoTask = getApiResp(seoServices.getSeo, {
       city_id,
       district_id,
