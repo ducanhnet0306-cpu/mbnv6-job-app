@@ -45,9 +45,9 @@ export const SubModalDialog = styled.div`
   display: flex;
   align-items: center;
   ${device.up.lg`
-    margin: 20px auto;
-    min-height: calc(100% - 162px);
-    max-width: 572px;
+    margin: 50px auto;
+    min-height: calc(100% - 120px);
+    max-width: 522px;
   `}
   ${device.down.lg`
     width: 100%;
@@ -56,7 +56,6 @@ export const SubModalDialog = styled.div`
 
 export const SubModalContent = styled.div`
   width: 522px;
-  height: 760px;
   background-color: var(--state-white);
   position: relative;
   border-radius: 16px;

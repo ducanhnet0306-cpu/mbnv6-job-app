@@ -3,13 +3,11 @@ import { ModalFilter } from './style';
 import Modal from '@/components/common/modal';
 
 const ModalCandidatesFilter = props => {
-  const { isActive, setIsActive, isActiveSubModal, setActiveSubModal } = props;
+  const { isActive, setIsActive } = props;
   return (
     <Modal
       isActive={isActive}
       setIsActive={setIsActive}
-      isActiveSubModal={isActiveSubModal}
-      setActiveSubModal={setActiveSubModal}
       mobileFull={true}
       cssBody={`
         max-width: 522px;

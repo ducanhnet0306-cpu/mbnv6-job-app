@@ -1,6 +1,11 @@
 import CandidatesListing from '@/components/candidates-listing';
 import { Constant } from '@/resources';
-import { commonServices, getApiResp } from '@/services';
+import {
+  commonServices,
+  filterServices,
+  getApiResp,
+  getCommonConfig
+} from '@/services';
 import React from 'react';
 
 const Candidates = props => {
@@ -34,10 +39,18 @@ Candidates.config = {
 
 Candidates.getInitialProps = async () => {
   const jobConfigTask = getApiResp(commonServices.getCandidateFilter, null);
+  const commonConfigTask = getCommonConfig();
+  const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
 
-  const [jobConfig] = await Promise.all([jobConfigTask]);
+  const [jobConfig, commonConfig, filterConfig] = await Promise.all([
+    jobConfigTask,
+    commonConfigTask,
+    filterConfigTask
+  ]);
   return {
-    jobConfig: jobConfig
+    jobConfig: jobConfig,
+    citiesConfig: commonConfig.cities,
+    filterConfig: filterConfig
   };
 };
 

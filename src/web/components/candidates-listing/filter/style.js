@@ -1,4 +1,5 @@
 import { device } from '@/styles/break-points';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 export const CandidatesFilterContainer = styled.div`
@@ -60,14 +61,26 @@ const ArrowDown = styled.div`
   height: 20px;
 `;
 
-export const FilterSub = () => {
+export const FilterSub = props => {
+  const { handleCLick, valueDistrict, valueCity } = props;
+  const [label, setLabel] = useState('');
+
+  useEffect(() => {
+    if (valueCity) {
+      if (valueDistrict) {
+        setLabel(valueDistrict);
+      } else {
+        setLabel(valueCity);
+      }
+    }
+  }, []);
   return (
     <>
-      <FilterSubWrapper>
+      <FilterSubWrapper onClick={handleCLick}>
         <FilterSubContent>
           <LocationIcon />
           <span className="title">Địa điểm: </span>
-          <span className="content">Toàn quốc</span>
+          <span className="content">{label ? label : 'Toàn quốc'}</span>
         </FilterSubContent>
 
         <ArrowDown />

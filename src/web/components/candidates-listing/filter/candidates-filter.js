@@ -8,8 +8,8 @@ import {
 import React, { useState } from 'react';
 import Slider from 'react-slick';
 import { CandidatesFilterContainer, FilterSub } from './style';
-import ModalMain from '@/components/listing/filter/modals';
 import ModalCandidatesFilter from './modals';
+import ModalCandidateLocation from './modals/location-modal';
 
 const settings = {
   dots: false,
@@ -33,15 +33,47 @@ const settings = {
 };
 
 const CandidatesFilter = props => {
-  const { setParams, jobConfig } = props;
+  const { setParams, jobConfig, params, citiesConfig, filterConfig } = props;
 
+  const [input, setInput] = useState();
+  const [currentItem, setCurrentItem] = useState();
   const [active, setActive] = useState(false);
+  const [activeLocation, setActiveLocation] = useState(false);
+  const [options, setOptions] = useState([]);
+  const [valueCity, setValueCity] = useState('');
+  const [valueDistrict, setValueDistrict] = useState('');
 
   //** Effects */
   //** Functions */
   const openModal = () => {
     setActive(true);
   };
+
+  const openModalLocation = (item, input) => {
+    setInput(input);
+    setCurrentItem(item);
+    setActiveLocation(true);
+
+    console.log('item: ', item);
+  };
+
+  const filterLocationItem = filterConfig?.ids.map(id => {
+    const item = filterConfig.filters[id];
+
+    if (!item.filter) {
+      return null;
+    }
+
+    return (
+      <FilterSub
+        key={id}
+        item={item}
+        handleCLick={() => openModalLocation(item, item.input)}
+        valueCity={valueCity}
+        valueDistrict={valueDistrict}
+      />
+    );
+  });
 
   return (
     <>
@@ -50,7 +82,7 @@ const CandidatesFilter = props => {
           <FilterWrapper>
             <FilterLeft>
               <FilterMain handleClick={openModal} count={0} />
-              <FilterSub handleCLick={''} label={''} />
+              {filterLocationItem}
             </FilterLeft>
 
             <FilterRight>
@@ -64,8 +96,24 @@ const CandidatesFilter = props => {
         <ModalCandidatesFilter
           isActive={active}
           setIsActive={setActive}
+          params={params}
           setParams={setParams}
           jobConfig={jobConfig}
+        />
+      )}
+
+      {activeLocation && (
+        <ModalCandidateLocation
+          isActive={activeLocation}
+          setIsActive={setActiveLocation}
+          params={params}
+          setParams={setParams}
+          citiesConfig={citiesConfig}
+          item={currentItem}
+          valueCity={valueCity}
+          setValueCity={setValueCity}
+          valueDistrict={valueDistrict}
+          setValueDistrict={setValueDistrict}
         />
       )}
     </>

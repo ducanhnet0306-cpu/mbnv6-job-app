@@ -177,8 +177,6 @@ const ListingBase = props => {
 
   const empty = classifiedList.items.length === 0;
 
-  console.log('currentFilterValues: ', currentFilterValues);
-
   return (
     <>
       <Meta {...seoData} />

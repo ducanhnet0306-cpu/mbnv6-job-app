@@ -6,13 +6,33 @@ import CandidatesFilter from './filter/candidates-filter';
 import { Breadcrumb, Container, SplitLine } from '../common';
 import { Constant } from '@/resources';
 import { ListingContent, ListingTitleWrapper } from '../listing/style';
-import { commonServices } from '@/services';
+import { convertObjectToObjectByID } from '@/utils/common';
 
 const CandidatesListing = props => {
-  const { jobConfig } = props;
+  const { jobConfig, citiesConfig, filterConfig, filterValues } = props;
   const router = useRouter();
 
+  const [currentId, setCurrentId] = useState(props.id);
   const [params, setParams] = useState();
+  const [filters, setFilters] = useState(
+    convertObjectToObjectByID(filterValues?.filters)
+  );
+  const [currentFilterValues, setCurrentFilterValues] = useState(
+    filterValues ?? {
+      url: '',
+      query: '',
+      filters: {},
+      links: [],
+      breadcrumbs: []
+    }
+  );
+
+  useEffect(() => {
+    if (props.id && props.id !== currentId) {
+      setFilters(convertObjectToObjectByID(filterValues?.filters));
+      setCurrentFilterValues(filterValues);
+    }
+  }, [props.id]);
 
   return (
     <>
@@ -20,7 +40,15 @@ const CandidatesListing = props => {
 
       <SlickStyle />
 
-      <CandidatesFilter jobConfig={jobConfig} setParams={setParams} />
+      <CandidatesFilter
+        jobConfig={jobConfig}
+        setParams={setParams}
+        params={params}
+        citiesConfig={citiesConfig}
+        filterConfig={filterConfig}
+        resultsFilter={currentFilterValues}
+        recordFilter={filters}
+      />
 
       <Container>
         <Breadcrumb
