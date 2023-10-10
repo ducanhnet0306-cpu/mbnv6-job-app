@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { bodyOverflow } from 'utils/common';
 import { device } from 'styles/break-points';
+import { Resources } from '@/resources';
+import { jobseekerServices } from '@/services';
 
 export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
@@ -117,23 +118,23 @@ export const MenuMobileItem = ({
   }, []);
 
   const getBadge = async () => {
-    const res = {}; // await jobApi.getUnread()
+    const res = await jobseekerServices.getUnread();
     if (res.success) {
-      setTotalUnread(res.response.total);
+      setTotalUnread(res.data.total);
     }
   };
 
   const router = useRouter();
   const routerActive = () => {
     setTimeout(() => {
-      if (router.asPath === '/dashboard/personal') {
+      if (router.asPath === Resources.pages.personal) {
         onClickMenuItem({ code: 'personal' }, true);
       } else {
         setShowPersonal(false);
         if (router.pathname == item.url) {
           setActive(item.code);
         }
-        bodyOverflow(false);
+        // bodyOverflow(false);
       }
     }, 100);
   };
@@ -145,9 +146,9 @@ export const MenuMobileItem = ({
   const onClickMenuItem = (item, showPersonal) => {
     setActive(item.code);
     setShowPersonal(showPersonal);
-    bodyOverflow(showPersonal);
+    // bodyOverflow(showPersonal);
     if (showPersonal) {
-      router.push('/dashboard/personal');
+      router.push(Resources.pages.personal);
     }
   };
 

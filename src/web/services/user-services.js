@@ -20,5 +20,7 @@ export const userServices = {
   resetPassword: p =>
     publicApi('/identity/v1/users/reset-password', method.put, p),
   login: p => publicApi('/identity/v1/users/login', method.post, p),
-  validToken: () => privateApi('/identity/v1/users/valid-token')
+  validToken: () => privateApi('/identity/v1/users/valid-token'),
+  getToken: p => publicApi('/identity/v1/users/token', method.post, p),
+  logout: () => privateApi('/identity/v1/users/logout')
 };
