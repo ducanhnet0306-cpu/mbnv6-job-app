@@ -1,5 +1,6 @@
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
+const rootUrl = process.env.NEXT_PUBLIC_ROOT;
 
 export const Resources = {
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
@@ -15,13 +16,10 @@ export const Resources = {
     defaultCompany: '/icons/default-company.svg'
   },
   url: {
-    rootUrl: `${process.env.NEXT_PUBLIC_ROOT}`
+    rootUrl: rootUrl
   },
   pages: {
-    register: `${MBNUrl}/account/register`,
-    login: path =>
-      `${MBNUrl}/account/login?returnUrl=${process.env.NEXT_PUBLIC_ROOT}${path}`,
-    classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
+    classified: `/rao-vat`,
     candidates: '/candidates',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
@@ -37,10 +35,8 @@ export const Resources = {
     invoices: `${MBNUrl}/dashboard/invoices`,
     profile: `${MBNUrl}/dashboard/profile`,
     changePassword: `${MBNUrl}/dashboard/change-password`,
-    login: path =>
-      `${MBNUrl}/account/login?returnUrl=${process.env.NEXT_PUBLIC_ROOT}${
-        path || ''
-      }`,
+    register: `${MBNUrl}/account/register`,
+    login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
     addPost: `${MBNUrl}/dang-tin`
   },
   config: {

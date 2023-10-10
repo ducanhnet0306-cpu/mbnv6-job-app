@@ -112,7 +112,6 @@ export const Constant = {
   dataSources: {
     job_config: 'job_config'
   },
-  candidates: 'candidates',
   notify: {
     code: {
       candidate: 'ung-vien-ung-tuyen'

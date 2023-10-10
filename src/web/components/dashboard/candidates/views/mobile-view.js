@@ -23,12 +23,15 @@ const RenderCandidateMobileView = ({
   listRecruiter,
   imageDefault,
   getJobNames,
-  rootDetail
+  rootDetail,
+  citiesConfig
 }) => {
+  const getCityName = id => citiesConfig[id]?.name;
+
   return (
     <>
       <CandidateMobileViewWrapper>
-        {listRecruiter ? (
+        {listRecruiter && listRecruiter.length > 0 ? (
           listRecruiter.map(item => (
             <CandidateMobileViewItemWrapper
               key={item.id}
@@ -42,7 +45,10 @@ const RenderCandidateMobileView = ({
                 <CandidateInfo>
                   <FullName>{item.full_name}</FullName>
                   <Badge item={item} />
-                  <RenderDate item={item} />
+                  <RenderDate
+                    item={item}
+                    location={getCityName(item.city_id || 0)}
+                  />
                 </CandidateInfo>
               </CandidateInfoWrapper>
 

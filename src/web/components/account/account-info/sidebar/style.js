@@ -33,7 +33,7 @@ export const AccountInfoContentLeft = styled.div`
       border-radius: 0 0 4px 0;
     }
     margin-right: 16px;
-    width: 257px;
+    width: 324px;
   `}
 
   ${device.down.lg`
@@ -128,65 +128,6 @@ const AccountInfoWrapper = styled.div`
     font-size: 12px;
   }
 `;
-
-export const AccountInfoDetailProfile = props => {
-  const { data, uploadAvatar, isActive, setIsActive, spinner } = props;
-
-  const {
-    state: {
-      user: { self }
-    }
-  } = useAppContext();
-  const [account, setAccount] = useState({ user_type_id: 0 });
-  const router = useRouter();
-
-  //   useEffect(() => {
-  //     getAccount();
-  //   }, [self]);
-
-  //   const getAccount = async () => {
-  //     const resp = await userApi.getAccount();
-  //     if (resp.success) {
-  //       setAccount(resp.response);
-  //     }
-  //   };
-
-  if (!data) return <></>;
-  return (
-    <AccountInfoDetailProfileWrapper>
-      <AccountInfoDetailProfileHeading>
-        <Avatar dataImage={data.image_url} />
-        <h6>{data.full_name ? data.full_name : data.phone}</h6>
-        {data.created_display && (
-          <span className="joined">Tham gia từ {data.created_display}</span>
-        )}
-        <Button
-          className="posting"
-          onClick={() => {
-            router.push(Resources.pages.post);
-          }}
-        >
-          <span>Đăng tin</span>
-          {/* <IconEdit /> */}
-        </Button>
-      </AccountInfoDetailProfileHeading>
-      <AccountInfoWrapper>
-        <h5>Số dư tài khoản</h5>
-        <div className="info-wrapper">
-          <p className="title">Tài khoản chính:</p>
-          <p className="price">{toCommas(account?.account_amount)}</p>
-        </div>
-        <div className="info-wrapper">
-          <p className="title">Khuyến mãi:</p>
-          <p className="price">{toCommas(account?.account_bonus)}</p>
-        </div>
-        <p className="expired">
-          (Hạn sử dụng: {account.account_expired_display})
-        </p>
-      </AccountInfoWrapper>
-    </AccountInfoDetailProfileWrapper>
-  );
-};
 
 const AccountInfoDetailMenuTitle = styled.div`
   display: flex;
@@ -343,43 +284,57 @@ export const AccountInfoDetailMenuItem = ({ menu, setIsActiveLogout }) => {
 
 export const AccountManageWrapper = styled.div`
   display: flex;
-  flex-direction: column;
+  gap: 8px;
   background-color: var(--blue-lightest);
-  padding: 8px;
-  border-top: 8px solid var(--cement-lightest);
-  font-size: 16px;
-  color: #212325;
-  h5 {
-    font-weight: 700;
-  }
-  h6 {
-    font-size: 16px;
-  }
-  .social-wrapper {
+  padding: 16px;
+
+  .info {
     display: flex;
-    align-items: center;
-    margin-top: 4px;
-    span {
-      font-size: 14px;
-      margin-left: 8px;
+    flex-direction: column;
+    gap: 4px;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    .title {
+      font-weight: 700;
+      line-height: 21px;
     }
-    .small {
-      width: 15px;
-      height: 15px;
-    }
-    img {
-      width: 20px;
-      height: 20px;
+
+    .name {
+      font-size: 16px;
+      line-height: 22px;
     }
   }
 `;
 
 export const SocialWrapper = styled.div`
-  span {
-    text-decoration: underline;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 
-    &:hover {
-      color: #084ab9;
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 8px;
+
+    background-color: #fff;
+    font-size: 14px;
+    line-height: 20px;
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+
+    span {
+      text-decoration: underline;
+
+      &:hover {
+        color: #084ab9;
+      }
     }
   }
 `;
