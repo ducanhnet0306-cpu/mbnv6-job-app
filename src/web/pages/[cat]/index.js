@@ -80,7 +80,13 @@ ListingLevel1.getInitialProps = async ({ query }) => {
       offset: 0,
       limit: 3
     });
-    const seoTask = getApiResp(seoServices.getSeo, null);
+    const { city_id, district_id, job_type, tag_id } = filters;
+    const seoTask = getApiResp(seoServices.getSeo, {
+      city_id,
+      district_id,
+      job_type,
+      tag_id
+    });
     const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
 
     const [classified, quicklink, specials, seo, filterConfig] =
