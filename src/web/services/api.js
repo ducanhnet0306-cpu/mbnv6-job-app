@@ -84,6 +84,6 @@ export async function getApiResp(fn, p) {
 
 export const getQueryString = p => {
   return Object.keys(p)
-    .map(key => key + '=' + p[key])
+    .map(key => key + '=' + encodeURI(p[key] ?? ''))
     .join('&');
 };
