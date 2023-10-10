@@ -81,3 +81,9 @@ export async function getApiResp(fn, p) {
   if (resp.success) return resp.data;
   return null;
 }
+
+export const getQueryString = p => {
+  return Object.keys(p)
+    .map(key => key + '=' + p[key])
+    .join('&');
+};
