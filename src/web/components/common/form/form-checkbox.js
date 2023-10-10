@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import { Resources } from 'resources';
 
 export const CheckBox = styled.input`
   background-color: var(--state-white);

@@ -17,3 +17,4 @@ export * from './otp-services';
 export * from './jobseeker-services';
 export * from './upload-aws-service';
 export * from './media-services';
+export * from './inboxServices';

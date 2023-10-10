@@ -22,7 +22,8 @@ export const Constant = {
     uid: 'user_uid',
     open_password: 'open_password',
     data_reset_password: 'data_reset_password',
-    agent_reset_password: 'agent_reset_password'
+    agent_reset_password: 'agent_reset_password',
+    hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes'
   },
   pagination: {
     dots: '...',
@@ -110,5 +111,15 @@ export const Constant = {
   /** Data options cho input. */
   dataSources: {
     job_config: 'job_config'
+  },
+  candidates: 'candidates',
+  notify: {
+    code: {
+      candidate: 'ung-vien-ung-tuyen'
+    },
+    action: {
+      popup: 'popup',
+      openNewTab: 'open-new-tab'
+    }
   }
 };

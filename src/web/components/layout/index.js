@@ -9,6 +9,8 @@ import { commonAction } from '@/context/actions/common-action';
 import { storage } from '@/browser/storage';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/router';
+import { toast } from 'react-toastify';
 
 const Footer = dynamic(() => import('./footer'), { ssr: true });
 const Toast = dynamic(() => import('components/common/toast.js'), {
@@ -42,6 +44,7 @@ export const defaultLayout = {
 
 const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   const { dispatch } = useAppContext();
+  const router = useRouter();
 
   function handleResize() {
     const size = { width: window.innerWidth, height: window.innerHeight };
@@ -61,17 +64,41 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   }, []);
 
   useEffect(() => {
-    if (dispatch) {
-      userServices.validToken().then(async resp => {
-        if (resp && resp.success) {
-          dispatch({
-            type: userAction.LOGIN,
-            payload: { self: { ...resp.data } }
-          });
-        }
-      });
+    if (router) {
+      const { key } = router.query;
+      if (key) {
+        checkLogin(key);
+      } else {
+        validToken();
+      }
     }
   }, []);
+
+  const checkLogin = async tokenKey => {
+    const resp = await userServices.getToken({ request_id: tokenKey });
+    if (resp.success && resp.data.token) {
+      storage.setCache(Constant.storageKey.token, resp.data.token);
+      await validToken();
+
+      toast.success('Đã đăng nhập thành công');
+
+      const url = new URL(decodeURIComponent(window.location.href));
+      url.searchParams.delete('key');
+      router.replace(url.toString());
+    }
+  };
+
+  const validToken = async () => {
+    const resp = await userServices.validToken();
+    if (resp && resp.success) {
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...resp.data } }
+      });
+    } else {
+      storage.removeCache(Constant.storageKey.token);
+    }
+  };
 
   const memoizedFooter = useMemo(() => {
     return <Footer config={config} data={footer} />;
