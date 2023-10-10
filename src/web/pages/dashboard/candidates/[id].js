@@ -90,25 +90,29 @@ const Candidates = ({ citiesConfig }) => {
   );
 };
 
-Candidates.layoutConfig = {
+Candidates.config = {
   auth: true,
-  layout: Constant.layout.style.account,
+  layout: Constant.layout.style.common,
+  footer: false,
   desktop: {
     header: {
       main: true,
-      mobile: false
+      mobile: false,
+      showSearch: false
     },
-    footer: true,
-    onTop: false
+    footer: false,
+    onTop: true
   },
   mobile: {
     header: {
-      main: false,
-      mobile: false
+      main: true,
+      mobile: true,
+      showSearch: false
     },
     footer: false,
     onTop: false
-  }
+  },
+  isBgr: true
 };
 
 Candidates.getInitialProps = async () => {
