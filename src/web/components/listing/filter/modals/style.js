@@ -128,7 +128,7 @@ export const InputPlaceholder = styled.span`
 `;
 
 /** Modal footer */
-const FooterWrapper = styled.div`
+export const FooterWrapper = styled.div`
   display: flex;
   position: sticky;
   bottom: 0;
@@ -149,7 +149,7 @@ const FooterWrapper = styled.div`
   `}
 `;
 
-const BtnReset = styled.button`
+export const BtnReset = styled.button`
   border: 1px solid #0671ca;
   border-radius: 8px;
   font-weight: 700;
@@ -169,7 +169,7 @@ const BtnReset = styled.button`
   }
 `;
 
-const BtnSubmit = styled.button`
+export const BtnSubmit = styled.button`
   border: 1px solid #084ab9;
   border-radius: 8px;
   font-weight: 700;

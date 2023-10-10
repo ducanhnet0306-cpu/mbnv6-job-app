@@ -73,6 +73,7 @@ export const ButtonMore = styled.div`
   margin-top: 32px;
   border-radius: 8px;
   cursor: pointer;
+  position: relative;
 
   p {
     display: flex;
@@ -83,6 +84,13 @@ export const ButtonMore = styled.div`
     line-height: 22.5px;
     font-weight: 700;
     padding-top: 8.5px;
+  }
+
+  ::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
   }
 `;
 

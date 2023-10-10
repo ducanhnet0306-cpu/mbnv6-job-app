@@ -43,7 +43,7 @@ const CandidatesContent = ({
   const imageDefault = '/images/avatar-default.png';
 
   const rootDetail = id => {
-    router.push(`/dashboard/${Resources.pages.candidates}/${id}`);
+    router.push(`${Resources.pages.appliedCandidates}/${id}`);
   };
 
   const handleKeyword = value => {

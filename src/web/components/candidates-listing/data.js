@@ -1,0 +1,84 @@
+import { Constant } from '@/resources';
+
+export const candidatesFilter = [
+  {
+    id: 1,
+    label: 'Ngành nghề',
+    input_type: 'option_api',
+    name: 'job_types',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'job_types'
+    }
+  },
+  {
+    id: 2,
+    label: 'Loại hình công việc',
+    input_type: 'option_api',
+    name: 'job_contract_type',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'job_contract_type'
+    }
+  },
+  {
+    id: 3,
+    label: 'Thời gian cập nhật hồ sơ',
+    input_type: 'option_api',
+    name: 'changed_at',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'changed_at'
+    }
+  },
+  {
+    id: 4,
+    label: 'Trình độ học vấn',
+    input_type: 'item',
+    name: 'education',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'education'
+    }
+  },
+  {
+    id: 5,
+    label: 'Kinh nghiệm',
+    input_type: 'item',
+    name: 'experience',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'experience'
+    }
+  },
+  {
+    id: 6,
+    label: 'Giới tính',
+    input_type: 'item',
+    name: 'gender',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'gender'
+    }
+  },
+  {
+    id: 7,
+    label: 'Trạng thái ứng viên',
+    input_type: 'item',
+    name: 'is_ready',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'is_ready'
+    }
+  },
+  {
+    id: 8,
+    label: 'Trạng thái hồ sơ',
+    input_type: 'item',
+    name: 'is_satisfied',
+    dataSources: {
+      from: Constant.dataSources.job_config,
+      name: 'is_satisfied'
+    }
+  }
+];

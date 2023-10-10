@@ -21,7 +21,7 @@ export const InputItem = ({
     if (dataSources) {
       // Lấy option từ config.
       if (dataSources.from === Constant.dataSources.job_config) {
-        options = jobConfig[dataSources.name] || [];
+        options = jobConfig?.[dataSources.name] || [];
       }
     } else {
       options = item.options;
@@ -70,7 +70,7 @@ export const InputItem = ({
         </h3>
       </Title>
 
-      <InputItemWrapper error={!!errors[item.name]}>
+      <InputItemWrapper error={!!errors?.[item.name]}>
         {options.map(child => (
           <InputItemDetail
             key={child.id}
@@ -80,7 +80,9 @@ export const InputItem = ({
           />
         ))}
       </InputItemWrapper>
-      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
+      {errors?.[item.name] && (
+        <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
+      )}
 
       <input {...register(item.name, getValidation())} type="hidden" />
     </div>

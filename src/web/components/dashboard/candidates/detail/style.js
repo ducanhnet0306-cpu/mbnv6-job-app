@@ -22,6 +22,7 @@ export const Title = styled.div`
 `;
 
 export const WrapperCandidate = styled.div`
+  position: relative;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -163,4 +164,41 @@ export const HideMobileView = styled.div`
   ${device.down.md`
         display: none;
     `}
+`;
+
+export const CallButtonWrapper = styled.div`
+  padding: 12px 16px 24px 16px;
+`;
+
+export const PhoneIcon = styled.div`
+  background: url('/icons/phone-white.svg') center no-repeat;
+  height: 19px;
+  width: 19px;
+`;
+
+export const CallButton = styled.button`
+  width: 100%;
+  height: 40px;
+  background-color: #084ab9;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+
+  a {
+    text-align: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 `;

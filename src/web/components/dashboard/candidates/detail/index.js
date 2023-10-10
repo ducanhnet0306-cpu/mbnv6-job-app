@@ -2,12 +2,15 @@ import { jobServices, locationServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import {
+  CallButton,
+  CallButtonWrapper,
   CandidateDetailWrapper,
   HideMobileView,
   InfoContent,
   InfoDetailItemWrapper,
   InfoDetailWrapper,
   InfoTitleWrapper,
+  PhoneIcon,
   StatusCandidateWrapper,
   StatusItem,
   TagsWrapper,
@@ -26,6 +29,7 @@ import {
 } from '../style';
 import { Resources } from '@/resources';
 import { salaryFormat } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 const status = [
   {
@@ -51,6 +55,12 @@ const status = [
 const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const router = useRouter();
   const { query } = router;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const avatar = Resources.images.defaultAvatar;
 
@@ -164,7 +174,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             />
           </CandidateInfo>
         </CandidateInfoWrapper>
-
         <StatusCandidateWrapper>
           {status.map(item => (
             <StatusItem
@@ -178,7 +187,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             </StatusItem>
           ))}
         </StatusCandidateWrapper>
-
         <InfoDetailWrapper>
           <TitleStyle>Liên hệ với tôi qua</TitleStyle>
 
@@ -217,7 +225,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             <LineHR />
           </InfoDetailItemWrapper>
         </InfoDetailWrapper>
-
         <InfoDetailWrapper>
           <TitleStyle>Thông tin cá nhân của tôi</TitleStyle>
 
@@ -279,7 +286,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             </TagsWrapper>
           </InfoDetailItemWrapper>
         </InfoDetailWrapper>
-
         <InfoDetailWrapper>
           <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
 
@@ -340,7 +346,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             <LineHR />
           </InfoDetailItemWrapper>
         </InfoDetailWrapper>
-
         {detailRecruiter.jobseeker?.has_experience && (
           <>
             <InfoDetailWrapper>
@@ -391,6 +396,18 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
           </>
         )}
       </WrapperCandidate>
+
+      {isMobile && (
+        <>
+          <LineHR />
+          <CallButtonWrapper>
+            <CallButton>
+              <PhoneIcon />
+              <a href={`tel:${detailRecruiter.jobseeker?.phone}`}>Gọi ngay</a>
+            </CallButton>
+          </CallButtonWrapper>
+        </>
+      )}
     </CandidateDetailWrapper>
   );
 };
