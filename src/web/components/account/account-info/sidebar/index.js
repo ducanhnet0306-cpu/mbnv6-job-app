@@ -64,28 +64,31 @@ const AccountInfoSidebar = ({
 
           {data?.manage_by > 0 && (
             <AccountManageWrapper>
-              <h5>Nhân viên chăm sóc: </h5>
-              <h6>{data.manage_name}</h6>
-              <SocialWrapper>
-                {data.manage_mobile && (
-                  <a
-                    className="social-wrapper"
-                    href={'tel:' + data.manage_mobile}
-                  >
-                    <img src={'/icons/phone.svg'} alt="" className="small" />
-                    <span>{data.manage_mobile}</span>
-                  </a>
-                )}
-                {data.manage_zalo && (
-                  <a
-                    className="social-wrapper"
-                    href={'https://zalo.me/' + data.manage_zalo}
-                  >
-                    <img src={'/images/zalo.png'} alt="" />
-                    <span>{data.manage_zalo}</span>
-                  </a>
-                )}
-              </SocialWrapper>
+              <img alt="" src="/images/nvcs.png" width={44} height={44} />
+
+              <div className="info">
+                <div className="title">Nhân viên chăm sóc:</div>
+                <span className="name">{data.manage_name}</span>
+                <SocialWrapper>
+                  {data.manage_mobile && (
+                    <a href={'tel:' + data.manage_mobile}>
+                      <img
+                        src={'/icons/nvcs-phone.svg'}
+                        alt=""
+                        className="small"
+                      />
+                      <span>{data.manage_mobile}</span>
+                    </a>
+                  )}
+
+                  {data.manage_zalo && (
+                    <a href={'https://zalo.me/' + data.manage_zalo}>
+                      <img src={'/icons/nvcs-zalo.svg'} alt="" />
+                      <span>{data.manage_zalo}</span>
+                    </a>
+                  )}
+                </SocialWrapper>
+              </div>
             </AccountManageWrapper>
           )}
         </div>

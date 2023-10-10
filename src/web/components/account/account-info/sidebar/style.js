@@ -284,43 +284,57 @@ export const AccountInfoDetailMenuItem = ({ menu, setIsActiveLogout }) => {
 
 export const AccountManageWrapper = styled.div`
   display: flex;
-  flex-direction: column;
+  gap: 8px;
   background-color: var(--blue-lightest);
-  padding: 8px;
-  border-top: 8px solid var(--cement-lightest);
-  font-size: 16px;
-  color: #212325;
-  h5 {
-    font-weight: 700;
-  }
-  h6 {
-    font-size: 16px;
-  }
-  .social-wrapper {
+  padding: 16px;
+
+  .info {
     display: flex;
-    align-items: center;
-    margin-top: 4px;
-    span {
-      font-size: 14px;
-      margin-left: 8px;
+    flex-direction: column;
+    gap: 4px;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    .title {
+      font-weight: 700;
+      line-height: 21px;
     }
-    .small {
-      width: 15px;
-      height: 15px;
-    }
-    img {
-      width: 20px;
-      height: 20px;
+
+    .name {
+      font-size: 16px;
+      line-height: 22px;
     }
   }
 `;
 
 export const SocialWrapper = styled.div`
-  span {
-    text-decoration: underline;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 
-    &:hover {
-      color: #084ab9;
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 8px;
+
+    background-color: #fff;
+    font-size: 14px;
+    line-height: 20px;
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+
+    span {
+      text-decoration: underline;
+
+      &:hover {
+        color: #084ab9;
+      }
     }
   }
 `;
