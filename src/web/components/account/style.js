@@ -27,7 +27,7 @@ export const AccountContentMain = styled.div`
   display: flex;
   flex-direction: column;
   ${device.up.lg`
-    width: calc(100% - 273px);
+    width: calc(100% - 324px - 16px);
     margin-top: 16px;
   `}
   ${device.down.md`

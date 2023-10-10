@@ -11,18 +11,18 @@ import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
-import { commonServices, jobServices } from '@/services';
+import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 
 const PAGE_LIMIT = 10;
 
-const Candidates = () => {
+const Candidates = ({ citiesConfig, menuConfig }) => {
   const router = useRouter();
   const { query } = router;
   const {
     state: {
-      user: { self }
+      user: { self, authorized }
     }
   } = useAppContext();
 
@@ -155,6 +155,8 @@ const Candidates = () => {
               data={self}
               displayPC={true}
               displayMobile={false}
+              menuConfig={menuConfig}
+              authorized={authorized}
             />
 
             <AccountContentMain>
@@ -174,6 +176,7 @@ const Candidates = () => {
                   setOpenSearch={setOpenSearch}
                   searchValue={searchValue}
                   setSearchValue={setSearchValue}
+                  citiesConfig={citiesConfig}
                 />
               </PageSectionGap>
             </AccountContentMain>
@@ -207,6 +210,15 @@ Candidates.config = {
     onTop: false
   },
   isBgr: true
+};
+
+Candidates.getInitialProps = async () => {
+  const commonConfig = await getCommonConfig();
+
+  return {
+    menuConfig: commonConfig.config,
+    citiesConfig: commonConfig.cities
+  };
 };
 
 export default Candidates;

@@ -191,6 +191,7 @@ export const FullName = styled.div`
 export const BadgeWrapper = styled.div`
   display: flex;
   gap: 16px;
+  white-space: nowrap;
 `;
 
 export const DateWrapper = styled.div`

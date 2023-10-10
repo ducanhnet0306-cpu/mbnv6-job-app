@@ -1,9 +1,7 @@
 import { PersonalWrapper, HeaderWrapper } from './style';
 import { Logo } from 'components/layout/header/header-top/style';
 import { SplitLine } from '@/components/common';
-import { jobseekerServices } from '@/services';
-import { useEffect, useState } from 'react';
-import PersonalMenu from '@/components/common/personal-menu';
+import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 
 const PersonalMobile = ({
   showPersonal,
@@ -13,21 +11,6 @@ const PersonalMobile = ({
   self,
   config
 }) => {
-  const [jobseeker, setJobseeker] = useState(null);
-
-  useEffect(() => {
-    if (authorized) {
-      getJobseeker();
-    }
-  }, [authorized]);
-
-  const getJobseeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success && resp.data) {
-      setJobseeker(resp.data);
-    }
-  };
-
   return (
     <PersonalWrapper showPersonal={showPersonal}>
       <HeaderWrapper
@@ -41,10 +24,11 @@ const PersonalMobile = ({
 
       <SplitLine heightMobile={1} />
 
+      <JobseekerCard self={self} authorized={authorized} />
+
       <PersonalMenu
         self={self}
         authorized={authorized}
-        jobseeker={jobseeker}
         menuConfig={menuConfig}
       />
     </PersonalWrapper>

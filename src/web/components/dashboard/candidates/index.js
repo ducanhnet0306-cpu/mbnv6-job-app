@@ -32,7 +32,8 @@ const CandidatesContent = ({
   openSearch,
   setOpenSearch,
   searchValue,
-  setSearchValue
+  setSearchValue,
+  citiesConfig
 }) => {
   const {
     state: {
@@ -93,6 +94,7 @@ const CandidatesContent = ({
                 imageDefault={imageDefault}
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
+                citiesConfig={citiesConfig}
               />
             </>
           ) : (
@@ -102,6 +104,7 @@ const CandidatesContent = ({
                 imageDefault={imageDefault}
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
+                citiesConfig={citiesConfig}
               />
             </>
           )}

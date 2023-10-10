@@ -19,11 +19,14 @@ const RenderCandidatePCView = ({
   listRecruiter,
   imageDefault,
   getJobNames,
-  rootDetail
+  rootDetail,
+  citiesConfig
 }) => {
+  const getCityName = id => citiesConfig[id]?.name;
+
   return (
     <>
-      {listRecruiter ? (
+      {listRecruiter && listRecruiter.length > 0 ? (
         listRecruiter.map(item => (
           <CandidateWrapper key={item.id} onClick={e => rootDetail(item.id)}>
             <CandidateInfoWrapper>
@@ -34,7 +37,10 @@ const RenderCandidatePCView = ({
               <CandidateInfo>
                 <FullName>{item.full_name}</FullName>
                 <Badge item={item} />
-                <RenderDate item={item} />
+                <RenderDate
+                  item={item}
+                  location={getCityName(item.city_id || 0)}
+                />
               </CandidateInfo>
             </CandidateInfoWrapper>
 

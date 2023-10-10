@@ -1,43 +1,46 @@
-import React, { Fragment, useEffect, useState } from 'react';
 import {
   AccountInfoContentLeft,
-  AccountInfoDetailMenuItem,
   AccountInfoDetailMenuWrapper,
-  AccountInfoDetailProfile,
   AccountManageWrapper,
   SocialWrapper
 } from './style';
-import { commonServices } from '@/services';
+import PersonalMenu from '@/components/common/personal-menu';
+import { jobseekerServices } from '@/services';
+import { useEffect, useState } from 'react';
+import { JobseekerProfile } from './jobseeker-info';
+import { useRouter } from 'next/router';
+import { Resources } from '@/resources';
 
-const AccountInfoSidebar = props => {
-  const { data, displayPC, displayMobile } = props;
-  const [isActiveLogout, setIsActiveLogout] = useState(false);
-  const [menuPersonal, setMenuPersonal] = useState([]);
+const AccountInfoSidebar = ({
+  data,
+  displayPC,
+  displayMobile,
+  menuConfig,
+  authorized
+}) => {
+  const router = useRouter();
+
+  const [jobseeker, setJobseeker] = useState();
 
   useEffect(() => {
-    getMenuConfig();
-  }, []);
+    if (authorized) {
+      getJobSeeker();
+    }
+  }, [authorized]);
 
-  const getMenuConfig = async () => {
-    const resp = await commonServices.getMenuConfig();
-    if (resp.success) {
-      setMenuPersonal(resp.data.menu_personal);
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      setJobseeker(resp.data);
+    } else {
+      router.replace(Resources.pages.createJobseeker);
     }
   };
 
-  const accountInfoDetailMenuItem = menuPersonal.map(item => {
-    return (
-      <Fragment key={item.id}>
-        {item.auth_type == '' || item.auth_type == self.auth_type ? (
-          <AccountInfoDetailMenuItem
-            key={item.id}
-            menu={item}
-            setIsActiveLogout={setIsActiveLogout}
-          />
-        ) : null}
-      </Fragment>
-    );
-  });
+  const onViewJobseeker = () => {
+    router.push(Resources.pages.jobseeker);
+  };
+
   return (
     <>
       <AccountInfoContentLeft
@@ -45,9 +48,18 @@ const AccountInfoSidebar = props => {
         displayMobile={displayMobile}
       >
         <div className="wrapper">
-          <AccountInfoDetailProfile data={data} />
+          <JobseekerProfile
+            jobseeker={jobseeker}
+            onView={onViewJobseeker}
+            reloadJobseeker={getJobSeeker}
+          />
+
           <AccountInfoDetailMenuWrapper>
-            {accountInfoDetailMenuItem}
+            <PersonalMenu
+              authorized={authorized}
+              menuConfig={menuConfig}
+              self={data}
+            />
           </AccountInfoDetailMenuWrapper>
 
           {data?.manage_by > 0 && (

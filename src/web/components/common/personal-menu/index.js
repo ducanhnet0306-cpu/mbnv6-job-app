@@ -5,8 +5,25 @@ import {
   PersonalButtons,
   PersonalInfoDefaultWapper
 } from './style';
+import { useEffect, useState } from 'react';
+import { jobseekerServices } from '@/services';
 
-const PersonalMenu = ({ authorized, self, jobseeker, menuConfig }) => {
+export const JobseekerCard = ({ authorized, self }) => {
+  const [jobseeker, setJobseeker] = useState(null);
+
+  useEffect(() => {
+    if (authorized) {
+      getJobseeker();
+    }
+  }, [authorized]);
+
+  const getJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      setJobseeker(resp.data);
+    }
+  };
+
   return (
     <div>
       {authorized ? (
@@ -24,7 +41,13 @@ const PersonalMenu = ({ authorized, self, jobseeker, menuConfig }) => {
           </PersonalInfoDefaultWapper>
         </>
       )}
+    </div>
+  );
+};
 
+const PersonalMenu = ({ authorized, self, menuConfig }) => {
+  return (
+    <div>
       <MenuGroup
         items={menuConfig.utilities}
         self={self}

@@ -16,11 +16,11 @@ import { commonServices, getCommonConfig } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 
-const Candidates = ({ citiesConfig }) => {
+const Candidates = ({ citiesConfig, menuConfig }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self, authorized }
     }
   } = useAppContext();
 
@@ -70,6 +70,8 @@ const Candidates = ({ citiesConfig }) => {
               data={self}
               displayPC={true}
               displayMobile={false}
+              menuConfig={menuConfig}
+              authorized={authorized}
             />
 
             <AccountContentMain>
@@ -119,7 +121,8 @@ Candidates.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
 
   return {
-    citiesConfig: commonConfig.cities
+    citiesConfig: commonConfig.cities,
+    menuConfig: commonConfig.config
   };
 };
 
