@@ -1,9 +1,9 @@
-import { publicApi, getQueryString } from './api';
+import { publicApi } from './api';
 import { getCache } from './cache';
 
 export const seoServices = {
-  getSeo: p => {
-    const url = '/seo/v1/job-listing?' + getQueryString(p);
+  getSeo: q => {
+    const url = `/seo/v1/seo/job-listing?${q}`;
     return getCache(url, () => publicApi(url));
   }
 };
