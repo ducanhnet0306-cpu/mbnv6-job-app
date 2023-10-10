@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { device } from 'styles/break-points';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { jobseekerServices } from '@/services';
 
 export const MenuMobileWrapper = styled.div`
@@ -114,7 +114,9 @@ export const MenuMobileItem = ({
   const [totalUnread, setTotalUnread] = useState(0);
 
   useEffect(() => {
-    getBadge();
+    if (item.code === Constant.menu.code.personal) {
+      getBadge();
+    }
   }, []);
 
   const getBadge = async () => {

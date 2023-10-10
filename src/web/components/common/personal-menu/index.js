@@ -47,4 +47,8 @@ const PersonalMenu = ({ authorized, self, jobseeker, menuConfig }) => {
   );
 };
 
+PersonalMenu.defaultProps = {
+  menuConfig: {}
+};
+
 export default PersonalMenu;
