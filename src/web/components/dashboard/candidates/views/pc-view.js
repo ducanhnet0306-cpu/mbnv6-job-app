@@ -41,7 +41,7 @@ const RenderCandidatePCView = ({
             <ClassifiedWrapper>
               <IconClassified />
               <ClassifiedContent>
-                <span>Muaban.net - </span>
+                <span className="mbn">Muaban.net - </span>
                 <a href={item.classified_url}>{item.classified_title}</a>
               </ClassifiedContent>
             </ClassifiedWrapper>

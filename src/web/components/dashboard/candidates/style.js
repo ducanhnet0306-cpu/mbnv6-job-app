@@ -129,7 +129,20 @@ export const TitleCandidate = styled.div`
   font-weight: 700;
   line-height: 22.5px;
   color: #717171;
-  min-width: 320px;
+  width: 100%;
+
+  &.candidate {
+    max-width: 320px;
+  }
+
+  &.classified,
+  &.job-types {
+    max-width: 257px;
+  }
+
+  &.status {
+    max-width: 132px;
+  }
 `;
 
 export const CandidateWrapper = styled.div`
@@ -146,7 +159,7 @@ export const CandidateInfoWrapper = styled.div`
   width: 100%;
   display: flex;
   gap: 8px;
-  width: 320px;
+  max-width: 320px;
 `;
 
 export const ImageWrapper = styled.div`
@@ -222,7 +235,8 @@ export const DateItem = styled.div`
 export const ClassifiedWrapper = styled.div`
   display: flex;
   gap: 4px;
-  width: 320px;
+  width: 100%;
+  max-width: 257px;
 
   ${device.down.md`
     width: 100%;
@@ -239,9 +253,8 @@ export const ClassifiedContent = styled.div`
   font-size: 14px;
   line-height: 21px;
   color: var(--gray70);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
+  width: 100%;
+  position: relative;
 
   .icon {
     width: 16px;
@@ -249,16 +262,29 @@ export const ClassifiedContent = styled.div`
     background: url('/icons/job-icon.svg') center no-repeat;
   }
 
+  .mbn {
+    position: absolute;
+  }
+
   a {
     color: #084ab9;
     text-decoration: underline;
+
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    text-indent: 86px;
   }
 `;
 
 export const JobWrapper = styled.div`
   display: flex;
   gap: 4px;
-  width: 320px;
+  width: 100%;
+  max-width: 257px;
 
   ${device.down.md`
     width: 100%;
@@ -284,7 +310,8 @@ export const JobWrapper = styled.div`
 `;
 
 export const StatusWrapper = styled.div`
-  width: 132px;
+  width: 100%;
+  max-width: 132px;
 `;
 
 export const StatusContent = styled.div`

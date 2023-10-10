@@ -1,4 +1,4 @@
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const CandidatesFilterWrapper = styled.div`
@@ -13,15 +13,13 @@ const CandidatesFilterAdvanceWrapper = styled.div`
   width: 100%;
   display: flex;
   gap: 10px;
+
   .item-filter {
-    width: calc(25% - 8px);
     border-radius: 8px;
     border: 1px solid #ecedef;
     height: 40px;
-    ${device.down.lg`
-      width: calc(33% - 10px);
-    `}
   }
+
   .button-filter {
     white-space: nowrap;
     overflow: hidden;
@@ -35,16 +33,29 @@ const CandidatesFilterAdvanceWrapper = styled.div`
     background-color: transparent;
     text-align: left;
     position: relative;
-    padding-right: 30px;
-    max-width: 254px;
-    min-width: 115px;
-    &:after {
-      content: url('/icons/chevron-down.svg');
-      position: absolute;
-      width: 14px;
-      height: 8px;
-      right: 8px;
-      top: 9px;
+    width: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    img {
+      ${device.down.lg`
+        width: 16px;
+        height: 16px;
+      `}
+    }
+  }
+
+  @media (max-width: ${size.lg}px) {
+    .button-filter {
+      &.job_types {
+        width: 115px;
+      }
+
+      &.classified_id,
+      &.status_id {
+        width: 100px;
+      }
     }
   }
 `;
@@ -55,8 +66,7 @@ const InputSearchWrapper = styled.div`
   `}
   position: relative;
   border: none !important;
-  max-width: 254px;
-  min-width: 115px;
+  width: 25%;
   &:after {
     position: absolute;
     content: '';
@@ -130,10 +140,12 @@ export const CandidatesFilterAdvance = props => {
         <button
           key={item.id}
           type="button"
-          className="item-filter button-filter"
+          className={`item-filter button-filter ${item.code}`}
           onClick={() => handleClick(item)}
         >
           {showLabel(item)}
+
+          <img src="/icons/chevron-down.svg" width={20} height={20} alt="" />
         </button>
       ))}
 

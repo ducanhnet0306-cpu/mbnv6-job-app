@@ -158,7 +158,9 @@ const Candidates = () => {
             />
 
             <AccountContentMain>
-              <PageSectionGap>
+              <PageSectionGap
+                style={{ margin: 'auto', maxWidth: 1093, width: '100%' }}
+              >
                 <CandidatesContent
                   jobConfig={jobConfig}
                   params={params}
@@ -198,7 +200,7 @@ Candidates.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: false,

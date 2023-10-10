@@ -44,6 +44,7 @@ export const StatusItem = styled.div`
   padding: 4px 8px;
   cursor: pointer;
   width: max-content;
+  white-space: nowrap;
 
   .circle {
     background-color: ${props => props.color && props.color};
@@ -100,7 +101,7 @@ export const InfoTitleWrapper = styled.div`
     background-color: ${props => (props.verified ? '#078959' : '#BF1D28')};
     color: #fff;
     border-radius: 4px;
-    width: 62px;
+    padding: 0 4px;
     height: 15px;
     text-align: center;
   }

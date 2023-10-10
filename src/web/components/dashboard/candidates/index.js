@@ -80,10 +80,10 @@ const CandidatesContent = ({
 
         <CandidatesListWrapper>
           <TitleCandidatesWrapper>
-            <TitleCandidate>Ứng viên</TitleCandidate>
-            <TitleCandidate>Tin đăng</TitleCandidate>
-            <TitleCandidate>Ngành nghề</TitleCandidate>
-            <TitleCandidate>Trạng thái</TitleCandidate>
+            <TitleCandidate className="candidate">Ứng viên</TitleCandidate>
+            <TitleCandidate className="classified">Tin đăng</TitleCandidate>
+            <TitleCandidate className="job-types">Ngành nghề</TitleCandidate>
+            <TitleCandidate className="status">Trạng thái</TitleCandidate>
           </TitleCandidatesWrapper>
 
           {isMobile ? (
