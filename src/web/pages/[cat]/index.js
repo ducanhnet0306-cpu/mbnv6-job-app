@@ -13,6 +13,16 @@ import {
   convertObjectToParam
 } from '@/utils/common';
 
+const getSeoParam = p => {
+  let s = '';
+  const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
+  const keys = Object.keys(p);
+  arr.forEach(k => {
+    if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
+  });
+  return s;
+};
+
 const ListingLevel1 = props => <ListingBase {...props} />;
 
 ListingLevel1.config = {
@@ -80,13 +90,8 @@ ListingLevel1.getInitialProps = async ({ query }) => {
       offset: 0,
       limit: 3
     });
-    const { city_id, district_id, job_type, tag_id } = objFilter;
-    const seoTask = getApiResp(seoServices.getSeo, {
-      city_id,
-      district_id,
-      job_type,
-      tag_id
-    });
+
+    const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
     const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
 
     const [classified, quicklink, specials, seo, filterConfig] =
