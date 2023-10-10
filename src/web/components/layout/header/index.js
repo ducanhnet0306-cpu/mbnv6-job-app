@@ -11,7 +11,11 @@ const Header = ({ config, menuConfig, filterValues }) => {
     <>
       <HeaderWrapper config={config}>
         <HeaderMain config={config}>
-          <HeaderTop config={config} filterValues={filterValues} />
+          <HeaderTop
+            config={config}
+            filterValues={filterValues}
+            menuConfig={menuConfig}
+          />
         </HeaderMain>
       </HeaderWrapper>
 

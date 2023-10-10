@@ -3,7 +3,7 @@ import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
 import { useRouter } from 'next/router';
 
-const HeaderTop = ({ config, filterValues }) => {
+const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
 
   const onBack = () => {
@@ -25,7 +25,7 @@ const HeaderTop = ({ config, filterValues }) => {
 
       <HeaderSearch config={config} filterValues={filterValues} />
 
-      <HeadNavBlock />
+      <HeadNavBlock menuConfig={menuConfig} />
     </HeaderTopWrapper>
   );
 };
