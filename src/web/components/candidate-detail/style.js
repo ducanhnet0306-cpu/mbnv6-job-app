@@ -1,0 +1,663 @@
+import styled, { css } from 'styled-components';
+import { Container } from '../common';
+import { Resources } from '@/resources';
+import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
+import { device, size } from '@/styles/break-points';
+import { toast } from 'react-toastify';
+import { Button, ButtonVariant } from '../common/form';
+
+export const CandidateDetailWrapper = styled.div`
+  margin: 16px 0 24px;
+
+  ${device.down.lg`
+    margin: 0;
+  `}
+`;
+
+export const CandidateContent = styled.div`
+  display: flex;
+  flex-flow: row wrap;
+  gap: 24px;
+
+  ${device.down.lg`
+    background-color: #fff;
+    padding: 16px 12px;
+  `}
+`;
+
+const LeftColumnWrapper = styled.div`
+  width: 314px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  ${device.down.lg`
+    width: 100%;
+    padding: 0;
+  `}
+`;
+
+const ProfileWrapper = styled.div`
+  padding: 16px;
+  border-radius: 8px;
+  border: solid 1px var(--gray30);
+  background-color: var(--state-white);
+
+  ${device.down.lg`
+    border: none;
+    padding: 0;
+  `}
+`;
+
+const ProfileContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+
+  img.avatar {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+  }
+
+  @media (max-width: ${size.lg}px) {
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+
+    img.avatar {
+      width: 80px;
+      height: 80px;
+    }
+  }
+`;
+
+const ProfileDetail = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3.full-name {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 27px;
+  }
+
+  ${device.down.lg`
+    gap: 4px; 
+
+    h3.full-name {
+      text-align: left;
+      font-size: 14px;
+      line-height: 21px;
+    }
+  `}
+`;
+
+const BadgeWrapper = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 2px;
+
+  white-space: nowrap;
+`;
+
+const JobStatus = styled.div`
+  height: 22px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url(${props => props.icon}) center no-repeat;
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+
+    color: ${props => props.color};
+  }
+
+  ${device.down.lg`
+    height: 22px;
+    .name {
+      line-height: 18px;
+    }
+  `}
+`;
+
+const GoodCandidate = styled.div`
+  height: 24px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/jobseeker-good-profile.svg') center no-repeat;
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+
+    color: var(--default);
+  }
+
+  ${device.down.lg`
+    height: 22px;
+    .name {
+      line-height: 18px;
+    }
+  `}
+`;
+
+const DateWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+`;
+
+const DateItem = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .title {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--gray70);
+  }
+
+  &.updated .icon {
+    background: url('/icons/clock-fill.svg') center no-repeat;
+  }
+
+  &.location .icon {
+    background: url('/icons/location-icon-fill.svg') center no-repeat;
+  }
+`;
+
+const ContactWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: solid 1px var(--gray30);
+  border-radius: 8px;
+  background-color: var(--state-white);
+
+  @media (max-width: ${size.lg}px) {
+    border: none;
+    padding: 0;
+
+    .buy-button {
+      display: flex;
+      width: 100%;
+      position: fixed;
+      background-color: #fff;
+      bottom: 0;
+      left: 0;
+      padding: 12px 16px 24px;
+      border-top: solid 1px #ebebf0;
+    }
+  }
+`;
+
+const ContactContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3.contact-title {
+    display: none;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #212325;
+
+    ${device.down.lg`
+      display: block;
+    `}
+  }
+`;
+
+const labelLockedCss = css`
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #808089;
+`;
+const labelUnlockedCss = css``;
+
+const inputLockedCss = css`
+  border: dashed 1px #454749;
+  justify-content: center;
+`;
+const inputUnlockedCss = css``;
+
+const ContactInput = styled.div`
+  .label {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 4px;
+    align-items: center;
+
+    span.verified {
+      padding: 0 4px;
+      height: 16px;
+      background-color: #078959;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 15px;
+    }
+
+    ${props => (props.locked ? labelLockedCss : labelUnlockedCss)}
+  }
+
+  .input {
+    height: 40px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #454749;
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+
+    ${props => (props.locked ? inputLockedCss : inputUnlockedCss)}
+  }
+`;
+
+const Input = ({ locked, verified, label, value, onCopy }) => (
+  <ContactInput locked={locked}>
+    <div className="label">
+      <span>{label}</span>
+      {verified && <span className="verified">Đã xác thực</span>}
+    </div>
+
+    <div className="input">
+      {locked ? (
+        <>
+          <img alt="" src="/icons/locked.svg" width={20} height={20} />
+          <span>Mua hồ sơ để mở khóa</span>
+        </>
+      ) : (
+        <>
+          <span>{value}</span>
+          <img alt="" src="/icons/copy.svg" width={20} height={20} />
+        </>
+      )}
+    </div>
+  </ContactInput>
+);
+
+export const LeftColumn = ({ detail, citiesConfig }) => {
+  const avatar = detail.avatar || Resources.images.defaultAvatar;
+  const candidateStatus = getCandidateStatus(detail.is_ready);
+
+  const getCityName = id => citiesConfig[id]?.name;
+
+  const onCopy = (value, toastMsg) => {
+    navigator.clipboard.writeText(value);
+    toast.info(toastMsg);
+  };
+
+  return (
+    <LeftColumnWrapper>
+      <ProfileWrapper>
+        <ProfileContent>
+          <img className="avatar" alt="avatar" src={avatar} />
+
+          <ProfileDetail>
+            <h3 className="full-name">{detail.full_name}</h3>
+            <BadgeWrapper>
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
+
+              {detail.is_satisfied && (
+                <GoodCandidate>
+                  <span className="icon" />
+                  <span className="name">Hồ sơ tốt</span>
+                </GoodCandidate>
+              )}
+            </BadgeWrapper>
+
+            <DateWrapper>
+              <DateItem className="location">
+                <span className="icon" />
+                <span className="title">
+                  {getCityName(detail.city_id || 0)}
+                </span>
+              </DateItem>
+
+              <DateItem className="updated">
+                <span className="icon" />
+                <span className="title">{toVnDate(detail.updated)}</span>
+              </DateItem>
+            </DateWrapper>
+          </ProfileDetail>
+        </ProfileContent>
+      </ProfileWrapper>
+
+      <ContactWrapper>
+        <ContactContent>
+          <h3 className="contact-title">Liên hệ với tôi qua</h3>
+
+          <Input
+            label="Số điện thoại"
+            value={detail.phone}
+            locked={!detail.is_paid}
+            verified
+            onCopy={() => onCopy(detail.phone, 'Đã sao chép số điện thoại')}
+          />
+
+          <Input
+            label="Email"
+            value={detail.email}
+            locked={!detail.is_paid}
+            onCopy={() => onCopy(detail.mail, 'Đã sao chép email')}
+          />
+        </ContactContent>
+
+        <div className="buy-button">
+          <Button variant={ButtonVariant.solidBlue}>
+            <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+            <span>Mua hồ sơ</span>
+          </Button>
+        </div>
+      </ContactWrapper>
+    </LeftColumnWrapper>
+  );
+};
+
+const RightColumnWrapper = styled.div`
+  width: calc(100% - 314px - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  ${device.down.lg`
+    width: 100%;
+    margin-bottom: 85px;
+    gap: 24px;
+  `}
+`;
+
+const RightColumnContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  border: solid 1px var(--gray30);
+  background-color: #fff;
+
+  h3.title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  ${device.down.lg`
+    padding: 0;
+    border: none;
+    gap: 8px;
+
+    h3.title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+  `}
+`;
+
+const RightColumnContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  ${device.down.lg`
+    gap: 12px;
+  `}
+`;
+
+const Divider = styled.div`
+  width: 100%;
+  height: 1px;
+  background-color: #ecedef;
+
+  ${device.down.lg`
+    display: none;
+  `}
+`;
+
+const Gender = styled.div`
+  display: flex;
+  flex-flow: row wrap;
+  column-gap: 24px;
+
+  .item {
+    width: calc(50% - 24px);
+  }
+
+  ${device.down.lg`
+    flex-direction: column;
+    gap: 12px;
+
+    .item {
+      width: 100%;
+    }
+  `}
+`;
+
+const TextDisplayWrapper = styled.div`
+  height: 45px;
+
+  .label {
+    margin-bottom: 4px;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #808089;
+  }
+
+  .value {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  ${device.down.lg`
+    border-bottom: solid 1px #ECEDEF;
+  `}
+`;
+
+const TagDisplayWrapper = styled.div`
+  min-height: 47px;
+
+  .label {
+    margin-bottom: 4px;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #808089;
+  }
+
+  .value {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+`;
+
+const TagItem = styled.div`
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #dcf4fd;
+`;
+
+const TextDisplay = ({ label, value }) => (
+  <TextDisplayWrapper>
+    <div className="label">{label}</div>
+    <div className="value">{value}</div>
+  </TextDisplayWrapper>
+);
+
+const TagDisplay = ({ label, values }) => (
+  <TagDisplayWrapper>
+    <div className="label">{label}</div>
+    <div className="value">
+      {values?.map(v => (
+        <>{v && <TagItem key={v}>{v}</TagItem>}</>
+      ))}
+    </div>
+  </TagDisplayWrapper>
+);
+
+const CompanyName = styled.div`
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+`;
+
+export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
+  const getJobConfigValue = (name, value) =>
+    jobConfig[name]?.find(i => i.id === value)?.name || '';
+
+  const jobTypes =
+    detail.job_types?.map(i => getJobConfigValue('job_types', i)) || [];
+
+  const getLocation = id => citiesConfig[id]?.name || '';
+  const locations = detail.locations?.map(l => getLocation(l)) || [];
+
+  return (
+    <RightColumnWrapper>
+      <RightColumnContentWrapper>
+        <h3 className="title">Thông tin cá nhân</h3>
+
+        <Divider />
+
+        <RightColumnContent>
+          <Gender>
+            <div className="item">
+              <TextDisplay
+                label="Giới tính"
+                value={getJobConfigValue('gender', detail.gender)}
+              />
+            </div>
+
+            <div className="item">
+              <TextDisplay label="Độ tuổi" value={detail.age} />
+            </div>
+          </Gender>
+
+          <TextDisplay label="Địa chỉ" value={detail.address} />
+
+          <TagDisplay label="Khu vực muốn làm việc" values={locations} />
+
+          <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
+        </RightColumnContent>
+      </RightColumnContentWrapper>
+
+      <RightColumnContentWrapper>
+        <h3 className="title">Mong muốn về công việc của tôi</h3>
+
+        <Divider />
+
+        <RightColumnContent>
+          <TextDisplay
+            label="Loại hình công việc"
+            value={getJobConfigValue('job_contract_type', detail.contract_type)}
+          />
+
+          <TextDisplay
+            label="Mức lương mong muốn"
+            value={salaryFormat(detail.min_salary, detail.max_salary)}
+          />
+
+          <TextDisplay label="Quyền lợi mong muốn" value={detail.benefits} />
+        </RightColumnContent>
+      </RightColumnContentWrapper>
+
+      <RightColumnContentWrapper>
+        <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
+
+        <Divider />
+
+        <RightColumnContent>
+          {detail.has_experience && (
+            <>
+              <CompanyName>{detail.old_company}</CompanyName>
+
+              <TextDisplay
+                label="Loại hình công việc"
+                value={getJobConfigValue(
+                  'job_contract_type',
+                  detail.contract_type
+                )}
+              />
+
+              <TextDisplay
+                label="Số năm kinh nghiệm"
+                value={getJobConfigValue('experience', detail.experience)}
+              />
+
+              <TextDisplay
+                label="Chức vụ"
+                value={getJobConfigValue(
+                  'jobseeker_position',
+                  detail.old_position
+                )}
+              />
+
+              <TextDisplay
+                label="Công việc phụ trách chính"
+                value={detail.old_job_description}
+              />
+            </>
+          )}
+
+          <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+        </RightColumnContent>
+      </RightColumnContentWrapper>
+    </RightColumnWrapper>
+  );
+};

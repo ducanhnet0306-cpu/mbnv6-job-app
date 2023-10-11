@@ -295,7 +295,7 @@ const readSalary = money => {
     const thousands = money / oneThousand;
     return thousands >= oneThousand
       ? removeTrailDecimalZero(`${(money / oneMilion).toFixed(1)} triệu`)
-      : $`${thousands.toFixed(0)} nghìn`;
+      : `${thousands.toFixed(0)} nghìn`;
   }
 
   if (money < oneBilion) {
