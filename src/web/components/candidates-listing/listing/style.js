@@ -37,17 +37,43 @@ export const TotalView = styled.div`
   font-size: 14px;
   line-height: 21px;
   font-weight: 400;
-  color: #084ab9;
   padding: 0 16px;
   display: flex;
   align-items: center;
   gap: 4px;
-  span {
-    font-weight: 700;
+
+  .available {
+    color: #084ab9;
+
+    span {
+      font-weight: 700;
+    }
+  }
+
+  .need-buy {
+    display: flex;
+    gap: 8px;
+
+    .title {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+      color: var(--default);
+    }
+
+    .buy-view {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+      color: #d93843;
+      cursor: pointer;
+      text-decoration: underline;
+    }
   }
 
   ${device.down.md`
     padding-top: 16px;
+    padding-bottom: 8px;
   `}
 `;
 

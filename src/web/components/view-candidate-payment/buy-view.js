@@ -251,7 +251,7 @@ const PaymentSuccess = styled.div`
 `;
 
 const MIN_QUANTITY = 5;
-export const BuyViewModal = ({ onClose }) => {
+export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
   const {
     state: {
       common: { isMobile }
@@ -326,8 +326,6 @@ export const BuyViewModal = ({ onClose }) => {
     return true;
   };
 
-  console.log('result :>> ', result);
-
   const onClickPayment = () => {
     if (validQuantity()) {
       onPayment();
@@ -348,6 +346,10 @@ export const BuyViewModal = ({ onClose }) => {
       const paymentResult = resp.data;
       if (paymentResult.is_paid) {
         setPaymentSuccess(true);
+
+        if (successCallback) {
+          successCallback();
+        }
       } else {
         setDataPayment(paymentResult);
         setOpenOtherPayment(true);
@@ -368,7 +370,7 @@ export const BuyViewModal = ({ onClose }) => {
       <img alt="payment success" src="/images/payment-success.png" />
 
       <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
-        Quay lại hồ sơ
+        {backButtonTitle}
       </Button>
     </PaymentSuccess>
   );

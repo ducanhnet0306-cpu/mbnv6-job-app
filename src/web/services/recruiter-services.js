@@ -50,7 +50,7 @@ export const recruiterServices = {
     return getCache(url, () => publicApi(url));
   },
   getAvailableQuantity: () =>
-    new Promise(r => r({ success: true, data: { total: 10 } })), // privateApi('/job/v1/recruiters/available-quantity'),
+    new Promise(r => r({ success: true, data: { total: 0 } })), // privateApi('/job/v1/recruiters/available-quantity'),
   viewCandidate: p => new Promise(r => r({ success: true, data: candidate }))
   //privateApi('/job/v1/recruiters/view-jobseeker', method.post, p)
 };

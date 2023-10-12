@@ -1,4 +1,3 @@
-import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
@@ -10,10 +9,11 @@ import {
   ListingMain,
   ListingTitleWrapper
 } from '../listing/style';
-import { getApiResp, jobseekerServices, recruiterServices } from '@/services';
+import { getApiResp, jobseekerServices } from '@/services';
 import CandidateListing from './listing';
 import ClassifiedNote from '../listing/note';
 import CandidateSimilar from './similar';
+import { useAppContext } from '@/context';
 
 const defaultValue = {
   changed_at: 0,
@@ -31,22 +31,23 @@ const defaultValue = {
 };
 
 const CandidatesListing = props => {
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
+
   const { jobConfig, citiesConfig, filterConfig } = props;
 
   const [params, setParams] = useState(defaultValue);
   const [jobSeekers, setJobSeekers] = useState();
   const [isEmpty, setIsEmpty] = useState(false);
-  const [totalView, setTotalView] = useState(0);
   const [offset, setOffset] = useState(Constant.pagination.limit);
   const [isActiveFilter, setIsActiveFilter] = useState(false);
 
   useEffect(() => {
     getJobSeekers();
   }, [params]);
-
-  useEffect(() => {
-    getTotalView();
-  }, []);
 
   useEffect(() => {
     const temp = { ...params };
@@ -76,13 +77,6 @@ const CandidatesListing = props => {
     const resp = await jobseekerServices.getJobSeekers(params);
     if (resp.success) {
       setJobSeekers(resp.data);
-    }
-  };
-
-  const getTotalView = async () => {
-    const resp = await recruiterServices.getAvailableQuantity();
-    if (resp.success) {
-      setTotalView(resp.data.total);
     }
   };
 
@@ -139,7 +133,7 @@ const CandidatesListing = props => {
                   similar={jobSeekers?.similars}
                   citiesConfig={citiesConfig}
                   jobConfig={jobConfig}
-                  totalView={totalView}
+                  totalView={0}
                   title="Hồ sơ tương tự"
                 />
               </>
@@ -150,8 +144,8 @@ const CandidatesListing = props => {
                   total={jobSeekers?.total}
                   citiesConfig={citiesConfig}
                   jobConfig={jobConfig}
-                  totalView={totalView}
                   onViewMore={onViewMore}
+                  authorized={authorized}
                 />
               </>
             )}

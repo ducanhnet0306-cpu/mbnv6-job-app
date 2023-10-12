@@ -1,5 +1,4 @@
 import styled, { css } from 'styled-components';
-import { Container } from '../common';
 import { Resources } from '@/resources';
 import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
 import { device, size } from '@/styles/break-points';

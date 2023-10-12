@@ -8,12 +8,13 @@ import {
 } from './style';
 import { useAppContext } from '@/context';
 import { invoiceServices, recruiterServices } from '@/services';
-import { BuyViewModal } from './modals/buy-view';
+import { BuyViewModal } from '../view-candidate-payment/buy-view';
 import { storage } from '@/browser/storage';
 import { Constant } from '@/resources';
-import { ConfirmViewModal } from './modals/confirm-view';
+import { ConfirmViewModal } from '../view-candidate-payment/confirm-view';
 import queryString from 'query-string';
-import { PaidInvoiceSuccessModal } from './modals/paid-invoice-success';
+import { PaidInvoiceSuccessModal } from '../view-candidate-payment/paid-invoice-success';
+import { useRouter } from 'next/router';
 
 const CandidateDetail = ({ citiesConfig, detail, jobConfig, setDetail }) => {
   const {
@@ -21,6 +22,8 @@ const CandidateDetail = ({ citiesConfig, detail, jobConfig, setDetail }) => {
       user: { authorized }
     }
   } = useAppContext();
+
+  const router = useRouter();
 
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
@@ -34,11 +37,18 @@ const CandidateDetail = ({ citiesConfig, detail, jobConfig, setDetail }) => {
     }
   }, [authorized]);
 
+  const onRemovePaidInvoiceSuccess = () => {
+    const hash = queryString.parse(location.hash, { parseNumbers: true });
+    delete hash.invoice_id;
+    router.replace(location.pathname, null, { shallow: true });
+  };
+
   const checkPayment = async invoice_id => {
     const resp = await invoiceServices.getInvoice({ id: invoice_id });
     if (resp.success && resp.data.is_paid) {
       setOpenPaidInvoiceSuccess(true);
     }
+    onRemovePaidInvoiceSuccess();
   };
 
   const onUnlockCandidate = async () => {
@@ -99,7 +109,12 @@ const CandidateDetail = ({ citiesConfig, detail, jobConfig, setDetail }) => {
         </CandidateContent>
       </CandidateDetailWrapper>
 
-      {openBuyView && <BuyViewModal onClose={() => setOpenBuyView(false)} />}
+      {openBuyView && (
+        <BuyViewModal
+          onClose={() => setOpenBuyView(false)}
+          backButtonTitle="Quay lại hồ sơ"
+        />
+      )}
 
       {openConfirmView && (
         <ConfirmViewModal
