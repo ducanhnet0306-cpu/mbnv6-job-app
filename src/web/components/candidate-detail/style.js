@@ -250,15 +250,13 @@ const labelUnlockedCss = css`
   font-weight: 700;
   line-height: 21px;
   color: #000;
-`;
 
-const inputLockedCss = css`
-  border: dashed 1px #454749;
-  justify-content: center;
-`;
-const inputUnlockedCss = css`
-  padding: 2px 0;
-  justify-content: space-between;
+  ${device.down.lg`
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #808089;
+  `}
 `;
 
 const ContactInput = styled.div`
@@ -308,17 +306,40 @@ const ContactInput = styled.div`
 
     .input {
       display: flex;
+      gap: 4px;
       justify-content: space-between;
 
       font-size: 14px;
       font-weight: 400;
       line-height: 21px;
+      color: #000;
 
       img {
+        width: 20px;
+        height: 20px;
         cursor: pointer;
       }
     }
+
+    ${device.down.lg`
+      height: 21px; 
+
+      .input {
+        justify-content: start;
+
+        img {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    `}
   }
+`;
+
+const InputDivider = styled.div`
+  width: 100%;
+  height: 1px;
+  background-color: #ecedef;
 `;
 
 const Input = ({ locked, verified, label, value, onCopy }) => (
@@ -345,7 +366,7 @@ const Input = ({ locked, verified, label, value, onCopy }) => (
             onClick={onCopy}
           />
         </div>
-        <Divider />
+        <InputDivider />
       </div>
     )}
   </ContactInput>
