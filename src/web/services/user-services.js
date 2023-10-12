@@ -22,5 +22,6 @@ export const userServices = {
   login: p => publicApi('/identity/v1/users/login', method.post, p),
   validToken: () => privateApi('/identity/v1/users/valid-token'),
   getToken: p => publicApi('/identity/v1/users/token', method.post, p),
-  logout: () => privateApi('/identity/v1/users/logout')
+  logout: () => privateApi('/identity/v1/users/logout'),
+  getAccount: () => privateApi('/identity/v1/users/account')
 };

@@ -23,7 +23,8 @@ export const Constant = {
     open_password: 'open_password',
     data_reset_password: 'data_reset_password',
     agent_reset_password: 'agent_reset_password',
-    hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes'
+    hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes',
+    hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate'
   },
   pagination: {
     dots: '...',
@@ -120,5 +121,6 @@ export const Constant = {
       popup: 'popup',
       openNewTab: 'open-new-tab'
     }
-  }
+  },
+  jobServiceId: 7001
 };

@@ -1,0 +1,548 @@
+import { Button, ButtonVariant, InputError } from '@/components/common/form';
+import { Constant, Resources } from '@/resources';
+import { jobServices, userServices } from '@/services';
+import { numberOnly, numberWithDots } from '@/utils/common';
+import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import styled, { css } from 'styled-components';
+import Modal from '@/components/common/modal';
+import { useRouter } from 'next/router';
+import { device } from '@/styles/break-points';
+import { useAppContext } from '@/context';
+
+const pinnedBottomCss = css`
+  ${device.down.lg`
+  height: 480px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+`}
+`;
+
+const ModalWrapper = styled.div`
+  background-color: #fff;
+  border-radius: 16px;
+
+  ${props => props.mobilePinBottom && pinnedBottomCss}
+`;
+
+const ModalHeader = styled.div`
+  display: flex;
+  padding: 16px 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: solid 1px #ecedef;
+
+  p {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+    color: #212325;
+    text-align: center;
+  }
+`;
+
+const CloseIcon = styled.button`
+  background: url('/icons/x-button.svg') center no-repeat;
+  width: 24px;
+  height: 24px;
+`;
+
+const ModalContent = styled.div`
+  margin: 16px 0;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p.desc {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+
+    padding-bottom: 4px;
+    border-bottom: solid 1px #ecedef;
+  }
+`;
+
+const ViewList = styled.div`
+  margin-bottom: 24px;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 12px 8px;
+`;
+
+const priceItemActiveCss = css`
+  background-color: #dcf4fd;
+  border-color: var(--default);
+`;
+
+const PriceItemWrapper = styled.div`
+  width: calc(50% - 4px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px 8px 8px;
+  border: solid 1px #dadcdf;
+  border-radius: 4px;
+  box-shadow: 0px 1px 4px 0px #00000033;
+  cursor: pointer;
+
+  ${props => props.active && priceItemActiveCss}
+
+  .detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .quantity {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+      color: var(--default);
+    }
+
+    .discount-price {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+      color: #222222;
+    }
+
+    .price {
+      font-size: 10px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 12px;
+      color: #000000;
+      text-decoration: line-through;
+    }
+  }
+
+  .discount {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: #bf1d28;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 12px;
+    color: #fff;
+  }
+`;
+
+const PriceItem = ({ item, active, onSelect }) => (
+  <PriceItemWrapper
+    active={active}
+    onClick={() => onSelect(item.quantity_from)}
+  >
+    <div className="detail">
+      <div className="quantity">{`${item.quantity_from} Lượt`}</div>
+      <div className="discount-price">{`${numberWithDots(
+        item.final_amount
+      )} đ/Lượt`}</div>
+      <div className="price">{`${numberWithDots(item.amount)} đ/lượt`}</div>
+    </div>
+    <div className="discount">{item.discount > 0 && `- ${item.discount}%`}</div>
+  </PriceItemWrapper>
+);
+
+const InputWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+
+  .input {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    input {
+      width: 40px;
+      height: 31px;
+      padding: 4px 8px;
+      border: solid 1px #dadcdf;
+      border-radius: 4px;
+
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 23px;
+      text-align: center;
+    }
+  }
+
+  .result {
+    display: flex;
+    flex-direction: column;
+
+    .total {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22px;
+      color: #000;
+    }
+
+    .price {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 15px;
+    }
+  }
+`;
+
+const StyledButton = styled.button`
+  width: 28px;
+  height: 28px;
+  border-radius: 40px;
+  border: solid 1px var(--default);
+  background-color: #dcf4fd;
+
+  &:disabled {
+    border-color: #b4cffe;
+    cursor: not-allowed;
+  }
+`;
+
+const DecreaseButton = styled(StyledButton)`
+  background: url('/icons/minus.svg') center no-repeat;
+
+  &:disabled {
+    background: url('/icons/minus-disabled.svg') center no-repeat;
+  }
+`;
+
+const IncreaseButton = styled(StyledButton)`
+  background: url('/icons/plus.svg') center no-repeat;
+`;
+
+const ModalFooter = styled.div`
+  height: 76px;
+  box-shadow: 0px 1px 4px 0px #00000033;
+  padding: 8px 8px 24px 8px;
+  border-radius: 0 0 16px 16px;
+
+  ${device.down.lg`
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    border-radius: 0;
+  `}
+`;
+
+const PaymentSuccess = styled.div`
+  position: relative;
+  padding: 32px 16px;
+  text-align: center;
+
+  .close-button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  img {
+    margin-bottom: 24px;
+  }
+`;
+
+const MIN_QUANTITY = 5;
+export const BuyViewModal = ({ onClose }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const router = useRouter();
+
+  const [services, setServices] = useState([]);
+  // displayServices là danh sách service có khuyến mãi.
+  const [displayServices, setDisplayServices] = useState([]);
+  const [quantity, setQuantity] = useState(MIN_QUANTITY);
+  const [result, setResult] = useState({ totalPrice: 0, price: 0 });
+  const [error, setError] = useState('');
+  const [openOtherPayment, setOpenOtherPayment] = useState(false);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [dataPayment, setDataPayment] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    getJobServices();
+  }, []);
+
+  useEffect(() => {
+    if (services.length > 0) {
+      calculatePrice(quantity);
+    }
+  }, [services, quantity]);
+
+  const getJobServices = async () => {
+    const resp = await jobServices.getJobServices();
+    if (resp.success) {
+      // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
+      // cần điều chỉnh chỗ này.
+      setServices(resp.data);
+      setDisplayServices(resp.data.filter(s => s.discount > 0));
+    }
+  };
+
+  const getServiceActive = service => service.quantity_from === +quantity;
+
+  const onInputChange = e => onQuantityChange(+numberOnly(e.target.value));
+
+  const onQuantityChange = value => {
+    if (value >= MIN_QUANTITY) {
+      setError('');
+    }
+
+    setQuantity(value);
+  };
+
+  const calculatePrice = quantity => {
+    const service = services.find(
+      service =>
+        service.quantity_from <= quantity && quantity <= service.quantity_to
+    );
+    if (service) {
+      const totalPrice = quantity * service.final_amount;
+      setResult({ totalPrice, price: service.final_amount });
+    } else {
+      setResult({ totalPrice: 0, price: 0 });
+    }
+  };
+
+  const validQuantity = () => {
+    if (quantity < MIN_QUANTITY) {
+      setError(`Lượt mua phải lớn hơn hoặc bằng ${MIN_QUANTITY}`);
+      return false;
+    }
+
+    setError('');
+    return true;
+  };
+
+  console.log('result :>> ', result);
+
+  const onClickPayment = () => {
+    if (validQuantity()) {
+      onPayment();
+    }
+  };
+
+  const onPayment = async () => {
+    setLoading(true);
+
+    const body = {
+      quantity,
+      service_id: Constant.jobServiceId,
+      service_date: new Date(),
+      description: 'Mua lượt xem hồ sơ ứng viên'
+    };
+    const resp = await jobServices.buyJob(body);
+    if (resp.success) {
+      const paymentResult = resp.data;
+      if (paymentResult.is_paid) {
+        setPaymentSuccess(true);
+      } else {
+        setDataPayment(paymentResult);
+        setOpenOtherPayment(true);
+      }
+    } else {
+      toast.error(resp.error.message);
+    }
+
+    setLoading(false);
+  };
+
+  const renderSuccess = () => (
+    <PaymentSuccess>
+      <div className="close-button">
+        <CloseIcon onClick={onClose} />
+      </div>
+      <h3>Thanh toán thành công {quantity} lượt</h3>
+      <img alt="payment success" src="/images/payment-success.png" />
+
+      <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
+        Quay lại hồ sơ
+      </Button>
+    </PaymentSuccess>
+  );
+
+  const renderPayment = () => (
+    <>
+      <ModalHeader>
+        <span />
+        <p>Mua lượt xem</p>
+        <CloseIcon onClick={onClose} />
+      </ModalHeader>
+
+      <ModalContent>
+        <p className="desc">
+          Hồ sơ đã mua sẽ hiển thị 30 ngày tại danh sách hồ sơ của bạn
+        </p>
+
+        <ViewList>
+          {displayServices?.map(service => (
+            <PriceItem
+              key={service.id}
+              item={service}
+              active={getServiceActive(service)}
+              onSelect={onQuantityChange}
+            />
+          ))}
+        </ViewList>
+
+        <InputWrapper>
+          <div>
+            <div className="input">
+              <DecreaseButton
+                type="button"
+                disabled={quantity <= MIN_QUANTITY}
+                onClick={() => onQuantityChange(quantity - 1)}
+              />
+
+              <input type="text" value={quantity} onChange={onInputChange} />
+
+              <IncreaseButton
+                type="button"
+                onClick={() => onQuantityChange(quantity + 1)}
+              />
+            </div>
+
+            {error && <InputError>{error}</InputError>}
+          </div>
+
+          <div className="result">
+            <span className="total">
+              Giá: {numberWithDots(result.totalPrice)} VNĐ
+            </span>
+            <span className="price">{`( Đơn giá: ${numberWithDots(
+              result.price
+            )}VNĐ/ lượt )`}</span>
+          </div>
+        </InputWrapper>
+      </ModalContent>
+
+      <ModalFooter>
+        <Button
+          variant={ButtonVariant.solidBlue}
+          onClick={onClickPayment}
+          disabled={loading}
+        >
+          Thanh toán
+        </Button>
+      </ModalFooter>
+    </>
+  );
+
+  const onOtherPayment = () => {
+    router.push(Resources.mbnPages.deposit({ invoice_id: dataPayment.id }));
+  };
+
+  const modalMaxWitdh = isMobile && paymentSuccess ? '344px' : '400px';
+
+  return (
+    <>
+      <Modal
+        isActive
+        setIsActive={v => (v ? onClose() : () => void 0)}
+        mobileFull={false}
+        mobilePinBottom={!paymentSuccess}
+        cssBody={`
+          max-width: ${modalMaxWitdh};
+        `}
+        renderContent={() => (
+          <ModalWrapper mobilePinBottom={!paymentSuccess}>
+            {paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
+          </ModalWrapper>
+        )}
+      />
+
+      {openOtherPayment && (
+        <Modal
+          isActive
+          isActiveSubModal
+          setIsActive={v => (v ? onClose() : () => void 0)}
+          setActiveSubModal={setOpenOtherPayment}
+          mobileFull
+          cssBody={`
+            max-width: 344px;
+          `}
+          renderContent={() => (
+            <OtherPaymentModal
+              onClickOtherPayment={onOtherPayment}
+              onClose={() => setOpenOtherPayment(false)}
+            />
+          )}
+        />
+      )}
+    </>
+  );
+};
+
+const OtherPaymentContent = styled.div`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 16px;
+  text-align: center;
+
+  .close-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 21px;
+
+    &.reload-content {
+      font-style: italic;
+
+      .reload {
+        cursor: pointer;
+        color: var(--default);
+      }
+    }
+  }
+`;
+
+const OtherPaymentModal = ({ onClose, onClickOtherPayment }) => {
+  const onReload = () => window.location.reload();
+
+  return (
+    <OtherPaymentContent>
+      <div className="close-button">
+        <CloseIcon onClick={onClose} />
+      </div>
+      <h3>Tài khoản không đủ thanh toán</h3>
+
+      <p>Bạn có thể chọn phương thức thanh toán khác để mua lượt xem hồ sơ</p>
+
+      <p className="reload-content">
+        (Nếu bạn đã thanh toán thành công, vui lòng{' '}
+        <span className="reload" onClick={onReload}>
+          Bấm vào đây
+        </span>{' '}
+        để tải lại trang)
+      </p>
+
+      <Button variant={ButtonVariant.solidBlue} onClick={onClickOtherPayment}>
+        Thanh toán phương thức khác
+      </Button>
+    </OtherPaymentContent>
+  );
+};

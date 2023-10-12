@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Container, MobileHeader } from '../common';
 import {
   CandidateContent,
@@ -5,15 +6,90 @@ import {
   LeftColumn,
   RightColumn
 } from './style';
+import { useAppContext } from '@/context';
+import { invoiceServices, recruiterServices } from '@/services';
+import { BuyViewModal } from './modals/buy-view';
+import { storage } from '@/browser/storage';
+import { Constant } from '@/resources';
+import { ConfirmViewModal } from './modals/confirm-view';
+import queryString from 'query-string';
+import { PaidInvoiceSuccessModal } from './modals/paid-invoice-success';
 
-const CandidateDetail = ({ citiesConfig, detail, jobConfig }) => {
+const CandidateDetail = ({ citiesConfig, detail, jobConfig, setDetail }) => {
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
+
+  const [openBuyView, setOpenBuyView] = useState(false);
+  const [openConfirmView, setOpenConfirmView] = useState(false);
+  const [availableQuantity, setAvailableQuantity] = useState(0);
+  const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
+
+  useEffect(() => {
+    const hash = queryString.parse(location.hash, { parseNumbers: true });
+    if (authorized && hash?.invoice_id) {
+      checkPayment(hash.invoice_id);
+    }
+  }, [authorized]);
+
+  const checkPayment = async invoice_id => {
+    const resp = await invoiceServices.getInvoice({ id: invoice_id });
+    if (resp.success && resp.data.is_paid) {
+      setOpenPaidInvoiceSuccess(true);
+    }
+  };
+
+  const onUnlockCandidate = async () => {
+    const quantity = await getAvailableQuantity();
+    if (quantity > 0) {
+      const hiddenConfirmView = storage.getCache(
+        Constant.storageKey.hiddenConfirmViewCandidate
+      );
+      if (hiddenConfirmView) {
+        viewCandidate();
+      } else {
+        setOpenConfirmView(true);
+      }
+    } else {
+      setOpenBuyView(true);
+    }
+  };
+
+  const getAvailableQuantity = async () => {
+    if (authorized) {
+      const resp = await recruiterServices.getAvailableQuantity();
+
+      if (resp.success) {
+        setAvailableQuantity(resp.data.total);
+        return resp.data.total;
+      }
+    }
+    return 0;
+  };
+
+  const viewCandidate = async () => {
+    const resp = await recruiterServices.viewCandidate({
+      jobseeker_id: detail.user_id
+    });
+    if (resp.success) {
+      setDetail(resp.data);
+      toast.success('Hồ sơ đã hiển thị trong danh sách');
+    }
+  };
+
   return (
     <Container>
       <CandidateDetailWrapper>
         <MobileHeader title="Hồ sơ ứng viên" />
 
         <CandidateContent>
-          <LeftColumn detail={detail} citiesConfig={citiesConfig} />
+          <LeftColumn
+            detail={detail}
+            citiesConfig={citiesConfig}
+            onUnlockCandidate={onUnlockCandidate}
+          />
 
           <RightColumn
             detail={detail}
@@ -22,6 +98,22 @@ const CandidateDetail = ({ citiesConfig, detail, jobConfig }) => {
           />
         </CandidateContent>
       </CandidateDetailWrapper>
+
+      {openBuyView && <BuyViewModal onClose={() => setOpenBuyView(false)} />}
+
+      {openConfirmView && (
+        <ConfirmViewModal
+          quantity={availableQuantity}
+          onConfirm={viewCandidate}
+          onClose={() => setOpenConfirmView(false)}
+        />
+      )}
+
+      {openPaidInvoiceSuccess && (
+        <PaidInvoiceSuccessModal
+          onClose={() => setOpenPaidInvoiceSuccess(false)}
+        />
+      )}
     </Container>
   );
 };

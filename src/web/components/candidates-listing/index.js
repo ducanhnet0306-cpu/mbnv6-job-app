@@ -80,9 +80,9 @@ const CandidatesListing = props => {
   };
 
   const getTotalView = async () => {
-    const resp = await recruiterServices.getAvailableView();
+    const resp = await recruiterServices.getAvailableQuantity();
     if (resp.success) {
-      setTotalView(resp.total);
+      setTotalView(resp.data.total);
     }
   };
 

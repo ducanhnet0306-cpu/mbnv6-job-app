@@ -5,6 +5,7 @@ import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
+import { Fragment } from 'react';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 16px 0 24px;
@@ -244,13 +245,21 @@ const labelLockedCss = css`
   line-height: 20px;
   color: #808089;
 `;
-const labelUnlockedCss = css``;
+const labelUnlockedCss = css`
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  color: #000;
+`;
 
 const inputLockedCss = css`
   border: dashed 1px #454749;
   justify-content: center;
 `;
-const inputUnlockedCss = css``;
+const inputUnlockedCss = css`
+  padding: 2px 0;
+  justify-content: space-between;
+`;
 
 const ContactInput = styled.div`
   .label {
@@ -273,13 +282,15 @@ const ContactInput = styled.div`
     ${props => (props.locked ? labelLockedCss : labelUnlockedCss)}
   }
 
-  .input {
+  .locked {
     height: 40px;
     padding: 8px 10px;
     border-radius: 8px;
     display: flex;
     gap: 4px;
     align-items: center;
+    border: dashed 1px #454749;
+    justify-content: center;
 
     font-size: 14px;
     font-weight: 400;
@@ -290,8 +301,23 @@ const ContactInput = styled.div`
       width: 16px;
       height: 16px;
     }
+  }
 
-    ${props => (props.locked ? inputLockedCss : inputUnlockedCss)}
+  .unlocked {
+    height: 40px;
+
+    .input {
+      display: flex;
+      justify-content: space-between;
+
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+
+      img {
+        cursor: pointer;
+      }
+    }
   }
 `;
 
@@ -302,23 +328,30 @@ const Input = ({ locked, verified, label, value, onCopy }) => (
       {verified && <span className="verified">Đã xác thực</span>}
     </div>
 
-    <div className="input">
-      {locked ? (
-        <>
-          <img alt="" src="/icons/locked.svg" width={20} height={20} />
-          <span>Mua hồ sơ để mở khóa</span>
-        </>
-      ) : (
-        <>
+    {locked ? (
+      <div className="locked">
+        <img alt="" src="/icons/locked.svg" width={20} height={20} />
+        <span>Mua hồ sơ để mở khóa</span>
+      </div>
+    ) : (
+      <div className="unlocked">
+        <div className="input">
           <span>{value}</span>
-          <img alt="" src="/icons/copy.svg" width={20} height={20} />
-        </>
-      )}
-    </div>
+          <img
+            alt=""
+            src="/icons/copy.svg"
+            width={20}
+            height={20}
+            onClick={onCopy}
+          />
+        </div>
+        <Divider />
+      </div>
+    )}
   </ContactInput>
 );
 
-export const LeftColumn = ({ detail, citiesConfig }) => {
+export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
   const avatar = detail.avatar || Resources.images.defaultAvatar;
   const candidateStatus = getCandidateStatus(detail.is_ready);
 
@@ -387,15 +420,35 @@ export const LeftColumn = ({ detail, citiesConfig }) => {
             label="Email"
             value={detail.email}
             locked={!detail.is_paid}
-            onCopy={() => onCopy(detail.mail, 'Đã sao chép email')}
+            onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
           />
         </ContactContent>
 
         <div className="buy-button">
-          <Button variant={ButtonVariant.solidBlue}>
-            <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
-            <span>Mua hồ sơ</span>
-          </Button>
+          {detail.is_paid ? (
+            <Button variant={ButtonVariant.solidBlue}>
+              <img
+                alt=""
+                src="/icons/candidate-message.svg"
+                width={20}
+                height={20}
+              />
+              <span>Nhắn tin</span>
+            </Button>
+          ) : (
+            <Button
+              variant={ButtonVariant.solidBlue}
+              onClick={onUnlockCandidate}
+            >
+              <img
+                alt=""
+                src="/icons/locked-white.svg"
+                width={20}
+                height={20}
+              />
+              <span>Mua hồ sơ</span>
+            </Button>
+          )}
         </div>
       </ContactWrapper>
     </LeftColumnWrapper>
@@ -546,7 +599,7 @@ const TagDisplay = ({ label, values }) => (
     <div className="label">{label}</div>
     <div className="value">
       {values?.map(v => (
-        <>{v && <TagItem key={v}>{v}</TagItem>}</>
+        <Fragment key={v}>{v && <TagItem>{v}</TagItem>}</Fragment>
       ))}
     </div>
   </TagDisplayWrapper>

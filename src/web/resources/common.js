@@ -1,3 +1,5 @@
+import queryString from 'query-string';
+
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 const rootUrl = process.env.NEXT_PUBLIC_ROOT;
@@ -29,7 +31,7 @@ export const Resources = {
     personal: '/dashboard/personal'
   },
   mbnPages: {
-    deposit: `${MBNUrl}/dashboard/deposit`,
+    deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
     coupon: `${MBNUrl}/dashboard/coupon`,
     transactions: `${MBNUrl}/dashboard/transactions`,
     invoices: `${MBNUrl}/dashboard/invoices`,

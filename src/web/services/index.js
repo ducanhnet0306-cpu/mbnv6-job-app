@@ -18,3 +18,4 @@ export * from './jobseeker-services';
 export * from './upload-aws-service';
 export * from './media-services';
 export * from './inboxServices';
+export * from './invoice-services';
