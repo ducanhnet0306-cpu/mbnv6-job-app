@@ -10,7 +10,7 @@ import { useAppContext } from '@/context';
 import { invoiceServices, recruiterServices } from '@/services';
 import { BuyViewModal } from '../view-candidate-payment/buy-view';
 import { storage } from '@/browser/storage';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { ConfirmViewModal } from '../view-candidate-payment/confirm-view';
 import queryString from 'query-string';
 import { PaidInvoiceSuccessModal } from '../view-candidate-payment/paid-invoice-success';
@@ -52,30 +52,33 @@ const CandidateDetail = ({ citiesConfig, detail, jobConfig, setDetail }) => {
   };
 
   const onUnlockCandidate = async () => {
-    const quantity = await getAvailableQuantity();
-    if (quantity > 0) {
-      const hiddenConfirmView = storage.getCache(
-        Constant.storageKey.hiddenConfirmViewCandidate
-      );
-      if (hiddenConfirmView) {
-        viewCandidate();
+    if (authorized) {
+      const quantity = await getAvailableQuantity();
+      if (quantity > 0) {
+        const hiddenConfirmView = storage.getCache(
+          Constant.storageKey.hiddenConfirmViewCandidate
+        );
+        if (hiddenConfirmView) {
+          viewCandidate();
+        } else {
+          setOpenConfirmView(true);
+        }
       } else {
-        setOpenConfirmView(true);
+        setOpenBuyView(true);
       }
     } else {
-      setOpenBuyView(true);
+      router.push(Resources.mbnPages.login(router.asPath));
     }
   };
 
   const getAvailableQuantity = async () => {
-    if (authorized) {
-      const resp = await recruiterServices.getAvailableQuantity();
+    const resp = await recruiterServices.getAvailableQuantity();
 
-      if (resp.success) {
-        setAvailableQuantity(resp.data.total);
-        return resp.data.total;
-      }
+    if (resp.success) {
+      setAvailableQuantity(resp.data.total);
+      return resp.data.total;
     }
+
     return 0;
   };
 
