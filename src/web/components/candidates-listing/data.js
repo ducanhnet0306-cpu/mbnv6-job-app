@@ -34,7 +34,7 @@ export const candidatesFilter = [
   {
     id: 4,
     label: 'Trình độ học vấn',
-    input_type: 'item',
+    input_type: 'option_api',
     name: 'education',
     dataSources: {
       from: Constant.dataSources.job_config,
@@ -44,7 +44,7 @@ export const candidatesFilter = [
   {
     id: 5,
     label: 'Kinh nghiệm',
-    input_type: 'item',
+    input_type: 'option_api',
     name: 'experience',
     dataSources: {
       from: Constant.dataSources.job_config,
@@ -54,7 +54,7 @@ export const candidatesFilter = [
   {
     id: 6,
     label: 'Giới tính',
-    input_type: 'item',
+    input_type: 'option_api',
     name: 'gender',
     dataSources: {
       from: Constant.dataSources.job_config,
@@ -64,7 +64,7 @@ export const candidatesFilter = [
   {
     id: 7,
     label: 'Trạng thái ứng viên',
-    input_type: 'item',
+    input_type: 'option_api',
     name: 'is_ready',
     dataSources: {
       from: Constant.dataSources.job_config,
@@ -74,7 +74,7 @@ export const candidatesFilter = [
   {
     id: 8,
     label: 'Trạng thái hồ sơ',
-    input_type: 'item',
+    input_type: 'option_api',
     name: 'is_satisfied',
     dataSources: {
       from: Constant.dataSources.job_config,

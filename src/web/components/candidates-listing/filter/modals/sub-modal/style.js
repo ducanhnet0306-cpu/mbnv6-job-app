@@ -2,7 +2,7 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 const ModalContent = styled.div`
@@ -56,6 +56,37 @@ const City = styled.div`
   background-color: var(--state-white);
   border-radius: 0 0 16px 16px;
   cursor: pointer;
+
+  &.active {
+    color: #084ab9;
+  }
+`;
+
+const Content = styled.div`
+  background-color: var(--state-white);
+  border-radius: 0 0 16px 16px;
+
+  &.active {
+    color: #084ab9;
+  }
+`;
+
+const ImageWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  height: 40px;
+  min-height: 40px;
+`;
+
+const ImageTickBlue = styled.div`
+  &.active {
+    background: url('/icons/tick-blue.svg') center center no-repeat;
+
+    width: 20px;
+    height: 20px;
+  }
 `;
 
 export const ModalCities = props => {
@@ -63,15 +94,21 @@ export const ModalCities = props => {
     isActive,
     setActive,
     cities,
-    setValueCity,
     params,
-    setParams,
+    setValueCity,
     setDistricts,
     citiesConfig,
-    setValueDistrict
+    setValueDistrict,
+    setValue
   } = props;
 
   const [listing, setListing] = useState(cities);
+
+  useEffect(() => {
+    if (cities) {
+      setListing(cities);
+    }
+  }, [cities]);
 
   const search = e => {
     const keyword = removeAccents(e.target.value);
@@ -97,7 +134,8 @@ export const ModalCities = props => {
     });
     setDistricts(districts);
     setValueDistrict('');
-    setParams({ ...params, city_id: item.id });
+    setValue('city_id', item.id);
+    setValue('district_id', 0);
     setActive(false);
   };
 
@@ -117,7 +155,16 @@ export const ModalCities = props => {
 
         {listing?.map(item => (
           <Fragment key={item.id}>
-            <City onClick={() => handleClick(item)}>{item.name}</City>
+            <ImageWrapper onClick={() => handleClick(item)}>
+              <Content className={params.city_id == item.id && 'active'}>
+                {item.name}
+              </Content>
+
+              <ImageTickBlue
+                className={params.city_id == item.id && 'active'}
+              />
+            </ImageWrapper>
+
             <LineHR />
           </Fragment>
         ))}
@@ -127,16 +174,16 @@ export const ModalCities = props => {
 };
 
 export const ModalDistricts = props => {
-  const {
-    isActive,
-    setActive,
-    districts,
-    params,
-    setParams,
-    setValueDistrict
-  } = props;
+  const { isActive, setActive, districts, setValueDistrict, setValue, params } =
+    props;
 
   const [listing, setListing] = useState(districts);
+
+  useEffect(() => {
+    if (districts) {
+      setListing(districts);
+    }
+  }, [districts]);
 
   const search = e => {
     const keyword = removeAccents(e.target.value);
@@ -154,7 +201,7 @@ export const ModalDistricts = props => {
     } else {
       setValueDistrict(item.name);
     }
-    setParams({ ...params, district_id: item.id });
+    setValue('district_id', item.id);
     setActive(false);
   };
 
@@ -174,7 +221,16 @@ export const ModalDistricts = props => {
 
         {listing?.map(item => (
           <Fragment key={item.id}>
-            <City onClick={() => handleClick(item)}>{item.name}</City>
+            <ImageWrapper onClick={() => handleClick(item)}>
+              <Content className={params.district_id == item.id && 'active'}>
+                {item.name}
+              </Content>
+
+              <ImageTickBlue
+                className={params.district_id == item.id && 'active'}
+              />
+            </ImageWrapper>
+
             <LineHR />
           </Fragment>
         ))}

@@ -11,10 +11,10 @@ export const OptionApi = props => {
   // Value input render.
   const [value, setValue] = useState('');
 
-  const formValue = getValues(item.name);
+  const formValue = getValues(item?.name);
 
   useEffect(() => {
-    if (item.dataSources.from === Constant.dataSources.job_config) {
+    if (item.dataSources?.from === Constant.dataSources.job_config) {
       const options = jobConfig[item.dataSources.name] || [];
       if (item.multiple) {
         if (Array.isArray(formValue)) {

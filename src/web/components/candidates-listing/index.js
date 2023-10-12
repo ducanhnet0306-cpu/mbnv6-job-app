@@ -3,36 +3,104 @@ import React, { useEffect, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
-import { Breadcrumb, Container, SplitLine } from '../common';
+import { Breadcrumb, Container } from '../common';
 import { Constant } from '@/resources';
-import { ListingContent, ListingTitleWrapper } from '../listing/style';
-import { convertObjectToObjectByID } from '@/utils/common';
+import {
+  ListingContent,
+  ListingMain,
+  ListingTitleWrapper
+} from '../listing/style';
+import { getApiResp, jobseekerServices, recruiterServices } from '@/services';
+import CandidateListing from './listing';
+import ClassifiedNote from '../listing/note';
+import CandidateSimilar from './similar';
+
+const defaultValue = {
+  changed_at: 0,
+  education: 0,
+  experience: 0,
+  gender: 0,
+  is_ready: 0,
+  is_satisfied: 0,
+  job_contract_type: 0,
+  job_types: 0,
+  city_id: 0,
+  district_id: 0,
+  offset: 0,
+  limit: 20
+};
 
 const CandidatesListing = props => {
-  const { jobConfig, citiesConfig, filterConfig, filterValues } = props;
-  const router = useRouter();
+  const { jobConfig, citiesConfig, filterConfig } = props;
 
-  const [currentId, setCurrentId] = useState(props.id);
-  const [params, setParams] = useState();
-  const [filters, setFilters] = useState(
-    convertObjectToObjectByID(filterValues?.filters)
-  );
-  const [currentFilterValues, setCurrentFilterValues] = useState(
-    filterValues ?? {
-      url: '',
-      query: '',
-      filters: {},
-      links: [],
-      breadcrumbs: []
-    }
-  );
+  const [params, setParams] = useState(defaultValue);
+  const [jobSeekers, setJobSeekers] = useState();
+  const [isEmpty, setIsEmpty] = useState(false);
+  const [totalView, setTotalView] = useState(0);
+  const [offset, setOffset] = useState(Constant.pagination.limit);
+  const [isActiveFilter, setIsActiveFilter] = useState(false);
 
   useEffect(() => {
-    if (props.id && props.id !== currentId) {
-      setFilters(convertObjectToObjectByID(filterValues?.filters));
-      setCurrentFilterValues(filterValues);
+    getJobSeekers();
+  }, [params]);
+
+  useEffect(() => {
+    getTotalView();
+  }, []);
+
+  useEffect(() => {
+    const temp = { ...params };
+    const tempValue = { ...defaultValue };
+
+    delete temp.city_id;
+    delete temp.district_id;
+    delete tempValue.city_id;
+    delete tempValue.district_id;
+
+    if (JSON.stringify(temp) !== JSON.stringify(tempValue)) {
+      setIsActiveFilter(true);
+    } else {
+      setIsActiveFilter(false);
     }
-  }, [props.id]);
+  }, [params]);
+
+  useEffect(() => {
+    if (jobSeekers?.items.length == 0) {
+      setIsEmpty(true);
+    } else {
+      setIsEmpty(false);
+    }
+  }, [jobSeekers?.items]);
+
+  const getJobSeekers = async () => {
+    const resp = await jobseekerServices.getJobSeekers(params);
+    if (resp.success) {
+      setJobSeekers(resp.data);
+    }
+  };
+
+  const getTotalView = async () => {
+    const resp = await recruiterServices.getAvailableView();
+    if (resp.success) {
+      setTotalView(resp.total);
+    }
+  };
+
+  const onViewMore = async () => {
+    const data = {
+      ...params,
+      offset: offset,
+      limit: Constant.pagination.limit
+    };
+    const resp = await getApiResp(jobseekerServices.getJobSeekers, data);
+    if (resp?.items) {
+      setOffset(offset + Constant.pagination.limit);
+      setJobSeekers({
+        total: resp.total,
+        items: [...jobSeekers.items, ...resp.items]
+      });
+    }
+  };
 
   return (
     <>
@@ -46,8 +114,7 @@ const CandidatesListing = props => {
         params={params}
         citiesConfig={citiesConfig}
         filterConfig={filterConfig}
-        resultsFilter={currentFilterValues}
-        recordFilter={filters}
+        isActiveFilter={isActiveFilter}
       />
 
       <Container>
@@ -60,12 +127,36 @@ const CandidatesListing = props => {
         />
 
         <ListingTitleWrapper>
-          <h2>Việc làm bán hàng</h2>
+          <h2>Danh sách ứng viên</h2>
         </ListingTitleWrapper>
 
-        <SplitLine heightMobile={12} heightDesktop={18} />
-
-        <ListingContent></ListingContent>
+        <ListingContent>
+          <ListingMain>
+            {isEmpty ? (
+              <>
+                <ClassifiedNote status="empty" />
+                <CandidateSimilar
+                  similar={jobSeekers?.similars}
+                  citiesConfig={citiesConfig}
+                  jobConfig={jobConfig}
+                  totalView={totalView}
+                  title="Hồ sơ tương tự"
+                />
+              </>
+            ) : (
+              <>
+                <CandidateListing
+                  items={jobSeekers?.items}
+                  total={jobSeekers?.total}
+                  citiesConfig={citiesConfig}
+                  jobConfig={jobConfig}
+                  totalView={totalView}
+                  onViewMore={onViewMore}
+                />
+              </>
+            )}
+          </ListingMain>
+        </ListingContent>
       </Container>
     </>
   );

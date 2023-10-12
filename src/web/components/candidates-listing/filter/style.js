@@ -1,5 +1,5 @@
+import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
-import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 export const CandidatesFilterContainer = styled.div`
@@ -62,29 +62,131 @@ const ArrowDown = styled.div`
 `;
 
 export const FilterSub = props => {
-  const { handleCLick, valueDistrict, valueCity } = props;
-  const [label, setLabel] = useState('');
+  const { handleCLick, valueInputLocation } = props;
 
-  useEffect(() => {
-    if (valueCity) {
-      if (valueDistrict) {
-        setLabel(valueDistrict);
-      } else {
-        setLabel(valueCity);
-      }
-    }
-  }, []);
   return (
     <>
       <FilterSubWrapper onClick={handleCLick}>
         <FilterSubContent>
           <LocationIcon />
           <span className="title">Địa điểm: </span>
-          <span className="content">{label ? label : 'Toàn quốc'}</span>
+          <span className="content">
+            {valueInputLocation ? valueInputLocation : 'Toàn quốc'}
+          </span>
         </FilterSubContent>
 
         <ArrowDown />
       </FilterSubWrapper>
+    </>
+  );
+};
+
+const SelectedWrapper = styled.div`
+  position: relative;
+  margin-right: 8px;
+  background: #f4f3f6;
+  width: max-content;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9.5px 8px 9.5px 8px;
+
+  ${device.down.lg`
+    height: 32px;
+  `}
+`;
+
+const SelectedItem = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    z-index: 1;
+    cursor: pointer;
+  }
+`;
+
+const CloseIcon = styled.div`
+  width: 20px;
+  height: 20px;
+  background: url('/icons/close-icon.svg') center center no-repeat;
+  z-index: 51;
+  cursor: pointer;
+`;
+
+export const SelectedFilter = props => {
+  const { item, handleClick, label, onDeleteSelected } = props;
+  return (
+    <>
+      {label?.name && (
+        <SelectedWrapper>
+          <SelectedItem onClick={handleClick}>{label.name}</SelectedItem>
+          <CloseIcon onClick={() => onDeleteSelected(item)} />
+        </SelectedWrapper>
+      )}
+    </>
+  );
+};
+
+const FilterMainWrapper = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  background: var(--state-white);
+  cursor: pointer;
+  height: 40px;
+  width: 100px;
+
+  span {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  ${props =>
+    props.count &&
+    `
+    background: #EDF8FC;
+    color: #0C7699;
+    border: 1px solid #A1D6E7;
+  `}
+
+  ${device.down.md`
+    width: 64px;
+    height: 32px;
+  `}
+`;
+
+const FilterIcon = styled.div`
+  background: ${props =>
+    props.count
+      ? `url('/icons/filter-icon-blue.svg') center center no-repeat`
+      : `url('/icons/filter-icon.svg') center center no-repeat`};
+  width: 20px;
+  height: 20px;
+  padding: 10px;
+`;
+
+export const FilterMainCandidate = props => {
+  const { handleClick, count } = props;
+  const {
+    state: { common }
+  } = useAppContext();
+
+  return (
+    <>
+      <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
+        <FilterIcon count={count ? true : false}></FilterIcon>
+        {common.isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
+      </FilterMainWrapper>
     </>
   );
 };

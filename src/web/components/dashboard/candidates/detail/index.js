@@ -265,13 +265,9 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <span className="title">Khu vực muốn làm việc</span>
             </InfoTitleWrapper>
             <TagsWrapper>
-              {/* {locations.map(item => (
+              {locations?.map(item => (
                 <span className="tag-item">{item}</span>
-              ))} */}
-
-              <span className="tag-item">Quận 1</span>
-              <span className="tag-item">Quận 2</span>
-              <span className="tag-item">Quận 3</span>
+              ))}
             </TagsWrapper>
           </InfoDetailItemWrapper>
 
@@ -288,21 +284,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         </InfoDetailWrapper>
         <InfoDetailWrapper>
           <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
-
-          <InfoDetailItemWrapper>
-            <InfoTitleWrapper>
-              <span className="title">Hình thức trả lương</span>
-            </InfoTitleWrapper>
-            <TagsWrapper>
-              <span className="tag-item">
-                {
-                  jobConfig?.job_salary_type?.[
-                    detailRecruiter.jobseeker?.salary_type
-                  ]?.name
-                }
-              </span>
-            </TagsWrapper>
-          </InfoDetailItemWrapper>
 
           <InfoDetailItemWrapper>
             <InfoTitleWrapper>

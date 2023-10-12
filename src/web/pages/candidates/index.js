@@ -48,6 +48,7 @@ Candidates.getInitialProps = async () => {
     filterConfigTask
   ]);
   return {
+    menuConfig: commonConfig.config,
     jobConfig: jobConfig,
     citiesConfig: commonConfig.cities,
     filterConfig: filterConfig
