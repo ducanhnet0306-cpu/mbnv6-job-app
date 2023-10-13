@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
 import { Constant } from '@/resources';
+import { useWatch } from 'react-hook-form';
 
 export const InputItem = ({
   item,
@@ -9,11 +10,12 @@ export const InputItem = ({
   register,
   hiddenFields,
   getValues,
-  jobConfig
+  jobConfig,
+  control
 }) => {
   const [options, setOptions] = useState([]);
 
-  const formValue = getValues(item.name);
+  const formValue = useWatch({ name: item.name, defaultValue: '', control });
 
   useEffect(() => {
     const dataSources = item.dataSources;

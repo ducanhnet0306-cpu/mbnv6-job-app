@@ -11,7 +11,7 @@ export const CandidateListingWrapper = styled.div`
   gap: 24px;
   padding: 16px 0 24px 0;
   background-color: #fff;
-  margin-bottom: 32px;
+  margin-bottom: ${props => (props.isEmpty ? '32px' : '0px')};
 
   ${device.down.lg`
     padding: 0;
@@ -33,7 +33,7 @@ export const CandidateListWrapper = styled.div`
   `}
 `;
 
-export const TotalView = styled.div`
+const TotalView = styled.div`
   font-size: 14px;
   line-height: 21px;
   font-weight: 400;
@@ -406,5 +406,26 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes }) => {
 
       <Divider />
     </>
+  );
+};
+
+export const CandidateTotalView = ({ onBuyView, totalView }) => {
+  return (
+    <TotalView>
+      <img src="/icons/view-icon.svg" height={20} width={20} />
+      {totalView > 0 ? (
+        <div className="available">
+          Bạn còn <span>{totalView} lượt </span>xem hồ sơ
+        </div>
+      ) : (
+        <div className="need-buy">
+          <span className="title">Hết lượt xem hồ sơ</span>
+          {' - '}
+          <span className="buy-view" onClick={onBuyView}>
+            Mua ngay
+          </span>
+        </div>
+      )}
+    </TotalView>
   );
 };

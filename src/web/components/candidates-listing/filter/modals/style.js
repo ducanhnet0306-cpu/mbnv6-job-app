@@ -139,6 +139,7 @@ export const ModalFilter = props => {
             register={register}
             getValues={getValues}
             jobConfig={jobConfig}
+            control={control}
           />
         </Fragment>
       );
@@ -227,7 +228,8 @@ export const ModalLocationFilter = props => {
     setValueInputLocation,
     handleSubmit,
     setValue,
-    reset
+    reset,
+    watch
   } = props;
 
   let city = [];
@@ -262,6 +264,10 @@ export const ModalLocationFilter = props => {
         setInputCity('');
       } else if (params.district_id == citiesConfig[params.district_id].id) {
         setInputDistrict(citiesConfig[params.district_id].name);
+      }
+
+      if (params.city_id && params.district_id == 0) {
+        setInputDistrict('');
       }
     }
   }, [isActive]);
@@ -362,6 +368,7 @@ export const ModalLocationFilter = props => {
               citiesConfig={citiesConfig}
               setValue={setValue}
               params={params}
+              watch={watch}
             />
           );
         }}
@@ -383,6 +390,7 @@ export const ModalLocationFilter = props => {
               setValueDistrict={setInputDistrict}
               setValue={setValue}
               params={params}
+              watch={watch}
             />
           );
         }}

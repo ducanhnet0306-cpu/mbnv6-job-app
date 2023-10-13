@@ -165,7 +165,11 @@ const CandidatesSubFilter = props => {
     jobConfig,
     setValue,
     clearErrors,
-    getValues
+    getValues,
+    params,
+    setParams,
+    // Cờ xác định filter được mở ở selectedFilter hay không
+    isMain = false
   } = props;
   let formValue = getValues(itemActive.name);
 
@@ -213,8 +217,14 @@ const CandidatesSubFilter = props => {
         newValues = [...formValue, option.id];
       }
       setValue(itemActive.name, newValues);
+      if (isMain) {
+        setParams({ ...params, [itemActive.name]: newValues });
+      }
     } else {
       setValue(itemActive.name, option.id);
+      if (isMain) {
+        setParams({ ...params, [itemActive.name]: option.id });
+      }
     }
     clearErrors(itemActive.name);
     setActive(false);

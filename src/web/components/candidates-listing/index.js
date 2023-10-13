@@ -9,7 +9,12 @@ import {
   ListingMain,
   ListingTitleWrapper
 } from '../listing/style';
-import { getApiResp, jobseekerServices } from '@/services';
+import {
+  getApiResp,
+  invoiceServices,
+  jobseekerServices,
+  recruiterServices
+} from '@/services';
 import CandidateListing from './listing';
 import ClassifiedNote from '../listing/note';
 import CandidateSimilar from './similar';
@@ -39,11 +44,16 @@ const CandidatesListing = props => {
 
   const { jobConfig, citiesConfig, filterConfig } = props;
 
+  //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
   const [params, setParams] = useState(defaultValue);
+  //---------//
   const [jobSeekers, setJobSeekers] = useState();
   const [isEmpty, setIsEmpty] = useState(false);
   const [offset, setOffset] = useState(Constant.pagination.limit);
   const [isActiveFilter, setIsActiveFilter] = useState(false);
+  const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
+  const [totalView, setTotalView] = useState(0);
+  const [openBuyView, setOpenBuyView] = useState(false);
 
   useEffect(() => {
     getJobSeekers();
@@ -96,6 +106,32 @@ const CandidatesListing = props => {
     }
   };
 
+  const getTotalView = async () => {
+    const resp = await recruiterServices.getAvailableQuantity();
+    if (resp.success) {
+      setTotalView(resp.data.total);
+    }
+  };
+
+  const onRemovePaidInvoiceSuccess = () => {
+    const hash = queryString.parse(location.hash, { parseNumbers: true });
+    delete hash.invoice_id;
+    router.replace(location.pathname, null, { shallow: true });
+  };
+
+  const checkPayment = async invoice_id => {
+    const resp = await invoiceServices.getInvoice({ id: invoice_id });
+    if (resp.success && resp.data.is_paid) {
+      setOpenPaidInvoiceSuccess(true);
+    }
+
+    onRemovePaidInvoiceSuccess();
+  };
+
+  const onBuyView = () => {
+    setOpenBuyView(true);
+  };
+
   return (
     <>
       <Meta />
@@ -126,29 +162,24 @@ const CandidatesListing = props => {
 
         <ListingContent>
           <ListingMain>
-            {isEmpty ? (
-              <>
-                <ClassifiedNote status="empty" />
-                <CandidateSimilar
-                  similar={jobSeekers?.similars}
-                  citiesConfig={citiesConfig}
-                  jobConfig={jobConfig}
-                  totalView={0}
-                  title="Hồ sơ tương tự"
-                />
-              </>
-            ) : (
-              <>
-                <CandidateListing
-                  items={jobSeekers?.items}
-                  total={jobSeekers?.total}
-                  citiesConfig={citiesConfig}
-                  jobConfig={jobConfig}
-                  onViewMore={onViewMore}
-                  authorized={authorized}
-                />
-              </>
-            )}
+            <CandidateListing
+              items={jobSeekers?.items}
+              total={jobSeekers?.total}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              onViewMore={onViewMore}
+              authorized={authorized}
+              getTotalView={getTotalView}
+              checkPayment={checkPayment}
+              onBuyView={onBuyView}
+              totalView={totalView}
+              openPaidInvoiceSuccess={openPaidInvoiceSuccess}
+              setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
+              similar={jobSeekers?.similars}
+              isEmpty={isEmpty}
+              openBuyView={openBuyView}
+              setOpenBuyView={setOpenBuyView}
+            />
           </ListingMain>
         </ListingContent>
       </Container>

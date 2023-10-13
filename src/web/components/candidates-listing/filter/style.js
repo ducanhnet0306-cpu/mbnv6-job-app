@@ -1,3 +1,4 @@
+import { CountRecordStyle } from '@/components/listing/filter/style';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
@@ -186,6 +187,7 @@ export const FilterMainCandidate = props => {
       <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
         <FilterIcon count={count ? true : false}></FilterIcon>
         {common.isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
+        {count == 0 ? null : <CountRecordStyle>{count}</CountRecordStyle>}
       </FilterMainWrapper>
     </>
   );

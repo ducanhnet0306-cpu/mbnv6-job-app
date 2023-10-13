@@ -132,16 +132,26 @@ const CandidatesFilter = props => {
     );
   });
 
+  const getCount = () => {
+    let count = 0;
+    Object.entries(params).forEach(([key, value]) => {
+      const find = jobConfig[key]?.find(ele => ele.id == value);
+
+      if (find) {
+        count++;
+      }
+    });
+
+    return count;
+  };
+
   return (
     <>
       <CandidatesFilterContainer>
         <Container>
           <FilterWrapper isGap={selectedFilter.length > 0}>
             <FilterLeft>
-              <FilterMainCandidate
-                handleClick={openModal}
-                count={isActiveFilter}
-              />
+              <FilterMainCandidate handleClick={openModal} count={getCount()} />
               {filterLocationItem}
             </FilterLeft>
 
@@ -181,6 +191,7 @@ const CandidatesFilter = props => {
         setValue={setValue}
         register={register}
         reset={reset}
+        watch={watch}
       />
 
       {activeSubModal && (
@@ -191,6 +202,10 @@ const CandidatesFilter = props => {
           setValue={setValue}
           getValues={getValues}
           itemActive={currentItem}
+          clearErrors={clearErrors}
+          params={params}
+          setParams={setParams}
+          isMain={true}
         />
       )}
     </>

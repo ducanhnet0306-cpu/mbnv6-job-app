@@ -99,7 +99,8 @@ export const ModalCities = props => {
     setDistricts,
     citiesConfig,
     setValueDistrict,
-    setValue
+    setValue,
+    watch
   } = props;
 
   const [listing, setListing] = useState(cities);
@@ -156,12 +157,12 @@ export const ModalCities = props => {
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={params.city_id == item.id && 'active'}>
+              <Content className={watch('city_id') == item.id && 'active'}>
                 {item.name}
               </Content>
 
               <ImageTickBlue
-                className={params.city_id == item.id && 'active'}
+                className={watch('city_id') == item.id && 'active'}
               />
             </ImageWrapper>
 
@@ -174,8 +175,15 @@ export const ModalCities = props => {
 };
 
 export const ModalDistricts = props => {
-  const { isActive, setActive, districts, setValueDistrict, setValue, params } =
-    props;
+  const {
+    isActive,
+    setActive,
+    districts,
+    setValueDistrict,
+    setValue,
+    params,
+    watch
+  } = props;
 
   const [listing, setListing] = useState(districts);
 
@@ -222,12 +230,12 @@ export const ModalDistricts = props => {
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={params.district_id == item.id && 'active'}>
+              <Content className={watch('district_id') == item.id && 'active'}>
                 {item.name}
               </Content>
 
               <ImageTickBlue
-                className={params.district_id == item.id && 'active'}
+                className={watch('district_id') == item.id && 'active'}
               />
             </ImageWrapper>
 
