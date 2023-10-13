@@ -26,7 +26,7 @@ const candidate = {
   contract_type: 500,
   publish: true,
   published_at: '2023-06-26T16:06:45.983127+07:00',
-  is_satisfied: true,
+  is_satisfied: false,
   is_blocked: false,
   is_changed: true,
   changed_at: '2023-06-26T16:06:45.983127+07:00',

@@ -34,7 +34,7 @@ const CandidateListing = ({
     if (authorized) {
       getTotalView();
     }
-  }, []);
+  }, [authorized]);
 
   useEffect(() => {
     const hash = queryString.parse(location.hash, { parseNumbers: true });

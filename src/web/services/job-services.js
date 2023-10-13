@@ -96,7 +96,7 @@ const buyJob = {
   amount: 0,
   discount_amount: 0,
   coupon_amount: 0,
-  is_paid: false,
+  is_paid: true,
   service_id: 0,
   service_code: 'string',
   service_name: 'string',
