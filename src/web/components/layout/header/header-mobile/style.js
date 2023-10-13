@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { device } from 'styles/break-points';
 import { Constant, Resources } from '@/resources';
-import { jobseekerServices } from '@/services';
+import { jobServices } from '@/services';
 
 export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
@@ -120,7 +120,7 @@ export const MenuMobileItem = ({
   }, []);
 
   const getBadge = async () => {
-    const res = await jobseekerServices.getUnread();
+    const res = await jobServices.getUnread();
     if (res.success) {
       setTotalUnread(res.data.total);
     }

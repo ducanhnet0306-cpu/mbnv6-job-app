@@ -23,5 +23,7 @@ export const userServices = {
   validToken: () => privateApi('/identity/v1/users/valid-token'),
   getToken: p => publicApi('/identity/v1/users/token', method.post, p),
   logout: () => privateApi('/identity/v1/users/logout'),
-  getAccount: () => privateApi('/identity/v1/users/account')
+  getAccount: () => privateApi('/identity/v1/users/account'),
+  checkRegisterKey: p =>
+    privateApi(`/identity/v1/recruiter_agent/register?register_key=${p}`)
 };

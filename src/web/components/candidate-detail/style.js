@@ -556,7 +556,7 @@ const Gender = styled.div`
 `;
 
 const TextDisplayWrapper = styled.div`
-  height: 45px;
+  min-height: 45px;
 
   .label {
     margin-bottom: 4px;

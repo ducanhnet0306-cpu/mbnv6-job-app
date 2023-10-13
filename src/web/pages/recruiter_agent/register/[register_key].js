@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { storage } from 'browser/storage';
 import { PageLoader } from 'components/common';
 import { Constant, Resources } from 'resources';
-import { getCommonConfig, jobServices } from '@/services';
+import { getCommonConfig, userServices } from '@/services';
 import { ConfirmSwitchAccountModal } from '@/components/recruit-agent/modal';
 
 const RecruiterAgentRegister = () => {
@@ -34,7 +34,7 @@ const RecruiterAgentRegister = () => {
   };
 
   const getRegisterKey = async () => {
-    const resp = await jobServices.checkRegisterKey(router.query.register_key);
+    const resp = await userServices.checkRegisterKey(router.query.register_key);
     if (resp.success) {
       setRegisterData(resp.data);
 
