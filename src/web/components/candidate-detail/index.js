@@ -6,7 +6,6 @@ import {
   LeftColumn,
   RightColumn
 } from './style';
-import { useAppContext } from '@/context';
 import { invoiceServices, recruiterServices } from '@/services';
 import { BuyViewModal } from '../view-candidate-payment/buy-view';
 import { storage } from '@/browser/storage';
@@ -16,13 +15,13 @@ import queryString from 'query-string';
 import { PaidInvoiceSuccessModal } from '../view-candidate-payment/paid-invoice-success';
 import { useRouter } from 'next/router';
 
-const CandidateDetail = ({ citiesConfig, detail, jobConfig, setDetail }) => {
-  const {
-    state: {
-      user: { authorized }
-    }
-  } = useAppContext();
-
+const CandidateDetail = ({
+  citiesConfig,
+  detail,
+  jobConfig,
+  setDetail,
+  authorized
+}) => {
   const router = useRouter();
 
   const [openBuyView, setOpenBuyView] = useState(false);

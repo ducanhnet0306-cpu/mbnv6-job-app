@@ -91,7 +91,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
   //** Functions */
   const getDetailRecruiter = async id => {
-    const resp = await jobServices.getDetailRecruit(id);
+    const resp = await jobServices.getAppliedDetail(id);
     if (resp.success) {
       const result = resp.data;
       if (!result.is_read) {

@@ -230,58 +230,6 @@ const NotiNum = styled.div`
   justify-content: center;
 `;
 
-export const AccountInfoDetailMenuItem = ({ menu, setIsActiveLogout }) => {
-  const router = useRouter();
-  const [active, setActive] = useState(router.pathname);
-  const [countRecruiterUnread, setCountRecruiterUnread] = useState(0);
-
-  const isCandidates = menu.code == Constant.candidates;
-
-  useEffect(() => {
-    if (isCandidates) {
-      getBadge();
-    }
-  }, []);
-
-  const getBadge = async () => {
-    const res = await jobServices.getUnread();
-    if (res.success) {
-      setCountRecruiterUnread(res.data);
-    }
-  };
-
-  return (
-    <>
-      {menu.action == 'link' ? (
-        <AccountInfoDetailMenuTitle
-          iconUrl={menu.icon_url}
-          className={active == menu.url ? 'active' : ''}
-          onClick={() => setActive(menu.url)}
-        >
-          <Link href={menu.url}>
-            <>
-              <span className="label">
-                {menu.name}
-                {isCandidates && countRecruiterUnread > 0 && (
-                  <NotiNum>{countRecruiterUnread}</NotiNum>
-                )}
-              </span>
-              {isCandidates && <BadgeNew>Mới</BadgeNew>}
-            </>
-          </Link>
-        </AccountInfoDetailMenuTitle>
-      ) : (
-        <AccountInfoDetailMenuTitle
-          iconUrl={menu.icon_url}
-          onClick={() => setIsActiveLogout(true)}
-        >
-          <p>{menu.name}</p>
-        </AccountInfoDetailMenuTitle>
-      )}
-    </>
-  );
-};
-
 export const AccountManageWrapper = styled.div`
   display: flex;
   gap: 8px;

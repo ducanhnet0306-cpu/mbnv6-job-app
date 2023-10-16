@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '../form';
-import { jobseekerServices, userServices } from '@/services';
+import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
 
 export const PersonalInfoDefaultWapper = styled.div`
@@ -248,7 +248,7 @@ const PersonalMenuItem = ({ menu, self, authorized }) => {
   }, []);
 
   const getBadge = async () => {
-    const res = await jobseekerServices.getUnread();
+    const res = await jobServices.getUnread();
     if (res.success) {
       setTotalUnread(res.data.total);
     }

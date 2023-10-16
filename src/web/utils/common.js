@@ -287,7 +287,7 @@ const readSalary = money => {
   const oneBilion = 1000000000;
 
   if (money < oneThousand) {
-    return money.ToString('N0');
+    return money.toString();
   }
 
   if (money < oneMilion) {

@@ -102,7 +102,7 @@ const Candidates = ({ citiesConfig, menuConfig }) => {
   };
 
   const getListRecruiter = async data => {
-    const resp = await jobServices.getListRecruit({
+    const resp = await jobServices.getAppliedCandidates({
       id: self?.id,
       offset: (params.page - 1) * PAGE_LIMIT,
       params: data ?? ''
