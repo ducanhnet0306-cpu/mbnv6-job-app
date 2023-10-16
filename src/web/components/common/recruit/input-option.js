@@ -15,7 +15,7 @@ export const InputOption = props => {
   } = props;
 
   useEffect(() => {
-    let value = item.options.find(ele => ele.id == valueForm);
+    let value = item.options?.find(ele => ele.id == valueForm);
     if (value) {
       setInputValue(value.name);
     }
@@ -23,8 +23,11 @@ export const InputOption = props => {
 
   return (
     <>
-      <InputWrapper error={!!errors[item.name]}>
-        <InputPlaceholder isShow={inputValue != ''} error={!!errors[item.name]}>
+      <InputWrapper error={!!errors?.[item.name]}>
+        <InputPlaceholder
+          isShow={inputValue != ''}
+          error={!!errors?.[item.name]}
+        >
           {item.label}
           {item.is_required && <span>*</span>}
         </InputPlaceholder>
@@ -34,8 +37,8 @@ export const InputOption = props => {
           arrowDown={true}
         />
 
-        {errors[item.name] && (
-          <ErrorSpan>{errors[item.name].message}</ErrorSpan>
+        {errors?.[item.name] && (
+          <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
         )}
 
         <input

@@ -1,0 +1,58 @@
+import CandidatesListing from '@/components/candidates-listing';
+import { Constant } from '@/resources';
+import {
+  commonServices,
+  filterServices,
+  getApiResp,
+  getCommonConfig
+} from '@/services';
+import React from 'react';
+
+const Candidates = props => {
+  return <CandidatesListing {...props} />;
+};
+
+Candidates.config = {
+  auth: false,
+  layout: Constant.layout.style.common,
+  footer: true,
+  desktop: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: true
+    },
+    footer: true,
+    onTop: true
+  },
+  mobile: {
+    header: {
+      main: true,
+      mobile: true,
+      showSearch: true
+    },
+    footer: true,
+    onTop: false
+  },
+  isBgr: true
+};
+
+Candidates.getInitialProps = async () => {
+  const jobConfigTask = getApiResp(commonServices.getCandidateFilter, null);
+  const commonConfigTask = getCommonConfig();
+  const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+
+  const [jobConfig, commonConfig, filterConfig] = await Promise.all([
+    jobConfigTask,
+    commonConfigTask,
+    filterConfigTask
+  ]);
+  return {
+    menuConfig: commonConfig.config,
+    jobConfig: jobConfig,
+    citiesConfig: commonConfig.cities,
+    filterConfig: filterConfig
+  };
+};
+
+export default Candidates;

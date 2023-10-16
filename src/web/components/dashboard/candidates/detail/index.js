@@ -1,0 +1,396 @@
+import { jobServices, locationServices } from '@/services';
+import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
+import {
+  CallButton,
+  CallButtonWrapper,
+  CandidateDetailWrapper,
+  HideMobileView,
+  InfoContent,
+  InfoDetailItemWrapper,
+  InfoDetailWrapper,
+  InfoTitleWrapper,
+  PhoneIcon,
+  StatusCandidateWrapper,
+  StatusItem,
+  TagsWrapper,
+  Title,
+  TitleStyle,
+  WrapperCandidate
+} from './style';
+import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
+import {
+  Badge,
+  CandidateInfo,
+  CandidateInfoWrapper,
+  FullName,
+  ImageWrapper,
+  RenderDate
+} from '../style';
+import { Resources } from '@/resources';
+import { salaryFormat } from '@/utils/common';
+import { useAppContext } from '@/context';
+
+const status = [
+  {
+    id: 2,
+    code: 'wait',
+    name: 'Chờ liên hệ',
+    bgr: '#4644AF'
+  },
+  {
+    id: 3,
+    code: 'contact',
+    name: 'Đã liên hệ',
+    bgr: '#078959'
+  },
+  {
+    id: 4,
+    code: 'nomatch',
+    name: 'Không phù hợp',
+    bgr: '#BF1D28'
+  }
+];
+
+const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
+  const router = useRouter();
+  const { query } = router;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const avatar = Resources.images.defaultAvatar;
+
+  const [statusId, setStatusId] = useState(1);
+  const [detailRecruiter, setDetailRecruiter] = useState([]);
+  const [isDisable, setIsDisable] = useState(false);
+  const [activeCopyPhone, setActiveCopyPhone] = useState(false);
+
+  const location =
+    detailRecruiter.jobseeker?.district_id > 0
+      ? citiesConfig[detailRecruiter.jobseeker?.district_id]?.name
+      : citiesConfig[detailRecruiter.jobseeker?.city_id]?.name;
+
+  const locations = detailRecruiter.jobseeker?.locations?.map(
+    l => citiesConfig[l]?.name
+  );
+
+  const jobTypes = detailRecruiter.jobseeker?.job_types?.map(
+    j => jobConfig.job_types.find(i => i.id === j)?.name
+  );
+
+  //** Effects */
+  useEffect(() => {
+    if (self?.id) {
+      getDetailRecruiter(query.id);
+    }
+  }, [self]);
+
+  //** Functions */
+  const getDetailRecruiter = async id => {
+    const resp = await jobServices.getAppliedDetail(id);
+    if (resp.success) {
+      const result = resp.data;
+      if (!result.is_read) {
+        updateRead();
+      }
+      setDetailRecruiter(result);
+      setStatusId(result.status_id);
+    }
+  };
+
+  const updateRead = async () => {
+    const params = {
+      id: query.id,
+      recruiter_id: self?.id
+    };
+
+    const resp = await jobServices.updateRead(params);
+    if (resp.success) {
+      getBadge();
+    }
+  };
+
+  const getBadge = async () => {
+    const resp = await jobServices.getUnread();
+  };
+
+  const updateStatus = async id => {
+    setIsDisable(true);
+    setStatusId(id);
+
+    const params = {
+      id: query.id,
+      recruiter_id: self.id,
+      status_id: id
+    };
+    const resp = await jobServices.updateStatus(params);
+    if (resp.success) {
+      setTimeout(() => {
+        setIsDisable(false);
+      }, 300);
+    }
+  };
+
+  const getDataFromJobConfig = name => {
+    let item = jobConfig[name]?.find(
+      ele => ele.id == detailRecruiter.jobseeker?.[name]
+    )?.name;
+    return item;
+  };
+
+  const copyPhoneNumber = phone => {
+    navigator.clipboard.writeText(phone);
+    setActiveCopyPhone(true);
+    setTimeout(() => {
+      setActiveCopyPhone(false);
+    }, 500);
+  };
+
+  return (
+    <CandidateDetailWrapper>
+      <HideMobileView>
+        <Title>Hồ sơ ứng viên</Title>
+
+        <LineHR />
+      </HideMobileView>
+
+      <WrapperCandidate>
+        <CandidateInfoWrapper>
+          <ImageWrapper>
+            <img src={avatar} alt="" />
+          </ImageWrapper>
+
+          <CandidateInfo>
+            <FullName>{detailRecruiter.jobseeker?.full_name}</FullName>
+            <Badge item={detailRecruiter.jobseeker} />
+            <RenderDate
+              item={detailRecruiter.jobseeker}
+              location={location}
+              isFillIcon={false}
+            />
+          </CandidateInfo>
+        </CandidateInfoWrapper>
+        <StatusCandidateWrapper>
+          {status.map(item => (
+            <StatusItem
+              key={item.id}
+              color={item.bgr}
+              className={statusId == item.id && 'active'}
+              onClick={() => updateStatus(item.id)}
+            >
+              <span className="circle" color={item.bgr}></span>
+              <span className="title">{item.name}</span>
+            </StatusItem>
+          ))}
+        </StatusCandidateWrapper>
+        <InfoDetailWrapper>
+          <TitleStyle>Liên hệ với tôi qua</TitleStyle>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper verified={detailRecruiter.is_verified}>
+              <span className="title">Số điện thoại</span>
+              <span className="verified">
+                {detailRecruiter.is_verified ? 'Đã xác thực' : 'Chưa xác thực'}
+              </span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">
+                {detailRecruiter.jobseeker?.phone}
+              </span>
+              <span
+                className="icon"
+                onClick={() =>
+                  copyPhoneNumber(detailRecruiter.jobseeker?.phone)
+                }
+              >
+                {activeCopyPhone && <span className="tips"></span>}
+              </span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Email</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">
+                {detailRecruiter.jobseeker?.email}
+              </span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+        </InfoDetailWrapper>
+        <InfoDetailWrapper>
+          <TitleStyle>Thông tin cá nhân của tôi</TitleStyle>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Địa chỉ</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">
+                {detailRecruiter.jobseeker?.address}
+              </span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Giới tính</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">{getDataFromJobConfig('gender')}</span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Độ tuổi</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">{`${detailRecruiter.jobseeker?.age} tuổi`}</span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Khu vực muốn làm việc</span>
+            </InfoTitleWrapper>
+            <TagsWrapper>
+              {locations?.map(item => (
+                <span className="tag-item">{item}</span>
+              ))}
+            </TagsWrapper>
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Ngành nghề ứng tuyển</span>
+            </InfoTitleWrapper>
+            <TagsWrapper>
+              {jobTypes?.map(item => (
+                <span className="tag-item">{item}</span>
+              ))}
+            </TagsWrapper>
+          </InfoDetailItemWrapper>
+        </InfoDetailWrapper>
+        <InfoDetailWrapper>
+          <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Loại hình công việc</span>
+            </InfoTitleWrapper>
+            <TagsWrapper>
+              <span className="tag-item">
+                {
+                  jobConfig?.job_contract_type?.[
+                    detailRecruiter.jobseeker?.contract_type
+                  ]?.name
+                }
+              </span>
+            </TagsWrapper>
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Mức lương mong muốn</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">
+                {salaryFormat(
+                  detailRecruiter.jobseeker?.min_salary,
+                  detailRecruiter.jobseeker?.max_salary
+                )}
+              </span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Quyền lợi mong muốn</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">
+                {detailRecruiter.jobseeker?.benefits}
+              </span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+        </InfoDetailWrapper>
+        {detailRecruiter.jobseeker?.has_experience && (
+          <>
+            <InfoDetailWrapper>
+              <TitleStyle>Kinh nghiệm làm việc của tôi</TitleStyle>
+
+              <InfoDetailItemWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {detailRecruiter.jobseeker?.old_company}
+                  </span>
+                </InfoContent>
+
+                <InfoTitleWrapper>
+                  <span className="title">Thời gian làm việc</span>
+                </InfoTitleWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {detailRecruiter.jobseeker?.benefits}
+                  </span>
+                </InfoContent>
+                <LineHR />
+              </InfoDetailItemWrapper>
+
+              <InfoDetailItemWrapper>
+                <InfoTitleWrapper>
+                  <span className="title">Công việc phụ trách chính</span>
+                </InfoTitleWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {detailRecruiter.jobseeker?.old_job_description}
+                  </span>
+                </InfoContent>
+                <LineHR />
+              </InfoDetailItemWrapper>
+
+              <InfoDetailItemWrapper>
+                <InfoTitleWrapper>
+                  <span className="title">Mô tả năng lực</span>
+                </InfoTitleWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {detailRecruiter.jobseeker?.skills}
+                  </span>
+                </InfoContent>
+                <LineHR />
+              </InfoDetailItemWrapper>
+            </InfoDetailWrapper>
+          </>
+        )}
+      </WrapperCandidate>
+
+      {isMobile && (
+        <>
+          <LineHR />
+          <CallButtonWrapper>
+            <CallButton>
+              <PhoneIcon />
+              <a href={`tel:${detailRecruiter.jobseeker?.phone}`}>Gọi ngay</a>
+            </CallButton>
+          </CallButtonWrapper>
+        </>
+      )}
+    </CandidateDetailWrapper>
+  );
+};
+
+export default CandidateDetailContent;

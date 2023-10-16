@@ -31,7 +31,7 @@ export const ItemSearch = styled.span`
 `;
 
 export const LineHR = styled.div`
-  border-bottom: 1px solid #dddde3;
+  border-bottom: 1px solid #ecedef;
 `;
 
 export const SearchContainer = styled.div`

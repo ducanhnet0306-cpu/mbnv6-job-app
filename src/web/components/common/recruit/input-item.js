@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
 import { Constant } from '@/resources';
+import { useWatch } from 'react-hook-form';
 
 export const InputItem = ({
   item,
@@ -9,11 +10,12 @@ export const InputItem = ({
   register,
   hiddenFields,
   getValues,
-  jobConfig
+  jobConfig,
+  control
 }) => {
   const [options, setOptions] = useState([]);
 
-  const formValue = getValues(item.name);
+  const formValue = useWatch({ name: item.name, defaultValue: '', control });
 
   useEffect(() => {
     const dataSources = item.dataSources;
@@ -21,7 +23,7 @@ export const InputItem = ({
     if (dataSources) {
       // Lấy option từ config.
       if (dataSources.from === Constant.dataSources.job_config) {
-        options = jobConfig[dataSources.name] || [];
+        options = jobConfig?.[dataSources.name] || [];
       }
     } else {
       options = item.options;
@@ -70,7 +72,7 @@ export const InputItem = ({
         </h3>
       </Title>
 
-      <InputItemWrapper error={!!errors[item.name]}>
+      <InputItemWrapper error={!!errors?.[item.name]}>
         {options.map(child => (
           <InputItemDetail
             key={child.id}
@@ -80,7 +82,9 @@ export const InputItem = ({
           />
         ))}
       </InputItemWrapper>
-      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
+      {errors?.[item.name] && (
+        <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
+      )}
 
       <input {...register(item.name, getValidation())} type="hidden" />
     </div>

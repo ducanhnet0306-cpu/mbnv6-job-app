@@ -306,6 +306,10 @@ export const ButtonWrapper = styled.div`
   gap: 8px;
 `;
 
+export const TopbarWrapper = styled.div`
+  position: relative;
+`;
+
 export const TopbarIcon = styled.span`
   height: 40px;
   width: 40px;

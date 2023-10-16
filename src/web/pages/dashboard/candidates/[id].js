@@ -1,0 +1,129 @@
+import { storage } from '@/browser/storage';
+import AccountInfoSidebar from '@/components/account/account-info/sidebar';
+import {
+  AccountContainer,
+  AccountContentMain,
+  AccountContentWrapper,
+  AccountNavigator,
+  AccountWrapper,
+  PageSectionGap
+} from '@/components/account/style';
+import CandidateDetailContent from '@/components/dashboard/candidates/detail';
+import { ModalPassword } from '@/components/dashboard/candidates/modal/modal-password';
+import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
+import { commonServices, getCommonConfig } from '@/services';
+import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
+
+const Candidates = ({ citiesConfig, menuConfig }) => {
+  const router = useRouter();
+  const {
+    state: {
+      user: { self, authorized }
+    }
+  } = useAppContext();
+
+  const [openResetPassword, setOpenResetPassword] = useState(false);
+  const [jobConfig, setJobConfig] = useState({});
+
+  //** Effects */
+  useEffect(() => {
+    if (Object.keys(jobConfig).length == 0) {
+      getJobConfig();
+    }
+  }, []);
+
+  useEffect(() => {
+    const dataResetPassword = storage.getCache(
+      Constant.storageKey.agent_reset_password
+    );
+    if (self && dataResetPassword?.user_id === self.id) {
+      setOpenResetPassword(true);
+    }
+  }, [self]);
+
+  //** Functions */
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
+    }
+  };
+
+  const onBack = () => {
+    router.back();
+  };
+
+  const onCompleteResetPassword = () => {
+    storage.removeCache(Constant.storageKey.agent_reset_password);
+    setOpenResetPassword(false);
+  };
+
+  return (
+    <>
+      <AccountWrapper bgMobileWhite={true}>
+        <AccountNavigator title="Hồ sơ ứng viên" onPress={onBack} />
+        <AccountContainer paddingMobileZero={true}>
+          <AccountContentWrapper>
+            <AccountInfoSidebar
+              data={self}
+              displayPC={true}
+              displayMobile={false}
+              menuConfig={menuConfig}
+              authorized={authorized}
+            />
+
+            <AccountContentMain>
+              <PageSectionGap>
+                <CandidateDetailContent
+                  jobConfig={jobConfig}
+                  self={self}
+                  citiesConfig={citiesConfig}
+                />
+              </PageSectionGap>
+            </AccountContentMain>
+          </AccountContentWrapper>
+        </AccountContainer>
+      </AccountWrapper>
+
+      {openResetPassword && <ModalPassword onClose={onCompleteResetPassword} />}
+    </>
+  );
+};
+
+Candidates.config = {
+  auth: true,
+  layout: Constant.layout.style.common,
+  footer: false,
+  desktop: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: false
+    },
+    footer: false,
+    onTop: true
+  },
+  mobile: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: false
+    },
+    footer: false,
+    onTop: false
+  },
+  isBgr: true
+};
+
+Candidates.getInitialProps = async () => {
+  const commonConfig = await getCommonConfig();
+
+  return {
+    citiesConfig: commonConfig.cities,
+    menuConfig: commonConfig.config
+  };
+};
+
+export default Candidates;

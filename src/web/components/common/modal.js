@@ -1,8 +1,8 @@
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import { bodyOverflow } from '@/utils/common';
 import React, { useEffect, useRef } from 'react';
-import { styled } from 'styled-components';
+import { css, styled } from 'styled-components';
 import PropTypes from 'prop-types';
 
 const ModalBackDrop = styled.div`
@@ -26,11 +26,7 @@ const ModalBackDrop = styled.div`
     }
   }
 
-  ${props =>
-    props.isActiveSubModal &&
-    `${device.down.md`
-    z-index: 9001;
-  `}`}
+  ${props => props.isActiveSubModal && `z-index: 9001;`}
 `;
 
 const ModalWrapper = styled.div`
@@ -89,6 +85,16 @@ const modalDialogFullContent = `
   `}
 `;
 
+const pinBottomCss = css`
+  @media (max-width: ${size.lg}px) {
+    height: 480px;
+    min-height: unset;
+    position: absolute;
+    bottom: 0;
+    margin: 0;
+  }
+`;
+
 const ModalDialog = styled.div`
   transform: none;
   transition: transform 0.3s ease-out;
@@ -106,6 +112,8 @@ const ModalDialog = styled.div`
     margin: 16px auto;
   `};
   ${props => (props.mobileFull ? modalDialogFullMobile : null)}
+
+  ${props => props.mobilePinBottom && pinBottomCss}
 `;
 
 const ModalContent = styled.div`
@@ -128,20 +136,19 @@ const ModalContent = styled.div`
 
 const ModalBody = styled.div``;
 
-const Modal = props => {
+const Modal = ({
+  isActive,
+  isActiveSubModal,
+  mobileFull,
+  renderContent,
+  setActive,
+  setActiveSubModal,
+  cssBody,
+  cssWrapper,
+  closeWhenClickOutside,
+  mobilePinBottom
+}) => {
   const ref = useRef();
-
-  const {
-    isActive,
-    isActiveSubModal,
-    mobileFull,
-    renderContent,
-    setActive,
-    setActiveSubModal,
-    cssBody,
-    cssWrapper,
-    closeWhenClickOutside
-  } = props;
 
   //** Effects */
   useEffect(() => {
@@ -186,6 +193,10 @@ const Modal = props => {
     return null;
   };
 
+  if (mobilePinBottom) {
+    mobileFull = false;
+  }
+
   return (
     <>
       <ModalBackDrop isVisible={isActive} isActiveSubModal={isActiveSubModal} />
@@ -195,7 +206,12 @@ const Modal = props => {
         isActiveSubModal={isActiveSubModal}
         cssWrapper={cssWrapper}
       >
-        <ModalDialog cssBody={cssBody} mobileFull={mobileFull} ref={ref}>
+        <ModalDialog
+          cssBody={cssBody}
+          mobileFull={mobileFull}
+          mobilePinBottom={mobilePinBottom}
+          ref={ref}
+        >
           <ModalContent mobileFull={mobileFull}>
             <ModalBody>{_renderContent()}</ModalBody>
           </ModalContent>
@@ -215,7 +231,9 @@ Modal.propTypes = {
   mobileFull: PropTypes.bool,
   renderContent: PropTypes.func,
   setActive: PropTypes.func,
-  setActiveSubModal: PropTypes.func
+  setActiveSubModal: PropTypes.func,
+  /** Cờ xác định mobile hiển thị pin bottom, cách top 30%. */
+  mobilePinBottom: PropTypes.bool
 };
 
 Modal.defaultProps = {

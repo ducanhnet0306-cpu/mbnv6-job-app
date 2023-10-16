@@ -1,4 +1,4 @@
-import { inboxService } from '@/services';
+import { inboxServices } from '@/services';
 import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
@@ -138,7 +138,7 @@ const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
         router.push(inbox.target_url);
       }
     } else {
-      const resp = await inboxService.markReadInboxesPrivate(inbox.id);
+      const resp = await inboxServices.markReadInboxesPrivate(inbox.id);
       if (resp.success) {
         onItemActionFired(inbox);
       }
@@ -153,7 +153,7 @@ const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
   };
 
   const removeInboxes = async id => {
-    const resp = await inboxService.deleteInboxesPrivate(id);
+    const resp = await inboxServices.deleteInboxesPrivate(id);
     if (resp.success) {
       toast.success(resp.message);
     } else {
@@ -244,7 +244,7 @@ const NeedAuthorized = ({ description }) => {
   const router = useRouter();
 
   const onLogin = () => {
-    router.push(Resources.pages.login(router.asPath));
+    router.push(Resources.mbnPages.login(router.asPath));
   };
 
   return (

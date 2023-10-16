@@ -1,6 +1,6 @@
 import { method, privateApi } from './api';
 
-export const inboxService = {
+export const inboxServices = {
   getInboxesPrivate: p =>
     privateApi(
       `/mail/v1/inboxes/${p.id}/latest?site_id=3&limit=${p.limit}&offset=${p.offset}`
