@@ -211,6 +211,14 @@ export const convertNumberToLetter = v => {
 };
 
 export const getCandidateStatus = is_ready => {
+  // TODO: Hiển thị đúng trạng thái ứng viên
+  return {
+    id: 1,
+    name: 'Sẵn sàng đi làm ngay',
+    color: '#23A95D',
+    icon: '/icons/candidate-status-already.svg'
+  };
+
   if (is_ready === true)
     return {
       id: 1,
@@ -224,7 +232,7 @@ export const getCandidateStatus = is_ready => {
       id: 2,
       name: 'Tôi cần thời gian chuẩn bị',
       color: '#23A95D',
-      icon: '/icons/candidate-status-need-prepare.svg'
+      icon: '/icons/candidate-status-already.svg'
     };
 
   return {};
@@ -279,7 +287,7 @@ const readSalary = money => {
   const oneBilion = 1000000000;
 
   if (money < oneThousand) {
-    return money.ToString('N0');
+    return money.toString();
   }
 
   if (money < oneMilion) {
@@ -287,7 +295,7 @@ const readSalary = money => {
     const thousands = money / oneThousand;
     return thousands >= oneThousand
       ? removeTrailDecimalZero(`${(money / oneMilion).toFixed(1)} triệu`)
-      : $`${thousands.toFixed(0)} nghìn`;
+      : `${thousands.toFixed(0)} nghìn`;
   }
 
   if (money < oneBilion) {
@@ -302,3 +310,9 @@ const readSalary = money => {
 };
 
 const removeTrailDecimalZero = input => input.replace('.0', '');
+
+export const toCommas = value => {
+  if (isNaN(value)) return value;
+
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+};

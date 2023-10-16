@@ -1,5 +1,6 @@
 import queryString from 'query-string';
-import { method, privateApi } from './api';
+import { method, privateApi, publicApi } from './api';
+import { getCache } from './cache';
 
 export const jobseekerServices = {
   getSelf: p =>
@@ -8,5 +9,13 @@ export const jobseekerServices = {
   edit: p => privateApi('/job/v1/jobseekers/' + p.user_id, method.put, p),
   changeStatus: p =>
     privateApi(`/job/v1/jobseekers/${p.user_id}/status`, method.put, p),
-  getUnread: () => privateApi('/job/v1/candidates/recruiter-unread')
+  getJobSeekers: p => {
+    const url = `/job/v1/jobseekers?${queryString.stringify(p)}`;
+    return getCache(url, () => publicApi(url));
+  },
+  getDetail: p => privateApi(`/job/v1/jobseekers/${p.id}/detail`),
+  getPotentialCandidates: () => {
+    const url = `/job/v1/jobseekers/potential`;
+    return getCache(url, () => publicApi(url));
+  }
 };

@@ -3,7 +3,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { CheckBoxBig, Label } from '@/components/common/form';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { Constant } from '@/resources';
-import { inboxService } from '@/services';
+import { inboxServices } from '@/services';
 import { bodyOverflow } from '@/utils/common';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -68,7 +68,7 @@ export const ModalContent = props => {
           checked
         )
       : null;
-    const resp = await inboxService.deleteInboxesPrivate(id);
+    const resp = await inboxServices.deleteInboxesPrivate(id);
 
     if (resp.success) {
       toast.success(resp.message);

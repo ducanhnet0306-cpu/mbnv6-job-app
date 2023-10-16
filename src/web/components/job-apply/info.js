@@ -76,7 +76,7 @@ export const BlockDetail = styled.div`
 export const InputRender = props => {
   const { item, jobConfig, getValues, setValue, detail } = props;
 
-  const valueForm = getValues(item.name);
+  const valueForm = getValues(item?.name);
   const [inputValue, setInputValue] = useState('');
   const [jobType, setJobType] = useState({});
 
@@ -89,7 +89,7 @@ export const InputRender = props => {
 
   useEffect(() => {
     if (jobConfig) {
-      if (item.input_type == Constant.input_type.disable) {
+      if (item?.input_type == Constant.input_type.disable) {
         let itemFind = jobConfig.job_types?.find(
           ele => ele.id == detail.job_types
         );
@@ -104,18 +104,18 @@ export const InputRender = props => {
   //** Functions */
   const getValue = data => {
     if (
-      item.input_type == Constant.input_type.option ||
-      item.input_type == Constant.input_type.select
+      item?.input_type == Constant.input_type.option ||
+      item?.input_type == Constant.input_type.select
     ) {
       let valueFind;
-      if (item.name == Constant.input_name.birth_year) {
+      if (item?.name == Constant.input_name.birth_year) {
         valueFind = item.options.find(ele => ele.id == data);
       } else {
         valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
       }
       setInputValue(valueFind && valueFind.name);
-    } else if (item.input_type === Constant.input_type.option_api) {
-      if (item.dataSources.from === 'job_config') {
+    } else if (item?.input_type === Constant.input_type.option_api) {
+      if (item.dataSources?.from === 'job_config') {
         const options = jobConfig[item.dataSources.name] || [];
         let value = options.find(ele => ele.id == valueForm);
         setInputValue(value?.name || '');
@@ -164,7 +164,7 @@ export const InputRender = props => {
           option_api: <OptionApi {...props} />,
           range: <InputRange {...item} control={props.control} />,
           radio: <InputRadio {...item} control={props.control} />
-        }[item.input_type]
+        }[item?.input_type]
       }
     </>
   );

@@ -18,6 +18,7 @@ export const Input = styled.input`
   }
 
   &:disabled {
+    color: #b1b3b5;
     background-color: var(--cement-lightest);
     cursor: not-allowed;
   }

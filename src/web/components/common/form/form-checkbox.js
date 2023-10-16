@@ -24,7 +24,6 @@ export const CheckBox = styled.input`
   width: 16px;
   height: 16px;
 `;
-
 export const CheckBoxBig = styled(CheckBox)`
   width: 24px;
   height: 24px;

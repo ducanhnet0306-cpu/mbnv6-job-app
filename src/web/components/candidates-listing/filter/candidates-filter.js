@@ -1,0 +1,220 @@
+import { Container } from '@/components/common';
+import {
+  FilterLeft,
+  FilterRight,
+  FilterWrapper
+} from '@/components/listing/filter/style';
+import React, { useEffect, useState } from 'react';
+import Slider from 'react-slick';
+import {
+  CandidatesFilterContainer,
+  FilterMainCandidate,
+  FilterSub,
+  SelectedFilter
+} from './style';
+import ModalCandidatesFilter from './modals';
+import ModalCandidateLocation from './modals/location-modal';
+import { candidatesFilter } from '../data';
+import { useForm } from 'react-hook-form';
+import CandidatesSubFilter from './modals/sub-modal';
+import queryString from 'query-string';
+
+const settings = {
+  dots: false,
+  infinite: false,
+  speed: 500,
+  slidesToShow: 3,
+  slidesToScroll: 3,
+  variableWidth: true,
+  arrows: true,
+  swipe: true,
+  responsive: [
+    {
+      breakpoint: 768,
+      settings: {
+        arrows: false,
+        slidesToScroll: 1,
+        slidesToShow: 2
+      }
+    }
+  ]
+};
+
+const CandidatesFilter = props => {
+  const {
+    setParams,
+    jobConfig,
+    params,
+    citiesConfig,
+    filterConfig,
+    isActiveFilter
+  } = props;
+
+  const {
+    handleSubmit,
+    setValue,
+    getValues,
+    register,
+    control,
+    watch,
+    clearErrors,
+    reset
+  } = useForm({
+    mode: 'onBlur'
+  });
+
+  const [currentItem, setCurrentItem] = useState();
+  const [itemLocation, setItemLocation] = useState();
+  const [active, setActive] = useState(false);
+  const [activeSubModal, setActiveSubModal] = useState(false);
+  const [activeLocation, setActiveLocation] = useState(false);
+  const [valueInputLocation, setValueInputLocation] = useState('');
+
+  //** Effects */
+  useEffect(() => {
+    const data = queryString.parse(localStorage.getItem('candidate-listing'));
+    setParams({ ...params, ...data });
+  }, []);
+
+  //** Functions */
+  const openModal = () => {
+    setActive(true);
+  };
+
+  const openModalLocation = item => {
+    setItemLocation(item);
+    setActiveLocation(true);
+  };
+
+  const openSubModal = item => {
+    setCurrentItem(item);
+    setActiveSubModal(true);
+  };
+
+  const onDeleteSelected = item => {
+    setParams({ ...params, [item.name]: 0 });
+    setValue(item.name, 0);
+  };
+
+  const filterLocationItem = filterConfig?.ids.map(id => {
+    const item = filterConfig.filters[id];
+
+    if (!item.filter) {
+      return null;
+    }
+
+    return (
+      <FilterSub
+        key={id}
+        item={item}
+        handleCLick={() => openModalLocation(item)}
+        valueInputLocation={valueInputLocation}
+      />
+    );
+  });
+
+  const selectedFilter = Object.entries(params).map(([key, value]) => {
+    const find = jobConfig[key]?.find(ele => ele.id == value);
+
+    const getData = candidatesFilter.find(ele => ele.name == key);
+
+    const item = {
+      ...getData
+    };
+
+    if (!find) {
+      return null;
+    }
+
+    return (
+      <SelectedFilter
+        label={find}
+        item={item}
+        key={key}
+        handleClick={() => openSubModal(item)}
+        onDeleteSelected={onDeleteSelected}
+      />
+    );
+  });
+
+  const getCount = () => {
+    let count = 0;
+    Object.entries(params).forEach(([key, value]) => {
+      const find = jobConfig[key]?.find(ele => ele.id == value);
+
+      if (find) {
+        count++;
+      }
+    });
+
+    return count;
+  };
+
+  return (
+    <>
+      <CandidatesFilterContainer>
+        <Container>
+          <FilterWrapper isGap={selectedFilter.length > 0}>
+            <FilterLeft>
+              <FilterMainCandidate handleClick={openModal} count={getCount()} />
+              {filterLocationItem}
+            </FilterLeft>
+
+            <FilterRight>
+              <Slider {...settings}>{selectedFilter}</Slider>
+            </FilterRight>
+          </FilterWrapper>
+        </Container>
+      </CandidatesFilterContainer>
+
+      {active && (
+        <ModalCandidatesFilter
+          isActive={active}
+          setIsActive={setActive}
+          params={params}
+          setParams={setParams}
+          jobConfig={jobConfig}
+          handleSubmit={handleSubmit}
+          setValue={setValue}
+          getValues={getValues}
+          register={register}
+          control={control}
+          reset={reset}
+          clearErrors={clearErrors}
+        />
+      )}
+
+      <ModalCandidateLocation
+        isActive={activeLocation}
+        setIsActive={setActiveLocation}
+        params={params}
+        setParams={setParams}
+        citiesConfig={citiesConfig}
+        item={itemLocation}
+        setValueInputLocation={setValueInputLocation}
+        handleSubmit={handleSubmit}
+        setValue={setValue}
+        register={register}
+        reset={reset}
+        watch={watch}
+      />
+
+      {activeSubModal && (
+        <CandidatesSubFilter
+          active={activeSubModal}
+          setActive={setActiveSubModal}
+          jobConfig={jobConfig}
+          setValue={setValue}
+          getValues={getValues}
+          itemActive={currentItem}
+          clearErrors={clearErrors}
+          params={params}
+          setParams={setParams}
+          isMain={true}
+        />
+      )}
+    </>
+  );
+};
+
+export default CandidatesFilter;

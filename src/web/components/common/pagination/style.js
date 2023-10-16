@@ -1,0 +1,106 @@
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+
+export const PaginationWrapper = styled.div`
+  > button {
+    cursor: pointer;
+    color: var(--cement-darkest);
+    font-size: 16px;
+    border: 1px solid var(--cement-light);
+    border-radius: 8px;
+    background-color: var(--state-white);
+    justify-content: space-evenly;
+    display: inline-flex;
+    align-items: center;
+    &[disabled] {
+      color: var(--cement-light);
+      cursor: default;
+      img {
+        filter: invert(100%);
+        -webkit-filter: invert(100%);
+      }
+    }
+  }
+  > button:last-child {
+    margin-left: 8px;
+    ${device.down.lg`
+    margin-left: 6px;
+  `};
+  }
+  ${device.down.lg`
+    text-align: center;
+  `};
+`;
+const ButtonPrevNextBase = styled.button`
+  width: 121px;
+  height: 40px;
+  img {
+    width: 100%;
+    height: 100%;
+  }
+  ${device.down.lg`
+    width: 35px;
+    height: 35px;
+  `};
+  ${device.down.sm`
+    width: 33px;
+    height: 33px;
+  `};
+`;
+export const ButtonPrev = styled(ButtonPrevNextBase)`
+  position: relative;
+  > div:first-child {
+    width: 15px;
+    position: relative;
+    top: 1px;
+    ${device.down.lg`
+      width: 14px;
+    `};
+  }
+  > div:last-child {
+    ${device.down.lg`
+      display: none;
+    `};
+  }
+`;
+export const ButtonNext = styled(ButtonPrevNextBase)`
+  position: relative;
+  > div:first-child {
+    ${device.down.lg`
+      display: none;
+    `};
+  }
+  > div:last-child {
+    width: 15px;
+    position: relative;
+    top: 2px;
+    ${device.down.lg`
+      width: 14px;
+    `};
+  }
+`;
+export const ButtonIndex = styled.button`
+  width: 40px;
+  height: 40px;
+  margin-left: 8px;
+
+  ${device.down.lg`
+    margin-left: 6px;
+    width: 35px;
+    height: 35px;
+  `};
+
+  ${device.down.sm`
+    width: 33px;
+    height: 33px;
+  `};
+
+  ${props =>
+    props.isActive
+      ? `
+    background: var(--blue-lightest) !important;
+    color: var(--default) !important;
+    border-color: var(--default) !important;
+    `
+      : null}
+`;
