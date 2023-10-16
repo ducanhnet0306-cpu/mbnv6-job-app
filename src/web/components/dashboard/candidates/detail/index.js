@@ -266,7 +266,9 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             </InfoTitleWrapper>
             <TagsWrapper>
               {locations?.map(item => (
-                <span className="tag-item">{item}</span>
+                <span key={item} className="tag-item">
+                  {item}
+                </span>
               ))}
             </TagsWrapper>
           </InfoDetailItemWrapper>
@@ -277,7 +279,9 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             </InfoTitleWrapper>
             <TagsWrapper>
               {jobTypes?.map(item => (
-                <span className="tag-item">{item}</span>
+                <span key={item} className="tag-item">
+                  {item}
+                </span>
               ))}
             </TagsWrapper>
           </InfoDetailItemWrapper>
