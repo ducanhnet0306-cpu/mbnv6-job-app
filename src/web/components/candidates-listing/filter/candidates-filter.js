@@ -4,7 +4,7 @@ import {
   FilterRight,
   FilterWrapper
 } from '@/components/listing/filter/style';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Slider from 'react-slick';
 import {
   CandidatesFilterContainer,
@@ -17,6 +17,7 @@ import ModalCandidateLocation from './modals/location-modal';
 import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
 import CandidatesSubFilter from './modals/sub-modal';
+import queryString from 'query-string';
 
 const settings = {
   dots: false,
@@ -70,6 +71,10 @@ const CandidatesFilter = props => {
   const [valueInputLocation, setValueInputLocation] = useState('');
 
   //** Effects */
+  useEffect(() => {
+    const data = queryString.parse(localStorage.getItem('candidate-listing'));
+    setParams({ ...params, ...data });
+  }, []);
 
   //** Functions */
   const openModal = () => {

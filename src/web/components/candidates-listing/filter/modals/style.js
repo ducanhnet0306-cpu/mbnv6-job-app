@@ -15,6 +15,8 @@ import { InputSelect } from '@/components/common/form';
 import Modal from '@/components/common/modal';
 import { ModalCities, ModalDistricts } from './sub-modal/style';
 import { InputItem } from '@/components/common/recruit';
+import { useRouter } from 'next/router';
+import queryString from 'query-string';
 
 const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];
 const fieldRenderItem = [
@@ -254,23 +256,24 @@ export const ModalLocationFilter = props => {
   }, [citiesConfig]);
 
   useEffect(() => {
-    if (isActive) {
-      if (params.city_id == citiesConfig[params.city_id].id) {
-        setInputCity(citiesConfig[params.city_id].name);
-      }
-
-      if (params.city_id == 0) {
-        setInputDistrict('');
-        setInputCity('');
-      } else if (params.district_id == citiesConfig[params.district_id].id) {
-        setInputDistrict(citiesConfig[params.district_id].name);
-      }
-
-      if (params.city_id && params.district_id == 0) {
-        setInputDistrict('');
-      }
+    if (params.city_id == citiesConfig[params.city_id].id) {
+      setInputCity(citiesConfig[params.city_id].name);
+      setValueInputLocation(citiesConfig[params.city_id].name);
     }
-  }, [isActive]);
+
+    if (params.city_id == 0) {
+      setInputDistrict('');
+      setInputCity('');
+      setValueInputLocation('');
+    } else if (params.district_id == citiesConfig[params.district_id].id) {
+      setInputDistrict(citiesConfig[params.district_id].name);
+      setValueInputLocation(citiesConfig[params.district_id].name);
+    }
+
+    if (params.city_id && params.district_id == 0) {
+      setInputDistrict('');
+    }
+  }, [params.city_id, params.district_id]);
 
   //** Functions */
   const onSubmit = data => {

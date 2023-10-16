@@ -16,9 +16,9 @@ import {
   recruiterServices
 } from '@/services';
 import CandidateListing from './listing';
-import ClassifiedNote from '../listing/note';
-import CandidateSimilar from './similar';
 import { useAppContext } from '@/context';
+import { useRouter } from 'next/router';
+import queryString from 'query-string';
 
 const defaultValue = {
   changed_at: 0,
@@ -36,6 +36,7 @@ const defaultValue = {
 };
 
 const CandidatesListing = props => {
+  const router = useRouter();
   const {
     state: {
       user: { authorized }
@@ -88,6 +89,8 @@ const CandidatesListing = props => {
     if (resp.success) {
       setJobSeekers(resp.data);
     }
+
+    localStorage.setItem('candidate-listing', queryString.stringify(params));
   };
 
   const onViewMore = async () => {
