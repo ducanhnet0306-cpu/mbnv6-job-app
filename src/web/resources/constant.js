@@ -22,7 +22,9 @@ export const Constant = {
     uid: 'user_uid',
     open_password: 'open_password',
     data_reset_password: 'data_reset_password',
-    hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes'
+    agent_reset_password: 'agent_reset_password',
+    hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes',
+    hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate'
   },
   pagination: {
     dots: '...',
@@ -106,11 +108,11 @@ export const Constant = {
       }
     }
   },
+  candidates: 'candidates',
   /** Data options cho input. */
   dataSources: {
     job_config: 'job_config'
   },
-  candidates: 'candidates',
   notify: {
     code: {
       candidate: 'ung-vien-ung-tuyen'
@@ -119,5 +121,6 @@ export const Constant = {
       popup: 'popup',
       openNewTab: 'open-new-tab'
     }
-  }
+  },
+  jobServiceId: 7001
 };

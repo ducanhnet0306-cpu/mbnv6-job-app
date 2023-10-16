@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import GlobalStyle from 'styles/global-style';
-import { Constant } from 'resources';
+import { Constant, Resources } from 'resources';
 import Header from './header';
 import ChatSupport from './footer/chat-support';
 import { useAppContext } from '@/context';
@@ -96,7 +96,9 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         payload: { self: { ...resp.data } }
       });
     } else {
-      storage.removeCache(Constant.storageKey.token);
+      if (config.auth) {
+        router.push(Resources.mbnPages.login(router.asPath));
+      }
     }
   };
 

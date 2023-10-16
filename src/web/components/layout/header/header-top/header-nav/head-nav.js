@@ -8,15 +8,13 @@ import {
   AddPostingButton,
   UserMenuWrapper,
   DropdownWrapper,
-  NotificationWrapper,
   NotifyWrapper
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
-import PersonalMenu from '@/components/common/personal-menu';
-import { jobseekerServices } from '@/services';
+import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
 import Notification from '@/components/common/notification';
 
@@ -27,24 +25,12 @@ const RightTopbarIcon = ({ icon, onClick }) => (
 const TopbarUser = ({ authorized, self, menuConfig }) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
-  const [jobseeker, setJobseeker] = useState(null);
 
   const ref = useRef(null);
 
   useEffect(() => {
-    getJobseeker();
-  }, []);
-
-  useEffect(() => {
     setShowMenu(false);
   }, [router.asPath]);
-
-  const getJobseeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success && resp.data) {
-      setJobseeker(resp.data);
-    }
-  };
 
   useOnClickOutside(ref, () => {
     if (showMenu) {
@@ -66,10 +52,11 @@ const TopbarUser = ({ authorized, self, menuConfig }) => {
         {showMenu && (
           <UserMenuWrapper ref={ref}>
             <div className="scroll">
+              <JobseekerCard self={self} authorized={authorized} />
+
               <PersonalMenu
                 self={self}
                 authorized={authorized}
-                jobseeker={jobseeker}
                 menuConfig={menuConfig}
               />
             </div>
@@ -80,7 +67,7 @@ const TopbarUser = ({ authorized, self, menuConfig }) => {
   }
 
   const onLogin = () => {
-    router.push(Resources.pages.login(router.asPath));
+    router.push(Resources.mbnPages.login(router.asPath));
   };
 
   return <LoginButton onClick={onLogin}>Đăng nhập</LoginButton>;

@@ -1,0 +1,111 @@
+import { getCandidateStatus, numberWithDots, toVnDate } from '@/utils/common';
+import {
+  ActionWrapper,
+  BadgeWrapper,
+  ProfileWrapper,
+  ContentProfile,
+  DateItem,
+  DateWrapper,
+  Divider,
+  GoodCandidate,
+  JobStatus,
+  Profile,
+  ProfileInfo,
+  UpdateStatus,
+  Content
+} from './style';
+import { jobseekerServices } from '@/services';
+import { Resources } from '@/resources';
+import { Button, ButtonVariant, Switch } from '@/components/common/form';
+
+export const JobseekerProfile = ({
+  jobseeker = {},
+  reloadJobseeker,
+  onView
+}) => {
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+  const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
+
+  const onToggleStatus = async () => {
+    const resp = await jobseekerServices.changeStatus({
+      user_id: jobseeker.user_id,
+      publish: !jobseeker.publish
+    });
+    if (resp.success) {
+      reloadJobseeker();
+      toast.success(resp.data.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const renderDateRow = () => (
+    <DateWrapper>
+      <DateItem className="updated">
+        <span className="icon" />
+        <span className="title">{toVnDate(jobseeker.updated)}</span>
+      </DateItem>
+      <DateItem className="view">
+        <span className="icon" />
+        <span className="title">{numberWithDots(jobseeker.view || 0)}</span>
+      </DateItem>
+    </DateWrapper>
+  );
+
+  return (
+    <ProfileWrapper>
+      <Content>
+        <ContentProfile>
+          <Profile>
+            <div className="avatar">
+              <img alt="avatar" src={avatar} />
+            </div>
+            <ProfileInfo>
+              <h3 className="name">{jobseeker.full_name}</h3>
+              <BadgeWrapper>
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
+
+                <GoodCandidate>
+                  <span className="icon" />
+                  <span className="name">Hồ sơ tốt</span>
+                </GoodCandidate>
+              </BadgeWrapper>
+            </ProfileInfo>
+          </Profile>
+
+          <div>{renderDateRow()}</div>
+        </ContentProfile>
+
+        <Divider />
+
+        <ActionWrapper>
+          <UpdateStatus>
+            <span>Bạn đang tìm việc?</span>
+            <Switch
+              checked={jobseeker.publish || false}
+              isSmall
+              onChange={onToggleStatus}
+            />
+          </UpdateStatus>
+
+          <div className="button">
+            <Button
+              variant={ButtonVariant.solidBlue}
+              desktopSize="small"
+              mobileSize="small"
+              onClick={onView}
+            >
+              Sửa hồ sơ
+            </Button>
+          </div>
+        </ActionWrapper>
+      </Content>
+    </ProfileWrapper>
+  );
+};

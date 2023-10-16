@@ -1,5 +1,8 @@
+import queryString from 'query-string';
+
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
+const rootUrl = process.env.NEXT_PUBLIC_ROOT;
 
 export const Resources = {
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
@@ -15,27 +18,28 @@ export const Resources = {
     defaultCompany: '/icons/default-company.svg'
   },
   url: {
-    rootUrl: `${process.env.NEXT_PUBLIC_ROOT}`
+    rootUrl: rootUrl
   },
   pages: {
-    register: `${MBNUrl}/account/register`,
-    login: path =>
-      `${MBNUrl}/account/login?returnUrl=${process.env.NEXT_PUBLIC_ROOT}${path}`,
-    classified: `${process.env.NEXT_PUBLIC_ROOT}/rao-vat`,
+    classified: `/rao-vat`,
     candidates: '/candidates',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
     listing: '/viec-lam',
     createJobseeker: '/create-jobseeker',
+    appliedCandidates: '/dashboard/candidates',
     personal: '/dashboard/personal'
   },
   mbnPages: {
-    deposit: `${MBNUrl}/dashboard/deposit`,
+    deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
     coupon: `${MBNUrl}/dashboard/coupon`,
     transactions: `${MBNUrl}/dashboard/transactions`,
     invoices: `${MBNUrl}/dashboard/invoices`,
     profile: `${MBNUrl}/dashboard/profile`,
-    changePassword: `${MBNUrl}/dashboard/change-password`
+    changePassword: `${MBNUrl}/dashboard/change-password`,
+    register: `${MBNUrl}/account/register`,
+    login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
+    addPost: `${MBNUrl}/dang-tin`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

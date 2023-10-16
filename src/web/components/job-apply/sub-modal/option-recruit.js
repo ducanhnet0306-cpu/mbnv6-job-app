@@ -19,7 +19,7 @@ export const SubModalBackdrop = styled.div`
   animation: fadeIn 1s;
 `;
 
-const SubModalWrapper = styled.div`
+export const SubModalWrapper = styled.div`
   position: fixed;
   left: 0;
   z-index: 9005;
@@ -40,7 +40,7 @@ const SubModalWrapper = styled.div`
   `}
 `;
 
-const SubModalDialog = styled.div`
+export const SubModalDialog = styled.div`
   position: relative;
   width: auto;
   display: flex;
@@ -55,7 +55,7 @@ const SubModalDialog = styled.div`
   `}
 `;
 
-const SubModalContent = styled.div`
+export const SubModalContent = styled.div`
   width: 490px;
   height: 556px;
   background-color: var(--state-white);
@@ -190,7 +190,7 @@ export const ModalOptionRecruit = props => {
       // Case input modal Ứng tuyển.
       setOptions(itemActive.options);
       setListFind(itemActive.options);
-      setHasSearch(itemActive.options.length > 10);
+      setHasSearch(itemActive.options?.length > 10);
     }
   }, [itemActive, jobConfig]);
 

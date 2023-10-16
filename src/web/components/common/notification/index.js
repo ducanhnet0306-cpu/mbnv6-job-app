@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NotifyContainer, TabContent, TabItem, TabWrapper } from './style';
-import { inboxService } from '@/services';
+import { inboxServices } from '@/services';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { storage } from '@/browser/storage';
@@ -33,7 +33,7 @@ const Notification = () => {
   }, [authorized]);
 
   const getInboxes = async () => {
-    const resp = await inboxService.getInboxesPrivate({
+    const resp = await inboxServices.getInboxesPrivate({
       id: self.user_id,
       offset: 0,
       limit: 10

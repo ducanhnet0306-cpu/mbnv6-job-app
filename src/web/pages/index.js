@@ -5,12 +5,12 @@ import Category from 'components/home/category';
 import { Constant } from 'resources';
 import {
   bannerServices,
-  candidateServices,
   classifiedServices,
   commonServices,
   filterServices,
   getApiResp,
   getCommonConfig,
+  jobseekerServices,
   recruiterServices
 } from 'services';
 import SlickStyle from '@/styles/slick';
@@ -133,8 +133,7 @@ Home.config = {
     footer: true,
     onTop: false
   },
-  isBgr: true,
-  test: true
+  isBgr: true
 };
 
 Home.getInitialProps = async () => {
@@ -157,7 +156,7 @@ Home.getInitialProps = async () => {
   });
   const latestJobTask = getApiResp(classifiedServices.getLatestJobs, null);
   const potentialCandidateTask = getApiResp(
-    candidateServices.getPotentialCandidates,
+    jobseekerServices.getPotentialCandidates,
     null
   );
   const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
