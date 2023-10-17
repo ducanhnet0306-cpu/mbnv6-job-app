@@ -129,7 +129,7 @@ export const MenuMobileItem = ({
   const router = useRouter();
   const routerActive = () => {
     setTimeout(() => {
-      if (router.asPath === Resources.pages.personal) {
+      if (router.pathname === Resources.pages.personal) {
         onClickMenuItem({ code: 'personal' }, true);
       } else {
         setShowPersonal(false);

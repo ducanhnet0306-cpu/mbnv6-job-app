@@ -100,13 +100,13 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <Recruiter
+      {/* <Recruiter
         title="Doanh nghiệp đã được xác thực"
         items={recruiters?.items || []}
         total={recruiters?.total}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={20} />
+      <SplitLine heightMobile={15} heightDesktop={20} /> */}
     </>
   );
 };
