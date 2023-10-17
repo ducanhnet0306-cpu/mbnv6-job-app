@@ -324,7 +324,7 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           <SuccessWrapper>
             <h3 className="toast">Thành công</h3>
             <p className="desc">
-              Chúc nừng bạn đã tạo hồ sơ thành công, Chúng tôi đang tìm kiếm các
+              Chúc mừng bạn đã tạo hồ sơ thành công, Chúng tôi đang tìm kiếm các
               công việc phù hợp với bạn
             </p>
 

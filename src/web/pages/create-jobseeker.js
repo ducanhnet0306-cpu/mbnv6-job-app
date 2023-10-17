@@ -1,7 +1,7 @@
 import { Container } from '@/components/common';
 import CreateJobseekerStep from '@/components/create-jobseeker';
 import { Constant, Resources } from '@/resources';
-import { commonServices, jobseekerServices } from '@/services';
+import { commonServices, getCommonConfig, jobseekerServices } from '@/services';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
@@ -69,6 +69,16 @@ CreateJobseeker.config = {
   },
   isBgr: true,
   test: true
+};
+
+CreateJobseeker.getInitialProps = async () => {
+  const commonConfig = await getCommonConfig();
+  const menuConfig = commonConfig.config;
+
+  return {
+    menuConfig,
+    footer: commonConfig.footer
+  };
 };
 
 export default CreateJobseeker;
