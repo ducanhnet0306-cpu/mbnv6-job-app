@@ -33,6 +33,7 @@ export const ListingSidebar = styled.div`
 `;
 
 export const ListingTitleWrapper = styled.div`
+  margin-bottom: 16px;
   ${device.down.lg`
     padding: 0 8px;
   `}

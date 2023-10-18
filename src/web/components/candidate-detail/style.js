@@ -7,7 +7,7 @@ import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 
 export const CandidateDetailWrapper = styled.div`
-  margin: 16px 0 24px;
+  margin: 0 0 24px;
 
   ${device.down.lg`
     margin: 0;
