@@ -41,6 +41,8 @@ const HeaderSearch = ({ config, filterValues }) => {
   useEffect(() => {
     if (filterValues?.filters?.q?.value) {
       setValueInput(filterValues?.filters?.q?.value);
+    } else {
+      setValueInput('');
     }
   }, [filterValues]);
 
