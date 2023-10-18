@@ -36,7 +36,7 @@ export const Resources = {
     transactions: `${MBNUrl}/dashboard/transactions`,
     invoices: `${MBNUrl}/dashboard/invoices`,
     profile: `${MBNUrl}/dashboard/profile`,
-    changePassword: `${MBNUrl}/dashboard/change-password`,
+    changePassword: `${MBNUrl}/dashboard/profile/change-password`,
     register: `${MBNUrl}/account/register`,
     login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
     addPost: `${MBNUrl}/dang-tin`

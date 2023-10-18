@@ -31,15 +31,6 @@ export const createJobseekerConfig = [
         },
         {
           id: 3,
-          label: 'Địa chỉ',
-          input_type: 'text',
-          is_required: true,
-          name: 'address',
-          max_length: '200',
-          is_max_length: true
-        },
-        {
-          id: 4,
           label: 'Giới tính của bạn là?',
           input_type: 'item',
           is_required: true,
@@ -48,7 +39,7 @@ export const createJobseekerConfig = [
           dataSources: { from: Constant.dataSources.job_config, name: 'gender' }
         },
         {
-          id: 5,
+          id: 4,
           label: 'Trình độ học vấn của bạn là gì?',
           input_type: 'item',
           is_required: true,
@@ -89,7 +80,8 @@ export const createJobseekerConfig = [
           label: 'Khu vực muốn làm việc',
           input_type: 'location',
           is_required: true,
-          name: 'location'
+          name: 'location',
+          multiple: true
         },
         {
           id: 2,

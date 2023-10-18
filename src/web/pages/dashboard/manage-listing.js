@@ -1,8 +1,9 @@
+import { Container } from '@/components/common';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
 const ManageListing = () => {
-  return <>Manage listing</>;
+  return <Container>Manage listing</Container>;
 };
 
 ManageListing.config = {
@@ -34,7 +35,8 @@ ManageListing.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
 
   return {
-    menuConfig: commonConfig.config
+    menuConfig: commonConfig.config,
+    footer: commonConfig.footer
   };
 };
 

@@ -134,8 +134,6 @@ const ModalContent = styled.div`
     props.mobileFull ? modalDialogFullContent : `border-radius: 16px;`}
 `;
 
-const ModalBody = styled.div``;
-
 const Modal = ({
   isActive,
   isActiveSubModal,
@@ -213,7 +211,7 @@ const Modal = ({
           ref={ref}
         >
           <ModalContent mobileFull={mobileFull}>
-            <ModalBody>{_renderContent()}</ModalBody>
+            <div>{_renderContent()}</div>
           </ModalContent>
         </ModalDialog>
       </ModalWrapper>

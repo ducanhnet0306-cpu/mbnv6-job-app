@@ -5,13 +5,14 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
-  height: 380px;
+  height: 400px;
   background-image: url(${props => props.cover});
   background: url(${props => props.cover}) no-repeat;
   background-size: cover;
+  background-position: center;
 
   @media (max-width: ${size.lg}px) {
-    height: 295px;
+    height: 380px;
     background-image: url(${props => props.coverMobile});
   }
 `;

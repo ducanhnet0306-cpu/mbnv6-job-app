@@ -85,7 +85,7 @@ const propTypes = {
 
 /** Input range, chỉ dùng cho `react-hook-form`. */
 const InputRange = ({ from, to, label, control }) => {
-  const [focusMin, setForcusMin] = useState(false);
+  const [focusMin, setFocusMin] = useState(false);
   const [focusMax, setFocusMax] = useState(false);
 
   return (
@@ -110,8 +110,8 @@ const InputRange = ({ from, to, label, control }) => {
                 type="tel"
                 allowNegative={false}
                 onChange={onChange}
-                onFocus={() => setForcusMin(true)}
-                onBlur={() => setForcusMin(false)}
+                onFocus={() => setFocusMin(true)}
+                onBlur={() => setFocusMin(false)}
                 value={value}
                 getInputRef={ref}
                 valueIsNumericString={false}
@@ -143,6 +143,7 @@ const InputRange = ({ from, to, label, control }) => {
                 onBlur={() => setFocusMax(false)}
                 value={value}
                 getInputRef={ref}
+                valueIsNumericString={false}
               />
             </InputNumberWrapper>
           )}
