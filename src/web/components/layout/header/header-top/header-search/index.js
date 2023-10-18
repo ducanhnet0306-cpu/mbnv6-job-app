@@ -4,7 +4,7 @@ import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
-import { convertObjectToParam } from '@/utils/common';
+import { convertObjectToObjectByID } from '@/utils/common';
 
 const limit = 5;
 
@@ -83,12 +83,10 @@ const HeaderSearch = ({ config, filterValues }) => {
     if (item.url && item.url !== '') {
       location.href = item.url;
     } else {
-      let filters = { ...filterValues };
+      let filters = convertObjectToObjectByID(filterValues.filters);
       filters.q = item.name.replace(/<[^>]*>?/gm, '');
 
-      const resp = await filterServices.getFilterValues(
-        convertObjectToParam(filters)
-      );
+      const resp = await filterServices.getFilterValues(filters);
       if (resp.success) {
         const result = resp.data;
         let url = result.url;
@@ -96,7 +94,9 @@ const HeaderSearch = ({ config, filterValues }) => {
           url += '?' + result.query;
         }
 
-        location.href = url;
+        if (url) {
+          location.href = url;
+        }
       }
     }
   };
