@@ -90,7 +90,7 @@ const ListingPosting = ({
 
   return (
     <JobContainer>
-      <SortByWrapper>
+      {/* <SortByWrapper>
         <span>Lọc tin theo:</span>
         <SortByRadioWrapper>
           {sorts.map(s => (
@@ -104,7 +104,7 @@ const ListingPosting = ({
             />
           ))}
         </SortByRadioWrapper>
-      </SortByWrapper>
+      </SortByWrapper> */}
 
       <SpecialJob specials={specials} categoryConfig={categoryConfig} />
 
