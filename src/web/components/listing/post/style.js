@@ -6,6 +6,8 @@ import {
   ListingCover
 } from 'components/common';
 import { device, size } from 'styles/break-points';
+import { useRouter } from 'next/router';
+import { Resources } from '@/resources';
 
 export const JobContainer = styled(Container)``;
 
@@ -298,13 +300,22 @@ const CreateCVButton = styled.button`
   color: #fff;
 `;
 
-export const QuickLinkCreateCV = () => (
-  <CreateCVWrapper>
-    <h2>{'"Có hồ sơ - Có việc làm"'}</h2>
-    <p>Tạo hồ sơ ứng viên để tiếp cận được với hàng triệu nhà tuyển dụng.</p>
-    <CreateCVButton>Tạo hồ sơ</CreateCVButton>
-  </CreateCVWrapper>
-);
+export const QuickLinkCreateCV = () => {
+  const router = useRouter();
+  return (
+    <CreateCVWrapper>
+      <h2>{'"Có hồ sơ - Có việc làm"'}</h2>
+      <p>Tạo hồ sơ ứng viên để tiếp cận được với hàng triệu nhà tuyển dụng.</p>
+      <CreateCVButton
+        onClick={() => {
+          router.push(Resources.pages.createJobseeker);
+        }}
+      >
+        Tạo hồ sơ
+      </CreateCVButton>
+    </CreateCVWrapper>
+  );
+};
 
 export const SimilarWrapper = styled.div`
   background-color: var(--state-white);

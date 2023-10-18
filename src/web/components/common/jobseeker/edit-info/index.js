@@ -11,6 +11,7 @@ import {
   InputArea,
   InputDisable,
   InputItem,
+  InputLocation,
   InputOption,
   InputRadio,
   InputRange,
@@ -183,7 +184,14 @@ const InputRender = props => {
           validate: <InputValidate {...props} valueForm={valueForm} />,
           option_api: <OptionApi {...props} inputValue={inputValue} />,
           range: <InputRange {...item} control={props.control} />,
-          radio: <InputRadio {...item} control={props.control} />
+          radio: <InputRadio {...item} control={props.control} />,
+          location: (
+            <InputLocation
+              {...props}
+              valueForm={valueForm}
+              inputValue={inputValue}
+            />
+          )
         }[item.input_type]
       }
     </>

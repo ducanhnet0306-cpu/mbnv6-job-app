@@ -84,6 +84,10 @@ export const StepButtonWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
+  position: sticky;
+  bottom: 0;
+  background-color: #fff;
+  z-index: 2;
 `;
 
 export const GroupWrapper = styled.div`

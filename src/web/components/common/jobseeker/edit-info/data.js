@@ -77,6 +77,15 @@ export const editInfoConfig = [
       },
       {
         id: 2,
+        label: 'Khu vực muốn làm việc',
+        input_type: 'location',
+        is_required: true,
+        name: 'location',
+        multiple: true,
+        message: 'Khu vực muốn làm việc'
+      },
+      {
+        id: 3,
         label: 'Loại hình công việc',
         input_type: 'option_api',
         is_required: true,
@@ -85,7 +94,7 @@ export const editInfoConfig = [
         message: 'loại hình công việc'
       },
       {
-        id: 3,
+        id: 4,
         label: 'Hình thức trả lương',
         input_type: 'option_api',
         is_required: true,
@@ -94,7 +103,7 @@ export const editInfoConfig = [
         message: 'hình thức trả lương'
       },
       {
-        id: 4,
+        id: 5,
         label: 'Mức lương kỳ vọng là? (theo tháng)',
         input_type: 'range',
         is_required: false,
@@ -103,7 +112,7 @@ export const editInfoConfig = [
         to: { name: 'max_salary', label: 'Đến' }
       },
       {
-        id: 5,
+        id: 6,
         specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
         label: 'Các quyền lợi mong muốn',
         input_type: 'text',
@@ -113,7 +122,7 @@ export const editInfoConfig = [
         is_max_length: true
       },
       {
-        id: 6,
+        id: 7,
         label: 'Trạng thái của bạn?',
         input_type: 'item',
         is_required: false,
