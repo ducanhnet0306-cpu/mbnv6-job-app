@@ -39,9 +39,9 @@ import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 
-const UploadStep = ({ getValues, setValue, input, onNext }) => {
+const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
-  const avatar = getValues(uploadInput.name);
+  const avatar = watch(uploadInput.name, '');
 
   const ref = useRef();
 
@@ -368,7 +368,7 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           >
             {stepConfig.type === 'upload' ? (
               <UploadStep
-                getValues={getValues}
+                watch={watch}
                 setValue={setValue}
                 input={stepConfig.input}
                 onNext={onNext}

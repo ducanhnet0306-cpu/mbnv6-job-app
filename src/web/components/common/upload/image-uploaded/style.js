@@ -29,8 +29,6 @@ export const ImageUploadedBlock = styled.div`
         });`}
 
   p {
-    width: 100%;
-    height: 100%;
     color: var(--state-negative);
   }
 

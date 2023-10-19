@@ -76,7 +76,7 @@ export const Upload = React.forwardRef((props, ref) => {
               setFiles(prevState => [
                 ...prevState,
                 {
-                  id: index + Math.random(),
+                  // id: index + Math.random(),
                   file: img.toDataURL(),
                   url: '',
                   status: Constant.upload.image.status.waiting
@@ -120,15 +120,15 @@ export const Upload = React.forwardRef((props, ref) => {
         return currentFile.filter(file => file != item);
       });
     } else {
-      const resp = await mediaServices.deleteMediaById(item.id);
+      //const resp = await mediaServices.deleteMediaById(item.id);
 
-      if (resp.success) {
-        setFiles(currentFile => {
-          return currentFile.filter(file => file != item);
-        });
-      } else {
-        toast.error(resp.message);
-      }
+      //if (resp.success) {
+      setFiles(currentFile => {
+        return currentFile.filter(file => file != item);
+      });
+      // } else {
+      //   toast.error(resp.message);
+      // }
     }
   };
 
@@ -147,28 +147,38 @@ export const Upload = React.forwardRef((props, ref) => {
     }
   };
 
-  const uploadMedias = async (data, index, filesUpdate) => {
-    const resp = await mediaServices.postMedia({
-      ...data,
-      refer_type_id: 1,
-      media_type: 1
-    });
+  // const uploadMedias = async (data, index, filesUpdate) => {
+  //   const resp = await mediaServices.postMedia({
+  //     ...data,
+  //     refer_type_id: 1,
+  //     media_type: 1
+  //   });
 
-    if (resp.success) {
-      filesUpdate[index] = {
-        id: resp.data.id,
-        url: resp.data.url,
-        thumb_url: resp.data.thumb_url,
-        status: Constant.upload.image.status.success,
-        rotateNumber: 0
-      };
-      setDisableBtn(false);
-      setFiles([...filesUpdate]);
-    } else {
-      updateFileStatus(index, Constant.upload.image.status.error);
-      setDisableBtn(false);
-      toast.error(resp.message);
-    }
+  //   if (resp.success) {
+  //     filesUpdate[index] = {
+  //       id: resp.data.id,
+  //       url: resp.data.url,
+  //       thumb_url: resp.data.thumb_url,
+  //       status: Constant.upload.image.status.success,
+  //       rotateNumber: 0
+  //     };
+  //     setDisableBtn(false);
+  //     setFiles([...filesUpdate]);
+  //   } else {
+  //     updateFileStatus(index, Constant.upload.image.status.error);
+  //     setDisableBtn(false);
+  //     toast.error(resp.message);
+  //   }
+  // };
+
+  const uploadSuccess = (data, index, filesUpdate) => {
+    filesUpdate[index] = {
+      url: data.url,
+      status: Constant.upload.image.status.success,
+      rotateNumber: 0
+    };
+    setDisableBtn(false);
+    setFiles([...filesUpdate]);
   };
 
   const uploadAWS = async (fileImage, index, filesUpdate) => {
@@ -176,11 +186,13 @@ export const Upload = React.forwardRef((props, ref) => {
       updateFileStatus(index, Constant.upload.image.status.start);
       const formData = new FormData();
       formData.append('file', fileImage);
-      const resp = await uploadAWSService.uploadAWSImg(formData);
-      if (resp.success) {
-        await uploadMedias(resp.data, index, filesUpdate);
+      const resp = await uploadAWSService.uploadAvatar(formData);
+      if (resp.success && resp.data.success) {
+        //await uploadMedias(resp.data, index, filesUpdate);
+        uploadSuccess(resp.data, index, filesUpdate);
       } else {
         updateFileStatus(index, Constant.upload.image.status.error);
+        setDisableBtn(false);
       }
     }
   };
