@@ -8,11 +8,7 @@ export const jobServices = {
     privateApi('/job/v1/candidates/recruiter-apply/filter'),
   getAppliedCandidates: p =>
     privateApi(
-      `/job/v1/candidates/recruiter-apply?offset=${
-        p.offset
-      }&limit=10&recruiter_id=${p.id}${
-        p.params ? `&${queryString.stringify(p.params)}` : ''
-      }`
+      `/job/v1/candidates/recruiter-apply?${queryString.stringify(p)}`
     ),
   getAppliedDetail: p => privateApi(`/job/v1/candidates/${p}`),
   updateStatus: p =>

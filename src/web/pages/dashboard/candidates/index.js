@@ -10,7 +10,7 @@ import {
 import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
@@ -101,12 +101,14 @@ const Candidates = ({ citiesConfig, menuConfig }) => {
     }
   };
 
-  const getListRecruiter = async data => {
-    const resp = await jobServices.getAppliedCandidates({
-      id: self?.id,
+  const getListRecruiter = async (data = {}) => {
+    const query = {
+      ...data,
       offset: (params.page - 1) * PAGE_LIMIT,
-      params: data ?? ''
-    });
+      limit: PAGE_LIMIT,
+      site_id: Constant.siteId
+    };
+    const resp = await jobServices.getAppliedCandidates(query);
 
     if (resp.success) {
       setListRecruiter(resp.data.items);

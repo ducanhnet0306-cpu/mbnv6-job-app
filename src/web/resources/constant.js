@@ -122,5 +122,7 @@ export const Constant = {
       openNewTab: 'open-new-tab'
     }
   },
-  jobServiceId: 7001
+  jobServiceId: 7001,
+  /** Site id `vieclam.net`. */
+  siteId: 3
 };
