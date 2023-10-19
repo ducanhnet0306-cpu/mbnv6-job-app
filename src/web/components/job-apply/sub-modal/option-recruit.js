@@ -93,17 +93,23 @@ const OptionsWrapper = styled.ul`
     font-size: 16px;
     cursor: pointer;
     line-height: 22px;
+
     &:last-child {
       border-bottom: none;
     }
     position: relative;
     &.active {
       color: #084ab9;
+
       &:before {
         content: url('/icons/tick-blue.svg');
         right: 0;
         position: absolute;
       }
+    }
+
+    &.disable {
+      pointer-events: ${props => (props.isOverMaxOption ? 'none' : 'all')};
     }
   }
 
@@ -158,6 +164,46 @@ const ButtonSearch = styled.button`
   cursor: pointer;
 `;
 
+const ListItemWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cement-lighter);
+  width: 100%;
+  padding: 8px;
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.activated {
+    color: #084ab9;
+  }
+
+  &.disabled {
+    pointer-events: ${props => (props.isOverMaxOption ? 'none' : 'all')};
+  }
+`;
+
+const ListItem = styled.div`
+  color: var(--cement-darkest);
+  font-size: 16px;
+  line-height: 22px;
+
+  position: relative;
+`;
+
+const IconActive = styled.div`
+  width: 20px;
+  height: 20px;
+  background: ${props =>
+      props.isActive
+        ? `url('/icons/checkbox-icon-active.svg')`
+        : `url('/icons/checkbox-icon.svg')`}
+    center no-repeat;
+`;
+
 export const ModalOptionRecruit = props => {
   const {
     active,
@@ -166,7 +212,8 @@ export const ModalOptionRecruit = props => {
     jobConfig,
     setValue,
     clearErrors,
-    getValues
+    getValues,
+    maxOption = 0
   } = props;
   let formValue = getValues(itemActive.name);
 
@@ -219,20 +266,30 @@ export const ModalOptionRecruit = props => {
         newValues = [...formValue, option.id];
       }
       setValue(itemActive.name, newValues);
+
+      if (newValues.length == maxOption) {
+        setActive(false);
+      }
     } else {
       setValue(itemActive.name, option.id);
+      setActive(false);
     }
     clearErrors(itemActive.name);
-    setActive(false);
   };
 
   const isActive = option => {
     if (itemActive.multiple) {
-      return formValue?.includes(option.id);
+      if (formValue?.length <= maxOption) {
+        return formValue?.includes(option.id);
+      } else {
+        return false;
+      }
     } else {
       return option.id === formValue;
     }
   };
+
+  const isOverMaxOption = formValue?.length >= maxOption;
 
   return (
     <>
@@ -257,15 +314,34 @@ export const ModalOptionRecruit = props => {
                 </InputWrapper>
               )}
 
-              <OptionsWrapper>
+              <OptionsWrapper isOverMaxOption={isOverMaxOption}>
                 {listFind.map((item, index) => (
-                  <li
-                    key={index}
-                    className={isActive(item) ? 'active' : ''}
-                    onClick={() => onSelect(item)}
-                  >
-                    {item.name}
-                  </li>
+                  <>
+                    {itemActive.multiple ? (
+                      <>
+                        <ListItemWrapper
+                          key={index}
+                          onClick={() => onSelect(item)}
+                          className={isActive(item) ? 'activated' : 'disabled'}
+                          isOverMaxOption={isOverMaxOption}
+                        >
+                          <ListItem>{item.name}</ListItem>
+
+                          <IconActive isActive={isActive(item)} />
+                        </ListItemWrapper>
+                      </>
+                    ) : (
+                      <>
+                        <li
+                          key={index}
+                          className={isActive(item) ? 'active' : 'disable'}
+                          onClick={() => onSelect(item)}
+                        >
+                          {item.name}
+                        </li>
+                      </>
+                    )}
+                  </>
                 ))}
               </OptionsWrapper>
             </OptionsContent>

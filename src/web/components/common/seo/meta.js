@@ -49,7 +49,7 @@ const Meta = props => {
       <meta property="fb:app_id" content={Resources.config.FB_APP_ID} />
       <link rel="canonical" href={canonical} />
       {renderPreloads(preloads || [])}
-      {fontCss && <link href="/css/font-icons.css" rel="stylesheet" />}
+      {/* {fontCss && <link href="/css/font-icons.css" rel="stylesheet" />} */}
     </Head>
   );
 };

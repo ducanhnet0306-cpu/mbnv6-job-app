@@ -2,14 +2,16 @@ import { QuickLinkBlock } from './style';
 
 const ListingQuickLink = props => {
   const { quicklink } = props;
+
   const keys = Object.keys(quicklink);
+  const categories = quicklink?.category;
+  const cities = quicklink?.city;
+
   if (!keys.length) return <></>;
   return (
     <div>
-      {keys.map((key, index) => {
-        const item = quicklink[key];
-        return <QuickLinkBlock key={key} item={item} />;
-      })}
+      <QuickLinkBlock item={cities} />
+      <QuickLinkBlock item={categories} />
     </div>
   );
 };
