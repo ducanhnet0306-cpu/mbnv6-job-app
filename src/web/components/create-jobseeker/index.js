@@ -442,6 +442,7 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
+          maxOption={5}
         />
       )}
 

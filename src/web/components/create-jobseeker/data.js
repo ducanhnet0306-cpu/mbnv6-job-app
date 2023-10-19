@@ -80,8 +80,8 @@ export const createJobseekerConfig = [
           label: 'Khu vực muốn làm việc',
           input_type: 'location',
           is_required: true,
-          name: 'location',
-          multiple: true
+          name: 'locations',
+          message: 'khu vực muốn làm việc'
         },
         {
           id: 2,

@@ -206,7 +206,7 @@ const ListingBase = props => {
           <ListingMain>
             {/* {showTags && <ListingTag items={currentFilterValues.tags} />} */}
 
-            {/* {showLinks && <ListingLink items={currentFilterValues.links} />} */}
+            {showLinks && <ListingLink items={currentFilterValues.links} />}
 
             {empty ? (
               <>

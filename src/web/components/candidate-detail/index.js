@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Container, MobileHeader } from '../common';
+import { Breadcrumb, Container, MobileHeader } from '../common';
 import {
   CandidateContent,
   CandidateDetailWrapper,
@@ -91,8 +91,18 @@ const CandidateDetail = ({
     }
   };
 
+  console.log('router: ', router.query.id);
+
   return (
     <Container>
+      <Breadcrumb
+        data={[
+          { url: '/', name: 'Trang chủ' },
+          { url: '/candidates', name: 'Hồ sơ ứng viên' },
+          { url: '/candidates', name: 'Thông tin ứng viên' }
+        ]}
+        layoutStyle={Constant.layout.style.common}
+      />
       <CandidateDetailWrapper>
         <MobileHeader title="Hồ sơ ứng viên" />
 
