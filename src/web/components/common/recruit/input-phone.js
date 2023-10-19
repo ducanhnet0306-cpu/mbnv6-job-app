@@ -4,6 +4,7 @@ import { validationsPostings } from '@/utils/validation';
 import { ErrorSpan } from './style';
 import { useAppContext } from '@/context';
 import { numberOnly } from '@/utils/common';
+import { useWatch } from 'react-hook-form';
 
 const PhoneWrapper = styled.button`
   border-radius: 4px;
@@ -70,7 +71,9 @@ export const InputPhone = props => {
     }
   } = useAppContext();
 
-  const { item, openValidate, valueForm, setValue, register, errors } = props;
+  const { item, openValidate, setValue, register, errors, control } = props;
+
+  const formValue = useWatch({ name: item.name, defaultValue: '', control });
 
   useEffect(() => {
     if (authorized && self.phone) {
@@ -81,7 +84,7 @@ export const InputPhone = props => {
   return (
     <>
       <PhoneWrapper onClick={() => openValidate(item)} type="button">
-        {!valueForm ? (
+        {!formValue ? (
           <>
             <InputLabel focused={false}>
               <span>{item.label}</span>
@@ -97,7 +100,7 @@ export const InputPhone = props => {
             <InputWrapper>
               <InputValue>
                 <span>
-                  Thông tin liên hệ: <span className="phone">{valueForm}</span>
+                  Thông tin liên hệ: <span className="phone">{formValue}</span>
                 </span>
               </InputValue>
             </InputWrapper>
@@ -110,7 +113,7 @@ export const InputPhone = props => {
 
         <input
           {...register(item.name, {
-            ...validationsPostings(item, valueForm)
+            ...validationsPostings(item, formValue)
           })}
           type="hidden"
         />
