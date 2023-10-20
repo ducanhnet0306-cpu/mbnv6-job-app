@@ -184,7 +184,7 @@ const InputRender = props => {
           validate: <InputValidate {...props} valueForm={valueForm} />,
           option_api: <OptionApi {...props} inputValue={inputValue} />,
           range: <InputRange {...item} control={props.control} />,
-          radio: <InputRadio {...item} control={props.control} />,
+          radio: <InputRadio {...props} {...item} />,
           location: (
             <InputLocation
               {...props}

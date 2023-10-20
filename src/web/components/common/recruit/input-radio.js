@@ -53,9 +53,10 @@ const InputRadio = ({
   name,
   control,
   options,
-  item,
   errors,
-  register
+  register,
+  is_required,
+  message
 }) => {
   const onChange = (field, option) => {
     if (option.hasOwnProperty('value')) {
@@ -64,8 +65,6 @@ const InputRadio = ({
       field.onChange(option.id);
     }
   };
-
-  console.log('item: ', item);
 
   const getChecked = (formValue, option) => {
     if (option.hasOwnProperty('value')) {
@@ -78,10 +77,10 @@ const InputRadio = ({
   const getValidation = () => {
     const validation = {};
 
-    if (item.is_required) {
+    if (is_required) {
       validation.validate = v =>
         (v !== '' && v !== undefined && v !== null) ||
-        'Vui lòng chọn ' + (item.message || item.label);
+        'Vui lòng chọn ' + (message || label);
     }
 
     return validation;
@@ -90,7 +89,7 @@ const InputRadio = ({
   return (
     <RadioWrapper>
       <Label>
-        {label} {item?.is_required && <span className="required">*</span>}
+        {label} {is_required && <span className="required">*</span>}
       </Label>
       {options.map(option => (
         <OptionWrapper key={option.id}>
@@ -111,11 +110,9 @@ const InputRadio = ({
         </OptionWrapper>
       ))}
 
-      {errors?.[item.name] && (
-        <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
-      )}
+      {errors?.[name] && <ErrorSpan>{errors?.[name].message}</ErrorSpan>}
 
-      <input {...register(item.name, getValidation())} type="hidden" />
+      <input {...register(name, getValidation())} type="hidden" />
     </RadioWrapper>
   );
 };
