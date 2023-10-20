@@ -28,16 +28,6 @@ export const applyJobConfig = [
         options: getBirthYears()
       },
       {
-        id: 6,
-        label: 'Địa chỉ',
-        input_type: 'text',
-        is_required: false,
-        name: 'address',
-        max_length: '200',
-        is_max_length: true
-      },
-
-      {
         id: 5,
         label: 'Giới tính',
         input_type: 'item',

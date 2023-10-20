@@ -57,26 +57,6 @@ const CandidatesListing = props => {
   const [openBuyView, setOpenBuyView] = useState(false);
 
   useEffect(() => {
-    getJobSeekers();
-  }, [params]);
-
-  useEffect(() => {
-    const temp = { ...params };
-    const tempValue = { ...defaultValue };
-
-    delete temp.city_id;
-    delete temp.district_id;
-    delete tempValue.city_id;
-    delete tempValue.district_id;
-
-    if (JSON.stringify(temp) !== JSON.stringify(tempValue)) {
-      setIsActiveFilter(true);
-    } else {
-      setIsActiveFilter(false);
-    }
-  }, [params]);
-
-  useEffect(() => {
     if (jobSeekers?.items.length == 0) {
       setIsEmpty(true);
     } else {
@@ -84,13 +64,30 @@ const CandidatesListing = props => {
     }
   }, [jobSeekers?.items]);
 
-  const getJobSeekers = async () => {
-    const resp = await jobseekerServices.getJobSeekers(params);
+  useEffect(() => {
+    if (location.hash) {
+      const data = queryString.parse(location.hash, { parseNumbers: true });
+      setParams(data);
+      getJobSeekers(data);
+    } else {
+      getJobSeekers(params);
+    }
+  }, []);
+
+  const getJobSeekers = async data => {
+    const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
     }
 
-    localStorage.setItem('candidate-listing', queryString.stringify(params));
+    router.push(
+      {
+        pathname: '/candidates',
+        hash: queryString.stringify(data)
+      },
+      null,
+      { shallow: true }
+    );
   };
 
   const onViewMore = async () => {
@@ -135,6 +132,13 @@ const CandidatesListing = props => {
     setOpenBuyView(true);
   };
 
+  const filter = data => {
+    setParams(data);
+    getJobSeekers(data);
+  };
+
+  console.log('jobConfig: ', jobConfig);
+
   return (
     <>
       <Meta />
@@ -143,7 +147,7 @@ const CandidatesListing = props => {
 
       <CandidatesFilter
         jobConfig={jobConfig}
-        setParams={setParams}
+        setParams={filter}
         params={params}
         citiesConfig={citiesConfig}
         filterConfig={filterConfig}

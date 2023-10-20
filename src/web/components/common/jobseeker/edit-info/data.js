@@ -29,15 +29,6 @@ export const editInfoConfig = [
       },
       {
         id: 3,
-        label: 'Địa chỉ',
-        input_type: 'text',
-        is_required: false,
-        name: 'address',
-        max_length: '200',
-        is_max_length: true
-      },
-      {
-        id: 4,
         label: 'Giới tính của bạn là gì?',
         input_type: 'item',
         is_required: true,
@@ -46,7 +37,7 @@ export const editInfoConfig = [
         dataSources: { from: Constant.dataSources.job_config, name: 'gender' }
       },
       {
-        id: 5,
+        id: 4,
         label: 'Trình độ học vấn của bạn là gì?',
         input_type: 'item',
         is_required: true,
@@ -82,7 +73,7 @@ export const editInfoConfig = [
         is_required: true,
         name: 'locations',
         multiple: true,
-        message: 'Khu vực muốn làm việc'
+        message: 'khu vực muốn làm việc'
       },
       {
         id: 3,
@@ -95,16 +86,8 @@ export const editInfoConfig = [
       },
       {
         id: 4,
-        label: 'Hình thức trả lương',
-        input_type: 'option_api',
-        is_required: true,
-        name: 'salary_type',
-        dataSources: { from: 'job_config', name: 'job_salary_type' },
-        message: 'hình thức trả lương'
-      },
-      {
-        id: 5,
-        label: 'Mức lương kỳ vọng là? (theo tháng)',
+        specialLabel: 'Mức lương kỳ vọng là? (theo tháng)',
+        label: 'Lương kỳ vọng',
         input_type: 'range',
         is_required: false,
         name: 'salary',
@@ -112,7 +95,7 @@ export const editInfoConfig = [
         to: { name: 'max_salary', label: 'Đến' }
       },
       {
-        id: 6,
+        id: 5,
         specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
         label: 'Các quyền lợi mong muốn',
         input_type: 'text',
@@ -122,7 +105,7 @@ export const editInfoConfig = [
         is_max_length: true
       },
       {
-        id: 7,
+        id: 6,
         label: 'Trạng thái của bạn?',
         input_type: 'item',
         is_required: false,
@@ -180,6 +163,51 @@ export const editInfoConfig = [
         name: 'skills',
         max_length: 2000,
         is_max_length: true
+      },
+      {
+        id: 11,
+        input_type: 'group',
+        label: 'Mô tả việc làm cũ',
+        items: [
+          {
+            id: 21,
+            label: 'Tên nơi làm việc cũ',
+            input_type: 'text',
+            is_required: true,
+            name: 'old_company',
+            max_length: '150',
+            is_max_length: true
+          },
+          // {
+          //   id: 24,
+          //   input_type: 'range',
+          //   is_required: false,
+          //   name: 'time_work',
+          //   start_date: { name: 'start_date', label: 'Ngày bắt đầu' },
+          //   end_date: { name: 'end_date', label: 'Ngày kết thúc' }
+          // },
+          {
+            id: 22,
+            label: 'Chức vụ ',
+            input_type: 'option_api',
+            is_required: true,
+            name: 'old_position',
+            dataSources: {
+              from: Constant.dataSources.job_config,
+              name: 'jobseeker_position'
+            },
+            message: 'loại hình công việc'
+          },
+          {
+            id: 23,
+            label: 'Bạn phụ trách gì ở công việc này?',
+            input_type: 'text',
+            is_required: true,
+            name: 'old_job_description',
+            max_length: '200',
+            is_max_length: true
+          }
+        ]
       }
     ]
   },

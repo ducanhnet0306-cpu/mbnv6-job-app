@@ -8,6 +8,7 @@ import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
 import { InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
+  IconActive,
   ListItem,
   ListItemWrapper
 } from '@/components/job-apply/sub-modal/option-recruit';
@@ -132,27 +133,15 @@ const InputWrapperLocation = styled.div`
   width: 100%;
 `;
 
-export const IconActive = styled.div`
+export const IconActiveAll = styled.div`
   width: 20px;
   height: 20px;
   background: ${props =>
       props.isActive
         ? `url('/icons/checkbox-icon-active.svg')`
-        : props.isAll
-        ? `url('/icons/checkbox-icon-active-disable.svg')`
         : props.isOverMaxOption
         ? `url('/icons/checkbox-icon-disable.svg')`
         : `url('/icons/checkbox-icon.svg')`}
-    center no-repeat;
-`;
-
-export const IconActiveDisable = styled.div`
-  width: 20px;
-  height: 20px;
-  background: ${props =>
-      props.isActive && props.isAll
-        ? `url('/icons/checkbox-icon-active.svg')`
-        : `url('/icons/checkbox-icon-active-disable.svg')`}
     center no-repeat;
 `;
 
@@ -262,17 +251,6 @@ export const InputLocation = ({
     // step 3: Nếu không còn Quận/Huyện sẽ set lại Tỉnh/Thành
     if (newValues.length == 0) {
       newValues.push(selectedCity.id);
-    } else {
-      // step 4: Chọn option [Tất cả Quận/Huyện]
-      // if (newValues.includes(0)) {
-      //   newValues = [selectedCity.id];
-      // }
-    }
-
-    if (district.id == 0) {
-      setIsAll(true);
-    } else {
-      setIsAll(false);
     }
 
     setValue(item.name, newValues);
@@ -290,7 +268,7 @@ export const InputLocation = ({
       return;
     }
 
-    const districts = [{ id: 0, name: 'Tất cả quận/ huyện' }];
+    const districts = [];
     const districtIds = citiesConfig[city.id]?.childs || [];
     districtIds.forEach(districtId => {
       districts.push(citiesConfig[districtId]);
@@ -307,6 +285,8 @@ export const InputLocation = ({
 
   const handleBack = () => {
     setOpenDistrict(false);
+    setOpenCity(true);
+    setIsAll(false);
   };
 
   const searchCities = e => {
@@ -331,7 +311,7 @@ export const InputLocation = ({
 
   const onCloseModal = e => {
     setOpenCity(false);
-
+    setOpenDistrict(false);
     e?.preventDefault();
   };
 
@@ -361,6 +341,22 @@ export const InputLocation = ({
     return validation;
   };
 
+  const onClickAll = () => {
+    setIsAll(!isAll);
+    setValue(item.name, [selectedCity.id]);
+  };
+
+  const openLocation = () => {
+    const value = [...formValue];
+    const city = citiesConfig[value[0]];
+
+    if (city?.parent > 0) {
+      setOpenDistrict(true);
+    } else {
+      setOpenCity(true);
+    }
+  };
+
   const isOverMaxOption = formValue?.length >= 3;
 
   return (
@@ -370,11 +366,7 @@ export const InputLocation = ({
           {item.label}
           {item.is_required && <span>*</span>}
         </InputPlaceholder>
-        <InputSelect
-          value={inputValue}
-          handleClick={() => setOpenCity(true)}
-          arrowDown
-        />
+        <InputSelect value={inputValue} handleClick={openLocation} arrowDown />
 
         {errors[item.name] && (
           <ErrorSpan>{errors[item.name].message}</ErrorSpan>
@@ -393,7 +385,7 @@ export const InputLocation = ({
             max-width: 522px;
           `}
         `}
-        closeWhenClickOutside={false}
+        closeWhenClickOutside={openDistrict ? false : true}
         renderContent={() => (
           <>
             <ModalHeader>
@@ -440,13 +432,13 @@ export const InputLocation = ({
             max-width: 522px;
           `}
         `}
-        closeWhenClickOutside={false}
+        closeWhenClickOutside={openCity ? true : false}
         renderContent={() => (
           <>
             <ModalHeader>
               {openDistrict ? <IconBack onClick={handleBack} /> : <span />}
               <p>{`Chọn Quận/Huyện`}</p>
-              <div></div>
+              <CloseIcon type="button" onClick={onCloseModal} />
             </ModalHeader>
 
             <OptionsContent>
@@ -462,6 +454,18 @@ export const InputLocation = ({
               )}
 
               <OptionsWrapper>
+                <ListItemWrapper
+                  onClick={onClickAll}
+                  className={isAll ? 'activated' : 'disabled'}
+                  isOverMaxOption={isOverMaxOption}
+                >
+                  <ListItem>Tất cả Quận/Huyện</ListItem>
+
+                  <IconActiveAll
+                    isActive={isAll}
+                    isOverMaxOption={isOverMaxOption}
+                  />
+                </ListItemWrapper>
                 {listFindDistricts.map(item => (
                   <ListItemWrapper
                     key={item.id}
@@ -470,22 +474,9 @@ export const InputLocation = ({
                       getIsActiveDistricts(item.id) ? 'activated' : 'disabled'
                     }
                     isOverMaxOption={isOverMaxOption}
+                    isAll={isAll}
                   >
                     <ListItem>{item.name}</ListItem>
-
-                    {/* {isAll ? (
-                      <IconActiveDisable
-                        isActive={getIsActiveDistricts(item.id)}
-                        isAll={isAll}
-                        isOverMaxOption={isOverMaxOption}
-                      />
-                    ) : (
-                      <IconActive
-                        isActive={getIsActiveDistricts(item.id)}
-                        isAll={isAll}
-                        isOverMaxOption={isOverMaxOption}
-                      />
-                    )} */}
 
                     <IconActive
                       isActive={getIsActiveDistricts(item.id)}

@@ -40,6 +40,10 @@ export const ProfileInfo = styled.div`
 export const BadgeWrapper = styled.div`
   display: flex;
   gap: 16px;
+  ${device.down.md`
+    flex-direction: column;
+    gap: 4px;
+  `}
 `;
 
 export const JobStatus = styled.div`

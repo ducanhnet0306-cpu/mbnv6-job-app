@@ -157,6 +157,7 @@ const Jobseeker = props => {
             jobseeker={jobseeker}
             self={self}
             dispatch={dispatch}
+            openEdit={openEdit}
           />
         )}
 

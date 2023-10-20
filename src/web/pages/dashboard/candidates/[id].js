@@ -63,7 +63,12 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
   return (
     <>
       <AccountWrapper bgMobileWhite={true}>
-        <AccountNavigator title="Hồ sơ ứng viên" onPress={onBack} />
+        <AccountNavigator
+          title="Hồ sơ ứng viên"
+          onPrev={onBack}
+          btnLeft={true}
+          btnRight={() => <div></div>}
+        />
         <AccountContainer paddingMobileZero={true}>
           <AccountContentWrapper>
             <AccountInfoSidebar
