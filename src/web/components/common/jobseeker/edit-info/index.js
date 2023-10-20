@@ -165,14 +165,7 @@ const InputRender = props => {
               valueForm={valueForm}
             />
           ),
-          item: (
-            <InputItem
-              {...props}
-              valueForm={valueForm}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
+          item: <InputItem {...props} />,
           disable: <InputDisable {...props} />,
           textarea: (
             <InputArea

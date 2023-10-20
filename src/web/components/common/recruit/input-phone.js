@@ -73,7 +73,7 @@ export const InputPhone = props => {
 
   const { item, openValidate, setValue, register, errors, control } = props;
 
-  const formValue = useWatch({ name: item.name, defaultValue: '', control });
+  const formValue = useWatch({ name: item.name, control }) || '';
 
   useEffect(() => {
     if (authorized && self.phone) {

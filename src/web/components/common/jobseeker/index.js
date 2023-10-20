@@ -155,7 +155,7 @@ const Jobseeker = props => {
         )}
 
         {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-        {applied?.items.length > 0 && (
+        {applied?.items?.length > 0 && (
           <Applied items={applied?.items} categoryConfig={categoryConfig} />
         )}
 

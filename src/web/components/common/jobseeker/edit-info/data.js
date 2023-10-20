@@ -80,7 +80,7 @@ export const editInfoConfig = [
         label: 'Khu vực muốn làm việc',
         input_type: 'location',
         is_required: true,
-        name: 'location',
+        name: 'locations',
         multiple: true,
         message: 'Khu vực muốn làm việc'
       },

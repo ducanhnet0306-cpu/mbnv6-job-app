@@ -181,14 +181,14 @@ export const InputLocation = ({
   // Cờ xác định đã select option chưa?
   const [selected, setSelected] = useState(false);
 
-  const formValue = useWatch({ name: item.name, defaultValue: [], control });
+  const formValue = useWatch({ name: item.name, control }) || [];
 
   useEffect(() => {
     getCitiesConfig();
   }, []);
 
   useEffect(() => {
-    if (formValue?.length > 0) {
+    if (formValue?.length > 0 && Object.keys(citiesConfig).length > 0) {
       const city = citiesConfig[formValue[0]];
       if (city) {
         if (formValue.length > 1) {
@@ -200,13 +200,15 @@ export const InputLocation = ({
         } else {
           // city.parent == 0 => Là Tỉnh/Thành
           if (city.parent == 0) {
-            const selectedCity = citiesConfig[city.id];
+            const selectedCity = city;
             setSelectedCity(selectedCity);
           }
         }
       }
+
+      triggerInputValue(formValue, citiesConfig);
     }
-  }, [formValue]);
+  }, [formValue, citiesConfig]);
 
   useEffect(() => {
     if (citiesConfig) {
@@ -227,12 +229,12 @@ export const InputLocation = ({
     }
   }, [openCity, cities]);
 
-  useEffect(() => {
+  const triggerInputValue = (formValue, citiesConfig) => {
     if (Array.isArray(formValue)) {
       const values = formValue.map(v => citiesConfig[v]?.name) || [];
       setInputValue(values.join(', '));
     }
-  }, [formValue]);
+  };
 
   const getCitiesConfig = async () => {
     const resp = await locationServices.getCities();
@@ -361,7 +363,6 @@ export const InputLocation = ({
 
   const isOverMaxOption = formValue?.length >= 3;
 
-  console.log('formValue: ', formValue);
   return (
     <>
       <InputWrapper error={!!errors[item.name]}>
