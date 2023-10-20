@@ -289,8 +289,9 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   };
 
   const onSubmit = async data => {
+    const isAdd = !!jobseeker;
     let resp = null;
-    if (jobseeker) {
+    if (isAdd) {
       const body = { ...jobseeker, ...data };
       resp = await jobseekerServices.edit(body);
     } else {
@@ -300,6 +301,10 @@ const CreateJobseekerStep = ({ jobConfig }) => {
     if (resp.success) {
       setAddSuccess(true);
       resetCounter(3);
+
+      if (isAdd) {
+        toast.success('Cập nhật hồ hơ thành công');
+      }
     } else {
       toast.error(resp.error.message);
     }
