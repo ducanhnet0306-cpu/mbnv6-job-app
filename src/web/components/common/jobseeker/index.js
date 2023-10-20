@@ -130,6 +130,7 @@ const Jobseeker = props => {
             jobseeker={jobseeker}
             reloadJobseeker={getJobSeeker}
             onView={() => setOpenView(true)}
+            onEdit={() => setOpenEdit(true)}
           />
         )}
 

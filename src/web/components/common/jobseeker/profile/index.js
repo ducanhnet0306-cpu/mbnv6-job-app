@@ -19,7 +19,7 @@ import { Button, ButtonVariant, Switch } from '../../form';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 
-const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView }) => {
+const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
   const candidateStatus = getCandidateStatus(jobseeker.is_ready);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
 
@@ -33,6 +33,13 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView }) => {
       toast.success(resp.data.message);
     } else {
       toast.error(resp.error.message);
+    }
+  };
+
+  const onClickCard = e => {
+    const notTriggerViewTypes = ['checkbox', 'button'];
+    if (notTriggerViewTypes.includes(e.target.type) === false) {
+      onView();
     }
   };
 
@@ -50,7 +57,7 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView }) => {
   );
 
   return (
-    <ProfileWrapper>
+    <ProfileWrapper onClick={onClickCard}>
       <h3 className="title">Hồ sơ việc làm</h3>
 
       <Content>
@@ -100,7 +107,7 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView }) => {
               variant={ButtonVariant.solidBlue}
               desktopSize="small"
               mobileSize="small"
-              onClick={onView}
+              onClick={onEdit}
             >
               Sửa hồ sơ
             </Button>
