@@ -193,6 +193,7 @@ const InputRender = props => {
 
 export const EditInfoModal = ({
   onClose,
+  onCloseAndReload,
   jobConfig,
   jobseeker,
   self,
@@ -234,7 +235,7 @@ export const EditInfoModal = ({
     setLoading(false);
     if (resp.success) {
       toast.success(resp.data.message);
-      onClose();
+      onCloseAndReload(true);
     } else {
       toast.error(resp.error.message);
     }

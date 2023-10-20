@@ -114,6 +114,11 @@ const Jobseeker = props => {
     setDataResetPassword(null);
   };
 
+  const onCloseAndReload = () => {
+    getJobSeeker();
+    setOpenEdit(false);
+  };
+
   return (
     <Container>
       {openAddPassword && (
@@ -147,6 +152,7 @@ const Jobseeker = props => {
         {openEdit && (
           <EditInfoModal
             onClose={() => setOpenEdit(false)}
+            onCloseAndReload={onCloseAndReload}
             jobConfig={jobConfig}
             jobseeker={jobseeker}
             self={self}
