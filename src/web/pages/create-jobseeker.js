@@ -37,7 +37,7 @@ const CreateJobseeker = () => {
   return (
     <>
       {checkingJobseeker ? (
-        <Container>loading...</Container>
+        <Container>Loading...</Container>
       ) : (
         <CreateJobseekerStep jobConfig={jobConfig} />
       )}

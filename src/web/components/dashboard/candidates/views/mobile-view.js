@@ -18,6 +18,7 @@ import {
   Status
 } from '../style';
 import NoData from '../no-data';
+import Link from 'next/link';
 
 const RenderCandidateMobileView = ({
   listRecruiter,
@@ -28,6 +29,12 @@ const RenderCandidateMobileView = ({
 }) => {
   const getCityName = id => citiesConfig[id]?.name;
 
+  const onClickItem = (e, item) => {
+    if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
+      rootDetail(item.id);
+    }
+  };
+
   return (
     <>
       <CandidateMobileViewWrapper>
@@ -35,7 +42,7 @@ const RenderCandidateMobileView = ({
           listRecruiter.map(item => (
             <CandidateMobileViewItemWrapper
               key={item.id}
-              onClick={() => rootDetail(item.id)}
+              onClick={e => onClickItem(e, item)}
             >
               <CandidateInfoWrapper>
                 <ImageWrapper>
@@ -63,7 +70,9 @@ const RenderCandidateMobileView = ({
                 <IconClassified />
                 <ClassifiedContent>
                   <span className="mbn">Muaban.net - </span>
-                  <a href={item.classified_url}>{item.classified_title}</a>
+                  <Link href={item.classified_url}>
+                    {item.classified_title}
+                  </Link>
                 </ClassifiedContent>
               </ClassifiedWrapper>
 

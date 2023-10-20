@@ -38,6 +38,7 @@ import { useCountdown } from '@/hooks/useCountdown';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
+import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 
 const UploadStep = ({ getValues, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -186,7 +187,7 @@ const InputRender = props => {
           email: <InputEmail {...props} valueForm={valueForm} />,
           option_api: <OptionApi {...props} />,
           range: <InputRange {...item} control={props.control} />,
-          radio: <InputRadio {...item} control={props.control} />,
+          radio: <InputRadio {...item} {...props} />,
           location: (
             <InputLocation
               {...props}
@@ -234,6 +235,8 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
   const [firstRender, setFirstRender] = useState(true);
+  const [jobseeker, setJobseeker] = useState(null);
+  const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
 
   const has_experience = watch('has_experience');
 
@@ -256,7 +259,9 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           getJobseeker();
         }
       } else {
-        storage.setCache(Constant.storageKey.open_password, true);
+        if (self) {
+          storage.setCache(Constant.storageKey.open_password, self.id);
+        }
       }
     }
   }, [isUserExisted, self]);
@@ -264,7 +269,8 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
-      redirectJobseeker();
+      setJobseeker(resp.data);
+      setOpenConfirmEditInfo(true);
     }
   };
 
@@ -283,7 +289,14 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   };
 
   const onSubmit = async data => {
-    const resp = await jobseekerServices.add(data);
+    let resp = null;
+    if (jobseeker) {
+      const body = { ...jobseeker, ...data };
+      resp = await jobseekerServices.edit(body);
+    } else {
+      resp = await jobseekerServices.add(data);
+    }
+
     if (resp.success) {
       setAddSuccess(true);
       resetCounter(3);
@@ -307,6 +320,14 @@ const CreateJobseekerStep = ({ jobConfig }) => {
 
   const onSetDataAddPassword = data => {
     storage.setCache(Constant.storageKey.data_reset_password, data);
+  };
+
+  const onApplyNewInfo = () => {
+    setOpenConfirmEditInfo(false);
+  };
+
+  const onKeepOldInfo = () => {
+    redirectJobseeker();
   };
 
   const redirectJobseeker = () => {
@@ -470,6 +491,15 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           valueForm={getValues('email')}
+        />
+      )}
+
+      {openConfirmEditInfo && (
+        <ConfirmEditInfoModal
+          jobseeker={jobseeker}
+          onClose={() => setOpenConfirmEditInfo(false)}
+          onApplyNewInfo={onApplyNewInfo}
+          onKeepOldInfo={onKeepOldInfo}
         />
       )}
     </StepWrapper>

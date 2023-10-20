@@ -41,14 +41,22 @@ const Jobseeker = props => {
     getJobSeeker();
     getApplied();
     getJobConfig();
-
-    const openPassword = storage.getCache(Constant.storageKey.open_password);
-    const dataResetPassword = storage.removeCache(
-      Constant.storageKey.data_reset_password
-    );
-    setOpenAddPassword(openPassword);
-    setDataResetPassword(dataResetPassword);
   }, []);
+
+  useEffect(() => {
+    if (self) {
+      const userOpenPassword = storage.getCache(
+        Constant.storageKey.open_password
+      );
+      const dataResetPassword = storage.removeCache(
+        Constant.storageKey.data_reset_password
+      );
+      if (self.id === userOpenPassword) {
+        setOpenAddPassword(true);
+        setDataResetPassword(dataResetPassword);
+      }
+    }
+  }, [self]);
 
   useEffect(() => {
     if (jobseeker) {
@@ -122,6 +130,7 @@ const Jobseeker = props => {
             jobseeker={jobseeker}
             reloadJobseeker={getJobSeeker}
             onView={() => setOpenView(true)}
+            onEdit={() => setOpenEdit(true)}
           />
         )}
 

@@ -238,6 +238,7 @@ const RenderPhone = ({
   } = useForm({ mode: 'onBlur' });
 
   const [captcha, setCaptcha] = useState('');
+  const [triggerCaptcha, setTriggerCaptcha] = useState(false);
   const [step, setStep] = useState(verifyPhoneSteps.input);
   const [disableButton, setDisableButton] = useState(false);
   const [isCandidate, setIsCandidate] = useState(false);
@@ -294,6 +295,7 @@ const RenderPhone = ({
       is_candidate
     });
     if (resp.success) {
+      setTriggerCaptcha(true);
       setStep(verifyPhoneSteps.otp);
       resetCounter(60);
     } else {
@@ -310,6 +312,7 @@ const RenderPhone = ({
       is_candidate: isCandidate
     });
     if (res.success) {
+      setTriggerCaptcha(true);
       resetCounter(60);
     } else {
       toast.error(res.error.message);
@@ -326,6 +329,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      setTriggerCaptcha(true);
       if (self && !self.phone) {
         addPhone(data, resp.data.otp_verify);
       } else {
@@ -366,6 +370,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      setTriggerCaptcha(true);
       setValueForm(item.name, data.phone);
       setUserExisted(resp.data.is_exists_candidate);
       onLoginSuccess(resp.data.access_token);
@@ -472,7 +477,12 @@ const RenderPhone = ({
         )}
       </ValidateContent>
 
-      <ReCaptcha onResolved={token => setCaptcha(token)} executeOnLoad />
+      <ReCaptcha
+        onResolved={token => setCaptcha(token)}
+        executeOnLoad
+        triggerCaptcha={triggerCaptcha}
+        setTriggerCaptcha={setTriggerCaptcha}
+      />
     </SubModalContent>
   );
 };

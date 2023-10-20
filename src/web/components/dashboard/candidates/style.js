@@ -161,6 +161,7 @@ export const CandidateWrapper = styled.div`
   border-bottom: 1px solid #ecedef;
   border-left: 1px solid #ecedef;
   border-right: 1px solid #ecedef;
+  cursor: pointer;
 `;
 
 export const CandidateInfoWrapper = styled.div`
