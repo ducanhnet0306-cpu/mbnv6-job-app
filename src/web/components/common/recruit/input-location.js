@@ -8,7 +8,6 @@ import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
 import { InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
-  IconActive,
   ListItem,
   ListItemWrapper
 } from '@/components/job-apply/sub-modal/option-recruit';
@@ -133,6 +132,30 @@ const InputWrapperLocation = styled.div`
   width: 100%;
 `;
 
+export const IconActive = styled.div`
+  width: 20px;
+  height: 20px;
+  background: ${props =>
+      props.isActive
+        ? `url('/icons/checkbox-icon-active.svg')`
+        : props.isAll
+        ? `url('/icons/checkbox-icon-active-disable.svg')`
+        : props.isOverMaxOption
+        ? `url('/icons/checkbox-icon-disable.svg')`
+        : `url('/icons/checkbox-icon.svg')`}
+    center no-repeat;
+`;
+
+export const IconActiveDisable = styled.div`
+  width: 20px;
+  height: 20px;
+  background: ${props =>
+      props.isActive && props.isAll
+        ? `url('/icons/checkbox-icon-active.svg')`
+        : `url('/icons/checkbox-icon-active-disable.svg')`}
+    center no-repeat;
+`;
+
 /** Input name unique RHF. */
 export const InputLocation = ({
   errors,
@@ -153,6 +176,7 @@ export const InputLocation = ({
   const [listFindDistricts, setListFindDistricts] = useState([]);
   const [selectedCity, setSelectedCity] = useState({});
   const [inputValue, setInputValue] = useState('');
+  const [isAll, setIsAll] = useState(false);
 
   // Cờ xác định đã select option chưa?
   const [selected, setSelected] = useState(false);
@@ -238,9 +262,15 @@ export const InputLocation = ({
       newValues.push(selectedCity.id);
     } else {
       // step 4: Chọn option [Tất cả Quận/Huyện]
-      if (newValues.includes(0)) {
-        newValues = [selectedCity.id];
-      }
+      // if (newValues.includes(0)) {
+      //   newValues = [selectedCity.id];
+      // }
+    }
+
+    if (district.id == 0) {
+      setIsAll(true);
+    } else {
+      setIsAll(false);
     }
 
     setValue(item.name, newValues);
@@ -330,8 +360,8 @@ export const InputLocation = ({
   };
 
   const isOverMaxOption = formValue?.length >= 3;
-  const isFullOption = formValue?.length == 3;
 
+  console.log('formValue: ', formValue);
   return (
     <>
       <InputWrapper error={!!errors[item.name]}>
@@ -442,7 +472,25 @@ export const InputLocation = ({
                   >
                     <ListItem>{item.name}</ListItem>
 
-                    <IconActive isActive={getIsActiveDistricts(item.id)} />
+                    {/* {isAll ? (
+                      <IconActiveDisable
+                        isActive={getIsActiveDistricts(item.id)}
+                        isAll={isAll}
+                        isOverMaxOption={isOverMaxOption}
+                      />
+                    ) : (
+                      <IconActive
+                        isActive={getIsActiveDistricts(item.id)}
+                        isAll={isAll}
+                        isOverMaxOption={isOverMaxOption}
+                      />
+                    )} */}
+
+                    <IconActive
+                      isActive={getIsActiveDistricts(item.id)}
+                      isAll={isAll}
+                      isOverMaxOption={isOverMaxOption}
+                    />
                   </ListItemWrapper>
                 ))}
               </OptionsWrapper>

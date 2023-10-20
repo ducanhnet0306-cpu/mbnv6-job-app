@@ -1,5 +1,6 @@
 import { Controller } from 'react-hook-form';
 import styled from 'styled-components';
+import { ErrorSpan } from './style';
 
 const RadioWrapper = styled.div`
   display: flex;
@@ -12,6 +13,10 @@ const Label = styled.span`
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
+
+  .required {
+    color: #bf1d28;
+  }
 `;
 
 const OptionWrapper = styled.div`
@@ -43,7 +48,15 @@ const Radio = styled.input.attrs({ type: 'radio' })`
   }
 `;
 
-const InputRadio = ({ label, name, control, options }) => {
+const InputRadio = ({
+  label,
+  name,
+  control,
+  options,
+  item,
+  errors,
+  register
+}) => {
   const onChange = (field, option) => {
     if (option.hasOwnProperty('value')) {
       field.onChange(option.value);
@@ -51,6 +64,8 @@ const InputRadio = ({ label, name, control, options }) => {
       field.onChange(option.id);
     }
   };
+
+  console.log('item: ', item);
 
   const getChecked = (formValue, option) => {
     if (option.hasOwnProperty('value')) {
@@ -60,9 +75,23 @@ const InputRadio = ({ label, name, control, options }) => {
     }
   };
 
+  const getValidation = () => {
+    const validation = {};
+
+    if (item.is_required) {
+      validation.validate = v =>
+        (v !== '' && v !== undefined && v !== null) ||
+        'Vui lòng chọn ' + (item.message || item.label);
+    }
+
+    return validation;
+  };
+
   return (
     <RadioWrapper>
-      <Label>{label}</Label>
+      <Label>
+        {label} {item?.is_required && <span className="required">*</span>}
+      </Label>
       {options.map(option => (
         <OptionWrapper key={option.id}>
           <Controller
@@ -81,6 +110,12 @@ const InputRadio = ({ label, name, control, options }) => {
           <span>{option.name}</span>
         </OptionWrapper>
       ))}
+
+      {errors?.[item.name] && (
+        <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
+      )}
+
+      <input {...register(item.name, getValidation())} type="hidden" />
     </RadioWrapper>
   );
 };
