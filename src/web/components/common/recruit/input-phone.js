@@ -18,6 +18,10 @@ const PhoneWrapper = styled.button`
   justify-content: space-between;
   border: 1px solid #dddde3;
   cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
 `;
 
 const InputWrapper = styled.div`
@@ -63,7 +67,7 @@ const InputLabel = styled.div`
   }
 `;
 
-/** Phone allow edit, label k pin ở trên (Form tạo hồ sơ). */
+/** Phone form tạo hồ sơ. */
 export const InputPhone = props => {
   const {
     state: {
@@ -83,7 +87,11 @@ export const InputPhone = props => {
 
   return (
     <>
-      <PhoneWrapper onClick={() => openValidate(item)} type="button">
+      <PhoneWrapper
+        onClick={() => openValidate(item)}
+        type="button"
+        disabled={!!formValue}
+      >
         {!formValue ? (
           <>
             <InputLabel focused={false}>
@@ -105,9 +113,9 @@ export const InputPhone = props => {
               </InputValue>
             </InputWrapper>
 
-            <span className="btn-add">
+            {/* <span className="btn-add">
               <img src="/icons/pencil.svg" alt="" />
-            </span>
+            </span> */}
           </>
         )}
 
