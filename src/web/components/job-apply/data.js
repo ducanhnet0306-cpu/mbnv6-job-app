@@ -336,7 +336,7 @@ export const editExistInfoConfig = [
         message: 'số điện thoại',
         max_length: '10',
         is_max_length: true,
-        disabled: true
+        disabledWhenHasValue: true
       },
       {
         id: 3,
