@@ -50,9 +50,10 @@ const PostSidebar = ({ detail }) => {
   const onShowPhone = () => {
     if (!showPhone) {
       setShowPhone(true);
-      navigator.clipboard.writeText(userInfo.phone);
-      toast.info('Đã sao chép số điện thoại');
     }
+
+    navigator.clipboard.writeText(userInfo.phone);
+    toast.success('Đã sao chép số điện thoại');
   };
 
   const onApply = () => {
