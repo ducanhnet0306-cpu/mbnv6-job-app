@@ -16,7 +16,7 @@ import { commonServices, getCommonConfig } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 
-const Candidates = ({ citiesConfig, menuConfig }) => {
+const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const router = useRouter();
   const {
     state: {
@@ -72,6 +72,7 @@ const Candidates = ({ citiesConfig, menuConfig }) => {
               displayMobile={false}
               menuConfig={menuConfig}
               authorized={authorized}
+              config={config}
             />
 
             <AccountContentMain>

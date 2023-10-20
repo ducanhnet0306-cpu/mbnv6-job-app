@@ -17,7 +17,7 @@ import React, { useEffect, useState } from 'react';
 
 const PAGE_LIMIT = 10;
 
-const Candidates = ({ citiesConfig, menuConfig }) => {
+const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const router = useRouter();
   const { query } = router;
   const {
@@ -161,6 +161,7 @@ const Candidates = ({ citiesConfig, menuConfig }) => {
               displayMobile={false}
               menuConfig={menuConfig}
               authorized={authorized}
+              config={config}
             />
 
             <AccountContentMain>

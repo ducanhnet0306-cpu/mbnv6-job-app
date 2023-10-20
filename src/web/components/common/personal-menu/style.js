@@ -235,7 +235,7 @@ const NotiNum = styled.div`
   line-height: 15px;
 `;
 
-const PersonalMenuItem = ({ menu, self, authorized }) => {
+const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   const router = useRouter();
 
   const [totalUnread, setTotalUnread] = useState(0);
@@ -257,7 +257,12 @@ const PersonalMenuItem = ({ menu, self, authorized }) => {
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
-    window.location.reload();
+
+    if (config?.auth) {
+      window.location.replace('/');
+    } else {
+      window.location.reload();
+    }
   };
 
   const onClickMenuItem = item => {
@@ -308,7 +313,7 @@ const PersonalMenuItem = ({ menu, self, authorized }) => {
   return <></>;
 };
 
-export const MenuGroup = ({ self, items, title, authorized }) => {
+export const MenuGroup = ({ self, items, title, authorized, config }) => {
   return (
     <div>
       <MenuGroupTitle>
@@ -321,6 +326,7 @@ export const MenuGroup = ({ self, items, title, authorized }) => {
             menu={item}
             self={self}
             authorized={authorized}
+            config={config}
           />
         ))}
       </div>
