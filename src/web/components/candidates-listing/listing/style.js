@@ -361,10 +361,12 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes }) => {
               alt="avatar"
             />
 
-            <GoodCandidateBadge>
-              <img src="/icons/good-candidate.svg" width={16} height={16} />
-              <span>Hồ sơ tốt</span>
-            </GoodCandidateBadge>
+            {item.is_satisfied && (
+              <GoodCandidateBadge>
+                <img src="/icons/good-candidate.svg" width={16} height={16} />
+                <span>Hồ sơ tốt</span>
+              </GoodCandidateBadge>
+            )}
           </Cover>
 
           <Content>

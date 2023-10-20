@@ -118,7 +118,7 @@ export const createJobseekerConfig = [
           id: 6,
           label: 'Tình trạng hiện tại của bạn là gì?',
           input_type: 'item',
-          is_required: false,
+          is_required: true,
           name: 'is_ready',
           message: 'tình trạng hiện tại',
           options: [
@@ -151,8 +151,9 @@ export const createJobseekerConfig = [
           id: 1,
           label: 'Bạn từng làm việc ở đâu chưa',
           input_type: 'radio',
-          is_required: false,
+          is_required: true,
           name: 'has_experience',
+          message: 'nơi bạn từng làm việc',
           options: [
             { id: 1, name: 'Có, tôi có kinh nghiệm làm việc', value: true },
             { id: 2, name: 'Không, tôi không có kinh nghiệm', value: false }

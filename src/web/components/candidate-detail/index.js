@@ -91,15 +91,13 @@ const CandidateDetail = ({
     }
   };
 
-  console.log('router: ', router.query.id);
-
   return (
     <Container>
       <Breadcrumb
         data={[
           { url: '/', name: 'Trang chủ' },
           { url: '/candidates', name: 'Hồ sơ ứng viên' },
-          { url: '/candidates', name: 'Thông tin ứng viên' }
+          { url: `/candidates/${router.query.id}`, name: detail.full_name }
         ]}
         layoutStyle={Constant.layout.style.common}
       />

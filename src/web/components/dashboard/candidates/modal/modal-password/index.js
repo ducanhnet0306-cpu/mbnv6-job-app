@@ -61,11 +61,12 @@ export const ModalPassword = ({ onClose }) => {
   } = useAppContext();
 
   const [loading, setLoading] = useState(true);
-  const [captchaPassword, setCaptchaPassword] = useState('');
+  const [captcha, setCaptcha] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [step, setStep] = useState(STEPS.password);
   const { counter, resetCounter } = useCountdown(0);
   const [disableButton, setDisableButton] = useState(false);
+  const [triggerCaptcha, setTriggerCaptcha] = useState(false);
 
   const {
     register,
@@ -99,13 +100,15 @@ export const ModalPassword = ({ onClose }) => {
 
   const onSubmitHandlerOTP = async data => {
     setDisableButton(true);
+
     const resp = await otpServices.verify({
-      captcha: captchaPassword,
+      captcha: captcha,
       phone: self.phone,
       otp: data.otp
     });
     data;
     if (resp.success) {
+      setTriggerCaptcha(true);
       resetPassword(data, resp.data.otp_verify);
     } else {
       setDisableButton(false);
@@ -116,10 +119,11 @@ export const ModalPassword = ({ onClose }) => {
 
   const sendOtp = async () => {
     const res = await otpServices.send({
-      captcha: captchaPassword,
+      captcha: captcha,
       phone: self.phone
     });
     if (res.success) {
+      setTriggerCaptcha(true);
       setStep(STEPS.otp);
       resetCounter(60);
     } else {
@@ -130,10 +134,11 @@ export const ModalPassword = ({ onClose }) => {
 
   const reSendOTP = async () => {
     const res = await otpServices.send({
-      captcha: captchaPassword,
+      captcha: captcha,
       phone: self.phone
     });
     if (res.success) {
+      setTriggerCaptcha(true);
       resetCounter(60);
     } else {
       toast.error(res.error.message);
@@ -309,8 +314,10 @@ export const ModalPassword = ({ onClose }) => {
           </ButtonWapper>
 
           <ReCaptcha
-            onResolved={token => setCaptchaPassword(token)}
-            executeOnLoad={true}
+            onResolved={token => setCaptcha(token)}
+            executeOnLoad
+            triggerCaptcha={triggerCaptcha}
+            setTriggerCaptcha={setTriggerCaptcha}
           />
         </form>
       </RegisterPasswordContent>

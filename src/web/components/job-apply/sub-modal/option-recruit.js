@@ -164,7 +164,7 @@ const ButtonSearch = styled.button`
   cursor: pointer;
 `;
 
-const ListItemWrapper = styled.div`
+export const ListItemWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -186,7 +186,7 @@ const ListItemWrapper = styled.div`
   }
 `;
 
-const ListItem = styled.div`
+export const ListItem = styled.div`
   color: var(--cement-darkest);
   font-size: 16px;
   line-height: 22px;
@@ -194,7 +194,7 @@ const ListItem = styled.div`
   position: relative;
 `;
 
-const IconActive = styled.div`
+export const IconActive = styled.div`
   width: 20px;
   height: 20px;
   background: ${props =>

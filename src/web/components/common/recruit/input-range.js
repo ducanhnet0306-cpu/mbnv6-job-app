@@ -109,7 +109,7 @@ const InputRange = ({ from, to, label, control }) => {
                 displayType="input"
                 type="tel"
                 allowNegative={false}
-                onChange={onChange}
+                onValueChange={(v, s) => onChange(v.value)}
                 onFocus={() => setFocusMin(true)}
                 onBlur={() => setFocusMin(false)}
                 value={value}
@@ -138,7 +138,7 @@ const InputRange = ({ from, to, label, control }) => {
                 displayType="input"
                 type="tel"
                 allowNegative={false}
-                onChange={onChange}
+                onValueChange={(v, s) => onChange(v.value)}
                 onFocus={() => setFocusMax(true)}
                 onBlur={() => setFocusMax(false)}
                 value={value}
