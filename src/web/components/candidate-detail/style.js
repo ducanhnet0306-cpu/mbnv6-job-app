@@ -674,6 +674,32 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
   const getLocation = id => citiesConfig[id]?.name || '';
   const locations = detail.locations?.map(l => getLocation(l)) || [];
 
+  const gender = getJobConfigValue('gender', detail.gender);
+  const education = getJobConfigValue('education', detail.education);
+
+  const constract_type = getJobConfigValue(
+    'job_contract_type',
+    detail.contract_type
+  );
+
+  const showBenefit =
+    constract_type ||
+    detail.min_salary > 0 ||
+    detail.max_salary > 0 ||
+    detail.benefits;
+
+  const experience = getJobConfigValue('experience', detail.experience);
+  const old_position = getJobConfigValue(
+    'jobseeker_position',
+    detail.old_position
+  );
+
+  const showExperience =
+    experience ||
+    detail.skills ||
+    (detail.has_experience &&
+      (detail.old_company || old_position || detail.old_job_description));
+
   return (
     <RightColumnWrapper>
       <RightColumnContentWrapper>
@@ -683,82 +709,93 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
         <RightColumnContent>
           <Gender>
-            <div className="item">
-              <TextDisplay
-                label="Giới tính"
-                value={getJobConfigValue('gender', detail.gender)}
-              />
-            </div>
+            {gender && (
+              <div className="item">
+                <TextDisplay label="Giới tính" value={gender} />
+              </div>
+            )}
 
             <div className="item">
               <TextDisplay label="Độ tuổi" value={detail.age} />
             </div>
           </Gender>
 
-          <TextDisplay
-            label="Trình độ học vấn"
-            value={getJobConfigValue('education', detail.education)}
-          />
+          {education && (
+            <TextDisplay label="Trình độ học vấn" value={education} />
+          )}
 
-          <TagDisplay label="Khu vực muốn làm việc" values={locations} />
+          {locations.length > 0 && (
+            <TagDisplay label="Khu vực muốn làm việc" values={locations} />
+          )}
 
           <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
         </RightColumnContent>
       </RightColumnContentWrapper>
 
-      <RightColumnContentWrapper>
-        <h3 className="title">Mong muốn về công việc của tôi</h3>
+      {showBenefit && (
+        <RightColumnContentWrapper>
+          <h3 className="title">Mong muốn về công việc của tôi</h3>
 
-        <Divider />
+          <Divider />
 
-        <RightColumnContent>
-          <TextDisplay
-            label="Loại hình công việc"
-            value={getJobConfigValue('job_contract_type', detail.contract_type)}
-          />
+          <RightColumnContent>
+            {constract_type && (
+              <TextDisplay label="Loại hình công việc" value={constract_type} />
+            )}
 
-          <TextDisplay
-            label="Mức lương mong muốn"
-            value={salaryFormat(detail.min_salary, detail.max_salary)}
-          />
-
-          <TextDisplay label="Quyền lợi mong muốn" value={detail.benefits} />
-        </RightColumnContent>
-      </RightColumnContentWrapper>
-
-      <RightColumnContentWrapper>
-        <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
-
-        <Divider />
-
-        <RightColumnContent>
-          <TextDisplay
-            label="Số năm kinh nghiệm"
-            value={getJobConfigValue('experience', detail.experience)}
-          />
-
-          <TextDisplay label="Mô tả năng lực" value={detail.skills} />
-
-          {detail.has_experience && (
-            <>
-              <CompanyName>{detail.old_company}</CompanyName>
-
+            {(detail.min_salary > 0 || detail.max_salary > 0) && (
               <TextDisplay
-                label="Chức vụ"
-                value={getJobConfigValue(
-                  'jobseeker_position',
-                  detail.old_position
+                label="Mức lương mong muốn"
+                value={salaryFormat(detail.min_salary, detail.max_salary)}
+              />
+            )}
+
+            {detail.benefits && (
+              <TextDisplay
+                label="Quyền lợi mong muốn"
+                value={detail.benefits}
+              />
+            )}
+          </RightColumnContent>
+        </RightColumnContentWrapper>
+      )}
+
+      {showExperience && (
+        <RightColumnContentWrapper>
+          <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
+
+          <Divider />
+
+          <RightColumnContent>
+            {experience && (
+              <TextDisplay label="Số năm kinh nghiệm" value={experience} />
+            )}
+
+            {detail.skills && (
+              <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+            )}
+
+            {detail.has_experience && (
+              <>
+                {detail.old_company && (
+                  <CompanyName>{detail.old_company}</CompanyName>
                 )}
-              />
 
-              <TextDisplay
-                label="Công việc phụ trách chính"
-                value={detail.old_job_description}
-              />
-            </>
-          )}
-        </RightColumnContent>
-      </RightColumnContentWrapper>
+                {old_position && (
+                  <TextDisplay label="Chức vụ" value={old_position} />
+                )}
+
+                {detail.old_job_description && (
+                  <TextDisplay
+                    label="Công việc phụ trách chính"
+                    value={detail.old_job_description}
+                  />
+                )}
+              </>
+            )}
+          </RightColumnContent>
+        </RightColumnContentWrapper>
+      )}
     </RightColumnWrapper>
   );
 };
