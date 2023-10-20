@@ -5,12 +5,13 @@ import { ErrorSpan } from './style';
 import { useAppContext } from '@/context';
 import { numberOnly } from '@/utils/common';
 import { useWatch } from 'react-hook-form';
+import { device } from '@/styles/break-points';
 
 const PhoneWrapper = styled.button`
   border-radius: 4px;
   background-color: transparent;
   width: 100%;
-  height: 40px;
+  height: 51px;
   margin-top: 16px;
   padding: 0 16px;
   display: flex;
@@ -21,7 +22,12 @@ const PhoneWrapper = styled.button`
 
   &:disabled {
     cursor: not-allowed;
+    background-color: #f4f3f6;
   }
+
+  ${device.down.lg`
+    height: 40px;
+  `}
 `;
 
 const InputWrapper = styled.div`
@@ -29,16 +35,6 @@ const InputWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 100%;
-
-  .btn-add {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #ecedef;
-  }
 
   .required {
     color: #c8152b;
@@ -53,6 +49,9 @@ const InputValue = styled.span`
 
   .phone {
     color: #084ab9;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
   }
 `;
 
@@ -65,6 +64,16 @@ const InputLabel = styled.div`
   .required {
     color: #bf1d28;
   }
+`;
+
+const Verified = styled.span`
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 15px;
+  color: #fff;
+  background-color: #078959;
+  border-radius: 4px;
+  padding: 0 4px;
 `;
 
 /** Phone form tạo hồ sơ. */
@@ -111,6 +120,8 @@ export const InputPhone = props => {
                   Thông tin liên hệ: <span className="phone">{formValue}</span>
                 </span>
               </InputValue>
+
+              <Verified>Đã xác thực</Verified>
             </InputWrapper>
 
             {/* <span className="btn-add">
