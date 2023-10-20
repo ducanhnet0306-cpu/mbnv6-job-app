@@ -14,12 +14,7 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import {
-  getCandidateStatus,
-  numberWithDots,
-  salaryFormat,
-  toVnDate
-} from '@/utils/common';
+import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
@@ -54,6 +49,24 @@ const ViewProfile = ({
     navigator.clipboard.writeText(jobseeker.phone);
     toast.info('Đã sao chép số điện thoại');
   };
+
+  const getJobConfigValue = (name, id) => {
+    const items = jobConfig[name];
+    if (items) {
+      return items.find(i => i.id === id)?.name || '';
+    }
+    return '';
+  };
+
+  const gender = getJobConfigValue('gender', jobseeker.gender);
+  const salary_type = getJobConfigValue(
+    'job_salary_type',
+    jobseeker.salary_type
+  );
+  const contract_type = getJobConfigValue(
+    'job_contract_type',
+    jobseeker.contract_type
+  );
 
   return (
     <>
@@ -105,43 +118,48 @@ const ViewProfile = ({
               <CopyIcon onClick={onCopy} />
             </span>
           </Description>
-          <Description>
-            <span className="label">Email</span>
-            <span className="value">{jobseeker.email}</span>
-          </Description>
+
+          {jobseeker.email && (
+            <Description>
+              <span className="label">Email</span>
+              <span className="value">{jobseeker.email}</span>
+            </Description>
+          )}
         </BlockWrapper>
 
         <BlockWrapper>
           <div className="title">Thông tin cá nhân của tôi</div>
-          <Description>
-            <span className="label">Địa chỉ</span>
-            <span className="value">{jobseeker.address}</span>
-          </Description>
+          {jobseeker.address && (
+            <Description>
+              <span className="label">Địa chỉ</span>
+              <span className="value">{jobseeker.address}</span>
+            </Description>
+          )}
 
-          <Description>
-            <span className="label">Giới tính</span>
-            <span className="value">
-              {jobConfig.jobseeker_gender
-                ? jobConfig.jobseeker_gender[jobseeker.gender]?.name
-                : ''}
-            </span>
-          </Description>
+          {gender && (
+            <Description>
+              <span className="label">Giới tính</span>
+              <span className="value">{gender}</span>
+            </Description>
+          )}
 
           <Description>
             <span className="label">Độ tuổi</span>
             <span className="value">{jobseeker.age} tuổi</span>
           </Description>
 
-          <Description>
-            <span className="label">Khu vực muốn làm việc</span>
-            <span className="value tags">
-              {locations.map(l => (
-                <span key={l} className="tag-item">
-                  {l}
-                </span>
-              ))}
-            </span>
-          </Description>
+          {locations?.length > 0 && (
+            <Description>
+              <span className="label">Khu vực muốn làm việc</span>
+              <span className="value tags">
+                {locations.map(l => (
+                  <span key={l} className="tag-item">
+                    {l}
+                  </span>
+                ))}
+              </span>
+            </Description>
+          )}
 
           <Description>
             <span className="label">Ngành nghề ứng tuyển</span>
@@ -157,35 +175,39 @@ const ViewProfile = ({
 
         <BlockWrapper>
           <div className="title">Mong muốn về công việc của tôi</div>
-          <Description>
-            <span className="label">Hình thức trả lương</span>
-            <span className="value tags">
-              <span className="tag-item">
-                {jobConfig.job_salary_type[jobseeker.salary_type]?.name}
+          {salary_type && (
+            <Description>
+              <span className="label">Hình thức trả lương</span>
+              <span className="value tags">
+                <span className="tag-item">{salary_type}</span>
               </span>
-            </span>
-          </Description>
+            </Description>
+          )}
 
-          <Description>
-            <span className="label">Loại hình công việc</span>
-            <span className="value tags">
-              <span className="tag-item">
-                {jobConfig.job_contract_type[jobseeker.contract_type]?.name}
+          {contract_type && (
+            <Description>
+              <span className="label">Loại hình công việc</span>
+              <span className="value tags">
+                <span className="tag-item">{contract_type}</span>
               </span>
-            </span>
-          </Description>
+            </Description>
+          )}
 
-          <Description>
-            <span className="label">Mức lương mong muốn</span>
-            <span className="value">
-              {salaryFormat(jobseeker.min_salary, jobseeker.max_salary)}
-            </span>
-          </Description>
+          {(jobseeker.min_salary > 0 || jobseeker.max_salary > 0) && (
+            <Description>
+              <span className="label">Mức lương mong muốn</span>
+              <span className="value">
+                {salaryFormat(jobseeker.min_salary, jobseeker.max_salary)}
+              </span>
+            </Description>
+          )}
 
-          <Description>
-            <span className="label">Quyền lợi mong muốn</span>
-            <span className="value">{jobseeker.benefits}</span>
-          </Description>
+          {jobseeker.benefits && (
+            <Description>
+              <span className="label">Quyền lợi mong muốn</span>
+              <span className="value">{jobseeker.benefits}</span>
+            </Description>
+          )}
         </BlockWrapper>
 
         <BlockWrapper>
@@ -204,10 +226,12 @@ const ViewProfile = ({
             </>
           )}
 
-          <Description>
-            <span className="label">Mô tả năng lực</span>
-            <span className="value">{jobseeker.skills}</span>
-          </Description>
+          {jobseeker.skills && (
+            <Description>
+              <span className="label">Mô tả năng lực</span>
+              <span className="value">{jobseeker.skills}</span>
+            </Description>
+          )}
         </BlockWrapper>
       </ViewProfileContent>
 

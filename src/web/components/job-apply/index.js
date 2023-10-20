@@ -141,6 +141,7 @@ const JobApply = props => {
         <ConfirmApplyExistInfoModal
           onClose={() => {
             setOpenApplyExistInfo(false);
+            bodyOverflow(false);
             setActive(false);
           }}
           onApplyJob={onApplyJob}

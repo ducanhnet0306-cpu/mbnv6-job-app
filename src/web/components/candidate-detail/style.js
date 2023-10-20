@@ -1,10 +1,16 @@
 import styled, { css } from 'styled-components';
 import { Resources } from '@/resources';
-import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  numberWithDots,
+  salaryFormat,
+  toVnDate
+} from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
+import { useAppContext } from '@/context';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -29,7 +35,7 @@ const LeftColumnWrapper = styled.div`
   width: 314px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
 
   ${device.down.lg`
     width: 100%;
@@ -46,6 +52,12 @@ const ProfileWrapper = styled.div`
   ${device.down.lg`
     border: none;
     padding: 0;
+  `}
+
+  ${device.down.md`
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   `}
 `;
 
@@ -103,6 +115,10 @@ const BadgeWrapper = styled.div`
   row-gap: 2px;
 
   white-space: nowrap;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 const JobStatus = styled.div`
@@ -186,11 +202,11 @@ const DateItem = styled.div`
   }
 
   &.updated .icon {
-    background: url('/icons/clock-fill.svg') center no-repeat;
+    background: url('/icons/clock.svg') center no-repeat;
   }
 
-  &.location .icon {
-    background: url('/icons/location-icon-fill.svg') center no-repeat;
+  &.view .icon {
+    background: url('/icons/eye-grey.svg') center no-repeat;
   }
 `;
 
@@ -372,10 +388,14 @@ const Input = ({ locked, verified, label, value, onCopy }) => (
 );
 
 export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const avatar = detail.avatar || Resources.images.defaultAvatar;
   const candidateStatus = getCandidateStatus(detail.is_ready);
-
-  const getCityName = id => citiesConfig[id]?.name;
 
   const onCopy = (value, toastMsg) => {
     navigator.clipboard.writeText(value);
@@ -407,21 +427,34 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
               )}
             </BadgeWrapper>
 
-            <DateWrapper>
-              <DateItem className="location">
-                <span className="icon" />
-                <span className="title">
-                  {getCityName(detail.city_id || 0)}
-                </span>
-              </DateItem>
-
-              <DateItem className="updated">
-                <span className="icon" />
-                <span className="title">{toVnDate(detail.updated)}</span>
-              </DateItem>
-            </DateWrapper>
+            {!isMobile && (
+              <DateWrapper>
+                <DateItem className="updated">
+                  <span className="icon" />
+                  <span className="title">{toVnDate(detail.updated)}</span>
+                </DateItem>
+                <DateItem className="view">
+                  <span className="icon" />
+                  <span className="title">
+                    {numberWithDots(detail.view || 0)}
+                  </span>
+                </DateItem>
+              </DateWrapper>
+            )}
           </ProfileDetail>
         </ProfileContent>
+        {isMobile && (
+          <DateWrapper>
+            <DateItem className="updated">
+              <span className="icon" />
+              <span className="title">{toVnDate(detail.updated)}</span>
+            </DateItem>
+            <DateItem className="view">
+              <span className="icon" />
+              <span className="title">{numberWithDots(detail.view || 0)}</span>
+            </DateItem>
+          </DateWrapper>
+        )}
       </ProfileWrapper>
 
       <ContactWrapper>
@@ -662,7 +695,10 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
             </div>
           </Gender>
 
-          <TextDisplay label="Địa chỉ" value={detail.address} />
+          <TextDisplay
+            label="Trình độ học vấn"
+            value={getJobConfigValue('education', detail.education)}
+          />
 
           <TagDisplay label="Khu vực muốn làm việc" values={locations} />
 
@@ -696,22 +732,16 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
         <Divider />
 
         <RightColumnContent>
+          <TextDisplay
+            label="Số năm kinh nghiệm"
+            value={getJobConfigValue('experience', detail.experience)}
+          />
+
+          <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+
           {detail.has_experience && (
             <>
               <CompanyName>{detail.old_company}</CompanyName>
-
-              <TextDisplay
-                label="Loại hình công việc"
-                value={getJobConfigValue(
-                  'job_contract_type',
-                  detail.contract_type
-                )}
-              />
-
-              <TextDisplay
-                label="Số năm kinh nghiệm"
-                value={getJobConfigValue('experience', detail.experience)}
-              />
 
               <TextDisplay
                 label="Chức vụ"
@@ -727,8 +757,6 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
               />
             </>
           )}
-
-          <TextDisplay label="Mô tả năng lực" value={detail.skills} />
         </RightColumnContent>
       </RightColumnContentWrapper>
     </RightColumnWrapper>

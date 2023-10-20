@@ -4,6 +4,8 @@ import styled from 'styled-components';
 export const ProfileWrapper = styled.div`
   width: calc(50% - 16px);
   padding: 16px 16px 0 16px;
+  cursor: pointer;
+
   > h3.title {
     font-size: 16px;
     font-weight: 700;

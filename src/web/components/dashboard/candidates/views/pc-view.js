@@ -14,6 +14,7 @@ import {
   Status
 } from '../style';
 import NoData from '../no-data';
+import Link from 'next/link';
 
 const RenderCandidatePCView = ({
   listRecruiter,
@@ -24,11 +25,17 @@ const RenderCandidatePCView = ({
 }) => {
   const getCityName = id => citiesConfig[id]?.name;
 
+  const onClickItem = (e, item) => {
+    if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
+      rootDetail(item.id);
+    }
+  };
+
   return (
     <>
       {listRecruiter && listRecruiter.length > 0 ? (
         listRecruiter.map(item => (
-          <CandidateWrapper key={item.id} onClick={e => rootDetail(item.id)}>
+          <CandidateWrapper key={item.id} onClick={e => onClickItem(e, item)}>
             <CandidateInfoWrapper>
               <ImageWrapper>
                 <img src={imageDefault} alt="" />
@@ -48,7 +55,7 @@ const RenderCandidatePCView = ({
               <IconClassified />
               <ClassifiedContent>
                 <span className="mbn">Muaban.net - </span>
-                <a href={item.classified_url}>{item.classified_title}</a>
+                <Link href={item.classified_url}>{item.classified_title}</Link>
               </ClassifiedContent>
             </ClassifiedWrapper>
 
