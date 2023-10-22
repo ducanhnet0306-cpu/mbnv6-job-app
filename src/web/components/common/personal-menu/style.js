@@ -22,6 +22,7 @@ const JobseekerWrapper = styled.div`
 
 const JobseekerContent = styled.div`
   display: flex;
+  cursor: pointer;
   gap: 8px;
   padding: 8px;
   border-radius: 8px;
@@ -118,7 +119,7 @@ export const JobseekerInfo = ({ self, jobseeker }) => {
 
   return (
     <JobseekerWrapper>
-      <JobseekerContent>
+      <JobseekerContent onClick={onViewProfile}>
         <Avatar src={avatar} alt="avatar" />
         <Info>
           <span className="full-name">
@@ -147,7 +148,7 @@ export const JobseekerInfo = ({ self, jobseeker }) => {
           )}
         </Info>
 
-        <JobseekerArrowButton onClick={onViewProfile} />
+        <JobseekerArrowButton />
       </JobseekerContent>
     </JobseekerWrapper>
   );
