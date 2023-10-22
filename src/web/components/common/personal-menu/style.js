@@ -1,5 +1,5 @@
 import { Constant, Resources } from '@/resources';
-import { numberWithDots } from '@/utils/common';
+import { numberWithDots, toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -236,6 +236,12 @@ const NotiNum = styled.div`
   line-height: 15px;
 `;
 
+const UNIMPLEMENT_MENUS = [
+  'manage_listing',
+  'saved_favorites',
+  'saved_searches'
+];
+
 const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   const router = useRouter();
 
@@ -267,6 +273,11 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   };
 
   const onClickMenuItem = item => {
+    if (UNIMPLEMENT_MENUS.includes(item.code)) {
+      toastUnimplementFeature();
+      return;
+    }
+
     if (item.is_auth && item.is_anonymous === false && !authorized) {
       router.push(Resources.mbnPages.login(router.asPath));
     } else {
