@@ -3,7 +3,7 @@ import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
 import { Breadcrumb, Container } from '../common';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   ListingContent,
   ListingMain,
@@ -82,7 +82,7 @@ const CandidatesListing = props => {
 
     router.push(
       {
-        pathname: '/candidates',
+        pathname: Resources.pages.candidates,
         hash: queryString.stringify(data)
       },
       null,
@@ -137,8 +137,6 @@ const CandidatesListing = props => {
     getJobSeekers(data);
   };
 
-  console.log('jobConfig: ', jobConfig);
-
   return (
     <>
       <Meta />
@@ -158,7 +156,7 @@ const CandidatesListing = props => {
         <Breadcrumb
           data={[
             { url: '/', name: 'Trang chủ' },
-            { url: '/candidates', name: 'Hồ sơ ứng viên' }
+            { url: Resources.pages.candidates, name: 'Hồ sơ ứng viên' }
           ]}
           layoutStyle={Constant.layout.style.common}
         />

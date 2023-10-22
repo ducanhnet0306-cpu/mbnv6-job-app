@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { device } from 'styles/break-points';
 import { Constant, Resources } from '@/resources';
 import { jobServices } from '@/services';
+import { toastUnimplementFeature } from '@/utils/common';
 
 export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
@@ -104,6 +105,8 @@ const NotiNum = styled.div`
   justify-content: center;
 `;
 
+const UNIMPLEMENT_MENUS = ['manage_listing'];
+
 /* Header Components */
 export const MenuMobileItem = ({
   item,
@@ -146,6 +149,11 @@ export const MenuMobileItem = ({
   }, [router.pathname]);
 
   const onClickMenuItem = (item, showPersonal) => {
+    if (UNIMPLEMENT_MENUS.includes(item.code)) {
+      toastUnimplementFeature();
+      return;
+    }
+
     setActive(item.code);
     setShowPersonal(showPersonal);
     // bodyOverflow(showPersonal);
@@ -159,13 +167,17 @@ export const MenuMobileItem = ({
       {item.action == 'link' ? (
         <>
           {item.code == 'add_posting' ? (
-            <AddPostItem href={item.url} prefetch={false}>
+            <AddPostItem
+              href={'#'}
+              prefetch={false}
+              onClick={toastUnimplementFeature}
+            >
               <AddPostIcon />
               <span className="title">{item.name}</span>
             </AddPostItem>
           ) : (
             <Link
-              href={item.url}
+              href={UNIMPLEMENT_MENUS.includes(item.code) ? '#' : item.url}
               prefetch={false}
               onClick={() => {
                 onClickMenuItem(item, false);
