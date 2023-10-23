@@ -101,7 +101,7 @@ const InputRadio = ({
                 {...field}
                 type="radio"
                 onChange={() => onChange(field, option)}
-                check={getChecked(field.value, option)}
+                checked={getChecked(field.value, option)}
               />
             )}
           />

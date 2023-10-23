@@ -207,7 +207,7 @@ Candidates.config = {
   },
   mobile: {
     header: {
-      main: true,
+      main: false,
       mobile: false,
       showSearch: false
     },

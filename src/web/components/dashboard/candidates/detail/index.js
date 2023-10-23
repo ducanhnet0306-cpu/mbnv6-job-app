@@ -230,18 +230,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
           <InfoDetailItemWrapper>
             <InfoTitleWrapper>
-              <span className="title">Địa chỉ</span>
-            </InfoTitleWrapper>
-            <InfoContent>
-              <span className="content">
-                {detailRecruiter.jobseeker?.address}
-              </span>
-            </InfoContent>
-            <LineHR />
-          </InfoDetailItemWrapper>
-
-          <InfoDetailItemWrapper>
-            <InfoTitleWrapper>
               <span className="title">Giới tính</span>
             </InfoTitleWrapper>
             <InfoContent>
@@ -258,19 +246,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <span className="content">{`${detailRecruiter.jobseeker?.age} tuổi`}</span>
             </InfoContent>
             <LineHR />
-          </InfoDetailItemWrapper>
-
-          <InfoDetailItemWrapper>
-            <InfoTitleWrapper>
-              <span className="title">Khu vực muốn làm việc</span>
-            </InfoTitleWrapper>
-            <TagsWrapper>
-              {locations?.map(item => (
-                <span key={item} className="tag-item">
-                  {item}
-                </span>
-              ))}
-            </TagsWrapper>
           </InfoDetailItemWrapper>
 
           <InfoDetailItemWrapper>

@@ -19,7 +19,6 @@ import {
   InputValidate,
   OptionApi
 } from '../../recruit';
-import { Constant } from '@/resources';
 import Modal from '../../modal';
 import {
   AddEmailModal,
@@ -260,6 +259,8 @@ export const EditInfoModal = ({
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
+          control={control}
+          maxOption={5}
         />
       )}
 
