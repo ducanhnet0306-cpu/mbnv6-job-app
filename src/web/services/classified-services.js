@@ -8,7 +8,9 @@ export const classifiedServices = {
     return getCache(url, () => publicApi(url));
   },
   getClassifieds: p => {
-    const url = `/job/v1/classifieds/listing?${query.stringify(p)}`;
+    const url = `/job/v1/classifieds/listing?${query.stringify(p, {
+      encode: false
+    })}`;
     return getCache(url, () => publicApi(url));
   },
   getSpecials: p => {
