@@ -361,7 +361,6 @@ export const InputLocation = ({
 
   const isOverMaxOption = formValue?.length >= 3;
 
-  console.log('formValue: ', formValue);
   return (
     <>
       <InputWrapper error={!!errors[item.name]}>
