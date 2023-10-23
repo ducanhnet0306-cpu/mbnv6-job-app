@@ -170,6 +170,7 @@ const HeaderSearch = ({ config, filterValues }) => {
               isListing={true}
               selectFindingItem={selectFindingItem}
               handleKeyDown={handleKeyDown}
+              handleClickSearch={handleClickSearch}
             />
           )}
         </>

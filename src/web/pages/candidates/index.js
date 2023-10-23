@@ -20,7 +20,7 @@ Candidates.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: true
+      showSearch: false
     },
     footer: true,
     onTop: true
@@ -29,7 +29,7 @@ Candidates.config = {
     header: {
       main: true,
       mobile: true,
-      showSearch: true
+      showSearch: false
     },
     footer: true,
     onTop: false

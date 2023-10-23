@@ -9,13 +9,12 @@ export const InputItem = ({
   errors,
   register,
   hiddenFields,
-  getValues,
   jobConfig,
   control
 }) => {
   const [options, setOptions] = useState([]);
 
-  const formValue = useWatch({ name: item.name, defaultValue: '', control });
+  const formValue = useWatch({ name: item.name, control });
 
   useEffect(() => {
     const dataSources = item.dataSources;

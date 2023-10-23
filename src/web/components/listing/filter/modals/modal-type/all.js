@@ -9,7 +9,8 @@ import { SortItems } from '@/utils/listing';
 
 const fieldRenderBox = ['job_type', 'contract_type', 'salary'];
 const fieldRenderItem = ['experience', 'gender', 'education'];
-const fieldRenderSort = ['sort'];
+// TODO: Giai đoạn này ẩn sort, sau này mở lại sort uncomment.
+const fieldRenderSort = []; // ['sort'];
 
 const Wrapper = styled.ul`
   list-style: none;
