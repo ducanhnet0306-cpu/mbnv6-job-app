@@ -235,7 +235,7 @@ const NotiNum = styled.div`
   line-height: 15px;
 `;
 
-const PersonalMenuItem = ({ menu, self, authorized }) => {
+const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   const router = useRouter();
 
   const [totalUnread, setTotalUnread] = useState(0);
@@ -257,7 +257,12 @@ const PersonalMenuItem = ({ menu, self, authorized }) => {
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
-    window.location.reload();
+
+    // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
+    // config.auth = true --> về home,
+    // config.auth != true --> về trang hiện tại.
+    const returnPath = config?.auth ? '' : router.asPath;
+    router.push(Resources.mbnPages.logout(returnPath));
   };
 
   const onClickMenuItem = item => {

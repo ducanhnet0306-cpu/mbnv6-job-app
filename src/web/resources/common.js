@@ -39,7 +39,8 @@ export const Resources = {
     changePassword: `${MBNUrl}/dashboard/profile/change-password`,
     register: `${MBNUrl}/account/register`,
     login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
-    addPost: `${MBNUrl}/dang-tin`
+    addPost: `${MBNUrl}/dang-tin`,
+    logout: path => `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,
