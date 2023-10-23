@@ -24,6 +24,7 @@ import { ListingCover } from '../listing-cover';
 
 const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
   <>
+    <Divider />
     <JobCardWrapper>
       <FlexStyle>
         <DesktopWrapper>
@@ -62,8 +63,6 @@ const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
         )}
       </FlexStyle>
     </JobCardWrapper>
-
-    {hasSplit && <Divider />}
   </>
 );
 
