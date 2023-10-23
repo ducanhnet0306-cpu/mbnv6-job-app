@@ -1,8 +1,14 @@
 import { Constant } from 'resources';
 import { getCommonConfig } from '@/services';
 import { Container } from '@/components/common';
+import { useEffect } from 'react';
+import { toastUnimplementFeature } from '@/utils/common';
 
 const FavoriteClassifieds = () => {
+  useEffect(() => {
+    toastUnimplementFeature();
+  }, []);
+
   return <Container>Tin yêu thích</Container>;
 };
 

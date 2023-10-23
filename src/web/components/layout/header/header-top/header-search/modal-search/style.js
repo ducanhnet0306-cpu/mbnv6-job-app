@@ -46,7 +46,8 @@ export const ModalInputSearch = props => {
     valueInput,
     isListing,
     selectFindingItem,
-    handleKeyDown
+    handleKeyDown,
+    handleClickSearch
   } = props;
 
   const [isShowSuggest, setIsShowSuggest] = useState(false);
@@ -87,6 +88,7 @@ export const ModalInputSearch = props => {
             onFocus={onFocusInput}
             onBlur={onBlurInput}
             onKeyDown={handleKeyDown}
+            autoFocus
           />
 
           {isShowSuggest && (
@@ -98,6 +100,7 @@ export const ModalInputSearch = props => {
                 keyListSearch={listKeyword}
                 isListing={isListing}
                 selectFindingItem={selectFindingItem}
+                valueInput={valueInput}
               />
             </>
           )}
@@ -105,7 +108,8 @@ export const ModalInputSearch = props => {
 
         {listKeyword.length == 0 && isHaveInput && (
           <TitleSearch>
-            Tìm kiếm từ khóa <span>{valueInput}</span>
+            Tìm kiếm từ khóa{' '}
+            <span onClick={handleClickSearch}>{valueInput}</span>
           </TitleSearch>
         )}
       </SearchWrapper>

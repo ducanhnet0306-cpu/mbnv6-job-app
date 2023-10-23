@@ -16,7 +16,8 @@ const AccountInfoSidebar = ({
   displayPC,
   displayMobile,
   menuConfig,
-  authorized
+  authorized,
+  config
 }) => {
   const router = useRouter();
 
@@ -59,6 +60,7 @@ const AccountInfoSidebar = ({
               authorized={authorized}
               menuConfig={menuConfig}
               self={data}
+              config={config}
             />
           </AccountInfoDetailMenuWrapper>
 

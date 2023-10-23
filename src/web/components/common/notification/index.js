@@ -14,7 +14,7 @@ const TabIds = {
 const Notification = () => {
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
 
@@ -34,16 +34,17 @@ const Notification = () => {
 
   const getInboxes = async () => {
     const resp = await inboxServices.getInboxesPrivate({
-      id: self.user_id,
+      id: self.id,
       offset: 0,
       limit: 10
     });
     if (resp.success) {
+      const items = resp.data.items || [];
       setCommonInboxes(
-        resp.data.filter(i => i.code !== Constant.notify.code.candidate)
+        items.filter(i => i.code !== Constant.notify.code.candidate)
       );
       setCandidateInboxes(
-        resp.data.filter(i => i.code === Constant.notify.code.candidate)
+        items.filter(i => i.code === Constant.notify.code.candidate)
       );
     }
   };

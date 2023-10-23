@@ -1,3 +1,4 @@
+import { useAppContext } from '@/context';
 import {
   ItemSearch,
   ItemSearchContainer,
@@ -7,6 +8,11 @@ import {
 } from './style';
 
 const SearchDetail = props => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   const {
     setValueInput,
     historyListSearch,
@@ -36,9 +42,11 @@ const SearchDetail = props => {
           <ItemSearchContainer>
             {isListing && keyListSearch.length == 0 ? (
               <>
-                <TitleSearch>
-                  Tìm kiếm từ khóa <span>{valueInput}</span>
-                </TitleSearch>
+                {!isMobile && (
+                  <TitleSearch>
+                    Tìm kiếm từ khóa <span>{valueInput}</span>
+                  </TitleSearch>
+                )}
               </>
             ) : (
               <>

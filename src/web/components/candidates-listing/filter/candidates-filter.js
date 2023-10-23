@@ -71,10 +71,6 @@ const CandidatesFilter = props => {
   const [valueInputLocation, setValueInputLocation] = useState('');
 
   //** Effects */
-  useEffect(() => {
-    const data = queryString.parse(localStorage.getItem('candidate-listing'));
-    setParams({ ...params, ...data });
-  }, []);
 
   //** Functions */
   const openModal = () => {
