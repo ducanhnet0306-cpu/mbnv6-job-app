@@ -316,3 +316,13 @@ export const toCommas = value => {
 
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
+
+/** Format số mục chưa hoàn thành để trở thành hồ sơ tốt. */
+export const getMissingFields = count => {
+  let missingFieldCount = null;
+  if (count) {
+    missingFieldCount = count >= 10 ? '' + count : '0' + count;
+  }
+
+  return missingFieldCount;
+};
