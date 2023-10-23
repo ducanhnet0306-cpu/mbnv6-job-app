@@ -10,7 +10,7 @@ export const InputOption = ({
   register,
   control
 }) => {
-  const formValue = useWatch({ name: item.name, control });
+  const formValue = useWatch({ name: item.name, control }) || '';
 
   return (
     <>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
@@ -24,7 +24,6 @@ import {
   AddEmailModal,
   AddPhoneModal
 } from '@/components/job-apply/sub-modal/validate-candidate';
-import { InputGroup } from '@/components/create-jobseeker';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -109,6 +108,43 @@ const BlockDetail = styled.div`
   }
 `;
 
+const GroupWrapper = styled.div`
+  h3.label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+    margin-bottom: 8px;
+  }
+`;
+
+const InputGroup = props => {
+  const { item, getValues } = props;
+
+  const checkRenderCondition = () => {
+    let isRender = false;
+    const { field, value } = item.render_condition;
+    const values = getValues();
+    if (values[field] === value) {
+      isRender = true;
+    }
+    return isRender;
+  };
+
+  if (item.render_condition && !checkRenderCondition()) {
+    return null;
+  }
+
+  return (
+    <GroupWrapper>
+      <h3 className="label">{item.label}</h3>
+      {item.items.map(item => (
+        <InputRender key={item.id} {...props} item={item} />
+      ))}
+    </GroupWrapper>
+  );
+};
+
 const InputRender = props => {
   const { item, getValues } = props;
 
@@ -149,6 +185,8 @@ export const EditInfoModal = ({
   const [loading, setLoading] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [openAddEmail, setOpenAddEmail] = useState(false);
+  // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
+  const [hiddenFields, setHiddenFields] = useState({});
 
   const {
     handleSubmit,
@@ -157,8 +195,20 @@ export const EditInfoModal = ({
     clearErrors,
     register,
     control,
+    watch,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
+
+  const has_experience = watch('has_experience');
+
+  useEffect(() => {
+    if (has_experience?.toString() === 'true') {
+      const noExperienceId = 601;
+      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+    } else {
+      setHiddenFields({ ...hiddenFields, experience: [] });
+    }
+  }, [has_experience]);
 
   const openOptions = item => {
     setItemActive(item);
@@ -229,6 +279,8 @@ export const EditInfoModal = ({
                         openValidate={openValidate}
                         jobConfig={jobConfig}
                         control={control}
+                        watch={watch}
+                        hiddenFields={hiddenFields}
                       />
                     ))}
                   </BlockDetail>

@@ -59,6 +59,7 @@ export const InputArea = props => {
       <Controller
         name={item.name}
         control={control}
+        defaultValue=""
         rules={commonValidations(item)}
         render={({ field }) => (
           <TextAreaWrapper isArea={true} focused={focused}>
