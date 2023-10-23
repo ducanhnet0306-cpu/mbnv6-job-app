@@ -1,5 +1,5 @@
 import { uploadApi } from './api';
 
 export const uploadAWSService = {
-  uploadAvatar: p => uploadApi('avatars')
+  uploadAvatar: p => uploadApi('avatars', p)
 };
