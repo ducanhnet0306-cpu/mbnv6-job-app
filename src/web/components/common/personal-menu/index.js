@@ -55,7 +55,7 @@ export const JobseekerCard = ({
   );
 };
 
-const PersonalMenu = ({ authorized, self, menuConfig }) => {
+const PersonalMenu = ({ authorized, self, menuConfig, config }) => {
   return (
     <div>
       <MenuGroup
@@ -63,18 +63,21 @@ const PersonalMenu = ({ authorized, self, menuConfig }) => {
         self={self}
         title="Tiện ích"
         authorized={authorized}
+        config={config}
       />
       <MenuGroup
         items={menuConfig.mbpay_wallet}
         self={self}
         title="Ví MBPay+"
         authorized={authorized}
+        config={config}
       />
       <MenuGroup
         items={menuConfig.personal}
         self={self}
         title="Cá nhân"
         authorized={authorized}
+        config={config}
       />
     </div>
   );

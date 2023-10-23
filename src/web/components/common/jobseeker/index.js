@@ -116,6 +116,11 @@ const Jobseeker = props => {
     setDataResetPassword(null);
   };
 
+  const onCloseAndReload = () => {
+    getJobSeeker();
+    setOpenEdit(false);
+  };
+
   return (
     <Container>
       {openAddPassword && (
@@ -150,15 +155,17 @@ const Jobseeker = props => {
         {openEdit && (
           <EditInfoModal
             onClose={() => setOpenEdit(false)}
+            onCloseAndReload={onCloseAndReload}
             jobConfig={jobConfig}
             jobseeker={jobseeker}
             self={self}
             dispatch={dispatch}
+            openEdit={openEdit}
           />
         )}
 
         {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-        {applied?.items.length > 0 && (
+        {applied?.items?.length > 0 && (
           <Applied items={applied?.items} categoryConfig={categoryConfig} />
         )}
         {!isMobile && (

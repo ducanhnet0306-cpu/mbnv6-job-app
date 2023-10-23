@@ -37,6 +37,7 @@ const PersonalMobile = ({
         self={self}
         authorized={authorized}
         menuConfig={menuConfig}
+        config={config}
       />
     </PersonalWrapper>
   );

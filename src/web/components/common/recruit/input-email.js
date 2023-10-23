@@ -1,12 +1,13 @@
 import styled from 'styled-components';
 import { validationsPostings } from '@/utils/validation';
 import { ErrorSpan } from './style';
+import { device } from '@/styles/break-points';
 
 const EmailWrapper = styled.button`
   border-radius: 4px;
   background-color: transparent;
   width: 100%;
-  height: 40px;
+  height: 51px;
   margin-top: 16px;
   padding: 0 16px;
   display: flex;
@@ -14,6 +15,10 @@ const EmailWrapper = styled.button`
   justify-content: space-between;
   border: 1px solid #dddde3;
   cursor: pointer;
+
+  ${device.down.lg`
+    height: 40px;
+  `}
 `;
 
 const InputWrapper = styled.div`

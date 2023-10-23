@@ -18,7 +18,7 @@ import {
   ParameterLabel,
   ParameterIcon
 } from './style';
-import { copyPhone, toVnDate } from '@/utils/common';
+import { copyPhone, toVnDate, toastUnimplementFeature } from '@/utils/common';
 import { Button } from '../common/form';
 import SimilarPost from './similar-post';
 import Link from 'next/link';
@@ -74,10 +74,12 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
   };
 
   const onShare = () => {
-    console.log('share');
+    toastUnimplementFeature();
   };
 
-  const onReport = () => {};
+  const onReport = () => {
+    toastUnimplementFeature();
+  };
 
   const showPhoneHandle = child => {
     child.querySelectorAll('span').forEach(item => {

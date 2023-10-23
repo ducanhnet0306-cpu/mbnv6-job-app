@@ -13,6 +13,7 @@ export const Content = styled.div`
   flex-direction: column;
   gap: 8px;
   padding: 8px;
+  cursor: pointer;
 `;
 
 export const Divider = styled.div`

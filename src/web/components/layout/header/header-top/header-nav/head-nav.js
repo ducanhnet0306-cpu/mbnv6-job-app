@@ -27,6 +27,7 @@ const TopbarUser = ({
   authorized,
   self,
   menuConfig,
+  config,
   jobConfig,
   citiesConfig
 }) => {
@@ -70,6 +71,7 @@ const TopbarUser = ({
                 self={self}
                 authorized={authorized}
                 menuConfig={menuConfig}
+                config={config}
               />
             </div>
           </UserMenuWrapper>
@@ -113,7 +115,7 @@ const TopbarNotification = () => {
   );
 };
 
-const HeadNav = ({ menuConfig }) => {
+const HeadNav = ({ menuConfig, config }) => {
   const {
     state: {
       user: { authorized, self }
@@ -164,6 +166,7 @@ const HeadNav = ({ menuConfig }) => {
           menuConfig={menuConfig}
           jobConfig={jobConfig}
           citiesConfig={citiesConfig}
+          config={config}
         />
 
         <AddPostingButton onClick={toastUnimplementFeature}>
