@@ -16,6 +16,7 @@ import { EditInfoModal } from './edit-info';
 import { ResetPasswordModal } from './reset-password';
 import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
+import { AccountNavigator } from '@/components/account/style';
 
 const Jobseeker = props => {
   const { categoryConfig, citiesConfig } = props;
@@ -125,6 +126,7 @@ const Jobseeker = props => {
       )}
 
       <PageContainer>
+        <AccountNavigator title="Hồ sơ ứng viên" btnLeft={false} />
         {jobseeker && (
           <JobseekerProfile
             jobseeker={jobseeker}
@@ -161,6 +163,8 @@ const Jobseeker = props => {
 
         <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
       </PageContainer>
+
+      {/* <SimilarJob items={similar?.items} categoryConfig={categoryConfig} /> */}
     </Container>
   );
 };

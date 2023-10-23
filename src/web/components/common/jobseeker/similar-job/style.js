@@ -6,6 +6,7 @@ export const SimilarJobWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   margin-top: 32px;
+  background-color: var(--state-white);
 `;
 
 export const SimilarJobHeaderWrapper = styled.div`
