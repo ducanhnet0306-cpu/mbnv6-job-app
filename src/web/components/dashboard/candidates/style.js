@@ -445,10 +445,12 @@ export const Badge = ({ item }) => {
         <span className="name">{candidateStatus.name}</span>
       </JobStatus>
 
-      <GoodCandidate>
-        <span className="icon"></span>
-        <span className="name">Hồ sơ tốt</span>
-      </GoodCandidate>
+      {item?.is_satisfied && (
+        <GoodCandidate>
+          <span className="icon"></span>
+          <span className="name">Hồ sơ tốt</span>
+        </GoodCandidate>
+      )}
     </BadgeWrapper>
   );
 };
