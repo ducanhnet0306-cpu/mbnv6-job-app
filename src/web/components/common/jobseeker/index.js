@@ -22,7 +22,8 @@ const Jobseeker = props => {
   const { categoryConfig, citiesConfig } = props;
   const {
     state: {
-      user: { self }
+      user: { self },
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -160,11 +161,14 @@ const Jobseeker = props => {
         {applied?.items.length > 0 && (
           <Applied items={applied?.items} categoryConfig={categoryConfig} />
         )}
-
-        <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
+        {!isMobile && (
+          <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
+        )}
       </PageContainer>
 
-      {/* <SimilarJob items={similar?.items} categoryConfig={categoryConfig} /> */}
+      {isMobile && (
+        <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
+      )}
     </Container>
   );
 };
