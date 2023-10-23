@@ -111,81 +111,24 @@ const BlockDetail = styled.div`
 `;
 
 const InputRender = props => {
-  const { item, jobConfig, getValues } = props;
+  const { item, getValues } = props;
 
   const valueForm = getValues(item.name);
-  const [inputValue, setInputValue] = useState('');
-
-  //** Effects */
-  useEffect(() => {
-    if (valueForm) {
-      getValue(valueForm);
-    }
-  }, [valueForm]);
-
-  //** Functions */
-  const getValue = data => {
-    if (
-      item.input_type == Constant.input_type.option ||
-      item.input_type == Constant.input_type.select
-    ) {
-      let valueFind;
-      if (item.name == Constant.input_name.birth_year) {
-        valueFind = item.options.find(ele => ele.id == data);
-      } else {
-        valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
-      }
-      setInputValue(valueFind && valueFind.name);
-    } else if (item.input_type === Constant.input_type.option_api) {
-      if (item.dataSources.from === 'job_config') {
-        const options = jobConfig[item.dataSources.name] || [];
-        let value = options.find(ele => ele.id == valueForm);
-        setInputValue(value?.name || '');
-      }
-    } else {
-      setInputValue(data);
-    }
-  };
 
   return (
     <>
       {
         {
-          text: (
-            <InputText
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          option: (
-            <InputOption
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-              valueForm={valueForm}
-            />
-          ),
+          text: <InputText {...props} />,
+          option: <InputOption {...props} />,
           item: <InputItem {...props} />,
           disable: <InputDisable {...props} />,
-          textarea: (
-            <InputArea
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
+          textarea: <InputArea {...props} />,
           validate: <InputValidate {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} inputValue={inputValue} />,
+          option_api: <OptionApi {...props} />,
           range: <InputRange {...item} control={props.control} />,
           radio: <InputRadio {...props} {...item} />,
-          location: (
-            <InputLocation
-              {...props}
-              valueForm={valueForm}
-              inputValue={inputValue}
-            />
-          ),
+          location: <InputLocation {...props} />,
           group: <InputGroup {...props} />
         }[item.input_type]
       }

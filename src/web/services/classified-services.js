@@ -18,8 +18,7 @@ export const classifiedServices = {
     return getCache(url, () => publicApi(url));
   },
   getDetail: p => {
-    // const url = `/listing/v1/classifieds/${p.id}/job`;
-    const url = `/job/v1/classifieds/${p.id}/detail`;
+    const url = `/listing/v1/classifieds/${p.id}/job`;
     return getCache(url, () => publicApi(url));
   },
   getSimilars: p => {

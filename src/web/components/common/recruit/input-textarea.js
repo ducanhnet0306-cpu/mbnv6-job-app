@@ -7,7 +7,8 @@ import {
   InputWrapper,
   SpecialLabel
 } from './style';
-import { validationsPostings } from '@/utils/validation';
+import { commonValidations } from '@/utils/validation';
+import { Controller } from 'react-hook-form';
 
 const TextAreaWrapper = styled(InputWrapper)`
   textarea {
@@ -44,54 +45,53 @@ const DescriptionNote = styled.ul`
 `;
 
 export const InputArea = props => {
-  const { item, errors, setValue, inputValue, setInputValue, register } = props;
+  const { item, errors, control } = props;
 
   const [focused, setFocused] = useState(false);
 
   const onFocus = () => setFocused(true);
   const onBlur = () => setFocused(false);
 
-  const onChangeText = value => {
-    setInputValue(value);
-    setValue(item.name, value, { shouldValidate: true });
-  };
-
   return (
     <div>
       {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
 
-      <TextAreaWrapper isArea={true} focused={focused}>
-        <InputPlaceholder isShow={focused || inputValue.length > 0}>
-          {item.label} {item.is_required && <span>*</span>}
-        </InputPlaceholder>
+      <Controller
+        name={item.name}
+        control={control}
+        rules={commonValidations(item)}
+        render={({ field }) => (
+          <TextAreaWrapper isArea={true} focused={focused}>
+            <InputPlaceholder isShow={focused || field.value.length > 0}>
+              {item.label} {item.is_required && <span>*</span>}
+            </InputPlaceholder>
 
-        <DescriptionNote focused={focused} isHidden={inputValue != ''}>
-          {item.moreDescs?.map((desc, index) => (
-            <li key={index}>{desc}</li>
-          ))}
-        </DescriptionNote>
+            <DescriptionNote focused={focused} isHidden={field.value != ''}>
+              {item.moreDescs?.map((desc, index) => (
+                <li key={index}>{desc}</li>
+              ))}
+            </DescriptionNote>
 
-        <InputTextSub error={!!errors[item.name]} focused={focused}>
-          {inputValue.length}/{item.max_length}
-        </InputTextSub>
+            <InputTextSub error={!!errors[item.name]} focused={focused}>
+              {field.value.length}/{item.max_length}
+            </InputTextSub>
 
-        <textarea
-          className="mb-scroll-y"
-          {...register(item.name, {
-            ...validationsPostings(item, inputValue),
-            onChange: e => onChangeText(e.target.value)
-          })}
-          value={inputValue}
-          maxLength={item.max_length}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          aria-invalid={!!errors[item.name]}
-          rows={4}
-        />
-        {errors[item.name] && (
-          <ErrorSpan>{errors[item.name].message}</ErrorSpan>
+            <textarea
+              {...field}
+              className="mb-scroll-y"
+              maxLength={item.max_length}
+              onFocus={onFocus}
+              onBlur={onBlur}
+              aria-invalid={!!errors[item.name]}
+              rows={4}
+            />
+
+            {errors[item.name] && (
+              <ErrorSpan>{errors[item.name].message}</ErrorSpan>
+            )}
+          </TextAreaWrapper>
         )}
-      </TextAreaWrapper>
+      />
     </div>
   );
 };

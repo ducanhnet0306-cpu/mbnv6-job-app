@@ -1,38 +1,29 @@
-import React, { useEffect } from 'react';
 import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
 import { InputSelect } from '../form/input-select';
 import { validationsPostings } from '@/utils/validation';
+import { useWatch } from 'react-hook-form';
 
-export const InputOption = props => {
-  const {
-    item,
-    openOptions,
-    errors,
-    inputValue,
-    setInputValue,
-    valueForm,
-    register
-  } = props;
-
-  useEffect(() => {
-    let value = item.options?.find(ele => ele.id == valueForm);
-    if (value) {
-      setInputValue(value.name);
-    }
-  }, [item]);
+export const InputOption = ({
+  item,
+  openOptions,
+  errors,
+  register,
+  control
+}) => {
+  const formValue = useWatch({ name: item.name, control });
 
   return (
     <>
       <InputWrapper error={!!errors?.[item.name]}>
         <InputPlaceholder
-          isShow={inputValue != ''}
+          isShow={formValue != ''}
           error={!!errors?.[item.name]}
         >
           {item.label}
           {item.is_required && <span>*</span>}
         </InputPlaceholder>
         <InputSelect
-          value={inputValue}
+          value={formValue}
           handleClick={() => openOptions(item)}
           arrowDown={true}
         />
@@ -42,7 +33,7 @@ export const InputOption = props => {
         )}
 
         <input
-          {...register(item.name, { ...validationsPostings(item, inputValue) })}
+          {...register(item.name, { ...validationsPostings(item, formValue) })}
           type="hidden"
         />
       </InputWrapper>
