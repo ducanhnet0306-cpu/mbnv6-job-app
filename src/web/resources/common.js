@@ -25,7 +25,7 @@ export const Resources = {
     candidates: '/candidates',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
-    listing: '/viec-lam',
+    listing: '/tim-viec-lam',
     createJobseeker: '/create-jobseeker',
     appliedCandidates: '/dashboard/candidates',
     personal: '/dashboard/personal'
