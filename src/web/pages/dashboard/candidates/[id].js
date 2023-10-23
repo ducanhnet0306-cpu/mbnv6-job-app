@@ -16,7 +16,7 @@ import { commonServices, getCommonConfig } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 
-const Candidates = ({ citiesConfig, menuConfig }) => {
+const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const router = useRouter();
   const {
     state: {
@@ -63,7 +63,12 @@ const Candidates = ({ citiesConfig, menuConfig }) => {
   return (
     <>
       <AccountWrapper bgMobileWhite={true}>
-        <AccountNavigator title="Hồ sơ ứng viên" onPress={onBack} />
+        <AccountNavigator
+          title="Hồ sơ ứng viên"
+          onPrev={onBack}
+          btnLeft={true}
+          btnRight={() => <div></div>}
+        />
         <AccountContainer paddingMobileZero={true}>
           <AccountContentWrapper>
             <AccountInfoSidebar
@@ -72,6 +77,7 @@ const Candidates = ({ citiesConfig, menuConfig }) => {
               displayMobile={false}
               menuConfig={menuConfig}
               authorized={authorized}
+              config={config}
             />
 
             <AccountContentMain>

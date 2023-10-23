@@ -182,7 +182,8 @@ export const ListItemWrapper = styled.div`
   }
 
   &.disabled {
-    pointer-events: ${props => (props.isOverMaxOption ? 'none' : 'all')};
+    pointer-events: ${props =>
+      props.isOverMaxOption || props.isAll ? 'none' : 'all'};
   }
 `;
 
@@ -198,8 +199,12 @@ export const IconActive = styled.div`
   width: 20px;
   height: 20px;
   background: ${props =>
-      props.isActive
+      props.isAll
+        ? ` url('/icons/checkbox-icon-active-disable.svg')`
+        : props.isActive
         ? `url('/icons/checkbox-icon-active.svg')`
+        : props.isOverMaxOption
+        ? `url('/icons/checkbox-icon-disable.svg')`
         : `url('/icons/checkbox-icon.svg')`}
     center no-repeat;
 `;
@@ -327,7 +332,10 @@ export const ModalOptionRecruit = props => {
                         >
                           <ListItem>{item.name}</ListItem>
 
-                          <IconActive isActive={isActive(item)} />
+                          <IconActive
+                            isActive={isActive(item)}
+                            isOverMaxOption={isOverMaxOption}
+                          />
                         </ListItemWrapper>
                       </>
                     ) : (

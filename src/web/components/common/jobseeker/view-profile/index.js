@@ -96,7 +96,7 @@ const ViewProfile = ({
               </GoodCandidate>
             </BadgeWrapper>
 
-            <DateWrapper>
+            {/* <DateWrapper>
               <DateItem className="location">
                 <span className="icon" />
                 <span className="title">{location}</span>
@@ -105,7 +105,7 @@ const ViewProfile = ({
                 <span className="icon" />
                 <span className="title">{toVnDate(jobseeker.updated)}</span>
               </DateItem>
-            </DateWrapper>
+            </DateWrapper> */}
           </ProfileInfo>
         </Profile>
 
@@ -129,13 +129,6 @@ const ViewProfile = ({
 
         <BlockWrapper>
           <div className="title">Thông tin cá nhân của tôi</div>
-          {jobseeker.address && (
-            <Description>
-              <span className="label">Địa chỉ</span>
-              <span className="value">{jobseeker.address}</span>
-            </Description>
-          )}
-
           {gender && (
             <Description>
               <span className="label">Giới tính</span>
@@ -146,6 +139,13 @@ const ViewProfile = ({
           <Description>
             <span className="label">Độ tuổi</span>
             <span className="value">{jobseeker.age} tuổi</span>
+          </Description>
+
+          <Description>
+            <span className="label">Trình độ học vấn</span>
+            <span className="value">
+              {getJobConfigValue('education', jobseeker.education)}
+            </span>
           </Description>
 
           {locations?.length > 0 && (
@@ -175,15 +175,6 @@ const ViewProfile = ({
 
         <BlockWrapper>
           <div className="title">Mong muốn về công việc của tôi</div>
-          {salary_type && (
-            <Description>
-              <span className="label">Hình thức trả lương</span>
-              <span className="value tags">
-                <span className="tag-item">{salary_type}</span>
-              </span>
-            </Description>
-          )}
-
           {contract_type && (
             <Description>
               <span className="label">Loại hình công việc</span>
@@ -212,6 +203,13 @@ const ViewProfile = ({
 
         <BlockWrapper>
           <div className="title">Kinh nghiệm làm việc của tôi</div>
+          <Description>
+            <span className="label">Số năm kinh nghiệm</span>
+            <span className="value">
+              {getJobConfigValue('experience', jobseeker.experience)}
+            </span>
+          </Description>
+
           {jobseeker.has_experience && (
             <>
               <Description>

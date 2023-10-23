@@ -30,11 +30,19 @@ const defaultProps = {
 };
 
 const InputText = props => {
-  const { item, errors, disabled, onKeyDown, showRequired, control } = props;
+  const { item, errors, onKeyDown, showRequired, control } = props;
 
   const [focused, setFocused] = useState(false);
 
   const showPlaceholder = value => value !== '' || focused;
+
+  const getDisabled = value => {
+    let disabled = false;
+    if (item.disabledWhenHasValue && value) {
+      disabled = true;
+    }
+    return disabled;
+  };
 
   return (
     <>
@@ -65,7 +73,7 @@ const InputText = props => {
               onBlur={() => setFocused(false)}
               onFocus={() => setFocused(true)}
               maxLength={item.max_length}
-              disabled={disabled}
+              disabled={getDisabled(field.value)}
               onKeyDown={onKeyDown}
             />
 

@@ -25,6 +25,7 @@ import {
   AddEmailModal,
   AddPhoneModal
 } from '@/components/job-apply/sub-modal/validate-candidate';
+import { InputGroup } from '@/components/create-jobseeker';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -165,14 +166,7 @@ const InputRender = props => {
               valueForm={valueForm}
             />
           ),
-          item: (
-            <InputItem
-              {...props}
-              valueForm={valueForm}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
+          item: <InputItem {...props} />,
           disable: <InputDisable {...props} />,
           textarea: (
             <InputArea
@@ -191,7 +185,8 @@ const InputRender = props => {
               valueForm={valueForm}
               inputValue={inputValue}
             />
-          )
+          ),
+          group: <InputGroup {...props} />
         }[item.input_type]
       }
     </>
@@ -200,10 +195,12 @@ const InputRender = props => {
 
 export const EditInfoModal = ({
   onClose,
+  onCloseAndReload,
   jobConfig,
   jobseeker,
   self,
-  dispatch
+  dispatch,
+  openEdit
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
@@ -241,7 +238,7 @@ export const EditInfoModal = ({
     setLoading(false);
     if (resp.success) {
       toast.success(resp.data.message);
-      onClose();
+      onCloseAndReload(true);
     } else {
       toast.error(resp.error.message);
     }
@@ -250,7 +247,7 @@ export const EditInfoModal = ({
   return (
     <>
       <Modal
-        isActive
+        isActive={openEdit}
         setActive={onClose}
         mobileFull
         cssBody={`

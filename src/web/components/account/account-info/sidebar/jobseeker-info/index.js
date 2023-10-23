@@ -39,6 +39,13 @@ export const JobseekerProfile = ({
     }
   };
 
+  const onClickCard = e => {
+    const notTriggerViewTypes = ['checkbox', 'button'];
+    if (notTriggerViewTypes.includes(e.target.type) === false) {
+      onView();
+    }
+  };
+
   const renderDateRow = () => (
     <DateWrapper>
       <DateItem className="updated">
@@ -54,7 +61,7 @@ export const JobseekerProfile = ({
 
   return (
     <ProfileWrapper>
-      <Content>
+      <Content onClick={onClickCard}>
         <ContentProfile>
           <Profile>
             <div className="avatar">
