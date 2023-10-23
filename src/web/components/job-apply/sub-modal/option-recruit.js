@@ -223,7 +223,6 @@ export const ModalOptionRecruit = props => {
     maxOption = 0
   } = props;
   let formValue = getValues(itemActive.name);
-  // let formValue = useWatch({ name: itemActive.name, control });
 
   const [options, setOptions] = useState([]);
   const [listFind, setListFind] = useState([]);
