@@ -7,7 +7,7 @@ const JobseekerPage = props => {
 };
 
 JobseekerPage.config = {
-  auth: false,
+  auth: true,
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {
@@ -21,7 +21,7 @@ JobseekerPage.config = {
   },
   mobile: {
     header: {
-      main: true,
+      main: false,
       mobile: false,
       showSearch: false
     },

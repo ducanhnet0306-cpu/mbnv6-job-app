@@ -116,7 +116,7 @@ export const CandidatesListWrapper = styled.div`
   padding: 16px 0px 0px 0px;
   ${device.up.lg`
     border-top: 1px solid var(--cement-lighter);
-    min-height: 540px;
+    height: auto;
   `}
 `;
 
@@ -445,10 +445,12 @@ export const Badge = ({ item }) => {
         <span className="name">{candidateStatus.name}</span>
       </JobStatus>
 
-      <GoodCandidate>
-        <span className="icon"></span>
-        <span className="name">Hồ sơ tốt</span>
-      </GoodCandidate>
+      {item?.is_satisfied && (
+        <GoodCandidate>
+          <span className="icon"></span>
+          <span className="name">Hồ sơ tốt</span>
+        </GoodCandidate>
+      )}
     </BadgeWrapper>
   );
 };

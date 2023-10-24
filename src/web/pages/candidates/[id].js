@@ -53,7 +53,7 @@ const Candidate = props => {
       citiesConfig={citiesConfig}
       detail={detail}
       jobConfig={jobConfig}
-      setDetail={setDetail}
+      onReload={() => getDetail(id)}
       authorized={authorized}
     />
   );

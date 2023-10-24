@@ -4,12 +4,11 @@ import styled from 'styled-components';
 export const Profile = styled.div`
   display: flex;
   gap: 8px;
-  align-items: center;
 
   img.avatar {
     border-radius: 50%;
-    width: 80px;
-    height: 80px;
+    width: 48px;
+    height: 48px;
   }
 `;
 
@@ -17,46 +16,22 @@ export const ProfileInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: calc(100% - 48px - 24px - 16px);
 
-  .name {
+  .full-name {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+  }
+
+  .badge {
+    height: 22px;
   }
 `;
 
 export const BadgeWrapper = styled.div`
   display: flex;
   gap: 16px;
-`;
-
-export const JobStatus = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url(${props => props.icon}) center no-repeat;
-  }
-
-  .name {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-
-    color: ${props => props.color};
-  }
-
-  ${device.down.lg`
-    height: 22px;
-    .name {
-      line-height: 18px;
-    }
-  `}
 `;
 
 export const GoodCandidate = styled.div`
@@ -88,85 +63,72 @@ export const GoodCandidate = styled.div`
   `}
 `;
 
-export const DateWrapper = styled.div`
-  display: flex;
-  gap: 16px;
-`;
-
-export const DateItem = styled.div`
+export const ViewWrapper = styled.div`
   display: flex;
   gap: 4px;
-  align-items: center;
 
   .icon {
     width: 16px;
     height: 16px;
+    background: url('/icons/jobseeker-eye.svg') center no-repeat;
   }
 
   .title {
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;
-    color: var(--gray70);
-  }
-
-  &.updated .icon {
-    background: url('/icons/clock.svg') center no-repeat;
-  }
-
-  &.view .icon {
-    background: url('/icons/jobseeker-eye.svg') center no-repeat;
   }
 `;
 
-export const Divider = styled.div`
-  width: 100%;
-  height: 1px;
-  background-color: #dadcdf;
+export const ViewButton = styled.button`
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: url('/icons/personal/arrow-button.svg') center no-repeat;
 `;
 
 export const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   background-color: #fff;
-  border: solid 1px var(--gray30);
   border-radius: 8px;
-  padding: 16px;
+  padding: 8px;
+  box-shadow: 0px 2px 4px 0px #00000029;
+  cursor: pointer;
+  height: 87px;
+`;
+
+export const MobileWrapper = styled.div`
   margin-bottom: 8px;
 
   ${device.down.lg`
-    padding: 8px 16px;
+    background-color: #fff;
+    padding: 16px;
+    margin: 0;
   `}
 `;
 
-export const ContentProfile = styled.div`
+export const WarningAddField = styled.div`
   display: flex;
-  flex-direction: column;
   gap: 2px;
-`;
+  padding: 2px 0;
 
-export const ActionWrapper = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  row-gap: 16px;
-
-  ${device.down.lg`
-    button {
-      width: fit-content;
-    }
-  `}
-`;
-
-export const UpdateStatus = styled.div`
-  display: flex;
-  gap: 4px;
-
-  span {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/candidate-badge.svg') center no-repeat;
   }
+
+  .name {
+    color: #ffba00;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+`;
+
+export const NoProfile = styled.p`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--default);
 `;

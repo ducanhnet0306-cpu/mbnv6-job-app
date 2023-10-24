@@ -68,7 +68,7 @@ export const JobseekerProfile = ({
               <img alt="avatar" src={avatar} />
             </div>
             <ProfileInfo>
-              <h3 className="name">{jobseeker.full_name}</h3>
+              <h3 className="full-name">{jobseeker.full_name}</h3>
               <BadgeWrapper>
                 <JobStatus
                   icon={candidateStatus.icon}
@@ -78,10 +78,12 @@ export const JobseekerProfile = ({
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
 
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
+                {jobseeker.is_satisfied && (
+                  <GoodCandidate>
+                    <span className="icon" />
+                    <span className="name">Hồ sơ tốt</span>
+                  </GoodCandidate>
+                )}
               </BadgeWrapper>
             </ProfileInfo>
           </Profile>

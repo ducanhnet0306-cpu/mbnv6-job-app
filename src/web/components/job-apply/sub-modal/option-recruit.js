@@ -3,6 +3,7 @@ import { categoryServices } from '@/services';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
 import React, { useEffect, useState } from 'react';
+import { useWatch } from 'react-hook-form';
 import styled from 'styled-components';
 
 export const SubModalBackdrop = styled.div`
@@ -218,6 +219,7 @@ export const ModalOptionRecruit = props => {
     setValue,
     clearErrors,
     getValues,
+    control,
     maxOption = 0
   } = props;
   let formValue = getValues(itemActive.name);
@@ -342,7 +344,7 @@ export const ModalOptionRecruit = props => {
                       <>
                         <li
                           key={index}
-                          className={isActive(item) ? 'active' : 'disable'}
+                          className={isActive(item) ? 'active' : ''}
                           onClick={() => onSelect(item)}
                         >
                           {item.name}
