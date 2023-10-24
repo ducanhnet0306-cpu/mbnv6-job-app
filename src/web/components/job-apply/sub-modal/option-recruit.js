@@ -375,7 +375,7 @@ export const ModalOptionRecruit = props => {
                   variant={ButtonVariant.solidBlue}
                   onClick={onCloseModal}
                 >
-                  Áp dụng
+                  Xác nhận
                 </Button>
               </ModalFooter>
             )}
