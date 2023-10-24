@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
-  Divider,
   GroupWrapper,
   RequiredTip,
   StepButtonWrapper,
@@ -39,6 +38,7 @@ import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
+import { CloseIcon, ModalHeader } from '../job-apply/style';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -207,7 +207,8 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self },
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -370,8 +371,15 @@ const CreateJobseekerStep = ({ jobConfig }) => {
     <StepWrapper>
       <StepContentWrapper>
         <StepContent>
-          <h3 className="step-title">Tạo hồ sơ</h3>
-          <Divider />
+          <ModalHeader>
+            <span />
+            <h6>Tạo hồ sơ</h6>
+            {isMobile ? (
+              <CloseIcon onClick={() => router.back()} />
+            ) : (
+              <div></div>
+            )}
+          </ModalHeader>
           <p className="step-tip">{stepConfig.tip}</p>
 
           <form

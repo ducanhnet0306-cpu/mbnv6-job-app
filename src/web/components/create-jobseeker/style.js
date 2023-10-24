@@ -4,6 +4,10 @@ import styled from 'styled-components';
 export const StepWrapper = styled.div`
   display: flex;
   margin: 30px 0;
+
+  ${device.down.md`
+    margin: 0 0 30px 0;
+  `}
 `;
 
 export const StepContentWrapper = styled.div`
