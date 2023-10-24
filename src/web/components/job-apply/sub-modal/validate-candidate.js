@@ -223,7 +223,6 @@ const RenderPhone = ({
   moveBack,
   setValueForm,
   setDataAddPassword,
-  setUserExisted,
   clearErrorsForm,
   self,
   dispatch
@@ -350,7 +349,6 @@ const RenderPhone = ({
 
     if (resp.success) {
       setValueForm(item.name, data.phone);
-      setUserExisted(true);
       clearErrorsForm(item.name);
       await getSelf();
       moveBack();
@@ -372,13 +370,16 @@ const RenderPhone = ({
     if (resp.success) {
       setTriggerCaptcha(true);
       setValueForm(item.name, data.phone);
-      setUserExisted(resp.data.is_exists_candidate);
       onLoginSuccess(resp.data.access_token);
-      setDataAddPassword({
-        otp: data.otp,
-        phone: data.phone,
-        otp_verify
-      });
+      // User chưa tồn tại, cần tạo mới mật khẩu.
+      if (!resp.data.is_exists_candidate) {
+        setDataAddPassword({
+          id: resp.data.id,
+          otp: data.otp,
+          phone: data.phone,
+          otp_verify
+        });
+      }
       clearErrorsForm(item.name);
       moveBack();
     } else {
@@ -494,7 +495,6 @@ export const AddPhoneModal = props => {
     item,
     setValueForm,
     setDataAddPassword,
-    setUserExisted,
     clearErrorsForm,
     self,
     dispatch
@@ -510,7 +510,6 @@ export const AddPhoneModal = props => {
             moveBack={() => setActive(false)}
             setValueForm={setValueForm}
             setDataAddPassword={setDataAddPassword}
-            setUserExisted={setUserExisted}
             clearErrorsForm={clearErrorsForm}
             self={self}
             dispatch={dispatch}

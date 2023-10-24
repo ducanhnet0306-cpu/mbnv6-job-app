@@ -47,13 +47,10 @@ const Jobseeker = props => {
 
   useEffect(() => {
     if (self) {
-      const userOpenPassword = storage.getCache(
-        Constant.storageKey.open_password
-      );
       const dataResetPassword = storage.removeCache(
         Constant.storageKey.data_reset_password
       );
-      if (self.id === userOpenPassword) {
+      if (dataResetPassword && self.id === dataResetPassword.id) {
         setOpenAddPassword(true);
         setDataResetPassword(dataResetPassword);
       }
@@ -110,7 +107,6 @@ const Jobseeker = props => {
   };
 
   const onCloseResetPassword = () => {
-    storage.removeCache(Constant.storageKey.open_password);
     storage.removeCache(Constant.storageKey.data_reset_password);
     setOpenAddPassword(false);
     setDataResetPassword(null);

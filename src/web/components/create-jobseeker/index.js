@@ -229,12 +229,10 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   const [activeOption, setActiveOption] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [openAddEmail, setOpenAddEmail] = useState(false);
-  const [isUserExisted, setUserExisted] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
-  const [firstRender, setFirstRender] = useState(true);
   const [jobseeker, setJobseeker] = useState(null);
   const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
 
@@ -250,21 +248,10 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   }, [has_experience]);
 
   useEffect(() => {
-    if (firstRender) {
-      setFirstRender(false);
-    } else {
-      if (isUserExisted) {
-        storage.removeCache(Constant.storageKey.open_password);
-        if (self) {
-          getJobseeker();
-        }
-      } else {
-        if (self) {
-          storage.setCache(Constant.storageKey.open_password, self.id);
-        }
-      }
+    if (self) {
+      getJobseeker();
     }
-  }, [isUserExisted, self]);
+  }, [self]);
 
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -481,7 +468,6 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           setDataAddPassword={onSetDataAddPassword}
-          setUserExisted={setUserExisted}
           self={self}
           dispatch={dispatch}
         />
