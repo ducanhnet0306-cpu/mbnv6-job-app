@@ -203,7 +203,7 @@ const InputRender = props => {
 };
 
 const formId = 'create-jobseeker';
-const CreateJobseekerStep = ({ jobConfig }) => {
+const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
@@ -415,6 +415,7 @@ const CreateJobseekerStep = ({ jobConfig }) => {
                     jobConfig={jobConfig}
                     openValidate={openValidate}
                     hiddenFields={hiddenFields}
+                    citiesConfig={citiesConfig}
                   />
                 ))}
               </Content>

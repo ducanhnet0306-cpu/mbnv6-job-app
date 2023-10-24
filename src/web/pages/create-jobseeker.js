@@ -5,7 +5,7 @@ import { commonServices, getCommonConfig, jobseekerServices } from '@/services';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
-const CreateJobseeker = () => {
+const CreateJobseeker = ({ citiesConfig }) => {
   const router = useRouter();
 
   const [jobConfig, setJobConfig] = useState({});
@@ -39,7 +39,10 @@ const CreateJobseeker = () => {
       {checkingJobseeker ? (
         <Container>Loading...</Container>
       ) : (
-        <CreateJobseekerStep jobConfig={jobConfig} />
+        <CreateJobseekerStep
+          jobConfig={jobConfig}
+          citiesConfig={citiesConfig}
+        />
       )}
     </>
   );
@@ -77,7 +80,8 @@ CreateJobseeker.getInitialProps = async () => {
 
   return {
     menuConfig,
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    citiesConfig: commonConfig.cities
   };
 };
 

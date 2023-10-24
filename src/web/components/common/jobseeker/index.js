@@ -157,6 +157,7 @@ const Jobseeker = props => {
             self={self}
             dispatch={dispatch}
             openEdit={openEdit}
+            citiesConfig={citiesConfig}
           />
         )}
 

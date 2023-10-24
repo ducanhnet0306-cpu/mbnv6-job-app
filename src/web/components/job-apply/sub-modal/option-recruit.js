@@ -1,7 +1,9 @@
+import { Button, ButtonVariant } from '@/components/common/form';
+import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { categoryServices } from '@/services';
 import { device } from '@/styles/break-points';
-import { removeAccents } from '@/utils/common';
+import { bodyOverflow, removeAccents } from '@/utils/common';
 import React, { useEffect, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import styled from 'styled-components';
@@ -74,8 +76,8 @@ export const SubModalContent = styled.div`
 const OptionsContent = styled.div`
   padding: 16px;
   background-color: var(--state-white);
-  border-radius: 0 0 16px 16px;
-  margin-bottom: 30px;
+  border-radius: ${props => !props.multiple && '0 0 16px 16px'};
+  margin-bottom: ${props => !props.multiple && '30px'};
 `;
 
 const OptionsWrapper = styled.ul`
@@ -248,6 +250,20 @@ export const ModalOptionRecruit = props => {
     }
   }, [itemActive, jobConfig]);
 
+  useEffect(() => {
+    if (active) {
+      bodyOverflow(active);
+    } else {
+      bodyOverflow(false);
+    }
+  }, [active]);
+
+  useEffect(() => {
+    return () => {
+      bodyOverflow(false);
+    };
+  }, []);
+
   //** Functions */
   const onCloseModal = () => {
     setActive(false);
@@ -273,10 +289,6 @@ export const ModalOptionRecruit = props => {
         newValues = [...formValue, option.id];
       }
       setValue(itemActive.name, newValues);
-
-      if (newValues.length == maxOption) {
-        setActive(false);
-      }
     } else {
       setValue(itemActive.name, option.id);
       setActive(false);
@@ -310,7 +322,7 @@ export const ModalOptionRecruit = props => {
               isAll={true}
             />
 
-            <OptionsContent>
+            <OptionsContent multiple={itemActive.multiple}>
               {hasSearch && (
                 <InputWrapper>
                   <ButtonSearch type="button" />
@@ -355,6 +367,18 @@ export const ModalOptionRecruit = props => {
                 ))}
               </OptionsWrapper>
             </OptionsContent>
+
+            {itemActive.multiple && (
+              <ModalFooter>
+                <Button
+                  type="button"
+                  variant={ButtonVariant.solidBlue}
+                  onClick={onCloseModal}
+                >
+                  Áp dụng
+                </Button>
+              </ModalFooter>
+            )}
           </SubModalContent>
         </SubModalDialog>
       </SubModalWrapper>
