@@ -9,7 +9,8 @@ const UploadImage = React.forwardRef((props, ref) => {
     accept: { 'image/jpeg': [], 'image/gif': [], 'image/png': [] },
     maxFiles: maxFiles,
     maxSize: maxSize,
-    noDrag: true
+    noDrag: true,
+    multiple: maxFiles > 1
   });
 
   return (
