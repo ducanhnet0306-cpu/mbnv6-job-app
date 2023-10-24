@@ -9,12 +9,18 @@ import {
   Divider,
   GoodCandidate,
   JobStatus,
+  MissingFieldBadge,
   Profile,
   ProfileInfo,
   ProfileWrapper,
   UpdateStatus
 } from './style';
-import { getCandidateStatus, numberWithDots, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getMissingFields,
+  numberWithDots,
+  toVnDate
+} from '@/utils/common';
 import { Button, ButtonVariant, Switch } from '../../form';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
@@ -55,6 +61,8 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
       </DateItem>
     </DateWrapper>
   );
+
+  const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
   return (
     <ProfileWrapper onClick={onClickCard}>
@@ -110,8 +118,12 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
               desktopSize="small"
               mobileSize="small"
               onClick={onEdit}
+              style={{ position: 'relative' }}
             >
-              Sửa hồ sơ
+              <span>Sửa hồ sơ</span>
+              {missingFieldCount && (
+                <MissingFieldBadge>{missingFieldCount}</MissingFieldBadge>
+              )}
             </Button>
           </div>
         </ActionWrapper>
