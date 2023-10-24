@@ -8,7 +8,12 @@ import {
 import { useEffect, useState } from 'react';
 import { jobseekerServices } from '@/services';
 
-export const JobseekerCard = ({ authorized, self }) => {
+export const JobseekerCard = ({
+  authorized,
+  self,
+  jobConfig,
+  citiesConfig
+}) => {
   const [jobseeker, setJobseeker] = useState(null);
 
   useEffect(() => {
@@ -27,7 +32,12 @@ export const JobseekerCard = ({ authorized, self }) => {
   return (
     <div>
       {authorized ? (
-        <JobseekerInfo self={self} jobseeker={jobseeker} />
+        <JobseekerInfo
+          self={self}
+          jobseeker={jobseeker}
+          jobConfig={jobConfig}
+          citiesConfig={citiesConfig}
+        />
       ) : (
         <>
           <PersonalInfoDefaultWapper>

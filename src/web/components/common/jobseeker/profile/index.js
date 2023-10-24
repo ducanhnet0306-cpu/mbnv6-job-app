@@ -77,10 +77,12 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
 
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
+                {jobseeker.is_satisfied && (
+                  <GoodCandidate>
+                    <span className="icon" />
+                    <span className="name">Hồ sơ tốt</span>
+                  </GoodCandidate>
+                )}
               </BadgeWrapper>
 
               <div className="pc-only">{renderDateRow()}</div>

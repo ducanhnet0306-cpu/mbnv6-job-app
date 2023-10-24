@@ -168,6 +168,7 @@ export const editInfoConfig = [
         id: 11,
         input_type: 'group',
         label: 'Mô tả việc làm cũ',
+        render_condition: { field: 'has_experience', value: true },
         items: [
           {
             id: 21,

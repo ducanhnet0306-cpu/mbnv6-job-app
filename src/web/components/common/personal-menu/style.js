@@ -18,6 +18,9 @@ export const PersonalInfoDefaultWapper = styled.div`
 
 const JobseekerWrapper = styled.div`
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 `;
 
 const JobseekerContent = styled.div`
@@ -28,6 +31,18 @@ const JobseekerContent = styled.div`
   border-radius: 8px;
   border: solid 1px #e4e8ea;
   box-shadow: 0px 2px 4px 0px #00000029;
+`;
+
+const JobseekerHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  span.full-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
 `;
 
 const Avatar = styled.img`
@@ -107,11 +122,83 @@ const JobseekerArrowButton = styled.button`
   background: url('/icons/personal/arrow-button.svg') center no-repeat;
 `;
 
-export const JobseekerInfo = ({ self, jobseeker }) => {
+const InfoWrapper = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+`;
+
+const JobTypesItem = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  .title {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--gray70);
+    width: 105px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/job-icon-grey.svg') center no-repeat;
+  }
+`;
+
+const LocationItem = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  .title {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--gray70);
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/location-icon-fill.svg') center no-repeat;
+  }
+`;
+
+const RenderInfo = ({ location, getJobNames, jobseeker }) => {
+  return (
+    <InfoWrapper>
+      <JobTypesItem>
+        <span className="icon"></span>
+        <span className="title">{getJobNames(jobseeker.job_types)}</span>
+      </JobTypesItem>
+
+      <LocationItem>
+        <span className="icon"></span>
+        <span className="title">{location}</span>
+      </LocationItem>
+    </InfoWrapper>
+  );
+};
+
+export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
   const router = useRouter();
 
   const avatar =
     jobseeker?.avatar || self.image_url || Resources.images.defaultAvatar;
+
+  const location =
+    jobseeker?.district_id > 0
+      ? citiesConfig[jobseeker?.district_id]?.name
+      : citiesConfig[jobseeker?.city_id]?.name;
+
+  const getJobNames = (job_types = []) =>
+    job_types.map(id => getJobName(id)).join(', ');
+
+  const getJobName = id => jobConfig?.job_types?.find(i => i.id === id)?.name;
 
   const onViewProfile = () => {
     router.push(Resources.pages.jobseeker);
@@ -119,12 +206,16 @@ export const JobseekerInfo = ({ self, jobseeker }) => {
 
   return (
     <JobseekerWrapper>
-      <JobseekerContent onClick={onViewProfile}>
+      <JobseekerHeader>
         <Avatar src={avatar} alt="avatar" />
+        <span className="full-name">
+          {jobseeker?.full_name || self.full_name}
+        </span>
+      </JobseekerHeader>
+
+      <JobseekerContent onClick={onViewProfile}>
         <Info>
-          <span className="full-name">
-            {jobseeker?.full_name || self.full_name}
-          </span>
+          <span className="full-name">Hồ sơ của tôi</span>
           {jobseeker ? (
             <>
               {jobseeker.is_satisfied && (
@@ -133,13 +224,12 @@ export const JobseekerInfo = ({ self, jobseeker }) => {
                   <span className="title">Hồ sơ tốt</span>
                 </GoodCandidate>
               )}
-              <ViewCount>
-                <span className="icon" />
-                <span className="title">Lượt xem hồ sơ:</span>
-                <span className="title">
-                  {numberWithDots(jobseeker.view || 0)}
-                </span>
-              </ViewCount>
+
+              <RenderInfo
+                location={location}
+                getJobNames={getJobNames}
+                jobseeker={jobseeker}
+              />
             </>
           ) : (
             <CreateJobseekerLink href={Resources.pages.createJobseeker}>
@@ -265,11 +355,11 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
 
-    if (config?.auth) {
-      window.location.replace('/');
-    } else {
-      window.location.reload();
-    }
+    // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
+    // config.auth = true --> về home,
+    // config.auth != true --> về trang hiện tại.
+    const returnPath = config?.auth ? '' : router.asPath;
+    router.push(Resources.mbnPages.logout(returnPath));
   };
 
   const onClickMenuItem = item => {

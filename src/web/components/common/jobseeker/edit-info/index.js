@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
@@ -19,13 +19,11 @@ import {
   InputValidate,
   OptionApi
 } from '../../recruit';
-import { Constant } from '@/resources';
 import Modal from '../../modal';
 import {
   AddEmailModal,
   AddPhoneModal
 } from '@/components/job-apply/sub-modal/validate-candidate';
-import { InputGroup } from '@/components/create-jobseeker';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -110,82 +108,62 @@ const BlockDetail = styled.div`
   }
 `;
 
+const GroupWrapper = styled.div`
+  h3.label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+    margin-bottom: 8px;
+  }
+`;
+
+const InputGroup = props => {
+  const { item, getValues } = props;
+
+  const checkRenderCondition = () => {
+    let isRender = false;
+    const { field, value } = item.render_condition;
+    const values = getValues();
+    if (values[field] === value) {
+      isRender = true;
+    }
+    return isRender;
+  };
+
+  if (item.render_condition && !checkRenderCondition()) {
+    return null;
+  }
+
+  return (
+    <GroupWrapper>
+      <h3 className="label">{item.label}</h3>
+      {item.items.map(item => (
+        <InputRender key={item.id} {...props} item={item} />
+      ))}
+    </GroupWrapper>
+  );
+};
+
 const InputRender = props => {
-  const { item, jobConfig, getValues } = props;
+  const { item, getValues } = props;
 
   const valueForm = getValues(item.name);
-  const [inputValue, setInputValue] = useState('');
-
-  //** Effects */
-  useEffect(() => {
-    if (valueForm) {
-      getValue(valueForm);
-    }
-  }, [valueForm]);
-
-  //** Functions */
-  const getValue = data => {
-    if (
-      item.input_type == Constant.input_type.option ||
-      item.input_type == Constant.input_type.select
-    ) {
-      let valueFind;
-      if (item.name == Constant.input_name.birth_year) {
-        valueFind = item.options.find(ele => ele.id == data);
-      } else {
-        valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
-      }
-      setInputValue(valueFind && valueFind.name);
-    } else if (item.input_type === Constant.input_type.option_api) {
-      if (item.dataSources.from === 'job_config') {
-        const options = jobConfig[item.dataSources.name] || [];
-        let value = options.find(ele => ele.id == valueForm);
-        setInputValue(value?.name || '');
-      }
-    } else {
-      setInputValue(data);
-    }
-  };
 
   return (
     <>
       {
         {
-          text: (
-            <InputText
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          option: (
-            <InputOption
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-              valueForm={valueForm}
-            />
-          ),
+          text: <InputText {...props} />,
+          option: <InputOption {...props} />,
           item: <InputItem {...props} />,
           disable: <InputDisable {...props} />,
-          textarea: (
-            <InputArea
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
+          textarea: <InputArea {...props} />,
           validate: <InputValidate {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} inputValue={inputValue} />,
+          option_api: <OptionApi {...props} />,
           range: <InputRange {...item} control={props.control} />,
           radio: <InputRadio {...props} {...item} />,
-          location: (
-            <InputLocation
-              {...props}
-              valueForm={valueForm}
-              inputValue={inputValue}
-            />
-          ),
+          location: <InputLocation {...props} />,
           group: <InputGroup {...props} />
         }[item.input_type]
       }
@@ -207,6 +185,8 @@ export const EditInfoModal = ({
   const [loading, setLoading] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [openAddEmail, setOpenAddEmail] = useState(false);
+  // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
+  const [hiddenFields, setHiddenFields] = useState({});
 
   const {
     handleSubmit,
@@ -215,8 +195,20 @@ export const EditInfoModal = ({
     clearErrors,
     register,
     control,
+    watch,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
+
+  const has_experience = watch('has_experience');
+
+  useEffect(() => {
+    if (has_experience?.toString() === 'true') {
+      const noExperienceId = 601;
+      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+    } else {
+      setHiddenFields({ ...hiddenFields, experience: [] });
+    }
+  }, [has_experience]);
 
   const openOptions = item => {
     setItemActive(item);
@@ -287,6 +279,8 @@ export const EditInfoModal = ({
                         openValidate={openValidate}
                         jobConfig={jobConfig}
                         control={control}
+                        watch={watch}
+                        hiddenFields={hiddenFields}
                       />
                     ))}
                   </BlockDetail>
@@ -317,6 +311,8 @@ export const EditInfoModal = ({
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
+          control={control}
+          maxOption={5}
         />
       )}
 

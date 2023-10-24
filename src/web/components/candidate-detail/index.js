@@ -19,8 +19,8 @@ const CandidateDetail = ({
   citiesConfig,
   detail,
   jobConfig,
-  setDetail,
-  authorized
+  authorized,
+  onReload
 }) => {
   const router = useRouter();
 
@@ -86,7 +86,7 @@ const CandidateDetail = ({
       jobseeker_id: detail.user_id
     });
     if (resp.success) {
-      setDetail(resp.data);
+      onReload();
       toast.success('Hồ sơ đã hiển thị trong danh sách');
     }
   };

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 export const ProfileWrapper = styled.div`
   width: calc(50% - 16px);
-  padding: 16px 16px 0 16px;
+
   cursor: pointer;
 
   > h3.title {
@@ -15,6 +15,10 @@ export const ProfileWrapper = styled.div`
 
   ${device.down.lg`
     width: 100%;
+  `}
+
+  ${device.down.md`
+    padding: 16px 16px 0 16px;
   `}
 `;
 

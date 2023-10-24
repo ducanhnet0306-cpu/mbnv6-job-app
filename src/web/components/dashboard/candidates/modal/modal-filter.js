@@ -122,7 +122,7 @@ const EmptyWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: calc(50vh - 100px);
+  height: calc(70vh - 206px);
   ${device.down.lg`
     height: calc(100vh - 100px);
   `}

@@ -87,7 +87,7 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
   );
 };
 
-export const InputGroup = props => {
+const InputGroup = props => {
   const { item, getValues } = props;
 
   const checkRenderCondition = () => {

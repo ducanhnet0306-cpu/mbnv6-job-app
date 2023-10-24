@@ -9,7 +9,9 @@ const PersonalMobile = ({
   menuConfig,
   authorized,
   self,
-  config
+  config,
+  jobConfig,
+  citiesConfig
 }) => {
   return (
     <PersonalWrapper showPersonal={showPersonal}>
@@ -24,7 +26,12 @@ const PersonalMobile = ({
 
       <SplitLine heightMobile={1} />
 
-      <JobseekerCard self={self} authorized={authorized} />
+      <JobseekerCard
+        self={self}
+        authorized={authorized}
+        jobConfig={jobConfig}
+        citiesConfig={citiesConfig}
+      />
 
       <PersonalMenu
         self={self}
