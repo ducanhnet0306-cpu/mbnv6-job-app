@@ -17,6 +17,7 @@ import ClassifiedNote from '@/components/listing/note';
 import Modal from '@/components/common/modal';
 import { jobseekerServices } from '@/services';
 import ModalDetail from '../modal-detail';
+import { loadFavoriteCandidates } from '@/utils/favorites';
 
 const CandidateListing = ({
   authorized,
@@ -37,6 +38,8 @@ const CandidateListing = ({
   openBuyView,
   setOpenBuyView
 }) => {
+  loadFavoriteCandidates();
+
   const router = useRouter();
 
   const [candidateId, setCandidateId] = useState();
