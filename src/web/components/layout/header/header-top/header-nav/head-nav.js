@@ -17,12 +17,20 @@ import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
 import Notification from '@/components/common/notification';
+import { commonServices, locationServices } from '@/services';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
 );
 
-const TopbarUser = ({ authorized, self, menuConfig, config }) => {
+const TopbarUser = ({
+  authorized,
+  self,
+  menuConfig,
+  config,
+  jobConfig,
+  citiesConfig
+}) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
 
@@ -52,7 +60,12 @@ const TopbarUser = ({ authorized, self, menuConfig, config }) => {
         {showMenu && (
           <UserMenuWrapper ref={ref}>
             <div className="scroll">
-              <JobseekerCard self={self} authorized={authorized} />
+              <JobseekerCard
+                self={self}
+                authorized={authorized}
+                jobConfig={jobConfig}
+                citiesConfig={citiesConfig}
+              />
 
               <PersonalMenu
                 self={self}
@@ -109,6 +122,35 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   } = useAppContext();
 
+  const [jobConfig, setJobConfig] = useState({});
+  const [citiesConfig, setCitiesConfig] = useState({});
+
+  //** Effects */
+  useEffect(() => {
+    if (Object.keys(jobConfig).length == 0) {
+      getJobConfig();
+    }
+
+    if (Object.keys(citiesConfig).length == 0) {
+      getCitiesConfig();
+    }
+  }, []);
+
+  //** Functions */
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
+    }
+  };
+
+  const getCitiesConfig = async () => {
+    const resp = await locationServices.getCities();
+    if (resp.success) {
+      setCitiesConfig(resp.data);
+    }
+  };
+
   return (
     <MenuWrapper>
       <RightTopbarIcon
@@ -122,6 +164,8 @@ const HeadNav = ({ menuConfig, config }) => {
           authorized={authorized}
           self={self}
           menuConfig={menuConfig}
+          jobConfig={jobConfig}
+          citiesConfig={citiesConfig}
           config={config}
         />
 

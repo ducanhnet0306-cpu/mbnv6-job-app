@@ -44,7 +44,7 @@ export const ProfileInfo = styled.div`
   flex-direction: column;
   gap: 8px;
 
-  .name {
+  .full-name {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;

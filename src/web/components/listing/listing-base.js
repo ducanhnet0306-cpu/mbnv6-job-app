@@ -55,6 +55,12 @@ const ListingBase = props => {
 
   const {
     state: {
+      user: { authorized, self }
+    }
+  } = useAppContext();
+
+  const {
+    state: {
       common: { isMobile }
     }
   } = useAppContext();
@@ -111,8 +117,10 @@ const ListingBase = props => {
   }, [props.id]);
 
   useEffect(() => {
-    getJobSeeker();
-  }, []);
+    if (authorized) {
+      getJobSeeker();
+    }
+  }, [authorized]);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -218,8 +226,12 @@ const ListingBase = props => {
               </>
             ) : (
               <>
-                {isMobile && jobseeker && (
-                  <JobseekerBox jobseeker={jobseeker} />
+                {isMobile && (
+                  <JobseekerBox
+                    jobseeker={jobseeker}
+                    authorized={authorized}
+                    self={self}
+                  />
                 )}
 
                 <ListingPosting
@@ -243,7 +255,12 @@ const ListingBase = props => {
           </ListingMain>
 
           <ListingSidebar>
-            {jobseeker && <JobseekerBox jobseeker={jobseeker} />}
+            <JobseekerBox
+              jobseeker={jobseeker}
+              authorized={authorized}
+              self={self}
+            />
+
             <ListingQuickLink quicklink={quickLinks} />
           </ListingSidebar>
         </ListingContent>
