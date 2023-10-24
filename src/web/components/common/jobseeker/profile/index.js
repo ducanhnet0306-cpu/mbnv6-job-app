@@ -120,9 +120,11 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
               onClick={onEdit}
               style={{ position: 'relative' }}
             >
-              <span>Sửa hồ sơ</span>
+              Sửa hồ sơ
               {missingFieldCount && (
-                <MissingFieldBadge>{missingFieldCount}</MissingFieldBadge>
+                <MissingFieldBadge dataMissing="missing-field">
+                  {missingFieldCount}
+                </MissingFieldBadge>
               )}
             </Button>
           </div>

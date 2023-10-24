@@ -202,4 +202,5 @@ export const MissingFieldBadge = styled.span`
   position: absolute;
   top: -5px;
   right: -5px;
+  pointer-events: none;
 `;
