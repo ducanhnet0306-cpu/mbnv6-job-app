@@ -128,7 +128,7 @@ const Jobseeker = props => {
       )}
 
       <PageContainer>
-        <AccountNavigator title="Hồ sơ ứng viên" btnLeft={false} />
+        <AccountNavigator title="Hồ sơ của tôi" btnLeft={false} />
         {jobseeker && (
           <JobseekerProfile
             jobseeker={jobseeker}
