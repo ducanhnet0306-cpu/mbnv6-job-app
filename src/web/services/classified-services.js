@@ -65,5 +65,6 @@ export const classifiedServices = {
     return getCache(url, () => publicApi(url));
   },
   getApplied: p =>
-    privateApi(`/job/v1/classifieds/applied-listing?${query.stringify(p)}`)
+    privateApi(`/job/v1/classifieds/applied-listing?${query.stringify(p)}`),
+  getProfile: p => publicApi(`/listing/v1/users/${p.id}/profile`)
 };

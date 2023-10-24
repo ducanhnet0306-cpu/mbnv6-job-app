@@ -8,7 +8,7 @@ import {
   PostSidebarWrapper,
   UserInfoWrapper
 } from './style';
-import { userServices } from '@/services';
+import { classifiedServices } from '@/services';
 import { Resources } from '@/resources';
 import { SplitLine } from '../common';
 import { Button, ButtonVariant } from '../common/form';
@@ -21,29 +21,25 @@ const PostSidebar = ({ detail }) => {
   const [openApply, setOpenApply] = useState(false);
 
   useEffect(() => {
-    if (detail.user_id > 0) {
-      getUserInfo(detail.user_id);
-    } else if (Object.keys(detail).length > 0) {
-      const contact = {
-        full_name: detail.contact_name,
-        phone: detail.phone,
-        post_hidden_microsite: true
-      };
-      setUserInfo(contact);
-    }
-  }, [detail.user_id]);
+    getDetailUser();
+    setShowPhone(false);
+  }, [detail]);
 
-  const getUserInfo = async id => {
+  const getDetailUser = async () => {
     const contact = {
       full_name: detail.contact_name,
       phone: detail.phone,
       post_hidden_microsite: true
     };
-    const resp = await userServices.getUserProfile({ id });
-    if (resp.success) {
-      setUserInfo({ ...resp.data });
+    if (!detail.is_anonymous && detail.user_id != 0) {
+      const res = await classifiedServices.getProfile({ id: detail.user_id });
+      if (res.success && detail.phone == res.data.phone) {
+        setUserInfo({ ...contact, ...res.data });
+      } else {
+        setUserInfo({ ...contact });
+      }
     } else {
-      setUserInfo(contact);
+      setUserInfo({ ...contact });
     }
   };
 
