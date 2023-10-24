@@ -193,6 +193,7 @@ export const Description = styled.div`
     &.tags {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .tag-item {
