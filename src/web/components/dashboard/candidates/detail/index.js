@@ -266,7 +266,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         <InfoDetailWrapper>
           <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
 
-          {detailRecruiter.jobseeker?.contract_type && (
+          {detailRecruiter.jobseeker?.contract_type > 0 && (
             <InfoDetailItemWrapper>
               <InfoTitleWrapper>
                 <span className="title">Loại hình công việc</span>

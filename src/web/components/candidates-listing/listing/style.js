@@ -106,6 +106,7 @@ const CandidateCardWrapper = styled.div`
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
+  cursor: pointer;
 
   &:hover {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
