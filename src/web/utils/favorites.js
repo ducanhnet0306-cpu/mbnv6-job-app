@@ -79,7 +79,9 @@ export const loadFavoriteCandidates = () => {
 
   useEffect(() => {
     if (authorized) {
-      getFavorites();
+      // TODO: Xử lí lấy favorite case đăng nhập.
+      getLocalFavorites();
+      // getFavorites();
     } else {
       getLocalFavorites();
     }
@@ -144,13 +146,17 @@ export const addFavoriteCandidate = async (id, authorized, dispatch) => {
   let success = false;
 
   if (authorized) {
-    const resp = await userServices.addFavoriteCandidate({ id });
-    if (resp.success) {
-      success = true;
-      toast.success(resp.data.message);
-    } else {
-      toast.error(resp.error.message);
-    }
+    // TODO: Xử lí favorite case đăng nhập.
+    addLocalFavorite(id, favoriteType.candidate);
+    success = true;
+    toast.success(Constant.favorites.add_candidate);
+    // const resp = await userServices.addFavoriteCandidate({ id });
+    // if (resp.success) {
+    //   success = true;
+    //   toast.success(resp.data.message);
+    // } else {
+    //   toast.error(resp.error.message);
+    // }
   } else {
     addLocalFavorite(id, favoriteType.candidate);
     success = true;
@@ -169,13 +175,17 @@ export const deleteFavoriteCandidate = async (id, authorized, dispatch) => {
   let success = false;
 
   if (authorized) {
-    const resp = await userServices.deleteFavoriteCandidate({ id });
-    if (resp.success) {
-      success = true;
-      toast.success(resp.data.message);
-    } else {
-      toast.error(resp.error.message);
-    }
+    // TODO: Xử lí case remove favorite case đăng nhập.
+    deleteLocalFavorite(id, favoriteType.candidate);
+    success = true;
+    toast.success(Constant.favorites.delete_candidate);
+    // const resp = await userServices.deleteFavoriteCandidate({ id });
+    // if (resp.success) {
+    //   success = true;
+    //   toast.success(resp.data.message);
+    // } else {
+    //   toast.error(resp.error.message);
+    // }
   } else {
     deleteLocalFavorite(id, favoriteType.candidate);
     success = true;
