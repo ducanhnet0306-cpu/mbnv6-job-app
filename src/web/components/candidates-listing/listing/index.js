@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CandidateItem,
   CandidateList,
@@ -14,12 +14,16 @@ import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/pai
 import { useRouter } from 'next/router';
 import CandidateSimilar from '../similar';
 import ClassifiedNote from '@/components/listing/note';
+import Modal from '@/components/common/modal';
+import { jobseekerServices } from '@/services';
+import ModalDetail from '../modal-detail';
 
 const CandidateListing = ({
   authorized,
   items,
   total,
   citiesConfig,
+  jobFilterConfig,
   jobConfig,
   onViewMore,
   getTotalView,
@@ -35,6 +39,10 @@ const CandidateListing = ({
 }) => {
   const router = useRouter();
 
+  const [candidateId, setCandidateId] = useState();
+  const [detail, setDetail] = useState({});
+  const [isOpenDetail, setIsOpenDetail] = useState(false);
+
   useEffect(() => {
     if (authorized) {
       getTotalView();
@@ -47,6 +55,24 @@ const CandidateListing = ({
       checkPayment(hash.invoice_id);
     }
   }, [authorized]);
+
+  useEffect(() => {
+    if (authorized) {
+      if (candidateId) getDetail(candidateId);
+    }
+  }, [authorized, candidateId]);
+
+  const openDetail = item => {
+    setCandidateId(item.user_id);
+    setIsOpenDetail(true);
+  };
+
+  const getDetail = async id => {
+    const resp = await jobseekerServices.getDetail({ id: id });
+    if (resp.success) {
+      setDetail(resp.data);
+    }
+  };
 
   const nextTotal = total - items?.length;
   return (
@@ -67,7 +93,8 @@ const CandidateListing = ({
                     key={item.user_id}
                     item={item}
                     citiesConfig={citiesConfig}
-                    jobTypes={jobConfig?.job_types}
+                    jobTypes={jobFilterConfig?.job_types}
+                    openDetail={openDetail}
                   />
                 ))}
               </CandidateList>
@@ -86,7 +113,7 @@ const CandidateListing = ({
       <CandidateSimilar
         similar={similar}
         citiesConfig={citiesConfig}
-        jobConfig={jobConfig}
+        jobConfig={jobFilterConfig}
         totalView={0}
         title="Hồ sơ tương tự"
         isEmpty={isEmpty}
@@ -107,6 +134,29 @@ const CandidateListing = ({
           onClose={() => setOpenPaidInvoiceSuccess(false)}
         />
       )}
+
+      <Modal
+        isActive={isOpenDetail}
+        setActive={() => setIsOpenDetail(false)}
+        mobileFull={true}
+        cssBody={`
+            max-width: 522px;
+          `}
+        renderContent={() => (
+          <ModalDetail
+            citiesConfig={citiesConfig}
+            jobConfig={jobConfig}
+            authorized={authorized}
+            detail={detail}
+            onClose={() => setIsOpenDetail(false)}
+            totalView={totalView}
+            onReload={() => {
+              getDetail(candidateId);
+              getTotalView();
+            }}
+          />
+        )}
+      />
     </>
   );
 };

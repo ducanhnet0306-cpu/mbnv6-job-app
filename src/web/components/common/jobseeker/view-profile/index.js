@@ -10,6 +10,7 @@ import {
   GoodCandidate,
   JobStatus,
   ModalFooter,
+  OldCompany,
   Profile,
   ProfileInfo,
   ViewProfileContent
@@ -72,7 +73,7 @@ const ViewProfile = ({
     <>
       <ModalHeader>
         <span />
-        <h3>Hồ sơ ứng viên</h3>
+        <h6>Hồ sơ ứng viên</h6>
         <CloseIcon onClick={onClose} />
       </ModalHeader>
 
@@ -97,17 +98,6 @@ const ViewProfile = ({
                 </GoodCandidate>
               )}
             </BadgeWrapper>
-
-            {/* <DateWrapper>
-              <DateItem className="location">
-                <span className="icon" />
-                <span className="title">{location}</span>
-              </DateItem>
-              <DateItem className="updated">
-                <span className="icon" />
-                <span className="title">{toVnDate(jobseeker.updated)}</span>
-              </DateItem>
-            </DateWrapper> */}
           </ProfileInfo>
         </Profile>
 
@@ -214,10 +204,9 @@ const ViewProfile = ({
 
           {jobseeker.has_experience && (
             <>
-              <Description>
-                <span className="label"></span>
+              <OldCompany>
                 <span className="value">{jobseeker.old_company}</span>
-              </Description>
+              </OldCompany>
 
               <Description>
                 <span className="label">Công việc phụ trách chính</span>
@@ -255,7 +244,7 @@ export const ViewProfileModal = ({
     <Modal
       isActive
       setActive={onClose}
-      mobileFull={false}
+      mobileFull={true}
       cssBody={`
         max-width: 522px;
       `}

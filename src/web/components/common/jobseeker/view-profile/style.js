@@ -220,3 +220,13 @@ export const ModalFooter = styled.div`
     position: fixed;
   `}
 `;
+
+export const OldCompany = styled.div`
+  padding: 8px 0px;
+  .value {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+`;

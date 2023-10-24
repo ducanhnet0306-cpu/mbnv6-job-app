@@ -14,9 +14,15 @@ export const ModalHeader = styled.div`
     color: #212325;
   }
   ${device.down.lg`
-    padding: 16px 4px;
+    padding: 10px 15px;
   `}
   border-bottom: 1px solid var(--cement-lighter);
+
+  h6 {
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+  }
 `;
 
 export const IconWrapper = styled.button`
