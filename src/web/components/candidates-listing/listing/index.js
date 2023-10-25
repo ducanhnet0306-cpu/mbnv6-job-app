@@ -8,14 +8,11 @@ import {
 } from './style';
 import { ViewMoreButton } from '@/components/common/form';
 import { numberWithDots } from '@/utils/common';
-import queryString from 'query-string';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
-import { useRouter } from 'next/router';
 import CandidateSimilar from '../similar';
 import ClassifiedNote from '@/components/listing/note';
 import Modal from '@/components/common/modal';
-import { jobseekerServices } from '@/services';
 import ModalDetail from '../modal-detail';
 import { loadFavoriteCandidates } from '@/utils/favorites';
 
@@ -28,7 +25,6 @@ const CandidateListing = ({
   jobConfig,
   onViewMore,
   getTotalView,
-  checkPayment,
   onBuyView,
   totalView,
   openPaidInvoiceSuccess,
@@ -46,13 +42,6 @@ const CandidateListing = ({
   useEffect(() => {
     if (authorized) {
       getTotalView();
-    }
-  }, [authorized]);
-
-  useEffect(() => {
-    const hash = queryString.parse(location.hash, { parseNumbers: true });
-    if (authorized && hash?.invoice_id) {
-      checkPayment(hash.invoice_id);
     }
   }, [authorized]);
 

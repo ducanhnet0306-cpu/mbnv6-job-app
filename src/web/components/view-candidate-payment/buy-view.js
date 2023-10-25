@@ -1,6 +1,6 @@
 import { Button, ButtonVariant, InputError } from '@/components/common/form';
 import { Constant, Resources } from '@/resources';
-import { jobServices, userServices } from '@/services';
+import { jobServices } from '@/services';
 import { numberOnly, numberWithDots } from '@/utils/common';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -448,7 +448,12 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
   );
 
   const onOtherPayment = () => {
-    router.push(Resources.mbnPages.deposit({ invoice_id: dataPayment.id }));
+    router.push(
+      Resources.mbnPages.deposit({
+        invoice_id: dataPayment.id,
+        return_url: router.asPath
+      })
+    );
   };
 
   const modalMaxWitdh = isMobile && paymentSuccess ? '344px' : '400px';
