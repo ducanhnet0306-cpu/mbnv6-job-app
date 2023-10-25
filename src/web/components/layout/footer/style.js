@@ -352,7 +352,7 @@ export const FooterContent = ({ about, info, help }) => (
         <ContactColumn>
           <ColumnTitle>Liên hệ</ColumnTitle>
           <span>
-            <b>Hotline:</b> 1900 6868
+            <b>Hotline:</b> 02873001234
           </span>
           <span>
             <b>Email:</b>{' '}
