@@ -5,22 +5,21 @@ import {
   LeftColumn,
   RightColumn
 } from './style';
-import { invoiceServices, recruiterServices } from '@/services';
+import { jobseekerServices, recruiterServices } from '@/services';
 import { storage } from '@/browser/storage';
 import { Constant, Resources } from '@/resources';
-import queryString from 'query-string';
 import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
-import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
 import { CloseIcon, ModalHeader } from '@/components/job-apply/style';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import { toastUnimplementFeature } from '@/utils/common';
+import { toast } from 'react-toastify';
 
 const ModalDetail = ({
+  user_id,
   citiesConfig,
-  detail,
   jobConfig,
   authorized,
   onReload,
@@ -29,29 +28,23 @@ const ModalDetail = ({
 }) => {
   const router = useRouter();
 
+  const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
-  const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
 
   useEffect(() => {
-    const hash = queryString.parse(location.hash, { parseNumbers: true });
-    if (authorized && hash?.invoice_id) {
-      checkPayment(hash.invoice_id);
+    if (user_id) {
+      getDetail(user_id);
     }
-  }, [authorized]);
+  }, [user_id]);
 
-  const onRemovePaidInvoiceSuccess = () => {
-    const hash = queryString.parse(location.hash, { parseNumbers: true });
-    delete hash.invoice_id;
-    router.replace(location.pathname, null, { shallow: true });
-  };
-
-  const checkPayment = async invoice_id => {
-    const resp = await invoiceServices.getInvoice({ id: invoice_id });
-    if (resp.success && resp.data.is_paid) {
-      setOpenPaidInvoiceSuccess(true);
+  const getDetail = async id => {
+    const resp = await jobseekerServices.getDetail({ id });
+    if (resp.success) {
+      setDetail(resp.data);
+    } else {
+      toast.error(resp.error.message);
     }
-    onRemovePaidInvoiceSuccess();
   };
 
   const onUnlockCandidate = async () => {
@@ -78,6 +71,7 @@ const ModalDetail = ({
       jobseeker_id: detail.user_id
     });
     if (resp.success) {
+      getDetail(user_id);
       onReload();
       toast.success('Hồ sơ đã hiển thị trong danh sách');
     }
@@ -139,6 +133,7 @@ const ModalDetail = ({
         <BuyViewModal
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại hồ sơ"
+          successCallback={onReload}
         />
       )}
 
@@ -150,14 +145,12 @@ const ModalDetail = ({
           openConfirmView={openConfirmView}
         />
       )}
-
-      {openPaidInvoiceSuccess && (
-        <PaidInvoiceSuccessModal
-          onClose={() => setOpenPaidInvoiceSuccess(false)}
-        />
-      )}
     </>
   );
+};
+
+ModalDetail.defaultProps = {
+  onReload: () => void 0
 };
 
 export default ModalDetail;

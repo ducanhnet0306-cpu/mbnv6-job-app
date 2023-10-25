@@ -40,10 +40,7 @@ const CandidateListing = ({
 }) => {
   loadFavoriteCandidates();
 
-  const router = useRouter();
-
   const [candidateId, setCandidateId] = useState();
-  const [detail, setDetail] = useState({});
   const [isOpenDetail, setIsOpenDetail] = useState(false);
 
   useEffect(() => {
@@ -59,25 +56,13 @@ const CandidateListing = ({
     }
   }, [authorized]);
 
-  useEffect(() => {
-    if (authorized) {
-      if (candidateId) getDetail(candidateId);
-    }
-  }, [authorized, candidateId]);
-
   const openDetail = item => {
     setCandidateId(item.user_id);
     setIsOpenDetail(true);
   };
 
-  const getDetail = async id => {
-    const resp = await jobseekerServices.getDetail({ id: id });
-    if (resp.success) {
-      setDetail(resp.data);
-    }
-  };
-
   const nextTotal = total - items?.length;
+
   return (
     <>
       <>
@@ -150,13 +135,10 @@ const CandidateListing = ({
             citiesConfig={citiesConfig}
             jobConfig={jobConfig}
             authorized={authorized}
-            detail={detail}
             onClose={() => setIsOpenDetail(false)}
             totalView={totalView}
-            onReload={() => {
-              getDetail(candidateId);
-              getTotalView();
-            }}
+            user_id={candidateId}
+            onReload={() => getTotalView()}
           />
         )}
       />
