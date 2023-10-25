@@ -23,6 +23,7 @@ const ValidateWrapper = styled.button`
   &:disabled {
     border: 1px solid #ecedef;
     cursor: not-allowed;
+    background-color: #f4f3f6;
   }
 `;
 
