@@ -63,8 +63,6 @@ const PostSidebar = ({ detail }) => {
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
   const grouped = detail.allow_message && detail.allow_call;
 
-  const showApplyButton = !detail.is_anonymous;
-
   return (
     <>
       <PostSidebarWrapper>
@@ -80,7 +78,7 @@ const PostSidebar = ({ detail }) => {
             bgrcolor="var(--cement-lighter)"
           />
 
-          {showApplyButton && (
+          {!detail.is_anonymous && (
             <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
               <img src="/icons/apply.svg" />
               <span>Ứng tuyển ngay</span>
@@ -113,19 +111,15 @@ const PostSidebar = ({ detail }) => {
       )}
 
       <PostSidebarMobileWrapper grouped={grouped}>
-        {detail.allow_message && <MessageButton>Nhắn tin</MessageButton>}
+        {/* {!detail.is_anonymous && <MessageButton>Nhắn tin</MessageButton>} */}
 
-        {showApplyButton && (
+        {!detail.is_anonymous && (
           <ApplyButton onClick={onApply}>Ứng tuyển</ApplyButton>
         )}
 
-        {/* Luôn hiển thị nút "Gọi ngay", khi nào xong logic cho phép user
-        cấu hình contact method sẽ hiển thị theo logic. */}
-        {(true || detail.allow_call) && (
-          <CallButton order={grouped ? 3 : 1}>
-            <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
-          </CallButton>
-        )}
+        <CallButton order={grouped ? 3 : 1}>
+          <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
+        </CallButton>
       </PostSidebarMobileWrapper>
     </>
   );
