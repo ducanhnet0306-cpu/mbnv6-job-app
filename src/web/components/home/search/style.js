@@ -7,7 +7,15 @@ export const HomeSearchWrapper = styled.div`
   display: flex;
   height: 450px;
   background: url(${props => props.cover}) no-repeat;
-  background-size: cover;
+  background-size: 100%;
+
+  ${device.down.xl`
+    height: 293px;
+  `}
+
+  ${device.down.xxl`
+    height: 338px;
+  `}
 
   @media (max-width: ${size.lg}px) {
     height: 380px;
