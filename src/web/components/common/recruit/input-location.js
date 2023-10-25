@@ -5,13 +5,14 @@ import { locationServices } from '@/services';
 import Modal from '../modal';
 import { removeAccents } from '@/utils/common';
 import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
-import { InputSelect } from '../form';
+import { Button, ButtonVariant, InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
   IconActive,
   ListItem,
   ListItemWrapper
 } from '@/components/job-apply/sub-modal/option-recruit';
+import { ModalFooter } from '../jobseeker/view-profile/style';
 
 const ModalHeader = styled.div`
   display: flex;
@@ -152,11 +153,11 @@ export const InputLocation = ({
   setValue,
   getValues,
   control,
-  register
+  register,
+  citiesConfig
 }) => {
   const [cities, setCities] = useState([]);
   const [openDistrict, setOpenDistrict] = useState(false);
-  const [citiesConfig, setCitiesConfig] = useState({});
   const [openCity, setOpenCity] = useState(false);
   const [hasSearch, setHasSearch] = useState(false);
   const [optionsCities, setOptionsCities] = useState([]);
@@ -171,10 +172,6 @@ export const InputLocation = ({
   const [selected, setSelected] = useState(false);
 
   const formValue = useWatch({ name: item.name, control }) || [];
-
-  useEffect(() => {
-    getCitiesConfig();
-  }, []);
 
   useEffect(() => {
     if (formValue?.length > 0 && Object.keys(citiesConfig).length > 0) {
@@ -198,6 +195,23 @@ export const InputLocation = ({
       triggerInputValue(formValue, citiesConfig);
     }
   }, [formValue, citiesConfig]);
+
+  useEffect(() => {
+    if (selectedCity) {
+      const value = [...formValue];
+      const city = citiesConfig[value[0]];
+      let district = [];
+
+      if (city?.parent > 0) {
+        const districts = citiesConfig[selectedCity.id]?.childs || [];
+        districts.forEach(id => {
+          district.push(citiesConfig[id]);
+        });
+
+        setListFindDistricts(district);
+      }
+    }
+  }, [selectedCity]);
 
   useEffect(() => {
     if (citiesConfig) {
@@ -225,13 +239,6 @@ export const InputLocation = ({
     }
   };
 
-  const getCitiesConfig = async () => {
-    const resp = await locationServices.getCities();
-    if (resp.success) {
-      setCitiesConfig(resp.data);
-    }
-  };
-
   const onSelectDistrict = district => {
     let newValues = [...formValue];
 
@@ -254,10 +261,6 @@ export const InputLocation = ({
     }
 
     setValue(item.name, newValues);
-
-    if (newValues.length == 3) {
-      setOpenDistrict(false);
-    }
   };
 
   const onSelectCity = city => {
@@ -487,6 +490,16 @@ export const InputLocation = ({
                 ))}
               </OptionsWrapper>
             </OptionsContent>
+
+            <ModalFooter>
+              <Button
+                type="button"
+                variant={ButtonVariant.solidBlue}
+                onClick={onCloseModal}
+              >
+                Xác nhận
+              </Button>
+            </ModalFooter>
           </>
         )}
       />

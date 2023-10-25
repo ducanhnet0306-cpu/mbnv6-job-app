@@ -250,7 +250,6 @@ const PaymentSuccess = styled.div`
   }
 `;
 
-const MIN_QUANTITY = 5;
 export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
   const {
     state: {
@@ -263,7 +262,8 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
   const [services, setServices] = useState([]);
   // displayServices là danh sách service có khuyến mãi.
   const [displayServices, setDisplayServices] = useState([]);
-  const [quantity, setQuantity] = useState(MIN_QUANTITY);
+  const [minQuantity, setMinQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(1);
   const [result, setResult] = useState({ totalPrice: 0, price: 0 });
   const [error, setError] = useState('');
   const [openOtherPayment, setOpenOtherPayment] = useState(false);
@@ -286,6 +286,11 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
     if (resp.success) {
       // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
       // cần điều chỉnh chỗ này.
+      const minService = resp.data[0];
+      if (minService) {
+        setMinQuantity(minService.quantity_from);
+        setQuantity(minService.quantity_from);
+      }
       setServices(resp.data);
       setDisplayServices(resp.data.filter(s => s.discount > 0));
     }
@@ -296,7 +301,7 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
   const onInputChange = e => onQuantityChange(+numberOnly(e.target.value));
 
   const onQuantityChange = value => {
-    if (value >= MIN_QUANTITY) {
+    if (value >= minQuantity) {
       setError('');
     }
 
@@ -317,8 +322,8 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
   };
 
   const validQuantity = () => {
-    if (quantity < MIN_QUANTITY) {
-      setError(`Lượt mua phải lớn hơn hoặc bằng ${MIN_QUANTITY}`);
+    if (quantity < minQuantity) {
+      setError(`Lượt mua phải lớn hơn hoặc bằng ${minQuantity}`);
       return false;
     }
 
@@ -404,7 +409,7 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
             <div className="input">
               <DecreaseButton
                 type="button"
-                disabled={quantity <= MIN_QUANTITY}
+                disabled={quantity <= minQuantity}
                 onClick={() => onQuantityChange(quantity - 1)}
               />
 

@@ -83,9 +83,6 @@ const ListingPosting = ({
   //   }
   // }, [filterConfig]);
 
-  const top10Classifieds = classifieds.slice(0, QuickLinkCreateCVIndex);
-  const restClassifieds = classifieds.slice(QuickLinkCreateCVIndex + 1);
-
   const nextTotal = total - classifieds.length;
 
   return (
@@ -109,21 +106,7 @@ const ListingPosting = ({
       <SpecialJob specials={specials} categoryConfig={categoryConfig} />
 
       <JobListWrapper>
-        {top10Classifieds.map((item, index) => (
-          <JobItem
-            key={item.id}
-            item={item}
-            isUrgent={item.is_urgent}
-            hasSplit={index < top10Classifieds.length - 1}
-            categoryConfig={categoryConfig}
-          />
-        ))}
-      </JobListWrapper>
-
-      {!jobseeker && <QuickLinkCreateCV />}
-
-      <JobListWrapper>
-        {restClassifieds.map(item => (
+        {classifieds?.map(item => (
           <JobItem
             key={item.id}
             item={item}

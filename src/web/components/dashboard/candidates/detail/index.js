@@ -213,17 +213,19 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             <LineHR />
           </InfoDetailItemWrapper>
 
-          <InfoDetailItemWrapper>
-            <InfoTitleWrapper>
-              <span className="title">Email</span>
-            </InfoTitleWrapper>
-            <InfoContent>
-              <span className="content">
-                {detailRecruiter.jobseeker?.email}
-              </span>
-            </InfoContent>
-            <LineHR />
-          </InfoDetailItemWrapper>
+          {detailRecruiter.jobseeker?.email && (
+            <InfoDetailItemWrapper>
+              <InfoTitleWrapper>
+                <span className="title">Email</span>
+              </InfoTitleWrapper>
+              <InfoContent>
+                <span className="content">
+                  {detailRecruiter.jobseeker?.email}
+                </span>
+              </InfoContent>
+              <LineHR />
+            </InfoDetailItemWrapper>
+          )}
         </InfoDetailWrapper>
         <InfoDetailWrapper>
           <TitleStyle>Thông tin cá nhân của tôi</TitleStyle>
@@ -264,20 +266,22 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         <InfoDetailWrapper>
           <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
 
-          <InfoDetailItemWrapper>
-            <InfoTitleWrapper>
-              <span className="title">Loại hình công việc</span>
-            </InfoTitleWrapper>
-            <TagsWrapper>
-              <span className="tag-item">
-                {
-                  jobConfig?.job_contract_type?.[
-                    detailRecruiter.jobseeker?.contract_type
-                  ]?.name
-                }
-              </span>
-            </TagsWrapper>
-          </InfoDetailItemWrapper>
+          {detailRecruiter.jobseeker?.contract_type > 0 && (
+            <InfoDetailItemWrapper>
+              <InfoTitleWrapper>
+                <span className="title">Loại hình công việc</span>
+              </InfoTitleWrapper>
+              <TagsWrapper>
+                <span className="tag-item">
+                  {
+                    jobConfig?.job_contract_type?.[
+                      detailRecruiter.jobseeker?.contract_type
+                    ]?.name
+                  }
+                </span>
+              </TagsWrapper>
+            </InfoDetailItemWrapper>
+          )}
 
           {detailRecruiter.jobseeker?.max_salary > 0 && (
             <InfoDetailItemWrapper>
@@ -322,7 +326,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                   </span>
                 </InfoContent>
 
-                <InfoTitleWrapper>
+                {/** Tạm thời đóng do chưa có trường [Thời gian làm việc] ở BE */}
+                {/* <InfoTitleWrapper>
                   <span className="title">Thời gian làm việc</span>
                 </InfoTitleWrapper>
                 <InfoContent>
@@ -330,7 +335,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                     {detailRecruiter.jobseeker?.benefits}
                   </span>
                 </InfoContent>
-                <LineHR />
+                <LineHR /> */}
               </InfoDetailItemWrapper>
 
               <InfoDetailItemWrapper>
@@ -345,17 +350,19 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 <LineHR />
               </InfoDetailItemWrapper>
 
-              <InfoDetailItemWrapper>
-                <InfoTitleWrapper>
-                  <span className="title">Mô tả năng lực</span>
-                </InfoTitleWrapper>
-                <InfoContent>
-                  <span className="content">
-                    {detailRecruiter.jobseeker?.skills}
-                  </span>
-                </InfoContent>
-                <LineHR />
-              </InfoDetailItemWrapper>
+              {detailRecruiter.jobseeker?.skills && (
+                <InfoDetailItemWrapper>
+                  <InfoTitleWrapper>
+                    <span className="title">Mô tả năng lực</span>
+                  </InfoTitleWrapper>
+                  <InfoContent>
+                    <span className="content">
+                      {detailRecruiter.jobseeker?.skills}
+                    </span>
+                  </InfoContent>
+                  <LineHR />
+                </InfoDetailItemWrapper>
+              )}
             </InfoDetailWrapper>
           </>
         )}

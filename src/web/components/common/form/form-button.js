@@ -214,12 +214,13 @@ const Buttons = {
 };
 
 export const Button = props => {
-  const { spinner, variant, disabled, size } = props;
+  const { spinner, variant, disabled, size, style } = props;
   const className = spinner ? 'button-spinner' : '';
   const RenderButton = Buttons[variant];
 
   return (
     <RenderButton
+      style={style}
       className={className}
       {...props}
       disabled={spinner || disabled}
@@ -262,7 +263,9 @@ Button.propTypes = {
   disabled: PropTypes.bool,
   desktopSize: PropTypes.string,
   mobileSize: PropTypes.string,
-  onClick: PropTypes.func
+  onClick: PropTypes.func,
+  /** JSX style. */
+  style: PropTypes.object
 };
 
 Button.defaultProps = {

@@ -106,6 +106,7 @@ const CandidateCardWrapper = styled.div`
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
+  cursor: pointer;
 
   &:hover {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
@@ -199,6 +200,13 @@ const CandidateNameWrapper = styled.div`
     z-index: 1;
   }
 
+  span::after {
+    content: '';
+    position: absolute;
+    inset: -17px; // padding: 16, border 1.
+    z-index: 1;
+  }
+
   @media (max-width: ${size.lg}px) {
     a {
       font-size: 14px;
@@ -206,6 +214,16 @@ const CandidateNameWrapper = styled.div`
     }
 
     a::after {
+      inset: -12px -12px -56px -12px;
+      /* bottom: padding 12, gap: 8, job type height 36 */
+    }
+
+    span {
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    span::after {
       inset: -12px -12px -56px -12px;
       /* bottom: padding 12, gap: 8, job type height 36 */
     }
@@ -340,7 +358,7 @@ const LocationAndUpdated = ({ location, updated }) => (
   </LocationAndUpdatedWrapper>
 );
 
-export const CandidateItem = ({ item, citiesConfig, jobTypes }) => {
+export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
   const getJobName = id => jobTypes.find(ele => ele.id == id)?.name;
   const locationName = citiesConfig[item.city_id]?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
@@ -371,9 +389,13 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes }) => {
 
           <Content>
             <CandidateNameWrapper>
-              <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
+              {/* <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
                 <span className="full-name">{item.full_name}</span>
-              </Link>
+              </Link> */}
+
+              <span className="full-name" onClick={() => openDetail(item)}>
+                {item.full_name}
+              </span>
             </CandidateNameWrapper>
 
             <JobStatus

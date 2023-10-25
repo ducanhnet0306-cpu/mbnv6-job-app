@@ -427,6 +427,29 @@ export const StatusContent = styled.div`
   }
 `;
 
+const StatusUndefined = styled.div`
+  width: max-content;
+  border-radius: 8px;
+  background-color: #f4f3f6;
+  color: #b1b3b5;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 8px 6px;
+
+  span {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+`;
+
+const IconPlus = styled.div`
+  width: 20px;
+  height: 20px;
+  background: url('/icons/icon-plus.svg') center no-repeat;
+`;
+
 export const PaginationWrapper = styled.div`
   text-align: center;
   margin-top: 24px;
@@ -473,13 +496,20 @@ export const RenderDate = ({ item, location, isFillIcon = true }) => {
 export const Status = ({ item }) => {
   return (
     <StatusWrapper>
-      <StatusContent
-        className={` box-status-${item.status_id} ${
-          item.status_id != 1 && 'circle'
-        }`}
-      >
-        {item?.status_name}
-      </StatusContent>
+      {item.is_read && item.status_id == 1 ? (
+        <StatusUndefined>
+          <IconPlus />
+          <span>Chưa xác định</span>
+        </StatusUndefined>
+      ) : (
+        <StatusContent
+          className={` box-status-${item.status_id} ${
+            item.status_id != 1 && 'circle'
+          }`}
+        >
+          {item?.status_name}
+        </StatusContent>
+      )}
     </StatusWrapper>
   );
 };

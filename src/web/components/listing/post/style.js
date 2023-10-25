@@ -592,16 +592,27 @@ const SpecialJobTimeAndLocationItem = styled.div`
   font-size: 13px;
   line-height: 19.5px;
   color: #64646d;
+
+  white-space: nowrap;
+
+  &.location {
+    overflow: hidden;
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
 `;
 
 const SpecialJobTimeAndLocation = item => (
   <>
-    <SpecialJobTimeAndLocationItem>
+    <SpecialJobTimeAndLocationItem className="time">
       <img src="/icons/clock.svg" width={16} height={16} />
       <span>{item.publish_display}</span>
     </SpecialJobTimeAndLocationItem>
 
-    <SpecialJobTimeAndLocationItem>
+    <SpecialJobTimeAndLocationItem className="location">
       <img src="/icons/location.svg" width={16} height={16} />
       <span>{item.location}</span>
     </SpecialJobTimeAndLocationItem>

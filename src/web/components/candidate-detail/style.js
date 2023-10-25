@@ -469,12 +469,14 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
             onCopy={() => onCopy(detail.phone, 'Đã sao chép số điện thoại')}
           />
 
-          <Input
-            label="Email"
-            value={detail.email}
-            locked={!detail.is_paid}
-            onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
-          />
+          {detail.email && (
+            <Input
+              label="Email"
+              value={detail.email}
+              locked={!detail.is_paid}
+              onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
+            />
+          )}
         </ContactContent>
 
         <div className="buy-button">

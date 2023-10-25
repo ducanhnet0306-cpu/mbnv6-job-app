@@ -1,8 +1,13 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const StepWrapper = styled.div`
   display: flex;
   margin: 30px 0;
+
+  ${device.down.md`
+    margin: 0 0 30px 0;
+  `}
 `;
 
 export const StepContentWrapper = styled.div`
@@ -10,6 +15,10 @@ export const StepContentWrapper = styled.div`
   border-radius: 8px;
   background-color: var(--state-white);
   margin: auto;
+
+  ${device.down.md`
+    width: 100vw;
+  `}
 `;
 
 export const StepContent = styled.div`

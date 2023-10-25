@@ -84,6 +84,11 @@ export const JobTitle = styled.span`
   font-size: 15px;
   line-height: 23px;
   color: #010203;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   a::after {
     content: '';

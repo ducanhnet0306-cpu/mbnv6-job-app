@@ -209,7 +209,7 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
       <JobseekerHeader>
         <Avatar src={avatar} alt="avatar" />
         <span className="full-name">
-          {jobseeker?.full_name || self.full_name}
+          {jobseeker?.full_name || self.full_name || self.phone}
         </span>
       </JobseekerHeader>
 
