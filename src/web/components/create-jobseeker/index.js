@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
-  Divider,
   GroupWrapper,
   RequiredTip,
   StepButtonWrapper,
@@ -39,6 +38,7 @@ import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
+import { CloseIcon, ModalHeader } from '../job-apply/style';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -203,11 +203,12 @@ const InputRender = props => {
 };
 
 const formId = 'create-jobseeker';
-const CreateJobseekerStep = ({ jobConfig }) => {
+const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self },
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -229,12 +230,10 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   const [activeOption, setActiveOption] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [openAddEmail, setOpenAddEmail] = useState(false);
-  const [isUserExisted, setUserExisted] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
-  const [firstRender, setFirstRender] = useState(true);
   const [jobseeker, setJobseeker] = useState(null);
   const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
 
@@ -250,21 +249,10 @@ const CreateJobseekerStep = ({ jobConfig }) => {
   }, [has_experience]);
 
   useEffect(() => {
-    if (firstRender) {
-      setFirstRender(false);
-    } else {
-      if (isUserExisted) {
-        storage.removeCache(Constant.storageKey.open_password);
-        if (self) {
-          getJobseeker();
-        }
-      } else {
-        if (self) {
-          storage.setCache(Constant.storageKey.open_password, self.id);
-        }
-      }
+    if (self) {
+      getJobseeker();
     }
-  }, [isUserExisted, self]);
+  }, [self]);
 
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -383,8 +371,15 @@ const CreateJobseekerStep = ({ jobConfig }) => {
     <StepWrapper>
       <StepContentWrapper>
         <StepContent>
-          <h3 className="step-title">Tạo hồ sơ</h3>
-          <Divider />
+          <ModalHeader>
+            <span />
+            <h6>Tạo hồ sơ</h6>
+            {isMobile ? (
+              <CloseIcon onClick={() => router.back()} />
+            ) : (
+              <div></div>
+            )}
+          </ModalHeader>
           <p className="step-tip">{stepConfig.tip}</p>
 
           <form
@@ -420,6 +415,7 @@ const CreateJobseekerStep = ({ jobConfig }) => {
                     jobConfig={jobConfig}
                     openValidate={openValidate}
                     hiddenFields={hiddenFields}
+                    citiesConfig={citiesConfig}
                   />
                 ))}
               </Content>
@@ -481,7 +477,6 @@ const CreateJobseekerStep = ({ jobConfig }) => {
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           setDataAddPassword={onSetDataAddPassword}
-          setUserExisted={setUserExisted}
           self={self}
           dispatch={dispatch}
         />

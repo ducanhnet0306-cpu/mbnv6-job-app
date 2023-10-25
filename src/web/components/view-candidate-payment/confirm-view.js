@@ -54,7 +54,12 @@ const CheckboxWrapper = styled.div`
   }
 `;
 
-export const ConfirmViewModal = ({ onClose, onConfirm, quantity }) => {
+export const ConfirmViewModal = ({
+  onClose,
+  onConfirm,
+  quantity,
+  openConfirmView
+}) => {
   const onChange = e => {
     const checked = e.target.checked;
     storage.setCache(Constant.storageKey.hiddenConfirmViewCandidate, checked);
@@ -67,7 +72,8 @@ export const ConfirmViewModal = ({ onClose, onConfirm, quantity }) => {
 
   return (
     <Modal
-      isActive
+      isActive={openConfirmView}
+      isActiveSubModal={openConfirmView}
       setIsActive={v => (v ? onClose() : () => void 0)}
       mobileFull={false}
       cssBody={`

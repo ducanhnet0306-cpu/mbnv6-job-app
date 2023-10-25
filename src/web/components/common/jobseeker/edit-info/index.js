@@ -178,7 +178,8 @@ export const EditInfoModal = ({
   jobseeker,
   self,
   dispatch,
-  openEdit
+  openEdit,
+  citiesConfig
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
@@ -281,6 +282,7 @@ export const EditInfoModal = ({
                         control={control}
                         watch={watch}
                         hiddenFields={hiddenFields}
+                        citiesConfig={citiesConfig}
                       />
                     ))}
                   </BlockDetail>

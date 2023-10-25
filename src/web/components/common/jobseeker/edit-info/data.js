@@ -174,7 +174,7 @@ export const editInfoConfig = [
             id: 21,
             label: 'Tên nơi làm việc cũ',
             input_type: 'text',
-            is_required: true,
+            is_required: false,
             name: 'old_company',
             max_length: '150',
             is_max_length: true

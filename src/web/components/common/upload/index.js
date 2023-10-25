@@ -240,7 +240,7 @@ export const Upload = React.forwardRef((props, ref) => {
                     {files.length < maxFile && files.length == index + 1 && (
                       <UploadImage
                         onDrop={onDrop}
-                        maxFile={maxFile}
+                        maxFiles={maxFile}
                         maxSize={maxSize}
                         sizeMin={true}
                         ref={ref}
@@ -254,7 +254,7 @@ export const Upload = React.forwardRef((props, ref) => {
         ) : (
           <UploadImage
             onDrop={onDrop}
-            maxFile={maxFile}
+            maxFiles={maxFile}
             maxSize={maxSize}
             sizeMin={false}
             ref={ref}

@@ -150,7 +150,8 @@ const ListingBase = props => {
 
   const onViewMore = async () => {
     setLoading(true);
-    const params = { ...filters, offset, limit: Constant.pagination.limit };
+    const obj = { ...filters, offset, limit: Constant.pagination.limit };
+    const params = convertObjectToParam(obj);
     const resp = await getApiResp(classifiedServices.getClassifieds, params);
     if (resp?.items) {
       setOffset(offset + Constant.pagination.limit);
@@ -173,7 +174,7 @@ const ListingBase = props => {
       filterValuesResp &&
       filterValuesResp.key_query != currentFilterValues.key_query
     ) {
-      setOffset(Constant.pagination.offset);
+      setOffset(Constant.pagination.limit);
       const newUrl = getUrl(filterValuesResp);
       router.push(newUrl, undefined, { shallow: false, scroll: true });
     }

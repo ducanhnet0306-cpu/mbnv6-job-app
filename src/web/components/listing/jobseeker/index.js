@@ -56,7 +56,7 @@ export const JobseekerBox = ({ jobseeker, authorized, self }) => {
 
   const renderNoJobseeker = () => (
     <>
-      <h3 className="name">{self.full_name}</h3>
+      <h3 className="full-name">{self.full_name || self.phone}</h3>
       <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
     </>
   );
