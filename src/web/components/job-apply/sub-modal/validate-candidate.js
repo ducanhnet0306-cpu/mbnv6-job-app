@@ -249,6 +249,7 @@ const RenderPhone = ({
 
   const onCheckPhone = data => {
     checkPhoneExist(data.phone);
+    toast.success('Thêm số điện thoại thành công');
   };
 
   const onLoginSuccess = token => {
@@ -334,6 +335,8 @@ const RenderPhone = ({
       } else {
         registerUserByPhone(data, resp.data.otp_verify);
       }
+
+      toast.success('Thêm số điện thoại thành công');
     } else {
       setError('otp', { type: 'custom', message: resp.error.message });
     }
