@@ -31,7 +31,6 @@ const ModalDetail = ({
 
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
-  const [availableQuantity, setAvailableQuantity] = useState(0);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
 
   useEffect(() => {
@@ -145,7 +144,7 @@ const ModalDetail = ({
 
       {openConfirmView && (
         <ConfirmViewModal
-          quantity={availableQuantity}
+          quantity={totalView}
           onConfirm={viewCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
