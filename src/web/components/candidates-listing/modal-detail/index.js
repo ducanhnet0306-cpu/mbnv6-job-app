@@ -16,6 +16,7 @@ import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/pai
 import { CloseIcon, ModalHeader } from '@/components/job-apply/style';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
+import { toastUnimplementFeature } from '@/utils/common';
 
 const ModalDetail = ({
   citiesConfig,
@@ -105,7 +106,10 @@ const ModalDetail = ({
         <ModalFooter>
           <div className="buy-button">
             {detail.is_paid ? (
-              <Button variant={ButtonVariant.solidBlue}>
+              <Button
+                variant={ButtonVariant.solidBlue}
+                onClick={toastUnimplementFeature}
+              >
                 <img
                   alt=""
                   src="/icons/candidate-message.svg"
