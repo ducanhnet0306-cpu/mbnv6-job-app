@@ -14,6 +14,7 @@ import { ConfirmViewModal } from '../view-candidate-payment/confirm-view';
 import queryString from 'query-string';
 import { PaidInvoiceSuccessModal } from '../view-candidate-payment/paid-invoice-success';
 import { useRouter } from 'next/router';
+import { useAppContext } from '@/context';
 
 const CandidateDetail = ({
   citiesConfig,
@@ -23,6 +24,11 @@ const CandidateDetail = ({
   onReload
 }) => {
   const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
@@ -93,14 +99,17 @@ const CandidateDetail = ({
 
   return (
     <Container>
-      <Breadcrumb
-        data={[
-          { url: '/', name: 'Trang chủ' },
-          { url: '/candidates', name: 'Hồ sơ ứng viên' },
-          { url: `/candidates/${router.query.id}`, name: detail.full_name }
-        ]}
-        layoutStyle={Constant.layout.style.common}
-      />
+      {/* {!isMobile && (
+        <Breadcrumb
+          data={[
+            { url: '/', name: 'Trang chủ' },
+            { url: '/candidates', name: 'Hồ sơ ứng viên' },
+            { url: `/candidates/${router.query.id}`, name: detail.full_name }
+          ]}
+          layoutStyle={Constant.layout.style.common}
+        />
+      )} */}
+
       <CandidateDetailWrapper>
         <MobileHeader title="Hồ sơ ứng viên" />
 

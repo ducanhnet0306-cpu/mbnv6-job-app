@@ -186,3 +186,21 @@ export const UpdateStatus = styled.div`
     line-height: 20px;
   }
 `;
+
+export const MissingFieldBadge = styled.span`
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #bf1d28;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  pointer-events: none;
+`;

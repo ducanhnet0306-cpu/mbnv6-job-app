@@ -38,20 +38,27 @@ Candidates.config = {
 };
 
 Candidates.getInitialProps = async () => {
-  const jobConfigTask = getApiResp(commonServices.getCandidateFilter, null);
+  const jobFilterConfigTask = getApiResp(
+    commonServices.getCandidateFilter,
+    null
+  );
   const commonConfigTask = getCommonConfig();
   const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
 
-  const [jobConfig, commonConfig, filterConfig] = await Promise.all([
-    jobConfigTask,
-    commonConfigTask,
-    filterConfigTask
-  ]);
+  const [jobFilterConfig, commonConfig, filterConfig, jobConfig] =
+    await Promise.all([
+      jobFilterConfigTask,
+      commonConfigTask,
+      filterConfigTask,
+      jobConfigTask
+    ]);
   return {
     menuConfig: commonConfig.config,
-    jobConfig: jobConfig || {},
+    jobFilterConfig: jobFilterConfig || {},
     citiesConfig: commonConfig.cities,
-    filterConfig: filterConfig
+    filterConfig: filterConfig,
+    jobConfig: jobConfig
   };
 };
 

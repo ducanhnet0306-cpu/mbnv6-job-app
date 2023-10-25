@@ -25,6 +25,7 @@ const CoverContainer = styled.div`
 `;
 
 const defaultCatCss = css`
+  object-fit: none;
   content: url('/images/thumbnail-desktop.png');
   object-position: ${props =>
     `-${props.position?.x}px -${props.position?.y}px`};
@@ -37,6 +38,7 @@ const defaultCatCss = css`
 const CoverImg = styled.img`
   width: 100%;
   height: 100%;
+  object-fit: cover;
 
   ${props => !props.hasImg && defaultCatCss};
 `;

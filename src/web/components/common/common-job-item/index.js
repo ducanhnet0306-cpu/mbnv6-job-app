@@ -44,7 +44,9 @@ const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
                 )}
                 <span>{item.recruiter_name}</span>
               </RecruiterName>
-              <Salary>{item.price_display}</Salary>
+              <Salary>
+                {item.price_display ? item.price_display : 'Thỏa thuận'}
+              </Salary>
             </JobOverview>
             <RenderExtend className="pc-only" item={item} />
           </Content>

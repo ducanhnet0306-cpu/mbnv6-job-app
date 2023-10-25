@@ -8,7 +8,7 @@ import {
   PostSidebarWrapper,
   UserInfoWrapper
 } from './style';
-import { userServices } from '@/services';
+import { classifiedServices } from '@/services';
 import { Resources } from '@/resources';
 import { SplitLine } from '../common';
 import { Button, ButtonVariant } from '../common/form';
@@ -21,29 +21,25 @@ const PostSidebar = ({ detail }) => {
   const [openApply, setOpenApply] = useState(false);
 
   useEffect(() => {
-    if (detail.user_id > 0) {
-      getUserInfo(detail.user_id);
-    } else if (Object.keys(detail).length > 0) {
-      const contact = {
-        full_name: detail.contact_name,
-        phone: detail.phone,
-        post_hidden_microsite: true
-      };
-      setUserInfo(contact);
-    }
-  }, [detail.user_id]);
+    getDetailUser();
+    setShowPhone(false);
+  }, [detail]);
 
-  const getUserInfo = async id => {
+  const getDetailUser = async () => {
     const contact = {
       full_name: detail.contact_name,
       phone: detail.phone,
       post_hidden_microsite: true
     };
-    const resp = await userServices.getUserProfile({ id });
-    if (resp.success) {
-      setUserInfo({ ...resp.data });
+    if (!detail.is_anonymous && detail.user_id != 0) {
+      const res = await classifiedServices.getProfile({ id: detail.user_id });
+      if (res.success && detail.phone == res.data.phone) {
+        setUserInfo({ ...contact, ...res.data });
+      } else {
+        setUserInfo({ ...contact });
+      }
     } else {
-      setUserInfo(contact);
+      setUserInfo({ ...contact });
     }
   };
 
@@ -82,10 +78,12 @@ const PostSidebar = ({ detail }) => {
             bgrcolor="var(--cement-lighter)"
           />
 
-          <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
-            <img src="/icons/apply.svg" />
-            <span>Ứng tuyển ngay</span>
-          </Button>
+          {!detail.is_anonymous && (
+            <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
+              <img src="/icons/apply.svg" />
+              <span>Ứng tuyển ngay</span>
+            </Button>
+          )}
 
           {userInfo.phone && (
             <Button variant={ButtonVariant.outline} onClick={onShowPhone}>
@@ -113,17 +111,15 @@ const PostSidebar = ({ detail }) => {
       )}
 
       <PostSidebarMobileWrapper grouped={grouped}>
-        {detail.allow_message && <MessageButton>Nhắn tin</MessageButton>}
+        {/* {!detail.is_anonymous && <MessageButton>Nhắn tin</MessageButton>} */}
 
-        <ApplyButton onClick={onApply}>Ứng tuyển</ApplyButton>
-
-        {/* Luôn hiển thị nút "Gọi ngay", khi nào xong logic cho phép user
-        cấu hình contact method sẽ hiển thị theo logic. */}
-        {(true || detail.allow_call) && (
-          <CallButton order={grouped ? 3 : 1}>
-            <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
-          </CallButton>
+        {!detail.is_anonymous && (
+          <ApplyButton onClick={onApply}>Ứng tuyển</ApplyButton>
         )}
+
+        <CallButton order={grouped ? 3 : 1}>
+          <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
+        </CallButton>
       </PostSidebarMobileWrapper>
     </>
   );

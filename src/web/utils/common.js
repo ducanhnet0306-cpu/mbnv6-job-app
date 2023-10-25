@@ -319,7 +319,7 @@ export const toCommas = value => {
 
 /** Format số mục chưa hoàn thành để trở thành hồ sơ tốt. */
 export const getMissingFields = count => {
-  let missingFieldCount = null;
+  let missingFieldCount = '';
   if (count) {
     missingFieldCount = count >= 10 ? '' + count : '0' + count;
   }

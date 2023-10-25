@@ -20,7 +20,6 @@ export const Constant = {
     favorite_classifieds: 'favorite_classifieds',
     favorite_candidates: 'favorite_candidates',
     uid: 'user_uid',
-    open_password: 'open_password',
     data_reset_password: 'data_reset_password',
     agent_reset_password: 'agent_reset_password',
     hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes',

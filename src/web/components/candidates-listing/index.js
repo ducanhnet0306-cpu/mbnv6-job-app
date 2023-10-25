@@ -43,7 +43,7 @@ const CandidatesListing = props => {
     }
   } = useAppContext();
 
-  const { jobConfig, citiesConfig, filterConfig } = props;
+  const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
   const [params, setParams] = useState(defaultValue);
@@ -144,7 +144,7 @@ const CandidatesListing = props => {
       <SlickStyle />
 
       <CandidatesFilter
-        jobConfig={jobConfig}
+        jobConfig={jobFilterConfig}
         setParams={filter}
         params={params}
         citiesConfig={citiesConfig}
@@ -171,6 +171,7 @@ const CandidatesListing = props => {
               items={jobSeekers?.items}
               total={jobSeekers?.total}
               citiesConfig={citiesConfig}
+              jobFilterConfig={jobFilterConfig}
               jobConfig={jobConfig}
               onViewMore={onViewMore}
               authorized={authorized}

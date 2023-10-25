@@ -23,7 +23,7 @@ const InputSelectWrapper = styled.div`
   ${props => props.isDisable && 'pointer-events: none;'}
 `;
 
-const IconWrapper = styled.button`
+const IconWrapper = styled.button.attrs({ type: 'button' })`
   border: 0;
   cursor: pointer;
   width: 44px;
