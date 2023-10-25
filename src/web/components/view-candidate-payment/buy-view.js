@@ -5,7 +5,7 @@ import { numberOnly, numberWithDots } from '@/utils/common';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import styled, { css } from 'styled-components';
-import Modal from '@/components/common/modal';
+import Modal, { ModalFooter } from '@/components/common/modal';
 import { useRouter } from 'next/router';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
@@ -212,20 +212,6 @@ const DecreaseButton = styled(StyledButton)`
 
 const IncreaseButton = styled(StyledButton)`
   background: url('/icons/plus.svg') center no-repeat;
-`;
-
-const ModalFooter = styled.div`
-  height: 76px;
-  box-shadow: 0px 1px 4px 0px #00000033;
-  padding: 8px 8px 24px 8px;
-  border-radius: 0 0 16px 16px;
-
-  ${device.down.lg`
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    border-radius: 0;
-  `}
 `;
 
 const PaymentSuccess = styled.div`
