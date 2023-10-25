@@ -142,6 +142,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     return item;
   };
 
+  const getContractType = name => {
+    let item = jobConfig[name]?.find(
+      ele => ele.id == detailRecruiter.jobseeker?.contract_type
+    )?.name;
+
+    return item;
+  };
+
   const copyPhoneNumber = phone => {
     navigator.clipboard.writeText(phone);
     setActiveCopyPhone(true);
@@ -149,6 +157,10 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       setActiveCopyPhone(false);
     }, 500);
   };
+
+  console.log('jobConfig: ', jobConfig);
+  console.log('ninh: ', detailRecruiter.jobseeker?.contract_type > 0);
+  console.log('detailRecruiter.jobseeker?.contract_type: ', detailRecruiter);
 
   return (
     <CandidateDetailWrapper>
@@ -273,11 +285,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               </InfoTitleWrapper>
               <TagsWrapper>
                 <span className="tag-item">
-                  {
-                    jobConfig?.job_contract_type?.[
-                      detailRecruiter.jobseeker?.contract_type
-                    ]?.name
-                  }
+                  {getContractType('job_contract_type')}
                 </span>
               </TagsWrapper>
             </InfoDetailItemWrapper>
