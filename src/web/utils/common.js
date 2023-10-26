@@ -211,14 +211,6 @@ export const convertNumberToLetter = v => {
 };
 
 export const getCandidateStatus = is_ready => {
-  // TODO: Hiển thị đúng trạng thái ứng viên
-  return {
-    id: 1,
-    name: 'Sẵn sàng đi làm ngay',
-    color: '#23A95D',
-    icon: '/icons/candidate-status-already.svg'
-  };
-
   if (is_ready === true)
     return {
       id: 1,
@@ -230,9 +222,9 @@ export const getCandidateStatus = is_ready => {
   if (is_ready === false)
     return {
       id: 2,
-      name: 'Tôi cần thời gian chuẩn bị',
-      color: '#23A95D',
-      icon: '/icons/candidate-status-already.svg'
+      name: 'Cần thời gian chuẩn bị',
+      color: '#60B4CF',
+      icon: '/icons/candidate-status-not-ready.svg'
     };
 
   return {};

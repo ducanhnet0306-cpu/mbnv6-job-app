@@ -47,7 +47,7 @@ const Jobseeker = props => {
 
   useEffect(() => {
     if (self) {
-      const dataResetPassword = storage.removeCache(
+      const dataResetPassword = storage.getCache(
         Constant.storageKey.data_reset_password
       );
       if (dataResetPassword && self.id === dataResetPassword.id) {

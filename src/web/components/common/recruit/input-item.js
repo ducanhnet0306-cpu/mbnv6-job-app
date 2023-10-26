@@ -9,8 +9,10 @@ export const InputItem = ({
   errors,
   register,
   hiddenFields,
+  activeNoExperience,
   jobConfig,
-  control
+  control,
+  clearErrors
 }) => {
   const [options, setOptions] = useState([]);
 
@@ -28,13 +30,23 @@ export const InputItem = ({
       options = item.options;
     }
 
-    if (hiddenFields) {
+    if (Object.values(hiddenFields).length > 0) {
       const hiddenIds = hiddenFields[item.name] || [];
       setOptions(options.filter(i => !hiddenIds.includes(i.id)));
     } else {
       setOptions(options);
     }
   }, [hiddenFields, jobConfig]);
+
+  useEffect(() => {
+    if (Object.values(activeNoExperience).length > 0) {
+      setValue(
+        Object.keys(activeNoExperience)[0],
+        activeNoExperience.experience
+      );
+      clearErrors(Object.keys(activeNoExperience)[0]);
+    }
+  }, [activeNoExperience]);
 
   const handleClick = selectedItem => {
     const formValue = selectedItem.hasOwnProperty('value')
