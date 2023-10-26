@@ -30,7 +30,7 @@ export const InputItem = ({
       options = item.options;
     }
 
-    if (Object.values(hiddenFields).length > 0) {
+    if (hiddenFields) {
       const hiddenIds = hiddenFields[item.name] || [];
       setOptions(options.filter(i => !hiddenIds.includes(i.id)));
     } else {
@@ -39,7 +39,7 @@ export const InputItem = ({
   }, [hiddenFields, jobConfig]);
 
   useEffect(() => {
-    if (Object.values(activeNoExperience).length > 0) {
+    if (activeNoExperience && Object.values(activeNoExperience).length > 0) {
       setValue(
         Object.keys(activeNoExperience)[0],
         activeNoExperience.experience
