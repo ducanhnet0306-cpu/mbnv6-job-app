@@ -15,6 +15,7 @@ export const Profile = styled.div`
 export const ProfileInfo = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
   max-width: calc(100% - 48px - 24px - 16px);
 

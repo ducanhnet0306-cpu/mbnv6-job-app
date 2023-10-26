@@ -24,6 +24,7 @@ import {
 import { Button, ButtonVariant, Switch } from '../../form';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
+import { WarningAddField } from '@/components/listing/jobseeker/style';
 
 const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
   const candidateStatus = getCandidateStatus(jobseeker.is_ready);
@@ -85,11 +86,16 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
 
-                {jobseeker.is_satisfied && (
+                {jobseeker.is_satisfied ? (
                   <GoodCandidate>
                     <span className="icon" />
                     <span className="name">Hồ sơ tốt</span>
                   </GoodCandidate>
+                ) : (
+                  <WarningAddField>
+                    <span className="icon" />
+                    <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
+                  </WarningAddField>
                 )}
               </BadgeWrapper>
 
