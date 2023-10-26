@@ -52,11 +52,17 @@ const RenderCandidatePCView = ({
             </CandidateInfoWrapper>
 
             <ClassifiedWrapper>
-              <IconClassified />
-              <ClassifiedContent>
-                <span className="mbn">Muaban.net - </span>
-                <Link href={item.classified_url}>{item.classified_title}</Link>
-              </ClassifiedContent>
+              {item.classified_url && (
+                <>
+                  <IconClassified />
+                  <ClassifiedContent>
+                    <span className="mbn">Muaban.net - </span>
+                    <Link href={item.classified_url}>
+                      {item.classified_title}
+                    </Link>
+                  </ClassifiedContent>
+                </>
+              )}
             </ClassifiedWrapper>
 
             <JobWrapper>

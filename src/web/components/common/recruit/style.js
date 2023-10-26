@@ -69,8 +69,20 @@ export const InputPlaceholder = styled.div`
     color: red;
     margin-left: 2px;
   }
-  &.disable {
+  &.disabled {
     color: #212325;
+  }
+
+  .verified {
+    padding: 4px;
+    margin-left: 4px;
+    background-color: #078959;
+    color: var(--state-white);
+    border-radius: 4px;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 15px;
   }
 `;
 
@@ -84,8 +96,10 @@ export const Input = styled.input`
   background-color: transparent;
   padding-right: 40px;
   text-overflow: ellipsis;
-  &.disable {
-    color: #b1b3b5;
+  &:disabled {
+    color: #000;
+    cursor: not-allowed;
+    background-color: #f4f3f6;
   }
   ${device.down.lg`
     font-size: 14px;
@@ -114,6 +128,7 @@ const InputItemDetailWrapper = styled.div`
   font-size: 14px;
   font-weight: 400;
   line-height: 21px;
+  pointer-events: ${props => (props.disable ? 'none' : 'all')};
 
   &:hover {
     background: #edf8fc;
@@ -141,12 +156,13 @@ export const Title = styled.div`
 `;
 
 export const InputItemDetail = props => {
-  const { item, handleClick, active } = props;
+  const { item, handleClick, active, disable } = props;
 
   return (
     <InputItemDetailWrapper
       className={active && 'active'}
       onClick={handleClick}
+      disable={disable}
     >
       {item.name}
     </InputItemDetailWrapper>

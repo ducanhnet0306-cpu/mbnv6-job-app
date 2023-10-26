@@ -135,7 +135,11 @@ const CandidatesListing = props => {
   };
 
   const onBuyView = () => {
-    setOpenBuyView(true);
+    if (authorized) {
+      setOpenBuyView(true);
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
   };
 
   const filter = data => {
