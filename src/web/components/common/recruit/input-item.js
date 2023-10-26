@@ -15,6 +15,7 @@ export const InputItem = ({
   clearErrors
 }) => {
   const [options, setOptions] = useState([]);
+  const [disable, setDisable] = useState(false);
 
   const formValue = useWatch({ name: item.name, control });
 
@@ -39,12 +40,24 @@ export const InputItem = ({
   }, [hiddenFields, jobConfig]);
 
   useEffect(() => {
-    if (activeNoExperience && Object.values(activeNoExperience).length > 0) {
+    if (activeNoExperience && activeNoExperience.experience) {
       setValue(
         Object.keys(activeNoExperience)[0],
         activeNoExperience.experience
       );
+
+      if (item.name == Constant.input_name.experience) {
+        setDisable(true);
+      }
       clearErrors(Object.keys(activeNoExperience)[0]);
+    } else {
+      setValue(
+        Object.keys(activeNoExperience)[0],
+        activeNoExperience.experience
+      );
+      if (item.name == Constant.input_name.experience) {
+        setDisable(false);
+      }
     }
   }, [activeNoExperience]);
 
@@ -90,6 +103,7 @@ export const InputItem = ({
             item={child}
             handleClick={() => handleClick(child)}
             active={getIsActive(child)}
+            disable={disable}
           />
         ))}
       </InputItemWrapper>

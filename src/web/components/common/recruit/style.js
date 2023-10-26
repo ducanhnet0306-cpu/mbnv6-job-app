@@ -128,6 +128,7 @@ const InputItemDetailWrapper = styled.div`
   font-size: 14px;
   font-weight: 400;
   line-height: 21px;
+  pointer-events: ${props => (props.disable ? 'none' : 'all')};
 
   &:hover {
     background: #edf8fc;
@@ -155,12 +156,13 @@ export const Title = styled.div`
 `;
 
 export const InputItemDetail = props => {
-  const { item, handleClick, active } = props;
+  const { item, handleClick, active, disable } = props;
 
   return (
     <InputItemDetailWrapper
       className={active && 'active'}
       onClick={handleClick}
+      disable={disable}
     >
       {item.name}
     </InputItemDetailWrapper>

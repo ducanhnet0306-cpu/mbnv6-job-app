@@ -188,6 +188,7 @@ export const EditInfoModal = ({
   const [openAddEmail, setOpenAddEmail] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
+  const [activeNoExperience, setActiveNoExperience] = useState({});
 
   const {
     handleSubmit,
@@ -208,6 +209,19 @@ export const EditInfoModal = ({
       setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
+    }
+  }, [has_experience]);
+
+  useEffect(() => {
+    if (has_experience?.toString() === 'false') {
+      const noExperienceId = 601;
+      setActiveNoExperience({
+        experience: noExperienceId
+      });
+    } else {
+      setActiveNoExperience({
+        experience: ''
+      });
     }
   }, [has_experience]);
 
@@ -236,6 +250,8 @@ export const EditInfoModal = ({
       toast.error(resp.error.message);
     }
   };
+
+  console.log('ninh1');
 
   return (
     <>
@@ -282,6 +298,7 @@ export const EditInfoModal = ({
                         control={control}
                         watch={watch}
                         hiddenFields={hiddenFields}
+                        activeNoExperience={activeNoExperience}
                         citiesConfig={citiesConfig}
                       />
                     ))}
