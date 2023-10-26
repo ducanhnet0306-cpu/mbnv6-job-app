@@ -33,6 +33,12 @@ const ModalContent = styled.div`
   background-clip: padding-box;
   outline: 0px;
   border-radius: 16px;
+
+  ${device.down.md`
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  `}
 `;
 
 const ModalInputWrapper = styled.div`
@@ -42,6 +48,7 @@ const ModalInputWrapper = styled.div`
 
   ${device.down.lg`
     padding: 16px 12px;
+    height: 70vh;
   `}
 `;
 

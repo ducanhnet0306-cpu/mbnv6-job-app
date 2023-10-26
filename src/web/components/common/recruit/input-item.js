@@ -51,10 +51,7 @@ export const InputItem = ({
       }
       clearErrors(Object.keys(activeNoExperience)[0]);
     } else {
-      setValue(
-        Object.keys(activeNoExperience)[0],
-        activeNoExperience.experience
-      );
+      setValue(Constant.input_name.experience, '');
       if (item.name == Constant.input_name.experience) {
         setDisable(false);
       }
