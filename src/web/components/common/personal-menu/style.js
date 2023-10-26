@@ -186,9 +186,7 @@ const RenderInfo = ({ location, getJobNames, jobseeker }) => {
 
 export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
   const router = useRouter();
-
-  const avatar =
-    jobseeker?.avatar || self.image_url || Resources.images.defaultAvatar;
+  const avatar = self?.image_url || Resources.images.defaultAvatar;
 
   const location =
     jobseeker?.district_id > 0
@@ -208,9 +206,7 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
     <JobseekerWrapper>
       <JobseekerHeader>
         <Avatar src={avatar} alt="avatar" />
-        <span className="full-name">
-          {jobseeker?.full_name || self.full_name || self.phone}
-        </span>
+        <span className="full-name">{self?.full_name || self.phone}</span>
       </JobseekerHeader>
 
       <JobseekerContent onClick={onViewProfile}>
