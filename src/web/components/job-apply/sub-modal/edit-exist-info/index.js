@@ -225,6 +225,7 @@ export const EditExistInfoModal = ({
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
+          maxOption={5}
         />
       )}
     </>
