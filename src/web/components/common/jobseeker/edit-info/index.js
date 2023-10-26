@@ -251,8 +251,6 @@ export const EditInfoModal = ({
     }
   };
 
-  console.log('ninh1');
-
   return (
     <>
       <Modal

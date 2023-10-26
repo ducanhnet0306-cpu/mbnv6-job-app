@@ -175,7 +175,6 @@ export const EditExistInfoModal = ({
   };
 
   const onSaveAndApply = async data => {
-    console.log('data: ', data);
     setLoading(true);
     const resp = await jobseekerServices.edit(data);
     setLoading(false);
