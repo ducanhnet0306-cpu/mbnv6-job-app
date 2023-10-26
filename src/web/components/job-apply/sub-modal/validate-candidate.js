@@ -348,6 +348,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      toast.success('Thêm số điện thoại thành công');
       setValueForm(item.name, data.phone);
       clearErrorsForm(item.name);
       await getSelf();
@@ -368,6 +369,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      toast.success('Thêm số điện thoại thành công');
       setTriggerCaptcha(true);
       setValueForm(item.name, data.phone);
       onLoginSuccess(resp.data.access_token);

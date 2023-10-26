@@ -4,7 +4,8 @@ import {
   getCandidateStatus,
   numberWithDots,
   salaryFormat,
-  toVnDate
+  toVnDate,
+  toastUnimplementFeature
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
@@ -481,7 +482,10 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
 
         <div className="buy-button">
           {detail.is_paid ? (
-            <Button variant={ButtonVariant.solidBlue}>
+            <Button
+              variant={ButtonVariant.solidBlue}
+              onClick={toastUnimplementFeature}
+            >
               <img
                 alt=""
                 src="/icons/candidate-message.svg"

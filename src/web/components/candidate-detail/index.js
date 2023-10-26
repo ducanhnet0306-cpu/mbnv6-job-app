@@ -99,7 +99,7 @@ const CandidateDetail = ({
 
   return (
     <Container>
-      {/* {!isMobile && (
+      {!isMobile && (
         <Breadcrumb
           data={[
             { url: '/', name: 'Trang chủ' },
@@ -108,7 +108,7 @@ const CandidateDetail = ({
           ]}
           layoutStyle={Constant.layout.style.common}
         />
-      )} */}
+      )}
 
       <CandidateDetailWrapper>
         <MobileHeader title="Hồ sơ ứng viên" />

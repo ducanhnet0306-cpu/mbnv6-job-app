@@ -236,6 +236,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const { counter, resetCounter } = useCountdown(3);
   const [jobseeker, setJobseeker] = useState(null);
   const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
+  const [activeNoExperience, setActiveNoExperience] = useState({});
 
   const has_experience = watch('has_experience');
 
@@ -245,6 +246,19 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
       setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
+    }
+  }, [has_experience]);
+
+  useEffect(() => {
+    if (has_experience?.toString() === 'false') {
+      const noExperienceId = 601;
+      setActiveNoExperience({
+        experience: noExperienceId
+      });
+    } else {
+      setActiveNoExperience({
+        experience: ''
+      });
     }
   }, [has_experience]);
 
@@ -415,6 +429,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                     jobConfig={jobConfig}
                     openValidate={openValidate}
                     hiddenFields={hiddenFields}
+                    activeNoExperience={activeNoExperience}
                     citiesConfig={citiesConfig}
                   />
                 ))}

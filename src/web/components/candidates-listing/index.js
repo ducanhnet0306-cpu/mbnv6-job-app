@@ -55,6 +55,7 @@ const CandidatesListing = props => {
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
+  const [invoiceId, setInvoiceId] = useState(0);
 
   useEffect(() => {
     if (jobSeekers?.items.length == 0) {
@@ -67,12 +68,25 @@ const CandidatesListing = props => {
   useEffect(() => {
     if (location.hash) {
       const data = queryString.parse(location.hash, { parseNumbers: true });
+      if (data.invoice_id) {
+        setInvoiceId(data.invoice_id);
+        delete data.invoice_id;
+      }
       setParams(data);
       getJobSeekers(data);
     } else {
       getJobSeekers(params);
     }
   }, []);
+
+  useEffect(() => {
+    // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
+    // check lại phần payment.
+    if (authorized && invoiceId) {
+      checkPayment(invoiceId);
+      setInvoiceId(0);
+    }
+  }, [authorized, invoiceId]);
 
   const getJobSeekers = async data => {
     const resp = await jobseekerServices.getJobSeekers(data);
@@ -113,19 +127,11 @@ const CandidatesListing = props => {
     }
   };
 
-  const onRemovePaidInvoiceSuccess = () => {
-    const hash = queryString.parse(location.hash, { parseNumbers: true });
-    delete hash.invoice_id;
-    router.replace(location.pathname, null, { shallow: true });
-  };
-
   const checkPayment = async invoice_id => {
     const resp = await invoiceServices.getInvoice({ id: invoice_id });
     if (resp.success && resp.data.is_paid) {
       setOpenPaidInvoiceSuccess(true);
     }
-
-    onRemovePaidInvoiceSuccess();
   };
 
   const onBuyView = () => {
@@ -176,7 +182,6 @@ const CandidatesListing = props => {
               onViewMore={onViewMore}
               authorized={authorized}
               getTotalView={getTotalView}
-              checkPayment={checkPayment}
               onBuyView={onBuyView}
               totalView={totalView}
               openPaidInvoiceSuccess={openPaidInvoiceSuccess}

@@ -9,13 +9,33 @@ export const HomeSearchWrapper = styled.div`
   background: url(${props => props.cover}) no-repeat;
   background-size: 100%;
 
-  ${device.down.xl`
-    height: 293px;
-  `}
+  @media only screen and (max-width: 1075px) and (min-width: 991px) {
+    height: 250px;
+  }
 
-  ${device.down.xxl`
-    height: 338px;
-  `}
+  @media only screen and (max-width: 1280px) and (min-width: 1076px) {
+    height: 280px;
+  }
+
+  @media only screen and (max-width: 1440px) and (min-width: 1281px) {
+    height: 320px;
+  }
+
+  @media only screen and (max-width: 1650px) and (min-width: 1441px) {
+    height: 360px;
+  }
+
+  @media only screen and (max-width: 1881px) and (min-width: 1651px) {
+    height: 420px;
+  }
+
+  @media only screen and (max-width: 2200px) and (min-width: 1881px) {
+    height: 500px;
+  }
+
+  @media only screen and (max-width: 2560px) and (min-width: 2201px) {
+    height: 585px;
+  }
 
   @media (max-width: ${size.lg}px) {
     height: 380px;
