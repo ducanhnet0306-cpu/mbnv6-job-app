@@ -21,7 +21,8 @@ const CandidateDetail = ({
   detail,
   jobConfig,
   authorized,
-  onReload
+  onReload,
+  totalView
 }) => {
   const router = useRouter();
   const {
@@ -93,7 +94,7 @@ const CandidateDetail = ({
     });
     if (resp.success) {
       onReload();
-      toast.success('Hồ sơ đã hiển thị trong danh sách');
+      toast.success('Mở khóa thông tin liên hệ thành công');
     }
   };
 
@@ -132,6 +133,7 @@ const CandidateDetail = ({
         <BuyViewModal
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại hồ sơ"
+          totalView={totalView}
         />
       )}
 

@@ -101,6 +101,7 @@ const CandidateListing = ({
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại danh sách"
           successCallback={getTotalView}
+          totalView={totalView}
         />
       )}
 

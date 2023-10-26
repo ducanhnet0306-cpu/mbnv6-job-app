@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  ButtonWrapper,
   CandidateContent,
   CandidateDetailWrapper,
   LeftColumn,
@@ -73,7 +74,7 @@ const ModalDetail = ({
     if (resp.success) {
       getDetail(user_id);
       onReload();
-      toast.success('Hồ sơ đã hiển thị trong danh sách');
+      toast.success('Mở khóa thông tin liên hệ thành công');
     }
   };
 
@@ -99,18 +100,33 @@ const ModalDetail = ({
         <ModalFooter>
           <div className="buy-button">
             {detail.is_paid ? (
-              <Button
-                variant={ButtonVariant.solidBlue}
-                onClick={toastUnimplementFeature}
-              >
-                <img
-                  alt=""
-                  src="/icons/candidate-message.svg"
-                  width={20}
-                  height={20}
-                />
-                <span>Nhắn tin</span>
-              </Button>
+              <ButtonWrapper>
+                <Button
+                  variant={ButtonVariant.outline}
+                  onClick={toastUnimplementFeature}
+                >
+                  <img
+                    alt=""
+                    src="/icons/message-solid-blue.svg"
+                    width={20}
+                    height={20}
+                  />
+                  <span>Nhắn tin</span>
+                </Button>
+
+                <Button
+                  variant={ButtonVariant.solidBlue}
+                  onClick={toastUnimplementFeature}
+                >
+                  <img
+                    alt=""
+                    src="/icons/phone-white.svg"
+                    width={20}
+                    height={20}
+                  />
+                  <span>Gọi ngay</span>
+                </Button>
+              </ButtonWrapper>
             ) : (
               <Button
                 variant={ButtonVariant.solidBlue}
@@ -122,7 +138,7 @@ const ModalDetail = ({
                   width={20}
                   height={20}
                 />
-                <span>Mua hồ sơ</span>
+                <span>Mở khóa hồ sơ</span>
               </Button>
             )}
           </div>
@@ -134,6 +150,7 @@ const ModalDetail = ({
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại hồ sơ"
           successCallback={onReload}
+          totalView={totalView}
         />
       )}
 

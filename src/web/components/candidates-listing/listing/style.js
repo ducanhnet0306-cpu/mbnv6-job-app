@@ -42,6 +42,15 @@ const TotalView = styled.div`
   align-items: center;
   gap: 4px;
 
+  .buy-view {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #d93843;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
   .available {
     display: flex;
     gap: 8px;
@@ -49,15 +58,6 @@ const TotalView = styled.div`
 
     span {
       font-weight: 700;
-    }
-
-    .buy-view {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 21px;
-      color: #d93843;
-      cursor: pointer;
-      text-decoration: underline;
     }
   }
 
@@ -70,15 +70,6 @@ const TotalView = styled.div`
       font-weight: 400;
       line-height: 21px;
       color: var(--default);
-    }
-
-    .buy-view {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 21px;
-      color: #d93843;
-      cursor: pointer;
-      text-decoration: underline;
     }
   }
 
@@ -453,20 +444,17 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
           <div>
             Bạn còn <span>{totalView} lượt </span>xem hồ sơ
           </div>
-          {' - '}
-          <span className="buy-view" onClick={onBuyView}>
-            Mua thêm
-          </span>
         </div>
       ) : (
         <div className="need-buy">
           <span className="title">Hết lượt xem hồ sơ</span>
-          {' - '}
-          <span className="buy-view" onClick={onBuyView}>
-            Mua ngay
-          </span>
         </div>
       )}
+
+      {' - '}
+      <span className="buy-view" onClick={onBuyView}>
+        Mua ngay
+      </span>
     </TotalView>
   );
 };

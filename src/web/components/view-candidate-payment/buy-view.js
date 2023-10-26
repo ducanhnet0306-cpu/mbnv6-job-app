@@ -55,13 +55,25 @@ const ModalContent = styled.div`
   flex-direction: column;
   gap: 16px;
 
-  p.desc {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 
-    padding-bottom: 4px;
-    border-bottom: solid 1px #ecedef;
+    p.desc {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+
+      padding-bottom: 4px;
+      border-bottom: solid 1px #ecedef;
+    }
+
+    .content {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+    }
   }
 `;
 
@@ -234,9 +246,24 @@ const PaymentSuccess = styled.div`
   img {
     margin-bottom: 24px;
   }
+
+  .title_decs {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+
+    span {
+      font-weight: 700;
+    }
+  }
 `;
 
-export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
+export const BuyViewModal = ({
+  onClose,
+  backButtonTitle,
+  successCallback,
+  totalView
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -357,12 +384,17 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
       <div className="close-button">
         <CloseIcon onClick={onClose} />
       </div>
-      <h3>Thanh toán thành công {quantity} lượt</h3>
+      <h3>Mua lượt xem thành công</h3>
       <img alt="payment success" src="/images/payment-success.png" />
 
-      <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
+      <div className="title_decs">
+        Bạn có <span>{totalView} lượt xem</span> có thể sử dụng
+        <br />
+        để mở khóa thông tin liên hệ
+      </div>
+      {/* <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
         {backButtonTitle}
-      </Button>
+      </Button> */}
     </PaymentSuccess>
   );
 
@@ -375,9 +407,13 @@ export const BuyViewModal = ({ onClose, backButtonTitle, successCallback }) => {
       </ModalHeader>
 
       <ModalContent>
-        <p className="desc">
-          Hồ sơ đã mua sẽ hiển thị 30 ngày tại danh sách hồ sơ của bạn
-        </p>
+        <div className="title">
+          <p className="content">Cần có lượt xem để mở khóa hồ sơ.</p>
+          <p className="desc">
+            Hồ sơ đã mua sẽ hiển thị 30 ngày trong mục{' '}
+            <span>Quản lý ứng viên</span> của bạn
+          </p>
+        </div>
 
         <ViewList>
           {displayServices?.map(service => (
