@@ -84,6 +84,7 @@ const ButtonContentWrapper = styled(Container)`
     position: absolute;
     display: ${props => (props.more ? 'unset' : 'none')};
     height: 95px;
+    left: 0;
     top: ${props => (props.more ? '-95px' : '0')};
     background-color: rgba(251, 251, 254, 0.7);
   }
