@@ -12,7 +12,8 @@ import { useAppContext } from '@/context';
 
 const pinnedBottomCss = css`
   ${device.down.lg`
-  height: 480px;
+  height: calc(480px + 73px);
+  width: 100vw;
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
 `}
@@ -54,6 +55,7 @@ const ModalContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow-y: auto;
 
   .title {
     display: flex;
