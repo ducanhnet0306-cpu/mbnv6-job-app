@@ -147,6 +147,7 @@ export const InfoContent = styled.div`
 export const TagsWrapper = styled.div`
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
   width: 100%;
 
   .tag-item {

@@ -142,6 +142,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     return item;
   };
 
+  const getContractType = name => {
+    let item = jobConfig[name]?.find(
+      ele => ele.id == detailRecruiter.jobseeker?.contract_type
+    )?.name;
+
+    return item;
+  };
+
   const copyPhoneNumber = phone => {
     navigator.clipboard.writeText(phone);
     setActiveCopyPhone(true);
@@ -263,57 +271,61 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             </TagsWrapper>
           </InfoDetailItemWrapper>
         </InfoDetailWrapper>
-        <InfoDetailWrapper>
-          <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
 
-          {detailRecruiter.jobseeker?.contract_type > 0 && (
-            <InfoDetailItemWrapper>
-              <InfoTitleWrapper>
-                <span className="title">Loại hình công việc</span>
-              </InfoTitleWrapper>
-              <TagsWrapper>
-                <span className="tag-item">
-                  {
-                    jobConfig?.job_contract_type?.[
-                      detailRecruiter.jobseeker?.contract_type
-                    ]?.name
-                  }
-                </span>
-              </TagsWrapper>
-            </InfoDetailItemWrapper>
-          )}
+        {!detailRecruiter.jobseeker?.contract_type &&
+        !detailRecruiter.jobseeker?.max_salary &&
+        !detailRecruiter.jobseeker?.benefits ? (
+          ''
+        ) : (
+          <InfoDetailWrapper>
+            <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
 
-          {detailRecruiter.jobseeker?.max_salary > 0 && (
-            <InfoDetailItemWrapper>
-              <InfoTitleWrapper>
-                <span className="title">Mức lương mong muốn</span>
-              </InfoTitleWrapper>
-              <InfoContent>
-                <span className="content">
-                  {salaryFormat(
-                    detailRecruiter.jobseeker?.min_salary,
-                    detailRecruiter.jobseeker?.max_salary
-                  )}
-                </span>
-              </InfoContent>
-              <LineHR />
-            </InfoDetailItemWrapper>
-          )}
+            {detailRecruiter.jobseeker?.contract_type > 0 && (
+              <InfoDetailItemWrapper>
+                <InfoTitleWrapper>
+                  <span className="title">Loại hình công việc</span>
+                </InfoTitleWrapper>
+                <TagsWrapper>
+                  <span className="tag-item">
+                    {getContractType('job_contract_type')}
+                  </span>
+                </TagsWrapper>
+              </InfoDetailItemWrapper>
+            )}
 
-          {detailRecruiter.jobseeker?.benefits && (
-            <InfoDetailItemWrapper>
-              <InfoTitleWrapper>
-                <span className="title">Quyền lợi mong muốn</span>
-              </InfoTitleWrapper>
-              <InfoContent>
-                <span className="content">
-                  {detailRecruiter.jobseeker?.benefits}
-                </span>
-              </InfoContent>
-              <LineHR />
-            </InfoDetailItemWrapper>
-          )}
-        </InfoDetailWrapper>
+            {detailRecruiter.jobseeker?.max_salary > 0 && (
+              <InfoDetailItemWrapper>
+                <InfoTitleWrapper>
+                  <span className="title">Mức lương mong muốn</span>
+                </InfoTitleWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {salaryFormat(
+                      detailRecruiter.jobseeker?.min_salary,
+                      detailRecruiter.jobseeker?.max_salary
+                    )}
+                  </span>
+                </InfoContent>
+                <LineHR />
+              </InfoDetailItemWrapper>
+            )}
+
+            {detailRecruiter.jobseeker?.benefits && (
+              <InfoDetailItemWrapper>
+                <InfoTitleWrapper>
+                  <span className="title">Quyền lợi mong muốn</span>
+                </InfoTitleWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {detailRecruiter.jobseeker?.benefits}
+                  </span>
+                </InfoContent>
+                <LineHR />
+              </InfoDetailItemWrapper>
+            )}
+          </InfoDetailWrapper>
+        )}
+
         {detailRecruiter.jobseeker?.has_experience && (
           <>
             <InfoDetailWrapper>

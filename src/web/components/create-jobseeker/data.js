@@ -169,7 +169,7 @@ export const createJobseekerConfig = [
               id: 21,
               label: 'Tên nơi làm việc cũ',
               input_type: 'text',
-              is_required: true,
+              is_required: false,
               name: 'old_company',
               max_length: '150',
               is_max_length: true
@@ -178,7 +178,7 @@ export const createJobseekerConfig = [
               id: 22,
               label: 'Chức vụ ',
               input_type: 'option_api',
-              is_required: true,
+              is_required: false,
               name: 'old_position',
               dataSources: {
                 from: Constant.dataSources.job_config,
@@ -190,7 +190,7 @@ export const createJobseekerConfig = [
               id: 23,
               label: 'Bạn phụ trách gì ở công việc này?',
               input_type: 'text',
-              is_required: true,
+              is_required: false,
               name: 'old_job_description',
               max_length: '200',
               is_max_length: true
