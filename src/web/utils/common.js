@@ -219,13 +219,14 @@ export const getCandidateStatus = is_ready => {
       icon: '/icons/candidate-status-already.svg'
     };
 
-  if (is_ready === false)
-    return {
-      id: 2,
-      name: 'Cần thời gian chuẩn bị',
-      color: '#60B4CF',
-      icon: '/icons/candidate-status-not-ready.svg'
-    };
+  //----Tạm thời ẩn đi
+  // if (is_ready === false)
+  //   return {
+  //     id: 2,
+  //     name: 'Cần thời gian chuẩn bị',
+  //     color: '#60B4CF',
+  //     icon: '/icons/candidate-status-not-ready.svg'
+  //   };
 
   return {};
 };

@@ -37,15 +37,13 @@ export const LineHR = styled.div`
 export const SearchContainer = styled.div`
   width: 100%;
   position: absolute;
-  top: 56px;
+  top: ${props => (props.isListing ? '50px' : '56px')};
   left: 0;
   background-color: white;
   border-top: none;
   border-radius: 8px;
   box-shadow: 0px 1px 4px 0px #00000033;
   z-index: 50;
-
-  ${props => props.isListing && 'top: 50px;'}
 
   ${device.down.lg`
     top: 45px;

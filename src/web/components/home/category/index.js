@@ -2,6 +2,7 @@ import { Container } from 'components/common';
 import { CardCategory, CategoryWrapper } from './style';
 import Link from 'next/link';
 import { Resources } from '@/resources';
+import { toast } from 'react-toastify';
 
 const Category = () => {
   return (
@@ -30,7 +31,7 @@ const Category = () => {
           </CardCategory>
         </Link>
 
-        <Link href={Resources.pages.recruiters}>
+        {/* <Link href={Resources.pages.recruiters}>
           <CardCategory className="company">
             <div className="icon-background" />
             <img src="/icons/thong-tin-doanh-nghiep.svg" />
@@ -39,7 +40,18 @@ const Category = () => {
               <br /> doanh nghiệp
             </span>
           </CardCategory>
-        </Link>
+        </Link> */}
+
+        <div onClick={() => toast.info('Tính năng đang được phát triển')}>
+          <CardCategory className="company">
+            <div className="icon-background" />
+            <img src="/icons/thong-tin-doanh-nghiep.svg" />
+            <span>
+              Thông tin
+              <br /> doanh nghiệp
+            </span>
+          </CardCategory>
+        </div>
       </CategoryWrapper>
     </Container>
   );

@@ -43,6 +43,11 @@ const LeftColumnWrapper = styled.div`
   `}
 `;
 
+export const ButtonWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+`;
+
 const ProfileWrapper = styled.div`
   padding: 16px 16px 0 16px;
   border-radius: 8px;
