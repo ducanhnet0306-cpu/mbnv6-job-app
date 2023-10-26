@@ -249,7 +249,6 @@ const RenderPhone = ({
 
   const onCheckPhone = data => {
     checkPhoneExist(data.phone);
-    toast.success('Thêm số điện thoại thành công');
   };
 
   const onLoginSuccess = token => {
@@ -335,8 +334,6 @@ const RenderPhone = ({
       } else {
         registerUserByPhone(data, resp.data.otp_verify);
       }
-
-      toast.success('Thêm số điện thoại thành công');
     } else {
       setError('otp', { type: 'custom', message: resp.error.message });
     }
@@ -351,6 +348,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      toast.success('Thêm số điện thoại thành công');
       setValueForm(item.name, data.phone);
       clearErrorsForm(item.name);
       await getSelf();
@@ -371,6 +369,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      toast.success('Thêm số điện thoại thành công');
       setTriggerCaptcha(true);
       setValueForm(item.name, data.phone);
       onLoginSuccess(resp.data.access_token);
