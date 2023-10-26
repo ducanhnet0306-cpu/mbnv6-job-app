@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ModalOptionRecruit } from '../option-recruit';
 import styled from 'styled-components';
 import { InputRender } from '../../info';
@@ -130,6 +130,9 @@ export const EditExistInfoModal = ({
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
+  const [hiddenFields, setHiddenFields] = useState({});
+  const [activeNoExperience, setActiveNoExperience] = useState({});
 
   const {
     handleSubmit,
@@ -138,8 +141,33 @@ export const EditExistInfoModal = ({
     clearErrors,
     register,
     control,
+    watch,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
+
+  const has_experience = watch('has_experience');
+
+  useEffect(() => {
+    if (has_experience?.toString() === 'true') {
+      const noExperienceId = 601;
+      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+    } else {
+      setHiddenFields({ ...hiddenFields, experience: [] });
+    }
+  }, [has_experience]);
+
+  useEffect(() => {
+    if (has_experience?.toString() === 'false') {
+      const noExperienceId = 601;
+      setActiveNoExperience({
+        experience: noExperienceId
+      });
+    } else {
+      setActiveNoExperience({
+        experience: ''
+      });
+    }
+  }, [has_experience]);
 
   const openOptions = item => {
     setItemActive(item);
@@ -147,6 +175,7 @@ export const EditExistInfoModal = ({
   };
 
   const onSaveAndApply = async data => {
+    console.log('data: ', data);
     setLoading(true);
     const resp = await jobseekerServices.edit(data);
     setLoading(false);
@@ -196,6 +225,8 @@ export const EditExistInfoModal = ({
                         jobConfig={jobConfig}
                         detail={detail}
                         control={control}
+                        hiddenFields={hiddenFields}
+                        activeNoExperience={activeNoExperience}
                       />
                     ))}
                   </BlockDetail>

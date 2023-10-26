@@ -3,6 +3,8 @@ import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
 import { Constant } from '@/resources';
 import { useWatch } from 'react-hook-form';
 
+const experienceId = 601;
+
 export const InputItem = ({
   item,
   setValue,
@@ -51,7 +53,9 @@ export const InputItem = ({
       }
       clearErrors(Object.keys(activeNoExperience)[0]);
     } else {
-      setValue(Constant.input_name.experience, '');
+      if (formValue == experienceId) {
+        setValue(Constant.input_name.experience, '');
+      }
       if (item.name == Constant.input_name.experience) {
         setDisable(false);
       }
