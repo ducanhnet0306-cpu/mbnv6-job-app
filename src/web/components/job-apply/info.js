@@ -26,6 +26,7 @@ import { Button, ButtonVariant } from '../common/form';
 import PropTypes from 'prop-types';
 import { EditExistInfoModal } from './sub-modal/edit-exist-info/index.js';
 import { toast } from 'react-toastify';
+import { useAppContext } from '@/context';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -213,10 +214,10 @@ const JobApplyInfo = props => {
   }, []);
 
   useEffect(() => {
-    if (isUserExisted) {
+    if (self) {
       getJobSeeker();
     }
-  }, [isUserExisted]);
+  }, [self]);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -251,8 +252,7 @@ const JobApplyInfo = props => {
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
       toast.success(res.data.message);
-      // Nếu k phải user đã tồn tại -> là user mới cần mở form nhập mật khẩu.
-      onClose(!isUserExisted);
+      onClose();
     } else {
       toast.error(res.error.message);
     }
@@ -355,7 +355,6 @@ const JobApplyInfo = props => {
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           setDataAddPassword={setDataAddPassword}
-          setUserExisted={setUserExisted}
           self={self}
           dispatch={dispatch}
         />
