@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   ButtonWrapper,
+  CallButton,
   CandidateContent,
   CandidateDetailWrapper,
   LeftColumn,
@@ -17,6 +18,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import { toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
+import { useAppContext } from '@/context';
 
 const ModalDetail = ({
   user_id,
@@ -28,6 +30,11 @@ const ModalDetail = ({
   totalView
 }) => {
   const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -114,18 +121,11 @@ const ModalDetail = ({
                   <span>Nhắn tin</span>
                 </Button>
 
-                <Button
-                  variant={ButtonVariant.solidBlue}
-                  onClick={toastUnimplementFeature}
-                >
-                  <img
-                    alt=""
-                    src="/icons/phone-white.svg"
-                    width={20}
-                    height={20}
-                  />
-                  <span>Gọi ngay</span>
-                </Button>
+                {isMobile && (
+                  <CallButton>
+                    <a href={`tel:${detail.phone}`}>Gọi ngay</a>
+                  </CallButton>
+                )}
               </ButtonWrapper>
             ) : (
               <Button
