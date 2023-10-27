@@ -28,6 +28,8 @@ export const CandidateContent = styled.div`
   ${device.down.lg`
     background-color: #fff;
     padding: 16px 12px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
   `}
 `;
 
