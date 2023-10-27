@@ -69,7 +69,7 @@ const CandidatesContent = ({
     <CandidatesWrapper>
       <CandidatesContentWrapper>
         <TitleWrapper>
-          <h4>Hồ sơ ứng viên</h4>
+          <h4>Quản lý ứng viên</h4>
         </TitleWrapper>
 
         <CandidatesFilter
