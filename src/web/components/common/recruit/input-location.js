@@ -354,6 +354,13 @@ export const InputLocation = ({
     const city = citiesConfig[value[0]];
 
     if (city?.parent > 0) {
+      let districts = [];
+      const districtId = citiesConfig[city.parent]?.childs || [];
+      districtId.forEach(districtId => {
+        districts.push(citiesConfig[districtId]);
+      });
+      setListFindDistricts(districts);
+      setSelectedCity(citiesConfig[city.parent]);
       setOpenDistrict(true);
     } else {
       setOpenCity(true);
