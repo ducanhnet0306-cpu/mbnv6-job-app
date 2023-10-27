@@ -14,8 +14,6 @@ import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info
 import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
-import { storage } from '@/browser/storage';
-import { Constant } from '@/resources';
 
 const JobApply = props => {
   const {
@@ -51,7 +49,7 @@ const JobApply = props => {
     } else {
       setOpenApply(true);
     }
-  }, []);
+  }, [self]);
 
   // Apply exist info modal k dùng Modal component nên cần kích hoạt overflow.
   useEffect(() => {
@@ -169,8 +167,8 @@ const JobApply = props => {
       {openAddPassword && (
         <Modal
           isActive
-          setActive={setOpenAddPassword}
-          mobileFull
+          setActive={setActive}
+          mobileFull={false}
           cssBody={`
           ${device.up.sm`
             max-width: 522px;
@@ -178,7 +176,7 @@ const JobApply = props => {
         `}
           renderContent={() => (
             <AddPasswordModal
-              setActive={setOpenAddPassword}
+              setActive={setActive}
               data={dataPassword}
               dispatch={dispatch}
             />
