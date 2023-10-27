@@ -16,7 +16,7 @@ export const CandidateListingWrapper = styled.div`
   ${device.down.lg`
     padding: 0;
     padding-bottom: 24px;
-    gap: 16px;
+    gap: 8px;
     border-radius: 0;
     border-left: none;
     border-right: none;
