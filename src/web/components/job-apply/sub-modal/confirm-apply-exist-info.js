@@ -242,13 +242,15 @@ export const ConfirmApplyExistInfoModal = ({
 
                   <CandidateInfo>
                     <div className="full-name">{jobseeker?.full_name}</div>
-                    <Status
-                      icon={candidateStatus.icon}
-                      color={candidateStatus.color}
-                    >
-                      <span className="icon" />
-                      <span className="name">{candidateStatus.name}</span>
-                    </Status>
+                    {jobseeker?.is_ready && (
+                      <Status
+                        icon={candidateStatus.icon}
+                        color={candidateStatus.color}
+                      >
+                        <span className="icon" />
+                        <span className="name">{candidateStatus.name}</span>
+                      </Status>
+                    )}
 
                     {missingFieldCount && (
                       <WarningAddField>
