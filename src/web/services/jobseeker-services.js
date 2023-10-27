@@ -2,9 +2,10 @@ import queryString from 'query-string';
 import { method, privateApi, publicApi } from './api';
 import { getCache } from './cache';
 
+// new Promise(r => r({success: false})),
 export const jobseekerServices = {
-  getSelf: p =>
-    privateApi(`/job/v1/jobseekers/self?${queryString.stringify(p)}`),
+  getSelf: p => new Promise(r => r({ success: false })),
+  //  privateApi(`/job/v1/jobseekers/self?${queryString.stringify(p)}`),
   add: p => privateApi('/job/v1/jobseekers', method.post, p),
   edit: p => privateApi('/job/v1/jobseekers/' + p.user_id, method.put, p),
   changeStatus: p =>
