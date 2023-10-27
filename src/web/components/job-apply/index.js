@@ -148,6 +148,7 @@ const JobApply = props => {
           onApplyJob={onApplyJob}
           onOpenEditInfo={() => setOpenEditInfo(true)}
           jobseeker={jobseeker}
+          openApplyExistInfo={openApplyExistInfo}
         />
       )}
 
@@ -161,6 +162,7 @@ const JobApply = props => {
             onApplyJob(data);
           }}
           jobseeker={jobseeker}
+          openEditInfo={openEditInfo}
         />
       )}
 

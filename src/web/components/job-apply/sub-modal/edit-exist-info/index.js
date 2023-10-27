@@ -9,6 +9,7 @@ import { editExistInfoConfig } from '../../data';
 import { CloseIcon, ModalHeader } from '../../style';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
+import Modal from '@/components/common/modal';
 
 const ModalContentWrapper = styled.div`
   transform: none;
@@ -125,7 +126,8 @@ export const EditExistInfoModal = ({
   jobConfig,
   detail,
   onApply,
-  jobseeker
+  jobseeker,
+  openEditInfo
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
@@ -189,14 +191,22 @@ export const EditExistInfoModal = ({
 
   return (
     <>
-      <SubModalBackDrop />
-      <SubModalWrapper>
-        <ModalContentWrapper>
-          <ModalContent>
+      <Modal
+        isActive={openEditInfo}
+        isActiveSubModal={openEditInfo}
+        setActive={onClose}
+        mobileFull={true}
+        cssBody={`
+          ${device.up.sm`
+            max-width: 522px;
+          `}
+        `}
+        renderContent={() => (
+          <>
             <ModalHeader>
               <span />
               <p>Chỉnh sửa hồ sơ</p>
-              <CloseIcon onClick={onClose} />
+              <CloseIcon type="button" onClick={onClose} />
             </ModalHeader>
 
             <ModalInputWrapper className="mb-scroll-y">
@@ -242,9 +252,9 @@ export const EditExistInfoModal = ({
                 Lưu và ứng tuyển ngay
               </Button>
             </ModalFooter>
-          </ModalContent>
-        </ModalContentWrapper>
-      </SubModalWrapper>
+          </>
+        )}
+      />
 
       {activeOption && (
         <ModalOptionRecruit

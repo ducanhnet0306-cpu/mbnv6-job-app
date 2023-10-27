@@ -4,12 +4,14 @@ import { Resources } from 'resources';
 import { CloseIcon } from '../style';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
+import Modal from '@/components/common/modal';
 
 const ModalHeader = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  padding: 16px 16px 24px 16px;
 
   p {
     font-size: 18px;
@@ -82,6 +84,7 @@ const ConfirmQuitContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 0px 16px 24px 16px;
 
   p {
     text-align: center;
@@ -95,6 +98,7 @@ const ModalFooter = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding: 0 16px 16px 16px;
 `;
 
 const CandidateWrapper = styled.div`
@@ -205,7 +209,8 @@ export const ConfirmApplyExistInfoModal = ({
   onClose,
   onApplyJob,
   onOpenEditInfo,
-  jobseeker
+  jobseeker,
+  openApplyExistInfo
 }) => {
   const onApplyExistInfo = () => {
     onApplyJob(jobseeker);
@@ -224,10 +229,18 @@ export const ConfirmApplyExistInfoModal = ({
 
   return (
     <>
-      <SubModalBackDrop />
-      <SubModalWrapper>
-        <SubModalDialog>
-          <SubModalContent>
+      <Modal
+        isActive={openApplyExistInfo}
+        setActive={onClose}
+        mobileFull={false}
+        cssBody={`
+          ${device.up.sm`
+            max-width: 400px;
+          `}
+        `}
+        closeWhenClickOutside={false}
+        renderContent={() => (
+          <>
             <ModalHeader>
               <span />
               <p>Xác nhận hồ sơ</p>
@@ -307,9 +320,9 @@ export const ConfirmApplyExistInfoModal = ({
                 )}
               </Button>
             </ModalFooter>
-          </SubModalContent>
-        </SubModalDialog>
-      </SubModalWrapper>
+          </>
+        )}
+      />
     </>
   );
 };
