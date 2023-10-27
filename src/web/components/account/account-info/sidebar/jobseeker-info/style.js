@@ -32,7 +32,7 @@ export const Profile = styled.div`
   display: flex;
   gap: 8px;
   .avatar {
-    width: 120px;
+    width: 80px;
     height: 80px;
     border-radius: 50%;
 
@@ -179,7 +179,11 @@ export const UpdateStatus = styled.div`
 `;
 
 export const NoProfile = styled.div`
-  padding-left: 20px;
+  width: 80%;
+
+  padding: 10px;
+  display: flex;
+  align-items: center;
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
