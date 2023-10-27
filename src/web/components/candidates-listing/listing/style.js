@@ -80,7 +80,7 @@ const TotalView = styled.div`
 `;
 
 export const TitleCandidate = styled.div`
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 32px;
   color: #212325;
