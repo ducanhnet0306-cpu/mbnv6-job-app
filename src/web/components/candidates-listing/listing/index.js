@@ -59,9 +59,7 @@ const CandidateListing = ({
           <ClassifiedNote status="empty" />
         ) : (
           <CandidateListingWrapper isEmpty={similar.length == 0}>
-            {authorized && (
-              <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
-            )}
+            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
 
             <CandidateListWrapper>
               <CandidateList>
@@ -103,6 +101,7 @@ const CandidateListing = ({
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại danh sách"
           successCallback={getTotalView}
+          totalView={totalView}
         />
       )}
 

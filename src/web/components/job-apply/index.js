@@ -14,6 +14,8 @@ import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info
 import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
+import { storage } from '@/browser/storage';
+import { Constant } from '@/resources';
 
 const JobApply = props => {
   const {
@@ -28,7 +30,7 @@ const JobApply = props => {
   const [jobConfig, setJobConfig] = useState({});
   const [filterConfig, setFilterConfig] = useState({});
   const [openAddPassword, setOpenAddPassword] = useState(false);
-  const [dataPassword, setDataPassword] = useState({});
+  const [dataPassword, setDataPassword] = useState(null);
   const [openApplyExistInfo, setOpenApplyExistInfo] = useState(false);
   const [openEditInfo, setOpenEditInfo] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
@@ -68,8 +70,8 @@ const JobApply = props => {
     }
   };
 
-  const onCloseApply = openPassword => {
-    if (openPassword) {
+  const onCloseApply = () => {
+    if (dataPassword) {
       setOpenApply(false);
       setOpenAddPassword(true);
     } else {
@@ -127,7 +129,6 @@ const JobApply = props => {
               onClose={onCloseApply}
               detail={detail}
               jobConfig={jobConfig}
-              setActivePassword={setOpenAddPassword}
               setDataAddPassword={setDataPassword}
               self={self}
               dispatch={dispatch}

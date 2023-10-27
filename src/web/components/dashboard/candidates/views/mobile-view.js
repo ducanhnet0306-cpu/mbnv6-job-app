@@ -66,15 +66,17 @@ const RenderCandidateMobileView = ({
 
               <LineHR />
 
-              <ClassifiedWrapper>
-                <IconClassified />
-                <ClassifiedContent>
-                  <span className="mbn">Muaban.net - </span>
-                  <Link href={item.classified_url}>
-                    {item.classified_title}
-                  </Link>
-                </ClassifiedContent>
-              </ClassifiedWrapper>
+              {item.classified_url && (
+                <ClassifiedWrapper>
+                  <IconClassified />
+                  <ClassifiedContent>
+                    <span className="mbn">Muaban.net - </span>
+                    <Link href={item.classified_url}>
+                      {item.classified_title}
+                    </Link>
+                  </ClassifiedContent>
+                </ClassifiedWrapper>
+              )}
 
               <Status item={item} />
             </CandidateMobileViewItemWrapper>

@@ -88,7 +88,8 @@ export const Constant = {
     option_api: 'option_api'
   },
   input_name: {
-    birth_year: 'birth_year'
+    birth_year: 'birth_year',
+    experience: 'experience'
   },
   otp: {
     type: {
