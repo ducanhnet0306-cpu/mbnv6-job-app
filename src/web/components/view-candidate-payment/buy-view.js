@@ -505,7 +505,7 @@ export const BuyViewModal = ({
           isActiveSubModal
           setIsActive={v => (v ? onClose() : () => void 0)}
           setActiveSubModal={setOpenOtherPayment}
-          mobileFull
+          mobileFull={false}
           cssBody={`
             max-width: 344px;
           `}
