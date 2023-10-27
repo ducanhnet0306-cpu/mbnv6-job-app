@@ -518,7 +518,7 @@ const RightColumnContentWrapper = styled.div`
   background-color: #fff;
 
   h3.title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 23px;
   }
