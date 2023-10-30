@@ -17,9 +17,10 @@ const Applied = props => {
     }
   } = useAppContext();
   const [loading, setLoading] = useState(false);
+  const [totalItems, setTotalItems] = useState(0);
   const [appliedJobs, setApppliedJobs] = useState({
     items: [],
-    next_total: 0
+    hasNext: 0
   });
 
   // Check xem đang màn hình nào (mobile: 2 items, pc: 4 items).
@@ -36,9 +37,10 @@ const Applied = props => {
   const getInitData = async (offset, limit) => {
     const resp = await classifiedServices.getApplied({ offset, limit });
     if (resp.success) {
+      setTotalItems(resp.data?.total);
       setApppliedJobs({
         items: [...resp.data?.items],
-        next_total: resp.data?.items.length
+        hasNext: resp.data?.items.length
       });
     }
   };
@@ -49,7 +51,7 @@ const Applied = props => {
     if (resp.success) {
       setApppliedJobs({
         items: [...appliedJobs?.items, ...resp.data?.items],
-        next_total: resp.data?.items.length
+        hasNext: resp.data?.items.length
       });
     }
   };
@@ -64,7 +66,7 @@ const Applied = props => {
     setLoading(false);
   };
 
-  const { items, next_total } = appliedJobs;
+  const { items, hasNext } = appliedJobs;
 
   return (
     items?.length > 0 && (
@@ -81,7 +83,7 @@ const Applied = props => {
             />
           ))}
         </AppliedList>
-        {next_total > 4 && (
+        {hasNext >= 4 && hasNext < totalItems && (
           <ViewMoreWrapper>
             <ViewMoreButton onClick={onViewMore} disabled={loading}>
               {`Xem thêm tin đăng`}
