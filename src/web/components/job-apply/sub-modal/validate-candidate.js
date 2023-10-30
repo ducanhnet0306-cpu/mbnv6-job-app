@@ -235,7 +235,7 @@ const MessageAddPhoneSuccess = () => {
     <MessageWrapper>
       <p>Thêm số điện thoại thành công</p>
       <p>
-        <span>"Ứng tuyển" </span>để gửi hồ sơ tới nhà tuyển dụng
+        <span>{`"Ứng tuyển"`} </span>để gửi hồ sơ tới nhà tuyển dụng
       </p>
     </MessageWrapper>
   );
