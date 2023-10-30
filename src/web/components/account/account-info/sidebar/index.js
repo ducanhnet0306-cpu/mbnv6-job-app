@@ -34,7 +34,7 @@ const AccountInfoSidebar = ({
     if (resp.success && resp.data) {
       setJobseeker(resp.data);
     } else {
-      router.replace(Resources.pages.createJobseeker);
+      // router.replace(Resources.pages.createJobseeker);
     }
   };
 
