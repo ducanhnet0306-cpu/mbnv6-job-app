@@ -5,6 +5,7 @@ import {
   CallButton,
   CallButtonWrapper,
   CandidateDetailWrapper,
+  HeaderTitle,
   HideMobileView,
   InfoContent,
   InfoDetailItemWrapper,
@@ -31,6 +32,7 @@ import { Resources } from '@/resources';
 import { salaryFormat } from '@/utils/common';
 import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
+import { BackIcon } from '../modal/modal-password/style';
 
 const status = [
   {
@@ -167,10 +169,18 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     }, 500);
   };
 
+  const onBack = () => {
+    router.back();
+  };
+
   return (
     <CandidateDetailWrapper>
       <HideMobileView>
-        <Title>Hồ sơ ứng viên</Title>
+        <HeaderTitle>
+          <BackIcon type="button" onClick={onBack} />
+          <Title>Hồ sơ ứng viên</Title>
+          <div></div>
+        </HeaderTitle>
 
         <LineHR />
       </HideMobileView>

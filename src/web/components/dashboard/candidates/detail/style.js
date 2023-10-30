@@ -203,3 +203,10 @@ export const CallButton = styled.button`
     z-index: 1;
   }
 `;
+
+export const HeaderTitle = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 8px;
+`;
