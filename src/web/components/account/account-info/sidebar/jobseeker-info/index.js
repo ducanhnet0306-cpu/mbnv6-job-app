@@ -26,7 +26,6 @@ export const JobseekerProfile = ({
 }) => {
   const candidateStatus = getCandidateStatus(jobseeker.is_ready);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
-  console.log(jobseeker);
   const onToggleStatus = async () => {
     const resp = await jobseekerServices.changeStatus({
       user_id: jobseeker.user_id,
@@ -61,82 +60,81 @@ export const JobseekerProfile = ({
   );
 
   const renderNoJobseeker = () => (
-    <ContentProfile>
+    <Profile>
+      <div className="avatar">
+        <img alt="avatar" src={avatar} />
+      </div>
+      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
+    </Profile>
+  );
+
+  const renderHasJobseeker = () => (
+    <>
       <Profile>
         <div className="avatar">
           <img alt="avatar" src={avatar} />
         </div>
+        <ProfileInfo>
+          <h3 className="full-name">{jobseeker.full_name}</h3>
+          <BadgeWrapper>
+            {jobseeker?.is_ready && (
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
+            )}
 
-        <NoProfile>
-          Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất
-        </NoProfile>
+            {jobseeker.is_satisfied && (
+              <GoodCandidate>
+                <span className="icon" />
+                <span className="name">Hồ sơ tốt</span>
+              </GoodCandidate>
+            )}
+          </BadgeWrapper>
+        </ProfileInfo>
       </Profile>
-    </ContentProfile>
-  );
-  const renderHasJobseeker = () => (
-    <>
-      <ContentProfile>
-        <Profile>
-          <div className="avatar">
-            <img alt="avatar" src={avatar} />
-          </div>
-          <ProfileInfo>
-            <h3 className="full-name">{jobseeker.full_name}</h3>
-            <BadgeWrapper>
-              {jobseeker?.is_ready && (
-                <JobStatus
-                  icon={candidateStatus.icon}
-                  color={candidateStatus.color}
-                >
-                  <span className="icon" />
-                  <span className="name">{candidateStatus.name}</span>
-                </JobStatus>
-              )}
-
-              {jobseeker.is_satisfied && (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
-              )}
-            </BadgeWrapper>
-          </ProfileInfo>
-        </Profile>
-
-        <div>{renderDateRow()}</div>
-      </ContentProfile>
-
-      <Divider />
-
-      <ActionWrapper>
-        <UpdateStatus>
-          <span>Bạn đang tìm việc?</span>
-          <Switch
-            checked={jobseeker.publish || false}
-            isSmall
-            onChange={onToggleStatus}
-          />
-        </UpdateStatus>
-
-        <div className="button">
-          <Button
-            variant={ButtonVariant.solidBlue}
-            desktopSize="small"
-            mobileSize="small"
-            onClick={onView}
-          >
-            Sửa hồ sơ
-          </Button>
-        </div>
-      </ActionWrapper>
+      <div>{renderDateRow()}</div>
     </>
   );
 
   const renderProfileContent = () => {
+    const renderProfile = profile => (
+      <ContentProfile>{profile()}</ContentProfile>
+    );
+
     if (Object.keys(jobseeker).length === 0) {
-      return renderNoJobseeker();
+      return renderProfile(renderNoJobseeker);
     }
-    return renderHasJobseeker();
+    return (
+      <>
+        {renderProfile(renderHasJobseeker)}
+        <Divider />
+        <ActionWrapper>
+          <UpdateStatus>
+            <span>Bạn đang tìm việc?</span>
+            <Switch
+              checked={jobseeker.publish || false}
+              isSmall
+              onChange={onToggleStatus}
+            />
+          </UpdateStatus>
+
+          <div className="button">
+            <Button
+              variant={ButtonVariant.solidBlue}
+              desktopSize="small"
+              mobileSize="small"
+              onClick={onView}
+            >
+              Sửa hồ sơ
+            </Button>
+          </div>
+        </ActionWrapper>
+      </>
+    );
   };
 
   return (

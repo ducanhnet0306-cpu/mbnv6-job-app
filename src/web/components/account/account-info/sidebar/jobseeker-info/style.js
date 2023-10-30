@@ -180,7 +180,6 @@ export const UpdateStatus = styled.div`
 
 export const NoProfile = styled.div`
   width: 80%;
-
   padding: 10px;
   display: flex;
   align-items: center;
