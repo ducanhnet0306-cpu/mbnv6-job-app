@@ -151,8 +151,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     return item;
   };
 
-  console.log('job: ', jobConfig);
-
   const getContractType = name => {
     let item = jobConfig[name]?.find(
       ele => ele.id == detailRecruiter.jobseeker?.contract_type
@@ -168,8 +166,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       setActiveCopyPhone(false);
     }, 500);
   };
-
-  console.log('detailRecruiter: ', detailRecruiter);
 
   return (
     <CandidateDetailWrapper>
