@@ -30,6 +30,7 @@ import {
 import { Resources } from '@/resources';
 import { salaryFormat } from '@/utils/common';
 import { useAppContext } from '@/context';
+import { toast } from 'react-toastify';
 
 const status = [
   {
@@ -129,6 +130,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     };
     const resp = await jobServices.updateStatus(params);
     if (resp.success) {
+      toast.success('Đã thay đổi trạng thái hồ sơ');
       setTimeout(() => {
         setIsDisable(false);
       }, 300);
@@ -141,6 +143,15 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     )?.name;
     return item;
   };
+
+  const getPosition = name => {
+    let item = jobConfig[name]?.find(
+      ele => ele.id == detailRecruiter.jobseeker?.old_position
+    )?.name;
+    return item;
+  };
+
+  console.log('job: ', jobConfig);
 
   const getContractType = name => {
     let item = jobConfig[name]?.find(
@@ -157,6 +168,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       setActiveCopyPhone(false);
     }, 500);
   };
+
+  console.log('detailRecruiter: ', detailRecruiter);
 
   return (
     <CandidateDetailWrapper>
@@ -383,7 +396,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 </InfoTitleWrapper>
                 <InfoContent>
                   <span className="content">
-                    {getDataFromJobConfig('jobseeker_position')}
+                    {getPosition('jobseeker_position')}
                   </span>
                 </InfoContent>
                 <LineHR />
