@@ -463,10 +463,12 @@ export const Badge = ({ item }) => {
   const candidateStatus = getCandidateStatus(item?.is_ready);
   return (
     <BadgeWrapper>
-      <JobStatus icon={candidateStatus.icon} color={candidateStatus.color}>
-        <span className="icon"></span>
-        <span className="name">{candidateStatus.name}</span>
-      </JobStatus>
+      {item?.is_ready && (
+        <JobStatus icon={candidateStatus.icon} color={candidateStatus.color}>
+          <span className="icon"></span>
+          <span className="name">{candidateStatus.name}</span>
+        </JobStatus>
+      )}
 
       {item?.is_satisfied && (
         <GoodCandidate>

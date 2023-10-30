@@ -154,6 +154,18 @@ const BackIcon = styled.button`
   height: 24px;
 `;
 
+const MessageWrapper = styled.div`
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #ffffff;
+  }
+  span {
+    font-weight: 700;
+  }
+`;
+
 const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
   const {
     register,
@@ -216,6 +228,17 @@ const verifyPhoneSteps = {
     buttonText: 'Xác thực',
     name: 'otp'
   }
+};
+
+const MessageAddPhoneSuccess = () => {
+  return (
+    <MessageWrapper>
+      <p>Thêm số điện thoại thành công</p>
+      <p>
+        <span>"Ứng tuyển" </span>để gửi hồ sơ tới nhà tuyển dụng
+      </p>
+    </MessageWrapper>
+  );
 };
 
 const RenderPhone = ({
@@ -348,7 +371,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
-      toast.success('Thêm số điện thoại thành công');
+      toast.success(<MessageAddPhoneSuccess />);
       setValueForm(item.name, data.phone);
       clearErrorsForm(item.name);
       await getSelf();
@@ -369,7 +392,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
-      toast.success('Thêm số điện thoại thành công');
+      toast.success(<MessageAddPhoneSuccess />);
       setTriggerCaptcha(true);
       setValueForm(item.name, data.phone);
       onLoginSuccess(resp.data.access_token);

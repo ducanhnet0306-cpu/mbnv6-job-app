@@ -412,13 +412,15 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
           <ProfileDetail>
             <h3 className="full-name">{detail.full_name}</h3>
             <BadgeWrapper>
-              <JobStatus
-                icon={candidateStatus.icon}
-                color={candidateStatus.color}
-              >
-                <span className="icon" />
-                <span className="name">{candidateStatus.name}</span>
-              </JobStatus>
+              {detail.is_ready && (
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
+              )}
 
               {detail.is_satisfied && (
                 <GoodCandidate>

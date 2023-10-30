@@ -73,7 +73,7 @@ export const InfoDetailWrapper = styled.div`
 `;
 
 export const TitleStyle = styled.div`
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 20px;
 `;

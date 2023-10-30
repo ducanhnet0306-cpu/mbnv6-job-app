@@ -34,14 +34,12 @@ const Jobseeker = props => {
   const [dataResetPassword, setDataResetPassword] = useState(null);
   const [jobseeker, setJobseeker] = useState();
   const [similar, setSimilar] = useState();
-  const [applied, setApplied] = useState();
   const [openView, setOpenView] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
 
   useEffect(() => {
     getJobSeeker();
-    getApplied();
     getJobConfig();
   }, []);
 
@@ -96,13 +94,6 @@ const Jobseeker = props => {
       }
 
       setSimilar(similar);
-    }
-  };
-
-  const getApplied = async () => {
-    const resp = await classifiedServices.getApplied({ offset: 0, limit: 4 });
-    if (resp.success) {
-      setApplied(resp.data);
     }
   };
 
@@ -162,9 +153,8 @@ const Jobseeker = props => {
         )}
 
         {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-        {applied?.items?.length > 0 && (
-          <Applied items={applied?.items} categoryConfig={categoryConfig} />
-        )}
+        <Applied categoryConfig={categoryConfig} />
+
         {!isMobile && (
           <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
         )}

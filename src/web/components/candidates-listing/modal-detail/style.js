@@ -28,6 +28,8 @@ export const CandidateContent = styled.div`
   ${device.down.lg`
     background-color: #fff;
     padding: 16px 12px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
   `}
 `;
 
@@ -332,6 +334,37 @@ const InputDivider = styled.div`
   background-color: #ecedef;
 `;
 
+export const CallButton = styled.button`
+  width: 100%;
+  height: 40px;
+  background-color: #084ab9;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+
+  a {
+    text-align: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &::before {
+    content: url('/icons/phone-white.svg');
+  }
+`;
+
 const Input = ({ locked, verified, label, value, onCopy }) => {
   if (!locked && !value) return null;
   return (
@@ -389,13 +422,15 @@ export const LeftColumn = ({ detail, totalView }) => {
           <ProfileDetail>
             <h3 className="full-name">{detail.full_name}</h3>
             <BadgeWrapper>
-              <JobStatus
-                icon={candidateStatus.icon}
-                color={candidateStatus.color}
-              >
-                <span className="icon" />
-                <span className="name">{candidateStatus.name}</span>
-              </JobStatus>
+              {detail.is_ready && (
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
+              )}
 
               {detail.is_satisfied && (
                 <GoodCandidate>
@@ -483,7 +518,7 @@ const RightColumnContentWrapper = styled.div`
   background-color: #fff;
 
   h3.title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 23px;
   }

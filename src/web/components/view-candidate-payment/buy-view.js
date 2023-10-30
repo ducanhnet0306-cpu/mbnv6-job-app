@@ -12,11 +12,11 @@ import { useAppContext } from '@/context';
 
 const pinnedBottomCss = css`
   ${device.down.lg`
-  height: calc(480px + 73px);
-  width: 100vw;
-  border-bottom-right-radius: 0;
-  border-bottom-left-radius: 0;
-`}
+    height: 480px;
+    width: 100vw;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  `}
 `;
 
 const ModalWrapper = styled.div`
@@ -80,10 +80,14 @@ const ModalContent = styled.div`
 `;
 
 const ViewList = styled.div`
-  margin-bottom: 24px;
   display: flex;
   flex-flow: row wrap;
   gap: 12px 8px;
+  margin-bottom: 8px;
+
+  ${device.down.lg`
+    margin-bottom: 0;
+  `}
 `;
 
 const priceItemActiveCss = css`
@@ -505,7 +509,7 @@ export const BuyViewModal = ({
           isActiveSubModal
           setIsActive={v => (v ? onClose() : () => void 0)}
           setActiveSubModal={setOpenOtherPayment}
-          mobileFull
+          mobileFull={false}
           cssBody={`
             max-width: 344px;
           `}
