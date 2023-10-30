@@ -16,7 +16,7 @@ export const CandidateListingWrapper = styled.div`
   ${device.down.lg`
     padding: 0;
     padding-bottom: 24px;
-    gap: 16px;
+    gap: 8px;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -80,7 +80,7 @@ const TotalView = styled.div`
 `;
 
 export const TitleCandidate = styled.div`
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 32px;
   color: #212325;
@@ -400,13 +400,15 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
               </span>
             </CandidateNameWrapper>
 
-            <JobStatus
-              icon={candidateStatus.icon}
-              color={candidateStatus.color}
-            >
-              <span className="icon" />
-              <span className="name">{candidateStatus.name}</span>
-            </JobStatus>
+            {item.is_ready && (
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
+            )}
 
             <LocationAndUpdated
               location={locationName}

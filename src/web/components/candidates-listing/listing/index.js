@@ -15,6 +15,7 @@ import ClassifiedNote from '@/components/listing/note';
 import Modal from '@/components/common/modal';
 import ModalDetail from '../modal-detail';
 import { loadFavoriteCandidates } from '@/utils/favorites';
+import { useAppContext } from '@/context';
 
 const CandidateListing = ({
   authorized,
@@ -35,6 +36,11 @@ const CandidateListing = ({
   setOpenBuyView
 }) => {
   loadFavoriteCandidates();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [candidateId, setCandidateId] = useState();
   const [isOpenDetail, setIsOpenDetail] = useState(false);
@@ -118,6 +124,7 @@ const CandidateListing = ({
         cssBody={`
             max-width: 522px;
           `}
+        closeWhenClickOutside={isMobile ? false : true}
         renderContent={() => (
           <ModalDetail
             citiesConfig={citiesConfig}

@@ -78,13 +78,15 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
             <ProfileInfo>
               <h3 className="name">{jobseeker.full_name}</h3>
               <BadgeWrapper>
-                <JobStatus
-                  icon={candidateStatus.icon}
-                  color={candidateStatus.color}
-                >
-                  <span className="icon" />
-                  <span className="name">{candidateStatus.name}</span>
-                </JobStatus>
+                {jobseeker?.is_ready && (
+                  <JobStatus
+                    icon={candidateStatus.icon}
+                    color={candidateStatus.color}
+                  >
+                    <span className="icon" />
+                    <span className="name">{candidateStatus.name}</span>
+                  </JobStatus>
+                )}
 
                 {jobseeker.is_satisfied ? (
                   <GoodCandidate>

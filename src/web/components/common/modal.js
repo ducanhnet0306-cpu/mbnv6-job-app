@@ -53,6 +53,7 @@ const ModalWrapper = styled.div`
     props.isActiveSubModal &&
     `${device.down.md`
     margin-top: 50px;
+    height: calc(100% - 50px);
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     z-index: 9002;
@@ -63,6 +64,7 @@ const ModalWrapper = styled.div`
     `
     ${device.down.md`
       margin-top: 50px;
+      height: calc(100% - 50px);
       border-top-left-radius: 16px;
       border-top-right-radius: 16px;
       z-index: 9002;

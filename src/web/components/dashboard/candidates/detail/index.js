@@ -285,11 +285,12 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 <InfoTitleWrapper>
                   <span className="title">Loại hình công việc</span>
                 </InfoTitleWrapper>
-                <TagsWrapper>
-                  <span className="tag-item">
+                <InfoContent>
+                  <span className="content">
                     {getContractType('job_contract_type')}
                   </span>
-                </TagsWrapper>
+                </InfoContent>
+                <LineHR />
               </InfoDetailItemWrapper>
             )}
 
@@ -332,6 +333,32 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <TitleStyle>Kinh nghiệm làm việc của tôi</TitleStyle>
 
               <InfoDetailItemWrapper>
+                <InfoTitleWrapper>
+                  <span className="title">Số năm kinh nghiệm</span>
+                </InfoTitleWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {getDataFromJobConfig('experience')}
+                  </span>
+                </InfoContent>
+                <LineHR />
+              </InfoDetailItemWrapper>
+
+              {detailRecruiter.jobseeker?.skills && (
+                <InfoDetailItemWrapper>
+                  <InfoTitleWrapper>
+                    <span className="title">Mô tả năng lực</span>
+                  </InfoTitleWrapper>
+                  <InfoContent>
+                    <span className="content">
+                      {detailRecruiter.jobseeker?.skills}
+                    </span>
+                  </InfoContent>
+                  <LineHR />
+                </InfoDetailItemWrapper>
+              )}
+
+              <InfoDetailItemWrapper>
                 <InfoContent>
                   <span className="content">
                     {detailRecruiter.jobseeker?.old_company}
@@ -352,6 +379,18 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
               <InfoDetailItemWrapper>
                 <InfoTitleWrapper>
+                  <span className="title">Chức vụ</span>
+                </InfoTitleWrapper>
+                <InfoContent>
+                  <span className="content">
+                    {getDataFromJobConfig('jobseeker_position')}
+                  </span>
+                </InfoContent>
+                <LineHR />
+              </InfoDetailItemWrapper>
+
+              <InfoDetailItemWrapper>
+                <InfoTitleWrapper>
                   <span className="title">Công việc phụ trách chính</span>
                 </InfoTitleWrapper>
                 <InfoContent>
@@ -361,20 +400,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 </InfoContent>
                 <LineHR />
               </InfoDetailItemWrapper>
-
-              {detailRecruiter.jobseeker?.skills && (
-                <InfoDetailItemWrapper>
-                  <InfoTitleWrapper>
-                    <span className="title">Mô tả năng lực</span>
-                  </InfoTitleWrapper>
-                  <InfoContent>
-                    <span className="content">
-                      {detailRecruiter.jobseeker?.skills}
-                    </span>
-                  </InfoContent>
-                  <LineHR />
-                </InfoDetailItemWrapper>
-              )}
             </InfoDetailWrapper>
           </>
         )}
