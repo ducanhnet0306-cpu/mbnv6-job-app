@@ -44,6 +44,7 @@ export const NoDataWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   padding: 30px 0px 24px 0px;
+  height: calc(100vh - 94px - 84px - 24px);
   ${device.up.lg`
     border-top: 1px solid var(--cement-lighter);
     min-height: 790px;
