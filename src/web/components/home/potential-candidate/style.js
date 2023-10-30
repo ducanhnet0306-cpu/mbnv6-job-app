@@ -340,13 +340,15 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
               </Link>
             </CandidateNameWrapper>
 
-            <JobStatus
-              icon={candidateStatus.icon}
-              color={candidateStatus.color}
-            >
-              <span className="icon" />
-              <span className="name">{candidateStatus.name}</span>
-            </JobStatus>
+            {item.is_ready && (
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
+            )}
 
             <LocationAndUpdated location={location} updated={item.changed_at} />
 

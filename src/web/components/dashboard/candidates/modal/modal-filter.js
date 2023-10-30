@@ -71,10 +71,14 @@ const OptionsContent = styled.div`
   border-radius: 0 0 16px 16px;
   margin-bottom: 30px;
   margin-top: 8px;
+  margin-right: 4px;
 
   ${device.up.lg`
-    margin: 0px auto;
-    max-height: calc(540px - 63px);
+    height: calc(540px - 63px);
+  `}
+
+  ${device.down.md`
+    height: 80vh;
   `}
 `;
 
@@ -166,10 +170,10 @@ const ModalFilterType = props => {
               isAll={true}
             />
 
-            <OptionsContent>
+            <OptionsContent className="mb-scroll-y">
               {candidateFilterConfig[item.type] ? (
                 <>
-                  <OptionsWrapper className="mb-scroll-y">
+                  <OptionsWrapper>
                     <li
                       onClick={() => getOption(0)}
                       className={params[item.code] == 0 && 'active'}

@@ -163,15 +163,6 @@ export const editExistInfoConfig = [
         options: getBirthYears()
       },
       {
-        id: 3,
-        label: 'Địa chỉ',
-        input_type: 'text',
-        is_required: false,
-        name: 'address',
-        max_length: '200',
-        is_max_length: true
-      },
-      {
         id: 4,
         label: 'Giới tính',
         input_type: 'item',

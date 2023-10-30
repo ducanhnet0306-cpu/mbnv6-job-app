@@ -193,6 +193,7 @@ const SolidBlueButton = styled(StyledButton)`
 `;
 
 const GhostButton = styled(StyledButton)`
+  color: #000;
   border: none;
   background-color: var(--state-white);
 `;

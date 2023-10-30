@@ -30,9 +30,7 @@ const SearchDetail = props => {
   const handleClick = value => {
     setCheck(false);
     setValueInput(value.name);
-    if (isListing) {
-      selectFindingItem(value);
-    }
+    selectFindingItem(value);
   };
 
   return (
@@ -76,7 +74,7 @@ const SearchDetail = props => {
 
           <LineHR /> */}
 
-          {keyListSearch && (
+          {keyListSearch.length > 0 && (
             <ItemSearchContainer>
               <h3>Nhiều người cũng tìm</h3>
               <>

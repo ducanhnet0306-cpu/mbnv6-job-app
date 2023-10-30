@@ -70,7 +70,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     setInput(e.target.value);
   };
 
-  const handleSearch = async () => {
+  const handleSearch = async item => {
     const res = await filterServices.getFilterValues({
       q: input,
       city_id: cityId,
@@ -109,6 +109,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                   setCheck={setCheck}
                   isHaveInput={isHaveInput}
                   isListing={false}
+                  selectFindingItem={handleSearch}
                 />
               </>
             )}

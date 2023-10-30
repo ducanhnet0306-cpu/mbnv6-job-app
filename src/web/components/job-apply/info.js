@@ -19,14 +19,11 @@ import {
   InputValidate,
   OptionApi
 } from '../common/recruit';
-import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info';
-import { jobServices, jobseekerServices, userServices } from '@/services';
+import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
 import { Button, ButtonVariant } from '../common/form';
 import PropTypes from 'prop-types';
-import { EditExistInfoModal } from './sub-modal/edit-exist-info/index.js';
 import { toast } from 'react-toastify';
-import { useAppContext } from '@/context';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -38,11 +35,6 @@ const ModalInputWrapper = styled.div`
   padding: 24px 16px;
   position: relative;
   margin-right: 5px;
-  height: 620px;
-
-  ${device.down.md`
-    max-height: 70vh;
-  `}
 `;
 
 const ModalFooter = styled.div`
@@ -187,13 +179,8 @@ const JobApplyInfo = props => {
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [openAddEmail, setOpenAddEmail] = useState(false);
   const [isQuit, setIsQuit] = useState(false);
-  const [isUserExisted, setUserExisted] = useState(false);
-  const [openApplyExistInfo, setOpenApplyExistInfo] = useState(false);
   const [uid, setUID] = useState('');
-  const [openEditInfo, setOpenEditInfo] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [jobseeker, setJobseeker] = useState(null);
-
   const {
     handleSubmit,
     setValue,
@@ -212,21 +199,6 @@ const JobApplyInfo = props => {
       getUid();
     }
   }, []);
-
-  useEffect(() => {
-    if (self) {
-      getJobSeeker();
-    }
-  }, [self]);
-
-  const getJobSeeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
-    if (resp.success && resp.data) {
-      setJobseeker(resp.data);
-      setOpenApplyExistInfo(true);
-    }
-  };
 
   const getUid = async () => {
     const resp = await userServices.getUID();
@@ -369,28 +341,6 @@ const JobApplyInfo = props => {
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           valueForm={getValues('email')}
-        />
-      )}
-
-      {openApplyExistInfo && (
-        <ConfirmApplyExistInfoModal
-          onClose={() => setOpenApplyExistInfo(false)}
-          onApplyJob={data => onApplyJob(data)}
-          onOpenEditInfo={() => setOpenEditInfo(true)}
-          jobseeker={jobseeker}
-        />
-      )}
-
-      {openEditInfo && (
-        <EditExistInfoModal
-          onClose={() => setOpenEditInfo(false)}
-          jobConfig={jobConfig}
-          detail={detail}
-          onApply={data => {
-            setOpenApplyExistInfo(false);
-            onApplyJob(data);
-          }}
-          jobseeker={jobseeker}
         />
       )}
     </>
