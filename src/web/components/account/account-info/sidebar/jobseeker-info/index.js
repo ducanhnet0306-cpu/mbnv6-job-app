@@ -18,12 +18,14 @@ import {
 import { jobseekerServices } from '@/services';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant, Switch } from '@/components/common/form';
+import { useRouter } from 'next/router';
 
 export const JobseekerProfile = ({
   jobseeker = {},
   reloadJobseeker,
   onView
 }) => {
+  const router = useRouter();
   const candidateStatus = getCandidateStatus(jobseeker.is_ready);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
   const onToggleStatus = async () => {
@@ -41,7 +43,9 @@ export const JobseekerProfile = ({
 
   const onClickCard = e => {
     const notTriggerViewTypes = ['checkbox', 'button'];
-    if (notTriggerViewTypes.includes(e.target.type) === false) {
+    if (Object.keys(jobseeker).length === 0) {
+      router.push(Resources.pages.createJobseeker);
+    } else if (notTriggerViewTypes.includes(e.target.type) === false) {
       onView();
     }
   };
