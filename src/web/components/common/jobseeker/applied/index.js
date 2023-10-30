@@ -81,7 +81,7 @@ const Applied = props => {
             />
           ))}
         </AppliedList>
-        {next_total > 0 && (
+        {next_total > 4 && (
           <ViewMoreWrapper>
             <ViewMoreButton onClick={onViewMore} disabled={loading}>
               {`Xem thêm tin đăng`}
