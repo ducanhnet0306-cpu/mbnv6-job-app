@@ -74,7 +74,7 @@ const SearchDetail = props => {
 
           <LineHR /> */}
 
-          {keyListSearch.length > 0 && (
+          {/* {keyListSearch.length > 0 && (
             <ItemSearchContainer>
               <h3>Nhiều người cũng tìm</h3>
               <>
@@ -85,7 +85,7 @@ const SearchDetail = props => {
                 ))}
               </>
             </ItemSearchContainer>
-          )}
+          )} */}
         </>
       )}
     </SearchContainer>

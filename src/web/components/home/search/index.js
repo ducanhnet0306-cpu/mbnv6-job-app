@@ -56,6 +56,9 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   };
 
   const findKeyword = async q => {
+    if (q == '') {
+      return;
+    }
     const resp = await searchServices.getSuggests({ q: q, limit: limit });
     if (resp.success) {
       if (resp.data) {

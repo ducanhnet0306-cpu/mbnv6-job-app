@@ -377,15 +377,16 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 </InfoDetailItemWrapper>
               )}
 
-              <InfoDetailItemWrapper>
-                <InfoContent>
-                  <span className="content">
-                    {detailRecruiter.jobseeker?.old_company}
-                  </span>
-                </InfoContent>
+              {detailRecruiter.jobseeker?.old_company && (
+                <InfoDetailItemWrapper>
+                  <InfoContent>
+                    <span className="content">
+                      {detailRecruiter.jobseeker?.old_company}
+                    </span>
+                  </InfoContent>
 
-                {/** Tạm thời đóng do chưa có trường [Thời gian làm việc] ở BE */}
-                {/* <InfoTitleWrapper>
+                  {/** Tạm thời đóng do chưa có trường [Thời gian làm việc] ở BE */}
+                  {/* <InfoTitleWrapper>
                   <span className="title">Thời gian làm việc</span>
                 </InfoTitleWrapper>
                 <InfoContent>
@@ -394,31 +395,36 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                   </span>
                 </InfoContent>
                 <LineHR /> */}
-              </InfoDetailItemWrapper>
+                </InfoDetailItemWrapper>
+              )}
 
-              <InfoDetailItemWrapper>
-                <InfoTitleWrapper>
-                  <span className="title">Chức vụ</span>
-                </InfoTitleWrapper>
-                <InfoContent>
-                  <span className="content">
-                    {getPosition('jobseeker_position')}
-                  </span>
-                </InfoContent>
-                <LineHR />
-              </InfoDetailItemWrapper>
+              {detailRecruiter.jobseeker?.old_position && (
+                <InfoDetailItemWrapper>
+                  <InfoTitleWrapper>
+                    <span className="title">Chức vụ</span>
+                  </InfoTitleWrapper>
+                  <InfoContent>
+                    <span className="content">
+                      {getPosition('jobseeker_position')}
+                    </span>
+                  </InfoContent>
+                  <LineHR />
+                </InfoDetailItemWrapper>
+              )}
 
-              <InfoDetailItemWrapper>
-                <InfoTitleWrapper>
-                  <span className="title">Công việc phụ trách chính</span>
-                </InfoTitleWrapper>
-                <InfoContent>
-                  <span className="content">
-                    {detailRecruiter.jobseeker?.old_job_description}
-                  </span>
-                </InfoContent>
-                <LineHR />
-              </InfoDetailItemWrapper>
+              {detailRecruiter.jobseeker?.old_job_description && (
+                <InfoDetailItemWrapper>
+                  <InfoTitleWrapper>
+                    <span className="title">Công việc phụ trách chính</span>
+                  </InfoTitleWrapper>
+                  <InfoContent>
+                    <span className="content">
+                      {detailRecruiter.jobseeker?.old_job_description}
+                    </span>
+                  </InfoContent>
+                  <LineHR />
+                </InfoDetailItemWrapper>
+              )}
             </InfoDetailWrapper>
           </>
         )}
