@@ -75,7 +75,7 @@ const ModalFooter = styled.div`
   position: sticky;
   bottom: 0;
   background-color: #ffffff;
-  z-index: 999;
+  z-index: 998;
   border-top: solid 1px #ebebf0;
 
   ${device.up.lg`
