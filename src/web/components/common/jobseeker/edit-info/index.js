@@ -24,6 +24,7 @@ import {
   AddEmailModal,
   AddPhoneModal
 } from '@/components/job-apply/sub-modal/validate-candidate';
+import { bodyOverflow } from '@/utils/common';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -67,7 +68,7 @@ const ModalInputWrapper = styled.div`
 
   ${device.down.lg`
     padding: 16px 12px;
-    margin-bottom: 74px;
+    height: calc(100vh - 220px);
   `}
 `;
 
@@ -225,6 +226,13 @@ export const EditInfoModal = ({
     }
   }, [has_experience]);
 
+  useEffect(() => {
+    if (openEdit) {
+      bodyOverflow(true);
+      console.log('ninh');
+    }
+  }, [openEdit]);
+
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
@@ -255,6 +263,7 @@ export const EditInfoModal = ({
     <>
       <Modal
         isActive={openEdit}
+        isActiveSubModal={activeOption}
         setActive={onClose}
         mobileFull
         cssBody={`
