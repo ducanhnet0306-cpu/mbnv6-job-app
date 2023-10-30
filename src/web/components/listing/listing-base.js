@@ -209,11 +209,9 @@ const ListingBase = props => {
           <h2>{seoData?.title || ''}</h2>
         </ListingTitleWrapper>
 
-        <SplitLine heightMobile={12} heightDesktop={18} />
-
         <ListingContent>
           <ListingMain>
-            {/* {showTags && <ListingTag items={currentFilterValues.tags} />} */}
+            {showTags && <ListingTag items={currentFilterValues.tags} />}
 
             {showLinks && <ListingLink items={currentFilterValues.links} />}
 
