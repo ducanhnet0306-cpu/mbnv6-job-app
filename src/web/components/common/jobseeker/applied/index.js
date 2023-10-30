@@ -18,10 +18,7 @@ const Applied = props => {
   } = useAppContext();
   const [loading, setLoading] = useState(false);
   const [totalItems, setTotalItems] = useState(0);
-  const [appliedJobs, setApppliedJobs] = useState({
-    items: [],
-    hasNext: 0
-  });
+  const [appliedJobs, setApppliedJobs] = useState([]);
 
   // Check xem đang màn hình nào (mobile: 2 items, pc: 4 items).
   useEffect(() => {
@@ -38,10 +35,7 @@ const Applied = props => {
     const resp = await classifiedServices.getApplied({ offset, limit });
     if (resp.success) {
       setTotalItems(resp.data?.total);
-      setApppliedJobs({
-        items: [...resp.data?.items],
-        hasNext: resp.data?.items.length
-      });
+      setApppliedJobs([...resp.data?.items]);
     }
   };
 
@@ -49,10 +43,7 @@ const Applied = props => {
   const getApplied = async (offset, limit) => {
     const resp = await classifiedServices.getApplied({ offset, limit });
     if (resp.success) {
-      setApppliedJobs({
-        items: [...appliedJobs?.items, ...resp.data?.items],
-        hasNext: resp.data?.items.length
-      });
+      setApppliedJobs([...appliedJobs, ...resp.data?.items]);
     }
   };
 
@@ -62,28 +53,26 @@ const Applied = props => {
     if (isMobile) {
       limit = 2;
     }
-    getApplied(appliedJobs.items.length, limit);
+    getApplied(appliedJobs?.length, limit);
     setLoading(false);
   };
 
-  const { items, hasNext } = appliedJobs;
-
   return (
-    items?.length > 0 && (
+    appliedJobs?.length > 0 && (
       <AppliedWrapper>
         <AppliedHeader>Tin đăng đã ứng tuyển</AppliedHeader>
         <AppliedList>
-          {items.map((item, index) => (
+          {appliedJobs.map((item, index) => (
             <CommonJobItem
               key={item.id}
               item={item}
-              hasSplit={index < items.length - 1}
+              hasSplit={index < appliedJobs.length - 1}
               categoryConfig={categoryConfig}
               showIsRead
             />
           ))}
         </AppliedList>
-        {hasNext >= 4 && hasNext < totalItems && (
+        {appliedJobs?.length < totalItems && (
           <ViewMoreWrapper>
             <ViewMoreButton onClick={onViewMore} disabled={loading}>
               {`Xem thêm tin đăng`}
