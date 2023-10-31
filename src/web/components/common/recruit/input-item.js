@@ -66,9 +66,14 @@ export const InputItem = ({
     const formValue = selectedItem.hasOwnProperty('value')
       ? selectedItem.value
       : selectedItem.id;
-    setValue(item.name, formValue, {
-      shouldValidate: true
-    });
+
+    if (getIsActive(selectedItem)) {
+      setValue(item.name, '');
+    } else {
+      setValue(item.name, formValue, {
+        shouldValidate: true
+      });
+    }
   };
 
   const getIsActive = item => {
