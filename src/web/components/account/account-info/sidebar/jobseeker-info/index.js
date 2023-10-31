@@ -12,20 +12,22 @@ import {
   Profile,
   ProfileInfo,
   UpdateStatus,
-  Content
+  Content,
+  NoProfile
 } from './style';
 import { jobseekerServices } from '@/services';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant, Switch } from '@/components/common/form';
+import { useRouter } from 'next/router';
 
 export const JobseekerProfile = ({
   jobseeker = {},
   reloadJobseeker,
   onView
 }) => {
+  const router = useRouter();
   const candidateStatus = getCandidateStatus(jobseeker.is_ready);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
-
   const onToggleStatus = async () => {
     const resp = await jobseekerServices.changeStatus({
       user_id: jobseeker.user_id,
@@ -41,7 +43,9 @@ export const JobseekerProfile = ({
 
   const onClickCard = e => {
     const notTriggerViewTypes = ['checkbox', 'button'];
-    if (notTriggerViewTypes.includes(e.target.type) === false) {
+    if (Object.keys(jobseeker).length === 0) {
+      router.push(Resources.pages.createJobseeker);
+    } else if (notTriggerViewTypes.includes(e.target.type) === false) {
       onView();
     }
   };
@@ -59,42 +63,59 @@ export const JobseekerProfile = ({
     </DateWrapper>
   );
 
-  return (
-    <ProfileWrapper>
-      <Content onClick={onClickCard}>
-        <ContentProfile>
-          <Profile>
-            <div className="avatar">
-              <img alt="avatar" src={avatar} />
-            </div>
-            <ProfileInfo>
-              <h3 className="full-name">{jobseeker.full_name}</h3>
-              <BadgeWrapper>
-                {jobseeker?.is_ready && (
-                  <JobStatus
-                    icon={candidateStatus.icon}
-                    color={candidateStatus.color}
-                  >
-                    <span className="icon" />
-                    <span className="name">{candidateStatus.name}</span>
-                  </JobStatus>
-                )}
+  const renderNoJobseeker = () => (
+    <Profile>
+      <div className="avatar">
+        <img alt="avatar" src={avatar} />
+      </div>
+      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
+    </Profile>
+  );
 
-                {jobseeker.is_satisfied && (
-                  <GoodCandidate>
-                    <span className="icon" />
-                    <span className="name">Hồ sơ tốt</span>
-                  </GoodCandidate>
-                )}
-              </BadgeWrapper>
-            </ProfileInfo>
-          </Profile>
+  const renderHasJobseeker = () => (
+    <>
+      <Profile>
+        <div className="avatar">
+          <img alt="avatar" src={avatar} />
+        </div>
+        <ProfileInfo>
+          <h3 className="full-name">{jobseeker.full_name}</h3>
+          <BadgeWrapper>
+            {jobseeker?.is_ready && (
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
+            )}
 
-          <div>{renderDateRow()}</div>
-        </ContentProfile>
+            {jobseeker.is_satisfied && (
+              <GoodCandidate>
+                <span className="icon" />
+                <span className="name">Hồ sơ tốt</span>
+              </GoodCandidate>
+            )}
+          </BadgeWrapper>
+        </ProfileInfo>
+      </Profile>
+      <div>{renderDateRow()}</div>
+    </>
+  );
 
+  const renderProfileContent = () => {
+    const renderProfile = profile => (
+      <ContentProfile>{profile()}</ContentProfile>
+    );
+
+    if (Object.keys(jobseeker).length === 0) {
+      return renderProfile(renderNoJobseeker);
+    }
+    return (
+      <>
+        {renderProfile(renderHasJobseeker)}
         <Divider />
-
         <ActionWrapper>
           <UpdateStatus>
             <span>Bạn đang tìm việc?</span>
@@ -116,7 +137,13 @@ export const JobseekerProfile = ({
             </Button>
           </div>
         </ActionWrapper>
-      </Content>
+      </>
+    );
+  };
+
+  return (
+    <ProfileWrapper>
+      <Content onClick={onClickCard}>{renderProfileContent()}</Content>
     </ProfileWrapper>
   );
 };

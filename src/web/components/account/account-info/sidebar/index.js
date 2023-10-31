@@ -33,8 +33,6 @@ const AccountInfoSidebar = ({
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
       setJobseeker(resp.data);
-    } else {
-      router.replace(Resources.pages.createJobseeker);
     }
   };
 

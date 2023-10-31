@@ -7,7 +7,7 @@ import { Constant, Resources } from '@/resources';
 export const NotifyContainer = styled.div`
   background-color: #fff;
   max-height: 100vh;
-  width: 360px;
+  min-width: 360px;
 `;
 
 export const TabWrapper = styled.div`
@@ -216,6 +216,11 @@ const EmptyContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  button {
+    width: 240px;
+    height: 40px;
+  }
 `;
 
 const EmptyDescription = styled.div`
@@ -223,6 +228,9 @@ const EmptyDescription = styled.div`
   flex-direction: column;
   gap: 24px;
   text-align: center;
+  width: 294px;
+  height: 74px;
+  margin-bottom: 10px;
 
   h2 {
     font-size: 16px;
@@ -253,14 +261,13 @@ const NeedAuthorized = ({ description }) => {
         <img alt="noti" src="/images/inbox/empty.png" />
         <EmptyDescription>
           <div>
-            <h2>Chưa có thông báo mới</h2>
+            <h2>Chưa có thông báo mới.</h2>
             <p>{description}</p>
           </div>
-
-          <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
-            Đăng nhập ngay
-          </Button>
         </EmptyDescription>
+        <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
+          Đăng nhập ngay
+        </Button>
       </EmptyContent>
     </EmptyWrapper>
   );

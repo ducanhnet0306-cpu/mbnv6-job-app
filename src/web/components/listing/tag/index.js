@@ -1,6 +1,10 @@
-import { Container } from '@/components/common';
-import { ListingTagItem, ListingTagWrapper } from './style';
-import Slider from 'react-slick';
+import {
+  ListingCatWrapper,
+  SlickSliderWithNoSSR,
+  SlickSliderWrapper,
+  SliderWrapper
+} from './style';
+import Link from 'next/link';
 
 const slideSettings = {
   dots: false,
@@ -8,7 +12,7 @@ const slideSettings = {
   speed: 500,
   initialSlide: 0,
   slidesToShow: 5,
-  slidesToScroll: 3,
+  slidesToScroll: 5,
   lazyLoad: false,
   autoplay: false,
   variableWidth: true,
@@ -17,22 +21,60 @@ const slideSettings = {
   responsive: [
     {
       breakpoint: 992,
-      settings: {}
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
     }
   ]
 };
 
+const getBgColor = index => {
+  switch (index) {
+    case 0:
+      return '#F5F1FD';
+    case 1:
+      return '#FFFCED';
+    case 2:
+      return '#FFF0F1';
+    case 3:
+      return '#ECF6FE';
+    case 4:
+      return '#EFFFF4';
+    default:
+      break;
+  }
+};
+
 const ListingTag = ({ items }) => {
+  const breakNameListingCat = name => {
+    let nameArr = name.split(' ');
+    if (nameArr.length > 3) {
+      const idxBreak = parseInt(nameArr.length / 2);
+      nameArr.splice(idxBreak, 0, '<br/>');
+      return nameArr.join(' ');
+    } else {
+      return name;
+    }
+  };
+
+  const listTags = items.map((item, index) => (
+    <SliderWrapper key={item.id} bgColor={getBgColor((index + 1) % 5)}>
+      <Link
+        href={item.url}
+        dangerouslySetInnerHTML={{ __html: breakNameListingCat(item.name) }}
+      />
+    </SliderWrapper>
+  ));
+
   return (
-    <Container>
-      <ListingTagWrapper>
-        <Slider {...slideSettings}>
-          {items.map(item => (
-            <ListingTagItem key={item.id} {...item} />
-          ))}
-        </Slider>
-      </ListingTagWrapper>
-    </Container>
+    <ListingCatWrapper>
+      <SlickSliderWrapper>
+        <SlickSliderWithNoSSR {...slideSettings}>
+          {listTags}
+        </SlickSliderWithNoSSR>
+      </SlickSliderWrapper>
+    </ListingCatWrapper>
   );
 };
 

@@ -305,6 +305,15 @@ const PersonalMenuTitle = styled.div`
     font-weight: 400;
     line-height: 21px;
   }
+
+  &.active {
+    background-color: #edf8fc;
+
+    .label {
+      color: #084ab9;
+      font-weight: 700;
+    }
+  }
 `;
 
 const NotiNum = styled.div`
@@ -332,6 +341,7 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   const router = useRouter();
 
   const [totalUnread, setTotalUnread] = useState(0);
+  const [isActive, setIsActive] = useState(router.pathname);
   const isCandidates = menu.code === Constant.candidates;
 
   useEffect(() => {
@@ -368,6 +378,7 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
       router.push(Resources.mbnPages.login(router.asPath));
     } else {
       router.push(item.url);
+      setIsActive(item.url);
     }
   };
 
@@ -375,21 +386,40 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
     return (
       <>
         {menu.action == 'link' ? (
-          <PersonalMenuTitle onClick={() => onClickMenuItem(menu)}>
+          <PersonalMenuTitle
+            onClick={() => onClickMenuItem(menu)}
+            className={isActive == menu.url && 'active'}
+          >
             <span className="label">
-              <img alt="icon" src={menu.icon_url} />
+              <img
+                alt="icon"
+                src={
+                  isActive == menu.url
+                    ? `/icons/personal/${menu.code}_active.svg`
+                    : menu.icon_url
+                }
+              />
               <span>{menu.name}</span>
               {isCandidates && totalUnread > 0 && (
                 <NotiNum>{totalUnread}</NotiNum>
               )}
             </span>
 
-            <img
-              alt="icon"
-              src="/icons/personal-arrow-right.svg"
-              width={16}
-              height={16}
-            />
+            {isActive == menu.url ? (
+              <img
+                alt="icon"
+                src="/icons/personal-arrow-right-blue.svg"
+                width={16}
+                height={16}
+              />
+            ) : (
+              <img
+                alt="icon"
+                src="/icons/personal-arrow-right.svg"
+                width={16}
+                height={16}
+              />
+            )}
           </PersonalMenuTitle>
         ) : (
           <PersonalMenuTitle onClick={onLogout}>

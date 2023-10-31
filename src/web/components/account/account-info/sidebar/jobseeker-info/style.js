@@ -31,7 +31,6 @@ export const ContentProfile = styled.div`
 export const Profile = styled.div`
   display: flex;
   gap: 8px;
-
   .avatar {
     width: 80px;
     height: 80px;
@@ -177,4 +176,15 @@ export const UpdateStatus = styled.div`
     font-weight: 400;
     line-height: 20px;
   }
+`;
+
+export const NoProfile = styled.div`
+  width: 80%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--default);
 `;

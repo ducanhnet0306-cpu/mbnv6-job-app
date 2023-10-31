@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { Container } from '@/components/common';
 
 const PageContainter = styled(Container)`
-  max-width: 360px;
+  min-width: 360px;
 `;
 
 const PageHeader = styled.div`
