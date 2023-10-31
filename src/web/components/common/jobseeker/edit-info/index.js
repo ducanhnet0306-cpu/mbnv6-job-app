@@ -8,6 +8,8 @@ import { toast } from 'react-toastify';
 import { editInfoConfig } from './data';
 import { ModalOptionRecruit } from '@/components/job-apply/sub-modal/option-recruit';
 import {
+  LocationModal,
+  CityRender,
   InputArea,
   InputDisable,
   InputItem,
@@ -190,6 +192,7 @@ export const EditInfoModal = ({
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [activeNoExperience, setActiveNoExperience] = useState({});
+  const [openLocation, setOpenLocation] = useState(false);
 
   const {
     handleSubmit,
@@ -235,6 +238,11 @@ export const EditInfoModal = ({
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
+  };
+
+  const onOpenLocation = item => {
+    setItemActive(item);
+    setOpenLocation(true);
   };
 
   const openValidate = item => {
@@ -306,6 +314,7 @@ export const EditInfoModal = ({
                         hiddenFields={hiddenFields}
                         activeNoExperience={activeNoExperience}
                         citiesConfig={citiesConfig}
+                        onOpenLocation={onOpenLocation}
                       />
                     ))}
                   </BlockDetail>
@@ -338,6 +347,32 @@ export const EditInfoModal = ({
           itemActive={itemActive}
           control={control}
           maxOption={5}
+        />
+      )}
+
+      {openLocation && (
+        <Modal
+          isActive={openLocation}
+          isActiveSubModal={openLocation}
+          setActive={setOpenLocation}
+          mobileFull
+          cssBody={`
+          ${device.up.sm`
+            max-width: 522px;
+          `}
+        `}
+          closeWhenClickOutside={false}
+          renderContent={() => (
+            <LocationModal
+              citiesConfig={citiesConfig}
+              setOpenCity={setOpenLocation}
+              item={itemActive}
+              control={control}
+              setValue={setValue}
+              getValues={getValues}
+              onClose={() => setOpenLocation(false)}
+            />
+          )}
         />
       )}
 

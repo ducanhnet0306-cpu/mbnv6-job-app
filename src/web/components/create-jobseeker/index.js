@@ -22,6 +22,7 @@ import {
   InputRadio,
   InputRange,
   InputText,
+  LocationModal,
   OptionApi
 } from '../common/recruit';
 import { Constant, Resources } from '@/resources';
@@ -41,6 +42,8 @@ import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
+import Modal from '../common/modal';
+import { device } from '@/styles/break-points';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -239,6 +242,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const [jobseeker, setJobseeker] = useState(null);
   const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
   const [activeNoExperience, setActiveNoExperience] = useState({});
+  const [openLocation, setOpenLocation] = useState(false);
 
   const has_experience = watch('has_experience');
 
@@ -281,6 +285,11 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
+  };
+
+  const onOpenLocation = item => {
+    setItemActive(item);
+    setOpenLocation(true);
   };
 
   const openValidate = item => {
@@ -435,6 +444,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                     hiddenFields={hiddenFields}
                     activeNoExperience={activeNoExperience}
                     citiesConfig={citiesConfig}
+                    onOpenLocation={onOpenLocation}
                   />
                 ))}
               </Content>
@@ -484,6 +494,32 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           clearErrors={clearErrors}
           itemActive={itemActive}
           maxOption={5}
+        />
+      )}
+
+      {openLocation && (
+        <Modal
+          isActive={openLocation}
+          isActiveSubModal={openLocation}
+          setActive={setOpenLocation}
+          mobileFull
+          cssBody={`
+            ${device.up.sm`
+              max-width: 522px;
+            `}
+          `}
+          closeWhenClickOutside={false}
+          renderContent={() => (
+            <LocationModal
+              citiesConfig={citiesConfig}
+              setOpenCity={setOpenLocation}
+              item={itemActive}
+              control={control}
+              setValue={setValue}
+              getValues={getValues}
+              onClose={() => setOpenLocation(false)}
+            />
+          )}
         />
       )}
 
