@@ -10,7 +10,6 @@ import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
-import { Button, ButtonVariant } from '@/components/common/form';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -28,8 +27,7 @@ export const CandidateContent = styled.div`
   ${device.down.lg`
     background-color: #fff;
     padding: 16px 12px;
-    height: calc(100vh - 80px);
-    overflow-y: auto;
+    height: calc(100vh - 200px);
   `}
 `;
 
@@ -503,10 +501,7 @@ const RightColumnWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-
-  ${device.down.lg`
-    margin-bottom: 85px;
-  `}
+  padding-bottom: 16px;
 `;
 
 const RightColumnContentWrapper = styled.div`

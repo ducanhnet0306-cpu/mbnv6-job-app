@@ -479,7 +479,7 @@ export const BuyViewModal = ({
     router.push(
       Resources.mbnPages.deposit({
         invoice_id: dataPayment.id,
-        return_url: router.asPath
+        returnUrl: `${Resources.url.rootUrl}${router.asPath}`
       })
     );
   };
