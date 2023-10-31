@@ -1,50 +1,75 @@
+import { Container } from '@/components/common';
 import { device } from '@/styles/break-points';
-import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { styled } from 'styled-components';
 
-export const ListingTagWrapper = styled.div`
-  padding: 16px;
+export const ListingCatWrapper = styled(Container)`
+  width: 100%;
+  text-align: center;
+  background: var(--state-white);
   border-radius: 8px 8px 2px 2px;
-  background-color: #fff;
 
+  .slick-prev,
+  .slick-next {
+    position: absolute;
+    z-index: 1000;
+  }
   .slick-track {
+    display: flex;
     gap: 4px;
+    .slick-slide > div {
+      height: 100%;
+    }
   }
 
+  ${device.up.lg`
+    .slick-slide {
+      padding: 0;
+    }
+  `}
+  ${device.down.lg`
+    border-radius: 0;
+
+    .slick-slide {
+      padding: 0px;
+    }
+  `}
+`;
+
+export const SlickSliderWrapper = styled.div`
+  padding: 16px;
+  padding-right: 0;
   ${device.down.lg`
     padding: 8px;
+    padding-right: 0;
   `}
 `;
 
-const ListingTagItemWrapper = styled.span`
-  display: block;
-  padding: 8px 16px;
-  border: solid 1px var(--gray30);
+export const SliderWrapper = styled.div`
+  height: 62px;
+  border: 1px solid #ecedef;
   border-radius: 2px;
-
-  ${props => (props.bgColor ? `background-color: ${props.bgColor}` : '')};
-
+  background: ${props => props.bgColor};
+  padding: 8px 16px;
+  width: 100%;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
   a {
+    font-weight: 400;
     font-size: 15px;
-    line-height: 22.5px;
-    text-align: center;
+    color: #000000;
+    max-height: 46px;
+    white-space: nowrap;
   }
-
-  ${device.down.lg`
-    padding: 20px 15px;
-  `}
 `;
 
-const bgColors = {
-  1: '#FFFCED',
-  2: '#ECF6FE',
-  3: '#EFFFF4',
-  4: '#FFFFFF',
-  5: '#F3F0F9'
+const SliderMockup = () => {
+  return <></>;
 };
 
-export const ListingTagItem = item => (
-  <ListingTagItemWrapper bgColor={bgColors[item.bc]}>
-    <Link href={item.url}>{item.name}</Link>
-  </ListingTagItemWrapper>
-);
+/* Export Slick Container */
+export const SlickSliderWithNoSSR = dynamic(() => import('react-slick'), {
+  loading: () => <SliderMockup />,
+  ssr: false
+});

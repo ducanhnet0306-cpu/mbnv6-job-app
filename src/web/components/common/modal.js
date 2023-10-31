@@ -29,6 +29,12 @@ const ModalBackDrop = styled.div`
   ${props => props.isActiveSubModal && `z-index: 9001;`}
 `;
 
+/** Modal mobile pin bottom, set lại height (100vh) vì browser có thanh navigation. */
+const PinBottomModalWrapperCss = css`
+  ${device.down.lg`
+    height: 100%;
+  `}
+`;
 const ModalWrapper = styled.div`
   position: fixed;
   top: 0;
@@ -70,6 +76,8 @@ const ModalWrapper = styled.div`
       z-index: 9002;
     `}
   `}
+
+  ${props => props.mobilePinBottom && PinBottomModalWrapperCss}
 `;
 
 const modalDialogFullMobile = `
@@ -222,6 +230,7 @@ const Modal = ({
         isVisible={isActive}
         isActiveSubModal={isActiveSubModal}
         cssWrapper={cssWrapper}
+        mobilePinBottom={mobilePinBottom}
       >
         <ModalDialog
           cssBody={cssBody}

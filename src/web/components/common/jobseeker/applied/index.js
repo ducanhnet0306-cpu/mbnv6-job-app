@@ -17,10 +17,8 @@ const Applied = props => {
     }
   } = useAppContext();
   const [loading, setLoading] = useState(false);
-  const [appliedJobs, setApppliedJobs] = useState({
-    items: [],
-    next_total: 0
-  });
+  const [totalItems, setTotalItems] = useState(0);
+  const [appliedJobs, setApppliedJobs] = useState([]);
 
   // Check xem đang màn hình nào (mobile: 2 items, pc: 4 items).
   useEffect(() => {
@@ -36,10 +34,8 @@ const Applied = props => {
   const getInitData = async (offset, limit) => {
     const resp = await classifiedServices.getApplied({ offset, limit });
     if (resp.success) {
-      setApppliedJobs({
-        items: [...resp.data?.items],
-        next_total: resp.data?.items.length
-      });
+      setTotalItems(resp.data?.total);
+      setApppliedJobs([...resp.data?.items]);
     }
   };
 
@@ -47,10 +43,7 @@ const Applied = props => {
   const getApplied = async (offset, limit) => {
     const resp = await classifiedServices.getApplied({ offset, limit });
     if (resp.success) {
-      setApppliedJobs({
-        items: [...appliedJobs?.items, ...resp.data?.items],
-        next_total: resp.data?.items.length
-      });
+      setApppliedJobs([...appliedJobs, ...resp.data?.items]);
     }
   };
 
@@ -60,28 +53,26 @@ const Applied = props => {
     if (isMobile) {
       limit = 2;
     }
-    getApplied(appliedJobs.items.length, limit);
+    getApplied(appliedJobs?.length, limit);
     setLoading(false);
   };
 
-  const { items, next_total } = appliedJobs;
-
   return (
-    items?.length > 0 && (
+    appliedJobs?.length > 0 && (
       <AppliedWrapper>
         <AppliedHeader>Tin đăng đã ứng tuyển</AppliedHeader>
         <AppliedList>
-          {items.map((item, index) => (
+          {appliedJobs.map((item, index) => (
             <CommonJobItem
               key={item.id}
               item={item}
-              hasSplit={index < items.length - 1}
+              hasSplit={index < appliedJobs.length - 1}
               categoryConfig={categoryConfig}
               showIsRead
             />
           ))}
         </AppliedList>
-        {next_total > 0 && (
+        {appliedJobs?.length < totalItems && (
           <ViewMoreWrapper>
             <ViewMoreButton onClick={onViewMore} disabled={loading}>
               {`Xem thêm tin đăng`}
