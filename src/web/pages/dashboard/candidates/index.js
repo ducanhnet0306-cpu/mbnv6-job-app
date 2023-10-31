@@ -162,6 +162,8 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
               menuConfig={menuConfig}
               authorized={authorized}
               config={config}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
             />
 
             <AccountContentMain>

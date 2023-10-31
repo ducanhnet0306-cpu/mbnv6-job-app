@@ -1,5 +1,5 @@
 import { Constant, Resources } from '@/resources';
-import { numberWithDots, toastUnimplementFeature } from '@/utils/common';
+import { toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -16,14 +16,14 @@ export const PersonalInfoDefaultWapper = styled.div`
   align-items: center;
 `;
 
-const JobseekerWrapper = styled.div`
-  padding: 16px;
+export const JobseekerWrapper = styled.div`
+  padding: 16px 12px 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 `;
 
-const JobseekerContent = styled.div`
+export const JobseekerContent = styled.div`
   display: flex;
   cursor: pointer;
   gap: 8px;
@@ -33,7 +33,7 @@ const JobseekerContent = styled.div`
   box-shadow: 0px 2px 4px 0px #00000029;
 `;
 
-const JobseekerHeader = styled.div`
+export const JobseekerHeader = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
@@ -45,13 +45,13 @@ const JobseekerHeader = styled.div`
   }
 `;
 
-const Avatar = styled.img`
+export const Avatar = styled.img`
   width: 48px;
   height: 48px;
   border-radius: 80px;
 `;
 
-const Info = styled.div`
+export const Info = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -65,7 +65,7 @@ const Info = styled.div`
   }
 `;
 
-const GoodCandidate = styled.div`
+export const GoodCandidate = styled.div`
   height: 24px;
   display: flex;
   gap: 4px;
@@ -107,14 +107,14 @@ const ViewCount = styled.div`
   }
 `;
 
-const CreateJobseekerLink = styled(Link)`
+export const CreateJobseekerLink = styled(Link)`
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
   color: var(--default);
 `;
 
-const JobseekerArrowButton = styled.button`
+export const JobseekerArrowButton = styled.button`
   margin-left: auto;
   width: 24px;
   height: 24px;
@@ -168,7 +168,7 @@ const LocationItem = styled.div`
   }
 `;
 
-const RenderInfo = ({ location, getJobNames, jobseeker }) => {
+export const RenderInfo = ({ location, getJobNames, jobseeker }) => {
   return (
     <InfoWrapper>
       <JobTypesItem>
@@ -176,10 +176,12 @@ const RenderInfo = ({ location, getJobNames, jobseeker }) => {
         <span className="title">{getJobNames(jobseeker.job_types)}</span>
       </JobTypesItem>
 
-      <LocationItem>
-        <span className="icon"></span>
-        <span className="title">{location}</span>
-      </LocationItem>
+      {location && (
+        <LocationItem>
+          <span className="icon"></span>
+          <span className="title">{location}</span>
+        </LocationItem>
+      )}
     </InfoWrapper>
   );
 };
@@ -188,11 +190,6 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
   const router = useRouter();
   const avatar = self?.image_url || Resources.images.defaultAvatar;
 
-  const location =
-    jobseeker?.district_id > 0
-      ? citiesConfig[jobseeker?.district_id]?.name
-      : citiesConfig[jobseeker?.city_id]?.name;
-
   const getJobNames = (job_types = []) =>
     job_types.map(id => getJobName(id)).join(', ');
 
@@ -200,6 +197,18 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
 
   const onViewProfile = () => {
     router.push(Resources.pages.jobseeker);
+  };
+
+  const getCityName = () => {
+    if (jobseeker.locations) {
+      const city = citiesConfig[jobseeker.locations[0]];
+
+      if (city?.parent > 0) {
+        return citiesConfig[city.parent]?.name;
+      } else {
+        return city?.name;
+      }
+    }
   };
 
   return (
@@ -222,7 +231,7 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
               )}
 
               <RenderInfo
-                location={location}
+                location={getCityName()}
                 getJobNames={getJobNames}
                 jobseeker={jobseeker}
               />
@@ -337,6 +346,16 @@ const UNIMPLEMENT_MENUS = [
   'saved_searches'
 ];
 
+/** Map url MBN và VLN theo code-url. */
+const MBN_VLN_MAPPINGS = {
+  deposit: Resources.mbnPages.deposit,
+  coupon: Resources.mbnPages.coupon,
+  invoice: Resources.mbnPages.invoices,
+  transaction: Resources.mbnPages.transactions,
+  profile: Resources.mbnPages.profile,
+  change_password: Resources.mbnPages.changePassword
+};
+
 const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   const router = useRouter();
 
@@ -377,6 +396,20 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
     if (item.is_auth && item.is_anonymous === false && !authorized) {
       router.push(Resources.mbnPages.login(router.asPath));
     } else {
+      if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
+        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
+        if (typeof mbnUrl === 'function') {
+          const url = mbnUrl({
+            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
+          });
+          router.push(url);
+        } else {
+          router.push(mbnUrl);
+        }
+
+        return;
+      }
+
       router.push(item.url);
       setIsActive(item.url);
     }

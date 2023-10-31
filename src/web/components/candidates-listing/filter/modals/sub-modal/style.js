@@ -157,12 +157,12 @@ export const ModalCities = props => {
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={watch('city_id') == item.id && 'active'}>
+              <Content className={params.city_id == item.id && 'active'}>
                 {item.name}
               </Content>
 
               <ImageTickBlue
-                className={watch('city_id') == item.id && 'active'}
+                className={params.city_id == item.id && 'active'}
               />
             </ImageWrapper>
 
@@ -230,12 +230,12 @@ export const ModalDistricts = props => {
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={watch('district_id') == item.id && 'active'}>
+              <Content className={params.district_id == item.id && 'active'}>
                 {item.name}
               </Content>
 
               <ImageTickBlue
-                className={watch('district_id') == item.id && 'active'}
+                className={params.district_id == item.id && 'active'}
               />
             </ImageWrapper>
 

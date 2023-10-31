@@ -6,7 +6,7 @@ export const UploadImageWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 16px;
+  padding: 16px 0px;
 
   ${device.down.lg`
         width: 100%

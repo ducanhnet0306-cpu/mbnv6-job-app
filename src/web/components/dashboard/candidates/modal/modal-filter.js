@@ -171,7 +171,7 @@ const ModalFilterType = props => {
             />
 
             <OptionsContent className="mb-scroll-y">
-              {candidateFilterConfig[item.type] ? (
+              {candidateFilterConfig[item.type]?.length > 0 ? (
                 <>
                   <OptionsWrapper>
                     <li

@@ -114,7 +114,7 @@ const ModalDialog = styled.div`
   max-width: calc(100% - 32px);
   margin: 50px auto;
   display: flex;
-  align-items: center;
+  /* align-items: center; */
   min-height: calc(100% - 120px);
   ${props => (props.cssBody ??= null)}
 
@@ -142,6 +142,12 @@ const ModalContent = styled.div`
 
   ${props =>
     props.mobileFull ? modalDialogFullContent : `border-radius: 16px;`}
+
+  ${props =>
+    props.isActiveSubModal &&
+    `${device.down.md`
+      min-height: 100%;
+    `}`}
 `;
 
 export const ModalFooter = styled.div`
@@ -238,7 +244,10 @@ const Modal = ({
           mobilePinBottom={mobilePinBottom}
           ref={ref}
         >
-          <ModalContent mobileFull={mobileFull}>
+          <ModalContent
+            mobileFull={mobileFull}
+            isActiveSubModal={isActiveSubModal}
+          >
             <div>{_renderContent()}</div>
           </ModalContent>
         </ModalDialog>

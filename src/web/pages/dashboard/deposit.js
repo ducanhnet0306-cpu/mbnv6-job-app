@@ -3,7 +3,9 @@ import { useEffect } from 'react';
 
 const Deposit = () => {
   useEffect(() => {
-    window.location.replace(Resources.mbnPages.deposit());
+    window.location.replace(
+      Resources.mbnPages.deposit({ returnUrl: Resources.url.rootUrl })
+    );
   }, []);
 
   return <></>;
