@@ -346,6 +346,16 @@ const UNIMPLEMENT_MENUS = [
   'saved_searches'
 ];
 
+/** Map url MBN và VLN theo code-url. */
+const MBN_VLN_MAPPINGS = {
+  deposit: Resources.mbnPages.deposit,
+  coupon: Resources.mbnPages.coupon,
+  invoice: Resources.mbnPages.invoices,
+  transaction: Resources.mbnPages.transactions,
+  profile: Resources.mbnPages.profile,
+  change_password: Resources.mbnPages.changePassword
+};
+
 const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   const router = useRouter();
 
@@ -386,6 +396,20 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
     if (item.is_auth && item.is_anonymous === false && !authorized) {
       router.push(Resources.mbnPages.login(router.asPath));
     } else {
+      if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
+        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
+        if (typeof mbnUrl === 'function') {
+          const url = mbnUrl({
+            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
+          });
+          router.push(url);
+        } else {
+          router.push(mbnUrl);
+        }
+
+        return;
+      }
+
       router.push(item.url);
       setIsActive(item.url);
     }
