@@ -414,7 +414,21 @@ export const Ability = props => {
   const handleClick = (child, index) => {
     let recordFilterTemp = { ...recordFilterTotal };
     recordFilterTemp[item.field] = child.id;
+
+    if (getActive(child) == true) {
+      if (recordFilterTotal[item.field] == child?.id) {
+        delete recordFilterTemp[item.field];
+      }
+    }
     setRecordFilterTotal(recordFilterTemp);
+  };
+
+  const getActive = child => {
+    if (recordFilterTotal[item.field] == child?.id) {
+      return true;
+    } else {
+      return false;
+    }
   };
 
   return (
@@ -425,7 +439,7 @@ export const Ability = props => {
             key={child.id}
             item={child}
             handleClick={() => handleClick(child)}
-            active={recordFilterTotal[item.field] == child.id ? true : false}
+            active={getActive(child)}
           />
         ))}
       </AbilityWrapper>

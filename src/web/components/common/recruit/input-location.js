@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { useEffect, useState } from 'react';
 import { locationServices } from '@/services';
 import Modal from '../modal';
-import { removeAccents } from '@/utils/common';
+import { bodyOverflow, removeAccents } from '@/utils/common';
 import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
 import { Button, ButtonVariant, InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
@@ -232,6 +232,12 @@ export const InputLocation = ({
     }
   }, [openCity, cities]);
 
+  useEffect(() => {
+    if (!openCity) {
+      bodyOverflow(true);
+    }
+  }, [openCity]);
+
   const triggerInputValue = (formValue, citiesConfig) => {
     if (Array.isArray(formValue)) {
       const values = formValue.map(v => citiesConfig[v]?.name) || [];
@@ -388,6 +394,7 @@ export const InputLocation = ({
       {/** Tỉnh/Thành */}
       <Modal
         isActive={openCity}
+        isActiveSubModal={openCity}
         setActive={() => setOpenCity(false)}
         mobileFull
         cssBody={`
@@ -435,6 +442,7 @@ export const InputLocation = ({
       {/** Quận/Huyện */}
       <Modal
         isActive={openDistrict}
+        isActiveSubModal={openDistrict}
         setActive={() => setOpenDistrict(false)}
         mobileFull
         cssBody={`

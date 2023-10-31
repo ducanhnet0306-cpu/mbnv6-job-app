@@ -40,6 +40,18 @@ export const HomeSearchWrapper = styled.div`
   @media (max-width: ${size.lg}px) {
     height: 380px;
     background-image: url(${props => props.coverMobile});
+
+    @media only screen and (max-width: 400px) and (min-width: 380px) {
+      height: 400px;
+    }
+
+    @media only screen and (max-width: 450px) and (min-width: 401px) {
+      height: 460px;
+    }
+
+    @media only screen and (max-width: 500px) and (min-width: 451px) {
+      height: 510px;
+    }
   }
 `;
 

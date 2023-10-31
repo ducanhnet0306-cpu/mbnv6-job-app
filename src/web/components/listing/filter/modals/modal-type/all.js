@@ -128,7 +128,7 @@ export const ModalAll = props => {
   });
 
   const onSubmit = () => {
-    setRecordFilter({ ...recordFilterTotal });
+    setRecordFilter({ ...recordFilterTotal, q: '' });
     setActive(false);
   };
 

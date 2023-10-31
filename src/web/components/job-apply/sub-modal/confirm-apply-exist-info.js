@@ -5,6 +5,7 @@ import { CloseIcon } from '../style';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import Modal from '@/components/common/modal';
+import { GoodCandidate } from '@/components/common/jobseeker/profile/style';
 
 const ModalHeader = styled.div`
   display: flex;
@@ -227,6 +228,8 @@ export const ConfirmApplyExistInfoModal = ({
       missing_fields >= 10 ? '' + missing_fields : '0' + missing_fields;
   }
 
+  console.log('jobseeker: ', jobseeker);
+
   return (
     <>
       <Modal
@@ -265,7 +268,12 @@ export const ConfirmApplyExistInfoModal = ({
                       </Status>
                     )}
 
-                    {missingFieldCount && (
+                    {jobseeker.is_satisfied ? (
+                      <GoodCandidate>
+                        <span className="icon" />
+                        <span className="name">Hồ sơ tốt</span>
+                      </GoodCandidate>
+                    ) : (
                       <WarningAddField>
                         <span className="icon" />
                         <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>

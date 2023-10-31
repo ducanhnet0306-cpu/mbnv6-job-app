@@ -62,6 +62,9 @@ const HeaderSearch = ({ config, filterValues }) => {
   };
 
   const findKeyword = async q => {
+    if (q == '') {
+      return;
+    }
     const resp = await searchServices.getSuggests({ q: q, limit: limit });
     if (resp.success) {
       if (resp.data) {
