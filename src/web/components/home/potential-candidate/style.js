@@ -259,10 +259,12 @@ const Item = styled.div`
 
 const LocationAndUpdated = ({ location, updated }) => (
   <LocationAndUpdatedWrapper>
-    <Item>
-      <img alt="location" src="/icons/potential-candidate-location.svg" />
-      <span className="name">{location}</span>
-    </Item>
+    {location && (
+      <Item>
+        <img alt="location" src="/icons/potential-candidate-location.svg" />
+        <span className="name">{location}</span>
+      </Item>
+    )}
 
     <Item>
       <img alt="updated" src="/icons/potential-candidate-time.svg" />
@@ -304,11 +306,20 @@ const JobName = styled.div`
 
 export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
   const getJobName = id => jobTypes.find(i => i.id === id)?.name || id;
-
-  const location = citiesConfig[item.city_id]?.name || id;
   const jobNames = item.job_types?.map(i => getJobName(i)).join(', ');
 
   const candidateStatus = getCandidateStatus(item.is_ready);
+  const getCityName = () => {
+    if (item.locations) {
+      const city = citiesConfig[item.locations[0]];
+
+      if (city.parent > 0) {
+        return citiesConfig[city.parent]?.name;
+      } else {
+        return city?.name;
+      }
+    }
+  };
 
   return (
     <>
@@ -350,7 +361,10 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
               </JobStatus>
             )}
 
-            <LocationAndUpdated location={location} updated={item.changed_at} />
+            <LocationAndUpdated
+              location={getCityName()}
+              updated={item.changed_at}
+            />
 
             <div className="pc-only">
               <JobName>

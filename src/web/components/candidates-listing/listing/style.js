@@ -348,10 +348,12 @@ const Divider = styled.div`
 
 const LocationAndUpdated = ({ location, updated }) => (
   <LocationAndUpdatedWrapper>
-    <Item>
-      <img alt="location" src="/icons/potential-candidate-location.svg" />
-      <span className="name">{location}</span>
-    </Item>
+    {location && (
+      <Item>
+        <img alt="location" src="/icons/potential-candidate-location.svg" />
+        <span className="name">{location}</span>
+      </Item>
+    )}
 
     <Item>
       <img alt="updated" src="/icons/potential-candidate-time.svg" />
@@ -362,9 +364,20 @@ const LocationAndUpdated = ({ location, updated }) => (
 
 export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
   const getJobName = id => jobTypes.find(ele => ele.id == id)?.name;
-  const locationName = citiesConfig[item.city_id]?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
+
+  const getCityName = () => {
+    if (item.locations) {
+      const city = citiesConfig[item.locations[0]];
+
+      if (city.parent > 0) {
+        return citiesConfig[city.parent]?.name;
+      } else {
+        return city.name;
+      }
+    }
+  };
 
   return (
     <>
@@ -411,7 +424,7 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
             )}
 
             <LocationAndUpdated
-              location={locationName}
+              location={getCityName()}
               updated={item.changed_at}
             />
 

@@ -202,6 +202,18 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
     router.push(Resources.pages.jobseeker);
   };
 
+  const getCityName = () => {
+    if (jobseeker.locations) {
+      const city = citiesConfig[jobseeker.locations[0]];
+
+      if (city.parent > 0) {
+        return citiesConfig[city.parent]?.name;
+      } else {
+        return city.name;
+      }
+    }
+  };
+
   return (
     <JobseekerWrapper>
       <JobseekerHeader>
@@ -222,7 +234,7 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
               )}
 
               <RenderInfo
-                location={location}
+                location={getCityName()}
                 getJobNames={getJobNames}
                 jobseeker={jobseeker}
               />

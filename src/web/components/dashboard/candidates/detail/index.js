@@ -33,6 +33,7 @@ import { salaryFormat } from '@/utils/common';
 import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
+import { CompanyName } from '@/components/candidate-detail/style';
 
 const status = [
   {
@@ -379,11 +380,9 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
               {detailRecruiter.jobseeker?.old_company && (
                 <InfoDetailItemWrapper>
-                  <InfoContent>
-                    <span className="content">
-                      {detailRecruiter.jobseeker?.old_company}
-                    </span>
-                  </InfoContent>
+                  <CompanyName>
+                    {detailRecruiter.jobseeker?.old_company}
+                  </CompanyName>
 
                   {/** Tạm thời đóng do chưa có trường [Thời gian làm việc] ở BE */}
                   {/* <InfoTitleWrapper>

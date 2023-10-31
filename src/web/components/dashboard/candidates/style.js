@@ -484,10 +484,13 @@ export const Badge = ({ item }) => {
 export const RenderDate = ({ item, location, isFillIcon = true }) => {
   return (
     <DateWrapper>
-      <LocationItem isFillIcon={isFillIcon}>
-        <span className="icon"></span>
-        <span className="title">{location}</span>
-      </LocationItem>
+      {location && (
+        <LocationItem isFillIcon={isFillIcon}>
+          <span className="icon"></span>
+          <span className="title">{location}</span>
+        </LocationItem>
+      )}
+
       <DateItem isFillIcon={isFillIcon}>
         <span className="icon"></span>
         <span className="title">{toVnDate(item?.updated)}</span>

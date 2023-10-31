@@ -666,7 +666,7 @@ const TagDisplay = ({ label, values }) => (
   </TagDisplayWrapper>
 );
 
-const CompanyName = styled.div`
+export const CompanyName = styled.div`
   font-size: 13px;
   font-weight: 700;
   line-height: 20px;
