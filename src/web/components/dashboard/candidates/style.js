@@ -456,7 +456,7 @@ export const PaginationWrapper = styled.div`
   margin-top: 24px;
   ${device.down.lg`
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 84px;
   `}
 `;
 
