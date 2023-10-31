@@ -3,6 +3,7 @@ import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import {
   Avatar,
+  CreateJobseekerLink,
   Info,
   JobseekerArrowButton,
   JobseekerContent,

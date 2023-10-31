@@ -107,7 +107,7 @@ const ViewCount = styled.div`
   }
 `;
 
-const CreateJobseekerLink = styled(Link)`
+export const CreateJobseekerLink = styled(Link)`
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
