@@ -256,24 +256,35 @@ export const ModalLocationFilter = props => {
   }, [citiesConfig]);
 
   useEffect(() => {
-    if (params.city_id == citiesConfig[params.city_id].id) {
-      setInputCity(citiesConfig[params.city_id].name);
-      setValueInputLocation(citiesConfig[params.city_id].name);
-    }
+    if (isActive) {
+      if (params.city_id == citiesConfig[params.city_id].id) {
+        setInputCity(citiesConfig[params.city_id].name);
+      }
 
-    if (params.city_id == 0) {
-      setInputDistrict('');
-      setInputCity('');
-      setValueInputLocation('');
-    } else if (params.district_id == citiesConfig[params.district_id].id) {
-      setInputDistrict(citiesConfig[params.district_id].name);
-      setValueInputLocation(citiesConfig[params.district_id].name);
-    }
+      if (params.city_id == 0) {
+        setInputDistrict('');
+        setInputCity('');
+      } else if (params.district_id == citiesConfig[params.district_id].id) {
+        setInputDistrict(citiesConfig[params.district_id].name);
+      }
 
-    if (params.city_id && params.district_id == 0) {
-      setInputDistrict('');
+      if (params.city_id && params.district_id == 0) {
+        setInputDistrict('');
+      }
     }
-  }, [params.city_id, params.district_id]);
+  }, [params.city_id, params.district_id, isActive]);
+
+  useEffect(() => {
+    if (isActive) {
+      if (inputCity && inputDistrict) {
+        setValueInputLocation(inputDistrict);
+      } else if (inputCity == '') {
+        setValueInputLocation('');
+      } else {
+        setValueInputLocation(inputCity);
+      }
+    }
+  }, [isActive]);
 
   //** Functions */
   const onSubmit = data => {
