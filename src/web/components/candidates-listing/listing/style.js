@@ -371,10 +371,10 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
     if (item.locations) {
       const city = citiesConfig[item.locations[0]];
 
-      if (city.parent > 0) {
+      if (city?.parent > 0) {
         return citiesConfig[city.parent]?.name;
       } else {
-        return city.name;
+        return city?.name;
       }
     }
   };

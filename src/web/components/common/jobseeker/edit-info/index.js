@@ -229,7 +229,6 @@ export const EditInfoModal = ({
   useEffect(() => {
     if (openEdit) {
       bodyOverflow(true);
-      console.log('ninh');
     }
   }, [openEdit]);
 

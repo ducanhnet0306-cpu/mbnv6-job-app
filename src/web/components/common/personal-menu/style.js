@@ -1,5 +1,5 @@
 import { Constant, Resources } from '@/resources';
-import { numberWithDots, toastUnimplementFeature } from '@/utils/common';
+import { toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -16,14 +16,14 @@ export const PersonalInfoDefaultWapper = styled.div`
   align-items: center;
 `;
 
-const JobseekerWrapper = styled.div`
-  padding: 16px;
+export const JobseekerWrapper = styled.div`
+  padding: 16px 12px 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 `;
 
-const JobseekerContent = styled.div`
+export const JobseekerContent = styled.div`
   display: flex;
   cursor: pointer;
   gap: 8px;
@@ -33,7 +33,7 @@ const JobseekerContent = styled.div`
   box-shadow: 0px 2px 4px 0px #00000029;
 `;
 
-const JobseekerHeader = styled.div`
+export const JobseekerHeader = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
@@ -45,13 +45,13 @@ const JobseekerHeader = styled.div`
   }
 `;
 
-const Avatar = styled.img`
+export const Avatar = styled.img`
   width: 48px;
   height: 48px;
   border-radius: 80px;
 `;
 
-const Info = styled.div`
+export const Info = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -65,7 +65,7 @@ const Info = styled.div`
   }
 `;
 
-const GoodCandidate = styled.div`
+export const GoodCandidate = styled.div`
   height: 24px;
   display: flex;
   gap: 4px;
@@ -114,7 +114,7 @@ const CreateJobseekerLink = styled(Link)`
   color: var(--default);
 `;
 
-const JobseekerArrowButton = styled.button`
+export const JobseekerArrowButton = styled.button`
   margin-left: auto;
   width: 24px;
   height: 24px;
@@ -168,7 +168,7 @@ const LocationItem = styled.div`
   }
 `;
 
-const RenderInfo = ({ location, getJobNames, jobseeker }) => {
+export const RenderInfo = ({ location, getJobNames, jobseeker }) => {
   return (
     <InfoWrapper>
       <JobTypesItem>
@@ -176,10 +176,12 @@ const RenderInfo = ({ location, getJobNames, jobseeker }) => {
         <span className="title">{getJobNames(jobseeker.job_types)}</span>
       </JobTypesItem>
 
-      <LocationItem>
-        <span className="icon"></span>
-        <span className="title">{location}</span>
-      </LocationItem>
+      {location && (
+        <LocationItem>
+          <span className="icon"></span>
+          <span className="title">{location}</span>
+        </LocationItem>
+      )}
     </InfoWrapper>
   );
 };
@@ -187,11 +189,6 @@ const RenderInfo = ({ location, getJobNames, jobseeker }) => {
 export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
   const router = useRouter();
   const avatar = self?.image_url || Resources.images.defaultAvatar;
-
-  const location =
-    jobseeker?.district_id > 0
-      ? citiesConfig[jobseeker?.district_id]?.name
-      : citiesConfig[jobseeker?.city_id]?.name;
 
   const getJobNames = (job_types = []) =>
     job_types.map(id => getJobName(id)).join(', ');
@@ -206,10 +203,10 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
     if (jobseeker.locations) {
       const city = citiesConfig[jobseeker.locations[0]];
 
-      if (city.parent > 0) {
+      if (city?.parent > 0) {
         return citiesConfig[city.parent]?.name;
       } else {
-        return city.name;
+        return city?.name;
       }
     }
   };

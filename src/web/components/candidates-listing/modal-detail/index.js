@@ -94,7 +94,7 @@ const ModalDetail = ({
           <CloseIcon onClick={onClose} />
         </ModalHeader>
 
-        <CandidateContent>
+        <CandidateContent className="mb-scroll-y">
           <LeftColumn detail={detail} totalView={totalView} />
 
           <RightColumn

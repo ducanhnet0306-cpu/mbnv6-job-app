@@ -140,8 +140,6 @@ export const ModalCities = props => {
     setActive(false);
   };
 
-  console.log('adasd: ', watch('city_id'));
-
   return (
     <>
       <ModalHeader

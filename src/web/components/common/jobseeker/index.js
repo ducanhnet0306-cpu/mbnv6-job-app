@@ -119,7 +119,11 @@ const Jobseeker = props => {
       )}
 
       <PageContainer>
-        <AccountNavigator title="Hồ sơ của tôi" btnLeft={false} />
+        <AccountNavigator
+          title="Hồ sơ của tôi"
+          btnLeft={false}
+          onPress={() => router.back()}
+        />
         {jobseeker && (
           <JobseekerProfile
             jobseeker={jobseeker}
