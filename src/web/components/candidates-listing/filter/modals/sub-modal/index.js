@@ -1,6 +1,7 @@
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
+import { removeAccents } from '@/utils/common';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
@@ -79,7 +80,6 @@ const OptionsWrapper = styled.ul`
   height: calc(556px - 63px);
   overflow-y: auto;
   padding-right: 8px;
-  border-bottom: 1px solid var(--cement-lighter);
   ${device.down.lg`
     height: calc(70vh - 100px);
   `}
@@ -176,6 +176,7 @@ const CandidatesSubFilter = props => {
   const [options, setOptions] = useState([]);
   const [listFind, setListFind] = useState([]);
   const [hasSearch, setHasSearch] = useState(false);
+  const [valueInput, setValueInput] = useState();
 
   //** Effects */
   useEffect(() => {
@@ -205,6 +206,7 @@ const CandidatesSubFilter = props => {
     });
 
     setListFind(listFinding);
+    setValueInput(e.target.value);
   };
 
   const onSelect = option => {
@@ -227,6 +229,11 @@ const CandidatesSubFilter = props => {
       }
     }
     clearErrors(itemActive.name);
+    setActive(false);
+  };
+
+  const onClickAll = () => {
+    setValue(itemActive.name, 0);
     setActive(false);
   };
 
@@ -257,6 +264,14 @@ const CandidatesSubFilter = props => {
               )}
 
               <OptionsWrapper>
+                {hasSearch && !valueInput && (
+                  <>
+                    <li className={!formValue && 'active'} onClick={onClickAll}>
+                      Tất cả
+                    </li>
+                    <LineHR />
+                  </>
+                )}
                 {listFind.map((item, index) => (
                   <>
                     <li
