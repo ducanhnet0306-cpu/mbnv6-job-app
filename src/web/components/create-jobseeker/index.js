@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
+  DividerUpload,
   GroupWrapper,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
   StepContentWrapper,
+  StepUploadButtonWrapper,
   StepWrapper,
   SuccessWrapper
 } from './style';
@@ -55,7 +57,7 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
     <>
       <Content>
         <h3 className="label">{input.label}</h3>
-        <p className="tip">{input.tip}</p>
+        <p className="tip-upload">{input.tip}</p>
 
         <UploadWithRHF
           setValue={setValue}
@@ -64,8 +66,8 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
           ref={ref}
         />
       </Content>
-
-      <StepButtonWrapper>
+      <DividerUpload />
+      <StepUploadButtonWrapper>
         {avatar ? (
           <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
             Tiếp tục
@@ -82,7 +84,7 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
         <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
           Bỏ qua, tôi sẽ làm sau
         </Button>
-      </StepButtonWrapper>
+      </StepUploadButtonWrapper>
     </>
   );
 };
@@ -394,7 +396,9 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
               <div></div>
             )}
           </ModalHeader>
-          <p className="step-tip">{stepConfig.tip}</p>
+          {stepConfig.id === 1 ? (
+            <p className="step-tip">{stepConfig.tip}</p>
+          ) : null}
 
           <form
             onSubmit={handleSubmit(onSubmit)}
