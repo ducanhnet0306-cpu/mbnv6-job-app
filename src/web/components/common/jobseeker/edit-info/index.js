@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
@@ -9,7 +9,6 @@ import { editInfoConfig } from './data';
 import { ModalOptionRecruit } from '@/components/job-apply/sub-modal/option-recruit';
 import {
   LocationModal,
-  CityRender,
   InputArea,
   InputDisable,
   InputItem,
