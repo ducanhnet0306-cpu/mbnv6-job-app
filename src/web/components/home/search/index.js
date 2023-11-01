@@ -74,18 +74,22 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   };
 
   const handleSearch = async item => {
-    const res = await filterServices.getFilterValues({
-      q: input,
-      city_id: cityId,
-      district_id: districtId
-    });
-    if (res.success) {
-      let url = res.data.url;
-      if (res.data.query) {
-        url += `?${res.data.query}`;
-      }
+    if (item.url && item.url != '') {
+      router.push(item.url);
+    } else {
+      const res = await filterServices.getFilterValues({
+        q: input,
+        city_id: cityId,
+        district_id: districtId
+      });
+      if (res.success) {
+        let url = res.data.url;
+        if (res.data.query) {
+          url += `?${res.data.query}`;
+        }
 
-      router.push(url);
+        router.push(url);
+      }
     }
   };
 
