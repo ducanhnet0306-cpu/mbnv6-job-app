@@ -57,7 +57,7 @@ export const Info = styled.div`
   flex-direction: column;
   gap: 4px;
   max-width: 224px;
-  height: 71px;
+  height: fit-content;
 
   span.full-name {
     font-size: 14px;
@@ -172,10 +172,12 @@ const LocationItem = styled.div`
 export const RenderInfo = ({ location, getJobNames, jobseeker }) => {
   return (
     <InfoWrapper>
-      <JobTypesItem>
-        <span className="icon"></span>
-        <span className="title">{getJobNames(jobseeker.job_types)}</span>
-      </JobTypesItem>
+      {jobseeker.job_types && (
+        <JobTypesItem>
+          <span className="icon"></span>
+          <span className="title">{getJobNames(jobseeker.job_types)}</span>
+        </JobTypesItem>
+      )}
 
       {location && (
         <LocationItem>

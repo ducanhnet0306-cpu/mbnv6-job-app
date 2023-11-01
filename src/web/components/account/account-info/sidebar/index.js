@@ -54,6 +54,7 @@ const AccountInfoSidebar = ({
             onView={onViewJobseeker}
             citiesConfig={citiesConfig}
             jobConfig={jobConfig}
+            self={data}
           />
 
           <AccountInfoDetailMenuWrapper>
