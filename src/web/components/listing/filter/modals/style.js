@@ -132,7 +132,7 @@ export const FooterWrapper = styled.div`
   display: flex;
   position: sticky;
   bottom: 0;
-  padding: 12px 16px;
+  padding: 12px 16px 24px;
   width: 100%;
   background: #fff;
   justify-content: space-between;

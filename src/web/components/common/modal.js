@@ -112,10 +112,10 @@ const ModalDialog = styled.div`
   width: auto;
   pointer-events: none;
   max-width: calc(100% - 32px);
-  margin: 50px auto;
+  margin: 80px auto;
   display: flex;
   /* align-items: center; */
-  min-height: calc(100% - 120px);
+  /* min-height: calc(100% - 120px); */
   ${props => (props.cssBody ??= null)}
 
   ${device.down.md`
