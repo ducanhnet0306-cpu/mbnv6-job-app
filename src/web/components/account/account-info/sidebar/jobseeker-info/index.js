@@ -63,7 +63,7 @@ export const JobseekerProfile = ({
               {jobseeker.is_satisfied && (
                 <GoodCandidate>
                   <span className="icon" />
-                  <span className="title">Hồ sơ tốt</span>
+                  <span className="name">Hồ sơ tốt</span>
                 </GoodCandidate>
               )}
 

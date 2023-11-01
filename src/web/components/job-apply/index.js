@@ -174,6 +174,7 @@ const JobApply = props => {
             max-width: 522px;
           `}
         `}
+          alignCenter={true}
           renderContent={() => (
             <AddPasswordModal
               setActive={setActive}

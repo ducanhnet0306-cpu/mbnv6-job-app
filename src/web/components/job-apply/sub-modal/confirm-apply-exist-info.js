@@ -239,6 +239,7 @@ export const ConfirmApplyExistInfoModal = ({
             max-width: 400px;
           `}
         `}
+        alignCenter={true}
         closeWhenClickOutside={false}
         renderContent={() => (
           <>

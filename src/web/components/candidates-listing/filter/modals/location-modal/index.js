@@ -12,6 +12,7 @@ const ModalCandidateLocation = props => {
       cssBody={`
         max-width: 522px;
       `}
+      alignCenter={true}
       renderContent={() => {
         return <ModalLocationFilter {...props} />;
       }}

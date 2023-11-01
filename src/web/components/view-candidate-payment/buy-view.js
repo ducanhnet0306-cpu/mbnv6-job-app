@@ -496,6 +496,7 @@ export const BuyViewModal = ({
         cssBody={`
           max-width: ${modalMaxWitdh};
         `}
+        alignCenter={true}
         renderContent={() => (
           <ModalWrapper mobilePinBottom={!paymentSuccess}>
             {paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
@@ -513,6 +514,7 @@ export const BuyViewModal = ({
           cssBody={`
             max-width: 344px;
           `}
+          alignCenter={true}
           renderContent={() => (
             <OtherPaymentModal
               onClickOtherPayment={onOtherPayment}

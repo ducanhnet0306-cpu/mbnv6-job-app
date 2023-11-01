@@ -21,6 +21,7 @@ const ModalMain = props => {
         max-width: 522px;
       `}
       cssWrapper={cssWrapper}
+      alignCenter={true}
       renderContent={() => {
         return <InputType {...props} />;
       }}
