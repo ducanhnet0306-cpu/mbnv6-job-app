@@ -380,10 +380,12 @@ const AbilityItemDetail = styled.div`
   font-weight: 400;
   line-height: 21px;
 
-  &:hover {
+  ${props =>
+    !props.isMobile &&
+    `  &:hover {
     background: #edf8fc;
     color: #084ab9;
-  }
+  }`}
 
   &.active {
     background: #edf8fc;
@@ -392,7 +394,7 @@ const AbilityItemDetail = styled.div`
 `;
 
 const AbilityItem = props => {
-  const { item, handleClick, active } = props;
+  const { item, handleClick, active, isMobile } = props;
 
   return (
     <>
@@ -400,6 +402,7 @@ const AbilityItem = props => {
         className={active && 'active'}
         onClick={handleClick}
         key={item.id}
+        isMobile={isMobile}
       >
         {item.name}
       </AbilityItemDetail>
@@ -408,7 +411,8 @@ const AbilityItem = props => {
 };
 
 export const Ability = props => {
-  const { data, recordFilterTotal, setRecordFilterTotal, item } = props;
+  const { data, recordFilterTotal, setRecordFilterTotal, item, isMobile } =
+    props;
 
   /** Function */
   const handleClick = (child, index) => {
@@ -440,6 +444,7 @@ export const Ability = props => {
             item={child}
             handleClick={() => handleClick(child)}
             active={getActive(child)}
+            isMobile={isMobile}
           />
         ))}
       </AbilityWrapper>
