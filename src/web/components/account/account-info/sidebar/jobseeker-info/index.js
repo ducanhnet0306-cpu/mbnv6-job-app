@@ -11,6 +11,8 @@ import {
   JobseekerWrapper,
   RenderInfo
 } from '@/components/common/personal-menu/style';
+import { WarningAddField } from '@/components/listing/jobseeker/style';
+import { getMissingFields } from '@/utils/common';
 
 export const JobseekerProfile = ({
   jobseeker,
@@ -59,11 +61,18 @@ export const JobseekerProfile = ({
           {jobseeker ? (
             <>
               <span className="full-name">Hồ sơ của tôi</span>
-              {jobseeker.is_satisfied && (
+              {jobseeker.is_satisfied ? (
                 <GoodCandidate>
                   <span className="icon" />
                   <span className="name">Hồ sơ tốt</span>
                 </GoodCandidate>
+              ) : (
+                <WarningAddField>
+                  <span className="icon" />
+                  <span className="name">{`Thêm ${getMissingFields(
+                    jobseeker.missing_fields
+                  )} thông tin để đạt hồ sơ tốt`}</span>
+                </WarningAddField>
               )}
 
               <RenderInfo
