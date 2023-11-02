@@ -168,9 +168,7 @@ const SolidGreenButton = styled(StyledButton)`
     border: none;
     background-color: #48b977;
     cursor: not-allowed;
-    img {
-      opacity: 0.5;
-    }
+    opacity: 0.5;
   }
 `;
 

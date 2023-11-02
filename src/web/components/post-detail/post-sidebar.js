@@ -8,7 +8,7 @@ import {
   PostSidebarWrapper,
   UserInfoWrapper
 } from './style';
-import { classifiedServices } from '@/services';
+import { classifiedServices, jobServices } from '@/services';
 import { Resources } from '@/resources';
 import { SplitLine } from '../common';
 import { Button, ButtonVariant } from '../common/form';
@@ -19,6 +19,7 @@ const PostSidebar = ({ detail }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
   const [openApply, setOpenApply] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     getDetailUser();
@@ -52,8 +53,23 @@ const PostSidebar = ({ detail }) => {
     toast.success('Đã sao chép số điện thoại');
   };
 
-  const onApply = () => {
-    setOpenApply(true);
+  const onApply = async () => {
+    setLoading(true);
+
+    const checkApplyResp = await jobServices.checkApplied({
+      recruiter_id: detail.user_id,
+      classified_id: detail.id
+    });
+    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+      setOpenApply(true);
+    } else {
+      const msg =
+        checkApplyResp.error.message ||
+        'Bạn đã ứng tuyển tin đăng này trước đó';
+      toast.info(msg);
+    }
+
+    setLoading(false);
   };
 
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
@@ -79,7 +95,11 @@ const PostSidebar = ({ detail }) => {
           />
 
           {!detail.is_anonymous && (
-            <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={onApply}
+              disabled={loading}
+            >
               <img src="/icons/apply.svg" />
               <span>Ứng tuyển ngay</span>
             </Button>
@@ -114,7 +134,9 @@ const PostSidebar = ({ detail }) => {
         {/* {!detail.is_anonymous && <MessageButton>Nhắn tin</MessageButton>} */}
 
         {!detail.is_anonymous && (
-          <ApplyButton onClick={onApply}>Ứng tuyển</ApplyButton>
+          <ApplyButton onClick={onApply} disabled={loading}>
+            Ứng tuyển
+          </ApplyButton>
         )}
 
         <CallButton order={grouped ? 3 : 1}>
