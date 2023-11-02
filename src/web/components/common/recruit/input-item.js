@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ErrorSpan, InputItemDetail, InputItemWrapper, Title } from './style';
 import { Constant } from '@/resources';
 import { useWatch } from 'react-hook-form';
+import { useAppContext } from '@/context';
 
 const experienceId = 601;
 
@@ -20,6 +21,11 @@ export const InputItem = ({
   const [disable, setDisable] = useState(false);
 
   const formValue = useWatch({ name: item.name, control });
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   useEffect(() => {
     const dataSources = item.dataSources;
@@ -110,6 +116,7 @@ export const InputItem = ({
             handleClick={() => handleClick(child)}
             active={getIsActive(child)}
             disable={disable}
+            isMobile={isMobile}
           />
         ))}
       </InputItemWrapper>

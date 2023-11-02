@@ -50,6 +50,7 @@ const CandidatesContent = ({
   const handleKeyword = value => {
     let temp = { ...params };
     temp.keyword = value;
+    temp.page = 1;
     setParams(temp);
   };
 
