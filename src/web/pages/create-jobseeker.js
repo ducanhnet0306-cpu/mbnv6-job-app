@@ -67,7 +67,7 @@ CreateJobseeker.config = {
       mobile: false,
       showSearch: false
     },
-    footer: true,
+    footer: false,
     onTop: false
   },
   isBgr: true,
