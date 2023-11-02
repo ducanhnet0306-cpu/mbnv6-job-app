@@ -58,7 +58,7 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
 
   return (
     <>
-      <Content>
+      <Content upload="true">
         <h3 className="label">{input.label}</h3>
         <p className="tip-upload">{input.tip}</p>
 

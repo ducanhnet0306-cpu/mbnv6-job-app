@@ -15,6 +15,7 @@ import {
 } from '../style';
 import NoData from '../no-data';
 import Link from 'next/link';
+import { CandidatesContent, CandidatesWrapper } from './style';
 
 const RenderCandidatePCView = ({
   listRecruiter,
@@ -59,7 +60,7 @@ const RenderCandidatePCView = ({
             </CandidateInfoWrapper>
 
             <ClassifiedWrapper>
-              {item.classified_url && (
+              {item.classified_url ? (
                 <>
                   <IconClassified />
                   <ClassifiedContent>
@@ -69,6 +70,11 @@ const RenderCandidatePCView = ({
                     </Link>
                   </ClassifiedContent>
                 </>
+              ) : (
+                <CandidatesWrapper>
+                  <IconClassified />
+                  <CandidatesContent>Hồ sơ từ vieclam.net</CandidatesContent>
+                </CandidatesWrapper>
               )}
             </ClassifiedWrapper>
 
