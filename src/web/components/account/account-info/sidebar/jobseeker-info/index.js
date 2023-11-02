@@ -13,7 +13,7 @@ import {
 } from '@/components/common/personal-menu/style';
 
 export const JobseekerProfile = ({
-  jobseeker = {},
+  jobseeker,
   onView,
   citiesConfig,
   jobConfig,
@@ -40,10 +40,9 @@ export const JobseekerProfile = ({
   };
 
   const onClickCard = e => {
-    const notTriggerViewTypes = ['checkbox', 'button'];
-    if (Object.keys(jobseeker).length === 0) {
+    if (!jobseeker) {
       router.push(Resources.pages.createJobseeker);
-    } else if (notTriggerViewTypes.includes(e.target.type) === false) {
+    } else {
       onView();
     }
   };
@@ -52,12 +51,12 @@ export const JobseekerProfile = ({
     <JobseekerWrapper>
       <JobseekerHeader>
         <Avatar src={avatar} alt="avatar" />
-        <span className="full-name">{self.full_name}</span>
+        <span className="full-name">{self?.full_name}</span>
       </JobseekerHeader>
 
       <JobseekerContent onClick={onClickCard}>
         <Info>
-          {Object.entries(jobseeker).length > 0 ? (
+          {jobseeker ? (
             <>
               <span className="full-name">Hồ sơ của tôi</span>
               {jobseeker.is_satisfied && (
