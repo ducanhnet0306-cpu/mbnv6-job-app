@@ -22,7 +22,7 @@ export const StepContentWrapper = styled.div`
 `;
 
 export const StepContent = styled.div`
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -78,6 +78,9 @@ export const Content = styled.div`
     line-height: 18px;
     color: #212325;
   }
+  ${device.down.md`
+      height: 487px;
+  `}
 `;
 
 export const RequiredTip = styled.div`
@@ -113,7 +116,7 @@ export const StepButtonWrapper = styled.div`
 `;
 
 export const StepUploadButtonWrapper = styled.div`
-  padding: 12px 0px 16px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;

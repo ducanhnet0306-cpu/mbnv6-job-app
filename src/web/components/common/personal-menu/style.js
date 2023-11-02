@@ -1,5 +1,5 @@
 import { Constant, Resources } from '@/resources';
-import { toastUnimplementFeature } from '@/utils/common';
+import { getMissingFields, toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -7,6 +7,7 @@ import styled from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
+import { WarningAddField } from '@/components/listing/jobseeker/style';
 
 export const PersonalInfoDefaultWapper = styled.div`
   display: flex;
@@ -56,7 +57,7 @@ export const Info = styled.div`
   flex-direction: column;
   gap: 4px;
   max-width: 224px;
-  height: 71px;
+  height: fit-content;
 
   span.full-name {
     font-size: 14px;
@@ -171,10 +172,12 @@ const LocationItem = styled.div`
 export const RenderInfo = ({ location, getJobNames, jobseeker }) => {
   return (
     <InfoWrapper>
-      <JobTypesItem>
-        <span className="icon"></span>
-        <span className="title">{getJobNames(jobseeker.job_types)}</span>
-      </JobTypesItem>
+      {jobseeker.job_types && (
+        <JobTypesItem>
+          <span className="icon"></span>
+          <span className="title">{getJobNames(jobseeker.job_types)}</span>
+        </JobTypesItem>
+      )}
 
       {location && (
         <LocationItem>
@@ -223,11 +226,18 @@ export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
           <span className="full-name">Hồ sơ của tôi</span>
           {jobseeker ? (
             <>
-              {jobseeker.is_satisfied && (
+              {jobseeker.is_satisfied ? (
                 <GoodCandidate>
                   <span className="icon" />
                   <span className="title">Hồ sơ tốt</span>
                 </GoodCandidate>
+              ) : (
+                <WarningAddField>
+                  <span className="icon" />
+                  <span className="name">{`Thêm ${getMissingFields(
+                    jobseeker.missing_fields
+                  )} thông tin để đạt hồ sơ tốt`}</span>
+                </WarningAddField>
               )}
 
               <RenderInfo

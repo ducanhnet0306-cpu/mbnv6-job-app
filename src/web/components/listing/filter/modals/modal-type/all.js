@@ -6,6 +6,7 @@ import { getResultFilter } from '@/components/listing/style';
 import { device } from '@/styles/break-points';
 import { convertObjectToParam } from '@/utils/common';
 import { SortItems } from '@/utils/listing';
+import { useAppContext } from '@/context';
 
 const fieldRenderBox = ['job_type', 'contract_type', 'salary'];
 const fieldRenderItem = ['experience', 'gender', 'education'];
@@ -40,6 +41,11 @@ export const ModalAll = props => {
     apiCodeGetData,
     resultsFilter
   } = props;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [activeSubModal, setActiveSubModal] = useState(false);
   const [inputSub, setInputSub] = useState();
@@ -104,6 +110,7 @@ export const ModalAll = props => {
             recordFilterTotal={recordFilterTotal}
             setRecordFilterTotal={setRecordFilterTotal}
             item={item}
+            isMobile={isMobile}
           />
         </Fragment>
       );

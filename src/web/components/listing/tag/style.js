@@ -9,11 +9,19 @@ export const ListingCatWrapper = styled(Container)`
   background: var(--state-white);
   border-radius: 8px 8px 2px 2px;
 
-  .slick-prev,
-  .slick-next {
-    position: absolute;
-    z-index: 1000;
+  button.slick-arrow {
+    width: 32px;
+    height: 32px;
+
+    &.slick-next {
+      right: -15px;
+    }
+
+    &.slick-prev {
+      left: -15px;
+    }
   }
+
   .slick-track {
     display: flex;
     gap: 4px;

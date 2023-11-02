@@ -35,6 +35,9 @@ const ModalInputWrapper = styled.div`
   padding: 24px 16px;
   position: relative;
   margin-right: 5px;
+  ${device.down.md`
+    height: calc(100vh - 220px);
+  `}
 `;
 
 const ModalFooter = styled.div`

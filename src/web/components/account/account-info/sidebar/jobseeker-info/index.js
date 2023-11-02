@@ -16,7 +16,8 @@ export const JobseekerProfile = ({
   jobseeker = {},
   onView,
   citiesConfig,
-  jobConfig
+  jobConfig,
+  self
 }) => {
   const router = useRouter();
   const getJobNames = (job_types = []) =>
@@ -24,7 +25,7 @@ export const JobseekerProfile = ({
 
   const getJobName = id => jobConfig?.job_types?.find(i => i.id === id)?.name;
 
-  const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
+  const avatar = self?.image_url || Resources.images.defaultAvatar;
 
   const getCityName = () => {
     if (jobseeker.locations) {
@@ -51,19 +52,18 @@ export const JobseekerProfile = ({
     <JobseekerWrapper>
       <JobseekerHeader>
         <Avatar src={avatar} alt="avatar" />
-        <span className="full-name">{jobseeker.full_name}</span>
+        <span className="full-name">{self.full_name}</span>
       </JobseekerHeader>
 
       <JobseekerContent onClick={onClickCard}>
         <Info>
-          <span className="full-name">Hồ sơ của tôi</span>
-
-          {jobseeker ? (
+          {Object.entries(jobseeker).length > 0 ? (
             <>
+              <span className="full-name">Hồ sơ của tôi</span>
               {jobseeker.is_satisfied && (
                 <GoodCandidate>
                   <span className="icon" />
-                  <span className="title">Hồ sơ tốt</span>
+                  <span className="name">Hồ sơ tốt</span>
                 </GoodCandidate>
               )}
 

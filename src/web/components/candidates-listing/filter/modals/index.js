@@ -12,6 +12,7 @@ const ModalCandidatesFilter = props => {
       cssBody={`
         max-width: 522px;
       `}
+      alignCenter={true}
       renderContent={() => {
         return <ModalFilter {...props} />;
       }}

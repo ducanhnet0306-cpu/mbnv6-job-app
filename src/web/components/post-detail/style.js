@@ -151,6 +151,10 @@ export const ApplyButton = styled(MobileButton)`
   &::before {
     content: url('/icons/apply.svg');
   }
+
+  &:disabled {
+    opacity: 0.5;
+  }
 `;
 
 export const CallButton = styled(MobileButton)`
