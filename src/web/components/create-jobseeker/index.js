@@ -191,7 +191,7 @@ const InputRender = props => {
           phone: <InputPhone {...props} valueForm={valueForm} />,
           email: <InputEmail {...props} valueForm={valueForm} />,
           option_api: <OptionApi {...props} />,
-          range: <InputRange {...item} control={props.control} {...props} />,
+          range: <InputRange {...props} {...item} control={props.control} />,
           radio: <InputRadio {...item} {...props} />,
           location: (
             <InputLocation
