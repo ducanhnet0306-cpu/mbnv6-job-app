@@ -16,6 +16,7 @@ import Modal from '@/components/common/modal';
 import ModalDetail from '../modal-detail';
 import { loadFavoriteCandidates } from '@/utils/favorites';
 import { useAppContext } from '@/context';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const CandidateListing = ({
   authorized,
@@ -117,26 +118,17 @@ const CandidateListing = ({
         />
       )}
 
-      <Modal
-        isActive={isOpenDetail}
-        setActive={() => setIsOpenDetail(false)}
-        mobileFull={true}
-        cssBody={`
-            max-width: 522px;
-          `}
-        closeWhenClickOutside={isMobile ? false : true}
-        renderContent={() => (
-          <ModalDetail
-            citiesConfig={citiesConfig}
-            jobConfig={jobConfig}
-            authorized={authorized}
-            onClose={() => setIsOpenDetail(false)}
-            totalView={totalView}
-            user_id={candidateId}
-            onReload={() => getTotalView()}
-          />
-        )}
-      />
+      {isOpenDetail && (
+        <ModalDetail
+          citiesConfig={citiesConfig}
+          jobConfig={jobConfig}
+          authorized={authorized}
+          onClose={() => setIsOpenDetail(false)}
+          totalView={totalView}
+          user_id={candidateId}
+          onReload={() => getTotalView()}
+        />
+      )}
     </>
   );
 };

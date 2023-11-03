@@ -87,7 +87,8 @@ export const ModalDialog = styled.div`
 
     &.dialog-center {
       align-items: center;
-      margin: 0 8px;
+      margin: 0 auto;
+      width: 100%;
     }
 
     &.dialog-sub-modal {
@@ -99,6 +100,7 @@ export const ModalDialog = styled.div`
     &.dialog-pin-bottom {
       align-items: end;
       margin: 0;
+      max-width: 100vw;
 
       .modal-content {
         max-height: 480px;

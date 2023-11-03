@@ -235,7 +235,8 @@ export const BuyViewModal = ({
   onClose,
   backButtonTitle,
   successCallback,
-  totalView
+  totalView,
+  isSubModal
 }) => {
   const {
     state: {
@@ -444,6 +445,7 @@ export const BuyViewModal = ({
         type={PopupType.pinBottom}
         headerConfig={{ title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
+        isSubModal={isSubModal}
         body={paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
         footer={
           <Button
