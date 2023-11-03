@@ -1,7 +1,9 @@
 import React from 'react';
 import {
   CandidateMobileViewItemWrapper,
-  CandidateMobileViewWrapper
+  CandidateMobileViewWrapper,
+  CandidatesContent,
+  CandidatesWrapper
 } from './style';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import {
@@ -73,7 +75,7 @@ const RenderCandidateMobileView = ({
 
               <LineHR />
 
-              {item.classified_url && (
+              {item.classified_url ? (
                 <ClassifiedWrapper>
                   <IconClassified />
                   <ClassifiedContent>
@@ -83,6 +85,11 @@ const RenderCandidateMobileView = ({
                     </Link>
                   </ClassifiedContent>
                 </ClassifiedWrapper>
+              ) : (
+                <CandidatesWrapper>
+                  <IconClassified />
+                  <CandidatesContent>Hồ sơ từ vieclam.net</CandidatesContent>
+                </CandidatesWrapper>
               )}
 
               <Status item={item} />

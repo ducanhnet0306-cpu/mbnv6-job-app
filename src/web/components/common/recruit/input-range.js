@@ -104,8 +104,8 @@ const InputRange = ({
 
   const getValidation = () => {
     const validation = {};
-    validation.validate = () => minSalary < maxSalary || message;
-
+    validation.validate = () =>
+      minSalary <= maxSalary || message || 'min <= max';
     return validation;
   };
 

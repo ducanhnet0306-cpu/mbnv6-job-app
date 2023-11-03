@@ -339,6 +339,9 @@ export const StatusContent = styled.div`
       border-radius: 50%;
       top: 7px;
       left: 8px;
+      ${device.down.md`
+        left: 2px;
+      `};
     }
   }
   &.box-status-1 {
