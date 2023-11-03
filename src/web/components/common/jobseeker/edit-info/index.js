@@ -357,19 +357,20 @@ export const EditInfoModal = ({
           mobileFull
           cssBody={`
           ${device.up.sm`
-            max-width: 522px;
+            max-width: 490px;
           `}
         `}
           closeWhenClickOutside={false}
+          alignCenter={true}
           renderContent={() => (
             <LocationModal
               citiesConfig={citiesConfig}
-              setOpenCity={setOpenLocation}
               item={itemActive}
               control={control}
               setValue={setValue}
               getValues={getValues}
               onClose={() => setOpenLocation(false)}
+              isActive={openLocation}
             />
           )}
         />

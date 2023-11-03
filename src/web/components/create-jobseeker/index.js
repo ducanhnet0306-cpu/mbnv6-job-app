@@ -509,6 +509,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
             `}
           `}
           closeWhenClickOutside={false}
+          alignCenter={true}
           renderContent={() => (
             <LocationModal
               citiesConfig={citiesConfig}
@@ -518,6 +519,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
               setValue={setValue}
               getValues={getValues}
               onClose={() => setOpenLocation(false)}
+              isActive={openLocation}
             />
           )}
         />
