@@ -21,9 +21,6 @@ const CandidatesFilterAdvanceWrapper = styled.div`
   }
 
   .button-filter {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     padding: 8px;
     color: #000;
     font-size: 14px;
@@ -43,6 +40,12 @@ const CandidatesFilterAdvanceWrapper = styled.div`
         width: 16px;
         height: 16px;
       `}
+    }
+
+    .label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 
@@ -108,6 +111,7 @@ export const CandidatesFilterAdvance = props => {
   const {
     list,
     setActiveFilterModal,
+    setActiveFilterCheckboxModal,
     setItem,
     params,
     setParams,
@@ -117,17 +121,34 @@ export const CandidatesFilterAdvance = props => {
 
   const handleClick = item => {
     setItem(item);
-    setActiveFilterModal(true);
+    if (item.type == 'status_id') {
+      setActiveFilterCheckboxModal(true);
+    } else {
+      setActiveFilterModal(true);
+    }
   };
 
   const showLabel = item => {
     let objectRender = candidateFilterConfig[item.type];
-    let id = params[item.code];
     let label = item.label;
 
-    for (const key in objectRender) {
-      if (objectRender[key].id == id) {
-        label = objectRender[key].name;
+    if (item.type == 'status_id') {
+      const status_ids = params.status_ids;
+
+      if (status_ids.length > 0) {
+        if (objectRender) {
+          const labels =
+            status_ids.map(s => objectRender.find(o => o.id == s)?.name) || [];
+          label = labels.join(', ');
+        }
+      }
+    } else {
+      let id = params[item.code];
+
+      for (const key in objectRender) {
+        if (objectRender[key].id == id) {
+          label = objectRender[key].name;
+        }
       }
     }
 
@@ -143,7 +164,7 @@ export const CandidatesFilterAdvance = props => {
           className={`item-filter button-filter ${item.code}`}
           onClick={() => handleClick(item)}
         >
-          {showLabel(item)}
+          <div className="label">{showLabel(item)}</div>
 
           <img src="/icons/chevron-down.svg" width={20} height={20} alt="" />
         </button>

@@ -7,6 +7,7 @@ import {
 } from './style';
 import { configFilterCandidates } from './data';
 import ModalFilterType from '../modal/modal-filter';
+import ModalFilterCheckboxType from '../modal/modal-filter-checkbox';
 
 const CandidatesFilter = ({
   candidateFilterConfig,
@@ -15,17 +16,24 @@ const CandidatesFilter = ({
   handleKeyword
 }) => {
   const [activeFilterModal, setActiveFilterModal] = useState(false);
+  const [activeFilterCheckboxModal, setActiveFilterCheckboxModal] =
+    useState(false);
   const [item, setItem] = useState({});
 
   useEffect(() => {
     bodyOverflow(activeFilterModal);
   }, [activeFilterModal]);
 
+  useEffect(() => {
+    bodyOverflow(activeFilterCheckboxModal);
+  }, [activeFilterCheckboxModal]);
+
   return (
     <CandidatesFilterWrapper>
       <CandidatesFilterAdvance
         list={configFilterCandidates.advance}
         setActiveFilterModal={setActiveFilterModal}
+        setActiveFilterCheckboxModal={setActiveFilterCheckboxModal}
         setItem={setItem}
         params={params}
         setParams={setParams}
@@ -43,6 +51,16 @@ const CandidatesFilter = ({
         <ModalFilterType
           item={item}
           setActive={setActiveFilterModal}
+          params={params}
+          setParams={setParams}
+          candidateFilterConfig={candidateFilterConfig}
+        />
+      )}
+
+      {activeFilterCheckboxModal && (
+        <ModalFilterCheckboxType
+          item={item}
+          setActive={setActiveFilterCheckboxModal}
           params={params}
           setParams={setParams}
           candidateFilterConfig={candidateFilterConfig}

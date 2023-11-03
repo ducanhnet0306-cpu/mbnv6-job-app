@@ -41,7 +41,7 @@ const CandidatesContent = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const imageDefault = '/images/avatar-default.png';
+  const imageDefault = Resources.images.defaultAvatar;
 
   const rootDetail = id => {
     router.push(`${Resources.pages.appliedCandidates}/${id}`);
