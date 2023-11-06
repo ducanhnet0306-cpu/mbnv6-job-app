@@ -13,6 +13,7 @@ import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
+import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
 
 const PAGE_LIMIT = 10;
@@ -34,10 +35,10 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const [params, setParams] = useState({
     job_types: 0,
     classified_id: 0,
-    status_id: 0,
     keyword: '',
     read_type: 0,
-    page: 1
+    page: 1,
+    status_ids: []
   });
   const [pagination, setPagination] = useState({
     rowPerPage: PAGE_LIMIT,
@@ -63,14 +64,17 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
   useEffect(() => {
     let temp = { ...params };
-    setParams({ ...temp, ...query });
+    const queryParams = queryString.parse(location.search, {
+      parseNumbers: true
+    });
+    setParams({ ...temp, ...queryParams });
   }, []);
 
   useEffect(() => {
     if (authorized) {
       const delayFetchData = setTimeout(() => {
         let convertParams = resetQuery(params);
-        router.replace(
+        router.push(
           {
             pathname: '/dashboard/candidates',
             query: convertParams
@@ -79,7 +83,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
           { shallow: true }
         );
 
-        getListRecruiter(convertParams);
+        getListCandidates(convertParams);
       }, 300);
 
       return () => clearTimeout(delayFetchData);
@@ -101,7 +105,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     }
   };
 
-  const getListRecruiter = async (data = {}) => {
+  const getListCandidates = async (data = {}) => {
     const query = {
       ...data,
       offset: (params.page - 1) * PAGE_LIMIT,
@@ -162,6 +166,8 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
               menuConfig={menuConfig}
               authorized={authorized}
               config={config}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
             />
 
             <AccountContentMain>

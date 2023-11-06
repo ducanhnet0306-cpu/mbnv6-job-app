@@ -27,6 +27,10 @@ export const WrapperCandidate = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+
+  ${device.down.md`
+    height: calc(100vh - 180px);
+  `}
 `;
 
 export const StatusCandidateWrapper = styled.div`
@@ -73,7 +77,7 @@ export const InfoDetailWrapper = styled.div`
 `;
 
 export const TitleStyle = styled.div`
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 20px;
 `;
@@ -165,10 +169,6 @@ export const HideMobileView = styled.div`
   ${device.down.md`
         display: none;
     `}
-`;
-
-export const CallButtonWrapper = styled.div`
-  padding: 12px 16px 24px 16px;
 `;
 
 export const PhoneIcon = styled.div`

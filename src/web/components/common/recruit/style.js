@@ -130,10 +130,12 @@ const InputItemDetailWrapper = styled.div`
   line-height: 21px;
   pointer-events: ${props => (props.disable ? 'none' : 'all')};
 
-  &:hover {
+  ${props =>
+    !props.isMobile &&
+    `  &:hover {
     background: #edf8fc;
     color: #084ab9;
-  }
+  }`}
 
   &.active {
     background: #edf8fc;
@@ -156,13 +158,14 @@ export const Title = styled.div`
 `;
 
 export const InputItemDetail = props => {
-  const { item, handleClick, active, disable } = props;
+  const { item, handleClick, active, disable, isMobile } = props;
 
   return (
     <InputItemDetailWrapper
       className={active && 'active'}
       onClick={handleClick}
       disable={disable}
+      isMobile={isMobile}
     >
       {item.name}
     </InputItemDetailWrapper>

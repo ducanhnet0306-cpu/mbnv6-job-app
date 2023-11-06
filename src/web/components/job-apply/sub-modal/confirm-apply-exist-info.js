@@ -228,8 +228,6 @@ export const ConfirmApplyExistInfoModal = ({
       missing_fields >= 10 ? '' + missing_fields : '0' + missing_fields;
   }
 
-  console.log('jobseeker: ', jobseeker);
-
   return (
     <>
       <Modal
@@ -241,6 +239,7 @@ export const ConfirmApplyExistInfoModal = ({
             max-width: 400px;
           `}
         `}
+        alignCenter={true}
         closeWhenClickOutside={false}
         renderContent={() => (
           <>

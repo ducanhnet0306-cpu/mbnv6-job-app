@@ -33,6 +33,8 @@ import { salaryFormat } from '@/utils/common';
 import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
+import { CompanyName } from '@/components/candidate-detail/style';
+import { ModalFooter } from '@/components/common/modal';
 
 const status = [
   {
@@ -185,7 +187,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         <LineHR />
       </HideMobileView>
 
-      <WrapperCandidate>
+      <WrapperCandidate className="mb-scroll-y">
         <CandidateInfoWrapper>
           <ImageWrapper>
             <img src={avatar} alt="" />
@@ -379,11 +381,9 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
               {detailRecruiter.jobseeker?.old_company && (
                 <InfoDetailItemWrapper>
-                  <InfoContent>
-                    <span className="content">
-                      {detailRecruiter.jobseeker?.old_company}
-                    </span>
-                  </InfoContent>
+                  <CompanyName>
+                    {detailRecruiter.jobseeker?.old_company}
+                  </CompanyName>
 
                   {/** Tạm thời đóng do chưa có trường [Thời gian làm việc] ở BE */}
                   {/* <InfoTitleWrapper>
@@ -431,15 +431,12 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       </WrapperCandidate>
 
       {isMobile && (
-        <>
-          <LineHR />
-          <CallButtonWrapper>
-            <CallButton>
-              <PhoneIcon />
-              <a href={`tel:${detailRecruiter.jobseeker?.phone}`}>Gọi ngay</a>
-            </CallButton>
-          </CallButtonWrapper>
-        </>
+        <ModalFooter>
+          <CallButton>
+            <PhoneIcon />
+            <a href={`tel:${detailRecruiter.jobseeker?.phone}`}>Gọi ngay</a>
+          </CallButton>
+        </ModalFooter>
       )}
     </CandidateDetailWrapper>
   );

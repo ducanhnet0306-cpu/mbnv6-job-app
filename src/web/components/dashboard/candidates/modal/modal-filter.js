@@ -69,7 +69,7 @@ const SubModalContent = styled.div`
 const OptionsContent = styled.div`
   background-color: var(--state-white);
   border-radius: 0 0 16px 16px;
-  margin-bottom: 30px;
+  margin-bottom: ${props => (props.isMarginBottom ? '0' : '30px')};
   margin-top: 8px;
   margin-right: 4px;
 
@@ -78,16 +78,13 @@ const OptionsContent = styled.div`
   `}
 
   ${device.down.md`
-    height: 80vh;
+    height: 60vh;
   `}
 `;
 
 const OptionsWrapper = styled.ul`
   list-style: none;
   height: calc(70vh - 206px);
-  ${device.down.lg`
-    height: calc(100vh - 100px);
-  `}
   li {
     position: relative;
     width: 100%;
@@ -170,9 +167,9 @@ const ModalFilterType = props => {
               isAll={true}
             />
 
-            <OptionsContent className="mb-scroll-y">
-              {candidateFilterConfig[item.type] ? (
-                <>
+            {candidateFilterConfig[item.type]?.length > 0 ? (
+              <>
+                <OptionsContent className="mb-scroll-y">
                   <OptionsWrapper>
                     <li
                       onClick={() => getOption(0)}
@@ -199,14 +196,14 @@ const ModalFilterType = props => {
                       }
                     )}
                   </OptionsWrapper>
-                </>
-              ) : (
-                <EmptyWrapper>
-                  <img src="/images/error.png" alt="" />
-                  <p>Bạn chưa có {item.label.toLowerCase()} nào</p>
-                </EmptyWrapper>
-              )}
-            </OptionsContent>
+                </OptionsContent>
+              </>
+            ) : (
+              <EmptyWrapper>
+                <img src="/images/error.png" alt="" />
+                <p>Bạn chưa có {item.label.toLowerCase()} nào</p>
+              </EmptyWrapper>
+            )}
           </SubModalContent>
         </SubModalDialog>
       </SubModalWrapper>

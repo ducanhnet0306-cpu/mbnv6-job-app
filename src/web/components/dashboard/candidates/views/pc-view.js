@@ -15,6 +15,7 @@ import {
 } from '../style';
 import NoData from '../no-data';
 import Link from 'next/link';
+import { CandidatesContent, CandidatesWrapper } from './style';
 
 const RenderCandidatePCView = ({
   listRecruiter,
@@ -23,11 +24,21 @@ const RenderCandidatePCView = ({
   rootDetail,
   citiesConfig
 }) => {
-  const getCityName = id => citiesConfig[id]?.name;
-
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
       rootDetail(item.id);
+    }
+  };
+
+  const getCity = () => {
+    if (listRecruiter.locations) {
+      const city = citiesConfig[listRecruiter?.locations[0]];
+
+      if (city?.parent > 0) {
+        return citiesConfig[city?.parent]?.name;
+      } else {
+        return city.name;
+      }
     }
   };
 
@@ -44,15 +55,12 @@ const RenderCandidatePCView = ({
               <CandidateInfo>
                 <FullName>{item.full_name}</FullName>
                 <Badge item={item} />
-                <RenderDate
-                  item={item}
-                  location={getCityName(item.city_id || 0)}
-                />
+                <RenderDate item={item} location={getCity()} />
               </CandidateInfo>
             </CandidateInfoWrapper>
 
             <ClassifiedWrapper>
-              {item.classified_url && (
+              {item.classified_url ? (
                 <>
                   <IconClassified />
                   <ClassifiedContent>
@@ -62,6 +70,11 @@ const RenderCandidatePCView = ({
                     </Link>
                   </ClassifiedContent>
                 </>
+              ) : (
+                <CandidatesWrapper>
+                  <IconClassified />
+                  <CandidatesContent>Hồ sơ từ vieclam.net</CandidatesContent>
+                </CandidatesWrapper>
               )}
             </ClassifiedWrapper>
 

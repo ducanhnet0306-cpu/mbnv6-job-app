@@ -41,7 +41,7 @@ const CandidatesContent = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const imageDefault = '/images/avatar-default.png';
+  const imageDefault = Resources.images.defaultAvatar;
 
   const rootDetail = id => {
     router.push(`${Resources.pages.appliedCandidates}/${id}`);
@@ -50,6 +50,7 @@ const CandidatesContent = ({
   const handleKeyword = value => {
     let temp = { ...params };
     temp.keyword = value;
+    temp.page = 1;
     setParams(temp);
   };
 

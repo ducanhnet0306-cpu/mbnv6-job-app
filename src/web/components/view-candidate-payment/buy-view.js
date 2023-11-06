@@ -479,7 +479,7 @@ export const BuyViewModal = ({
     router.push(
       Resources.mbnPages.deposit({
         invoice_id: dataPayment.id,
-        return_url: router.asPath
+        returnUrl: `${Resources.url.rootUrl}${router.asPath}`
       })
     );
   };
@@ -496,6 +496,7 @@ export const BuyViewModal = ({
         cssBody={`
           max-width: ${modalMaxWitdh};
         `}
+        alignCenter={true}
         renderContent={() => (
           <ModalWrapper mobilePinBottom={!paymentSuccess}>
             {paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
@@ -513,6 +514,7 @@ export const BuyViewModal = ({
           cssBody={`
             max-width: 344px;
           `}
+          alignCenter={true}
           renderContent={() => (
             <OtherPaymentModal
               onClickOtherPayment={onOtherPayment}

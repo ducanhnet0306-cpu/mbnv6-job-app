@@ -26,7 +26,6 @@ export const AccountInfoContentLeft = styled.div`
   display: none;
   ${device.up.lg`
     .wrapper {
-      padding: 16px 0 0;
       background-color: var(--state-white);
       border-right: 1px solid var(--cement-lighter);
       border-bottom: 1px solid var(--cement-lighter);

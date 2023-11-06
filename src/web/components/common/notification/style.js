@@ -3,11 +3,13 @@ import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
+import { device } from '@/styles/break-points';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
   max-height: 100vh;
-  min-width: 360px;
+
+  ${device.down.md`height: calc(100vh - 50px - 72px);`}
 `;
 
 export const TabWrapper = styled.div`
@@ -204,7 +206,7 @@ const TabContentWrapper = styled.div`
 `;
 
 const EmptyWrapper = styled.div`
-  margin-top: 22px;
+  padding: 48px 0 40px 0;
   display: flex;
 `;
 

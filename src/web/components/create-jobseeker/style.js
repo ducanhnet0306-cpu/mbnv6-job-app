@@ -22,7 +22,7 @@ export const StepContentWrapper = styled.div`
 `;
 
 export const StepContent = styled.div`
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -49,6 +49,13 @@ export const Divider = styled.div`
   background-color: var(--gray30);
 `;
 
+export const DividerUpload = styled.div`
+  width: calc(100% + 32px);
+  height: 1px;
+  margin: 0px -16px;
+  background-color: var(--gray30);
+`;
+
 export const Content = styled.div`
   > h3.label {
     font-size: 16px;
@@ -65,6 +72,14 @@ export const Content = styled.div`
     color: #212325;
     margin-bottom: 16px;
   }
+  > p.tip-upload {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #212325;
+  }
+
+  ${props => (props.upload ? `${device.down.md`height: 487px;`}` : '')};
 `;
 
 export const RequiredTip = styled.div`
@@ -97,6 +112,17 @@ export const StepButtonWrapper = styled.div`
   bottom: 0;
   background-color: #fff;
   z-index: 2;
+`;
+
+export const StepUploadButtonWrapper = styled.div`
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  bottom: 0;
+  background-color: #fff;
+  z-index: 3;
 `;
 
 export const GroupWrapper = styled.div`

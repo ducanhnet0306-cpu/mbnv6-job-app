@@ -282,7 +282,7 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
           </JobDescription>
         </MainInfo>
 
-        <PostSidebar detail={detail} />
+        <PostSidebar detail={detail} authorized={authorized} />
       </PostInfoWrapper>
 
       <SplitLine heightDesktop={8} heightMobile={8} />

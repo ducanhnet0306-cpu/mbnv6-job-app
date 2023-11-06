@@ -1,7 +1,9 @@
 import React from 'react';
 import {
   CandidateMobileViewItemWrapper,
-  CandidateMobileViewWrapper
+  CandidateMobileViewWrapper,
+  CandidatesContent,
+  CandidatesWrapper
 } from './style';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import {
@@ -27,11 +29,21 @@ const RenderCandidateMobileView = ({
   rootDetail,
   citiesConfig
 }) => {
-  const getCityName = id => citiesConfig[id]?.name;
-
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
       rootDetail(item.id);
+    }
+  };
+
+  const getCity = () => {
+    if (listRecruiter.locations) {
+      const city = citiesConfig[listRecruiter?.locations[0]];
+
+      if (city?.parent > 0) {
+        return citiesConfig[city?.parent]?.name;
+      } else {
+        return city.name;
+      }
     }
   };
 
@@ -52,10 +64,7 @@ const RenderCandidateMobileView = ({
                 <CandidateInfo>
                   <FullName>{item.full_name}</FullName>
                   <Badge item={item} />
-                  <RenderDate
-                    item={item}
-                    location={getCityName(item.city_id || 0)}
-                  />
+                  <RenderDate item={item} location={getCity()} />
                 </CandidateInfo>
               </CandidateInfoWrapper>
 
@@ -66,7 +75,7 @@ const RenderCandidateMobileView = ({
 
               <LineHR />
 
-              {item.classified_url && (
+              {item.classified_url ? (
                 <ClassifiedWrapper>
                   <IconClassified />
                   <ClassifiedContent>
@@ -76,6 +85,11 @@ const RenderCandidateMobileView = ({
                     </Link>
                   </ClassifiedContent>
                 </ClassifiedWrapper>
+              ) : (
+                <CandidatesWrapper>
+                  <IconClassified />
+                  <CandidatesContent>Hồ sơ từ vieclam.net</CandidatesContent>
+                </CandidatesWrapper>
               )}
 
               <Status item={item} />

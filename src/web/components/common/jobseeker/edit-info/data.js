@@ -92,7 +92,8 @@ export const editInfoConfig = [
         is_required: false,
         name: 'salary',
         from: { name: 'min_salary', label: 'Từ' },
-        to: { name: 'max_salary', label: 'Đến' }
+        to: { name: 'max_salary', label: 'Đến' },
+        message: 'Lương tối thiểu phải nhỏ hơn lương tối đa'
       },
       {
         id: 5,

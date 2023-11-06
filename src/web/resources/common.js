@@ -32,11 +32,13 @@ export const Resources = {
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
-    coupon: `${MBNUrl}/dashboard/coupon`,
-    transactions: `${MBNUrl}/dashboard/transactions`,
-    invoices: `${MBNUrl}/dashboard/invoices`,
-    profile: `${MBNUrl}/dashboard/profile`,
-    changePassword: `${MBNUrl}/dashboard/profile/change-password`,
+    coupon: p => `${MBNUrl}/dashboard/coupon?${queryString.stringify(p)}`,
+    transactions: p =>
+      `${MBNUrl}/dashboard/transactions?${queryString.stringify(p)}`,
+    invoices: p => `${MBNUrl}/dashboard/invoices?${queryString.stringify(p)}`,
+    profile: p => `${MBNUrl}/dashboard/profile?${queryString.stringify(p)}`,
+    changePassword: p =>
+      `${MBNUrl}/dashboard/profile/change-password?${queryString.stringify(p)}`,
     register: `${MBNUrl}/account/register`,
     login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
     addPost: `${MBNUrl}/dang-tin`,

@@ -102,7 +102,8 @@ export const createJobseekerConfig = [
           is_required: false,
           name: 'salary',
           from: { name: 'min_salary', label: 'Từ' },
-          to: { name: 'max_salary', label: 'Đến' }
+          to: { name: 'max_salary', label: 'Đến' },
+          message: 'Lương tối thiểu phải nhỏ hơn lương tối đa'
         },
         {
           id: 5,
@@ -160,6 +161,28 @@ export const createJobseekerConfig = [
           ]
         },
         {
+          id: 8,
+          label: 'Số năm kinh nghiệm',
+          input_type: 'item',
+          is_required: true,
+          name: 'experience',
+          message: 'kinh nghiệm',
+          dataSources: {
+            from: Constant.dataSources.job_config,
+            name: 'experience'
+          }
+        },
+        {
+          id: 10,
+          specialLabel: 'Mô tả năng lực bản thân',
+          label: 'Mô tả thêm',
+          input_type: 'textarea',
+          is_required: false,
+          name: 'skills',
+          max_length: 2000,
+          is_max_length: true
+        },
+        {
           id: 2,
           input_type: 'group',
           label: 'Mô tả việc làm cũ',
@@ -196,28 +219,6 @@ export const createJobseekerConfig = [
               is_max_length: true
             }
           ]
-        },
-        {
-          id: 8,
-          label: 'Số năm kinh nghiệm',
-          input_type: 'item',
-          is_required: true,
-          name: 'experience',
-          message: 'kinh nghiệm',
-          dataSources: {
-            from: Constant.dataSources.job_config,
-            name: 'experience'
-          }
-        },
-        {
-          id: 10,
-          specialLabel: 'Mô tả năng lực bản thân',
-          label: 'Mô tả thêm',
-          input_type: 'textarea',
-          is_required: false,
-          name: 'skills',
-          max_length: 2000,
-          is_max_length: true
         }
       ]
     },
@@ -242,7 +243,7 @@ export const createJobseekerConfig = [
         }
       ]
     },
-    hasFooter: true
+    hasFooter: false
   },
   {
     id: 5,

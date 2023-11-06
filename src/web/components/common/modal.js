@@ -114,8 +114,8 @@ const ModalDialog = styled.div`
   max-width: calc(100% - 32px);
   margin: 50px auto;
   display: flex;
-  align-items: center;
-  min-height: calc(100% - 120px);
+  align-items: ${props => props.alignCenter && 'center'};
+  min-height: ${props => props.alignCenter && 'calc(100% - 120px)'};
   ${props => (props.cssBody ??= null)}
 
   ${device.down.md`
@@ -142,6 +142,12 @@ const ModalContent = styled.div`
 
   ${props =>
     props.mobileFull ? modalDialogFullContent : `border-radius: 16px;`}
+
+  ${props =>
+    props.isActiveSubModal &&
+    `${device.down.md`
+      min-height: 100%;
+    `}`}
 `;
 
 export const ModalFooter = styled.div`
@@ -171,7 +177,8 @@ const Modal = ({
   cssBody,
   cssWrapper,
   closeWhenClickOutside,
-  mobilePinBottom
+  mobilePinBottom,
+  alignCenter
 }) => {
   const ref = useRef();
 
@@ -236,9 +243,13 @@ const Modal = ({
           cssBody={cssBody}
           mobileFull={mobileFull}
           mobilePinBottom={mobilePinBottom}
+          alignCenter={alignCenter}
           ref={ref}
         >
-          <ModalContent mobileFull={mobileFull}>
+          <ModalContent
+            mobileFull={mobileFull}
+            isActiveSubModal={isActiveSubModal}
+          >
             <div>{_renderContent()}</div>
           </ModalContent>
         </ModalDialog>
@@ -259,7 +270,8 @@ Modal.propTypes = {
   setActive: PropTypes.func,
   setActiveSubModal: PropTypes.func,
   /** Cờ xác định mobile hiển thị pin bottom, cách top 30%. */
-  mobilePinBottom: PropTypes.bool
+  mobilePinBottom: PropTypes.bool,
+  alignCenter: PropTypes.bool
 };
 
 Modal.defaultProps = {
@@ -269,7 +281,8 @@ Modal.defaultProps = {
   mobileFull: true,
   renderContent: () => void 0,
   setActive: () => void 0,
-  setActiveSubModal: () => void 0
+  setActiveSubModal: () => void 0,
+  alignCenter: false
 };
 
 export default Modal;

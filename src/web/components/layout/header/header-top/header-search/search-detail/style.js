@@ -16,7 +16,7 @@ export const ItemSearch = styled.span`
   display: block;
   padding: 8px 16px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 22.5px;
   cursor: pointer;
   &:hover {

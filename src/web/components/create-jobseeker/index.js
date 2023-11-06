@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
+  DividerUpload,
   GroupWrapper,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
   StepContentWrapper,
+  StepUploadButtonWrapper,
   StepWrapper,
   SuccessWrapper
 } from './style';
@@ -20,6 +22,7 @@ import {
   InputRadio,
   InputRange,
   InputText,
+  LocationModal,
   OptionApi
 } from '../common/recruit';
 import { Constant, Resources } from '@/resources';
@@ -39,6 +42,8 @@ import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
+import Modal from '../common/modal';
+import { device } from '@/styles/break-points';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -53,9 +58,9 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
 
   return (
     <>
-      <Content>
+      <Content upload="true">
         <h3 className="label">{input.label}</h3>
-        <p className="tip">{input.tip}</p>
+        <p className="tip-upload">{input.tip}</p>
 
         <UploadWithRHF
           setValue={setValue}
@@ -64,8 +69,8 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
           ref={ref}
         />
       </Content>
-
-      <StepButtonWrapper>
+      <DividerUpload />
+      <StepUploadButtonWrapper>
         {avatar ? (
           <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
             Tiếp tục
@@ -82,7 +87,7 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
         <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
           Bỏ qua, tôi sẽ làm sau
         </Button>
-      </StepButtonWrapper>
+      </StepUploadButtonWrapper>
     </>
   );
 };
@@ -186,7 +191,7 @@ const InputRender = props => {
           phone: <InputPhone {...props} valueForm={valueForm} />,
           email: <InputEmail {...props} valueForm={valueForm} />,
           option_api: <OptionApi {...props} />,
-          range: <InputRange {...item} control={props.control} />,
+          range: <InputRange {...props} {...item} control={props.control} />,
           radio: <InputRadio {...item} {...props} />,
           location: (
             <InputLocation
@@ -237,6 +242,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const [jobseeker, setJobseeker] = useState(null);
   const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
   const [activeNoExperience, setActiveNoExperience] = useState({});
+  const [openLocation, setOpenLocation] = useState(false);
 
   const has_experience = watch('has_experience');
 
@@ -279,6 +285,11 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
+  };
+
+  const onOpenLocation = item => {
+    setItemActive(item);
+    setOpenLocation(true);
   };
 
   const openValidate = item => {
@@ -394,7 +405,9 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
               <div></div>
             )}
           </ModalHeader>
-          <p className="step-tip">{stepConfig.tip}</p>
+          {stepConfig.id === 1 ? (
+            <p className="step-tip">{stepConfig.tip}</p>
+          ) : null}
 
           <form
             onSubmit={handleSubmit(onSubmit)}
@@ -431,6 +444,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                     hiddenFields={hiddenFields}
                     activeNoExperience={activeNoExperience}
                     citiesConfig={citiesConfig}
+                    onOpenLocation={onOpenLocation}
                   />
                 ))}
               </Content>
@@ -480,6 +494,32 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           clearErrors={clearErrors}
           itemActive={itemActive}
           maxOption={5}
+        />
+      )}
+
+      {openLocation && (
+        <Modal
+          isActive={openLocation}
+          isActiveSubModal={openLocation}
+          setActive={setOpenLocation}
+          mobileFull
+          cssBody={`
+            ${device.up.sm`
+              max-width: 522px;
+            `}
+          `}
+          closeWhenClickOutside={false}
+          renderContent={() => (
+            <LocationModal
+              citiesConfig={citiesConfig}
+              setOpenCity={setOpenLocation}
+              item={itemActive}
+              control={control}
+              setValue={setValue}
+              getValues={getValues}
+              onClose={() => setOpenLocation(false)}
+            />
+          )}
         />
       )}
 

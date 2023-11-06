@@ -17,7 +17,9 @@ const AccountInfoSidebar = ({
   displayMobile,
   menuConfig,
   authorized,
-  config
+  config,
+  citiesConfig,
+  jobConfig
 }) => {
   const router = useRouter();
 
@@ -50,7 +52,9 @@ const AccountInfoSidebar = ({
           <JobseekerProfile
             jobseeker={jobseeker}
             onView={onViewJobseeker}
-            reloadJobseeker={getJobSeeker}
+            citiesConfig={citiesConfig}
+            jobConfig={jobConfig}
+            self={data}
           />
 
           <AccountInfoDetailMenuWrapper>

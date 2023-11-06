@@ -15,14 +15,13 @@ import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
 
-const JobApply = props => {
+const JobApply = ({ setActive, detail }) => {
   const {
     state: {
       user: { self }
     },
     dispatch
   } = useAppContext();
-  const { setActive, detail } = props;
 
   const [openApply, setOpenApply] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
@@ -45,7 +44,7 @@ const JobApply = props => {
 
   useEffect(() => {
     if (self) {
-      getJobSeeker();
+      checkApplied();
     } else {
       setOpenApply(true);
     }
@@ -55,6 +54,22 @@ const JobApply = props => {
   useEffect(() => {
     bodyOverflow(openApplyExistInfo);
   }, [openApplyExistInfo]);
+
+  const checkApplied = async () => {
+    const checkApplyResp = await jobServices.checkApplied({
+      recruiter_id: detail.user_id,
+      classified_id: detail.id
+    });
+    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+      getJobSeeker();
+    } else {
+      const msg =
+        checkApplyResp.error.message ||
+        'Bạn đã ứng tuyển tin đăng này trước đó';
+      toast.info(msg);
+      setActive(false);
+    }
+  };
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -174,6 +189,7 @@ const JobApply = props => {
             max-width: 522px;
           `}
         `}
+          alignCenter={true}
           renderContent={() => (
             <AddPasswordModal
               setActive={setActive}

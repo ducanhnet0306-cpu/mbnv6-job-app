@@ -2,10 +2,23 @@ import { Constant } from 'resources';
 import { getCommonConfig } from '@/services';
 import Notification from '@/components/common/notification';
 import styled from 'styled-components';
-import { Container } from '@/components/common';
+import { device } from '@/styles/break-points';
 
-const PageContainter = styled(Container)`
-  min-width: 360px;
+const PageContainter = styled.div`
+  width: 100%;
+  margin: 32px auto;
+  position: relative;
+  padding: 0;
+  box-shadow: 0px 1px 4px 0px #00000033;
+  border-radius: 8px;
+
+  ${device.up.lg`
+    max-width: 600px;
+  `};
+
+  ${device.down.md`
+  margin: 0px auto
+  `}
 `;
 
 const PageHeader = styled.div`
@@ -38,7 +51,7 @@ const NotificationPage = () => {
 NotificationPage.config = {
   auth: false,
   layout: Constant.layout.style.common,
-  footer: false,
+  footer: true,
   desktop: {
     header: {
       main: true,
@@ -51,7 +64,7 @@ NotificationPage.config = {
   mobile: {
     header: {
       main: false,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: true,

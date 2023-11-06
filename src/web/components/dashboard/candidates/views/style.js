@@ -17,3 +17,22 @@ export const CandidateMobileViewItemWrapper = styled.div`
   gap: 8px;
   position: relative;
 `;
+
+export const CandidatesWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  height: fit-content;
+`;
+
+export const CandidatesContent = styled.div`
+  width: max-content;
+  border-radius: 16px;
+  border: 1px solid #0c7699;
+  background-color: #edf8fc;
+  padding: 2px 8px 2px 8px;
+  color: #0c7699;
+  height: fit-content;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+`;

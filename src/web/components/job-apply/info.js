@@ -35,6 +35,9 @@ const ModalInputWrapper = styled.div`
   padding: 24px 16px;
   position: relative;
   margin-right: 5px;
+  ${device.down.md`
+    height: calc(100vh - 220px);
+  `}
 `;
 
 const ModalFooter = styled.div`
@@ -155,7 +158,7 @@ export const InputRender = props => {
           ),
           validate: <InputValidate {...props} valueForm={valueForm} />,
           option_api: <OptionApi {...props} />,
-          range: <InputRange {...item} control={props.control} />,
+          range: <InputRange {...props} {...item} control={props.control} />,
           radio: <InputRadio {...props} {...item} />
         }[item?.input_type]
       }

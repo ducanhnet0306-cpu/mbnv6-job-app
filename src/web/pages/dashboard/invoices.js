@@ -3,7 +3,9 @@ import { useEffect } from 'react';
 
 const Invoice = () => {
   useEffect(() => {
-    window.location.replace(Resources.mbnPages.invoices);
+    window.location.replace(
+      Resources.mbnPages.invoices({ returnUrl: Resources.url.rootUrl })
+    );
   }, []);
 
   return <></>;
