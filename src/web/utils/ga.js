@@ -37,8 +37,9 @@ export const getPost = (item, config, post_list_name) => {
   };
 };
 
-export const getJobGA = item => {
+export const getSelectJobGA = item => {
   return {
+    event: 'select_job',
     post_id: item.id,
     post_category: item.category_id,
     post_category2: item.subcategory_id,

@@ -31,7 +31,7 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { JobseekerBox } from './jobseeker';
 import { useAppContext } from '@/context';
-import { getJobGA } from '@/utils/ga';
+import { getSelectJobGA } from '@/utils/ga';
 
 const propTypes = {
   /** Filter values. */
@@ -197,8 +197,8 @@ const ListingBase = props => {
   const empty = classifiedList.items.length === 0;
 
   const onClickItem = item => {
-    const data = getJobGA(item);
-    dataLayer.push({ ...data, event: 'select_job' });
+    const data = getSelectJobGA(item);
+    dataLayer.push(data);
   };
 
   return (

@@ -10,7 +10,7 @@ import CommonJobItem from '@/components/common/common-job-item';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
-import { getJobGA } from '@/utils/ga';
+import { getSelectJobGA } from '@/utils/ga';
 
 const LatestJob = ({ title, items, total, categoryConfig }) => {
   const router = useRouter();
@@ -22,8 +22,8 @@ const LatestJob = ({ title, items, total, categoryConfig }) => {
   };
 
   const onClickItem = item => {
-    const data = getJobGA(item);
-    dataLayer.push({ ...data, event: 'select_job' });
+    const data = getSelectJobGA(item);
+    dataLayer.push(data);
   };
 
   return (

@@ -9,6 +9,7 @@ import { classifiedServices, getCommonConfig } from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
+import { getSelectJobGA } from '@/utils/ga';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -30,6 +31,24 @@ const Detail = props => {
       setDetail(props.detail);
     }
   }, [router]);
+
+  useEffect(() => {
+    viewJobGA(detail);
+  }, [detail]);
+
+  const viewJobGA = item => {
+    const data = {
+      event: 'view_job',
+      post_id: item.id,
+      post_category: item.category_id,
+      post_category2: item.subcategory_id,
+      company_id: item.company_id,
+      company_name: item.company_name,
+      salary: item.price_display,
+      location: item.location
+    };
+    dataLayer.push(data);
+  };
 
   const canonical = Resources.url.rootUrl + detail.url;
   const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;

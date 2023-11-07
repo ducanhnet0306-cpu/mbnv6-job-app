@@ -7,14 +7,14 @@ import {
   SimilarJobWrapper
 } from './style';
 import CommonJobItem from '../../common-job-item';
-import { getJobGA } from '@/utils/ga';
+import { getSelectJobGA } from '@/utils/ga';
 
 const SimilarJob = props => {
   const { items = [], categoryConfig } = props;
 
   const onClickItem = item => {
-    const data = getJobGA(item);
-    dataLayer.push({ ...data, event: 'select_job' });
+    const data = getSelectJobGA(item);
+    dataLayer.push(data);
   };
 
   return (

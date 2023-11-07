@@ -6,7 +6,7 @@ import { ViewMoreButton } from '../../form';
 import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { useAppContext } from '@/context';
-import { getJobGA } from '@/utils/ga';
+import { getSelectJobGA } from '@/utils/ga';
 
 const Applied = props => {
   let offset = 0;
@@ -59,9 +59,8 @@ const Applied = props => {
   };
 
   const onClickItem = item => {
-    const data = getJobGA(item);
-    console.log('data :>> ', data);
-    dataLayer.push({ ...data, event: 'select_job' });
+    const data = getSelectJobGA(item);
+    dataLayer.push(data);
   };
 
   return (
