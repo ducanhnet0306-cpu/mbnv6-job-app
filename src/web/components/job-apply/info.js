@@ -174,7 +174,8 @@ const JobApplyInfo = props => {
     setDataAddPassword,
     self,
     dispatch,
-    filterConfig
+    filterConfig,
+    pushApplySuccessGA
   } = props;
 
   const [itemActive, setItemActive] = useState({ name: '' });
@@ -226,6 +227,7 @@ const JobApplyInfo = props => {
     }
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
+      pushApplySuccessGA(data);
       toast.success(res.data.message);
       onClose();
     } else {
