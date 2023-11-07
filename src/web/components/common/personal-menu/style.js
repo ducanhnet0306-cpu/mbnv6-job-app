@@ -160,6 +160,10 @@ const LocationItem = styled.div`
     font-size: 12px;
     line-height: 18px;
     color: var(--gray70);
+    width: 100px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
   }
 
   .icon {
