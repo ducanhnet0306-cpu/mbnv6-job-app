@@ -12,10 +12,6 @@ export const CandidatesWrapper = styled.div`
   ${device.up.lg`
     background-color: var(--state-white);
   `}
-
-  @media (max-width: ${size.lg}px) {
-    height: calc(var(--app-height) - 74px - 45px);
-  }
 `;
 
 export const CandidatesContentWrapper = styled.div`
