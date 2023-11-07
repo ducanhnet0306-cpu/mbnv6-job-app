@@ -1,6 +1,8 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
+import Popup, { PopupType } from '@/components/common/popup';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
+import { useAppContext } from '@/context';
 import { categoryServices } from '@/services';
 import { device } from '@/styles/break-points';
 import { bodyOverflow, removeAccents } from '@/utils/common';
@@ -74,20 +76,15 @@ export const SubModalContent = styled.div`
 `;
 
 const OptionsContent = styled.div`
-  padding: 16px;
+  padding: 16px 16px 0 16px;
   background-color: var(--state-white);
   border-radius: ${props => !props.multiple && '0 0 16px 16px'};
-  margin-bottom: ${props => !props.multiple && '30px'};
 `;
 
 const OptionsWrapper = styled.ul`
   list-style: none;
-  height: calc(556px - 63px);
   overflow-y: auto;
   padding-right: 8px;
-  ${device.down.lg`
-    height: calc(70vh - 100px);
-  `}
   li {
     width: 100%;
     border-bottom: 1px solid var(--cement-lighter);
@@ -131,6 +128,10 @@ const OptionsWrapper = styled.ul`
     border-radius: 8px;
     background-clip: padding-box;
   }
+
+  ${device.up.lg`
+    height: calc(556px - 63px);
+  `}
 `;
 
 const InputWrapper = styled.div`
@@ -224,6 +225,11 @@ export const ModalOptionRecruit = props => {
     control,
     maxOption = 0
   } = props;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   let formValue = getValues(itemActive.name);
 
   const [options, setOptions] = useState([]);
@@ -312,16 +318,25 @@ export const ModalOptionRecruit = props => {
 
   return (
     <>
-      <SubModalBackdrop active={active} />
-      <SubModalWrapper isSearch={hasSearch} active={active}>
-        <SubModalDialog>
-          <SubModalContent>
-            <ModalHeader
-              label={itemActive.label}
-              onClose={onCloseModal}
-              isAll={true}
-            />
-
+      <Popup
+        open
+        onClose={onCloseModal}
+        scrollBody={false}
+        type={isMobile ? PopupType.subModal : PopupType.center}
+        closeWhenClickOutside={false}
+        isSubModal
+        headerConfig={{ title: itemActive.label }}
+        footer={
+          <Button
+            type="button"
+            variant={ButtonVariant.solidBlue}
+            onClick={onCloseModal}
+          >
+            Xác nhận
+          </Button>
+        }
+        body={
+          <>
             <OptionsContent multiple={itemActive.multiple}>
               {hasSearch && (
                 <InputWrapper>
@@ -367,21 +382,9 @@ export const ModalOptionRecruit = props => {
                 ))}
               </OptionsWrapper>
             </OptionsContent>
-
-            {itemActive.multiple && (
-              <ModalFooter>
-                <Button
-                  type="button"
-                  variant={ButtonVariant.solidBlue}
-                  onClick={onCloseModal}
-                >
-                  Xác nhận
-                </Button>
-              </ModalFooter>
-            )}
-          </SubModalContent>
-        </SubModalDialog>
-      </SubModalWrapper>
+          </>
+        }
+      />
     </>
   );
 };
