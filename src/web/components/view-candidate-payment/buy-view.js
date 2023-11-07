@@ -443,18 +443,20 @@ export const BuyViewModal = ({
         onClose={onClose}
         scrollBody={false}
         type={PopupType.pinBottom}
-        headerConfig={{ title: 'Mua lượt xem' }}
+        headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
         isSubModal={isSubModal}
         body={paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
         footer={
-          <Button
-            variant={ButtonVariant.solidBlue}
-            onClick={onClickPayment}
-            disabled={loading}
-          >
-            Thanh toán
-          </Button>
+          !paymentSuccess && (
+            <Button
+              variant={ButtonVariant.solidBlue}
+              onClick={onClickPayment}
+              disabled={loading}
+            >
+              Thanh toán
+            </Button>
+          )
         }
       />
 
