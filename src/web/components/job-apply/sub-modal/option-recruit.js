@@ -327,13 +327,15 @@ export const ModalOptionRecruit = props => {
         isSubModal
         headerConfig={{ title: itemActive.label }}
         footer={
-          <Button
-            type="button"
-            variant={ButtonVariant.solidBlue}
-            onClick={onCloseModal}
-          >
-            Xác nhận
-          </Button>
+          itemActive.multiple && (
+            <Button
+              type="button"
+              variant={ButtonVariant.solidBlue}
+              onClick={onCloseModal}
+            >
+              Xác nhận
+            </Button>
+          )
         }
         body={
           <>
