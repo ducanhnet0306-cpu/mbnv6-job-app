@@ -150,8 +150,7 @@ export const IconActiveAll = styled.div`
 export const InputLocation = ({
   errors,
   item,
-  setValue,
-  getValues,
+
   control,
   register,
   citiesConfig,
@@ -175,8 +174,16 @@ export const InputLocation = ({
   };
 
   let inputValue = '';
+  let newValues = [...formValue];
   if (Array.isArray(formValue)) {
-    const values = formValue.map(v => citiesConfig[v]?.name) || [];
+    const city = citiesConfig[formValue[0]];
+    if (formValue.length > 1) {
+      if (city?.parent == 0) {
+        newValues.shift();
+      }
+    }
+
+    const values = newValues.map(v => citiesConfig[v]?.name) || [];
     inputValue = values.join(', ');
   }
 
@@ -199,13 +206,14 @@ export const InputLocation = ({
   );
 };
 
-const MAX_ITEMS = 3;
+let MAX_ITEMS = 4;
 export const LocationModal = ({
   item,
   onClose,
   citiesConfig,
   control,
-  setValue
+  setValue,
+  isActive
 }) => {
   const [cities, setCities] = useState([]);
   const [openDistrict, setOpenDistrict] = useState(false);
@@ -216,7 +224,6 @@ export const LocationModal = ({
   const [optionsDistricts, setOptionsDistricts] = useState([]);
   const [listFindDistricts, setListFindDistricts] = useState([]);
   const [selectedCity, setSelectedCity] = useState({});
-  const [inputValue, setInputValue] = useState('');
   const [isAll, setIsAll] = useState(false);
 
   const formValue = useWatch({ name: item.name, control }) || [];
@@ -241,6 +248,30 @@ export const LocationModal = ({
   }, [openCity, cities]);
 
   useEffect(() => {
+    if (isActive) {
+      const value = [...formValue];
+      const city = citiesConfig[value[0]];
+      if (value.length > 1) {
+        let districts = [];
+        const districtsId = citiesConfig[city.id]?.childs || [];
+        districtsId.forEach(districtId => {
+          districts.push(citiesConfig[districtId]);
+        });
+
+        setListFindDistricts(districts);
+        setSelectedCity(city);
+        setOpenDistrict(true);
+      }
+    }
+  }, [isActive]);
+
+  // TODO: Hiện tại data chưa đúng. Sau này data đúng thì logic chỉ còn là
+  // if (city) {
+  //   if (formValue.length > 0) {
+  //     setSelectedCity(selectedCity);
+  //   }
+  // }
+  useEffect(() => {
     if (formValue?.length > 0 && Object.keys(citiesConfig).length > 0) {
       const city = citiesConfig[formValue[0]];
       if (city) {
@@ -249,17 +280,34 @@ export const LocationModal = ({
           if (city.parent !== 0) {
             const selectedCity = citiesConfig[city.parent];
             setSelectedCity(selectedCity);
+          } else {
+            setSelectedCity(city);
           }
         } else {
           // city.parent == 0 => Là Tỉnh/Thành
           if (city.parent == 0) {
             const selectedCity = city;
             setSelectedCity(selectedCity);
+          } else {
+            const selectedCity = citiesConfig[city?.parent];
+            setSelectedCity(selectedCity);
           }
         }
       }
     }
   }, [formValue, citiesConfig]);
+
+  // TODO: Hiện tại data chưa đúng. Sau này data đúng thì MAX_ITEMS luôn luôn = 4
+  useEffect(() => {
+    const city = citiesConfig[formValue[0]];
+    if (formValue.length > 0) {
+      if (city?.parent == 0) {
+        MAX_ITEMS = 4;
+      } else {
+        MAX_ITEMS = 3;
+      }
+    }
+  }, [formValue]);
 
   useEffect(() => {
     if (selectedCity) {
@@ -321,10 +369,10 @@ export const LocationModal = ({
     let newValues = [...formValue];
 
     // step 1: Remove Tỉnh/Thành
-    const city = citiesConfig[formValue[0]];
-    if (city?.parent == 0) {
-      newValues.shift();
-    }
+    // const city = citiesConfig[formValue[0]];
+    // if (city?.parent == 0) {
+    //   newValues.shift();
+    // }
 
     // step 2: Set giá trị Quận/Huyện
     if (newValues.includes(district.id)) {
@@ -360,15 +408,10 @@ export const LocationModal = ({
   const getIsActiveCity = id => id == selectedCity.id;
 
   const getIsActiveDistrict = id => {
-    const city = citiesConfig[formValue[0]];
-    if (city?.parent > 0) {
-      if (formValue.length <= 3) {
-        return formValue.includes(id);
-      } else {
-        return false;
-      }
+    if (formValue.length <= MAX_ITEMS) {
+      return formValue.includes(id);
     } else {
-      return id == formValue[0];
+      return false;
     }
   };
 

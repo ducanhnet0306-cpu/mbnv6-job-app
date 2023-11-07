@@ -22,7 +22,7 @@ export const StepContentWrapper = styled.div`
 `;
 
 export const StepContent = styled.div`
-  padding: 12px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -41,6 +41,9 @@ export const StepContent = styled.div`
     line-height: 18px;
     color: #212325;
   }
+  ${device.down.md`
+    padding: 12px
+  `}
 `;
 
 export const Divider = styled.div`
@@ -115,7 +118,7 @@ export const StepButtonWrapper = styled.div`
 `;
 
 export const StepUploadButtonWrapper = styled.div`
-  padding: 12px 16px;
+  padding: 12px 0px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -123,6 +126,9 @@ export const StepUploadButtonWrapper = styled.div`
   bottom: 0;
   background-color: #fff;
   z-index: 3;
+  ${device.down.md`
+    padding: 12px 16px;
+  `}
 `;
 
 export const GroupWrapper = styled.div`

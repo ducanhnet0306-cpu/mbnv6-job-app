@@ -47,10 +47,17 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   const router = useRouter();
 
   function handleResize() {
+    setAppHeight();
     const size = { width: window.innerWidth, height: window.innerHeight };
     const isMobile = size.width < Constant.layout.width.lg;
     setIsMobile(isMobile);
   }
+
+  /** App height cho mobile (trừ đi browser nav). */
+  const setAppHeight = () => {
+    const doc = document.documentElement;
+    doc.style.setProperty('--app-height', `${window.innerHeight}px`);
+  };
 
   const setIsMobile = isMobile =>
     dispatch({ type: commonAction.RESIZE, payload: { isMobile } });
@@ -58,6 +65,7 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   useEffect(() => {
     const isMobile = window.innerWidth < Constant.layout.width.lg;
     setIsMobile(isMobile);
+    setAppHeight();
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);

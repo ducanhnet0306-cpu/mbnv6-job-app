@@ -1,4 +1,4 @@
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const CandidateDetailWrapper = styled.div`
@@ -28,9 +28,9 @@ export const WrapperCandidate = styled.div`
   flex-direction: column;
   gap: 24px;
 
-  ${device.down.md`
-    height: calc(100vh - 180px);
-  `}
+  @media (max-width: ${size.lg}px) {
+    height: calc(var(--app-height) - 45px - 73px);
+  }
 `;
 
 export const StatusCandidateWrapper = styled.div`

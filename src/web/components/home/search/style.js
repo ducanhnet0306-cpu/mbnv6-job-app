@@ -96,7 +96,7 @@ export const Sologan = styled.div`
 export const InputWrapper = styled.div`
   position: relative;
   display: flex;
-  gap: 8px;
+  gap: 4px;
   align-items: center;
   padding: 5px 16px;
   width: 340px;
@@ -251,6 +251,7 @@ const InputLocationWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  gap: 4px;
 `;
 
 let city = [];
@@ -458,6 +459,5 @@ export const Input = styled.input.attrs(props => ({
   height: 100%;
   font-size: 14px;
   line-height: 21px;
-  margin-left: 4px;
   ${props => props.pointer && 'cursor: pointer'}
 `;
