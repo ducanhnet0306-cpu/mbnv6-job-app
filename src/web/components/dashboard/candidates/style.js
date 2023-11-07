@@ -12,6 +12,10 @@ export const CandidatesWrapper = styled.div`
   ${device.up.lg`
     background-color: var(--state-white);
   `}
+
+  @media (max-width: ${size.lg}px) {
+    height: calc(var(--app-height) - 74px - 45px);
+  }
 `;
 
 export const CandidatesContentWrapper = styled.div`
@@ -119,10 +123,6 @@ export const CandidatesListWrapper = styled.div`
     border-top: 1px solid var(--cement-lighter);
     height: auto;
   `}
-
-  @media (max-width: ${size.lg}px) {
-    height: calc(var(--app-height) - 78px - 80px - 45px);
-  }
 `;
 
 export const TitleCandidatesWrapper = styled.div`
