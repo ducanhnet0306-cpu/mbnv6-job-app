@@ -2,7 +2,7 @@ import {
   GoodCandidate,
   JobStatus
 } from '@/components/common/jobseeker/profile/style';
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
@@ -119,6 +119,10 @@ export const CandidatesListWrapper = styled.div`
     border-top: 1px solid var(--cement-lighter);
     height: auto;
   `}
+
+  @media (max-width: ${size.lg}px) {
+    height: calc(var(--app-height) - 78px - 80px - 45px);
+  }
 `;
 
 export const TitleCandidatesWrapper = styled.div`
