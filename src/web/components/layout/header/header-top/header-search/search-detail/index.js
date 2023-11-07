@@ -29,8 +29,7 @@ const SearchDetail = props => {
   /** Function */
   const handleClick = value => {
     setCheck(false);
-    setValueInput(value.name);
-    selectFindingItem(value);
+    selectFindingItem({ id: 0, name: value });
   };
 
   return (
@@ -42,7 +41,10 @@ const SearchDetail = props => {
               <>
                 {!isMobile && (
                   <TitleSearch>
-                    Tìm kiếm từ khóa <span>{valueInput}</span>
+                    Tìm kiếm từ khóa{' '}
+                    <span onClick={() => handleClick(valueInput)}>
+                      {valueInput}
+                    </span>
                   </TitleSearch>
                 )}
               </>
