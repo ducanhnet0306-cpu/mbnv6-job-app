@@ -17,6 +17,7 @@ import RenderCandidateMobileView from './views/mobile-view';
 import RenderCandidatePCView from './views/pc-view';
 import ModalSearchCandidate from './modal/modal-search';
 import Modal from '@/components/common/modal';
+import { getJobGA } from '@/utils/ga';
 
 const PAGE_LIMIT = 10;
 
@@ -65,6 +66,11 @@ const CandidatesContent = ({
     }
   };
 
+  const onClickItem = item => {
+    const data = getJobGA(item);
+    dataLayer.push({ ...data, event: 'select_job' });
+  };
+
   if (Object.keys(jobConfig).length == 0) return null;
   return (
     <CandidatesWrapper>
@@ -96,6 +102,7 @@ const CandidatesContent = ({
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
+                onClickItem={onClickItem}
               />
             </>
           ) : (
@@ -106,6 +113,7 @@ const CandidatesContent = ({
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
+                onClickItem={onClickItem}
               />
             </>
           )}

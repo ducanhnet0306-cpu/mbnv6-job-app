@@ -17,6 +17,14 @@ const Detail = props => {
   const [detail, setDetail] = useState(props.detail ?? {});
 
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Job Detail',
+      page_platform: 'Web'
+    });
+  }, []);
+
+  useEffect(() => {
     if (!router.isReady) return;
     if (detail.id !== props.detail.id) {
       setDetail(props.detail);

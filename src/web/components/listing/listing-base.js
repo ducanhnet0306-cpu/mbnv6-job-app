@@ -31,6 +31,7 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { JobseekerBox } from './jobseeker';
 import { useAppContext } from '@/context';
+import { getJobGA } from '@/utils/ga';
 
 const propTypes = {
   /** Filter values. */
@@ -102,6 +103,15 @@ const ListingBase = props => {
 
   const [loading, setLoading] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
+
+  useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Listing',
+      page_platform: 'Web',
+      page_category: 'Jobs'
+    });
+  }, []);
 
   useEffect(() => {
     if (props.id && props.id !== currentId) {
@@ -186,6 +196,11 @@ const ListingBase = props => {
 
   const empty = classifiedList.items.length === 0;
 
+  const onClickItem = item => {
+    const data = getJobGA(item);
+    dataLayer.push({ ...data, event: 'select_job' });
+  };
+
   return (
     <>
       <Meta {...seoData} />
@@ -221,6 +236,7 @@ const ListingBase = props => {
                 <Similar
                   similars={classifiedList.similars}
                   categoryConfig={categoryConfig}
+                  onClickItem={onClickItem}
                 />
               </>
             ) : (
@@ -248,6 +264,7 @@ const ListingBase = props => {
                   onChangeSort={onChangeSort}
                   categoryConfig={categoryConfig}
                   jobseeker={jobseeker}
+                  onClickItem={onClickItem}
                 />
               </>
             )}

@@ -37,6 +37,19 @@ export const getPost = (item, config, post_list_name) => {
   };
 };
 
+export const getJobGA = item => {
+  return {
+    post_id: item.id,
+    post_category: item.category_id,
+    post_category2: item.subcategory_id,
+    company_id: item.company_id,
+    company_name: item.company_name,
+    salary: item.price_display,
+    location: item.location,
+    post_listing: 'post_listing'
+  };
+};
+
 export const getChangeServiceGA = result => {
   return [
     {

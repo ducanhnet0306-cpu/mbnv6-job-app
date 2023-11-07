@@ -47,6 +47,15 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
   //** Effects */
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Profile Employer',
+      page_platform: 'Web',
+      page_category: 'Quản lý ứng viên'
+    });
+  }, []);
+
+  useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }

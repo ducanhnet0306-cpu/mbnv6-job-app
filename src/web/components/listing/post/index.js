@@ -9,7 +9,6 @@ import {
   JobContainer,
   SpecialJobWrapper,
   SpecialJobItem,
-  QuickLinkCreateCV,
   ViewMoreWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
@@ -17,9 +16,7 @@ import { numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
 
-const QuickLinkCreateCVIndex = 9;
-
-export const SpecialJob = ({ specials, categoryConfig }) =>
+export const SpecialJob = ({ specials, categoryConfig, onClickItem }) =>
   specials?.length > 0 && (
     <>
       <SpecialJobWrapper>
@@ -28,6 +25,7 @@ export const SpecialJob = ({ specials, categoryConfig }) =>
             key={item.id}
             item={{ ...item }}
             categoryConfig={categoryConfig}
+            onClickItem={onClickItem}
           />
         ))}
       </SpecialJobWrapper>
@@ -36,7 +34,7 @@ export const SpecialJob = ({ specials, categoryConfig }) =>
     </>
   );
 
-export const Similar = ({ similars = [], categoryConfig }) => {
+export const Similar = ({ similars = [], categoryConfig, onClickItem }) => {
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
@@ -52,6 +50,7 @@ export const Similar = ({ similars = [], categoryConfig }) => {
             isUrgent={item.is_urgent}
             hasSplit={index < similars.length - 1}
             categoryConfig={categoryConfig}
+            onClickItem={onClickItem}
           />
         ))}
       </JobListWrapper>
@@ -70,7 +69,8 @@ const ListingPosting = ({
   sortBy,
   onChangeSort,
   categoryConfig,
-  jobseeker
+  jobseeker,
+  onClickItem
 }) => {
   const [sorts, setSorts] = useState(SortItems);
 
@@ -103,7 +103,11 @@ const ListingPosting = ({
         </SortByRadioWrapper>
       </SortByWrapper> */}
 
-      <SpecialJob specials={specials} categoryConfig={categoryConfig} />
+      <SpecialJob
+        specials={specials}
+        categoryConfig={categoryConfig}
+        onClickItem={onClickItem}
+      />
 
       <JobListWrapper>
         {classifieds?.map(item => (
@@ -113,6 +117,7 @@ const ListingPosting = ({
             isUrgent={item.is_urgent}
             hasSplit
             categoryConfig={categoryConfig}
+            onClickItem={onClickItem}
           />
         ))}
 
@@ -126,7 +131,11 @@ const ListingPosting = ({
         )}
       </JobListWrapper>
 
-      <Similar similars={similars} categoryConfig={categoryConfig} />
+      <Similar
+        similars={similars}
+        categoryConfig={categoryConfig}
+        onClickItem={onClickItem}
+      />
     </JobContainer>
   );
 };

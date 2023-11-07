@@ -6,6 +6,7 @@ import { ViewMoreButton } from '../../form';
 import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { useAppContext } from '@/context';
+import { getJobGA } from '@/utils/ga';
 
 const Applied = props => {
   let offset = 0;
@@ -57,6 +58,12 @@ const Applied = props => {
     setLoading(false);
   };
 
+  const onClickItem = item => {
+    const data = getJobGA(item);
+    console.log('data :>> ', data);
+    dataLayer.push({ ...data, event: 'select_job' });
+  };
+
   return (
     appliedJobs?.length > 0 && (
       <AppliedWrapper>
@@ -69,6 +76,7 @@ const Applied = props => {
               hasSplit={index < appliedJobs.length - 1}
               categoryConfig={categoryConfig}
               showIsRead
+              onClickItem={onClickItem}
             />
           ))}
         </AppliedList>

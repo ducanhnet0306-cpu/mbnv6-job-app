@@ -201,9 +201,15 @@ const SplitLine = styled.div`
   `}
 `;
 
-export const JobItem = ({ item, isUrgent, hasSplit, categoryConfig }) => (
+export const JobItem = ({
+  item,
+  isUrgent,
+  hasSplit,
+  categoryConfig,
+  onClickItem
+}) => (
   <>
-    <JobItemWrapper isUrgent={isUrgent}>
+    <JobItemWrapper isUrgent={isUrgent} onClick={() => onClickItem(item)}>
       <JobItemContent>
         <JobItemMain>
           <JobItemCover isUrgent={isUrgent}>
@@ -629,8 +635,8 @@ const SpecialJobFavoriteIconWrapper = styled.div`
   margin-left: auto;
 `;
 
-export const SpecialJobItem = ({ item, categoryConfig }) => (
-  <SpecialJobItemWrapper>
+export const SpecialJobItem = ({ item, categoryConfig, onClickItem }) => (
+  <SpecialJobItemWrapper onClick={() => onClickItem(item)}>
     <SpecialJobBadge>
       <span>Nổi bật</span>
       <img src="/icons/special-job.svg" width={18} height={18} />

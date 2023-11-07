@@ -9,6 +9,7 @@ import { numberWithDots } from '@/utils/common';
 import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
+import { getJobGA, selectJobGA } from '@/utils/ga';
 
 const SpecialJob = ({ data, title, categoryConfig }) => {
   const [loading, setLoading] = useState(false);
@@ -37,6 +38,11 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
 
   const { items, next_total } = specialJobs;
 
+  const onClickItem = item => {
+    const data = getJobGA(item);
+    dataLayer.push({ ...data, event: 'select_job' });
+  };
+
   return (
     <SpecialJobWrapper>
       <SpecialJobTitle>
@@ -50,6 +56,7 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
             key={item.id}
             item={item}
             categoryConfig={categoryConfig}
+            onClick={() => onClickItem(item)}
           />
         ))}
       </SpecialJobList>

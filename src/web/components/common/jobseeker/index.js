@@ -39,6 +39,14 @@ const Jobseeker = props => {
   const [jobConfig, setJobConfig] = useState({});
 
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Profile',
+      page_platform: 'Web'
+    });
+  }, []);
+
+  useEffect(() => {
     getJobSeeker();
     getJobConfig();
   }, []);

@@ -241,8 +241,8 @@ const TimeAndLocationItem = styled.div`
   }
 `;
 
-export const SpecialJobItem = ({ item, categoryConfig }) => (
-  <JobCardWrapper>
+export const SpecialJobItem = ({ item, categoryConfig, onClick }) => (
+  <JobCardWrapper onClick={onClick}>
     <SpecialBadge>
       <span>Nổi bật</span>
       <img src="/icons/special-job.svg" width={18} height={18} />

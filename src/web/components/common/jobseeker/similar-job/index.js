@@ -7,9 +7,15 @@ import {
   SimilarJobWrapper
 } from './style';
 import CommonJobItem from '../../common-job-item';
+import { getJobGA } from '@/utils/ga';
 
 const SimilarJob = props => {
   const { items = [], categoryConfig } = props;
+
+  const onClickItem = item => {
+    const data = getJobGA(item);
+    dataLayer.push({ ...data, event: 'select_job' });
+  };
 
   return (
     <SimilarJobWrapper>
@@ -28,6 +34,7 @@ const SimilarJob = props => {
               item={item}
               hasSplit={index < items.length - 1}
               categoryConfig={categoryConfig}
+              onClickItem={onClickItem}
             />
           ))}
       </SimilarJobList>

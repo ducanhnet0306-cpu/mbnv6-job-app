@@ -22,11 +22,14 @@ const RenderCandidatePCView = ({
   imageDefault,
   getJobNames,
   rootDetail,
-  citiesConfig
+  citiesConfig,
+  onClickItem
 }) => {
-  const onClickItem = (e, item) => {
+  const _onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
       rootDetail(item.id);
+    } else {
+      onClickItem(item);
     }
   };
 
@@ -46,7 +49,7 @@ const RenderCandidatePCView = ({
     <>
       {listRecruiter && listRecruiter.length > 0 ? (
         listRecruiter.map(item => (
-          <CandidateWrapper key={item.id} onClick={e => onClickItem(e, item)}>
+          <CandidateWrapper key={item.id} onClick={e => _onClickItem(e, item)}>
             <CandidateInfoWrapper>
               <ImageWrapper>
                 <img src={imageDefault} alt="" />

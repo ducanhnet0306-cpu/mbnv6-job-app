@@ -27,11 +27,14 @@ const RenderCandidateMobileView = ({
   imageDefault,
   getJobNames,
   rootDetail,
-  citiesConfig
+  citiesConfig,
+  onClickItem
 }) => {
-  const onClickItem = (e, item) => {
+  const _onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
       rootDetail(item.id);
+    } else {
+      onClickItem(item);
     }
   };
 
@@ -54,7 +57,7 @@ const RenderCandidateMobileView = ({
           listRecruiter.map(item => (
             <CandidateMobileViewItemWrapper
               key={item.id}
-              onClick={e => onClickItem(e, item)}
+              onClick={e => _onClickItem(e, item)}
             >
               <CandidateInfoWrapper>
                 <ImageWrapper>
