@@ -258,6 +258,10 @@ export const EditInfoModal = ({
     const resp = await jobseekerServices.edit(data);
     setLoading(false);
     if (resp.success) {
+      dataLayer.push({
+        event: 'updated_profile_success'
+      });
+
       toast.success(resp.data.message);
       onCloseAndReload(true);
     } else {

@@ -116,6 +116,13 @@ const Jobseeker = props => {
     setOpenEdit(false);
   };
 
+  const onClickEdit = () => {
+    setOpenEdit(true);
+    dataLayer.push({
+      event: 'edit_profile'
+    });
+  };
+
   return (
     <Container>
       {openAddPassword && (
@@ -137,7 +144,7 @@ const Jobseeker = props => {
             jobseeker={jobseeker}
             reloadJobseeker={getJobSeeker}
             onView={() => setOpenView(true)}
-            onEdit={() => setOpenEdit(true)}
+            onEdit={onClickEdit}
           />
         )}
 
@@ -147,7 +154,7 @@ const Jobseeker = props => {
             onClose={() => setOpenView(false)}
             jobConfig={jobConfig}
             citiesConfig={citiesConfig}
-            onEditProfile={() => setOpenEdit(true)}
+            onEditProfile={onClickEdit}
           />
         )}
 

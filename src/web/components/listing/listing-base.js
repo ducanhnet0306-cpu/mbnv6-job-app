@@ -132,6 +132,15 @@ const ListingBase = props => {
     }
   }, [authorized]);
 
+  useEffect(() => {
+    if (classifiedList.items.length === 0) {
+      dataLayer.push({
+        event: 'search_no_result',
+        search_term: filters.q
+      });
+    }
+  }, [classifiedList]);
+
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success) {
