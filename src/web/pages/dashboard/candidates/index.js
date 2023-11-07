@@ -152,7 +152,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     <>
       <AccountWrapper bgMobileWhite={true}>
         <AccountNavigator
-          title="Hồ sơ ứng viên"
+          title="Quản lý ứng viên"
           btnLeft={true}
           btnRight={btnRight}
           onPrev={onBack}
