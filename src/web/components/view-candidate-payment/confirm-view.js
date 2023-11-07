@@ -5,15 +5,10 @@ import {
   CheckBoxBig,
   Label
 } from '@/components/common/form';
-import Modal from '@/components/common/modal';
 import { Constant } from '@/resources';
-import { size } from '@/styles/break-points';
 import styled from 'styled-components';
-
-const ModalWrapper = styled.div`
-  background-color: #fff;
-  border-radius: 16px;
-`;
+import Popup, { PopupType } from '../common/popup';
+import { useAppContext } from '@/context';
 
 const Content = styled.div`
   position: relative;
@@ -60,6 +55,12 @@ export const ConfirmViewModal = ({
   quantity,
   openConfirmView
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const onChange = e => {
     const checked = e.target.checked;
     storage.setCache(Constant.storageKey.hiddenConfirmViewCandidate, checked);
@@ -71,45 +72,37 @@ export const ConfirmViewModal = ({
   };
 
   return (
-    <Modal
-      isActive={openConfirmView}
-      isActiveSubModal={openConfirmView}
-      setIsActive={v => (v ? onClose() : () => void 0)}
-      mobileFull={false}
-      cssBody={`
-        max-width: 400px;
+    <Popup
+      open={openConfirmView}
+      onClose={onClose}
+      type={PopupType.center}
+      isSubModal
+      width={isMobile ? '344px' : '400px'}
+      body={
+        <Content>
+          <div className="close-button">
+            <CloseIcon onClick={onClose} />
+          </div>
+          <h3>Bạn còn {quantity} lượt xem hồ sơ ứng viên </h3>
+          <img
+            alt="Confirm view candidate"
+            src="/images/confirm-view-candidate.png"
+          />
 
-        @media (max-width: ${size.lg}px) {
-          max-width: 344px;
-        }
-      `}
-      renderContent={() => (
-        <ModalWrapper>
-          <Content>
-            <div className="close-button">
-              <CloseIcon onClick={onClose} />
-            </div>
-            <h3>Bạn còn {quantity} lượt xem hồ sơ ứng viên </h3>
-            <img
-              alt="Confirm view candidate"
-              src="/images/confirm-view-candidate.png"
+          <Button variant={ButtonVariant.solidBlue} onClick={onClickConfirm}>
+            Mua hồ sơ
+          </Button>
+
+          <CheckboxWrapper>
+            <CheckBoxBig
+              id="hidden_confirm_view"
+              type="checkbox"
+              onChange={onChange}
             />
-
-            <Button variant={ButtonVariant.solidBlue} onClick={onClickConfirm}>
-              Mua hồ sơ
-            </Button>
-
-            <CheckboxWrapper>
-              <CheckBoxBig
-                id="hidden_confirm_view"
-                type="checkbox"
-                onChange={onChange}
-              />
-              <Label htmlFor="checkedSaveDel">Không hiển thị lại</Label>
-            </CheckboxWrapper>
-          </Content>
-        </ModalWrapper>
-      )}
+            <Label htmlFor="checkedSaveDel">Không hiển thị lại</Label>
+          </CheckboxWrapper>
+        </Content>
+      }
     />
   );
 };

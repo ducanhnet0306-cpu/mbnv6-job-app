@@ -64,10 +64,10 @@ NotificationPage.config = {
   mobile: {
     header: {
       main: false,
-      mobile: false,
+      mobile: true,
       showSearch: false
     },
-    footer: true,
+    footer: false,
     onTop: false
   },
   isBgr: true

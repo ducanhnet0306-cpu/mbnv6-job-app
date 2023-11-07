@@ -10,3 +10,4 @@ export * from './listing-cover';
 export * from './upload';
 export * from './loader';
 export * from './mobile-header';
+export * from './popup';

@@ -180,7 +180,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       <HideMobileView>
         <HeaderTitle>
           <BackIcon type="button" onClick={onBack} />
-          <Title>Hồ sơ ứng viên</Title>
+          <Title>Quản lý ứng viên</Title>
           <div></div>
         </HeaderTitle>
 

@@ -92,6 +92,7 @@ const InputRange = ({
   control,
   errors,
   register,
+  getValues,
   name,
   message
 }) => {
@@ -99,13 +100,16 @@ const InputRange = ({
   const [focusMax, setFocusMax] = useState(false);
 
   // /** Lấy lương tối thiểu và lương tối đa. */
-  const minSalary = useWatch({ name: from.name, control });
-  const maxSalary = useWatch({ name: to.name, control });
+  const minSalary = +getValues(from.name);
+  const maxSalary = +getValues(to.name);
 
   const getValidation = () => {
     const validation = {};
-    validation.validate = () =>
-      minSalary <= maxSalary || message || 'min <= max';
+    validation.validate = () => {
+      console.log('min: ', minSalary);
+      console.log('max: ', maxSalary);
+      return minSalary <= maxSalary || message || 'min <= max';
+    };
     return validation;
   };
 
@@ -117,7 +121,7 @@ const InputRange = ({
         <Controller
           name={from.name}
           control={control}
-          defaultValue=""
+          defaultValue={0}
           render={({ field: { onChange, value, ref } }) => (
             <InputNumberWrapper>
               <RangeItemLabel pinned={focusMin || value !== ''}>
@@ -146,7 +150,7 @@ const InputRange = ({
         <Controller
           name={to.name}
           control={control}
-          defaultValue=""
+          defaultValue={0}
           render={({ field: { onChange, value, ref } }) => (
             <InputNumberWrapper>
               <RangeItemLabel pinned={focusMax || value !== ''}>

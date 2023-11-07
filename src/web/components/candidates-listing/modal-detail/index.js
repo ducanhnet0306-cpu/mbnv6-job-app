@@ -19,6 +19,7 @@ import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import { toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const ModalDetail = ({
   user_id,
@@ -85,65 +86,60 @@ const ModalDetail = ({
     }
   };
 
+  const renderFooter = () => (
+    <>
+      {detail.is_paid ? (
+        <ButtonWrapper>
+          <Button
+            variant={ButtonVariant.outline}
+            onClick={toastUnimplementFeature}
+          >
+            <img
+              alt=""
+              src="/icons/message-solid-blue.svg"
+              width={20}
+              height={20}
+            />
+            <span>Nhắn tin</span>
+          </Button>
+
+          {isMobile && (
+            <CallButton>
+              <a href={`tel:${detail.phone}`}>Gọi ngay</a>
+            </CallButton>
+          )}
+        </ButtonWrapper>
+      ) : (
+        <Button variant={ButtonVariant.solidBlue} onClick={onUnlockCandidate}>
+          <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+          <span>Mở khóa hồ sơ</span>
+        </Button>
+      )}
+    </>
+  );
+
   return (
     <>
-      <CandidateDetailWrapper>
-        <ModalHeader>
-          <span />
-          <h6>Hồ sơ ứng viên</h6>
-          <CloseIcon onClick={onClose} />
-        </ModalHeader>
+      <Popup
+        open
+        onClose={onClose}
+        scrollBody
+        type={PopupType.mobileFull}
+        closeWhenClickOutside={isMobile ? false : !openBuyView}
+        headerConfig={{ title: 'Hồ sơ ứng viên' }}
+        footer={renderFooter()}
+        body={
+          <CandidateContent>
+            <LeftColumn detail={detail} totalView={totalView} />
 
-        <CandidateContent className="mb-scroll-y">
-          <LeftColumn detail={detail} totalView={totalView} />
-
-          <RightColumn
-            detail={detail}
-            citiesConfig={citiesConfig}
-            jobConfig={jobConfig}
-          />
-        </CandidateContent>
-
-        <ModalFooter>
-          <div className="buy-button">
-            {detail.is_paid ? (
-              <ButtonWrapper>
-                <Button
-                  variant={ButtonVariant.outline}
-                  onClick={toastUnimplementFeature}
-                >
-                  <img
-                    alt=""
-                    src="/icons/message-solid-blue.svg"
-                    width={20}
-                    height={20}
-                  />
-                  <span>Nhắn tin</span>
-                </Button>
-
-                {isMobile && (
-                  <CallButton>
-                    <a href={`tel:${detail.phone}`}>Gọi ngay</a>
-                  </CallButton>
-                )}
-              </ButtonWrapper>
-            ) : (
-              <Button
-                variant={ButtonVariant.solidBlue}
-                onClick={onUnlockCandidate}
-              >
-                <img
-                  alt=""
-                  src="/icons/locked-white.svg"
-                  width={20}
-                  height={20}
-                />
-                <span>Mở khóa hồ sơ</span>
-              </Button>
-            )}
-          </div>
-        </ModalFooter>
-      </CandidateDetailWrapper>
+            <RightColumn
+              detail={detail}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+            />
+          </CandidateContent>
+        }
+      />
 
       {openBuyView && (
         <BuyViewModal
@@ -151,6 +147,7 @@ const ModalDetail = ({
           backButtonTitle="Quay lại hồ sơ"
           successCallback={onReload}
           totalView={totalView}
+          isSubModal
         />
       )}
 
