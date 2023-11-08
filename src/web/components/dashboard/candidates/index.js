@@ -18,6 +18,7 @@ import RenderCandidatePCView from './views/pc-view';
 import ModalSearchCandidate from './modal/modal-search';
 import Modal from '@/components/common/modal';
 import { getSelectJobGA } from '@/utils/ga';
+import { getCandidateStatus } from '@/utils/common';
 
 const PAGE_LIMIT = 10;
 
@@ -66,9 +67,27 @@ const CandidatesContent = ({
     }
   };
 
-  const onClickItem = item => {
+  const trackingClassified = item => {
     const data = getSelectJobGA(item);
     dataLayer.push(data);
+  };
+
+  const trackingSelectCandidate = item => {
+    let location = '';
+    if (item.locations && item.locations.length > 0) {
+      const city = citiesConfig[item.locations[0]];
+      if (city) {
+        location =
+          city.parent === 0 ? city.name : citiesConfig[city.parent]?.name || '';
+      }
+    }
+
+    dataLayer.push({
+      event: 'select_candidate',
+      profile_id: item.user_id,
+      location,
+      profile_status: getCandidateStatus(item.is_ready, true).name
+    });
   };
 
   if (Object.keys(jobConfig).length == 0) return null;
@@ -102,7 +121,8 @@ const CandidatesContent = ({
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
-                onClickItem={onClickItem}
+                trackingClassified={trackingClassified}
+                trackingSelectCandidate={trackingSelectCandidate}
               />
             </>
           ) : (
@@ -113,7 +133,8 @@ const CandidatesContent = ({
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
-                onClickItem={onClickItem}
+                trackingClassified={trackingClassified}
+                trackingSelectCandidate={trackingSelectCandidate}
               />
             </>
           )}
