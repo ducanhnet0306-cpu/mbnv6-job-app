@@ -7,7 +7,7 @@ import { device } from '@/styles/break-points';
 import { convertNumberToLetter } from '@/utils/common';
 
 const TopContent = styled.div`
-  padding: 24px 16px 24px 16px;
+  padding: 24px 16px 6px 16px;
 `;
 
 const InputWrapper = styled.div`
@@ -96,7 +96,9 @@ const ContentSliderWrapper = styled.div`
 `;
 
 const ShowDetailSalaryRange = styled.p`
-  position: absolute;
+  padding-top: 6px;
+  line-height: 18px;
+  font-weight: 400;
   font-size: 12px;
   color: #b1b3b5;
 `;
