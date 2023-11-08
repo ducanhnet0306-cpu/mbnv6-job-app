@@ -29,7 +29,7 @@ import {
   RenderDate
 } from '../style';
 import { Resources } from '@/resources';
-import { salaryFormat } from '@/utils/common';
+import { getCandidateStatus, salaryFormat } from '@/utils/common';
 import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
@@ -99,12 +99,33 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     const resp = await jobServices.getAppliedDetail(id);
     if (resp.success) {
       const result = resp.data;
+      trackingViewCandidate(result);
+
       if (!result.is_read) {
         updateRead();
       }
       setDetailRecruiter(result);
       setStatusId(result.status_id);
     }
+  };
+
+  const trackingViewCandidate = detail => {
+    const jobseeker = detail.jobseeker || {};
+    let location = '';
+    if (jobseeker.locations && jobseeker.locations.length > 0) {
+      const city = citiesConfig[jobseeker.locations[0]];
+      if (city) {
+        location =
+          city.parent === 0 ? city.name : citiesConfig[city.parent]?.name || '';
+      }
+    }
+
+    dataLayer.push({
+      event: 'view_candidate',
+      profile_id: detail.user_id,
+      location,
+      profile_status: getCandidateStatus(jobseeker.is_ready, true).name
+    });
   };
 
   const updateRead = async () => {
