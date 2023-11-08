@@ -109,22 +109,39 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     }
   };
 
-  const trackingViewCandidate = detail => {
-    const jobseeker = detail.jobseeker || {};
+  const getCity = locations => {
     let location = '';
-    if (jobseeker.locations && jobseeker.locations.length > 0) {
-      const city = citiesConfig[jobseeker.locations[0]];
+
+    if (locations && locations.length > 0) {
+      const city = citiesConfig[locations[0]];
       if (city) {
         location =
           city.parent === 0 ? city.name : citiesConfig[city.parent]?.name || '';
       }
     }
 
+    return location;
+  };
+
+  const trackingViewCandidate = detail => {
+    const jobseeker = detail.jobseeker || {};
+    let location = getCity(jobseeker.locations);
+
     dataLayer.push({
       event: 'view_candidate',
       profile_id: detail.user_id,
       location,
       profile_status: getCandidateStatus(jobseeker.is_ready, true).name
+    });
+  };
+
+  const trackingCallCandidate = () => {
+    const jobseeker = detailRecruiter.jobseeker || {};
+    dataLayer.push({
+      event: 'click_call_candidate',
+      profile_id: detailRecruiter.user_id,
+      location: getCity(jobseeker?.locations),
+      profile_status: getCandidateStatus(jobseeker?.is_ready, true).name
     });
   };
 
@@ -453,7 +470,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
       {isMobile && (
         <ModalFooter>
-          <CallButton>
+          <CallButton onClick={trackingCallCandidate}>
             <PhoneIcon />
             <a href={`tel:${detailRecruiter.jobseeker?.phone}`}>Gọi ngay</a>
           </CallButton>
