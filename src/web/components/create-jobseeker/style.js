@@ -1,4 +1,4 @@
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const StepWrapper = styled.div`
@@ -26,6 +26,11 @@ export const StepContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow: auto;
+
+  @media (max-width: ${size.lg}px) {
+    height: calc(var(--app-height) - 45px - 77px);
+  }
 
   h3.step-title {
     font-size: 18px;
@@ -108,6 +113,7 @@ export const RequiredTip = styled.div`
 export const StepButtonWrapper = styled.div`
   border-top: solid 1px #ebebf0;
   padding: 12px 16px 24px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -115,6 +121,10 @@ export const StepButtonWrapper = styled.div`
   bottom: 0;
   background-color: #fff;
   z-index: 2;
+
+  ${device.down.md`
+    position: fixed;
+  `}
 `;
 
 export const StepUploadButtonWrapper = styled.div`

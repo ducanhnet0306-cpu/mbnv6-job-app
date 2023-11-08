@@ -5,6 +5,7 @@ import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
+import { useRouter } from 'next/router';
 
 const limit = 5;
 
@@ -13,6 +14,7 @@ const HeaderSearch = ({ config, filterValues }) => {
     state: { common }
   } = useAppContext();
   const { isMobile } = common;
+  const router = useRouter();
 
   const [isShowSearch, setIsShowSearch] = useState(false);
   const [valueInput, setValueInput] = useState(
@@ -84,10 +86,10 @@ const HeaderSearch = ({ config, filterValues }) => {
 
   const selectFindingItem = async item => {
     if (item.url && item.url !== '') {
-      location.href = item.url;
+      router.push(item.url);
     } else {
-      let filters = convertObjectToObjectByID(filterValues.filters);
-      filters.q = item.name.replace(/<[^>]*>?/gm, '');
+      let filters = convertObjectToObjectByID(filterValues?.filters);
+      filters.q = item.name?.replace(/<[^>]*>?/gm, '');
 
       const resp = await filterServices.getFilterValues(filters);
       if (resp.success) {
@@ -98,7 +100,7 @@ const HeaderSearch = ({ config, filterValues }) => {
         }
 
         if (url) {
-          location.href = url;
+          router.push(url);
         }
       }
     }
