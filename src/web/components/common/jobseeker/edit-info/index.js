@@ -26,6 +26,7 @@ import {
   AddPhoneModal
 } from '@/components/job-apply/sub-modal/validate-candidate';
 import { bodyOverflow } from '@/utils/common';
+import Popup, { PopupType } from '../../popup';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -69,7 +70,6 @@ const ModalInputWrapper = styled.div`
 
   ${device.down.lg`
     padding: 16px 12px;
-    height: calc(100vh - 220px);
   `}
 `;
 
@@ -269,74 +269,66 @@ export const EditInfoModal = ({
     }
   };
 
+  const renderFooter = () => (
+    <Button
+      type="submit"
+      form="edit-info"
+      variant={ButtonVariant.solidBlue}
+      spinner={loading}
+    >
+      Lưu chỉnh sửa
+    </Button>
+  );
+
   return (
     <>
-      <Modal
-        isActive={openEdit}
-        isActiveSubModal={activeOption}
-        setActive={onClose}
-        mobileFull
-        cssBody={`
-          max-width: 522px;
-        `}
+      <Popup
+        open={openEdit}
+        onClose={onClose}
+        scrollBody
+        type={PopupType.mobileFull}
         closeWhenClickOutside={false}
-        renderContent={() => (
-          <ModalContent>
-            <ModalHeader>
-              <span />
-              <p>Chỉnh sửa hồ sơ</p>
-              <CloseIcon onClick={onClose} />
-            </ModalHeader>
+        width="552px"
+        headerConfig={{ title: 'Chỉnh sửa hồ sơ' }}
+        footer={renderFooter()}
+        body={
+          <ModalInputWrapper className="mb-scroll-y">
+            <form
+              onSubmit={handleSubmit(onSaveAndApply)}
+              autoComplete="off"
+              id="edit-info"
+            >
+              {editInfoConfig.map(ele => (
+                <BlockDetail key={ele.id}>
+                  <h3 className="label">{ele.label}</h3>
 
-            <ModalInputWrapper className="mb-scroll-y">
-              <form
-                onSubmit={handleSubmit(onSaveAndApply)}
-                autoComplete="off"
-                id="edit-info"
-              >
-                {editInfoConfig.map(ele => (
-                  <BlockDetail key={ele.id}>
-                    <h3 className="label">{ele.label}</h3>
+                  {ele.tip && <p className="tip">{ele.tip}</p>}
 
-                    {ele.tip && <p className="tip">{ele.tip}</p>}
-
-                    {ele.items.map(item => (
-                      <InputRender
-                        key={item.id}
-                        item={item}
-                        errors={errors}
-                        setValue={setValue}
-                        getValues={getValues}
-                        clearErrors={clearErrors}
-                        register={register}
-                        openOptions={openOptions}
-                        openValidate={openValidate}
-                        jobConfig={jobConfig}
-                        control={control}
-                        watch={watch}
-                        hiddenFields={hiddenFields}
-                        activeNoExperience={activeNoExperience}
-                        citiesConfig={citiesConfig}
-                        onOpenLocation={onOpenLocation}
-                      />
-                    ))}
-                  </BlockDetail>
-                ))}
-              </form>
-            </ModalInputWrapper>
-
-            <ModalFooter>
-              <Button
-                type="submit"
-                form="edit-info"
-                variant={ButtonVariant.solidBlue}
-                spinner={loading}
-              >
-                Lưu chỉnh sửa
-              </Button>
-            </ModalFooter>
-          </ModalContent>
-        )}
+                  {ele.items.map(item => (
+                    <InputRender
+                      key={item.id}
+                      item={item}
+                      errors={errors}
+                      setValue={setValue}
+                      getValues={getValues}
+                      clearErrors={clearErrors}
+                      register={register}
+                      openOptions={openOptions}
+                      openValidate={openValidate}
+                      jobConfig={jobConfig}
+                      control={control}
+                      watch={watch}
+                      hiddenFields={hiddenFields}
+                      activeNoExperience={activeNoExperience}
+                      citiesConfig={citiesConfig}
+                      onOpenLocation={onOpenLocation}
+                    />
+                  ))}
+                </BlockDetail>
+              ))}
+            </form>
+          </ModalInputWrapper>
+        }
       />
 
       {activeOption && (
@@ -354,29 +346,15 @@ export const EditInfoModal = ({
       )}
 
       {openLocation && (
-        <Modal
+        <LocationModal
+          citiesConfig={citiesConfig}
+          item={itemActive}
+          control={control}
+          setValue={setValue}
+          getValues={getValues}
+          onClose={() => setOpenLocation(false)}
           isActive={openLocation}
-          isActiveSubModal={openLocation}
-          setActive={setOpenLocation}
-          mobileFull
-          cssBody={`
-          ${device.up.sm`
-            max-width: 490px;
-          `}
-        `}
-          closeWhenClickOutside={false}
-          alignCenter={true}
-          renderContent={() => (
-            <LocationModal
-              citiesConfig={citiesConfig}
-              item={itemActive}
-              control={control}
-              setValue={setValue}
-              getValues={getValues}
-              onClose={() => setOpenLocation(false)}
-              isActive={openLocation}
-            />
-          )}
+          isSubModal={true}
         />
       )}
 

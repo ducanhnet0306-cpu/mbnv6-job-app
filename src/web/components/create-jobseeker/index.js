@@ -399,16 +399,12 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   return (
     <StepWrapper>
       <StepContentWrapper>
+        <ModalHeader>
+          <span />
+          <h6>Tạo hồ sơ</h6>
+          {isMobile ? <CloseIcon onClick={() => router.back()} /> : <div></div>}
+        </ModalHeader>
         <StepContent>
-          <ModalHeader>
-            <span />
-            <h6>Tạo hồ sơ</h6>
-            {isMobile ? (
-              <CloseIcon onClick={() => router.back()} />
-            ) : (
-              <div></div>
-            )}
-          </ModalHeader>
           {stepConfig.id === 1 ? (
             <p className="step-tip">{stepConfig.tip}</p>
           ) : null}
