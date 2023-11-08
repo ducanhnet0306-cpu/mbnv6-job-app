@@ -145,6 +145,16 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     });
   };
 
+  const trackingChatCandidate = () => {
+    const jobseeker = detailRecruiter.jobseeker || {};
+    dataLayer.push({
+      event: 'click_chat_candidate',
+      profile_id: detailRecruiter.user_id,
+      location: getCity(jobseeker?.locations),
+      profile_status: getCandidateStatus(jobseeker?.is_ready, true).name
+    });
+  };
+
   const updateRead = async () => {
     const params = {
       id: query.id,
@@ -470,6 +480,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
       {isMobile && (
         <ModalFooter>
+          {/* TODO: Tracking chat candidate khi thêm button Nhắn tin. */}
           <CallButton onClick={trackingCallCandidate}>
             <PhoneIcon />
             <a href={`tel:${detailRecruiter.jobseeker?.phone}`}>Gọi ngay</a>
