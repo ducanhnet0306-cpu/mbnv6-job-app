@@ -73,7 +73,8 @@ const ListingBase = props => {
     specials,
     seo,
     filterConfig,
-    categoryConfig
+    categoryConfig,
+    citiesConfig
   } = props;
 
   /* Config */
@@ -115,13 +116,15 @@ const ListingBase = props => {
 
   useEffect(() => {
     if (props.id && props.id !== currentId) {
+      const filters = convertObjectToObjectByID(filterValues?.filters);
+
       setCurrentId(props.id);
       setClassifiedList(classified);
       setSpecialList(specials);
       setSeoData(seo);
       setQuickLinks(quicklink);
-
-      setFilters(convertObjectToObjectByID(filterValues?.filters));
+      trackingSearch(filters);
+      setFilters(filters);
       setCurrentFilterValues(filterValues);
     }
   }, [props.id]);
@@ -196,6 +199,24 @@ const ListingBase = props => {
       setOffset(Constant.pagination.limit);
       const newUrl = getUrl(filterValuesResp);
       router.push(newUrl, undefined, { shallow: false, scroll: true });
+    }
+  };
+
+  const trackingSearch = filters => {
+    if (filters.q || filters.city_id || filters.district_id) {
+      let location = [];
+      if (filters.district_id) {
+        location.push(citiesConfig[filters.district_id]?.name || '');
+      }
+      if (filters.city_id) {
+        location.push(citiesConfig[filters.city_id]?.name || '');
+      }
+
+      dataLayer.push({
+        event: 'view_search_result',
+        search_term: filters.q,
+        location: location.join(', ')
+      });
     }
   };
 

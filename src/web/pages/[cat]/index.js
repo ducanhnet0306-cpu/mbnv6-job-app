@@ -120,6 +120,7 @@ ListingLevel1.getInitialProps = async ({ query }) => {
     menuConfig,
     footer: commonConfig.footer,
     categoryConfig: commonConfig.categories,
+    citiesConfig: commonConfig.cities,
     ...listingConfig
   };
 };
