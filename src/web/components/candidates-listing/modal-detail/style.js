@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components';
 import { Resources } from '@/resources';
 import {
+  getCandidateLocationDetail,
   getCandidateStatus,
   numberWithDots,
   salaryFormat,
@@ -654,9 +655,6 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
   const jobTypes =
     detail.job_types?.map(i => getJobConfigValue('job_types', i)) || [];
 
-  const getLocation = id => citiesConfig[id]?.name || '';
-  const locations = detail.locations?.map(l => getLocation(l)) || [];
-
   const gender = getJobConfigValue('gender', detail.gender);
   const education = getJobConfigValue('education', detail.education);
 
@@ -705,8 +703,14 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
             <TextDisplay label="Trình độ học vấn" value={education} />
           )}
 
-          {locations.length > 0 && (
-            <TagDisplay label="Khu vực muốn làm việc" values={locations} />
+          {detail.locations?.length > 0 && (
+            <TagDisplay
+              label="Khu vực muốn làm việc"
+              values={getCandidateLocationDetail(
+                detail.locations,
+                citiesConfig
+              )}
+            />
           )}
 
           <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />

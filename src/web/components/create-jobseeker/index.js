@@ -494,30 +494,15 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
       )}
 
       {openLocation && (
-        <Modal
+        <LocationModal
+          citiesConfig={citiesConfig}
+          setOpenCity={setOpenLocation}
+          item={itemActive}
+          control={control}
+          setValue={setValue}
+          getValues={getValues}
+          onClose={() => setOpenLocation(false)}
           isActive={openLocation}
-          isActiveSubModal={openLocation}
-          setActive={setOpenLocation}
-          mobileFull
-          cssBody={`
-            ${device.up.sm`
-              max-width: 522px;
-            `}
-          `}
-          closeWhenClickOutside={false}
-          alignCenter={true}
-          renderContent={() => (
-            <LocationModal
-              citiesConfig={citiesConfig}
-              setOpenCity={setOpenLocation}
-              item={itemActive}
-              control={control}
-              setValue={setValue}
-              getValues={getValues}
-              onClose={() => setOpenLocation(false)}
-              isActive={openLocation}
-            />
-          )}
         />
       )}
 
