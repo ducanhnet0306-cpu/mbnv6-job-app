@@ -13,6 +13,9 @@ import {
   ListItemWrapper
 } from '@/components/job-apply/sub-modal/option-recruit';
 import { ModalFooter } from '../jobseeker/view-profile/style';
+import Popup, { PopupType } from '../popup';
+import { useAppContext } from '@/context';
+import { useRouter } from 'next/router';
 
 const ModalHeader = styled.div`
   display: flex;
@@ -53,17 +56,12 @@ const OptionsContent = styled.div`
   padding: 16px;
   background-color: var(--state-white);
   border-radius: 0 0 16px 16px;
-  margin-bottom: 30px;
 `;
 
 const OptionsWrapper = styled.ul`
   list-style: none;
-  height: calc(556px - 63px);
   overflow-y: auto;
   padding-right: 8px;
-  ${device.down.lg`
-    height: calc(70vh - 100px);
-  `}
   li {
     width: 100%;
     border-bottom: 1px solid var(--cement-lighter);
@@ -86,21 +84,9 @@ const OptionsWrapper = styled.ul`
     }
   }
 
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: #dadcdf;
-    border-left: 2px solid white;
-    border-right: 2px solid white;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #b1b3b5;
-    border-radius: 8px;
-    background-clip: padding-box;
-  }
+  ${device.up.lg`
+    height: calc(556px - 63px);
+  `}
 `;
 
 const ButtonSearch = styled.button`
@@ -213,7 +199,8 @@ export const LocationModal = ({
   citiesConfig,
   control,
   setValue,
-  isActive
+  isActive,
+  isSubModal
 }) => {
   const [cities, setCities] = useState([]);
   const [openDistrict, setOpenDistrict] = useState(false);
@@ -227,6 +214,13 @@ export const LocationModal = ({
   const [isAll, setIsAll] = useState(false);
 
   const formValue = useWatch({ name: item.name, control }) || [];
+
+  const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   useEffect(() => {
     if (citiesConfig) {
@@ -422,12 +416,6 @@ export const LocationModal = ({
 
   const renderCity = () => (
     <>
-      <ModalHeader>
-        <div></div>
-        <p>{`Chọn Tỉnh/Thành`}</p>
-        <CloseIcon type="button" onClick={onClose} />
-      </ModalHeader>
-
       <OptionsContent>
         {true && (
           <InputWrapperLocation>
@@ -459,11 +447,6 @@ export const LocationModal = ({
 
   const renderDistrict = () => (
     <>
-      <ModalHeader>
-        {openDistrict ? <IconBack onClick={handleBack} /> : <span />}
-        <p>{`Chọn Quận/Huyện`}</p>
-        <CloseIcon type="button" onClick={onCloseModal} />
-      </ModalHeader>
       <OptionsContent>
         {hasSearch && (
           <InputWrapperLocation>
@@ -476,7 +459,7 @@ export const LocationModal = ({
           </InputWrapperLocation>
         )}
 
-        <OptionsWrapper>
+        <OptionsWrapper className="mb-scroll-y">
           <ListItemWrapper
             onClick={onClickAll}
             className={isAll ? 'activated' : 'disabled'}
@@ -506,17 +489,41 @@ export const LocationModal = ({
           ))}
         </OptionsWrapper>
       </OptionsContent>
-      <ModalFooter>
-        <Button
-          type="button"
-          variant={ButtonVariant.solidBlue}
-          onClick={onCloseModal}
-        >
-          Xác nhận
-        </Button>
-      </ModalFooter>
     </>
   );
 
-  return <>{openDistrict ? renderDistrict() : renderCity()}</>;
+  return (
+    <>
+      <Popup
+        open
+        onClose={onClose}
+        scrollBody={false}
+        type={isMobile ? PopupType.subModal : PopupType.center}
+        closeWhenClickOutside={false}
+        isSubModal={isSubModal}
+        width="490px"
+        headerConfig={
+          openDistrict
+            ? {
+                title: 'Quận/huyện',
+                hasBack: true,
+                onBack: () => handleBack()
+              }
+            : { title: 'Tỉnh/thành' }
+        }
+        footer={
+          openDistrict && (
+            <Button
+              type="button"
+              variant={ButtonVariant.solidBlue}
+              onClick={onCloseModal}
+            >
+              Xác nhận
+            </Button>
+          )
+        }
+        body={openDistrict ? renderDistrict() : renderCity()}
+      />
+    </>
+  );
 };

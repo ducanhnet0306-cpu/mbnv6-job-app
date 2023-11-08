@@ -61,5 +61,6 @@ export const TitleSearch = styled.div`
 
   span {
     font-weight: 700;
+    cursor: pointer;
   }
 `;
