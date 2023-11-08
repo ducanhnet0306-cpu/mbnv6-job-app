@@ -120,7 +120,7 @@ const ListingPosting = ({
           <ViewMoreWrapper>
             <ViewMoreButton onClick={onViewMore} disabled={loading}>
               {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-              {!loading && <img src="/icons/arrow-right-green.svg" />}
+              {!loading && <img src="/icons/arrow-down-blue.svg" />}
             </ViewMoreButton>
           </ViewMoreWrapper>
         )}
