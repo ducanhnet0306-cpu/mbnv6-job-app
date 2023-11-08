@@ -4,6 +4,7 @@ import { styled } from 'styled-components';
 import { Constant } from '@/resources';
 import { NumericFormat } from 'react-number-format';
 import { device } from '@/styles/break-points';
+import { convertNumberToLetter } from '@/utils/common';
 
 const TopContent = styled.div`
   padding: 24px 16px 24px 16px;
@@ -94,6 +95,12 @@ const ContentSliderWrapper = styled.div`
   `}
 `;
 
+const ShowDetailSalaryRange = styled.p`
+  position: absolute;
+  font-size: 12px;
+  color: #b1b3b5;
+`;
+
 export const ModalSlider = props => {
   const {
     setActiveSubModal,
@@ -115,6 +122,8 @@ export const ModalSlider = props => {
 
   let minValConvert = minVal == '' ? 0 : minVal;
   let maxValConvert = maxVal == '' ? 0 : maxVal;
+
+  const UNIT_PROFIX = 1;
 
   /** Effects */
   useEffect(() => {
@@ -189,6 +198,34 @@ export const ModalSlider = props => {
     }
   };
 
+  const renderNoteWord = () => {
+    if (minVal == 0 && maxVal == 0) {
+      return '';
+    }
+    if (minVal == 0 && maxVal > 0) {
+      switch (item.input_format) {
+        case Constant.posting.currency:
+          return `Dưới ${convertNumberToLetter(maxVal * UNIT_PROFIX)}`;
+        case Constant.posting.year:
+          return `Dưới ${maxVal} ${item.suffix}`;
+        default:
+          return `Dưới ${toCommas(maxVal * UNIT_PROFIX)} ${item.suffix}`;
+      }
+    }
+    switch (item.input_format) {
+      case Constant.posting.currency:
+        return `Từ ${convertNumberToLetter(
+          minVal * UNIT_PROFIX
+        )} đến ${convertNumberToLetter(maxVal * UNIT_PROFIX)}`;
+      case Constant.posting.year:
+        return `Từ ${minVal} đến ${maxVal} ${item.suffix}`;
+      default:
+        return `Từ ${toCommas(minVal * UNIT_PROFIX)} đến ${toCommas(
+          maxVal * UNIT_PROFIX
+        )} ${item.suffix}`;
+    }
+  };
+
   return (
     <>
       <ModalHeader label="Mức lương" onClose={onClose} isAll={false} />
@@ -234,6 +271,7 @@ export const ModalSlider = props => {
               </NoteText>
             </InputNumberWrapper>
           </InputWrapper>
+          <ShowDetailSalaryRange>{renderNoteWord()}</ShowDetailSalaryRange>
         </TopContent>
 
         <ContentWrapper>
