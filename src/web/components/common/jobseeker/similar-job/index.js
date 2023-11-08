@@ -13,8 +13,8 @@ const SimilarJob = props => {
   const { items = [], categoryConfig } = props;
 
   const onClickItem = item => {
-    const data = getSelectJobGA(item);
-    dataLayer.push(data);
+    // const data = getSelectJobGA(item, categoryConfig);
+    // dataLayer.push(data);
   };
 
   return (

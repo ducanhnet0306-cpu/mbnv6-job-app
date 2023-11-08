@@ -226,9 +226,9 @@ const ListingBase = props => {
 
   const empty = classifiedList.items.length === 0;
 
-  const onClickItem = item => {
-    const data = getSelectJobGA(item);
-    dataLayer.push(data);
+  const onTrackingGA = (item, post_listing) => {
+    const data = getSelectJobGA(item, categoryConfig);
+    dataLayer.push({ ...data, post_listing });
   };
 
   return (
@@ -266,7 +266,7 @@ const ListingBase = props => {
                 <Similar
                   similars={classifiedList.similars}
                   categoryConfig={categoryConfig}
-                  onClickItem={onClickItem}
+                  onTrackingGA={onTrackingGA}
                 />
               </>
             ) : (
@@ -294,7 +294,7 @@ const ListingBase = props => {
                   onChangeSort={onChangeSort}
                   categoryConfig={categoryConfig}
                   jobseeker={jobseeker}
-                  onClickItem={onClickItem}
+                  onTrackingGA={onTrackingGA}
                 />
               </>
             )}

@@ -5,11 +5,15 @@ import {
   SimilarPostList,
   SimilarPostWrapper
 } from './style';
+import { Constant } from '@/resources';
 
 const SimilarPost = ({ items = [], categoryConfig }) => {
   const onClickItem = item => {
-    const data = getSelectJobGA(item);
-    dataLayer.push(data);
+    const data = getSelectJobGA(item, categoryConfig);
+    dataLayer.push({
+      ...data,
+      post_listing: Constant.ga.post_list_name.similar
+    });
   };
 
   return (

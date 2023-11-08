@@ -35,7 +35,8 @@ const CandidatesContent = ({
   setOpenSearch,
   searchValue,
   setSearchValue,
-  citiesConfig
+  citiesConfig,
+  categoryConfig
 }) => {
   const {
     state: {
@@ -68,8 +69,8 @@ const CandidatesContent = ({
   };
 
   const trackingClassified = item => {
-    const data = getSelectJobGA(item);
-    dataLayer.push(data);
+    // const data = getSelectJobGA(item, categoryConfig);
+    // dataLayer.push(data);
   };
 
   const trackingSelectCandidate = item => {

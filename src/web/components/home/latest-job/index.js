@@ -8,7 +8,7 @@ import {
 import { numberWithDots } from '@/utils/common';
 import CommonJobItem from '@/components/common/common-job-item';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 import { getSelectJobGA } from '@/utils/ga';
 
@@ -22,8 +22,11 @@ const LatestJob = ({ title, items, total, categoryConfig }) => {
   };
 
   const onClickItem = item => {
-    const data = getSelectJobGA(item);
-    dataLayer.push(data);
+    const data = getSelectJobGA(item, categoryConfig);
+    dataLayer.push({
+      ...data,
+      post_listing: Constant.ga.post_list_name.latest
+    });
   };
 
   return (

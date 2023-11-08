@@ -15,8 +15,9 @@ import { SplitLine } from '@/components/common';
 import { numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
+import { Constant } from '@/resources';
 
-export const SpecialJob = ({ specials, categoryConfig, onClickItem }) =>
+export const SpecialJob = ({ specials, categoryConfig, onTrackingGA }) =>
   specials?.length > 0 && (
     <>
       <SpecialJobWrapper>
@@ -25,7 +26,7 @@ export const SpecialJob = ({ specials, categoryConfig, onClickItem }) =>
             key={item.id}
             item={{ ...item }}
             categoryConfig={categoryConfig}
-            onClickItem={onClickItem}
+            onTrackingGA={onTrackingGA}
           />
         ))}
       </SpecialJobWrapper>
@@ -34,7 +35,7 @@ export const SpecialJob = ({ specials, categoryConfig, onClickItem }) =>
     </>
   );
 
-export const Similar = ({ similars = [], categoryConfig, onClickItem }) => {
+export const Similar = ({ similars = [], categoryConfig, onTrackingGA }) => {
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
@@ -50,7 +51,8 @@ export const Similar = ({ similars = [], categoryConfig, onClickItem }) => {
             isUrgent={item.is_urgent}
             hasSplit={index < similars.length - 1}
             categoryConfig={categoryConfig}
-            onClickItem={onClickItem}
+            onTrackingGA={onTrackingGA}
+            post_listing={Constant.ga.post_list_name.similar}
           />
         ))}
       </JobListWrapper>
@@ -70,7 +72,7 @@ const ListingPosting = ({
   onChangeSort,
   categoryConfig,
   jobseeker,
-  onClickItem
+  onTrackingGA
 }) => {
   const [sorts, setSorts] = useState(SortItems);
 
@@ -106,7 +108,7 @@ const ListingPosting = ({
       <SpecialJob
         specials={specials}
         categoryConfig={categoryConfig}
-        onClickItem={onClickItem}
+        onTrackingGA={onTrackingGA}
       />
 
       <JobListWrapper>
@@ -117,7 +119,8 @@ const ListingPosting = ({
             isUrgent={item.is_urgent}
             hasSplit
             categoryConfig={categoryConfig}
-            onClickItem={onClickItem}
+            onTrackingGA={onTrackingGA}
+            post_listing={Constant.ga.post_list_name.listing}
           />
         ))}
 
@@ -134,7 +137,7 @@ const ListingPosting = ({
       <Similar
         similars={similars}
         categoryConfig={categoryConfig}
-        onClickItem={onClickItem}
+        onTrackingGA={onTrackingGA}
       />
     </JobContainer>
   );

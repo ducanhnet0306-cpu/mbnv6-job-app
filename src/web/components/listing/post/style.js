@@ -7,7 +7,7 @@ import {
 } from 'components/common';
 import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 
 export const JobContainer = styled(Container)``;
 
@@ -206,10 +206,14 @@ export const JobItem = ({
   isUrgent,
   hasSplit,
   categoryConfig,
-  onClickItem
+  onTrackingGA,
+  post_listing
 }) => (
   <>
-    <JobItemWrapper isUrgent={isUrgent} onClick={() => onClickItem(item)}>
+    <JobItemWrapper
+      isUrgent={isUrgent}
+      onClick={() => onTrackingGA(item, post_listing)}
+    >
       <JobItemContent>
         <JobItemMain>
           <JobItemCover isUrgent={isUrgent}>
@@ -636,7 +640,9 @@ const SpecialJobFavoriteIconWrapper = styled.div`
 `;
 
 export const SpecialJobItem = ({ item, categoryConfig, onClickItem }) => (
-  <SpecialJobItemWrapper onClick={() => onClickItem(item)}>
+  <SpecialJobItemWrapper
+    onClick={() => onClickItem(item, Constant.ga.post_list_name.special)}
+  >
     <SpecialJobBadge>
       <span>Nổi bật</span>
       <img src="/icons/special-job.svg" width={18} height={18} />
