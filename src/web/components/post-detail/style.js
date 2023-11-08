@@ -238,6 +238,7 @@ export const ImageItemWrapper = styled.div`
   /* width: 652px; */
   height: 495px;
   background-color: #ecedef;
+  cursor: zoom-in;
 
   img {
     width: 100%;
