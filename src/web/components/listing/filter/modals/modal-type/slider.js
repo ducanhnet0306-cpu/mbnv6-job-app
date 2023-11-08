@@ -122,8 +122,8 @@ export const ModalSlider = props => {
   const [isFocusMinVal, setIsFocusMinVal] = useState(false);
   const [isFocusMaxVal, setIsFocusMaxVal] = useState(false);
 
-  let minValConvert = minVal == '' ? 0 : minVal;
-  let maxValConvert = maxVal == '' ? 0 : maxVal;
+  let minValConvert = minVal == '' ? 0 : +minVal;
+  let maxValConvert = maxVal == '' ? 0 : +maxVal;
 
   const UNIT_PROFIX = 1;
 
@@ -164,10 +164,17 @@ export const ModalSlider = props => {
     if (minValConvert == 0 && maxValConvert == 0) {
       delete recordTemp[item.field];
     } else {
-      recordTemp[item.field] = {
-        min: parseInt(minValConvert),
-        max: parseInt(maxValConvert)
-      };
+      if (minValConvert > maxValConvert) {
+        recordTemp[item.field] = {
+          min: parseFloat(maxValConvert),
+          max: parseFloat(minValConvert)
+        };
+      } else {
+        recordTemp[item.field] = {
+          min: parseFloat(minValConvert),
+          max: parseFloat(maxValConvert)
+        };
+      }
     }
 
     setRecordFilter(recordTemp);
