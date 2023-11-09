@@ -91,8 +91,6 @@ export const Content = styled.div`
     line-height: 18px;
     color: #212325;
   }
-
-  ${props => (props.upload ? `${device.down.md`height: 487px;`}` : '')};
 `;
 
 export const RequiredTip = styled.div`
