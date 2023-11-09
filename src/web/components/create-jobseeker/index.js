@@ -310,6 +310,10 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     }
 
     if (resp.success) {
+      dataLayer.push({
+        event: 'create_profile_success'
+      });
+
       setAddSuccess(true);
       resetCounter(3);
 

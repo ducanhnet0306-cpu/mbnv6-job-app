@@ -43,6 +43,21 @@ const JobApply = ({ setActive, detail }) => {
   }, []);
 
   useEffect(() => {
+    if (openApply) {
+      dataLayer.push({
+        event: 'form_view',
+        post_id: detail.id,
+        post_category: detail.category_id,
+        post_category2: detail.subcategory_id,
+        company_id: detail.company_id,
+        company_name: detail.company_name,
+        salary: detail.price_display,
+        location: detail.location
+      });
+    }
+  }, [openApply]);
+
+  useEffect(() => {
     if (self) {
       checkApplied();
     } else {
@@ -116,12 +131,32 @@ const JobApply = ({ setActive, detail }) => {
 
     const resp = await jobServices.jobApply(applyParams);
     if (resp.success) {
+      pushApplySuccessGA(data);
       toast.success(resp.data.message);
     } else {
       toast.error(resp.error.message);
     }
 
     setActive(false);
+  };
+
+  const getJobConfigValue = (key, id) =>
+    jobConfig[key]?.find(i => i.id === id)?.name || '';
+
+  const pushApplySuccessGA = data => {
+    const item = {
+      event: 'apply_success',
+      post_id: detail.id,
+      post_category: detail.category_id,
+      post_category2: detail.subcategory_id,
+      company_id: detail.company_id,
+      company_name: detail.company_name,
+      salary: detail.price_display,
+      location: detail.location,
+      experience: getJobConfigValue('experience', data.experience),
+      study: getJobConfigValue('education', data.education)
+    };
+    dataLayer.push(item);
   };
 
   return (
@@ -146,6 +181,7 @@ const JobApply = ({ setActive, detail }) => {
               self={self}
               dispatch={dispatch}
               filterConfig={filterConfig}
+              pushApplySuccessGA={pushApplySuccessGA}
             />
           )}
         />

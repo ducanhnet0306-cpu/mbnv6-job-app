@@ -23,11 +23,16 @@ const RenderCandidatePCView = ({
   imageDefault,
   getJobNames,
   rootDetail,
-  citiesConfig
+  citiesConfig,
+  trackingClassified,
+  trackingSelectCandidate
 }) => {
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
+      trackingSelectCandidate(item);
       rootDetail(item.id);
+    } else {
+      trackingClassified(item);
     }
   };
 

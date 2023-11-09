@@ -210,7 +210,7 @@ export const convertNumberToLetter = v => {
   return res;
 };
 
-export const getCandidateStatus = is_ready => {
+export const getCandidateStatus = (is_ready, showAll = false) => {
   if (is_ready === true)
     return {
       id: 1,
@@ -219,15 +219,16 @@ export const getCandidateStatus = is_ready => {
       icon: '/icons/candidate-status-already.svg'
     };
 
-  //----Tạm thời ẩn đi
-  // if (is_ready === false)
-  //   return {
-  //     id: 2,
-  //     name: 'Cần thời gian chuẩn bị',
-  //     color: '#60B4CF',
-  //     icon: '/icons/candidate-status-not-ready.svg'
-  //   };
-
+  // TODO: Xóa showAll sau khi cho hiển thị status khác is_ready.
+  if (showAll) {
+    if (is_ready === false)
+      return {
+        id: 2,
+        name: 'Cần thời gian chuẩn bị',
+        color: '#60B4CF',
+        icon: '/icons/candidate-status-not-ready.svg'
+      };
+  }
   return {};
 };
 

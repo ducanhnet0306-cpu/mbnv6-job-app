@@ -9,17 +9,15 @@ import {
   JobContainer,
   SpecialJobWrapper,
   SpecialJobItem,
-  QuickLinkCreateCV,
   ViewMoreWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
 import { numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
+import { Constant } from '@/resources';
 
-const QuickLinkCreateCVIndex = 9;
-
-export const SpecialJob = ({ specials, categoryConfig }) =>
+export const SpecialJob = ({ specials, categoryConfig, onTrackingGA }) =>
   specials?.length > 0 && (
     <>
       <SpecialJobWrapper>
@@ -28,6 +26,7 @@ export const SpecialJob = ({ specials, categoryConfig }) =>
             key={item.id}
             item={{ ...item }}
             categoryConfig={categoryConfig}
+            onTrackingGA={onTrackingGA}
           />
         ))}
       </SpecialJobWrapper>
@@ -36,7 +35,7 @@ export const SpecialJob = ({ specials, categoryConfig }) =>
     </>
   );
 
-export const Similar = ({ similars = [], categoryConfig }) => {
+export const Similar = ({ similars = [], categoryConfig, onTrackingGA }) => {
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
@@ -52,6 +51,8 @@ export const Similar = ({ similars = [], categoryConfig }) => {
             isUrgent={item.is_urgent}
             hasSplit={index < similars.length - 1}
             categoryConfig={categoryConfig}
+            onTrackingGA={onTrackingGA}
+            post_listing={Constant.ga.post_list_name.similar}
           />
         ))}
       </JobListWrapper>
@@ -70,7 +71,8 @@ const ListingPosting = ({
   sortBy,
   onChangeSort,
   categoryConfig,
-  jobseeker
+  jobseeker,
+  onTrackingGA
 }) => {
   const [sorts, setSorts] = useState(SortItems);
 
@@ -103,7 +105,11 @@ const ListingPosting = ({
         </SortByRadioWrapper>
       </SortByWrapper> */}
 
-      <SpecialJob specials={specials} categoryConfig={categoryConfig} />
+      <SpecialJob
+        specials={specials}
+        categoryConfig={categoryConfig}
+        onTrackingGA={onTrackingGA}
+      />
 
       <JobListWrapper>
         {classifieds?.map(item => (
@@ -113,6 +119,8 @@ const ListingPosting = ({
             isUrgent={item.is_urgent}
             hasSplit
             categoryConfig={categoryConfig}
+            onTrackingGA={onTrackingGA}
+            post_listing={Constant.ga.post_list_name.listing}
           />
         ))}
 
@@ -126,7 +134,11 @@ const ListingPosting = ({
         )}
       </JobListWrapper>
 
-      <Similar similars={similars} categoryConfig={categoryConfig} />
+      <Similar
+        similars={similars}
+        categoryConfig={categoryConfig}
+        onTrackingGA={onTrackingGA}
+      />
     </JobContainer>
   );
 };

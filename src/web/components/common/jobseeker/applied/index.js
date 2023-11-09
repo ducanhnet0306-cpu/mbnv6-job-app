@@ -6,6 +6,7 @@ import { ViewMoreButton } from '../../form';
 import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { useAppContext } from '@/context';
+import { getSelectJobGA } from '@/utils/ga';
 
 const Applied = props => {
   let offset = 0;

@@ -287,6 +287,10 @@ const RenderPhone = ({
   };
 
   const checkPhoneExist = async phone => {
+    dataLayer.push({
+      event: 'verified_phone_number'
+    });
+
     setDisableButton(true);
 
     const resp = await userServices.checkPhoneExist({ phone });
@@ -297,6 +301,10 @@ const RenderPhone = ({
      */
     if (resp.success) {
       if (self && resp.data) {
+        dataLayer.push({
+          event: 'verified_phone_number_error'
+        });
+
         setError('phone', {
           message: 'Số điện thoại đã có hồ sơ, vui lòng dùng số khác'
         });

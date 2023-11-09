@@ -54,6 +54,8 @@ const PostSidebar = ({ detail, authorized }) => {
   };
 
   const onApply = async () => {
+    pushApplyGA();
+
     if (!authorized) {
       setOpenApply(true);
       return;
@@ -78,6 +80,40 @@ const PostSidebar = ({ detail, authorized }) => {
   };
 
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
+
+  const getGAData = () => ({
+    post_id: detail.id,
+    post_category: detail.category_id,
+    post_category2: detail.subcategory_id,
+    company_id: detail.company_id,
+    company_name: detail.company_name,
+    salary: detail.price_display,
+    location: detail.location
+  });
+
+  const pushCallGA = () => {
+    const data = {
+      event: 'click_call',
+      ...getGAData()
+    };
+    dataLayer.push(data);
+  };
+
+  const pushChatGA = () => {
+    const data = {
+      event: 'click_chat',
+      ...getGAData()
+    };
+    dataLayer.push(data);
+  };
+
+  const pushApplyGA = () => {
+    const data = {
+      event: 'click_apply_job',
+      ...getGAData()
+    };
+    dataLayer.push(data);
+  };
 
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
@@ -138,7 +174,7 @@ const PostSidebar = ({ detail, authorized }) => {
           </ApplyButton>
         )}
 
-        <CallButton order={grouped ? 3 : 1}>
+        <CallButton order={grouped ? 3 : 1} onClick={pushCallGA}>
           <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
         </CallButton>
       </PostSidebarMobileWrapper>

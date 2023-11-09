@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 import { NumericFormat } from 'react-number-format';
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import { Controller, useWatch } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { ErrorSpan } from './style';
 
@@ -106,8 +106,6 @@ const InputRange = ({
   const getValidation = () => {
     const validation = {};
     validation.validate = () => {
-      console.log('min: ', minSalary);
-      console.log('max: ', maxSalary);
       return minSalary <= maxSalary || message || 'min <= max';
     };
     return validation;
