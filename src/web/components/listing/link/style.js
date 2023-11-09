@@ -44,7 +44,8 @@ export const ListingLinkWrapper = styled.div`
 
         > div {
           display: flex;
-          gap: 6px;
+          //** TODO: Chỉnh gap theo width của tổng item để full content khi ở mobile */
+          gap: calc((100% - (4 * 82px)) / 3);
 
           &:nth-child(2) {
             margin-top: 8px;

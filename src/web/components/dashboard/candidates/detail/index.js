@@ -29,7 +29,12 @@ import {
   RenderDate
 } from '../style';
 import { Resources } from '@/resources';
-import { getCandidateStatus, salaryFormat } from '@/utils/common';
+import {
+  getCandidateLocationDetail,
+  getCandidatesLocation,
+  getCandidateStatus,
+  salaryFormat
+} from '@/utils/common';
 import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
@@ -74,17 +79,21 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
 
-  const location =
-    detailRecruiter.jobseeker?.district_id > 0
-      ? citiesConfig[detailRecruiter.jobseeker?.district_id]?.name
-      : citiesConfig[detailRecruiter.jobseeker?.city_id]?.name;
-
-  const locations = detailRecruiter.jobseeker?.locations?.map(
-    l => citiesConfig[l]?.name
+  const location = getCandidatesLocation(
+    detailRecruiter.jobseeker?.locations,
+    citiesConfig
   );
 
-  const jobTypes = detailRecruiter.jobseeker?.job_types?.map(
-    j => jobConfig.job_types.find(i => i.id === j)?.name
+  const locations = getCandidateLocationDetail(
+    detailRecruiter.jobseeker?.locations,
+    citiesConfig
+  );
+
+  const getJobConfigValue = (name, value) =>
+    jobConfig[name]?.find(v => v.id == value)?.name || '';
+
+  const jobTypes = detailRecruiter.jobseeker?.job_types?.map(j =>
+    getJobConfigValue('job_types', j)
   );
 
   //** Effects */
@@ -306,7 +315,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         </InfoDetailWrapper>
         <InfoDetailWrapper>
           <TitleStyle>Thông tin cá nhân của tôi</TitleStyle>
-
           <InfoDetailItemWrapper>
             <InfoTitleWrapper>
               <span className="title">Giới tính</span>
@@ -316,7 +324,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             </InfoContent>
             <LineHR />
           </InfoDetailItemWrapper>
-
           <InfoDetailItemWrapper>
             <InfoTitleWrapper>
               <span className="title">Độ tuổi</span>
@@ -325,6 +332,34 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <span className="content">{`${detailRecruiter.jobseeker?.age} tuổi`}</span>
             </InfoContent>
             <LineHR />
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Trình độ học vấn</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">
+                {getJobConfigValue(
+                  'education',
+                  detailRecruiter.jobseeker?.education
+                )}
+              </span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
+
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Khu vực muốn làm việc</span>
+            </InfoTitleWrapper>
+            <TagsWrapper>
+              {locations?.map(item => (
+                <span key={item} className="tag-item">
+                  {item}
+                </span>
+              ))}
+            </TagsWrapper>
           </InfoDetailItemWrapper>
 
           <InfoDetailItemWrapper>

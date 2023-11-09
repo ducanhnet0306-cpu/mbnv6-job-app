@@ -320,3 +320,37 @@ export const getMissingFields = count => {
 
   return missingFieldCount;
 };
+
+//** Get location từ locations[] */
+export const getCandidatesLocation = (locations, citiesConfig) => {
+  let label = '';
+  if (locations?.length > 0) {
+    //** Hiện tại data chưa đúng. Data đúng thì location[0] luôn có parent == 0 */
+    const city = citiesConfig[locations[0]];
+    if (city?.parent == 0) {
+      label = city.name;
+    } else {
+      const parent = citiesConfig[city.parent];
+      label = parent.name;
+    }
+  }
+
+  return label;
+};
+
+//** Get locations của detail (chỉ lấy Quận/huyện) */
+export const getCandidateLocationDetail = (locations = [], citiesConfig) => {
+  let newArray = [...locations];
+  let values = [];
+  if (locations?.length > 0) {
+    const city = citiesConfig[locations[0]];
+    if (city?.parent == 0) {
+      newArray.shift();
+    }
+
+    const newValues = newArray.map(v => citiesConfig[v]?.name);
+    values = newValues;
+  }
+
+  return values;
+};

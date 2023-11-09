@@ -1,7 +1,11 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import { getCandidateStatus, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getCandidatesLocation,
+  toVnDate
+} from '@/utils/common';
 import Link from 'next/link';
 import styled from 'styled-components';
 
@@ -367,18 +371,6 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
 
-  const getCityName = () => {
-    if (item.locations) {
-      const city = citiesConfig[item.locations[0]];
-
-      if (city?.parent > 0) {
-        return citiesConfig[city.parent]?.name;
-      } else {
-        return city?.name;
-      }
-    }
-  };
-
   return (
     <>
       <CandidateCardWrapper>
@@ -424,7 +416,7 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
             )}
 
             <LocationAndUpdated
-              location={getCityName()}
+              location={getCandidatesLocation(item.locations, citiesConfig)}
               updated={item.changed_at}
             />
 

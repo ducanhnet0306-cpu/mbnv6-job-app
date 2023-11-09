@@ -8,6 +8,7 @@ import {
   ImageCount
 } from './style';
 import { useState } from 'react';
+import ZoomBox from './zoom-box';
 
 const slideSettings = {
   dots: false,
@@ -34,6 +35,15 @@ const slideSettings = {
 
 const ImageSlide = ({ items, onLike, onShare, liked }) => {
   const [currentSlide, setCurrentSlide] = useState(1);
+  const [isZoomImg, setIsZoomImg] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  const handleClickImg = index => {
+    setPhotoIndex(index);
+    setIsZoomImg(true);
+  };
+
+  console.log('items: ', items);
 
   return (
     <SliderWrapper>
@@ -41,8 +51,8 @@ const ImageSlide = ({ items, onLike, onShare, liked }) => {
         {...slideSettings}
         beforeChange={(current, next) => setCurrentSlide(next + 1)}
       >
-        {items?.map(item => (
-          <ImageItemWrapper key={item.id}>
+        {items?.map((item, index) => (
+          <ImageItemWrapper key={item.id} onClick={() => handleClickImg(index)}>
             <img src={item.url} alt="image" />
           </ImageItemWrapper>
         ))}
@@ -54,6 +64,21 @@ const ImageSlide = ({ items, onLike, onShare, liked }) => {
       </ImageReaction>
 
       <ImageCount>{`${currentSlide}/${items.length}`}</ImageCount>
+
+      {isZoomImg && (
+        <ZoomBox
+          mainSrc={items[photoIndex].url}
+          nextSrc={items[(photoIndex + 1) % items.length].url}
+          prevSrc={items[(photoIndex + items.length - 1) % items.length].url}
+          onCloseRequest={() => setIsZoomImg(false)}
+          onMoveNextRequest={() =>
+            setPhotoIndex((photoIndex + 1) % items.length)
+          }
+          onMovePrevRequest={() =>
+            setPhotoIndex((photoIndex + items.length - 1) % items.length)
+          }
+        />
+      )}
     </SliderWrapper>
   );
 };
