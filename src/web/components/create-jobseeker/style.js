@@ -135,15 +135,16 @@ export const StepUploadButtonWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   position: sticky;
   bottom: 0;
   background-color: #fff;
   z-index: 3;
+
   ${device.down.md`
     border-top: solid 1px #ebebf0;
     right: 0px;
-    padding: 12px 24px 24px;
+    padding: 12px 16px 24px;
     position: fixed;
   `}
 `;
