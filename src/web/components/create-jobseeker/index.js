@@ -403,7 +403,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           {isMobile ? <CloseIcon onClick={() => router.back()} /> : <div></div>}
         </ModalHeader>
         <StepContent>
-          {stepConfig.id === 1 ? (
+          {stepConfig.type === 'upload' ? (
             <p className="step-tip">{stepConfig.tip}</p>
           ) : null}
 

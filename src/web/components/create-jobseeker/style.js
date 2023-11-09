@@ -62,6 +62,11 @@ export const DividerUpload = styled.div`
   height: 1px;
   margin: 0px -16px;
   background-color: var(--gray30);
+
+  ${device.down.md`
+    width:0px;
+    height: 0px;
+  `}
 `;
 
 export const Content = styled.div`
@@ -129,6 +134,7 @@ export const StepButtonWrapper = styled.div`
 
 export const StepUploadButtonWrapper = styled.div`
   padding: 12px 0px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -137,7 +143,10 @@ export const StepUploadButtonWrapper = styled.div`
   background-color: #fff;
   z-index: 3;
   ${device.down.md`
-    padding: 12px 16px;
+    border-top: solid 1px #ebebf0;
+    right: 0px;
+    padding: 12px 24px 24px;
+    position: fixed;
   `}
 `;
 
