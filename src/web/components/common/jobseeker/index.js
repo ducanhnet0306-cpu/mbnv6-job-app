@@ -39,6 +39,14 @@ const Jobseeker = props => {
   const [jobConfig, setJobConfig] = useState({});
 
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Profile',
+      page_platform: 'Web'
+    });
+  }, []);
+
+  useEffect(() => {
     getJobSeeker();
     getJobConfig();
   }, []);
@@ -108,6 +116,13 @@ const Jobseeker = props => {
     setOpenEdit(false);
   };
 
+  const onClickEdit = () => {
+    setOpenEdit(true);
+    dataLayer.push({
+      event: 'edit_profile'
+    });
+  };
+
   return (
     <Container>
       {openAddPassword && (
@@ -129,7 +144,7 @@ const Jobseeker = props => {
             jobseeker={jobseeker}
             reloadJobseeker={getJobSeeker}
             onView={() => setOpenView(true)}
-            onEdit={() => setOpenEdit(true)}
+            onEdit={onClickEdit}
           />
         )}
 
@@ -139,7 +154,7 @@ const Jobseeker = props => {
             onClose={() => setOpenView(false)}
             jobConfig={jobConfig}
             citiesConfig={citiesConfig}
-            onEditProfile={() => setOpenEdit(true)}
+            onEditProfile={onClickEdit}
           />
         )}
 

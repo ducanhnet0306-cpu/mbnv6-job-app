@@ -4,9 +4,10 @@ import { styled } from 'styled-components';
 import { Constant } from '@/resources';
 import { NumericFormat } from 'react-number-format';
 import { device } from '@/styles/break-points';
+import { convertNumberToLetter } from '@/utils/common';
 
 const TopContent = styled.div`
-  padding: 24px 16px 24px 16px;
+  padding: 24px 16px 6px 16px;
 `;
 
 const InputWrapper = styled.div`
@@ -94,6 +95,14 @@ const ContentSliderWrapper = styled.div`
   `}
 `;
 
+const ShowDetailSalaryRange = styled.p`
+  padding-top: 6px;
+  line-height: 18px;
+  font-weight: 400;
+  font-size: 12px;
+  color: #b1b3b5;
+`;
+
 export const ModalSlider = props => {
   const {
     setActiveSubModal,
@@ -113,8 +122,10 @@ export const ModalSlider = props => {
   const [isFocusMinVal, setIsFocusMinVal] = useState(false);
   const [isFocusMaxVal, setIsFocusMaxVal] = useState(false);
 
-  let minValConvert = minVal == '' ? 0 : minVal;
-  let maxValConvert = maxVal == '' ? 0 : maxVal;
+  let minValConvert = minVal == '' ? 0 : +minVal;
+  let maxValConvert = maxVal == '' ? 0 : +maxVal;
+
+  const UNIT_PROFIX = 1;
 
   /** Effects */
   useEffect(() => {
@@ -153,10 +164,17 @@ export const ModalSlider = props => {
     if (minValConvert == 0 && maxValConvert == 0) {
       delete recordTemp[item.field];
     } else {
-      recordTemp[item.field] = {
-        min: parseInt(minValConvert),
-        max: parseInt(maxValConvert)
-      };
+      if (minValConvert > maxValConvert) {
+        recordTemp[item.field] = {
+          min: parseFloat(maxValConvert),
+          max: parseFloat(minValConvert)
+        };
+      } else {
+        recordTemp[item.field] = {
+          min: parseFloat(minValConvert),
+          max: parseFloat(maxValConvert)
+        };
+      }
     }
 
     setRecordFilter(recordTemp);
@@ -186,6 +204,34 @@ export const ModalSlider = props => {
       setIsFocusMinVal(false);
     } else if (type == 'maxVal') {
       setIsFocusMaxVal(false);
+    }
+  };
+
+  const renderNoteWord = () => {
+    if (minVal == 0 && maxVal == 0) {
+      return '';
+    }
+    if (minVal == 0 && maxVal > 0) {
+      switch (item.input_format) {
+        case Constant.posting.currency:
+          return `Dưới ${convertNumberToLetter(maxVal * UNIT_PROFIX)}`;
+        case Constant.posting.year:
+          return `Dưới ${maxVal} ${item.suffix}`;
+        default:
+          return `Dưới ${toCommas(maxVal * UNIT_PROFIX)} ${item.suffix}`;
+      }
+    }
+    switch (item.input_format) {
+      case Constant.posting.currency:
+        return `Từ ${convertNumberToLetter(
+          minVal * UNIT_PROFIX
+        )} đến ${convertNumberToLetter(maxVal * UNIT_PROFIX)}`;
+      case Constant.posting.year:
+        return `Từ ${minVal} đến ${maxVal} ${item.suffix}`;
+      default:
+        return `Từ ${toCommas(minVal * UNIT_PROFIX)} đến ${toCommas(
+          maxVal * UNIT_PROFIX
+        )} ${item.suffix}`;
     }
   };
 
@@ -234,6 +280,7 @@ export const ModalSlider = props => {
               </NoteText>
             </InputNumberWrapper>
           </InputWrapper>
+          <ShowDetailSalaryRange>{renderNoteWord()}</ShowDetailSalaryRange>
         </TopContent>
 
         <ContentWrapper>

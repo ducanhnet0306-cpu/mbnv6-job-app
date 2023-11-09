@@ -124,5 +124,13 @@ export const Constant = {
   },
   jobServiceId: 7001,
   /** Site id `vieclam.net`. */
-  siteId: 3
+  siteId: 3,
+  ga: {
+    post_list_name: {
+      special: 'Việc làm nổi bật',
+      latest: 'Việc làm mới nhất',
+      similar: 'Việc làm tương tự',
+      listing: 'Việc làm đang tuyển'
+    }
+  }
 };

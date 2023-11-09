@@ -93,6 +93,12 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     }
   };
 
+  const pushClickCreateProfileGA = () => {
+    dataLayer.push({
+      event: 'click_create_profile'
+    });
+  };
+
   return (
     <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
       <HomeSearchContent>
@@ -134,7 +140,11 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
         </FilterWrapper>
 
         <Sologan>
-          <Link href={Resources.pages.createJobseeker} className="slogan">
+          <Link
+            href={Resources.pages.createJobseeker}
+            className="slogan"
+            onClick={pushClickCreateProfileGA}
+          >
             {'"Có hồ sơ - Có việc làm"'}
           </Link>{' '}
           <span className="only-pc">

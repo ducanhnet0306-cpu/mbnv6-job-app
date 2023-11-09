@@ -24,6 +24,7 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
+import { useEffect } from 'react';
 
 const Home = props => {
   const {
@@ -41,6 +42,14 @@ const Home = props => {
 
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
+
+  useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Home',
+      page_platform: 'Web'
+    });
+  }, []);
 
   return (
     <>

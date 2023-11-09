@@ -1,4 +1,5 @@
 import { FavoriteClassifiedIcon, ListingCover } from '@/components/common';
+import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { css, styled } from 'styled-components';
@@ -241,8 +242,10 @@ const TimeAndLocationItem = styled.div`
   }
 `;
 
-export const SpecialJobItem = ({ item, categoryConfig }) => (
-  <JobCardWrapper>
+export const SpecialJobItem = ({ item, categoryConfig, onTrackingGA }) => (
+  <JobCardWrapper
+    onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
+  >
     <SpecialBadge>
       <span>Nổi bật</span>
       <img src="/icons/special-job.svg" width={18} height={18} />
@@ -285,3 +288,7 @@ export const SpecialJobItem = ({ item, categoryConfig }) => (
     </Content>
   </JobCardWrapper>
 );
+
+SpecialJobItem.defaultProps = {
+  onTrackingGA: () => void 0
+};

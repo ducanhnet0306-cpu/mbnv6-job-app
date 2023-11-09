@@ -21,29 +21,23 @@ import {
 } from '../style';
 import NoData from '../no-data';
 import Link from 'next/link';
+import { getCandidatesLocation } from '@/utils/common';
 
 const RenderCandidateMobileView = ({
   listRecruiter,
   imageDefault,
   getJobNames,
   rootDetail,
-  citiesConfig
+  citiesConfig,
+  trackingClassified,
+  trackingSelectCandidate
 }) => {
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
+      trackingSelectCandidate(item);
       rootDetail(item.id);
-    }
-  };
-
-  const getCity = () => {
-    if (listRecruiter.locations) {
-      const city = citiesConfig[listRecruiter?.locations[0]];
-
-      if (city?.parent > 0) {
-        return citiesConfig[city?.parent]?.name;
-      } else {
-        return city.name;
-      }
+    } else {
+      trackingClassified(item);
     }
   };
 
@@ -64,7 +58,13 @@ const RenderCandidateMobileView = ({
                 <CandidateInfo>
                   <FullName>{item.full_name}</FullName>
                   <Badge item={item} />
-                  <RenderDate item={item} location={getCity()} />
+                  <RenderDate
+                    item={item}
+                    location={getCandidatesLocation(
+                      item.locations,
+                      citiesConfig
+                    )}
+                  />
                 </CandidateInfo>
               </CandidateInfoWrapper>
 
