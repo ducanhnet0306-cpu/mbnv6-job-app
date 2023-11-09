@@ -260,6 +260,7 @@ export const BuyViewModal = ({
 
   useEffect(() => {
     getJobServices();
+    trackingAddToCard();
   }, []);
 
   useEffect(() => {
@@ -267,6 +268,96 @@ export const BuyViewModal = ({
       calculatePrice(quantity);
     }
   }, [services, quantity]);
+
+  const trackingAddToCard = () => {
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'add_to_card',
+      ecommerce: {
+        currency: 'VND',
+        value: 0,
+        service_type: 'Mua hồ sơ',
+        items: [
+          {
+            item_id: null,
+            item_name: null,
+            item_category: null,
+            item_category2: null,
+            coupon: null,
+            price: 0,
+            quantity: 1,
+            discount: null
+          }
+        ]
+      }
+    });
+  };
+
+  const trackingCheckout = () => {
+    const service = services.find(
+      service =>
+        service.quantity_from <= quantity && quantity <= service.quantity_to
+    );
+
+    const rootPrice = quantity * service.amount;
+    const totalDiscount = rootPrice - result.totalPrice;
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'begin_checkout',
+      ecommerce: {
+        currency: 'VND',
+        value: result.totalPrice,
+        coupon: null,
+        service_type: 'Mua hồ sơ',
+        discount: totalDiscount,
+        items: [
+          {
+            item_id: service.id,
+            item_name: 'Mua hồ sơ',
+            item_category: null,
+            item_category2: null,
+            coupon: null,
+            price: service.amount,
+            quantity: quantity,
+            discount: service.amount - service.final_amount
+          }
+        ]
+      }
+    });
+  };
+
+  const trackingPurchase = data => {
+    const service = services.find(
+      service =>
+        service.quantity_from <= quantity && quantity <= service.quantity_to
+    );
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'purchase',
+      ecommerce: {
+        transaction_id: data.id,
+        currency: 'VND',
+        value: data.amount,
+        coupon: null,
+        service_type: 'Mua hồ sơ',
+        discount: data.discount_amount,
+        items: [
+          {
+            item_id: service.id,
+            item_name: 'Mua hồ sơ',
+            item_category: null,
+            item_category2: null,
+            coupon: null,
+            price: service.amount,
+            quantity: quantity,
+            discount: service.amount - service.final_amount
+          }
+        ]
+      }
+    });
+  };
 
   const getJobServices = async () => {
     const resp = await jobServices.getJobServices();
@@ -327,6 +418,8 @@ export const BuyViewModal = ({
   const onPayment = async () => {
     setLoading(true);
 
+    trackingCheckout();
+
     const body = {
       quantity,
       service_id: Constant.jobServiceId,
@@ -337,6 +430,7 @@ export const BuyViewModal = ({
     if (resp.success) {
       const paymentResult = resp.data;
       if (paymentResult.is_paid) {
+        trackingPurchase(resp.data);
         setPaymentSuccess(true);
 
         if (successCallback) {

@@ -42,8 +42,6 @@ import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
-import Modal from '../common/modal';
-import { device } from '@/styles/break-points';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -312,6 +310,10 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     }
 
     if (resp.success) {
+      dataLayer.push({
+        event: 'create_profile_success'
+      });
+
       setAddSuccess(true);
       resetCounter(3);
 
@@ -494,30 +496,15 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
       )}
 
       {openLocation && (
-        <Modal
+        <LocationModal
+          citiesConfig={citiesConfig}
+          setOpenCity={setOpenLocation}
+          item={itemActive}
+          control={control}
+          setValue={setValue}
+          getValues={getValues}
+          onClose={() => setOpenLocation(false)}
           isActive={openLocation}
-          isActiveSubModal={openLocation}
-          setActive={setOpenLocation}
-          mobileFull
-          cssBody={`
-            ${device.up.sm`
-              max-width: 522px;
-            `}
-          `}
-          closeWhenClickOutside={false}
-          alignCenter={true}
-          renderContent={() => (
-            <LocationModal
-              citiesConfig={citiesConfig}
-              setOpenCity={setOpenLocation}
-              item={itemActive}
-              control={control}
-              setValue={setValue}
-              getValues={getValues}
-              onClose={() => setOpenLocation(false)}
-              isActive={openLocation}
-            />
-          )}
         />
       )}
 

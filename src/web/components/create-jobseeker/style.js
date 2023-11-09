@@ -41,7 +41,7 @@ export const StepContent = styled.div`
   }
 
   p.step-tip {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
@@ -74,14 +74,14 @@ export const Content = styled.div`
   }
 
   > p.tip {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
     margin-bottom: 16px;
   }
   > p.tip-upload {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
@@ -163,7 +163,7 @@ export const SuccessWrapper = styled.div`
   }
 
   .desc {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
@@ -173,7 +173,7 @@ export const SuccessWrapper = styled.div`
   .count-down {
     margin-bottom: 24px;
 
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
 

@@ -31,6 +31,7 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { JobseekerBox } from './jobseeker';
 import { useAppContext } from '@/context';
+import { getSelectJobGA } from '@/utils/ga';
 
 const propTypes = {
   /** Filter values. */
@@ -72,7 +73,8 @@ const ListingBase = props => {
     specials,
     seo,
     filterConfig,
-    categoryConfig
+    categoryConfig,
+    citiesConfig
   } = props;
 
   /* Config */
@@ -104,14 +106,25 @@ const ListingBase = props => {
   const [jobseeker, setJobseeker] = useState(null);
 
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Listing',
+      page_platform: 'Web',
+      page_category: 'Jobs'
+    });
+  }, []);
+
+  useEffect(() => {
     if (props.id && props.id !== currentId) {
+      const filters = convertObjectToObjectByID(filterValues?.filters);
+
       setCurrentId(props.id);
       setClassifiedList(classified);
       setSpecialList(specials);
       setSeoData(seo);
       setQuickLinks(quicklink);
-
-      setFilters(convertObjectToObjectByID(filterValues?.filters));
+      trackingSearch(filters);
+      setFilters(filters);
       setCurrentFilterValues(filterValues);
     }
   }, [props.id]);
@@ -121,6 +134,15 @@ const ListingBase = props => {
       getJobSeeker();
     }
   }, [authorized]);
+
+  useEffect(() => {
+    if (classifiedList.items.length === 0) {
+      dataLayer.push({
+        event: 'search_no_result',
+        search_term: filters.q
+      });
+    }
+  }, [classifiedList]);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -180,11 +202,34 @@ const ListingBase = props => {
     }
   };
 
+  const trackingSearch = filters => {
+    if (filters.q || filters.city_id || filters.district_id) {
+      let location = [];
+      if (filters.district_id) {
+        location.push(citiesConfig[filters.district_id]?.name || '');
+      }
+      if (filters.city_id) {
+        location.push(citiesConfig[filters.city_id]?.name || '');
+      }
+
+      dataLayer.push({
+        event: 'view_search_result',
+        search_term: filters.q,
+        location: location.join(', ')
+      });
+    }
+  };
+
   const onChangeSort = sortBy => {
     onFilterChanged({ ...filters, sort: sortBy });
   };
 
   const empty = classifiedList.items.length === 0;
+
+  const onTrackingGA = (item, post_listing) => {
+    const data = getSelectJobGA(item, categoryConfig);
+    dataLayer.push({ ...data, post_listing });
+  };
 
   return (
     <>
@@ -221,6 +266,7 @@ const ListingBase = props => {
                 <Similar
                   similars={classifiedList.similars}
                   categoryConfig={categoryConfig}
+                  onTrackingGA={onTrackingGA}
                 />
               </>
             ) : (
@@ -248,6 +294,7 @@ const ListingBase = props => {
                   onChangeSort={onChangeSort}
                   categoryConfig={categoryConfig}
                   jobseeker={jobseeker}
+                  onTrackingGA={onTrackingGA}
                 />
               </>
             )}

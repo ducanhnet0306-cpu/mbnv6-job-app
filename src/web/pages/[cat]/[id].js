@@ -17,11 +17,38 @@ const Detail = props => {
   const [detail, setDetail] = useState(props.detail ?? {});
 
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Job Detail',
+      page_platform: 'Web'
+    });
+  }, []);
+
+  useEffect(() => {
     if (!router.isReady) return;
     if (detail.id !== props.detail.id) {
       setDetail(props.detail);
     }
   }, [router]);
+
+  useEffect(() => {
+    viewJobGA(detail);
+  }, [detail]);
+
+  const viewJobGA = item => {
+    const categoryConfig = props.categoryConfig;
+    const data = {
+      event: 'view_job',
+      post_id: item.id,
+      post_category: categoryConfig[item.category_id]?.name,
+      post_category2: categoryConfig[item.subcategory_id]?.name,
+      company_id: item.company_id,
+      company_name: item.company_name,
+      salary: item.price_display,
+      location: item.location
+    };
+    dataLayer.push(data);
+  };
 
   const canonical = Resources.url.rootUrl + detail.url;
   const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;

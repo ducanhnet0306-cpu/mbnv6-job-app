@@ -58,6 +58,15 @@ const CandidatesListing = props => {
   const [invoiceId, setInvoiceId] = useState(0);
 
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      page_type: 'Listing',
+      page_platform: 'Web',
+      page_category: 'Candidates'
+    });
+  }, []);
+
+  useEffect(() => {
     if (jobSeekers?.items.length == 0) {
       setIsEmpty(true);
     } else {

@@ -22,10 +22,16 @@ import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { Divider } from './style';
 import { ListingCover } from '../listing-cover';
 
-const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
+const CommonJobItem = ({
+  item,
+  categoryConfig,
+  showIsRead,
+  onTrackingGA,
+  post_listing
+}) => (
   <>
     <Divider />
-    <JobCardWrapper>
+    <JobCardWrapper onClick={() => onTrackingGA(item, post_listing)}>
       <FlexStyle>
         <DesktopWrapper>
           <BackgroundWrapper>
@@ -67,6 +73,10 @@ const CommonJobItem = ({ item, hasSplit, categoryConfig, showIsRead }) => (
     </JobCardWrapper>
   </>
 );
+
+CommonJobItem.defaultProps = {
+  onTrackingGA: () => void 0
+};
 
 const RenderExtend = ({ item, className }) => (
   <JobItemExtra className={className}>
