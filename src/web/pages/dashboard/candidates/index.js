@@ -76,7 +76,10 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     const queryParams = queryString.parse(location.search, {
       parseNumbers: true
     });
-    setParams({ ...temp, ...queryParams });
+
+    const { keyword } = queryString.parse(location.search);
+
+    setParams({ ...temp, ...queryParams, keyword: keyword });
   }, []);
 
   useEffect(() => {
