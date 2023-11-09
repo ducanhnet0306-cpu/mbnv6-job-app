@@ -42,8 +42,6 @@ import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
-import Modal from '../common/modal';
-import { device } from '@/styles/break-points';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
