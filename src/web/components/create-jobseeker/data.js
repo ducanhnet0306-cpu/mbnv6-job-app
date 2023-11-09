@@ -243,7 +243,7 @@ export const createJobseekerConfig = [
         }
       ]
     },
-    hasFooter: false
+    hasFooter: true
   },
   {
     id: 5,

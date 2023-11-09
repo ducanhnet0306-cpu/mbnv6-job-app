@@ -2,13 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
-  DividerUpload,
   GroupWrapper,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
   StepContentWrapper,
-  StepUploadButtonWrapper,
   StepWrapper,
   SuccessWrapper
 } from './style';
@@ -43,17 +41,8 @@ import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
 
-const UploadStep = ({ watch, setValue, input, onNext }) => {
+const UploadStep = ({ setValue, input, ref }) => {
   const uploadInput = input.items[0];
-  const avatar = watch(uploadInput.name, '');
-
-  const ref = useRef();
-
-  const onIgnore = () => {
-    setValue(uploadInput.name, '');
-    onNext();
-  };
-
   return (
     <>
       <Content upload="true">
@@ -67,25 +56,6 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
           ref={ref}
         />
       </Content>
-      <DividerUpload />
-      <StepUploadButtonWrapper>
-        {avatar ? (
-          <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
-            Tiếp tục
-          </Button>
-        ) : (
-          <Button
-            onClick={() => ref.current?.click()}
-            variant={ButtonVariant.solidBlue}
-          >
-            Thêm ảnh đại diện
-          </Button>
-        )}
-
-        <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
-          Bỏ qua, tôi sẽ làm sau
-        </Button>
-      </StepUploadButtonWrapper>
     </>
   );
 };
@@ -394,6 +364,15 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     step < createJobseekerConfig.length - 1 && stepConfig.showNextButton;
   const showSubmit = step === createJobseekerConfig.length - 1;
 
+  const uploadInput = stepConfig.input.items[0];
+  const avatar = watch(uploadInput.name, '');
+  const ref = useRef();
+
+  const onIgnore = () => {
+    setValue(uploadInput.name, '');
+    onNext();
+  };
+
   return (
     <StepWrapper>
       <StepContentWrapper>
@@ -414,10 +393,9 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           >
             {stepConfig.type === 'upload' ? (
               <UploadStep
-                watch={watch}
                 setValue={setValue}
                 input={stepConfig.input}
-                onNext={onNext}
+                ref={ref}
               />
             ) : (
               <Content>
@@ -458,27 +436,48 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
         </StepContent>
 
         {/* cheat has footer. */}
-        {!(stepConfig.hasFooter === false) && (
+        {!(stepConfig.hasFooter === false) && stepConfig.type === 'upload' ? (
           <StepButtonWrapper>
-            {showNext && (
+            {avatar ? (
+              <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
+                Tiếp tục
+              </Button>
+            ) : (
               <Button
-                onClick={onValidateAndNext}
+                onClick={() => ref.current?.click()}
                 variant={ButtonVariant.solidBlue}
               >
-                Tiếp tục
+                Thêm ảnh đại diện
               </Button>
             )}
 
-            {showSubmit && (
-              <Button
-                type="submit"
-                variant={ButtonVariant.solidBlue}
-                form={formId}
-              >
-                Tạo hồ sơ
-              </Button>
-            )}
+            <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
+              Bỏ qua, tôi sẽ làm sau
+            </Button>
           </StepButtonWrapper>
+        ) : (
+          !(stepConfig.hasFooter === false) && (
+            <StepButtonWrapper>
+              {showNext && (
+                <Button
+                  onClick={onValidateAndNext}
+                  variant={ButtonVariant.solidBlue}
+                >
+                  Tiếp tục
+                </Button>
+              )}
+
+              {showSubmit && (
+                <Button
+                  type="submit"
+                  variant={ButtonVariant.solidBlue}
+                  form={formId}
+                >
+                  Tạo hồ sơ
+                </Button>
+              )}
+            </StepButtonWrapper>
+          )
         )}
       </StepContentWrapper>
 
