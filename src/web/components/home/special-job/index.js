@@ -38,12 +38,9 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
 
   const { items, next_total } = specialJobs;
 
-  const onClickItem = item => {
+  const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
-    dataLayer.push({
-      ...data,
-      post_listing: Constant.ga.post_list_name.special
-    });
+    dataLayer.push({ ...data, post_listing });
   };
 
   return (
@@ -59,7 +56,7 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
             key={item.id}
             item={item}
             categoryConfig={categoryConfig}
-            onClick={() => onClickItem(item)}
+            onTrackingGA={onTrackingGA}
           />
         ))}
       </SpecialJobList>

@@ -8,11 +8,11 @@ import {
 import { Constant } from '@/resources';
 
 const SimilarPost = ({ items = [], categoryConfig }) => {
-  const onClickItem = item => {
+  const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
       ...data,
-      post_listing: Constant.ga.post_list_name.similar
+      post_listing
     });
   };
 
@@ -26,7 +26,8 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
             item={item}
             hasSplit={index < items.length - 1}
             categoryConfig={categoryConfig}
-            onClickItem={onClickItem}
+            onTrackingGA={onTrackingGA}
+            post_listing={Constant.ga.post_list_name.similar}
           />
         ))}
       </SimilarPostList>

@@ -21,11 +21,11 @@ const LatestJob = ({ title, items, total, categoryConfig }) => {
     router.push(Resources.pages.listing);
   };
 
-  const onClickItem = item => {
+  const onClickItem = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
       ...data,
-      post_listing: Constant.ga.post_list_name.latest
+      post_listing
     });
   };
 
@@ -42,7 +42,8 @@ const LatestJob = ({ title, items, total, categoryConfig }) => {
                 item={item}
                 hasSplit
                 categoryConfig={categoryConfig}
-                onClickItem={onClickItem}
+                onTrackingGA={onClickItem}
+                post_listing={Constant.ga.post_list_name.latest}
               />
             ))}
           </LatestJobList>

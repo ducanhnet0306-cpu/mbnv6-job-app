@@ -58,11 +58,6 @@ const Applied = props => {
     setLoading(false);
   };
 
-  const onClickItem = item => {
-    // const data = getSelectJobGA(item, categoryConfig);
-    // dataLayer.push(data);
-  };
-
   return (
     appliedJobs?.length > 0 && (
       <AppliedWrapper>
@@ -75,7 +70,6 @@ const Applied = props => {
               hasSplit={index < appliedJobs.length - 1}
               categoryConfig={categoryConfig}
               showIsRead
-              onClickItem={onClickItem}
             />
           ))}
         </AppliedList>

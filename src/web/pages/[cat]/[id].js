@@ -9,7 +9,6 @@ import { classifiedServices, getCommonConfig } from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
-import { getSelectJobGA } from '@/utils/ga';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -37,11 +36,12 @@ const Detail = props => {
   }, [detail]);
 
   const viewJobGA = item => {
+    const categoryConfig = props.categoryConfig;
     const data = {
       event: 'view_job',
       post_id: item.id,
-      post_category: item.category_id,
-      post_category2: item.subcategory_id,
+      post_category: categoryConfig[item.category_id]?.name,
+      post_category2: categoryConfig[item.subcategory_id]?.name,
       company_id: item.company_id,
       company_name: item.company_name,
       salary: item.price_display,

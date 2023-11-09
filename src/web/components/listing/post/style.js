@@ -639,9 +639,9 @@ const SpecialJobFavoriteIconWrapper = styled.div`
   margin-left: auto;
 `;
 
-export const SpecialJobItem = ({ item, categoryConfig, onClickItem }) => (
+export const SpecialJobItem = ({ item, categoryConfig, onTrackingGA }) => (
   <SpecialJobItemWrapper
-    onClick={() => onClickItem(item, Constant.ga.post_list_name.special)}
+    onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
   >
     <SpecialJobBadge>
       <span>Nổi bật</span>
