@@ -15,7 +15,12 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  readSalary,
+  salaryFormat,
+  toVnDate
+} from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
@@ -178,12 +183,10 @@ const ViewProfile = ({
             </Description>
           )}
 
-          {(jobseeker.min_salary > 0 || jobseeker.max_salary > 0) && (
+          {jobseeker.salary > 0 && (
             <Description>
               <span className="label">Mức lương mong muốn</span>
-              <span className="value">
-                {salaryFormat(jobseeker.min_salary, jobseeker.max_salary)}
-              </span>
+              <span className="value">{readSalary(jobseeker.salary)}</span>
             </Description>
           )}
 

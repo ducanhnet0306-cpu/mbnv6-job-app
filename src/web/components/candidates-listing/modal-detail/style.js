@@ -4,6 +4,7 @@ import {
   getCandidateLocationDetail,
   getCandidateStatus,
   numberWithDots,
+  readSalary,
   salaryFormat,
   toVnDate
 } from '@/utils/common';
@@ -663,11 +664,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     detail.contract_type
   );
 
-  const showBenefit =
-    constract_type ||
-    detail.min_salary > 0 ||
-    detail.max_salary > 0 ||
-    detail.benefits;
+  const showBenefit = constract_type || detail.salary > 0 || detail.benefits;
 
   const experience = getJobConfigValue('experience', detail.experience);
   const old_position = getJobConfigValue(
@@ -728,10 +725,10 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
               <TextDisplay label="Loại hình công việc" value={constract_type} />
             )}
 
-            {(detail.min_salary > 0 || detail.max_salary > 0) && (
+            {detail.salary > 0 && (
               <TextDisplay
                 label="Mức lương mong muốn"
-                value={salaryFormat(detail.min_salary, detail.max_salary)}
+                value={readSalary(detail.salary)}
               />
             )}
 

@@ -33,6 +33,7 @@ import {
   getCandidateLocationDetail,
   getCandidatesLocation,
   getCandidateStatus,
+  readSalary,
   salaryFormat
 } from '@/utils/common';
 import { useAppContext } from '@/context';
@@ -377,7 +378,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         </InfoDetailWrapper>
 
         {!detailRecruiter.jobseeker?.contract_type &&
-        !detailRecruiter.jobseeker?.max_salary &&
+        !detailRecruiter.jobseeker?.salary &&
         !detailRecruiter.jobseeker?.benefits ? (
           ''
         ) : (
@@ -398,17 +399,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               </InfoDetailItemWrapper>
             )}
 
-            {detailRecruiter.jobseeker?.max_salary > 0 && (
+            {detailRecruiter.jobseeker?.salary > 0 && (
               <InfoDetailItemWrapper>
                 <InfoTitleWrapper>
                   <span className="title">Mức lương mong muốn</span>
                 </InfoTitleWrapper>
                 <InfoContent>
                   <span className="content">
-                    {salaryFormat(
-                      detailRecruiter.jobseeker?.min_salary,
-                      detailRecruiter.jobseeker?.max_salary
-                    )}
+                    {readSalary(detailRecruiter.jobseeker?.salary)}
                   </span>
                 </InfoContent>
                 <LineHR />
