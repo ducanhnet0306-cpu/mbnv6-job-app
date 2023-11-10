@@ -142,6 +142,7 @@ const CandidateDetail = ({
           quantity={availableQuantity}
           onConfirm={viewCandidate}
           onClose={() => setOpenConfirmView(false)}
+          openConfirmView={openConfirmView}
         />
       )}
 
