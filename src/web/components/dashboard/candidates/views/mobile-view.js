@@ -3,7 +3,8 @@ import {
   CandidateMobileViewItemWrapper,
   CandidateMobileViewWrapper,
   CandidatesContent,
-  CandidatesWrapper
+  CandidatesWrapper,
+  GoodCandidateBadge
 } from './style';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import {
@@ -52,7 +53,14 @@ const RenderCandidateMobileView = ({
             >
               <CandidateInfoWrapper>
                 <ImageWrapper>
-                  <img src={imageDefault} alt="" />
+                  <img src={imageDefault} alt="avatar" className="avatar" />
+
+                  {item?.is_satisfied && (
+                    <GoodCandidateBadge>
+                      <img src="/icons/good-candidate.svg" />
+                      <span className="name">Hồ sơ tốt</span>
+                    </GoodCandidateBadge>
+                  )}
                 </ImageWrapper>
 
                 <CandidateInfo>

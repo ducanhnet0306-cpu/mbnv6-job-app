@@ -175,7 +175,20 @@ export const CandidateInfoWrapper = styled.div`
 export const ImageWrapper = styled.div`
   width: 80px;
   height: 80px;
-  border-radius: 50%;
+  position: relative;
+
+  img.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  ${device.down.lg`
+    img.avatar {
+      border-radius: 4px;
+    }
+  `}
 `;
 
 export const CandidateInfo = styled.div`
@@ -472,13 +485,6 @@ export const Badge = ({ item }) => {
           <span className="icon"></span>
           <span className="name">{candidateStatus.name}</span>
         </JobStatus>
-      )}
-
-      {item?.is_satisfied && (
-        <GoodCandidate>
-          <span className="icon"></span>
-          <span className="name">Hồ sơ tốt</span>
-        </GoodCandidate>
       )}
     </BadgeWrapper>
   );

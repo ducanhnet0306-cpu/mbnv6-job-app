@@ -36,3 +36,23 @@ export const CandidatesContent = styled.div`
   font-weight: 400;
   line-height: 18px;
 `;
+
+export const GoodCandidateBadge = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  background: #084ab9a6;
+  padding: 1px 5px;
+
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+
+  span {
+    font-size: 10px;
+    line-height: 18px;
+    color: #fff;
+  }
+`;

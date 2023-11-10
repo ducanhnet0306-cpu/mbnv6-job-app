@@ -1,4 +1,5 @@
 import { FavoriteCandidateIcon } from '@/components/common';
+import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import {
@@ -108,7 +109,7 @@ const CandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: 100%;
-  padding: 16px;
+  padding: 12px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
@@ -132,8 +133,8 @@ const CandidateCardWrapper = styled.div`
 `;
 
 const Cover = styled.div`
-  width: 118px;
-  height: 118px;
+  width: 100px;
+  height: 100px;
   position: relative;
 
   img.avatar {
@@ -149,30 +150,6 @@ const Cover = styled.div`
     img {
       border-radius: 4px;
     }
-  `}
-`;
-
-const GoodCandidateBadge = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border-radius: 0 0 4px 4px;
-  background-color: var(--default);
-  padding: 2px;
-
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-
-  font-size: 14px;
-  line-height: 21px;
-  color: #fff;
-
-  ${device.down.lg`
-    gap: 2px;
-    font-size: 12px;
-    line-height: 18px;
   `}
 `;
 
@@ -388,7 +365,7 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
 
             {item.is_satisfied && (
               <GoodCandidateBadge>
-                <img src="/icons/good-candidate.svg" width={16} height={16} />
+                <img src="/icons/good-candidate.svg" />
                 <span>Hồ sơ tốt</span>
               </GoodCandidateBadge>
             )}
