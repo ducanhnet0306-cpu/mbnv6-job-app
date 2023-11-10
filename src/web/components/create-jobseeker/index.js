@@ -4,6 +4,7 @@ import {
   Content,
   DividerUpload,
   GroupWrapper,
+  ProcessBarWrapper,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
@@ -214,8 +215,10 @@ const STEP = {
   JOB: 1,
   EXPERIENCE: 2,
   IMAGE: 3,
-  CONTRACT: 4
+  CONTACT: 4
 };
+const STEP_COUNT = Object.keys(STEP).length;
+
 const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const router = useRouter();
   const {
@@ -412,6 +415,17 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
 
   const isUpload = stepConfig.type === 'upload';
 
+  const renderProcess = () => {
+    const result = [];
+
+    for (let i = 0; i < STEP_COUNT; i++) {
+      const className = 'step-item' + (i <= step ? ' active' : '');
+      result.push(<span key={i} className={className} />);
+    }
+
+    return result;
+  };
+
   return (
     <StepWrapper>
       <StepContentWrapper>
@@ -422,6 +436,14 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
         </ModalHeader>
 
         <StepContent>
+          <ProcessBarWrapper>
+            <div className="step-name">
+              <span>Bước {step + 1}</span>
+            </div>
+
+            <div className="steps">{renderProcess()}</div>
+          </ProcessBarWrapper>
+
           {stepConfig.tip && <p className="step-tip">{stepConfig.tip}</p>}
 
           <form
