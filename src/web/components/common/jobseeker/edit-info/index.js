@@ -358,7 +358,7 @@ export const EditInfoModal = ({
         />
       )}
 
-      {openAddPhone && (
+      {/* {openAddPhone && (
         <AddPhoneModal
           active={openAddPhone}
           setActive={setOpenAddPhone}
@@ -371,7 +371,7 @@ export const EditInfoModal = ({
           self={self}
           dispatch={dispatch}
         />
-      )}
+      )} */}
 
       {openAddEmail && (
         <AddEmailModal

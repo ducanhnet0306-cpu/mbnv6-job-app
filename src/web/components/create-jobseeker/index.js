@@ -44,6 +44,7 @@ import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
 import { BackIcon } from '../common/popup/style';
+import InputNumber from '../common/recruit/input-number';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -202,7 +203,8 @@ const InputRender = props => {
               inputValue={inputValue}
             />
           ),
-          group: <InputGroup {...props} />
+          group: <InputGroup {...props} />,
+          number: <InputNumber {...props} />
         }[item.input_type]
       }
     </>
@@ -557,6 +559,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           setDataAddPassword={onSetDataAddPassword}
           self={self}
           dispatch={dispatch}
+          successToast="Thêm số điện thoại thành công"
         />
       )}
 

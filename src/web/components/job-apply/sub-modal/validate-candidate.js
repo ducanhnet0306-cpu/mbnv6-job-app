@@ -154,18 +154,6 @@ const BackIcon = styled.button`
   height: 24px;
 `;
 
-const MessageWrapper = styled.div`
-  p {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #ffffff;
-  }
-  span {
-    font-weight: 700;
-  }
-`;
-
 const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
   const {
     register,
@@ -230,17 +218,6 @@ const verifyPhoneSteps = {
   }
 };
 
-const MessageAddPhoneSuccess = () => {
-  return (
-    <MessageWrapper>
-      <p>Thêm số điện thoại thành công</p>
-      <p>
-        <span>{`"Ứng tuyển"`} </span>để gửi hồ sơ tới nhà tuyển dụng
-      </p>
-    </MessageWrapper>
-  );
-};
-
 const RenderPhone = ({
   item,
   moveBack,
@@ -248,7 +225,8 @@ const RenderPhone = ({
   setDataAddPassword,
   clearErrorsForm,
   self,
-  dispatch
+  dispatch,
+  successToast
 }) => {
   const {
     register,
@@ -379,7 +357,9 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
-      toast.success(<MessageAddPhoneSuccess />);
+      if (successToast) {
+        toast.success(successToast);
+      }
       setValueForm(item.name, data.phone);
       clearErrorsForm(item.name);
       await getSelf();
@@ -400,7 +380,9 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
-      toast.success(<MessageAddPhoneSuccess />);
+      if (successToast) {
+        toast.success(successToast);
+      }
       setTriggerCaptcha(true);
       setValueForm(item.name, data.phone);
       onLoginSuccess(resp.data.access_token);
@@ -521,18 +503,17 @@ const RenderPhone = ({
   );
 };
 
-export const AddPhoneModal = props => {
-  const {
-    active,
-    setActive,
-    item,
-    setValueForm,
-    setDataAddPassword,
-    clearErrorsForm,
-    self,
-    dispatch
-  } = props;
-
+export const AddPhoneModal = ({
+  active,
+  setActive,
+  item,
+  setValueForm,
+  setDataAddPassword,
+  clearErrorsForm,
+  self,
+  dispatch,
+  successToast
+}) => {
   return (
     <>
       <SubModalBackDrop active={active} />
@@ -546,6 +527,7 @@ export const AddPhoneModal = props => {
             clearErrorsForm={clearErrorsForm}
             self={self}
             dispatch={dispatch}
+            successToast={successToast}
           />
         </SubModalDialog>
       </SubModalWrapper>

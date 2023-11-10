@@ -97,13 +97,11 @@ export const createJobseekerConfig = [
         },
         {
           id: 4,
-          label: 'Mức lương kỳ vọng là? (theo tháng)',
-          input_type: 'range',
-          is_required: false,
-          name: 'salary',
-          from: { name: 'min_salary', label: 'Từ' },
-          to: { name: 'max_salary', label: 'Đến' },
-          message: 'Lương tối thiểu phải nhỏ hơn lương tối đa'
+          specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
+          label: 'Lương kỳ vọng',
+          input_type: 'number',
+          is_required: true,
+          name: 'salary'
         },
         {
           id: 5,

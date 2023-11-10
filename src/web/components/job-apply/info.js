@@ -166,6 +166,28 @@ export const InputRender = props => {
   );
 };
 
+const MessageWrapper = styled.div`
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #ffffff;
+  }
+  span {
+    font-weight: 700;
+  }
+`;
+const MessageAddPhoneSuccess = () => {
+  return (
+    <MessageWrapper>
+      <p>Thêm số điện thoại thành công</p>
+      <p>
+        <span>{`"Ứng tuyển"`} </span>để gửi hồ sơ tới nhà tuyển dụng
+      </p>
+    </MessageWrapper>
+  );
+};
+
 const JobApplyInfo = props => {
   const {
     onClose,
@@ -251,6 +273,8 @@ const JobApplyInfo = props => {
     }
   };
 
+  <MessageAddPhoneSuccess />;
+
   return (
     <>
       <ModalContentWrapper>
@@ -334,6 +358,7 @@ const JobApplyInfo = props => {
           setDataAddPassword={setDataAddPassword}
           self={self}
           dispatch={dispatch}
+          successToast={<MessageAddPhoneSuccess />}
         />
       )}
 
