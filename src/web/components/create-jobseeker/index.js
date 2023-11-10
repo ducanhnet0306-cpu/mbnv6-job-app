@@ -42,6 +42,7 @@ import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
+import { BackIcon } from '../common/popup/style';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -208,6 +209,13 @@ const InputRender = props => {
 };
 
 const formId = 'create-jobseeker';
+const STEP = {
+  INFORMATION: 0,
+  JOB: 1,
+  EXPERIENCE: 2,
+  IMAGE: 3,
+  CONTRACT: 4
+};
 const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const router = useRouter();
   const {
@@ -333,6 +341,12 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     }
   };
 
+  const onBack = () => {
+    if (step > STEP.INFORMATION) {
+      setStep(step - 1);
+    }
+  };
+
   const onValidateAndNext = async () => {
     const isValid = await trigger();
     if (isValid) {
@@ -402,7 +416,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     <StepWrapper>
       <StepContentWrapper>
         <ModalHeader>
-          <span />
+          {step > STEP.INFORMATION && <BackIcon onClick={onBack} />}
           <h6>Tạo hồ sơ</h6>
           {isMobile ? <CloseIcon onClick={() => router.back()} /> : <div></div>}
         </ModalHeader>
