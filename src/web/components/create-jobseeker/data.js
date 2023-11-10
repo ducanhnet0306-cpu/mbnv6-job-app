@@ -109,11 +109,14 @@ export const createJobseekerConfig = [
           id: 5,
           specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
           label: 'Các quyền lợi mong muốn',
-          input_type: 'text',
+          input_type: 'option_api',
           is_required: false,
           name: 'benefits',
-          max_length: '500',
-          is_max_length: true
+          multiple: true,
+          dataSources: {
+            from: Constant.dataSources.job_config,
+            name: 'benefits'
+          }
         },
         {
           id: 6,
