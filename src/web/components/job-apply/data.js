@@ -311,14 +311,13 @@ export const editExistInfoConfig = [
       {
         id: 2,
         label: 'Số điện thoại',
-        input_type: 'text',
+        input_type: 'validate',
         is_required: true,
         name: 'phone',
-        placeholder: 'Số điện thoại',
+        placeholder: 'Thêm số điện thoại',
         message: 'số điện thoại',
         max_length: '10',
-        is_max_length: true,
-        disabledWhenHasValue: true
+        is_max_length: true
       },
       {
         id: 3,
