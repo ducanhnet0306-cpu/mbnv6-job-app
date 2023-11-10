@@ -201,3 +201,27 @@ export const SpecialLabel = styled.div`
   font-weight: 700;
   line-height: 21px;
 `;
+
+const TooltipWrapper = styled.div`
+  background-color: #000000;
+  padding: 4.5px 8px;
+  border-radius: 4px;
+`;
+
+const TooltipContent = styled.div`
+  span {
+    font-size: 14px;
+    line-height: 21px;
+    color: #ffffff;
+  }
+`;
+
+export const Tooltip = ({ title }) => {
+  return (
+    <TooltipWrapper>
+      <TooltipContent>
+        <span>{title}</span>
+      </TooltipContent>
+    </TooltipWrapper>
+  );
+};

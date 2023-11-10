@@ -43,7 +43,17 @@ const ImageSlide = ({ items, onLike, onShare, liked }) => {
     setIsZoomImg(true);
   };
 
-  console.log('items: ', items);
+  const onMoveNext = () => {
+    if (items.length > 1) {
+      setPhotoIndex((photoIndex + 1) % items.length);
+    }
+  };
+
+  const onMovePrev = () => {
+    if (items.length > 1) {
+      setPhotoIndex((photoIndex + items.length - 1) % items.length);
+    }
+  };
 
   return (
     <SliderWrapper>
@@ -68,15 +78,19 @@ const ImageSlide = ({ items, onLike, onShare, liked }) => {
       {isZoomImg && (
         <ZoomBox
           mainSrc={items[photoIndex].url}
-          nextSrc={items[(photoIndex + 1) % items.length].url}
-          prevSrc={items[(photoIndex + items.length - 1) % items.length].url}
+          nextSrc={
+            items.length > 1
+              ? items[(photoIndex + 1) % items.length].url
+              : undefined
+          }
+          prevSrc={
+            items.length > 1
+              ? items[(photoIndex + items.length - 1) % items.length].url
+              : undefined
+          }
           onCloseRequest={() => setIsZoomImg(false)}
-          onMoveNextRequest={() =>
-            setPhotoIndex((photoIndex + 1) % items.length)
-          }
-          onMovePrevRequest={() =>
-            setPhotoIndex((photoIndex + items.length - 1) % items.length)
-          }
+          onMoveNextRequest={onMoveNext}
+          onMovePrevRequest={onMovePrev}
         />
       )}
     </SliderWrapper>

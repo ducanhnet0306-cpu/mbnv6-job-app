@@ -56,7 +56,7 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
 
   return (
     <>
-      <Content upload="true">
+      <Content>
         <h3 className="label">{input.label}</h3>
         <p className="tip-upload">{input.tip}</p>
 
@@ -67,7 +67,9 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
           ref={ref}
         />
       </Content>
+
       <DividerUpload />
+
       <StepUploadButtonWrapper>
         {avatar ? (
           <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
@@ -394,6 +396,8 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     step < createJobseekerConfig.length - 1 && stepConfig.showNextButton;
   const showSubmit = step === createJobseekerConfig.length - 1;
 
+  const isUpload = stepConfig.type === 'upload';
+
   return (
     <StepWrapper>
       <StepContentWrapper>
@@ -402,17 +406,16 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           <h6>Tạo hồ sơ</h6>
           {isMobile ? <CloseIcon onClick={() => router.back()} /> : <div></div>}
         </ModalHeader>
+
         <StepContent>
-          {stepConfig.id === 1 ? (
-            <p className="step-tip">{stepConfig.tip}</p>
-          ) : null}
+          {stepConfig.tip && <p className="step-tip">{stepConfig.tip}</p>}
 
           <form
             onSubmit={handleSubmit(onSubmit)}
             autoComplete="off"
             id={formId}
           >
-            {stepConfig.type === 'upload' ? (
+            {isUpload ? (
               <UploadStep
                 watch={watch}
                 setValue={setValue}
@@ -457,8 +460,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           )}
         </StepContent>
 
-        {/* cheat has footer. */}
-        {!(stepConfig.hasFooter === false) && (
+        {!isUpload && (
           <StepButtonWrapper>
             {showNext && (
               <Button
