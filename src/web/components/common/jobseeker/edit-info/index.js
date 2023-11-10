@@ -27,6 +27,7 @@ import {
 } from '@/components/job-apply/sub-modal/validate-candidate';
 import { bodyOverflow } from '@/utils/common';
 import Popup, { PopupType } from '../../popup';
+import InputNumber from '../../recruit/input-number';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -166,7 +167,8 @@ const InputRender = props => {
           range: <InputRange {...props} {...item} control={props.control} />,
           radio: <InputRadio {...props} {...item} />,
           location: <InputLocation {...props} />,
-          group: <InputGroup {...props} />
+          group: <InputGroup {...props} />,
+          number: <InputNumber {...props} />
         }[item.input_type]
       }
     </>

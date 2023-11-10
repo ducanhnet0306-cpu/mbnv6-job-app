@@ -24,6 +24,7 @@ import { storage } from '@/browser/storage';
 import { Button, ButtonVariant } from '../common/form';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
+import InputNumber from '../common/recruit/input-number';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -159,7 +160,8 @@ export const InputRender = props => {
           validate: <InputValidate {...props} valueForm={valueForm} />,
           option_api: <OptionApi {...props} />,
           range: <InputRange {...props} {...item} control={props.control} />,
-          radio: <InputRadio {...props} {...item} />
+          radio: <InputRadio {...props} {...item} />,
+          number: <InputNumber {...props} />
         }[item?.input_type]
       }
     </>
@@ -272,8 +274,6 @@ const JobApplyInfo = props => {
       setOpenAddEmail(true);
     }
   };
-
-  <MessageAddPhoneSuccess />;
 
   return (
     <>
