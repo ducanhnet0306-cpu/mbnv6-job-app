@@ -10,6 +10,7 @@ import { CloseIcon, ModalHeader } from '../../style';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 import Modal from '@/components/common/modal';
+import { Constant } from '@/resources';
 
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
@@ -88,18 +89,27 @@ export const EditExistInfoModal = ({
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
-      const noExperienceId = 601;
-      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+      setHiddenFields({
+        ...hiddenFields,
+        experience: [Constant.syscodes.noExperienceId]
+      });
+    } else if (has_experience?.toString() === 'false') {
+      const experiences = jobConfig.experience;
+      setHiddenFields({
+        ...hiddenFields,
+        experience: experiences
+          .filter(e => e.id !== Constant.syscodes.noExperienceId)
+          .map(e => e.id)
+      });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
     }
-  }, [has_experience]);
+  }, [has_experience, jobConfig]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'false') {
-      const noExperienceId = 601;
       setActiveNoExperience({
-        experience: noExperienceId
+        experience: Constant.syscodes.noExperienceId
       });
     } else {
       setActiveNoExperience({

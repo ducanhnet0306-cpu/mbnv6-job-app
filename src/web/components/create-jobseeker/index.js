@@ -258,17 +258,20 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const [openLocation, setOpenLocation] = useState(false);
 
   const has_experience = watch('has_experience');
+  const experience = watch('experience');
 
   useEffect(() => {
-    const noExperienceId = 601;
     if (has_experience?.toString() === 'true') {
-      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+      setHiddenFields({
+        ...hiddenFields,
+        experience: [Constant.syscodes.noExperienceId]
+      });
     } else if (has_experience?.toString() === 'false') {
       const experiences = jobConfig.experience;
       setHiddenFields({
         ...hiddenFields,
         experience: experiences
-          .filter(e => e.id !== noExperienceId)
+          .filter(e => e.id !== Constant.syscodes.noExperienceId)
           .map(e => e.id)
       });
     } else {
@@ -277,10 +280,19 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   }, [has_experience, jobConfig]);
 
   useEffect(() => {
+    if (experience) {
+      if (experience === Constant.syscodes.noExperienceId) {
+        setValue('has_experience', false);
+      } else {
+        setValue('has_experience', true);
+      }
+    }
+  }, [experience]);
+
+  useEffect(() => {
     if (has_experience?.toString() === 'false') {
-      const noExperienceId = 601;
       setActiveNoExperience({
-        experience: noExperienceId
+        experience: Constant.syscodes.noExperienceId
       });
     } else {
       setActiveNoExperience({
