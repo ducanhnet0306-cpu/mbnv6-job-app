@@ -260,13 +260,21 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const has_experience = watch('has_experience');
 
   useEffect(() => {
+    const noExperienceId = 601;
     if (has_experience?.toString() === 'true') {
-      const noExperienceId = 601;
       setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+    } else if (has_experience?.toString() === 'false') {
+      const experiences = jobConfig.experience;
+      setHiddenFields({
+        ...hiddenFields,
+        experience: experiences
+          .filter(e => e.id !== noExperienceId)
+          .map(e => e.id)
+      });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
     }
-  }, [has_experience]);
+  }, [has_experience, jobConfig]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'false') {

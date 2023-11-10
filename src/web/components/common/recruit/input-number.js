@@ -34,8 +34,6 @@ const InputNumber = ({ item, errors, control }) => {
 
   const showPlaceholder = value => value !== '' || focused;
 
-  console.log('focused :>> ', focused);
-
   return (
     <>
       {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
