@@ -342,12 +342,15 @@ export const getCandidatesLocation = (locations, citiesConfig) => {
 export const getCandidateLocationDetail = (locations = [], citiesConfig) => {
   let newArray = [...locations];
   let values = [];
-  if (locations?.length > 0) {
+  if (locations?.length > 1) {
     const city = citiesConfig[locations[0]];
     if (city?.parent == 0) {
       newArray.shift();
     }
 
+    const newValues = newArray.map(v => citiesConfig[v]?.name);
+    values = newValues;
+  } else {
     const newValues = newArray.map(v => citiesConfig[v]?.name);
     values = newValues;
   }

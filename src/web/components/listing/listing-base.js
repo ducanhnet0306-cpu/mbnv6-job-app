@@ -11,7 +11,7 @@ import {
 } from './style';
 import { Constant } from '@/resources';
 import ClassifiedNote from './note';
-import ListingPosting, { Similar, SpecialJob } from './post';
+import ListingPosting, { Similar } from './post';
 import ListingQuickLink from './quicklink';
 import SEO from '../common/seo';
 import ListingTag from './tag';
@@ -25,7 +25,8 @@ import {
 } from '@/services';
 import {
   convertObjectToObjectByID,
-  convertObjectToParam
+  convertObjectToParam,
+  getHash
 } from '@/utils/common';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -46,8 +47,23 @@ const propTypes = {
   categoryConfig: PropTypes.object
 };
 
+/** Cached classifieds. */
+const _classifieds = {};
+
 const getUrl = f => {
   return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
+};
+
+const getPages = page => {
+  let arr = [];
+  for (let i = 1; i <= page; i++) {
+    arr.push(i);
+  }
+  return arr;
+};
+
+const convertURLtoID = url => {
+  return url.replace(/[^a-zA-Z0-9]/g, '');
 };
 
 const ListingBase = props => {
@@ -56,12 +72,7 @@ const ListingBase = props => {
 
   const {
     state: {
-      user: { authorized, self }
-    }
-  } = useAppContext();
-
-  const {
-    state: {
+      user: { authorized, self },
       common: { isMobile }
     }
   } = useAppContext();
@@ -77,18 +88,31 @@ const ListingBase = props => {
     citiesConfig
   } = props;
 
+  // Location hash for paging.
+  const hashID = convertURLtoID(router.asPath);
+  const hashPath = getHash(router.asPath);
+  const hashPage = Math.max(1, parseInt(hashPath.page || 1));
+
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
 
   /* Classified */
-  const [classifiedList, setClassifiedList] = useState(classified);
+  const [classifiedList, setClassifiedList] = useState(() => {
+    if (hashPage > 1) {
+      const data = _classifieds[hashID];
+      if (data) {
+        return data;
+      }
+    }
+    return props.classified;
+  });
   const [specialList, setSpecialList] = useState(specials);
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
+  const [currentPage, setCurrentPage] = useState(1);
 
   /* Record filter */
-  const [offset, setOffset] = useState(Constant.pagination.limit);
   const [filters, setFilters] = useState(
     convertObjectToObjectByID(filterValues?.filters)
   );
@@ -130,6 +154,27 @@ const ListingBase = props => {
   }, [props.id]);
 
   useEffect(() => {
+    if (!router.isReady) return;
+
+    const data = _classifieds[hashID];
+    if (hashPage > 1) {
+      if (data) {
+        setClassifiedList(data);
+      } else {
+        const pages = getPages(hashPage);
+        getClassifiedsAtPage(pages);
+      }
+    } else {
+      if (!data) _classifieds[hashID] = props.classified;
+      setClassifiedList(props.classified);
+    }
+
+    if (hashPage != currentPage) {
+      setCurrentPage(hashPage);
+    }
+  }, [router]);
+
+  useEffect(() => {
     if (authorized) {
       getJobSeeker();
     }
@@ -156,6 +201,25 @@ const ListingBase = props => {
 
   const showTags = hasClassified && currentFilterValues.tags?.length > 0;
 
+  const getClassifiedsAtPage = async pages => {
+    let newItems = [];
+    let total = 0;
+    for (const page of pages) {
+      let resp = await classifiedServices.getClassifieds({
+        ...filters,
+        offset: page * Constant.pagination.limit,
+        limit: Constant.pagination.limit
+      });
+      if (resp.success) {
+        newItems = newItems.concat(resp.data.items);
+        total = resp.data.total;
+      }
+    }
+    const data = { total, items: newItems };
+    _classifieds[hashID] = data;
+    setClassifiedList(data);
+  };
+
   const showLinks =
     hasClassified &&
     !showTags &&
@@ -172,15 +236,24 @@ const ListingBase = props => {
 
   const onViewMore = async () => {
     setLoading(true);
+
+    const offset = currentPage * Constant.pagination.limit;
     const obj = { ...filters, offset, limit: Constant.pagination.limit };
     const params = convertObjectToParam(obj);
     const resp = await getApiResp(classifiedServices.getClassifieds, params);
     if (resp?.items) {
-      setOffset(offset + Constant.pagination.limit);
-      setClassifiedList({
+      const newPage = currentPage + 1;
+      setCurrentPage(newPage);
+      const newUrl = getUrl(currentFilterValues) + `#page=${newPage}`;
+      const data = {
         total: resp.total,
         items: [...classifiedList.items, ...resp.items]
-      });
+      };
+      const urlID = convertURLtoID(newUrl);
+      setClassifiedList(data);
+      _classifieds[urlID] = data;
+
+      router.push(newUrl, undefined, { shallow: false });
     }
     setLoading(false);
   };
@@ -196,7 +269,7 @@ const ListingBase = props => {
       filterValuesResp &&
       filterValuesResp.key_query != currentFilterValues.key_query
     ) {
-      setOffset(Constant.pagination.limit);
+      setCurrentPage(1);
       const newUrl = getUrl(filterValuesResp);
       router.push(newUrl, undefined, { shallow: false, scroll: true });
     }

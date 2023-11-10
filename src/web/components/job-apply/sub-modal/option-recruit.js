@@ -1,6 +1,7 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import Popup, { PopupType } from '@/components/common/popup';
+import { Tooltip } from '@/components/common/recruit/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { useAppContext } from '@/context';
 import { categoryServices } from '@/services';
@@ -174,7 +175,7 @@ export const ListItemWrapper = styled.div`
   justify-content: space-between;
   border-bottom: 1px solid var(--cement-lighter);
   width: 100%;
-  padding: 8px;
+  padding: 16px 0px 16px 0px;
   cursor: pointer;
 
   &:last-child {
@@ -186,8 +187,15 @@ export const ListItemWrapper = styled.div`
   }
 
   &.disabled {
-    pointer-events: ${props =>
-      props.isOverMaxOption || props.isAll ? 'none' : 'all'};
+    pointer-events: ${props => (props.isAll ? 'none' : 'all')};
+  }
+
+  .tool-tip {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
   }
 `;
 
@@ -195,7 +203,7 @@ export const ListItem = styled.div`
   color: var(--cement-darkest);
   font-size: 16px;
   line-height: 22px;
-
+  padding: 4.5px 0 4.5px 0;
   position: relative;
 `;
 
@@ -231,10 +239,13 @@ export const ModalOptionRecruit = props => {
     }
   } = useAppContext();
   let formValue = getValues(itemActive.name);
+  const isOverMaxOption = formValue?.length >= maxOption;
 
   const [options, setOptions] = useState([]);
   const [listFind, setListFind] = useState([]);
   const [hasSearch, setHasSearch] = useState(false);
+  const [isShowTooltip, setIsShowTooltip] = useState(false);
+  const [jobTypeId, setJobTypeId] = useState();
 
   //** Effects */
   useEffect(() => {
@@ -270,6 +281,12 @@ export const ModalOptionRecruit = props => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!active || !isOverMaxOption) {
+      setIsShowTooltip(false);
+    }
+  }, [active, isOverMaxOption]);
+
   //** Functions */
   const onCloseModal = () => {
     setActive(false);
@@ -288,13 +305,18 @@ export const ModalOptionRecruit = props => {
   const onSelect = option => {
     // TODO: Multiple values.
     if (itemActive.multiple) {
-      let newValues = [];
-      if (formValue.includes(option.id)) {
-        newValues = formValue.filter(i => i !== option.id);
+      if (!isOverMaxOption || isActive(option)) {
+        let newValues = [];
+        if (formValue.includes(option.id)) {
+          newValues = formValue.filter(i => i !== option.id);
+        } else {
+          newValues = [...formValue, option.id];
+        }
+        setValue(itemActive.name, newValues);
       } else {
-        newValues = [...formValue, option.id];
+        setIsShowTooltip(true);
+        setJobTypeId(option.id);
       }
-      setValue(itemActive.name, newValues);
     } else {
       setValue(itemActive.name, option.id);
       setActive(false);
@@ -313,8 +335,6 @@ export const ModalOptionRecruit = props => {
       return option.id === formValue;
     }
   };
-
-  const isOverMaxOption = formValue?.length >= maxOption;
 
   return (
     <>
@@ -362,11 +382,16 @@ export const ModalOptionRecruit = props => {
                           isOverMaxOption={isOverMaxOption}
                         >
                           <ListItem>{item.name}</ListItem>
+                          <div className="tool-tip">
+                            {isShowTooltip && item.id == jobTypeId && (
+                              <Tooltip title="Chọn tối đa 5 ngành nghề" />
+                            )}
 
-                          <IconActive
-                            isActive={isActive(item)}
-                            isOverMaxOption={isOverMaxOption}
-                          />
+                            <IconActive
+                              isActive={isActive(item)}
+                              isOverMaxOption={isOverMaxOption}
+                            />
+                          </div>
                         </ListItemWrapper>
                       </>
                     ) : (

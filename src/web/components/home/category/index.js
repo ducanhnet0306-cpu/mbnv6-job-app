@@ -11,7 +11,7 @@ const Category = () => {
         <Link href={Resources.pages.listing}>
           <CardCategory className="job">
             <div className="icon-background" />
-            <img src="/icons/category-3.svg" />
+            <img src="/icons/category-3.svg" alt="Việc làm đang tuyển" />
             <span>
               Việc làm <br />
               đang tuyển
@@ -22,7 +22,7 @@ const Category = () => {
         <Link href={Resources.pages.candidates}>
           <CardCategory className="candidate">
             <div className="icon-background" />
-            <img src="/icons/ho-so-ung-vien.svg" />
+            <img src="/icons/ho-so-ung-vien.svg" alt="Hồ sơ ứng viên" />
             <span>
               Hồ sơ
               <br />
@@ -45,7 +45,10 @@ const Category = () => {
         <div onClick={() => toast.info('Tính năng đang được phát triển')}>
           <CardCategory className="company">
             <div className="icon-background" />
-            <img src="/icons/thong-tin-doanh-nghiep.svg" />
+            <img
+              src="/icons/thong-tin-doanh-nghiep.svg"
+              alt="Thông tin doanh nghiệp"
+            />
             <span>
               Thông tin
               <br /> doanh nghiệp
