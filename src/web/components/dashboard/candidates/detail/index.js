@@ -76,24 +76,24 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const avatar = Resources.images.defaultAvatar;
 
   const [statusId, setStatusId] = useState(1);
-  const [detailRecruiter, setDetailRecruiter] = useState([]);
+  const [candidateDetail, setCandidateDetail] = useState([]);
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
 
   const location = getCandidatesLocation(
-    detailRecruiter.jobseeker?.locations,
+    candidateDetail.jobseeker?.locations,
     citiesConfig
   );
 
   const locations = getCandidateLocationDetail(
-    detailRecruiter.jobseeker?.locations,
+    candidateDetail.jobseeker?.locations,
     citiesConfig
   );
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(v => v.id == value)?.name || '';
 
-  const jobTypes = detailRecruiter.jobseeker?.job_types?.map(j =>
+  const jobTypes = candidateDetail.jobseeker?.job_types?.map(j =>
     getJobConfigValue('job_types', j)
   );
 
@@ -114,7 +114,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       if (!result.is_read) {
         updateRead();
       }
-      setDetailRecruiter(result);
+      setCandidateDetail(result);
       setStatusId(result.status_id);
     }
   };
@@ -146,20 +146,20 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   const trackingCallCandidate = () => {
-    const jobseeker = detailRecruiter.jobseeker || {};
+    const jobseeker = candidateDetail.jobseeker || {};
     dataLayer.push({
       event: 'click_call_candidate',
-      profile_id: detailRecruiter.user_id,
+      profile_id: candidateDetail.user_id,
       location: getCity(jobseeker?.locations),
       profile_status: getCandidateStatus(jobseeker?.is_ready, true).name
     });
   };
 
   const trackingChatCandidate = () => {
-    const jobseeker = detailRecruiter.jobseeker || {};
+    const jobseeker = candidateDetail.jobseeker || {};
     dataLayer.push({
       event: 'click_chat_candidate',
-      profile_id: detailRecruiter.user_id,
+      profile_id: candidateDetail.user_id,
       location: getCity(jobseeker?.locations),
       profile_status: getCandidateStatus(jobseeker?.is_ready, true).name
     });
@@ -201,21 +201,21 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
   const getDataFromJobConfig = name => {
     let item = jobConfig[name]?.find(
-      ele => ele.id == detailRecruiter.jobseeker?.[name]
+      ele => ele.id == candidateDetail.jobseeker?.[name]
     )?.name;
     return item;
   };
 
   const getPosition = name => {
     let item = jobConfig[name]?.find(
-      ele => ele.id == detailRecruiter.jobseeker?.old_position
+      ele => ele.id == candidateDetail.jobseeker?.old_position
     )?.name;
     return item;
   };
 
   const getContractType = name => {
     let item = jobConfig[name]?.find(
-      ele => ele.id == detailRecruiter.jobseeker?.contract_type
+      ele => ele.id == candidateDetail.jobseeker?.contract_type
     )?.name;
 
     return item;
@@ -232,6 +232,13 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const onBack = () => {
     router.back();
   };
+
+  let benefits = [];
+  if (Array.isArray(candidateDetail.jobseeker?.benefits)) {
+    benefits = candidateDetail.jobseeker?.benefits?.map(b =>
+      getJobConfigValue('benefits', b)
+    );
+  }
 
   return (
     <CandidateDetailWrapper>
@@ -252,10 +259,10 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
           </ImageWrapper>
 
           <CandidateInfo>
-            <FullName>{detailRecruiter.jobseeker?.full_name}</FullName>
-            <Badge item={detailRecruiter.jobseeker} />
+            <FullName>{candidateDetail.jobseeker?.full_name}</FullName>
+            <Badge item={candidateDetail.jobseeker} />
             <RenderDate
-              item={detailRecruiter.jobseeker}
+              item={candidateDetail.jobseeker}
               location={location}
               isFillIcon={false}
             />
@@ -278,20 +285,20 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
           <TitleStyle>Liên hệ với tôi qua</TitleStyle>
 
           <InfoDetailItemWrapper>
-            <InfoTitleWrapper verified={detailRecruiter.is_verified}>
+            <InfoTitleWrapper verified={candidateDetail.is_verified}>
               <span className="title">Số điện thoại</span>
               <span className="verified">
-                {detailRecruiter.is_verified ? 'Đã xác thực' : 'Chưa xác thực'}
+                {candidateDetail.is_verified ? 'Đã xác thực' : 'Chưa xác thực'}
               </span>
             </InfoTitleWrapper>
             <InfoContent>
               <span className="content">
-                {detailRecruiter.jobseeker?.phone}
+                {candidateDetail.jobseeker?.phone}
               </span>
               <span
                 className="icon"
                 onClick={() =>
-                  copyPhoneNumber(detailRecruiter.jobseeker?.phone)
+                  copyPhoneNumber(candidateDetail.jobseeker?.phone)
                 }
               >
                 {activeCopyPhone && <span className="tips"></span>}
@@ -300,14 +307,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             <LineHR />
           </InfoDetailItemWrapper>
 
-          {detailRecruiter.jobseeker?.email && (
+          {candidateDetail.jobseeker?.email && (
             <InfoDetailItemWrapper>
               <InfoTitleWrapper>
                 <span className="title">Email</span>
               </InfoTitleWrapper>
               <InfoContent>
                 <span className="content">
-                  {detailRecruiter.jobseeker?.email}
+                  {candidateDetail.jobseeker?.email}
                 </span>
               </InfoContent>
               <LineHR />
@@ -330,7 +337,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <span className="title">Độ tuổi</span>
             </InfoTitleWrapper>
             <InfoContent>
-              <span className="content">{`${detailRecruiter.jobseeker?.age} tuổi`}</span>
+              <span className="content">{`${candidateDetail.jobseeker?.age} tuổi`}</span>
             </InfoContent>
             <LineHR />
           </InfoDetailItemWrapper>
@@ -343,7 +350,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <span className="content">
                 {getJobConfigValue(
                   'education',
-                  detailRecruiter.jobseeker?.education
+                  candidateDetail.jobseeker?.education
                 )}
               </span>
             </InfoContent>
@@ -377,15 +384,15 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
           </InfoDetailItemWrapper>
         </InfoDetailWrapper>
 
-        {!detailRecruiter.jobseeker?.contract_type &&
-        !detailRecruiter.jobseeker?.salary &&
-        !detailRecruiter.jobseeker?.benefits ? (
+        {!candidateDetail.jobseeker?.contract_type &&
+        !candidateDetail.jobseeker?.salary &&
+        benefits.length === 0 ? (
           ''
         ) : (
           <InfoDetailWrapper>
             <TitleStyle>Mong muốn về công việc của tôi</TitleStyle>
 
-            {detailRecruiter.jobseeker?.contract_type > 0 && (
+            {candidateDetail.jobseeker?.contract_type > 0 && (
               <InfoDetailItemWrapper>
                 <InfoTitleWrapper>
                   <span className="title">Loại hình công việc</span>
@@ -399,29 +406,27 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               </InfoDetailItemWrapper>
             )}
 
-            {detailRecruiter.jobseeker?.salary > 0 && (
+            {candidateDetail.jobseeker?.salary > 0 && (
               <InfoDetailItemWrapper>
                 <InfoTitleWrapper>
                   <span className="title">Mức lương mong muốn</span>
                 </InfoTitleWrapper>
                 <InfoContent>
                   <span className="content">
-                    {readSalary(detailRecruiter.jobseeker?.salary)}
+                    {readSalary(candidateDetail.jobseeker?.salary)}
                   </span>
                 </InfoContent>
                 <LineHR />
               </InfoDetailItemWrapper>
             )}
 
-            {detailRecruiter.jobseeker?.benefits && (
+            {benefits.length > 0 && (
               <InfoDetailItemWrapper>
                 <InfoTitleWrapper>
                   <span className="title">Quyền lợi mong muốn</span>
                 </InfoTitleWrapper>
                 <InfoContent>
-                  <span className="content">
-                    {detailRecruiter.jobseeker?.benefits}
-                  </span>
+                  <span className="content">{benefits.join(', ')}</span>
                 </InfoContent>
                 <LineHR />
               </InfoDetailItemWrapper>
@@ -429,7 +434,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
           </InfoDetailWrapper>
         )}
 
-        {detailRecruiter.jobseeker?.has_experience && (
+        {candidateDetail.jobseeker?.has_experience && (
           <>
             <InfoDetailWrapper>
               <TitleStyle>Kinh nghiệm làm việc của tôi</TitleStyle>
@@ -446,24 +451,24 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 <LineHR />
               </InfoDetailItemWrapper>
 
-              {detailRecruiter.jobseeker?.skills && (
+              {candidateDetail.jobseeker?.skills && (
                 <InfoDetailItemWrapper>
                   <InfoTitleWrapper>
                     <span className="title">Mô tả năng lực</span>
                   </InfoTitleWrapper>
                   <InfoContent>
                     <span className="content">
-                      {detailRecruiter.jobseeker?.skills}
+                      {candidateDetail.jobseeker?.skills}
                     </span>
                   </InfoContent>
                   <LineHR />
                 </InfoDetailItemWrapper>
               )}
 
-              {detailRecruiter.jobseeker?.old_company && (
+              {candidateDetail.jobseeker?.old_company && (
                 <InfoDetailItemWrapper>
                   <CompanyName>
-                    {detailRecruiter.jobseeker?.old_company}
+                    {candidateDetail.jobseeker?.old_company}
                   </CompanyName>
 
                   {/** Tạm thời đóng do chưa có trường [Thời gian làm việc] ở BE */}
@@ -479,7 +484,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 </InfoDetailItemWrapper>
               )}
 
-              {detailRecruiter.jobseeker?.old_position && (
+              {candidateDetail.jobseeker?.old_position && (
                 <InfoDetailItemWrapper>
                   <InfoTitleWrapper>
                     <span className="title">Chức vụ</span>
@@ -493,14 +498,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 </InfoDetailItemWrapper>
               )}
 
-              {detailRecruiter.jobseeker?.old_job_description && (
+              {candidateDetail.jobseeker?.old_job_description && (
                 <InfoDetailItemWrapper>
                   <InfoTitleWrapper>
                     <span className="title">Công việc phụ trách chính</span>
                   </InfoTitleWrapper>
                   <InfoContent>
                     <span className="content">
-                      {detailRecruiter.jobseeker?.old_job_description}
+                      {candidateDetail.jobseeker?.old_job_description}
                     </span>
                   </InfoContent>
                   <LineHR />
@@ -516,7 +521,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
           {/* TODO: Tracking chat candidate khi thêm button Nhắn tin. */}
           <CallButton onClick={trackingCallCandidate}>
             <PhoneIcon />
-            <a href={`tel:${detailRecruiter.jobseeker?.phone}`}>Gọi ngay</a>
+            <a href={`tel:${candidateDetail.jobseeker?.phone}`}>Gọi ngay</a>
           </CallButton>
         </ModalFooter>
       )}

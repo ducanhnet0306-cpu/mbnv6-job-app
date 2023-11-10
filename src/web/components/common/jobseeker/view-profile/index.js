@@ -65,14 +65,16 @@ const ViewProfile = ({
   };
 
   const gender = getJobConfigValue('gender', jobseeker.gender);
-  const salary_type = getJobConfigValue(
-    'job_salary_type',
-    jobseeker.salary_type
-  );
+
   const contract_type = getJobConfigValue(
     'job_contract_type',
     jobseeker.contract_type
   );
+
+  let benefits = [];
+  if (Array.isArray(jobseeker.benefits)) {
+    benefits = jobseeker.benefits.map(b => getJobConfigValue('benefits', b));
+  }
 
   return (
     <>
@@ -190,10 +192,10 @@ const ViewProfile = ({
             </Description>
           )}
 
-          {jobseeker.benefits && (
+          {benefits.length > 0 && (
             <Description>
               <span className="label">Quyền lợi mong muốn</span>
-              <span className="value">{jobseeker.benefits}</span>
+              <span className="value">{benefits.join(', ')}</span>
             </Description>
           )}
         </BlockWrapper>

@@ -690,7 +690,13 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     detail.contract_type
   );
 
-  const showBenefit = constract_type || detail.salary > 0 || detail.benefits;
+  let benefits = [];
+  if (Array.isArray(detail.benefits)) {
+    benefits = detail.benefits.map(b => getJobConfigValue('benefits', b));
+  }
+
+  const showBenefit =
+    constract_type || detail.salary > 0 || benefits.length > 0;
 
   const experience = getJobConfigValue('experience', detail.experience);
   const old_position = getJobConfigValue(
@@ -754,10 +760,10 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
               />
             )}
 
-            {detail.benefits && (
+            {benefits.length > 0 && (
               <TextDisplay
                 label="Quyền lợi mong muốn"
-                value={detail.benefits}
+                value={benefits.join(', ')}
               />
             )}
           </RightColumnContent>
