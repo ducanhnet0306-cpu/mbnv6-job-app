@@ -104,6 +104,8 @@ const CandidatesContent = ({
           params={params}
           setParams={setParams}
           handleKeyword={handleKeyword}
+          valueInput={searchValue}
+          setValueInput={setSearchValue}
         />
 
         <CandidatesListWrapper>
