@@ -1,20 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
   DividerUpload,
   GroupWrapper,
   ProcessBarWrapper,
+  LabelGroup,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
   StepContentWrapper,
   StepUploadButtonWrapper,
   StepWrapper,
-  SuccessWrapper
+  SuccessWrapper,
+  ButtonAdd,
+  LineHRDot
 } from './style';
 import {
   InputArea,
+  InputDate,
   InputEmail,
   InputItem,
   InputLocation,
@@ -34,7 +38,7 @@ import {
   AddPhoneModal
 } from '../job-apply/sub-modal/validate-candidate';
 import { useAppContext } from '@/context';
-import { useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { UploadWithRHF } from '../common';
 import { jobseekerServices } from '@/services';
 import { useCountdown } from '@/hooks/useCountdown';
@@ -98,6 +102,21 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
 const InputGroup = props => {
   const { item, getValues } = props;
 
+  const { fields, append } = useFieldArray({
+    control: props.control,
+    name: item.name
+  });
+
+  useEffect(() => {
+    append({
+      company_name: '',
+      position: '',
+      start_date: '',
+      end_date: '',
+      description: ''
+    });
+  }, []);
+
   const checkRenderCondition = () => {
     let isRender = false;
     const { field, value } = item.render_condition;
@@ -112,25 +131,63 @@ const InputGroup = props => {
     return null;
   }
 
+  const handleAdd = () => {
+    append({
+      company_name: '',
+      position: '',
+      start_date: '',
+      end_date: '',
+      description: ''
+    });
+  };
+
+  const getInputItem = (item, index, input) => {
+    const result = JSON.parse(JSON.stringify(input));
+    if (input.input_type === 'date_range') {
+      result.start_date.name = `${item.name}.${index}.${input.start_date.name}`;
+      result.end_date.name = `${item.name}.${index}.${input.end_date.name}`;
+    } else {
+      result.name = `${item.name}.${index}.${input.name}`;
+    }
+
+    return result;
+  };
+
   return (
-    <GroupWrapper>
-      <h3 className="label">{item.label}</h3>
-      {item.items.map(item => (
-        <InputRender
-          key={item.id}
-          item={item}
-          errors={props.errors}
-          setValue={props.setValue}
-          getValues={getValues}
-          clearErrors={props.clearErrors}
-          register={props.register}
-          openOptions={props.openOptions}
-          control={props.control}
-          jobConfig={props.jobConfig}
-          hiddenFields={props.hiddenFields}
-        />
+    <div>
+      <LabelGroup>
+        <h3 className="label">{item.label}</h3>
+
+        <ButtonAdd onClick={handleAdd}>
+          <img src="/icons/plus-blue.svg" />
+          <span className="label">Thêm</span>
+        </ButtonAdd>
+      </LabelGroup>
+
+      {fields.map((field, index) => (
+        <>
+          {item.items.map(input => (
+            <Fragment>
+              <InputRender
+                key={input.id}
+                item={getInputItem(item, index, input)}
+                errors={props.errors}
+                setValue={props.setValue}
+                getValues={getValues}
+                clearErrors={props.clearErrors}
+                register={props.register}
+                openOptions={props.openOptions}
+                control={props.control}
+                jobConfig={props.jobConfig}
+                hiddenFields={props.hiddenFields}
+              />
+            </Fragment>
+          ))}
+
+          <LineHRDot />
+        </>
       ))}
-    </GroupWrapper>
+    </div>
   );
 };
 
@@ -204,7 +261,8 @@ const InputRender = props => {
             />
           ),
           group: <InputGroup {...props} />,
-          number: <InputNumber {...props} />
+          number: <InputNumber {...props} />,
+          date_range: <InputDate {...props} {...item} control={props.control} />
         }[item.input_type]
       }
     </>
@@ -243,7 +301,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(2);
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
@@ -447,6 +505,8 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
 
     return result;
   };
+
+  console.log('watch: ', watch());
 
   return (
     <StepWrapper>
