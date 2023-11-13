@@ -7,7 +7,6 @@ const DateRangeWrapper = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-bottom: ${props => (props.error ? '0px' : '16px')};
 `;
 
 const InputDateWrapper = styled.div`
@@ -81,25 +80,22 @@ export const InputDate = ({
           name={start_date.name}
           control={control}
           defaultValue={''}
-          render={({ field: { onChange, value, ref } }) => {
-            console.log('value', value);
-            return (
-              <InputDateWrapper>
-                <DateRangeLabel pinned={focusStartDate || value != ''}>
-                  {start_date.label}
-                </DateRangeLabel>
+          render={({ field: { onChange, value, ref } }) => (
+            <InputDateWrapper>
+              <DateRangeLabel pinned={focusStartDate || value != ''}>
+                {start_date.label}
+              </DateRangeLabel>
 
-                <input
-                  type="text"
-                  value={value}
-                  ref={ref}
-                  onChange={onChange}
-                  onFocus={() => setFocusStartDate(true)}
-                  onBlur={() => setFocusStartDate(false)}
-                />
-              </InputDateWrapper>
-            );
-          }}
+              <input
+                type="text"
+                value={value}
+                ref={ref}
+                onChange={onChange}
+                onFocus={() => setFocusStartDate(true)}
+                onBlur={() => setFocusStartDate(false)}
+              />
+            </InputDateWrapper>
+          )}
         />
 
         <Controller

@@ -172,9 +172,9 @@ const InputGroup = props => {
       </LabelGroup>
 
       {fields.map((field, index) => (
-        <>
-          {item.items.map(input => (
-            <Fragment>
+        <Fragment key={field.id}>
+          <Stack>
+            {item.items.map(input => (
               <InputRender
                 key={input.id}
                 item={getInputItem(item, index, input)}
@@ -188,11 +188,11 @@ const InputGroup = props => {
                 jobConfig={props.jobConfig}
                 hiddenFields={props.hiddenFields}
               />
-            </Fragment>
-          ))}
+            ))}
+          </Stack>
 
-          <LineHRDot />
-        </>
+          {index + 1 != fields.length && <LineHRDot />}
+        </Fragment>
       ))}
     </div>
   );
@@ -308,7 +308,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(0);
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);

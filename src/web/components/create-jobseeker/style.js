@@ -185,7 +185,7 @@ export const ButtonAdd = styled.div`
 export const LineHRDot = styled.div`
   border-bottom: 1px dashed #b1b3b5;
   width: 291px;
-  margin: 0 auto;
+  margin: 24px auto;
 `;
 
 export const SuccessWrapper = styled.div`
