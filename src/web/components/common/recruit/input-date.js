@@ -1,7 +1,8 @@
 import { device } from '@/styles/break-points';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import styled, { css } from 'styled-components';
+import { ErrorSpan } from './style';
 
 const DateRangeWrapper = styled.div`
   display: flex;
@@ -28,7 +29,7 @@ const InputDateWrapper = styled.div`
   }
 
   ${device.down.lg`
-    width: calc(50% - 13px);
+    width: 50%;
   `}
 `;
 
@@ -67,12 +68,46 @@ export const InputDate = ({
   start_date,
   end_date,
   control,
+  errors,
   getValues,
-  name
+  name,
+  register
 }) => {
-  console.log('start_date', start_date);
   const [focusStartDate, setFocusStartDate] = useState(false);
   const [focusEndDate, setFocusEndDate] = useState(false);
+  const [startDateInputValue, setStartDateInputValue] = useState('');
+  const [endDateInputValue, setEndDateInputValue] = useState('');
+
+  const startDate = getValues(start_date.name);
+  const endDate = getValues(end_date.name);
+
+  const regexDateFormat = /(0[1-9]|[12][0-9]|3[01])(\/|-)(19|20|30|40)\d{2}/g;
+
+  const getValidation = () => {
+    const validation = {};
+    validation.validate = () => {
+      if (startDateInputValue != '' || endDateInputValue != '') {
+        if (
+          !regexDateFormat.test(startDate) ||
+          !regexDateFormat.test(endDate)
+        ) {
+          return 'Định dạng là MM/YYYY. Ví dụ: 03/2012';
+        }
+      }
+    };
+    return validation;
+  };
+
+  const onChangeStartDate = (onChange, e) => {
+    setStartDateInputValue(e.target.value);
+    onChange(e.target.value);
+  };
+
+  const onChangeEndDate = (onChange, e) => {
+    setEndDateInputValue(e.target.value);
+    onChange(e.target.value);
+  };
+
   return (
     <div>
       <DateRangeWrapper>
@@ -90,7 +125,7 @@ export const InputDate = ({
                 type="text"
                 value={value}
                 ref={ref}
-                onChange={onChange}
+                onChange={e => onChangeStartDate(onChange, e)}
                 onFocus={() => setFocusStartDate(true)}
                 onBlur={() => setFocusStartDate(false)}
               />
@@ -112,7 +147,7 @@ export const InputDate = ({
                 type="text"
                 value={value}
                 ref={ref}
-                onChange={onChange}
+                onChange={e => onChangeEndDate(onChange, e)}
                 onFocus={() => setFocusEndDate(true)}
                 onBlur={() => setFocusEndDate(false)}
               />
@@ -120,6 +155,10 @@ export const InputDate = ({
           )}
         />
       </DateRangeWrapper>
+
+      {errors?.[name] && <ErrorSpan>{errors?.[name].message}</ErrorSpan>}
+
+      <input {...register(name, getValidation())} type="hidden" />
     </div>
   );
 };

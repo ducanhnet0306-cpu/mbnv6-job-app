@@ -513,8 +513,6 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     return result;
   };
 
-  console.log('watch: ', watch());
-
   return (
     <StepWrapper>
       <StepContentWrapper>
@@ -620,7 +618,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
-          maxOption={5}
+          maxOption={itemActive.isMaxOptions}
         />
       )}
 

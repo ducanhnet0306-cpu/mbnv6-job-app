@@ -92,13 +92,11 @@ export const InputArea = props => {
             </TextAreaWrapper>
 
             {item.satisfiedRequired && <SatisfiedRequired />}
-
-            {errors[item.name] && (
-              <ErrorSpan>{errors[item.name].message}</ErrorSpan>
-            )}
           </InputWrapper>
         )}
       />
+
+      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
     </div>
   );
 };
