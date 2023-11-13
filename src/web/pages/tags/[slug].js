@@ -1,0 +1,128 @@
+import ListingBase from '@/components/listing/listing-base';
+import { Constant } from '@/resources';
+import {
+  classifiedServices,
+  filterServices,
+  getApiResp,
+  getCommonConfig,
+  seoServices
+} from '@/services';
+import {
+  convertObjectToObjectByID,
+  convertFilterValues,
+  convertObjectToParam
+} from '@/utils/common';
+
+const getSeoParam = p => {
+  let s = '';
+  const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
+  const keys = Object.keys(p);
+  arr.forEach(k => {
+    if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
+  });
+  return s;
+};
+
+const Tags = props => <ListingBase {...props} />;
+
+Tags.config = {
+  auth: false,
+  layout: Constant.layout.style.common,
+  footer: true,
+  desktop: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: true
+    },
+    footer: true,
+    onTop: true
+  },
+  mobile: {
+    header: {
+      main: true,
+      mobile: true,
+      showSearch: true
+    },
+    footer: true,
+    onTop: false
+  },
+  isBgr: true
+};
+
+Tags.getInitialProps = async ({ query, asPath }) => {
+  // Get common configs.
+  const commonConfig = await getCommonConfig();
+  const menuConfig = commonConfig.config;
+
+  // Load specific configs for listing page (classified, quicklink, seo, ...).
+  let filterValues = {};
+  const { slug, ...queryParams } = query;
+  const getFilterValuesResp = await filterServices.getFilterValues({
+    path: `/tags/${slug}`,
+    ...queryParams
+  });
+  if (getFilterValuesResp.success) {
+    filterValues = getFilterValuesResp.data || {};
+  }
+
+  if (!filterValues.filters) {
+    return { menuConfig, footer: commonConfig.footer, notfound: true };
+  }
+
+  let listingConfig = {};
+  if (filterValues.filters && 'category_id' in filterValues.filters) {
+    const filters = filterValues.filters;
+    const objFilter = convertObjectToObjectByID(filters);
+    const specialFilter = convertFilterValues(filters);
+
+    const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
+      ...objFilter
+    });
+    const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
+      ...convertObjectToParam(objFilter),
+      offset: 0,
+      sort: 0,
+      limit: Constant.pagination.limit
+    });
+    const specialTask = getApiResp(classifiedServices.getSpecials, {
+      ...specialFilter,
+      offset: 0,
+      limit: 3
+    });
+
+    const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
+    const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+
+    const [classified, quicklink, specials, seo, filterConfig] =
+      await Promise.all([
+        classifiedTask,
+        quicklinkTask,
+        specialTask,
+        seoTask,
+        filterConfigTask
+      ]);
+
+    const id = filterValues.key_query;
+
+    listingConfig = {
+      id,
+      classified,
+      quicklink,
+      specials,
+      seo,
+      filterValues,
+      filterConfig
+    };
+  }
+
+  return {
+    menuConfig,
+    footer: commonConfig.footer,
+    categoryConfig: commonConfig.categories,
+    citiesConfig: commonConfig.cities,
+    ...listingConfig
+  };
+};
+
+export default Tags;
