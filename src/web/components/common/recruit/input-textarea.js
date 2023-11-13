@@ -4,13 +4,13 @@ import {
   ErrorSpan,
   InputPlaceholder,
   InputTextSub,
-  InputWrapper,
+  StyledInput,
   SpecialLabel
 } from './style';
 import { commonValidations } from '@/utils/validation';
 import { Controller } from 'react-hook-form';
 
-const TextAreaWrapper = styled(InputWrapper)`
+const TextAreaWrapper = styled(StyledInput)`
   textarea {
     padding: 14px 0px 0px 16px;
     display: block;

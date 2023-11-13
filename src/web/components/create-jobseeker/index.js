@@ -45,6 +45,7 @@ import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
 import { BackIcon } from '../common/popup/style';
 import InputNumber from '../common/recruit/input-number';
+import styled from 'styled-components';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -95,6 +96,12 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
   );
 };
 
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
 const InputGroup = props => {
   const { item, getValues } = props;
 
@@ -115,21 +122,23 @@ const InputGroup = props => {
   return (
     <GroupWrapper>
       <h3 className="label">{item.label}</h3>
-      {item.items.map(item => (
-        <InputRender
-          key={item.id}
-          item={item}
-          errors={props.errors}
-          setValue={props.setValue}
-          getValues={getValues}
-          clearErrors={props.clearErrors}
-          register={props.register}
-          openOptions={props.openOptions}
-          control={props.control}
-          jobConfig={props.jobConfig}
-          hiddenFields={props.hiddenFields}
-        />
-      ))}
+      <Stack>
+        {item.items.map(item => (
+          <InputRender
+            key={item.id}
+            item={item}
+            errors={props.errors}
+            setValue={props.setValue}
+            getValues={getValues}
+            clearErrors={props.clearErrors}
+            register={props.register}
+            openOptions={props.openOptions}
+            control={props.control}
+            jobConfig={props.jobConfig}
+            hiddenFields={props.hiddenFields}
+          />
+        ))}
+      </Stack>
     </GroupWrapper>
   );
 };
@@ -487,25 +496,27 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                   <p className="tip">{stepConfig.input.tip}</p>
                 )}
 
-                {stepConfig.input.items.map(item => (
-                  <InputRender
-                    key={item.id}
-                    item={item}
-                    errors={errors}
-                    setValue={setValue}
-                    getValues={getValues}
-                    clearErrors={clearErrors}
-                    register={register}
-                    openOptions={openOptions}
-                    control={control}
-                    jobConfig={jobConfig}
-                    openValidate={openValidate}
-                    hiddenFields={hiddenFields}
-                    activeNoExperience={activeNoExperience}
-                    citiesConfig={citiesConfig}
-                    onOpenLocation={onOpenLocation}
-                  />
-                ))}
+                <Stack>
+                  {stepConfig.input.items.map(item => (
+                    <InputRender
+                      key={item.id}
+                      item={item}
+                      errors={errors}
+                      setValue={setValue}
+                      getValues={getValues}
+                      clearErrors={clearErrors}
+                      register={register}
+                      openOptions={openOptions}
+                      control={control}
+                      jobConfig={jobConfig}
+                      openValidate={openValidate}
+                      hiddenFields={hiddenFields}
+                      activeNoExperience={activeNoExperience}
+                      citiesConfig={citiesConfig}
+                      onOpenLocation={onOpenLocation}
+                    />
+                  ))}
+                </Stack>
               </Content>
             )}
           </form>

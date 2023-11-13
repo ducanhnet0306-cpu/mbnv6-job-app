@@ -2,7 +2,7 @@ import { device } from 'styles/break-points';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
 import { bodyOverflow, removeAccents } from '@/utils/common';
-import { ErrorSpan, InputPlaceholder, InputWrapper, Tooltip } from './style';
+import { ErrorSpan, InputPlaceholder, StyledInput, Tooltip } from './style';
 import { Button, ButtonVariant, InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
@@ -137,7 +137,7 @@ export const InputLocation = ({
 
   return (
     <>
-      <InputWrapper error={!!errors[item.name]}>
+      <StyledInput error={!!errors[item.name]}>
         <InputPlaceholder isShow={inputValue != ''} error={!!errors[item.name]}>
           {item.label}
           {item.is_required && <span>*</span>}
@@ -149,7 +149,7 @@ export const InputLocation = ({
         )}
 
         <input {...register(item.name, getValidation())} type="hidden" />
-      </InputWrapper>
+      </StyledInput>
     </>
   );
 };

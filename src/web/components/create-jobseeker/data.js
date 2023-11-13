@@ -100,7 +100,7 @@ export const createJobseekerConfig = [
           specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
           label: 'Lương kỳ vọng',
           input_type: 'number',
-          is_required: true,
+          is_required: false,
           name: 'salary'
         },
         {
@@ -108,7 +108,7 @@ export const createJobseekerConfig = [
           specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
           label: 'Các quyền lợi mong muốn',
           input_type: 'option_api',
-          is_required: false,
+          is_required: true,
           name: 'benefit_ids',
           multiple: true,
           dataSources: {
@@ -178,7 +178,7 @@ export const createJobseekerConfig = [
           specialLabel: 'Mô tả năng lực bản thân',
           label: 'Mô tả thêm',
           input_type: 'textarea',
-          is_required: false,
+          is_required: true,
           name: 'skills',
           max_length: 2000,
           is_max_length: true
