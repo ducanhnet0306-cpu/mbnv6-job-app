@@ -234,8 +234,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   let benefits = [];
-  if (Array.isArray(candidateDetail.jobseeker?.benefits)) {
-    benefits = candidateDetail.jobseeker?.benefits?.map(b =>
+  if (Array.isArray(candidateDetail.jobseeker?.benefit_ids)) {
+    benefits = candidateDetail.jobseeker?.benefit_ids?.map(b =>
       getJobConfigValue('benefits', b)
     );
   }

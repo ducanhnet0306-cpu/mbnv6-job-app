@@ -691,8 +691,8 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
   );
 
   let benefits = [];
-  if (Array.isArray(detail.benefits)) {
-    benefits = detail.benefits.map(b => getJobConfigValue('benefits', b));
+  if (Array.isArray(detail.benefit_ids)) {
+    benefits = detail.benefit_ids.map(b => getJobConfigValue('benefits', b));
   }
 
   const showBenefit =

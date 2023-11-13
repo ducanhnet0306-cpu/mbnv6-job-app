@@ -72,8 +72,8 @@ const ViewProfile = ({
   );
 
   let benefits = [];
-  if (Array.isArray(jobseeker.benefits)) {
-    benefits = jobseeker.benefits.map(b => getJobConfigValue('benefits', b));
+  if (Array.isArray(jobseeker.benefit_ids)) {
+    benefits = jobseeker.benefit_ids.map(b => getJobConfigValue('benefits', b));
   }
 
   return (

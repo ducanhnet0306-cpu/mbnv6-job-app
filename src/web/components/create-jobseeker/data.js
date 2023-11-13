@@ -109,7 +109,7 @@ export const createJobseekerConfig = [
           label: 'Các quyền lợi mong muốn',
           input_type: 'option_api',
           is_required: false,
-          name: 'benefits',
+          name: 'benefit_ids',
           multiple: true,
           dataSources: {
             from: Constant.dataSources.job_config,
