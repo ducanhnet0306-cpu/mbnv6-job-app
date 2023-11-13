@@ -10,6 +10,7 @@ import { numberWithDots } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
+import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 
 const PotentialCandidate = ({
   title,
@@ -31,6 +32,7 @@ const PotentialCandidate = ({
       <PotentialCandidateWrapper>
         <PotentialCandidateListWrapper>
           <PotentialCandidateTitle>{title}</PotentialCandidateTitle>
+          <LineHR />
 
           <PotentialCandidateList>
             {items?.map(item => (

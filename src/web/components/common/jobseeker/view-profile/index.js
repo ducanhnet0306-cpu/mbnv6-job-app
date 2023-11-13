@@ -15,7 +15,12 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  readSalary,
+  salaryFormat,
+  toVnDate
+} from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
@@ -60,14 +65,16 @@ const ViewProfile = ({
   };
 
   const gender = getJobConfigValue('gender', jobseeker.gender);
-  const salary_type = getJobConfigValue(
-    'job_salary_type',
-    jobseeker.salary_type
-  );
+
   const contract_type = getJobConfigValue(
     'job_contract_type',
     jobseeker.contract_type
   );
+
+  let benefits = [];
+  if (Array.isArray(jobseeker.benefit_ids)) {
+    benefits = jobseeker.benefit_ids.map(b => getJobConfigValue('benefits', b));
+  }
 
   return (
     <>
@@ -178,19 +185,17 @@ const ViewProfile = ({
             </Description>
           )}
 
-          {(jobseeker.min_salary > 0 || jobseeker.max_salary > 0) && (
+          {jobseeker.salary > 0 && (
             <Description>
               <span className="label">Mức lương mong muốn</span>
-              <span className="value">
-                {salaryFormat(jobseeker.min_salary, jobseeker.max_salary)}
-              </span>
+              <span className="value">{readSalary(jobseeker.salary)}</span>
             </Description>
           )}
 
-          {jobseeker.benefits && (
+          {benefits.length > 0 && (
             <Description>
               <span className="label">Quyền lợi mong muốn</span>
-              <span className="value">{jobseeker.benefits}</span>
+              <span className="value">{benefits.join(', ')}</span>
             </Description>
           )}
         </BlockWrapper>

@@ -44,7 +44,7 @@ const CandidatesContent = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const imageDefault = Resources.images.defaultAvatar;
+  const imageDefault = '/images/potential-candidate-avatar.png';
 
   const rootDetail = id => {
     router.push(`${Resources.pages.appliedCandidates}/${id}`);
@@ -104,6 +104,8 @@ const CandidatesContent = ({
           params={params}
           setParams={setParams}
           handleKeyword={handleKeyword}
+          valueInput={searchValue}
+          setValueInput={setSearchValue}
         />
 
         <CandidatesListWrapper>

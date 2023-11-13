@@ -27,6 +27,8 @@ import {
 } from '@/components/job-apply/sub-modal/validate-candidate';
 import { bodyOverflow } from '@/utils/common';
 import Popup, { PopupType } from '../../popup';
+import InputNumber from '../../recruit/input-number';
+import { Constant } from '@/resources';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -166,7 +168,8 @@ const InputRender = props => {
           range: <InputRange {...props} {...item} control={props.control} />,
           radio: <InputRadio {...props} {...item} />,
           location: <InputLocation {...props} />,
-          group: <InputGroup {...props} />
+          group: <InputGroup {...props} />,
+          number: <InputNumber {...props} />
         }[item.input_type]
       }
     </>
@@ -208,18 +211,27 @@ export const EditInfoModal = ({
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
-      const noExperienceId = 601;
-      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+      setHiddenFields({
+        ...hiddenFields,
+        experience: [Constant.syscodes.noExperienceId]
+      });
+    } else if (has_experience?.toString() === 'false') {
+      const experiences = jobConfig.experience;
+      setHiddenFields({
+        ...hiddenFields,
+        experience: experiences
+          .filter(e => e.id !== Constant.syscodes.noExperienceId)
+          .map(e => e.id)
+      });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
     }
-  }, [has_experience]);
+  }, [has_experience, jobConfig]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'false') {
-      const noExperienceId = 601;
       setActiveNoExperience({
-        experience: noExperienceId
+        experience: Constant.syscodes.noExperienceId
       });
     } else {
       setActiveNoExperience({
@@ -358,7 +370,7 @@ export const EditInfoModal = ({
         />
       )}
 
-      {openAddPhone && (
+      {/* {openAddPhone && (
         <AddPhoneModal
           active={openAddPhone}
           setActive={setOpenAddPhone}
@@ -371,7 +383,7 @@ export const EditInfoModal = ({
           self={self}
           dispatch={dispatch}
         />
-      )}
+      )} */}
 
       {openAddEmail && (
         <AddEmailModal

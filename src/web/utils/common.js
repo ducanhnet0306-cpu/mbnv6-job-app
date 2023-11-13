@@ -275,7 +275,7 @@ export const salaryFormat = (min = 0, max = 0, prefix = ' tháng') => {
   return '';
 };
 
-const readSalary = money => {
+export const readSalary = money => {
   const oneThousand = 1000;
   const oneMilion = 1000000;
   const oneBilion = 1000000000;

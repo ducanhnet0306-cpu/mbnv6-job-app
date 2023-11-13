@@ -13,7 +13,9 @@ const CandidatesFilter = ({
   candidateFilterConfig,
   params,
   setParams,
-  handleKeyword
+  handleKeyword,
+  valueInput,
+  setValueInput
 }) => {
   const [activeFilterModal, setActiveFilterModal] = useState(false);
   const [activeFilterCheckboxModal, setActiveFilterCheckboxModal] =
@@ -39,6 +41,8 @@ const CandidatesFilter = ({
         setParams={setParams}
         candidateFilterConfig={candidateFilterConfig}
         handleKeyword={handleKeyword}
+        valueInput={valueInput}
+        setValueInput={setValueInput}
       />
 
       <CandidateFilterQuick

@@ -194,3 +194,31 @@ export const SuccessWrapper = styled.div`
     text-align: center;
   }
 `;
+
+export const ProcessBarWrapper = styled.div`
+  .step-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+
+    margin-bottom: 4px;
+  }
+
+  .steps {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+
+    .step-item {
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background-color: var(--gray30);
+
+      &.active {
+        background-color: #00846b;
+      }
+    }
+  }
+`;

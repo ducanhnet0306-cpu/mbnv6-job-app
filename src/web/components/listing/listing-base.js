@@ -253,7 +253,7 @@ const ListingBase = props => {
       setClassifiedList(data);
       _classifieds[urlID] = data;
 
-      router.push(newUrl, undefined, { shallow: false });
+      router.push(newUrl, undefined, { shallow: true });
     }
     setLoading(false);
   };

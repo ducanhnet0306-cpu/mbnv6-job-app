@@ -4,6 +4,7 @@ import {
   Content,
   DividerUpload,
   GroupWrapper,
+  ProcessBarWrapper,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
@@ -42,6 +43,8 @@ import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
+import { BackIcon } from '../common/popup/style';
+import InputNumber from '../common/recruit/input-number';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -200,7 +203,8 @@ const InputRender = props => {
               inputValue={inputValue}
             />
           ),
-          group: <InputGroup {...props} />
+          group: <InputGroup {...props} />,
+          number: <InputNumber {...props} />
         }[item.input_type]
       }
     </>
@@ -208,6 +212,15 @@ const InputRender = props => {
 };
 
 const formId = 'create-jobseeker';
+const STEP = {
+  INFORMATION: 0,
+  JOB: 1,
+  EXPERIENCE: 2,
+  IMAGE: 3,
+  CONTACT: 4
+};
+const STEP_COUNT = Object.keys(STEP).length;
+
 const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const router = useRouter();
   const {
@@ -245,21 +258,41 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const [openLocation, setOpenLocation] = useState(false);
 
   const has_experience = watch('has_experience');
+  const experience = watch('experience');
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
-      const noExperienceId = 601;
-      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+      setHiddenFields({
+        ...hiddenFields,
+        experience: [Constant.syscodes.noExperienceId]
+      });
+    } else if (has_experience?.toString() === 'false') {
+      const experiences = jobConfig.experience;
+      setHiddenFields({
+        ...hiddenFields,
+        experience: experiences
+          .filter(e => e.id !== Constant.syscodes.noExperienceId)
+          .map(e => e.id)
+      });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
     }
-  }, [has_experience]);
+  }, [has_experience, jobConfig]);
+
+  useEffect(() => {
+    if (experience) {
+      if (experience === Constant.syscodes.noExperienceId) {
+        setValue('has_experience', false);
+      } else {
+        setValue('has_experience', true);
+      }
+    }
+  }, [experience]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'false') {
-      const noExperienceId = 601;
       setActiveNoExperience({
-        experience: noExperienceId
+        experience: Constant.syscodes.noExperienceId
       });
     } else {
       setActiveNoExperience({
@@ -333,6 +366,12 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     }
   };
 
+  const onBack = () => {
+    if (step > STEP.INFORMATION) {
+      setStep(step - 1);
+    }
+  };
+
   const onValidateAndNext = async () => {
     const isValid = await trigger();
     if (isValid) {
@@ -398,16 +437,35 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
 
   const isUpload = stepConfig.type === 'upload';
 
+  const renderProcess = () => {
+    const result = [];
+
+    for (let i = 0; i < STEP_COUNT; i++) {
+      const className = 'step-item' + (i <= step ? ' active' : '');
+      result.push(<span key={i} className={className} />);
+    }
+
+    return result;
+  };
+
   return (
     <StepWrapper>
       <StepContentWrapper>
         <ModalHeader>
-          <span />
+          {step > STEP.INFORMATION && <BackIcon onClick={onBack} />}
           <h6>Tạo hồ sơ</h6>
           {isMobile ? <CloseIcon onClick={() => router.back()} /> : <div></div>}
         </ModalHeader>
 
         <StepContent>
+          <ProcessBarWrapper>
+            <div className="step-name">
+              <span>Bước {step + 1}</span>
+            </div>
+
+            <div className="steps">{renderProcess()}</div>
+          </ProcessBarWrapper>
+
           {stepConfig.tip && <p className="step-tip">{stepConfig.tip}</p>}
 
           <form
@@ -521,6 +579,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           setDataAddPassword={onSetDataAddPassword}
           self={self}
           dispatch={dispatch}
+          successToast="Thêm số điện thoại thành công"
         />
       )}
 
