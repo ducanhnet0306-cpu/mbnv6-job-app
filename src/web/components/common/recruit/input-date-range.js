@@ -81,7 +81,7 @@ export const InputDate = ({
   const startDate = getValues(start_date.name);
   const endDate = getValues(end_date.name);
 
-  const regexDateFormat = /(0[1-9]|[12][0-9]|3[01])(\/|-)(19|20|30|40)\d{2}/g;
+  const regexDateFormat = /(0[1-9]|1[0-2])(\/|-)(19|20|30|40)\d{2}/g;
 
   const getValidation = () => {
     const validation = {};

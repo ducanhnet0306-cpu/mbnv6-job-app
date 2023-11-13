@@ -10,4 +10,4 @@ export * from './input-radio';
 export * from './input-location';
 export * from './input-phone';
 export * from './input-email';
-export * from './input-date';
+export * from './input-date-range';
