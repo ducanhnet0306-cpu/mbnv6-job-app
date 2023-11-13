@@ -1,8 +1,15 @@
 import { device } from 'styles/break-points';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
-import { bodyOverflow, removeAccents } from '@/utils/common';
-import { ErrorSpan, InputPlaceholder, StyledInput, Tooltip } from './style';
+import { removeAccents } from '@/utils/common';
+import {
+  ErrorSpan,
+  InputPlaceholder,
+  InputWrapper,
+  SatisfiedRequired,
+  StyledInput,
+  Tooltip
+} from './style';
 import { Button, ButtonVariant, InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
@@ -136,7 +143,7 @@ export const InputLocation = ({
   }
 
   return (
-    <>
+    <InputWrapper>
       <StyledInput error={!!errors[item.name]}>
         <InputPlaceholder isShow={inputValue != ''} error={!!errors[item.name]}>
           {item.label}
@@ -144,13 +151,13 @@ export const InputLocation = ({
         </InputPlaceholder>
         <InputSelect value={inputValue} handleClick={openLocation} arrowDown />
 
-        {errors[item.name] && (
-          <ErrorSpan>{errors[item.name].message}</ErrorSpan>
-        )}
-
         <input {...register(item.name, getValidation())} type="hidden" />
       </StyledInput>
-    </>
+
+      {item.satisfiedRequired && <SatisfiedRequired />}
+
+      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
+    </InputWrapper>
   );
 };
 
