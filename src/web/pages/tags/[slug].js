@@ -50,7 +50,7 @@ Tags.config = {
   isBgr: true
 };
 
-Tags.getInitialProps = async ({ query, asPath }) => {
+Tags.getInitialProps = async ({ query }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
