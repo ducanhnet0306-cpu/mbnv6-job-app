@@ -15,7 +15,11 @@ import {
 } from '../style';
 import NoData from '../no-data';
 import Link from 'next/link';
-import { CandidatesContent, CandidatesWrapper } from './style';
+import {
+  CandidatesContent,
+  CandidatesWrapper,
+  GoodCandidateBadge
+} from './style';
 import { getCandidatesLocation } from '@/utils/common';
 
 const RenderCandidatePCView = ({
@@ -43,7 +47,14 @@ const RenderCandidatePCView = ({
           <CandidateWrapper key={item.id} onClick={e => onClickItem(e, item)}>
             <CandidateInfoWrapper>
               <ImageWrapper>
-                <img src={imageDefault} alt="" />
+                <img src={imageDefault} alt="avatar" className="avatar" />
+
+                {item?.is_satisfied && (
+                  <GoodCandidateBadge>
+                    <img src="/icons/good-candidate.svg" />
+                    <span className="name">Hồ sơ tốt</span>
+                  </GoodCandidateBadge>
+                )}
               </ImageWrapper>
 
               <CandidateInfo>

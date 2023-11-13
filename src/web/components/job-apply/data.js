@@ -221,23 +221,24 @@ export const editExistInfoConfig = [
       },
       {
         id: 4,
-        label: 'Mức lương kỳ vọng là? (theo tháng)',
-        input_type: 'range',
-        is_required: false,
-        name: 'salary',
-        from: { name: 'min_salary', label: 'Từ' },
-        to: { name: 'max_salary', label: 'Đến' },
-        message: 'Lương tối thiểu phải nhỏ hơn lương tối đa'
+        specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
+        label: 'Lương kỳ vọng',
+        input_type: 'number',
+        is_required: true,
+        name: 'salary'
       },
       {
         id: 5,
         specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
         label: 'Các quyền lợi mong muốn',
-        input_type: 'text',
+        input_type: 'option_api',
         is_required: false,
-        name: 'benefits',
-        max_length: '500',
-        is_max_length: true
+        name: 'benefit_ids',
+        multiple: true,
+        dataSources: {
+          from: Constant.dataSources.job_config,
+          name: 'benefits'
+        }
       },
       {
         id: 6,
@@ -311,14 +312,13 @@ export const editExistInfoConfig = [
       {
         id: 2,
         label: 'Số điện thoại',
-        input_type: 'text',
+        input_type: 'validate',
         is_required: true,
         name: 'phone',
-        placeholder: 'Số điện thoại',
+        placeholder: 'Thêm số điện thoại',
         message: 'số điện thoại',
         max_length: '10',
-        is_max_length: true,
-        disabledWhenHasValue: true
+        is_max_length: true
       },
       {
         id: 3,

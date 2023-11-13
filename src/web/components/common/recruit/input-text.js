@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ErrorSpan,
   Input,
@@ -9,8 +9,6 @@ import {
 import { commonValidations } from '@/utils/validation';
 import PropTypes from 'prop-types';
 import { Controller } from 'react-hook-form';
-import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
 
 const propTypes = {
   item: PropTypes.object,
@@ -34,20 +32,7 @@ const defaultProps = {
 const InputText = props => {
   const { item, errors, onKeyDown, showRequired, control } = props;
 
-  const {
-    state: {
-      user: { self, authorized }
-    }
-  } = useAppContext();
-
   const [focused, setFocused] = useState(false);
-  const [verified, setVerified] = useState(false);
-
-  useEffect(() => {
-    if (item.name === Constant.input_type.phone && self.phone) {
-      setVerified(true);
-    }
-  }, [self]);
 
   const showPlaceholder = value => value !== '' || focused;
 
@@ -73,7 +58,6 @@ const InputText = props => {
             focused={focused}
             aria-invalid={!!errors[item.name]}
             id={item.name}
-            className={getDisabled(field.value) && 'disable'}
           >
             <InputPlaceholder
               isShow={showPlaceholder(field.value)}
@@ -83,9 +67,6 @@ const InputText = props => {
                 ? item.placeholder || item.label
                 : item.label}
               {showRequired && item.is_required && <span>*</span>}
-              {item.name == Constant.input_type.phone && verified && (
-                <span className="verified">Đã xác thực</span>
-              )}
             </InputPlaceholder>
             <Input
               {...field}

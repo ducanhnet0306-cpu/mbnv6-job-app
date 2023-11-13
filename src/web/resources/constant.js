@@ -132,5 +132,8 @@ export const Constant = {
       similar: 'Việc làm tương tự',
       listing: 'Việc làm đang tuyển'
     }
+  },
+  syscodes: {
+    noExperienceId: 601
   }
 };

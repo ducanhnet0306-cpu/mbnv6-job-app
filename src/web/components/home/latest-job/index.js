@@ -11,6 +11,7 @@ import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 import { getSelectJobGA } from '@/utils/ga';
+import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 
 const LatestJob = ({ title, items, total, categoryConfig }) => {
   const router = useRouter();
@@ -34,6 +35,7 @@ const LatestJob = ({ title, items, total, categoryConfig }) => {
       <LatestJobWrapper>
         <LatestJobListWrapper>
           <LatestJobTitle>{title}</LatestJobTitle>
+          <LineHR />
 
           <LatestJobList>
             {items.map(item => (

@@ -36,6 +36,60 @@ export const InputWrapper = styled.div`
     props.error ? 'border-color: #C8152B; margin-bottom: 34px !important;' : ''}
 `;
 
+export const InputNumberWrapper = styled.div`
+  width: 100%;
+  margin-bottom: 16px;
+  cursor: pointer;
+  height: ${props => (props.isArea ? '120px' : '51px')};
+  border: 1px solid #dadcdf;
+  border-radius: 4px;
+  position: relative;
+  transition: all 0.2s;
+
+  &[aria-invalid='true'] {
+    border: 1px solid var(--state-negative);
+    margin-bottom: 34px !important;
+    opacity: 1 !important;
+  }
+
+  &.disable {
+    cursor: not-allowed;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  ${props => props.isDisable && 'cursor: not-allowed;'}
+  ${props => props.isDisable && 'background: #F4F3F6;'}
+    ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
+  ${props =>
+    props.error ? 'border-color: #C8152B; margin-bottom: 34px !important;' : ''}
+
+    .input {
+    padding: 16px 9px 0px 16px;
+    display: block;
+    min-width: 0px;
+    width: 100%;
+    height: 100%;
+    border: 0px;
+    background-color: transparent;
+    padding-right: 40px;
+    text-overflow: ellipsis;
+    &:disabled {
+      color: #000;
+      cursor: not-allowed;
+      background-color: #f4f3f6;
+    }
+    ${device.down.lg`
+    font-size: 14px;
+  `}
+  }
+`;
+
 export const InputPlaceholder = styled.div`
   position: absolute;
   ${props =>

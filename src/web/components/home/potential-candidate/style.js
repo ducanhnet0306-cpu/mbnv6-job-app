@@ -39,7 +39,7 @@ export const PotentialCandidateTitle = styled.h2`
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 18px;
+  font-size: 24px;
   line-height: 32px;
 
   ${device.down.lg`
@@ -64,8 +64,9 @@ export const PotentialCandidateList = styled.div`
 const PotentialCandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
-  width: calc(50% - 8px);
-  padding: 16px;
+  width: calc(50% - 15px);
+  height: 149px;
+  padding: 12px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
@@ -88,8 +89,8 @@ const PotentialCandidateCardWrapper = styled.div`
 `;
 
 const Cover = styled.div`
-  width: 118px;
-  height: 118px;
+  width: 100px;
+  height: 100px;
   position: relative;
 
   img.avatar {
@@ -108,27 +109,33 @@ const Cover = styled.div`
   `}
 `;
 
-const GoodCandidateBadge = styled.div`
+export const GoodCandidateBadge = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border-radius: 0 0 4px 4px;
-  background-color: var(--default);
-  padding: 2px;
+  border-radius: 8px;
+  background: #084ab9a6;
+  padding: 1px 8px;
 
   position: absolute;
-  bottom: 0;
-  width: 100%;
+  left: 7px;
+  bottom: 4px;
 
-  font-size: 14px;
-  line-height: 21px;
-  color: #fff;
+  span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #fff;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
 
   ${device.down.lg`
     gap: 2px;
-    font-size: 12px;
-    line-height: 18px;
+    padding: 1px 5px;
+    left: 6px;
   `}
 `;
 
@@ -137,7 +144,6 @@ const DesktopWrapper = styled.div`
   flex-direction: row;
   gap: 8px;
   flex: 1;
-  align-items: center;
   position: relative;
 
   ${device.down.lg`
@@ -334,7 +340,7 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
 
             {item.is_satisfied && (
               <GoodCandidateBadge>
-                <img src="/icons/good-candidate.svg" width={16} height={16} />
+                <img src="/icons/good-candidate.svg" />
                 <span>Hồ sơ tốt</span>
               </GoodCandidateBadge>
             )}

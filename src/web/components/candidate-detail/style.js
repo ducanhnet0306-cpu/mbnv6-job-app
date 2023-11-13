@@ -3,7 +3,7 @@ import { Resources } from '@/resources';
 import {
   getCandidateStatus,
   numberWithDots,
-  salaryFormat,
+  readSalary,
   toVnDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -690,11 +690,13 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     detail.contract_type
   );
 
+  let benefits = [];
+  if (Array.isArray(detail.benefit_ids)) {
+    benefits = detail.benefit_ids.map(b => getJobConfigValue('benefits', b));
+  }
+
   const showBenefit =
-    constract_type ||
-    detail.min_salary > 0 ||
-    detail.max_salary > 0 ||
-    detail.benefits;
+    constract_type || detail.salary > 0 || benefits.length > 0;
 
   const experience = getJobConfigValue('experience', detail.experience);
   const old_position = getJobConfigValue(
@@ -751,17 +753,17 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
               <TextDisplay label="Loại hình công việc" value={constract_type} />
             )}
 
-            {(detail.min_salary > 0 || detail.max_salary > 0) && (
+            {detail.salary > 0 && (
               <TextDisplay
                 label="Mức lương mong muốn"
-                value={salaryFormat(detail.min_salary, detail.max_salary)}
+                value={readSalary(detail.salary)}
               />
             )}
 
-            {detail.benefits && (
+            {benefits.length > 0 && (
               <TextDisplay
                 label="Quyền lợi mong muốn"
-                value={detail.benefits}
+                value={benefits.join(', ')}
               />
             )}
           </RightColumnContent>
