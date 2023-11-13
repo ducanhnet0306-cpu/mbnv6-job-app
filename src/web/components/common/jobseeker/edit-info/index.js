@@ -67,12 +67,14 @@ const ModalContent = styled.div`
 `;
 
 const ModalInputWrapper = styled.div`
-  padding: 24px 16px;
+  padding: 16px 12px;
   position: relative;
 
-  ${device.down.lg`
-    padding: 16px 12px;
-  `}
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
 `;
 
 const ModalFooter = styled.div`
@@ -95,12 +97,15 @@ const ModalFooter = styled.div`
 `;
 
 const BlockDetail = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
   > h3.label {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
     color: #043c9a;
-    margin-bottom: 16px;
   }
 
   > p.tip {
@@ -108,7 +113,6 @@ const BlockDetail = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #212325;
-    margin-bottom: 16px;
   }
 `;
 
@@ -120,6 +124,12 @@ const GroupWrapper = styled.div`
     color: #000;
     margin-bottom: 8px;
   }
+`;
+
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 `;
 
 const InputGroup = props => {
@@ -142,9 +152,11 @@ const InputGroup = props => {
   return (
     <GroupWrapper>
       <h3 className="label">{item.label}</h3>
-      {item.items.map(item => (
-        <InputRender key={item.id} {...props} item={item} />
-      ))}
+      <Stack>
+        {item.items.map(item => (
+          <InputRender key={item.id} {...props} item={item} />
+        ))}
+      </Stack>
     </GroupWrapper>
   );
 };
@@ -304,7 +316,7 @@ export const EditInfoModal = ({
         headerConfig={{ title: 'Chỉnh sửa hồ sơ' }}
         footer={renderFooter()}
         body={
-          <ModalInputWrapper className="mb-scroll-y">
+          <ModalInputWrapper>
             <form
               onSubmit={handleSubmit(onSaveAndApply)}
               autoComplete="off"
@@ -316,26 +328,28 @@ export const EditInfoModal = ({
 
                   {ele.tip && <p className="tip">{ele.tip}</p>}
 
-                  {ele.items.map(item => (
-                    <InputRender
-                      key={item.id}
-                      item={item}
-                      errors={errors}
-                      setValue={setValue}
-                      getValues={getValues}
-                      clearErrors={clearErrors}
-                      register={register}
-                      openOptions={openOptions}
-                      openValidate={openValidate}
-                      jobConfig={jobConfig}
-                      control={control}
-                      watch={watch}
-                      hiddenFields={hiddenFields}
-                      activeNoExperience={activeNoExperience}
-                      citiesConfig={citiesConfig}
-                      onOpenLocation={onOpenLocation}
-                    />
-                  ))}
+                  <Stack>
+                    {ele.items.map(item => (
+                      <InputRender
+                        key={item.id}
+                        item={item}
+                        errors={errors}
+                        setValue={setValue}
+                        getValues={getValues}
+                        clearErrors={clearErrors}
+                        register={register}
+                        openOptions={openOptions}
+                        openValidate={openValidate}
+                        jobConfig={jobConfig}
+                        control={control}
+                        watch={watch}
+                        hiddenFields={hiddenFields}
+                        activeNoExperience={activeNoExperience}
+                        citiesConfig={citiesConfig}
+                        onOpenLocation={onOpenLocation}
+                      />
+                    ))}
+                  </Stack>
                 </BlockDetail>
               ))}
             </form>

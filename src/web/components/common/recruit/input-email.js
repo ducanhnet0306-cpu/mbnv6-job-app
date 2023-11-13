@@ -8,7 +8,6 @@ const EmailWrapper = styled.button`
   background-color: transparent;
   width: 100%;
   height: 51px;
-  margin-top: 16px;
   padding: 0 16px;
   display: flex;
   align-items: center;
