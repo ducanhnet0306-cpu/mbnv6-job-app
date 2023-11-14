@@ -1,8 +1,10 @@
 import { Input } from '@/components/home/search/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SearchDetail from '../search-detail';
 import { styled } from 'styled-components';
+import { useAppContext } from '@/context';
+import { getPopularSearchs } from '@/components/home/search/data';
 
 const SearchWrapper = styled.div`
   height: 100vh;
@@ -49,10 +51,20 @@ export const ModalInputSearch = props => {
     handleKeyDown,
     handleClickSearch
   } = props;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [isShowSuggest, setIsShowSuggest] = useState(false);
+  const [popularSearch, setPopularSearch] = useState([]);
 
   //** Effect */
+  useEffect(() => {
+    const popular = getPopularSearchs();
+    setPopularSearch(popular);
+  }, [isMobile]);
 
   /** Functions */
   const onCloseModal = () => {
@@ -73,6 +85,11 @@ export const ModalInputSearch = props => {
     }, 200);
   };
 
+  const onClickSearch = value => {
+    selectFindingItem(value);
+    setActive(false);
+  };
+
   return (
     <>
       <ModalHeader onClose={onCloseModal} isAll={true} />
@@ -87,7 +104,7 @@ export const ModalInputSearch = props => {
             onChange={onChangeInput}
             onFocus={onFocusInput}
             onBlur={onBlurInput}
-            onKeyDown={handleKeyDown}
+            onKeyDown={e => handleKeyDown(e, valueInput)}
             autoFocus
           />
 
@@ -101,6 +118,7 @@ export const ModalInputSearch = props => {
                 isListing={isListing}
                 selectFindingItem={selectFindingItem}
                 valueInput={valueInput}
+                popularSearch={popularSearch}
               />
             </>
           )}
@@ -109,7 +127,7 @@ export const ModalInputSearch = props => {
         {listKeyword.length == 0 && isHaveInput && (
           <TitleSearch>
             Tìm kiếm từ khóa{' '}
-            <span onClick={handleClickSearch}>{valueInput}</span>
+            <span onClick={() => onClickSearch(valueInput)}>{valueInput}</span>
           </TitleSearch>
         )}
       </SearchWrapper>

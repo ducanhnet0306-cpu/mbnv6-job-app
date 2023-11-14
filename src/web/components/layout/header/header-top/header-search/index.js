@@ -6,8 +6,10 @@ import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
 import { useRouter } from 'next/router';
+import { getPopularSearchs } from '@/components/home/search/data';
 
 const limit = 5;
+const limitForPopular = 10;
 
 const HeaderSearch = ({ config, filterValues }) => {
   const {
@@ -22,6 +24,7 @@ const HeaderSearch = ({ config, filterValues }) => {
   );
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
+  const [popularSearch, setPopularSearch] = useState([]);
 
   /** Effects */
   useEffect(() => {
@@ -47,6 +50,11 @@ const HeaderSearch = ({ config, filterValues }) => {
       setValueInput('');
     }
   }, [filterValues]);
+
+  useEffect(() => {
+    const popular = getPopularSearchs(limitForPopular);
+    setPopularSearch(popular);
+  }, [isMobile]);
 
   /** Functions */
   const onFocusInput = () => {
@@ -77,21 +85,15 @@ const HeaderSearch = ({ config, filterValues }) => {
     return null;
   };
 
-  const handleClickSearch = () => {
-    let keyword = valueInput;
-    keyword = (keyword ?? '').trim();
-    const obj = { id: 0, name: keyword };
-    selectFindingItem(obj);
-  };
-
   const selectFindingItem = async item => {
     if (item.url && item.url !== '') {
       router.push(item.url);
     } else {
       let filters = convertObjectToObjectByID(filterValues?.filters);
-      filters.q = item.name?.replace(/<[^>]*>?/gm, '');
-
-      const resp = await filterServices.getFilterValues(filters);
+      const resp = await filterServices.getFilterValues({
+        ...filters,
+        q: valueInput
+      });
       if (resp.success) {
         const result = resp.data;
         let url = result.url;
@@ -106,9 +108,10 @@ const HeaderSearch = ({ config, filterValues }) => {
     }
   };
 
-  const handleKeyDown = e => {
+  const handleKeyDown = (e, value) => {
     if (e.key === 'Enter') {
-      handleClickSearch();
+      selectFindingItem(value);
+      setIsShowSearch(false);
     }
   };
 
@@ -132,7 +135,7 @@ const HeaderSearch = ({ config, filterValues }) => {
             value={valueInput}
             onFocus={onFocusInput}
             onBlur={!isMobile ? onBlurInput : () => {}}
-            onKeyDown={handleKeyDown}
+            onKeyDown={e => handleKeyDown(e, valueInput)}
           />
 
           {!isMobile && (
@@ -146,12 +149,13 @@ const HeaderSearch = ({ config, filterValues }) => {
                   isListing={true}
                   selectFindingItem={selectFindingItem}
                   valueInput={valueInput}
+                  popularSearch={popularSearch}
                 />
               )}
             </>
           )}
         </SearchInput>
-        <SearchButton onClick={handleClickSearch}>
+        <SearchButton onClick={selectFindingItem}>
           <span>Tìm ngay</span>
           <img
             src="/icons/search-white.svg"
@@ -175,7 +179,6 @@ const HeaderSearch = ({ config, filterValues }) => {
               isListing={true}
               selectFindingItem={selectFindingItem}
               handleKeyDown={handleKeyDown}
-              handleClickSearch={handleClickSearch}
             />
           )}
         </>
