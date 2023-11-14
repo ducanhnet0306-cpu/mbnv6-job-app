@@ -58,6 +58,12 @@ const ModalFooter = styled.div`
   `}
 `;
 
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
 const defaultValue = {
   changed_at: 0,
   education: 0,
@@ -161,7 +167,7 @@ export const ModalFilter = props => {
           autoComplete="off"
           id="candidate-form"
         >
-          {listAll}
+          <Stack>{listAll}</Stack>
         </form>
       </ModalInputWrapper>
 

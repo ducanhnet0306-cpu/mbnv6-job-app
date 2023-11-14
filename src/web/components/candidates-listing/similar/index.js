@@ -3,7 +3,6 @@ import {
   CandidateItem,
   CandidateList,
   CandidateListWrapper,
-  CandidateTotalView,
   TitleCandidate
 } from '../listing/style';
 import styled from 'styled-components';
@@ -16,6 +15,7 @@ const CandidateListingSimilarWrapper = styled.div`
   padding: 16px 0 24px 0;
   background-color: #fff;
   margin-bottom: 32px;
+  width: 420px;
 
   ${device.down.lg`
     padding: 0;
@@ -24,6 +24,7 @@ const CandidateListingSimilarWrapper = styled.div`
     border-radius: 0;
     border-left: none;
     border-right: none;
+    width: 100%;
   `}
 `;
 
@@ -31,20 +32,13 @@ const CandidateSimilar = ({
   similar,
   citiesConfig,
   jobConfig,
-  totalView,
   title,
-  isEmpty,
-  onBuyView,
-  authorized,
   openDetail
 }) => {
   return (
     <>
       {similar?.length !== 0 && (
         <CandidateListingSimilarWrapper>
-          {isEmpty && authorized && (
-            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
-          )}
           <TitleCandidate>{title}</TitleCandidate>
           <CandidateListWrapper>
             <CandidateList>

@@ -4,7 +4,8 @@ import {
   CandidateList,
   CandidateListWrapper,
   CandidateListingWrapper,
-  CandidateTotalView
+  CandidateTotalView,
+  ListingTitleWrapper
 } from './style';
 import { ViewMoreButton } from '@/components/common/form';
 import { numberWithDots } from '@/utils/common';
@@ -12,11 +13,10 @@ import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
 import CandidateSimilar from '../similar';
 import ClassifiedNote from '@/components/listing/note';
-import Modal from '@/components/common/modal';
-import ModalDetail from '../modal-detail';
 import { loadFavoriteCandidates } from '@/utils/favorites';
+import ModalDetail from '../modal-detail';
 import { useAppContext } from '@/context';
-import Popup, { PopupType } from '@/components/common/popup';
+import SidebarDetail from '../sidebar-detail';
 
 const CandidateListing = ({
   authorized,
@@ -37,6 +37,7 @@ const CandidateListing = ({
   setOpenBuyView
 }) => {
   loadFavoriteCandidates();
+
   const {
     state: {
       common: { isMobile }
@@ -60,15 +61,18 @@ const CandidateListing = ({
   const nextTotal = total - items?.length;
 
   return (
-    <>
-      <>
-        {isEmpty ? (
-          <ClassifiedNote status="empty" />
-        ) : (
-          <CandidateListingWrapper isEmpty={similar.length == 0}>
-            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+    <div>
+      <ListingTitleWrapper>
+        <h2>Danh sách ứng viên</h2>
+        <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+      </ListingTitleWrapper>
 
-            <CandidateListWrapper>
+      <CandidateListingWrapper isEmpty={similar.length == 0}>
+        <CandidateListWrapper>
+          {isEmpty ? (
+            <ClassifiedNote status="empty" />
+          ) : (
+            <>
               <CandidateList>
                 {items?.map(item => (
                   <CandidateItem
@@ -80,29 +84,40 @@ const CandidateListing = ({
                   />
                 ))}
               </CandidateList>
-            </CandidateListWrapper>
+              {nextTotal > 0 && (
+                <ViewMoreButton onClick={onViewMore}>
+                  {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
+                  <img src="/icons/arrow-right-green.svg" />
+                </ViewMoreButton>
+              )}
+            </>
+          )}
 
-            {nextTotal > 0 && (
-              <ViewMoreButton onClick={onViewMore}>
-                {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
-                <img src="/icons/arrow-right-green.svg" />
-              </ViewMoreButton>
-            )}
-          </CandidateListingWrapper>
+          <CandidateSimilar
+            similar={similar}
+            citiesConfig={citiesConfig}
+            jobConfig={jobFilterConfig}
+            totalView={0}
+            title="Hồ sơ tương tự"
+            isEmpty={isEmpty}
+            onBuyView={onBuyView}
+            authorized={authorized}
+            openDetail={openDetail}
+          />
+        </CandidateListWrapper>
+
+        {!isMobile && isOpenDetail && (
+          <SidebarDetail
+            citiesConfig={citiesConfig}
+            jobConfig={jobConfig}
+            authorized={authorized}
+            onClose={() => setIsOpenDetail(false)}
+            totalView={totalView}
+            user_id={candidateId}
+            onReload={() => getTotalView()}
+          />
         )}
-      </>
-
-      <CandidateSimilar
-        similar={similar}
-        citiesConfig={citiesConfig}
-        jobConfig={jobFilterConfig}
-        totalView={0}
-        title="Hồ sơ tương tự"
-        isEmpty={isEmpty}
-        onBuyView={onBuyView}
-        authorized={authorized}
-        openDetail={openDetail}
-      />
+      </CandidateListingWrapper>
 
       {openBuyView && (
         <BuyViewModal
@@ -119,7 +134,7 @@ const CandidateListing = ({
         />
       )}
 
-      {isOpenDetail && (
+      {isMobile && isOpenDetail && (
         <ModalDetail
           citiesConfig={citiesConfig}
           jobConfig={jobConfig}
@@ -130,7 +145,7 @@ const CandidateListing = ({
           onReload={() => getTotalView()}
         />
       )}
-    </>
+    </div>
   );
 };
 

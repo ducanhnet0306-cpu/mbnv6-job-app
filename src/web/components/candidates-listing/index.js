@@ -5,11 +5,6 @@ import CandidatesFilter from './filter/candidates-filter';
 import { Breadcrumb, Container } from '../common';
 import { Constant, Resources } from '@/resources';
 import {
-  ListingContent,
-  ListingMain,
-  ListingTitleWrapper
-} from '../listing/style';
-import {
   getApiResp,
   invoiceServices,
   jobseekerServices,
@@ -19,6 +14,7 @@ import CandidateListing from './listing';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
+import { ListingContent, ListingMain } from './style';
 
 const defaultValue = {
   changed_at: 0,
@@ -158,7 +154,7 @@ const CandidatesListing = props => {
 
   return (
     <>
-      <Meta />
+      <Meta title="Hồ sơ ứng viên" />
 
       <SlickStyle />
 
@@ -179,10 +175,6 @@ const CandidatesListing = props => {
           ]}
           layoutStyle={Constant.layout.style.common}
         />
-
-        <ListingTitleWrapper>
-          <h2>Danh sách ứng viên</h2>
-        </ListingTitleWrapper>
 
         <ListingContent>
           <ListingMain>
