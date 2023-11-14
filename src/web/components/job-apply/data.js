@@ -199,7 +199,8 @@ export const editExistInfoConfig = [
         tooltip: 'Có thể cập nhật thêm ngành nghề của tin đăng muốn ứng tuyển',
         dataSources: { from: 'job_config', name: 'job_types' },
         message: 'ngành nghề bạn quan tâm',
-        multiple: true
+        multiple: true,
+        maxOptions: 5
       },
       {
         id: 2,

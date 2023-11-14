@@ -11,7 +11,6 @@ const ValidateWrapper = styled.button`
   background-color: transparent;
   width: 100%;
   height: 51px;
-  margin-bottom: 16px;
   padding: 0 16px;
   display: flex;
   flex-direction: column;

@@ -1,20 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
   DividerUpload,
   GroupWrapper,
   ProcessBarWrapper,
+  LabelGroup,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
   StepContentWrapper,
   StepUploadButtonWrapper,
   StepWrapper,
-  SuccessWrapper
+  SuccessWrapper,
+  ButtonAdd,
+  LineHRDot
 } from './style';
 import {
   InputArea,
+  InputDate,
   InputEmail,
   InputItem,
   InputLocation,
@@ -34,7 +38,7 @@ import {
   AddPhoneModal
 } from '../job-apply/sub-modal/validate-candidate';
 import { useAppContext } from '@/context';
-import { useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { UploadWithRHF } from '../common';
 import { jobseekerServices } from '@/services';
 import { useCountdown } from '@/hooks/useCountdown';
@@ -45,6 +49,7 @@ import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
 import { BackIcon } from '../common/popup/style';
 import InputNumber from '../common/recruit/input-number';
+import styled from 'styled-components';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -95,8 +100,29 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
   );
 };
 
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
 const InputGroup = props => {
   const { item, getValues } = props;
+
+  const { fields, append } = useFieldArray({
+    control: props.control,
+    name: item.name
+  });
+
+  useEffect(() => {
+    append({
+      company_name: '',
+      position: '',
+      start_date: '',
+      end_date: '',
+      description: ''
+    });
+  }, []);
 
   const checkRenderCondition = () => {
     let isRender = false;
@@ -112,25 +138,63 @@ const InputGroup = props => {
     return null;
   }
 
+  const handleAdd = () => {
+    append({
+      company_name: '',
+      position: '',
+      start_date: '',
+      end_date: '',
+      description: ''
+    });
+  };
+
+  const getInputItem = (item, index, input) => {
+    const result = JSON.parse(JSON.stringify(input));
+    if (input.input_type === 'date_range') {
+      result.start_date.name = `${item.name}.${index}.${input.start_date.name}`;
+      result.end_date.name = `${item.name}.${index}.${input.end_date.name}`;
+    } else {
+      result.name = `${item.name}.${index}.${input.name}`;
+    }
+
+    return result;
+  };
+
   return (
-    <GroupWrapper>
-      <h3 className="label">{item.label}</h3>
-      {item.items.map(item => (
-        <InputRender
-          key={item.id}
-          item={item}
-          errors={props.errors}
-          setValue={props.setValue}
-          getValues={getValues}
-          clearErrors={props.clearErrors}
-          register={props.register}
-          openOptions={props.openOptions}
-          control={props.control}
-          jobConfig={props.jobConfig}
-          hiddenFields={props.hiddenFields}
-        />
+    <div>
+      <LabelGroup>
+        <h3 className="label">{item.label}</h3>
+
+        <ButtonAdd onClick={handleAdd}>
+          <img src="/icons/plus-blue.svg" />
+          <span className="label">Thêm</span>
+        </ButtonAdd>
+      </LabelGroup>
+
+      {fields.map((field, index) => (
+        <Fragment key={field.id}>
+          <Stack>
+            {item.items.map(input => (
+              <InputRender
+                key={input.id}
+                item={getInputItem(item, index, input)}
+                errors={props.errors}
+                setValue={props.setValue}
+                getValues={getValues}
+                clearErrors={props.clearErrors}
+                register={props.register}
+                openOptions={props.openOptions}
+                control={props.control}
+                jobConfig={props.jobConfig}
+                hiddenFields={props.hiddenFields}
+              />
+            ))}
+          </Stack>
+
+          {index + 1 != fields.length && <LineHRDot />}
+        </Fragment>
       ))}
-    </GroupWrapper>
+    </div>
   );
 };
 
@@ -204,7 +268,8 @@ const InputRender = props => {
             />
           ),
           group: <InputGroup {...props} />,
-          number: <InputNumber {...props} />
+          number: <InputNumber {...props} />,
+          date_range: <InputDate {...props} {...item} control={props.control} />
         }[item.input_type]
       }
     </>
@@ -487,25 +552,27 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                   <p className="tip">{stepConfig.input.tip}</p>
                 )}
 
-                {stepConfig.input.items.map(item => (
-                  <InputRender
-                    key={item.id}
-                    item={item}
-                    errors={errors}
-                    setValue={setValue}
-                    getValues={getValues}
-                    clearErrors={clearErrors}
-                    register={register}
-                    openOptions={openOptions}
-                    control={control}
-                    jobConfig={jobConfig}
-                    openValidate={openValidate}
-                    hiddenFields={hiddenFields}
-                    activeNoExperience={activeNoExperience}
-                    citiesConfig={citiesConfig}
-                    onOpenLocation={onOpenLocation}
-                  />
-                ))}
+                <Stack>
+                  {stepConfig.input.items.map(item => (
+                    <InputRender
+                      key={item.id}
+                      item={item}
+                      errors={errors}
+                      setValue={setValue}
+                      getValues={getValues}
+                      clearErrors={clearErrors}
+                      register={register}
+                      openOptions={openOptions}
+                      control={control}
+                      jobConfig={jobConfig}
+                      openValidate={openValidate}
+                      hiddenFields={hiddenFields}
+                      activeNoExperience={activeNoExperience}
+                      citiesConfig={citiesConfig}
+                      onOpenLocation={onOpenLocation}
+                    />
+                  ))}
+                </Stack>
               </Content>
             )}
           </form>
@@ -551,7 +618,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
-          maxOption={5}
+          maxOption={itemActive.maxOptions}
         />
       )}
 

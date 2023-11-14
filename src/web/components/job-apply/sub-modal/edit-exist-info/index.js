@@ -59,6 +59,12 @@ const BlockDetail = styled.div`
   }
 `;
 
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
 export const EditExistInfoModal = ({
   onClose,
   jobConfig,
@@ -168,23 +174,25 @@ export const EditExistInfoModal = ({
 
                     {ele.tip && <p className="tip">{ele.tip}</p>}
 
-                    {ele.items.map(item => (
-                      <InputRender
-                        key={item.id}
-                        item={item}
-                        errors={errors}
-                        setValue={setValue}
-                        getValues={getValues}
-                        clearErrors={clearErrors}
-                        register={register}
-                        openOptions={openOptions}
-                        jobConfig={jobConfig}
-                        detail={detail}
-                        control={control}
-                        hiddenFields={hiddenFields}
-                        activeNoExperience={activeNoExperience}
-                      />
-                    ))}
+                    <Stack>
+                      {ele.items.map(item => (
+                        <InputRender
+                          key={item.id}
+                          item={item}
+                          errors={errors}
+                          setValue={setValue}
+                          getValues={getValues}
+                          clearErrors={clearErrors}
+                          register={register}
+                          openOptions={openOptions}
+                          jobConfig={jobConfig}
+                          detail={detail}
+                          control={control}
+                          hiddenFields={hiddenFields}
+                          activeNoExperience={activeNoExperience}
+                        />
+                      ))}
+                    </Stack>
                   </BlockDetail>
                 ))}
               </form>

@@ -239,7 +239,8 @@ export const ModalOptionRecruit = props => {
     }
   } = useAppContext();
   let formValue = getValues(itemActive.name);
-  const isOverMaxOption = formValue?.length >= maxOption;
+  const isOverMaxOption =
+    maxOption > 0 ? formValue?.length >= maxOption : false;
 
   const [options, setOptions] = useState([]);
   const [listFind, setListFind] = useState([]);
@@ -326,11 +327,7 @@ export const ModalOptionRecruit = props => {
 
   const isActive = option => {
     if (itemActive.multiple) {
-      if (formValue?.length <= maxOption) {
-        return formValue?.includes(option.id);
-      } else {
-        return false;
-      }
+      return formValue?.includes(option.id);
     } else {
       return option.id === formValue;
     }

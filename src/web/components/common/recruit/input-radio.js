@@ -6,7 +6,6 @@ const RadioWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
 `;
 
 const Label = styled.span`
