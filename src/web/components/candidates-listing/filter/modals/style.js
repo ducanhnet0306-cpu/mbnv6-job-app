@@ -290,19 +290,20 @@ export const ModalLocationFilter = props => {
     const { city_id, district_id } = queryString.parse(location.hash, {
       parseNumbers: true
     });
-
-    if (city_id == 0) {
-      setValueInputLocation('');
-      setValue('city_id', 0);
-      setValue('district_id', '');
-    } else if (city_id && district_id == 0) {
-      setValueInputLocation(citiesConfig[city_id].name);
-      setValue('city_id', city_id);
-      setValue('district_id', '');
-    } else {
-      setValueInputLocation(citiesConfig[district_id].name);
-      setValue('city_id', city_id);
-      setValue('district_id', district_id);
+    if (city_id) {
+      if (city_id == 0) {
+        setValueInputLocation('');
+        setValue('city_id', 0);
+        setValue('district_id', '');
+      } else if (city_id && district_id == 0) {
+        setValueInputLocation(citiesConfig[city_id].name);
+        setValue('city_id', city_id);
+        setValue('district_id', '');
+      } else {
+        setValueInputLocation(citiesConfig[district_id].name);
+        setValue('city_id', city_id);
+        setValue('district_id', district_id);
+      }
     }
   }, []);
 
