@@ -52,6 +52,7 @@ const CandidatesListing = props => {
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
+  const [selectedUser, setSelectedUser] = useState(null);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -150,6 +151,7 @@ const CandidatesListing = props => {
   const filter = data => {
     setParams(data);
     getJobSeekers(data);
+    setSelectedUser(null);
   };
 
   return (
@@ -195,6 +197,8 @@ const CandidatesListing = props => {
               isEmpty={isEmpty}
               openBuyView={openBuyView}
               setOpenBuyView={setOpenBuyView}
+              selectedUser={selectedUser}
+              setSelectedUser={setSelectedUser}
             />
           </ListingMain>
         </ListingContent>

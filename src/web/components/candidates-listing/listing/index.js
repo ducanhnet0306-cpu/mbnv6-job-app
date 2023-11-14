@@ -34,7 +34,9 @@ const CandidateListing = ({
   similar = [],
   isEmpty,
   openBuyView,
-  setOpenBuyView
+  setOpenBuyView,
+  selectedUser,
+  setSelectedUser
 }) => {
   loadFavoriteCandidates();
 
@@ -44,7 +46,6 @@ const CandidateListing = ({
     }
   } = useAppContext();
 
-  const [candidateId, setCandidateId] = useState();
   const [isOpenDetail, setIsOpenDetail] = useState(false);
 
   useEffect(() => {
@@ -53,10 +54,13 @@ const CandidateListing = ({
     }
   }, [authorized]);
 
-  const openDetail = item => {
-    setCandidateId(item.user_id);
-    setIsOpenDetail(true);
-  };
+  useEffect(() => {
+    if (selectedUser) {
+      setIsOpenDetail(true);
+    } else {
+      setIsOpenDetail(false);
+    }
+  }, [selectedUser]);
 
   const nextTotal = total - items?.length;
 
@@ -80,7 +84,8 @@ const CandidateListing = ({
                     item={item}
                     citiesConfig={citiesConfig}
                     jobTypes={jobFilterConfig?.job_types}
-                    openDetail={openDetail}
+                    openDetail={setSelectedUser}
+                    selected={item.user_id === selectedUser?.user_id}
                   />
                 ))}
               </CandidateList>
@@ -102,7 +107,8 @@ const CandidateListing = ({
             isEmpty={isEmpty}
             onBuyView={onBuyView}
             authorized={authorized}
-            openDetail={openDetail}
+            openDetail={setSelectedUser}
+            selectedUserId={selectedUser?.user_id}
           />
         </CandidateListWrapper>
 
@@ -113,7 +119,7 @@ const CandidateListing = ({
             authorized={authorized}
             onClose={() => setIsOpenDetail(false)}
             totalView={totalView}
-            user_id={candidateId}
+            user_id={selectedUser?.user_id}
             onReload={() => getTotalView()}
           />
         )}
@@ -141,7 +147,7 @@ const CandidateListing = ({
           authorized={authorized}
           onClose={() => setIsOpenDetail(false)}
           totalView={totalView}
-          user_id={candidateId}
+          user_id={selectedUser?.user_id}
           onReload={() => getTotalView()}
         />
       )}

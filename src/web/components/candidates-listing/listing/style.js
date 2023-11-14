@@ -129,6 +129,13 @@ const CandidateCardWrapper = styled.div`
   position: relative;
   cursor: pointer;
 
+  ${device.up.lg`
+    &.active {
+      border: solid 1px var(--default);
+      border-left-width: 2px;
+    }
+  `}
+
   &:hover {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
   }
@@ -331,7 +338,13 @@ const LocationAndUpdated = ({ location, updated }) => (
   </LocationAndUpdatedWrapper>
 );
 
-export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
+export const CandidateItem = ({
+  item,
+  citiesConfig,
+  jobTypes,
+  openDetail,
+  selected
+}) => {
   const getJobName = id => jobTypes.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
@@ -339,7 +352,7 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
 
   return (
     <>
-      <CandidateCardWrapper>
+      <CandidateCardWrapper className={selected ? 'active' : ''}>
         <DesktopWrapper>
           <Cover>
             <img className="avatar" src={avatar} alt="avatar" />

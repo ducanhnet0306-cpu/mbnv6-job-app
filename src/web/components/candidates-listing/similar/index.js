@@ -33,7 +33,8 @@ const CandidateSimilar = ({
   citiesConfig,
   jobConfig,
   title,
-  openDetail
+  openDetail,
+  selectedUserId
 }) => {
   return (
     <>
@@ -49,6 +50,7 @@ const CandidateSimilar = ({
                   citiesConfig={citiesConfig}
                   jobTypes={jobConfig?.job_types}
                   openDetail={openDetail}
+                  selected={selectedUserId === item.user_id}
                 />
               ))}
             </CandidateList>
