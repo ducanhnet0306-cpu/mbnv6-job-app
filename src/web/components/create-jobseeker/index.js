@@ -618,7 +618,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
-          maxOption={itemActive.isMaxOptions}
+          maxOption={itemActive.maxOptions}
         />
       )}
 

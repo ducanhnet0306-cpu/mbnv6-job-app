@@ -73,7 +73,7 @@ export const editInfoConfig = [
         multiple: true,
         dataSources: { from: 'job_config', name: 'job_types' },
         message: 'ngành nghề bạn quan tâm',
-        isMaxOptions: 5
+        maxOptions: 5
       },
       {
         id: 2,

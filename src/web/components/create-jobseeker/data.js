@@ -74,7 +74,7 @@ export const createJobseekerConfig = [
           },
           message: 'ngành nghề bạn quan tâm',
           multiple: true,
-          isMaxOptions: 5
+          maxOptions: 5
         },
         {
           id: 3,
