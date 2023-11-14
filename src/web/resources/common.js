@@ -13,7 +13,7 @@ export const Resources = {
   images: {
     staticUrl: staticUrl,
     og_image: staticUrl + '/images/mbn-og-image.png',
-    defaultAvatar: staticUrl + '/images/avatar-default.png',
+    defaultAvatar: staticUrl + '/images/potential-candidate-avatar.png',
     defaultThumb: '/images/category-2.png',
     defaultCompany: '/icons/default-company.svg'
   },

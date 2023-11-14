@@ -132,7 +132,7 @@ const CandidateCardWrapper = styled.div`
   `}
 `;
 
-const Cover = styled.div`
+export const Cover = styled.div`
   width: 100px;
   height: 100px;
   position: relative;

@@ -41,6 +41,7 @@ import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
 import { CompanyName } from '@/components/candidate-detail/style';
 import { ModalFooter } from '@/components/common/modal';
+import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
 
 const status = [
   {
@@ -255,7 +256,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       <WrapperCandidate className="mb-scroll-y">
         <CandidateInfoWrapper>
           <ImageWrapper>
-            <img src={avatar} alt="" />
+            <img src={avatar} className="avatar" alt="" />
+
+            {candidateDetail.jobseeker?.is_satisfied && (
+              <GoodCandidateBadge>
+                <img src="/icons/good-candidate.svg" />
+                <span>Hồ sơ tốt</span>
+              </GoodCandidateBadge>
+            )}
           </ImageWrapper>
 
           <CandidateInfo>
@@ -264,7 +272,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             <RenderDate
               item={candidateDetail.jobseeker}
               location={location}
-              isFillIcon={false}
+              isFillIcon={true}
             />
           </CandidateInfo>
         </CandidateInfoWrapper>
