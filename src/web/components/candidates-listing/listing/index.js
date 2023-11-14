@@ -101,6 +101,7 @@ const CandidateListing = ({
         isEmpty={isEmpty}
         onBuyView={onBuyView}
         authorized={authorized}
+        openDetail={openDetail}
       />
 
       {openBuyView && (

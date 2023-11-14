@@ -2,6 +2,7 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
+import queryString from 'query-string';
 import { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
@@ -157,12 +158,12 @@ export const ModalCities = props => {
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={params.city_id == item.id && 'active'}>
+              <Content className={watch('city_id') == item.id && 'active'}>
                 {item.name}
               </Content>
 
               <ImageTickBlue
-                className={params.city_id == item.id && 'active'}
+                className={watch('city_id') == item.id && 'active'}
               />
             </ImageWrapper>
 
@@ -182,7 +183,8 @@ export const ModalDistricts = props => {
     setValueDistrict,
     setValue,
     params,
-    watch
+    watch,
+    citiesConfig
   } = props;
 
   const [listing, setListing] = useState(districts);
@@ -192,6 +194,21 @@ export const ModalDistricts = props => {
       setListing(districts);
     }
   }, [districts]);
+
+  useEffect(() => {
+    const { city_id } = queryString.parse(location.hash, {
+      parseNumbers: true
+    });
+    if (city_id) {
+      const districts = [{ id: 0, name: 'Tất cả quận/ huyện' }];
+      const districtIds = citiesConfig[city_id]?.childs || [];
+      districtIds.forEach(districtId => {
+        districts.push(citiesConfig[districtId]);
+      });
+
+      setListing(districts);
+    }
+  }, []);
 
   const search = e => {
     const keyword = removeAccents(e.target.value);
@@ -230,12 +247,12 @@ export const ModalDistricts = props => {
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={params.district_id == item.id && 'active'}>
+              <Content className={watch('district_id') == item.id && 'active'}>
                 {item.name}
               </Content>
 
               <ImageTickBlue
-                className={params.district_id == item.id && 'active'}
+                className={watch('district_id') == item.id && 'active'}
               />
             </ImageWrapper>
 

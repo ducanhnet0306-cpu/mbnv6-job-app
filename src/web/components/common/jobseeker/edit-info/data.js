@@ -8,6 +8,14 @@ export const editInfoConfig = [
     block: 'information',
     items: [
       {
+        id: 10,
+        label: 'Thêm ảnh đại diện',
+        input_type: 'upload',
+        is_required: false,
+        name: 'avatar',
+        satisfiedRequired: true
+      },
+      {
         id: 1,
         label: 'Họ và tên',
         input_type: 'text',
@@ -64,32 +72,35 @@ export const editInfoConfig = [
         name: 'job_types',
         multiple: true,
         dataSources: { from: 'job_config', name: 'job_types' },
-        message: 'ngành nghề bạn quan tâm'
+        message: 'ngành nghề bạn quan tâm',
+        maxOptions: 5
       },
       {
         id: 2,
         label: 'Khu vực muốn làm việc',
         input_type: 'location',
-        is_required: true,
+        is_required: false,
         name: 'locations',
         multiple: true,
-        message: 'khu vực muốn làm việc'
+        message: 'khu vực muốn làm việc',
+        satisfiedRequired: true
       },
       {
         id: 3,
         label: 'Loại hình công việc',
         input_type: 'option_api',
-        is_required: true,
+        is_required: false,
         name: 'contract_type',
         dataSources: { from: 'job_config', name: 'job_contract_type' },
-        message: 'loại hình công việc'
+        message: 'loại hình công việc',
+        satisfiedRequired: true
       },
       {
         id: 4,
         specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
         label: 'Lương kỳ vọng',
         input_type: 'number',
-        is_required: true,
+        is_required: false,
         name: 'salary'
       },
       {
@@ -103,7 +114,8 @@ export const editInfoConfig = [
         dataSources: {
           from: Constant.dataSources.job_config,
           name: 'benefits'
-        }
+        },
+        satisfiedRequired: true
       },
       {
         id: 6,
@@ -163,7 +175,8 @@ export const editInfoConfig = [
         is_required: false,
         name: 'skills',
         max_length: 2000,
-        is_max_length: true
+        is_max_length: true,
+        satisfiedRequired: true
       },
       {
         id: 11,

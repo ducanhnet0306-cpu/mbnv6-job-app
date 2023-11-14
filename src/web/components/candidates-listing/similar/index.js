@@ -35,7 +35,8 @@ const CandidateSimilar = ({
   title,
   isEmpty,
   onBuyView,
-  authorized
+  authorized,
+  openDetail
 }) => {
   return (
     <>
@@ -53,6 +54,7 @@ const CandidateSimilar = ({
                   item={item}
                   citiesConfig={citiesConfig}
                   jobTypes={jobConfig?.job_types}
+                  openDetail={openDetail}
                 />
               ))}
             </CandidateList>

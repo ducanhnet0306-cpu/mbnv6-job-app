@@ -3,8 +3,10 @@ import {
   ErrorSpan,
   Input,
   InputPlaceholder,
+  StyledInput,
+  SpecialLabel,
   InputWrapper,
-  SpecialLabel
+  SatisfiedRequired
 } from './style';
 import { commonValidations } from '@/utils/validation';
 import PropTypes from 'prop-types';
@@ -45,7 +47,7 @@ const InputText = props => {
   };
 
   return (
-    <>
+    <div>
       {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
 
       <Controller
@@ -54,28 +56,32 @@ const InputText = props => {
         defaultValue=""
         rules={commonValidations(item)}
         render={({ field }) => (
-          <InputWrapper
-            focused={focused}
-            aria-invalid={!!errors[item.name]}
-            id={item.name}
-          >
-            <InputPlaceholder
-              isShow={showPlaceholder(field.value)}
+          <InputWrapper>
+            <StyledInput
               focused={focused}
+              aria-invalid={!!errors[item.name]}
+              id={item.name}
             >
-              {showPlaceholder(field.value)
-                ? item.placeholder || item.label
-                : item.label}
-              {showRequired && item.is_required && <span>*</span>}
-            </InputPlaceholder>
-            <Input
-              {...field}
-              onBlur={() => setFocused(false)}
-              onFocus={() => setFocused(true)}
-              maxLength={item.max_length}
-              disabled={getDisabled(field.value)}
-              onKeyDown={onKeyDown}
-            />
+              <InputPlaceholder
+                isShow={showPlaceholder(field.value)}
+                focused={focused}
+              >
+                {showPlaceholder(field.value)
+                  ? item.placeholder || item.label
+                  : item.label}
+                {showRequired && item.is_required && <span>*</span>}
+              </InputPlaceholder>
+              <Input
+                {...field}
+                onBlur={() => setFocused(false)}
+                onFocus={() => setFocused(true)}
+                maxLength={item.max_length}
+                disabled={getDisabled(field.value)}
+                onKeyDown={onKeyDown}
+              />
+            </StyledInput>
+
+            {item.satisfiedRequired && <SatisfiedRequired />}
 
             {errors[item.name] && (
               <ErrorSpan>{errors[item.name].message}</ErrorSpan>
@@ -83,7 +89,7 @@ const InputText = props => {
           </InputWrapper>
         )}
       />
-    </>
+    </div>
   );
 };
 

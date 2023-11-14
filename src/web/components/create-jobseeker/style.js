@@ -124,6 +124,8 @@ export const StepButtonWrapper = styled.div`
   bottom: 0;
   background-color: #fff;
   z-index: 2;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
 
   ${device.down.md`
     position: fixed;
@@ -149,14 +151,41 @@ export const StepUploadButtonWrapper = styled.div`
   `}
 `;
 
-export const GroupWrapper = styled.div`
+export const LabelGroup = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
   h3.label {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
     color: #000;
-    margin-bottom: 8px;
   }
+`;
+
+export const ButtonAdd = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  border: 1px solid #084ab9;
+  padding: 3px 12px;
+  cursor: pointer;
+
+  .label {
+    color: #084ab9;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+`;
+
+export const LineHRDot = styled.div`
+  border-bottom: 1px dashed #b1b3b5;
+  width: 291px;
+  margin: 24px auto;
 `;
 
 export const SuccessWrapper = styled.div`

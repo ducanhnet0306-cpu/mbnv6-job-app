@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { InputPlaceholder, InputWrapper } from './style';
+import { InputPlaceholder, StyledInput } from './style';
 import { InputSelect } from '../form/input-select';
 
 export const InputDisable = props => {
@@ -13,13 +13,13 @@ export const InputDisable = props => {
 
   return (
     <>
-      <InputWrapper isDisable={true} className="disable">
+      <StyledInput isDisable={true} className="disable">
         <InputPlaceholder isShow={true} focused={false} isDisable={true}>
           {item.label}
           {item.is_required && <span>*</span>}
         </InputPlaceholder>
         <InputSelect value={jobType?.name} isDisable={true} arrowDown={true} />
-      </InputWrapper>
+      </StyledInput>
     </>
   );
 };

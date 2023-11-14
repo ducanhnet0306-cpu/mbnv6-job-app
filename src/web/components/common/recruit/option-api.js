@@ -1,4 +1,10 @@
-import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
+import {
+  ErrorSpan,
+  InputPlaceholder,
+  StyledInput,
+  SatisfiedRequired,
+  InputWrapper
+} from './style';
 import { InputSelect } from '../form/input-select';
 import { validationsPostings } from '@/utils/validation';
 import Tooltip from '../tooltip';
@@ -32,27 +38,35 @@ export const OptionApi = props => {
   return (
     <div>
       <Tooltip title={item.tooltip}>
-        <InputWrapper error={!!errors?.[item.name]}>
-          <InputPlaceholder isShow={value != ''} error={!!errors?.[item.name]}>
-            {item.label}
-            {item.is_required && <span>*</span>}
-          </InputPlaceholder>
-          <InputSelect
-            value={value}
-            handleClick={() => openOptions(item)}
-            arrowDown={true}
-          />
+        <InputWrapper>
+          <StyledInput error={!!errors?.[item.name]}>
+            <InputPlaceholder
+              isShow={value != ''}
+              error={!!errors?.[item.name]}
+            >
+              {item.label}
+              {item.is_required && <span>*</span>}
+            </InputPlaceholder>
+
+            <InputSelect
+              value={value}
+              handleClick={() => openOptions(item)}
+              arrowDown={true}
+            />
+
+            <input
+              {...register(item.name, {
+                ...validationsPostings(item, value)
+              })}
+              type="hidden"
+            />
+          </StyledInput>
+
+          {item.satisfiedRequired && <SatisfiedRequired />}
 
           {errors?.[item.name] && (
             <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
           )}
-
-          <input
-            {...register(item.name, {
-              ...validationsPostings(item, value)
-            })}
-            type="hidden"
-          />
         </InputWrapper>
       </Tooltip>
     </div>
