@@ -17,7 +17,9 @@ import ModalCandidateLocation from './modals/location-modal';
 import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
 import CandidatesSubFilter from './modals/sub-modal';
-import queryString from 'query-string';
+import { useAppContext } from '@/context';
+
+const fieldRender = ['job_types'];
 
 const settings = {
   dots: false,
@@ -63,6 +65,14 @@ const CandidatesFilter = props => {
     mode: 'onBlur'
   });
 
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const { job_types } = params;
+
   const [currentItem, setCurrentItem] = useState();
   const [itemLocation, setItemLocation] = useState();
   const [active, setActive] = useState(false);
@@ -104,9 +114,29 @@ const CandidatesFilter = props => {
         key={id}
         item={item}
         handleCLick={() => openModalLocation(item)}
-        valueInputLocation={valueInputLocation}
+        value={valueInputLocation}
+        defaultValue="Toàn quốc"
+        title="Địa điểm:"
+        icon="/icons/location-icon.svg"
       />
     );
+  });
+
+  const filterJobItem = candidatesFilter.map(ele => {
+    const jobTypeName = jobConfig[ele.name]?.find(v => v.id == job_types)?.name;
+    if (fieldRender.includes(ele.name)) {
+      return (
+        <FilterSub
+          key={ele.id}
+          item={ele}
+          handleCLick={() => openSubModal(ele)}
+          value={jobTypeName}
+          title="Ngành nghề:"
+          defaultValue="Tất cả"
+          icon="/icons/job-icon-grey.svg"
+        />
+      );
+    }
   });
 
   const selectedFilter = Object.entries(params).map(([key, value]) => {
@@ -120,6 +150,12 @@ const CandidatesFilter = props => {
 
     if (!find) {
       return null;
+    }
+
+    if (!isMobile) {
+      if (item.name == 'job_types') {
+        return null;
+      }
     }
 
     return (
@@ -154,6 +190,7 @@ const CandidatesFilter = props => {
             <FilterLeft>
               <FilterMainCandidate handleClick={openModal} count={getCount()} />
               {filterLocationItem}
+              {!isMobile && filterJobItem}
             </FilterLeft>
 
             <FilterRight>

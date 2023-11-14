@@ -50,8 +50,8 @@ const FilterSubContent = styled.div`
   }
 `;
 
-const LocationIcon = styled.div`
-  background: url('/icons/location-icon.svg') center center no-repeat;
+const Icon = styled.div`
+  background: url(${props => props.icon}) center center no-repeat;
   width: 20px;
   height: 20px;
 `;
@@ -63,17 +63,15 @@ const ArrowDown = styled.div`
 `;
 
 export const FilterSub = props => {
-  const { handleCLick, valueInputLocation } = props;
+  const { handleCLick, value, title, defaultValue, icon } = props;
 
   return (
     <>
       <FilterSubWrapper onClick={handleCLick}>
         <FilterSubContent>
-          <LocationIcon />
-          <span className="title">Địa điểm: </span>
-          <span className="content">
-            {valueInputLocation ? valueInputLocation : 'Toàn quốc'}
-          </span>
+          <Icon icon={icon} />
+          <span className="title">{title}</span>
+          <span className="content">{value ? value : defaultValue}</span>
         </FilterSubContent>
 
         <ArrowDown />

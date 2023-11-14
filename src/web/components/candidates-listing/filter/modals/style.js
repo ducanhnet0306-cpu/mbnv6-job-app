@@ -15,7 +15,6 @@ import { InputSelect } from '@/components/common/form';
 import Modal from '@/components/common/modal';
 import { ModalCities, ModalDistricts } from './sub-modal/style';
 import { InputItem } from '@/components/common/recruit';
-import { useRouter } from 'next/router';
 import queryString from 'query-string';
 
 const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];
