@@ -86,7 +86,8 @@ const ViewProfile = ({
 
       <ViewProfileContent>
         <Profile>
-          <img alt="avatar" src={avatar} />
+          <img alt="avatar" className="avatar" src={avatar} />
+
           <ProfileInfo>
             <h3 className="name">{jobseeker.full_name}</h3>
             <BadgeWrapper>

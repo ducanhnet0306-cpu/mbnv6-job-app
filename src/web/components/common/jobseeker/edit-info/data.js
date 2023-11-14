@@ -183,30 +183,31 @@ export const editInfoConfig = [
         input_type: 'group',
         label: 'Mô tả việc làm cũ',
         render_condition: { field: 'has_experience', value: true },
+        name: 'experiences',
         items: [
           {
             id: 21,
             label: 'Tên nơi làm việc cũ',
             input_type: 'text',
             is_required: false,
-            name: 'old_company',
+            name: 'company_name',
             max_length: '150',
             is_max_length: true
           },
-          // {
-          //   id: 24,
-          //   input_type: 'range',
-          //   is_required: false,
-          //   name: 'time_work',
-          //   start_date: { name: 'start_date', label: 'Ngày bắt đầu' },
-          //   end_date: { name: 'end_date', label: 'Ngày kết thúc' }
-          // },
+          {
+            id: 24,
+            input_type: 'date_range',
+            is_required: false,
+            name: 'date_range',
+            start_date: { name: 'start_date', label: 'Ngày bắt đầu' },
+            end_date: { name: 'end_date', label: 'Ngày kết thúc' }
+          },
           {
             id: 22,
             label: 'Chức vụ ',
             input_type: 'option_api',
             is_required: false,
-            name: 'old_position',
+            name: 'position',
             dataSources: {
               from: Constant.dataSources.job_config,
               name: 'jobseeker_position'
@@ -218,7 +219,7 @@ export const editInfoConfig = [
             label: 'Bạn phụ trách gì ở công việc này?',
             input_type: 'text',
             is_required: false,
-            name: 'old_job_description',
+            name: 'description',
             max_length: '200',
             is_max_length: true
           }
