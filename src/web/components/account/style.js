@@ -32,6 +32,7 @@ export const AccountContentMain = styled.div`
   `}
   ${device.down.md`
     width: 100%;
+    height: calc(var(--app-height) - 45px - 74px);
   `}
 `;
 
