@@ -22,7 +22,7 @@ const Jobseeker = props => {
   const { categoryConfig, citiesConfig } = props;
   const {
     state: {
-      user: { self },
+      user: { authorized, self },
       common: { isMobile }
     },
     dispatch
@@ -47,9 +47,11 @@ const Jobseeker = props => {
   }, []);
 
   useEffect(() => {
-    getJobSeeker();
-    getJobConfig();
-  }, []);
+    if (authorized) {
+      getJobSeeker();
+      getJobConfig();
+    }
+  }, [authorized]);
 
   useEffect(() => {
     if (self) {
