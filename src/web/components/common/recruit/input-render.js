@@ -165,12 +165,12 @@ export const InputRender = props => {
           phone: <InputPhone {...props} />,
           email: <InputEmail {...props} />,
           option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} {...item} />,
-          radio: <InputRadio {...item} {...props} />,
+          range: <InputRange {...props} />,
+          radio: <InputRadio {...props} />,
           location: <InputLocation {...props} />,
           group: <InputGroup {...props} />,
           number: <InputNumber {...props} />,
-          date_range: <InputDate {...props} {...item} />
+          date_range: <InputDate {...props} />
         }[item.input_type]
       }
     </>

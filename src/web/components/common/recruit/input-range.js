@@ -85,17 +85,9 @@ const propTypes = {
 };
 
 /** Input range, chỉ dùng cho `react-hook-form`. */
-const InputRange = ({
-  from,
-  to,
-  label,
-  control,
-  errors,
-  register,
-  getValues,
-  name,
-  message
-}) => {
+const InputRange = ({ control, errors, register, getValues, item }) => {
+  const { from, to, label, name, message } = item;
+
   const [focusMin, setFocusMin] = useState(false);
   const [focusMax, setFocusMax] = useState(false);
 
