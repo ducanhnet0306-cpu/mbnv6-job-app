@@ -8,23 +8,12 @@ import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
 import { ModalConfirmQuit } from './sub-modal/confirm-quit';
 import { AddEmailModal, AddPhoneModal } from './sub-modal/validate-candidate';
-import {
-  InputArea,
-  InputDisable,
-  InputItem,
-  InputOption,
-  InputRadio,
-  InputRange,
-  InputText,
-  InputValidate,
-  OptionApi
-} from '../common/recruit';
 import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
 import { Button, ButtonVariant } from '../common/form';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
-import InputNumber from '../common/recruit/input-number';
+import { InputRender } from '../common/recruit/input-render';
 
 const ModalContentWrapper = styled.div`
   ${device.down.lg`
@@ -70,103 +59,11 @@ export const BlockDetail = styled.div`
   }
 `;
 
-export const InputRender = props => {
-  const { item, jobConfig, getValues, setValue, detail } = props;
-
-  const valueForm = getValues(item?.name);
-  const [inputValue, setInputValue] = useState('');
-  const [jobType, setJobType] = useState({});
-
-  //** Effects */
-  useEffect(() => {
-    if (valueForm) {
-      getValue(valueForm);
-    }
-  }, [valueForm]);
-
-  useEffect(() => {
-    if (jobConfig) {
-      if (item?.input_type == Constant.input_type.disable) {
-        let itemFind = jobConfig.job_types?.find(
-          ele => ele.id == detail.job_types
-        );
-
-        if (itemFind) {
-          setJobType(itemFind);
-        }
-      }
-    }
-  }, [item, jobConfig]);
-
-  //** Functions */
-  const getValue = data => {
-    if (
-      item?.input_type == Constant.input_type.option ||
-      item?.input_type == Constant.input_type.select
-    ) {
-      let valueFind;
-      if (item?.name == Constant.input_name.birth_year) {
-        valueFind = item.options.find(ele => ele.id == data);
-      } else {
-        valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
-      }
-      setInputValue(valueFind && valueFind.name);
-    } else if (item?.input_type === Constant.input_type.option_api) {
-      if (item.dataSources?.from === 'job_config') {
-        const options = jobConfig[item.dataSources.name] || [];
-        let value = options.find(ele => ele.id == valueForm);
-        setInputValue(value?.name || '');
-      }
-    } else {
-      setInputValue(data);
-    }
-  };
-
-  return (
-    <>
-      {
-        {
-          text: (
-            <InputText
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          option: (
-            <InputOption
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-              valueForm={valueForm}
-            />
-          ),
-          item: (
-            <InputItem
-              {...props}
-              valueForm={valueForm}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          disable: <InputDisable {...props} jobType={jobType} />,
-          textarea: (
-            <InputArea
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          validate: <InputValidate {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} {...item} control={props.control} />,
-          radio: <InputRadio {...props} {...item} />,
-          number: <InputNumber {...props} />
-        }[item?.input_type]
-      }
-    </>
-  );
-};
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
 
 const MessageWrapper = styled.div`
   p {
@@ -216,8 +113,14 @@ const JobApplyInfo = props => {
     clearErrors,
     register,
     control,
+    watch,
     formState: { errors }
-  } = useForm({ mode: 'onBlur' });
+  } = useForm({
+    mode: 'onBlur',
+    defaultValues: { job_types: detail.job_types }
+  });
+
+  console.log('watch() :>> ', watch());
 
   useEffect(() => {
     const uid = storage.getCache(Constant.storageKey.uid);
@@ -290,27 +193,31 @@ const JobApplyInfo = props => {
             autoComplete="off"
             id="my-form"
           >
-            {applyJobConfig.map(ele => (
-              <BlockDetail key={ele.id}>
-                <h3 className="label">{ele.label}</h3>
-                {ele.items.map(item => (
-                  <InputRender
-                    key={item.id}
-                    item={item}
-                    errors={errors}
-                    setValue={setValue}
-                    getValues={getValues}
-                    clearErrors={clearErrors}
-                    register={register}
-                    openOptions={openOptions}
-                    openValidate={openValidate}
-                    jobConfig={jobConfig}
-                    detail={detail}
-                    control={control}
-                  />
-                ))}
-              </BlockDetail>
-            ))}
+            <Stack>
+              {applyJobConfig.map(ele => (
+                <BlockDetail key={ele.id}>
+                  <h3 className="label">{ele.label}</h3>
+                  <Stack>
+                    {ele.items.map(item => (
+                      <InputRender
+                        key={item.id}
+                        item={item}
+                        errors={errors}
+                        setValue={setValue}
+                        getValues={getValues}
+                        clearErrors={clearErrors}
+                        register={register}
+                        openOptions={openOptions}
+                        openValidate={openValidate}
+                        jobConfig={jobConfig}
+                        detail={detail}
+                        control={control}
+                      />
+                    ))}
+                  </Stack>
+                </BlockDetail>
+              ))}
+            </Stack>
           </form>
         </ModalInputWrapper>
 

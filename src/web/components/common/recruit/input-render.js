@@ -13,6 +13,7 @@ import { InputArea } from './input-textarea';
 import { OptionApi } from './option-api';
 import { useFieldArray } from 'react-hook-form';
 import { Fragment, useEffect } from 'react';
+import { InputValidate } from './input-validate';
 
 export const LabelGroup = styled.div`
   display: flex;
@@ -170,7 +171,8 @@ export const InputRender = props => {
           location: <InputLocation {...props} />,
           group: <InputGroup {...props} />,
           number: <InputNumber {...props} />,
-          date_range: <InputDate {...props} />
+          date_range: <InputDate {...props} />,
+          validate: <InputValidate {...props} />
         }[item.input_type]
       }
     </>
