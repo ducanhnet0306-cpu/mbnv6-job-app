@@ -1,6 +1,6 @@
 import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
   CallButton,
   CandidateDetailWrapper,
@@ -205,10 +205,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     return item;
   };
 
-  const getPosition = name => {
-    let item = jobConfig[name]?.find(
-      ele => ele.id == candidateDetail.jobseeker?.old_position
-    )?.name;
+  const getPosition = (name, value) => {
+    let item = jobConfig[name]?.find(ele => ele.id == value)?.name;
     return item;
   };
 
@@ -470,53 +468,48 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                   <LineHR />
                 </InfoDetailItemWrapper>
               )}
+              {candidateDetail.jobseeker?.experiences &&
+                candidateDetail.jobseeker?.experiences.map((item, index) => (
+                  <Fragment key={index}>
+                    <InfoDetailItemWrapper>
+                      <CompanyName>
+                        {index + 1}. {item.company_name}
+                      </CompanyName>
 
-              {candidateDetail.jobseeker?.old_company && (
-                <InfoDetailItemWrapper>
-                  <CompanyName>
-                    {candidateDetail.jobseeker?.old_company}
-                  </CompanyName>
+                      <InfoTitleWrapper>
+                        <span className="title">Thời gian làm việc</span>
+                      </InfoTitleWrapper>
+                      <InfoContent>
+                        <span className="content">
+                          {item.start_date.slice(3)} - {item.end_date.slice(3)}
+                        </span>
+                      </InfoContent>
+                      <LineHR />
+                    </InfoDetailItemWrapper>
 
-                  {/** Tạm thời đóng do chưa có trường [Thời gian làm việc] ở BE */}
-                  {/* <InfoTitleWrapper>
-                  <span className="title">Thời gian làm việc</span>
-                </InfoTitleWrapper>
-                <InfoContent>
-                  <span className="content">
-                    {detailRecruiter.jobseeker?.benefits}
-                  </span>
-                </InfoContent>
-                <LineHR /> */}
-                </InfoDetailItemWrapper>
-              )}
+                    <InfoDetailItemWrapper>
+                      <InfoTitleWrapper>
+                        <span className="title">Chức vụ</span>
+                      </InfoTitleWrapper>
+                      <InfoContent>
+                        <span className="content">
+                          {getPosition('jobseeker_position', item.position)}
+                        </span>
+                      </InfoContent>
+                      <LineHR />
+                    </InfoDetailItemWrapper>
 
-              {candidateDetail.jobseeker?.old_position && (
-                <InfoDetailItemWrapper>
-                  <InfoTitleWrapper>
-                    <span className="title">Chức vụ</span>
-                  </InfoTitleWrapper>
-                  <InfoContent>
-                    <span className="content">
-                      {getPosition('jobseeker_position')}
-                    </span>
-                  </InfoContent>
-                  <LineHR />
-                </InfoDetailItemWrapper>
-              )}
-
-              {candidateDetail.jobseeker?.old_job_description && (
-                <InfoDetailItemWrapper>
-                  <InfoTitleWrapper>
-                    <span className="title">Công việc phụ trách chính</span>
-                  </InfoTitleWrapper>
-                  <InfoContent>
-                    <span className="content">
-                      {candidateDetail.jobseeker?.old_job_description}
-                    </span>
-                  </InfoContent>
-                  <LineHR />
-                </InfoDetailItemWrapper>
-              )}
+                    <InfoDetailItemWrapper>
+                      <InfoTitleWrapper>
+                        <span className="title">Công việc phụ trách chính</span>
+                      </InfoTitleWrapper>
+                      <InfoContent>
+                        <span className="content">{item.description}</span>
+                      </InfoContent>
+                      <LineHR />
+                    </InfoDetailItemWrapper>
+                  </Fragment>
+                ))}
             </InfoDetailWrapper>
           </>
         )}

@@ -5,7 +5,6 @@ import {
   getCandidateStatus,
   numberWithDots,
   readSalary,
-  salaryFormat,
   toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
@@ -758,20 +757,34 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
             {detail.has_experience && (
               <>
-                {detail.old_company && (
-                  <CompanyName>{detail.old_company}</CompanyName>
-                )}
+                {detail.experiences &&
+                  detail.experiences.map((item, index) => (
+                    <Fragment key={index}>
+                      <CompanyName>
+                        {index + 1}. {item.company_name}
+                      </CompanyName>
 
-                {old_position && (
-                  <TextDisplay label="Chức vụ" value={old_position} />
-                )}
+                      <TextDisplay
+                        label="Thời gian làm việc"
+                        value={`${item.start_date.slice(
+                          3
+                        )} - ${item.end_date.slice(3)}`}
+                      />
 
-                {detail.old_job_description && (
-                  <TextDisplay
-                    label="Công việc phụ trách chính"
-                    value={detail.old_job_description}
-                  />
-                )}
+                      <TextDisplay
+                        label="Chức vụ"
+                        value={getJobConfigValue(
+                          'jobseeker_position',
+                          item.position
+                        )}
+                      />
+
+                      <TextDisplay
+                        label="Công việc phụ trách chính"
+                        value={item.description}
+                      />
+                    </Fragment>
+                  ))}
               </>
             )}
           </RightColumnContent>
