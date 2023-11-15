@@ -105,7 +105,6 @@ export const IconActiveAll = styled.div`
 export const InputLocation = ({
   errors,
   item,
-
   control,
   register,
   citiesConfig,

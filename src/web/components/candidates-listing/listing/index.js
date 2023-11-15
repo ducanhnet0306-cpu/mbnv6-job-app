@@ -4,7 +4,10 @@ import {
   CandidateList,
   CandidateListWrapper,
   CandidateListingWrapper,
-  CandidateTotalView
+  CandidateTotalView,
+  ListingTitleWrapper,
+  SimilarTitle,
+  StyledCandidateListing
 } from './style';
 import { ViewMoreButton } from '@/components/common/form';
 import { numberWithDots } from '@/utils/common';
@@ -12,11 +15,10 @@ import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
 import CandidateSimilar from '../similar';
 import ClassifiedNote from '@/components/listing/note';
-import Modal from '@/components/common/modal';
-import ModalDetail from '../modal-detail';
 import { loadFavoriteCandidates } from '@/utils/favorites';
+import ModalDetail from '../modal-detail';
 import { useAppContext } from '@/context';
-import Popup, { PopupType } from '@/components/common/popup';
+import SidebarDetail from '../sidebar-detail';
 
 const CandidateListing = ({
   authorized,
@@ -34,16 +36,18 @@ const CandidateListing = ({
   similar = [],
   isEmpty,
   openBuyView,
-  setOpenBuyView
+  setOpenBuyView,
+  selectedUser,
+  setSelectedUser
 }) => {
   loadFavoriteCandidates();
+
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const [candidateId, setCandidateId] = useState();
   const [isOpenDetail, setIsOpenDetail] = useState(false);
 
   useEffect(() => {
@@ -52,57 +56,82 @@ const CandidateListing = ({
     }
   }, [authorized]);
 
-  const openDetail = item => {
-    setCandidateId(item.user_id);
-    setIsOpenDetail(true);
-  };
+  useEffect(() => {
+    if (selectedUser) {
+      setIsOpenDetail(true);
+    } else {
+      setIsOpenDetail(false);
+    }
+  }, [selectedUser]);
 
   const nextTotal = total - items?.length;
 
   return (
-    <>
-      <>
-        {isEmpty ? (
-          <ClassifiedNote status="empty" />
-        ) : (
-          <CandidateListingWrapper isEmpty={similar.length == 0}>
-            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+    <div>
+      <ListingTitleWrapper>
+        <h2>Danh sách ứng viên</h2>
+        <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+      </ListingTitleWrapper>
 
-            <CandidateListWrapper>
-              <CandidateList>
-                {items?.map(item => (
-                  <CandidateItem
-                    key={item.user_id}
-                    item={item}
-                    citiesConfig={citiesConfig}
-                    jobTypes={jobFilterConfig?.job_types}
-                    openDetail={openDetail}
-                  />
-                ))}
-              </CandidateList>
-            </CandidateListWrapper>
+      {isEmpty && <ClassifiedNote status="empty" />}
 
-            {nextTotal > 0 && (
-              <ViewMoreButton onClick={onViewMore}>
-                {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
-                <img src="/icons/arrow-right-green.svg" />
-              </ViewMoreButton>
-            )}
-          </CandidateListingWrapper>
+      <CandidateListingWrapper isEmpty={similar.length == 0}>
+        {isEmpty && similar?.length > 0 && (
+          <SimilarTitle>Hồ sơ tương tự</SimilarTitle>
         )}
-      </>
 
-      <CandidateSimilar
-        similar={similar}
-        citiesConfig={citiesConfig}
-        jobConfig={jobFilterConfig}
-        totalView={0}
-        title="Hồ sơ tương tự"
-        isEmpty={isEmpty}
-        onBuyView={onBuyView}
-        authorized={authorized}
-        openDetail={openDetail}
-      />
+        <StyledCandidateListing>
+          <CandidateListWrapper>
+            {!isEmpty && (
+              <>
+                <CandidateList>
+                  {items?.map(item => (
+                    <CandidateItem
+                      key={item.user_id}
+                      item={item}
+                      citiesConfig={citiesConfig}
+                      jobTypes={jobFilterConfig?.job_types}
+                      openDetail={setSelectedUser}
+                      selected={item.user_id === selectedUser?.user_id}
+                    />
+                  ))}
+                </CandidateList>
+
+                {nextTotal > 0 && (
+                  <ViewMoreButton onClick={onViewMore}>
+                    {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
+                    <img src="/icons/arrow-right-green.svg" />
+                  </ViewMoreButton>
+                )}
+              </>
+            )}
+
+            <CandidateSimilar
+              similar={similar}
+              citiesConfig={citiesConfig}
+              jobConfig={jobFilterConfig}
+              isEmpty={isEmpty}
+              onBuyView={onBuyView}
+              authorized={authorized}
+              openDetail={setSelectedUser}
+              selectedUserId={selectedUser?.user_id}
+              isListingEmpty={isEmpty}
+            />
+          </CandidateListWrapper>
+
+          {!isMobile && isOpenDetail && (
+            <SidebarDetail
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              authorized={authorized}
+              onClose={() => setIsOpenDetail(false)}
+              totalView={totalView}
+              user_id={selectedUser?.user_id}
+              onReload={() => getTotalView()}
+            />
+          )}
+        </StyledCandidateListing>
+      </CandidateListingWrapper>
 
       {openBuyView && (
         <BuyViewModal
@@ -119,18 +148,18 @@ const CandidateListing = ({
         />
       )}
 
-      {isOpenDetail && (
+      {isMobile && isOpenDetail && (
         <ModalDetail
           citiesConfig={citiesConfig}
           jobConfig={jobConfig}
           authorized={authorized}
           onClose={() => setIsOpenDetail(false)}
           totalView={totalView}
-          user_id={candidateId}
+          user_id={selectedUser?.user_id}
           onReload={() => getTotalView()}
         />
       )}
-    </>
+    </div>
   );
 };
 

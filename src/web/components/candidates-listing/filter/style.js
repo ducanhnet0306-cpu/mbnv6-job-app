@@ -42,16 +42,23 @@ const FilterSubContent = styled.div`
     font-size: 14px;
     line-height: 20px;
     color: #64646d;
+    white-space: nowrap;
   }
 
   .content {
     font-size: 14px;
     line-height: 20px;
+    ${device.up.lg`
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      width: 120px;
+    `}
   }
 `;
 
-const LocationIcon = styled.div`
-  background: url('/icons/location-icon.svg') center center no-repeat;
+const Icon = styled.div`
+  background: url(${props => props.icon}) center center no-repeat;
   width: 20px;
   height: 20px;
 `;
@@ -63,17 +70,15 @@ const ArrowDown = styled.div`
 `;
 
 export const FilterSub = props => {
-  const { handleCLick, valueInputLocation } = props;
+  const { handleCLick, value, title, defaultValue, icon } = props;
 
   return (
     <>
       <FilterSubWrapper onClick={handleCLick}>
         <FilterSubContent>
-          <LocationIcon />
-          <span className="title">Địa điểm: </span>
-          <span className="content">
-            {valueInputLocation ? valueInputLocation : 'Toàn quốc'}
-          </span>
+          <Icon icon={icon} />
+          <span className="title">{title}</span>
+          <span className="content">{value ? value : defaultValue}</span>
         </FilterSubContent>
 
         <ArrowDown />
@@ -192,3 +197,22 @@ export const FilterMainCandidate = props => {
     </>
   );
 };
+
+export const FilterRight = styled.div`
+  width: 100%;
+  max-width: 260px;
+
+  .slick-arrow {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .slick-track {
+    display: flex !important;
+    margin: 0 !important;
+  }
+
+  ${device.down.md`
+    max-width: 542px;
+  `}
+`;

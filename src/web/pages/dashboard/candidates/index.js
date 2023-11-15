@@ -79,7 +79,32 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
     const { keyword } = queryString.parse(location.search);
 
-    setParams({ ...temp, ...queryParams, keyword: keyword });
+    //** queryParams.status_ids khi chọn 1 opt [Trạng thái] thì type of value là number */
+    //** khi chọn trên 1 opt thì type of value của queryParams.status_ids là Array */
+    //** nếu queryParams.status_ids là number thì sẽ đổi thành Array */
+    if (queryParams.status_ids) {
+      if (typeof queryParams.status_ids == 'number') {
+        setParams({
+          ...temp,
+          ...queryParams,
+          keyword: keyword,
+          status_ids: [queryParams.status_ids]
+        });
+      } else {
+        setParams({
+          ...temp,
+          ...queryParams,
+          keyword: keyword,
+          status_ids: queryParams.status_ids
+        });
+      }
+    } else {
+      setParams({
+        ...temp,
+        ...queryParams,
+        keyword: keyword
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -182,9 +207,13 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
               jobConfig={jobConfig}
             />
 
-            <AccountContentMain>
+            <AccountContentMain className="mb-scroll-y">
               <PageSectionGap
-                style={{ margin: '0 auto', maxWidth: 1093, width: '100%' }}
+                style={{
+                  margin: '0 auto',
+                  maxWidth: 1093,
+                  width: '100%'
+                }}
               >
                 <CandidatesContent
                   jobConfig={jobConfig}

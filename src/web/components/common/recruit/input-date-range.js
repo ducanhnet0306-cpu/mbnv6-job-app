@@ -12,7 +12,7 @@ const DateRangeWrapper = styled.div`
 
 const InputDateWrapper = styled.div`
   position: relative;
-  width: 241px;
+  width: 100%;
   border: 1px solid #dadcdf;
   border-radius: 8px;
   height: 51px;
@@ -64,6 +64,8 @@ const DateRangeLabel = styled.div`
   transition: all 0.2s;
 `;
 
+const regexDateFormat = /(0[1-9]|1[0-2])(\/|-)(19|20|30|40)\d{2}/;
+
 export const InputDate = ({
   start_date,
   end_date,
@@ -75,18 +77,14 @@ export const InputDate = ({
 }) => {
   const [focusStartDate, setFocusStartDate] = useState(false);
   const [focusEndDate, setFocusEndDate] = useState(false);
-  const [startDateInputValue, setStartDateInputValue] = useState('');
-  const [endDateInputValue, setEndDateInputValue] = useState('');
 
   const startDate = getValues(start_date.name);
   const endDate = getValues(end_date.name);
 
-  const regexDateFormat = /(0[1-9]|1[0-2])(\/|-)(19|20|30|40)\d{2}/g;
-
   const getValidation = () => {
     const validation = {};
     validation.validate = () => {
-      if (startDateInputValue != '' || endDateInputValue != '') {
+      if (startDate != '' || endDate != '') {
         if (
           !regexDateFormat.test(startDate) ||
           !regexDateFormat.test(endDate)
@@ -96,16 +94,6 @@ export const InputDate = ({
       }
     };
     return validation;
-  };
-
-  const onChangeStartDate = (onChange, e) => {
-    setStartDateInputValue(e.target.value);
-    onChange(e.target.value);
-  };
-
-  const onChangeEndDate = (onChange, e) => {
-    setEndDateInputValue(e.target.value);
-    onChange(e.target.value);
   };
 
   return (
@@ -125,7 +113,7 @@ export const InputDate = ({
                 type="text"
                 value={value}
                 ref={ref}
-                onChange={e => onChangeStartDate(onChange, e)}
+                onChange={onChange}
                 onFocus={() => setFocusStartDate(true)}
                 onBlur={() => setFocusStartDate(false)}
               />
@@ -147,7 +135,7 @@ export const InputDate = ({
                 type="text"
                 value={value}
                 ref={ref}
-                onChange={e => onChangeEndDate(onChange, e)}
+                onChange={onChange}
                 onFocus={() => setFocusEndDate(true)}
                 onBlur={() => setFocusEndDate(false)}
               />

@@ -43,7 +43,13 @@ const FavoriteClassifiedIcon = ({ id, width, height }) => {
   );
 };
 
-const FavoriteCandidateIcon = ({ id, width, height }) => {
+const FavoriteCandidateIcon = ({
+  id,
+  width,
+  height,
+  likedIcon,
+  notLikeIcon
+}) => {
   const {
     state: {
       user: { authorized, favoriteCandidates }
@@ -71,7 +77,11 @@ const FavoriteCandidateIcon = ({ id, width, height }) => {
       height={height}
     >
       <img
-        src={liked ? '/icons/heart-white.svg' : '/icons/heart-outline.svg'}
+        src={
+          liked
+            ? likedIcon || '/icons/heart-white.svg'
+            : notLikeIcon || '/icons/heart-outline.svg'
+        }
         alt="favorite"
       />
     </FavoriteWrapper>

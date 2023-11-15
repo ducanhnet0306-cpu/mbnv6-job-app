@@ -3,7 +3,6 @@ import {
   ButtonWrapper,
   CallButton,
   CandidateContent,
-  CandidateDetailWrapper,
   LeftColumn,
   RightColumn
 } from './style';
@@ -13,9 +12,7 @@ import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
-import { CloseIcon, ModalHeader } from '@/components/job-apply/style';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import { toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';

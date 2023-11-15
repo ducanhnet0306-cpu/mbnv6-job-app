@@ -1,9 +1,8 @@
-import { jobServices, locationServices } from '@/services';
+import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import {
   CallButton,
-  CallButtonWrapper,
   CandidateDetailWrapper,
   HeaderTitle,
   HideMobileView,
@@ -33,14 +32,14 @@ import {
   getCandidateLocationDetail,
   getCandidatesLocation,
   getCandidateStatus,
-  readSalary,
-  salaryFormat
+  readSalary
 } from '@/utils/common';
 import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
 import { CompanyName } from '@/components/candidate-detail/style';
 import { ModalFooter } from '@/components/common/modal';
+import { GoodCandidateBadge } from '../views/style';
 
 const status = [
   {
@@ -255,7 +254,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       <WrapperCandidate className="mb-scroll-y">
         <CandidateInfoWrapper>
           <ImageWrapper>
-            <img src={avatar} alt="" />
+            <img src={avatar} className="avatar" alt="" />
+
+            {candidateDetail.jobseeker?.is_satisfied && (
+              <GoodCandidateBadge>
+                <img src="/icons/good-candidate.svg" />
+                <span>Hồ sơ tốt</span>
+              </GoodCandidateBadge>
+            )}
           </ImageWrapper>
 
           <CandidateInfo>
@@ -264,7 +270,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             <RenderDate
               item={candidateDetail.jobseeker}
               location={location}
-              isFillIcon={false}
+              isFillIcon={true}
             />
           </CandidateInfo>
         </CandidateInfoWrapper>

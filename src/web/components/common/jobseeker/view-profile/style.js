@@ -19,7 +19,6 @@ export const Profile = styled.div`
   align-items: center;
 
   img.avatar {
-    border-radius: 50%;
     width: 80px;
     height: 80px;
   }

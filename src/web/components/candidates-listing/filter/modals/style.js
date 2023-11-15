@@ -15,7 +15,6 @@ import { InputSelect } from '@/components/common/form';
 import Modal from '@/components/common/modal';
 import { ModalCities, ModalDistricts } from './sub-modal/style';
 import { InputItem } from '@/components/common/recruit';
-import { useRouter } from 'next/router';
 import queryString from 'query-string';
 
 const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];
@@ -57,6 +56,12 @@ const ModalFooter = styled.div`
     position: fixed;
     padding: 8px 8px 24px 8px;
   `}
+`;
+
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 `;
 
 const defaultValue = {
@@ -162,7 +167,7 @@ export const ModalFilter = props => {
           autoComplete="off"
           id="candidate-form"
         >
-          {listAll}
+          <Stack>{listAll}</Stack>
         </form>
       </ModalInputWrapper>
 
@@ -182,6 +187,7 @@ export const ModalFilter = props => {
           getValues={getValues}
           itemActive={itemActive}
           clearErrors={clearErrors}
+          reset={reset}
         />
       )}
     </>
@@ -290,19 +296,20 @@ export const ModalLocationFilter = props => {
     const { city_id, district_id } = queryString.parse(location.hash, {
       parseNumbers: true
     });
-
-    if (city_id == 0) {
-      setValueInputLocation('');
-      setValue('city_id', 0);
-      setValue('district_id', '');
-    } else if (city_id && district_id == 0) {
-      setValueInputLocation(citiesConfig[city_id].name);
-      setValue('city_id', city_id);
-      setValue('district_id', '');
-    } else {
-      setValueInputLocation(citiesConfig[district_id].name);
-      setValue('city_id', city_id);
-      setValue('district_id', district_id);
+    if (city_id) {
+      if (city_id == 0) {
+        setValueInputLocation('');
+        setValue('city_id', 0);
+        setValue('district_id', '');
+      } else if (city_id && district_id == 0) {
+        setValueInputLocation(citiesConfig[city_id].name);
+        setValue('city_id', city_id);
+        setValue('district_id', '');
+      } else {
+        setValueInputLocation(citiesConfig[district_id].name);
+        setValue('city_id', city_id);
+        setValue('district_id', district_id);
+      }
     }
   }, []);
 

@@ -472,7 +472,8 @@ export const PaginationWrapper = styled.div`
   margin-top: 24px;
   ${device.down.lg`
     text-align: center;
-    margin-bottom: 84px;
+    margin-bottom: 24px;
+    margin-top: 0;
   `}
 `;
 
@@ -514,7 +515,7 @@ export const Status = ({ item }) => {
       {item.is_read && item.status_id == 1 ? (
         <StatusUndefined>
           <IconPlus />
-          <span>Chưa xác định</span>
+          <span>Thêm trạng trái</span>
         </StatusUndefined>
       ) : (
         <StatusContent

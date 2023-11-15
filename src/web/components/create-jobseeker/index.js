@@ -1,35 +1,18 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
   DividerUpload,
-  GroupWrapper,
   ProcessBarWrapper,
-  LabelGroup,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
   StepContentWrapper,
   StepUploadButtonWrapper,
   StepWrapper,
-  SuccessWrapper,
-  ButtonAdd,
-  LineHRDot
+  SuccessWrapper
 } from './style';
-import {
-  InputArea,
-  InputDate,
-  InputEmail,
-  InputItem,
-  InputLocation,
-  InputOption,
-  InputPhone,
-  InputRadio,
-  InputRange,
-  InputText,
-  LocationModal,
-  OptionApi
-} from '../common/recruit';
+import { LocationModal } from '../common/recruit';
 import { Constant, Resources } from '@/resources';
 import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
 import { Button, ButtonVariant } from '../common/form';
@@ -38,7 +21,7 @@ import {
   AddPhoneModal
 } from '../job-apply/sub-modal/validate-candidate';
 import { useAppContext } from '@/context';
-import { useFieldArray, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { UploadWithRHF } from '../common';
 import { jobseekerServices } from '@/services';
 import { useCountdown } from '@/hooks/useCountdown';
@@ -48,8 +31,8 @@ import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
 import { BackIcon } from '../common/popup/style';
-import InputNumber from '../common/recruit/input-number';
 import styled from 'styled-components';
+import { InputRender } from '../common/recruit/input-render';
 
 const UploadStep = ({ watch, setValue, input, onNext }) => {
   const uploadInput = input.items[0];
@@ -105,176 +88,6 @@ const Stack = styled.div`
   flex-direction: column;
   gap: 16px;
 `;
-
-const InputGroup = props => {
-  const { item, getValues } = props;
-
-  const { fields, append } = useFieldArray({
-    control: props.control,
-    name: item.name
-  });
-
-  useEffect(() => {
-    append({
-      company_name: '',
-      position: '',
-      start_date: '',
-      end_date: '',
-      description: ''
-    });
-  }, []);
-
-  const checkRenderCondition = () => {
-    let isRender = false;
-    const { field, value } = item.render_condition;
-    const values = getValues();
-    if (values[field] === value) {
-      isRender = true;
-    }
-    return isRender;
-  };
-
-  if (item.render_condition && !checkRenderCondition()) {
-    return null;
-  }
-
-  const handleAdd = () => {
-    append({
-      company_name: '',
-      position: '',
-      start_date: '',
-      end_date: '',
-      description: ''
-    });
-  };
-
-  const getInputItem = (item, index, input) => {
-    const result = JSON.parse(JSON.stringify(input));
-    if (input.input_type === 'date_range') {
-      result.start_date.name = `${item.name}.${index}.${input.start_date.name}`;
-      result.end_date.name = `${item.name}.${index}.${input.end_date.name}`;
-    } else {
-      result.name = `${item.name}.${index}.${input.name}`;
-    }
-
-    return result;
-  };
-
-  return (
-    <div>
-      <LabelGroup>
-        <h3 className="label">{item.label}</h3>
-
-        <ButtonAdd onClick={handleAdd}>
-          <img src="/icons/plus-blue.svg" />
-          <span className="label">Thêm</span>
-        </ButtonAdd>
-      </LabelGroup>
-
-      {fields.map((field, index) => (
-        <Fragment key={field.id}>
-          <Stack>
-            {item.items.map(input => (
-              <InputRender
-                key={input.id}
-                item={getInputItem(item, index, input)}
-                errors={props.errors}
-                setValue={props.setValue}
-                getValues={getValues}
-                clearErrors={props.clearErrors}
-                register={props.register}
-                openOptions={props.openOptions}
-                control={props.control}
-                jobConfig={props.jobConfig}
-                hiddenFields={props.hiddenFields}
-              />
-            ))}
-          </Stack>
-
-          {index + 1 != fields.length && <LineHRDot />}
-        </Fragment>
-      ))}
-    </div>
-  );
-};
-
-const InputRender = props => {
-  const { item, jobConfig, getValues } = props;
-
-  const valueForm = getValues(item.name);
-  const [inputValue, setInputValue] = useState('');
-
-  useEffect(() => {
-    if (valueForm) {
-      getValue(valueForm);
-    }
-  }, [valueForm]);
-
-  const getValue = data => {
-    if (
-      item.input_type == Constant.input_type.option ||
-      item.input_type == Constant.input_type.select
-    ) {
-      let valueFind;
-      if (item.name == Constant.input_name.birth_year) {
-        valueFind = item.options.find(ele => ele.id == data);
-      } else {
-        valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
-      }
-      setInputValue(valueFind && valueFind.name);
-    } else if (item.input_type === 'group') {
-    } else {
-      setInputValue(data);
-    }
-  };
-
-  return (
-    <>
-      {
-        {
-          text: (
-            <InputText
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          option: (
-            <InputOption
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-              valueForm={valueForm}
-            />
-          ),
-          item: <InputItem {...props} />,
-          textarea: (
-            <InputArea
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          phone: <InputPhone {...props} valueForm={valueForm} />,
-          email: <InputEmail {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} {...item} control={props.control} />,
-          radio: <InputRadio {...item} {...props} />,
-          location: (
-            <InputLocation
-              {...props}
-              valueForm={valueForm}
-              inputValue={inputValue}
-            />
-          ),
-          group: <InputGroup {...props} />,
-          number: <InputNumber {...props} />,
-          date_range: <InputDate {...props} {...item} control={props.control} />
-        }[item.input_type]
-      }
-    </>
-  );
-};
 
 const formId = 'create-jobseeker';
 const STEP = {

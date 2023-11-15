@@ -5,6 +5,7 @@ export const CandidateMobileViewWrapper = styled.div`
   flex-direction: column;
   gap: 24px;
   padding: 0 12px;
+  margin-bottom: 24px;
 `;
 
 export const CandidateMobileViewItemWrapper = styled.div`
