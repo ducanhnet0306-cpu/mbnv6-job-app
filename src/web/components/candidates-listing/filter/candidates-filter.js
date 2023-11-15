@@ -25,8 +25,8 @@ const settings = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 3,
-  slidesToScroll: 3,
+  slidesToShow: 1,
+  slidesToScroll: 1,
   variableWidth: true,
   arrows: true,
   swipe: true,
@@ -95,6 +95,8 @@ const CandidatesFilter = props => {
   const openSubModal = item => {
     setCurrentItem(item);
     setActiveSubModal(true);
+
+    console.log('item: ', item);
   };
 
   const onDeleteSelected = item => {
@@ -244,6 +246,7 @@ const CandidatesFilter = props => {
           params={params}
           setParams={setParams}
           isMain={true}
+          reset={reset}
         />
       )}
     </>

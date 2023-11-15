@@ -187,6 +187,7 @@ export const ModalFilter = props => {
           getValues={getValues}
           itemActive={itemActive}
           clearErrors={clearErrors}
+          reset={reset}
         />
       )}
     </>

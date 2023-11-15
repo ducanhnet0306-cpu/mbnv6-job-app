@@ -34,7 +34,7 @@ export const FilterLeft = styled.div`
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 542px;
+  max-width: 260px;
 
   .slick-arrow {
     width: 32px !important;
@@ -45,6 +45,10 @@ export const FilterRight = styled.div`
     display: flex !important;
     margin: 0 !important;
   }
+
+  ${device.down.md`
+    max-width: 542px;
+  `}
 `;
 
 export const FilterItemAccess = styled.div`
