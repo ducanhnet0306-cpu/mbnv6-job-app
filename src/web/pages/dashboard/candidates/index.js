@@ -200,8 +200,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
                 style={{
                   margin: '0 auto',
                   maxWidth: 1093,
-                  width: '100%',
-                  height: '100%'
+                  width: '100%'
                 }}
               >
                 <CandidatesContent
