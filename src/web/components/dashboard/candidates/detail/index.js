@@ -1,9 +1,8 @@
-import { jobServices, locationServices } from '@/services';
+import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import {
   CallButton,
-  CallButtonWrapper,
   CandidateDetailWrapper,
   HeaderTitle,
   HideMobileView,
@@ -33,15 +32,14 @@ import {
   getCandidateLocationDetail,
   getCandidatesLocation,
   getCandidateStatus,
-  readSalary,
-  salaryFormat
+  readSalary
 } from '@/utils/common';
 import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
 import { CompanyName } from '@/components/candidate-detail/style';
 import { ModalFooter } from '@/components/common/modal';
-import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
+import { GoodCandidateBadge } from '../views/style';
 
 const status = [
   {
