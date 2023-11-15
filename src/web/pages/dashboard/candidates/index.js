@@ -80,12 +80,21 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     const { keyword } = queryString.parse(location.search);
 
     if (queryParams.status_ids) {
-      setParams({
-        ...temp,
-        ...queryParams,
-        keyword: keyword,
-        status_ids: [queryParams.status_ids]
-      });
+      if (typeof queryParams.status_ids == 'number') {
+        setParams({
+          ...temp,
+          ...queryParams,
+          keyword: keyword,
+          status_ids: [queryParams.status_ids]
+        });
+      } else {
+        setParams({
+          ...temp,
+          ...queryParams,
+          keyword: keyword,
+          status_ids: queryParams.status_ids
+        });
+      }
     } else {
       setParams({
         ...temp,
