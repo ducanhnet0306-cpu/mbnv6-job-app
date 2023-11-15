@@ -93,6 +93,7 @@ Candidate.getInitialProps = async () => {
 
   return {
     menuConfig: commonConfig.config,
+    footer: commonConfig.footer,
     jobConfig,
     citiesConfig: commonConfig.cities
   };

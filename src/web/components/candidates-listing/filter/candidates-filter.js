@@ -1,14 +1,11 @@
 import { Container } from '@/components/common';
-import {
-  FilterLeft,
-  FilterRight,
-  FilterWrapper
-} from '@/components/listing/filter/style';
+import { FilterLeft, FilterWrapper } from '@/components/listing/filter/style';
 import React, { useEffect, useState } from 'react';
 import Slider from 'react-slick';
 import {
   CandidatesFilterContainer,
   FilterMainCandidate,
+  FilterRight,
   FilterSub,
   SelectedFilter
 } from './style';
@@ -17,14 +14,16 @@ import ModalCandidateLocation from './modals/location-modal';
 import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
 import CandidatesSubFilter from './modals/sub-modal';
-import queryString from 'query-string';
+import { useAppContext } from '@/context';
+
+const fieldRender = ['job_types'];
 
 const settings = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 3,
-  slidesToScroll: 3,
+  slidesToShow: 1,
+  slidesToScroll: 1,
   variableWidth: true,
   arrows: true,
   swipe: true,
@@ -63,6 +62,14 @@ const CandidatesFilter = props => {
     mode: 'onBlur'
   });
 
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const { job_types } = params;
+
   const [currentItem, setCurrentItem] = useState();
   const [itemLocation, setItemLocation] = useState();
   const [active, setActive] = useState(false);
@@ -85,6 +92,8 @@ const CandidatesFilter = props => {
   const openSubModal = item => {
     setCurrentItem(item);
     setActiveSubModal(true);
+
+    console.log('item: ', item);
   };
 
   const onDeleteSelected = item => {
@@ -104,9 +113,29 @@ const CandidatesFilter = props => {
         key={id}
         item={item}
         handleCLick={() => openModalLocation(item)}
-        valueInputLocation={valueInputLocation}
+        value={valueInputLocation}
+        defaultValue="Toàn quốc"
+        title="Địa điểm:"
+        icon="/icons/location-icon.svg"
       />
     );
+  });
+
+  const filterJobItem = candidatesFilter.map(ele => {
+    const jobTypeName = jobConfig[ele.name]?.find(v => v.id == job_types)?.name;
+    if (fieldRender.includes(ele.name)) {
+      return (
+        <FilterSub
+          key={ele.id}
+          item={ele}
+          handleCLick={() => openSubModal(ele)}
+          value={jobTypeName}
+          title="Ngành nghề:"
+          defaultValue="Tất cả"
+          icon="/icons/job-icon-grey.svg"
+        />
+      );
+    }
   });
 
   const selectedFilter = Object.entries(params).map(([key, value]) => {
@@ -120,6 +149,12 @@ const CandidatesFilter = props => {
 
     if (!find) {
       return null;
+    }
+
+    if (!isMobile) {
+      if (item.name == 'job_types') {
+        return null;
+      }
     }
 
     return (
@@ -154,9 +189,10 @@ const CandidatesFilter = props => {
             <FilterLeft>
               <FilterMainCandidate handleClick={openModal} count={getCount()} />
               {filterLocationItem}
+              {!isMobile && filterJobItem}
             </FilterLeft>
 
-            <FilterRight>
+            <FilterRight isMaxWidth="260">
               <Slider {...settings}>{selectedFilter}</Slider>
             </FilterRight>
           </FilterWrapper>
@@ -207,6 +243,7 @@ const CandidatesFilter = props => {
           params={params}
           setParams={setParams}
           isMain={true}
+          reset={reset}
         />
       )}
     </>

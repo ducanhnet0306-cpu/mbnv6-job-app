@@ -12,6 +12,8 @@ import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
+import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
+import { Cover } from '../listing/style';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -77,7 +79,6 @@ const ProfileContent = styled.div`
   img.avatar {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
   }
 `;
 
@@ -187,11 +188,11 @@ const DateItem = styled.div`
   }
 
   &.updated .icon {
-    background: url('/icons/clock.svg') center no-repeat;
+    background: url('/icons/clock-fill.svg') center no-repeat;
   }
 
   &.view .icon {
-    background: url('/icons/eye-grey.svg') center no-repeat;
+    background: url('/icons/eye-fill.svg') center no-repeat;
   }
 `;
 
@@ -418,7 +419,16 @@ export const LeftColumn = ({ detail, totalView }) => {
     <LeftColumnWrapper>
       <ProfileWrapper>
         <ProfileContent>
-          <img className="avatar" alt="avatar" src={avatar} />
+          <Cover>
+            <img className="avatar" alt="avatar" src={avatar} />
+
+            {detail.is_satisfied && (
+              <GoodCandidateBadge>
+                <img src="/icons/good-candidate.svg" />
+                <span className="name">Hồ sơ tốt</span>
+              </GoodCandidateBadge>
+            )}
+          </Cover>
 
           <ProfileDetail>
             <h3 className="full-name">{detail.full_name}</h3>
@@ -432,43 +442,22 @@ export const LeftColumn = ({ detail, totalView }) => {
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
               )}
-
-              {detail.is_satisfied && (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
-              )}
             </BadgeWrapper>
 
-            {!isMobile && (
-              <DateWrapper>
-                <DateItem className="updated">
-                  <span className="icon" />
-                  <span className="title">{toVnDate(detail.updated)}</span>
-                </DateItem>
-                <DateItem className="view">
-                  <span className="icon" />
-                  <span className="title">
-                    {numberWithDots(detail.view || 0)}
-                  </span>
-                </DateItem>
-              </DateWrapper>
-            )}
+            <DateWrapper>
+              <DateItem className="updated">
+                <span className="icon" />
+                <span className="title">{toVnDate(detail.updated)}</span>
+              </DateItem>
+              <DateItem className="view">
+                <span className="icon" />
+                <span className="title">
+                  {numberWithDots(detail.view || 0)}
+                </span>
+              </DateItem>
+            </DateWrapper>
           </ProfileDetail>
         </ProfileContent>
-        {isMobile && (
-          <DateWrapper>
-            <DateItem className="updated">
-              <span className="icon" />
-              <span className="title">{toVnDate(detail.updated)}</span>
-            </DateItem>
-            <DateItem className="view">
-              <span className="icon" />
-              <span className="title">{numberWithDots(detail.view || 0)}</span>
-            </DateItem>
-          </DateWrapper>
-        )}
       </ProfileWrapper>
 
       <ContactWrapper>
@@ -490,8 +479,12 @@ export const LeftColumn = ({ detail, totalView }) => {
             onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
           />
 
-          {totalView > 0 && (
-            <TotalView>* Bạn đang có {totalView} lượt xem hồ sơ</TotalView>
+          {!detail.is_paid && (
+            <>
+              {totalView > 0 && (
+                <TotalView>* Bạn đang có {totalView} lượt xem hồ sơ</TotalView>
+              )}
+            </>
           )}
         </ContactContent>
       </ContactWrapper>

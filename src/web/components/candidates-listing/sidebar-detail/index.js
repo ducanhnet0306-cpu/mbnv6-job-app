@@ -1,0 +1,221 @@
+import { useEffect, useState } from 'react';
+import {
+  CallButton,
+  ContactBlock,
+  ContactButton,
+  ContactContent,
+  DetailWrapper,
+  GoodCandidateBadge,
+  LockInput,
+  MainInfo
+} from './style';
+import { jobseekerServices, recruiterServices } from '@/services';
+import { storage } from '@/browser/storage';
+import { Constant, Resources } from '@/resources';
+import { useRouter } from 'next/router';
+import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
+import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
+import { Button, ButtonVariant } from '@/components/common/form';
+import { numberWithDots, toastUnimplementFeature } from '@/utils/common';
+import { toast } from 'react-toastify';
+import { useAppContext } from '@/context';
+import Link from 'next/link';
+import { FavoriteCandidateIcon } from '@/components/common';
+
+const SidebarDetail = ({
+  user_id,
+  citiesConfig,
+  jobConfig,
+  authorized,
+  onReload,
+  totalView
+}) => {
+  const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const [detail, setDetail] = useState({});
+  const [openBuyView, setOpenBuyView] = useState(false);
+  const [openConfirmView, setOpenConfirmView] = useState(false);
+
+  useEffect(() => {
+    if (user_id) {
+      getDetail(user_id);
+    }
+  }, [user_id]);
+
+  const getDetail = async id => {
+    const resp = await jobseekerServices.getDetail({ id });
+    if (resp.success) {
+      setDetail(resp.data);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const onUnlockCandidate = async () => {
+    if (authorized) {
+      if (totalView > 0) {
+        const hiddenConfirmView = storage.getCache(
+          Constant.storageKey.hiddenConfirmViewCandidate
+        );
+        if (hiddenConfirmView) {
+          viewCandidate();
+        } else {
+          setOpenConfirmView(true);
+        }
+      } else {
+        setOpenBuyView(true);
+      }
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
+  };
+
+  const viewCandidate = async () => {
+    const resp = await recruiterServices.viewCandidate({
+      jobseeker_id: detail.user_id
+    });
+    if (resp.success) {
+      getDetail(user_id);
+      onReload();
+      toast.success('Mở khóa thông tin liên hệ thành công');
+    }
+  };
+
+  const avatar = detail.avatar || Resources.images.defaultAvatar;
+
+  const onCopy = (value, toastMsg) => {
+    navigator.clipboard.writeText(value);
+    toast.info(toastMsg);
+  };
+
+  const renderButton = () => (
+    <>
+      {detail.is_paid ? (
+        <>
+          <Button
+            variant={ButtonVariant.outline}
+            onClick={toastUnimplementFeature}
+          >
+            <img
+              alt=""
+              src="/icons/message-solid-blue.svg"
+              width={20}
+              height={20}
+            />
+            <span>Nhắn tin</span>
+          </Button>
+
+          {isMobile && (
+            <CallButton>
+              <a href={`tel:${detail.phone}`}>Gọi ngay</a>
+            </CallButton>
+          )}
+        </>
+      ) : (
+        <Button variant={ButtonVariant.solidBlue} onClick={onUnlockCandidate}>
+          <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+          <span>Mở khóa hồ sơ</span>
+        </Button>
+      )}
+
+      <button className="favorite">
+        <FavoriteCandidateIcon
+          notLikeIcon="/icons/favorite-blue.svg"
+          width={28}
+          height={28}
+          id={detail.user_id}
+        />
+      </button>
+    </>
+  );
+
+  return (
+    <>
+      <DetailWrapper>
+        <ContactBlock>
+          <ContactContent>
+            <div className="avatar">
+              <img src={avatar} alt="avatar" className="avatar" />
+              {detail.is_satisfied && (
+                <GoodCandidateBadge>
+                  <img src="/icons/good-candidate.svg" />
+                  <span>Hồ sơ tốt</span>
+                </GoodCandidateBadge>
+              )}
+            </div>
+
+            <div className="contact-info">
+              <div className="full-name">
+                <Link
+                  href={`${Resources.pages.candidates}/${detail.user_id}`}
+                  target="_blank"
+                >
+                  {detail.full_name}
+                </Link>
+                <span className="view">
+                  Đã xem: {numberWithDots(detail.view || 0)}
+                </span>
+              </div>
+
+              <div className="input">
+                <LockInput
+                  label="Số điện thoại"
+                  value={detail.phone}
+                  locked={!detail.is_paid}
+                  verified
+                  onCopy={() =>
+                    onCopy(detail.phone, 'Đã sao chép số điện thoại')
+                  }
+                />
+
+                <LockInput
+                  label="Email"
+                  value={detail.email}
+                  locked={!detail.is_paid}
+                  onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
+                />
+              </div>
+            </div>
+          </ContactContent>
+
+          <ContactButton>{renderButton()}</ContactButton>
+        </ContactBlock>
+
+        <MainInfo
+          detail={detail}
+          citiesConfig={citiesConfig}
+          jobConfig={jobConfig}
+        />
+      </DetailWrapper>
+
+      {openBuyView && (
+        <BuyViewModal
+          onClose={() => setOpenBuyView(false)}
+          backButtonTitle="Quay lại hồ sơ"
+          successCallback={onReload}
+          totalView={totalView}
+        />
+      )}
+
+      {openConfirmView && (
+        <ConfirmViewModal
+          quantity={totalView}
+          onConfirm={viewCandidate}
+          onClose={() => setOpenConfirmView(false)}
+          openConfirmView={openConfirmView}
+        />
+      )}
+    </>
+  );
+};
+
+SidebarDetail.defaultProps = {
+  onReload: () => void 0
+};
+
+export default SidebarDetail;

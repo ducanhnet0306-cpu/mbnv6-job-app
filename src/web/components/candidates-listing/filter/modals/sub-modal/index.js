@@ -2,6 +2,7 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
+import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
@@ -166,6 +167,7 @@ const CandidatesSubFilter = props => {
     setValue,
     clearErrors,
     getValues,
+    reset,
     params,
     setParams,
     // Cờ xác định filter được mở ở selectedFilter hay không
@@ -192,6 +194,16 @@ const CandidatesSubFilter = props => {
       }
     }
   }, [itemActive, jobConfig]);
+
+  useEffect(() => {
+    const hash = queryString.parse(location.hash, {
+      parseNumbers: true
+    });
+
+    if (hash) {
+      reset(hash);
+    }
+  }, []);
 
   //** Functions */
   const onCloseModal = () => {
@@ -241,9 +253,12 @@ const CandidatesSubFilter = props => {
     if (itemActive.multiple) {
       return formValue?.includes(option.id);
     } else {
-      return option.id === formValue;
+      if (formValue) {
+        return option.id === formValue;
+      }
     }
   };
+
   return (
     <>
       <SubModalBackdrop active={active} />

@@ -1,6 +1,7 @@
 import Modal from '@/components/common/modal';
 import React from 'react';
 import { InputType } from './style';
+import { useAppContext } from '@/context';
 
 const ModalMain = props => {
   const {
@@ -10,6 +11,12 @@ const ModalMain = props => {
     setActiveSubModal,
     cssWrapper
   } = props;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   return (
     <Modal
       isActive={isActive}
@@ -21,7 +28,7 @@ const ModalMain = props => {
         max-width: 522px;
       `}
       cssWrapper={cssWrapper}
-      alignCenter={true}
+      alignCenter={isMobile ? false : true}
       renderContent={() => {
         return <InputType {...props} />;
       }}

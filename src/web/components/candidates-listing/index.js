@@ -2,13 +2,8 @@ import React, { useEffect, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
-import { Breadcrumb, Container } from '../common';
+import { Breadcrumb, Container, SplitLine } from '../common';
 import { Constant, Resources } from '@/resources';
-import {
-  ListingContent,
-  ListingMain,
-  ListingTitleWrapper
-} from '../listing/style';
 import {
   getApiResp,
   invoiceServices,
@@ -19,6 +14,7 @@ import CandidateListing from './listing';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
+import { ListingContent, ListingMain } from './style';
 
 const defaultValue = {
   changed_at: 0,
@@ -56,6 +52,7 @@ const CandidatesListing = props => {
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
+  const [selectedUser, setSelectedUser] = useState(null);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -154,11 +151,12 @@ const CandidatesListing = props => {
   const filter = data => {
     setParams(data);
     getJobSeekers(data);
+    setSelectedUser(null);
   };
 
   return (
     <>
-      <Meta />
+      <Meta title="Hồ sơ ứng viên" />
 
       <SlickStyle />
 
@@ -180,10 +178,6 @@ const CandidatesListing = props => {
           layoutStyle={Constant.layout.style.common}
         />
 
-        <ListingTitleWrapper>
-          <h2>Danh sách ứng viên</h2>
-        </ListingTitleWrapper>
-
         <ListingContent>
           <ListingMain>
             <CandidateListing
@@ -203,10 +197,14 @@ const CandidatesListing = props => {
               isEmpty={isEmpty}
               openBuyView={openBuyView}
               setOpenBuyView={setOpenBuyView}
+              selectedUser={selectedUser}
+              setSelectedUser={setSelectedUser}
             />
           </ListingMain>
         </ListingContent>
       </Container>
+
+      <SplitLine heightDesktop={24} heightMobile={12} />
     </>
   );
 };

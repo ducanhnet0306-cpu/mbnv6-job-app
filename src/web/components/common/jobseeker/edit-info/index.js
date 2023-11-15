@@ -7,64 +7,15 @@ import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 import { editInfoConfig } from './data';
 import { ModalOptionRecruit } from '@/components/job-apply/sub-modal/option-recruit';
-import {
-  LocationModal,
-  InputArea,
-  InputDisable,
-  InputItem,
-  InputLocation,
-  InputOption,
-  InputRadio,
-  InputRange,
-  InputText,
-  InputValidate,
-  OptionApi
-} from '../../recruit';
-import Modal from '../../modal';
+import { LocationModal } from '../../recruit';
 import {
   AddEmailModal,
   AddPhoneModal
 } from '@/components/job-apply/sub-modal/validate-candidate';
 import { bodyOverflow } from '@/utils/common';
 import Popup, { PopupType } from '../../popup';
-import InputNumber from '../../recruit/input-number';
 import { Constant } from '@/resources';
-
-const CloseIcon = styled.button`
-  background: url('/icons/x-button.svg') center no-repeat;
-  width: 24px;
-  height: 24px;
-`;
-
-const ModalHeader = styled.div`
-  display: flex;
-  padding: 16px;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  p {
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-    color: #212325;
-  }
-  ${device.down.lg`
-    padding: 16px 4px;
-  `}
-  border-bottom: 1px solid var(--cement-lighter);
-`;
-
-const ModalContent = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  pointer-events: auto;
-  background-color: rgb(255, 255, 255);
-  background-clip: padding-box;
-  outline: 0px;
-  border-radius: 16px;
-`;
+import { InputRender } from '../../recruit/input-render';
 
 const ModalInputWrapper = styled.div`
   padding: 16px 12px;
@@ -75,25 +26,6 @@ const ModalInputWrapper = styled.div`
     flex-direction: column;
     gap: 32px;
   }
-`;
-
-const ModalFooter = styled.div`
-  position: sticky;
-  bottom: 0;
-  background-color: #ffffff;
-  z-index: 998;
-  border-top: solid 1px #ebebf0;
-
-  ${device.up.lg`
-    padding: 12px 16px 24px 16px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-  `}
-  ${device.down.lg`
-    width: 100%;
-    position: fixed;
-    padding: 8px 8px 24px 8px;
-  `}
 `;
 
 const BlockDetail = styled.div`
@@ -131,62 +63,6 @@ const Stack = styled.div`
   flex-direction: column;
   gap: 16px;
 `;
-
-const InputGroup = props => {
-  const { item, getValues } = props;
-
-  const checkRenderCondition = () => {
-    let isRender = false;
-    const { field, value } = item.render_condition;
-    const values = getValues();
-    if (values[field] === value) {
-      isRender = true;
-    }
-    return isRender;
-  };
-
-  if (item.render_condition && !checkRenderCondition()) {
-    return null;
-  }
-
-  return (
-    <GroupWrapper>
-      <h3 className="label">{item.label}</h3>
-      <Stack>
-        {item.items.map(item => (
-          <InputRender key={item.id} {...props} item={item} />
-        ))}
-      </Stack>
-    </GroupWrapper>
-  );
-};
-
-const InputRender = props => {
-  const { item, getValues } = props;
-
-  const valueForm = getValues(item.name);
-
-  return (
-    <>
-      {
-        {
-          text: <InputText {...props} />,
-          option: <InputOption {...props} />,
-          item: <InputItem {...props} />,
-          disable: <InputDisable {...props} />,
-          textarea: <InputArea {...props} />,
-          validate: <InputValidate {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} {...item} control={props.control} />,
-          radio: <InputRadio {...props} {...item} />,
-          location: <InputLocation {...props} />,
-          group: <InputGroup {...props} />,
-          number: <InputNumber {...props} />
-        }[item.input_type]
-      }
-    </>
-  );
-};
 
 export const EditInfoModal = ({
   onClose,

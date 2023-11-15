@@ -17,6 +17,7 @@ const SearchDetail = props => {
     setValueInput,
     historyListSearch,
     keyListSearch,
+    popularSearch = [],
     setCheck,
     isHaveInput,
     isListing,
@@ -29,7 +30,7 @@ const SearchDetail = props => {
   /** Function */
   const handleClick = value => {
     setCheck(false);
-    selectFindingItem({ id: 0, name: value });
+    selectFindingItem(value);
   };
 
   return (
@@ -76,18 +77,18 @@ const SearchDetail = props => {
 
           <LineHR /> */}
 
-          {/* {keyListSearch.length > 0 && (
+          {popularSearch.length > 0 && (
             <ItemSearchContainer>
               <h3>Nhiều người cũng tìm</h3>
               <>
-                {keyListSearch.map((key, index) => (
+                {popularSearch.map((key, index) => (
                   <ItemSearch key={index} onClick={() => handleClick(key)}>
                     {key.name}
                   </ItemSearch>
                 ))}
               </>
             </ItemSearchContainer>
-          )} */}
+          )}
         </>
       )}
     </SearchContainer>
