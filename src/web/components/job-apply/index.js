@@ -31,6 +31,7 @@ const JobApply = ({ setActive, detail }) => {
   const [openApplyExistInfo, setOpenApplyExistInfo] = useState(false);
   const [openEditInfo, setOpenEditInfo] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -122,6 +123,8 @@ const JobApply = ({ setActive, detail }) => {
   };
 
   const onApplyJob = async data => {
+    setLoading(true);
+
     let applyParams = {
       ...data,
       classified_id: detail.id,
@@ -133,11 +136,12 @@ const JobApply = ({ setActive, detail }) => {
     if (resp.success) {
       pushApplySuccessGA(data);
       toast.success(resp.data.message);
+      setActive(false);
     } else {
       toast.error(resp.error.message);
     }
 
-    setActive(false);
+    setLoading(false);
   };
 
   const getJobConfigValue = (key, id) =>
@@ -212,6 +216,7 @@ const JobApply = ({ setActive, detail }) => {
           }}
           jobseeker={jobseeker}
           openEditInfo={openEditInfo}
+          loading={loading}
         />
       )}
 

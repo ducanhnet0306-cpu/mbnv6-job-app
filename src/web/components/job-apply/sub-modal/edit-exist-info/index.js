@@ -71,11 +71,11 @@ export const EditExistInfoModal = ({
   detail,
   onApply,
   jobseeker,
-  openEditInfo
+  openEditInfo,
+  loading
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
-  const [loading, setLoading] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [activeNoExperience, setActiveNoExperience] = useState({});
@@ -129,19 +129,6 @@ export const EditExistInfoModal = ({
     setActiveOption(true);
   };
 
-  const onSaveAndApply = async data => {
-    setLoading(true);
-    const resp = await jobseekerServices.edit(data);
-    setLoading(false);
-    if (resp.success) {
-      toast.success(resp.data.message);
-      onClose();
-      onApply(data);
-    } else {
-      toast.error(resp.error.message);
-    }
-  };
-
   return (
     <>
       <Modal
@@ -164,7 +151,7 @@ export const EditExistInfoModal = ({
 
             <ModalInputWrapper className="mb-scroll-y">
               <form
-                onSubmit={handleSubmit(onSaveAndApply)}
+                onSubmit={handleSubmit(onApply)}
                 autoComplete="off"
                 id="edit-info"
               >

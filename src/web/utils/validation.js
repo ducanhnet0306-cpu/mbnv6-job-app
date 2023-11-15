@@ -77,13 +77,6 @@ export const validationsPostings = (item, value) => {
 export const commonValidations = item => {
   let validation = {};
 
-  if (item.input_type == Constant.posting.number) {
-    validation.min = {
-      value: 1,
-      message: `${item.label} phải lớn hơn 0`
-    };
-  }
-
   if (item.is_required) {
     validation.required = `Vui lòng ${
       item.input_type == Constant.posting.list

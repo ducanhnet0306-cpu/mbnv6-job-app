@@ -225,7 +225,7 @@ export const editExistInfoConfig = [
         specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
         label: 'Lương kỳ vọng',
         input_type: 'number',
-        is_required: true,
+        is_required: false,
         name: 'salary'
       },
       {
