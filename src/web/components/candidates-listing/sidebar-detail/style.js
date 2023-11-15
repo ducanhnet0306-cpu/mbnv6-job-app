@@ -494,3 +494,34 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
     </MainInfoWrapper>
   );
 };
+
+export const CallButton = styled.button`
+  width: 100%;
+  height: 40px;
+  background-color: #084ab9;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+
+  a {
+    text-align: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &::before {
+    content: url('/icons/phone-white.svg');
+  }
+`;

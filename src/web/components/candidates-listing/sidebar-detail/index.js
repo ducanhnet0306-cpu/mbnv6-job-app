@@ -1,18 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
-  ButtonWrapper,
   CallButton,
-  CandidateContent,
   ContactBlock,
   ContactButton,
   ContactContent,
   DetailWrapper,
   GoodCandidateBadge,
-  LeftColumn,
   LockInput,
-  MainInfo,
-  MainInfoWrapper,
-  RightColumn
+  MainInfo
 } from './style';
 import { jobseekerServices, recruiterServices } from '@/services';
 import { storage } from '@/browser/storage';
@@ -133,6 +128,7 @@ const SidebarDetail = ({
           notLikeIcon="/icons/favorite-blue.svg"
           width={28}
           height={28}
+          id={detail.user_id}
         />
       </button>
     </>

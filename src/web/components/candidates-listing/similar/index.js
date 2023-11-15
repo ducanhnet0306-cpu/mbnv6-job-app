@@ -2,25 +2,22 @@ import React from 'react';
 import {
   CandidateItem,
   CandidateList,
-  CandidateListWrapper,
-  TitleCandidate
+  CandidateListWrapper
 } from '../listing/style';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
+import { SplitLine } from '@/components/common';
 
 const CandidateListingSimilarWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 16px 0 24px 0;
+  gap: 16px;
   background-color: #fff;
-  margin-bottom: 32px;
   width: 420px;
 
   ${device.down.lg`
     padding: 0;
-    padding-bottom: 24px;
-    gap: 16px;
+    gap: 8px;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -28,19 +25,35 @@ const CandidateListingSimilarWrapper = styled.div`
   `}
 `;
 
+const SimilarTitle = styled.div`
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #000;
+
+  ${device.down.lg`
+    padding: 8px 8px 0;
+  `}
+`;
+
 const CandidateSimilar = ({
   similar,
   citiesConfig,
   jobConfig,
-  title,
   openDetail,
-  selectedUserId
+  selectedUserId,
+  isListingEmpty
 }) => {
   return (
     <>
       {similar?.length !== 0 && (
         <CandidateListingSimilarWrapper>
-          <TitleCandidate>{title}</TitleCandidate>
+          {!isListingEmpty && (
+            <div>
+              <SplitLine heightDesktop={0} heightMobile={8} />
+              <SimilarTitle>Hồ sơ tương tự</SimilarTitle>
+            </div>
+          )}
           <CandidateListWrapper>
             <CandidateList>
               {similar?.map(item => (

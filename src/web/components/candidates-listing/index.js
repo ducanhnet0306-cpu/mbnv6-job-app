@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
-import { Breadcrumb, Container } from '../common';
+import { Breadcrumb, Container, SplitLine } from '../common';
 import { Constant, Resources } from '@/resources';
 import {
   getApiResp,
@@ -203,6 +203,8 @@ const CandidatesListing = props => {
           </ListingMain>
         </ListingContent>
       </Container>
+
+      <SplitLine heightDesktop={24} heightMobile={12} />
     </>
   );
 };

@@ -5,7 +5,9 @@ import {
   CandidateListWrapper,
   CandidateListingWrapper,
   CandidateTotalView,
-  ListingTitleWrapper
+  ListingTitleWrapper,
+  SimilarTitle,
+  StyledCandidateListing
 } from './style';
 import { ViewMoreButton } from '@/components/common/form';
 import { numberWithDots } from '@/utils/common';
@@ -71,58 +73,64 @@ const CandidateListing = ({
         <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
       </ListingTitleWrapper>
 
+      {isEmpty && <ClassifiedNote status="empty" />}
+
       <CandidateListingWrapper isEmpty={similar.length == 0}>
-        <CandidateListWrapper>
-          {isEmpty ? (
-            <ClassifiedNote status="empty" />
-          ) : (
-            <>
-              <CandidateList>
-                {items?.map(item => (
-                  <CandidateItem
-                    key={item.user_id}
-                    item={item}
-                    citiesConfig={citiesConfig}
-                    jobTypes={jobFilterConfig?.job_types}
-                    openDetail={setSelectedUser}
-                    selected={item.user_id === selectedUser?.user_id}
-                  />
-                ))}
-              </CandidateList>
-              {nextTotal > 0 && (
-                <ViewMoreButton onClick={onViewMore}>
-                  {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
-                  <img src="/icons/arrow-right-green.svg" />
-                </ViewMoreButton>
-              )}
-            </>
-          )}
-
-          <CandidateSimilar
-            similar={similar}
-            citiesConfig={citiesConfig}
-            jobConfig={jobFilterConfig}
-            totalView={0}
-            title="Hồ sơ tương tự"
-            isEmpty={isEmpty}
-            onBuyView={onBuyView}
-            authorized={authorized}
-            openDetail={setSelectedUser}
-            selectedUserId={selectedUser?.user_id}
-          />
-        </CandidateListWrapper>
-
-        {!isMobile && isOpenDetail && (
-          <SidebarDetail
-            citiesConfig={citiesConfig}
-            jobConfig={jobConfig}
-            authorized={authorized}
-            onClose={() => setIsOpenDetail(false)}
-            totalView={totalView}
-            user_id={selectedUser?.user_id}
-            onReload={() => getTotalView()}
-          />
+        {isEmpty && similar?.length > 0 && (
+          <SimilarTitle>Hồ sơ tương tự</SimilarTitle>
         )}
+
+        <StyledCandidateListing>
+          <CandidateListWrapper>
+            {!isEmpty && (
+              <>
+                <CandidateList>
+                  {items?.map(item => (
+                    <CandidateItem
+                      key={item.user_id}
+                      item={item}
+                      citiesConfig={citiesConfig}
+                      jobTypes={jobFilterConfig?.job_types}
+                      openDetail={setSelectedUser}
+                      selected={item.user_id === selectedUser?.user_id}
+                    />
+                  ))}
+                </CandidateList>
+
+                {nextTotal > 0 && (
+                  <ViewMoreButton onClick={onViewMore}>
+                    {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
+                    <img src="/icons/arrow-right-green.svg" />
+                  </ViewMoreButton>
+                )}
+              </>
+            )}
+
+            <CandidateSimilar
+              similar={similar}
+              citiesConfig={citiesConfig}
+              jobConfig={jobFilterConfig}
+              isEmpty={isEmpty}
+              onBuyView={onBuyView}
+              authorized={authorized}
+              openDetail={setSelectedUser}
+              selectedUserId={selectedUser?.user_id}
+              isListingEmpty={isEmpty}
+            />
+          </CandidateListWrapper>
+
+          {!isMobile && isOpenDetail && (
+            <SidebarDetail
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              authorized={authorized}
+              onClose={() => setIsOpenDetail(false)}
+              totalView={totalView}
+              user_id={selectedUser?.user_id}
+              onReload={() => getTotalView()}
+            />
+          )}
+        </StyledCandidateListing>
       </CandidateListingWrapper>
 
       {openBuyView && (

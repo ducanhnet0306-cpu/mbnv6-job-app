@@ -32,19 +32,37 @@ export const ListingTitleWrapper = styled.div`
 `;
 
 export const CandidateListingWrapper = styled.div`
-  display: flex;
-  gap: 24px;
-  padding: 16px 16px 24px 16px;
+  padding: 16px;
   background-color: #fff;
-  margin-bottom: ${props => (props.isEmpty ? '32px' : '0px')};
 
   ${device.down.lg`
     padding: 0;
-    padding-bottom: 24px;
-    gap: 8px;
+    padding-bottom: 8px;
     border-radius: 0;
     border-left: none;
     border-right: none;
+  `}
+`;
+
+export const StyledCandidateListing = styled.div`
+  display: flex;
+  gap: 24px;
+
+  ${device.down.lg`
+    gap: 8px;
+  `}
+`;
+
+export const SimilarTitle = styled.div`
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #000;
+  margin-bottom: 16px;
+
+  ${device.down.lg`
+    padding: 8px;
+    margin-bottom: 0;
   `}
 `;
 
@@ -55,7 +73,7 @@ export const CandidateListWrapper = styled.div`
   width: 420px;
 
   ${device.down.lg`
-    gap: 0;
+    gap: 8px;
     width: 100%;
   `}
 `;
