@@ -197,3 +197,22 @@ export const FilterMainCandidate = props => {
     </>
   );
 };
+
+export const FilterRight = styled.div`
+  width: 100%;
+  max-width: 260px;
+
+  .slick-arrow {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .slick-track {
+    display: flex !important;
+    margin: 0 !important;
+  }
+
+  ${device.down.md`
+    max-width: 542px;
+  `}
+`;

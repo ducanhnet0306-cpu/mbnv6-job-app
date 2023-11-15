@@ -1,14 +1,11 @@
 import { Container } from '@/components/common';
-import {
-  FilterLeft,
-  FilterRight,
-  FilterWrapper
-} from '@/components/listing/filter/style';
+import { FilterLeft, FilterWrapper } from '@/components/listing/filter/style';
 import React, { useEffect, useState } from 'react';
 import Slider from 'react-slick';
 import {
   CandidatesFilterContainer,
   FilterMainCandidate,
+  FilterRight,
   FilterSub,
   SelectedFilter
 } from './style';
@@ -195,7 +192,7 @@ const CandidatesFilter = props => {
               {!isMobile && filterJobItem}
             </FilterLeft>
 
-            <FilterRight>
+            <FilterRight isMaxWidth="260">
               <Slider {...settings}>{selectedFilter}</Slider>
             </FilterRight>
           </FilterWrapper>
