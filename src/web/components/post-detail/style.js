@@ -131,12 +131,27 @@ const MobileButton = styled.button`
 `;
 
 export const MessageButton = styled(MobileButton)`
-  color: #0671ca;
   background-color: var(--state-white);
-  order: 1;
+  order: ${props => props.order};
+  position: relative;
+  border-color: var(--default);
+
+  a {
+    color: var(--default);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 
   &::before {
-    content: url('/icons/message.svg');
+    content: url('/icons/chat.svg');
   }
 `;
 
