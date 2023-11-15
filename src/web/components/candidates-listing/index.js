@@ -52,7 +52,7 @@ const CandidatesListing = props => {
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
-  const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedUserId, setSelectedUserId] = useState(null);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -77,6 +77,9 @@ const CandidatesListing = props => {
       if (data.invoice_id) {
         setInvoiceId(data.invoice_id);
         delete data.invoice_id;
+      }
+      if (data.user_id) {
+        setSelectedUserId(data.user_id);
       }
       setParams(data);
       getJobSeekers(data);
@@ -149,9 +152,27 @@ const CandidatesListing = props => {
   };
 
   const filter = data => {
-    setParams(data);
-    getJobSeekers(data);
-    setSelectedUser(null);
+    const { user_id, ...params } = data;
+    setParams(params);
+    getJobSeekers(params);
+    setSelectedUserId(null);
+  };
+
+  const onToggleOpenDetail = item => {
+    const userId = item?.user_id;
+    setSelectedUserId(userId);
+
+    const data = queryString.parse(location.hash, { parseNumbers: true });
+    if (userId) {
+      data.user_id = userId;
+    } else {
+      delete data.user_id;
+    }
+    router.push(
+      { pathname: router.pathname, hash: queryString.stringify(data) },
+      null,
+      { shallow: true }
+    );
   };
 
   return (
@@ -197,8 +218,8 @@ const CandidatesListing = props => {
               isEmpty={isEmpty}
               openBuyView={openBuyView}
               setOpenBuyView={setOpenBuyView}
-              selectedUser={selectedUser}
-              setSelectedUser={setSelectedUser}
+              selectedUserId={selectedUserId}
+              onToggleOpenDetail={onToggleOpenDetail}
             />
           </ListingMain>
         </ListingContent>

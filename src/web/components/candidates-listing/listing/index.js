@@ -37,8 +37,8 @@ const CandidateListing = ({
   isEmpty,
   openBuyView,
   setOpenBuyView,
-  selectedUser,
-  setSelectedUser
+  selectedUserId,
+  onToggleOpenDetail
 }) => {
   loadFavoriteCandidates();
 
@@ -57,12 +57,13 @@ const CandidateListing = ({
   }, [authorized]);
 
   useEffect(() => {
-    if (selectedUser) {
-      setIsOpenDetail(true);
-    } else {
-      setIsOpenDetail(false);
-    }
-  }, [selectedUser]);
+    const open = selectedUserId > 0;
+    setIsOpenDetail(open);
+  }, [selectedUserId]);
+
+  const onCloseDetail = () => {
+    onToggleOpenDetail(null);
+  };
 
   const nextTotal = total - items?.length;
 
@@ -91,8 +92,8 @@ const CandidateListing = ({
                       item={item}
                       citiesConfig={citiesConfig}
                       jobTypes={jobFilterConfig?.job_types}
-                      openDetail={setSelectedUser}
-                      selected={item.user_id === selectedUser?.user_id}
+                      openDetail={onToggleOpenDetail}
+                      selected={item.user_id === selectedUserId}
                     />
                   ))}
                 </CandidateList>
@@ -113,8 +114,8 @@ const CandidateListing = ({
               isEmpty={isEmpty}
               onBuyView={onBuyView}
               authorized={authorized}
-              openDetail={setSelectedUser}
-              selectedUserId={selectedUser?.user_id}
+              openDetail={onToggleOpenDetail}
+              selectedUserId={selectedUserId}
               isListingEmpty={isEmpty}
             />
           </CandidateListWrapper>
@@ -124,10 +125,9 @@ const CandidateListing = ({
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               authorized={authorized}
-              onClose={() => setIsOpenDetail(false)}
               totalView={totalView}
-              user_id={selectedUser?.user_id}
-              onReload={() => getTotalView()}
+              user_id={selectedUserId}
+              onReload={getTotalView}
             />
           )}
         </StyledCandidateListing>
@@ -153,10 +153,10 @@ const CandidateListing = ({
           citiesConfig={citiesConfig}
           jobConfig={jobConfig}
           authorized={authorized}
-          onClose={() => setIsOpenDetail(false)}
+          onClose={onCloseDetail}
           totalView={totalView}
-          user_id={selectedUser?.user_id}
-          onReload={() => getTotalView()}
+          user_id={selectedUserId}
+          onReload={getTotalView}
         />
       )}
     </div>
