@@ -192,7 +192,7 @@ const DateItem = styled.div`
   }
 
   &.view .icon {
-    background: url('/icons/eye-.svg') center no-repeat;
+    background: url('/icons/eye-fill.svg') center no-repeat;
   }
 `;
 
