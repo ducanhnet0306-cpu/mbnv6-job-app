@@ -40,14 +40,7 @@ const settings = {
 };
 
 const CandidatesFilter = props => {
-  const {
-    setParams,
-    jobConfig,
-    params,
-    citiesConfig,
-    filterConfig,
-    isActiveFilter
-  } = props;
+  const { setParams, jobConfig, params, citiesConfig, filterConfig } = props;
 
   const {
     handleSubmit,

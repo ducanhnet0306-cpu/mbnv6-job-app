@@ -22,7 +22,7 @@ import SidebarDetail from '../sidebar-detail';
 
 const CandidateListing = ({
   authorized,
-  items,
+  items = [],
   total,
   citiesConfig,
   jobFilterConfig,
@@ -34,7 +34,6 @@ const CandidateListing = ({
   openPaidInvoiceSuccess,
   setOpenPaidInvoiceSuccess,
   similar = [],
-  isEmpty,
   openBuyView,
   setOpenBuyView,
   selectedUserId,
@@ -66,6 +65,7 @@ const CandidateListing = ({
   };
 
   const nextTotal = total - items?.length;
+  const isEmpty = items !== null && items.length === 0;
 
   return (
     <div>

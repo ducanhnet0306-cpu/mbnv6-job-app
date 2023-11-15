@@ -45,9 +45,7 @@ const CandidatesListing = props => {
   const [params, setParams] = useState(defaultValue);
   //---------//
   const [jobSeekers, setJobSeekers] = useState();
-  const [isEmpty, setIsEmpty] = useState(false);
   const [offset, setOffset] = useState(Constant.pagination.limit);
-  const [isActiveFilter, setIsActiveFilter] = useState(false);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -62,14 +60,6 @@ const CandidatesListing = props => {
       page_category: 'Candidates'
     });
   }, []);
-
-  useEffect(() => {
-    if (jobSeekers?.items.length == 0) {
-      setIsEmpty(true);
-    } else {
-      setIsEmpty(false);
-    }
-  }, [jobSeekers?.items]);
 
   useEffect(() => {
     if (location.hash) {
@@ -187,7 +177,6 @@ const CandidatesListing = props => {
         params={params}
         citiesConfig={citiesConfig}
         filterConfig={filterConfig}
-        isActiveFilter={isActiveFilter}
       />
 
       <Container>
@@ -215,7 +204,6 @@ const CandidatesListing = props => {
               openPaidInvoiceSuccess={openPaidInvoiceSuccess}
               setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
               similar={jobSeekers?.similars}
-              isEmpty={isEmpty}
               openBuyView={openBuyView}
               setOpenBuyView={setOpenBuyView}
               selectedUserId={selectedUserId}
