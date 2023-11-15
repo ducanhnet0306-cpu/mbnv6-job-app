@@ -15,6 +15,7 @@ import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
 import CandidatesSubFilter from './modals/sub-modal';
 import { useAppContext } from '@/context';
+import queryString from 'query-string';
 
 const fieldRender = ['job_types'];
 
@@ -71,6 +72,15 @@ const CandidatesFilter = props => {
   const [valueInputLocation, setValueInputLocation] = useState('');
 
   //** Effects */
+  useEffect(() => {
+    const hash = queryString.parse(location.hash, {
+      parseNumbers: true
+    });
+
+    if (hash) {
+      reset(hash);
+    }
+  }, []);
 
   //** Functions */
   const openModal = () => {
@@ -85,8 +95,6 @@ const CandidatesFilter = props => {
   const openSubModal = item => {
     setCurrentItem(item);
     setActiveSubModal(true);
-
-    console.log('item: ', item);
   };
 
   const onDeleteSelected = item => {
