@@ -766,9 +766,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
                       <TextDisplay
                         label="Thời gian làm việc"
-                        value={`${item.start_date.slice(
-                          3
-                        )} - ${item.end_date.slice(3)}`}
+                        value={`${item.start_date} - ${item.end_date}`}
                       />
 
                       <TextDisplay

@@ -481,7 +481,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                       </InfoTitleWrapper>
                       <InfoContent>
                         <span className="content">
-                          {item.start_date.slice(3)} - {item.end_date.slice(3)}
+                          {item.start_date} - {item.end_date}
                         </span>
                       </InfoContent>
                       <LineHR />

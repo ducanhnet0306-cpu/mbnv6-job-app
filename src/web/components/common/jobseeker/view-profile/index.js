@@ -224,7 +224,7 @@ const ViewProfile = ({
                   <Description>
                     <span className="label">Thời gian làm việc</span>
                     <span className="value">
-                      {item.start_date.slice(3)} - {item.end_date.slice(3)}
+                      {item.start_date} - {item.end_date}
                     </span>
                   </Description>
 
