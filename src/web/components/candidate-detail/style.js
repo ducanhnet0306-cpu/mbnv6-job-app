@@ -4,14 +4,14 @@ import {
   getCandidateStatus,
   numberWithDots,
   readSalary,
-  toVnDate,
-  toastUnimplementFeature
+  toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
+import { getCandidateGA } from '@/utils/ga';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -403,6 +403,13 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
     toast.info(toastMsg);
   };
 
+  const trackingChatCandidate = () => {
+    dataLayer.push({
+      event: 'click_chat_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   return (
     <LeftColumnWrapper>
       <ProfileWrapper>
@@ -486,7 +493,7 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
           {detail.is_paid ? (
             <Button
               variant={ButtonVariant.solidBlue}
-              onClick={toastUnimplementFeature}
+              onClick={trackingChatCandidate}
             >
               <img
                 alt=""
