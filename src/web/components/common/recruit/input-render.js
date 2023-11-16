@@ -94,13 +94,15 @@ export const InputGroup = props => {
   }
 
   const handleAdd = () => {
-    append({
-      company_name: '',
-      position: '',
-      start_date: '',
-      end_date: '',
-      description: ''
-    });
+    if (fields.length < 3) {
+      append({
+        company_name: '',
+        position: '',
+        start_date: '',
+        end_date: '',
+        description: ''
+      });
+    }
   };
 
   const getInputItem = (item, index, input) => {

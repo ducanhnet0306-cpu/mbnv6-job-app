@@ -64,7 +64,7 @@ const DateRangeLabel = styled.div`
   transition: all 0.2s;
 `;
 
-const regexDateFormat = /(0[1-9]|1[0-2])(\/|-)(19|20|30|40)\d{2}/;
+const regexDateFormat = /(0[1-9]|1[0-2])(\/|-)(19|20|30|40)\d{2}$/;
 
 export const InputDate = ({ control, errors, getValues, register, item }) => {
   const { start_date, end_date, name } = item;
