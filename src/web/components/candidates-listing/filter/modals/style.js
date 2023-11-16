@@ -8,14 +8,15 @@ import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { candidatesFilter } from '../../data';
-import { BlockDetail, InputRender } from '@/components/job-apply/info';
+import { BlockDetail } from '@/components/job-apply/info';
 import { Fragment, useEffect, useState } from 'react';
-import CandidatesSubFilter from './sub-modal';
 import { InputSelect } from '@/components/common/form';
 import Modal from '@/components/common/modal';
 import { ModalCities, ModalDistricts } from './sub-modal/style';
 import { InputItem } from '@/components/common/recruit';
 import queryString from 'query-string';
+import { InputRender } from '@/components/common/recruit/input-render';
+import { CandidatesSubFilter } from './sub-modal';
 
 const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];
 const fieldRenderItem = [
