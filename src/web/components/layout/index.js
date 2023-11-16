@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import GlobalStyle from 'styles/global-style';
 import { Constant, Resources } from 'resources';
@@ -43,10 +43,13 @@ export const defaultLayout = {
 };
 
 const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
-  const { dispatch } = useAppContext();
+  const {
+    state: {
+      user: { authorized }
+    },
+    dispatch
+  } = useAppContext();
   const router = useRouter();
-
-  const [loggedIn, setLoggedIn] = useState(false);
 
   function handleResize() {
     setAppHeight();
@@ -101,13 +104,11 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   const validToken = async () => {
     const resp = await userServices.validToken();
     if (resp && resp.success) {
-      setLoggedIn(true);
       dispatch({
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
       });
     } else {
-      setLoggedIn(false);
       if (config.auth) {
         router.push(Resources.mbnPages.login(router.asPath));
       }
@@ -126,7 +127,7 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         menuConfig={menuConfig}
         filterValues={filterValues}
       />
-      {config.auth && !loggedIn ? null : children}
+      {config.auth && !authorized ? null : children}
       {config.footer ? memoizedFooter : null}
       <Toast />
       <ChatSupport />
