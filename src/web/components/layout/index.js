@@ -74,7 +74,7 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   }, []);
 
   useEffect(() => {
-    if (router) {
+    if (router.isReady) {
       const { key } = router.query;
       if (key) {
         checkLogin(key);
@@ -82,7 +82,7 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         validToken();
       }
     }
-  }, []);
+  }, [router.isReady]);
 
   const checkLogin = async tokenKey => {
     const resp = await userServices.getToken({ request_id: tokenKey });
