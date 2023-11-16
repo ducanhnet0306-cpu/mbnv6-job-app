@@ -114,6 +114,10 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
     }
   };
 
+  const openChat = () => {
+    window.open(`/chatroom/join/${detail.user_id}-${detail.id}`);
+  };
+
   const compary_verified = detail.job_compary_verified;
   const company_avatar =
     detail.job_company_avatar || Resources.images.defaultCompany;
@@ -282,7 +286,11 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
           </JobDescription>
         </MainInfo>
 
-        <PostSidebar detail={detail} authorized={authorized} />
+        <PostSidebar
+          detail={detail}
+          authorized={authorized}
+          openChat={openChat}
+        />
       </PostInfoWrapper>
 
       <SplitLine heightDesktop={8} heightMobile={8} />

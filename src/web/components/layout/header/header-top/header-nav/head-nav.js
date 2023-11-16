@@ -151,8 +151,23 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  const chatHandler = () => {
+    window.open(`/chatroom/join/0-0`);
+  };
+
   return (
     <MenuWrapper>
+      <RightTopbarIcon
+        icon={
+          <img
+            src="/icons/message.svg"
+            width="20px"
+            height="20px"
+            onClick={chatHandler}
+          />
+        }
+      />
+
       <RightTopbarIcon
         icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
       />

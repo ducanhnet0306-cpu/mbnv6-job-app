@@ -13,6 +13,7 @@ import { InputArea } from './input-textarea';
 import { OptionApi } from './option-api';
 import { useFieldArray } from 'react-hook-form';
 import { Fragment, useEffect } from 'react';
+import { InputValidate } from './input-validate';
 
 export const LabelGroup = styled.div`
   display: flex;
@@ -165,12 +166,13 @@ export const InputRender = props => {
           phone: <InputPhone {...props} />,
           email: <InputEmail {...props} />,
           option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} {...item} />,
-          radio: <InputRadio {...item} {...props} />,
+          range: <InputRange {...props} />,
+          radio: <InputRadio {...props} />,
           location: <InputLocation {...props} />,
           group: <InputGroup {...props} />,
           number: <InputNumber {...props} />,
-          date_range: <InputDate {...props} {...item} />
+          date_range: <InputDate {...props} />,
+          validate: <InputValidate {...props} />
         }[item.input_type]
       }
     </>

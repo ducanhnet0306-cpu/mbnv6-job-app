@@ -15,7 +15,7 @@ import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 
-const PostSidebar = ({ detail, authorized }) => {
+const PostSidebar = ({ detail, authorized, openChat }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
   const [openApply, setOpenApply] = useState(false);
@@ -79,6 +79,10 @@ const PostSidebar = ({ detail, authorized }) => {
     setLoading(false);
   };
 
+  const chatHandler = () => {
+    openChat();
+  };
+
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
 
   const getGAData = () => ({
@@ -118,7 +122,7 @@ const PostSidebar = ({ detail, authorized }) => {
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
-  const grouped = detail.allow_message && detail.allow_call;
+  const grouped = true;
 
   return (
     <>
@@ -160,6 +164,13 @@ const PostSidebar = ({ detail, authorized }) => {
               </span>
             </Button>
           )}
+
+          <Button variant={ButtonVariant.outline} onClick={chatHandler}>
+            <img src="/icons/chat.svg" />
+            <span>
+              <span>Nhắn tin</span>
+            </span>
+          </Button>
         </PostSidebarButtonWrapper>
       </PostSidebarWrapper>
 
@@ -174,7 +185,11 @@ const PostSidebar = ({ detail, authorized }) => {
           </ApplyButton>
         )}
 
-        <CallButton order={grouped ? 3 : 1} onClick={pushCallGA}>
+        <MessageButton order={1}>
+          <a onClick={chatHandler}>Nhắn tin</a>
+        </MessageButton>
+
+        <CallButton order={2}>
           <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
         </CallButton>
       </PostSidebarMobileWrapper>

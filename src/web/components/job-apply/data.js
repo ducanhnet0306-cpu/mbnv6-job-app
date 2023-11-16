@@ -66,9 +66,13 @@ export const applyJobConfig = [
       {
         id: 7,
         label: 'Ngành nghề',
-        input_type: 'disable',
+        input_type: 'option_api',
         is_required: true,
-        name: 'job_types'
+        name: 'job_types',
+        dataSources: { from: 'job_config', name: 'job_types' },
+        message: 'ngành nghề bạn quan tâm',
+        multiple: true,
+        disabled: true
       },
       {
         id: 8,
@@ -225,7 +229,7 @@ export const editExistInfoConfig = [
         specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
         label: 'Lương kỳ vọng',
         input_type: 'number',
-        is_required: true,
+        is_required: false,
         name: 'salary'
       },
       {

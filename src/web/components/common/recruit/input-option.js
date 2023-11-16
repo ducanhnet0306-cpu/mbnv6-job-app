@@ -1,4 +1,9 @@
-import { ErrorSpan, InputPlaceholder, StyledInput } from './style';
+import {
+  ErrorSpan,
+  InputPlaceholder,
+  InputWrapper,
+  StyledInput
+} from './style';
 import { InputSelect } from '../form/input-select';
 import { validationsPostings } from '@/utils/validation';
 import { useWatch } from 'react-hook-form';
@@ -13,7 +18,7 @@ export const InputOption = ({
   const formValue = useWatch({ name: item.name, control }) || '';
 
   return (
-    <>
+    <InputWrapper>
       <StyledInput error={!!errors?.[item.name]}>
         <InputPlaceholder
           isShow={formValue != ''}
@@ -28,15 +33,15 @@ export const InputOption = ({
           arrowDown={true}
         />
 
-        {errors?.[item.name] && (
-          <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
-        )}
-
         <input
           {...register(item.name, { ...validationsPostings(item, formValue) })}
           type="hidden"
         />
       </StyledInput>
-    </>
+
+      {errors?.[item.name] && (
+        <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
+      )}
+    </InputWrapper>
   );
 };
