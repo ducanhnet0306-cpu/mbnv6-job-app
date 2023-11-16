@@ -113,14 +113,11 @@ const JobApplyInfo = props => {
     clearErrors,
     register,
     control,
-    watch,
     formState: { errors }
   } = useForm({
     mode: 'onBlur',
     defaultValues: { job_types: detail.job_types }
   });
-
-  console.log('watch() :>> ', watch());
 
   useEffect(() => {
     const uid = storage.getCache(Constant.storageKey.uid);
