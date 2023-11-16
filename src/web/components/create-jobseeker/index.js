@@ -270,7 +270,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   };
 
   const redirectJobseeker = () => {
-    location.href = Resources.pages.jobseeker;
+    router.replace(Resources.pages.jobseeker);
   };
 
   if (addSuccess && counter === 0) {
