@@ -472,42 +472,54 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 candidateDetail.jobseeker?.experiences.map((item, index) => (
                   <Fragment key={index}>
                     <InfoDetailItemWrapper>
-                      <CompanyName>
-                        {index + 1}. {item.company_name}
-                      </CompanyName>
+                      {item.company_name && (
+                        <CompanyName>
+                          {index + 1}. {item.company_name}
+                        </CompanyName>
+                      )}
 
-                      <InfoTitleWrapper>
-                        <span className="title">Thời gian làm việc</span>
-                      </InfoTitleWrapper>
-                      <InfoContent>
-                        <span className="content">
-                          {item.start_date} - {item.end_date}
-                        </span>
-                      </InfoContent>
-                      <LineHR />
+                      {(item.start_date || item.end_date) && (
+                        <>
+                          <InfoTitleWrapper>
+                            <span className="title">Thời gian làm việc</span>
+                          </InfoTitleWrapper>
+                          <InfoContent>
+                            <span className="content">
+                              {item.start_date} - {item.end_date}
+                            </span>
+                          </InfoContent>
+                          <LineHR />
+                        </>
+                      )}
                     </InfoDetailItemWrapper>
 
-                    <InfoDetailItemWrapper>
-                      <InfoTitleWrapper>
-                        <span className="title">Chức vụ</span>
-                      </InfoTitleWrapper>
-                      <InfoContent>
-                        <span className="content">
-                          {getPosition('jobseeker_position', item.position)}
-                        </span>
-                      </InfoContent>
-                      <LineHR />
-                    </InfoDetailItemWrapper>
+                    {item.position && (
+                      <InfoDetailItemWrapper>
+                        <InfoTitleWrapper>
+                          <span className="title">Chức vụ</span>
+                        </InfoTitleWrapper>
+                        <InfoContent>
+                          <span className="content">
+                            {getPosition('jobseeker_position', item.position)}
+                          </span>
+                        </InfoContent>
+                        <LineHR />
+                      </InfoDetailItemWrapper>
+                    )}
 
-                    <InfoDetailItemWrapper>
-                      <InfoTitleWrapper>
-                        <span className="title">Công việc phụ trách chính</span>
-                      </InfoTitleWrapper>
-                      <InfoContent>
-                        <span className="content">{item.description}</span>
-                      </InfoContent>
-                      <LineHR />
-                    </InfoDetailItemWrapper>
+                    {item.description && (
+                      <InfoDetailItemWrapper>
+                        <InfoTitleWrapper>
+                          <span className="title">
+                            Công việc phụ trách chính
+                          </span>
+                        </InfoTitleWrapper>
+                        <InfoContent>
+                          <span className="content">{item.description}</span>
+                        </InfoContent>
+                        <LineHR />
+                      </InfoDetailItemWrapper>
+                    )}
                   </Fragment>
                 ))}
             </InfoDetailWrapper>

@@ -761,27 +761,35 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
                 {detail.experiences &&
                   detail.experiences.map((item, index) => (
                     <Fragment key={index}>
-                      <CompanyName>
-                        {index + 1}. {item.company_name}
-                      </CompanyName>
+                      {item.company_name && (
+                        <CompanyName>
+                          {index + 1}. {item.company_name}
+                        </CompanyName>
+                      )}
 
-                      <TextDisplay
-                        label="Thời gian làm việc"
-                        value={`${item.start_date} - ${item.end_date}`}
-                      />
+                      {(item.start_date || item.end_date) && (
+                        <TextDisplay
+                          label="Thời gian làm việc"
+                          value={`${item.start_date} - ${item.end_date}`}
+                        />
+                      )}
 
-                      <TextDisplay
-                        label="Chức vụ"
-                        value={getJobConfigValue(
-                          'jobseeker_position',
-                          item.position
-                        )}
-                      />
+                      {item.position && (
+                        <TextDisplay
+                          label="Chức vụ"
+                          value={getJobConfigValue(
+                            'jobseeker_position',
+                            item.position
+                          )}
+                        />
+                      )}
 
-                      <TextDisplay
-                        label="Công việc phụ trách chính"
-                        value={item.description}
-                      />
+                      {item.description && (
+                        <TextDisplay
+                          label="Công việc phụ trách chính"
+                          value={item.description}
+                        />
+                      )}
                     </Fragment>
                   ))}
               </>
