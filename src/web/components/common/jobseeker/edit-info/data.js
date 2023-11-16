@@ -13,7 +13,8 @@ export const editInfoConfig = [
         input_type: 'upload',
         is_required: false,
         name: 'avatar',
-        satisfiedRequired: true
+        satisfiedRequired: true,
+        maxFile: 1
       },
       {
         id: 1,

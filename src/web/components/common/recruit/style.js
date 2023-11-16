@@ -1,6 +1,9 @@
+import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
+import React from 'react';
+import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
-import { styled } from 'styled-components';
+import { keyframes, styled } from 'styled-components';
 
 export const InputWrapper = styled.div`
   display: flex;
@@ -265,3 +268,227 @@ export const HelperText = ({ message }) => (
 export const SatisfiedRequired = () => (
   <HelperText message="*Thông tin cần có để đạt hồ sơ tốt" />
 );
+
+/** --------------- Upload image --------------- */
+const UploadWrapper = styled.div`
+  width: 109px;
+  height: 109px;
+  border: 1px dashed #ffc7ad;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff1eb;
+
+  p {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    color: #ff9362;
+  }
+`;
+
+const IconCamera = styled.div`
+  width: 48px;
+  height: 48px;
+  background: url('/images/camera-fill-orange.png') no-repeat center;
+`;
+
+const ImageUploadedBlock = styled.div`
+  width: 108px;
+  height: 108px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: ${props =>
+    props.status == Constant.upload.image.status.error
+      ? 'rgba(237, 111, 103, 0.2)'
+      : 'var(--lightest)'};
+
+  ${props =>
+    props.status == Constant.upload.image.status.success
+      ? 'border: none;'
+      : `border: 1px solid var(${
+          props.status == Constant.upload.image.status.error
+            ? '--state-negative'
+            : '--light'
+        });`}
+
+  p {
+    color: var(--state-negative);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :hover {
+    cursor: move;
+  }
+`;
+
+const ButtonRemove = styled.div`
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  cursor: pointer;
+  top: 6px;
+  right: 5px;
+
+  &::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 3;
+    background: url('/icons/x-button.svg') no-repeat center;
+    cursor: pointer;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    background-color: var(--state-white);
+    width: 22px;
+    height: 22px;
+    right: 4px;
+    top: 4px;
+    border-radius: 50%;
+    z-index: 2;
+  }
+`;
+
+const ButtonMove = styled(ButtonRemove)`
+  left: 6px;
+
+  &::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background-size: 24px;
+    background: url('/images/move.png') no-repeat center;
+    position: absolute;
+    right: 7px;
+    top: 7px;
+    opacity: 0.8;
+  }
+`;
+
+const IconError = styled.div`
+  height: 20px;
+  width: 20px;
+  background: url('/icons/error-icon.svg') no-repeat center;
+`;
+
+const ProgressBarWrapper = styled.div`
+  width: 76px;
+  border-radius: 3px;
+  background-color: var(--state-base);
+`;
+
+const fillBar = keyframes`
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+`;
+
+const ProgressBar = styled.div`
+  width: 50%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--default);
+  animation: ${fillBar} 3s infinite;
+`;
+
+const ButtonEdit = styled(ButtonRemove)`
+  top: unset;
+  bottom: 10px;
+  left: 6px;
+
+  &::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background: url('/icons/camera-fill-black.svg') no-repeat center;
+    background-size: 14px;
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    cursor: pointer;
+  }
+`;
+
+export const UploadImage = props => {
+  const { onDrop, maxFiles, maxSize, sizeMin, title } = props;
+  const { getRootProps, getInputProps } = useDropzone({
+    onDrop,
+    accept: { 'image/jpeg': [], 'image/gif': [], 'image/png': [] },
+    maxFiles: maxFiles,
+    maxSize: maxSize,
+    noDrag: true,
+    multiple: maxFiles > 1
+  });
+
+  return (
+    <>
+      <UploadWrapper sizeMin={sizeMin} {...getRootProps()}>
+        <input {...getInputProps()} />
+        <IconCamera />
+        {title && <p>{title}</p>}
+      </UploadWrapper>
+    </>
+  );
+};
+
+export const ImageUploaded = props => {
+  const { data, removeImage, editImage, disableBtn } = props;
+  const status = data.id ? Constant.upload.image.status.success : data.status;
+
+  return (
+    <ImageUploadedBlock status={status}>
+      {/* <ButtonMove className="image-ondrag" /> */}
+      {!disableBtn && <ButtonRemove onClick={e => removeImage(data, e)} />}
+
+      {(() => {
+        if (status == Constant.upload.image.status.error) {
+          return (
+            <>
+              <IconError />
+              <p>Lỗi tải ảnh</p>
+            </>
+          );
+        } else if (
+          status == Constant.upload.image.status.waiting ||
+          !data.url
+        ) {
+          return (
+            <ProgressBarWrapper>
+              <ProgressBar></ProgressBar>
+            </ProgressBarWrapper>
+          );
+        } else {
+          return (
+            <>
+              <ButtonEdit onClick={e => editImage(data, e)} />
+              <img src={data.url} alt="" className="image-ondrag" />
+            </>
+          );
+        }
+      })()}
+    </ImageUploadedBlock>
+  );
+};
