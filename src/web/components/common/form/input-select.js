@@ -48,9 +48,7 @@ const IconArrow = styled.div`
       : `background: url('/icons/arrow-right.svg') center center no-repeat;`}
 `;
 
-export const InputSelect = props => {
-  const { value, handleClick, isDisable, arrowDown } = props;
-
+export const InputSelect = ({ value, handleClick, isDisable, arrowDown }) => {
   return (
     <InputSelectWrapper onClick={handleClick} isDisable={isDisable}>
       <span className="value">{value}</span>

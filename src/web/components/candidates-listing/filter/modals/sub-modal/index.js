@@ -2,7 +2,6 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
@@ -195,16 +194,6 @@ const CandidatesSubFilter = props => {
     }
   }, [itemActive, jobConfig]);
 
-  useEffect(() => {
-    const hash = queryString.parse(location.hash, {
-      parseNumbers: true
-    });
-
-    if (hash) {
-      reset(hash);
-    }
-  }, []);
-
   //** Functions */
   const onCloseModal = () => {
     setActive(false);
@@ -246,6 +235,9 @@ const CandidatesSubFilter = props => {
 
   const onClickAll = () => {
     setValue(itemActive.name, 0);
+    if (isMain) {
+      setParams({ ...params, [itemActive.name]: 0 });
+    }
     setActive(false);
   };
 
@@ -253,9 +245,7 @@ const CandidatesSubFilter = props => {
     if (itemActive.multiple) {
       return formValue?.includes(option.id);
     } else {
-      if (formValue) {
-        return option.id === formValue;
-      }
+      return option.id === formValue;
     }
   };
 

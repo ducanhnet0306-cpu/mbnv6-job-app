@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { ModalOptionRecruit } from '../option-recruit';
 import styled from 'styled-components';
-import { InputRender } from '../../info';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { editExistInfoConfig } from '../../data';
 import { CloseIcon, ModalHeader } from '../../style';
-import { jobseekerServices } from '@/services';
-import { toast } from 'react-toastify';
 import Modal from '@/components/common/modal';
 import { Constant } from '@/resources';
+import { InputRender } from '@/components/common/recruit/input-render';
 
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
@@ -71,11 +69,11 @@ export const EditExistInfoModal = ({
   detail,
   onApply,
   jobseeker,
-  openEditInfo
+  openEditInfo,
+  loading
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
-  const [loading, setLoading] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [activeNoExperience, setActiveNoExperience] = useState({});
@@ -129,19 +127,6 @@ export const EditExistInfoModal = ({
     setActiveOption(true);
   };
 
-  const onSaveAndApply = async data => {
-    setLoading(true);
-    const resp = await jobseekerServices.edit(data);
-    setLoading(false);
-    if (resp.success) {
-      toast.success(resp.data.message);
-      onClose();
-      onApply(data);
-    } else {
-      toast.error(resp.error.message);
-    }
-  };
-
   return (
     <>
       <Modal
@@ -164,37 +149,39 @@ export const EditExistInfoModal = ({
 
             <ModalInputWrapper className="mb-scroll-y">
               <form
-                onSubmit={handleSubmit(onSaveAndApply)}
+                onSubmit={handleSubmit(onApply)}
                 autoComplete="off"
                 id="edit-info"
               >
-                {editExistInfoConfig.map(ele => (
-                  <BlockDetail key={ele.id}>
-                    <h3 className="label">{ele.label}</h3>
+                <Stack>
+                  {editExistInfoConfig.map(ele => (
+                    <BlockDetail key={ele.id}>
+                      <h3 className="label">{ele.label}</h3>
 
-                    {ele.tip && <p className="tip">{ele.tip}</p>}
+                      {ele.tip && <p className="tip">{ele.tip}</p>}
 
-                    <Stack>
-                      {ele.items.map(item => (
-                        <InputRender
-                          key={item.id}
-                          item={item}
-                          errors={errors}
-                          setValue={setValue}
-                          getValues={getValues}
-                          clearErrors={clearErrors}
-                          register={register}
-                          openOptions={openOptions}
-                          jobConfig={jobConfig}
-                          detail={detail}
-                          control={control}
-                          hiddenFields={hiddenFields}
-                          activeNoExperience={activeNoExperience}
-                        />
-                      ))}
-                    </Stack>
-                  </BlockDetail>
-                ))}
+                      <Stack>
+                        {ele.items.map(item => (
+                          <InputRender
+                            key={item.id}
+                            item={item}
+                            errors={errors}
+                            setValue={setValue}
+                            getValues={getValues}
+                            clearErrors={clearErrors}
+                            register={register}
+                            openOptions={openOptions}
+                            jobConfig={jobConfig}
+                            detail={detail}
+                            control={control}
+                            hiddenFields={hiddenFields}
+                            activeNoExperience={activeNoExperience}
+                          />
+                        ))}
+                      </Stack>
+                    </BlockDetail>
+                  ))}
+                </Stack>
               </form>
             </ModalInputWrapper>
             <ModalFooter>

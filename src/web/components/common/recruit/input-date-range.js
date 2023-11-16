@@ -66,15 +66,9 @@ const DateRangeLabel = styled.div`
 
 const regexDateFormat = /(0[1-9]|1[0-2])(\/|-)(19|20|30|40)\d{2}/;
 
-export const InputDate = ({
-  start_date,
-  end_date,
-  control,
-  errors,
-  getValues,
-  name,
-  register
-}) => {
+export const InputDate = ({ control, errors, getValues, register, item }) => {
+  const { start_date, end_date, name } = item;
+
   const [focusStartDate, setFocusStartDate] = useState(false);
   const [focusEndDate, setFocusEndDate] = useState(false);
 

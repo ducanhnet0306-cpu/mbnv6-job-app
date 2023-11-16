@@ -39,7 +39,10 @@ export const OptionApi = props => {
     <div>
       <Tooltip title={item.tooltip}>
         <InputWrapper>
-          <StyledInput error={!!errors?.[item.name]}>
+          <StyledInput
+            error={!!errors?.[item.name]}
+            className={item.disabled ? 'disable' : ''}
+          >
             <InputPlaceholder
               isShow={value != ''}
               error={!!errors?.[item.name]}
@@ -51,7 +54,8 @@ export const OptionApi = props => {
             <InputSelect
               value={value}
               handleClick={() => openOptions(item)}
-              arrowDown={true}
+              arrowDown
+              isDisable={item.disabled}
             />
 
             <input

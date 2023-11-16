@@ -24,6 +24,7 @@ import {
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
+import { Fragment } from 'react';
 
 const ViewProfile = ({
   jobseeker,
@@ -212,14 +213,34 @@ const ViewProfile = ({
 
           {jobseeker.has_experience && (
             <>
-              <OldCompany>
-                <span className="value">{jobseeker.old_company}</span>
-              </OldCompany>
+              {jobseeker.experiences.map((item, index) => (
+                <Fragment key={index}>
+                  <OldCompany>
+                    <span className="value">
+                      {index + 1}. {item.company_name}
+                    </span>
+                  </OldCompany>
 
-              <Description>
-                <span className="label">Công việc phụ trách chính</span>
-                <span className="value">{jobseeker.old_job_description}</span>
-              </Description>
+                  <Description>
+                    <span className="label">Thời gian làm việc</span>
+                    <span className="value">
+                      {item.start_date} - {item.end_date}
+                    </span>
+                  </Description>
+
+                  <Description>
+                    <span className="label">Chức vụ</span>
+                    <span className="value">
+                      {getJobConfigValue('jobseeker_position', item.position)}
+                    </span>
+                  </Description>
+
+                  <Description>
+                    <span className="label">Công việc phụ trách chính</span>
+                    <span className="value">{item.description}</span>
+                  </Description>
+                </Fragment>
+              ))}
             </>
           )}
 

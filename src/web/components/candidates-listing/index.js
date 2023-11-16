@@ -45,14 +45,12 @@ const CandidatesListing = props => {
   const [params, setParams] = useState(defaultValue);
   //---------//
   const [jobSeekers, setJobSeekers] = useState();
-  const [isEmpty, setIsEmpty] = useState(false);
   const [offset, setOffset] = useState(Constant.pagination.limit);
-  const [isActiveFilter, setIsActiveFilter] = useState(false);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
-  const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedUserId, setSelectedUserId] = useState(null);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -64,19 +62,14 @@ const CandidatesListing = props => {
   }, []);
 
   useEffect(() => {
-    if (jobSeekers?.items.length == 0) {
-      setIsEmpty(true);
-    } else {
-      setIsEmpty(false);
-    }
-  }, [jobSeekers?.items]);
-
-  useEffect(() => {
     if (location.hash) {
       const data = queryString.parse(location.hash, { parseNumbers: true });
       if (data.invoice_id) {
         setInvoiceId(data.invoice_id);
         delete data.invoice_id;
+      }
+      if (data.user_id) {
+        setSelectedUserId(data.user_id);
       }
       setParams(data);
       getJobSeekers(data);
@@ -149,9 +142,27 @@ const CandidatesListing = props => {
   };
 
   const filter = data => {
-    setParams(data);
-    getJobSeekers(data);
-    setSelectedUser(null);
+    const { user_id, ...params } = data;
+    setParams(params);
+    getJobSeekers(params);
+    setSelectedUserId(null);
+  };
+
+  const onToggleOpenDetail = item => {
+    const userId = item?.user_id;
+    setSelectedUserId(userId);
+
+    const data = queryString.parse(location.hash, { parseNumbers: true });
+    if (userId) {
+      data.user_id = userId;
+    } else {
+      delete data.user_id;
+    }
+    router.push(
+      { pathname: router.pathname, hash: queryString.stringify(data) },
+      null,
+      { shallow: true }
+    );
   };
 
   return (
@@ -166,7 +177,6 @@ const CandidatesListing = props => {
         params={params}
         citiesConfig={citiesConfig}
         filterConfig={filterConfig}
-        isActiveFilter={isActiveFilter}
       />
 
       <Container>
@@ -194,11 +204,10 @@ const CandidatesListing = props => {
               openPaidInvoiceSuccess={openPaidInvoiceSuccess}
               setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
               similar={jobSeekers?.similars}
-              isEmpty={isEmpty}
               openBuyView={openBuyView}
               setOpenBuyView={setOpenBuyView}
-              selectedUser={selectedUser}
-              setSelectedUser={setSelectedUser}
+              selectedUserId={selectedUserId}
+              onToggleOpenDetail={onToggleOpenDetail}
             />
           </ListingMain>
         </ListingContent>

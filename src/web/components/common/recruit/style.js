@@ -20,13 +20,13 @@ export const StyledInput = styled.div`
 
   &[aria-invalid='true'] {
     border: 1px solid var(--state-negative);
-    margin-bottom: 34px !important;
     opacity: 1 !important;
   }
 
   &.disable {
     cursor: not-allowed;
     border: 1px solid rgba(0, 0, 0, 0.05);
+    background: #f4f3f6;
   }
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
@@ -35,9 +35,7 @@ export const StyledInput = styled.div`
     transition: background-color 5000s ease-in-out 0s;
   }
 
-  ${props => props.isDisable && 'cursor: not-allowed;'}
-  ${props => props.isDisable && 'background: #F4F3F6;'}
-    ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
+  ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
   ${props => (props.error ? 'border-color: #C8152B;' : '')}
 `;
 
