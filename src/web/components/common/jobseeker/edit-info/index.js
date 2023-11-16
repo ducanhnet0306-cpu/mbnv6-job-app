@@ -243,7 +243,7 @@ export const EditInfoModal = ({
           clearErrors={clearErrors}
           itemActive={itemActive}
           control={control}
-          maxOption={5}
+          maxOption={itemActive.maxOptions}
         />
       )}
 

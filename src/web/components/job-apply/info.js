@@ -239,6 +239,7 @@ const JobApplyInfo = props => {
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
+          maxOption={itemActive.maxOptions}
           filterConfig={filterConfig}
         />
       )}
