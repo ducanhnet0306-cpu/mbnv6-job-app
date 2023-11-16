@@ -90,6 +90,7 @@ const ProfileDetail = styled.div`
     text-align: left;
     font-size: 14px;
     line-height: 21px;
+    font-weight: 700;
   }
 `;
 
