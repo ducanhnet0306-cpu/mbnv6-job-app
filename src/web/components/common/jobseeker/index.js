@@ -1,7 +1,7 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
-import { PageContainer } from './style';
+import { BackgroundLinear, PageContainer } from './style';
 import JobseekerProfile from './profile';
 import {
   classifiedServices,
@@ -16,10 +16,18 @@ import { EditInfoModal } from './edit-info';
 import { ResetPasswordModal } from './reset-password';
 import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
-import { AccountNavigator } from '@/components/account/style';
+import {
+  AccountContainer,
+  AccountContentMain,
+  AccountContentWrapper,
+  AccountNavigator,
+  AccountWrapper,
+  PageSectionGap
+} from '@/components/account/style';
+import AccountInfoSidebar from '@/components/account/account-info/sidebar';
 
 const Jobseeker = props => {
-  const { categoryConfig, citiesConfig } = props;
+  const { categoryConfig, citiesConfig, menuConfig, config } = props;
   const {
     state: {
       user: { authorized, self },
@@ -37,6 +45,7 @@ const Jobseeker = props => {
   const [openView, setOpenView] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
+  const [totalApplied, setTotalApplied] = useState(0);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -126,65 +135,87 @@ const Jobseeker = props => {
   };
 
   return (
-    <Container>
-      {openAddPassword && (
-        <ResetPasswordModal
-          data={dataResetPassword}
-          onClose={onCloseResetPassword}
-          dispatch={dispatch}
-        />
-      )}
+    <>
+      <AccountWrapper bgMobileWhite={true}>
+        <AccountContainer paddingMobileZero={true}>
+          <AccountContentWrapper>
+            <AccountInfoSidebar
+              data={self}
+              displayPC={true}
+              displayMobile={false}
+              menuConfig={menuConfig}
+              authorized={authorized}
+              config={config}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+            />
 
-      <PageContainer>
-        <AccountNavigator
-          title="Hồ sơ của tôi"
-          btnLeft={false}
-          onPress={() => router.back()}
-        />
-        {jobseeker && (
-          <JobseekerProfile
-            jobseeker={jobseeker}
-            reloadJobseeker={getJobSeeker}
-            onView={() => setOpenView(true)}
-            onEdit={onClickEdit}
-          />
-        )}
+            <AccountNavigator
+              title="Hồ sơ của tôi"
+              btnLeft={false}
+              onPress={() => router.back()}
+            />
 
-        {openView && (
-          <ViewProfileModal
-            jobseeker={jobseeker}
-            onClose={() => setOpenView(false)}
-            jobConfig={jobConfig}
-            citiesConfig={citiesConfig}
-            onEditProfile={onClickEdit}
-          />
-        )}
+            <AccountContentMain>
+              {openAddPassword && (
+                <ResetPasswordModal
+                  data={dataResetPassword}
+                  onClose={onCloseResetPassword}
+                  dispatch={dispatch}
+                />
+              )}
 
-        {openEdit && (
-          <EditInfoModal
-            onClose={() => setOpenEdit(false)}
-            onCloseAndReload={onCloseAndReload}
-            jobConfig={jobConfig}
-            jobseeker={jobseeker}
-            self={self}
-            dispatch={dispatch}
-            openEdit={openEdit}
-            citiesConfig={citiesConfig}
-          />
-        )}
+              <PageContainer>
+                {jobseeker && (
+                  <JobseekerProfile
+                    jobseeker={jobseeker}
+                    reloadJobseeker={getJobSeeker}
+                    onView={() => setOpenView(true)}
+                    onEdit={onClickEdit}
+                    totalApplied={totalApplied}
+                  />
+                )}
 
-        {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-        <Applied categoryConfig={categoryConfig} />
+                <BackgroundLinear color="linear-gradient(180deg, #3F7DE4 0%, #A3C3F8 84.37%)" />
 
-        {!isMobile && (
-          <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
-        )}
-      </PageContainer>
+                {openView && (
+                  <ViewProfileModal
+                    jobseeker={jobseeker}
+                    onClose={() => setOpenView(false)}
+                    jobConfig={jobConfig}
+                    citiesConfig={citiesConfig}
+                    onEditProfile={onClickEdit}
+                  />
+                )}
+                {openEdit && (
+                  <EditInfoModal
+                    onClose={() => setOpenEdit(false)}
+                    onCloseAndReload={onCloseAndReload}
+                    jobConfig={jobConfig}
+                    jobseeker={jobseeker}
+                    self={self}
+                    dispatch={dispatch}
+                    openEdit={openEdit}
+                    citiesConfig={citiesConfig}
+                  />
+                )}
+              </PageContainer>
 
-      {isMobile && (
-        <SimilarJob items={similar?.items} categoryConfig={categoryConfig} />
-      )}
-    </Container>
+              {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
+              <Applied
+                categoryConfig={categoryConfig}
+                setTotalApplied={setTotalApplied}
+              />
+
+              <SimilarJob
+                items={similar?.items}
+                categoryConfig={categoryConfig}
+              />
+            </AccountContentMain>
+          </AccountContentWrapper>
+        </AccountContainer>
+      </AccountWrapper>
+    </>
   );
 };
 
