@@ -278,14 +278,20 @@ const RenderPhone = ({
      * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
      */
     if (resp.success) {
-      if (self && resp.data) {
-        dataLayer.push({
-          event: 'verified_phone_number_error'
-        });
+      if (self) {
+        // Chưa có sđt (oauth) + input.phone chưa tồn tại -> thêm sđt.
+        if (!self.phone && !resp.data) {
+          sendOtp(phone, resp.data);
+          setIsCandidate(resp.data);
+        } else {
+          dataLayer.push({
+            event: 'verified_phone_number_error'
+          });
 
-        setError('phone', {
-          message: 'Số điện thoại đã có hồ sơ, vui lòng dùng số khác'
-        });
+          setError('phone', {
+            message: 'Số điện thoại đã có hồ sơ, vui lòng dùng số khác'
+          });
+        }
       } else {
         sendOtp(phone, resp.data);
         setIsCandidate(resp.data);
