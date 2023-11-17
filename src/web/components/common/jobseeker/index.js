@@ -177,10 +177,12 @@ const Jobseeker = props => {
 
                 <BackgroundLinear color="linear-gradient(180deg, #3F7DE4 0%, #A3C3F8 84.37%)" />
 
-                <span
-                  className="icon-view"
-                  onClick={() => setOpenView(true)}
-                ></span>
+                {isMobile && (
+                  <span
+                    className="icon-view"
+                    onClick={() => setOpenView(true)}
+                  ></span>
+                )}
 
                 {openView && (
                   <ViewProfileModal
