@@ -4,10 +4,7 @@ import {
   BadgeWrapper,
   BlockWrapper,
   CopyIcon,
-  DateItem,
-  DateWrapper,
   Description,
-  GoodCandidate,
   JobStatus,
   ModalFooter,
   OldCompany,
@@ -15,16 +12,12 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import {
-  getCandidateStatus,
-  readSalary,
-  salaryFormat,
-  toVnDate
-} from '@/utils/common';
+import { getCandidateStatus, readSalary } from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
+import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
 const ViewProfile = ({
   jobseeker,
@@ -33,13 +26,8 @@ const ViewProfile = ({
   citiesConfig,
   onEditProfile
 }) => {
-  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
-
-  const location =
-    jobseeker.district_id > 0
-      ? citiesConfig[jobseeker.district_id]?.name
-      : citiesConfig[jobseeker.city_id]?.name;
 
   const locations = jobseeker.locations?.map(l => citiesConfig[l]?.name);
 
@@ -92,22 +80,17 @@ const ViewProfile = ({
           <ProfileInfo>
             <h3 className="name">{jobseeker.full_name}</h3>
             <BadgeWrapper>
-              {jobseeker.is_ready && (
-                <JobStatus
-                  icon={candidateStatus.icon}
-                  color={candidateStatus.color}
-                >
-                  <span className="icon" />
-                  <span className="name">{candidateStatus.name}</span>
-                </JobStatus>
-              )}
+              <div className="satisfied-wrapper">
+                <SatisfiedStatus jobseeker={jobseeker} />
+              </div>
 
-              {jobseeker.is_satisfied && (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
-              )}
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
             </BadgeWrapper>
           </ProfileInfo>
         </Profile>

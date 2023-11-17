@@ -38,11 +38,14 @@ export const ProfileInfo = styled.div`
 
 export const BadgeWrapper = styled.div`
   display: flex;
-  gap: 16px;
-  ${device.down.md`
-    flex-direction: column;
-    gap: 4px;
-  `}
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 8px;
+
+  .satisfied-wrapper {
+    width: 100%;
+    max-width: 328px;
+  }
 `;
 
 export const JobStatus = styled.div`
@@ -59,9 +62,9 @@ export const JobStatus = styled.div`
   }
 
   .name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 18px;
 
     color: ${props => props.color};
   }
