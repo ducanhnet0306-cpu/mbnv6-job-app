@@ -17,6 +17,7 @@ import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
+import Popup, { PopupType } from '../../popup';
 import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
 const ViewProfile = ({
@@ -34,11 +35,6 @@ const ViewProfile = ({
   const jobTypes = jobseeker.job_types?.map(
     j => jobConfig.job_types.find(i => i.id === j)?.name
   );
-
-  const onEdit = () => {
-    onEditProfile();
-    onClose();
-  };
 
   const onCopy = () => {
     navigator.clipboard.writeText(jobseeker.phone);
@@ -67,12 +63,6 @@ const ViewProfile = ({
 
   return (
     <>
-      <ModalHeader>
-        <span />
-        <h6>Hồ sơ ứng viên</h6>
-        <CloseIcon onClick={onClose} />
-      </ModalHeader>
-
       <ViewProfileContent>
         <Profile>
           <img alt="avatar" className="avatar" src={avatar} />
@@ -243,12 +233,6 @@ const ViewProfile = ({
           )}
         </BlockWrapper>
       </ViewProfileContent>
-
-      <ModalFooter>
-        <Button onClick={onEdit} variant={ButtonVariant.solidBlue}>
-          Sửa hồ sơ
-        </Button>
-      </ModalFooter>
     </>
   );
 };
@@ -260,15 +244,26 @@ export const ViewProfileModal = ({
   citiesConfig,
   onEditProfile
 }) => {
+  const renderFooter = () => (
+    <Button onClick={onEdit} variant={ButtonVariant.solidBlue}>
+      Sửa hồ sơ
+    </Button>
+  );
+
+  const onEdit = () => {
+    onEditProfile();
+    onClose();
+  };
   return (
-    <Modal
-      isActive
-      setActive={onClose}
-      mobileFull={true}
-      cssBody={`
-        max-width: 522px;
-      `}
-      renderContent={() => (
+    <Popup
+      open
+      onClose={onClose}
+      scrollBody
+      type={PopupType.subModal}
+      closeWhenClickOutside={false}
+      width="552px"
+      headerConfig={{ title: 'Chi tiết hồ sơ' }}
+      body={
         <ViewProfile
           jobseeker={jobseeker}
           onClose={onClose}
@@ -276,7 +271,8 @@ export const ViewProfileModal = ({
           citiesConfig={citiesConfig}
           onEditProfile={onEditProfile}
         />
-      )}
+      }
+      footer={renderFooter()}
     />
   );
 };

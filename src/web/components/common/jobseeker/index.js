@@ -21,8 +21,7 @@ import {
   AccountContentMain,
   AccountContentWrapper,
   AccountNavigator,
-  AccountWrapper,
-  PageSectionGap
+  AccountWrapper
 } from '@/components/account/style';
 import AccountInfoSidebar from '@/components/account/account-info/sidebar';
 
@@ -177,6 +176,11 @@ const Jobseeker = props => {
                 )}
 
                 <BackgroundLinear color="linear-gradient(180deg, #3F7DE4 0%, #A3C3F8 84.37%)" />
+
+                <span
+                  className="icon-view"
+                  onClick={() => setOpenView(true)}
+                ></span>
 
                 {openView && (
                   <ViewProfileModal

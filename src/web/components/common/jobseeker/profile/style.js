@@ -184,7 +184,7 @@ export const DateItem = styled.div`
 export const ActionWrapper = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: end;
 
   .button {
     width: fit-content;

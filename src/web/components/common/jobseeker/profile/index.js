@@ -97,17 +97,23 @@ const JobseekerProfile = ({
     }
   };
 
-  const onClickCard = e => {
+  const onClickCard = (e, isClickCard = false) => {
     const notTriggerViewTypes = ['checkbox'];
     if (notTriggerViewTypes.includes(e.target.type) === false) {
-      onView();
+      if (isClickCard) {
+        if (isMobile) {
+          onView();
+        }
+      } else {
+        onView();
+      }
     }
   };
 
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
   return (
-    <ProfileWrapper>
+    <ProfileWrapper onClick={e => onClickCard(e, true)}>
       <Content>
         <ContentProfile>
           <Profile>
@@ -209,7 +215,6 @@ const JobseekerProfile = ({
             <div className="button">
               <Button
                 variant={ButtonVariant.solidAqua}
-                size="small"
                 mobileSize="small"
                 onClick={onEdit}
                 style={{ position: 'relative' }}

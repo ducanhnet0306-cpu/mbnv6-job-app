@@ -7,10 +7,6 @@ export const ViewProfileContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-
-  ${device.down.lg`
-    margin-bottom: 76px;
-  `}
 `;
 
 export const Profile = styled.div`

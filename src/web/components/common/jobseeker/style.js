@@ -15,6 +15,17 @@ export const PageContainer = styled.div`
     box-shadow: 0px 2px 10px 0px #00000033;
     padding: 8px;
   `}
+
+  .icon-view {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+    z-index: 10;
+    top: 36px;
+    right: 8px;
+  }
 `;
 
 export const BackgroundLinear = styled.div`
