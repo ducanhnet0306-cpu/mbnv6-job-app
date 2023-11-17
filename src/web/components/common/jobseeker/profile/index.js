@@ -5,10 +5,7 @@ import {
   ButtonWrapper,
   Content,
   ContentProfile,
-  DateItem,
-  DateWrapper,
   Divider,
-  GoodCandidate,
   JobStatus,
   MissingFieldBadge,
   Profile,
@@ -28,10 +25,10 @@ import {
 import { Button, ButtonVariant, Switch } from '../../form';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
-import { WarningAddField } from '@/components/listing/jobseeker/style';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
+import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
 const Tooltip = styled.div`
   position: absolute;
@@ -78,7 +75,7 @@ const JobseekerProfile = ({
   onEdit,
   totalApplied
 }) => {
-  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
 
   const {
@@ -119,29 +116,19 @@ const JobseekerProfile = ({
             </div>
             <ProfileInfo>
               <ProfileBadgeWrapper>
-                <h3 className="name">{jobseeker.full_name}</h3>
+                <h3 className="full-name">{jobseeker.full_name}</h3>
                 <BadgeWrapper>
-                  {jobseeker.is_satisfied ? (
-                    <GoodCandidate>
-                      <span className="icon" />
-                      <span className="name">Hồ sơ tốt</span>
-                    </GoodCandidate>
-                  ) : (
-                    <WarningAddField>
-                      <span className="icon" />
-                      <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
-                    </WarningAddField>
-                  )}
+                  <div className="satisfied-wrapper">
+                    <SatisfiedStatus jobseeker={jobseeker} />
+                  </div>
 
-                  {jobseeker?.is_ready && (
-                    <JobStatus
-                      icon={candidateStatus.icon}
-                      color={candidateStatus.color}
-                    >
-                      <span className="icon" />
-                      <span className="name">{candidateStatus.name}</span>
-                    </JobStatus>
-                  )}
+                  <JobStatus
+                    icon={candidateStatus.icon}
+                    color={candidateStatus.color}
+                  >
+                    <span className="icon" />
+                    <span className="name">{candidateStatus.name}</span>
+                  </JobStatus>
                 </BadgeWrapper>
               </ProfileBadgeWrapper>
 

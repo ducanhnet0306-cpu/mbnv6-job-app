@@ -1,93 +1,50 @@
-import { getMissingFields, numberWithDots } from '@/utils/common';
-import {
-  BadgeWrapper,
-  Content,
-  GoodCandidate,
-  MobileWrapper,
-  NoProfile,
-  Profile,
-  ProfileInfo,
-  ViewButton,
-  ViewWrapper,
-  WarningAddField
-} from './style';
-import { Resources } from '@/resources';
-import { useRouter } from 'next/router';
+import { JobseekerBox } from '@/components/jobseeker-box';
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
 
-export const JobseekerBox = ({ jobseeker, authorized, self }) => {
-  const router = useRouter();
+const NoProfile = styled.div`
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--default);
+`;
 
-  const avatar =
-    jobseeker?.avatar || self?.avatar || Resources.images.defaultAvatar;
+const JobseekerBoxWrapper = styled.div`
+  ${device.down.lg`
+    padding: 16px;
+    background-color: #fff;
+  `}
+`;
 
-  const onEdit = () => {
-    router.push(Resources.pages.jobseeker);
-  };
-
-  const renderHasJobseeker = () => (
-    <>
-      <h3 className="full-name">{jobseeker.full_name}</h3>
-      <div className="badge">
-        {jobseeker.is_satisfied ? (
-          <BadgeWrapper>
-            <GoodCandidate>
-              <span className="icon" />
-              <span className="name">Hồ sơ tốt</span>
-            </GoodCandidate>
-          </BadgeWrapper>
-        ) : (
-          <WarningAddField>
-            <span className="icon" />
-            <span className="name">{`Thêm ${getMissingFields(
-              jobseeker.missing_fields
-            )} mục để đạt hồ sơ tốt`}</span>
-          </WarningAddField>
-        )}
-      </div>
-
-      <ViewWrapper className="view">
-        <span className="icon" />
-        <span className="title">
-          Lượt xem hồ sơ: {numberWithDots(jobseeker.view || 0)}
-        </span>
-      </ViewWrapper>
-    </>
-  );
-
-  const renderNoJobseeker = () => (
-    <>
-      <h3 className="full-name">{self.full_name || self.phone}</h3>
-      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
-    </>
-  );
-
+export const Jobseeker = ({
+  jobseeker,
+  authorized,
+  citiesConfig,
+  jobConfig
+}) => {
   const renderUnauthorized = () => (
-    <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
+    <NoProfile>
+      <span>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</span>
+      <img
+        alt=""
+        src="/icons/personal/arrow-button.svg"
+        width={24}
+        height={24}
+      />
+    </NoProfile>
   );
-
-  const renderContent = () => {
-    if (authorized) {
-      if (jobseeker) {
-        return renderHasJobseeker();
-      } else {
-        return renderNoJobseeker();
-      }
-    }
-
-    return renderUnauthorized();
-  };
 
   return (
-    <MobileWrapper>
-      <Content onClick={onEdit}>
-        <Profile>
-          <img className="avatar" alt="avatar" src={avatar} />
-
-          <ProfileInfo>{renderContent()}</ProfileInfo>
-
-          <ViewButton />
-        </Profile>
-      </Content>
-    </MobileWrapper>
+    <JobseekerBoxWrapper>
+      <JobseekerBox
+        jobseeker={jobseeker}
+        citiesConfig={citiesConfig}
+        jobConfig={jobConfig}
+        authorized={authorized}
+        unauthorizedContent={renderUnauthorized()}
+      />
+    </JobseekerBoxWrapper>
   );
 };

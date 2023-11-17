@@ -19,6 +19,7 @@ import ListingLink from './link';
 import Filter from './filter';
 import {
   classifiedServices,
+  commonServices,
   filterServices,
   getApiResp,
   jobseekerServices
@@ -30,7 +31,7 @@ import {
 } from '@/utils/common';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { JobseekerBox } from './jobseeker';
+import { Jobseeker, JobseekerBox } from './jobseeker';
 import { useAppContext } from '@/context';
 import { getSelectJobGA } from '@/utils/ga';
 
@@ -111,6 +112,7 @@ const ListingBase = props => {
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
   const [currentPage, setCurrentPage] = useState(1);
+  const [jobConfig, setJobConfig] = useState({});
 
   /* Record filter */
   const [filters, setFilters] = useState(
@@ -177,6 +179,7 @@ const ListingBase = props => {
   useEffect(() => {
     if (authorized) {
       getJobSeeker();
+      getJobConfig();
     }
   }, [authorized]);
 
@@ -193,6 +196,13 @@ const ListingBase = props => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success) {
       setJobseeker(resp.data);
+    }
+  };
+
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
     }
   };
 
@@ -345,10 +355,12 @@ const ListingBase = props => {
             ) : (
               <>
                 {isMobile && (
-                  <JobseekerBox
+                  <Jobseeker
                     jobseeker={jobseeker}
                     authorized={authorized}
                     self={self}
+                    citiesConfig={citiesConfig}
+                    jobConfig={jobConfig}
                   />
                 )}
 
@@ -374,10 +386,12 @@ const ListingBase = props => {
           </ListingMain>
 
           <ListingSidebar>
-            <JobseekerBox
+            <Jobseeker
               jobseeker={jobseeker}
               authorized={authorized}
               self={self}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
             />
 
             <ListingQuickLink quicklink={quickLinks} />

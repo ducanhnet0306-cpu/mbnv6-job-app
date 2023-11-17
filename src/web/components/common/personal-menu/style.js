@@ -1,13 +1,12 @@
 import { Constant, Resources } from '@/resources';
-import { getMissingFields, toastUnimplementFeature } from '@/utils/common';
+import { toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
-import { WarningAddField } from '@/components/listing/jobseeker/style';
 
 export const PersonalInfoDefaultWapper = styled.div`
   display: flex;
@@ -17,11 +16,16 @@ export const PersonalInfoDefaultWapper = styled.div`
   align-items: center;
 `;
 
+const unauthCss = css`
+  padding: 0;
+`;
 export const JobseekerWrapper = styled.div`
   padding: 16px 12px 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  ${props => !props.auth && unauthCss}
 `;
 
 export const JobseekerContent = styled.div`
@@ -85,26 +89,6 @@ export const GoodCandidate = styled.div`
     line-height: 18px;
 
     color: var(--default);
-  }
-`;
-
-const ViewCount = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/jobseeker-eye.svg') center no-repeat;
-  }
-
-  .title {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
   }
 `;
 
@@ -190,76 +174,6 @@ export const RenderInfo = ({ location, getJobNames, jobseeker }) => {
         </LocationItem>
       )}
     </InfoWrapper>
-  );
-};
-
-export const JobseekerInfo = ({ self, jobseeker, jobConfig, citiesConfig }) => {
-  const router = useRouter();
-  const avatar = self?.image_url || Resources.images.defaultAvatar;
-
-  const getJobNames = (job_types = []) =>
-    job_types.map(id => getJobName(id)).join(', ');
-
-  const getJobName = id => jobConfig?.job_types?.find(i => i.id === id)?.name;
-
-  const onViewProfile = () => {
-    router.push(Resources.pages.jobseeker);
-  };
-
-  const getCityName = () => {
-    if (jobseeker.locations) {
-      const city = citiesConfig[jobseeker.locations[0]];
-
-      if (city?.parent > 0) {
-        return citiesConfig[city.parent]?.name;
-      } else {
-        return city?.name;
-      }
-    }
-  };
-
-  return (
-    <JobseekerWrapper>
-      <JobseekerHeader>
-        <Avatar src={avatar} alt="avatar" />
-        <span className="full-name">{self?.full_name || self.phone}</span>
-      </JobseekerHeader>
-
-      <JobseekerContent onClick={onViewProfile}>
-        <Info>
-          <span className="full-name">Hồ sơ của tôi</span>
-          {jobseeker ? (
-            <>
-              {jobseeker.is_satisfied ? (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="title">Hồ sơ tốt</span>
-                </GoodCandidate>
-              ) : (
-                <WarningAddField>
-                  <span className="icon" />
-                  <span className="name">{`Thêm ${getMissingFields(
-                    jobseeker.missing_fields
-                  )} thông tin để đạt hồ sơ tốt`}</span>
-                </WarningAddField>
-              )}
-
-              <RenderInfo
-                location={getCityName()}
-                getJobNames={getJobNames}
-                jobseeker={jobseeker}
-              />
-            </>
-          ) : (
-            <CreateJobseekerLink href={Resources.pages.createJobseeker}>
-              Bạn chưa có hồ sơ - Tạo ngay
-            </CreateJobseekerLink>
-          )}
-        </Info>
-
-        <JobseekerArrowButton />
-      </JobseekerContent>
-    </JobseekerWrapper>
   );
 };
 

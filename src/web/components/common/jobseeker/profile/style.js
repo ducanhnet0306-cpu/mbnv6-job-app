@@ -6,8 +6,6 @@ export const ProfileWrapper = styled.div`
   z-index: 2;
   position: relative;
 
-  cursor: pointer;
-
   > h3.title {
     font-size: 16px;
     font-weight: 700;
@@ -48,6 +46,7 @@ export const Profile = styled.div`
   .avatar {
     width: 120px;
     height: 120px;
+    flex: none;
 
     ${device.down.md`
       width: 80px;
@@ -85,7 +84,12 @@ export const BadgeWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   column-gap: 16px;
-  row-gap: 2px;
+  row-gap: 8px;
+
+  .satisfied-wrapper {
+    width: 100%;
+    max-width: 328px;
+  }
 `;
 
 export const JobStatus = styled.div`
@@ -102,9 +106,9 @@ export const JobStatus = styled.div`
   }
 
   .name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 18px;
 
     color: ${props => props.color};
   }
@@ -232,8 +236,9 @@ export const ProfileBadgeWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1;
 
-  .name {
+  .full-name {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
