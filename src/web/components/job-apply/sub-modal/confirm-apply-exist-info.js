@@ -2,10 +2,15 @@ import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { Resources } from 'resources';
 import { CloseIcon } from '../style';
-import { getCandidateStatus, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getCandidatesLocation,
+  toVnDate
+} from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import Modal from '@/components/common/modal';
 import { GoodCandidate } from '@/components/common/jobseeker/profile/style';
+import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
 const ModalHeader = styled.div`
   display: flex;
@@ -211,7 +216,9 @@ export const ConfirmApplyExistInfoModal = ({
   onApplyJob,
   onOpenEditInfo,
   jobseeker,
-  openApplyExistInfo
+  openApplyExistInfo,
+  citiesConfig = {},
+  jobConfig
 }) => {
   const onApplyExistInfo = () => {
     onApplyJob(jobseeker);
@@ -227,6 +234,11 @@ export const ConfirmApplyExistInfoModal = ({
     missingFieldCount =
       missing_fields >= 10 ? '' + missing_fields : '0' + missing_fields;
   }
+
+  const jobTypes =
+    jobseeker?.job_types.map(
+      i => jobConfig?.job_types.find(j => j.id === i)?.name || ''
+    ) || [];
 
   return (
     <>
@@ -257,6 +269,9 @@ export const ConfirmApplyExistInfoModal = ({
 
                   <CandidateInfo>
                     <div className="full-name">{jobseeker?.full_name}</div>
+
+                    <SatisfiedStatus jobseeker={jobseeker} />
+
                     {jobseeker?.is_ready && (
                       <Status
                         icon={candidateStatus.icon}
@@ -266,47 +281,43 @@ export const ConfirmApplyExistInfoModal = ({
                         <span className="name">{candidateStatus.name}</span>
                       </Status>
                     )}
-
-                    {jobseeker.is_satisfied ? (
-                      <GoodCandidate>
-                        <span className="icon" />
-                        <span className="name">Hồ sơ tốt</span>
-                      </GoodCandidate>
-                    ) : (
-                      <WarningAddField>
-                        <span className="icon" />
-                        <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
-                      </WarningAddField>
-                    )}
                   </CandidateInfo>
                 </TopColumn>
+
+                <BottomItem>
+                  <img
+                    alt="date"
+                    src="/icons/job-icon-grey.svg"
+                    width={16}
+                    height={16}
+                  />
+                  <span>{jobTypes.join(', ')}</span>
+                </BottomItem>
 
                 <BottomInfo>
                   <BottomItem>
                     <img
                       alt="date"
-                      src="/icons/clock.svg"
+                      src="/icons/location-icon-fill.svg"
                       width={16}
                       height={16}
                     />
                     <span>
-                      {jobseeker &&
-                        toVnDate(
-                          jobseeker.changed_at ||
-                            jobseeker.updated ||
-                            new Date()
-                        )}
+                      {getCandidatesLocation(
+                        jobseeker?.locations,
+                        citiesConfig
+                      )}
                     </span>
                   </BottomItem>
 
                   <BottomItem>
                     <img
                       alt="view"
-                      src="/icons/eye.svg"
+                      src="/icons/eye-fill.svg"
                       width={16}
                       height={16}
                     />
-                    <span>{jobseeker?.view || 0}</span>
+                    <span>{jobseeker?.view || 0} lượt xem</span>
                   </BottomItem>
                 </BottomInfo>
               </CandidateWrapper>

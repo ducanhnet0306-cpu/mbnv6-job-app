@@ -1,16 +1,12 @@
 import { getCandidatesLocation, numberWithDots } from '@/utils/common';
 import {
-  BadgeWrapper,
   CardTitle,
   Content,
-  GoodCandidate,
   NoProfile,
   Profile,
-  Progressbar,
   Row,
   RowItem,
-  SatisfiedStatus,
-  WarningAddField
+  SatisfiedStatus
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
