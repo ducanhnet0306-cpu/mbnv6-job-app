@@ -122,7 +122,7 @@ export const editInfoConfig = [
         id: 6,
         label: 'Trạng thái của bạn?',
         input_type: 'item',
-        is_required: false,
+        is_required: true,
         name: 'is_ready',
         options: [
           {
