@@ -15,7 +15,7 @@ import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 
-const PostSidebar = ({ detail, authorized, openChat }) => {
+const PostSidebar = ({ detail, authorized, openChat, categoryConfig }) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
   const [openApply, setOpenApply] = useState(false);
@@ -87,8 +87,8 @@ const PostSidebar = ({ detail, authorized, openChat }) => {
 
   const getGAData = () => ({
     post_id: detail.id,
-    post_category: detail.category_id,
-    post_category2: detail.subcategory_id,
+    post_category: categoryConfig[detail.category_id]?.name || null,
+    post_category2: categoryConfig[detail.subcategory_id]?.name || null,
     company_id: detail.company_id,
     company_name: detail.company_name,
     salary: detail.price_display,
@@ -117,6 +117,11 @@ const PostSidebar = ({ detail, authorized, openChat }) => {
       ...getGAData()
     };
     dataLayer.push(data);
+  };
+
+  const onClickChat = () => {
+    pushChatGA();
+    chatHandler();
   };
 
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
@@ -165,7 +170,7 @@ const PostSidebar = ({ detail, authorized, openChat }) => {
             </Button>
           )}
 
-          <Button variant={ButtonVariant.outline} onClick={chatHandler}>
+          <Button variant={ButtonVariant.outline} onClick={onClickChat}>
             <img src="/icons/chat.svg" />
             <span>
               <span>Nhắn tin</span>
@@ -174,7 +179,13 @@ const PostSidebar = ({ detail, authorized, openChat }) => {
         </PostSidebarButtonWrapper>
       </PostSidebarWrapper>
 
-      {openApply && <JobApply setActive={setOpenApply} detail={detail} />}
+      {openApply && (
+        <JobApply
+          setActive={setOpenApply}
+          detail={detail}
+          categoryConfig={categoryConfig}
+        />
+      )}
 
       <PostSidebarMobileWrapper grouped={grouped}>
         {/* {!detail.is_anonymous && <MessageButton>Nhắn tin</MessageButton>} */}
@@ -185,11 +196,11 @@ const PostSidebar = ({ detail, authorized, openChat }) => {
           </ApplyButton>
         )}
 
-        <MessageButton order={1}>
+        <MessageButton order={1} onClick={onClickChat}>
           <a onClick={chatHandler}>Nhắn tin</a>
         </MessageButton>
 
-        <CallButton order={2}>
+        <CallButton order={2} onClick={pushCallGA}>
           <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
         </CallButton>
       </PostSidebarMobileWrapper>

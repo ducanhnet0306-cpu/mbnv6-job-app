@@ -181,6 +181,7 @@ export const LocationModal = ({
   const [selectedCity, setSelectedCity] = useState({});
   const [isAll, setIsAll] = useState(false);
   const [isShowTooltip, setIsShowTooltip] = useState(false);
+  const [isShowAll, setIsShowAll] = useState(true);
   const [districtId, setDistrictId] = useState();
 
   const formValue = useWatch({ name: item.name, control }) || [];
@@ -373,6 +374,12 @@ export const LocationModal = ({
   };
 
   const searchDistricts = e => {
+    if (e.target.value) {
+      setIsShowAll(false);
+    } else {
+      setIsShowAll(true);
+    }
+
     const keyword = removeAccents(e.target.value);
     let listFinding = optionsDistricts.filter(ele => {
       const name = removeAccents(ele.name);
@@ -443,13 +450,18 @@ export const LocationModal = ({
         )}
 
         <OptionsWrapper className="mb-scroll-y">
-          <ListItemWrapper
-            onClick={onClickAll}
-            className={isAll ? 'activated' : 'disabled'}
-          >
-            <ListItem>Tất cả Quận/Huyện</ListItem>
-            <IconActiveAll isActive={isAll} isOverMaxOption={isOverMaxOption} />
-          </ListItemWrapper>
+          {isShowAll && (
+            <ListItemWrapper
+              onClick={onClickAll}
+              className={isAll ? 'activated' : 'disabled'}
+            >
+              <ListItem>Tất cả Quận/Huyện</ListItem>
+              <IconActiveAll
+                isActive={isAll}
+                isOverMaxOption={isOverMaxOption}
+              />
+            </ListItemWrapper>
+          )}
 
           {listFindDistricts.map(item => (
             <ListItemWrapper

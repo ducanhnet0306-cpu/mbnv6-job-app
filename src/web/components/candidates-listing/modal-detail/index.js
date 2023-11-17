@@ -13,10 +13,10 @@ import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
+import { getCandidateGA } from '@/utils/ga';
 
 const ModalDetail = ({
   user_id,
@@ -53,7 +53,16 @@ const ModalDetail = ({
     }
   };
 
+  const trackingUnlockCandidate = () => {
+    dataLayer.push({
+      event: 'unlock_candidate_profile',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   const onUnlockCandidate = async () => {
+    trackingUnlockCandidate();
+
     if (authorized) {
       if (totalView > 0) {
         const hiddenConfirmView = storage.getCache(
@@ -83,13 +92,27 @@ const ModalDetail = ({
     }
   };
 
+  const trackingCallCandidate = () => {
+    dataLayer.push({
+      event: 'click_call_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
+  const trackingChatCandidate = () => {
+    dataLayer.push({
+      event: 'click_chat_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   const renderFooter = () => (
     <>
       {detail.is_paid ? (
         <ButtonWrapper>
           <Button
             variant={ButtonVariant.outline}
-            onClick={toastUnimplementFeature}
+            onClick={trackingChatCandidate}
           >
             <img
               alt=""
@@ -101,7 +124,7 @@ const ModalDetail = ({
           </Button>
 
           {isMobile && (
-            <CallButton>
+            <CallButton onClick={trackingCallCandidate}>
               <a href={`tel:${detail.phone}`}>Gọi ngay</a>
             </CallButton>
           )}

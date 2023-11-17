@@ -157,7 +157,7 @@ const ButtonSearch = styled.button`
   cursor: pointer;
 `;
 
-const CandidatesSubFilter = props => {
+export const CandidatesSubFilter = props => {
   const {
     active,
     setActive,
@@ -298,5 +298,3 @@ const CandidatesSubFilter = props => {
     </>
   );
 };
-
-export default CandidatesSubFilter;

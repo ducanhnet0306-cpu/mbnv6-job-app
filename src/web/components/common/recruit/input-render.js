@@ -14,6 +14,7 @@ import { OptionApi } from './option-api';
 import { useFieldArray } from 'react-hook-form';
 import { Fragment, useEffect } from 'react';
 import { InputValidate } from './input-validate';
+import { InputUpload } from './input-upload';
 
 export const LabelGroup = styled.div`
   display: flex;
@@ -93,13 +94,15 @@ export const InputGroup = props => {
   }
 
   const handleAdd = () => {
-    append({
-      company_name: '',
-      position: '',
-      start_date: '',
-      end_date: '',
-      description: ''
-    });
+    if (fields.length < 3) {
+      append({
+        company_name: '',
+        position: '',
+        start_date: '',
+        end_date: '',
+        description: ''
+      });
+    }
   };
 
   const getInputItem = (item, index, input) => {
@@ -172,7 +175,8 @@ export const InputRender = props => {
           group: <InputGroup {...props} />,
           number: <InputNumber {...props} />,
           date_range: <InputDate {...props} />,
-          validate: <InputValidate {...props} />
+          validate: <InputValidate {...props} />,
+          upload: <InputUpload {...props} />
         }[item.input_type]
       }
     </>

@@ -13,9 +13,9 @@ import ModalCandidatesFilter from './modals';
 import ModalCandidateLocation from './modals/location-modal';
 import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
-import CandidatesSubFilter from './modals/sub-modal';
 import { useAppContext } from '@/context';
 import queryString from 'query-string';
+import { CandidatesSubFilter } from './modals/sub-modal';
 
 const fieldRender = ['job_types'];
 
