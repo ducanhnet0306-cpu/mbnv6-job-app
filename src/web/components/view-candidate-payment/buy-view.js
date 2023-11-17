@@ -281,7 +281,7 @@ export const BuyViewModal = ({
           {
             item_id: null,
             item_name: null,
-            item_category: null,
+            item_category: 'Việc làm',
             item_category2: null,
             coupon: null,
             price: 0,
@@ -294,33 +294,33 @@ export const BuyViewModal = ({
   };
 
   const trackingCheckout = () => {
-    const service = services.find(
-      service =>
-        service.quantity_from <= quantity && quantity <= service.quantity_to
-    );
+    const service =
+      services.find(
+        service =>
+          service.quantity_from <= quantity && quantity <= service.quantity_to
+      ) || {};
 
-    const rootPrice = quantity * service.amount;
-    const totalDiscount = rootPrice - result.totalPrice;
+    const discount = service.discount / 100;
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'begin_checkout',
       ecommerce: {
         currency: 'VND',
-        value: result.totalPrice,
+        value: 0,
         coupon: null,
         service_type: 'Mua hồ sơ',
-        discount: totalDiscount,
+        discount,
         items: [
           {
             item_id: service.id,
             item_name: 'Mua hồ sơ',
-            item_category: null,
-            item_category2: null,
+            item_category: 'Việc làm',
+            item_category2: `${quantity} lượt`,
             coupon: null,
-            price: service.amount,
-            quantity: quantity,
-            discount: service.amount - service.final_amount
+            price: 0,
+            quantity: 1,
+            discount
           }
         ]
       }
@@ -328,10 +328,12 @@ export const BuyViewModal = ({
   };
 
   const trackingPurchase = data => {
-    const service = services.find(
-      service =>
-        service.quantity_from <= quantity && quantity <= service.quantity_to
-    );
+    const service =
+      services.find(
+        service =>
+          service.quantity_from <= quantity && quantity <= service.quantity_to
+      ) || {};
+    const discount = service.discount / 100;
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
@@ -339,20 +341,20 @@ export const BuyViewModal = ({
       ecommerce: {
         transaction_id: data.id,
         currency: 'VND',
-        value: data.amount,
+        value: 0,
         coupon: null,
         service_type: 'Mua hồ sơ',
-        discount: data.discount_amount,
+        discount,
         items: [
           {
             item_id: service.id,
             item_name: 'Mua hồ sơ',
-            item_category: null,
-            item_category2: null,
+            item_category: 'Việc làm',
+            item_category2: `${quantity} lượt`,
             coupon: null,
-            price: service.amount,
-            quantity: quantity,
-            discount: service.amount - service.final_amount
+            price: 0,
+            quantity: 1,
+            discount
           }
         ]
       }

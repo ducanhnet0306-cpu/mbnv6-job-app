@@ -290,6 +290,7 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
           detail={detail}
           authorized={authorized}
           openChat={openChat}
+          categoryConfig={categoryConfig}
         />
       </PostInfoWrapper>
 

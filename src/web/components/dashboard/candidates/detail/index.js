@@ -40,6 +40,7 @@ import { BackIcon } from '../modal/modal-password/style';
 import { CompanyName } from '@/components/candidate-detail/style';
 import { ModalFooter } from '@/components/common/modal';
 import { GoodCandidateBadge } from '../views/style';
+import { getCandidateGA } from '@/utils/ga';
 
 const status = [
   {
@@ -118,49 +119,17 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     }
   };
 
-  const getCity = locations => {
-    let location = '';
-
-    if (locations && locations.length > 0) {
-      const city = citiesConfig[locations[0]];
-      if (city) {
-        location =
-          city.parent === 0 ? city.name : citiesConfig[city.parent]?.name || '';
-      }
-    }
-
-    return location;
-  };
-
   const trackingViewCandidate = detail => {
-    const jobseeker = detail.jobseeker || {};
-    let location = getCity(jobseeker.locations);
-
     dataLayer.push({
       event: 'view_candidate',
-      profile_id: detail.user_id,
-      location,
-      profile_status: getCandidateStatus(jobseeker.is_ready, true).name
+      ...getCandidateGA(detail.jobseeker, citiesConfig)
     });
   };
 
   const trackingCallCandidate = () => {
-    const jobseeker = candidateDetail.jobseeker || {};
     dataLayer.push({
       event: 'click_call_candidate',
-      profile_id: candidateDetail.user_id,
-      location: getCity(jobseeker?.locations),
-      profile_status: getCandidateStatus(jobseeker?.is_ready, true).name
-    });
-  };
-
-  const trackingChatCandidate = () => {
-    const jobseeker = candidateDetail.jobseeker || {};
-    dataLayer.push({
-      event: 'click_chat_candidate',
-      profile_id: candidateDetail.user_id,
-      location: getCity(jobseeker?.locations),
-      profile_status: getCandidateStatus(jobseeker?.is_ready, true).name
+      ...getCandidateGA(candidateDetail.jobseeker, citiesConfig)
     });
   };
 
@@ -472,42 +441,54 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 candidateDetail.jobseeker?.experiences.map((item, index) => (
                   <Fragment key={index}>
                     <InfoDetailItemWrapper>
-                      <CompanyName>
-                        {index + 1}. {item.company_name}
-                      </CompanyName>
+                      {item.company_name && (
+                        <CompanyName>
+                          {index + 1}. {item.company_name}
+                        </CompanyName>
+                      )}
 
-                      <InfoTitleWrapper>
-                        <span className="title">Thời gian làm việc</span>
-                      </InfoTitleWrapper>
-                      <InfoContent>
-                        <span className="content">
-                          {item.start_date} - {item.end_date}
-                        </span>
-                      </InfoContent>
-                      <LineHR />
+                      {(item.start_date || item.end_date) && (
+                        <>
+                          <InfoTitleWrapper>
+                            <span className="title">Thời gian làm việc</span>
+                          </InfoTitleWrapper>
+                          <InfoContent>
+                            <span className="content">
+                              {item.start_date} - {item.end_date}
+                            </span>
+                          </InfoContent>
+                          <LineHR />
+                        </>
+                      )}
                     </InfoDetailItemWrapper>
 
-                    <InfoDetailItemWrapper>
-                      <InfoTitleWrapper>
-                        <span className="title">Chức vụ</span>
-                      </InfoTitleWrapper>
-                      <InfoContent>
-                        <span className="content">
-                          {getPosition('jobseeker_position', item.position)}
-                        </span>
-                      </InfoContent>
-                      <LineHR />
-                    </InfoDetailItemWrapper>
+                    {item.position && (
+                      <InfoDetailItemWrapper>
+                        <InfoTitleWrapper>
+                          <span className="title">Chức vụ</span>
+                        </InfoTitleWrapper>
+                        <InfoContent>
+                          <span className="content">
+                            {getPosition('jobseeker_position', item.position)}
+                          </span>
+                        </InfoContent>
+                        <LineHR />
+                      </InfoDetailItemWrapper>
+                    )}
 
-                    <InfoDetailItemWrapper>
-                      <InfoTitleWrapper>
-                        <span className="title">Công việc phụ trách chính</span>
-                      </InfoTitleWrapper>
-                      <InfoContent>
-                        <span className="content">{item.description}</span>
-                      </InfoContent>
-                      <LineHR />
-                    </InfoDetailItemWrapper>
+                    {item.description && (
+                      <InfoDetailItemWrapper>
+                        <InfoTitleWrapper>
+                          <span className="title">
+                            Công việc phụ trách chính
+                          </span>
+                        </InfoTitleWrapper>
+                        <InfoContent>
+                          <span className="content">{item.description}</span>
+                        </InfoContent>
+                        <LineHR />
+                      </InfoDetailItemWrapper>
+                    )}
                   </Fragment>
                 ))}
             </InfoDetailWrapper>
@@ -517,7 +498,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
       {isMobile && (
         <ModalFooter>
-          {/* TODO: Tracking chat candidate khi thêm button Nhắn tin. */}
           <CallButton onClick={trackingCallCandidate}>
             <PhoneIcon />
             <a href={`tel:${candidateDetail.jobseeker?.phone}`}>Gọi ngay</a>

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  CallButton,
   ContactBlock,
   ContactButton,
   ContactContent,
@@ -16,11 +15,11 @@ import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { numberWithDots, toastUnimplementFeature } from '@/utils/common';
+import { numberWithDots } from '@/utils/common';
 import { toast } from 'react-toastify';
-import { useAppContext } from '@/context';
 import Link from 'next/link';
 import { FavoriteCandidateIcon } from '@/components/common';
+import { getCandidateGA } from '@/utils/ga';
 
 const SidebarDetail = ({
   user_id,
@@ -31,11 +30,6 @@ const SidebarDetail = ({
   totalView
 }) => {
   const router = useRouter();
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
 
   const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -56,7 +50,16 @@ const SidebarDetail = ({
     }
   };
 
+  const trackingUnlockCandidate = () => {
+    dataLayer.push({
+      event: 'unlock_candidate_profile',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   const onUnlockCandidate = async () => {
+    trackingUnlockCandidate();
+
     if (authorized) {
       if (totalView > 0) {
         const hiddenConfirmView = storage.getCache(
@@ -93,13 +96,20 @@ const SidebarDetail = ({
     toast.info(toastMsg);
   };
 
+  const trackingChatCandidate = () => {
+    dataLayer.push({
+      event: 'click_chat_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   const renderButton = () => (
     <>
       {detail.is_paid ? (
         <>
           <Button
             variant={ButtonVariant.outline}
-            onClick={toastUnimplementFeature}
+            onClick={trackingChatCandidate}
           >
             <img
               alt=""
@@ -109,12 +119,6 @@ const SidebarDetail = ({
             />
             <span>Nhắn tin</span>
           </Button>
-
-          {isMobile && (
-            <CallButton>
-              <a href={`tel:${detail.phone}`}>Gọi ngay</a>
-            </CallButton>
-          )}
         </>
       ) : (
         <Button variant={ButtonVariant.solidBlue} onClick={onUnlockCandidate}>

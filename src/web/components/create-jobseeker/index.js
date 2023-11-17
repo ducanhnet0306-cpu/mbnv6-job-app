@@ -332,7 +332,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
         <ModalHeader>
           {step > STEP.INFORMATION && <BackIcon onClick={onBack} />}
           <h6>Tạo hồ sơ</h6>
-          {isMobile ? <CloseIcon onClick={() => router.back()} /> : <div></div>}
+          <CloseIcon onClick={() => router.back()} />
         </ModalHeader>
 
         <StepContent>

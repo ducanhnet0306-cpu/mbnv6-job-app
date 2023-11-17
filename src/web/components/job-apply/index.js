@@ -15,7 +15,7 @@ import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
 
-const JobApply = ({ setActive, detail }) => {
+const JobApply = ({ setActive, detail, categoryConfig }) => {
   const {
     state: {
       user: { self }
@@ -44,19 +44,19 @@ const JobApply = ({ setActive, detail }) => {
   }, []);
 
   useEffect(() => {
-    if (openApply) {
+    if (openApply && categoryConfig) {
       dataLayer.push({
         event: 'form_view',
         post_id: detail.id,
-        post_category: detail.category_id,
-        post_category2: detail.subcategory_id,
+        post_category: categoryConfig[detail.category_id]?.name || null,
+        post_category2: categoryConfig[detail.subcategory_id]?.name || null,
         company_id: detail.company_id,
         company_name: detail.company_name,
         salary: detail.price_display,
         location: detail.location
       });
     }
-  }, [openApply]);
+  }, [openApply, categoryConfig]);
 
   useEffect(() => {
     if (self) {
@@ -151,8 +151,8 @@ const JobApply = ({ setActive, detail }) => {
     const item = {
       event: 'apply_success',
       post_id: detail.id,
-      post_category: detail.category_id,
-      post_category2: detail.subcategory_id,
+      post_category: categoryConfig[detail.category_id]?.name || null,
+      post_category2: categoryConfig[detail.subcategory_id]?.name || null,
       company_id: detail.company_id,
       company_name: detail.company_name,
       salary: detail.price_display,

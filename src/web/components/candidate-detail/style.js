@@ -4,14 +4,14 @@ import {
   getCandidateStatus,
   numberWithDots,
   readSalary,
-  toVnDate,
-  toastUnimplementFeature
+  toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
+import { getCandidateGA } from '@/utils/ga';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -403,6 +403,13 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
     toast.info(toastMsg);
   };
 
+  const trackingChatCandidate = () => {
+    dataLayer.push({
+      event: 'click_chat_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   return (
     <LeftColumnWrapper>
       <ProfileWrapper>
@@ -486,7 +493,7 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
           {detail.is_paid ? (
             <Button
               variant={ButtonVariant.solidBlue}
-              onClick={toastUnimplementFeature}
+              onClick={trackingChatCandidate}
             >
               <img
                 alt=""
@@ -790,27 +797,35 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
                 {detail.experiences &&
                   detail.experiences.map((item, index) => (
                     <Fragment key={index}>
-                      <CompanyName>
-                        {index + 1}. {item.company_name}
-                      </CompanyName>
+                      {item.company_name && (
+                        <CompanyName>
+                          {index + 1}. {item.company_name}
+                        </CompanyName>
+                      )}
 
-                      <TextDisplay
-                        label="Thời gian làm việc"
-                        value={`${item.start_date} - ${item.end_date}`}
-                      />
+                      {(item.start_date || item.end_date) && (
+                        <TextDisplay
+                          label="Thời gian làm việc"
+                          value={`${item.start_date} - ${item.end_date}`}
+                        />
+                      )}
 
-                      <TextDisplay
-                        label="Chức vụ"
-                        value={getJobConfigValue(
-                          'jobseeker_position',
-                          item.position
-                        )}
-                      />
+                      {item.position && (
+                        <TextDisplay
+                          label="Chức vụ"
+                          value={getJobConfigValue(
+                            'jobseeker_position',
+                            item.position
+                          )}
+                        />
+                      )}
 
-                      <TextDisplay
-                        label="Công việc phụ trách chính"
-                        value={item.description}
-                      />
+                      {item.description && (
+                        <TextDisplay
+                          label="Công việc phụ trách chính"
+                          value={item.description}
+                        />
+                      )}
                     </Fragment>
                   ))}
               </>

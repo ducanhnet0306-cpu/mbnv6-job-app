@@ -13,7 +13,8 @@ export const editInfoConfig = [
         input_type: 'upload',
         is_required: false,
         name: 'avatar',
-        satisfiedRequired: true
+        satisfiedRequired: true,
+        maxFile: 1
       },
       {
         id: 1,
@@ -121,7 +122,7 @@ export const editInfoConfig = [
         id: 6,
         label: 'Trạng thái của bạn?',
         input_type: 'item',
-        is_required: false,
+        is_required: true,
         name: 'is_ready',
         options: [
           {
