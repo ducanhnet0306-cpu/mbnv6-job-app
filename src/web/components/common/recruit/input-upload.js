@@ -3,7 +3,12 @@ import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { ReactSortable } from 'react-sortablejs';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
-import { ImageUploaded, SatisfiedRequired, UploadImage } from './style';
+import {
+  ImageUploaded,
+  InputWrapper,
+  SatisfiedRequired,
+  UploadImage
+} from './style';
 import loadImage from 'blueimp-load-image';
 import { dataURItoBlob } from '@/utils/common';
 import { uploadAWSService } from '@/services';
@@ -63,7 +68,7 @@ export const InputUpload = props => {
   }, [files]);
 
   return (
-    <>
+    <InputWrapper>
       <Upload
         files={files}
         setFiles={setFiles}
@@ -75,7 +80,7 @@ export const InputUpload = props => {
       />
 
       {item.satisfiedRequired && <SatisfiedRequired />}
-    </>
+    </InputWrapper>
   );
 };
 
