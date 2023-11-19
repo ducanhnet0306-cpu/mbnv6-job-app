@@ -50,7 +50,7 @@ export const Content = styled.div`
 `;
 
 const ProgressbarWrapper = styled.div`
-  max-width: calc(100% - 142px);
+  max-width: calc(100% - 145px);
   width: 100%;
   height: 6px;
   background-color: #fff;
@@ -80,7 +80,7 @@ export const SatisfiedStatus = ({ jobseeker }) => (
       <WarningAddField>
         <div className="text">
           <span className="icon" />
-          <span className="name">Hồ sơ tốt</span>
+          <span className="name">Hồ sơ tốt:</span>
           <span>Cần {jobseeker.missing_fields} mục</span>
         </div>
         <Progressbar percentage={jobseeker.complete_percentage} />

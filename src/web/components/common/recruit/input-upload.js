@@ -17,7 +17,7 @@ const UploadImageWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 
   ${device.down.lg`
     width: 100%
@@ -47,23 +47,40 @@ const Label = styled.div`
 `;
 
 export const InputUpload = props => {
-  const { item, setValue } = props;
+  const { item, setValue, getValues, watch } = props;
 
   const [files, setFiles] = useState([]);
   const [disabled, setDisabled] = useState(false);
+  const [firstRender, setFirstRender] = useState(true);
 
   const isMulti = item.maxFile > 1;
 
-  /** Effects */
-  useEffect(() => {
-    if (files) {
-      const uploadFiles = files.filter(
-        f => f.status === Constant.upload.image.status.success
-      );
+  const value = getValues(item.name);
 
-      if (!isMulti) {
-        setValue(item.name, uploadFiles[0]?.url || '');
+  /** Effects */
+
+  useEffect(() => {
+    if (value) {
+      setFiles(prev => [
+        ...prev,
+        { url: value, status: Constant.upload.image.status.success }
+      ]);
+    }
+  }, [value]);
+
+  useEffect(() => {
+    if (!firstRender) {
+      if (files) {
+        const uploadFiles = files.filter(
+          f => f.status === Constant.upload.image.status.success
+        );
+
+        if (!isMulti) {
+          setValue(item.name, uploadFiles[0]?.url || '');
+        }
       }
+    } else {
+      setFirstRender(true);
     }
   }, [files]);
 
@@ -170,8 +187,8 @@ const Upload = props => {
   const handleEditImage = (item, e) => {
     e.stopPropagation();
 
-    setImageEdit({ ...item });
-    setIsActive(true);
+    //setImageEdit({ ...item });
+    //setIsActive(true);
   };
 
   const updateFileStatus = (index, status) => {

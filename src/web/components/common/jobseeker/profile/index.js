@@ -123,7 +123,7 @@ const JobseekerProfile = ({
             <ProfileInfo>
               <ProfileBadgeWrapper>
                 <h3 className="full-name">{jobseeker.full_name}</h3>
-                <BadgeWrapper>
+                <BadgeWrapper isSatisfied={jobseeker.is_satisfied}>
                   <div className="satisfied-wrapper">
                     <SatisfiedStatus jobseeker={jobseeker} />
                   </div>

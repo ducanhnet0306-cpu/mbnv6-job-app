@@ -87,7 +87,7 @@ export const BadgeWrapper = styled.div`
   row-gap: 8px;
 
   .satisfied-wrapper {
-    width: 100%;
+    width: ${props => (props.isSatisfied ? 'fit-content' : '100%')};
     max-width: 328px;
   }
 `;

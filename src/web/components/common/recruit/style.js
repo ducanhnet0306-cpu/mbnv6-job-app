@@ -258,7 +258,8 @@ const HelperTextWrapper = styled.span`
   font-style: italic;
   font-weight: 400;
   line-height: 18px;
-  color: var(--gray70);
+  font-style: italic;
+  color: var(--default);
 `;
 
 export const HelperText = ({ message }) => (
@@ -266,7 +267,7 @@ export const HelperText = ({ message }) => (
 );
 
 export const SatisfiedRequired = () => (
-  <HelperText message="*Thông tin cần có để đạt hồ sơ tốt" />
+  <HelperText message="Thông tin cần có để đạt hồ sơ tốt" />
 );
 
 /** --------------- Upload image --------------- */
