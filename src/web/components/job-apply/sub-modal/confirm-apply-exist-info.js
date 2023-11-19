@@ -26,66 +26,6 @@ const ModalHeader = styled.div`
   }
 `;
 
-const SubModalWrapper = styled.div`
-  position: fixed;
-  left: 0;
-  z-index: 9002;
-  visibility: visible;
-  opacity: 1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  outline: 0;
-  top: 0;
-  ${device.down.lg`
-    display: flex;
-    align-items: center;
-  `}
-`;
-
-export const SubModalDialog = styled.div`
-  position: relative;
-  width: auto;
-  display: flex;
-  align-items: center;
-  ${device.up.lg`
-    min-height: calc(100% - 60px);
-    margin: 20px auto;
-    max-width: 400px;
-  `}
-  ${device.down.lg`
-    width: 100%;
-  `}
-`;
-const SubModalContent = styled.div`
-  width: 100%;
-  background-color: var(--state-white);
-  position: relative;
-  border-radius: 16px;
-  ${device.down.lg`
-    width: calc(100% - 16px);
-  `}
-  margin: 0 auto;
-  padding: 16px 16px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-`;
-
-const SubModalBackDrop = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9002;
-  width: 100vw;
-  height: 100vh;
-  background-color: #000;
-  visibility: visible;
-  opacity: 0.3;
-  -webkit-animation: fadeIn 1s;
-  animation: fadeIn 1s;
-`;
-
 const ConfirmQuitContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -131,7 +71,7 @@ const TopColumn = styled.div`
 const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   height: 69px;
 
   .full-name {
@@ -150,12 +90,16 @@ const BottomItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
+  white-space: nowrap;
 
   span {
     color: var(--gray70);
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 `;
 
@@ -172,25 +116,6 @@ const Status = styled.div`
 
   .name {
     color: ${props => props.color};
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 18px;
-  }
-`;
-
-const WarningAddField = styled.div`
-  display: flex;
-  gap: 2px;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/candidate-badge.svg') center no-repeat;
-  }
-
-  .name {
-    color: #ffba00;
     font-size: 12px;
     font-weight: 400;
     line-height: 18px;
@@ -226,7 +151,7 @@ export const ConfirmApplyExistInfoModal = ({
   };
 
   const avatar = jobseeker?.avatar || Resources.images.defaultAvatar;
-  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
 
   const missing_fields = jobseeker.missing_fields;
   let missingFieldCount = null;
@@ -272,15 +197,13 @@ export const ConfirmApplyExistInfoModal = ({
 
                     <SatisfiedStatus jobseeker={jobseeker} />
 
-                    {jobseeker?.is_ready && (
-                      <Status
-                        icon={candidateStatus.icon}
-                        color={candidateStatus.color}
-                      >
-                        <span className="icon" />
-                        <span className="name">{candidateStatus.name}</span>
-                      </Status>
-                    )}
+                    <Status
+                      icon={candidateStatus.icon}
+                      color={candidateStatus.color}
+                    >
+                      <span className="icon" />
+                      <span className="name">{candidateStatus.name}</span>
+                    </Status>
                   </CandidateInfo>
                 </TopColumn>
 
