@@ -7,9 +7,8 @@ import {
   PersonalButtons,
   PersonalInfoDefaultWapper
 } from './style';
-import { useEffect, useState } from 'react';
-import { jobseekerServices } from '@/services';
 import { JobseekerBox } from '@/components/jobseeker-box';
+import { useAppContext } from '@/context';
 
 export const JobseekerCard = ({
   authorized,
@@ -17,20 +16,11 @@ export const JobseekerCard = ({
   jobConfig,
   citiesConfig
 }) => {
-  const [jobseeker, setJobseeker] = useState(null);
-
-  useEffect(() => {
-    if (authorized) {
-      getJobseeker();
+  const {
+    state: {
+      user: { jobseeker }
     }
-  }, [authorized]);
-
-  const getJobseeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success && resp.data) {
-      setJobseeker(resp.data);
-    }
-  };
+  } = useAppContext();
 
   const avatar = self?.image_url || Resources.images.defaultAvatar;
 

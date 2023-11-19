@@ -90,6 +90,10 @@ export const BadgeWrapper = styled.div`
     width: ${props => (props.isSatisfied ? 'fit-content' : '100%')};
     max-width: 328px;
   }
+
+  ${device.down.lg`
+    flex-direction: column;
+  `}
 `;
 
 export const JobStatus = styled.div`

@@ -8,13 +8,12 @@ import {
   commonServices,
   jobseekerServices
 } from '@/services';
-import { Container } from '../container';
 import { ViewProfileModal } from './view-profile';
 import SimilarJob from './similar-job';
 import Applied from './applied';
 import { EditInfoModal } from './edit-info';
 import { ResetPasswordModal } from './reset-password';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import { useRouter } from 'next/router';
 import {
   AccountContainer,
@@ -24,12 +23,13 @@ import {
   AccountWrapper
 } from '@/components/account/style';
 import AccountInfoSidebar from '@/components/account/account-info/sidebar';
+import { userAction } from '@/context/actions/user-action';
 
 const Jobseeker = props => {
   const { categoryConfig, citiesConfig, menuConfig, config } = props;
   const {
     state: {
-      user: { authorized, self },
+      user: { authorized, self, jobseeker },
       common: { isMobile }
     },
     dispatch
@@ -39,7 +39,6 @@ const Jobseeker = props => {
 
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataResetPassword, setDataResetPassword] = useState(null);
-  const [jobseeker, setJobseeker] = useState();
   const [similar, setSimilar] = useState();
   const [openView, setOpenView] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
@@ -82,9 +81,10 @@ const Jobseeker = props => {
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
-      setJobseeker(resp.data);
-    } else {
-      router.replace(Resources.pages.createJobseeker);
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
     }
   };
 

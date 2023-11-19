@@ -31,7 +31,7 @@ export const JobseekerBox = ({
 
   const jobTypes =
     jobseeker?.job_types.map(
-      i => jobConfig?.job_types.find(j => j.id === i)?.name || ''
+      i => jobConfig?.job_types?.find(j => j.id === i)?.name || ''
     ) || [];
 
   const renderHasJobseeker = () => (

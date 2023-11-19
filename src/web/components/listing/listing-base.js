@@ -21,8 +21,7 @@ import {
   classifiedServices,
   commonServices,
   filterServices,
-  getApiResp,
-  jobseekerServices
+  getApiResp
 } from '@/services';
 import {
   convertObjectToObjectByID,
@@ -31,7 +30,7 @@ import {
 } from '@/utils/common';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { Jobseeker, JobseekerBox } from './jobseeker';
+import { Jobseeker } from './jobseeker';
 import { useAppContext } from '@/context';
 import { getSelectJobGA } from '@/utils/ga';
 
@@ -73,7 +72,7 @@ const ListingBase = props => {
 
   const {
     state: {
-      user: { authorized, self },
+      user: { authorized, self, jobseeker },
       common: { isMobile }
     }
   } = useAppContext();
@@ -129,7 +128,6 @@ const ListingBase = props => {
   );
 
   const [loading, setLoading] = useState(false);
-  const [jobseeker, setJobseeker] = useState(null);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -178,7 +176,6 @@ const ListingBase = props => {
 
   useEffect(() => {
     if (authorized) {
-      getJobSeeker();
       getJobConfig();
     }
   }, [authorized]);
@@ -191,13 +188,6 @@ const ListingBase = props => {
       });
     }
   }, [classifiedList]);
-
-  const getJobSeeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success) {
-      setJobseeker(resp.data);
-    }
-  };
 
   const getJobConfig = async () => {
     const resp = await commonServices.getJobConfig();

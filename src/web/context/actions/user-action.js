@@ -22,5 +22,6 @@ export const userAction = {
   ADD_FAVORITE_CANDIDATE: ActionType.Success(PREFIX + 'ADD_FAVORITE_CANDIDATE'),
   DELETE_FAVORITE_CANDIDATE: ActionType.Success(
     PREFIX + 'DELETE_FAVORITE_CANDIDATE'
-  )
+  ),
+  SET_JOBSEEKER: ActionType.Success(PREFIX + 'LOAD_JOBSEEKER')
 };

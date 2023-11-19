@@ -160,6 +160,7 @@ export const RowItem = styled.span`
   gap: 4px;
   padding: 0 8px;
   white-space: nowrap;
+  width: 100%;
 
   span.title {
     font-size: 12px;
