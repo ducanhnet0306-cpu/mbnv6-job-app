@@ -55,7 +55,6 @@ const Jobseeker = props => {
 
   useEffect(() => {
     if (authorized) {
-      getJobSeeker();
       getJobConfig();
     }
   }, [authorized]);
