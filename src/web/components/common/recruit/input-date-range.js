@@ -1,9 +1,9 @@
 import { device } from '@/styles/break-points';
 import React, { useEffect, useState } from 'react';
-import { Controller, useWatch } from 'react-hook-form';
+import { useWatch } from 'react-hook-form';
 import styled, { css } from 'styled-components';
 import { ErrorSpan } from './style';
-import { format, isValid } from 'date-fns';
+import { isValid } from 'date-fns';
 import { formatDate } from '@/utils/common';
 
 const DateRangeWrapper = styled.div`
@@ -69,7 +69,15 @@ const DateRangeLabel = styled.div`
 const regexDateFormat =
   /(0[1-9]|1[0-2])(\/)(19|20|21|22|23|24|25|26|27|28|29|30)\d{2}/;
 
-const validKeys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+const combineKeys = ['c', 'a', 'v'];
+const specialKeyCodes = [
+  'control',
+  'tab',
+  'arrowleft',
+  'arrowright',
+  'backspace',
+  'delete'
+];
 
 export const InputDate = ({
   control,
@@ -155,19 +163,20 @@ export const InputDate = ({
   };
 
   const handleKeyDown = (e, value, setInputValue) => {
-    const [month, year] = value.split('/');
+    const [month] = value.split('/');
 
     if (
-      validKeys.indexOf(e.key) >= 0 ||
-      e.key == '/' ||
-      e.key == 'Backspace' ||
-      e.key == 'Delete'
+      specialKeyCodes.includes(e.key.toLowerCase()) ||
+      (combineKeys.includes(e.key) && e.ctrlKey === true)
     ) {
-      if (validKeys.indexOf(e.key) >= 0) {
-        if (month.length == 2 && value.length < 3) {
-          value = value + '/';
-          setInputValue(value);
-        }
+    } else if (e.key == '/') {
+      if (value.includes('/')) {
+        e.preventDefault();
+      }
+    } else if (+e.key >= 0 && +e.key <= 9) {
+      if (month.length == 2 && value.length < 3) {
+        value = value + '/';
+        setInputValue(value);
       }
     } else {
       e.preventDefault();
