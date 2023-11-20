@@ -5,11 +5,14 @@ export const SimilarJobWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 32px;
   background-color: var(--state-white);
+  padding: 16px;
+  margin: 0 24px 0 0;
+  border-radius: 8px;
 
   ${device.down.md`
-    margin-top: 8px;
+    margin: 0;
+    border-radius: 0px;
   `}
 `;
 
@@ -17,11 +20,6 @@ export const SimilarJobHeaderWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-
-  ${device.down.md`
-    margin-top: 24px;
-    padding: 0 16px 0 16px;
-  `}
 `;
 
 export const SimilarJobTitle = styled.div`

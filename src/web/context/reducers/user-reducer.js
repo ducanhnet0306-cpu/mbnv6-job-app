@@ -8,7 +8,8 @@ export const userInitialState = {
   authorized: false,
   loginInfo: {},
   favoriteClassifieds: [],
-  favoriteCandidates: []
+  favoriteCandidates: [],
+  jobseeker: null
 };
 
 function userReducer(state = userInitialState, action) {
@@ -74,6 +75,10 @@ function userReducer(state = userInitialState, action) {
           f => f !== payload.id
         )
       };
+    }
+
+    case userAction.SET_JOBSEEKER: {
+      return { ...state, jobseeker: payload.data };
     }
 
     default:

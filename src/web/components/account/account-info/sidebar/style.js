@@ -31,7 +31,7 @@ export const AccountInfoContentLeft = styled.div`
       border-bottom: 1px solid var(--cement-lighter);
       border-radius: 0 0 4px 0;
     }
-    margin-right: 16px;
+    margin-right: 24px;
     width: 324px;
   `}
 

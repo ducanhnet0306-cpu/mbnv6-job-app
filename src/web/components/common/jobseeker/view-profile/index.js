@@ -4,10 +4,7 @@ import {
   BadgeWrapper,
   BlockWrapper,
   CopyIcon,
-  DateItem,
-  DateWrapper,
   Description,
-  GoodCandidate,
   JobStatus,
   ModalFooter,
   OldCompany,
@@ -15,16 +12,13 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import {
-  getCandidateStatus,
-  readSalary,
-  salaryFormat,
-  toVnDate
-} from '@/utils/common';
+import { getCandidateStatus, readSalary } from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
+import Popup, { PopupType } from '../../popup';
+import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
 const ViewProfile = ({
   jobseeker,
@@ -33,24 +27,14 @@ const ViewProfile = ({
   citiesConfig,
   onEditProfile
 }) => {
-  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
-
-  const location =
-    jobseeker.district_id > 0
-      ? citiesConfig[jobseeker.district_id]?.name
-      : citiesConfig[jobseeker.city_id]?.name;
 
   const locations = jobseeker.locations?.map(l => citiesConfig[l]?.name);
 
   const jobTypes = jobseeker.job_types?.map(
     j => jobConfig.job_types.find(i => i.id === j)?.name
   );
-
-  const onEdit = () => {
-    onEditProfile();
-    onClose();
-  };
 
   const onCopy = () => {
     navigator.clipboard.writeText(jobseeker.phone);
@@ -79,12 +63,6 @@ const ViewProfile = ({
 
   return (
     <>
-      <ModalHeader>
-        <span />
-        <h6>Hồ sơ ứng viên</h6>
-        <CloseIcon onClick={onClose} />
-      </ModalHeader>
-
       <ViewProfileContent>
         <Profile>
           <img alt="avatar" className="avatar" src={avatar} />
@@ -92,22 +70,17 @@ const ViewProfile = ({
           <ProfileInfo>
             <h3 className="name">{jobseeker.full_name}</h3>
             <BadgeWrapper>
-              {jobseeker.is_ready && (
-                <JobStatus
-                  icon={candidateStatus.icon}
-                  color={candidateStatus.color}
-                >
-                  <span className="icon" />
-                  <span className="name">{candidateStatus.name}</span>
-                </JobStatus>
-              )}
+              <div className="satisfied-wrapper">
+                <SatisfiedStatus jobseeker={jobseeker} />
+              </div>
 
-              {jobseeker.is_satisfied && (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
-              )}
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
             </BadgeWrapper>
           </ProfileInfo>
         </Profile>
@@ -260,12 +233,6 @@ const ViewProfile = ({
           )}
         </BlockWrapper>
       </ViewProfileContent>
-
-      <ModalFooter>
-        <Button onClick={onEdit} variant={ButtonVariant.solidBlue}>
-          Sửa hồ sơ
-        </Button>
-      </ModalFooter>
     </>
   );
 };
@@ -277,15 +244,26 @@ export const ViewProfileModal = ({
   citiesConfig,
   onEditProfile
 }) => {
+  const renderFooter = () => (
+    <Button onClick={onEdit} variant={ButtonVariant.solidBlue}>
+      Sửa hồ sơ
+    </Button>
+  );
+
+  const onEdit = () => {
+    onEditProfile();
+    onClose();
+  };
   return (
-    <Modal
-      isActive
-      setActive={onClose}
-      mobileFull={true}
-      cssBody={`
-        max-width: 522px;
-      `}
-      renderContent={() => (
+    <Popup
+      open
+      onClose={onClose}
+      scrollBody
+      type={PopupType.subModal}
+      closeWhenClickOutside={false}
+      width="552px"
+      headerConfig={{ title: 'Chi tiết hồ sơ' }}
+      body={
         <ViewProfile
           jobseeker={jobseeker}
           onClose={onClose}
@@ -293,7 +271,8 @@ export const ViewProfileModal = ({
           citiesConfig={citiesConfig}
           onEditProfile={onEditProfile}
         />
-      )}
+      }
+      footer={renderFooter()}
     />
   );
 };

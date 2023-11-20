@@ -196,12 +196,26 @@ const GhostButton = styled(StyledButton)`
   background-color: var(--state-white);
 `;
 
+const SolidAquaButton = styled(StyledButton)`
+  color: var(--default);
+  border: none;
+  background-color: #dcf4fd;
+`;
+
+const GhostButtonBlueColor = styled(StyledButton)`
+  color: var(--default);
+  border: none;
+  background-color: var(--state-white);
+`;
+
 export const ButtonVariant = {
   default: 'default',
   outline: 'outline',
   solidGreen: 'solidGreen',
   solidBlue: 'solidBlue',
-  ghost: 'ghost'
+  ghost: 'ghost',
+  solidAqua: 'solidAqua',
+  ghostBlueColor: 'ghostBlueColor'
 };
 
 const Buttons = {
@@ -209,7 +223,9 @@ const Buttons = {
   [ButtonVariant.outline]: OutlineButton,
   [ButtonVariant.solidGreen]: SolidGreenButton,
   [ButtonVariant.solidBlue]: SolidBlueButton,
-  [ButtonVariant.ghost]: GhostButton
+  [ButtonVariant.ghost]: GhostButton,
+  [ButtonVariant.solidAqua]: SolidAquaButton,
+  [ButtonVariant.ghostBlueColor]: GhostButtonBlueColor
 };
 
 export const Button = props => {
