@@ -15,7 +15,7 @@ import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
 
-const JobApply = ({ setActive, detail, categoryConfig }) => {
+const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const {
     state: {
       user: { self }
@@ -202,6 +202,8 @@ const JobApply = ({ setActive, detail, categoryConfig }) => {
           onOpenEditInfo={() => setOpenEditInfo(true)}
           jobseeker={jobseeker}
           openApplyExistInfo={openApplyExistInfo}
+          citiesConfig={citiesConfig}
+          jobConfig={jobConfig}
         />
       )}
 

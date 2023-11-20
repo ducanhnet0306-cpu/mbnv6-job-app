@@ -7,7 +7,7 @@ import ChatSupport from './footer/chat-support';
 import { useAppContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
 import { storage } from '@/browser/storage';
-import { userServices } from '@/services';
+import { jobseekerServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
@@ -108,10 +108,22 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
       });
+
+      getJobSeeker();
     } else {
       if (config.auth) {
         router.push(Resources.mbnPages.login(router.asPath));
       }
+    }
+  };
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
     }
   };
 

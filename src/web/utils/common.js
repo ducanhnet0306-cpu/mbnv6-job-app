@@ -225,7 +225,7 @@ export const getCandidateStatus = (is_ready, showAll = false) => {
       return {
         id: 2,
         name: 'Cần thời gian chuẩn bị',
-        color: '#60B4CF',
+        color: '#E59900',
         icon: '/icons/candidate-status-not-ready.svg'
       };
   }
@@ -315,7 +315,7 @@ export const toCommas = value => {
 export const getMissingFields = count => {
   let missingFieldCount = '';
   if (count) {
-    missingFieldCount = count >= 10 ? '' + count : '0' + count;
+    missingFieldCount = count.toString();
   }
 
   return missingFieldCount;

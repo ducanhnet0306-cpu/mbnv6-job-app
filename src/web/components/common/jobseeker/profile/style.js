@@ -2,9 +2,9 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const ProfileWrapper = styled.div`
-  width: calc(50% - 16px);
-
-  cursor: pointer;
+  width: 100%;
+  z-index: 2;
+  position: relative;
 
   > h3.title {
     font-size: 16px;
@@ -16,19 +16,14 @@ export const ProfileWrapper = styled.div`
   ${device.down.lg`
     width: 100%;
   `}
-
-  ${device.down.md`
-    padding: 16px 16px 0 16px;
-  `}
 `;
 
 export const Content = styled.div`
   border-radius: 8px;
-  padding: 8px;
-  box-shadow: 0px 1px 4px 0px #00000033;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 24px;
+  width: 100%;
 `;
 
 export const Divider = styled.div`
@@ -39,41 +34,49 @@ export const Divider = styled.div`
 
 export const ContentProfile = styled.div`
   display: flex;
-  flex-direction: column;
   gap: 2px;
+  width: 100%;
 `;
 
 export const Profile = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 16px;
+  width: 100%;
 
   .avatar {
-    border-radius: 50%;
-    width: 80px;
-    height: 80px;
+    width: 120px;
+    height: 120px;
+    flex: none;
+
+    ${device.down.md`
+      width: 80px;
+      height: 80px;
+    `}
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
     }
   }
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 export const ProfileInfo = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  .name {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-  }
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
 
   ${device.down.lg`
     gap: 2px;
+  `}
+
+  ${device.up.lg`
+    margin-top: 65px;
   `}
 `;
 
@@ -81,7 +84,16 @@ export const BadgeWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   column-gap: 16px;
-  row-gap: 2px;
+  row-gap: 8px;
+
+  .satisfied-wrapper {
+    width: ${props => (props.isSatisfied ? 'fit-content' : '100%')};
+    max-width: 328px;
+  }
+
+  ${device.down.lg`
+    flex-direction: column;
+  `}
 `;
 
 export const JobStatus = styled.div`
@@ -98,9 +110,9 @@ export const JobStatus = styled.div`
   }
 
   .name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 18px;
 
     color: ${props => props.color};
   }
@@ -176,21 +188,33 @@ export const DateItem = styled.div`
 export const ActionWrapper = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: end;
 
   .button {
     width: fit-content;
   }
+
+  ${device.down.md`
+    flex-direction: column;
+    gap: 8px;
+  `}
 `;
 
 export const UpdateStatus = styled.div`
   display: flex;
-  gap: 4px;
+  gap: 16px;
+  position: relative;
 
   span {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 21px;
+    color: #000000;
+  }
+
+  .flex {
+    display: flex;
+    gap: 4px;
   }
 `;
 
@@ -210,4 +234,72 @@ export const MissingFieldBadge = styled.span`
   top: -5px;
   right: -5px;
   pointer-events: none;
+`;
+
+export const ProfileBadgeWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+
+  .full-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+`;
+
+export const ButtonWrapper = styled.div`
+  display: flex;
+  gap: 4px;
+
+  ${device.down.md`
+    justify-content: space-between;
+    width: 100%;
+  `}
+`;
+
+export const SubInfoWrapper = styled.div`
+  display: flex;
+  gap: 24px;
+
+  ${device.down.md`
+    gap: 8px;
+  `}
+`;
+
+export const SubInfo = styled.div`
+  background-color: #ecedef;
+  padding: 8px 16px;
+  width: 180px;
+  border-radius: 8px;
+
+  .title {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #808089;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
+  }
+
+  .content {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #000000;
+
+    ${device.down.md`
+      font-size: 14px;
+      line-height: 21px;
+    `}
+  }
+
+  ${device.down.md`
+    width: 104px;
+    padding: 8px;
+  `}
 `;

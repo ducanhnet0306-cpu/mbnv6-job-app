@@ -36,7 +36,7 @@ const notRenderParams = [
   'Tên công ty'
 ];
 
-const PostDetail = ({ detail, similars, categoryConfig }) => {
+const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   const {
     state: {
       user: { authorized, favoriteClassifieds }
@@ -291,6 +291,7 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
           authorized={authorized}
           openChat={openChat}
           categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
         />
       </PostInfoWrapper>
 

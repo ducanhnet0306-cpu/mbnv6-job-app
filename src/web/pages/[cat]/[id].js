@@ -5,7 +5,11 @@ import { getClassifiedProperties } from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
 import { useRouter } from 'next/router';
-import { classifiedServices, getCommonConfig } from '@/services';
+import {
+  classifiedServices,
+  commonServices,
+  getCommonConfig
+} from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
@@ -142,6 +146,7 @@ const Detail = props => {
         detail={detail}
         similars={props.similar.items}
         categoryConfig={props.categoryConfig}
+        citiesConfig={props.citiesConfig}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
@@ -221,7 +226,8 @@ Detail.getInitialProps = async ({ res, query }) => {
       detail,
       menuConfig,
       footer: commonConfig.footer,
-      categoryConfig: commonConfig.categories
+      categoryConfig: commonConfig.categories,
+      citiesConfig: commonConfig.cities
     };
   } else if (resp.error && resp.error.url) {
     redirectUrl = resp.error.url;

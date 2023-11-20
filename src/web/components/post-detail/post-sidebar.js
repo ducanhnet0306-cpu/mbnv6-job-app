@@ -15,7 +15,13 @@ import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 
-const PostSidebar = ({ detail, authorized, openChat, categoryConfig }) => {
+const PostSidebar = ({
+  detail,
+  authorized,
+  openChat,
+  categoryConfig,
+  citiesConfig
+}) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
   const [openApply, setOpenApply] = useState(false);
@@ -184,6 +190,7 @@ const PostSidebar = ({ detail, authorized, openChat, categoryConfig }) => {
           setActive={setOpenApply}
           detail={detail}
           categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
         />
       )}
 

@@ -2,17 +2,18 @@ import { Resources } from '@/resources';
 import {
   ActionWrapper,
   BadgeWrapper,
+  ButtonWrapper,
   Content,
   ContentProfile,
-  DateItem,
-  DateWrapper,
   Divider,
-  GoodCandidate,
   JobStatus,
   MissingFieldBadge,
   Profile,
+  ProfileBadgeWrapper,
   ProfileInfo,
   ProfileWrapper,
+  SubInfo,
+  SubInfoWrapper,
   UpdateStatus
 } from './style';
 import {
@@ -24,11 +25,64 @@ import {
 import { Button, ButtonVariant, Switch } from '../../form';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
-import { WarningAddField } from '@/components/listing/jobseeker/style';
+import styled from 'styled-components';
+import { device } from '@/styles/break-points';
+import { useAppContext } from '@/context';
+import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
-const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
-  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+const Tooltip = styled.div`
+  position: absolute;
+  width: 177px;
+  height: auto;
+  padding: 6px;
+  border-radius: 2px;
+  background-color: #454749;
+  text-align: center;
+  bottom: 70px;
+  left: -8px;
+
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    color: #ffffff;
+  }
+
+  &::before {
+    content: ' ';
+    left: 20px;
+    border: solid transparent;
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    border-width: 8px;
+    margin-left: calc(9px * -1);
+    top: 100%;
+    border-top-color: var(--cement-darker);
+  }
+
+  ${device.down.md`
+    display: none;
+  `}
+`;
+
+const JobseekerProfile = ({
+  jobseeker,
+  reloadJobseeker,
+  onView,
+  onEdit,
+  totalApplied
+}) => {
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const onToggleStatus = async () => {
     const resp = await jobseekerServices.changeStatus({
@@ -43,32 +97,23 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
     }
   };
 
-  const onClickCard = e => {
-    const notTriggerViewTypes = ['checkbox', 'button'];
+  const onClickCard = (e, isClickCard = false) => {
+    const notTriggerViewTypes = ['checkbox'];
     if (notTriggerViewTypes.includes(e.target.type) === false) {
-      onView();
+      if (isClickCard) {
+        if (isMobile) {
+          onView();
+        }
+      } else {
+        onView();
+      }
     }
   };
-
-  const renderDateRow = () => (
-    <DateWrapper>
-      <DateItem className="updated">
-        <span className="icon" />
-        <span className="title">{toVnDate(jobseeker.updated)}</span>
-      </DateItem>
-      <DateItem className="view">
-        <span className="icon" />
-        <span className="title">{numberWithDots(jobseeker.view || 0)}</span>
-      </DateItem>
-    </DateWrapper>
-  );
 
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
   return (
-    <ProfileWrapper onClick={onClickCard}>
-      <h3 className="title">Hồ sơ việc làm</h3>
-
+    <ProfileWrapper onClick={e => onClickCard(e, true)}>
       <Content>
         <ContentProfile>
           <Profile>
@@ -76,9 +121,13 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
               <img alt="avatar" src={avatar} />
             </div>
             <ProfileInfo>
-              <h3 className="name">{jobseeker.full_name}</h3>
-              <BadgeWrapper>
-                {jobseeker?.is_ready && (
+              <ProfileBadgeWrapper>
+                <h3 className="full-name">{jobseeker.full_name}</h3>
+                <BadgeWrapper isSatisfied={jobseeker.is_satisfied}>
+                  <div className="satisfied-wrapper">
+                    <SatisfiedStatus jobseeker={jobseeker} />
+                  </div>
+
                   <JobStatus
                     icon={candidateStatus.icon}
                     color={candidateStatus.color}
@@ -86,56 +135,99 @@ const JobseekerProfile = ({ jobseeker, reloadJobseeker, onView, onEdit }) => {
                     <span className="icon" />
                     <span className="name">{candidateStatus.name}</span>
                   </JobStatus>
-                )}
+                </BadgeWrapper>
+              </ProfileBadgeWrapper>
 
-                {jobseeker.is_satisfied ? (
-                  <GoodCandidate>
-                    <span className="icon" />
-                    <span className="name">Hồ sơ tốt</span>
-                  </GoodCandidate>
-                ) : (
-                  <WarningAddField>
-                    <span className="icon" />
-                    <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
-                  </WarningAddField>
-                )}
-              </BadgeWrapper>
+              {!isMobile && (
+                <UpdateStatus>
+                  <div className="flex">
+                    <img src="/icons/note-icon.svg" width={20} height={20} />
+                    <span>Bạn đang tìm việc?</span>
+                  </div>
+                  <Switch
+                    checked={jobseeker.publish || false}
+                    isSmall
+                    onChange={onToggleStatus}
+                  />
 
-              <div className="pc-only">{renderDateRow()}</div>
+                  <Tooltip>
+                    <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
+                  </Tooltip>
+                </UpdateStatus>
+              )}
             </ProfileInfo>
           </Profile>
-
-          <div className="mobile-only">{renderDateRow()}</div>
         </ContentProfile>
 
-        <Divider />
-
         <ActionWrapper>
-          <UpdateStatus>
-            <span>Bạn có đang tìm việc không</span>
-            <Switch
-              checked={jobseeker.publish || false}
-              isSmall
-              onChange={onToggleStatus}
-            />
-          </UpdateStatus>
+          <SubInfoWrapper>
+            <SubInfo>
+              <p className="title">Ngày cập nhật</p>
+              <p className="content">{toVnDate(jobseeker.updated)}</p>
+            </SubInfo>
 
-          <div className="button">
-            <Button
-              variant={ButtonVariant.solidBlue}
-              desktopSize="small"
-              mobileSize="small"
-              onClick={onEdit}
-              style={{ position: 'relative' }}
-            >
-              Sửa hồ sơ
-              {missingFieldCount && (
-                <MissingFieldBadge dataMissing="missing-field">
-                  {missingFieldCount}
-                </MissingFieldBadge>
-              )}
-            </Button>
-          </div>
+            <SubInfo>
+              <p className="title">Lượt xem hồ sơ</p>
+              <p className="content">{numberWithDots(jobseeker.view || 0)}</p>
+            </SubInfo>
+
+            <SubInfo>
+              <p className="title">
+                {isMobile ? 'Lượt ứng tuyển' : 'Số tin đã ứng tuyển'}
+              </p>
+              <p className="content">{totalApplied}</p>
+            </SubInfo>
+          </SubInfoWrapper>
+
+          {isMobile && <Divider />}
+
+          <ButtonWrapper>
+            {!isMobile ? (
+              <div className="button">
+                <Button
+                  variant={ButtonVariant.ghostBlueColor}
+                  size="small"
+                  mobileSize="small"
+                  onClick={onClickCard}
+                  style={{ position: 'relative' }}
+                >
+                  Xem chi tiết hồ sơ
+                </Button>
+              </div>
+            ) : (
+              <UpdateStatus>
+                <div className="flex">
+                  <img src="/icons/note-icon.svg" width={20} height={20} />
+                  <span>Bạn đang tìm việc?</span>
+                </div>
+                <Switch
+                  checked={jobseeker.publish || false}
+                  isSmall
+                  onChange={onToggleStatus}
+                />
+
+                <Tooltip>
+                  <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
+                </Tooltip>
+              </UpdateStatus>
+            )}
+
+            <div className="button">
+              <Button
+                variant={ButtonVariant.solidAqua}
+                mobileSize="small"
+                onClick={onEdit}
+                style={{ position: 'relative' }}
+              >
+                Sửa hồ sơ
+                {missingFieldCount && (
+                  <MissingFieldBadge dataMissing="missing-field">
+                    {missingFieldCount}
+                  </MissingFieldBadge>
+                )}
+              </Button>
+            </div>
+          </ButtonWrapper>
         </ActionWrapper>
       </Content>
     </ProfileWrapper>

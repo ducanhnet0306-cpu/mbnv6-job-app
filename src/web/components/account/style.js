@@ -26,9 +26,10 @@ export const AccountContainer = styled.div`
 export const AccountContentMain = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
   ${device.up.lg`
     width: calc(100% - 324px - 16px);
-    margin-top: 16px;
   `}
   ${device.down.md`
     width: 100%;
