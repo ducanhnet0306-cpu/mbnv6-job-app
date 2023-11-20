@@ -108,12 +108,12 @@ const SidebarDetail = ({
       {detail.is_paid ? (
         <>
           <Button
-            variant={ButtonVariant.outline}
+            variant={ButtonVariant.solidBlue}
             onClick={trackingChatCandidate}
           >
             <img
               alt=""
-              src="/icons/message-solid-blue.svg"
+              src="/icons/candidate-message.svg"
               width={20}
               height={20}
             />
