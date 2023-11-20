@@ -16,7 +16,8 @@ import {
   ButtonWrapper,
   ParameterListWrapper,
   ParameterLabel,
-  ParameterIcon
+  ParameterIcon,
+  NoteService
 } from './style';
 import { copyPhone, toVnDate, toastUnimplementFeature } from '@/utils/common';
 import { Button } from '../common/form';
@@ -124,6 +125,12 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
   return (
     <Container>
+      {detail.message && (
+        <NoteService>
+          <img src="/images/timetable.png" />
+          <div dangerouslySetInnerHTML={{ __html: detail.message }}></div>
+        </NoteService>
+      )}
       <PostInfoWrapper>
         <MainInfo>
           {detail.images?.length > 0 && (
