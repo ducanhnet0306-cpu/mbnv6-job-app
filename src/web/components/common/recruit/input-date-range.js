@@ -174,7 +174,7 @@ export const InputDate = ({
     }
   };
 
-  const onBlur = (value, setFocus) => {
+  const onBlur = (value, setFocus, setInputValue) => {
     setFocus(false);
 
     const [month, year] = value.split('/');
@@ -182,7 +182,7 @@ export const InputDate = ({
     if (month.length < 2 && value.length > 0) {
       if (month < 10) {
         value = '0' + value;
-        setStartDateDisplay(value);
+        setInputValue(value);
       }
     }
   };
@@ -216,7 +216,9 @@ export const InputDate = ({
               onChangeDate(e, setStartDateDisplay, start_date.name)
             }
             onFocus={() => setFocusStartDate(true)}
-            onBlur={() => onBlur(startDateDisplay, setFocusStartDate)}
+            onBlur={() =>
+              onBlur(startDateDisplay, setFocusStartDate, setStartDateDisplay)
+            }
             maxLength={start_date.maxLength && start_date.maxLength}
             onKeyDown={e =>
               handleKeyDown(e, startDateDisplay, setStartDateDisplay)
@@ -234,7 +236,9 @@ export const InputDate = ({
             value={endDateDisplay}
             onChange={e => onChangeDate(e, setEndDateDisplay, end_date.name)}
             onFocus={() => setFocusEndDate(true)}
-            onBlur={() => onBlur(endDateDisplay, setFocusEndDate)}
+            onBlur={() =>
+              onBlur(endDateDisplay, setFocusEndDate, setEndDateDisplay)
+            }
             maxLength={end_date.maxLength && end_date.maxLength}
             onKeyDown={e => handleKeyDown(e, endDateDisplay, setEndDateDisplay)}
           />
