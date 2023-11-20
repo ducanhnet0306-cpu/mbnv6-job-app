@@ -12,7 +12,7 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import { getCandidateStatus, readSalary } from '@/utils/common';
+import { formatDate, getCandidateStatus, readSalary } from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
@@ -200,7 +200,8 @@ const ViewProfile = ({
                     <Description>
                       <span className="label">Thời gian làm việc</span>
                       <span className="value">
-                        {item.start_date} - {item.end_date}
+                        {formatDate(item.start_date, 'MM/yyyy')} -{' '}
+                        {formatDate(item.end_date, 'MM/yyyy')}
                       </span>
                     </Description>
                   )}

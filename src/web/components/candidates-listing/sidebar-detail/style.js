@@ -467,7 +467,10 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
                       {(item.start_date || item.end_date) && (
                         <TextDisplay
                           label="Thời gian làm việc"
-                          value={`${item.start_date} - ${item.end_date}`}
+                          value={`${formatDate(
+                            item.start_date,
+                            'MM/yyyy'
+                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
                         />
                       )}
 

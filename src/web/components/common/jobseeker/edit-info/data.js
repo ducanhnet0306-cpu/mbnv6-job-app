@@ -200,8 +200,12 @@ export const editInfoConfig = [
             input_type: 'date_range',
             is_required: false,
             name: 'date_range',
-            start_date: { name: 'start_date', label: 'Ngày bắt đầu' },
-            end_date: { name: 'end_date', label: 'Ngày kết thúc' }
+            start_date: {
+              name: 'start_date',
+              label: 'Ngày bắt đầu',
+              maxLength: 7
+            },
+            end_date: { name: 'end_date', label: 'Ngày kết thúc', maxLength: 7 }
           },
           {
             id: 22,
