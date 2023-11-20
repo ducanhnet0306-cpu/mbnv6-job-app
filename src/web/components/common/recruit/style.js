@@ -1,6 +1,6 @@
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import React from 'react';
+import React, { forwardRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
 import { keyframes, styled } from 'styled-components';
@@ -277,7 +277,7 @@ const UploadWrapper = styled.div`
   border: 1px dashed #ffc7ad;
   border-radius: 8px;
   cursor: pointer;
-  display: flex;
+  display: ${props => (props.isHidden ? 'none' : 'flex')};
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -331,59 +331,34 @@ const ImageUploadedBlock = styled.div`
     height: 100%;
     object-fit: cover;
   }
+`;
 
-  :hover {
-    cursor: move;
+const Action = styled.div`
+  padding: 4px;
+  background-color: var(--state-white);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+
+  img {
+    cursor: pointer;
   }
 `;
 
-const ButtonRemove = styled.div`
-  width: 30px;
-  height: 30px;
+const RemoveButton = styled(Action)`
   position: absolute;
   cursor: pointer;
   top: 6px;
-  right: 5px;
-
-  &::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    position: absolute;
-    right: 10px;
-    top: 10px;
-    z-index: 3;
-    background: url('/icons/x-button.svg') no-repeat center;
-    cursor: pointer;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    background-color: var(--state-white);
-    width: 22px;
-    height: 22px;
-    right: 4px;
-    top: 4px;
-    border-radius: 50%;
-    z-index: 2;
-  }
+  right: 6px;
+  z-index: 2;
 `;
 
-const ButtonMove = styled(ButtonRemove)`
-  left: 6px;
-
-  &::before {
-    content: '';
-    width: 16px;
-    height: 16px;
-    background-size: 24px;
-    background: url('/images/move.png') no-repeat center;
-    position: absolute;
-    right: 7px;
-    top: 7px;
-    opacity: 0.8;
-  }
+const EditButton = styled(Action)`
+  position: absolute;
+  cursor: pointer;
+  bottom: 6px;
+  right: 6px;
+  z-index: 2;
 `;
 
 const IconError = styled.div`
@@ -415,54 +390,40 @@ const ProgressBar = styled.div`
   animation: ${fillBar} 3s infinite;
 `;
 
-const ButtonEdit = styled(ButtonRemove)`
-  top: unset;
-  bottom: 10px;
-  left: 6px;
+export const UploadImage = forwardRef((props, ref) => {
+  {
+    const { onDrop, maxFiles, maxSize, sizeMin, title, hidden } = props;
+    const { getRootProps, getInputProps } = useDropzone({
+      onDrop,
+      accept: { 'image/jpeg': [], 'image/gif': [], 'image/png': [] },
+      maxFiles: maxFiles,
+      maxSize: maxSize,
+      noDrag: true,
+      multiple: maxFiles > 1
+    });
 
-  &::before {
-    content: '';
-    width: 14px;
-    height: 14px;
-    background: url('/icons/camera-fill-black.svg') no-repeat center;
-    background-size: 14px;
-    position: absolute;
-    right: 8px;
-    top: 8px;
-    cursor: pointer;
+    return (
+      <>
+        <UploadWrapper isHidden={hidden} sizeMin={sizeMin} {...getRootProps()}>
+          <input {...getInputProps()} ref={ref} />
+          <IconCamera />
+          {title && <p>{title}</p>}
+        </UploadWrapper>
+      </>
+    );
   }
-`;
+});
 
-export const UploadImage = props => {
-  const { onDrop, maxFiles, maxSize, sizeMin, title } = props;
-  const { getRootProps, getInputProps } = useDropzone({
-    onDrop,
-    accept: { 'image/jpeg': [], 'image/gif': [], 'image/png': [] },
-    maxFiles: maxFiles,
-    maxSize: maxSize,
-    noDrag: true,
-    multiple: maxFiles > 1
-  });
-
-  return (
-    <>
-      <UploadWrapper sizeMin={sizeMin} {...getRootProps()}>
-        <input {...getInputProps()} />
-        <IconCamera />
-        {title && <p>{title}</p>}
-      </UploadWrapper>
-    </>
-  );
-};
-
-export const ImageUploaded = props => {
-  const { data, removeImage, editImage, disableBtn } = props;
+export const ImageUploaded = ({ data, editImage, removeImage, disableBtn }) => {
   const status = data.id ? Constant.upload.image.status.success : data.status;
 
   return (
     <ImageUploadedBlock status={status}>
-      {/* <ButtonMove className="image-ondrag" /> */}
-      {!disableBtn && <ButtonRemove onClick={e => removeImage(data, e)} />}
+      {!disableBtn && (
+        <RemoveButton onClick={removeImage}>
+          <img alt="" src="/icons/x-button.svg" />
+        </RemoveButton>
+      )}
 
       {(() => {
         if (status == Constant.upload.image.status.error) {
@@ -478,13 +439,15 @@ export const ImageUploaded = props => {
         ) {
           return (
             <ProgressBarWrapper>
-              <ProgressBar></ProgressBar>
+              <ProgressBar />
             </ProgressBarWrapper>
           );
         } else {
           return (
             <>
-              <ButtonEdit onClick={e => editImage(data, e)} />
+              <EditButton onClick={e => editImage(data, e)}>
+                <img alt="" src="/icons/edit-icon.svg" width={16} height={16} />
+              </EditButton>
               <img src={data.url} alt="" className="image-ondrag" />
             </>
           );
