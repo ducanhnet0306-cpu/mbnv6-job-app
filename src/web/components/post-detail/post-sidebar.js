@@ -135,7 +135,7 @@ const PostSidebar = ({
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
-  const grouped = true;
+  const grouped = !detail.is_anonymous;
 
   return (
     <>
@@ -178,12 +178,14 @@ const PostSidebar = ({
             </Button>
           )}
 
-          <Button variant={ButtonVariant.outline} onClick={onClickChat}>
-            <img src="/icons/chat.svg" />
-            <span>
-              <span>Nhắn tin</span>
-            </span>
-          </Button>
+          {!detail.is_anonymous && (
+            <Button variant={ButtonVariant.outline} onClick={onClickChat}>
+              <img src="/icons/chat.svg" />
+              <span>
+                <span>Nhắn tin</span>
+              </span>
+            </Button>
+          )}
         </PostSidebarButtonWrapper>
       </PostSidebarWrapper>
 
@@ -205,9 +207,11 @@ const PostSidebar = ({
           </ApplyButton>
         )}
 
-        <MessageButton order={1} onClick={onClickChat}>
-          <a onClick={chatHandler}>Nhắn tin</a>
-        </MessageButton>
+        {!detail.is_anonymous && (
+          <MessageButton order={1} onClick={onClickChat}>
+            <a onClick={chatHandler}>Nhắn tin</a>
+          </MessageButton>
+        )}
 
         <CallButton order={2} onClick={pushCallGA}>
           <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
