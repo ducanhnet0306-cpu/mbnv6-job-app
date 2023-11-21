@@ -47,6 +47,7 @@ export const Profile = styled.div`
     width: 120px;
     height: 120px;
     flex: none;
+    position: relative;
 
     ${device.down.md`
       width: 80px;
@@ -63,6 +64,26 @@ export const Profile = styled.div`
   ${device.down.md`
     flex-direction: column;
   `}
+`;
+
+export const EditImage = styled.div`
+  position: absolute;
+  bottom: 4px;
+  right: 2px;
+  z-index: 2;
+  background-color: #ffffff;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  padding: 3px;
+  cursor: pointer;
+  box-shadow: 0px 1px 4px 0px #00000033;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 `;
 
 export const ProfileInfo = styled.div`

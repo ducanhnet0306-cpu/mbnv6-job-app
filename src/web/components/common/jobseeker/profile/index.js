@@ -6,6 +6,7 @@ import {
   Content,
   ContentProfile,
   Divider,
+  EditImage,
   JobStatus,
   MissingFieldBadge,
   Profile,
@@ -119,6 +120,10 @@ const JobseekerProfile = ({
           <Profile>
             <div className="avatar">
               <img alt="avatar" src={avatar} />
+
+              <EditImage>
+                <img src="/icons/camera-fill-black.svg" />
+              </EditImage>
             </div>
             <ProfileInfo>
               <ProfileBadgeWrapper>
