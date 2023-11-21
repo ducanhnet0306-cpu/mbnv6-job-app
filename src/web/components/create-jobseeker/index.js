@@ -22,7 +22,6 @@ import {
 } from '../job-apply/sub-modal/validate-candidate';
 import { useAppContext } from '@/context';
 import { useForm } from 'react-hook-form';
-import { UploadWithRHF } from '../common';
 import { jobseekerServices } from '@/services';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useRouter } from 'next/router';
@@ -33,8 +32,9 @@ import { CloseIcon, ModalHeader } from '../job-apply/style';
 import { BackIcon } from '../common/popup/style';
 import styled from 'styled-components';
 import { InputRender } from '../common/recruit/input-render';
+import { UploadAvatar } from './upload-avatar';
 
-const UploadStep = ({ watch, setValue, input, onNext }) => {
+const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
   const avatar = watch(uploadInput.name, '');
 
@@ -51,11 +51,11 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
         <h3 className="label">{input.label}</h3>
         <p className="tip-upload">{input.tip}</p>
 
-        <UploadWithRHF
+        <UploadAvatar
           setValue={setValue}
           name={uploadInput.name}
-          maxFile={1}
           ref={ref}
+          control={control}
         />
       </Content>
 
@@ -347,6 +347,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                 setValue={setValue}
                 input={stepConfig.input}
                 onNext={onNext}
+                control={control}
               />
             ) : (
               <Content>

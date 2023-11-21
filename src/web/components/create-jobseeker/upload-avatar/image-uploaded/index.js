@@ -33,7 +33,7 @@ const ImageUploaded = props => {
         ) {
           return (
             <ProgressBarWrapper>
-              <ProgressBar></ProgressBar>
+              <ProgressBar />
             </ProgressBarWrapper>
           );
         } else {
