@@ -70,7 +70,8 @@ export const EditExistInfoModal = ({
   onApply,
   jobseeker,
   openEditInfo,
-  loading
+  loading,
+  categoryConfig
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
@@ -90,6 +91,19 @@ export const EditExistInfoModal = ({
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
 
   const has_experience = watch('has_experience');
+
+  useEffect(() => {
+    dataLayer.push({
+      event: 'edit_form_view',
+      post_id: detail.id,
+      post_category: categoryConfig[detail.category_id]?.name || null,
+      post_category2: categoryConfig[detail.subcategory_id]?.name || null,
+      company_id: detail.company_id || null,
+      company_name: detail.company_name || null,
+      salary: detail.price_display,
+      location: detail.location
+    });
+  }, []);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {

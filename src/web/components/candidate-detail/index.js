@@ -89,7 +89,7 @@ const CandidateDetail = ({
   };
 
   const viewCandidate = async () => {
-    const resp = await recruiterServices.viewCandidate({
+    const resp = await recruiterServices.unlockCandidate({
       jobseeker_id: detail.user_id
     });
     if (resp.success) {
