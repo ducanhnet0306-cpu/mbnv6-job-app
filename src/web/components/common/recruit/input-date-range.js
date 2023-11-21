@@ -124,8 +124,11 @@ export const InputDate = ({
           return 'Bạn chưa nhập Ngày kết thúc';
         }
 
-        if (+startYear > +endYear) {
-          return 'Năm bắt đầu phải nhỏ hơn Năm kết thúc';
+        if (
+          !regexDateFormat.test(startDateDisplay) ||
+          !regexDateFormat.test(endDateDisplay)
+        ) {
+          return 'Định dạng là MM/YYYY. Ví dụ: 03/2012';
         }
 
         if (
@@ -141,11 +144,8 @@ export const InputDate = ({
           return 'Năm phải nhỏ hơn 3000';
         }
 
-        if (
-          !regexDateFormat.test(startDateDisplay) ||
-          !regexDateFormat.test(endDateDisplay)
-        ) {
-          return 'Định dạng là MM/YYYY. Ví dụ: 03/2012';
+        if (+startYear > +endYear) {
+          return 'Năm bắt đầu phải nhỏ hơn Năm kết thúc';
         }
       }
     };
@@ -186,7 +186,7 @@ export const InputDate = ({
   const onBlur = (value, setFocus, setInputValue) => {
     setFocus(false);
 
-    const [month, year] = value.split('/');
+    const [month] = value.split('/');
 
     if (month.length < 2 && value.length > 0) {
       if (month < 10) {
