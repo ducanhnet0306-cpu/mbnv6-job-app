@@ -414,6 +414,8 @@ export const UploadImage = forwardRef((props, ref) => {
   }
 });
 
+UploadImage.displayName = 'UploadImage';
+
 export const ImageUploaded = ({ data, editImage, removeImage, disableBtn }) => {
   const status = data.id ? Constant.upload.image.status.success : data.status;
 
