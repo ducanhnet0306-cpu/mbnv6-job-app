@@ -22,8 +22,7 @@ const CandidateDetail = ({
   detail,
   jobConfig,
   authorized,
-  onReload,
-  totalView
+  onReload
 }) => {
   const router = useRouter();
   const {
@@ -144,7 +143,8 @@ const CandidateDetail = ({
         <BuyViewModal
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại hồ sơ"
-          totalView={totalView}
+          totalView={availableQuantity}
+          successCallback={getAvailableQuantity}
         />
       )}
 
