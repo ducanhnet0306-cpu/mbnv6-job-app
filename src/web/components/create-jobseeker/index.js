@@ -103,8 +103,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self },
-      common: { isMobile }
+      user: { self, jobseeker }
     },
     dispatch
   } = useAppContext();
@@ -130,7 +129,6 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const [hiddenFields, setHiddenFields] = useState({});
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
-  const [jobseeker, setJobseeker] = useState(null);
   const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
   const [activeNoExperience, setActiveNoExperience] = useState({});
   const [openLocation, setOpenLocation] = useState(false);
@@ -180,18 +178,10 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   }, [has_experience]);
 
   useEffect(() => {
-    if (self) {
-      getJobseeker();
-    }
-  }, [self]);
-
-  const getJobseeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success && resp.data) {
-      setJobseeker(resp.data);
+    if (jobseeker) {
       setOpenConfirmEditInfo(true);
     }
-  };
+  }, [jobseeker]);
 
   const openOptions = item => {
     setItemActive(item);
