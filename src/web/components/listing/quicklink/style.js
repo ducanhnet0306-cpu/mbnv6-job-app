@@ -9,7 +9,6 @@ const QuickLinkWrapper = styled.div`
   border-radius: 8px;
   width: 100%;
   padding: 16px;
-  margin-bottom: 8px;
   div {
     font-size: 15px;
     font-weight: bold;

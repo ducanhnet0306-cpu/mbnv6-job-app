@@ -1,5 +1,11 @@
 import { Constant } from '@/resources';
-import React, { Fragment, useCallback, useEffect, useState } from 'react';
+import React, {
+  Fragment,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react';
 import { ReactSortable } from 'react-sortablejs';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
@@ -12,6 +18,7 @@ import {
 import loadImage from 'blueimp-load-image';
 import { dataURItoBlob } from '@/utils/common';
 import { uploadAWSService } from '@/services';
+import { useWatch } from 'react-hook-form';
 
 const UploadImageWrapper = styled.div`
   width: 100%;
@@ -47,51 +54,40 @@ const Label = styled.div`
 `;
 
 export const InputUpload = props => {
-  const { item, setValue, getValues, watch } = props;
+  const { item, setValue, control } = props;
 
-  const [files, setFiles] = useState([]);
+  const [file, setFile] = useState(null);
   const [disabled, setDisabled] = useState(false);
   const [firstRender, setFirstRender] = useState(true);
 
-  const isMulti = item.maxFile > 1;
-
-  const value = getValues(item.name);
+  const value = useWatch({ name: item.name, control }) || '';
 
   /** Effects */
 
   useEffect(() => {
-    if (value) {
-      setFiles(prev => [
-        ...prev,
-        { url: value, status: Constant.upload.image.status.success }
-      ]);
+    if (value && file?.url !== value) {
+      setFile({ url: value, status: Constant.upload.image.status.success });
     }
   }, [value]);
 
   useEffect(() => {
     if (!firstRender) {
-      if (files) {
-        const uploadFiles = files.filter(
-          f => f.status === Constant.upload.image.status.success
-        );
-
-        if (!isMulti) {
-          setValue(item.name, uploadFiles[0]?.url || '');
-        }
+      if (file && file.status === Constant.upload.image.status.success) {
+        setValue(item.name, file.url || '');
+      } else if (!file) {
+        setValue(item.name, '');
       }
     } else {
-      setFirstRender(true);
+      setFirstRender(false);
     }
-  }, [files]);
+  }, [file]);
 
   return (
     <InputWrapper>
-      <Upload
-        files={files}
-        setFiles={setFiles}
+      <UploadAvatar
+        file={file}
+        setFile={setFile}
         label={item.label}
-        tip={item.tip}
-        maxFile={item.maxFile}
         disableBtn={disabled}
         setDisableBtn={setDisabled}
       />
@@ -101,18 +97,18 @@ export const InputUpload = props => {
   );
 };
 
-const Upload = props => {
-  const { label, tip, setFiles, files, disableBtn, setDisableBtn, maxFile } =
-    props;
+const UploadAvatar = props => {
+  const { label, setFile, file, disableBtn, setDisableBtn } = props;
 
   const maxSize = 30 * 1024 * 1024;
 
   const [updateFor, setUpdateFor] = useState(null);
+  const uploadRef = useRef();
 
   //** Effects */
   useEffect(() => {
     checkingFileChange();
-  }, [files]);
+  }, [file]);
 
   //** Functions */
   const onDrop = useCallback((acceptedFile, rejectFile) => {
@@ -125,19 +121,14 @@ const Upload = props => {
           loadImage(
             reader.result,
             function (img) {
-              setFiles(prevState => [
-                ...prevState,
-                {
-                  // id: index + Math.random(),
-                  file: img.toDataURL(),
-                  url: '',
-                  status: Constant.upload.image.status.waiting
-                }
-              ]);
+              setFile({
+                file: img.toDataURL(),
+                url: '',
+                status: Constant.upload.image.status.waiting
+              });
             },
             { maxWidth: 800, maxHeight: 800, canvas: true }
           );
-          // setDisableBtn(true);
         };
       };
 
@@ -161,65 +152,40 @@ const Upload = props => {
     }
   });
 
-  const handleRemoveImage = async (item, e) => {
+  const handleRemoveImage = e => {
     e.stopPropagation();
-
-    if (
-      item.status == Constant.upload.image.status.error ||
-      item.status == Constant.upload.image.status.waiting
-    ) {
-      setFiles(currentFile => {
-        return currentFile.filter(file => file != item);
-      });
-    } else {
-      //const resp = await mediaServices.deleteMediaById(item.id);
-
-      //if (resp.success) {
-      setFiles(currentFile => {
-        return currentFile.filter(file => file != item);
-      });
-      // } else {
-      //   toast.error(resp.message);
-      // }
-    }
+    setFile(null);
   };
 
   const handleEditImage = (item, e) => {
     e.stopPropagation();
 
-    //setImageEdit({ ...item });
-    //setIsActive(true);
+    uploadRef.current?.click();
   };
 
-  const updateFileStatus = (index, status) => {
-    let fileTemp = [...files];
-    if (fileTemp[index]) {
-      fileTemp[index].status = status;
-      setFiles(fileTemp);
-    }
+  const updateFileStatus = status => {
+    setFile({ ...file, status });
   };
 
-  const uploadSuccess = (data, index, filesUpdate) => {
-    filesUpdate[index] = {
+  const uploadSuccess = data => {
+    setDisableBtn(false);
+    setFile({
       url: data.url,
       status: Constant.upload.image.status.success,
       rotateNumber: 0
-    };
-    setDisableBtn(false);
-    setFiles([...filesUpdate]);
+    });
   };
 
-  const uploadAWS = async (fileImage, index, filesUpdate) => {
+  const uploadAWS = async fileImage => {
     if (fileImage) {
-      updateFileStatus(index, Constant.upload.image.status.start);
+      updateFileStatus(Constant.upload.image.status.start);
       const formData = new FormData();
       formData.append('file', fileImage);
       const resp = await uploadAWSService.uploadAvatar(formData);
       if (resp.success && resp.data.success) {
-        //await uploadMedias(resp.data, index, filesUpdate);
-        uploadSuccess(resp.data, index, filesUpdate);
+        uploadSuccess(resp.data);
       } else {
-        updateFileStatus(index, Constant.upload.image.status.error);
+        updateFileStatus(Constant.upload.image.status.error);
         setDisableBtn(false);
       }
     }
@@ -228,16 +194,12 @@ const Upload = props => {
   const checkingFileChange = async () => {
     clearTimeout(updateFor);
     setUpdateFor(
-      setTimeout(() => {
-        const fileTemp = [...files];
-        fileTemp.forEach(async (value, index) => {
-          if (value.status == Constant.upload.image.status.waiting) {
-            setDisableBtn(true);
-            const imgBlob = dataURItoBlob(value.file);
-            await uploadAWS(imgBlob, index, fileTemp);
-          }
-        });
-        setFiles(fileTemp);
+      setTimeout(async () => {
+        if (file && file.status == Constant.upload.image.status.waiting) {
+          setDisableBtn(true);
+          const imgBlob = dataURItoBlob(file.file);
+          await uploadAWS(imgBlob);
+        }
       }, [3000])
     );
   };
@@ -246,36 +208,28 @@ const Upload = props => {
     <>
       <UploadImageWrapper>
         {label && <Label>{label}</Label>}
-        {files?.length > 0 ? (
+        {file && (
           <ImageWrapper>
-            <ReactSortable
-              setList={setFiles}
-              list={files}
-              handle={'.image-ondrag'}
-            >
-              {files.map((item, index) => {
-                return (
-                  <Fragment key={item.id}>
-                    <ImageUploaded
-                      data={item}
-                      removeImage={handleRemoveImage}
-                      editImage={handleEditImage}
-                      disableBtn={disableBtn}
-                    />
-                  </Fragment>
-                );
-              })}
-            </ReactSortable>
+            <div>
+              <ImageUploaded
+                data={file}
+                editImage={handleEditImage}
+                removeImage={handleRemoveImage}
+                disableBtn={disableBtn}
+              />
+            </div>
           </ImageWrapper>
-        ) : (
-          <UploadImage
-            onDrop={onDrop}
-            maxFiles={maxFile}
-            maxSize={maxSize}
-            sizeMin={false}
-            title="Tải ảnh lên"
-          />
         )}
+
+        <UploadImage
+          onDrop={onDrop}
+          maxFiles={1}
+          maxSize={maxSize}
+          sizeMin={false}
+          title="Tải ảnh lên"
+          hidden={!!file}
+          ref={uploadRef}
+        />
       </UploadImageWrapper>
     </>
   );

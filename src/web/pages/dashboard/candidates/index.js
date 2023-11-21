@@ -207,7 +207,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
               jobConfig={jobConfig}
             />
 
-            <AccountContentMain className="mb-scroll-y">
+            <AccountContentMain>
               <PageSectionGap
                 style={{
                   margin: '0 auto',

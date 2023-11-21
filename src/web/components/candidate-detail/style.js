@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components';
 import { Resources } from '@/resources';
 import {
+  formatDate,
   getCandidateStatus,
   numberWithDots,
   readSalary,
@@ -806,7 +807,10 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
                       {(item.start_date || item.end_date) && (
                         <TextDisplay
                           label="Thời gian làm việc"
-                          value={`${item.start_date} - ${item.end_date}`}
+                          value={`${formatDate(
+                            item.start_date,
+                            'MM/yyyy'
+                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
                         />
                       )}
 

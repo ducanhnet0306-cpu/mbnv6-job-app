@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { validationsPostings } from '@/utils/validation';
 import { ErrorSpan } from './style';
 import { device } from '@/styles/break-points';
+import { useWatch } from 'react-hook-form';
 
 const EmailWrapper = styled.button`
   border-radius: 4px;
@@ -61,7 +62,9 @@ const InputLabel = styled.div`
 
 /** Email cho Form tạo hồ sơ. */
 export const InputEmail = props => {
-  const { item, openValidate, valueForm, register, errors } = props;
+  const { item, openValidate, register, errors, control } = props;
+
+  const valueForm = useWatch({ name: item.name, control }) || '';
 
   return (
     <>

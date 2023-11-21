@@ -128,13 +128,23 @@ const JobseekerProfile = ({
                     <SatisfiedStatus jobseeker={jobseeker} />
                   </div>
 
-                  <JobStatus
-                    icon={candidateStatus.icon}
-                    color={candidateStatus.color}
-                  >
-                    <span className="icon" />
-                    <span className="name">{candidateStatus.name}</span>
-                  </JobStatus>
+                  {jobseeker.publish ? (
+                    <JobStatus
+                      icon={candidateStatus.icon}
+                      color={candidateStatus.color}
+                    >
+                      <span className="icon" />
+                      <span className="name">{candidateStatus.name}</span>
+                    </JobStatus>
+                  ) : (
+                    <JobStatus
+                      icon="/icons/candidate-not-publish.svg"
+                      color="#BF1D28"
+                    >
+                      <span className="icon" />
+                      <span className="name">Chưa muốn tìm việc</span>
+                    </JobStatus>
+                  )}
                 </BadgeWrapper>
               </ProfileBadgeWrapper>
 

@@ -1,7 +1,7 @@
 import { device } from '@/styles/break-points';
 import { getCandidateLocationDetail, readSalary } from '@/utils/common';
 import { Fragment } from 'react';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 export const DetailWrapper = styled.div`
   border-radius: 4px;
@@ -102,26 +102,6 @@ export const GoodCandidateBadge = styled.div`
   `}
 `;
 
-const labelLockedCss = css`
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
-  color: #808089;
-`;
-const labelUnlockedCss = css`
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 21px;
-  color: #000;
-
-  ${device.down.lg`
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
-  `}
-`;
-
 const ContactInput = styled.div`
   width: 50%;
 
@@ -130,6 +110,11 @@ const ContactInput = styled.div`
     gap: 4px;
     margin-bottom: 4px;
     align-items: center;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #808089;
 
     span.verified {
       padding: 0 4px;
@@ -141,8 +126,6 @@ const ContactInput = styled.div`
       font-weight: 400;
       line-height: 15px;
     }
-
-    ${props => (props.locked ? labelLockedCss : labelUnlockedCss)}
   }
 
   .locked {
@@ -168,16 +151,29 @@ const ContactInput = styled.div`
 
   .unlocked {
     height: 40px;
+    display: flex;
+    align-items: center;
 
     .input {
+      flex: none;
+      width: 100%;
       display: flex;
       gap: 4px;
       justify-content: space-between;
+      padding: 2px 0;
 
       font-size: 14px;
       font-weight: 400;
       line-height: 21px;
       color: #000;
+
+      border-bottom: solid 1px var(--gray30);
+      white-space: nowrap;
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
 
       img {
         width: 20px;
@@ -185,19 +181,6 @@ const ContactInput = styled.div`
         cursor: pointer;
       }
     }
-
-    ${device.down.lg`
-      height: 21px; 
-
-      .input {
-        justify-content: start;
-
-        img {
-          width: 16px;
-          height: 16px;
-        }
-      }
-    `}
   }
 `;
 
@@ -484,7 +467,10 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
                       {(item.start_date || item.end_date) && (
                         <TextDisplay
                           label="Thời gian làm việc"
-                          value={`${item.start_date} - ${item.end_date}`}
+                          value={`${formatDate(
+                            item.start_date,
+                            'MM/yyyy'
+                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
                         />
                       )}
 
