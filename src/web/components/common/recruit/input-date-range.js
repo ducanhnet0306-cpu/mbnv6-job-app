@@ -67,7 +67,7 @@ const DateRangeLabel = styled.div`
 `;
 
 const regexDateFormat =
-  /(0[1-9]|1[0-2])(\/)(19|20|21|22|23|24|25|26|27|28|29|30)\d{2}/;
+  /(0[1-9]|1[0-2])(\/)(19|20|21|22|23|24|25|26|27|28|29)\d{2}/;
 
 const combineKeys = ['c', 'a', 'v'];
 const specialKeyCodes = [
@@ -117,11 +117,8 @@ export const InputDate = ({
         const [startMonth, startYear] = startDateDisplay.split('/');
         const [endMonth, endYear] = endDateDisplay.split('/');
 
-        if (
-          !regexDateFormat.test(startDateDisplay) ||
-          !regexDateFormat.test(endDateDisplay)
-        ) {
-          return 'Định dạng là MM/YYYY. Ví dụ: 03/2012';
+        if (+startYear === +endYear && +startMonth > +endMonth) {
+          return 'Tháng bắt đầu phải nhỏ hơn Tháng kết thúc';
         }
 
         if (
@@ -138,7 +135,14 @@ export const InputDate = ({
         }
 
         if (+startYear > +endYear) {
-          return 'Năm bắt đầu phải nhỏ hơn Năm kết thúc';
+          return 'Năm bắt đầu phải nhỏ hơn hoặc bằng Năm kết thúc';
+        }
+
+        if (
+          !regexDateFormat.test(startDateDisplay) ||
+          !regexDateFormat.test(endDateDisplay)
+        ) {
+          return 'Định dạng là MM/YYYY. Ví dụ: 03/2012';
         }
       }
     };
@@ -148,7 +152,6 @@ export const InputDate = ({
   const onChangeDate = (e, setDate, name) => {
     const value = e.target.value;
     setDate(value);
-    console.log(value);
 
     if (value == '') {
       setValue(name, null);
