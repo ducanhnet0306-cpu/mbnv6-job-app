@@ -1,17 +1,10 @@
 import { Constant } from '@/resources';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
-import {
-  ImageUploaded,
-  InputWrapper,
-  SatisfiedRequired,
-  UploadImage
-} from './style';
-import loadImage from 'blueimp-load-image';
-import { dataURItoBlob } from '@/utils/common';
-import { uploadAWSService } from '@/services';
+import { ImageUploaded, InputWrapper, SatisfiedRequired } from './style';
 import { useWatch } from 'react-hook-form';
+import { UploadBase } from '../upload-base';
 
 const UploadImageWrapper = styled.div`
   width: 100%;
@@ -46,20 +39,46 @@ const Label = styled.div`
   line-height: 21px;
 `;
 
+const UploadWrapper = styled.div`
+  width: 109px;
+  height: 109px;
+  border: 1px dashed #ffc7ad;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff1eb;
+
+  p {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    color: #ff9362;
+  }
+`;
+
+const IconCamera = styled.div`
+  width: 48px;
+  height: 48px;
+  background: url('/images/camera-fill-orange.png') no-repeat center;
+`;
+
 export const InputUpload = props => {
   const { item, setValue, control } = props;
 
-  const [file, setFile] = useState(null);
-  const [disabled, setDisabled] = useState(false);
+  const [files, setFiles] = useState([]);
   const [firstRender, setFirstRender] = useState(true);
 
   const value = useWatch({ name: item.name, control }) || '';
+  // Chỉ cho upload 1 hình, trường hợp 2 hình là chỉnh sửa avatar (upload mới).
+  const file = files.length > 1 ? files[1] : files[0] || null;
 
   /** Effects */
 
   useEffect(() => {
     if (value && file?.url !== value) {
-      setFile({ url: value, status: Constant.upload.image.status.success });
+      setFiles([{ url: value, status: Constant.upload.image.status.success }]);
     }
   }, [value]);
 
@@ -77,13 +96,7 @@ export const InputUpload = props => {
 
   return (
     <InputWrapper>
-      <UploadAvatar
-        file={file}
-        setFile={setFile}
-        label={item.label}
-        disableBtn={disabled}
-        setDisableBtn={setDisabled}
-      />
+      <UploadAvatar file={file} setFiles={setFiles} label={item.label} />
 
       {item.satisfiedRequired && <SatisfiedRequired />}
     </InputWrapper>
@@ -91,110 +104,21 @@ export const InputUpload = props => {
 };
 
 const UploadAvatar = props => {
-  const { label, setFile, file, disableBtn, setDisableBtn } = props;
+  const { label, file, setFiles } = props;
 
-  const maxSize = 30 * 1024 * 1024;
+  const disableBtn = file?.status === Constant.upload.image.status.waiting;
 
-  const [updateFor, setUpdateFor] = useState(null);
   const uploadRef = useRef();
-
-  //** Effects */
-  useEffect(() => {
-    checkingFileChange();
-  }, [file]);
-
-  //** Functions */
-  const onDrop = useCallback((acceptedFile, rejectFile) => {
-    acceptedFile.forEach((file, index) => {
-      const reader = new FileReader();
-      reader.onload = theFile => {
-        const image = new Image();
-        image.src = theFile.target.result;
-        image.onload = () => {
-          loadImage(
-            reader.result,
-            function (img) {
-              setFile({
-                file: img.toDataURL(),
-                url: '',
-                status: Constant.upload.image.status.waiting
-              });
-            },
-            { maxWidth: 800, maxHeight: 800, canvas: true }
-          );
-        };
-      };
-
-      reader.readAsDataURL(file);
-    });
-
-    if (rejectFile.length > 0) {
-      let listFileLarge = rejectFile.filter(
-        item => item.errors[0].code == 'file-too-large'
-      );
-      listFileLarge.forEach(ele => {
-        toast.error(`Ảnh ${ele.file.name} đã vượt quá 30MB`);
-      });
-
-      let manyFile = rejectFile.some(
-        item => item.errors[0].code == 'too-many-file'
-      );
-      if (manyFile) {
-        toast.error(`Đã vượt quá 30 ảnh`);
-      }
-    }
-  });
 
   const handleRemoveImage = e => {
     e.stopPropagation();
-    setFile(null);
+    setFiles([]);
   };
 
   const handleEditImage = (item, e) => {
     e.stopPropagation();
 
     uploadRef.current?.click();
-  };
-
-  const updateFileStatus = status => {
-    setFile({ ...file, status });
-  };
-
-  const uploadSuccess = data => {
-    setDisableBtn(false);
-    setFile({
-      url: data.url,
-      status: Constant.upload.image.status.success,
-      rotateNumber: 0
-    });
-  };
-
-  const uploadAWS = async fileImage => {
-    if (fileImage) {
-      updateFileStatus(Constant.upload.image.status.start);
-      const formData = new FormData();
-      formData.append('file', fileImage);
-      const resp = await uploadAWSService.uploadAvatar(formData);
-      if (resp.success && resp.data.success) {
-        uploadSuccess(resp.data);
-      } else {
-        updateFileStatus(Constant.upload.image.status.error);
-        setDisableBtn(false);
-      }
-    }
-  };
-
-  const checkingFileChange = async () => {
-    clearTimeout(updateFor);
-    setUpdateFor(
-      setTimeout(async () => {
-        if (file && file.status == Constant.upload.image.status.waiting) {
-          setDisableBtn(true);
-          const imgBlob = dataURItoBlob(file.file);
-          await uploadAWS(imgBlob);
-        }
-      }, [3000])
-    );
   };
 
   return (
@@ -214,15 +138,17 @@ const UploadAvatar = props => {
           </ImageWrapper>
         )}
 
-        <UploadImage
-          onDrop={onDrop}
+        <UploadBase
           maxFiles={1}
-          maxSize={maxSize}
-          sizeMin={false}
-          title="Tải ảnh lên"
-          hidden={!!file}
           ref={uploadRef}
-        />
+          wrapper={UploadWrapper}
+          wrapperStyle={{ display: file ? 'none' : 'flex' }}
+          files={file ? [file] : []}
+          setFiles={setFiles}
+        >
+          <IconCamera />
+          <p>Tải ảnh lên</p>
+        </UploadBase>
       </UploadImageWrapper>
     </>
   );
