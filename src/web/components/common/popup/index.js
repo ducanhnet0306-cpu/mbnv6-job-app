@@ -1,4 +1,4 @@
-import { useOnClickOutside } from '@/hooks/useOnClickOutside';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { bodyOverflow } from '@/utils/common';
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';

@@ -9,9 +9,7 @@ export const PageContainer = styled.div`
   position: relative;
 
   ${device.down.lg`
-    padding: 0;
-    margin: 0;
-    margin: 0 8px;
+    margin: 16px 8px 32px 8px;
     box-shadow: 0px 2px 10px 0px #00000033;
     padding: 8px;
   `}
@@ -42,4 +40,10 @@ export const BackgroundLinear = styled.div`
   ${device.down.md`
     height: 72px;
   `}
+`;
+
+export const LineGrey = styled.div`
+  width: 100%;
+  height: ${props => props.height};
+  background-color: #ecedef;
 `;

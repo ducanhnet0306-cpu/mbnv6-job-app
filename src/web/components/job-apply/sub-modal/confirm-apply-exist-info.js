@@ -73,6 +73,7 @@ const CandidateInfo = styled.div`
   flex-direction: column;
   gap: 4px;
   height: 69px;
+  width: 100%;
 
   .full-name {
     font-size: 14px;

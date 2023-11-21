@@ -15,7 +15,7 @@ import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
-import { useOnClickOutside } from '@/hooks/useOnClickOutside';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 import Notification from '@/components/common/notification';
 import { commonServices, locationServices } from '@/services';
 

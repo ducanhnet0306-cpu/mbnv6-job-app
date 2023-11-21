@@ -7,7 +7,6 @@ export * from './lazy-load-image';
 export * from './favorite-icon';
 export * from './tooltip';
 export * from './listing-cover';
-export * from './upload';
 export * from './loader';
 export * from './mobile-header';
 export * from './popup';

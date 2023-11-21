@@ -29,6 +29,7 @@ import {
 } from '../style';
 import { Resources } from '@/resources';
 import {
+  formatDate,
   getCandidateLocationDetail,
   getCandidatesLocation,
   getCandidateStatus,

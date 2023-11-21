@@ -123,8 +123,8 @@ export const ProgressBar = styled.div`
 
 export const ButtonEdit = styled(ButtonRemove)`
   top: unset;
-  bottom: 10px;
-  left: 6px;
+  bottom: 6px;
+  right: 6px;
 
   &::before {
     content: '';

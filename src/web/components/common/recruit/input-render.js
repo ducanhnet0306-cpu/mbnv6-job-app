@@ -110,6 +110,7 @@ export const InputGroup = props => {
     if (input.input_type === 'date_range') {
       result.start_date.name = `${item.name}.${index}.${input.start_date.name}`;
       result.end_date.name = `${item.name}.${index}.${input.end_date.name}`;
+      result.name = `${input.name}_${index}`;
     } else {
       result.name = `${item.name}.${index}.${input.name}`;
     }

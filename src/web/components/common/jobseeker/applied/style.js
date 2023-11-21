@@ -6,13 +6,14 @@ export const AppliedWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   background-color: #ffffff;
-  padding: 16px;
   margin: 0 24px 0 0;
   border-radius: 8px;
+  padding: 16px;
 
   ${device.down.md`
     margin: 0;
     border-radius: 0;
+    padding: 0;
   `}
 `;
 
@@ -20,6 +21,10 @@ export const AppliedHeader = styled.div`
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
+
+  ${device.down.md`
+    padding-left: 16px;
+  `}
 `;
 
 export const AppliedList = styled.div`

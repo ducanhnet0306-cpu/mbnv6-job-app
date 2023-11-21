@@ -8,6 +8,6 @@ export const recruiterServices = {
   },
   getAvailableQuantity: () =>
     privateApi('/job/v1/recruiters/available-quantity'),
-  viewCandidate: p =>
+  unlockCandidate: p =>
     privateApi('/job/v1/recruiters/view-jobseeker', method.post, p)
 };

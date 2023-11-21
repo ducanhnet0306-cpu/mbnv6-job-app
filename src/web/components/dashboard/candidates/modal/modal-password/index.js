@@ -10,7 +10,7 @@ import {
   Input,
   InputWithIcon
 } from 'components/common/form';
-import { useCountdown } from 'hooks/useCountdown';
+import { useCountdown } from '@/hooks/use-countdown';
 import { Resources } from 'resources';
 import { PageLoader } from 'components/common';
 import { otpServices, userServices } from '@/services';

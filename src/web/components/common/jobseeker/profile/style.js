@@ -24,6 +24,10 @@ export const Content = styled.div`
   flex-direction: column;
   gap: 24px;
   width: 100%;
+
+  ${device.down.md`
+    gap: 16px;
+  `}
 `;
 
 export const Divider = styled.div`
@@ -47,6 +51,7 @@ export const Profile = styled.div`
     width: 120px;
     height: 120px;
     flex: none;
+    position: relative;
 
     ${device.down.md`
       width: 80px;
@@ -63,6 +68,26 @@ export const Profile = styled.div`
   ${device.down.md`
     flex-direction: column;
   `}
+`;
+
+export const EditImage = styled.div`
+  position: absolute;
+  bottom: 4px;
+  right: 2px;
+  z-index: 2;
+  background-color: #ffffff;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  padding: 3px;
+  cursor: pointer;
+  box-shadow: 0px 1px 4px 0px #00000033;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 `;
 
 export const ProfileInfo = styled.div`
@@ -189,6 +214,8 @@ export const ActionWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
 
   .button {
     width: fit-content;
@@ -197,6 +224,7 @@ export const ActionWrapper = styled.div`
   ${device.down.md`
     flex-direction: column;
     gap: 8px;
+    align-items: center;
   `}
 `;
 
@@ -216,6 +244,10 @@ export const UpdateStatus = styled.div`
     display: flex;
     gap: 4px;
   }
+
+  ${device.down.md`
+    gap: 8px;
+  `}
 `;
 
 export const MissingFieldBadge = styled.span`

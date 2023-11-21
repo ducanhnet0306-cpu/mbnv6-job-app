@@ -49,6 +49,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
+      event: 'page_view',
       page_type: 'Profile Employer',
       page_platform: 'Web',
       page_category: 'Quản lý ứng viên'
