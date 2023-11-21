@@ -24,7 +24,7 @@ import { useAppContext } from '@/context';
 import { useForm } from 'react-hook-form';
 import { UploadWithRHF } from '../common';
 import { jobseekerServices } from '@/services';
-import { useCountdown } from '@/hooks/useCountdown';
+import { useCountdown } from '@/hooks/use-countdown';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';

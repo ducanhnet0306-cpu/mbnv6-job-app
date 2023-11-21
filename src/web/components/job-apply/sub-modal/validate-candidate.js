@@ -11,7 +11,7 @@ import {
 } from 'components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { useCountdown } from 'hooks/useCountdown';
+import { useCountdown } from '@/hooks/use-countdown';
 import { jobseekerServices, otpServices, userServices } from '@/services';
 import { CloseIcon, ModalHeader } from '../style';
 import { numberOnly } from '@/utils/common';
