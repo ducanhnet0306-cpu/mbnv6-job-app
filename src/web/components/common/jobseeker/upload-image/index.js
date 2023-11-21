@@ -124,8 +124,8 @@ const UploadAvatar = props => {
 };
 
 const ImageUploadedBlock = styled.div`
-  width: 108px;
-  height: 108px;
+  width: 120px;
+  height: 120px;
   border-radius: 8px;
   display: flex;
   flex-direction: column;

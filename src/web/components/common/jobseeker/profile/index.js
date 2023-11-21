@@ -119,14 +119,6 @@ const JobseekerProfile = ({
       <Content>
         <ContentProfile>
           <Profile>
-            {/* <div className="avatar">
-              <img alt="avatar" src={avatar} />
-
-              <EditImage>
-                <img src="/icons/camera-fill-black.svg" />
-              </EditImage>
-            </div> */}
-
             <UploadAvatarJobseeker fileUrl={avatar} />
             <ProfileInfo>
               <ProfileBadgeWrapper>
