@@ -49,7 +49,7 @@ export const UploadAvatarJobseeker = props => {
     if (resp.success) {
       setFiles([{ ...file, uploaded: true }]);
     } else {
-      toast.error('Lỗi tải hình ảnh');
+      toast.error(resp.error.message);
     }
   };
 
