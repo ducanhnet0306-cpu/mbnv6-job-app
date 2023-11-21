@@ -37,7 +37,7 @@ const AccountContentMain = styled.div`
   ${device.down.md`
     margin-top: 0;
     width: 100%;
-    margin-bottom: 32px;
+    display: block;
   `}
 `;
 
@@ -222,20 +222,20 @@ const Jobseeker = props => {
                   />
                 )}
               </PageContainer>
+
+              {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
+              <Applied
+                categoryConfig={categoryConfig}
+                setTotalApplied={setTotalApplied}
+              />
+
+              {isMobile && <LineGrey height="8px" />}
+
+              <SimilarJob
+                items={similar?.items}
+                categoryConfig={categoryConfig}
+              />
             </AccountContentMain>
-
-            {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-            <Applied
-              categoryConfig={categoryConfig}
-              setTotalApplied={setTotalApplied}
-            />
-
-            <LineGrey height="8px" />
-
-            <SimilarJob
-              items={similar?.items}
-              categoryConfig={categoryConfig}
-            />
           </AccountContentWrapper>
         </AccountContainer>
       </AccountWrapper>

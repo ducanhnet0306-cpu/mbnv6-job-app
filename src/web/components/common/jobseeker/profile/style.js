@@ -214,6 +214,8 @@ export const ActionWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
 
   .button {
     width: fit-content;
@@ -222,6 +224,7 @@ export const ActionWrapper = styled.div`
   ${device.down.md`
     flex-direction: column;
     gap: 8px;
+    align-items: center;
   `}
 `;
 

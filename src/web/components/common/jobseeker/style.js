@@ -9,7 +9,7 @@ export const PageContainer = styled.div`
   position: relative;
 
   ${device.down.lg`
-    margin: 16px 8px 0 8px;
+    margin: 16px 8px 32px 8px;
     box-shadow: 0px 2px 10px 0px #00000033;
     padding: 8px;
   `}
