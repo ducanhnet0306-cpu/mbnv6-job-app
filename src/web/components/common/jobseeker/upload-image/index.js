@@ -7,7 +7,7 @@ import styled, { keyframes } from 'styled-components';
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import { dataURItoBlob } from '@/utils/common';
-import { uploadAWSService } from '@/services';
+import { jobseekerServices, uploadAWSService } from '@/services';
 
 export const UploadAvatarJobseeker = props => {
   const { setValue, fileUrl } = props;
@@ -68,10 +68,6 @@ const ImageWrapper = styled.div`
     display: flex;
     flex-wrap: wrap;
   }
-
-  ${device.down.md`
-    margin-left: 4px;
-  `}
 `;
 
 const UploadAvatar = props => {
@@ -139,13 +135,15 @@ const UploadAvatar = props => {
     setFile({ ...file, status });
   };
 
-  const uploadSuccess = data => {
+  const uploadSuccess = async data => {
     setDisableBtn(false);
     setFile({
       url: data.url,
       status: Constant.upload.image.status.success,
       rotateNumber: 0
     });
+
+    // await jobseekerServices.uploadAvatar({ url: data.url });
   };
 
   const uploadAWS = async fileImage => {
@@ -235,6 +233,11 @@ const ImageUploadedBlock = styled.div`
     height: 100%;
     object-fit: cover;
   }
+
+  ${device.down.md`
+    width: 80px;
+    height: 80px;
+  `}
 `;
 
 const IconError = styled.div`

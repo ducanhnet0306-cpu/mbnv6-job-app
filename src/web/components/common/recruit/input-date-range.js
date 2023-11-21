@@ -85,7 +85,8 @@ export const InputDate = ({
   getValues,
   register,
   item,
-  setValue
+  setValue,
+  clearErrors
 }) => {
   const { start_date, end_date, name } = item;
 
@@ -112,7 +113,7 @@ export const InputDate = ({
   const getValidation = () => {
     const validation = {};
     validation.validate = () => {
-      if (startDate != '' || endDate != '') {
+      if (startDateDisplay != '' && endDateDisplay != '') {
         const [startMonth, startYear] = startDateDisplay.split('/');
         const [endMonth, endYear] = endDateDisplay.split('/');
 
@@ -147,6 +148,12 @@ export const InputDate = ({
   const onChangeDate = (e, setDate, name) => {
     const value = e.target.value;
     setDate(value);
+    console.log(value);
+
+    if (value == '') {
+      setValue(name, null);
+    }
+
     if (validDate(value)) {
       const [month, year] = e.target.value.split('/');
 
