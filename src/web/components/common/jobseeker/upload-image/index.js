@@ -1,45 +1,63 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useWatch } from 'react-hook-form';
-import { InputWrapper, UploadImage } from '../../recruit/style';
-import loadImage from 'blueimp-load-image';
+import { useEffect, useRef, useState } from 'react';
+import { InputWrapper } from '../../recruit/style';
 import { toast } from 'react-toastify';
 import styled, { keyframes } from 'styled-components';
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import { dataURItoBlob } from '@/utils/common';
-import { jobseekerServices, uploadAWSService } from '@/services';
+import { jobseekerServices } from '@/services';
+import { UploadBase } from '../../upload-base';
 
 export const UploadAvatarJobseeker = props => {
   const { setValue, fileUrl } = props;
 
-  const [file, setFile] = useState(null);
+  const [files, setFiles] = useState([]);
   const [disabled, setDisabled] = useState(false);
   const [firstRender, setFirstRender] = useState(true);
+
+  const file = files.length > 1 ? files[1] : files[0] || null;
 
   /** Effects */
   useEffect(() => {
     if (fileUrl && file?.url !== fileUrl) {
-      setFile({ url: fileUrl, status: Constant.upload.image.status.success });
+      setFiles([
+        {
+          url: fileUrl,
+          status: Constant.upload.image.status.success,
+          uploaded: true
+        }
+      ]);
     }
   }, [fileUrl]);
 
   useEffect(() => {
     if (!firstRender) {
-      if (file && file.status === Constant.upload.image.status.success) {
-        // setValue('avatar', file.url || '');
-      } else if (!file) {
-        // setValue('avatar', '');
+      if (
+        file &&
+        !file.uploaded &&
+        file.status === Constant.upload.image.status.success
+      ) {
+        uploadAvatar();
       }
     } else {
       setFirstRender(false);
     }
   }, [file]);
 
+  const uploadAvatar = async () => {
+    const resp = await jobseekerServices.uploadAvatar({ url: file.url });
+
+    if (resp.success) {
+      setFiles([{ ...file, uploaded: true }]);
+    } else {
+      toast.error('Lỗi tải hình ảnh');
+    }
+  };
+
   return (
     <InputWrapper>
       <UploadAvatar
         file={file}
-        setFile={setFile}
+        setFiles={setFiles}
         disableBtn={disabled}
         setDisableBtn={setDisabled}
       />
@@ -71,107 +89,14 @@ const ImageWrapper = styled.div`
 `;
 
 const UploadAvatar = props => {
-  const { setFile, file, disableBtn, setDisableBtn } = props;
+  const { setFiles, file } = props;
 
-  const maxSize = 30 * 1024 * 1024;
-
-  const [updateFor, setUpdateFor] = useState(null);
   const uploadRef = useRef();
-
-  //** Effects */
-  useEffect(() => {
-    checkingFileChange();
-  }, [file]);
-
-  //** Functions */
-  const onDrop = useCallback((acceptedFile, rejectFile) => {
-    acceptedFile.forEach((file, index) => {
-      const reader = new FileReader();
-      reader.onload = theFile => {
-        const image = new Image();
-        image.src = theFile.target.result;
-        image.onload = () => {
-          loadImage(
-            reader.result,
-            function (img) {
-              setFile({
-                file: img.toDataURL(),
-                url: '',
-                status: Constant.upload.image.status.waiting
-              });
-            },
-            { maxWidth: 800, maxHeight: 800, canvas: true }
-          );
-        };
-      };
-
-      reader.readAsDataURL(file);
-    });
-
-    if (rejectFile.length > 0) {
-      let listFileLarge = rejectFile.filter(
-        item => item.errors[0].code == 'file-too-large'
-      );
-      listFileLarge.forEach(ele => {
-        toast.error(`Ảnh ${ele.file.name} đã vượt quá 30MB`);
-      });
-
-      let manyFile = rejectFile.some(
-        item => item.errors[0].code == 'too-many-file'
-      );
-      if (manyFile) {
-        toast.error(`Đã vượt quá 30 ảnh`);
-      }
-    }
-  });
 
   const handleEditImage = (item, e) => {
     e.stopPropagation();
 
     uploadRef.current?.click();
-  };
-
-  const updateFileStatus = status => {
-    setFile({ ...file, status });
-  };
-
-  const uploadSuccess = async data => {
-    setDisableBtn(false);
-    setFile({
-      url: data.url,
-      status: Constant.upload.image.status.success,
-      rotateNumber: 0
-    });
-
-    // await jobseekerServices.uploadAvatar({ url: data.url });
-  };
-
-  const uploadAWS = async fileImage => {
-    if (fileImage) {
-      updateFileStatus(Constant.upload.image.status.start);
-      const formData = new FormData();
-      formData.append('file', fileImage);
-      const resp = await uploadAWSService.uploadAvatar(formData);
-      if (resp.success && resp.data.success) {
-        uploadSuccess(resp.data);
-      } else {
-        updateFileStatus(Constant.upload.image.status.error);
-        setDisableBtn(false);
-      }
-    }
-  };
-
-  const checkingFileChange = async () => {
-    clearTimeout(updateFor);
-    setUpdateFor(
-      setTimeout(async () => {
-        if (file && file.status == Constant.upload.image.status.waiting) {
-          setDisableBtn(true);
-          const imgBlob = dataURItoBlob(file.file);
-          await uploadAWS(imgBlob);
-        }
-      }, [3000])
-    );
   };
 
   return (
@@ -185,15 +110,14 @@ const UploadAvatar = props => {
           </ImageWrapper>
         )}
 
-        <UploadImage
-          onDrop={onDrop}
+        <UploadBase
           maxFiles={1}
-          maxSize={maxSize}
-          sizeMin={false}
-          title="Tải ảnh lên"
-          hidden={!!file}
           ref={uploadRef}
-        />
+          wrapper={ImageUploadedBlock}
+          wrapperStyle={{ display: 'none' }}
+          files={file ? [file] : []}
+          setFiles={setFiles}
+        ></UploadBase>
       </UploadImageWrapper>
     </>
   );
