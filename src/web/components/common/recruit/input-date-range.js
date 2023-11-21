@@ -116,14 +116,6 @@ export const InputDate = ({
         const [startMonth, startYear] = startDateDisplay.split('/');
         const [endMonth, endYear] = endDateDisplay.split('/');
 
-        if (startDateDisplay == '') {
-          return 'Bạn chưa nhập Ngày bắt đầu';
-        }
-
-        if (endDateDisplay == '') {
-          return 'Bạn chưa nhập Ngày kết thúc';
-        }
-
         if (
           !regexDateFormat.test(startDateDisplay) ||
           !regexDateFormat.test(endDateDisplay)

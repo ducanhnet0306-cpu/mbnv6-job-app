@@ -1,12 +1,5 @@
 import { Constant } from '@/resources';
-import React, {
-  Fragment,
-  useCallback,
-  useEffect,
-  useRef,
-  useState
-} from 'react';
-import { ReactSortable } from 'react-sortablejs';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import {
