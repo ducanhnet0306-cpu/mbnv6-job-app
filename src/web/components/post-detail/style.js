@@ -613,3 +613,14 @@ export const ButtonWrapper = styled.div`
     }
   `}
 `;
+
+export const NoteService = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: #dadcdf;
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 8px;
+`;

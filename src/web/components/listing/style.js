@@ -26,6 +26,7 @@ export const ListingSidebar = styled.div`
   width: 300px;
   display: flex;
   flex-direction: column;
+  gap: 8px;
 
   ${device.down.lg`
     display: none;

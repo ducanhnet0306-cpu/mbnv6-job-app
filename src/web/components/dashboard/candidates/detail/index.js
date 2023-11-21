@@ -454,7 +454,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                           </InfoTitleWrapper>
                           <InfoContent>
                             <span className="content">
-                              {item.start_date} - {item.end_date}
+                              {formatDate(item.start_date, 'MM/yyyy')} -{' '}
+                              {formatDate(item.end_date, 'MM/yyyy')}
                             </span>
                           </InfoContent>
                           <LineHR />

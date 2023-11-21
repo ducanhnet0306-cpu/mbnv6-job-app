@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
+import { format } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from 'resources';
@@ -356,4 +357,9 @@ export const getCandidateLocationDetail = (locations = [], citiesConfig) => {
   }
 
   return values;
+};
+
+//** Format date with date-fns */
+export const formatDate = (date, typeFormat) => {
+  return format(new Date(date), typeFormat);
 };
