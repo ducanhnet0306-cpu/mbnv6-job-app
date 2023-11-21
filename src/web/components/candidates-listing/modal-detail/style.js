@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components';
 import { Resources } from '@/resources';
 import {
+  formatDate,
   getCandidateLocationDetail,
   getCandidateStatus,
   numberWithDots,

@@ -41,3 +41,9 @@ export const BackgroundLinear = styled.div`
     height: 72px;
   `}
 `;
+
+export const LineGrey = styled.div`
+  width: 100%;
+  height: ${props => props.height};
+  background-color: #ecedef;
+`;

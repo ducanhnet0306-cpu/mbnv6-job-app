@@ -24,6 +24,10 @@ export const Content = styled.div`
   flex-direction: column;
   gap: 24px;
   width: 100%;
+
+  ${device.down.md`
+    gap: 16px;
+  `}
 `;
 
 export const Divider = styled.div`
@@ -237,6 +241,10 @@ export const UpdateStatus = styled.div`
     display: flex;
     gap: 4px;
   }
+
+  ${device.down.md`
+    gap: 8px;
+  `}
 `;
 
 export const MissingFieldBadge = styled.span`
