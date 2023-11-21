@@ -51,6 +51,8 @@ const PostSidebar = ({
   };
 
   const onShowPhone = () => {
+    pushCallGA();
+
     if (!showPhone) {
       setShowPhone(true);
     }
@@ -95,8 +97,8 @@ const PostSidebar = ({
     post_id: detail.id,
     post_category: categoryConfig[detail.category_id]?.name || null,
     post_category2: categoryConfig[detail.subcategory_id]?.name || null,
-    company_id: detail.company_id,
-    company_name: detail.company_name,
+    company_id: detail.company_id || null,
+    company_name: detail.company_name || null,
     salary: detail.price_display,
     location: detail.location
   });

@@ -15,6 +15,7 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import { ListingContent, ListingMain } from './style';
+import { getCandidateGA } from '@/utils/ga';
 
 const defaultValue = {
   changed_at: 0,
@@ -150,6 +151,13 @@ const CandidatesListing = props => {
   };
 
   const onToggleOpenDetail = item => {
+    if (item) {
+      dataLayer.push({
+        event: 'select_candidate',
+        ...getCandidateGA(item, citiesConfig)
+      });
+    }
+
     const userId = item?.user_id;
     setSelectedUserId(userId);
 
