@@ -6,6 +6,7 @@ import {
   Content,
   ContentProfile,
   Divider,
+  EditImage,
   JobStatus,
   MissingFieldBadge,
   Profile,
@@ -29,6 +30,7 @@ import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
 import { SatisfiedStatus } from '@/components/jobseeker-box/style';
+import { UploadAvatarJobseeker } from '../upload-image';
 
 const Tooltip = styled.div`
   position: absolute;
@@ -117,9 +119,7 @@ const JobseekerProfile = ({
       <Content>
         <ContentProfile>
           <Profile>
-            <div className="avatar">
-              <img alt="avatar" src={avatar} />
-            </div>
+            <UploadAvatarJobseeker fileUrl={avatar} />
             <ProfileInfo>
               <ProfileBadgeWrapper>
                 <h3 className="full-name">{jobseeker.full_name}</h3>

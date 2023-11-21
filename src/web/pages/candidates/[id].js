@@ -28,7 +28,8 @@ const Candidate = props => {
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
-      page_type: 'Listing',
+      event: 'page_view',
+      page_type: 'Candidate detail',
       page_platform: 'Web'
     });
   }, []);

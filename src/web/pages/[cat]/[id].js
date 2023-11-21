@@ -23,6 +23,7 @@ const Detail = props => {
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
+      event: 'page_view',
       page_type: 'Job Detail',
       page_platform: 'Web'
     });
@@ -46,8 +47,8 @@ const Detail = props => {
       post_id: item.id,
       post_category: categoryConfig[item.category_id]?.name,
       post_category2: categoryConfig[item.subcategory_id]?.name,
-      company_id: item.company_id,
-      company_name: item.company_name,
+      company_id: item.company_id || null,
+      company_name: item.company_name || null,
       salary: item.price_display,
       location: item.location
     };

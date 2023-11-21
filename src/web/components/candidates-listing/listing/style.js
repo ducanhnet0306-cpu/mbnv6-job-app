@@ -213,7 +213,10 @@ const CandidateNameWrapper = styled.div`
     line-height: 23px;
     color: #000;
 
-    width: calc(100% - 24px - 6px);
+    width: 220px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 
     &::after {
       content: '';

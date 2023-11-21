@@ -66,7 +66,7 @@ const SidebarDetail = ({
           Constant.storageKey.hiddenConfirmViewCandidate
         );
         if (hiddenConfirmView) {
-          viewCandidate();
+          unlockCandidate();
         } else {
           setOpenConfirmView(true);
         }
@@ -78,15 +78,25 @@ const SidebarDetail = ({
     }
   };
 
-  const viewCandidate = async () => {
-    const resp = await recruiterServices.viewCandidate({
+  const unlockCandidate = async () => {
+    const resp = await recruiterServices.unlockCandidate({
       jobseeker_id: detail.user_id
     });
     if (resp.success) {
+      trackingViewCandidate();
       getDetail(user_id);
       onReload();
       toast.success('Mở khóa thông tin liên hệ thành công');
+    } else {
+      toast.error(resp.error.message);
     }
+  };
+
+  const trackingViewCandidate = () => {
+    dataLayer.push({
+      event: 'view_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
   };
 
   const avatar = detail.avatar || Resources.images.defaultAvatar;
@@ -209,7 +219,7 @@ const SidebarDetail = ({
       {openConfirmView && (
         <ConfirmViewModal
           quantity={totalView}
-          onConfirm={viewCandidate}
+          onConfirm={unlockCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
         />

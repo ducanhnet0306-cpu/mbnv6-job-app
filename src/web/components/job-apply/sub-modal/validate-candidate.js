@@ -11,8 +11,8 @@ import {
 } from 'components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { useCountdown } from 'hooks/useCountdown';
-import { otpServices, userServices } from '@/services';
+import { useCountdown } from '@/hooks/use-countdown';
+import { jobseekerServices, otpServices, userServices } from '@/services';
 import { CloseIcon, ModalHeader } from '../style';
 import { numberOnly } from '@/utils/common';
 import { storage } from '@/browser/storage';
@@ -255,12 +255,23 @@ const RenderPhone = ({
   const onLoginSuccess = token => {
     storage.setCache(Constant.storageKey.token, token);
     getSelf();
+    getJobSeeker();
   };
 
   const getSelf = async () => {
     const resp = await userServices.getSelf();
     if (resp.success) {
       dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
+    }
+  };
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
     }
   };
 

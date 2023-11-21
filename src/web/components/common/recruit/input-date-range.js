@@ -67,7 +67,7 @@ const DateRangeLabel = styled.div`
 `;
 
 const regexDateFormat =
-  /(0[1-9]|1[0-2])(\/)(19|20|21|22|23|24|25|26|27|28|29|30)\d{2}/;
+  /(0[1-9]|1[0-2])(\/)(19|20|21|22|23|24|25|26|27|28|29)\d{2}/;
 
 const combineKeys = ['c', 'a', 'v'];
 const specialKeyCodes = [
@@ -85,7 +85,8 @@ export const InputDate = ({
   getValues,
   register,
   item,
-  setValue
+  setValue,
+  clearErrors
 }) => {
   const { start_date, end_date, name } = item;
 
@@ -112,20 +113,12 @@ export const InputDate = ({
   const getValidation = () => {
     const validation = {};
     validation.validate = () => {
-      if (startDate != '' || endDate != '') {
+      if (startDateDisplay != '' && endDateDisplay != '') {
         const [startMonth, startYear] = startDateDisplay.split('/');
         const [endMonth, endYear] = endDateDisplay.split('/');
 
-        if (startDateDisplay == '') {
-          return 'Bạn chưa nhập Ngày bắt đầu';
-        }
-
-        if (endDateDisplay == '') {
-          return 'Bạn chưa nhập Ngày kết thúc';
-        }
-
-        if (+startYear > +endYear) {
-          return 'Năm bắt đầu phải nhỏ hơn Năm kết thúc';
+        if (+startYear === +endYear && +startMonth > +endMonth) {
+          return 'Tháng bắt đầu phải nhỏ hơn Tháng kết thúc';
         }
 
         if (
@@ -139,6 +132,10 @@ export const InputDate = ({
 
         if (+startYear > 3000 || +endYear > 3000) {
           return 'Năm phải nhỏ hơn 3000';
+        }
+
+        if (+startYear > +endYear) {
+          return 'Năm bắt đầu phải nhỏ hơn hoặc bằng Năm kết thúc';
         }
 
         if (
@@ -155,6 +152,11 @@ export const InputDate = ({
   const onChangeDate = (e, setDate, name) => {
     const value = e.target.value;
     setDate(value);
+
+    if (value == '') {
+      setValue(name, null);
+    }
+
     if (validDate(value)) {
       const [month, year] = e.target.value.split('/');
 
@@ -186,7 +188,7 @@ export const InputDate = ({
   const onBlur = (value, setFocus, setInputValue) => {
     setFocus(false);
 
-    const [month, year] = value.split('/');
+    const [month] = value.split('/');
 
     if (month.length < 2 && value.length > 0) {
       if (month < 10) {

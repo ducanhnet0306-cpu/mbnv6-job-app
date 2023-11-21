@@ -1,7 +1,7 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
-import { BackgroundLinear, PageContainer } from './style';
+import { BackgroundLinear, LineGrey, PageContainer } from './style';
 import JobseekerProfile from './profile';
 import {
   classifiedServices,
@@ -17,13 +17,29 @@ import { Constant } from '@/resources';
 import { useRouter } from 'next/router';
 import {
   AccountContainer,
-  AccountContentMain,
   AccountContentWrapper,
   AccountNavigator,
   AccountWrapper
 } from '@/components/account/style';
 import AccountInfoSidebar from '@/components/account/account-info/sidebar';
 import { userAction } from '@/context/actions/user-action';
+import styled from 'styled-components';
+import { device } from '@/styles/break-points';
+
+const AccountContentMain = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
+  ${device.up.lg`
+    width: calc(100% - 324px - 16px);
+  `}
+  ${device.down.md`
+    margin-top: 0;
+    width: 100%;
+    display: block;
+  `}
+`;
 
 const Jobseeker = props => {
   const { categoryConfig, citiesConfig, menuConfig, config } = props;
@@ -48,6 +64,7 @@ const Jobseeker = props => {
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
+      event: 'page_view',
       page_type: 'Profile',
       page_platform: 'Web'
     });
@@ -56,6 +73,7 @@ const Jobseeker = props => {
   useEffect(() => {
     if (authorized) {
       getJobConfig();
+      getJobSeeker();
     }
   }, [authorized]);
 
@@ -211,6 +229,8 @@ const Jobseeker = props => {
                 categoryConfig={categoryConfig}
                 setTotalApplied={setTotalApplied}
               />
+
+              {isMobile && <LineGrey height="8px" />}
 
               <SimilarJob
                 items={similar?.items}

@@ -21,6 +21,7 @@ const CreateJobseeker = ({ citiesConfig }) => {
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
+      event: 'page_view',
       page_type: 'Create profile',
       page_platform: 'Web'
     });

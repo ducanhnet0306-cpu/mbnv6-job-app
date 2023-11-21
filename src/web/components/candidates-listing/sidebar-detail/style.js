@@ -1,5 +1,9 @@
 import { device } from '@/styles/break-points';
-import { getCandidateLocationDetail, readSalary } from '@/utils/common';
+import {
+  formatDate,
+  getCandidateLocationDetail,
+  readSalary
+} from '@/utils/common';
 import { Fragment } from 'react';
 import styled from 'styled-components';
 

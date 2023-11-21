@@ -15,14 +15,14 @@ import queryString from 'query-string';
 import { PaidInvoiceSuccessModal } from '../view-candidate-payment/paid-invoice-success';
 import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
+import { getCandidateGA } from '@/utils/ga';
 
 const CandidateDetail = ({
   citiesConfig,
   detail,
   jobConfig,
   authorized,
-  onReload,
-  totalView
+  onReload
 }) => {
   const router = useRouter();
   const {
@@ -65,7 +65,7 @@ const CandidateDetail = ({
           Constant.storageKey.hiddenConfirmViewCandidate
         );
         if (hiddenConfirmView) {
-          viewCandidate();
+          unlockCandidate();
         } else {
           setOpenConfirmView(true);
         }
@@ -88,14 +88,24 @@ const CandidateDetail = ({
     return 0;
   };
 
-  const viewCandidate = async () => {
-    const resp = await recruiterServices.viewCandidate({
+  const unlockCandidate = async () => {
+    const resp = await recruiterServices.unlockCandidate({
       jobseeker_id: detail.user_id
     });
     if (resp.success) {
+      trackingViewCandidate();
       onReload();
       toast.success('Mở khóa thông tin liên hệ thành công');
+    } else {
+      toast.error(resp.error.message);
     }
+  };
+
+  const trackingViewCandidate = () => {
+    dataLayer.push({
+      event: 'view_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
   };
 
   return (
@@ -133,14 +143,15 @@ const CandidateDetail = ({
         <BuyViewModal
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại hồ sơ"
-          totalView={totalView}
+          totalView={availableQuantity}
+          successCallback={getAvailableQuantity}
         />
       )}
 
       {openConfirmView && (
         <ConfirmViewModal
           quantity={availableQuantity}
-          onConfirm={viewCandidate}
+          onConfirm={unlockCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
         />
