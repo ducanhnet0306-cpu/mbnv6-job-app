@@ -8,7 +8,7 @@ import { jobseekerServices } from '@/services';
 import { UploadBase } from '../../upload-base';
 
 export const UploadAvatarJobseeker = props => {
-  const { setValue, fileUrl } = props;
+  const { fileUrl, reloadJobseeker } = props;
 
   const [files, setFiles] = useState([]);
   const [disabled, setDisabled] = useState(false);
@@ -48,6 +48,7 @@ export const UploadAvatarJobseeker = props => {
 
     if (resp.success) {
       setFiles([{ ...file, uploaded: true }]);
+      reloadJobseeker();
     } else {
       toast.error(resp.error.message);
     }
