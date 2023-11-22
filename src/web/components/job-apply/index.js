@@ -14,6 +14,7 @@ import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info
 import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
+import { userAction } from '@/context/actions/user-action';
 
 const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const {
@@ -99,12 +100,24 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     }
   };
 
-  const onCloseApply = () => {
+  const successCallback = async () => {
+    await reloadJobseeker();
+
     if (dataPassword) {
       setOpenApply(false);
       setOpenAddPassword(true);
     } else {
       setActive(false);
+    }
+  };
+
+  const reloadJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
     }
   };
 
@@ -136,6 +149,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     if (resp.success) {
       pushApplySuccessGA(data);
       toast.success(resp.data.message);
+      await reloadJobseeker();
       setActive(false);
     } else {
       toast.error(resp.error.message);
@@ -178,7 +192,8 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
           closeWhenClickOutside={false}
           renderContent={() => (
             <JobApplyInfo
-              onClose={onCloseApply}
+              onClose={() => setActive(false)}
+              successCallback={successCallback}
               detail={detail}
               jobConfig={jobConfig}
               setDataAddPassword={setDataPassword}

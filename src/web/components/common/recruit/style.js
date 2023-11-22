@@ -76,7 +76,7 @@ export const InputPlaceholder = styled.div`
       font-weight: 700;
       line-height: 18px;
       color: #B1B3B5;
-    ${props.isDisable ? 'cursor: not-allowed;' : ''}
+    ${props.isDisable ? 'cursor: not-allowed;background:#f4f3f6;' : ''}
   `
       : `
     left: 0;
