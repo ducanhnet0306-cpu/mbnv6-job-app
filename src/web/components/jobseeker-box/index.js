@@ -74,7 +74,7 @@ export const JobseekerBox = ({
         <h2 className="title">Hồ sơ của tôi</h2>
         <span className="view-button" />
       </CardTitle>
-      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
+      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
     </>
   );
 
