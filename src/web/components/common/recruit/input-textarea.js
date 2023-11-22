@@ -18,7 +18,6 @@ const TextAreaWrapper = styled(StyledInput)`
     display: block;
     min-width: 0px;
     width: 100%;
-    height: 100%;
     border: 0px;
     background: transparent;
     font-family: Arial;
