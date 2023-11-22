@@ -115,9 +115,9 @@ const JobseekerProfile = ({
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
   return (
-    <ProfileWrapper onClick={e => onClickCard(e, true)}>
+    <ProfileWrapper>
       <Content>
-        <ContentProfile>
+        <ContentProfile onClick={e => onClickCard(e, true)}>
           <Profile>
             <UploadAvatarJobseeker
               fileUrl={avatar}
@@ -173,7 +173,7 @@ const JobseekerProfile = ({
         </ContentProfile>
 
         <ActionWrapper>
-          <SubInfoWrapper>
+          <SubInfoWrapper onClick={e => onClickCard(e, true)}>
             <SubInfo>
               <p className="title">Ngày cập nhật</p>
               <p className="content">{toVnDate(jobseeker.updated)}</p>
