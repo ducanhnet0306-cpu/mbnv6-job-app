@@ -32,10 +32,6 @@ const StyledInput = styled.div`
     font-family: Arial;
     background: none;
   }
-
-  ${device.down.lg`
-    width: 50%;
-  `}
 `;
 
 const showLabelCss = css`
@@ -235,8 +231,6 @@ export const InputDate = ({
     return true;
   };
 
-  console.log('errors: ', errors);
-
   return (
     <div>
       <DateRangeWrapper>
@@ -251,6 +245,7 @@ export const InputDate = ({
                 >
                   {start_date.label}
                 </DateRangeLabel>
+
                 <input
                   type="text"
                   value={startDateDisplay}

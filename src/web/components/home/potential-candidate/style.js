@@ -89,6 +89,7 @@ const PotentialCandidateCardWrapper = styled.div`
 `;
 
 const Cover = styled.div`
+  flex: none;
   width: 100px;
   height: 100px;
   position: relative;
@@ -145,6 +146,7 @@ const DesktopWrapper = styled.div`
   gap: 8px;
   flex: 1;
   position: relative;
+  max-width: 100%;
 
   ${device.down.lg`
     max-height: 80px;
@@ -166,6 +168,7 @@ const Content = styled.div`
   flex-direction: column;
   gap: 6px;
   flex: 1;
+  overflow: hidden;
 
   ${device.down.lg`
     gap: 4px;
@@ -176,12 +179,17 @@ const CandidateNameWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: calc(100% - 32px);
 
   a {
     font-size: 15px;
     line-height: 23px;
     font-weight: 700;
     color: #000;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
   }
 
   a::after {

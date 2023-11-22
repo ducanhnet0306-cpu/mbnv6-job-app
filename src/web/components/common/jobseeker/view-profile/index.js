@@ -68,7 +68,7 @@ const ViewProfile = ({
           <img alt="avatar" className="avatar" src={avatar} />
 
           <ProfileInfo>
-            <h3 className="name">{jobseeker.full_name}</h3>
+            <h3 className="full-name">{jobseeker.full_name}</h3>
             <BadgeWrapper>
               <div className="satisfied-wrapper">
                 <SatisfiedStatus jobseeker={jobseeker} />
@@ -186,7 +186,7 @@ const ViewProfile = ({
 
           {jobseeker.has_experience && (
             <>
-              {jobseeker.experiences.map((item, index) => (
+              {jobseeker.experiences?.map((item, index) => (
                 <Fragment key={index}>
                   {item.company_name && (
                     <OldCompany>
