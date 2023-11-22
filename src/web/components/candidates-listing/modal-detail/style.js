@@ -86,8 +86,13 @@ const ProfileDetail = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: calc(100% - 88px);
 
   h3.full-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
     text-align: left;
     font-size: 14px;
     line-height: 21px;
@@ -433,8 +438,9 @@ export const LeftColumn = ({ detail, totalView }) => {
 
           <ProfileDetail>
             <h3 className="full-name">{detail.full_name}</h3>
-            <BadgeWrapper>
-              {detail.is_ready && (
+
+            {detail.is_ready && (
+              <BadgeWrapper>
                 <JobStatus
                   icon={candidateStatus.icon}
                   color={candidateStatus.color}
@@ -442,8 +448,8 @@ export const LeftColumn = ({ detail, totalView }) => {
                   <span className="icon" />
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
-              )}
-            </BadgeWrapper>
+              </BadgeWrapper>
+            )}
 
             <DateWrapper>
               <DateItem className="updated">

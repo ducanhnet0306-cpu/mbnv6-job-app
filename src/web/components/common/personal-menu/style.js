@@ -422,3 +422,31 @@ export const MenuGroup = ({ self, items, title, authorized, config }) => {
     </div>
   );
 };
+
+export const CardTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2.title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+
+  .view-button {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+  }
+`;
+
+export const NoProfile = styled.p`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--default);
+`;

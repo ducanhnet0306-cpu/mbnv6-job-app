@@ -71,12 +71,12 @@ export const InputPlaceholder = styled.div`
       ? `
       left: 0;
       top: 14px;
-      background: none;
+      background: #ffffff;
       font-size: 12px;
       font-weight: 700;
       line-height: 18px;
       color: #B1B3B5;
-    ${props.isDisable ? 'cursor: not-allowed;' : ''}
+    ${props.isDisable ? 'cursor: not-allowed;background:#f4f3f6;' : ''}
   `
       : `
     left: 0;
@@ -93,6 +93,7 @@ export const InputPlaceholder = styled.div`
   pointer-events: none;
   user-select: none;
   transition: all 0.2s;
+  width: calc(100% - 25px);
   span {
     color: red;
     margin-left: 2px;

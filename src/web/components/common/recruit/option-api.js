@@ -46,6 +46,7 @@ export const OptionApi = props => {
             <InputPlaceholder
               isShow={value != ''}
               error={!!errors?.[item.name]}
+              isDisable={item.disabled}
             >
               {item.label}
               {item.is_required && <span>*</span>}

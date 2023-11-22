@@ -623,4 +623,30 @@ export const NoteService = styled.div`
   margin-bottom: 16px;
   padding: 12px;
   border-radius: 8px;
+
+  div {
+    width: 100%;
+    p {
+      white-space: nowrap;
+      ${device.down.md`
+        font-size: 12px !important;
+      `}
+    }
+  }
+
+  img {
+    width: 80px;
+    height: 80px;
+
+    ${device.down.md`
+      width: 48px;
+      height: 48px;
+    `}
+  }
+
+  ${device.down.md`
+    border-radius: 0px;
+    gap: 4px;
+    padding: 8px;
+  `}
 `;

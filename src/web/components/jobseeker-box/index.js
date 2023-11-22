@@ -2,7 +2,6 @@ import { getCandidatesLocation, numberWithDots } from '@/utils/common';
 import {
   CardTitle,
   Content,
-  NoProfile,
   Profile,
   Row,
   RowItem,
@@ -17,6 +16,7 @@ export const JobseekerBox = ({
   jobConfig = {},
   citiesConfig = {},
   unauthorizedContent,
+  noneJobseekerContent,
   contentStyle
 }) => {
   const router = useRouter();
@@ -68,19 +68,9 @@ export const JobseekerBox = ({
     </>
   );
 
-  const renderNoJobseeker = () => (
-    <>
-      <CardTitle>
-        <h2 className="title">Hồ sơ của tôi</h2>
-        <span className="view-button" />
-      </CardTitle>
-      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
-    </>
-  );
-
   const renderContent = () => {
     if (authorized) {
-      return jobseeker ? renderHasJobseeker() : renderNoJobseeker();
+      return jobseeker ? renderHasJobseeker() : noneJobseekerContent;
     }
 
     return unauthorizedContent;

@@ -122,13 +122,6 @@ const WarningAddField = styled.div`
   }
 `;
 
-export const NoProfile = styled.p`
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  color: var(--default);
-`;
-
 export const CardTitle = styled.div`
   display: flex;
   justify-content: space-between;

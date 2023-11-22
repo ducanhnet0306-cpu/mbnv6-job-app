@@ -1,6 +1,6 @@
 import { device } from '@/styles/break-points';
 import React, { useEffect, useState } from 'react';
-import { useWatch } from 'react-hook-form';
+import { Controller, useWatch } from 'react-hook-form';
 import styled, { css } from 'styled-components';
 import { ErrorSpan } from './style';
 import { isValid } from 'date-fns';
@@ -9,10 +9,13 @@ import { formatDate } from '@/utils/common';
 const DateRangeWrapper = styled.div`
   display: flex;
   gap: 8px;
-  align-items: center;
 `;
 
-const InputDateWrapper = styled.div`
+const InputWrapper = styled.div`
+  width: 50%;
+`;
+
+const StyledInput = styled.div`
   position: relative;
   width: 100%;
   border: 1px solid #dadcdf;
@@ -66,8 +69,7 @@ const DateRangeLabel = styled.div`
   transition: all 0.2s;
 `;
 
-const regexDateFormat =
-  /(0[1-9]|1[0-2])(\/)(19|20|21|22|23|24|25|26|27|28|29)\d{2}/;
+const regexDateFormat = /(0[1-9]|1[0-2])(\/)\d{4}/;
 
 const combineKeys = ['c', 'a', 'v'];
 const specialKeyCodes = [
@@ -86,7 +88,8 @@ export const InputDate = ({
   register,
   item,
   setValue,
-  clearErrors
+  clearErrors,
+  setError
 }) => {
   const { start_date, end_date, name } = item;
 
@@ -110,39 +113,59 @@ export const InputDate = ({
     }
   }, []);
 
-  const getValidation = () => {
+  const getRangeValidation = () => {
     const validation = {};
     validation.validate = () => {
-      if (startDateDisplay != '' && endDateDisplay != '') {
-        const [startMonth, startYear] = startDateDisplay.split('/');
-        const [endMonth, endYear] = endDateDisplay.split('/');
+      const startDateValid = regexDateFormat.test(startDateDisplay);
+      const endDateValid = regexDateFormat.test(endDateDisplay);
 
-        if (+startYear === +endYear && +startMonth > +endMonth) {
-          return 'Tháng bắt đầu phải nhỏ hơn Tháng kết thúc';
+      if (startDateValid || endDateValid) {
+        if (startDateDisplay && !endDateDisplay) {
+          setError(end_date.name, {
+            type: 'required',
+            message: `Không được bỏ trống ${end_date.label}`
+          });
+          return {};
         }
 
-        if (
-          startMonth > 12 ||
-          startMonth < 1 ||
-          endMonth > 12 ||
-          endMonth < 1
-        ) {
-          return 'Tháng từ 01 -> 12';
+        if (!startDateDisplay && endDateDisplay) {
+          setError(start_date.name, {
+            type: 'required',
+            message: `Không được bỏ trống ${start_date.label}`
+          });
+          return {};
+        }
+      }
+
+      if (startDateValid && endDateValid) {
+        if (new Date(startDate).getTime() > new Date(endDate).getTime()) {
+          return `${start_date.label} phải nhỏ hơn hoặc bằng ${end_date.label}`;
+        }
+      }
+    };
+    return validation;
+  };
+
+  const getInputValidation = value => {
+    const validation = {};
+    validation.validate = () => {
+      if (value) {
+        const [startMonth, startYear] = value.split('/');
+
+        if (!regexDateFormat.test(value)) {
+          return 'Sai định dạng MM/YYYY';
         }
 
-        if (+startYear > 3000 || +endYear > 3000) {
+        if (+startYear < 1900) {
+          return 'Năm phải lớn hơn hoặc bằng 1900';
+        }
+
+        if (+startYear > 3000) {
           return 'Năm phải nhỏ hơn 3000';
         }
 
-        if (+startYear > +endYear) {
-          return 'Năm bắt đầu phải nhỏ hơn hoặc bằng Năm kết thúc';
-        }
-
-        if (
-          !regexDateFormat.test(startDateDisplay) ||
-          !regexDateFormat.test(endDateDisplay)
-        ) {
-          return 'Định dạng là MM/YYYY. Ví dụ: 03/2012';
+        if (startMonth > 12 || startMonth < 1) {
+          return 'Tháng từ 01 - 12';
         }
       }
     };
@@ -160,7 +183,7 @@ export const InputDate = ({
     if (validDate(value)) {
       const [month, year] = e.target.value.split('/');
 
-      setValue(name, new Date(year, month - 1, 1));
+      setValue(name, new Date(year, month - 1, 1, 0, 0, 0, 0));
     }
   };
 
@@ -212,53 +235,92 @@ export const InputDate = ({
     return true;
   };
 
+  console.log('errors: ', errors);
+
   return (
     <div>
       <DateRangeWrapper>
-        <InputDateWrapper>
-          <DateRangeLabel pinned={focusStartDate || startDateDisplay != ''}>
-            {start_date.label}
-          </DateRangeLabel>
+        <Controller
+          name={start_date.name}
+          control={control}
+          render={({ fieldState: { error } }) => (
+            <InputWrapper>
+              <StyledInput>
+                <DateRangeLabel
+                  pinned={focusStartDate || startDateDisplay != ''}
+                >
+                  {start_date.label}
+                </DateRangeLabel>
+                <input
+                  type="text"
+                  value={startDateDisplay}
+                  onChange={e =>
+                    onChangeDate(e, setStartDateDisplay, start_date.name)
+                  }
+                  onFocus={() => setFocusStartDate(true)}
+                  onBlur={() =>
+                    onBlur(
+                      startDateDisplay,
+                      setFocusStartDate,
+                      setStartDateDisplay
+                    )
+                  }
+                  maxLength={start_date.maxLength && start_date.maxLength}
+                  onKeyDown={e =>
+                    handleKeyDown(e, startDateDisplay, setStartDateDisplay)
+                  }
+                  placeholder={focusStartDate ? 'MM/YYYY' : ''}
+                />
+              </StyledInput>
+              {error?.message && <ErrorSpan>{error.message}</ErrorSpan>}
+            </InputWrapper>
+          )}
+        />
 
-          <input
-            type="text"
-            value={startDateDisplay}
-            onChange={e =>
-              onChangeDate(e, setStartDateDisplay, start_date.name)
-            }
-            onFocus={() => setFocusStartDate(true)}
-            onBlur={() =>
-              onBlur(startDateDisplay, setFocusStartDate, setStartDateDisplay)
-            }
-            maxLength={start_date.maxLength && start_date.maxLength}
-            onKeyDown={e =>
-              handleKeyDown(e, startDateDisplay, setStartDateDisplay)
-            }
-          />
-        </InputDateWrapper>
+        <Controller
+          name={end_date.name}
+          control={control}
+          render={({ fieldState: { error } }) => (
+            <InputWrapper>
+              <StyledInput>
+                <DateRangeLabel pinned={focusEndDate || endDateDisplay != ''}>
+                  {end_date.label}
+                </DateRangeLabel>
 
-        <InputDateWrapper>
-          <DateRangeLabel pinned={focusEndDate || endDateDisplay != ''}>
-            {end_date.label}
-          </DateRangeLabel>
-
-          <input
-            type="text"
-            value={endDateDisplay}
-            onChange={e => onChangeDate(e, setEndDateDisplay, end_date.name)}
-            onFocus={() => setFocusEndDate(true)}
-            onBlur={() =>
-              onBlur(endDateDisplay, setFocusEndDate, setEndDateDisplay)
-            }
-            maxLength={end_date.maxLength && end_date.maxLength}
-            onKeyDown={e => handleKeyDown(e, endDateDisplay, setEndDateDisplay)}
-          />
-        </InputDateWrapper>
+                <input
+                  type="text"
+                  value={endDateDisplay}
+                  onChange={e =>
+                    onChangeDate(e, setEndDateDisplay, end_date.name)
+                  }
+                  onFocus={() => setFocusEndDate(true)}
+                  onBlur={() =>
+                    onBlur(endDateDisplay, setFocusEndDate, setEndDateDisplay)
+                  }
+                  maxLength={end_date.maxLength && end_date.maxLength}
+                  onKeyDown={e =>
+                    handleKeyDown(e, endDateDisplay, setEndDateDisplay)
+                  }
+                  placeholder={focusEndDate ? 'MM/YYYY' : ''}
+                />
+              </StyledInput>
+              {error?.message && <ErrorSpan>{error.message}</ErrorSpan>}
+            </InputWrapper>
+          )}
+        />
       </DateRangeWrapper>
 
       {errors?.[name] && <ErrorSpan>{errors?.[name].message}</ErrorSpan>}
 
-      <input {...register(name, getValidation())} type="hidden" />
+      <input {...register(name, getRangeValidation())} type="hidden" />
+      <input
+        {...register(start_date.name, getInputValidation(startDateDisplay))}
+        type="hidden"
+      />
+      <input
+        {...register(end_date.name, getInputValidation(endDateDisplay))}
+        type="hidden"
+      />
     </div>
   );
 };

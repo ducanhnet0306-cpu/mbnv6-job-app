@@ -1,9 +1,11 @@
 import { Resources } from '@/resources';
 import {
   Avatar,
+  CardTitle,
   JobseekerHeader,
   JobseekerWrapper,
   MenuGroup,
+  NoProfile,
   PersonalButtons,
   PersonalInfoDefaultWapper
 } from './style';
@@ -40,6 +42,15 @@ export const JobseekerCard = ({
         citiesConfig={citiesConfig}
         authorized={authorized}
         contentStyle={authorized ? null : { borderRadius: 0 }}
+        noneJobseekerContent={
+          <>
+            <CardTitle>
+              <h2 className="title">Hồ sơ của tôi</h2>
+              <span className="view-button" />
+            </CardTitle>
+            <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
+          </>
+        }
         unauthorizedContent={
           <PersonalInfoDefaultWapper>
             <img
