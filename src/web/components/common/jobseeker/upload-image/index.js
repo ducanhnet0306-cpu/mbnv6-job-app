@@ -47,6 +47,7 @@ export const UploadAvatarJobseeker = props => {
     const resp = await jobseekerServices.uploadAvatar({ url: file.url });
 
     if (resp.success) {
+      toast.success(resp.data.message);
       setFiles([{ ...file, uploaded: true }]);
       reloadJobseeker();
     } else {
