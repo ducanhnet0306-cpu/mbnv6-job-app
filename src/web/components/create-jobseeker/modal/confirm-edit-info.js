@@ -83,11 +83,16 @@ const CandidateInfo = styled.div`
   flex-direction: column;
   gap: 2px;
   height: 69px;
+  max-width: calc(100% - 80px);
 
   .full-name {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 `;
 

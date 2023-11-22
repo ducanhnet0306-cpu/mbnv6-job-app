@@ -278,6 +278,8 @@ export const ProfileBadgeWrapper = styled.div`
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+
+    word-break: break-all;
   }
 `;
 
