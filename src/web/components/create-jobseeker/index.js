@@ -117,6 +117,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     control,
     trigger,
     watch,
+    setError,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
@@ -368,6 +369,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                       register={register}
                       openOptions={openOptions}
                       control={control}
+                      setError={setError}
                       jobConfig={jobConfig}
                       openValidate={openValidate}
                       hiddenFields={hiddenFields}

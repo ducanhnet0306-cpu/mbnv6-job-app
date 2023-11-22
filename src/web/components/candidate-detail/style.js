@@ -91,16 +91,22 @@ const ProfileDetail = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-width: 100%;
 
   h3.full-name {
     text-align: center;
     font-size: 18px;
     font-weight: 700;
     line-height: 27px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   ${device.down.lg`
     gap: 4px; 
+    max-width: calc(100% - 88px);
 
     h3.full-name {
       text-align: left;

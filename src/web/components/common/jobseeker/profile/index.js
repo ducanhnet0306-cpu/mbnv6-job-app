@@ -119,7 +119,10 @@ const JobseekerProfile = ({
       <Content>
         <ContentProfile>
           <Profile>
-            <UploadAvatarJobseeker fileUrl={avatar} />
+            <UploadAvatarJobseeker
+              fileUrl={avatar}
+              reloadJobseeker={reloadJobseeker}
+            />
             <ProfileInfo>
               <ProfileBadgeWrapper>
                 <h3 className="full-name">{jobseeker.full_name}</h3>

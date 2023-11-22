@@ -169,7 +169,6 @@ export const CandidateInfoWrapper = styled.div`
   width: 100%;
   display: flex;
   gap: 8px;
-  max-width: 320px;
 `;
 
 export const ImageWrapper = styled.div`
@@ -195,12 +194,17 @@ export const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: calc(100% - 88px);
 `;
 
 export const FullName = styled.div`
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 export const BadgeWrapper = styled.div`

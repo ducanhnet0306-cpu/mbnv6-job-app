@@ -49,12 +49,17 @@ export const ContactContent = styled.div`
     .full-name {
       display: flex;
       justify-content: space-between;
+      align-items: center;
 
       a {
         font-size: 15px;
         font-weight: 700;
         line-height: 23px;
         color: #000000;
+        max-width: 270px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
 
         &:hover {
           text-decoration: underline;

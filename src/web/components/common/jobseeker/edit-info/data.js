@@ -199,7 +199,7 @@ export const editInfoConfig = [
             id: 24,
             input_type: 'date_range',
             is_required: false,
-            name: 'date_range',
+            name: 'experiences',
             start_date: {
               name: 'start_date',
               label: 'Ngày bắt đầu',

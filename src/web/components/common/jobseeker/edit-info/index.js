@@ -92,6 +92,7 @@ export const EditInfoModal = ({
     register,
     control,
     watch,
+    setError,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
 
@@ -214,6 +215,7 @@ export const EditInfoModal = ({
                         getValues={getValues}
                         clearErrors={clearErrors}
                         register={register}
+                        setError={setError}
                         openOptions={openOptions}
                         openValidate={openValidate}
                         jobConfig={jobConfig}

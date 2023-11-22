@@ -90,6 +90,7 @@ const MessageAddPhoneSuccess = () => {
 const JobApplyInfo = props => {
   const {
     onClose,
+    successCallback,
     jobConfig,
     detail,
     setDataAddPassword,
@@ -153,7 +154,7 @@ const JobApplyInfo = props => {
     if (res.success) {
       pushApplySuccessGA(data);
       toast.success(res.data.message);
-      onClose();
+      successCallback();
     } else {
       toast.error(res.error.message);
     }

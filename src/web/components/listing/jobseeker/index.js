@@ -18,22 +18,32 @@ const JobseekerBoxWrapper = styled.div`
   `}
 `;
 
+const CardTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  .view-button {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+  }
+`;
+
 export const Jobseeker = ({
   jobseeker,
   authorized,
   citiesConfig,
   jobConfig
 }) => {
-  const renderUnauthorized = () => (
-    <NoProfile>
-      <span>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</span>
-      <img
-        alt=""
-        src="/icons/personal/arrow-button.svg"
-        width={24}
-        height={24}
-      />
-    </NoProfile>
+  const renderNoneJobseeker = () => (
+    <CardTitle>
+      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
+      <span className="view-button" />
+    </CardTitle>
   );
 
   return (
@@ -43,7 +53,8 @@ export const Jobseeker = ({
         citiesConfig={citiesConfig}
         jobConfig={jobConfig}
         authorized={authorized}
-        unauthorizedContent={renderUnauthorized()}
+        unauthorizedContent={renderNoneJobseeker()}
+        noneJobseekerContent={renderNoneJobseeker()}
       />
     </JobseekerBoxWrapper>
   );
