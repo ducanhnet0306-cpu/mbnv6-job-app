@@ -178,14 +178,16 @@ const PostSidebar = ({
             </Button>
           )}
 
-          {!detail.is_anonymous && (
-            <Button variant={ButtonVariant.outline} onClick={onClickChat}>
-              <img src="/icons/chat.svg" />
-              <span>
-                <span>Nhắn tin</span>
-              </span>
-            </Button>
-          )}
+          {!detail.is_anonymous &&
+            detail.chat &&
+            detail.chat.chat_type === 'chat_app' && (
+              <Button variant={ButtonVariant.outline} onClick={onClickChat}>
+                <img src="/icons/chat.svg" />
+                <span>
+                  <span>Nhắn tin</span>
+                </span>
+              </Button>
+            )}
         </PostSidebarButtonWrapper>
       </PostSidebarWrapper>
 
@@ -207,11 +209,13 @@ const PostSidebar = ({
           </ApplyButton>
         )}
 
-        {!detail.is_anonymous && (
-          <MessageButton order={1} onClick={onClickChat}>
-            <a onClick={chatHandler}>Nhắn tin</a>
-          </MessageButton>
-        )}
+        {!detail.is_anonymous &&
+          detail.chat &&
+          detail.chat.chat_type === 'chat_app' && (
+            <MessageButton order={1} onClick={onClickChat}>
+              <a onClick={chatHandler}>Nhắn tin</a>
+            </MessageButton>
+          )}
 
         <CallButton order={2} onClick={pushCallGA}>
           <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
