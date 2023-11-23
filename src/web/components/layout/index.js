@@ -11,6 +11,7 @@ import { jobseekerServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
+import { LayoutWrapper } from './style';
 
 const Footer = dynamic(() => import('./footer'), { ssr: true });
 const Toast = dynamic(() => import('components/common/toast.js'), {
@@ -52,17 +53,10 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   const router = useRouter();
 
   function handleResize() {
-    setAppHeight();
     const size = { width: window.innerWidth, height: window.innerHeight };
     const isMobile = size.width < Constant.layout.width.lg;
     setIsMobile(isMobile);
   }
-
-  /** App height cho mobile (trừ đi browser nav). */
-  const setAppHeight = () => {
-    const doc = document.documentElement;
-    doc.style.setProperty('--app-height', `${window.innerHeight}px`);
-  };
 
   const setIsMobile = isMobile =>
     dispatch({ type: commonAction.RESIZE, payload: { isMobile } });
@@ -70,7 +64,6 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   useEffect(() => {
     const isMobile = window.innerWidth < Constant.layout.width.lg;
     setIsMobile(isMobile);
-    setAppHeight();
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -139,7 +132,10 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         menuConfig={menuConfig}
         filterValues={filterValues}
       />
-      {config.auth && !authorized ? null : children}
+      <LayoutWrapper config={config}>
+        {config.auth && !authorized ? null : children}
+      </LayoutWrapper>
+
       {config.footer ? memoizedFooter : null}
       <Toast />
       <ChatSupport />

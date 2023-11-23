@@ -230,6 +230,10 @@ const CandidateNameWrapper = styled.div`
     span.full-name {
       font-size: 14px;
       line-height: 21px;
+
+      &::after {
+        inset: 0;
+      }
     }
   }
 `;

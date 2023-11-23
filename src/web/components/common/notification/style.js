@@ -7,9 +7,6 @@ import { device } from '@/styles/break-points';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
-  max-height: 100vh;
-
-  ${device.down.md`height: calc(100vh - 50px - 72px);`}
 `;
 
 export const TabWrapper = styled.div`
