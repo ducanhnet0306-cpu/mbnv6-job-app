@@ -174,26 +174,29 @@ const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
 
   return (
     <NotifyItemWrapper read={item.is_read}>
-      <NotifyItemMain onClick={() => handleMarkRead(item)}>
-        <NotifyIconWrapper>
-          <NotifyIcon>
-            <img src={icon} alt="" />
-          </NotifyIcon>
-        </NotifyIconWrapper>
-        <NotifyInfo>
-          <NotifyInfoContent>
-            <p className="title">{item.type_name}</p>
-            <p
-              dangerouslySetInnerHTML={{ __html: item.subject }}
-              className="content"
-            />
-            <span>{item.created_display}</span>
-          </NotifyInfoContent>
-        </NotifyInfo>
+      <div className="flex-middle">
+        <NotifyItemMain onClick={() => handleMarkRead(item)}>
+          <NotifyIconWrapper>
+            <NotifyIcon>
+              <img src={icon} alt="" />
+            </NotifyIcon>
+          </NotifyIconWrapper>
+          <NotifyInfo>
+            <NotifyInfoContent>
+              <p className="title">{item.type_name}</p>
+              <p
+                dangerouslySetInnerHTML={{ __html: item.subject }}
+                className="content"
+              />
+              <span>{item.created_display}</span>
+            </NotifyInfoContent>
+          </NotifyInfo>
+        </NotifyItemMain>
+
         {!item.is_read_only && (
           <ButtonRemove onClick={() => handleRemove(item.id)} />
         )}
-      </NotifyItemMain>
+      </div>
     </NotifyItemWrapper>
   );
 };
