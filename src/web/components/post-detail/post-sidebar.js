@@ -136,6 +136,11 @@ const PostSidebar = ({
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
   const grouped = !detail.is_anonymous;
+  // Chỉ hiện thị Chat trên Sandbox
+  const isChatSandbox =
+    detail.chat !== 'undefined' &&
+    detail.chat &&
+    detail.chat.chat_type === 'chat_app';
 
   return (
     <>
@@ -178,16 +183,14 @@ const PostSidebar = ({
             </Button>
           )}
 
-          {!detail.is_anonymous &&
-            detail.chat &&
-            detail.chat.chat_type === 'chat_app' && (
-              <Button variant={ButtonVariant.outline} onClick={onClickChat}>
-                <img src="/icons/chat.svg" />
-                <span>
-                  <span>Nhắn tin</span>
-                </span>
-              </Button>
-            )}
+          {!detail.is_anonymous && isChatSandbox && (
+            <Button variant={ButtonVariant.outline} onClick={onClickChat}>
+              <img src="/icons/chat.svg" />
+              <span>
+                <span>Nhắn tin</span>
+              </span>
+            </Button>
+          )}
         </PostSidebarButtonWrapper>
       </PostSidebarWrapper>
 
@@ -209,13 +212,11 @@ const PostSidebar = ({
           </ApplyButton>
         )}
 
-        {!detail.is_anonymous &&
-          detail.chat &&
-          detail.chat.chat_type === 'chat_app' && (
-            <MessageButton order={1} onClick={onClickChat}>
-              <a onClick={chatHandler}>Nhắn tin</a>
-            </MessageButton>
-          )}
+        {!detail.is_anonymous && isChatSandbox && (
+          <MessageButton order={1} onClick={onClickChat}>
+            <a onClick={chatHandler}>Nhắn tin</a>
+          </MessageButton>
+        )}
 
         <CallButton order={2} onClick={pushCallGA}>
           <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
