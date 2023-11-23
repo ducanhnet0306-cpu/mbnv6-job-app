@@ -138,9 +138,7 @@ const PostSidebar = ({
   const grouped = !detail.is_anonymous;
   // Chỉ hiện thị Chat trên Sandbox
   const isChatSandbox =
-    detail.chat !== 'undefined' &&
-    detail.chat &&
-    detail.chat.chat_type === 'chat_app';
+    detail.chat !== 'undefined' && detail.chat?.chat_type === 'chat_app';
 
   return (
     <>
