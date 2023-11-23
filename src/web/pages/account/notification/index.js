@@ -8,6 +8,7 @@ import Meta from '@/components/common/seo/meta';
 
 const PageContainter = styled.div`
   width: 100%;
+  max-width: 600px;
   margin: 32px auto;
   position: relative;
   padding: 0;
@@ -15,12 +16,10 @@ const PageContainter = styled.div`
   border-radius: 8px;
   background: #ffffff;
 
-  ${device.up.lg`
-    max-width: 600px;
-  `};
-
   ${device.down.md`
-  margin: 0px auto
+    margin: 0px;
+    height: calc(100vh - 74px);
+    overflow: auto;
   `}
 `;
 
