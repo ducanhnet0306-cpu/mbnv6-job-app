@@ -137,8 +137,7 @@ const PostSidebar = ({
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
   const grouped = !detail.is_anonymous;
   // Chỉ hiện thị Chat trên Sandbox
-  const isChatSandbox =
-    detail.chat !== 'undefined' && detail.chat?.chat_type === 'chat_app';
+  const isChatSandbox = detail.chat?.chat_type === 'chat_app';
 
   return (
     <>
