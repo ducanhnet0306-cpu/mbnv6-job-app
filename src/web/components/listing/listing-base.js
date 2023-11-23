@@ -262,6 +262,11 @@ const ListingBase = props => {
   const onFilterChanged = async filter => {
     setFilters(filter);
 
+    if (filter.tag_id) {
+      delete filter.tag_id;
+      delete filter.q;
+    }
+
     const filterValuesResp = await getApiResp(
       filterServices.getFilterValues,
       convertObjectToParam(filter)
