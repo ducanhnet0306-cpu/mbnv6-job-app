@@ -6,11 +6,12 @@ import { ViewMoreButton } from '../../form';
 import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { useAppContext } from '@/context';
+import { getSelectJobGA } from '@/utils/ga';
 
 const Applied = props => {
   let offset = 0;
   let limit = 4;
-  const { categoryConfig } = props;
+  const { categoryConfig, setTotalApplied } = props;
   const {
     state: {
       common: { isMobile }
@@ -18,7 +19,7 @@ const Applied = props => {
   } = useAppContext();
   const [loading, setLoading] = useState(false);
   const [totalItems, setTotalItems] = useState(0);
-  const [appliedJobs, setApppliedJobs] = useState([]);
+  const [appliedJobs, setAppliedJobs] = useState([]);
 
   // Check xem đang màn hình nào (mobile: 2 items, pc: 4 items).
   useEffect(() => {
@@ -35,7 +36,8 @@ const Applied = props => {
     const resp = await classifiedServices.getApplied({ offset, limit });
     if (resp.success) {
       setTotalItems(resp.data?.total);
-      setApppliedJobs([...resp.data?.items]);
+      setTotalApplied(resp.data?.total);
+      setAppliedJobs([...resp.data?.items]);
     }
   };
 
@@ -43,7 +45,7 @@ const Applied = props => {
   const getApplied = async (offset, limit) => {
     const resp = await classifiedServices.getApplied({ offset, limit });
     if (resp.success) {
-      setApppliedJobs([...appliedJobs, ...resp.data?.items]);
+      setAppliedJobs([...appliedJobs, ...resp.data?.items]);
     }
   };
 

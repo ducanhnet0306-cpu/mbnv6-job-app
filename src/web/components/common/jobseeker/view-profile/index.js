@@ -4,10 +4,7 @@ import {
   BadgeWrapper,
   BlockWrapper,
   CopyIcon,
-  DateItem,
-  DateWrapper,
   Description,
-  GoodCandidate,
   JobStatus,
   ModalFooter,
   OldCompany,
@@ -15,10 +12,13 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import { getCandidateStatus, salaryFormat, toVnDate } from '@/utils/common';
+import { formatDate, getCandidateStatus, readSalary } from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
+import { Fragment } from 'react';
+import Popup, { PopupType } from '../../popup';
+import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
 const ViewProfile = ({
   jobseeker,
@@ -27,24 +27,14 @@ const ViewProfile = ({
   citiesConfig,
   onEditProfile
 }) => {
-  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
-
-  const location =
-    jobseeker.district_id > 0
-      ? citiesConfig[jobseeker.district_id]?.name
-      : citiesConfig[jobseeker.city_id]?.name;
 
   const locations = jobseeker.locations?.map(l => citiesConfig[l]?.name);
 
   const jobTypes = jobseeker.job_types?.map(
     j => jobConfig.job_types.find(i => i.id === j)?.name
   );
-
-  const onEdit = () => {
-    onEditProfile();
-    onClose();
-  };
 
   const onCopy = () => {
     navigator.clipboard.writeText(jobseeker.phone);
@@ -60,45 +50,37 @@ const ViewProfile = ({
   };
 
   const gender = getJobConfigValue('gender', jobseeker.gender);
-  const salary_type = getJobConfigValue(
-    'job_salary_type',
-    jobseeker.salary_type
-  );
+
   const contract_type = getJobConfigValue(
     'job_contract_type',
     jobseeker.contract_type
   );
 
+  let benefits = [];
+  if (Array.isArray(jobseeker.benefit_ids)) {
+    benefits = jobseeker.benefit_ids.map(b => getJobConfigValue('benefits', b));
+  }
+
   return (
     <>
-      <ModalHeader>
-        <span />
-        <h6>Hồ sơ ứng viên</h6>
-        <CloseIcon onClick={onClose} />
-      </ModalHeader>
-
       <ViewProfileContent>
         <Profile>
-          <img alt="avatar" src={avatar} />
-          <ProfileInfo>
-            <h3 className="name">{jobseeker.full_name}</h3>
-            <BadgeWrapper>
-              {jobseeker.is_ready && (
-                <JobStatus
-                  icon={candidateStatus.icon}
-                  color={candidateStatus.color}
-                >
-                  <span className="icon" />
-                  <span className="name">{candidateStatus.name}</span>
-                </JobStatus>
-              )}
+          <img alt="avatar" className="avatar" src={avatar} />
 
-              {jobseeker.is_satisfied && (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
-              )}
+          <ProfileInfo>
+            <h3 className="full-name">{jobseeker.full_name}</h3>
+            <BadgeWrapper>
+              <div className="satisfied-wrapper">
+                <SatisfiedStatus jobseeker={jobseeker} />
+              </div>
+
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
             </BadgeWrapper>
           </ProfileInfo>
         </Profile>
@@ -178,19 +160,17 @@ const ViewProfile = ({
             </Description>
           )}
 
-          {(jobseeker.min_salary > 0 || jobseeker.max_salary > 0) && (
+          {jobseeker.salary > 0 && (
             <Description>
               <span className="label">Mức lương mong muốn</span>
-              <span className="value">
-                {salaryFormat(jobseeker.min_salary, jobseeker.max_salary)}
-              </span>
+              <span className="value">{readSalary(jobseeker.salary)}</span>
             </Description>
           )}
 
-          {jobseeker.benefits && (
+          {benefits.length > 0 && (
             <Description>
               <span className="label">Quyền lợi mong muốn</span>
-              <span className="value">{jobseeker.benefits}</span>
+              <span className="value">{benefits.join(', ')}</span>
             </Description>
           )}
         </BlockWrapper>
@@ -206,14 +186,43 @@ const ViewProfile = ({
 
           {jobseeker.has_experience && (
             <>
-              <OldCompany>
-                <span className="value">{jobseeker.old_company}</span>
-              </OldCompany>
+              {jobseeker.experiences?.map((item, index) => (
+                <Fragment key={index}>
+                  {item.company_name && (
+                    <OldCompany>
+                      <span className="value">
+                        {index + 1}. {item.company_name}
+                      </span>
+                    </OldCompany>
+                  )}
 
-              <Description>
-                <span className="label">Công việc phụ trách chính</span>
-                <span className="value">{jobseeker.old_job_description}</span>
-              </Description>
+                  {(item.start_date || item.end_date) && (
+                    <Description>
+                      <span className="label">Thời gian làm việc</span>
+                      <span className="value">
+                        {formatDate(item.start_date, 'MM/yyyy')} -{' '}
+                        {formatDate(item.end_date, 'MM/yyyy')}
+                      </span>
+                    </Description>
+                  )}
+
+                  {item.position && (
+                    <Description>
+                      <span className="label">Chức vụ</span>
+                      <span className="value">
+                        {getJobConfigValue('jobseeker_position', item.position)}
+                      </span>
+                    </Description>
+                  )}
+
+                  {item.description && (
+                    <Description>
+                      <span className="label">Công việc phụ trách chính</span>
+                      <span className="value">{item.description}</span>
+                    </Description>
+                  )}
+                </Fragment>
+              ))}
             </>
           )}
 
@@ -225,12 +234,6 @@ const ViewProfile = ({
           )}
         </BlockWrapper>
       </ViewProfileContent>
-
-      <ModalFooter>
-        <Button onClick={onEdit} variant={ButtonVariant.solidBlue}>
-          Sửa hồ sơ
-        </Button>
-      </ModalFooter>
     </>
   );
 };
@@ -242,15 +245,26 @@ export const ViewProfileModal = ({
   citiesConfig,
   onEditProfile
 }) => {
+  const renderFooter = () => (
+    <Button onClick={onEdit} variant={ButtonVariant.solidBlue}>
+      Sửa hồ sơ
+    </Button>
+  );
+
+  const onEdit = () => {
+    onEditProfile();
+    onClose();
+  };
   return (
-    <Modal
-      isActive
-      setActive={onClose}
-      mobileFull={true}
-      cssBody={`
-        max-width: 522px;
-      `}
-      renderContent={() => (
+    <Popup
+      open
+      onClose={onClose}
+      scrollBody
+      type={PopupType.subModal}
+      closeWhenClickOutside={false}
+      width="552px"
+      headerConfig={{ title: 'Chi tiết hồ sơ' }}
+      body={
         <ViewProfile
           jobseeker={jobseeker}
           onClose={onClose}
@@ -258,7 +272,8 @@ export const ViewProfileModal = ({
           citiesConfig={citiesConfig}
           onEditProfile={onEditProfile}
         />
-      )}
+      }
+      footer={renderFooter()}
     />
   );
 };

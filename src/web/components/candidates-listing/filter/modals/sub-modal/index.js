@@ -157,7 +157,7 @@ const ButtonSearch = styled.button`
   cursor: pointer;
 `;
 
-const CandidatesSubFilter = props => {
+export const CandidatesSubFilter = props => {
   const {
     active,
     setActive,
@@ -166,6 +166,7 @@ const CandidatesSubFilter = props => {
     setValue,
     clearErrors,
     getValues,
+    reset,
     params,
     setParams,
     // Cờ xác định filter được mở ở selectedFilter hay không
@@ -234,6 +235,9 @@ const CandidatesSubFilter = props => {
 
   const onClickAll = () => {
     setValue(itemActive.name, 0);
+    if (isMain) {
+      setParams({ ...params, [itemActive.name]: 0 });
+    }
     setActive(false);
   };
 
@@ -244,6 +248,7 @@ const CandidatesSubFilter = props => {
       return option.id === formValue;
     }
   };
+
   return (
     <>
       <SubModalBackdrop active={active} />
@@ -293,5 +298,3 @@ const CandidatesSubFilter = props => {
     </>
   );
 };
-
-export default CandidatesSubFilter;

@@ -18,6 +18,15 @@ const CreateJobseeker = ({ citiesConfig }) => {
     getJobseeker();
   }, []);
 
+  useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'page_view',
+      page_type: 'Create profile',
+      page_platform: 'Web'
+    });
+  }, []);
+
   const getJobConfig = async () => {
     const res = await commonServices.getJobConfig();
     if (res.success) {

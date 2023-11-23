@@ -3,6 +3,7 @@ import { getCommonConfig } from '@/services';
 import Notification from '@/components/common/notification';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
+import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 
 const PageContainter = styled.div`
   width: 100%;
@@ -11,6 +12,7 @@ const PageContainter = styled.div`
   padding: 0;
   box-shadow: 0px 1px 4px 0px #00000033;
   border-radius: 8px;
+  background: #ffffff;
 
   ${device.up.lg`
     max-width: 600px;
@@ -26,7 +28,6 @@ const PageHeader = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #fff;
 
   h3 {
     font-size: 18px;
@@ -42,6 +43,7 @@ const NotificationPage = () => {
       <PageHeader>
         <h3>Thông báo</h3>
       </PageHeader>
+      <LineHR />
 
       <Notification />
     </PageContainter>
@@ -64,10 +66,10 @@ NotificationPage.config = {
   mobile: {
     header: {
       main: false,
-      mobile: false,
+      mobile: true,
       showSearch: false
     },
-    footer: true,
+    footer: false,
     onTop: false
   },
   isBgr: true

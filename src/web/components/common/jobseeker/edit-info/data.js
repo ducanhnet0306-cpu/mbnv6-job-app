@@ -8,6 +8,15 @@ export const editInfoConfig = [
     block: 'information',
     items: [
       {
+        id: 10,
+        label: 'Thêm ảnh đại diện',
+        input_type: 'upload',
+        is_required: false,
+        name: 'avatar',
+        satisfiedRequired: true,
+        maxFile: 1
+      },
+      {
         id: 1,
         label: 'Họ và tên',
         input_type: 'text',
@@ -64,52 +73,56 @@ export const editInfoConfig = [
         name: 'job_types',
         multiple: true,
         dataSources: { from: 'job_config', name: 'job_types' },
-        message: 'ngành nghề bạn quan tâm'
+        message: 'ngành nghề bạn quan tâm',
+        maxOptions: 5
       },
       {
         id: 2,
         label: 'Khu vực muốn làm việc',
         input_type: 'location',
-        is_required: true,
+        is_required: false,
         name: 'locations',
         multiple: true,
-        message: 'khu vực muốn làm việc'
+        message: 'khu vực muốn làm việc',
+        satisfiedRequired: true
       },
       {
         id: 3,
         label: 'Loại hình công việc',
         input_type: 'option_api',
-        is_required: true,
+        is_required: false,
         name: 'contract_type',
         dataSources: { from: 'job_config', name: 'job_contract_type' },
-        message: 'loại hình công việc'
+        message: 'loại hình công việc',
+        satisfiedRequired: true
       },
       {
         id: 4,
-        specialLabel: 'Mức lương kỳ vọng là? (theo tháng)',
+        specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
         label: 'Lương kỳ vọng',
-        input_type: 'range',
+        input_type: 'number',
         is_required: false,
-        name: 'salary',
-        from: { name: 'min_salary', label: 'Từ' },
-        to: { name: 'max_salary', label: 'Đến' },
-        message: 'Lương tối thiểu phải nhỏ hơn lương tối đa'
+        name: 'salary'
       },
       {
         id: 5,
         specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
         label: 'Các quyền lợi mong muốn',
-        input_type: 'text',
+        input_type: 'option_api',
         is_required: false,
-        name: 'benefits',
-        max_length: '500',
-        is_max_length: true
+        name: 'benefit_ids',
+        multiple: true,
+        dataSources: {
+          from: Constant.dataSources.job_config,
+          name: 'benefits'
+        },
+        satisfiedRequired: true
       },
       {
         id: 6,
         label: 'Trạng thái của bạn?',
         input_type: 'item',
-        is_required: false,
+        is_required: true,
         name: 'is_ready',
         options: [
           {
@@ -163,37 +176,43 @@ export const editInfoConfig = [
         is_required: false,
         name: 'skills',
         max_length: 2000,
-        is_max_length: true
+        is_max_length: true,
+        satisfiedRequired: true
       },
       {
         id: 11,
         input_type: 'group',
         label: 'Mô tả việc làm cũ',
         render_condition: { field: 'has_experience', value: true },
+        name: 'experiences',
         items: [
           {
             id: 21,
             label: 'Tên nơi làm việc cũ',
             input_type: 'text',
             is_required: false,
-            name: 'old_company',
+            name: 'company_name',
             max_length: '150',
             is_max_length: true
           },
-          // {
-          //   id: 24,
-          //   input_type: 'range',
-          //   is_required: false,
-          //   name: 'time_work',
-          //   start_date: { name: 'start_date', label: 'Ngày bắt đầu' },
-          //   end_date: { name: 'end_date', label: 'Ngày kết thúc' }
-          // },
+          {
+            id: 24,
+            input_type: 'date_range',
+            is_required: false,
+            name: 'experiences',
+            start_date: {
+              name: 'start_date',
+              label: 'Ngày bắt đầu',
+              maxLength: 7
+            },
+            end_date: { name: 'end_date', label: 'Ngày kết thúc', maxLength: 7 }
+          },
           {
             id: 22,
             label: 'Chức vụ ',
             input_type: 'option_api',
             is_required: false,
-            name: 'old_position',
+            name: 'position',
             dataSources: {
               from: Constant.dataSources.job_config,
               name: 'jobseeker_position'
@@ -205,7 +224,7 @@ export const editInfoConfig = [
             label: 'Bạn phụ trách gì ở công việc này?',
             input_type: 'text',
             is_required: false,
-            name: 'old_job_description',
+            name: 'description',
             max_length: '200',
             is_max_length: true
           }

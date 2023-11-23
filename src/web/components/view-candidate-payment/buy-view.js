@@ -5,43 +5,10 @@ import { numberOnly, numberWithDots } from '@/utils/common';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import styled, { css } from 'styled-components';
-import Modal, { ModalFooter } from '@/components/common/modal';
 import { useRouter } from 'next/router';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
-
-const pinnedBottomCss = css`
-  ${device.down.lg`
-    height: 480px;
-    width: 100vw;
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
-  `}
-`;
-
-const ModalWrapper = styled.div`
-  background-color: #fff;
-  border-radius: 16px;
-
-  ${props => props.mobilePinBottom && pinnedBottomCss}
-`;
-
-const ModalHeader = styled.div`
-  display: flex;
-  padding: 16px 12px;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  border-bottom: solid 1px #ecedef;
-
-  p {
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-    color: #212325;
-    text-align: center;
-  }
-`;
+import Popup, { PopupType } from '../common/popup';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -268,7 +235,8 @@ export const BuyViewModal = ({
   onClose,
   backButtonTitle,
   successCallback,
-  totalView
+  totalView,
+  isSubModal
 }) => {
   const {
     state: {
@@ -292,6 +260,7 @@ export const BuyViewModal = ({
 
   useEffect(() => {
     getJobServices();
+    trackingAddToCard();
   }, []);
 
   useEffect(() => {
@@ -299,6 +268,98 @@ export const BuyViewModal = ({
       calculatePrice(quantity);
     }
   }, [services, quantity]);
+
+  const trackingAddToCard = () => {
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'add_to_card',
+      ecommerce: {
+        currency: 'VND',
+        value: 0,
+        service_type: 'Mua hồ sơ',
+        items: [
+          {
+            item_id: null,
+            item_name: null,
+            item_category: 'Việc làm',
+            item_category2: null,
+            coupon: null,
+            price: 0,
+            quantity: 1,
+            discount: null
+          }
+        ]
+      }
+    });
+  };
+
+  const trackingCheckout = () => {
+    const service =
+      services.find(
+        service =>
+          service.quantity_from <= quantity && quantity <= service.quantity_to
+      ) || {};
+
+    const discount = service.discount / 100;
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'begin_checkout',
+      ecommerce: {
+        currency: 'VND',
+        value: 0,
+        coupon: null,
+        service_type: 'Mua hồ sơ',
+        discount,
+        items: [
+          {
+            item_id: service.id,
+            item_name: 'Mua hồ sơ',
+            item_category: 'Việc làm',
+            item_category2: `${quantity} lượt`,
+            coupon: null,
+            price: 0,
+            quantity: 1,
+            discount
+          }
+        ]
+      }
+    });
+  };
+
+  const trackingPurchase = data => {
+    const service =
+      services.find(
+        service =>
+          service.quantity_from <= quantity && quantity <= service.quantity_to
+      ) || {};
+    const discount = service.discount / 100;
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'purchase',
+      ecommerce: {
+        transaction_id: data.id,
+        currency: 'VND',
+        value: 0,
+        coupon: null,
+        service_type: 'Mua hồ sơ',
+        discount,
+        items: [
+          {
+            item_id: service.id,
+            item_name: 'Mua hồ sơ',
+            item_category: 'Việc làm',
+            item_category2: `${quantity} lượt`,
+            coupon: null,
+            price: 0,
+            quantity: 1,
+            discount
+          }
+        ]
+      }
+    });
+  };
 
   const getJobServices = async () => {
     const resp = await jobServices.getJobServices();
@@ -359,6 +420,8 @@ export const BuyViewModal = ({
   const onPayment = async () => {
     setLoading(true);
 
+    trackingCheckout();
+
     const body = {
       quantity,
       service_id: Constant.jobServiceId,
@@ -369,6 +432,7 @@ export const BuyViewModal = ({
     if (resp.success) {
       const paymentResult = resp.data;
       if (paymentResult.is_paid) {
+        trackingPurchase(resp.data);
         setPaymentSuccess(true);
 
         if (successCallback) {
@@ -406,12 +470,6 @@ export const BuyViewModal = ({
 
   const renderPayment = () => (
     <>
-      <ModalHeader>
-        <span />
-        <p>Mua lượt xem</p>
-        <CloseIcon onClick={onClose} />
-      </ModalHeader>
-
       <ModalContent>
         <div className="title">
           <p className="content">Cần có lượt xem để mở khóa hồ sơ.</p>
@@ -462,16 +520,6 @@ export const BuyViewModal = ({
           </div>
         </InputWrapper>
       </ModalContent>
-
-      <ModalFooter>
-        <Button
-          variant={ButtonVariant.solidBlue}
-          onClick={onClickPayment}
-          disabled={loading}
-        >
-          Thanh toán
-        </Button>
-      </ModalFooter>
     </>
   );
 
@@ -484,45 +532,44 @@ export const BuyViewModal = ({
     );
   };
 
-  const modalMaxWitdh = isMobile && paymentSuccess ? '344px' : '400px';
-
   return (
     <>
-      <Modal
-        isActive
-        setIsActive={v => (v ? onClose() : () => void 0)}
-        mobileFull={false}
-        mobilePinBottom={!paymentSuccess}
-        cssBody={`
-          max-width: ${modalMaxWitdh};
-        `}
-        alignCenter={true}
-        renderContent={() => (
-          <ModalWrapper mobilePinBottom={!paymentSuccess}>
-            {paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
-          </ModalWrapper>
-        )}
+      <Popup
+        open
+        onClose={onClose}
+        scrollBody={false}
+        type={PopupType.pinBottom}
+        headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
+        closeWhenClickOutside={false}
+        isSubModal={isSubModal}
+        body={paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
+        footer={
+          !paymentSuccess && (
+            <Button
+              variant={ButtonVariant.solidBlue}
+              onClick={onClickPayment}
+              disabled={loading}
+            >
+              Thanh toán
+            </Button>
+          )
+        }
       />
 
-      {openOtherPayment && (
-        <Modal
-          isActive
-          isActiveSubModal
-          setIsActive={v => (v ? onClose() : () => void 0)}
-          setActiveSubModal={setOpenOtherPayment}
-          mobileFull={false}
-          cssBody={`
-            max-width: 344px;
-          `}
-          alignCenter={true}
-          renderContent={() => (
-            <OtherPaymentModal
-              onClickOtherPayment={onOtherPayment}
-              onClose={() => setOpenOtherPayment(false)}
-            />
-          )}
-        />
-      )}
+      <Popup
+        open={openOtherPayment}
+        onClose={() => setOpenOtherPayment(false)}
+        scrollBody={false}
+        type={PopupType.center}
+        isSubModal
+        width="344px"
+        body={
+          <OtherPaymentModal
+            onClickOtherPayment={onOtherPayment}
+            onClose={() => setOpenOtherPayment(false)}
+          />
+        }
+      />
     </>
   );
 };

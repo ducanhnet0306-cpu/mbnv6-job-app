@@ -7,98 +7,37 @@ import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 import { editInfoConfig } from './data';
 import { ModalOptionRecruit } from '@/components/job-apply/sub-modal/option-recruit';
-import {
-  LocationModal,
-  InputArea,
-  InputDisable,
-  InputItem,
-  InputLocation,
-  InputOption,
-  InputRadio,
-  InputRange,
-  InputText,
-  InputValidate,
-  OptionApi
-} from '../../recruit';
-import Modal from '../../modal';
+import { LocationModal } from '../../recruit';
 import {
   AddEmailModal,
   AddPhoneModal
 } from '@/components/job-apply/sub-modal/validate-candidate';
 import { bodyOverflow } from '@/utils/common';
-
-const CloseIcon = styled.button`
-  background: url('/icons/x-button.svg') center no-repeat;
-  width: 24px;
-  height: 24px;
-`;
-
-const ModalHeader = styled.div`
-  display: flex;
-  padding: 16px;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  p {
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-    color: #212325;
-  }
-  ${device.down.lg`
-    padding: 16px 4px;
-  `}
-  border-bottom: 1px solid var(--cement-lighter);
-`;
-
-const ModalContent = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  pointer-events: auto;
-  background-color: rgb(255, 255, 255);
-  background-clip: padding-box;
-  outline: 0px;
-  border-radius: 16px;
-`;
+import Popup, { PopupType } from '../../popup';
+import { Constant } from '@/resources';
+import { InputRender } from '../../recruit/input-render';
 
 const ModalInputWrapper = styled.div`
-  padding: 24px 16px;
+  padding: 16px 12px;
   position: relative;
 
-  ${device.down.lg`
-    padding: 16px 12px;
-    height: calc(100vh - 220px);
-  `}
-`;
-
-const ModalFooter = styled.div`
-  position: sticky;
-  bottom: 0;
-  background-color: #ffffff;
-  z-index: 998;
-  border-top: solid 1px #ebebf0;
-
-  ${device.up.lg`
-    padding: 12px 16px 24px 16px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-  `}
-  ${device.down.lg`
-    width: 100%;
-    position: fixed;
-    padding: 8px 8px 24px 8px;
-  `}
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
 `;
 
 const BlockDetail = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
   > h3.label {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
     color: #043c9a;
-    margin-bottom: 16px;
   }
 
   > p.tip {
@@ -106,7 +45,6 @@ const BlockDetail = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #212325;
-    margin-bottom: 16px;
   }
 `;
 
@@ -120,58 +58,11 @@ const GroupWrapper = styled.div`
   }
 `;
 
-const InputGroup = props => {
-  const { item, getValues } = props;
-
-  const checkRenderCondition = () => {
-    let isRender = false;
-    const { field, value } = item.render_condition;
-    const values = getValues();
-    if (values[field] === value) {
-      isRender = true;
-    }
-    return isRender;
-  };
-
-  if (item.render_condition && !checkRenderCondition()) {
-    return null;
-  }
-
-  return (
-    <GroupWrapper>
-      <h3 className="label">{item.label}</h3>
-      {item.items.map(item => (
-        <InputRender key={item.id} {...props} item={item} />
-      ))}
-    </GroupWrapper>
-  );
-};
-
-const InputRender = props => {
-  const { item, getValues } = props;
-
-  const valueForm = getValues(item.name);
-
-  return (
-    <>
-      {
-        {
-          text: <InputText {...props} />,
-          option: <InputOption {...props} />,
-          item: <InputItem {...props} />,
-          disable: <InputDisable {...props} />,
-          textarea: <InputArea {...props} />,
-          validate: <InputValidate {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} {...item} control={props.control} />,
-          radio: <InputRadio {...props} {...item} />,
-          location: <InputLocation {...props} />,
-          group: <InputGroup {...props} />
-        }[item.input_type]
-      }
-    </>
-  );
-};
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
 
 export const EditInfoModal = ({
   onClose,
@@ -201,6 +92,7 @@ export const EditInfoModal = ({
     register,
     control,
     watch,
+    setError,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
 
@@ -208,18 +100,27 @@ export const EditInfoModal = ({
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
-      const noExperienceId = 601;
-      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+      setHiddenFields({
+        ...hiddenFields,
+        experience: [Constant.syscodes.noExperienceId]
+      });
+    } else if (has_experience?.toString() === 'false') {
+      const experiences = jobConfig.experience;
+      setHiddenFields({
+        ...hiddenFields,
+        experience: experiences
+          .filter(e => e.id !== Constant.syscodes.noExperienceId)
+          .map(e => e.id)
+      });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
     }
-  }, [has_experience]);
+  }, [has_experience, jobConfig]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'false') {
-      const noExperienceId = 601;
       setActiveNoExperience({
-        experience: noExperienceId
+        experience: Constant.syscodes.noExperienceId
       });
     } else {
       setActiveNoExperience({
@@ -258,6 +159,10 @@ export const EditInfoModal = ({
     const resp = await jobseekerServices.edit(data);
     setLoading(false);
     if (resp.success) {
+      dataLayer.push({
+        event: 'updated_profile_success'
+      });
+
       toast.success(resp.data.message);
       onCloseAndReload(true);
     } else {
@@ -265,37 +170,42 @@ export const EditInfoModal = ({
     }
   };
 
+  const renderFooter = () => (
+    <Button
+      type="submit"
+      form="edit-info"
+      variant={ButtonVariant.solidBlue}
+      spinner={loading}
+    >
+      Lưu chỉnh sửa
+    </Button>
+  );
+
   return (
     <>
-      <Modal
-        isActive={openEdit}
-        isActiveSubModal={activeOption}
-        setActive={onClose}
-        mobileFull
-        cssBody={`
-          max-width: 522px;
-        `}
+      <Popup
+        open={openEdit}
+        onClose={onClose}
+        scrollBody
+        type={PopupType.mobileFull}
         closeWhenClickOutside={false}
-        renderContent={() => (
-          <ModalContent>
-            <ModalHeader>
-              <span />
-              <p>Chỉnh sửa hồ sơ</p>
-              <CloseIcon onClick={onClose} />
-            </ModalHeader>
+        width="552px"
+        headerConfig={{ title: 'Chỉnh sửa hồ sơ' }}
+        footer={renderFooter()}
+        body={
+          <ModalInputWrapper>
+            <form
+              onSubmit={handleSubmit(onSaveAndApply)}
+              autoComplete="off"
+              id="edit-info"
+            >
+              {editInfoConfig.map(ele => (
+                <BlockDetail key={ele.id}>
+                  <h3 className="label">{ele.label}</h3>
 
-            <ModalInputWrapper className="mb-scroll-y">
-              <form
-                onSubmit={handleSubmit(onSaveAndApply)}
-                autoComplete="off"
-                id="edit-info"
-              >
-                {editInfoConfig.map(ele => (
-                  <BlockDetail key={ele.id}>
-                    <h3 className="label">{ele.label}</h3>
+                  {ele.tip && <p className="tip">{ele.tip}</p>}
 
-                    {ele.tip && <p className="tip">{ele.tip}</p>}
-
+                  <Stack>
                     {ele.items.map(item => (
                       <InputRender
                         key={item.id}
@@ -305,6 +215,7 @@ export const EditInfoModal = ({
                         getValues={getValues}
                         clearErrors={clearErrors}
                         register={register}
+                        setError={setError}
                         openOptions={openOptions}
                         openValidate={openValidate}
                         jobConfig={jobConfig}
@@ -316,23 +227,12 @@ export const EditInfoModal = ({
                         onOpenLocation={onOpenLocation}
                       />
                     ))}
-                  </BlockDetail>
-                ))}
-              </form>
-            </ModalInputWrapper>
-
-            <ModalFooter>
-              <Button
-                type="submit"
-                form="edit-info"
-                variant={ButtonVariant.solidBlue}
-                spinner={loading}
-              >
-                Lưu chỉnh sửa
-              </Button>
-            </ModalFooter>
-          </ModalContent>
-        )}
+                  </Stack>
+                </BlockDetail>
+              ))}
+            </form>
+          </ModalInputWrapper>
+        }
       />
 
       {activeOption && (
@@ -345,37 +245,24 @@ export const EditInfoModal = ({
           clearErrors={clearErrors}
           itemActive={itemActive}
           control={control}
-          maxOption={5}
+          maxOption={itemActive.maxOptions}
         />
       )}
 
       {openLocation && (
-        <Modal
+        <LocationModal
+          citiesConfig={citiesConfig}
+          item={itemActive}
+          control={control}
+          setValue={setValue}
+          getValues={getValues}
+          onClose={() => setOpenLocation(false)}
           isActive={openLocation}
-          isActiveSubModal={openLocation}
-          setActive={setOpenLocation}
-          mobileFull
-          cssBody={`
-          ${device.up.sm`
-            max-width: 522px;
-          `}
-        `}
-          closeWhenClickOutside={false}
-          renderContent={() => (
-            <LocationModal
-              citiesConfig={citiesConfig}
-              setOpenCity={setOpenLocation}
-              item={itemActive}
-              control={control}
-              setValue={setValue}
-              getValues={getValues}
-              onClose={() => setOpenLocation(false)}
-            />
-          )}
+          isSubModal={true}
         />
       )}
 
-      {openAddPhone && (
+      {/* {openAddPhone && (
         <AddPhoneModal
           active={openAddPhone}
           setActive={setOpenAddPhone}
@@ -388,7 +275,7 @@ export const EditInfoModal = ({
           self={self}
           dispatch={dispatch}
         />
-      )}
+      )} */}
 
       {openAddEmail && (
         <AddEmailModal

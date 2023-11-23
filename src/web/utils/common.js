@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
+import { format } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from 'resources';
@@ -210,7 +211,7 @@ export const convertNumberToLetter = v => {
   return res;
 };
 
-export const getCandidateStatus = is_ready => {
+export const getCandidateStatus = (is_ready, showAll = false) => {
   if (is_ready === true)
     return {
       id: 1,
@@ -219,15 +220,16 @@ export const getCandidateStatus = is_ready => {
       icon: '/icons/candidate-status-already.svg'
     };
 
-  //----Tạm thời ẩn đi
-  // if (is_ready === false)
-  //   return {
-  //     id: 2,
-  //     name: 'Cần thời gian chuẩn bị',
-  //     color: '#60B4CF',
-  //     icon: '/icons/candidate-status-not-ready.svg'
-  //   };
-
+  // TODO: Xóa showAll sau khi cho hiển thị status khác is_ready.
+  if (showAll) {
+    if (is_ready === false)
+      return {
+        id: 2,
+        name: 'Cần thời gian chuẩn bị',
+        color: '#E59900',
+        icon: '/icons/candidate-status-not-ready.svg'
+      };
+  }
   return {};
 };
 
@@ -274,7 +276,7 @@ export const salaryFormat = (min = 0, max = 0, prefix = ' tháng') => {
   return '';
 };
 
-const readSalary = money => {
+export const readSalary = money => {
   const oneThousand = 1000;
   const oneMilion = 1000000;
   const oneBilion = 1000000000;
@@ -314,8 +316,50 @@ export const toCommas = value => {
 export const getMissingFields = count => {
   let missingFieldCount = '';
   if (count) {
-    missingFieldCount = count >= 10 ? '' + count : '0' + count;
+    missingFieldCount = count.toString();
   }
 
   return missingFieldCount;
+};
+
+//** Get location từ locations[] */
+export const getCandidatesLocation = (locations, citiesConfig) => {
+  let label = '';
+  if (locations?.length > 0) {
+    //** Hiện tại data chưa đúng. Data đúng thì location[0] luôn có parent == 0 */
+    const city = citiesConfig[locations[0]];
+    if (city?.parent == 0) {
+      label = city.name;
+    } else {
+      const parent = citiesConfig[city.parent];
+      label = parent.name;
+    }
+  }
+
+  return label;
+};
+
+//** Get locations của detail (chỉ lấy Quận/huyện) */
+export const getCandidateLocationDetail = (locations = [], citiesConfig) => {
+  let newArray = [...locations];
+  let values = [];
+  if (locations?.length > 1) {
+    const city = citiesConfig[locations[0]];
+    if (city?.parent == 0) {
+      newArray.shift();
+    }
+
+    const newValues = newArray.map(v => citiesConfig[v]?.name);
+    values = newValues;
+  } else {
+    const newValues = newArray.map(v => citiesConfig[v]?.name);
+    values = newValues;
+  }
+
+  return values;
+};
+
+//** Format date with date-fns */
+export const formatDate = (date, typeFormat) => {
+  return format(new Date(date), typeFormat);
 };

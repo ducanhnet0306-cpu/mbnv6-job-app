@@ -3,7 +3,6 @@ import {
   ButtonWrapper,
   CallButton,
   CandidateContent,
-  CandidateDetailWrapper,
   LeftColumn,
   RightColumn
 } from './style';
@@ -13,12 +12,11 @@ import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
-import { CloseIcon, ModalHeader } from '@/components/job-apply/style';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
-import { toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
+import Popup, { PopupType } from '@/components/common/popup';
+import { getCandidateGA } from '@/utils/ga';
 
 const ModalDetail = ({
   user_id,
@@ -55,14 +53,23 @@ const ModalDetail = ({
     }
   };
 
+  const trackingUnlockCandidate = () => {
+    dataLayer.push({
+      event: 'unlock_candidate_profile',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   const onUnlockCandidate = async () => {
+    trackingUnlockCandidate();
+
     if (authorized) {
       if (totalView > 0) {
         const hiddenConfirmView = storage.getCache(
           Constant.storageKey.hiddenConfirmViewCandidate
         );
         if (hiddenConfirmView) {
-          viewCandidate();
+          unlockCandidate();
         } else {
           setOpenConfirmView(true);
         }
@@ -74,76 +81,95 @@ const ModalDetail = ({
     }
   };
 
-  const viewCandidate = async () => {
-    const resp = await recruiterServices.viewCandidate({
+  const unlockCandidate = async () => {
+    const resp = await recruiterServices.unlockCandidate({
       jobseeker_id: detail.user_id
     });
     if (resp.success) {
+      trackingViewCandidate();
       getDetail(user_id);
       onReload();
       toast.success('Mở khóa thông tin liên hệ thành công');
+    } else {
+      toast.error(resp.error.message);
     }
   };
 
+  const trackingViewCandidate = () => {
+    dataLayer.push({
+      event: 'view_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
+  const trackingCallCandidate = () => {
+    dataLayer.push({
+      event: 'click_call_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
+  const trackingChatCandidate = () => {
+    dataLayer.push({
+      event: 'click_chat_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
+  const renderFooter = () => (
+    <>
+      {detail.is_paid ? (
+        <ButtonWrapper>
+          <Button
+            variant={ButtonVariant.outline}
+            onClick={trackingChatCandidate}
+          >
+            <img
+              alt=""
+              src="/icons/message-solid-blue.svg"
+              width={20}
+              height={20}
+            />
+            <span>Nhắn tin</span>
+          </Button>
+
+          {isMobile && (
+            <CallButton onClick={trackingCallCandidate}>
+              <a href={`tel:${detail.phone}`}>Gọi ngay</a>
+            </CallButton>
+          )}
+        </ButtonWrapper>
+      ) : (
+        <Button variant={ButtonVariant.solidBlue} onClick={onUnlockCandidate}>
+          <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+          <span>Mở khóa hồ sơ</span>
+        </Button>
+      )}
+    </>
+  );
+
   return (
     <>
-      <CandidateDetailWrapper>
-        <ModalHeader>
-          <span />
-          <h6>Hồ sơ ứng viên</h6>
-          <CloseIcon onClick={onClose} />
-        </ModalHeader>
+      <Popup
+        open
+        onClose={onClose}
+        scrollBody
+        type={PopupType.mobileFull}
+        closeWhenClickOutside={false}
+        headerConfig={{ title: 'Hồ sơ ứng viên' }}
+        footer={renderFooter()}
+        body={
+          <CandidateContent>
+            <LeftColumn detail={detail} totalView={totalView} />
 
-        <CandidateContent className="mb-scroll-y">
-          <LeftColumn detail={detail} totalView={totalView} />
-
-          <RightColumn
-            detail={detail}
-            citiesConfig={citiesConfig}
-            jobConfig={jobConfig}
-          />
-        </CandidateContent>
-
-        <ModalFooter>
-          <div className="buy-button">
-            {detail.is_paid ? (
-              <ButtonWrapper>
-                <Button
-                  variant={ButtonVariant.outline}
-                  onClick={toastUnimplementFeature}
-                >
-                  <img
-                    alt=""
-                    src="/icons/message-solid-blue.svg"
-                    width={20}
-                    height={20}
-                  />
-                  <span>Nhắn tin</span>
-                </Button>
-
-                {isMobile && (
-                  <CallButton>
-                    <a href={`tel:${detail.phone}`}>Gọi ngay</a>
-                  </CallButton>
-                )}
-              </ButtonWrapper>
-            ) : (
-              <Button
-                variant={ButtonVariant.solidBlue}
-                onClick={onUnlockCandidate}
-              >
-                <img
-                  alt=""
-                  src="/icons/locked-white.svg"
-                  width={20}
-                  height={20}
-                />
-                <span>Mở khóa hồ sơ</span>
-              </Button>
-            )}
-          </div>
-        </ModalFooter>
-      </CandidateDetailWrapper>
+            <RightColumn
+              detail={detail}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+            />
+          </CandidateContent>
+        }
+      />
 
       {openBuyView && (
         <BuyViewModal
@@ -151,13 +177,14 @@ const ModalDetail = ({
           backButtonTitle="Quay lại hồ sơ"
           successCallback={onReload}
           totalView={totalView}
+          isSubModal
         />
       )}
 
       {openConfirmView && (
         <ConfirmViewModal
           quantity={totalView}
-          onConfirm={viewCandidate}
+          onConfirm={unlockCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
         />

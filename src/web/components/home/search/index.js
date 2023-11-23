@@ -14,11 +14,19 @@ import Link from 'next/link';
 import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
 import { filterServices, searchServices } from '@/services';
+import { useAppContext } from '@/context';
+import { getPopularSearchs } from './data';
 
 const limit = 5;
+const limitForPopularPC = 10;
 
 const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [input, setInput] = useState('');
   const [isHaveInput, setIsHaveInput] = useState(false);
@@ -26,6 +34,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const [listKeyword, setListKeyword] = useState([]);
   const [cityId, setCityId] = useState(0);
   const [districtId, setDistrictId] = useState(0);
+  const [popularSearch, setPopularSearch] = useState([]);
 
   //** Effect */
   useEffect(() => {
@@ -43,6 +52,11 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
     return () => clearTimeout(debouncing);
   }, [input]);
+
+  useEffect(() => {
+    const popular = getPopularSearchs(isMobile ? limit : limitForPopularPC);
+    setPopularSearch(popular);
+  }, [isMobile]);
 
   //** Function */
   const onFocusInput = () => {
@@ -93,6 +107,12 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     }
   };
 
+  const pushClickCreateProfileGA = () => {
+    dataLayer.push({
+      event: 'click_create_profile'
+    });
+  };
+
   return (
     <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
       <HomeSearchContent>
@@ -113,6 +133,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                   setValueInput={setInput}
                   historyListSearch={history}
                   keyListSearch={listKeyword}
+                  popularSearch={popularSearch}
                   setCheck={setCheck}
                   isHaveInput={isHaveInput}
                   isListing={false}
@@ -134,7 +155,11 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
         </FilterWrapper>
 
         <Sologan>
-          <Link href={Resources.pages.createJobseeker} className="slogan">
+          <Link
+            href={Resources.pages.createJobseeker}
+            className="slogan"
+            onClick={pushClickCreateProfileGA}
+          >
             {'"Có hồ sơ - Có việc làm"'}
           </Link>{' '}
           <span className="only-pc">

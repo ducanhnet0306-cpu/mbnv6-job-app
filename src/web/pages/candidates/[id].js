@@ -23,21 +23,20 @@ const Candidate = props => {
 
   const id = router.query.id;
 
-  const [detail, setDetail] = useState(props.detail || {});
+  const [detail, setDetail] = useState({});
 
   useEffect(() => {
-    if (!router.isReady) return;
-
-    if (props.detail && detail.id !== props.detail?.user_id) {
-      setDetail(props.detail);
-    }
-  }, [router]);
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'page_view',
+      page_type: 'Candidate detail',
+      page_platform: 'Web'
+    });
+  }, []);
 
   useEffect(() => {
-    if (authorized) {
-      getDetail(id);
-    }
-  }, [authorized]);
+    getDetail(id);
+  }, [id]);
 
   const getDetail = async id => {
     const resp = await jobseekerServices.getDetail({ id });
@@ -84,22 +83,18 @@ Candidate.config = {
   isBgr: true
 };
 
-Candidate.getInitialProps = async ({ query }) => {
+Candidate.getInitialProps = async () => {
   const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
   const commonConfigTask = getCommonConfig();
-  const getDetailTask = getApiResp(jobseekerServices.getDetail, {
-    id: query.id
-  });
 
-  const [jobConfig, commonConfig, detail] = await Promise.all([
+  const [jobConfig, commonConfig] = await Promise.all([
     jobConfigTask,
-    commonConfigTask,
-    getDetailTask
+    commonConfigTask
   ]);
 
   return {
-    detail,
     menuConfig: commonConfig.config,
+    footer: commonConfig.footer,
     jobConfig,
     citiesConfig: commonConfig.cities
   };

@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ErrorSpan,
   Input,
   InputPlaceholder,
+  StyledInput,
+  SpecialLabel,
   InputWrapper,
-  SpecialLabel
+  SatisfiedRequired
 } from './style';
 import { commonValidations } from '@/utils/validation';
 import PropTypes from 'prop-types';
 import { Controller } from 'react-hook-form';
-import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
 
 const propTypes = {
   item: PropTypes.object,
@@ -34,20 +34,7 @@ const defaultProps = {
 const InputText = props => {
   const { item, errors, onKeyDown, showRequired, control } = props;
 
-  const {
-    state: {
-      user: { self, authorized }
-    }
-  } = useAppContext();
-
   const [focused, setFocused] = useState(false);
-  const [verified, setVerified] = useState(false);
-
-  useEffect(() => {
-    if (item.name === Constant.input_type.phone && self.phone) {
-      setVerified(true);
-    }
-  }, [self]);
 
   const showPlaceholder = value => value !== '' || focused;
 
@@ -60,7 +47,7 @@ const InputText = props => {
   };
 
   return (
-    <>
+    <div>
       {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
 
       <Controller
@@ -69,32 +56,32 @@ const InputText = props => {
         defaultValue=""
         rules={commonValidations(item)}
         render={({ field }) => (
-          <InputWrapper
-            focused={focused}
-            aria-invalid={!!errors[item.name]}
-            id={item.name}
-            className={getDisabled(field.value) && 'disable'}
-          >
-            <InputPlaceholder
-              isShow={showPlaceholder(field.value)}
+          <InputWrapper>
+            <StyledInput
               focused={focused}
+              aria-invalid={!!errors[item.name]}
+              id={item.name}
             >
-              {showPlaceholder(field.value)
-                ? item.placeholder || item.label
-                : item.label}
-              {showRequired && item.is_required && <span>*</span>}
-              {item.name == Constant.input_type.phone && verified && (
-                <span className="verified">Đã xác thực</span>
-              )}
-            </InputPlaceholder>
-            <Input
-              {...field}
-              onBlur={() => setFocused(false)}
-              onFocus={() => setFocused(true)}
-              maxLength={item.max_length}
-              disabled={getDisabled(field.value)}
-              onKeyDown={onKeyDown}
-            />
+              <InputPlaceholder
+                isShow={showPlaceholder(field.value)}
+                focused={focused}
+              >
+                {showPlaceholder(field.value)
+                  ? item.placeholder || item.label
+                  : item.label}
+                {showRequired && item.is_required && <span>*</span>}
+              </InputPlaceholder>
+              <Input
+                {...field}
+                onBlur={() => setFocused(false)}
+                onFocus={() => setFocused(true)}
+                maxLength={item.max_length}
+                disabled={getDisabled(field.value)}
+                onKeyDown={onKeyDown}
+              />
+            </StyledInput>
+
+            {item.satisfiedRequired && <SatisfiedRequired />}
 
             {errors[item.name] && (
               <ErrorSpan>{errors[item.name].message}</ErrorSpan>
@@ -102,7 +89,7 @@ const InputText = props => {
           </InputWrapper>
         )}
       />
-    </>
+    </div>
   );
 };
 

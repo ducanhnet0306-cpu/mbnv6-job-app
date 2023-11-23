@@ -131,12 +131,27 @@ const MobileButton = styled.button`
 `;
 
 export const MessageButton = styled(MobileButton)`
-  color: #0671ca;
   background-color: var(--state-white);
-  order: 1;
+  order: ${props => props.order};
+  position: relative;
+  border-color: var(--default);
+
+  a {
+    color: var(--default);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 
   &::before {
-    content: url('/icons/message.svg');
+    content: url('/icons/chat.svg');
   }
 `;
 
@@ -238,6 +253,7 @@ export const ImageItemWrapper = styled.div`
   /* width: 652px; */
   height: 495px;
   background-color: #ecedef;
+  cursor: zoom-in;
 
   img {
     width: 100%;
@@ -595,5 +611,42 @@ export const ButtonWrapper = styled.div`
         white-space: pre;
       }
     }
+  `}
+`;
+
+export const NoteService = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: #dadcdf;
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 8px;
+
+  div {
+    width: 100%;
+    p {
+      white-space: nowrap;
+      ${device.down.md`
+        font-size: 12px !important;
+      `}
+    }
+  }
+
+  img {
+    width: 80px;
+    height: 80px;
+
+    ${device.down.md`
+      width: 48px;
+      height: 48px;
+    `}
+  }
+
+  ${device.down.md`
+    border-radius: 0px;
+    gap: 4px;
+    padding: 8px;
   `}
 `;

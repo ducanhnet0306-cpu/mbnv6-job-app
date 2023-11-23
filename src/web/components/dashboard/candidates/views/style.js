@@ -5,6 +5,7 @@ export const CandidateMobileViewWrapper = styled.div`
   flex-direction: column;
   gap: 24px;
   padding: 0 12px;
+  margin-bottom: 24px;
 `;
 
 export const CandidateMobileViewItemWrapper = styled.div`
@@ -35,4 +36,24 @@ export const CandidatesContent = styled.div`
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
+`;
+
+export const GoodCandidateBadge = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  background: #084ab9a6;
+  padding: 1px 5px;
+
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+
+  span {
+    font-size: 10px;
+    line-height: 18px;
+    color: #fff;
+  }
 `;

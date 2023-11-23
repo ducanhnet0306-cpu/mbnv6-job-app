@@ -47,6 +47,16 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
   //** Effects */
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'page_view',
+      page_type: 'Profile Employer',
+      page_platform: 'Web',
+      page_category: 'Quản lý ứng viên'
+    });
+  }, []);
+
+  useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
@@ -67,7 +77,35 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     const queryParams = queryString.parse(location.search, {
       parseNumbers: true
     });
-    setParams({ ...temp, ...queryParams });
+
+    const { keyword } = queryString.parse(location.search);
+
+    //** queryParams.status_ids khi chọn 1 opt [Trạng thái] thì type of value là number */
+    //** khi chọn trên 1 opt thì type of value của queryParams.status_ids là Array */
+    //** nếu queryParams.status_ids là number thì sẽ đổi thành Array */
+    if (queryParams.status_ids) {
+      if (typeof queryParams.status_ids == 'number') {
+        setParams({
+          ...temp,
+          ...queryParams,
+          keyword: keyword,
+          status_ids: [queryParams.status_ids]
+        });
+      } else {
+        setParams({
+          ...temp,
+          ...queryParams,
+          keyword: keyword,
+          status_ids: queryParams.status_ids
+        });
+      }
+    } else {
+      setParams({
+        ...temp,
+        ...queryParams,
+        keyword: keyword
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -152,7 +190,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     <>
       <AccountWrapper bgMobileWhite={true}>
         <AccountNavigator
-          title="Hồ sơ ứng viên"
+          title="Quản lý ứng viên"
           btnLeft={true}
           btnRight={btnRight}
           onPrev={onBack}
@@ -172,7 +210,11 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
             <AccountContentMain>
               <PageSectionGap
-                style={{ margin: '0 auto', maxWidth: 1093, width: '100%' }}
+                style={{
+                  margin: '0 auto',
+                  maxWidth: 1093,
+                  width: '100%'
+                }}
               >
                 <CandidatesContent
                   jobConfig={jobConfig}

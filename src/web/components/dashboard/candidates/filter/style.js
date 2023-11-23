@@ -1,4 +1,6 @@
 import { device, size } from '@/styles/break-points';
+import queryString from 'query-string';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 export const CandidatesFilterWrapper = styled.div`
@@ -116,8 +118,18 @@ export const CandidatesFilterAdvance = props => {
     params,
     setParams,
     candidateFilterConfig,
-    handleKeyword
+    handleKeyword,
+    valueInput,
+    setValueInput
   } = props;
+
+  useEffect(() => {
+    const { keyword } = queryString.parse(location.search);
+
+    if (keyword) {
+      setValueInput(keyword);
+    }
+  }, []);
 
   const handleClick = item => {
     setItem(item);
@@ -155,6 +167,11 @@ export const CandidatesFilterAdvance = props => {
     return label;
   };
 
+  const handleChangeInput = e => {
+    handleKeyword(e.target.value);
+    setValueInput(e.target.value);
+  };
+
   return (
     <CandidatesFilterAdvanceWrapper>
       {list.map(item => (
@@ -173,7 +190,8 @@ export const CandidatesFilterAdvance = props => {
       <InputSearchWrapper className="item-filter">
         <Input
           placeholder="Nhập email, số điện thoại"
-          onChange={e => handleKeyword(e.target.value)}
+          onChange={handleChangeInput}
+          value={valueInput}
         />
       </InputSearchWrapper>
     </CandidatesFilterAdvanceWrapper>

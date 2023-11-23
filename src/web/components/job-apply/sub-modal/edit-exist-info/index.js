@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
 import { ModalOptionRecruit } from '../option-recruit';
 import styled from 'styled-components';
-import { InputRender } from '../../info';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { editExistInfoConfig } from '../../data';
 import { CloseIcon, ModalHeader } from '../../style';
-import { jobseekerServices } from '@/services';
-import { toast } from 'react-toastify';
 import Modal from '@/components/common/modal';
+import { Constant } from '@/resources';
+import { InputRender } from '@/components/common/recruit/input-render';
 
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
@@ -58,17 +57,24 @@ const BlockDetail = styled.div`
   }
 `;
 
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
 export const EditExistInfoModal = ({
   onClose,
   jobConfig,
   detail,
   onApply,
   jobseeker,
-  openEditInfo
+  openEditInfo,
+  loading,
+  categoryConfig
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
-  const [loading, setLoading] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [activeNoExperience, setActiveNoExperience] = useState({});
@@ -87,19 +93,41 @@ export const EditExistInfoModal = ({
   const has_experience = watch('has_experience');
 
   useEffect(() => {
+    dataLayer.push({
+      event: 'edit_form_view',
+      post_id: detail.id,
+      post_category: categoryConfig[detail.category_id]?.name || null,
+      post_category2: categoryConfig[detail.subcategory_id]?.name || null,
+      company_id: detail.company_id || null,
+      company_name: detail.company_name || null,
+      salary: detail.price_display,
+      location: detail.location
+    });
+  }, []);
+
+  useEffect(() => {
     if (has_experience?.toString() === 'true') {
-      const noExperienceId = 601;
-      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+      setHiddenFields({
+        ...hiddenFields,
+        experience: [Constant.syscodes.noExperienceId]
+      });
+    } else if (has_experience?.toString() === 'false') {
+      const experiences = jobConfig.experience;
+      setHiddenFields({
+        ...hiddenFields,
+        experience: experiences
+          .filter(e => e.id !== Constant.syscodes.noExperienceId)
+          .map(e => e.id)
+      });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
     }
-  }, [has_experience]);
+  }, [has_experience, jobConfig]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'false') {
-      const noExperienceId = 601;
       setActiveNoExperience({
-        experience: noExperienceId
+        experience: Constant.syscodes.noExperienceId
       });
     } else {
       setActiveNoExperience({
@@ -111,19 +139,6 @@ export const EditExistInfoModal = ({
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
-  };
-
-  const onSaveAndApply = async data => {
-    setLoading(true);
-    const resp = await jobseekerServices.edit(data);
-    setLoading(false);
-    if (resp.success) {
-      toast.success(resp.data.message);
-      onClose();
-      onApply(data);
-    } else {
-      toast.error(resp.error.message);
-    }
   };
 
   return (
@@ -148,35 +163,39 @@ export const EditExistInfoModal = ({
 
             <ModalInputWrapper className="mb-scroll-y">
               <form
-                onSubmit={handleSubmit(onSaveAndApply)}
+                onSubmit={handleSubmit(onApply)}
                 autoComplete="off"
                 id="edit-info"
               >
-                {editExistInfoConfig.map(ele => (
-                  <BlockDetail key={ele.id}>
-                    <h3 className="label">{ele.label}</h3>
+                <Stack>
+                  {editExistInfoConfig.map(ele => (
+                    <BlockDetail key={ele.id}>
+                      <h3 className="label">{ele.label}</h3>
 
-                    {ele.tip && <p className="tip">{ele.tip}</p>}
+                      {ele.tip && <p className="tip">{ele.tip}</p>}
 
-                    {ele.items.map(item => (
-                      <InputRender
-                        key={item.id}
-                        item={item}
-                        errors={errors}
-                        setValue={setValue}
-                        getValues={getValues}
-                        clearErrors={clearErrors}
-                        register={register}
-                        openOptions={openOptions}
-                        jobConfig={jobConfig}
-                        detail={detail}
-                        control={control}
-                        hiddenFields={hiddenFields}
-                        activeNoExperience={activeNoExperience}
-                      />
-                    ))}
-                  </BlockDetail>
-                ))}
+                      <Stack>
+                        {ele.items.map(item => (
+                          <InputRender
+                            key={item.id}
+                            item={item}
+                            errors={errors}
+                            setValue={setValue}
+                            getValues={getValues}
+                            clearErrors={clearErrors}
+                            register={register}
+                            openOptions={openOptions}
+                            jobConfig={jobConfig}
+                            detail={detail}
+                            control={control}
+                            hiddenFields={hiddenFields}
+                            activeNoExperience={activeNoExperience}
+                          />
+                        ))}
+                      </Stack>
+                    </BlockDetail>
+                  ))}
+                </Stack>
               </form>
             </ModalInputWrapper>
             <ModalFooter>
@@ -202,7 +221,7 @@ export const EditExistInfoModal = ({
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
-          maxOption={5}
+          maxOption={itemActive.maxOptions}
         />
       )}
     </>

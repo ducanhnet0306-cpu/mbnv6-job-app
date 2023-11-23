@@ -5,7 +5,11 @@ import { getClassifiedProperties } from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
 import { useRouter } from 'next/router';
-import { classifiedServices, getCommonConfig } from '@/services';
+import {
+  classifiedServices,
+  commonServices,
+  getCommonConfig
+} from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
@@ -17,11 +21,39 @@ const Detail = props => {
   const [detail, setDetail] = useState(props.detail ?? {});
 
   useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'page_view',
+      page_type: 'Job Detail',
+      page_platform: 'Web'
+    });
+  }, []);
+
+  useEffect(() => {
     if (!router.isReady) return;
     if (detail.id !== props.detail.id) {
       setDetail(props.detail);
     }
   }, [router]);
+
+  useEffect(() => {
+    viewJobGA(detail);
+  }, [detail]);
+
+  const viewJobGA = item => {
+    const categoryConfig = props.categoryConfig;
+    const data = {
+      event: 'view_job',
+      post_id: item.id,
+      post_category: categoryConfig[item.category_id]?.name,
+      post_category2: categoryConfig[item.subcategory_id]?.name,
+      company_id: item.company_id || null,
+      company_name: item.company_name || null,
+      salary: item.price_display,
+      location: item.location
+    };
+    dataLayer.push(data);
+  };
 
   const canonical = Resources.url.rootUrl + detail.url;
   const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;
@@ -115,6 +147,7 @@ const Detail = props => {
         detail={detail}
         similars={props.similar.items}
         categoryConfig={props.categoryConfig}
+        citiesConfig={props.citiesConfig}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
@@ -194,7 +227,8 @@ Detail.getInitialProps = async ({ res, query }) => {
       detail,
       menuConfig,
       footer: commonConfig.footer,
-      categoryConfig: commonConfig.categories
+      categoryConfig: commonConfig.categories,
+      citiesConfig: commonConfig.cities
     };
   } else if (resp.error && resp.error.url) {
     redirectUrl = resp.error.url;

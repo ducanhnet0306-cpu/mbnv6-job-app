@@ -15,9 +15,10 @@ import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
-import { useOnClickOutside } from '@/hooks/useOnClickOutside';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 import Notification from '@/components/common/notification';
 import { commonServices, locationServices } from '@/services';
+const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -151,8 +152,24 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  const chatHandler = () => {
+    window.open(`/chatroom/join/0-0`);
+  };
   return (
     <MenuWrapper>
+      {isChatSandbox && (
+        <RightTopbarIcon
+          icon={
+            <img
+              src="/icons/message.svg"
+              width="20px"
+              height="20px"
+              onClick={chatHandler}
+            />
+          }
+        />
+      )}
+
       <RightTopbarIcon
         icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
       />

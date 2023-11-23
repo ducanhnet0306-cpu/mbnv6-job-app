@@ -1,6 +1,9 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
+import Popup, { PopupType } from '@/components/common/popup';
+import { Tooltip } from '@/components/common/recruit/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
+import { useAppContext } from '@/context';
 import { categoryServices } from '@/services';
 import { device } from '@/styles/break-points';
 import { bodyOverflow, removeAccents } from '@/utils/common';
@@ -74,20 +77,15 @@ export const SubModalContent = styled.div`
 `;
 
 const OptionsContent = styled.div`
-  padding: 16px;
+  padding: 16px 16px 0 16px;
   background-color: var(--state-white);
   border-radius: ${props => !props.multiple && '0 0 16px 16px'};
-  margin-bottom: ${props => !props.multiple && '30px'};
 `;
 
 const OptionsWrapper = styled.ul`
   list-style: none;
-  height: calc(556px - 63px);
   overflow-y: auto;
   padding-right: 8px;
-  ${device.down.lg`
-    height: calc(70vh - 100px);
-  `}
   li {
     width: 100%;
     border-bottom: 1px solid var(--cement-lighter);
@@ -131,6 +129,10 @@ const OptionsWrapper = styled.ul`
     border-radius: 8px;
     background-clip: padding-box;
   }
+
+  ${device.up.lg`
+    height: calc(556px - 63px);
+  `}
 `;
 
 const InputWrapper = styled.div`
@@ -173,7 +175,7 @@ export const ListItemWrapper = styled.div`
   justify-content: space-between;
   border-bottom: 1px solid var(--cement-lighter);
   width: 100%;
-  padding: 8px;
+  padding: 16px 0px 16px 0px;
   cursor: pointer;
 
   &:last-child {
@@ -185,8 +187,15 @@ export const ListItemWrapper = styled.div`
   }
 
   &.disabled {
-    pointer-events: ${props =>
-      props.isOverMaxOption || props.isAll ? 'none' : 'all'};
+    pointer-events: ${props => (props.isAll ? 'none' : 'all')};
+  }
+
+  .tool-tip {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
   }
 `;
 
@@ -194,7 +203,7 @@ export const ListItem = styled.div`
   color: var(--cement-darkest);
   font-size: 16px;
   line-height: 22px;
-
+  padding: 4.5px 0 4.5px 0;
   position: relative;
 `;
 
@@ -224,11 +233,20 @@ export const ModalOptionRecruit = props => {
     control,
     maxOption = 0
   } = props;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   let formValue = getValues(itemActive.name);
+  const isOverMaxOption =
+    maxOption > 0 ? formValue?.length >= maxOption : false;
 
   const [options, setOptions] = useState([]);
   const [listFind, setListFind] = useState([]);
   const [hasSearch, setHasSearch] = useState(false);
+  const [isShowTooltip, setIsShowTooltip] = useState(false);
+  const [jobTypeId, setJobTypeId] = useState();
 
   //** Effects */
   useEffect(() => {
@@ -264,6 +282,12 @@ export const ModalOptionRecruit = props => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!active || !isOverMaxOption) {
+      setIsShowTooltip(false);
+    }
+  }, [active, isOverMaxOption]);
+
   //** Functions */
   const onCloseModal = () => {
     setActive(false);
@@ -282,13 +306,18 @@ export const ModalOptionRecruit = props => {
   const onSelect = option => {
     // TODO: Multiple values.
     if (itemActive.multiple) {
-      let newValues = [];
-      if (formValue.includes(option.id)) {
-        newValues = formValue.filter(i => i !== option.id);
+      if (!isOverMaxOption || isActive(option)) {
+        let newValues = [];
+        if (formValue.includes(option.id)) {
+          newValues = formValue.filter(i => i !== option.id);
+        } else {
+          newValues = [...formValue, option.id];
+        }
+        setValue(itemActive.name, newValues);
       } else {
-        newValues = [...formValue, option.id];
+        setIsShowTooltip(true);
+        setJobTypeId(option.id);
       }
-      setValue(itemActive.name, newValues);
     } else {
       setValue(itemActive.name, option.id);
       setActive(false);
@@ -298,30 +327,35 @@ export const ModalOptionRecruit = props => {
 
   const isActive = option => {
     if (itemActive.multiple) {
-      if (formValue?.length <= maxOption) {
-        return formValue?.includes(option.id);
-      } else {
-        return false;
-      }
+      return formValue?.includes(option.id);
     } else {
       return option.id === formValue;
     }
   };
 
-  const isOverMaxOption = formValue?.length >= maxOption;
-
   return (
     <>
-      <SubModalBackdrop active={active} />
-      <SubModalWrapper isSearch={hasSearch} active={active}>
-        <SubModalDialog>
-          <SubModalContent>
-            <ModalHeader
-              label={itemActive.label}
-              onClose={onCloseModal}
-              isAll={true}
-            />
-
+      <Popup
+        open
+        onClose={onCloseModal}
+        scrollBody={false}
+        type={isMobile ? PopupType.subModal : PopupType.center}
+        closeWhenClickOutside={false}
+        isSubModal
+        headerConfig={{ title: itemActive.label }}
+        footer={
+          itemActive.multiple && (
+            <Button
+              type="button"
+              variant={ButtonVariant.solidBlue}
+              onClick={onCloseModal}
+            >
+              Xác nhận
+            </Button>
+          )
+        }
+        body={
+          <>
             <OptionsContent multiple={itemActive.multiple}>
               {hasSearch && (
                 <InputWrapper>
@@ -345,11 +379,16 @@ export const ModalOptionRecruit = props => {
                           isOverMaxOption={isOverMaxOption}
                         >
                           <ListItem>{item.name}</ListItem>
+                          <div className="tool-tip">
+                            {isShowTooltip && item.id == jobTypeId && (
+                              <Tooltip title="Chọn tối đa 5 ngành nghề" />
+                            )}
 
-                          <IconActive
-                            isActive={isActive(item)}
-                            isOverMaxOption={isOverMaxOption}
-                          />
+                            <IconActive
+                              isActive={isActive(item)}
+                              isOverMaxOption={isOverMaxOption}
+                            />
+                          </div>
                         </ListItemWrapper>
                       </>
                     ) : (
@@ -367,21 +406,9 @@ export const ModalOptionRecruit = props => {
                 ))}
               </OptionsWrapper>
             </OptionsContent>
-
-            {itemActive.multiple && (
-              <ModalFooter>
-                <Button
-                  type="button"
-                  variant={ButtonVariant.solidBlue}
-                  onClick={onCloseModal}
-                >
-                  Xác nhận
-                </Button>
-              </ModalFooter>
-            )}
-          </SubModalContent>
-        </SubModalDialog>
-      </SubModalWrapper>
+          </>
+        }
+      />
     </>
   );
 };

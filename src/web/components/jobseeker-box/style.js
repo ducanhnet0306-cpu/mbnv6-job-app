@@ -1,0 +1,167 @@
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
+
+export const Profile = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+export const GoodCandidate = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: fit-content;
+  border-radius: 16px;
+  padding: 4px 8px;
+  background-color: var(--default);
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/satisfied-badge.svg') center no-repeat;
+  }
+
+  .name {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+
+    color: #fff;
+  }
+
+  ${device.down.lg`
+    height: 22px;
+    .name {
+      line-height: 18px;
+    }
+  `}
+`;
+
+export const Content = styled.div`
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0px 2px 4px 0px #00000029;
+  cursor: pointer;
+  min-height: 87px;
+
+  ${props => props.css}
+`;
+
+const ProgressbarWrapper = styled.div`
+  max-width: calc(100% - 145px);
+  width: 100%;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 8px;
+
+  .actived {
+    height: 6px;
+    border-radius: 8px;
+    background-color: #c6cb16;
+    width: ${props => props.percentage + '%'};
+  }
+`;
+export const Progressbar = ({ percentage = 0 }) => (
+  <ProgressbarWrapper percentage={percentage * 100}>
+    <div className="actived"></div>
+  </ProgressbarWrapper>
+);
+
+export const SatisfiedStatus = ({ jobseeker }) => (
+  <>
+    {jobseeker.is_satisfied ? (
+      <GoodCandidate>
+        <span className="icon" />
+        <span className="name">Hồ sơ tốt</span>
+      </GoodCandidate>
+    ) : (
+      <WarningAddField>
+        <div className="text">
+          <span className="icon" />
+          <span className="name">Hồ sơ tốt:</span>
+          <span>Cần {jobseeker.missing_fields} mục</span>
+        </div>
+        <Progressbar percentage={jobseeker.complete_percentage} />
+      </WarningAddField>
+    )}
+  </>
+);
+
+const WarningAddField = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 16px;
+  background-color: #fcff8f;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #000;
+
+  .text {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      background: url('/icons/badge-black.svg') center no-repeat;
+    }
+
+    .name {
+      color: #000;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+  }
+`;
+
+export const CardTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2.title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+
+  .view-button {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+  }
+`;
+
+export const Row = styled.div`
+  display: flex;
+  gap: 32px;
+  overflow: hidden;
+`;
+
+export const RowItem = styled.span`
+  display: flex;
+  gap: 4px;
+  padding: 0 8px;
+  white-space: nowrap;
+  width: 100%;
+
+  span.title {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #717171;
+
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+`;

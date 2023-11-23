@@ -3,7 +3,7 @@ import { createJobseekerConfig } from './data';
 import {
   Content,
   DividerUpload,
-  GroupWrapper,
+  ProcessBarWrapper,
   RequiredTip,
   StepButtonWrapper,
   StepContent,
@@ -12,19 +12,7 @@ import {
   StepWrapper,
   SuccessWrapper
 } from './style';
-import {
-  InputArea,
-  InputEmail,
-  InputItem,
-  InputLocation,
-  InputOption,
-  InputPhone,
-  InputRadio,
-  InputRange,
-  InputText,
-  LocationModal,
-  OptionApi
-} from '../common/recruit';
+import { LocationModal } from '../common/recruit';
 import { Constant, Resources } from '@/resources';
 import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
 import { Button, ButtonVariant } from '../common/form';
@@ -34,18 +22,19 @@ import {
 } from '../job-apply/sub-modal/validate-candidate';
 import { useAppContext } from '@/context';
 import { useForm } from 'react-hook-form';
-import { UploadWithRHF } from '../common';
 import { jobseekerServices } from '@/services';
-import { useCountdown } from '@/hooks/useCountdown';
+import { useCountdown } from '@/hooks/use-countdown';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
 import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
-import Modal from '../common/modal';
-import { device } from '@/styles/break-points';
+import { BackIcon } from '../common/popup/style';
+import styled from 'styled-components';
+import { InputRender } from '../common/recruit/input-render';
+import { UploadAvatar } from './upload-avatar';
 
-const UploadStep = ({ watch, setValue, input, onNext }) => {
+const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
   const avatar = watch(uploadInput.name, '');
 
@@ -58,18 +47,20 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
 
   return (
     <>
-      <Content upload="true">
+      <Content>
         <h3 className="label">{input.label}</h3>
         <p className="tip-upload">{input.tip}</p>
 
-        <UploadWithRHF
+        <UploadAvatar
           setValue={setValue}
           name={uploadInput.name}
-          maxFile={1}
           ref={ref}
+          control={control}
         />
       </Content>
+
       <DividerUpload />
+
       <StepUploadButtonWrapper>
         {avatar ? (
           <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
@@ -92,128 +83,27 @@ const UploadStep = ({ watch, setValue, input, onNext }) => {
   );
 };
 
-const InputGroup = props => {
-  const { item, getValues } = props;
-
-  const checkRenderCondition = () => {
-    let isRender = false;
-    const { field, value } = item.render_condition;
-    const values = getValues();
-    if (values[field] === value) {
-      isRender = true;
-    }
-    return isRender;
-  };
-
-  if (item.render_condition && !checkRenderCondition()) {
-    return null;
-  }
-
-  return (
-    <GroupWrapper>
-      <h3 className="label">{item.label}</h3>
-      {item.items.map(item => (
-        <InputRender
-          key={item.id}
-          item={item}
-          errors={props.errors}
-          setValue={props.setValue}
-          getValues={getValues}
-          clearErrors={props.clearErrors}
-          register={props.register}
-          openOptions={props.openOptions}
-          control={props.control}
-          jobConfig={props.jobConfig}
-          hiddenFields={props.hiddenFields}
-        />
-      ))}
-    </GroupWrapper>
-  );
-};
-
-const InputRender = props => {
-  const { item, jobConfig, getValues } = props;
-
-  const valueForm = getValues(item.name);
-  const [inputValue, setInputValue] = useState('');
-
-  useEffect(() => {
-    if (valueForm) {
-      getValue(valueForm);
-    }
-  }, [valueForm]);
-
-  const getValue = data => {
-    if (
-      item.input_type == Constant.input_type.option ||
-      item.input_type == Constant.input_type.select
-    ) {
-      let valueFind;
-      if (item.name == Constant.input_name.birth_year) {
-        valueFind = item.options.find(ele => ele.id == data);
-      } else {
-        valueFind = jobConfig[item.name]?.find(ele => ele.id == data);
-      }
-      setInputValue(valueFind && valueFind.name);
-    } else if (item.input_type === 'group') {
-    } else {
-      setInputValue(data);
-    }
-  };
-
-  return (
-    <>
-      {
-        {
-          text: (
-            <InputText
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          option: (
-            <InputOption
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-              valueForm={valueForm}
-            />
-          ),
-          item: <InputItem {...props} />,
-          textarea: (
-            <InputArea
-              {...props}
-              inputValue={inputValue}
-              setInputValue={setInputValue}
-            />
-          ),
-          phone: <InputPhone {...props} valueForm={valueForm} />,
-          email: <InputEmail {...props} valueForm={valueForm} />,
-          option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} {...item} control={props.control} />,
-          radio: <InputRadio {...item} {...props} />,
-          location: (
-            <InputLocation
-              {...props}
-              valueForm={valueForm}
-              inputValue={inputValue}
-            />
-          ),
-          group: <InputGroup {...props} />
-        }[item.input_type]
-      }
-    </>
-  );
-};
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
 
 const formId = 'create-jobseeker';
+const STEP = {
+  INFORMATION: 0,
+  JOB: 1,
+  EXPERIENCE: 2,
+  IMAGE: 3,
+  CONTACT: 4
+};
+const STEP_COUNT = Object.keys(STEP).length;
+
 const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self },
-      common: { isMobile }
+      user: { self, jobseeker }
     },
     dispatch
   } = useAppContext();
@@ -227,6 +117,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     control,
     trigger,
     watch,
+    setError,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
@@ -239,27 +130,46 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const [hiddenFields, setHiddenFields] = useState({});
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
-  const [jobseeker, setJobseeker] = useState(null);
   const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
   const [activeNoExperience, setActiveNoExperience] = useState({});
   const [openLocation, setOpenLocation] = useState(false);
 
   const has_experience = watch('has_experience');
+  const experience = watch('experience');
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
-      const noExperienceId = 601;
-      setHiddenFields({ ...hiddenFields, experience: [noExperienceId] });
+      setHiddenFields({
+        ...hiddenFields,
+        experience: [Constant.syscodes.noExperienceId]
+      });
+    } else if (has_experience?.toString() === 'false') {
+      const experiences = jobConfig.experience;
+      setHiddenFields({
+        ...hiddenFields,
+        experience: experiences
+          .filter(e => e.id !== Constant.syscodes.noExperienceId)
+          .map(e => e.id)
+      });
     } else {
       setHiddenFields({ ...hiddenFields, experience: [] });
     }
-  }, [has_experience]);
+  }, [has_experience, jobConfig]);
+
+  useEffect(() => {
+    if (experience) {
+      if (experience === Constant.syscodes.noExperienceId) {
+        setValue('has_experience', false);
+      } else {
+        setValue('has_experience', true);
+      }
+    }
+  }, [experience]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'false') {
-      const noExperienceId = 601;
       setActiveNoExperience({
-        experience: noExperienceId
+        experience: Constant.syscodes.noExperienceId
       });
     } else {
       setActiveNoExperience({
@@ -269,18 +179,10 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   }, [has_experience]);
 
   useEffect(() => {
-    if (self) {
-      getJobseeker();
-    }
-  }, [self]);
-
-  const getJobseeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success && resp.data) {
-      setJobseeker(resp.data);
+    if (jobseeker) {
       setOpenConfirmEditInfo(true);
     }
-  };
+  }, [jobseeker]);
 
   const openOptions = item => {
     setItemActive(item);
@@ -312,6 +214,10 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     }
 
     if (resp.success) {
+      dataLayer.push({
+        event: 'create_profile_success'
+      });
+
       setAddSuccess(true);
       resetCounter(3);
 
@@ -326,6 +232,12 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   const onNext = () => {
     if (step < createJobseekerConfig.length - 1) {
       setStep(step + 1);
+    }
+  };
+
+  const onBack = () => {
+    if (step > STEP.INFORMATION) {
+      setStep(step - 1);
     }
   };
 
@@ -392,34 +304,51 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
     step < createJobseekerConfig.length - 1 && stepConfig.showNextButton;
   const showSubmit = step === createJobseekerConfig.length - 1;
 
+  const isUpload = stepConfig.type === 'upload';
+
+  const renderProcess = () => {
+    const result = [];
+
+    for (let i = 0; i < STEP_COUNT; i++) {
+      const className = 'step-item' + (i <= step ? ' active' : '');
+      result.push(<span key={i} className={className} />);
+    }
+
+    return result;
+  };
+
   return (
     <StepWrapper>
       <StepContentWrapper>
+        <ModalHeader>
+          {step > STEP.INFORMATION && <BackIcon onClick={onBack} />}
+          <h6>Tạo hồ sơ</h6>
+          <CloseIcon onClick={() => router.back()} />
+        </ModalHeader>
+
         <StepContent>
-          <ModalHeader>
-            <span />
-            <h6>Tạo hồ sơ</h6>
-            {isMobile ? (
-              <CloseIcon onClick={() => router.back()} />
-            ) : (
-              <div></div>
-            )}
-          </ModalHeader>
-          {stepConfig.id === 1 ? (
-            <p className="step-tip">{stepConfig.tip}</p>
-          ) : null}
+          <ProcessBarWrapper>
+            <div className="step-name">
+              <span>Bước {step + 1}</span>
+            </div>
+
+            <div className="steps">{renderProcess()}</div>
+          </ProcessBarWrapper>
+
+          {stepConfig.tip && <p className="step-tip">{stepConfig.tip}</p>}
 
           <form
             onSubmit={handleSubmit(onSubmit)}
             autoComplete="off"
             id={formId}
           >
-            {stepConfig.type === 'upload' ? (
+            {isUpload ? (
               <UploadStep
                 watch={watch}
                 setValue={setValue}
                 input={stepConfig.input}
                 onNext={onNext}
+                control={control}
               />
             ) : (
               <Content>
@@ -428,25 +357,28 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
                   <p className="tip">{stepConfig.input.tip}</p>
                 )}
 
-                {stepConfig.input.items.map(item => (
-                  <InputRender
-                    key={item.id}
-                    item={item}
-                    errors={errors}
-                    setValue={setValue}
-                    getValues={getValues}
-                    clearErrors={clearErrors}
-                    register={register}
-                    openOptions={openOptions}
-                    control={control}
-                    jobConfig={jobConfig}
-                    openValidate={openValidate}
-                    hiddenFields={hiddenFields}
-                    activeNoExperience={activeNoExperience}
-                    citiesConfig={citiesConfig}
-                    onOpenLocation={onOpenLocation}
-                  />
-                ))}
+                <Stack>
+                  {stepConfig.input.items.map(item => (
+                    <InputRender
+                      key={item.id}
+                      item={item}
+                      errors={errors}
+                      setValue={setValue}
+                      getValues={getValues}
+                      clearErrors={clearErrors}
+                      register={register}
+                      openOptions={openOptions}
+                      control={control}
+                      setError={setError}
+                      jobConfig={jobConfig}
+                      openValidate={openValidate}
+                      hiddenFields={hiddenFields}
+                      activeNoExperience={activeNoExperience}
+                      citiesConfig={citiesConfig}
+                      onOpenLocation={onOpenLocation}
+                    />
+                  ))}
+                </Stack>
               </Content>
             )}
           </form>
@@ -459,8 +391,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           )}
         </StepContent>
 
-        {/* cheat has footer. */}
-        {!(stepConfig.hasFooter === false) && (
+        {!isUpload && (
           <StepButtonWrapper>
             {showNext && (
               <Button
@@ -493,33 +424,20 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           getValues={getValues}
           clearErrors={clearErrors}
           itemActive={itemActive}
-          maxOption={5}
+          maxOption={itemActive.maxOptions}
         />
       )}
 
       {openLocation && (
-        <Modal
+        <LocationModal
+          citiesConfig={citiesConfig}
+          setOpenCity={setOpenLocation}
+          item={itemActive}
+          control={control}
+          setValue={setValue}
+          getValues={getValues}
+          onClose={() => setOpenLocation(false)}
           isActive={openLocation}
-          isActiveSubModal={openLocation}
-          setActive={setOpenLocation}
-          mobileFull
-          cssBody={`
-            ${device.up.sm`
-              max-width: 522px;
-            `}
-          `}
-          closeWhenClickOutside={false}
-          renderContent={() => (
-            <LocationModal
-              citiesConfig={citiesConfig}
-              setOpenCity={setOpenLocation}
-              item={itemActive}
-              control={control}
-              setValue={setValue}
-              getValues={getValues}
-              onClose={() => setOpenLocation(false)}
-            />
-          )}
         />
       )}
 
@@ -534,6 +452,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
           setDataAddPassword={onSetDataAddPassword}
           self={self}
           dispatch={dispatch}
+          successToast="Thêm số điện thoại thành công"
         />
       )}
 

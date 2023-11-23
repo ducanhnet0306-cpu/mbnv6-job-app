@@ -11,7 +11,8 @@ import {
   getApiResp,
   getCommonConfig,
   jobseekerServices,
-  recruiterServices
+  recruiterServices,
+  seoServices
 } from 'services';
 import SlickStyle from '@/styles/slick';
 import Banner from '@/components/home/banner';
@@ -24,6 +25,9 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
+import { useEffect } from 'react';
+import Meta from '@/components/common/seo/meta';
+import SEO from '@/components/common/seo';
 
 const Home = props => {
   const {
@@ -36,14 +40,26 @@ const Home = props => {
     recruiters,
     citiesConfig,
     jobConfig,
-    categoryConfig
+    categoryConfig,
+    seo
   } = props;
 
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
 
+  useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'page_view',
+      page_type: 'Home',
+      page_platform: 'Web'
+    });
+  }, []);
+
   return (
     <>
+      <Meta {...seo} />
+
       <SlickStyle />
 
       <HomeSearch
@@ -107,6 +123,8 @@ const Home = props => {
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} /> */}
+
+      <SEO data={seo} />
     </>
   );
 };
@@ -163,6 +181,7 @@ Home.getInitialProps = async () => {
     limit: 7
   });
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
+  const seoTask = getApiResp(seoServices.getHomeSeo, null);
 
   const [
     commonConfig,
@@ -173,7 +192,8 @@ Home.getInitialProps = async () => {
     latestJobs,
     potentialCandidates,
     recruiters,
-    jobConfig
+    jobConfig,
+    seo
   ] = await Promise.all([
     commonConfigTask,
     filterValuesTask,
@@ -183,7 +203,8 @@ Home.getInitialProps = async () => {
     latestJobTask,
     potentialCandidateTask,
     recruiterTask,
-    jobConfigTask
+    jobConfigTask,
+    seoTask
   ]);
 
   const menuConfig = commonConfig.config;
@@ -202,7 +223,8 @@ Home.getInitialProps = async () => {
     urgentJobs,
     latestJobs,
     potentialCandidates,
-    recruiters
+    recruiters,
+    seo
   };
 };
 

@@ -1,15 +1,19 @@
 import styled, { css } from 'styled-components';
 import { Resources } from '@/resources';
 import {
+  formatDate,
+  getCandidateLocationDetail,
   getCandidateStatus,
   numberWithDots,
-  salaryFormat,
+  readSalary,
   toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
+import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
+import { Cover } from '../listing/style';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -46,6 +50,7 @@ const LeftColumnWrapper = styled.div`
 export const ButtonWrapper = styled.div`
   display: flex;
   gap: 8px;
+  width: 100%;
 `;
 
 const ProfileWrapper = styled.div`
@@ -74,7 +79,6 @@ const ProfileContent = styled.div`
   img.avatar {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
   }
 `;
 
@@ -82,11 +86,17 @@ const ProfileDetail = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: calc(100% - 88px);
 
   h3.full-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
     text-align: left;
     font-size: 14px;
     line-height: 21px;
+    font-weight: 700;
   }
 `;
 
@@ -184,11 +194,11 @@ const DateItem = styled.div`
   }
 
   &.updated .icon {
-    background: url('/icons/clock.svg') center no-repeat;
+    background: url('/icons/clock-fill.svg') center no-repeat;
   }
 
   &.view .icon {
-    background: url('/icons/eye-grey.svg') center no-repeat;
+    background: url('/icons/eye-fill.svg') center no-repeat;
   }
 `;
 
@@ -415,12 +425,22 @@ export const LeftColumn = ({ detail, totalView }) => {
     <LeftColumnWrapper>
       <ProfileWrapper>
         <ProfileContent>
-          <img className="avatar" alt="avatar" src={avatar} />
+          <Cover>
+            <img className="avatar" alt="avatar" src={avatar} />
+
+            {detail.is_satisfied && (
+              <GoodCandidateBadge>
+                <img src="/icons/good-candidate.svg" />
+                <span className="name">Hồ sơ tốt</span>
+              </GoodCandidateBadge>
+            )}
+          </Cover>
 
           <ProfileDetail>
             <h3 className="full-name">{detail.full_name}</h3>
-            <BadgeWrapper>
-              {detail.is_ready && (
+
+            {detail.is_ready && (
+              <BadgeWrapper>
                 <JobStatus
                   icon={candidateStatus.icon}
                   color={candidateStatus.color}
@@ -428,44 +448,23 @@ export const LeftColumn = ({ detail, totalView }) => {
                   <span className="icon" />
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
-              )}
-
-              {detail.is_satisfied && (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
-              )}
-            </BadgeWrapper>
-
-            {!isMobile && (
-              <DateWrapper>
-                <DateItem className="updated">
-                  <span className="icon" />
-                  <span className="title">{toVnDate(detail.updated)}</span>
-                </DateItem>
-                <DateItem className="view">
-                  <span className="icon" />
-                  <span className="title">
-                    {numberWithDots(detail.view || 0)}
-                  </span>
-                </DateItem>
-              </DateWrapper>
+              </BadgeWrapper>
             )}
+
+            <DateWrapper>
+              <DateItem className="updated">
+                <span className="icon" />
+                <span className="title">{toVnDate(detail.updated)}</span>
+              </DateItem>
+              <DateItem className="view">
+                <span className="icon" />
+                <span className="title">
+                  {numberWithDots(detail.view || 0)}
+                </span>
+              </DateItem>
+            </DateWrapper>
           </ProfileDetail>
         </ProfileContent>
-        {isMobile && (
-          <DateWrapper>
-            <DateItem className="updated">
-              <span className="icon" />
-              <span className="title">{toVnDate(detail.updated)}</span>
-            </DateItem>
-            <DateItem className="view">
-              <span className="icon" />
-              <span className="title">{numberWithDots(detail.view || 0)}</span>
-            </DateItem>
-          </DateWrapper>
-        )}
       </ProfileWrapper>
 
       <ContactWrapper>
@@ -487,8 +486,12 @@ export const LeftColumn = ({ detail, totalView }) => {
             onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
           />
 
-          {totalView > 0 && (
-            <TotalView>* Bạn đang có {totalView} lượt xem hồ sơ</TotalView>
+          {!detail.is_paid && (
+            <>
+              {totalView > 0 && (
+                <TotalView>* Bạn đang có {totalView} lượt xem hồ sơ</TotalView>
+              )}
+            </>
           )}
         </ContactContent>
       </ContactWrapper>
@@ -653,9 +656,6 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
   const jobTypes =
     detail.job_types?.map(i => getJobConfigValue('job_types', i)) || [];
 
-  const getLocation = id => citiesConfig[id]?.name || '';
-  const locations = detail.locations?.map(l => getLocation(l)) || [];
-
   const gender = getJobConfigValue('gender', detail.gender);
   const education = getJobConfigValue('education', detail.education);
 
@@ -664,11 +664,13 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     detail.contract_type
   );
 
+  let benefits = [];
+  if (Array.isArray(detail.benefit_ids)) {
+    benefits = detail.benefit_ids.map(b => getJobConfigValue('benefits', b));
+  }
+
   const showBenefit =
-    constract_type ||
-    detail.min_salary > 0 ||
-    detail.max_salary > 0 ||
-    detail.benefits;
+    constract_type || detail.salary > 0 || benefits.length > 0;
 
   const experience = getJobConfigValue('experience', detail.experience);
   const old_position = getJobConfigValue(
@@ -704,8 +706,14 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
             <TextDisplay label="Trình độ học vấn" value={education} />
           )}
 
-          {locations.length > 0 && (
-            <TagDisplay label="Khu vực muốn làm việc" values={locations} />
+          {detail.locations?.length > 0 && (
+            <TagDisplay
+              label="Khu vực muốn làm việc"
+              values={getCandidateLocationDetail(
+                detail.locations,
+                citiesConfig
+              )}
+            />
           )}
 
           <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
@@ -723,17 +731,17 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
               <TextDisplay label="Loại hình công việc" value={constract_type} />
             )}
 
-            {(detail.min_salary > 0 || detail.max_salary > 0) && (
+            {detail.salary > 0 && (
               <TextDisplay
                 label="Mức lương mong muốn"
-                value={salaryFormat(detail.min_salary, detail.max_salary)}
+                value={readSalary(detail.salary)}
               />
             )}
 
-            {detail.benefits && (
+            {benefits.length > 0 && (
               <TextDisplay
                 label="Quyền lợi mong muốn"
-                value={detail.benefits}
+                value={benefits.join(', ')}
               />
             )}
           </RightColumnContent>
@@ -757,20 +765,43 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
             {detail.has_experience && (
               <>
-                {detail.old_company && (
-                  <CompanyName>{detail.old_company}</CompanyName>
-                )}
+                {detail.experiences &&
+                  detail.experiences.map((item, index) => (
+                    <Fragment key={index}>
+                      {item.company_name && (
+                        <CompanyName>
+                          {index + 1}. {item.company_name}
+                        </CompanyName>
+                      )}
 
-                {old_position && (
-                  <TextDisplay label="Chức vụ" value={old_position} />
-                )}
+                      {(item.start_date || item.end_date) && (
+                        <TextDisplay
+                          label="Thời gian làm việc"
+                          value={`${formatDate(
+                            item.start_date,
+                            'MM/yyyy'
+                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
+                        />
+                      )}
 
-                {detail.old_job_description && (
-                  <TextDisplay
-                    label="Công việc phụ trách chính"
-                    value={detail.old_job_description}
-                  />
-                )}
+                      {item.position && (
+                        <TextDisplay
+                          label="Chức vụ"
+                          value={getJobConfigValue(
+                            'jobseeker_position',
+                            item.position
+                          )}
+                        />
+                      )}
+
+                      {item.description && (
+                        <TextDisplay
+                          label="Công việc phụ trách chính"
+                          value={item.description}
+                        />
+                      )}
+                    </Fragment>
+                  ))}
               </>
             )}
           </RightColumnContent>

@@ -11,8 +11,8 @@ import {
 } from 'components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { useCountdown } from 'hooks/useCountdown';
-import { otpServices, userServices } from '@/services';
+import { useCountdown } from '@/hooks/use-countdown';
+import { jobseekerServices, otpServices, userServices } from '@/services';
 import { CloseIcon, ModalHeader } from '../style';
 import { numberOnly } from '@/utils/common';
 import { storage } from '@/browser/storage';
@@ -154,18 +154,6 @@ const BackIcon = styled.button`
   height: 24px;
 `;
 
-const MessageWrapper = styled.div`
-  p {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #ffffff;
-  }
-  span {
-    font-weight: 700;
-  }
-`;
-
 const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
   const {
     register,
@@ -230,17 +218,6 @@ const verifyPhoneSteps = {
   }
 };
 
-const MessageAddPhoneSuccess = () => {
-  return (
-    <MessageWrapper>
-      <p>Thêm số điện thoại thành công</p>
-      <p>
-        <span>{`"Ứng tuyển"`} </span>để gửi hồ sơ tới nhà tuyển dụng
-      </p>
-    </MessageWrapper>
-  );
-};
-
 const RenderPhone = ({
   item,
   moveBack,
@@ -248,7 +225,8 @@ const RenderPhone = ({
   setDataAddPassword,
   clearErrorsForm,
   self,
-  dispatch
+  dispatch,
+  successToast
 }) => {
   const {
     register,
@@ -277,6 +255,7 @@ const RenderPhone = ({
   const onLoginSuccess = token => {
     storage.setCache(Constant.storageKey.token, token);
     getSelf();
+    getJobSeeker();
   };
 
   const getSelf = async () => {
@@ -286,7 +265,21 @@ const RenderPhone = ({
     }
   };
 
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
+    }
+  };
+
   const checkPhoneExist = async phone => {
+    dataLayer.push({
+      event: 'verified_phone_number'
+    });
+
     setDisableButton(true);
 
     const resp = await userServices.checkPhoneExist({ phone });
@@ -296,10 +289,20 @@ const RenderPhone = ({
      * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
      */
     if (resp.success) {
-      if (self && resp.data) {
-        setError('phone', {
-          message: 'Số điện thoại đã có hồ sơ, vui lòng dùng số khác'
-        });
+      if (self) {
+        // Chưa có sđt (oauth) + input.phone chưa tồn tại -> thêm sđt.
+        if (!self.phone && !resp.data) {
+          sendOtp(phone, resp.data);
+          setIsCandidate(resp.data);
+        } else {
+          dataLayer.push({
+            event: 'verified_phone_number_error'
+          });
+
+          setError('phone', {
+            message: 'Số điện thoại đã có hồ sơ, vui lòng dùng số khác'
+          });
+        }
       } else {
         sendOtp(phone, resp.data);
         setIsCandidate(resp.data);
@@ -371,7 +374,9 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
-      toast.success(<MessageAddPhoneSuccess />);
+      if (successToast) {
+        toast.success(successToast);
+      }
       setValueForm(item.name, data.phone);
       clearErrorsForm(item.name);
       await getSelf();
@@ -392,7 +397,9 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
-      toast.success(<MessageAddPhoneSuccess />);
+      if (successToast) {
+        toast.success(successToast);
+      }
       setTriggerCaptcha(true);
       setValueForm(item.name, data.phone);
       onLoginSuccess(resp.data.access_token);
@@ -513,18 +520,17 @@ const RenderPhone = ({
   );
 };
 
-export const AddPhoneModal = props => {
-  const {
-    active,
-    setActive,
-    item,
-    setValueForm,
-    setDataAddPassword,
-    clearErrorsForm,
-    self,
-    dispatch
-  } = props;
-
+export const AddPhoneModal = ({
+  active,
+  setActive,
+  item,
+  setValueForm,
+  setDataAddPassword,
+  clearErrorsForm,
+  self,
+  dispatch,
+  successToast
+}) => {
   return (
     <>
       <SubModalBackDrop active={active} />
@@ -538,6 +544,7 @@ export const AddPhoneModal = props => {
             clearErrorsForm={clearErrorsForm}
             self={self}
             dispatch={dispatch}
+            successToast={successToast}
           />
         </SubModalDialog>
       </SubModalWrapper>

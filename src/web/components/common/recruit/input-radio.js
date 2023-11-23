@@ -6,7 +6,6 @@ const RadioWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
 `;
 
 const Label = styled.span`
@@ -48,16 +47,9 @@ const Radio = styled.input.attrs({ type: 'radio' })`
   }
 `;
 
-const InputRadio = ({
-  label,
-  name,
-  control,
-  options,
-  errors,
-  register,
-  is_required,
-  message
-}) => {
+const InputRadio = ({ item, control, errors, register }) => {
+  const { label, name, is_required, message, options } = item;
+
   const onChange = (field, option) => {
     if (option.hasOwnProperty('value')) {
       field.onChange(option.value);

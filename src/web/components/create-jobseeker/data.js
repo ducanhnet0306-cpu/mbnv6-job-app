@@ -73,7 +73,8 @@ export const createJobseekerConfig = [
             name: 'job_types'
           },
           message: 'ngành nghề bạn quan tâm',
-          multiple: true
+          multiple: true,
+          maxOptions: 5
         },
         {
           id: 3,
@@ -97,23 +98,24 @@ export const createJobseekerConfig = [
         },
         {
           id: 4,
-          label: 'Mức lương kỳ vọng là? (theo tháng)',
-          input_type: 'range',
+          specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
+          label: 'Lương kỳ vọng',
+          input_type: 'number',
           is_required: false,
-          name: 'salary',
-          from: { name: 'min_salary', label: 'Từ' },
-          to: { name: 'max_salary', label: 'Đến' },
-          message: 'Lương tối thiểu phải nhỏ hơn lương tối đa'
+          name: 'salary'
         },
         {
           id: 5,
           specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
           label: 'Các quyền lợi mong muốn',
-          input_type: 'text',
-          is_required: false,
-          name: 'benefits',
-          max_length: '500',
-          is_max_length: true
+          input_type: 'option_api',
+          is_required: true,
+          name: 'benefit_ids',
+          multiple: true,
+          dataSources: {
+            from: Constant.dataSources.job_config,
+            name: 'benefits'
+          }
         },
         {
           id: 6,
@@ -177,7 +179,7 @@ export const createJobseekerConfig = [
           specialLabel: 'Mô tả năng lực bản thân',
           label: 'Mô tả thêm',
           input_type: 'textarea',
-          is_required: false,
+          is_required: true,
           name: 'skills',
           max_length: 2000,
           is_max_length: true
@@ -185,6 +187,7 @@ export const createJobseekerConfig = [
         {
           id: 2,
           input_type: 'group',
+          name: 'experiences',
           label: 'Mô tả việc làm cũ',
           render_condition: { field: 'has_experience', value: true },
           items: [
@@ -193,16 +196,32 @@ export const createJobseekerConfig = [
               label: 'Tên nơi làm việc cũ',
               input_type: 'text',
               is_required: false,
-              name: 'old_company',
+              name: 'company_name',
               max_length: '150',
               is_max_length: true
             },
             {
+              id: 24,
+              input_type: 'date_range',
+              is_required: false,
+              name: 'date_range',
+              start_date: {
+                name: 'start_date',
+                label: 'Ngày bắt đầu',
+                maxLength: 7
+              },
+              end_date: {
+                name: 'end_date',
+                label: 'Ngày kết thúc',
+                maxLength: 7
+              }
+            },
+            {
               id: 22,
-              label: 'Chức vụ ',
+              label: 'Chức vụ(nếu có)',
               input_type: 'option_api',
               is_required: false,
-              name: 'old_position',
+              name: 'position',
               dataSources: {
                 from: Constant.dataSources.job_config,
                 name: 'jobseeker_position'
@@ -214,7 +233,7 @@ export const createJobseekerConfig = [
               label: 'Bạn phụ trách gì ở công việc này?',
               input_type: 'text',
               is_required: false,
-              name: 'old_job_description',
+              name: 'description',
               max_length: '200',
               is_max_length: true
             }

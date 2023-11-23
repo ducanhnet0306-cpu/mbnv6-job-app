@@ -7,7 +7,7 @@ import ChatSupport from './footer/chat-support';
 import { useAppContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
 import { storage } from '@/browser/storage';
-import { userServices } from '@/services';
+import { jobseekerServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
@@ -43,14 +43,26 @@ export const defaultLayout = {
 };
 
 const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
-  const { dispatch } = useAppContext();
+  const {
+    state: {
+      user: { authorized }
+    },
+    dispatch
+  } = useAppContext();
   const router = useRouter();
 
   function handleResize() {
+    setAppHeight();
     const size = { width: window.innerWidth, height: window.innerHeight };
     const isMobile = size.width < Constant.layout.width.lg;
     setIsMobile(isMobile);
   }
+
+  /** App height cho mobile (trừ đi browser nav). */
+  const setAppHeight = () => {
+    const doc = document.documentElement;
+    doc.style.setProperty('--app-height', `${window.innerHeight}px`);
+  };
 
   const setIsMobile = isMobile =>
     dispatch({ type: commonAction.RESIZE, payload: { isMobile } });
@@ -58,13 +70,14 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   useEffect(() => {
     const isMobile = window.innerWidth < Constant.layout.width.lg;
     setIsMobile(isMobile);
+    setAppHeight();
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
-    if (router) {
+    if (router.isReady) {
       const { key } = router.query;
       if (key) {
         checkLogin(key);
@@ -72,7 +85,7 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         validToken();
       }
     }
-  }, []);
+  }, [router.isReady]);
 
   const checkLogin = async tokenKey => {
     const resp = await userServices.getToken({ request_id: tokenKey });
@@ -95,10 +108,22 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
       });
+
+      getJobSeeker();
     } else {
       if (config.auth) {
         router.push(Resources.mbnPages.login(router.asPath));
       }
+    }
+  };
+
+  const getJobSeeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
     }
   };
 
@@ -114,7 +139,7 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         menuConfig={menuConfig}
         filterValues={filterValues}
       />
-      {children}
+      {config.auth && !authorized ? null : children}
       {config.footer ? memoizedFooter : null}
       <Toast />
       <ChatSupport />

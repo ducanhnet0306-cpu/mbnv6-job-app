@@ -1,12 +1,16 @@
 import { Resources } from '@/resources';
 import {
-  JobseekerInfo,
+  Avatar,
+  CardTitle,
+  JobseekerHeader,
+  JobseekerWrapper,
   MenuGroup,
+  NoProfile,
   PersonalButtons,
   PersonalInfoDefaultWapper
 } from './style';
-import { useEffect, useState } from 'react';
-import { jobseekerServices } from '@/services';
+import { JobseekerBox } from '@/components/jobseeker-box';
+import { useAppContext } from '@/context';
 
 export const JobseekerCard = ({
   authorized,
@@ -14,32 +18,40 @@ export const JobseekerCard = ({
   jobConfig,
   citiesConfig
 }) => {
-  const [jobseeker, setJobseeker] = useState(null);
-
-  useEffect(() => {
-    if (authorized) {
-      getJobseeker();
+  const {
+    state: {
+      user: { jobseeker }
     }
-  }, [authorized]);
+  } = useAppContext();
 
-  const getJobseeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success && resp.data) {
-      setJobseeker(resp.data);
-    }
-  };
+  const avatar = self?.image_url || Resources.images.defaultAvatar;
 
   return (
-    <div>
-      {authorized ? (
-        <JobseekerInfo
-          self={self}
-          jobseeker={jobseeker}
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-        />
-      ) : (
-        <>
+    <JobseekerWrapper auth={authorized}>
+      {authorized && (
+        <JobseekerHeader>
+          <Avatar src={avatar} alt="avatar" />
+          <span className="full-name">{self?.full_name || self?.phone}</span>
+        </JobseekerHeader>
+      )}
+
+      <JobseekerBox
+        self={self}
+        jobseeker={jobseeker}
+        jobConfig={jobConfig}
+        citiesConfig={citiesConfig}
+        authorized={authorized}
+        contentStyle={authorized ? null : { borderRadius: 0 }}
+        noneJobseekerContent={
+          <>
+            <CardTitle>
+              <h2 className="title">Hồ sơ của tôi</h2>
+              <span className="view-button" />
+            </CardTitle>
+            <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
+          </>
+        }
+        unauthorizedContent={
           <PersonalInfoDefaultWapper>
             <img
               width={80}
@@ -49,9 +61,9 @@ export const JobseekerCard = ({
             />
             <PersonalButtons />
           </PersonalInfoDefaultWapper>
-        </>
-      )}
-    </div>
+        }
+      />
+    </JobseekerWrapper>
   );
 };
 

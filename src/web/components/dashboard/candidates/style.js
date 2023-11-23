@@ -2,7 +2,7 @@ import {
   GoodCandidate,
   JobStatus
 } from '@/components/common/jobseeker/profile/style';
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
@@ -169,25 +169,42 @@ export const CandidateInfoWrapper = styled.div`
   width: 100%;
   display: flex;
   gap: 8px;
-  max-width: 320px;
 `;
 
 export const ImageWrapper = styled.div`
   width: 80px;
   height: 80px;
-  border-radius: 50%;
+  position: relative;
+
+  img.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  ${device.down.lg`
+    img.avatar {
+      border-radius: 4px;
+    }
+  `}
 `;
 
 export const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: calc(100% - 88px);
 `;
 
 export const FullName = styled.div`
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 export const BadgeWrapper = styled.div`
@@ -459,7 +476,8 @@ export const PaginationWrapper = styled.div`
   margin-top: 24px;
   ${device.down.lg`
     text-align: center;
-    margin-bottom: 84px;
+    margin-bottom: 24px;
+    margin-top: 0;
   `}
 `;
 
@@ -472,13 +490,6 @@ export const Badge = ({ item }) => {
           <span className="icon"></span>
           <span className="name">{candidateStatus.name}</span>
         </JobStatus>
-      )}
-
-      {item?.is_satisfied && (
-        <GoodCandidate>
-          <span className="icon"></span>
-          <span className="name">Hồ sơ tốt</span>
-        </GoodCandidate>
       )}
     </BadgeWrapper>
   );
@@ -508,7 +519,7 @@ export const Status = ({ item }) => {
       {item.is_read && item.status_id == 1 ? (
         <StatusUndefined>
           <IconPlus />
-          <span>Chưa xác định</span>
+          <span>Thêm trạng trái</span>
         </StatusUndefined>
       ) : (
         <StatusContent

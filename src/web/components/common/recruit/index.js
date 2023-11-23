@@ -1,7 +1,6 @@
 export * from './input-text';
 export * from './input-option';
 export * from './input-item';
-export * from './input-disable';
 export * from './input-textarea';
 export * from './input-validate';
 export * from './option-api';
@@ -10,3 +9,5 @@ export * from './input-radio';
 export * from './input-location';
 export * from './input-phone';
 export * from './input-email';
+export * from './input-date-range';
+export * from './input-upload';

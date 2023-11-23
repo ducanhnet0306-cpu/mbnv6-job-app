@@ -1,10 +1,19 @@
+import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import { styled } from 'styled-components';
+import React, { forwardRef } from 'react';
+import { useDropzone } from 'react-dropzone';
+import { NumericFormat } from 'react-number-format';
+import { keyframes, styled } from 'styled-components';
+
+export const InputWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
 
 //---------Input--------------
-export const InputWrapper = styled.div`
+export const StyledInput = styled.div`
   width: 100%;
-  margin-bottom: 16px;
   cursor: pointer;
   height: ${props => (props.isArea ? '120px' : '51px')};
   border: 1px solid #dadcdf;
@@ -14,13 +23,13 @@ export const InputWrapper = styled.div`
 
   &[aria-invalid='true'] {
     border: 1px solid var(--state-negative);
-    margin-bottom: 34px !important;
     opacity: 1 !important;
   }
 
   &.disable {
     cursor: not-allowed;
     border: 1px solid rgba(0, 0, 0, 0.05);
+    background: #f4f3f6;
   }
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
@@ -29,11 +38,30 @@ export const InputWrapper = styled.div`
     transition: background-color 5000s ease-in-out 0s;
   }
 
-  ${props => props.isDisable && 'cursor: not-allowed;'}
-  ${props => props.isDisable && 'background: #F4F3F6;'}
-    ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
-  ${props =>
-    props.error ? 'border-color: #C8152B; margin-bottom: 34px !important;' : ''}
+  ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
+  ${props => (props.error ? 'border-color: #C8152B;' : '')}
+`;
+
+export const StyledInputNumber = styled(NumericFormat).withConfig({
+  shouldForwardProp: () => true
+})`
+  padding: 16px 9px 0px 16px;
+  display: block;
+  min-width: 0px;
+  width: 100%;
+  height: 100%;
+  border: 0px;
+  background-color: transparent;
+  padding-right: 40px;
+  text-overflow: ellipsis;
+  &:disabled {
+    color: #000;
+    cursor: not-allowed;
+    background-color: #f4f3f6;
+  }
+  ${device.down.lg`
+    font-size: 14px;
+  `}
 `;
 
 export const InputPlaceholder = styled.div`
@@ -43,12 +71,12 @@ export const InputPlaceholder = styled.div`
       ? `
       left: 0;
       top: 14px;
-      background: none;
+      background: #ffffff;
       font-size: 12px;
       font-weight: 700;
       line-height: 18px;
       color: #B1B3B5;
-    ${props.isDisable ? 'cursor: not-allowed;' : ''}
+    ${props.isDisable ? 'cursor: not-allowed;background:#f4f3f6;' : ''}
   `
       : `
     left: 0;
@@ -65,6 +93,7 @@ export const InputPlaceholder = styled.div`
   pointer-events: none;
   user-select: none;
   transition: all 0.2s;
+  width: calc(100% - 25px);
   span {
     color: red;
     margin-left: 2px;
@@ -116,7 +145,6 @@ export const InputItemWrapper = styled.div`
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  padding-bottom: ${props => (props.error ? '0px' : '16px')};
 `;
 
 const InputItemDetailWrapper = styled.div`
@@ -201,3 +229,233 @@ export const SpecialLabel = styled.div`
   font-weight: 700;
   line-height: 21px;
 `;
+
+const TooltipWrapper = styled.div`
+  background-color: #000000;
+  padding: 4.5px 8px;
+  border-radius: 4px;
+`;
+
+const TooltipContent = styled.div`
+  span {
+    font-size: 14px;
+    line-height: 21px;
+    color: #ffffff;
+  }
+`;
+
+export const Tooltip = ({ title }) => {
+  return (
+    <TooltipWrapper>
+      <TooltipContent>
+        <span>{title}</span>
+      </TooltipContent>
+    </TooltipWrapper>
+  );
+};
+
+const HelperTextWrapper = styled.span`
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 18px;
+  font-style: italic;
+  color: var(--default);
+`;
+
+export const HelperText = ({ message }) => (
+  <HelperTextWrapper>{message}</HelperTextWrapper>
+);
+
+export const SatisfiedRequired = () => (
+  <HelperText message="Thông tin cần có để đạt hồ sơ tốt" />
+);
+
+/** --------------- Upload image --------------- */
+const UploadWrapper = styled.div`
+  width: 109px;
+  height: 109px;
+  border: 1px dashed #ffc7ad;
+  border-radius: 8px;
+  cursor: pointer;
+  display: ${props => (props.isHidden ? 'none' : 'flex')};
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff1eb;
+
+  p {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    color: #ff9362;
+  }
+`;
+
+const IconCamera = styled.div`
+  width: 48px;
+  height: 48px;
+  background: url('/images/camera-fill-orange.png') no-repeat center;
+`;
+
+const ImageUploadedBlock = styled.div`
+  width: 108px;
+  height: 108px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: ${props =>
+    props.status == Constant.upload.image.status.error
+      ? 'rgba(237, 111, 103, 0.2)'
+      : 'var(--lightest)'};
+
+  ${props =>
+    props.status == Constant.upload.image.status.success
+      ? 'border: none;'
+      : `border: 1px solid var(${
+          props.status == Constant.upload.image.status.error
+            ? '--state-negative'
+            : '--light'
+        });`}
+
+  p {
+    color: var(--state-negative);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+`;
+
+const Action = styled.div`
+  padding: 4px;
+  background-color: var(--state-white);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+
+  img {
+    cursor: pointer;
+  }
+`;
+
+const RemoveButton = styled(Action)`
+  position: absolute;
+  cursor: pointer;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+`;
+
+const EditButton = styled(Action)`
+  position: absolute;
+  cursor: pointer;
+  bottom: 6px;
+  right: 6px;
+  z-index: 2;
+`;
+
+const IconError = styled.div`
+  height: 20px;
+  width: 20px;
+  background: url('/icons/error-icon.svg') no-repeat center;
+`;
+
+const ProgressBarWrapper = styled.div`
+  width: 76px;
+  border-radius: 3px;
+  background-color: var(--state-base);
+`;
+
+const fillBar = keyframes`
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+`;
+
+const ProgressBar = styled.div`
+  width: 50%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--default);
+  animation: ${fillBar} 3s infinite;
+`;
+
+export const UploadImage = forwardRef((props, ref) => {
+  {
+    const { onDrop, maxFiles, maxSize, sizeMin, title, hidden } = props;
+    const { getRootProps, getInputProps } = useDropzone({
+      onDrop,
+      accept: { 'image/jpeg': [], 'image/gif': [], 'image/png': [] },
+      maxFiles: maxFiles,
+      maxSize: maxSize,
+      noDrag: true,
+      multiple: maxFiles > 1
+    });
+
+    return (
+      <>
+        <UploadWrapper isHidden={hidden} sizeMin={sizeMin} {...getRootProps()}>
+          <input {...getInputProps()} ref={ref} />
+          <IconCamera />
+          {title && <p>{title}</p>}
+        </UploadWrapper>
+      </>
+    );
+  }
+});
+
+UploadImage.displayName = 'UploadImage';
+
+export const ImageUploaded = ({ data, editImage, removeImage, disableBtn }) => {
+  const status = data.id ? Constant.upload.image.status.success : data.status;
+
+  return (
+    <ImageUploadedBlock status={status}>
+      {!disableBtn && (
+        <RemoveButton onClick={removeImage}>
+          <img alt="" src="/icons/x-button.svg" />
+        </RemoveButton>
+      )}
+
+      {(() => {
+        if (status == Constant.upload.image.status.error) {
+          return (
+            <>
+              <IconError />
+              <p>Lỗi tải ảnh</p>
+            </>
+          );
+        } else if (
+          status == Constant.upload.image.status.waiting ||
+          !data.url
+        ) {
+          return (
+            <ProgressBarWrapper>
+              <ProgressBar />
+            </ProgressBarWrapper>
+          );
+        } else {
+          return (
+            <>
+              <EditButton onClick={e => editImage(data, e)}>
+                <img alt="" src="/icons/edit-icon.svg" width={16} height={16} />
+              </EditButton>
+              <img src={data.url} alt="" className="image-ondrag" />
+            </>
+          );
+        }
+      })()}
+    </ImageUploadedBlock>
+  );
+};

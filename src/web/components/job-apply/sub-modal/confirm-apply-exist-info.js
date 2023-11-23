@@ -2,10 +2,15 @@ import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { Resources } from 'resources';
 import { CloseIcon } from '../style';
-import { getCandidateStatus, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getCandidatesLocation,
+  toVnDate
+} from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import Modal from '@/components/common/modal';
 import { GoodCandidate } from '@/components/common/jobseeker/profile/style';
+import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 
 const ModalHeader = styled.div`
   display: flex;
@@ -19,66 +24,6 @@ const ModalHeader = styled.div`
     font-weight: 700;
     line-height: 27px;
   }
-`;
-
-const SubModalWrapper = styled.div`
-  position: fixed;
-  left: 0;
-  z-index: 9002;
-  visibility: visible;
-  opacity: 1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  outline: 0;
-  top: 0;
-  ${device.down.lg`
-    display: flex;
-    align-items: center;
-  `}
-`;
-
-export const SubModalDialog = styled.div`
-  position: relative;
-  width: auto;
-  display: flex;
-  align-items: center;
-  ${device.up.lg`
-    min-height: calc(100% - 60px);
-    margin: 20px auto;
-    max-width: 400px;
-  `}
-  ${device.down.lg`
-    width: 100%;
-  `}
-`;
-const SubModalContent = styled.div`
-  width: 100%;
-  background-color: var(--state-white);
-  position: relative;
-  border-radius: 16px;
-  ${device.down.lg`
-    width: calc(100% - 16px);
-  `}
-  margin: 0 auto;
-  padding: 16px 16px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-`;
-
-const SubModalBackDrop = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9002;
-  width: 100vw;
-  height: 100vh;
-  background-color: #000;
-  visibility: visible;
-  opacity: 0.3;
-  -webkit-animation: fadeIn 1s;
-  animation: fadeIn 1s;
 `;
 
 const ConfirmQuitContentWrapper = styled.div`
@@ -126,13 +71,18 @@ const TopColumn = styled.div`
 const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  height: 69px;
+  gap: 4px;
+  width: calc(100% - 80px);
+  overflow: hidden;
 
   .full-name {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
   }
 `;
 
@@ -145,12 +95,16 @@ const BottomItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
+  white-space: nowrap;
 
   span {
     color: var(--gray70);
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 `;
 
@@ -167,25 +121,6 @@ const Status = styled.div`
 
   .name {
     color: ${props => props.color};
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 18px;
-  }
-`;
-
-const WarningAddField = styled.div`
-  display: flex;
-  gap: 2px;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/candidate-badge.svg') center no-repeat;
-  }
-
-  .name {
-    color: #ffba00;
     font-size: 12px;
     font-weight: 400;
     line-height: 18px;
@@ -211,7 +146,9 @@ export const ConfirmApplyExistInfoModal = ({
   onApplyJob,
   onOpenEditInfo,
   jobseeker,
-  openApplyExistInfo
+  openApplyExistInfo,
+  citiesConfig = {},
+  jobConfig
 }) => {
   const onApplyExistInfo = () => {
     onApplyJob(jobseeker);
@@ -219,7 +156,7 @@ export const ConfirmApplyExistInfoModal = ({
   };
 
   const avatar = jobseeker?.avatar || Resources.images.defaultAvatar;
-  const candidateStatus = getCandidateStatus(jobseeker.is_ready);
+  const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
 
   const missing_fields = jobseeker.missing_fields;
   let missingFieldCount = null;
@@ -227,6 +164,11 @@ export const ConfirmApplyExistInfoModal = ({
     missingFieldCount =
       missing_fields >= 10 ? '' + missing_fields : '0' + missing_fields;
   }
+
+  const jobTypes =
+    jobseeker?.job_types.map(
+      i => jobConfig?.job_types.find(j => j.id === i)?.name || ''
+    ) || [];
 
   return (
     <>
@@ -257,56 +199,53 @@ export const ConfirmApplyExistInfoModal = ({
 
                   <CandidateInfo>
                     <div className="full-name">{jobseeker?.full_name}</div>
-                    {jobseeker?.is_ready && (
-                      <Status
-                        icon={candidateStatus.icon}
-                        color={candidateStatus.color}
-                      >
-                        <span className="icon" />
-                        <span className="name">{candidateStatus.name}</span>
-                      </Status>
-                    )}
 
-                    {jobseeker.is_satisfied ? (
-                      <GoodCandidate>
-                        <span className="icon" />
-                        <span className="name">Hồ sơ tốt</span>
-                      </GoodCandidate>
-                    ) : (
-                      <WarningAddField>
-                        <span className="icon" />
-                        <span className="name">{`Thêm ${missingFieldCount} mục để đạt hồ sơ tốt`}</span>
-                      </WarningAddField>
-                    )}
+                    <SatisfiedStatus jobseeker={jobseeker} />
+
+                    <Status
+                      icon={candidateStatus.icon}
+                      color={candidateStatus.color}
+                    >
+                      <span className="icon" />
+                      <span className="name">{candidateStatus.name}</span>
+                    </Status>
                   </CandidateInfo>
                 </TopColumn>
+
+                <BottomItem>
+                  <img
+                    alt="date"
+                    src="/icons/job-icon-grey.svg"
+                    width={16}
+                    height={16}
+                  />
+                  <span>{jobTypes.join(', ')}</span>
+                </BottomItem>
 
                 <BottomInfo>
                   <BottomItem>
                     <img
                       alt="date"
-                      src="/icons/clock.svg"
+                      src="/icons/location-icon-fill.svg"
                       width={16}
                       height={16}
                     />
                     <span>
-                      {jobseeker &&
-                        toVnDate(
-                          jobseeker.changed_at ||
-                            jobseeker.updated ||
-                            new Date()
-                        )}
+                      {getCandidatesLocation(
+                        jobseeker?.locations,
+                        citiesConfig
+                      )}
                     </span>
                   </BottomItem>
 
                   <BottomItem>
                     <img
                       alt="view"
-                      src="/icons/eye.svg"
+                      src="/icons/eye-fill.svg"
                       width={16}
                       height={16}
                     />
-                    <span>{jobseeker?.view || 0}</span>
+                    <span>{jobseeker?.view || 0} lượt xem</span>
                   </BottomItem>
                 </BottomInfo>
               </CandidateWrapper>

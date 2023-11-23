@@ -1,0 +1,186 @@
+import styled from 'styled-components';
+import { InputDate } from './input-date-range';
+import { InputEmail } from './input-email';
+import { InputItem } from './input-item';
+import { InputLocation } from './input-location';
+import InputNumber from './input-number';
+import { InputOption } from './input-option';
+import { InputPhone } from './input-phone';
+import { InputRadio } from './input-radio';
+import { InputRange } from './input-range';
+import InputText from './input-text';
+import { InputArea } from './input-textarea';
+import { OptionApi } from './option-api';
+import { useFieldArray } from 'react-hook-form';
+import { Fragment, useEffect } from 'react';
+import { InputValidate } from './input-validate';
+import { InputUpload } from './input-upload';
+
+export const LabelGroup = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  h3.label {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+`;
+
+export const ButtonAdd = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  border: 1px solid #084ab9;
+  padding: 3px 12px;
+  cursor: pointer;
+
+  .label {
+    color: #084ab9;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+`;
+
+export const LineHRDot = styled.div`
+  border-bottom: 1px dashed #b1b3b5;
+  width: 291px;
+  margin: 24px auto;
+`;
+
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const InputGroup = props => {
+  const { item, getValues } = props;
+
+  const { fields, append } = useFieldArray({
+    control: props.control,
+    name: item.name
+  });
+
+  useEffect(() => {
+    if (fields.length === 0) {
+      append({
+        company_name: '',
+        position: '',
+        start_date: '',
+        end_date: '',
+        description: ''
+      });
+    }
+  }, []);
+
+  const checkRenderCondition = () => {
+    let isRender = false;
+    const { field, value } = item.render_condition;
+    const values = getValues();
+    if (values[field] === value) {
+      isRender = true;
+    }
+    return isRender;
+  };
+
+  if (item.render_condition && !checkRenderCondition()) {
+    return null;
+  }
+
+  const handleAdd = () => {
+    if (fields.length < 3) {
+      append({
+        company_name: '',
+        position: '',
+        start_date: '',
+        end_date: '',
+        description: ''
+      });
+    }
+  };
+
+  const getInputItem = (item, index, input) => {
+    const result = JSON.parse(JSON.stringify(input));
+    if (input.input_type === 'date_range') {
+      result.start_date.name = `${item.name}.${index}.${input.start_date.name}`;
+      result.end_date.name = `${item.name}.${index}.${input.end_date.name}`;
+      result.name = `${input.name}_${index}`;
+    } else {
+      result.name = `${item.name}.${index}.${input.name}`;
+    }
+
+    return result;
+  };
+
+  return (
+    <div>
+      <LabelGroup>
+        <h3 className="label">{item.label}</h3>
+
+        <ButtonAdd onClick={handleAdd}>
+          <img src="/icons/plus-blue.svg" />
+          <span className="label">Thêm</span>
+        </ButtonAdd>
+      </LabelGroup>
+
+      {fields.map((field, index) => (
+        <Fragment key={field.id}>
+          <Stack>
+            {item.items.map(input => (
+              <InputRender
+                key={input.id}
+                item={getInputItem(item, index, input)}
+                errors={props.errors}
+                setValue={props.setValue}
+                getValues={getValues}
+                clearErrors={props.clearErrors}
+                register={props.register}
+                openOptions={props.openOptions}
+                control={props.control}
+                jobConfig={props.jobConfig}
+                hiddenFields={props.hiddenFields}
+                setError={props.setError}
+              />
+            ))}
+          </Stack>
+
+          {index + 1 != fields.length && <LineHRDot />}
+        </Fragment>
+      ))}
+    </div>
+  );
+};
+
+export const InputRender = props => {
+  const { item } = props;
+
+  return (
+    <>
+      {
+        {
+          text: <InputText {...props} />,
+          option: <InputOption {...props} />,
+          item: <InputItem {...props} />,
+          textarea: <InputArea {...props} />,
+          phone: <InputPhone {...props} />,
+          email: <InputEmail {...props} />,
+          option_api: <OptionApi {...props} />,
+          range: <InputRange {...props} />,
+          radio: <InputRadio {...props} />,
+          location: <InputLocation {...props} />,
+          group: <InputGroup {...props} />,
+          number: <InputNumber {...props} />,
+          date_range: <InputDate {...props} />,
+          validate: <InputValidate {...props} />,
+          upload: <InputUpload {...props} />
+        }[item.input_type]
+      }
+    </>
+  );
+};

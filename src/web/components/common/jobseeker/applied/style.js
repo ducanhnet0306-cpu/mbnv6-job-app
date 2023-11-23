@@ -5,7 +5,16 @@ export const AppliedWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 32px;
+  background-color: #ffffff;
+  margin: 0 24px 0 0;
+  border-radius: 8px;
+  padding: 16px;
+
+  ${device.down.md`
+    margin: 0;
+    border-radius: 0;
+    padding: 0;
+  `}
 `;
 
 export const AppliedHeader = styled.div`
@@ -14,7 +23,7 @@ export const AppliedHeader = styled.div`
   line-height: 24px;
 
   ${device.down.md`
-    padding: 0 16px 0 16px;
+    padding-left: 16px;
   `}
 `;
 

@@ -12,7 +12,6 @@ const PhoneWrapper = styled.button`
   background-color: transparent;
   width: 100%;
   height: 51px;
-  margin-top: 16px;
   padding: 0 16px;
   display: flex;
   align-items: center;
@@ -95,7 +94,7 @@ export const InputPhone = props => {
   }, [self, authorized]);
 
   return (
-    <>
+    <div>
       <PhoneWrapper
         onClick={() => openValidate(item)}
         type="button"
@@ -139,6 +138,6 @@ export const InputPhone = props => {
       </PhoneWrapper>
 
       {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
-    </>
+    </div>
   );
 };

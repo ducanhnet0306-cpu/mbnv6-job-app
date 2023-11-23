@@ -15,7 +15,13 @@ import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 
-const PostSidebar = ({ detail, authorized }) => {
+const PostSidebar = ({
+  detail,
+  authorized,
+  openChat,
+  categoryConfig,
+  citiesConfig
+}) => {
   const [userInfo, setUserInfo] = useState({});
   const [showPhone, setShowPhone] = useState(false);
   const [openApply, setOpenApply] = useState(false);
@@ -45,6 +51,8 @@ const PostSidebar = ({ detail, authorized }) => {
   };
 
   const onShowPhone = () => {
+    pushCallGA();
+
     if (!showPhone) {
       setShowPhone(true);
     }
@@ -54,6 +62,8 @@ const PostSidebar = ({ detail, authorized }) => {
   };
 
   const onApply = async () => {
+    pushApplyGA();
+
     if (!authorized) {
       setOpenApply(true);
       return;
@@ -77,12 +87,57 @@ const PostSidebar = ({ detail, authorized }) => {
     setLoading(false);
   };
 
+  const chatHandler = () => {
+    openChat();
+  };
+
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
+
+  const getGAData = () => ({
+    post_id: detail.id,
+    post_category: categoryConfig[detail.category_id]?.name || null,
+    post_category2: categoryConfig[detail.subcategory_id]?.name || null,
+    company_id: detail.company_id || null,
+    company_name: detail.company_name || null,
+    salary: detail.price_display,
+    location: detail.location
+  });
+
+  const pushCallGA = () => {
+    const data = {
+      event: 'click_call',
+      ...getGAData()
+    };
+    dataLayer.push(data);
+  };
+
+  const pushChatGA = () => {
+    const data = {
+      event: 'click_chat',
+      ...getGAData()
+    };
+    dataLayer.push(data);
+  };
+
+  const pushApplyGA = () => {
+    const data = {
+      event: 'click_apply_job',
+      ...getGAData()
+    };
+    dataLayer.push(data);
+  };
+
+  const onClickChat = () => {
+    pushChatGA();
+    chatHandler();
+  };
 
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
-  const grouped = detail.allow_message && detail.allow_call;
+  const grouped = !detail.is_anonymous;
+  // Chỉ hiện thị Chat trên Sandbox
+  const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
   return (
     <>
@@ -124,10 +179,26 @@ const PostSidebar = ({ detail, authorized }) => {
               </span>
             </Button>
           )}
+
+          {!detail.is_anonymous && isChatSandbox && (
+            <Button variant={ButtonVariant.outline} onClick={onClickChat}>
+              <img src="/icons/chat.svg" />
+              <span>
+                <span>Nhắn tin</span>
+              </span>
+            </Button>
+          )}
         </PostSidebarButtonWrapper>
       </PostSidebarWrapper>
 
-      {openApply && <JobApply setActive={setOpenApply} detail={detail} />}
+      {openApply && (
+        <JobApply
+          setActive={setOpenApply}
+          detail={detail}
+          categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
+        />
+      )}
 
       <PostSidebarMobileWrapper grouped={grouped}>
         {/* {!detail.is_anonymous && <MessageButton>Nhắn tin</MessageButton>} */}
@@ -138,7 +209,13 @@ const PostSidebar = ({ detail, authorized }) => {
           </ApplyButton>
         )}
 
-        <CallButton order={grouped ? 3 : 1}>
+        {!detail.is_anonymous && isChatSandbox && (
+          <MessageButton order={1} onClick={onClickChat}>
+            <a onClick={chatHandler}>Nhắn tin</a>
+          </MessageButton>
+        )}
+
+        <CallButton order={2} onClick={pushCallGA}>
           <a href={`tel:${userInfo.phone}`}>Gọi ngay</a>
         </CallButton>
       </PostSidebarMobileWrapper>

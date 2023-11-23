@@ -1,4 +1,4 @@
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const StepWrapper = styled.div`
@@ -22,10 +22,15 @@ export const StepContentWrapper = styled.div`
 `;
 
 export const StepContent = styled.div`
-  padding: 12px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow: auto;
+
+  @media (max-width: ${size.lg}px) {
+    height: calc(var(--app-height) - 45px - 77px);
+  }
 
   h3.step-title {
     font-size: 18px;
@@ -36,11 +41,14 @@ export const StepContent = styled.div`
   }
 
   p.step-tip {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
   }
+  ${device.down.md`
+    padding: 12px
+  `}
 `;
 
 export const Divider = styled.div`
@@ -54,6 +62,11 @@ export const DividerUpload = styled.div`
   height: 1px;
   margin: 0px -16px;
   background-color: var(--gray30);
+
+  ${device.down.md`
+    width:0px;
+    height: 0px;
+  `}
 `;
 
 export const Content = styled.div`
@@ -66,20 +79,18 @@ export const Content = styled.div`
   }
 
   > p.tip {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
     margin-bottom: 16px;
   }
   > p.tip-upload {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
   }
-
-  ${props => (props.upload ? `${device.down.md`height: 487px;`}` : '')};
 `;
 
 export const RequiredTip = styled.div`
@@ -105,6 +116,7 @@ export const RequiredTip = styled.div`
 export const StepButtonWrapper = styled.div`
   border-top: solid 1px #ebebf0;
   padding: 12px 16px 24px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -112,27 +124,68 @@ export const StepButtonWrapper = styled.div`
   bottom: 0;
   background-color: #fff;
   z-index: 2;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+
+  ${device.down.md`
+    position: fixed;
+  `}
 `;
 
 export const StepUploadButtonWrapper = styled.div`
-  padding: 12px 16px;
+  padding: 12px 0px;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   position: sticky;
   bottom: 0;
   background-color: #fff;
   z-index: 3;
+
+  ${device.down.md`
+    border-top: solid 1px #ebebf0;
+    right: 0px;
+    padding: 12px 16px 24px;
+    position: fixed;
+  `}
 `;
 
-export const GroupWrapper = styled.div`
+export const LabelGroup = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
   h3.label {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
     color: #000;
-    margin-bottom: 8px;
   }
+`;
+
+export const ButtonAdd = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  border: 1px solid #084ab9;
+  padding: 3px 12px;
+  cursor: pointer;
+
+  .label {
+    color: #084ab9;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+`;
+
+export const LineHRDot = styled.div`
+  border-bottom: 1px dashed #b1b3b5;
+  width: 291px;
+  margin: 24px auto;
 `;
 
 export const SuccessWrapper = styled.div`
@@ -147,7 +200,7 @@ export const SuccessWrapper = styled.div`
   }
 
   .desc {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
     color: #212325;
@@ -157,7 +210,7 @@ export const SuccessWrapper = styled.div`
   .count-down {
     margin-bottom: 24px;
 
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 18px;
 
@@ -168,5 +221,33 @@ export const SuccessWrapper = styled.div`
 
   .img {
     text-align: center;
+  }
+`;
+
+export const ProcessBarWrapper = styled.div`
+  .step-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+
+    margin-bottom: 4px;
+  }
+
+  .steps {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+
+    .step-item {
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background-color: var(--gray30);
+
+      &.active {
+        background-color: #00846b;
+      }
+    }
   }
 `;

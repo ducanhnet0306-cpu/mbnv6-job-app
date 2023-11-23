@@ -1,25 +1,68 @@
 import { FavoriteCandidateIcon } from '@/components/common';
+import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import { getCandidateStatus, toVnDate } from '@/utils/common';
-import Link from 'next/link';
+import {
+  getCandidateStatus,
+  getCandidatesLocation,
+  toVnDate
+} from '@/utils/common';
 import styled from 'styled-components';
 
-export const CandidateListingWrapper = styled.div`
+export const ListingTitleWrapper = styled.div`
+  margin-bottom: 16px;
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 16px 0 24px 0;
+  justify-content: space-between;
+  flex-flow: row wrap;
+  gap: 6px;
+
+  ${device.down.lg`
+    padding: 0 8px;
+  `}
+
+  h2 {
+    font-size: 18px;
+    line-height: 27px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-weight: 700;
+    color: var(--cement-darkest);
+  }
+`;
+
+export const CandidateListingWrapper = styled.div`
+  padding: 16px;
   background-color: #fff;
-  margin-bottom: ${props => (props.isEmpty ? '32px' : '0px')};
 
   ${device.down.lg`
     padding: 0;
-    padding-bottom: 24px;
-    gap: 8px;
+    padding-bottom: 8px;
     border-radius: 0;
     border-left: none;
     border-right: none;
+  `}
+`;
+
+export const StyledCandidateListing = styled.div`
+  display: flex;
+  gap: 24px;
+
+  ${device.down.lg`
+    gap: 8px;
+  `}
+`;
+
+export const SimilarTitle = styled.div`
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #000;
+  margin-bottom: 16px;
+
+  ${device.down.lg`
+    padding: 8px;
+    margin-bottom: 0;
   `}
 `;
 
@@ -27,9 +70,11 @@ export const CandidateListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 420px;
 
   ${device.down.lg`
-    gap: 0;
+    gap: 8px;
+    width: 100%;
   `}
 `;
 
@@ -37,7 +82,6 @@ const TotalView = styled.div`
   font-size: 14px;
   line-height: 21px;
   font-weight: 400;
-  padding: 0 16px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -72,11 +116,6 @@ const TotalView = styled.div`
       color: var(--default);
     }
   }
-
-  ${device.down.md`
-    padding-top: 16px;
-    padding-bottom: 8px;
-  `}
 `;
 
 export const TitleCandidate = styled.div`
@@ -84,14 +123,12 @@ export const TitleCandidate = styled.div`
   font-weight: 400;
   line-height: 32px;
   color: #212325;
-  padding: 0 16px;
 `;
 
 export const CandidateList = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 0 16px;
 
   ${device.down.lg`
     padding: 0;
@@ -104,11 +141,18 @@ const CandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: 100%;
-  padding: 16px;
+  padding: 12px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
   cursor: pointer;
+
+  ${device.up.lg`
+    &.active {
+      border: solid 1px var(--default);
+      border-left-width: 2px;
+    }
+  `}
 
   &:hover {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
@@ -127,9 +171,9 @@ const CandidateCardWrapper = styled.div`
   `}
 `;
 
-const Cover = styled.div`
-  width: 118px;
-  height: 118px;
+export const Cover = styled.div`
+  width: 100px;
+  height: 100px;
   position: relative;
 
   img.avatar {
@@ -148,30 +192,6 @@ const Cover = styled.div`
   `}
 `;
 
-const GoodCandidateBadge = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border-radius: 0 0 4px 4px;
-  background-color: var(--default);
-  padding: 2px;
-
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-
-  font-size: 14px;
-  line-height: 21px;
-  color: #fff;
-
-  ${device.down.lg`
-    gap: 2px;
-    font-size: 12px;
-    line-height: 18px;
-  `}
-`;
-
 const Content = styled.div`
   display: flex;
   flex-direction: column;
@@ -186,58 +206,37 @@ const Content = styled.div`
 const CandidateNameWrapper = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
 
-  a {
+  span.full-name {
     font-size: 15px;
-    line-height: 23px;
     font-weight: 700;
+    line-height: 23px;
     color: #000;
-  }
 
-  a::after {
-    content: '';
-    position: absolute;
-    inset: -17px; // padding: 16, border 1.
-    z-index: 1;
-  }
+    width: 220px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 
-  span::after {
-    content: '';
-    position: absolute;
-    inset: -17px; // padding: 16, border 1.
-    z-index: 1;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px; // border 1.
+      z-index: 1;
+    }
   }
 
   @media (max-width: ${size.lg}px) {
-    a {
+    span.full-name {
       font-size: 14px;
       line-height: 21px;
-    }
-
-    a::after {
-      inset: -12px -12px -56px -12px;
-      /* bottom: padding 12, gap: 8, job type height 36 */
-    }
-
-    span {
-      font-size: 14px;
-      line-height: 21px;
-    }
-
-    span::after {
-      inset: -12px -12px -56px -12px;
-      /* bottom: padding 12, gap: 8, job type height 36 */
     }
   }
 `;
 
 const FavoriteIconWrapper = styled.div`
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 2;
-  padding: 16px 16px 0px 0px;
+  position: relative;
+  z-index: 5;
 `;
 
 const JobStatus = styled.div`
@@ -328,8 +327,6 @@ const DesktopWrapper = styled.div`
   flex-direction: row;
   gap: 8px;
   flex: 1;
-  align-items: center;
-  position: relative;
 
   ${device.down.lg`
     max-height: 80px;
@@ -362,41 +359,28 @@ const LocationAndUpdated = ({ location, updated }) => (
   </LocationAndUpdatedWrapper>
 );
 
-export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
+export const CandidateItem = ({
+  item,
+  citiesConfig,
+  jobTypes,
+  openDetail,
+  selected
+}) => {
   const getJobName = id => jobTypes.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
-
-  const getCityName = () => {
-    if (item.locations) {
-      const city = citiesConfig[item.locations[0]];
-
-      if (city?.parent > 0) {
-        return citiesConfig[city.parent]?.name;
-      } else {
-        return city?.name;
-      }
-    }
-  };
+  const avatar = item.avatar || Resources.images.defaultAvatar;
 
   return (
     <>
-      <CandidateCardWrapper>
-        <FavoriteIconWrapper>
-          <FavoriteCandidateIcon id={item.user_id} />
-        </FavoriteIconWrapper>
-
+      <CandidateCardWrapper className={selected ? 'active' : ''}>
         <DesktopWrapper>
           <Cover>
-            <img
-              className="avatar"
-              src={item.avatar || '/images/potential-candidate-avatar.png'}
-              alt="avatar"
-            />
+            <img className="avatar" src={avatar} alt="avatar" />
 
             {item.is_satisfied && (
               <GoodCandidateBadge>
-                <img src="/icons/good-candidate.svg" width={16} height={16} />
+                <img src="/icons/good-candidate.svg" />
                 <span>Hồ sơ tốt</span>
               </GoodCandidateBadge>
             )}
@@ -404,13 +388,13 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
 
           <Content>
             <CandidateNameWrapper>
-              {/* <Link href={`${Resources.pages.candidates}/${item.user_id}`}>
-                <span className="full-name">{item.full_name}</span>
-              </Link> */}
-
               <span className="full-name" onClick={() => openDetail(item)}>
                 {item.full_name}
               </span>
+
+              <FavoriteIconWrapper>
+                <FavoriteCandidateIcon id={item.user_id} />
+              </FavoriteIconWrapper>
             </CandidateNameWrapper>
 
             {item.is_ready && (
@@ -424,7 +408,7 @@ export const CandidateItem = ({ item, citiesConfig, jobTypes, openDetail }) => {
             )}
 
             <LocationAndUpdated
-              location={getCityName()}
+              location={getCandidatesLocation(item.locations, citiesConfig)}
               updated={item.changed_at}
             />
 

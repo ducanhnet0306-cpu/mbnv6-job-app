@@ -26,12 +26,15 @@ export const AccountContainer = styled.div`
 export const AccountContentMain = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
   ${device.up.lg`
     width: calc(100% - 324px - 16px);
-    margin-top: 16px;
   `}
   ${device.down.md`
+    margin-top: 0;
     width: 100%;
+    margin-bottom: 74px;
   `}
 `;
 
@@ -74,7 +77,7 @@ const AccountNavigatorWrapper = styled.div`
   justify-content: space-between;
   padding: 10px 15px;
   border-bottom: 1px solid var(--cement-light);
-  ${device.up.lg`
+  ${device.up.md`
     display: none;
   `}
 

@@ -5,13 +5,13 @@ import { ErrorSpan } from './style';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { numberOnly } from '@/utils/common';
+import { useWatch } from 'react-hook-form';
 
 const ValidateWrapper = styled.button`
   border-radius: 4px;
   background-color: transparent;
   width: 100%;
   height: 51px;
-  margin-top: 16px;
   padding: 0 16px;
   display: flex;
   flex-direction: column;
@@ -89,7 +89,9 @@ export const InputValidate = props => {
     }
   } = useAppContext();
 
-  const { item, openValidate, valueForm, setValue, register, errors } = props;
+  const { item, openValidate, setValue, register, errors, control } = props;
+
+  const valueForm = useWatch({ name: item.name, control });
 
   const [isDisable, setIsDisable] = useState(false);
   const [showLabel, setShowLabel] = useState(false);

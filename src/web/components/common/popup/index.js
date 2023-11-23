@@ -1,0 +1,166 @@
+import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { bodyOverflow } from '@/utils/common';
+import React, { useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
+import {
+  BackIcon,
+  CloseIcon,
+  ModalBackDrop,
+  ModalBody,
+  ModalContent,
+  ModalDialog,
+  ModalFooter,
+  ModalHeader,
+  ModalWrapper
+} from './style';
+import { useAppContext } from '@/context';
+
+export const PopupType = {
+  mobileFull: 'mobile_full',
+  pinBottom: 'pin_bottom',
+  center: 'center',
+  subModal: 'sub_modal'
+};
+
+/**
+ * Popup thay thế cho Modal, các Modal sau này khuyến khích thay bằng Popup.
+ */
+const Popup = ({
+  open,
+  closeWhenClickOutside,
+  scrollBody,
+  onClose,
+  headerConfig,
+  isSubModal,
+  body,
+  footer,
+  type,
+  width
+}) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const ref = useRef();
+
+  useEffect(() => {
+    if (!isSubModal) {
+      bodyOverflow(open);
+      return () => bodyOverflow(false);
+    }
+  }, [open]);
+
+  useOnClickOutside(ref, () => {
+    if (closeWhenClickOutside && open) {
+      onClose();
+    }
+  });
+
+  const getBackdropClass = () => (open ? 'open' : '');
+  const getWrapperClass = () => (open ? 'open' : '');
+  const getDialogClass = () => {
+    let className = '';
+    if (scrollBody) className += ' dialog-scrollable';
+
+    switch (type) {
+      case PopupType.center:
+        className += ' dialog-center';
+        break;
+
+      case PopupType.mobileFull:
+        className += ' dialog-full-screen';
+        break;
+
+      case PopupType.subModal:
+        className += ' dialog-sub-modal';
+        break;
+
+      case PopupType.pinBottom:
+        className += ' dialog-pin-bottom';
+        break;
+    }
+
+    return className;
+  };
+  const getBodyClass = () => {
+    let className = 'modal-body';
+    if (scrollBody || isMobile) {
+      className += ' mb-scroll-y';
+    }
+    return className;
+  };
+
+  const onBack = e => {
+    if (headerConfig.onBack) {
+      headerConfig.onBack(e);
+    }
+  };
+
+  return (
+    <>
+      <ModalBackDrop className={getBackdropClass()} isSubModal={isSubModal} />
+
+      <ModalWrapper
+        isSubModal={isSubModal}
+        className={getWrapperClass()}
+        role="dialog"
+        aria-modal="true"
+      >
+        <ModalDialog ref={ref} className={getDialogClass()} width={width}>
+          <ModalContent className="modal-content">
+            {headerConfig && (
+              <ModalHeader>
+                {headerConfig.hasBack ? (
+                  <BackIcon onClick={onBack} />
+                ) : (
+                  <span />
+                )}
+                <h2 className="modal-title">{headerConfig.title}</h2>
+                <CloseIcon onClick={onClose} />
+              </ModalHeader>
+            )}
+            <ModalBody className={getBodyClass()}>{body}</ModalBody>
+            {footer && (
+              <ModalFooter className="modal-footer">{footer}</ModalFooter>
+            )}
+          </ModalContent>
+        </ModalDialog>
+      </ModalWrapper>
+    </>
+  );
+};
+
+Popup.propTypes = {
+  open: PropTypes.bool,
+  closeWhenClickOutside: PropTypes.bool,
+  scrollBody: PropTypes.bool,
+  onClose: PropTypes.func,
+  /** Header config. */
+  headerConfig: PropTypes.shape({
+    hasBack: PropTypes.bool,
+    onBack: PropTypes.func,
+    title: PropTypes.string
+  }),
+  /** Cờ xác định là submodal, hiển thị đè lên modal khác
+   * (Chỉ dùng set `zindex` và `overflow`). */
+  isSubModal: PropTypes.bool,
+  body: PropTypes.any,
+  footer: PropTypes.any,
+  /** Modal type. */
+  type: PropTypes.string,
+  /** Width modal content. */
+  width: PropTypes.string
+};
+
+Popup.defaultProps = {
+  closeWhenClickOutside: true,
+  scrollBody: true,
+  onClose: () => void 0,
+  headerConfig: null,
+  type: PopupType.mobileFull,
+  width: '522px'
+};
+
+export default Popup;

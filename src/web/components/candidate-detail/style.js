@@ -1,17 +1,18 @@
 import styled, { css } from 'styled-components';
 import { Resources } from '@/resources';
 import {
+  formatDate,
   getCandidateStatus,
   numberWithDots,
-  salaryFormat,
-  toVnDate,
-  toastUnimplementFeature
+  readSalary,
+  toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
+import { getCandidateGA } from '@/utils/ga';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -90,16 +91,22 @@ const ProfileDetail = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-width: 100%;
 
   h3.full-name {
     text-align: center;
     font-size: 18px;
     font-weight: 700;
     line-height: 27px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   ${device.down.lg`
     gap: 4px; 
+    max-width: calc(100% - 88px);
 
     h3.full-name {
       text-align: left;
@@ -403,6 +410,13 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
     toast.info(toastMsg);
   };
 
+  const trackingChatCandidate = () => {
+    dataLayer.push({
+      event: 'click_chat_candidate',
+      ...getCandidateGA(detail, citiesConfig)
+    });
+  };
+
   return (
     <LeftColumnWrapper>
       <ProfileWrapper>
@@ -486,7 +500,7 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
           {detail.is_paid ? (
             <Button
               variant={ButtonVariant.solidBlue}
-              onClick={toastUnimplementFeature}
+              onClick={trackingChatCandidate}
             >
               <img
                 alt=""
@@ -690,11 +704,13 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     detail.contract_type
   );
 
+  let benefits = [];
+  if (Array.isArray(detail.benefit_ids)) {
+    benefits = detail.benefit_ids.map(b => getJobConfigValue('benefits', b));
+  }
+
   const showBenefit =
-    constract_type ||
-    detail.min_salary > 0 ||
-    detail.max_salary > 0 ||
-    detail.benefits;
+    constract_type || detail.salary > 0 || benefits.length > 0;
 
   const experience = getJobConfigValue('experience', detail.experience);
   const old_position = getJobConfigValue(
@@ -751,17 +767,17 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
               <TextDisplay label="Loại hình công việc" value={constract_type} />
             )}
 
-            {(detail.min_salary > 0 || detail.max_salary > 0) && (
+            {detail.salary > 0 && (
               <TextDisplay
                 label="Mức lương mong muốn"
-                value={salaryFormat(detail.min_salary, detail.max_salary)}
+                value={readSalary(detail.salary)}
               />
             )}
 
-            {detail.benefits && (
+            {benefits.length > 0 && (
               <TextDisplay
                 label="Quyền lợi mong muốn"
-                value={detail.benefits}
+                value={benefits.join(', ')}
               />
             )}
           </RightColumnContent>
@@ -785,20 +801,43 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
             {detail.has_experience && (
               <>
-                {detail.old_company && (
-                  <CompanyName>{detail.old_company}</CompanyName>
-                )}
+                {detail.experiences &&
+                  detail.experiences.map((item, index) => (
+                    <Fragment key={index}>
+                      {item.company_name && (
+                        <CompanyName>
+                          {index + 1}. {item.company_name}
+                        </CompanyName>
+                      )}
 
-                {old_position && (
-                  <TextDisplay label="Chức vụ" value={old_position} />
-                )}
+                      {(item.start_date || item.end_date) && (
+                        <TextDisplay
+                          label="Thời gian làm việc"
+                          value={`${formatDate(
+                            item.start_date,
+                            'MM/yyyy'
+                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
+                        />
+                      )}
 
-                {detail.old_job_description && (
-                  <TextDisplay
-                    label="Công việc phụ trách chính"
-                    value={detail.old_job_description}
-                  />
-                )}
+                      {item.position && (
+                        <TextDisplay
+                          label="Chức vụ"
+                          value={getJobConfigValue(
+                            'jobseeker_position',
+                            item.position
+                          )}
+                        />
+                      )}
+
+                      {item.description && (
+                        <TextDisplay
+                          label="Công việc phụ trách chính"
+                          value={item.description}
+                        />
+                      )}
+                    </Fragment>
+                  ))}
               </>
             )}
           </RightColumnContent>

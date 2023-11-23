@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import styled from 'styled-components';
+import queryString from 'query-string';
 
 const SearchWrapper = styled.div`
   height: 100vh;
@@ -34,6 +35,13 @@ export const Input = styled.input.attrs(props => ({
 
 const ModalSearchCandidate = props => {
   const { handleKeyDown, setOpenSearch, valueInput, setValueInput } = props;
+
+  useEffect(() => {
+    const { keyword } = queryString.parse(location.search);
+    if (keyword) {
+      setValueInput(keyword);
+    }
+  }, []);
 
   const onCloseSearch = () => {
     setOpenSearch(false);

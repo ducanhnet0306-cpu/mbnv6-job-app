@@ -17,6 +17,8 @@ import RenderCandidateMobileView from './views/mobile-view';
 import RenderCandidatePCView from './views/pc-view';
 import ModalSearchCandidate from './modal/modal-search';
 import Modal from '@/components/common/modal';
+import { getCandidateGA, getSelectJobGA } from '@/utils/ga';
+import { getCandidateStatus } from '@/utils/common';
 
 const PAGE_LIMIT = 10;
 
@@ -33,7 +35,8 @@ const CandidatesContent = ({
   setOpenSearch,
   searchValue,
   setSearchValue,
-  citiesConfig
+  citiesConfig,
+  categoryConfig
 }) => {
   const {
     state: {
@@ -65,6 +68,18 @@ const CandidatesContent = ({
     }
   };
 
+  const trackingClassified = item => {
+    // const data = getSelectJobGA(item, categoryConfig);
+    // dataLayer.push(data);
+  };
+
+  const trackingSelectCandidate = item => {
+    dataLayer.push({
+      event: 'select_candidate',
+      ...getCandidateGA(item, citiesConfig)
+    });
+  };
+
   if (Object.keys(jobConfig).length == 0) return null;
   return (
     <CandidatesWrapper>
@@ -78,6 +93,8 @@ const CandidatesContent = ({
           params={params}
           setParams={setParams}
           handleKeyword={handleKeyword}
+          valueInput={searchValue}
+          setValueInput={setSearchValue}
         />
 
         <CandidatesListWrapper>
@@ -96,6 +113,8 @@ const CandidatesContent = ({
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
+                trackingClassified={trackingClassified}
+                trackingSelectCandidate={trackingSelectCandidate}
               />
             </>
           ) : (
@@ -106,6 +125,8 @@ const CandidatesContent = ({
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
+                trackingClassified={trackingClassified}
+                trackingSelectCandidate={trackingSelectCandidate}
               />
             </>
           )}

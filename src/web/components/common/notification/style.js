@@ -203,6 +203,13 @@ const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
 
 const TabContentWrapper = styled.div`
   display: ${props => (props.active ? 'block' : 'none')};
+
+  ${device.down.md`
+    :last-child {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+  }  
+  `}
 `;
 
 const EmptyWrapper = styled.div`

@@ -1,10 +1,15 @@
 import { device } from 'styles/break-points';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
-import { locationServices } from '@/services';
-import Modal from '../modal';
-import { bodyOverflow, removeAccents } from '@/utils/common';
-import { ErrorSpan, InputPlaceholder, InputWrapper } from './style';
+import { removeAccents } from '@/utils/common';
+import {
+  ErrorSpan,
+  InputPlaceholder,
+  InputWrapper,
+  SatisfiedRequired,
+  StyledInput,
+  Tooltip
+} from './style';
 import { Button, ButtonVariant, InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
@@ -12,62 +17,24 @@ import {
   ListItem,
   ListItemWrapper
 } from '@/components/job-apply/sub-modal/option-recruit';
-import { ModalFooter } from '../jobseeker/view-profile/style';
-
-const ModalHeader = styled.div`
-  display: flex;
-  padding: 16px;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  p {
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-    color: #212325;
-  }
-  ${device.down.lg`
-    padding: 16px 4px;
-  `}
-  border-bottom: 1px solid var(--cement-lighter);
-`;
-
-const IconBack = styled.button`
-  width: 20px;
-  height: 20px;
-  background-color: white;
-  text-align: center;
-  transition: all 0.2s;
-  cursor: pointer;
-  background: url('/icons/arrow-left.svg') center no-repeat;
-`;
-
-const CloseIcon = styled.button`
-  margin-left: 8px;
-  background: url('/icons/x-button.svg') center no-repeat;
-  width: 24px;
-  height: 24px;
-`;
+import Popup, { PopupType } from '../popup';
+import { useAppContext } from '@/context';
+import { useRouter } from 'next/router';
 
 const OptionsContent = styled.div`
   padding: 16px;
   background-color: var(--state-white);
   border-radius: 0 0 16px 16px;
-  margin-bottom: 30px;
 `;
 
 const OptionsWrapper = styled.ul`
   list-style: none;
-  height: calc(556px - 63px);
   overflow-y: auto;
   padding-right: 8px;
-  ${device.down.lg`
-    height: calc(70vh - 100px);
-  `}
   li {
     width: 100%;
     border-bottom: 1px solid var(--cement-lighter);
-    padding: 8px;
+    padding: 13.5px 0 13.5px 0;
     color: var(--cement-darkest);
     font-size: 16px;
     cursor: pointer;
@@ -86,21 +53,9 @@ const OptionsWrapper = styled.ul`
     }
   }
 
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: #dadcdf;
-    border-left: 2px solid white;
-    border-right: 2px solid white;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #b1b3b5;
-    border-radius: 8px;
-    background-clip: padding-box;
-  }
+  ${device.up.lg`
+    height: calc(556px - 63px);
+  `}
 `;
 
 const ButtonSearch = styled.button`
@@ -150,8 +105,6 @@ export const IconActiveAll = styled.div`
 export const InputLocation = ({
   errors,
   item,
-  setValue,
-  getValues,
   control,
   register,
   citiesConfig,
@@ -175,37 +128,47 @@ export const InputLocation = ({
   };
 
   let inputValue = '';
+  let newValues = [...formValue];
   if (Array.isArray(formValue)) {
-    const values = formValue.map(v => citiesConfig[v]?.name) || [];
+    const city = citiesConfig[formValue[0]];
+    if (formValue.length > 1) {
+      if (city?.parent == 0) {
+        newValues.shift();
+      }
+    }
+
+    const values = newValues.map(v => citiesConfig[v]?.name) || [];
     inputValue = values.join(', ');
   }
 
   return (
-    <>
-      <InputWrapper error={!!errors[item.name]}>
+    <InputWrapper>
+      <StyledInput error={!!errors[item.name]}>
         <InputPlaceholder isShow={inputValue != ''} error={!!errors[item.name]}>
           {item.label}
           {item.is_required && <span>*</span>}
         </InputPlaceholder>
         <InputSelect value={inputValue} handleClick={openLocation} arrowDown />
 
-        {errors[item.name] && (
-          <ErrorSpan>{errors[item.name].message}</ErrorSpan>
-        )}
-
         <input {...register(item.name, getValidation())} type="hidden" />
-      </InputWrapper>
-    </>
+      </StyledInput>
+
+      {item.satisfiedRequired && <SatisfiedRequired />}
+
+      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
+    </InputWrapper>
   );
 };
 
-const MAX_ITEMS = 3;
+let MAX_ITEMS = 4;
 export const LocationModal = ({
   item,
   onClose,
   citiesConfig,
   control,
-  setValue
+  setValue,
+  isActive,
+  isSubModal
 }) => {
   const [cities, setCities] = useState([]);
   const [openDistrict, setOpenDistrict] = useState(false);
@@ -216,10 +179,21 @@ export const LocationModal = ({
   const [optionsDistricts, setOptionsDistricts] = useState([]);
   const [listFindDistricts, setListFindDistricts] = useState([]);
   const [selectedCity, setSelectedCity] = useState({});
-  const [inputValue, setInputValue] = useState('');
   const [isAll, setIsAll] = useState(false);
+  const [isShowTooltip, setIsShowTooltip] = useState(false);
+  const [isShowAll, setIsShowAll] = useState(true);
+  const [districtId, setDistrictId] = useState();
 
   const formValue = useWatch({ name: item.name, control }) || [];
+
+  const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const isOverMaxOption = formValue?.length >= MAX_ITEMS;
 
   useEffect(() => {
     if (citiesConfig) {
@@ -241,6 +215,30 @@ export const LocationModal = ({
   }, [openCity, cities]);
 
   useEffect(() => {
+    if (isActive) {
+      const value = [...formValue];
+      const city = citiesConfig[value[0]];
+      if (value.length > 1) {
+        let districts = [];
+        const districtsId = citiesConfig[city.id]?.childs || [];
+        districtsId.forEach(districtId => {
+          districts.push(citiesConfig[districtId]);
+        });
+
+        setListFindDistricts(districts);
+        setSelectedCity(city);
+        setOpenDistrict(true);
+      }
+    }
+  }, [isActive]);
+
+  // TODO: Hiện tại data chưa đúng. Sau này data đúng thì logic chỉ còn là
+  // if (city) {
+  //   if (formValue.length > 0) {
+  //     setSelectedCity(selectedCity);
+  //   }
+  // }
+  useEffect(() => {
     if (formValue?.length > 0 && Object.keys(citiesConfig).length > 0) {
       const city = citiesConfig[formValue[0]];
       if (city) {
@@ -249,17 +247,34 @@ export const LocationModal = ({
           if (city.parent !== 0) {
             const selectedCity = citiesConfig[city.parent];
             setSelectedCity(selectedCity);
+          } else {
+            setSelectedCity(city);
           }
         } else {
           // city.parent == 0 => Là Tỉnh/Thành
           if (city.parent == 0) {
             const selectedCity = city;
             setSelectedCity(selectedCity);
+          } else {
+            const selectedCity = citiesConfig[city?.parent];
+            setSelectedCity(selectedCity);
           }
         }
       }
     }
   }, [formValue, citiesConfig]);
+
+  // TODO: Hiện tại data chưa đúng. Sau này data đúng thì MAX_ITEMS luôn luôn = 4
+  useEffect(() => {
+    const city = citiesConfig[formValue[0]];
+    if (formValue.length > 0) {
+      if (city?.parent == 0) {
+        MAX_ITEMS = 4;
+      } else {
+        MAX_ITEMS = 3;
+      }
+    }
+  }, [formValue]);
 
   useEffect(() => {
     if (selectedCity) {
@@ -277,6 +292,12 @@ export const LocationModal = ({
       }
     }
   }, [selectedCity]);
+
+  useEffect(() => {
+    if (!openDistrict || !isOverMaxOption) {
+      setIsShowTooltip(false);
+    }
+  }, [openDistrict, isOverMaxOption]);
 
   const searchCities = e => {
     const keyword = removeAccents(e.target.value);
@@ -320,25 +341,30 @@ export const LocationModal = ({
   const onSelectDistrict = district => {
     let newValues = [...formValue];
 
-    // step 1: Remove Tỉnh/Thành
-    const city = citiesConfig[formValue[0]];
-    if (city?.parent == 0) {
-      newValues.shift();
-    }
+    if (!isOverMaxOption || getIsActiveDistrict(district.id)) {
+      // step 1: Remove Tỉnh/Thành
+      // const city = citiesConfig[formValue[0]];
+      // if (city?.parent == 0) {
+      //   newValues.shift();
+      // }
 
-    // step 2: Set giá trị Quận/Huyện
-    if (newValues.includes(district.id)) {
-      newValues = newValues.filter(i => i !== district.id);
+      // step 2: Set giá trị Quận/Huyện
+      if (newValues.includes(district.id)) {
+        newValues = newValues.filter(i => i !== district.id);
+      } else {
+        newValues = [...newValues, district.id];
+      }
+
+      // step 3: Nếu không còn Quận/Huyện sẽ set lại Tỉnh/Thành
+      if (newValues.length == 0) {
+        newValues.push(selectedCity.id);
+      }
+
+      setValue(item.name, newValues);
     } else {
-      newValues = [...newValues, district.id];
+      setIsShowTooltip(true);
+      setDistrictId(district.id);
     }
-
-    // step 3: Nếu không còn Quận/Huyện sẽ set lại Tỉnh/Thành
-    if (newValues.length == 0) {
-      newValues.push(selectedCity.id);
-    }
-
-    setValue(item.name, newValues);
   };
 
   const handleBack = () => {
@@ -348,6 +374,12 @@ export const LocationModal = ({
   };
 
   const searchDistricts = e => {
+    if (e.target.value) {
+      setIsShowAll(false);
+    } else {
+      setIsShowAll(true);
+    }
+
     const keyword = removeAccents(e.target.value);
     let listFinding = optionsDistricts.filter(ele => {
       const name = removeAccents(ele.name);
@@ -360,31 +392,22 @@ export const LocationModal = ({
   const getIsActiveCity = id => id == selectedCity.id;
 
   const getIsActiveDistrict = id => {
-    const city = citiesConfig[formValue[0]];
-    if (city?.parent > 0) {
-      if (formValue.length <= 3) {
-        return formValue.includes(id);
-      } else {
-        return false;
-      }
+    if (formValue.length <= MAX_ITEMS) {
+      return formValue.includes(id);
     } else {
-      return id == formValue[0];
+      return false;
     }
   };
 
   const onClickAll = () => {
-    setIsAll(!isAll);
-    setValue(item.name, [selectedCity.id]);
+    if (!isOverMaxOption) {
+      setIsAll(!isAll);
+      setValue(item.name, [selectedCity.id]);
+    }
   };
 
   const renderCity = () => (
     <>
-      <ModalHeader>
-        <div></div>
-        <p>{`Chọn Tỉnh/Thành`}</p>
-        <CloseIcon type="button" onClick={onClose} />
-      </ModalHeader>
-
       <OptionsContent>
         {true && (
           <InputWrapperLocation>
@@ -412,15 +435,8 @@ export const LocationModal = ({
     </>
   );
 
-  const isOverMaxOption = formValue?.length >= MAX_ITEMS;
-
   const renderDistrict = () => (
     <>
-      <ModalHeader>
-        {openDistrict ? <IconBack onClick={handleBack} /> : <span />}
-        <p>{`Chọn Quận/Huyện`}</p>
-        <CloseIcon type="button" onClick={onCloseModal} />
-      </ModalHeader>
       <OptionsContent>
         {hasSearch && (
           <InputWrapperLocation>
@@ -433,15 +449,19 @@ export const LocationModal = ({
           </InputWrapperLocation>
         )}
 
-        <OptionsWrapper>
-          <ListItemWrapper
-            onClick={onClickAll}
-            className={isAll ? 'activated' : 'disabled'}
-            isOverMaxOption={isOverMaxOption}
-          >
-            <ListItem>Tất cả Quận/Huyện</ListItem>
-            <IconActiveAll isActive={isAll} isOverMaxOption={isOverMaxOption} />
-          </ListItemWrapper>
+        <OptionsWrapper className="mb-scroll-y">
+          {isShowAll && (
+            <ListItemWrapper
+              onClick={onClickAll}
+              className={isAll ? 'activated' : 'disabled'}
+            >
+              <ListItem>Tất cả Quận/Huyện</ListItem>
+              <IconActiveAll
+                isActive={isAll}
+                isOverMaxOption={isOverMaxOption}
+              />
+            </ListItemWrapper>
+          )}
 
           {listFindDistricts.map(item => (
             <ListItemWrapper
@@ -450,30 +470,59 @@ export const LocationModal = ({
               className={
                 getIsActiveDistrict(item.id) ? 'activated' : 'disabled'
               }
-              isOverMaxOption={isOverMaxOption}
               isAll={isAll}
             >
               <ListItem>{item.name}</ListItem>
-              <IconActive
-                isActive={getIsActiveDistrict(item.id)}
-                isAll={isAll}
-                isOverMaxOption={isOverMaxOption}
-              />
+              <div className="tool-tip">
+                {isShowTooltip && item.id == districtId && (
+                  <Tooltip title="Chọn tối đa 3 khu vực" />
+                )}
+
+                <IconActive
+                  isActive={getIsActiveDistrict(item.id)}
+                  isAll={isAll}
+                  isOverMaxOption={isOverMaxOption}
+                />
+              </div>
             </ListItemWrapper>
           ))}
         </OptionsWrapper>
       </OptionsContent>
-      <ModalFooter>
-        <Button
-          type="button"
-          variant={ButtonVariant.solidBlue}
-          onClick={onCloseModal}
-        >
-          Xác nhận
-        </Button>
-      </ModalFooter>
     </>
   );
 
-  return <>{openDistrict ? renderDistrict() : renderCity()}</>;
+  return (
+    <>
+      <Popup
+        open
+        onClose={onClose}
+        scrollBody={false}
+        type={isMobile ? PopupType.subModal : PopupType.center}
+        closeWhenClickOutside={false}
+        isSubModal={isSubModal}
+        width="490px"
+        headerConfig={
+          openDistrict
+            ? {
+                title: 'Quận/huyện',
+                hasBack: true,
+                onBack: () => handleBack()
+              }
+            : { title: 'Tỉnh/thành' }
+        }
+        footer={
+          openDistrict && (
+            <Button
+              type="button"
+              variant={ButtonVariant.solidBlue}
+              onClick={onCloseModal}
+            >
+              Xác nhận
+            </Button>
+          )
+        }
+        body={openDistrict ? renderDistrict() : renderCity()}
+      />
+    </>
+  );
 };

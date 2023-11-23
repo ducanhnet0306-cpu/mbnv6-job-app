@@ -16,7 +16,8 @@ import {
   ButtonWrapper,
   ParameterListWrapper,
   ParameterLabel,
-  ParameterIcon
+  ParameterIcon,
+  NoteService
 } from './style';
 import { copyPhone, toVnDate, toastUnimplementFeature } from '@/utils/common';
 import { Button } from '../common/form';
@@ -36,7 +37,7 @@ const notRenderParams = [
   'Tên công ty'
 ];
 
-const PostDetail = ({ detail, similars, categoryConfig }) => {
+const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   const {
     state: {
       user: { authorized, favoriteClassifieds }
@@ -114,12 +115,22 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
     }
   };
 
+  const openChat = () => {
+    window.open(`/chatroom/join/${detail.user_id}-${detail.id}`);
+  };
+
   const compary_verified = detail.job_compary_verified;
   const company_avatar =
     detail.job_company_avatar || Resources.images.defaultCompany;
 
   return (
     <Container>
+      {detail.message && (
+        <NoteService>
+          <img src="/images/timetable.png" />
+          <div dangerouslySetInnerHTML={{ __html: detail.message }}></div>
+        </NoteService>
+      )}
       <PostInfoWrapper>
         <MainInfo>
           {detail.images?.length > 0 && (
@@ -282,7 +293,13 @@ const PostDetail = ({ detail, similars, categoryConfig }) => {
           </JobDescription>
         </MainInfo>
 
-        <PostSidebar detail={detail} authorized={authorized} />
+        <PostSidebar
+          detail={detail}
+          authorized={authorized}
+          openChat={openChat}
+          categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
+        />
       </PostInfoWrapper>
 
       <SplitLine heightDesktop={8} heightMobile={8} />

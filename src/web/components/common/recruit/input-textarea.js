@@ -4,19 +4,20 @@ import {
   ErrorSpan,
   InputPlaceholder,
   InputTextSub,
+  StyledInput,
+  SpecialLabel,
   InputWrapper,
-  SpecialLabel
+  SatisfiedRequired
 } from './style';
 import { commonValidations } from '@/utils/validation';
 import { Controller } from 'react-hook-form';
 
-const TextAreaWrapper = styled(InputWrapper)`
+const TextAreaWrapper = styled(StyledInput)`
   textarea {
     padding: 14px 0px 0px 16px;
     display: block;
     min-width: 0px;
     width: 100%;
-    height: 100%;
     border: 0px;
     background: transparent;
     font-family: Arial;
@@ -62,37 +63,39 @@ export const InputArea = props => {
         defaultValue=""
         rules={commonValidations(item)}
         render={({ field }) => (
-          <TextAreaWrapper isArea={true} focused={focused}>
-            <InputPlaceholder isShow={focused || field.value.length > 0}>
-              {item.label} {item.is_required && <span>*</span>}
-            </InputPlaceholder>
+          <InputWrapper>
+            <TextAreaWrapper isArea={true} focused={focused}>
+              <InputPlaceholder isShow={focused || field.value.length > 0}>
+                {item.label} {item.is_required && <span>*</span>}
+              </InputPlaceholder>
 
-            <DescriptionNote focused={focused} isHidden={field.value != ''}>
-              {item.moreDescs?.map((desc, index) => (
-                <li key={index}>{desc}</li>
-              ))}
-            </DescriptionNote>
+              <DescriptionNote focused={focused} isHidden={field.value != ''}>
+                {item.moreDescs?.map((desc, index) => (
+                  <li key={index}>{desc}</li>
+                ))}
+              </DescriptionNote>
 
-            <InputTextSub error={!!errors[item.name]} focused={focused}>
-              {field.value.length}/{item.max_length}
-            </InputTextSub>
+              <InputTextSub error={!!errors[item.name]} focused={focused}>
+                {field.value.length}/{item.max_length}
+              </InputTextSub>
 
-            <textarea
-              {...field}
-              className="mb-scroll-y"
-              maxLength={item.max_length}
-              onFocus={onFocus}
-              onBlur={onBlur}
-              aria-invalid={!!errors[item.name]}
-              rows={4}
-            />
+              <textarea
+                {...field}
+                className="mb-scroll-y"
+                maxLength={item.max_length}
+                onFocus={onFocus}
+                onBlur={onBlur}
+                aria-invalid={!!errors[item.name]}
+                rows={4}
+              />
+            </TextAreaWrapper>
 
-            {errors[item.name] && (
-              <ErrorSpan>{errors[item.name].message}</ErrorSpan>
-            )}
-          </TextAreaWrapper>
+            {item.satisfiedRequired && <SatisfiedRequired />}
+          </InputWrapper>
         )}
       />
+
+      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
     </div>
   );
 };

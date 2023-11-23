@@ -7,10 +7,6 @@ export const ViewProfileContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-
-  ${device.down.lg`
-    margin-bottom: 76px;
-  `}
 `;
 
 export const Profile = styled.div`
@@ -19,7 +15,6 @@ export const Profile = styled.div`
   align-items: center;
 
   img.avatar {
-    border-radius: 50%;
     width: 80px;
     height: 80px;
   }
@@ -30,20 +25,25 @@ export const ProfileInfo = styled.div`
   flex-direction: column;
   gap: 4px;
 
-  .name {
+  .full-name {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+
+    word-break: break-all;
   }
 `;
 
 export const BadgeWrapper = styled.div`
   display: flex;
-  gap: 16px;
-  ${device.down.md`
-    flex-direction: column;
-    gap: 4px;
-  `}
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 8px;
+
+  .satisfied-wrapper {
+    width: 100%;
+    max-width: 328px;
+  }
 `;
 
 export const JobStatus = styled.div`
@@ -60,9 +60,9 @@ export const JobStatus = styled.div`
   }
 
   .name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 18px;
 
     color: ${props => props.color};
   }
