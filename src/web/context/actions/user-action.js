@@ -23,5 +23,6 @@ export const userAction = {
   DELETE_FAVORITE_CANDIDATE: ActionType.Success(
     PREFIX + 'DELETE_FAVORITE_CANDIDATE'
   ),
-  SET_JOBSEEKER: ActionType.Success(PREFIX + 'LOAD_JOBSEEKER')
+  SET_JOBSEEKER: ActionType.Success(PREFIX + 'LOAD_JOBSEEKER'),
+  SET_UNREAD: ActionType.Success(PREFIX + 'SET_UNREAD')
 };

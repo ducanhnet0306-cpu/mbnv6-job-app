@@ -42,6 +42,7 @@ import { CompanyName } from '@/components/candidate-detail/style';
 import { ModalFooter } from '@/components/common/modal';
 import { GoodCandidateBadge } from '../views/style';
 import { getCandidateGA } from '@/utils/ga';
+import { userAction } from '@/context/actions/user-action';
 
 const status = [
   {
@@ -73,7 +74,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const {
     state: {
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const avatar = Resources.images.defaultAvatar;
@@ -149,6 +151,12 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
   const getBadge = async () => {
     const resp = await jobServices.getUnread();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_UNREAD,
+        payload: { data: resp.data.total }
+      });
+    }
   };
 
   const updateStatus = async id => {
