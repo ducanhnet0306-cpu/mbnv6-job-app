@@ -68,6 +68,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const router = useRouter();
   const { query } = router;
 
+  const id = query.id;
+
   const {
     state: {
       common: { isMobile }
@@ -98,12 +100,11 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     getJobConfigValue('job_types', j)
   );
 
-  //** Effects */
   useEffect(() => {
-    if (self?.id) {
-      getDetailRecruiter(query.id);
+    if (router.isReady) {
+      getDetailRecruiter(id);
     }
-  }, [self]);
+  }, [id]);
 
   //** Functions */
   const getDetailRecruiter = async id => {
@@ -219,7 +220,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         <LineHR />
       </HideMobileView>
 
-      <WrapperCandidate className="mb-scroll-y">
+      <WrapperCandidate>
         <CandidateInfoWrapper>
           <ImageWrapper>
             <img src={avatar} className="avatar" alt="" />

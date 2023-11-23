@@ -8,7 +8,7 @@ function Personal() {
 Personal.config = {
   auth: false,
   layout: Constant.layout.style.common,
-  footer: true,
+  footer: false,
   desktop: {
     header: {
       main: false,
