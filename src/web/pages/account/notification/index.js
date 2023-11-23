@@ -4,6 +4,7 @@ import Notification from '@/components/common/notification';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
+import Meta from '@/components/common/seo/meta';
 
 const PageContainter = styled.div`
   width: 100%;
@@ -39,14 +40,17 @@ const PageHeader = styled.div`
 
 const NotificationPage = () => {
   return (
-    <PageContainter>
-      <PageHeader>
-        <h3>Thông báo</h3>
-      </PageHeader>
-      <LineHR />
+    <>
+      <Meta title="Thông báo" />
+      <PageContainter>
+        <PageHeader>
+          <h3>Thông báo</h3>
+        </PageHeader>
+        <LineHR />
 
-      <Notification />
-    </PageContainter>
+        <Notification />
+      </PageContainter>
+    </>
   );
 };
 
@@ -79,7 +83,8 @@ NotificationPage.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
 
   return {
-    menuConfig: commonConfig.config
+    menuConfig: commonConfig.config,
+    footer: commonConfig.footer
   };
 };
 

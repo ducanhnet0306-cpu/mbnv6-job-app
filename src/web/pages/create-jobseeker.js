@@ -1,4 +1,5 @@
 import { Container } from '@/components/common';
+import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
 import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig, jobseekerServices } from '@/services';
@@ -45,6 +46,8 @@ const CreateJobseeker = ({ citiesConfig }) => {
 
   return (
     <>
+      <Meta title="Tạo hồ sơ" />
+
       {checkingJobseeker ? (
         <Container>Loading...</Container>
       ) : (

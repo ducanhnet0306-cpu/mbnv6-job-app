@@ -3,13 +3,19 @@ import { getCommonConfig } from '@/services';
 import { Container } from '@/components/common';
 import { useEffect } from 'react';
 import { toastUnimplementFeature } from '@/utils/common';
+import Meta from '@/components/common/seo/meta';
 
 const FavoriteClassifieds = () => {
   useEffect(() => {
     toastUnimplementFeature();
   }, []);
 
-  return <Container>Tin yêu thích</Container>;
+  return (
+    <>
+      <Meta title="Tin yêu thích" />
+      <Container>Tin yêu thích</Container>
+    </>
+  );
 };
 
 FavoriteClassifieds.config = {
