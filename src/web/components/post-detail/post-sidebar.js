@@ -136,6 +136,8 @@ const PostSidebar = ({
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
   const grouped = !detail.is_anonymous;
+  // Chỉ hiện thị Chat trên Sandbox
+  const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
   return (
     <>
@@ -178,7 +180,7 @@ const PostSidebar = ({
             </Button>
           )}
 
-          {!detail.is_anonymous && (
+          {!detail.is_anonymous && isChatSandbox && (
             <Button variant={ButtonVariant.outline} onClick={onClickChat}>
               <img src="/icons/chat.svg" />
               <span>
@@ -207,7 +209,7 @@ const PostSidebar = ({
           </ApplyButton>
         )}
 
-        {!detail.is_anonymous && (
+        {!detail.is_anonymous && isChatSandbox && (
           <MessageButton order={1} onClick={onClickChat}>
             <a onClick={chatHandler}>Nhắn tin</a>
           </MessageButton>
