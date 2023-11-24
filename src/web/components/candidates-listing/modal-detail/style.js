@@ -305,6 +305,8 @@ const ContactInput = styled.div`
     height: 40px;
 
     .input {
+      flex: none;
+      width: 100%;
       display: flex;
       gap: 4px;
       justify-content: space-between;
@@ -313,6 +315,13 @@ const ContactInput = styled.div`
       font-weight: 400;
       line-height: 21px;
       color: #000;
+
+      white-space: nowrap;
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
 
       img {
         width: 20px;
@@ -459,7 +468,7 @@ export const LeftColumn = ({ detail, totalView }) => {
               <DateItem className="view">
                 <span className="icon" />
                 <span className="title">
-                  {numberWithDots(detail.view || 0)}
+                  {numberWithDots(detail.view || 0)} lượt xem
                 </span>
               </DateItem>
             </DateWrapper>
