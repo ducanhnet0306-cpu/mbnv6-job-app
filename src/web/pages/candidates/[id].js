@@ -1,4 +1,5 @@
 import CandidateDetail from '@/components/candidate-detail';
+import Meta from '@/components/common/seo/meta';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import {
@@ -48,13 +49,17 @@ const Candidate = props => {
   };
 
   return (
-    <CandidateDetail
-      citiesConfig={citiesConfig}
-      detail={detail}
-      jobConfig={jobConfig}
-      onReload={() => getDetail(id)}
-      authorized={authorized}
-    />
+    <>
+      <Meta title="Chi tiết ứng viên" />
+
+      <CandidateDetail
+        citiesConfig={citiesConfig}
+        detail={detail}
+        jobConfig={jobConfig}
+        onReload={() => getDetail(id)}
+        authorized={authorized}
+      />
+    </>
   );
 };
 

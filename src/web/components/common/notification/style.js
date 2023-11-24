@@ -7,9 +7,6 @@ import { device } from '@/styles/break-points';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
-  max-height: 100vh;
-
-  ${device.down.md`height: calc(100vh - 50px - 72px);`}
 `;
 
 export const TabWrapper = styled.div`
@@ -19,7 +16,7 @@ export const TabWrapper = styled.div`
 const activeCss = css`
   border-color: var(--default);
 
-  span {
+  span.title {
     font-family: Arial;
     font-size: 14px;
     font-weight: 400;
@@ -36,11 +33,13 @@ const TabItemWrapper = styled.div`
   height: 48px;
   padding: 4px;
   display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
   border-bottom: solid 2px #dadcdf;
   cursor: pointer;
 
-  span {
-    margin: auto;
+  span.title {
     font-size: 14px;
     font-weight: 400;
     line-height: 24px;
@@ -50,14 +49,27 @@ const TabItemWrapper = styled.div`
   ${props => props.active && activeCss}
 `;
 
-export const TabItem = ({ activeTab, id, title, onSelect }) => {
+const Unread = styled.span`
+  border-radius: 8px;
+  border: solid 1px #bf1d28;
+  color: #fff;
+  padding: 0.5px 4px;
+  background-color: #bf1d28;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+`;
+
+export const TabItem = ({ activeTab, id, title, onSelect, unread }) => {
   return (
     <TabItemWrapper
       role="tab"
       active={activeTab === id}
       onClick={() => onSelect(id)}
     >
-      <span>{title}</span>
+      <span className="title">{title}</span>
+      {unread > 0 && <Unread>{unread}</Unread>}
     </TabItemWrapper>
   );
 };
@@ -129,7 +141,13 @@ const ButtonRemove = styled.button`
   padding: 12px;
 `;
 
-const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
+const NotifyItem = ({
+  item,
+  setItemRemove,
+  hiddenModal,
+  setActiveModal,
+  setShowMenu
+}) => {
   const router = useRouter();
 
   const handleMarkRead = async inbox => {
@@ -143,6 +161,12 @@ const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
       const resp = await inboxServices.markReadInboxesPrivate(inbox.id);
       if (resp.success) {
         onItemActionFired(inbox);
+
+        setTimeout(() => {
+          if (setShowMenu) {
+            setShowMenu(false);
+          }
+        }, 500);
       }
     }
   };
@@ -177,26 +201,29 @@ const NotifyItem = ({ item, setItemRemove, hiddenModal, setActiveModal }) => {
 
   return (
     <NotifyItemWrapper read={item.is_read}>
-      <NotifyItemMain onClick={() => handleMarkRead(item)}>
-        <NotifyIconWrapper>
-          <NotifyIcon>
-            <img src={icon} alt="" />
-          </NotifyIcon>
-        </NotifyIconWrapper>
-        <NotifyInfo>
-          <NotifyInfoContent>
-            <p className="title">{item.type_name}</p>
-            <p
-              dangerouslySetInnerHTML={{ __html: item.subject }}
-              className="content"
-            />
-            <span>{item.created_display}</span>
-          </NotifyInfoContent>
-        </NotifyInfo>
+      <div className="flex-middle">
+        <NotifyItemMain onClick={() => handleMarkRead(item)}>
+          <NotifyIconWrapper>
+            <NotifyIcon>
+              <img src={icon} alt="" />
+            </NotifyIcon>
+          </NotifyIconWrapper>
+          <NotifyInfo>
+            <NotifyInfoContent>
+              <p className="title">{item.type_name}</p>
+              <p
+                dangerouslySetInnerHTML={{ __html: item.subject }}
+                className="content"
+              />
+              <span>{item.created_display}</span>
+            </NotifyInfoContent>
+          </NotifyInfo>
+        </NotifyItemMain>
+
         {!item.is_read_only && (
           <ButtonRemove onClick={() => handleRemove(item.id)} />
         )}
-      </NotifyItemMain>
+      </div>
     </NotifyItemWrapper>
   );
 };
@@ -302,7 +329,8 @@ export const TabContent = ({
   needAuthDescription,
   setItemRemove,
   hiddenModal,
-  setActiveModalRemove
+  setActiveModalRemove,
+  setShowMenu
 }) => {
   const isEmpty = !items || items?.length === 0;
 
@@ -321,6 +349,7 @@ export const TabContent = ({
                   setItemRemove={setItemRemove}
                   hiddenModal={hiddenModal}
                   setActiveModal={setActiveModalRemove}
+                  setShowMenu={setShowMenu}
                 />
               ))}
             </>

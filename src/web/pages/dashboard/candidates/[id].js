@@ -8,6 +8,7 @@ import {
   AccountWrapper,
   PageSectionGap
 } from '@/components/account/style';
+import Meta from '@/components/common/seo/meta';
 import CandidateDetailContent from '@/components/dashboard/candidates/detail';
 import { ModalPassword } from '@/components/dashboard/candidates/modal/modal-password';
 import { useAppContext } from '@/context';
@@ -62,6 +63,8 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
   return (
     <>
+      <Meta title="Quản lý ứng viên" />
+
       <AccountWrapper bgMobileWhite={true}>
         <AccountNavigator
           title="Hồ sơ ứng viên"

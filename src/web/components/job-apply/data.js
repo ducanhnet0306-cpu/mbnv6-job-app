@@ -51,7 +51,7 @@ export const applyJobConfig = [
           },
           {
             id: 2,
-            name: 'Tôi cần thời gian chuẩn bị',
+            name: 'Cần thêm thời gian chuẩn bị',
             value: false
           }
         ]
@@ -260,7 +260,7 @@ export const editExistInfoConfig = [
           },
           {
             id: 2,
-            name: 'Sẵn sàng, nhưng cần thời gian',
+            name: 'Cần thêm thời gian chuẩn bị',
             value: false
           }
         ]

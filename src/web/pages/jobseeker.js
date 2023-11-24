@@ -1,9 +1,15 @@
 import Jobseeker from '@/components/common/jobseeker';
+import Meta from '@/components/common/seo/meta';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
 const JobseekerPage = props => {
-  return <Jobseeker {...props} />;
+  return (
+    <>
+      <Meta title="Hồ sơ của tôi" />
+      <Jobseeker {...props} />
+    </>
+  );
 };
 
 JobseekerPage.config = {

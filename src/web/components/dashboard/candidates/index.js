@@ -44,7 +44,6 @@ const CandidatesContent = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const imageDefault = Resources.images.defaultAvatar;
 
   const rootDetail = id => {
     router.push(`${Resources.pages.appliedCandidates}/${id}`);
@@ -109,7 +108,6 @@ const CandidatesContent = ({
             <>
               <RenderCandidateMobileView
                 listRecruiter={listRecruiter}
-                imageDefault={imageDefault}
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
@@ -121,7 +119,6 @@ const CandidatesContent = ({
             <>
               <RenderCandidatePCView
                 listRecruiter={listRecruiter}
-                imageDefault={imageDefault}
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}

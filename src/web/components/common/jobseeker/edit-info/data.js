@@ -132,7 +132,7 @@ export const editInfoConfig = [
           },
           {
             id: 2,
-            name: 'Sẵn sàng, nhưng cần thời gian',
+            name: 'Cần thêm thời gian chuẩn bị',
             value: false
           }
         ]
