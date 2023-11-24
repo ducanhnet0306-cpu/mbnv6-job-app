@@ -141,16 +141,10 @@ export const BlockWrapper = styled.div`
   gap: 8px;
 
   .title {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 20px;
+    line-height: 23px;
   }
-
-  ${device.down.lg`
-    .title {
-      font-size: 15px;
-    }
-  `}
 `;
 
 export const CopyIcon = styled.button`
