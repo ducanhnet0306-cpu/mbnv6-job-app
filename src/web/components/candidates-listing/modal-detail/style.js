@@ -173,7 +173,7 @@ const GoodCandidate = styled.div`
 
 const DateWrapper = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 32px;
 `;
 
 const DateItem = styled.div`

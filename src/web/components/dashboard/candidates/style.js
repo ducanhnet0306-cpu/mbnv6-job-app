@@ -119,6 +119,10 @@ export const CandidatesListWrapper = styled.div`
     border-top: 1px solid var(--cement-lighter);
     height: auto;
   `}
+
+  ${device.down.md`
+    padding: 0;
+  `}
 `;
 
 export const TitleCandidatesWrapper = styled.div`
