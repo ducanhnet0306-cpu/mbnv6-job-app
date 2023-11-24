@@ -234,6 +234,10 @@ const TooltipWrapper = styled.div`
   background-color: #000000;
   padding: 4.5px 8px;
   border-radius: 4px;
+  position: absolute;
+  top: 8px;
+  right: 40px;
+  width: fit-content;
 `;
 
 const TooltipContent = styled.div`

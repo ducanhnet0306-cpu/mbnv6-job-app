@@ -20,9 +20,9 @@ import {
 import Popup, { PopupType } from '../popup';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
+import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 
 const OptionsContent = styled.div`
-  padding: 16px;
   background-color: var(--state-white);
   border-radius: 0 0 16px 16px;
 `;
@@ -33,10 +33,9 @@ const OptionsWrapper = styled.ul`
   padding-right: 8px;
   li {
     width: 100%;
-    border-bottom: 1px solid var(--cement-lighter);
-    padding: 13.5px 0 13.5px 0;
+    padding: 8px 16px;
     color: var(--cement-darkest);
-    font-size: 16px;
+    font-size: 14px;
     cursor: pointer;
     line-height: 22px;
     &:last-child {
@@ -63,8 +62,8 @@ const ButtonSearch = styled.button`
   width: 30px;
   height: 30px;
   position: absolute;
-  top: 13px;
-  left: 12px;
+  top: 29px;
+  left: 28px;
   cursor: pointer;
 `;
 
@@ -87,6 +86,7 @@ const InputSearch = styled.input`
 const InputWrapperLocation = styled.div`
   position: relative;
   width: 100%;
+  padding: 16px 16px 0 16px;
 `;
 
 export const IconActiveAll = styled.div`
@@ -422,13 +422,17 @@ export const LocationModal = ({
 
         <OptionsWrapper className="mb-scroll-y">
           {listFindCities.map(item => (
-            <li
-              key={item.id}
-              className={getIsActiveCity(item.id) ? 'active' : ''}
-              onClick={() => onSelectCity(item)}
-            >
-              {item.name}
-            </li>
+            <>
+              <li
+                key={item.id}
+                className={getIsActiveCity(item.id) ? 'active' : ''}
+                onClick={() => onSelectCity(item)}
+              >
+                {item.name}
+              </li>
+
+              <LineHR />
+            </>
           ))}
         </OptionsWrapper>
       </OptionsContent>
@@ -451,40 +455,48 @@ export const LocationModal = ({
 
         <OptionsWrapper className="mb-scroll-y">
           {isShowAll && (
-            <ListItemWrapper
-              onClick={onClickAll}
-              className={isAll ? 'activated' : 'disabled'}
-            >
-              <ListItem>Tất cả Quận/Huyện</ListItem>
-              <IconActiveAll
-                isActive={isAll}
-                isOverMaxOption={isOverMaxOption}
-              />
-            </ListItemWrapper>
+            <>
+              <ListItemWrapper
+                onClick={onClickAll}
+                className={isAll ? 'activated' : 'disabled'}
+              >
+                <ListItem>Tất cả Quận/Huyện</ListItem>
+                <IconActiveAll
+                  isActive={isAll}
+                  isOverMaxOption={isOverMaxOption}
+                />
+              </ListItemWrapper>
+
+              <LineHR />
+            </>
           )}
 
           {listFindDistricts.map(item => (
-            <ListItemWrapper
-              key={item.id}
-              onClick={e => onSelectDistrict(item)}
-              className={
-                getIsActiveDistrict(item.id) ? 'activated' : 'disabled'
-              }
-              isAll={isAll}
-            >
-              <ListItem>{item.name}</ListItem>
-              <div className="tool-tip">
-                {isShowTooltip && item.id == districtId && (
-                  <Tooltip title="Chọn tối đa 3 khu vực" />
-                )}
+            <>
+              <ListItemWrapper
+                key={item.id}
+                onClick={e => onSelectDistrict(item)}
+                className={
+                  getIsActiveDistrict(item.id) ? 'activated' : 'disabled'
+                }
+                isAll={isAll}
+              >
+                <ListItem>{item.name}</ListItem>
+                <div className="tool-tip">
+                  {isShowTooltip && item.id == districtId && (
+                    <Tooltip title="Chọn tối đa 3 khu vực" />
+                  )}
 
-                <IconActive
-                  isActive={getIsActiveDistrict(item.id)}
-                  isAll={isAll}
-                  isOverMaxOption={isOverMaxOption}
-                />
-              </div>
-            </ListItemWrapper>
+                  <IconActive
+                    isActive={getIsActiveDistrict(item.id)}
+                    isAll={isAll}
+                    isOverMaxOption={isOverMaxOption}
+                  />
+                </div>
+              </ListItemWrapper>
+
+              <LineHR />
+            </>
           ))}
         </OptionsWrapper>
       </OptionsContent>

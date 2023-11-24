@@ -286,7 +286,7 @@ export const editExistInfoConfig = [
       },
       {
         id: 8,
-        label: 'Số năm kinh nghiệm',
+        label: 'Tổng số năm kinh nghiệm',
         input_type: 'item',
         is_required: true,
         name: 'experience',

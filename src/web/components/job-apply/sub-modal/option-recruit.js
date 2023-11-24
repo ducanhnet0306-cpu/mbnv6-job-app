@@ -2,6 +2,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { Tooltip } from '@/components/common/recruit/style';
+import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { useAppContext } from '@/context';
 import { categoryServices } from '@/services';
@@ -77,7 +78,6 @@ export const SubModalContent = styled.div`
 `;
 
 const OptionsContent = styled.div`
-  padding: 16px 16px 0 16px;
   background-color: var(--state-white);
   border-radius: ${props => !props.multiple && '0 0 16px 16px'};
 `;
@@ -138,6 +138,7 @@ const OptionsWrapper = styled.ul`
 const InputWrapper = styled.div`
   position: relative;
   width: 100%;
+  padding: 16px 16px 0 16px;
 `;
 
 const Input = styled.input.attrs(props => ({
@@ -164,8 +165,8 @@ const ButtonSearch = styled.button`
   width: 30px;
   height: 30px;
   position: absolute;
-  top: 13px;
-  left: 12px;
+  top: 29px;
+  left: 28px;
   cursor: pointer;
 `;
 
@@ -173,10 +174,10 @@ export const ListItemWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--cement-lighter);
   width: 100%;
-  padding: 16px 0px 16px 0px;
+  padding: 8px 16px;
   cursor: pointer;
+  position: relative;
 
   &:last-child {
     border-bottom: none;
@@ -201,7 +202,7 @@ export const ListItemWrapper = styled.div`
 
 export const ListItem = styled.div`
   color: var(--cement-darkest);
-  font-size: 16px;
+  font-size: 14px;
   line-height: 22px;
   padding: 4.5px 0 4.5px 0;
   position: relative;
@@ -390,6 +391,8 @@ export const ModalOptionRecruit = props => {
                             />
                           </div>
                         </ListItemWrapper>
+
+                        <LineHR />
                       </>
                     ) : (
                       <>
