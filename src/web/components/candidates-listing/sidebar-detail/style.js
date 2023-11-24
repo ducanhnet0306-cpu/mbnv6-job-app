@@ -168,7 +168,6 @@ const ContactInput = styled.div`
       width: 100%;
       display: flex;
       gap: 4px;
-      justify-content: space-between;
       padding: 2px 0;
 
       font-size: 14px;

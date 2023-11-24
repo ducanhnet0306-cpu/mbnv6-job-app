@@ -58,7 +58,8 @@ Candidates.getInitialProps = async () => {
     jobFilterConfig: jobFilterConfig || {},
     citiesConfig: commonConfig.cities,
     filterConfig: filterConfig,
-    jobConfig: jobConfig
+    jobConfig: jobConfig,
+    footer: commonConfig.footer
   };
 };
 

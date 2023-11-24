@@ -44,7 +44,8 @@ export const PotentialCandidateTitle = styled.h2`
 
   ${device.down.lg`
     padding: 16px;
-    border-bottom: solid 1px #e5e5e5;
+    font-size: 18px;
+    line-height: 27px;
   `}
 `;
 
@@ -52,10 +53,10 @@ export const PotentialCandidateList = styled.div`
   display: flex;
   flex-flow: row wrap;
   gap: 16px;
-  padding: 0 8px;
+  padding: 0 0 0 16px;
 
   ${device.down.lg`
-    padding: 0;
+    padding: 0 12px;
     flex-direction: column;
     gap: 0;
   `}
@@ -77,14 +78,10 @@ const PotentialCandidateCardWrapper = styled.div`
 
   ${device.down.lg`
     flex-direction: column;
-    padding: 12px;
-    border: 0;
+    padding: 8px;
     width: 100%;
-    height: 148px;
-
-    &:hover {
-      box-shadow: none;
-    }
+    height: 144px;
+    margin: 16px 0 0 0;
   `}
 `;
 
@@ -250,7 +247,7 @@ const JobStatus = styled.div`
 
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 32px;
 `;
 
 const Item = styled.div`
@@ -271,18 +268,18 @@ const Item = styled.div`
   `}
 `;
 
-const LocationAndUpdated = ({ location, updated }) => (
+const UpdatedAndView = ({ updated, view }) => (
   <LocationAndUpdatedWrapper>
-    {location && (
+    {updated && (
       <Item>
-        <img alt="location" src="/icons/potential-candidate-location.svg" />
-        <span className="name">{location}</span>
+        <img alt="updated" src="/icons/potential-candidate-time.svg" />
+        <span className="name">{toVnDate(updated)}</span>
       </Item>
     )}
 
     <Item>
-      <img alt="updated" src="/icons/potential-candidate-time.svg" />
-      <span className="name">{toVnDate(updated)}</span>
+      <img alt="updated" src="/icons/eye-fill.svg" />
+      <span className="name">{view || 0} lượt xem</span>
     </Item>
   </LocationAndUpdatedWrapper>
 );
@@ -375,10 +372,7 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
               </JobStatus>
             )}
 
-            <LocationAndUpdated
-              location={getCityName()}
-              updated={item.changed_at}
-            />
+            <UpdatedAndView updated={item.changed_at} view={item.view} />
 
             <div className="pc-only">
               <JobName>
@@ -396,8 +390,6 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
           </JobName>
         </div>
       </PotentialCandidateCardWrapper>
-
-      <Divider />
     </>
   );
 };

@@ -1,21 +1,23 @@
 import { useEffect, useState } from 'react';
 import { NotifyContainer, TabContent, TabItem, TabWrapper } from './style';
-import { inboxServices } from '@/services';
+import { inboxServices, jobServices } from '@/services';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { storage } from '@/browser/storage';
 import ModalRemoveNotify from './modal-remove';
+import { userAction } from '@/context/actions/user-action';
 
 const TabIds = {
   notify: 'notify',
   candidate: 'recruit'
 };
 
-const Notification = () => {
+const Notification = ({ setShowMenu }) => {
   const {
     state: {
-      user: { authorized, self }
-    }
+      user: { authorized, self, unread }
+    },
+    dispatch
   } = useAppContext();
 
   const [activeTab, setActiveTab] = useState(TabIds.notify);
@@ -29,15 +31,12 @@ const Notification = () => {
     if (authorized) {
       getInboxes();
       getHiddenModalStorage();
+      getUnreads();
     }
   }, [authorized]);
 
   const getInboxes = async () => {
-    const resp = await inboxServices.getInboxesPrivate({
-      id: self.id,
-      offset: 0,
-      limit: 10
-    });
+    const resp = await inboxServices.getInboxesPrivate({ id: self.id });
     if (resp.success) {
       const items = resp.data.items || [];
       setCommonInboxes(
@@ -46,6 +45,16 @@ const Notification = () => {
       setCandidateInboxes(
         items.filter(i => i.code === Constant.notify.code.candidate)
       );
+    }
+  };
+
+  const getUnreads = async () => {
+    const resp = await jobServices.getUnread();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_UNREAD,
+        payload: { data: resp.data.total }
+      });
     }
   };
 
@@ -71,6 +80,7 @@ const Notification = () => {
           activeTab={activeTab}
           id={TabIds.candidate}
           onSelect={onSelectTab}
+          unread={unread}
         />
       </TabWrapper>
 
@@ -93,6 +103,7 @@ const Notification = () => {
         hiddenModal={hiddenModal}
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
+        setShowMenu={setShowMenu}
       />
 
       {!hiddenModal && (

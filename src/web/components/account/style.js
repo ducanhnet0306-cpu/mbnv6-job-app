@@ -34,7 +34,6 @@ export const AccountContentMain = styled.div`
   ${device.down.md`
     margin-top: 0;
     width: 100%;
-    margin-bottom: 74px;
   `}
 `;
 

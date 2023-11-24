@@ -119,6 +119,10 @@ export const CandidatesListWrapper = styled.div`
     border-top: 1px solid var(--cement-lighter);
     height: auto;
   `}
+
+  ${device.down.md`
+    padding: 0;
+  `}
 `;
 
 export const TitleCandidatesWrapper = styled.div`
@@ -304,6 +308,7 @@ export const ClassifiedContent = styled.div`
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    word-break: break-word;
 
     text-indent: 86px;
   }

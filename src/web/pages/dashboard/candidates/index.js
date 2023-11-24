@@ -7,6 +7,7 @@ import {
   AccountWrapper,
   PageSectionGap
 } from '@/components/account/style';
+import Meta from '@/components/common/seo/meta';
 import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
@@ -188,6 +189,8 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
   return (
     <>
+      <Meta title="Quản lý ứng viên" />
+
       <AccountWrapper bgMobileWhite={true}>
         <AccountNavigator
           title="Quản lý ứng viên"

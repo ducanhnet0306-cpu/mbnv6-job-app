@@ -38,7 +38,8 @@ export const LatestJobTitle = styled.h2`
 
   ${device.down.lg`
     padding: 16px;
-    border-bottom: solid 1px #e5e5e5;
+    font-size: 18px;
+    line-height: 27px;
   `}
 `;
 

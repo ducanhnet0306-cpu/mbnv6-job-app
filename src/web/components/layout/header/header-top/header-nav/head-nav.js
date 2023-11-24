@@ -108,7 +108,7 @@ const TopbarNotification = () => {
       {showMenu && (
         <NotifyWrapper ref={ref}>
           <div className="scroll">
-            <Notification />
+            <Notification setShowMenu={setShowMenu} />
           </div>
         </NotifyWrapper>
       )}

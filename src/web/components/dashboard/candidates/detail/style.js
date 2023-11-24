@@ -29,7 +29,7 @@ export const WrapperCandidate = styled.div`
   gap: 24px;
 
   @media (max-width: ${size.lg}px) {
-    height: calc(var(--app-height) - 45px - 73px);
+    margin-bottom: 74px;
   }
 `;
 

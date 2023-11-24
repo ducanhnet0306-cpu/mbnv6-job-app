@@ -15,6 +15,8 @@ import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 
+const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
+
 const PostSidebar = ({
   detail,
   authorized,
@@ -135,9 +137,8 @@ const PostSidebar = ({
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   // Nếu bài đăng cho phép nt và gọi điện thì group các button, ngược lại hiển thị button tách biệt.
-  const grouped = !detail.is_anonymous;
+  const grouped = !detail.is_anonymous && isChatSandbox;
   // Chỉ hiện thị Chat trên Sandbox
-  const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
   return (
     <>
