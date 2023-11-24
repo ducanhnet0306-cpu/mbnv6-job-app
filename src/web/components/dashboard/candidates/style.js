@@ -304,6 +304,7 @@ export const ClassifiedContent = styled.div`
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    word-break: break-word;
 
     text-indent: 86px;
   }

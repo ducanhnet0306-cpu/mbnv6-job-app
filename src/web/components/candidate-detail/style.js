@@ -453,7 +453,7 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
                 <DateItem className="view">
                   <span className="icon" />
                   <span className="title">
-                    {numberWithDots(detail.view || 0)}
+                    {numberWithDots(detail.view || 0)} lượt xem
                   </span>
                 </DateItem>
               </DateWrapper>
@@ -468,7 +468,9 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
             </DateItem>
             <DateItem className="view">
               <span className="icon" />
-              <span className="title">{numberWithDots(detail.view || 0)}</span>
+              <span className="title">
+                {numberWithDots(detail.view || 0)} lượt xem
+              </span>
             </DateItem>
           </DateWrapper>
         )}
