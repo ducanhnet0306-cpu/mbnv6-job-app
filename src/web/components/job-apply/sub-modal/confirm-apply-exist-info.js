@@ -256,6 +256,7 @@ export const ConfirmApplyExistInfoModal = ({
                 variant={ButtonVariant.solidGreen}
                 onClick={onApplyExistInfo}
               >
+                <img src="/icons/apply.svg" />
                 Ứng tuyển bằng hồ sơ
               </Button>
 
