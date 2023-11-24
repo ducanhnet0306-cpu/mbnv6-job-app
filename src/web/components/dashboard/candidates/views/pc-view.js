@@ -21,10 +21,10 @@ import {
   GoodCandidateBadge
 } from './style';
 import { getCandidatesLocation } from '@/utils/common';
+import { Resources } from '@/resources';
 
 const RenderCandidatePCView = ({
   listRecruiter,
-  imageDefault,
   getJobNames,
   rootDetail,
   citiesConfig,
@@ -40,6 +40,9 @@ const RenderCandidatePCView = ({
     }
   };
 
+  const getAvatar = candidate =>
+    candidate.avatar || Resources.images.defaultAvatar;
+
   return (
     <>
       {listRecruiter && listRecruiter.length > 0 ? (
@@ -47,7 +50,7 @@ const RenderCandidatePCView = ({
           <CandidateWrapper key={item.id} onClick={e => onClickItem(e, item)}>
             <CandidateInfoWrapper>
               <ImageWrapper>
-                <img src={imageDefault} alt="avatar" className="avatar" />
+                <img src={getAvatar(item)} alt="avatar" className="avatar" />
 
                 {item?.is_satisfied && (
                   <GoodCandidateBadge>

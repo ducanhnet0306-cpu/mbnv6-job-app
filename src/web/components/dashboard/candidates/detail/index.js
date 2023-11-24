@@ -78,13 +78,13 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     dispatch
   } = useAppContext();
 
-  const avatar = Resources.images.defaultAvatar;
-
   const [statusId, setStatusId] = useState(1);
-  const [candidateDetail, setCandidateDetail] = useState([]);
+  const [candidateDetail, setCandidateDetail] = useState({});
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
 
+  const avatar =
+    candidateDetail.jobseeker?.avatar || Resources.images.defaultAvatar;
   const location = getCandidatesLocation(
     candidateDetail.jobseeker?.locations,
     citiesConfig
