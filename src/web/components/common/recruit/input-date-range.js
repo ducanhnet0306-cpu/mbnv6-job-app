@@ -146,21 +146,29 @@ export const InputDate = ({
     const validation = {};
     validation.validate = () => {
       if (value) {
-        const [startMonth, startYear] = value.split('/');
-
         if (!regexDateFormat.test(value)) {
           return 'Sai định dạng MM/YYYY';
         }
 
-        if (+startYear < 1900) {
+        let [month, year] = value.split('/');
+        month = +month;
+        year = +year;
+
+        if (year < 1900) {
           return 'Năm phải lớn hơn hoặc bằng 1900';
         }
 
-        if (+startYear > 3000) {
-          return 'Năm phải nhỏ hơn 3000';
+        const now = new Date();
+        const currentMonth = now.getMonth() + 1;
+        const currentYear = now.getFullYear();
+        if (
+          year > currentYear ||
+          (year === currentYear && month > currentMonth)
+        ) {
+          return 'Thời gian không được lớn hơn hiện tại';
         }
 
-        if (startMonth > 12 || startMonth < 1) {
+        if (month > 12 || month < 1) {
           return 'Tháng từ 01 - 12';
         }
       }
