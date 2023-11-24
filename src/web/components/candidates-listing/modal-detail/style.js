@@ -94,7 +94,7 @@ const ProfileDetail = styled.div`
     white-space: nowrap;
 
     text-align: left;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 21px;
     font-weight: 700;
   }
@@ -187,7 +187,7 @@ const DateItem = styled.div`
   }
 
   .title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
     line-height: 20px;
     color: var(--gray70);
@@ -524,8 +524,8 @@ const RightColumnContentWrapper = styled.div`
   border-radius: 8px;
   background-color: #fff;
 
-  h3.title {
-    font-size: 16px;
+  .title {
+    font-size: 15px;
     font-weight: 700;
     line-height: 23px;
   }
@@ -696,7 +696,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
   return (
     <RightColumnWrapper>
       <RightColumnContentWrapper>
-        <h3 className="title">Thông tin cá nhân</h3>
+        <span className="title">Thông tin cá nhân</span>
 
         <Divider />
 
@@ -731,7 +731,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
       {showBenefit && (
         <RightColumnContentWrapper>
-          <h3 className="title">Mong muốn về công việc của tôi</h3>
+          <span className="title">Mong muốn về công việc của tôi</span>
 
           <Divider />
 
@@ -759,7 +759,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
       {showExperience && (
         <RightColumnContentWrapper>
-          <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
+          <span className="title">Kinh nghiệm làm việc của tôi</span>
 
           <Divider />
 
