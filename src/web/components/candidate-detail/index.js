@@ -41,6 +41,10 @@ const CandidateDetail = ({
     if (authorized && hash?.invoice_id) {
       checkPayment(hash.invoice_id);
     }
+
+    if (authorized) {
+      getAvailableQuantity();
+    }
   }, [authorized]);
 
   const onRemovePaidInvoiceSuccess = () => {
@@ -129,6 +133,7 @@ const CandidateDetail = ({
             detail={detail}
             citiesConfig={citiesConfig}
             onUnlockCandidate={onUnlockCandidate}
+            totalView={availableQuantity}
           />
 
           <RightColumn

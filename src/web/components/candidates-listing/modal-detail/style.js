@@ -498,7 +498,7 @@ export const LeftColumn = ({ detail, totalView }) => {
           {!detail.is_paid && (
             <>
               {totalView > 0 && (
-                <TotalView>* Bạn đang có {totalView} lượt xem hồ sơ</TotalView>
+                <TotalView>* Bạn có {totalView} lượt xem hồ sơ</TotalView>
               )}
             </>
           )}
