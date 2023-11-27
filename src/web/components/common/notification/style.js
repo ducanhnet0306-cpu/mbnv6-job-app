@@ -146,7 +146,8 @@ const NotifyItem = ({
   setItemRemove,
   hiddenModal,
   setActiveModal,
-  setShowMenu
+  setShowMenu,
+  onReload
 }) => {
   const router = useRouter();
 
@@ -182,6 +183,7 @@ const NotifyItem = ({
     const resp = await inboxServices.deleteInboxesPrivate(id);
     if (resp.success) {
       toast.success(resp.message);
+      onReload();
     } else {
       toast.error(resp.message);
     }
@@ -330,7 +332,8 @@ export const TabContent = ({
   setItemRemove,
   hiddenModal,
   setActiveModalRemove,
-  setShowMenu
+  setShowMenu,
+  onReload
 }) => {
   const isEmpty = !items || items?.length === 0;
 
@@ -350,6 +353,7 @@ export const TabContent = ({
                   hiddenModal={hiddenModal}
                   setActiveModal={setActiveModalRemove}
                   setShowMenu={setShowMenu}
+                  onReload={onReload}
                 />
               ))}
             </>
