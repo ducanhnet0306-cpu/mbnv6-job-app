@@ -178,7 +178,7 @@ const ViewProfile = ({
         <BlockWrapper>
           <div className="title">Kinh nghiệm làm việc của tôi</div>
           <Description>
-            <span className="label">Số năm kinh nghiệm</span>
+            <span className="label">Tổng số năm kinh nghiệm</span>
             <span className="value">
               {getJobConfigValue('experience', jobseeker.experience)}
             </span>

@@ -257,11 +257,11 @@ const PersonalMenuTitle = styled.div`
 
 const NotiNum = styled.div`
   display: flex;
-  width: 20px;
   height: 16px;
   background-color: #bf1d28;
   color: #fff;
   border-radius: 8px;
+  padding: 0.5px 4px;
   justify-content: center;
   align-items: center;
 

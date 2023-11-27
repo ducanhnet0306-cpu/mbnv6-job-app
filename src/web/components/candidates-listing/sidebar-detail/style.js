@@ -454,7 +454,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
             <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
 
             {experience && (
-              <TextDisplay label="Số năm kinh nghiệm" value={experience} />
+              <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />
             )}
 
             {detail.skills && (
