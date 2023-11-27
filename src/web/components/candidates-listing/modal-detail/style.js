@@ -223,7 +223,7 @@ const ContactContent = styled.div`
 
   h3.contact-title {
     display: none;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     line-height: 24px;
     color: #212325;
