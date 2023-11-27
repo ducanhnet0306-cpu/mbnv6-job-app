@@ -424,7 +424,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
               <InfoDetailItemWrapper>
                 <InfoTitleWrapper>
-                  <span className="title">Số năm kinh nghiệm</span>
+                  <span className="title">Tổng số năm kinh nghiệm</span>
                 </InfoTitleWrapper>
                 <InfoContent>
                   <span className="content">

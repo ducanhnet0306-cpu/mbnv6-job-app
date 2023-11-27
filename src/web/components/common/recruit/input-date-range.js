@@ -1,4 +1,3 @@
-import { device } from '@/styles/break-points';
 import React, { useEffect, useState } from 'react';
 import { Controller, useWatch } from 'react-hook-form';
 import styled, { css } from 'styled-components';
@@ -80,11 +79,9 @@ const specialKeyCodes = [
 export const InputDate = ({
   control,
   errors,
-  getValues,
   register,
   item,
   setValue,
-  clearErrors,
   setError
 }) => {
   const { start_date, end_date, name } = item;
@@ -101,13 +98,13 @@ export const InputDate = ({
     if (startDate && isValid(new Date(startDate))) {
       setStartDateDisplay(formatDate(startDate, 'MM/yyyy'));
     }
-  }, []);
+  }, [startDate]);
 
   useEffect(() => {
     if (endDate && isValid(new Date(endDate))) {
       setEndDateDisplay(formatDate(endDate, 'MM/yyyy'));
     }
-  }, []);
+  }, [endDate]);
 
   const getRangeValidation = () => {
     const validation = {};
@@ -158,16 +155,6 @@ export const InputDate = ({
           return 'Năm phải lớn hơn hoặc bằng 1900';
         }
 
-        const now = new Date();
-        const currentMonth = now.getMonth() + 1;
-        const currentYear = now.getFullYear();
-        if (
-          year > currentYear ||
-          (year === currentYear && month > currentMonth)
-        ) {
-          return 'Thời gian không được lớn hơn hiện tại';
-        }
-
         if (month > 12 || month < 1) {
           return 'Tháng từ 01 - 12';
         }
@@ -175,6 +162,9 @@ export const InputDate = ({
     };
     return validation;
   };
+
+  const getWorkingDate = (year, month) =>
+    new Date(year, month - 1, 1, 0, 0, 0, 0);
 
   const onChangeDate = (e, setDate, name) => {
     const value = e.target.value;
@@ -185,9 +175,21 @@ export const InputDate = ({
     }
 
     if (validDate(value)) {
-      const [month, year] = e.target.value.split('/');
+      let [month, year] = e.target.value.split('/');
+      month = +month;
+      year = +year;
 
-      setValue(name, new Date(year, month - 1, 1, 0, 0, 0, 0));
+      const now = new Date();
+      const currentMonth = now.getMonth() + 1;
+      const currentYear = now.getFullYear();
+      if (
+        year > currentYear ||
+        (year === currentYear && month > currentMonth)
+      ) {
+        setValue(name, getWorkingDate(currentYear, currentMonth));
+      } else {
+        setValue(name, getWorkingDate(year, month));
+      }
     }
   };
 
@@ -212,15 +214,26 @@ export const InputDate = ({
     }
   };
 
-  const onBlur = (value, setFocus, setInputValue) => {
+  const onBlur = (value, setFocus, inputConfig) => {
     setFocus(false);
 
-    const [month] = value.split('/');
-
-    if (month.length < 2 && value.length > 0) {
-      if (month < 10) {
-        value = '0' + value;
-        setInputValue(value);
+    const values = value.split('/');
+    if (values.length > 1) {
+      let [month, year] = values;
+      month = +month;
+      year = +year;
+      if (month >= 1 && month < 12 && year >= 1900) {
+        const now = new Date();
+        const currentMonth = now.getMonth() + 1;
+        const currentYear = now.getFullYear();
+        if (
+          year > currentYear ||
+          (year === currentYear && month > currentMonth)
+        ) {
+          setValue(inputConfig.name, getWorkingDate(currentYear, currentMonth));
+        } else {
+          setValue(inputConfig.name, getWorkingDate(year, month));
+        }
       }
     }
   };
@@ -262,11 +275,7 @@ export const InputDate = ({
                   }
                   onFocus={() => setFocusStartDate(true)}
                   onBlur={() =>
-                    onBlur(
-                      startDateDisplay,
-                      setFocusStartDate,
-                      setStartDateDisplay
-                    )
+                    onBlur(startDateDisplay, setFocusStartDate, start_date)
                   }
                   maxLength={start_date.maxLength && start_date.maxLength}
                   onKeyDown={e =>
@@ -298,7 +307,7 @@ export const InputDate = ({
                   }
                   onFocus={() => setFocusEndDate(true)}
                   onBlur={() =>
-                    onBlur(endDateDisplay, setFocusEndDate, setEndDateDisplay)
+                    onBlur(endDateDisplay, setFocusEndDate, end_date)
                   }
                   maxLength={end_date.maxLength && end_date.maxLength}
                   onKeyDown={e =>

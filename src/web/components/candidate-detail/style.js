@@ -844,7 +844,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
           <RightColumnContent>
             {experience && (
-              <TextDisplay label="Số năm kinh nghiệm" value={experience} />
+              <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />
             )}
 
             {detail.skills && (
