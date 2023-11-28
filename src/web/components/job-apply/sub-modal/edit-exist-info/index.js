@@ -128,6 +128,7 @@ export const EditExistInfoModal = ({
         onClose={onClose}
         isSubModal
         scrollBody
+        closeWhenClickOutside={false}
         headerConfig={{ title: 'Chỉnh sửa hồ sơ' }}
         body={
           <ModalInputWrapper>
