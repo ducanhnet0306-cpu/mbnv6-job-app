@@ -114,6 +114,7 @@ const Notification = ({ setShowMenu }) => {
           setIsActive={setActiveModalRemove}
           itemRemove={itemRemove}
           getHiddenModalStorage={getHiddenModalStorage}
+          onReload={getInboxes}
         />
       )}
     </NotifyContainer>

@@ -182,10 +182,10 @@ const NotifyItem = ({
   const removeInboxes = async id => {
     const resp = await inboxServices.deleteInboxesPrivate(id);
     if (resp.success) {
-      toast.success(resp.message);
+      toast.success(resp.data.message);
       onReload();
     } else {
-      toast.error(resp.message);
+      toast.error(resp.error.message);
     }
   };
 
