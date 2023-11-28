@@ -5,10 +5,9 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { editExistInfoConfig } from '../../data';
-import { CloseIcon, ModalHeader } from '../../style';
-import Modal from '@/components/common/modal';
 import { Constant } from '@/resources';
 import { InputRender } from '@/components/common/recruit/input-render';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
@@ -16,26 +15,6 @@ const ModalInputWrapper = styled.div`
 
   ${device.down.lg`
     padding: 16px 12px;
-    margin-bottom: 80px;
-  `}
-`;
-
-const ModalFooter = styled.div`
-  position: sticky;
-  bottom: 0;
-  background-color: #ffffff;
-  z-index: 999;
-  border-top: solid 1px #ebebf0;
-
-  ${device.up.lg`
-    padding: 12px 16px 24px 16px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-  `}
-  ${device.down.lg`
-    width: 100%;
-    position: fixed;
-    padding: 8px 8px 24px 8px;
   `}
 `;
 
@@ -143,73 +122,62 @@ export const EditExistInfoModal = ({
 
   return (
     <>
-      <Modal
-        isActive={openEditInfo}
-        isActiveSubModal={openEditInfo}
-        setActive={onClose}
-        mobileFull={true}
-        cssBody={`
-          ${device.up.sm`
-            max-width: 522px;
-          `}
-        `}
-        renderContent={() => (
-          <>
-            <ModalHeader>
-              <span />
-              <p>Chỉnh sửa hồ sơ</p>
-              <CloseIcon type="button" onClick={onClose} />
-            </ModalHeader>
+      <Popup
+        open={openEditInfo}
+        type={PopupType.subModal}
+        onClose={onClose}
+        isSubModal
+        scrollBody
+        headerConfig={{ title: 'Chỉnh sửa hồ sơ' }}
+        body={
+          <ModalInputWrapper>
+            <form
+              onSubmit={handleSubmit(onApply)}
+              autoComplete="off"
+              id="edit-info"
+            >
+              <Stack>
+                {editExistInfoConfig.map(ele => (
+                  <BlockDetail key={ele.id}>
+                    <h3 className="label">{ele.label}</h3>
 
-            <ModalInputWrapper className="mb-scroll-y">
-              <form
-                onSubmit={handleSubmit(onApply)}
-                autoComplete="off"
-                id="edit-info"
-              >
-                <Stack>
-                  {editExistInfoConfig.map(ele => (
-                    <BlockDetail key={ele.id}>
-                      <h3 className="label">{ele.label}</h3>
+                    {ele.tip && <p className="tip">{ele.tip}</p>}
 
-                      {ele.tip && <p className="tip">{ele.tip}</p>}
-
-                      <Stack>
-                        {ele.items.map(item => (
-                          <InputRender
-                            key={item.id}
-                            item={item}
-                            errors={errors}
-                            setValue={setValue}
-                            getValues={getValues}
-                            clearErrors={clearErrors}
-                            register={register}
-                            openOptions={openOptions}
-                            jobConfig={jobConfig}
-                            detail={detail}
-                            control={control}
-                            hiddenFields={hiddenFields}
-                            activeNoExperience={activeNoExperience}
-                          />
-                        ))}
-                      </Stack>
-                    </BlockDetail>
-                  ))}
-                </Stack>
-              </form>
-            </ModalInputWrapper>
-            <ModalFooter>
-              <Button
-                type="submit"
-                form="edit-info"
-                variant={ButtonVariant.solidBlue}
-                spinner={loading}
-              >
-                Lưu và ứng tuyển ngay
-              </Button>
-            </ModalFooter>
-          </>
-        )}
+                    <Stack>
+                      {ele.items.map(item => (
+                        <InputRender
+                          key={item.id}
+                          item={item}
+                          errors={errors}
+                          setValue={setValue}
+                          getValues={getValues}
+                          clearErrors={clearErrors}
+                          register={register}
+                          openOptions={openOptions}
+                          jobConfig={jobConfig}
+                          detail={detail}
+                          control={control}
+                          hiddenFields={hiddenFields}
+                          activeNoExperience={activeNoExperience}
+                        />
+                      ))}
+                    </Stack>
+                  </BlockDetail>
+                ))}
+              </Stack>
+            </form>
+          </ModalInputWrapper>
+        }
+        footer={
+          <Button
+            type="submit"
+            form="edit-info"
+            variant={ButtonVariant.solidBlue}
+            spinner={loading}
+          >
+            Lưu và ứng tuyển ngay
+          </Button>
+        }
       />
 
       {activeOption && (

@@ -92,9 +92,14 @@ export const ModalDialog = styled.div`
     }
 
     &.dialog-sub-modal {
-      margin: 0;
-      margin-top: 50px;
+      margin: 50px auto 0;
       height: calc(100% - 50px);
+      max-width: 100%;
+
+      .modal-content {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
     }
 
     &.dialog-pin-bottom {
