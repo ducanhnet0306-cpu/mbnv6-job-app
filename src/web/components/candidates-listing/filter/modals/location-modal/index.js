@@ -162,18 +162,6 @@ const ModalCandidateLocation = props => {
         }
       />
     </>
-    // <Modal
-    //   isActive={isActive}
-    //   setIsActive={setIsActive}
-    //   mobileFull={true}
-    //   cssBody={`
-    //     max-width: 522px;
-    //   `}
-    //   alignCenter={true}
-    //   renderContent={() => {
-    //     return <ModalLocationFilter {...props} />;
-    //   }}
-    // />
   );
 };
 
