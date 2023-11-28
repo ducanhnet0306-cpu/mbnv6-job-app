@@ -5,7 +5,8 @@ export const ModalBackDrop = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  z-index: ${props => (props.isSubModal ? 9001 : 9000)};
+  z-index: ${props =>
+    props.zIndex ? props.zIndex : props.isSubModal ? 9001 : 9000};
   width: 100vw;
   height: 100vh;
   background-color: #000;
@@ -32,7 +33,8 @@ export const ModalWrapper = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  z-index: ${props => (props.isSubModal ? 9002 : 9001)};
+  z-index: ${props =>
+    props.zIndex ? props.zIndex : props.isSubModal ? 9002 : 9001};
   display: none;
   width: 100%;
   height: 100%;

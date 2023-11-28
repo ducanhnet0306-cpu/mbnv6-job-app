@@ -35,7 +35,8 @@ const Popup = ({
   body,
   footer,
   type,
-  width
+  width,
+  zIndex
 }) => {
   const {
     state: {
@@ -100,13 +101,18 @@ const Popup = ({
 
   return (
     <>
-      <ModalBackDrop className={getBackdropClass()} isSubModal={isSubModal} />
+      <ModalBackDrop
+        className={getBackdropClass()}
+        isSubModal={isSubModal}
+        zIndex={zIndex}
+      />
 
       <ModalWrapper
         isSubModal={isSubModal}
         className={getWrapperClass()}
         role="dialog"
         aria-modal="true"
+        zIndex={zIndex}
       >
         <ModalDialog ref={ref} className={getDialogClass()} width={width}>
           <ModalContent className="modal-content">

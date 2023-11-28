@@ -325,6 +325,7 @@ export const ModalOptionRecruit = props => {
         type={isMobile ? PopupType.subModal : PopupType.center}
         closeWhenClickOutside={false}
         isSubModal
+        zIndex={9100}
         headerConfig={{ title: itemActive.label }}
         footer={
           itemActive.multiple && (
