@@ -162,6 +162,7 @@ export const BtnReset = styled.button`
   padding: 8px;
   width: 120px;
   height: 39px;
+  margin-right: 8px;
 
   &:disabled {
     opacity: 0.2;

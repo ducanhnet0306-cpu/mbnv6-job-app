@@ -16,7 +16,6 @@ import { ModalCities, ModalDistricts } from './sub-modal/style';
 import { InputItem } from '@/components/common/recruit';
 import queryString from 'query-string';
 import { InputRender } from '@/components/common/recruit/input-render';
-import { CandidatesSubFilter } from './sub-modal';
 
 const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];
 const fieldRenderItem = [
@@ -31,32 +30,6 @@ const ModalInputWrapper = styled.div`
   padding: 16px 16px;
   position: relative;
   margin-right: 5px;
-  height: 620px;
-
-  ${device.down.md`
-    max-height: 70vh;
-  `}
-`;
-
-const ModalFooter = styled.div`
-  position: sticky;
-  bottom: 0;
-  background-color: #ffffff;
-  z-index: 999;
-  border-top: solid 1px #ebebf0;
-  display: flex;
-  gap: 8px;
-
-  ${device.up.lg`
-    padding: 12px 16px 24px 16px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-  `}
-  ${device.down.lg`
-    width: 100%;
-    position: fixed;
-    padding: 8px 8px 24px 8px;
-  `}
 `;
 
 const Stack = styled.div`
@@ -64,17 +37,6 @@ const Stack = styled.div`
   flex-direction: column;
   gap: 16px;
 `;
-
-const defaultValue = {
-  changed_at: 0,
-  education: 0,
-  experience: 0,
-  gender: 0,
-  is_ready: 0,
-  is_satisfied: 0,
-  job_contract_type: 0,
-  job_types: 0
-};
 
 export const ModalFilter = props => {
   const {
@@ -88,16 +50,10 @@ export const ModalFilter = props => {
     register,
     control,
     clearErrors,
-    reset
+    reset,
+    setActiveOption,
+    setItemActive
   } = props;
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
-  const [itemActive, setItemActive] = useState({ name: '' });
-  const [activeOption, setActiveOption] = useState(false);
 
   //** Effects */
   useEffect(() => {
@@ -110,10 +66,6 @@ export const ModalFilter = props => {
   const onSubmit = data => {
     setParams({ ...params, ...data });
     setIsActive(false);
-  };
-
-  const onReset = () => {
-    reset(defaultValue);
   };
 
   const openOptions = item => {
@@ -156,13 +108,7 @@ export const ModalFilter = props => {
 
   return (
     <>
-      <ModalHeader
-        label={isMobile ? 'Lọc nâng cao' : 'Bộ lọc'}
-        isAll={true}
-        onClose={() => setIsActive(false)}
-      />
-
-      <ModalInputWrapper className="mb-scroll-y">
+      <ModalInputWrapper>
         <form
           onSubmit={handleSubmit(onSubmit)}
           autoComplete="off"
@@ -171,26 +117,6 @@ export const ModalFilter = props => {
           <Stack>{listAll}</Stack>
         </form>
       </ModalInputWrapper>
-
-      <ModalFooter>
-        <BtnReset onClick={onReset}>Đặt lại</BtnReset>
-        <BtnSubmit type="submit" form="candidate-form">
-          Áp dụng
-        </BtnSubmit>
-      </ModalFooter>
-
-      {activeOption && (
-        <CandidatesSubFilter
-          active={activeOption}
-          setActive={setActiveOption}
-          jobConfig={jobConfig}
-          setValue={setValue}
-          getValues={getValues}
-          itemActive={itemActive}
-          clearErrors={clearErrors}
-          reset={reset}
-        />
-      )}
     </>
   );
 };
@@ -228,91 +154,16 @@ const InputWrapper = styled.div`
 
 export const ModalLocationFilter = props => {
   const {
-    isActive,
     setIsActive,
-    citiesConfig,
     setParams,
     params,
-    item,
     setValueInputLocation,
     handleSubmit,
-    setValue,
-    reset,
-    watch
+    inputCity,
+    inputDistrict,
+    setIsOpenCitiesModal,
+    setIsOpenDistrictsModal
   } = props;
-
-  let city = [];
-
-  const [cities, setCities] = useState();
-  const [districts, setDistricts] = useState();
-  const [isOpenCitiesModal, setIsOpenCitiesModal] = useState();
-  const [isOpenDistrictsModal, setIsOpenDistrictsModal] = useState();
-  const [inputCity, setInputCity] = useState('');
-  const [inputDistrict, setInputDistrict] = useState('');
-
-  //** Effects */
-  useEffect(() => {
-    if (citiesConfig) {
-      city = [{ id: 0, name: 'Toàn quốc' }];
-      const cityIds = citiesConfig['0']?.childs || [];
-      cityIds.forEach(cityId => {
-        city.push(citiesConfig[cityId]);
-      });
-      setCities(city);
-    }
-  }, [citiesConfig]);
-
-  useEffect(() => {
-    if (isActive) {
-      if (params.city_id == citiesConfig[params.city_id].id) {
-        setInputCity(citiesConfig[params.city_id].name);
-      }
-
-      if (params.city_id == 0) {
-        setInputDistrict('');
-        setInputCity('');
-      } else if (params.district_id == citiesConfig[params.district_id].id) {
-        setInputDistrict(citiesConfig[params.district_id].name);
-      }
-
-      if (params.city_id && params.district_id == 0) {
-        setInputDistrict('');
-      }
-    }
-  }, [params.city_id, params.district_id, isActive]);
-
-  useEffect(() => {
-    if (isActive) {
-      if (inputCity && inputDistrict) {
-        setValueInputLocation(inputDistrict);
-      } else if (inputCity == '') {
-        setValueInputLocation('');
-      } else {
-        setValueInputLocation(inputCity);
-      }
-    }
-  }, [isActive]);
-
-  useEffect(() => {
-    const { city_id, district_id } = queryString.parse(location.hash, {
-      parseNumbers: true
-    });
-    if (city_id) {
-      if (city_id == 0) {
-        setValueInputLocation('');
-        setValue('city_id', 0);
-        setValue('district_id', '');
-      } else if (city_id && district_id == 0) {
-        setValueInputLocation(citiesConfig[city_id].name);
-        setValue('city_id', city_id);
-        setValue('district_id', '');
-      } else {
-        setValueInputLocation(citiesConfig[district_id].name);
-        setValue('city_id', city_id);
-        setValue('district_id', district_id);
-      }
-    }
-  }, []);
 
   //** Functions */
   const onSubmit = data => {
@@ -326,12 +177,6 @@ export const ModalLocationFilter = props => {
     setIsActive(false);
   };
 
-  const onReset = () => {
-    setInputCity('');
-    setInputDistrict('');
-    reset({ ...params, city_id: 0, district_id: 0 });
-  };
-
   const openCitiesModal = () => {
     setIsOpenCitiesModal(true);
   };
@@ -342,13 +187,7 @@ export const ModalLocationFilter = props => {
 
   return (
     <>
-      <ModalHeader
-        label="Địa điểm"
-        isAll={true}
-        onClose={() => setIsActive(false)}
-      />
-
-      <ModalInputWrapper className="mb-scroll-y">
+      <ModalInputWrapper>
         <form
           onSubmit={handleSubmit(onSubmit)}
           autoComplete="off"
@@ -383,63 +222,6 @@ export const ModalLocationFilter = props => {
           </LocationWrapper>
         </form>
       </ModalInputWrapper>
-
-      <ModalFooter>
-        <BtnReset onClick={onReset}>Đặt lại</BtnReset>
-        <BtnSubmit type="submit" form="candidate-location-form">
-          Áp dụng
-        </BtnSubmit>
-      </ModalFooter>
-
-      <Modal
-        isActive={isOpenCitiesModal}
-        setActive={setIsOpenCitiesModal}
-        mobileFull={true}
-        cssBody={`
-            max-width: 522px;
-          `}
-        alignCenter={true}
-        renderContent={() => {
-          return (
-            <ModalCities
-              isActive={isOpenCitiesModal}
-              setActive={setIsOpenCitiesModal}
-              cities={cities}
-              setValueCity={setInputCity}
-              setValueDistrict={setInputDistrict}
-              setDistricts={setDistricts}
-              citiesConfig={citiesConfig}
-              setValue={setValue}
-              params={params}
-              watch={watch}
-            />
-          );
-        }}
-      />
-
-      <Modal
-        isActive={isOpenDistrictsModal}
-        setActive={setIsOpenDistrictsModal}
-        mobileFull={true}
-        cssBody={`
-            max-width: 522px;
-          `}
-        alignCenter={true}
-        renderContent={() => {
-          return (
-            <ModalDistricts
-              isActive={isOpenDistrictsModal}
-              setActive={setIsOpenDistrictsModal}
-              districts={districts}
-              setValueDistrict={setInputDistrict}
-              citiesConfig={citiesConfig}
-              setValue={setValue}
-              params={params}
-              watch={watch}
-            />
-          );
-        }}
-      />
     </>
   );
 };

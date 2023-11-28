@@ -9,7 +9,8 @@ export const candidatesFilter = [
     dataSources: {
       from: Constant.dataSources.job_config,
       name: 'job_types'
-    }
+    },
+    is_pin: false
   },
   {
     id: 2,
@@ -19,7 +20,8 @@ export const candidatesFilter = [
     dataSources: {
       from: Constant.dataSources.job_config,
       name: 'job_contract_type'
-    }
+    },
+    is_pin: true
   },
   {
     id: 3,
@@ -29,7 +31,8 @@ export const candidatesFilter = [
     dataSources: {
       from: Constant.dataSources.job_config,
       name: 'changed_at'
-    }
+    },
+    is_pin: true
   },
   {
     id: 4,

@@ -128,6 +128,7 @@ export const ModalContent = styled.div`
   background-clip: padding-box;
   border-radius: 16px;
   outline: 0;
+  height: ${props => props.height} !important;
 `;
 
 export const ModalHeader = styled.div`

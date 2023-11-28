@@ -143,13 +143,7 @@ export const ModalCities = props => {
 
   return (
     <>
-      <ModalHeader
-        label="Tỉnh/thành"
-        isAll={true}
-        onClose={() => setActive(false)}
-      />
-
-      <ModalContent className="mb-scroll-y">
+      <ModalContent>
         <InputWrapper>
           <ButtonSearch type="button" />
           <Input placeholder={`Tìm tỉnh thành`} onChange={search} />
@@ -232,12 +226,6 @@ export const ModalDistricts = props => {
 
   return (
     <>
-      <ModalHeader
-        label="Quận/huyện"
-        isAll={true}
-        onClose={() => setActive(false)}
-      />
-
       <ModalContent className="mb-scroll-y">
         <InputWrapper>
           <ButtonSearch type="button" />
