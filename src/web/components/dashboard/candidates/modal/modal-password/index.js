@@ -33,6 +33,7 @@ import { useAppContext } from '@/context';
 import Modal from '@/components/common/modal';
 import OTPInput from '@/components/common/otp-input';
 import Link from 'next/link';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const STEPS = {
   password: {
@@ -56,7 +57,8 @@ export const ModalPassword = ({ onClose }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self },
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -326,15 +328,13 @@ export const ModalPassword = ({ onClose }) => {
 
   return (
     <>
-      <Modal
-        isActive
-        setActive={onClose}
-        mobileFull
-        cssBody={`
-          max-width: 400px;
-        `}
+      <Popup
+        open
+        onClose={onClose}
+        type={isMobile ? PopupType.mobileFull : PopupType.center}
+        width="400px"
         closeWhenClickOutside={false}
-        renderContent={renderModalContent}
+        body={renderModalContent()}
       />
     </>
   );
