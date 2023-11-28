@@ -150,7 +150,7 @@ Popup.propTypes = {
   footer: PropTypes.any,
   /** Modal type. */
   type: PropTypes.string,
-  /** Width modal content. */
+  /** Width modal content. Eg `120px`. */
   width: PropTypes.string
 };
 
