@@ -1,7 +1,5 @@
-import { device } from '@/styles/break-points';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { ModalHeader } from '../listing/filter/modals/style';
 import { useForm } from 'react-hook-form';
 import { applyJobConfig } from './data';
 import { Constant } from '@/resources';
@@ -10,43 +8,15 @@ import { ModalConfirmQuit } from './sub-modal/confirm-quit';
 import { AddEmailModal, AddPhoneModal } from './sub-modal/validate-candidate';
 import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
-import { Button, ButtonVariant } from '../common/form';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import { InputRender } from '../common/recruit/input-render';
-
-const ModalContentWrapper = styled.div`
-  ${device.down.lg`
-        padding-bottom: 80px; 
-    `}
-`;
+import Popup, { PopupType } from '../common/popup';
+import { Button, ButtonVariant } from '../common/form';
 
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
   position: relative;
-  margin-right: 5px;
-  ${device.down.md`
-    height: calc(100vh - 220px);
-  `}
-`;
-
-const ModalFooter = styled.div`
-  position: sticky;
-  bottom: 0;
-  background-color: #ffffff;
-  z-index: 999;
-  border-top: solid 1px #ebebf0;
-
-  ${device.up.lg`
-    padding: 12px 16px 24px 16px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-  `}
-  ${device.down.lg`
-    width: 100%;
-    position: fixed;
-    padding: 8px 8px 24px 8px;
-  `}
 `;
 
 export const BlockDetail = styled.div`
@@ -87,6 +57,7 @@ const MessageAddPhoneSuccess = () => {
   );
 };
 
+const ApplyFormId = 'apply-job';
 const JobApplyInfo = props => {
   const {
     onClose,
@@ -178,58 +149,58 @@ const JobApplyInfo = props => {
 
   return (
     <>
-      <ModalContentWrapper>
-        <ModalHeader
-          label="Ứng tuyển"
-          onClose={() => setIsQuit(true)}
-          isAll={true}
-        />
-
-        <ModalInputWrapper className="mb-scroll-y">
-          <form
-            onSubmit={handleSubmit(onApplyJob)}
-            autoComplete="off"
-            id="my-form"
-          >
-            <Stack>
-              {applyJobConfig.map(ele => (
-                <BlockDetail key={ele.id}>
-                  <h3 className="label">{ele.label}</h3>
-                  <Stack>
-                    {ele.items.map(item => (
-                      <InputRender
-                        key={item.id}
-                        item={item}
-                        errors={errors}
-                        setValue={setValue}
-                        getValues={getValues}
-                        clearErrors={clearErrors}
-                        register={register}
-                        openOptions={openOptions}
-                        openValidate={openValidate}
-                        jobConfig={jobConfig}
-                        detail={detail}
-                        control={control}
-                      />
-                    ))}
-                  </Stack>
-                </BlockDetail>
-              ))}
-            </Stack>
-          </form>
-        </ModalInputWrapper>
-
-        <ModalFooter>
+      <Popup
+        open
+        onClose={() => setIsQuit(true)}
+        type={PopupType.mobileFull}
+        closeWhenClickOutside={false}
+        headerConfig={{ title: 'Ứng tuyển' }}
+        body={
+          <ModalInputWrapper>
+            <form
+              onSubmit={handleSubmit(onApplyJob)}
+              autoComplete="off"
+              id={ApplyFormId}
+            >
+              <Stack>
+                {applyJobConfig.map(ele => (
+                  <BlockDetail key={ele.id}>
+                    <h3 className="label">{ele.label}</h3>
+                    <Stack>
+                      {ele.items.map(item => (
+                        <InputRender
+                          key={item.id}
+                          item={item}
+                          errors={errors}
+                          setValue={setValue}
+                          getValues={getValues}
+                          clearErrors={clearErrors}
+                          register={register}
+                          openOptions={openOptions}
+                          openValidate={openValidate}
+                          jobConfig={jobConfig}
+                          detail={detail}
+                          control={control}
+                        />
+                      ))}
+                    </Stack>
+                  </BlockDetail>
+                ))}
+              </Stack>
+            </form>
+          </ModalInputWrapper>
+        }
+        footer={
           <Button
             type="submit"
-            form="my-form"
+            form={ApplyFormId}
             variant={ButtonVariant.solidGreen}
             spinner={loading}
           >
             Ứng tuyển
           </Button>
-        </ModalFooter>
-      </ModalContentWrapper>
+        }
+      />
 
       {activeOption && (
         <ModalOptionRecruit

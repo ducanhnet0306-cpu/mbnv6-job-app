@@ -1,36 +1,16 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
 import { Resources } from 'resources';
-import { CloseIcon } from '../style';
-import {
-  getCandidateStatus,
-  getCandidatesLocation,
-  toVnDate
-} from '@/utils/common';
+import { getCandidateStatus, getCandidatesLocation } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
-import Modal from '@/components/common/modal';
-import { GoodCandidate } from '@/components/common/jobseeker/profile/style';
 import { SatisfiedStatus } from '@/components/jobseeker-box/style';
-
-const ModalHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 16px 16px 24px 16px;
-
-  p {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 27px;
-  }
-`;
+import Popup, { PopupType } from '@/components/common/popup';
+import { useAppContext } from '@/context';
 
 const ConfirmQuitContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0px 16px 24px 16px;
+  padding: 16px;
 
   p {
     text-align: center;
@@ -42,9 +22,9 @@ const ConfirmQuitContentWrapper = styled.div`
 
 const ModalFooter = styled.div`
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 16px;
-  padding: 0 16px 16px 16px;
 `;
 
 const CandidateWrapper = styled.div`
@@ -150,6 +130,12 @@ export const ConfirmApplyExistInfoModal = ({
   citiesConfig = {},
   jobConfig
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const onApplyExistInfo = () => {
     onApplyJob(jobseeker);
     onClose();
@@ -172,103 +158,87 @@ export const ConfirmApplyExistInfoModal = ({
 
   return (
     <>
-      <Modal
-        isActive={openApplyExistInfo}
-        setActive={onClose}
-        mobileFull={false}
-        cssBody={`
-          ${device.up.sm`
-            max-width: 400px;
-          `}
-        `}
-        alignCenter={true}
+      <Popup
+        open={openApplyExistInfo}
+        onClose={onClose}
+        type={PopupType.center}
+        width={isMobile ? '344px' : '400px'}
         closeWhenClickOutside={false}
-        renderContent={() => (
-          <>
-            <ModalHeader>
-              <span />
-              <p>Xác nhận hồ sơ</p>
-              <CloseIcon onClick={onClose} />
-            </ModalHeader>
+        headerConfig={{ title: 'Xác nhận hồ sơ' }}
+        body={
+          <ConfirmQuitContentWrapper>
+            <p>Bạn có muốn ứng tuyển bằng hồ sơ đã tạo sẵn.</p>
+            <CandidateWrapper>
+              <TopColumn>
+                <img className="avatar" alt="avatar" src={avatar} />
 
-            <ConfirmQuitContentWrapper>
-              <p>Bạn có muốn ứng tuyển bằng hồ sơ đã tạo sẵn.</p>
-              <CandidateWrapper>
-                <TopColumn>
-                  <img className="avatar" alt="avatar" src={avatar} />
+                <CandidateInfo>
+                  <div className="full-name">{jobseeker?.full_name}</div>
 
-                  <CandidateInfo>
-                    <div className="full-name">{jobseeker?.full_name}</div>
+                  <SatisfiedStatus jobseeker={jobseeker} />
 
-                    <SatisfiedStatus jobseeker={jobseeker} />
+                  <Status
+                    icon={candidateStatus.icon}
+                    color={candidateStatus.color}
+                  >
+                    <span className="icon" />
+                    <span className="name">{candidateStatus.name}</span>
+                  </Status>
+                </CandidateInfo>
+              </TopColumn>
 
-                    <Status
-                      icon={candidateStatus.icon}
-                      color={candidateStatus.color}
-                    >
-                      <span className="icon" />
-                      <span className="name">{candidateStatus.name}</span>
-                    </Status>
-                  </CandidateInfo>
-                </TopColumn>
+              <BottomItem>
+                <img
+                  alt="date"
+                  src="/icons/job-icon-grey.svg"
+                  width={16}
+                  height={16}
+                />
+                <span>{jobTypes.join(', ')}</span>
+              </BottomItem>
 
+              <BottomInfo>
                 <BottomItem>
                   <img
                     alt="date"
-                    src="/icons/job-icon-grey.svg"
+                    src="/icons/location-icon-fill.svg"
                     width={16}
                     height={16}
                   />
-                  <span>{jobTypes.join(', ')}</span>
+                  <span>
+                    {getCandidatesLocation(jobseeker?.locations, citiesConfig)}
+                  </span>
                 </BottomItem>
 
-                <BottomInfo>
-                  <BottomItem>
-                    <img
-                      alt="date"
-                      src="/icons/location-icon-fill.svg"
-                      width={16}
-                      height={16}
-                    />
-                    <span>
-                      {getCandidatesLocation(
-                        jobseeker?.locations,
-                        citiesConfig
-                      )}
-                    </span>
-                  </BottomItem>
+                <BottomItem>
+                  <img
+                    alt="view"
+                    src="/icons/eye-fill.svg"
+                    width={16}
+                    height={16}
+                  />
+                  <span>{jobseeker?.view || 0} lượt xem</span>
+                </BottomItem>
+              </BottomInfo>
+            </CandidateWrapper>
+          </ConfirmQuitContentWrapper>
+        }
+        footer={
+          <ModalFooter>
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={onApplyExistInfo}
+            >
+              <img src="/icons/apply.svg" />
+              Ứng tuyển bằng hồ sơ
+            </Button>
 
-                  <BottomItem>
-                    <img
-                      alt="view"
-                      src="/icons/eye-fill.svg"
-                      width={16}
-                      height={16}
-                    />
-                    <span>{jobseeker?.view || 0} lượt xem</span>
-                  </BottomItem>
-                </BottomInfo>
-              </CandidateWrapper>
-            </ConfirmQuitContentWrapper>
-
-            <ModalFooter>
-              <Button
-                variant={ButtonVariant.solidGreen}
-                onClick={onApplyExistInfo}
-              >
-                <img src="/icons/apply.svg" />
-                Ứng tuyển bằng hồ sơ
-              </Button>
-
-              <Button variant={ButtonVariant.ghost} onClick={onOpenEditInfo}>
-                <span>Chỉnh sửa hồ sơ</span>
-                {missingFieldCount && (
-                  <EditBadge>{missingFieldCount}</EditBadge>
-                )}
-              </Button>
-            </ModalFooter>
-          </>
-        )}
+            <Button variant={ButtonVariant.ghost} onClick={onOpenEditInfo}>
+              <span>Chỉnh sửa hồ sơ</span>
+              {missingFieldCount && <EditBadge>{missingFieldCount}</EditBadge>}
+            </Button>
+          </ModalFooter>
+        }
       />
     </>
   );

@@ -2,17 +2,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import { CloseIcon, ModalHeader } from '../../style';
 import { validationsPassword } from 'utils/validation';
 import { userServices } from '@/services';
-import {
-  EyeIcon,
-  RegisterPasswordContent,
-  SubModalBackDrop,
-  SubModalContent,
-  SubModalDialog,
-  SubModalWrapper
-} from './style';
+import { EyeIcon, RegisterPasswordContent } from './style';
 import {
   Button,
   ButtonVariant,
@@ -23,8 +15,16 @@ import {
 import { Constant } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
 import { storage } from '@/browser/storage';
+import Popup, { PopupType } from '@/components/common/popup';
+import { useAppContext } from '@/context';
 
 export const AddPasswordModal = ({ setActive, data, dispatch }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [captchaPassword, setCaptchaPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -69,69 +69,62 @@ export const AddPasswordModal = ({ setActive, data, dispatch }) => {
   };
 
   return (
-    <>
-      <SubModalBackDrop />
+    <Popup
+      open
+      onClose={moveBack}
+      headerConfig={{ title: 'Tạo mật khẩu' }}
+      type={PopupType.center}
+      closeWhenClickOutside={false}
+      width={isMobile ? '344px' : '400px'}
+      body={
+        <RegisterPasswordContent>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <p className="notice">
+              Mật khẩu dùng đăng nhập{' '}
+              <span className="special">Vieclam.net</span>, với tài khoản là số
+              điện thoại trong hồ sơ.
+            </p>
 
-      <SubModalWrapper>
-        <SubModalDialog>
-          <SubModalContent>
-            <ModalHeader>
-              <span />
-              <p>Tạo mật khẩu</p>
-              <CloseIcon onClick={moveBack} />
-            </ModalHeader>
-
-            <RegisterPasswordContent>
-              <form onSubmit={handleSubmit(onSubmit)}>
-                <p className="notice">
-                  Mật khẩu dùng đăng nhập{' '}
-                  <span className="special">Vieclam.net</span>, với tài khoản là
-                  số điện thoại trong hồ sơ.
-                </p>
-
-                <div>
-                  <InputWithIcon iconPosition="right">
-                    <Input
-                      {...register('password', validationsPassword())}
-                      placeholder="Tạo mật khẩu có ít nhất 6 ký tự"
-                      aria-invalid={!!errors.password}
-                      type={showPassword ? 'text' : 'password'}
-                    />
-                    <EyeIcon
-                      type="button"
-                      show={showPassword}
-                      onClick={() => setShowPassword(!showPassword)}
-                    />
-                  </InputWithIcon>
-                  {errors.password && (
-                    <InputError>{errors.password.message}</InputError>
-                  )}
-                </div>
-
-                <Button type="submit" variant={ButtonVariant.solidBlue}>
-                  Tạo mật khẩu
-                </Button>
-
-                <div>
-                  <Button variant={ButtonVariant.ghost} onClick={moveBack}>
-                    Bỏ qua
-                  </Button>
-
-                  <p className="notice-important">
-                    *Vui lòng chọn ‘Quên mật khẩu’ khi đăng nhập nếu bỏ qua bước
-                    này
-                  </p>
-                </div>
-
-                <ReCaptcha
-                  onResolved={token => setCaptchaPassword(token)}
-                  executeOnLoad={true}
+            <div>
+              <InputWithIcon iconPosition="right">
+                <Input
+                  {...register('password', validationsPassword())}
+                  placeholder="Tạo mật khẩu có ít nhất 6 ký tự"
+                  aria-invalid={!!errors.password}
+                  type={showPassword ? 'text' : 'password'}
                 />
-              </form>
-            </RegisterPasswordContent>
-          </SubModalContent>
-        </SubModalDialog>
-      </SubModalWrapper>
-    </>
+                <EyeIcon
+                  type="button"
+                  show={showPassword}
+                  onClick={() => setShowPassword(!showPassword)}
+                />
+              </InputWithIcon>
+              {errors.password && (
+                <InputError>{errors.password.message}</InputError>
+              )}
+            </div>
+
+            <Button type="submit" variant={ButtonVariant.solidBlue}>
+              Tạo mật khẩu
+            </Button>
+
+            <div>
+              <Button variant={ButtonVariant.ghost} onClick={moveBack}>
+                Bỏ qua
+              </Button>
+
+              <p className="notice-important">
+                *Vui lòng chọn ‘Quên mật khẩu’ khi đăng nhập nếu bỏ qua bước này
+              </p>
+            </div>
+
+            <ReCaptcha
+              onResolved={token => setCaptchaPassword(token)}
+              executeOnLoad={true}
+            />
+          </form>
+        </RegisterPasswordContent>
+      }
+    />
   );
 };

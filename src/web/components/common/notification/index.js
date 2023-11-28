@@ -93,6 +93,7 @@ const Notification = ({ setShowMenu }) => {
         hiddenModal={hiddenModal}
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
+        onReload={getInboxes}
       />
       <TabContent
         id={TabIds.candidate}
@@ -104,6 +105,7 @@ const Notification = ({ setShowMenu }) => {
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
         setShowMenu={setShowMenu}
+        onReload={getInboxes}
       />
 
       {!hiddenModal && (
@@ -112,6 +114,7 @@ const Notification = ({ setShowMenu }) => {
           setIsActive={setActiveModalRemove}
           itemRemove={itemRemove}
           getHiddenModalStorage={getHiddenModalStorage}
+          onReload={getInboxes}
         />
       )}
     </NotifyContainer>

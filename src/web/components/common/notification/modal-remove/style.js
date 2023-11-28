@@ -12,7 +12,14 @@ import styled from 'styled-components';
 const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 16px 16px 10px;
+  padding: 16px 16px 32px;
+
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #000;
+  }
 `;
 
 const CheckboxWrapper = styled.div`
@@ -40,7 +47,8 @@ const ButtonWrapper = styled.div`
 `;
 
 export const ModalContent = props => {
-  const { isActive, cancelModal, itemRemove, getHiddenModalStorage } = props;
+  const { isActive, cancelModal, itemRemove, getHiddenModalStorage, onReload } =
+    props;
   const [checked, setChecked] = useState(false);
   const checkboxRef = useRef();
 
@@ -71,9 +79,10 @@ export const ModalContent = props => {
     const resp = await inboxServices.deleteInboxesPrivate(id);
 
     if (resp.success) {
-      toast.success(resp.message);
+      toast.success(resp.data.message);
+      onReload();
     } else {
-      toast.error(resp.message);
+      toast.error(resp.error.message);
     }
 
     getHiddenModalStorage();
@@ -90,6 +99,24 @@ export const ModalContent = props => {
           Tin thông báo này này sẽ biến mất khỏi danh sách. Bạn chắc chắn muốn
           xóa tin thông báo này?
         </p>
+
+        <ButtonWrapper>
+          <Button
+            type="button"
+            variant={ButtonVariant.outline}
+            onClick={handleClickBack}
+          >
+            Trở về
+          </Button>
+          <Button
+            type="button"
+            variant={ButtonVariant.solidBlue}
+            onClick={() => removeInboxes(itemRemove)}
+          >
+            Xóa
+          </Button>
+        </ButtonWrapper>
+
         <CheckboxWrapper>
           <CheckBoxBig
             id="checkedSaveDel"
@@ -99,22 +126,6 @@ export const ModalContent = props => {
           />
           <Label htmlFor="checkedSaveDel">Không hiện lại lần sau</Label>
         </CheckboxWrapper>
-        <ButtonWrapper>
-          <Button
-            type="button"
-            variant={ButtonVariant.solidBlue}
-            onClick={handleClickBack}
-          >
-            Trở về
-          </Button>
-          <Button
-            type="button"
-            variant={ButtonVariant.outline}
-            onClick={() => removeInboxes(itemRemove)}
-          >
-            Xóa
-          </Button>
-        </ButtonWrapper>
       </ContentWrapper>
     </>
   );

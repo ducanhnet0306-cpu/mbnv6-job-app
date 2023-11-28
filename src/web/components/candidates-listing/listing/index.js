@@ -154,6 +154,7 @@ const CandidateListing = ({
       {openPaidInvoiceSuccess && (
         <PaidInvoiceSuccessModal
           onClose={() => setOpenPaidInvoiceSuccess(false)}
+          isMobile={isMobile}
         />
       )}
 
