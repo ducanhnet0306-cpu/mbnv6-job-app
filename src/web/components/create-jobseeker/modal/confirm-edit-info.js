@@ -3,26 +3,7 @@ import { device } from 'styles/break-points';
 import { Resources } from 'resources';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
-import Modal from '@/components/common/modal';
-
-const CloseIcon = styled.button`
-  background: url('/icons/x-button.svg') center no-repeat;
-  width: 24px;
-  height: 24px;
-`;
-
-const ModalHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-
-  p {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 27px;
-  }
-`;
+import Popup, { PopupType } from '@/components/common/popup';
 
 const SubModalContent = styled.div`
   width: 100%;
@@ -175,12 +156,6 @@ export const ConfirmEditInfoModal = ({
 
   const renderContent = () => (
     <SubModalContent>
-      <ModalHeader>
-        <span />
-        <p>Xác nhận hồ sơ</p>
-        <CloseIcon onClick={onClose} />
-      </ModalHeader>
-
       <Content>
         <p>
           Số điện thoại đã có hồ sơ bạn có muốn giữ nguyên hồ sơ đã có không?
@@ -240,14 +215,13 @@ export const ConfirmEditInfoModal = ({
   );
 
   return (
-    <Modal
-      isActive
-      setIsActive={() => onClose()}
-      mobileFull={false}
-      cssBody={`
-        max-width: 400px;
-      `}
-      renderContent={renderContent}
+    <Popup
+      open
+      onClose={onClose}
+      type={PopupType.center}
+      width="400px"
+      headerConfig={{ title: 'Xác nhận hồ sơ' }}
+      body={renderContent()}
     />
   );
 };
