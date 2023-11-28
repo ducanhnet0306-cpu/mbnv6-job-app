@@ -215,6 +215,7 @@ const JobApplyInfo = props => {
           filterConfig={filterConfig}
         />
       )}
+
       {isQuit && (
         <ModalConfirmQuit
           setActive={() => onClose(false)}
@@ -222,6 +223,7 @@ const JobApplyInfo = props => {
           active={isQuit}
         />
       )}
+
       {openAddPhone && (
         <AddPhoneModal
           active={openAddPhone}
@@ -236,6 +238,7 @@ const JobApplyInfo = props => {
           successToast={<MessageAddPhoneSuccess />}
         />
       )}
+
       {openAddEmail && (
         <AddEmailModal
           active={openAddEmail}

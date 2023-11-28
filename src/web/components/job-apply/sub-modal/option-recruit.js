@@ -1,15 +1,11 @@
 import { Button, ButtonVariant } from '@/components/common/form';
-import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { Tooltip } from '@/components/common/recruit/style';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
-import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { useAppContext } from '@/context';
-import { categoryServices } from '@/services';
 import { device } from '@/styles/break-points';
-import { bodyOverflow, removeAccents } from '@/utils/common';
+import { removeAccents } from '@/utils/common';
 import React, { useEffect, useState } from 'react';
-import { useWatch } from 'react-hook-form';
 import styled from 'styled-components';
 
 export const SubModalBackdrop = styled.div`
@@ -268,20 +264,6 @@ export const ModalOptionRecruit = props => {
       setHasSearch(itemActive.options?.length > 10);
     }
   }, [itemActive, jobConfig]);
-
-  useEffect(() => {
-    if (active) {
-      bodyOverflow(active);
-    } else {
-      bodyOverflow(false);
-    }
-  }, [active]);
-
-  useEffect(() => {
-    return () => {
-      bodyOverflow(false);
-    };
-  }, []);
 
   useEffect(() => {
     if (!active || !isOverMaxOption) {
