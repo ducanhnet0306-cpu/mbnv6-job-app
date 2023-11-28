@@ -1,4 +1,3 @@
-import Modal from '@/components/common/modal';
 import React, { useEffect, useState } from 'react';
 import { ModalLocationFilter } from '../style';
 import Popup, { PopupType } from '@/components/common/popup';

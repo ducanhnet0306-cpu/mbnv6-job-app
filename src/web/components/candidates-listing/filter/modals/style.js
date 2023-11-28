@@ -1,20 +1,11 @@
-import {
-  BtnReset,
-  BtnSubmit,
-  InputPlaceholder,
-  ModalHeader
-} from '@/components/listing/filter/modals/style';
-import { useAppContext } from '@/context';
+import { InputPlaceholder } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { candidatesFilter } from '../../data';
 import { BlockDetail } from '@/components/job-apply/info';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect } from 'react';
 import { InputSelect } from '@/components/common/form';
-import Modal from '@/components/common/modal';
-import { ModalCities, ModalDistricts } from './sub-modal/style';
 import { InputItem } from '@/components/common/recruit';
-import queryString from 'query-string';
 import { InputRender } from '@/components/common/recruit/input-render';
 
 const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];

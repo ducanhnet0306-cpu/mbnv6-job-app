@@ -1,5 +1,4 @@
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
-import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
 import queryString from 'query-string';
