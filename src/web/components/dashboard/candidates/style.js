@@ -524,7 +524,7 @@ export const Status = ({ item }) => {
       {item.is_read && item.status_id == 1 ? (
         <StatusUndefined>
           <IconPlus />
-          <span>Thêm trạng trái</span>
+          <span>Thêm trạng thái</span>
         </StatusUndefined>
       ) : (
         <StatusContent

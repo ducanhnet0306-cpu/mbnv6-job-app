@@ -8,10 +8,11 @@ import {
   Input,
   InputWrapper
 } from './list';
-import { ModalHeader } from '../style';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { removeAccents } from '@/utils/common';
 import { Constant } from '@/resources';
+import Popup, { PopupType } from '@/components/common/popup';
+import { useAppContext } from '@/context';
 
 export const ModalListGroup = props => {
   const {
@@ -25,6 +26,12 @@ export const ModalListGroup = props => {
     setListName,
     filterConfig
   } = props;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [dataSearch, setDataSearch] = useState([]);
   const [listSearch, setListSearch] = useState([]);
@@ -104,18 +111,8 @@ export const ModalListGroup = props => {
     setValueInput(e.target.value);
   };
 
-  return (
+  const renderContent = () => (
     <>
-      <ModalHeader
-        label={
-          item.field == Constant.filters.field.city
-            ? 'Chọn tỉnh thành'
-            : 'Chọn quận/huyện'
-        }
-        onClose={() => setActiveSubModal(false)}
-        isAll={false}
-      />
-
       <InputWrapper>
         <ButtonSearch />
         <Input placeholder={`Tìm ${item.label}`} onChange={search} />
@@ -175,5 +172,27 @@ export const ModalListGroup = props => {
         ))}
       </ContentWrapper>
     </>
+  );
+
+  const modalTitle =
+    item.field == Constant.filters.field.city
+      ? 'Chọn tỉnh thành'
+      : 'Chọn quận/huyện';
+
+  return (
+    <Popup
+      headerConfig={{
+        title: modalTitle,
+        hasBack: true,
+        onBack: () => setActiveSubModal(false),
+        hasClose: false
+      }}
+      isSubModal
+      onClose={() => setActiveSubModal(false)}
+      type={isMobile ? PopupType.subModal : PopupType.center}
+      height={isMobile ? '100%' : '620px'}
+      open
+      body={renderContent()}
+    />
   );
 };

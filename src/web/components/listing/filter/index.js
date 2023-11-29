@@ -8,11 +8,11 @@ import {
   FilterWrapper,
   SelectedFilter
 } from './style';
-import ModalMain from './modals';
 import { Container } from '@/components/common';
 import { Constant } from '@/resources';
 import { categoryServices, locationServices } from '@/services';
 import Slider from 'react-slick';
+import { FilterModal } from './modals';
 
 /** Danh sách filter active không render vì đã thể hiện ở component khác (location, sort). */
 const selectedFiltersNotRender = [
@@ -229,7 +229,7 @@ const Filter = props => {
       </FilterContainer>
 
       {active && (
-        <ModalMain
+        <FilterModal
           key={resultsFilter.key_query}
           isActive={active}
           input={input}

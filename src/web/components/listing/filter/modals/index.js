@@ -1,39 +1,104 @@
-import Modal from '@/components/common/modal';
-import React from 'react';
-import { InputType } from './style';
-import { useAppContext } from '@/context';
+import {
+  ModalAll,
+  ModalGroup,
+  ModalList,
+  ModalListGroup,
+  ModalSlider
+} from './modal-type';
 
-const ModalMain = props => {
+export const FilterModal = props => {
   const {
-    isActive,
+    input,
+    setInput,
+    inputSub,
     setActive,
     isActiveSubModal,
     setActiveSubModal,
-    cssWrapper
+    filterConfig,
+    resultsFilter,
+    recordFilter,
+    setRecordFilter,
+    item,
+    apiCodeGetData,
+    options,
+    citiesConfig,
+    listName,
+    setListName
   } = props;
 
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
   return (
-    <Modal
-      isActive={isActive}
-      setActive={setActive}
-      isActiveSubModal={isActiveSubModal}
-      setActiveSubModal={setActiveSubModal}
-      mobileFull={true}
-      cssBody={`
-        max-width: 522px;
-      `}
-      cssWrapper={cssWrapper}
-      alignCenter={isMobile ? false : true}
-      renderContent={() => {
-        return <InputType {...props} />;
-      }}
-    />
+    <>
+      {
+        {
+          all: (
+            <ModalAll
+              setInput={setInput}
+              setActive={setActive}
+              setActiveSubModal={setActiveSubModal}
+              filterConfig={filterConfig}
+              recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              inputSub={inputSub}
+              isActiveSubModal={isActiveSubModal}
+              options={options}
+              apiCodeGetData={apiCodeGetData}
+              resultsFilter={resultsFilter}
+            />
+          ),
+          list: (
+            <ModalList
+              setInput={setInput}
+              input={input}
+              setActiveSubModal={setActiveSubModal}
+              filterConfig={filterConfig}
+              recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              item={item}
+              options={options}
+              apiCodeGetData={apiCodeGetData}
+            />
+          ),
+          group: (
+            <ModalGroup
+              setInput={setInput}
+              setActive={setActive}
+              setActiveSubModal={setActiveSubModal}
+              filterConfig={filterConfig}
+              recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              item={item}
+              options={options}
+              apiCodeGetData={apiCodeGetData}
+              citiesConfig={citiesConfig}
+              resultsFilter={resultsFilter}
+            />
+          ),
+          list_group: (
+            <ModalListGroup
+              setActiveSubModal={setActiveSubModal}
+              filterConfig={filterConfig}
+              recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              options={options}
+              item={item}
+              citiesConfig={citiesConfig}
+              apiCodeGetData={apiCodeGetData}
+              listName={listName}
+              setListName={setListName}
+            />
+          ),
+          slider: (
+            <ModalSlider
+              isActiveSubModal={isActiveSubModal}
+              setActiveSubModal={setActiveSubModal}
+              filterConfig={filterConfig}
+              recordFilter={recordFilter}
+              setRecordFilter={setRecordFilter}
+              item={item}
+            />
+          )
+        }[input]
+      }
+    </>
   );
 };
-
-export default ModalMain;

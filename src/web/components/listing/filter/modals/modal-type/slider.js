@@ -1,10 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { ModalFooter, ModalHeader } from '../style';
+import { ModalFooter } from '../style';
 import { styled } from 'styled-components';
 import { Constant } from '@/resources';
 import { NumericFormat } from 'react-number-format';
-import { device } from '@/styles/break-points';
 import { convertNumberToLetter } from '@/utils/common';
+import { useAppContext } from '@/context';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const TopContent = styled.div`
   padding: 24px 16px 6px 16px;
@@ -87,14 +88,6 @@ const NoteText = styled.div`
   transition: all 0.2s;
 `;
 
-const ContentSliderWrapper = styled.div`
-  height: 620px;
-
-  ${device.down.md`
-    height: 75vh;
-  `}
-`;
-
 const ShowDetailSalaryRange = styled.p`
   padding-top: 6px;
   line-height: 18px;
@@ -111,6 +104,12 @@ export const ModalSlider = props => {
     recordFilter,
     setRecordFilter
   } = props;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const thousandSeparator =
     item.input_format == Constant.posting.year ? '' : '.';
@@ -235,73 +234,85 @@ export const ModalSlider = props => {
     }
   };
 
+  const renderContent = () => (
+    <div>
+      <TopContent>
+        <InputWrapper>
+          <InputNumberWrapper>
+            <NumericFormat
+              decimalSeparator=","
+              thousandSeparator={thousandSeparator}
+              displayType="input"
+              type="tel"
+              value={minVal}
+              allowNegative={false}
+              onValueChange={values => onChangeValue(setMinVal, values)}
+              onFocus={() => onFocusInput('minVal')}
+              onBlur={() => onBlurInput('minVal')}
+            />
+            <NoteText isShow={isFocusMinVal || (minVal !== '' && minVal >= 0)}>
+              Lương tối thiểu
+            </NoteText>
+          </InputNumberWrapper>
+
+          <InputNumberWrapper>
+            <NumericFormat
+              decimalSeparator=","
+              thousandSeparator={thousandSeparator}
+              displayType="input"
+              type="tel"
+              value={maxVal}
+              allowNegative={false}
+              onValueChange={values => onChangeValue(setMaxVal, values)}
+              onFocus={() => onFocusInput('maxVal')}
+              onBlur={() => onBlurInput('maxVal')}
+            />
+            <NoteText isShow={isFocusMaxVal || (maxVal !== '' && maxVal >= 0)}>
+              Lương tối đa
+            </NoteText>
+          </InputNumberWrapper>
+        </InputWrapper>
+        <ShowDetailSalaryRange>{renderNoteWord()}</ShowDetailSalaryRange>
+      </TopContent>
+
+      <ContentWrapper>
+        {item.ranges.map((child, index) => (
+          <Fragment key={index}>
+            <CheckboxItem
+              onClick={() => handleClick(index, child)}
+              className={isIndex == index && 'active'}
+            >
+              <span>{child.name}</span>
+            </CheckboxItem>
+          </Fragment>
+        ))}
+      </ContentWrapper>
+    </div>
+  );
+
   return (
     <>
-      <ModalHeader label="Mức lương" onClose={onClose} isAll={false} />
-
-      <ContentSliderWrapper>
-        <TopContent>
-          <InputWrapper>
-            <InputNumberWrapper>
-              <NumericFormat
-                decimalSeparator=","
-                thousandSeparator={thousandSeparator}
-                displayType="input"
-                type="tel"
-                value={minVal}
-                allowNegative={false}
-                onValueChange={values => onChangeValue(setMinVal, values)}
-                onFocus={() => onFocusInput('minVal')}
-                onBlur={() => onBlurInput('minVal')}
-              />
-              <NoteText
-                isShow={isFocusMinVal || (minVal !== '' && minVal >= 0)}
-              >
-                Lương tối thiểu
-              </NoteText>
-            </InputNumberWrapper>
-
-            <InputNumberWrapper>
-              <NumericFormat
-                decimalSeparator=","
-                thousandSeparator={thousandSeparator}
-                displayType="input"
-                type="tel"
-                value={maxVal}
-                allowNegative={false}
-                onValueChange={values => onChangeValue(setMaxVal, values)}
-                onFocus={() => onFocusInput('maxVal')}
-                onBlur={() => onBlurInput('maxVal')}
-              />
-              <NoteText
-                isShow={isFocusMaxVal || (maxVal !== '' && maxVal >= 0)}
-              >
-                Lương tối đa
-              </NoteText>
-            </InputNumberWrapper>
-          </InputWrapper>
-          <ShowDetailSalaryRange>{renderNoteWord()}</ShowDetailSalaryRange>
-        </TopContent>
-
-        <ContentWrapper>
-          {item.ranges.map((child, index) => (
-            <Fragment key={index}>
-              <CheckboxItem
-                onClick={() => handleClick(index, child)}
-                className={isIndex == index && 'active'}
-              >
-                <span>{child.name}</span>
-              </CheckboxItem>
-            </Fragment>
-          ))}
-        </ContentWrapper>
-      </ContentSliderWrapper>
-
-      <ModalFooter
-        isActiveSubModal={isActiveSubModal}
-        onSubmit={onSubmit}
-        onReset={onReset}
-        count={count}
+      <Popup
+        headerConfig={{
+          title: 'Mức lương',
+          hasBack: true,
+          onBack: onClose,
+          hasClose: false
+        }}
+        isSubModal
+        onClose={onClose}
+        type={isMobile ? PopupType.subModal : PopupType.center}
+        height={isMobile ? '100%' : '620px'}
+        open
+        body={renderContent()}
+        footer={
+          <ModalFooter
+            isActiveSubModal={isActiveSubModal}
+            onSubmit={onSubmit}
+            onReset={onReset}
+            count={count}
+          />
+        }
       />
     </>
   );

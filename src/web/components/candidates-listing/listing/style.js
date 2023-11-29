@@ -54,7 +54,7 @@ export const StyledCandidateListing = styled.div`
 `;
 
 export const SimilarTitle = styled.div`
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 24px;
   color: #000;
