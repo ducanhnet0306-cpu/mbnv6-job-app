@@ -129,6 +129,7 @@ const ModalCandidateLocation = props => {
         closeWhenClickOutside={false}
         height={!isMobile && '663px'}
         headerConfig={{ title: 'Tỉnh thành' }}
+        isSubModal
         body={
           <ModalCities
             {...props}
@@ -150,6 +151,7 @@ const ModalCandidateLocation = props => {
         closeWhenClickOutside={false}
         height={!isMobile && '663px'}
         headerConfig={{ title: 'Quận huyện' }}
+        isSubModal
         body={
           <ModalDistricts
             {...props}

@@ -274,7 +274,7 @@ export const CandidatesSubFilter = props => {
               : PopupType.subModal
             : PopupType.center
         }
-        height={!isMobile && '663px'}
+        height={isMobile ? (itemActive.is_pin ? '480px' : '100%') : '663px'}
         isSubModal
         body={
           <OptionsContent>
