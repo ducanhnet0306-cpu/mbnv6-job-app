@@ -266,7 +266,6 @@ export const CandidatesSubFilter = props => {
           hasClose: false,
           onBack: onCloseModal
         }}
-        closeWhenClickOutside={false}
         type={
           isMobile
             ? itemActive.is_pin

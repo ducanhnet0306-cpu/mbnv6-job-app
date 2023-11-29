@@ -1,19 +1,20 @@
 import { useEffect } from 'react';
 
-export function useOnClickOutside(ref, handle) {
+export function useOnClickOutside(ref, callback) {
   useEffect(() => {
-    const listener = e => {
-      if (!ref.current || ref.current.contains(e.target)) {
-        return;
+    function handleClickOutside(event) {
+      if (ref.current && !ref.current.contains(event.target)) {
+        if (callback) {
+          callback(true);
+        }
       }
-      handle(e);
-    };
-    document.addEventListener('mousedown', listener);
-    document.addEventListener('touchstart', listener);
+    }
+    // Bind the event listener.
+    document.addEventListener('mousedown', handleClickOutside);
 
     return () => {
-      document.removeEventListener('mousedown', listener);
-      document.removeEventListener('touchstart', listener);
+      // Unbind the event listener on clean up.
+      document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [ref, handle]);
+  }, [ref, callback]);
 }
