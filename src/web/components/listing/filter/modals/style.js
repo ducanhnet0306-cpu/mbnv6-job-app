@@ -130,23 +130,8 @@ export const InputPlaceholder = styled.span`
 /** Modal footer */
 export const FooterWrapper = styled.div`
   display: flex;
-  position: sticky;
-  bottom: 0;
-  padding: 12px 16px 24px;
   width: 100%;
-  background: #fff;
   justify-content: space-between;
-  border-top: 1px solid #ebebf0;
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
-  z-index: 10;
-  ${device.down.lg`
-    position: fixed;
-  `}
-
-  ${device.down.md`
-      width: 100vw;
-  `}
 `;
 
 export const BtnReset = styled.button`
@@ -198,104 +183,6 @@ export const ModalFooter = props => {
           Áp dụng {count > 0 && `(${count})`}
         </BtnSubmit>
       </FooterWrapper>
-    </>
-  );
-};
-
-/** Modal type */
-export const InputType = props => {
-  const {
-    input,
-    setInput,
-    inputSub,
-    setActive,
-    isActiveSubModal,
-    setActiveSubModal,
-    filterConfig,
-    resultsFilter,
-    recordFilter,
-    setRecordFilter,
-    item,
-    apiCodeGetData,
-    options,
-    citiesConfig,
-    listName,
-    setListName
-  } = props;
-
-  return (
-    <>
-      {
-        {
-          all: (
-            <ModalAll
-              setInput={setInput}
-              setActive={setActive}
-              setActiveSubModal={setActiveSubModal}
-              filterConfig={filterConfig}
-              recordFilter={recordFilter}
-              setRecordFilter={setRecordFilter}
-              inputSub={inputSub}
-              isActiveSubModal={isActiveSubModal}
-              options={options}
-              apiCodeGetData={apiCodeGetData}
-              resultsFilter={resultsFilter}
-            />
-          ),
-          list: (
-            <ModalList
-              setInput={setInput}
-              input={input}
-              setActiveSubModal={setActiveSubModal}
-              filterConfig={filterConfig}
-              recordFilter={recordFilter}
-              setRecordFilter={setRecordFilter}
-              item={item}
-              options={options}
-              apiCodeGetData={apiCodeGetData}
-            />
-          ),
-          group: (
-            <ModalGroup
-              setInput={setInput}
-              setActive={setActive}
-              setActiveSubModal={setActiveSubModal}
-              filterConfig={filterConfig}
-              recordFilter={recordFilter}
-              setRecordFilter={setRecordFilter}
-              item={item}
-              options={options}
-              apiCodeGetData={apiCodeGetData}
-              citiesConfig={citiesConfig}
-              resultsFilter={resultsFilter}
-            />
-          ),
-          list_group: (
-            <ModalListGroup
-              setActiveSubModal={setActiveSubModal}
-              filterConfig={filterConfig}
-              recordFilter={recordFilter}
-              setRecordFilter={setRecordFilter}
-              options={options}
-              item={item}
-              citiesConfig={citiesConfig}
-              apiCodeGetData={apiCodeGetData}
-              listName={listName}
-              setListName={setListName}
-            />
-          ),
-          slider: (
-            <ModalSlider
-              isActiveSubModal={isActiveSubModal}
-              setActiveSubModal={setActiveSubModal}
-              filterConfig={filterConfig}
-              recordFilter={recordFilter}
-              setRecordFilter={setRecordFilter}
-              item={item}
-            />
-          )
-        }[input]
-      }
     </>
   );
 };

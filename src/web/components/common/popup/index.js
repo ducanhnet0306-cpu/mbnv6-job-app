@@ -163,7 +163,9 @@ Popup.propTypes = {
   /** Modal type. */
   type: PropTypes.string,
   /** Width modal content. Eg `120px`. */
-  width: PropTypes.string
+  width: PropTypes.string,
+  /** Height modal content. Eg `100%`. */
+  height: PropTypes.string
 };
 
 Popup.defaultProps = {

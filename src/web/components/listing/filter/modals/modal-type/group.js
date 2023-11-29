@@ -1,22 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import {
-  InputPlaceholder,
-  InputWrapper,
-  ModalFooter,
-  ModalHeader
-} from '../style';
+import { InputPlaceholder, InputWrapper, ModalFooter } from '../style';
 import { styled } from 'styled-components';
-import ModalMain from '..';
-import { device } from '@/styles/break-points';
 import { InputSelect } from '@/components/common/form';
+import { PopupType } from '@/components/common';
+import Popup from '@/components/common/popup';
+import { useAppContext } from '@/context';
+import { FilterModal } from '..';
 
 const ModalContent = styled.div`
-  padding: 16px 16px;
-  height: 620px;
-
-  ${device.down.md`
-    height: 60vh;
-  `}
+  padding: 16px;
 
   h3 {
     font-size: 15px;
@@ -114,6 +106,12 @@ export const ModalGroup = props => {
     citiesConfig
   } = props;
 
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [activeSubModal, setActiveSubModal] = useState(false);
   const [recordGroup, setRecordGroup] = useState({ ...recordFilter });
   const [inputSub, setInputSub] = useState();
@@ -167,36 +165,38 @@ export const ModalGroup = props => {
 
   return (
     <>
-      <ModalHeader
-        label={'Địa điểm'}
-        setActive={setActive}
+      <Popup
+        headerConfig={{ title: 'Địa điểm' }}
         onClose={() => setActive(false)}
-        isAll={true}
+        type={isMobile ? PopupType.mobileFull : PopupType.center}
+        height={isMobile ? '100%' : '620px'}
+        open
+        closeWhenClickOutside={activeSubModal ? false : true}
+        body={
+          <ModalContent>
+            <h3>Chọn địa điểm</h3>
+            <GroupWrapper>
+              {listRender.map(item => (
+                <GroupItem
+                  key={item.field}
+                  item={item}
+                  filterConfig={filterConfig}
+                  setInput={setInputSub}
+                  setCurrentItem={setCurrentItem}
+                  setActiveSubModal={setActiveSubModal}
+                  recordFilter={recordGroup}
+                  listName={listName}
+                  setListName={setListName}
+                />
+              ))}
+            </GroupWrapper>
+          </ModalContent>
+        }
+        footer={<ModalFooter onSubmit={onSubmit} onReset={onReset} />}
       />
 
-      <ModalContent>
-        <h3>Chọn địa điểm</h3>
-        <GroupWrapper>
-          {listRender.map(item => (
-            <GroupItem
-              key={item.field}
-              item={item}
-              filterConfig={filterConfig}
-              setInput={setInputSub}
-              setCurrentItem={setCurrentItem}
-              setActiveSubModal={setActiveSubModal}
-              recordFilter={recordGroup}
-              listName={listName}
-              setListName={setListName}
-            />
-          ))}
-        </GroupWrapper>
-      </ModalContent>
-
-      <ModalFooter onSubmit={onSubmit} onReset={onReset} />
-
       {activeSubModal && (
-        <ModalMain
+        <FilterModal
           input={inputSub}
           setInput={setInputSub}
           isActive={activeSubModal}
