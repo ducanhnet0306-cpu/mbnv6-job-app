@@ -1,11 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { ModalHeader } from '../style';
 import { styled } from 'styled-components';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { CheckboxItem } from './slider';
 import { removeAccents } from '@/utils/common';
 import { Constant } from '@/resources';
-import { device } from '@/styles/break-points';
+import Popup, { PopupType } from '@/components/common/popup';
+import { useAppContext } from '@/context';
 
 export const InputWrapper = styled.div`
   padding: 0px 16px;
@@ -20,18 +20,6 @@ export const InputWrapper = styled.div`
   border-radius: 8px;
   transition: all 0.1s;
   height: 40px;
-`;
-
-export const Input = styled.input.attrs(props => ({
-  type: 'text',
-  placeholder: props.placeholder
-}))`
-  width: 100%;
-  height: 35px;
-  background-color: #f7f7f7;
-  font-size: 14px;
-  color: #777777;
-  font-weight: normal;
 `;
 
 export const ButtonSearch = styled.button`
@@ -49,27 +37,6 @@ export const ContentWrapper = styled.div`
   margin-right: 10px;
   padding-right: 10px;
   list-style: none;
-  height: ${props => (!props.isHeight ? 'calc(620px + 45px)' : '620px')};
-
-  ${device.down.lg`
-    max-height: 60vh;
-  `}
-
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: #dadcdf;
-    border-left: 2px solid white;
-    border-right: 2px solid white;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #b1b3b5;
-    border-radius: 8px;
-    background-clip: padding-box;
-  }
 `;
 
 export const Content = styled.div`
@@ -114,6 +81,12 @@ export const ModalList = props => {
     recordFilter,
     setRecordFilter
   } = props;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [valueInput, setValueInput] = useState();
   const [dataSearch, setDataSearch] = useState([]);
@@ -172,15 +145,8 @@ export const ModalList = props => {
     setValueInput(e.target.value);
   };
 
-  return (
+  const renderContent = () => (
     <>
-      <ModalHeader
-        label={item.label}
-        setActive={setActive}
-        onClose={closeModal}
-        isAll={false}
-      />
-
       {dataSearch.length > 10 && (
         <InputWrapper>
           <ButtonSearch />
@@ -259,4 +225,35 @@ export const ModalList = props => {
       </ContentWrapper>
     </>
   );
+
+  return (
+    <>
+      <Popup
+        headerConfig={{
+          title: item.label,
+          hasBack: true,
+          onBack: closeModal,
+          hasClose: false
+        }}
+        isSubModal
+        onClose={closeModal}
+        type={isMobile ? PopupType.subModal : PopupType.center}
+        height={isMobile ? '100%' : '620px'}
+        open
+        body={renderContent()}
+      />
+    </>
+  );
 };
+
+export const Input = styled.input.attrs(props => ({
+  type: 'text',
+  placeholder: props.placeholder
+}))`
+  width: 100%;
+  height: 35px;
+  background-color: #f7f7f7;
+  font-size: 14px;
+  color: #777777;
+  font-weight: normal;
+`;

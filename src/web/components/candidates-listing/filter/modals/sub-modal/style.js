@@ -1,5 +1,4 @@
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
-import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
 import queryString from 'query-string';
@@ -143,13 +142,7 @@ export const ModalCities = props => {
 
   return (
     <>
-      <ModalHeader
-        label="Tỉnh/thành"
-        isAll={true}
-        onClose={() => setActive(false)}
-      />
-
-      <ModalContent className="mb-scroll-y">
+      <ModalContent>
         <InputWrapper>
           <ButtonSearch type="button" />
           <Input placeholder={`Tìm tỉnh thành`} onChange={search} />
@@ -232,12 +225,6 @@ export const ModalDistricts = props => {
 
   return (
     <>
-      <ModalHeader
-        label="Quận/huyện"
-        isAll={true}
-        onClose={() => setActive(false)}
-      />
-
       <ModalContent className="mb-scroll-y">
         <InputWrapper>
           <ButtonSearch type="button" />

@@ -36,6 +36,7 @@ const Popup = ({
   footer,
   type,
   width,
+  height,
   zIndex
 }) => {
   const {
@@ -115,7 +116,7 @@ const Popup = ({
         zIndex={zIndex}
       >
         <ModalDialog ref={ref} className={getDialogClass()} width={width}>
-          <ModalContent className="modal-content">
+          <ModalContent className="modal-content" height={height}>
             {headerConfig && (
               <ModalHeader>
                 {headerConfig.hasBack ? (
@@ -124,7 +125,11 @@ const Popup = ({
                   <span />
                 )}
                 <h2 className="modal-title">{headerConfig.title}</h2>
-                <CloseIcon onClick={onClose} />
+                {headerConfig.hasClose === false ? (
+                  <span />
+                ) : (
+                  <CloseIcon onClick={onClose} />
+                )}
               </ModalHeader>
             )}
             <ModalBody className={getBodyClass()}>{body}</ModalBody>
@@ -146,6 +151,7 @@ Popup.propTypes = {
   /** Header config. */
   headerConfig: PropTypes.shape({
     hasBack: PropTypes.bool,
+    hasClose: PropTypes.bool,
     onBack: PropTypes.func,
     title: PropTypes.string
   }),
@@ -157,7 +163,9 @@ Popup.propTypes = {
   /** Modal type. */
   type: PropTypes.string,
   /** Width modal content. Eg `120px`. */
-  width: PropTypes.string
+  width: PropTypes.string,
+  /** Height modal content. Eg `100%`. */
+  height: PropTypes.string
 };
 
 Popup.defaultProps = {
@@ -166,7 +174,8 @@ Popup.defaultProps = {
   onClose: () => void 0,
   headerConfig: null,
   type: PopupType.mobileFull,
-  width: '522px'
+  width: '522px',
+  height: '100%'
 };
 
 export default Popup;

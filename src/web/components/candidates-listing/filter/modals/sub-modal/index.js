@@ -1,5 +1,6 @@
+import Popup, { PopupType } from '@/components/common/popup';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
-import { ModalHeader } from '@/components/listing/filter/modals/style';
+import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
 import React, { useEffect, useState } from 'react';
@@ -77,12 +78,9 @@ const OptionsContent = styled.div`
 
 const OptionsWrapper = styled.ul`
   list-style: none;
-  height: calc(556px - 63px);
   overflow-y: auto;
   padding-right: 8px;
-  ${device.down.lg`
-    height: calc(70vh - 100px);
-  `}
+
   li {
     width: 100%;
     padding: 16px;
@@ -172,6 +170,13 @@ export const CandidatesSubFilter = props => {
     // Cờ xác định filter được mở ở selectedFilter hay không
     isMain = false
   } = props;
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   let formValue = getValues(itemActive.name);
 
   const [options, setOptions] = useState([]);
@@ -251,50 +256,64 @@ export const CandidatesSubFilter = props => {
 
   return (
     <>
-      <SubModalBackdrop active={active} />
-      <SubModalWrapper isSearch={hasSearch} active={active}>
-        <SubModalDialog>
-          <SubModalContent>
-            <ModalHeader label={itemActive.label} onClose={onCloseModal} />
+      <Popup
+        open
+        scrollBody
+        onClose={onCloseModal}
+        headerConfig={{
+          title: itemActive.label,
+          hasBack: true,
+          hasClose: false,
+          onBack: onCloseModal
+        }}
+        closeWhenClickOutside={false}
+        type={
+          isMobile
+            ? itemActive.is_pin
+              ? PopupType.pinBottom
+              : PopupType.subModal
+            : PopupType.center
+        }
+        height={!isMobile && '663px'}
+        isSubModal
+        body={
+          <OptionsContent>
+            {hasSearch && (
+              <InputWrapper>
+                <ButtonSearch type="button" />
+                <Input
+                  placeholder={`Tìm ${itemActive.label}`}
+                  onChange={search}
+                />
+              </InputWrapper>
+            )}
 
-            <OptionsContent>
-              {hasSearch && (
-                <InputWrapper>
-                  <ButtonSearch type="button" />
-                  <Input
-                    placeholder={`Tìm ${itemActive.label}`}
-                    onChange={search}
-                  />
-                </InputWrapper>
+            <OptionsWrapper>
+              {hasSearch && !valueInput && (
+                <>
+                  <li className={!formValue && 'active'} onClick={onClickAll}>
+                    Tất cả
+                  </li>
+                  <LineHR />
+                </>
               )}
+              {listFind.map((item, index) => (
+                <>
+                  <li
+                    key={index}
+                    className={isActive(item) ? 'active' : ''}
+                    onClick={() => onSelect(item)}
+                  >
+                    {item.name}
+                  </li>
 
-              <OptionsWrapper>
-                {hasSearch && !valueInput && (
-                  <>
-                    <li className={!formValue && 'active'} onClick={onClickAll}>
-                      Tất cả
-                    </li>
-                    <LineHR />
-                  </>
-                )}
-                {listFind.map((item, index) => (
-                  <>
-                    <li
-                      key={index}
-                      className={isActive(item) ? 'active' : ''}
-                      onClick={() => onSelect(item)}
-                    >
-                      {item.name}
-                    </li>
-
-                    <LineHR />
-                  </>
-                ))}
-              </OptionsWrapper>
-            </OptionsContent>
-          </SubModalContent>
-        </SubModalDialog>
-      </SubModalWrapper>
+                  <LineHR />
+                </>
+              ))}
+            </OptionsWrapper>
+          </OptionsContent>
+        }
+      />
     </>
   );
 };

@@ -1,12 +1,12 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Ability, FilterItem, ModalFooter, ModalHeader, Sort } from '../style';
+import { Ability, FilterItem, ModalFooter, Sort } from '../style';
 import { styled } from 'styled-components';
-import ModalMain from '..';
 import { getResultFilter } from '@/components/listing/style';
-import { device } from '@/styles/break-points';
 import { convertObjectToParam } from '@/utils/common';
 import { SortItems } from '@/utils/listing';
 import { useAppContext } from '@/context';
+import Popup, { PopupType } from '@/components/common/popup';
+import { FilterModal } from '..';
 
 const fieldRenderBox = ['job_type', 'contract_type', 'salary'];
 const fieldRenderItem = ['experience', 'gender', 'education'];
@@ -17,11 +17,6 @@ const Wrapper = styled.ul`
   list-style: none;
   padding: 16px;
   overflow: auto;
-  height: 620px;
-
-  ${device.down.md`
-    max-height: 70vh;
-  `}
 `;
 
 const Title = styled.div`
@@ -152,21 +147,30 @@ export const ModalAll = props => {
 
   return (
     <>
-      <ModalHeader
-        label="Bộ lọc"
+      <Popup
+        headerConfig={{ title: 'Bộ lọc' }}
         onClose={() => setActive(false)}
-        isAll={true}
+        type={isMobile ? PopupType.mobileFull : PopupType.center}
+        height={isMobile ? '100%' : '620px'}
+        open
+        closeWhenClickOutside={activeSubModal ? false : true}
+        body={
+          <Wrapper>
+            <Title isPadding={true}>Thông tin công việc</Title>
+            {listAll}
+          </Wrapper>
+        }
+        footer={
+          <ModalFooter
+            onSubmit={onSubmit}
+            onReset={onReset}
+            count={countTotal}
+          />
+        }
       />
 
-      <Wrapper>
-        <Title isPadding={true}>Thông tin công việc</Title>
-        {listAll}
-      </Wrapper>
-
-      <ModalFooter onSubmit={onSubmit} onReset={onReset} count={countTotal} />
-
       {activeSubModal && (
-        <ModalMain
+        <FilterModal
           input={inputSub}
           setInput={setInputSub}
           isActive={activeSubModal}
