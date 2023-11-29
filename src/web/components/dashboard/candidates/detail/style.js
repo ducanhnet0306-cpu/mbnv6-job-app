@@ -210,3 +210,20 @@ export const HeaderTitle = styled.div`
   justify-content: space-between;
   padding: 0 8px 0 8px;
 `;
+
+export const ModalFooter = styled.div`
+  position: sticky;
+  bottom: 0;
+  background-color: #ffffff;
+  z-index: 999;
+  border-top: solid 1px #ebebf0;
+  padding: 12px 16px 24px 16px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+
+  ${device.down.lg`
+    width: 100%;
+    position: fixed;
+    padding: 8px 8px 24px 8px;
+  `}
+`;

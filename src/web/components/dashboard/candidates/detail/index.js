@@ -10,6 +10,7 @@ import {
   InfoDetailItemWrapper,
   InfoDetailWrapper,
   InfoTitleWrapper,
+  ModalFooter,
   PhoneIcon,
   StatusCandidateWrapper,
   StatusItem,
@@ -39,7 +40,6 @@ import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
 import { CompanyName } from '@/components/candidate-detail/style';
-import { ModalFooter } from '@/components/common/modal';
 import { GoodCandidateBadge } from '../views/style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
