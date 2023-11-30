@@ -7,7 +7,6 @@ import { useAppContext } from '@/context';
 import { getPopularSearchs } from '@/components/home/search/data';
 
 const SearchWrapper = styled.div`
-  height: 100vh;
   padding: 16px 12px;
 `;
 

@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import queryString from 'query-string';
 
 const SearchWrapper = styled.div`
-  height: 100vh;
   padding: 16px 12px;
 `;
 
