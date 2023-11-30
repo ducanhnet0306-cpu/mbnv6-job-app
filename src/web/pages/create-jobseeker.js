@@ -2,11 +2,16 @@ import { Container } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
 import { Constant, Resources } from '@/resources';
-import { commonServices, getCommonConfig, jobseekerServices } from '@/services';
+import {
+  commonServices,
+  getCommonConfig,
+  jobseekerServices,
+  seoServices
+} from '@/services';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
-const CreateJobseeker = ({ citiesConfig }) => {
+const CreateJobseeker = ({ citiesConfig, seo }) => {
   const router = useRouter();
 
   const [jobConfig, setJobConfig] = useState({});
@@ -54,6 +59,7 @@ const CreateJobseeker = ({ citiesConfig }) => {
         <CreateJobseekerStep
           jobConfig={jobConfig}
           citiesConfig={citiesConfig}
+          seo={seo}
         />
       )}
     </>
@@ -89,11 +95,15 @@ CreateJobseeker.config = {
 CreateJobseeker.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
+  const seoTask = getApiResp(seoServices.getJobSeekerSeo, null);
+
+  const [seo] = await Promise.all([seoTask]);
 
   return {
     menuConfig,
     footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities
+    citiesConfig: commonConfig.cities,
+    seo
   };
 };
 

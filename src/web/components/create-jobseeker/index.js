@@ -318,165 +318,169 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   };
 
   return (
-    <StepWrapper>
-      <StepContentWrapper>
-        <ModalHeader>
-          {step > STEP.INFORMATION && <BackIcon onClick={onBack} />}
-          <h6>Tạo hồ sơ</h6>
-          <CloseIcon onClick={() => router.back()} />
-        </ModalHeader>
+    <>
+      <StepWrapper>
+        <StepContentWrapper>
+          <ModalHeader>
+            {step > STEP.INFORMATION && <BackIcon onClick={onBack} />}
+            <h6>Tạo hồ sơ</h6>
+            <CloseIcon onClick={() => router.back()} />
+          </ModalHeader>
 
-        <StepContent>
-          <ProcessBarWrapper>
-            <div className="step-name">
-              <span>Bước {step + 1}</span>
-            </div>
+          <StepContent>
+            <ProcessBarWrapper>
+              <div className="step-name">
+                <span>Bước {step + 1}</span>
+              </div>
 
-            <div className="steps">{renderProcess()}</div>
-          </ProcessBarWrapper>
+              <div className="steps">{renderProcess()}</div>
+            </ProcessBarWrapper>
 
-          {stepConfig.tip && <p className="step-tip">{stepConfig.tip}</p>}
+            {stepConfig.tip && <p className="step-tip">{stepConfig.tip}</p>}
 
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            autoComplete="off"
-            id={formId}
-          >
-            {isUpload ? (
-              <UploadStep
-                watch={watch}
-                setValue={setValue}
-                input={stepConfig.input}
-                onNext={onNext}
-                control={control}
-              />
-            ) : (
-              <Content>
-                <h3 className="label">{stepConfig.input.label}</h3>
-                {stepConfig.input.tip && (
-                  <p className="tip">{stepConfig.input.tip}</p>
-                )}
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              autoComplete="off"
+              id={formId}
+            >
+              {isUpload ? (
+                <UploadStep
+                  watch={watch}
+                  setValue={setValue}
+                  input={stepConfig.input}
+                  onNext={onNext}
+                  control={control}
+                />
+              ) : (
+                <Content>
+                  <h3 className="label">{stepConfig.input.label}</h3>
+                  {stepConfig.input.tip && (
+                    <p className="tip">{stepConfig.input.tip}</p>
+                  )}
 
-                <Stack>
-                  {stepConfig.input.items.map(item => (
-                    <InputRender
-                      key={item.id}
-                      item={item}
-                      errors={errors}
-                      setValue={setValue}
-                      getValues={getValues}
-                      clearErrors={clearErrors}
-                      register={register}
-                      openOptions={openOptions}
-                      control={control}
-                      setError={setError}
-                      jobConfig={jobConfig}
-                      openValidate={openValidate}
-                      hiddenFields={hiddenFields}
-                      activeNoExperience={activeNoExperience}
-                      citiesConfig={citiesConfig}
-                      onOpenLocation={onOpenLocation}
-                    />
-                  ))}
-                </Stack>
-              </Content>
+                  <Stack>
+                    {stepConfig.input.items.map(item => (
+                      <InputRender
+                        key={item.id}
+                        item={item}
+                        errors={errors}
+                        setValue={setValue}
+                        getValues={getValues}
+                        clearErrors={clearErrors}
+                        register={register}
+                        openOptions={openOptions}
+                        control={control}
+                        setError={setError}
+                        jobConfig={jobConfig}
+                        openValidate={openValidate}
+                        hiddenFields={hiddenFields}
+                        activeNoExperience={activeNoExperience}
+                        citiesConfig={citiesConfig}
+                        onOpenLocation={onOpenLocation}
+                      />
+                    ))}
+                  </Stack>
+                </Content>
+              )}
+            </form>
+
+            {stepConfig.showRequiredTip && (
+              <RequiredTip>
+                <span className="mark">*</span>
+                <span className="title">Thông tin bắt buộc</span>
+              </RequiredTip>
             )}
-          </form>
+          </StepContent>
 
-          {stepConfig.showRequiredTip && (
-            <RequiredTip>
-              <span className="mark">*</span>
-              <span className="title">Thông tin bắt buộc</span>
-            </RequiredTip>
+          {!isUpload && (
+            <StepButtonWrapper>
+              {showNext && (
+                <Button
+                  onClick={onValidateAndNext}
+                  variant={ButtonVariant.solidBlue}
+                >
+                  Tiếp tục
+                </Button>
+              )}
+
+              {showSubmit && (
+                <Button
+                  type="submit"
+                  variant={ButtonVariant.solidBlue}
+                  form={formId}
+                >
+                  Tạo hồ sơ
+                </Button>
+              )}
+            </StepButtonWrapper>
           )}
-        </StepContent>
+        </StepContentWrapper>
 
-        {!isUpload && (
-          <StepButtonWrapper>
-            {showNext && (
-              <Button
-                onClick={onValidateAndNext}
-                variant={ButtonVariant.solidBlue}
-              >
-                Tiếp tục
-              </Button>
-            )}
-
-            {showSubmit && (
-              <Button
-                type="submit"
-                variant={ButtonVariant.solidBlue}
-                form={formId}
-              >
-                Tạo hồ sơ
-              </Button>
-            )}
-          </StepButtonWrapper>
+        {activeOption && (
+          <ModalOptionRecruit
+            active={activeOption}
+            setActive={setActiveOption}
+            jobConfig={jobConfig}
+            setValue={setValue}
+            getValues={getValues}
+            clearErrors={clearErrors}
+            itemActive={itemActive}
+            maxOption={itemActive.maxOptions}
+          />
         )}
-      </StepContentWrapper>
 
-      {activeOption && (
-        <ModalOptionRecruit
-          active={activeOption}
-          setActive={setActiveOption}
-          jobConfig={jobConfig}
-          setValue={setValue}
-          getValues={getValues}
-          clearErrors={clearErrors}
-          itemActive={itemActive}
-          maxOption={itemActive.maxOptions}
-        />
-      )}
+        {openLocation && (
+          <LocationModal
+            citiesConfig={citiesConfig}
+            setOpenCity={setOpenLocation}
+            item={itemActive}
+            control={control}
+            setValue={setValue}
+            getValues={getValues}
+            onClose={() => setOpenLocation(false)}
+            isActive={openLocation}
+          />
+        )}
 
-      {openLocation && (
-        <LocationModal
-          citiesConfig={citiesConfig}
-          setOpenCity={setOpenLocation}
-          item={itemActive}
-          control={control}
-          setValue={setValue}
-          getValues={getValues}
-          onClose={() => setOpenLocation(false)}
-          isActive={openLocation}
-        />
-      )}
+        {openAddPhone && (
+          <AddPhoneModal
+            active={openAddPhone}
+            setActive={setOpenAddPhone}
+            jobConfig={jobConfig}
+            item={itemActive}
+            setValueForm={setValue}
+            clearErrorsForm={clearErrors}
+            setDataAddPassword={onSetDataAddPassword}
+            self={self}
+            dispatch={dispatch}
+            successToast="Thêm số điện thoại thành công"
+          />
+        )}
 
-      {openAddPhone && (
-        <AddPhoneModal
-          active={openAddPhone}
-          setActive={setOpenAddPhone}
-          jobConfig={jobConfig}
-          item={itemActive}
-          setValueForm={setValue}
-          clearErrorsForm={clearErrors}
-          setDataAddPassword={onSetDataAddPassword}
-          self={self}
-          dispatch={dispatch}
-          successToast="Thêm số điện thoại thành công"
-        />
-      )}
+        {openAddEmail && (
+          <AddEmailModal
+            active={openAddEmail}
+            setActive={setOpenAddEmail}
+            jobConfig={jobConfig}
+            item={itemActive}
+            setValueForm={setValue}
+            clearErrorsForm={clearErrors}
+            valueForm={getValues('email')}
+          />
+        )}
 
-      {openAddEmail && (
-        <AddEmailModal
-          active={openAddEmail}
-          setActive={setOpenAddEmail}
-          jobConfig={jobConfig}
-          item={itemActive}
-          setValueForm={setValue}
-          clearErrorsForm={clearErrors}
-          valueForm={getValues('email')}
-        />
-      )}
+        {openConfirmEditInfo && (
+          <ConfirmEditInfoModal
+            jobseeker={jobseeker}
+            onClose={() => setOpenConfirmEditInfo(false)}
+            onApplyNewInfo={onApplyNewInfo}
+            onKeepOldInfo={onKeepOldInfo}
+          />
+        )}
 
-      {openConfirmEditInfo && (
-        <ConfirmEditInfoModal
-          jobseeker={jobseeker}
-          onClose={() => setOpenConfirmEditInfo(false)}
-          onApplyNewInfo={onApplyNewInfo}
-          onKeepOldInfo={onKeepOldInfo}
-        />
-      )}
-    </StepWrapper>
+        <SEO data={seo} />
+      </StepWrapper>
+    </>
   );
 };
 
