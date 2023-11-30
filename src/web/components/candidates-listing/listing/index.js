@@ -120,7 +120,6 @@ const CandidateListing = ({
               similar={similar}
               citiesConfig={citiesConfig}
               jobConfig={jobFilterConfig}
-              isEmpty={isEmpty}
               onBuyView={onBuyView}
               authorized={authorized}
               openDetail={onToggleOpenDetail}

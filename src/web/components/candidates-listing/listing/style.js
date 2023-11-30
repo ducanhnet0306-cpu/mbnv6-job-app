@@ -61,7 +61,7 @@ export const SimilarTitle = styled.div`
   margin-bottom: 16px;
 
   ${device.down.lg`
-    padding: 8px;
+    padding: 8px 12px 0 12px;
     margin-bottom: 0;
   `}
 `;
@@ -116,6 +116,10 @@ const TotalView = styled.div`
       color: var(--default);
     }
   }
+
+  ${device.down.md`
+    margin-top: 16px;
+  `}
 `;
 
 export const TitleCandidate = styled.div`
@@ -134,7 +138,7 @@ export const CandidateList = styled.div`
     padding: 0;
     flex-direction: column;
     gap: 0;
-    margin: 16px 12px 16px 12px;
+    margin: 0px 12px 16px 12px;
   `}
 `;
 
@@ -355,7 +359,7 @@ export const CandidateItem = ({
   openDetail,
   selected
 }) => {
-  const getJobName = id => jobTypes.find(ele => ele.id == id)?.name;
+  const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
   const avatar = item.avatar || Resources.images.defaultAvatar;
