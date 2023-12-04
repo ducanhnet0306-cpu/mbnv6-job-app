@@ -162,9 +162,13 @@ Popup.propTypes = {
   footer: PropTypes.any,
   /** Modal type. */
   type: PropTypes.string,
-  /** Width modal content. Eg `120px`. */
+  /** Width modal content. Eg `120px`.
+   * @default '522px'
+   */
   width: PropTypes.string,
-  /** Height modal content. Eg `100%`. */
+  /** Height modal content. Eg `100%`.
+   * @default ''
+   */
   height: PropTypes.string
 };
 
@@ -175,7 +179,7 @@ Popup.defaultProps = {
   headerConfig: null,
   type: PopupType.mobileFull,
   width: '522px',
-  height: '100%'
+  height: ''
 };
 
 export default Popup;

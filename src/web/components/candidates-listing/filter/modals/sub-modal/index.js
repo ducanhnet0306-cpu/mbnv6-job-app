@@ -3,7 +3,7 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 export const SubModalBackdrop = styled.div`
@@ -297,9 +297,8 @@ export const CandidatesSubFilter = props => {
                 </>
               )}
               {listFind.map((item, index) => (
-                <>
+                <Fragment key={index}>
                   <li
-                    key={index}
                     className={isActive(item) ? 'active' : ''}
                     onClick={() => onSelect(item)}
                   >
@@ -307,7 +306,7 @@ export const CandidatesSubFilter = props => {
                   </li>
 
                   <LineHR />
-                </>
+                </Fragment>
               ))}
             </OptionsWrapper>
           </OptionsContent>
