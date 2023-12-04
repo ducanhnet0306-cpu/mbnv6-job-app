@@ -16,6 +16,7 @@ import { useForm } from 'react-hook-form';
 import { useAppContext } from '@/context';
 import queryString from 'query-string';
 import { CandidatesSubFilter } from './modals/sub-modal';
+import { bodyOverflow } from '@/utils/common';
 
 const fieldRender = ['job_types'];
 
@@ -81,6 +82,11 @@ const CandidatesFilter = props => {
       reset(hash);
     }
   }, []);
+
+  useEffect(() => {
+    bodyOverflow(activeSubModal);
+    return () => bodyOverflow(false);
+  }, [activeSubModal]);
 
   //** Functions */
   const openModal = () => {

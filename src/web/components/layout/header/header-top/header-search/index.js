@@ -98,8 +98,8 @@ const HeaderSearch = ({ config, filterValues }) => {
       if (resp.success) {
         const result = resp.data;
         let url = Resources.pages.listing;
-        if (result.query) {
-          url += '?' + result.query;
+        if (result.filters?.q) {
+          url += '?' + `q=${result.filters.q.value}`;
         }
 
         if (url) {

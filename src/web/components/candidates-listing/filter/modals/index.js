@@ -46,7 +46,7 @@ const ModalCandidatesFilter = props => {
         scrollBody
         onClose={() => setIsActive(false)}
         type={isMobile ? PopupType.mobileFull : PopupType.center}
-        closeWhenClickOutside={false}
+        closeWhenClickOutside={activeOption ? false : true}
         height={!isMobile && '663px'}
         headerConfig={{ title: isMobile ? 'Lọc nâng cao' : 'Bộ lọc' }}
         footer={renderFooter()}
