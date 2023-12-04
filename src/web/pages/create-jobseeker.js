@@ -4,6 +4,7 @@ import CreateJobseekerStep from '@/components/create-jobseeker';
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,
+  getApiResp,
   getCommonConfig,
   jobseekerServices,
   seoServices
