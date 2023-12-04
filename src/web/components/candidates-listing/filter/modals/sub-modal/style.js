@@ -7,12 +7,6 @@ import styled from 'styled-components';
 
 const ModalContent = styled.div`
   position: relative;
-  margin-right: 5px;
-  height: 620px;
-
-  ${device.down.md`
-    max-height: 70vh;
-  `}
 `;
 
 const InputWrapper = styled.div`
@@ -225,7 +219,7 @@ export const ModalDistricts = props => {
 
   return (
     <>
-      <ModalContent className="mb-scroll-y">
+      <ModalContent>
         <InputWrapper>
           <ButtonSearch type="button" />
           <Input placeholder={`Tìm quận huyện`} onChange={search} />

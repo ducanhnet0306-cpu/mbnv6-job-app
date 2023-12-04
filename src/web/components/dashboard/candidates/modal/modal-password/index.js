@@ -30,7 +30,6 @@ import {
   SuccessWrapper
 } from './style';
 import { useAppContext } from '@/context';
-import Modal from '@/components/common/modal';
 import OTPInput from '@/components/common/otp-input';
 import Link from 'next/link';
 import Popup, { PopupType } from '@/components/common/popup';
