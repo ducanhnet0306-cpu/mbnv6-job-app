@@ -202,7 +202,7 @@ export const CandidateInfo = styled.div`
 `;
 
 export const FullName = styled.div`
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 21px;
 
