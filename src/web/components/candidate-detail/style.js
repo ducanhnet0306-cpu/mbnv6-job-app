@@ -110,7 +110,7 @@ const ProfileDetail = styled.div`
 
     h3.full-name {
       text-align: left;
-      font-size: 14px;
+      font-size: 15px;
       line-height: 21px;
     }
   `}
@@ -206,6 +206,7 @@ const JobStatus = styled.div`
     height: 22px;
     .name {
       line-height: 18px;
+      font-size: 12px;
     }
   `}
 `;
@@ -268,6 +269,12 @@ const DateItem = styled.div`
   &.view .icon {
     background: url('/icons/eye-fill.svg') center no-repeat;
   }
+
+  ${device.down.lg`
+    .title {
+      font-size: 12px;
+    }
+  `}
 `;
 
 const ContactWrapper = styled.div`
