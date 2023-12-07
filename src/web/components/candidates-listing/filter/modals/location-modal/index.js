@@ -109,7 +109,7 @@ const ModalCandidateLocation = props => {
         closeWhenClickOutside={
           isOpenCitiesModal || isOpenDistrictsModal ? false : true
         }
-        height={!isMobile && '663px'}
+        height={isMobile ? '100%' : '663px'}
         headerConfig={{ title: 'Địa điểm' }}
         footer={renderFooter()}
         body={
@@ -128,7 +128,7 @@ const ModalCandidateLocation = props => {
         scrollBody
         onClose={() => setIsOpenCitiesModal(false)}
         type={isMobile ? PopupType.subModal : PopupType.center}
-        height={!isMobile && '663px'}
+        height={isMobile ? '100%' : '663px'}
         headerConfig={{ title: 'Tỉnh thành' }}
         isSubModal
         body={
@@ -149,7 +149,7 @@ const ModalCandidateLocation = props => {
         scrollBody
         onClose={() => setIsOpenDistrictsModal(false)}
         type={isMobile ? PopupType.subModal : PopupType.center}
-        height={!isMobile && '663px'}
+        height={isMobile ? '100%' : '663px'}
         headerConfig={{ title: 'Quận huyện' }}
         isSubModal
         body={
