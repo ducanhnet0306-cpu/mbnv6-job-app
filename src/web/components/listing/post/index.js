@@ -17,7 +17,7 @@ import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
 import { Constant } from '@/resources';
 
-export const SpecialJob = ({ specials, categoryConfig, onTrackingGA }) =>
+export const SpecialJob = ({ specials, jobConfig, onTrackingGA }) =>
   specials?.length > 0 && (
     <>
       <SpecialJobWrapper>
@@ -25,7 +25,7 @@ export const SpecialJob = ({ specials, categoryConfig, onTrackingGA }) =>
           <SpecialJobItem
             key={item.id}
             item={{ ...item }}
-            categoryConfig={categoryConfig}
+            jobConfig={jobConfig}
             onTrackingGA={onTrackingGA}
           />
         ))}
@@ -72,7 +72,8 @@ const ListingPosting = ({
   onChangeSort,
   categoryConfig,
   jobseeker,
-  onTrackingGA
+  onTrackingGA,
+  jobConfig
 }) => {
   const [sorts, setSorts] = useState(SortItems);
 
@@ -88,7 +89,7 @@ const ListingPosting = ({
   const nextTotal = total - classifieds.length;
 
   return (
-    <JobContainer>
+    <div>
       {/* <SortByWrapper>
         <span>Lọc tin theo:</span>
         <SortByRadioWrapper>
@@ -107,7 +108,7 @@ const ListingPosting = ({
 
       <SpecialJob
         specials={specials}
-        categoryConfig={categoryConfig}
+        jobConfig={jobConfig}
         onTrackingGA={onTrackingGA}
       />
 
@@ -139,7 +140,7 @@ const ListingPosting = ({
         categoryConfig={categoryConfig}
         onTrackingGA={onTrackingGA}
       />
-    </JobContainer>
+    </div>
   );
 };
 
