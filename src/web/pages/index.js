@@ -70,10 +70,6 @@ const Home = props => {
 
       <SplitLine heightMobile={15} heightDesktop={20} />
 
-      <Category />
-
-      <SplitLine heightMobile={15} heightDesktop={20} />
-
       <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
       {banners?.length > 0 && <Banner items={banners} />}
@@ -84,9 +80,12 @@ const Home = props => {
         title="Việc làm nổi bật"
         data={specialJobs}
         categoryConfig={categoryConfig}
+        jobConfig={jobConfig}
       />
 
       <SplitLine heightMobile={15} heightDesktop={20} />
+
+      <Category />
 
       {/* <UrgentJob
         title="Tuyển gấp"
@@ -99,6 +98,7 @@ const Home = props => {
 
       <LatestJob
         title="Việc làm mới nhất"
+        subTitle="Tin đăng có tỉ lệ tìm được việc cao"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
         categoryConfig={categoryConfig}

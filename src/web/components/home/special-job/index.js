@@ -8,18 +8,33 @@ import {
   SpecialJobWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { Container } from '@/components/common';
 
-const SpecialJob = ({ data, title, categoryConfig }) => {
+const limit = 6;
+
+const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
   const [loading, setLoading] = useState(false);
 
   const [specialJobs, setSpecialJobs] = useState(
     data || { items: [], next_total: 0 }
   );
+  const [specialJobItems, setSpecialJobItem] = useState([]);
+
+  const { items, next_total } = specialJobs;
+
+  useEffect(() => {
+    if (items.length > 0) {
+      if (items.length > limit) {
+        setSpecialJobItem(items.slice(0, limit));
+      } else {
+        setSpecialJobItem(items);
+      }
+    }
+  }, [items]);
 
   const onViewMore = async () => {
     setLoading(true);
@@ -38,8 +53,6 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
 
     setLoading(false);
   };
-
-  const { items, next_total } = specialJobs;
 
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -63,12 +76,12 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
             </SpecialJobTitleWrapper>
 
             <SpecialJobList>
-              {items.map(item => (
+              {specialJobItems.map(item => (
                 <SpecialJobItem
                   key={item.id}
                   item={item}
-                  categoryConfig={categoryConfig}
                   onTrackingGA={onTrackingGA}
+                  jobConfig={jobConfig}
                 />
               ))}
             </SpecialJobList>

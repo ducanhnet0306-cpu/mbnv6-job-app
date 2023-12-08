@@ -130,8 +130,6 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     });
   };
 
-  console.log('popularSearch', popularSearch.slice(0, 5));
-
   return (
     <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
       <HomeSearchContent>
