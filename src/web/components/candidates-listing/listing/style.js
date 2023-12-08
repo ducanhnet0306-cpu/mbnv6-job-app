@@ -54,14 +54,14 @@ export const StyledCandidateListing = styled.div`
 `;
 
 export const SimilarTitle = styled.div`
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 24px;
   color: #000;
   margin-bottom: 16px;
 
   ${device.down.lg`
-    padding: 8px;
+    padding: 8px 12px 0 12px;
     margin-bottom: 0;
   `}
 `;
@@ -116,6 +116,10 @@ const TotalView = styled.div`
       color: var(--default);
     }
   }
+
+  ${device.down.md`
+    margin-top: 16px;
+  `}
 `;
 
 export const TitleCandidate = styled.div`
@@ -134,6 +138,7 @@ export const CandidateList = styled.div`
     padding: 0;
     flex-direction: column;
     gap: 0;
+    margin: 0px 12px 16px 12px;
   `}
 `;
 
@@ -160,18 +165,15 @@ const CandidateCardWrapper = styled.div`
 
   ${device.down.lg`
   flex-direction: column;
-    padding: 12px;
-    border: 0;
+    padding: 8px;
     width: 100%;
-    height: 148px;
-
-    &:hover {
-      box-shadow: none;
-    }
+    height: 144px;
+    margin: 16px 0 0 0;
   `}
 `;
 
 export const Cover = styled.div`
+  flex: none;
   width: 100px;
   height: 100px;
   position: relative;
@@ -197,6 +199,7 @@ const Content = styled.div`
   flex-direction: column;
   gap: 6px;
   flex: 1;
+  overflow: hidden;
 
   ${device.down.lg`
     gap: 4px;
@@ -230,6 +233,10 @@ const CandidateNameWrapper = styled.div`
     span.full-name {
       font-size: 14px;
       line-height: 21px;
+
+      &::after {
+        inset: 0;
+      }
     }
   }
 `;
@@ -270,7 +277,7 @@ const JobStatus = styled.div`
 
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 32px;
 `;
 
 const Item = styled.div`
@@ -327,34 +334,20 @@ const DesktopWrapper = styled.div`
   flex-direction: row;
   gap: 8px;
   flex: 1;
-
-  ${device.down.lg`
-    max-height: 80px;
-  `}
 `;
 
-const Divider = styled.div`
-  height: 1px;
-  width: 100%;
-  background-color: #e5e5e5;
-
-  ${device.up.lg`
-    display: none;
-  `}
-`;
-
-const LocationAndUpdated = ({ location, updated }) => (
+const UpdatedAndView = ({ updated, view }) => (
   <LocationAndUpdatedWrapper>
-    {location && (
+    {updated && (
       <Item>
-        <img alt="location" src="/icons/potential-candidate-location.svg" />
-        <span className="name">{location}</span>
+        <img alt="updated" src="/icons/potential-candidate-time.svg" />
+        <span>{toVnDate(updated)}</span>
       </Item>
     )}
 
     <Item>
-      <img alt="updated" src="/icons/potential-candidate-time.svg" />
-      <span className="name">{toVnDate(updated)}</span>
+      <img alt="updated" src="/icons/eye-fill.svg" />
+      <span>{view || 0} lượt xem</span>
     </Item>
   </LocationAndUpdatedWrapper>
 );
@@ -366,7 +359,7 @@ export const CandidateItem = ({
   openDetail,
   selected
 }) => {
-  const getJobName = id => jobTypes.find(ele => ele.id == id)?.name;
+  const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
   const avatar = item.avatar || Resources.images.defaultAvatar;
@@ -407,10 +400,7 @@ export const CandidateItem = ({
               </JobStatus>
             )}
 
-            <LocationAndUpdated
-              location={getCandidatesLocation(item.locations, citiesConfig)}
-              updated={item.changed_at}
-            />
+            <UpdatedAndView updated={item.changed_at} view={item.view} />
 
             <div className="pc-only">
               <JobName>
@@ -428,8 +418,6 @@ export const CandidateItem = ({
           </JobName>
         </div>
       </CandidateCardWrapper>
-
-      <Divider />
     </>
   );
 };

@@ -4,9 +4,7 @@ import {
   jobServices,
   jobseekerServices
 } from '@/services';
-import Modal from '../common/modal';
 import { JobApplyInfo } from './info';
-import { device } from '@/styles/break-points';
 import { useEffect, useState } from 'react';
 import { AddPasswordModal } from './sub-modal/add-password';
 import { useAppContext } from '@/context';
@@ -66,11 +64,6 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       setOpenApply(true);
     }
   }, [self]);
-
-  // Apply exist info modal k dùng Modal component nên cần kích hoạt overflow.
-  useEffect(() => {
-    bodyOverflow(openApplyExistInfo);
-  }, [openApplyExistInfo]);
 
   const checkApplied = async () => {
     const checkApplyResp = await jobServices.checkApplied({
@@ -180,29 +173,16 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   return (
     <>
       {openApply && (
-        <Modal
-          isActive={openApply}
-          setActive={setActive}
-          mobileFull
-          cssBody={`
-          ${device.up.sm`
-            max-width: 522px;
-          `}
-        `}
-          closeWhenClickOutside={false}
-          renderContent={() => (
-            <JobApplyInfo
-              onClose={() => setActive(false)}
-              successCallback={successCallback}
-              detail={detail}
-              jobConfig={jobConfig}
-              setDataAddPassword={setDataPassword}
-              self={self}
-              dispatch={dispatch}
-              filterConfig={filterConfig}
-              pushApplySuccessGA={pushApplySuccessGA}
-            />
-          )}
+        <JobApplyInfo
+          onClose={() => setActive(false)}
+          successCallback={successCallback}
+          detail={detail}
+          jobConfig={jobConfig}
+          setDataAddPassword={setDataPassword}
+          self={self}
+          dispatch={dispatch}
+          filterConfig={filterConfig}
+          pushApplySuccessGA={pushApplySuccessGA}
         />
       )}
 
@@ -239,23 +219,10 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       )}
 
       {openAddPassword && (
-        <Modal
-          isActive
+        <AddPasswordModal
           setActive={setActive}
-          mobileFull={false}
-          cssBody={`
-          ${device.up.sm`
-            max-width: 522px;
-          `}
-        `}
-          alignCenter={true}
-          renderContent={() => (
-            <AddPasswordModal
-              setActive={setActive}
-              data={dataPassword}
-              dispatch={dispatch}
-            />
-          )}
+          data={dataPassword}
+          dispatch={dispatch}
         />
       )}
     </>

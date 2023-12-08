@@ -7,6 +7,8 @@ import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { jobServices, userServices } from '@/services';
 import { storage } from '@/browser/storage';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 
 export const PersonalInfoDefaultWapper = styled.div`
   display: flex;
@@ -255,11 +257,11 @@ const PersonalMenuTitle = styled.div`
 
 const NotiNum = styled.div`
   display: flex;
-  width: 20px;
   height: 16px;
   background-color: #bf1d28;
   color: #fff;
   border-radius: 8px;
+  padding: 0.5px 4px;
   justify-content: center;
   align-items: center;
 
@@ -285,9 +287,15 @@ const MBN_VLN_MAPPINGS = {
 };
 
 const PersonalMenuItem = ({ menu, self, authorized, config }) => {
+  const {
+    state: {
+      user: { unread }
+    },
+    dispatch
+  } = useAppContext();
+
   const router = useRouter();
 
-  const [totalUnread, setTotalUnread] = useState(0);
   const [isActive, setIsActive] = useState(router.pathname);
   const isCandidates = menu.code === Constant.candidates;
 
@@ -298,9 +306,12 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
   }, []);
 
   const getBadge = async () => {
-    const res = await jobServices.getUnread();
-    if (res.success) {
-      setTotalUnread(res.data.total);
+    const resp = await jobServices.getUnread();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_UNREAD,
+        payload: { data: resp.data.total }
+      });
     }
   };
 
@@ -361,9 +372,7 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
                 }
               />
               <span>{menu.name}</span>
-              {isCandidates && totalUnread > 0 && (
-                <NotiNum>{totalUnread}</NotiNum>
-              )}
+              {isCandidates && unread > 0 && <NotiNum>{unread}</NotiNum>}
             </span>
 
             {isActive == menu.url ? (

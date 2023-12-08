@@ -11,7 +11,6 @@ import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
-import { useAppContext } from '@/context';
 import { getCandidateGA } from '@/utils/ga';
 
 export const CandidateDetailWrapper = styled.div`
@@ -42,6 +41,7 @@ const LeftColumnWrapper = styled.div`
   ${device.down.lg`
     width: 100%;
     padding: 0;
+    gap: 24px;
   `}
 `;
 
@@ -92,6 +92,7 @@ const ProfileDetail = styled.div`
   flex-direction: column;
   gap: 8px;
   max-width: 100%;
+  padding: 0 28px;
 
   h3.full-name {
     text-align: center;
@@ -99,20 +100,70 @@ const ProfileDetail = styled.div`
     font-weight: 700;
     line-height: 27px;
 
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    word-break: break-word;
   }
 
   ${device.down.lg`
     gap: 4px; 
     max-width: calc(100% - 88px);
+    padding: 0;
 
     h3.full-name {
       text-align: left;
-      font-size: 14px;
+      font-size: 15px;
       line-height: 21px;
     }
+  `}
+`;
+
+const Cover = styled.div`
+  width: 100px;
+  height: 100px;
+  position: relative;
+
+  img.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  ${device.down.lg`
+    width: 80px;
+    height: 80px;
+    img {
+      border-radius: 4px;
+    }
+  `}
+`;
+
+const GoodCandidateBadge = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  background: #084ab9a6;
+  padding: 1px 8px;
+
+  position: absolute;
+  left: 7px;
+  bottom: 4px;
+
+  span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #fff;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
+
+  ${device.down.lg`
+    gap: 2px;
+    padding: 1px 5px;
+    left: 6px;
   `}
 `;
 
@@ -121,6 +172,7 @@ const BadgeWrapper = styled.div`
   flex-wrap: wrap;
   column-gap: 16px;
   row-gap: 2px;
+  height: 22px;
 
   white-space: nowrap;
 
@@ -154,6 +206,7 @@ const JobStatus = styled.div`
     height: 22px;
     .name {
       line-height: 18px;
+      font-size: 12px;
     }
   `}
 `;
@@ -210,12 +263,18 @@ const DateItem = styled.div`
   }
 
   &.updated .icon {
-    background: url('/icons/clock.svg') center no-repeat;
+    background: url('/icons/clock-fill.svg') center no-repeat;
   }
 
   &.view .icon {
-    background: url('/icons/eye-grey.svg') center no-repeat;
+    background: url('/icons/eye-fill.svg') center no-repeat;
   }
+
+  ${device.down.lg`
+    .title {
+      font-size: 12px;
+    }
+  `}
 `;
 
 const ContactWrapper = styled.div`
@@ -251,10 +310,10 @@ const ContactContent = styled.div`
 
   h3.contact-title {
     display: none;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 24px;
-    color: #212325;
+    line-height: 23px;
+    color: #000;
 
     ${device.down.lg`
       display: block;
@@ -337,6 +396,11 @@ const ContactInput = styled.div`
       line-height: 21px;
       color: #000;
 
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       img {
         width: 20px;
         height: 20px;
@@ -357,6 +421,14 @@ const ContactInput = styled.div`
       }
     `}
   }
+`;
+
+const TotalView = styled.div`
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 18px;
+  color: #084ab9;
 `;
 
 const InputDivider = styled.div`
@@ -395,13 +467,12 @@ const Input = ({ locked, verified, label, value, onCopy }) => (
   </ContactInput>
 );
 
-export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
+export const LeftColumn = ({
+  detail,
+  citiesConfig,
+  onUnlockCandidate,
+  totalView
+}) => {
   const avatar = detail.avatar || Resources.images.defaultAvatar;
   const candidateStatus = getCandidateStatus(detail.is_ready);
 
@@ -421,10 +492,20 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
     <LeftColumnWrapper>
       <ProfileWrapper>
         <ProfileContent>
-          <img className="avatar" alt="avatar" src={avatar} />
+          <Cover>
+            <img className="avatar" alt="avatar" src={avatar} />
+
+            {detail.is_satisfied && (
+              <GoodCandidateBadge>
+                <img src="/icons/good-candidate.svg" />
+                <span className="name">Hồ sơ tốt</span>
+              </GoodCandidateBadge>
+            )}
+          </Cover>
 
           <ProfileDetail>
             <h3 className="full-name">{detail.full_name}</h3>
+
             <BadgeWrapper>
               {detail.is_ready && (
                 <JobStatus
@@ -435,43 +516,22 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
               )}
-
-              {detail.is_satisfied && (
-                <GoodCandidate>
-                  <span className="icon" />
-                  <span className="name">Hồ sơ tốt</span>
-                </GoodCandidate>
-              )}
             </BadgeWrapper>
 
-            {!isMobile && (
-              <DateWrapper>
-                <DateItem className="updated">
-                  <span className="icon" />
-                  <span className="title">{toVnDate(detail.updated)}</span>
-                </DateItem>
-                <DateItem className="view">
-                  <span className="icon" />
-                  <span className="title">
-                    {numberWithDots(detail.view || 0)}
-                  </span>
-                </DateItem>
-              </DateWrapper>
-            )}
+            <DateWrapper>
+              <DateItem className="updated">
+                <span className="icon" />
+                <span className="title">{toVnDate(detail.updated)}</span>
+              </DateItem>
+              <DateItem className="view">
+                <span className="icon" />
+                <span className="title">
+                  {numberWithDots(detail.view || 0)} lượt xem
+                </span>
+              </DateItem>
+            </DateWrapper>
           </ProfileDetail>
         </ProfileContent>
-        {isMobile && (
-          <DateWrapper>
-            <DateItem className="updated">
-              <span className="icon" />
-              <span className="title">{toVnDate(detail.updated)}</span>
-            </DateItem>
-            <DateItem className="view">
-              <span className="icon" />
-              <span className="title">{numberWithDots(detail.view || 0)}</span>
-            </DateItem>
-          </DateWrapper>
-        )}
       </ProfileWrapper>
 
       <ContactWrapper>
@@ -493,6 +553,14 @@ export const LeftColumn = ({ detail, citiesConfig, onUnlockCandidate }) => {
               locked={!detail.is_paid}
               onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
             />
+          )}
+
+          {!detail.is_paid && (
+            <>
+              {totalView > 0 && (
+                <TotalView>* Bạn có {totalView} lượt xem hồ sơ</TotalView>
+              )}
+            </>
           )}
         </ContactContent>
 
@@ -534,41 +602,32 @@ const RightColumnWrapper = styled.div`
   width: calc(100% - 314px - 24px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 24px;
+  border-radius: 8px;
+  border: solid 1px var(--gray30);
+  background-color: #fff;
+  padding: 16px;
 
   ${device.down.lg`
     width: 100%;
     margin-bottom: 85px;
     gap: 24px;
+    padding: 0;
+    border: none;
   `}
 `;
 
 const RightColumnContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px;
-  border-radius: 8px;
-  border: solid 1px var(--gray30);
-  background-color: #fff;
+  gap: 8px;
 
   h3.title {
     font-size: 15px;
     font-weight: 700;
     line-height: 23px;
+    color: #000;
   }
-
-  ${device.down.lg`
-    padding: 0;
-    border: none;
-    gap: 8px;
-
-    h3.title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 24px;
-    }
-  `}
 `;
 
 const RightColumnContent = styled.div`
@@ -792,7 +851,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
           <RightColumnContent>
             {experience && (
-              <TextDisplay label="Số năm kinh nghiệm" value={experience} />
+              <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />
             )}
 
             {detail.skills && (

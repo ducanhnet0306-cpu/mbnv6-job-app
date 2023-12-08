@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const CandidateMobileViewWrapper = styled.div`
@@ -14,9 +15,13 @@ export const CandidateMobileViewItemWrapper = styled.div`
   background-color: #fff;
   padding: 12px 8px;
   border-radius: 8px;
-  box-shadow: 0px 1px 4px 0px #00000033;
+  border: 1px solid #dadcdf;
   gap: 8px;
   position: relative;
+
+  ${device.down.md`
+    padding: 8px;
+  `}
 `;
 
 export const CandidatesWrapper = styled.div`

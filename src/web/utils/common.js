@@ -225,7 +225,7 @@ export const getCandidateStatus = (is_ready, showAll = false) => {
     if (is_ready === false)
       return {
         id: 2,
-        name: 'Cần thời gian chuẩn bị',
+        name: 'Cần thêm thời gian chuẩn bị',
         color: '#E59900',
         icon: '/icons/candidate-status-not-ready.svg'
       };

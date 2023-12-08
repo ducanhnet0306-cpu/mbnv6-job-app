@@ -6,8 +6,13 @@ export const StepWrapper = styled.div`
   margin: 30px 0;
 
   ${device.down.md`
-    margin: 0 0 30px 0;
+    margin: 0;
+    height: 100vh;
   `}
+`;
+
+export const StepContainer = styled.div`
+  margin-bottom: 12px;
 `;
 
 export const StepContentWrapper = styled.div`
@@ -18,6 +23,7 @@ export const StepContentWrapper = styled.div`
 
   ${device.down.md`
     width: 100vw;
+    margin: 0;
   `}
 `;
 
@@ -29,7 +35,9 @@ export const StepContent = styled.div`
   overflow: auto;
 
   @media (max-width: ${size.lg}px) {
-    height: calc(var(--app-height) - 45px - 77px);
+    background-color: #fff;
+    padding: 12px;
+    padding-bottom: 80px;
   }
 
   h3.step-title {
@@ -46,9 +54,6 @@ export const StepContent = styled.div`
     line-height: 18px;
     color: #212325;
   }
-  ${device.down.md`
-    padding: 12px
-  `}
 `;
 
 export const Divider = styled.div`
@@ -129,6 +134,7 @@ export const StepButtonWrapper = styled.div`
 
   ${device.down.md`
     position: fixed;
+    border-radius: 0;
   `}
 `;
 

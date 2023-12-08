@@ -71,7 +71,9 @@ const CandidateListing = ({
     <div>
       <ListingTitleWrapper>
         <h2>Danh sách ứng viên</h2>
-        <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+        {!isMobile && (
+          <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+        )}
       </ListingTitleWrapper>
 
       {isEmpty && <ClassifiedNote status="empty" />}
@@ -86,6 +88,13 @@ const CandidateListing = ({
             {!isEmpty && (
               <>
                 <CandidateList>
+                  {isMobile && (
+                    <CandidateTotalView
+                      onBuyView={onBuyView}
+                      totalView={totalView}
+                    />
+                  )}
+
                   {items?.map(item => (
                     <CandidateItem
                       key={item.user_id}
@@ -111,7 +120,6 @@ const CandidateListing = ({
               similar={similar}
               citiesConfig={citiesConfig}
               jobConfig={jobFilterConfig}
-              isEmpty={isEmpty}
               onBuyView={onBuyView}
               authorized={authorized}
               openDetail={onToggleOpenDetail}
@@ -145,6 +153,7 @@ const CandidateListing = ({
       {openPaidInvoiceSuccess && (
         <PaidInvoiceSuccessModal
           onClose={() => setOpenPaidInvoiceSuccess(false)}
+          isMobile={isMobile}
         />
       )}
 

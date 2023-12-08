@@ -7,6 +7,7 @@ import { filterServices, searchServices } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { getPopularSearchs } from '@/components/home/search/data';
+import { Resources } from '@/resources';
 
 const limit = 5;
 const limitForPopular = 10;
@@ -96,9 +97,9 @@ const HeaderSearch = ({ config, filterValues }) => {
       });
       if (resp.success) {
         const result = resp.data;
-        let url = result.url;
-        if (result.query) {
-          url += '?' + result.query;
+        let url = Resources.pages.listing;
+        if (result.filters?.q) {
+          url += '?' + `q=${result.filters.q.value}`;
         }
 
         if (url) {

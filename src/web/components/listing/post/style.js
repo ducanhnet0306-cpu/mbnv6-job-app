@@ -133,6 +133,10 @@ const JobItemTitle = styled.span`
   ${device.down.lg`
     font-size: 14px;
     line-height: 21px;
+
+    a::after {
+      inset: 0;
+    }
   `}
 `;
 

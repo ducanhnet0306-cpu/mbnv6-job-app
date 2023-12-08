@@ -23,10 +23,10 @@ import {
 import NoData from '../no-data';
 import Link from 'next/link';
 import { getCandidatesLocation } from '@/utils/common';
+import { Resources } from '@/resources';
 
 const RenderCandidateMobileView = ({
   listRecruiter,
-  imageDefault,
   getJobNames,
   rootDetail,
   citiesConfig,
@@ -42,6 +42,9 @@ const RenderCandidateMobileView = ({
     }
   };
 
+  const getAvatar = candidate =>
+    candidate.avatar || Resources.images.defaultAvatar;
+
   return (
     <>
       <CandidateMobileViewWrapper>
@@ -53,7 +56,7 @@ const RenderCandidateMobileView = ({
             >
               <CandidateInfoWrapper>
                 <ImageWrapper>
-                  <img src={imageDefault} alt="avatar" className="avatar" />
+                  <img src={getAvatar(item)} alt="avatar" className="avatar" />
 
                   {item?.is_satisfied && (
                     <GoodCandidateBadge>

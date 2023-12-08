@@ -5,7 +5,8 @@ export const ModalBackDrop = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  z-index: ${props => (props.isSubModal ? 9001 : 9000)};
+  z-index: ${props =>
+    props.zIndex ? props.zIndex : props.isSubModal ? 9002 : 9000};
   width: 100vw;
   height: 100vh;
   background-color: #000;
@@ -32,7 +33,8 @@ export const ModalWrapper = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  z-index: ${props => (props.isSubModal ? 9002 : 9001)};
+  z-index: ${props =>
+    props.zIndex ? props.zIndex : props.isSubModal ? 9003 : 9001};
   display: none;
   width: 100%;
   height: 100%;
@@ -92,9 +94,14 @@ export const ModalDialog = styled.div`
     }
 
     &.dialog-sub-modal {
-      margin: 0;
-      margin-top: 50px;
+      margin: 50px auto 0;
       height: calc(100% - 50px);
+      max-width: 100%;
+
+      .modal-content {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
     }
 
     &.dialog-pin-bottom {
@@ -121,6 +128,7 @@ export const ModalContent = styled.div`
   background-clip: padding-box;
   border-radius: 16px;
   outline: 0;
+  height: ${props => props.height} !important;
 `;
 
 export const ModalHeader = styled.div`

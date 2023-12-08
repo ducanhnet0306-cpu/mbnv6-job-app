@@ -10,6 +10,7 @@ import {
   InfoDetailItemWrapper,
   InfoDetailWrapper,
   InfoTitleWrapper,
+  ModalFooter,
   PhoneIcon,
   StatusCandidateWrapper,
   StatusItem,
@@ -39,9 +40,9 @@ import { useAppContext } from '@/context';
 import { toast } from 'react-toastify';
 import { BackIcon } from '../modal/modal-password/style';
 import { CompanyName } from '@/components/candidate-detail/style';
-import { ModalFooter } from '@/components/common/modal';
 import { GoodCandidateBadge } from '../views/style';
 import { getCandidateGA } from '@/utils/ga';
+import { userAction } from '@/context/actions/user-action';
 
 const status = [
   {
@@ -68,19 +69,22 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const router = useRouter();
   const { query } = router;
 
+  const id = query.id;
+
   const {
     state: {
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
 
-  const avatar = Resources.images.defaultAvatar;
-
   const [statusId, setStatusId] = useState(1);
-  const [candidateDetail, setCandidateDetail] = useState([]);
+  const [candidateDetail, setCandidateDetail] = useState({});
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
 
+  const avatar =
+    candidateDetail.jobseeker?.avatar || Resources.images.defaultAvatar;
   const location = getCandidatesLocation(
     candidateDetail.jobseeker?.locations,
     citiesConfig
@@ -98,12 +102,11 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     getJobConfigValue('job_types', j)
   );
 
-  //** Effects */
   useEffect(() => {
-    if (self?.id) {
-      getDetailRecruiter(query.id);
+    if (router.isReady) {
+      getDetailRecruiter(id);
     }
-  }, [self]);
+  }, [id]);
 
   //** Functions */
   const getDetailRecruiter = async id => {
@@ -148,6 +151,12 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
   const getBadge = async () => {
     const resp = await jobServices.getUnread();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_UNREAD,
+        payload: { data: resp.data.total }
+      });
+    }
   };
 
   const updateStatus = async id => {
@@ -219,7 +228,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
         <LineHR />
       </HideMobileView>
 
-      <WrapperCandidate className="mb-scroll-y">
+      <WrapperCandidate>
         <CandidateInfoWrapper>
           <ImageWrapper>
             <img src={avatar} className="avatar" alt="" />
@@ -415,7 +424,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
               <InfoDetailItemWrapper>
                 <InfoTitleWrapper>
-                  <span className="title">Số năm kinh nghiệm</span>
+                  <span className="title">Tổng số năm kinh nghiệm</span>
                 </InfoTitleWrapper>
                 <InfoContent>
                   <span className="content">

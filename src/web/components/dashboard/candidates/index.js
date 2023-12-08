@@ -1,6 +1,6 @@
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React from 'react';
 import {
   CandidatesContentWrapper,
   CandidatesListWrapper,
@@ -16,9 +16,8 @@ import Pagination from '@/components/common/pagination';
 import RenderCandidateMobileView from './views/mobile-view';
 import RenderCandidatePCView from './views/pc-view';
 import ModalSearchCandidate from './modal/modal-search';
-import Modal from '@/components/common/modal';
-import { getCandidateGA, getSelectJobGA } from '@/utils/ga';
-import { getCandidateStatus } from '@/utils/common';
+import { getCandidateGA } from '@/utils/ga';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const PAGE_LIMIT = 10;
 
@@ -44,7 +43,6 @@ const CandidatesContent = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const imageDefault = Resources.images.defaultAvatar;
 
   const rootDetail = id => {
     router.push(`${Resources.pages.appliedCandidates}/${id}`);
@@ -109,7 +107,6 @@ const CandidatesContent = ({
             <>
               <RenderCandidateMobileView
                 listRecruiter={listRecruiter}
-                imageDefault={imageDefault}
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
@@ -121,7 +118,6 @@ const CandidatesContent = ({
             <>
               <RenderCandidatePCView
                 listRecruiter={listRecruiter}
-                imageDefault={imageDefault}
                 getJobNames={getJobNames}
                 rootDetail={rootDetail}
                 citiesConfig={citiesConfig}
@@ -143,23 +139,18 @@ const CandidatesContent = ({
       </CandidatesContentWrapper>
 
       {openSearch && (
-        <Modal
-          isActive={openSearch}
-          setActive={setOpenSearch}
-          cssBody={`
-            max-width: 522px; 
-          `}
-          mobileFull={true}
-          renderContent={() => {
-            return (
-              <ModalSearchCandidate
-                handleKeyDown={handleKeyDown}
-                setOpenSearch={setOpenSearch}
-                valueInput={searchValue}
-                setValueInput={setSearchValue}
-              />
-            );
-          }}
+        <Popup
+          open
+          onClose={() => setOpenSearch(false)}
+          type={PopupType.mobileFull}
+          body={
+            <ModalSearchCandidate
+              handleKeyDown={handleKeyDown}
+              setOpenSearch={setOpenSearch}
+              valueInput={searchValue}
+              setValueInput={setSearchValue}
+            />
+          }
         />
       )}
     </CandidatesWrapper>

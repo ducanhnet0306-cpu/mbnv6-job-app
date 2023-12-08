@@ -1,12 +1,9 @@
-import { CloseIcon, ModalHeader } from '@/components/job-apply/style';
-import Modal from '../../modal';
 import {
   BadgeWrapper,
   BlockWrapper,
   CopyIcon,
   Description,
   JobStatus,
-  ModalFooter,
   OldCompany,
   Profile,
   ProfileInfo,
@@ -178,7 +175,7 @@ const ViewProfile = ({
         <BlockWrapper>
           <div className="title">Kinh nghiệm làm việc của tôi</div>
           <Description>
-            <span className="label">Số năm kinh nghiệm</span>
+            <span className="label">Tổng số năm kinh nghiệm</span>
             <span className="value">
               {getJobConfigValue('experience', jobseeker.experience)}
             </span>

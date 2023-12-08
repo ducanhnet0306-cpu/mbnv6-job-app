@@ -119,6 +119,10 @@ export const CandidatesListWrapper = styled.div`
     border-top: 1px solid var(--cement-lighter);
     height: auto;
   `}
+
+  ${device.down.md`
+    padding: 0;
+  `}
 `;
 
 export const TitleCandidatesWrapper = styled.div`
@@ -198,7 +202,7 @@ export const CandidateInfo = styled.div`
 `;
 
 export const FullName = styled.div`
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 21px;
 
@@ -304,6 +308,7 @@ export const ClassifiedContent = styled.div`
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    word-break: break-word;
 
     text-indent: 86px;
   }
@@ -519,7 +524,7 @@ export const Status = ({ item }) => {
       {item.is_read && item.status_id == 1 ? (
         <StatusUndefined>
           <IconPlus />
-          <span>Thêm trạng trái</span>
+          <span>Thêm trạng thái</span>
         </StatusUndefined>
       ) : (
         <StatusContent

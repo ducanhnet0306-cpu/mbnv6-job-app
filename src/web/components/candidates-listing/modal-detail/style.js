@@ -94,7 +94,7 @@ const ProfileDetail = styled.div`
     white-space: nowrap;
 
     text-align: left;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 21px;
     font-weight: 700;
   }
@@ -127,7 +127,7 @@ const JobStatus = styled.div`
   }
 
   .name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
     line-height: 20px;
 
@@ -173,7 +173,7 @@ const GoodCandidate = styled.div`
 
 const DateWrapper = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 32px;
 `;
 
 const DateItem = styled.div`
@@ -187,7 +187,7 @@ const DateItem = styled.div`
   }
 
   .title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
     line-height: 20px;
     color: var(--gray70);
@@ -223,7 +223,7 @@ const ContactContent = styled.div`
 
   h3.contact-title {
     display: none;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     line-height: 24px;
     color: #212325;
@@ -305,6 +305,8 @@ const ContactInput = styled.div`
     height: 40px;
 
     .input {
+      flex: none;
+      width: 100%;
       display: flex;
       gap: 4px;
       justify-content: space-between;
@@ -313,6 +315,13 @@ const ContactInput = styled.div`
       font-weight: 400;
       line-height: 21px;
       color: #000;
+
+      white-space: nowrap;
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
 
       img {
         width: 20px;
@@ -459,7 +468,7 @@ export const LeftColumn = ({ detail, totalView }) => {
               <DateItem className="view">
                 <span className="icon" />
                 <span className="title">
-                  {numberWithDots(detail.view || 0)}
+                  {numberWithDots(detail.view || 0)} lượt xem
                 </span>
               </DateItem>
             </DateWrapper>
@@ -489,7 +498,7 @@ export const LeftColumn = ({ detail, totalView }) => {
           {!detail.is_paid && (
             <>
               {totalView > 0 && (
-                <TotalView>* Bạn đang có {totalView} lượt xem hồ sơ</TotalView>
+                <TotalView>* Bạn có {totalView} lượt xem hồ sơ</TotalView>
               )}
             </>
           )}
@@ -515,8 +524,8 @@ const RightColumnContentWrapper = styled.div`
   border-radius: 8px;
   background-color: #fff;
 
-  h3.title {
-    font-size: 16px;
+  .title {
+    font-size: 15px;
     font-weight: 700;
     line-height: 23px;
   }
@@ -687,7 +696,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
   return (
     <RightColumnWrapper>
       <RightColumnContentWrapper>
-        <h3 className="title">Thông tin cá nhân</h3>
+        <span className="title">Thông tin cá nhân</span>
 
         <Divider />
 
@@ -722,7 +731,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
       {showBenefit && (
         <RightColumnContentWrapper>
-          <h3 className="title">Mong muốn về công việc của tôi</h3>
+          <span className="title">Mong muốn về công việc của tôi</span>
 
           <Divider />
 
@@ -750,13 +759,13 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
       {showExperience && (
         <RightColumnContentWrapper>
-          <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
+          <span className="title">Kinh nghiệm làm việc của tôi</span>
 
           <Divider />
 
           <RightColumnContent>
             {experience && (
-              <TextDisplay label="Số năm kinh nghiệm" value={experience} />
+              <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />
             )}
 
             {detail.skills && (

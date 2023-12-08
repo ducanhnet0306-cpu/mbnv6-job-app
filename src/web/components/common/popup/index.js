@@ -35,7 +35,9 @@ const Popup = ({
   body,
   footer,
   type,
-  width
+  width,
+  height,
+  zIndex
 }) => {
   const {
     state: {
@@ -100,16 +102,21 @@ const Popup = ({
 
   return (
     <>
-      <ModalBackDrop className={getBackdropClass()} isSubModal={isSubModal} />
+      <ModalBackDrop
+        className={getBackdropClass()}
+        isSubModal={isSubModal}
+        zIndex={zIndex}
+      />
 
       <ModalWrapper
         isSubModal={isSubModal}
         className={getWrapperClass()}
         role="dialog"
         aria-modal="true"
+        zIndex={zIndex}
       >
         <ModalDialog ref={ref} className={getDialogClass()} width={width}>
-          <ModalContent className="modal-content">
+          <ModalContent className="modal-content" height={height}>
             {headerConfig && (
               <ModalHeader>
                 {headerConfig.hasBack ? (
@@ -118,7 +125,11 @@ const Popup = ({
                   <span />
                 )}
                 <h2 className="modal-title">{headerConfig.title}</h2>
-                <CloseIcon onClick={onClose} />
+                {headerConfig.hasClose === false ? (
+                  <span />
+                ) : (
+                  <CloseIcon onClick={onClose} />
+                )}
               </ModalHeader>
             )}
             <ModalBody className={getBodyClass()}>{body}</ModalBody>
@@ -140,6 +151,7 @@ Popup.propTypes = {
   /** Header config. */
   headerConfig: PropTypes.shape({
     hasBack: PropTypes.bool,
+    hasClose: PropTypes.bool,
     onBack: PropTypes.func,
     title: PropTypes.string
   }),
@@ -150,8 +162,14 @@ Popup.propTypes = {
   footer: PropTypes.any,
   /** Modal type. */
   type: PropTypes.string,
-  /** Width modal content. */
-  width: PropTypes.string
+  /** Width modal content. Eg `120px`.
+   * @default '522px'
+   */
+  width: PropTypes.string,
+  /** Height modal content. Eg `100%`.
+   * @default ''
+   */
+  height: PropTypes.string
 };
 
 Popup.defaultProps = {
@@ -160,7 +178,8 @@ Popup.defaultProps = {
   onClose: () => void 0,
   headerConfig: null,
   type: PopupType.mobileFull,
-  width: '522px'
+  width: '522px',
+  height: ''
 };
 
 export default Popup;

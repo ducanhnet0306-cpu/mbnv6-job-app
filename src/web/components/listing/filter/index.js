@@ -8,11 +8,12 @@ import {
   FilterWrapper,
   SelectedFilter
 } from './style';
-import ModalMain from './modals';
 import { Container } from '@/components/common';
 import { Constant } from '@/resources';
 import { categoryServices, locationServices } from '@/services';
 import Slider from 'react-slick';
+import { FilterModal } from './modals';
+import { bodyOverflow } from '@/utils/common';
 
 /** Danh sách filter active không render vì đã thể hiện ở component khác (location, sort). */
 const selectedFiltersNotRender = [
@@ -69,7 +70,7 @@ const Filter = props => {
   const [countRecord, setCountRecord] = useState(
     getCountRecord(filterConfig, recordFilter)
   );
-  const [cssWrapper, setCssWrapper] = useState(false);
+  const [openActiveFilter, setOpenActiveFilter] = useState(false);
 
   /** Effects */
   useEffect(() => {
@@ -88,19 +89,22 @@ const Filter = props => {
     if (t != countRecord) setCountRecord(t);
   }, [filterConfig, recordFilter]);
 
+  useEffect(() => {
+    bodyOverflow(active);
+    return () => bodyOverflow(false);
+  }, [active]);
+
   /** Functions */
   const openModal = (item, input) => {
     setInput(input);
     setActive(true);
     setCurrentItem(item);
-    setCssWrapper(false);
   };
 
   const openSubModal = (item, input) => {
     setInput(input);
     setActive(true);
     setCurrentItem(item);
-    setCssWrapper(true);
   };
 
   const filterItem = filterConfig.ids.map(id => {
@@ -229,7 +233,7 @@ const Filter = props => {
       </FilterContainer>
 
       {active && (
-        <ModalMain
+        <FilterModal
           key={resultsFilter.key_query}
           isActive={active}
           input={input}
@@ -244,7 +248,6 @@ const Filter = props => {
           options={options}
           citiesConfig={citiesConfig}
           resultsFilter={resultsFilter}
-          cssWrapper={cssWrapper}
         />
       )}
     </>
