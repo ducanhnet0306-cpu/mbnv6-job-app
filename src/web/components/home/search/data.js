@@ -1,3 +1,5 @@
+import { getRandomInt } from '@/utils/common';
+
 const popularSearchs = [
   {
     name: 'Việc làm tại Hà Nội',
@@ -676,12 +678,6 @@ const popularSearchs = [
     url: 'https://vieclam.net/tim-viec-lam-nhan-vien-nha-hang-khach-san-quan-tai-ha-noi'
   }
 ];
-
-function getRandomInt(min, max) {
-  min = Math.ceil(min);
-  max = Math.floor(max);
-  return Math.floor(Math.random() * (max - min) + min);
-}
 
 export const getPopularSearchs = (limit = 5) => {
   const generateds = [];

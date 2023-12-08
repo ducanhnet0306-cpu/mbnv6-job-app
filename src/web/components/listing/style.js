@@ -12,13 +12,11 @@ export const ListingMain = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-
-  ${device.up.lg`
-    width: calc(100% - 324px);
-  `}
+  max-width: 749px;
+  width: 100%;
 
   ${device.down.lg`
-    width: 100%;
+    max-width: 100%;
   `}
 `;
 

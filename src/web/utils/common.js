@@ -363,3 +363,15 @@ export const getCandidateLocationDetail = (locations = [], citiesConfig) => {
 export const formatDate = (date, typeFormat) => {
   return format(new Date(date), typeFormat);
 };
+
+export function getRandomInt(min, max) {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min) + min);
+}
+
+const backgrounds = ['#F49755'];
+export const getCoverBackgroundColor = () => {
+  const random = getRandomInt(0, backgrounds.length - 1);
+  return backgrounds[random];
+};

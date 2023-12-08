@@ -374,6 +374,7 @@ const ListingBase = props => {
                   filterConfig={filterConfig}
                   onChangeSort={onChangeSort}
                   categoryConfig={categoryConfig}
+                  jobConfig={jobConfig}
                   jobseeker={jobseeker}
                   onTrackingGA={onTrackingGA}
                 />
