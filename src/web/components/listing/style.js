@@ -12,7 +12,7 @@ export const ListingMain = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 749px;
+  max-width: ${props => (props.showDetail ? '100%' : '749px')};
   width: 100%;
 
   ${device.down.lg`
