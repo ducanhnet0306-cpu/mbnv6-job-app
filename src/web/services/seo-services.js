@@ -9,5 +9,9 @@ export const seoServices = {
   getHomeSeo: () => {
     const url = `/seo/v1/seo/job-home`;
     return getCache(url, () => publicApi(url));
+  },
+  getJobSeekerSeo: () => {
+    const url = '/seo/v1/seo/job-jobseeker';
+    return getCache(url, () => publicApi(url));
   }
 };
