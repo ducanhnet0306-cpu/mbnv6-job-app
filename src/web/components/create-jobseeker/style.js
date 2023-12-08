@@ -11,6 +11,10 @@ export const StepWrapper = styled.div`
   `}
 `;
 
+export const StepContainer = styled.div`
+  margin-bottom: 12px;
+`;
+
 export const StepContentWrapper = styled.div`
   width: 522px;
   border-radius: 8px;

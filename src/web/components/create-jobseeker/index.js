@@ -6,6 +6,7 @@ import {
   ProcessBarWrapper,
   RequiredTip,
   StepButtonWrapper,
+  StepContainer,
   StepContent,
   StepContentWrapper,
   StepUploadButtonWrapper,
@@ -33,6 +34,7 @@ import { BackIcon } from '../common/popup/style';
 import styled from 'styled-components';
 import { InputRender } from '../common/recruit/input-render';
 import { UploadAvatar } from './upload-avatar';
+import SEO from '../common/seo';
 
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
@@ -99,7 +101,7 @@ const STEP = {
 };
 const STEP_COUNT = Object.keys(STEP).length;
 
-const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
+const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
   const router = useRouter();
   const {
     state: {
@@ -318,7 +320,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
   };
 
   return (
-    <>
+    <StepContainer>
       <StepWrapper>
         <StepContentWrapper>
           <ModalHeader>
@@ -477,10 +479,9 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig }) => {
             onKeepOldInfo={onKeepOldInfo}
           />
         )}
-
-        <SEO data={seo} />
       </StepWrapper>
-    </>
+      <SEO data={seo} />
+    </StepContainer>
   );
 };
 
