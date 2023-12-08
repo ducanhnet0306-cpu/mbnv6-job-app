@@ -109,12 +109,6 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     return f;
   };
 
-  const detectPhoneDetail = el => {
-    if (detectPhone(el)) {
-      setShowPhone(false);
-    }
-  };
-
   const openChat = () => {
     window.open(`/chatroom/join/${detail.user_id}-${detail.id}`);
   };
@@ -242,20 +236,8 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
               <h5 className="title">Mô tả công việc</h5>
               <JobDescriptionContent
                 dangerouslySetInnerHTML={{ __html: detail.body }}
-                ref={detectPhoneDetail}
+                ref={detectPhone}
               />
-              {showPhone && detail.phone && (
-                <div className="phone-contact" ref={detectPhone}>
-                  <span>Liên hệ:</span>
-                  <div className="phone-wrapper">
-                    <span className="phone-hidden" data-phone={detail.phone}>
-                      <span>{phoneStar}</span>
-                      <span className="show-phone">Hiện số</span>
-                    </span>
-                    <span className="tool-tips">Đã sao chép</span>
-                  </div>
-                </div>
-              )}
             </div>
 
             {detail.job_skills && (

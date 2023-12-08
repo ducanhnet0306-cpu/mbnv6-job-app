@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { FavoriteClassifiedIcon, ListingCover } from 'components/common';
 import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
@@ -18,6 +18,22 @@ export const ViewMoreWrapper = styled.div`
 
   ${device.down.lg`
     margin: 16px 0 24px;
+  `}
+`;
+
+export const JobListingContainer = styled.div`
+  background-color: #fff;
+  display: flex;
+  padding-top: 8px;
+`;
+
+export const JobListing = styled.div`
+  padding: 0 16px;
+  width: 100%;
+  max-width: ${props => (props.showDetail ? '420px' : '100%')};
+
+  ${device.down.lg`
+    max-width: 100vw;
   `}
 `;
 
@@ -448,7 +464,6 @@ export const Radio = ({ id, label, value, checked, onCheck }) => (
 );
 
 export const SpecialJobWrapper = styled.div`
-  padding: 0 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -506,7 +521,7 @@ const SpecialJobBadge = styled.div`
   padding: 2px 6px;
   width: 75px;
   height: 22px;
-  background-image: url('/images/special-bg.png');
+  background-image: url('/images/listing-special-bg.png');
   background-repeat: no-repeat;
 
   font-size: 12px;
@@ -520,7 +535,7 @@ const SpecialJobBadge = styled.div`
     left: 0;
     bottom: 12px;
     top: unset;
-    background-image: url('/images/special-bg-mobile.png');
+    background-image: url('/images/listing-special-bg-mobile.png');
   `}
 `;
 
@@ -737,11 +752,116 @@ const DefaultCover = ({ item, jobConfig }) => {
   );
 };
 
-export const SpecialJobItem = ({ item, jobConfig, onTrackingGA }) => {
+const ShrinkSpecialJobItemWrapper = styled.div`
+  border-radius: 4px;
+  border: solid 1px #a1d6e7;
+  position: relative;
+
+  .quick-view {
+    display: none;
+  }
+
+  &.active {
+    border: solid 1px var(--default);
+  }
+
+  &:hover:not(.active) {
+    cursor: pointer;
+
+    .quick-view {
+      display: block;
+    }
+  }
+`;
+
+const ShrinkSpecialJobDescription = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+`;
+
+const ActiveBorder = styled.div`
+  left: 0;
+  top: 4px;
+  position: absolute;
+  width: 4px;
+  height: calc(100% - 8px);
+  background-color: var(--default);
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+`;
+
+const Rectangle = styled.div`
+  position: absolute;
+  right: -10px;
+  top: calc(50% - 5px);
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-left: 10px solid var(--default);
+  border-bottom: 5px solid transparent;
+`;
+
+/** Special job item bị co lại (khi mở detail sidebar). */
+export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
   return (
-    <SpecialJobItemWrapper
-      onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
+    <ShrinkSpecialJobItemWrapper
+      className={isActive ? 'active' : ''}
+      onClick={() => onClick(item)}
     >
+      {isActive && <ActiveBorder />}
+
+      <SpecialJobBadge>
+        <img src="/icons/special-job.svg" width={18} height={18} />
+        <span>Nổi bật</span>
+      </SpecialJobBadge>
+
+      <div>
+        <ShrinkSpecialJobDescription>
+          <SpecialJobCompany>
+            {item.job_company_name ? (
+              <>
+                <img
+                  src={item.job_company_avatar}
+                  alt="Company avatar"
+                  width={32}
+                  height={32}
+                />
+                <span>{item.job_company_name}</span>
+              </>
+            ) : (
+              <span>Nhà tuyển dụng cá nhân</span>
+            )}
+          </SpecialJobCompany>
+
+          <SpecialJobTitle href={item.url} target="_blank">
+            {item.title}
+          </SpecialJobTitle>
+
+          <SpecialJobSalary>
+            <span className="salary">{item.price_display}</span>
+            <div className="quick-view">
+              <Button desktopSize="small" variant={ButtonVariant.outline}>
+                Xem nhanh
+              </Button>
+            </div>
+          </SpecialJobSalary>
+
+          <SpecialJobTimeAndLocationWrapper>
+            <SpecialJobTimeAndLocation {...item} />
+          </SpecialJobTimeAndLocationWrapper>
+        </ShrinkSpecialJobDescription>
+      </div>
+
+      {isActive && <Rectangle />}
+    </ShrinkSpecialJobItemWrapper>
+  );
+};
+
+export const SpecialJobItem = ({ item, jobConfig, onClick }) => {
+  return (
+    <SpecialJobItemWrapper onClick={() => onClick(item)}>
       <SpecialJobBadge>
         <img src="/icons/special-job.svg" width={18} height={18} />
         <span>Nổi bật</span>
@@ -757,17 +877,24 @@ export const SpecialJobItem = ({ item, jobConfig, onTrackingGA }) => {
 
       <SpecialJobDescription>
         <SpecialJobCompany>
-          <img
-            src={item.job_company_avatar || Resources.images.defaultAvatar}
-            alt="Company avatar"
-            width={32}
-            height={32}
-          />
-
-          <span>{item.job_company_name}</span>
+          {item.job_company_name ? (
+            <>
+              <img
+                src={item.job_company_avatar}
+                alt="Company avatar"
+                width={32}
+                height={32}
+              />
+              <span>{item.job_company_name}</span>
+            </>
+          ) : (
+            <span>Nhà tuyển dụng cá nhân</span>
+          )}
         </SpecialJobCompany>
 
-        <SpecialJobTitle href={item.url}>{item.title}</SpecialJobTitle>
+        <SpecialJobTitle href={item.url} target="_blank">
+          {item.title}
+        </SpecialJobTitle>
 
         <SpecialJobSalary>
           <span className="salary">{item.price_display}</span>
