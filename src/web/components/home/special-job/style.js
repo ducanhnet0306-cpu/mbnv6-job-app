@@ -132,7 +132,7 @@ const SpecialBadge = styled.span`
   display: flex;
   gap: 2px;
   align-items: center;
-  background-image: url('/images/special-bg.png');
+  background-image: url('/images/special-home-bg.png');
   background-repeat: no-repeat;
 
   span {
