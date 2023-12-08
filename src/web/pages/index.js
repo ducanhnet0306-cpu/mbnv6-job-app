@@ -63,7 +63,7 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="/images/bg-search-desktop.svg"
+        cover="/images/bg-search-desktop.jpg"
         coverMobile="/images/bg-search-mobile.png"
         citiesConfig={citiesConfig}
       />

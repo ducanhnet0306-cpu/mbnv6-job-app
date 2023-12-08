@@ -1,7 +1,9 @@
 import {
+  SpecialJobContentWrapper,
   SpecialJobItem,
   SpecialJobList,
   SpecialJobTitle,
+  SpecialJobTitleWrapper,
   SpecialJobViewMore,
   SpecialJobWrapper
 } from './style';
@@ -10,6 +12,7 @@ import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
+import { Container } from '@/components/common';
 
 const SpecialJob = ({ data, title, categoryConfig }) => {
   const [loading, setLoading] = useState(false);
@@ -44,32 +47,44 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
   };
 
   return (
-    <SpecialJobWrapper>
-      <SpecialJobTitle>
-        <h2>{title}</h2>
-        <img src="/icons/special-job.svg" width={32} height={32} />
-      </SpecialJobTitle>
+    <>
+      <SpecialJobWrapper>
+        <Container>
+          <SpecialJobContentWrapper>
+            <SpecialJobTitleWrapper>
+              <SpecialJobTitle>
+                <span>{title}</span>
+                <img src="/icons/special-job.svg" width={24} height={24} />
+              </SpecialJobTitle>
 
-      <SpecialJobList>
-        {items.map(item => (
-          <SpecialJobItem
-            key={item.id}
-            item={item}
-            categoryConfig={categoryConfig}
-            onTrackingGA={onTrackingGA}
-          />
-        ))}
-      </SpecialJobList>
+              <span className="sub-title">
+                Tin đăng có tỉ lệ tìm được việc cao
+              </span>
+            </SpecialJobTitleWrapper>
 
-      {next_total > 0 && (
-        <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
-          {`Xem thêm ${numberWithDots(next_total)} tin`}
-          {!loading && (
-            <img src="/icons/special-down.svg" width={24} height={24} />
-          )}
-        </SpecialJobViewMore>
-      )}
-    </SpecialJobWrapper>
+            <SpecialJobList>
+              {items.map(item => (
+                <SpecialJobItem
+                  key={item.id}
+                  item={item}
+                  categoryConfig={categoryConfig}
+                  onTrackingGA={onTrackingGA}
+                />
+              ))}
+            </SpecialJobList>
+
+            {next_total > 0 && (
+              <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
+                {`Xem thêm ${numberWithDots(next_total)} tin`}
+                {!loading && (
+                  <img src="/icons/special-down.svg" width={24} height={24} />
+                )}
+              </SpecialJobViewMore>
+            )}
+          </SpecialJobContentWrapper>
+        </Container>
+      </SpecialJobWrapper>
+    </>
   );
 };
 

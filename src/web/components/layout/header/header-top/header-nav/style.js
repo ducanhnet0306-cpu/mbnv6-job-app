@@ -280,13 +280,14 @@ const ButtonRouting = styled.button`
 `;
 
 export const AddPostingButton = styled(ButtonRouting)`
-  background-color: var(--default);
-  width: 140px;
+  background-color: #ffd670;
+  width: fit-content;
+  color: #000000;
 
-  &:hover {
+  /* &:hover {
     background-color: #043c9a;
     box-shadow: 0px 1px 2px 1px #00000029;
-  }
+  } */
 `;
 
 export const LoginButton = styled(ButtonRouting)`

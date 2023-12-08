@@ -25,11 +25,17 @@ export const QuickJobContainer = styled.div`
   `}
 `;
 
-export const QuickJobTitle = styled.h2`
+export const QuickJobTitle = styled.div`
+  display: flex;
+  gap: 10px;
+  align-items: center;
   padding: 0 16px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 27px;
+
+  span {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+  }
 
   ${device.down.lg`
     padding: 0 8px;

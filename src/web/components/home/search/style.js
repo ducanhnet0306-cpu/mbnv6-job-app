@@ -5,69 +5,45 @@ import { LineHR } from '@/components/layout/header/header-top/header-search/sear
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
-  height: 450px;
-  background: url(${props => props.cover}) no-repeat;
-  background-size: 100%;
-
-  @media only screen and (max-width: 1075px) and (min-width: 991px) {
-    height: 250px;
-  }
-
-  @media only screen and (max-width: 1280px) and (min-width: 1076px) {
-    height: 280px;
-  }
-
-  @media only screen and (max-width: 1440px) and (min-width: 1281px) {
-    height: 320px;
-  }
-
-  @media only screen and (max-width: 1650px) and (min-width: 1441px) {
-    height: 360px;
-  }
-
-  @media only screen and (max-width: 1881px) and (min-width: 1651px) {
-    height: 420px;
-  }
-
-  @media only screen and (max-width: 2200px) and (min-width: 1881px) {
-    height: 500px;
-  }
-
-  @media only screen and (max-width: 2560px) and (min-width: 2201px) {
-    height: 585px;
-  }
+  height: 460px;
+  background: url(${props => props.cover}) center no-repeat;
+  background-size: cover;
+  position: relative;
 
   @media (max-width: ${size.lg}px) {
     height: 380px;
     background-image: url(${props => props.coverMobile});
+  }
 
-    @media only screen and (max-width: 400px) and (min-width: 380px) {
-      height: 400px;
-    }
-
-    @media only screen and (max-width: 450px) and (min-width: 401px) {
-      height: 460px;
-    }
-
-    @media only screen and (max-width: 500px) and (min-width: 451px) {
-      height: 510px;
-    }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    z-index: 1;
+    cursor: pointer;
+    background: linear-gradient(0deg, #64646d, #64646d),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
+    opacity: 0.3;
   }
 `;
 
 export const HomeSearchContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin: 54px auto auto;
+  gap: 8px;
+  margin: 183px auto auto;
   padding: 8px;
   border-radius: 8px;
-  background-color: rgba(1, 2, 3, 0.4);
+  z-index: 2;
 `;
 
 export const FilterWrapper = styled.div`
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 24px;
+  background: #ffffffcc;
+  padding: 16px;
+  border-radius: 8px;
 
   ${device.down.lg`
     flex-direction: column;
@@ -96,12 +72,12 @@ export const Sologan = styled.div`
 export const InputWrapper = styled.div`
   position: relative;
   display: flex;
-  gap: 4px;
+  gap: 8px;
   align-items: center;
   padding: 5px 16px;
   width: 340px;
   height: 48px;
-  border: solid 1px #000000;
+  border: solid 1px #084ab9;
   border-radius: 8px;
   background-color: #ffffff;
 
@@ -251,7 +227,7 @@ const InputLocationWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  gap: 4px;
+  gap: 8px;
 `;
 
 let city = [];
@@ -358,7 +334,7 @@ export const Location = props => {
   return (
     <>
       <InputLocationWrapper onFocus={handleFocus} tabIndex={1}>
-        <img src="/icons/search-location.svg" width={24} height={24} />
+        <img src="/icons/search-location-blue.svg" width={20} height={20} />
         <Input
           pointer
           readOnly
@@ -460,4 +436,59 @@ export const Input = styled.input.attrs(props => ({
   font-size: 14px;
   line-height: 21px;
   ${props => props.pointer && 'cursor: pointer'}
+`;
+
+export const TitleHome = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-left: 16px;
+  color: #ffffff;
+
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 48px;
+  }
+
+  .sub-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+  }
+`;
+
+export const ComboInput = styled.div`
+  display: flex;
+  gap: 8px;
+`;
+
+export const Popular = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+    color: #084ab9;
+  }
+`;
+
+export const PopularWrapper = styled.div`
+  display: flex;
+  gap: 12px;
+`;
+
+export const ItemPopularWrapper = styled.div`
+  display: flex;
+  gap: 3px;
+  align-items: center;
+`;
+
+export const ItemPopular = styled.div`
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  color: #000000;
 `;

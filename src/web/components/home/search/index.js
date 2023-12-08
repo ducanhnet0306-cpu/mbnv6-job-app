@@ -8,7 +8,13 @@ import {
   Location,
   SearchButton,
   Sologan,
-  InputWrapper
+  InputWrapper,
+  TitleHome,
+  ComboInput,
+  Popular,
+  PopularWrapper,
+  ItemPopularWrapper,
+  ItemPopular
 } from './style';
 import Link from 'next/link';
 import { Resources } from '@/resources';
@@ -35,6 +41,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const [cityId, setCityId] = useState(0);
   const [districtId, setDistrictId] = useState(0);
   const [popularSearch, setPopularSearch] = useState([]);
+  const [popularItem, setPopularItem] = useState([]);
 
   //** Effect */
   useEffect(() => {
@@ -57,6 +64,16 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     const popular = getPopularSearchs(isMobile ? limit : limitForPopularPC);
     setPopularSearch(popular);
   }, [isMobile]);
+
+  useEffect(() => {
+    if (popularSearch.length > 0) {
+      if (popularSearch.length > limit) {
+        setPopularItem(popularSearch.slice(0, limit));
+      } else {
+        setPopularItem(popularSearch);
+      }
+    }
+  }, [popularSearch]);
 
   //** Function */
   const onFocusInput = () => {
@@ -113,59 +130,72 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     });
   };
 
+  console.log('popularSearch', popularSearch.slice(0, 5));
+
   return (
     <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
       <HomeSearchContent>
+        <TitleHome>
+          <span className="sub-title">Việc tìm đúng người</span>
+          <span className="title">Người tìm đúng việc</span>
+        </TitleHome>
         <FilterWrapper>
-          <InputWrapper>
-            <img src="/icons/search.svg" width={24} height={24} />
-            <Input
-              placeholder="Nhập tên công việc, công ty..."
-              value={input}
-              onChange={e => handleChangeInput(e)}
-              onFocus={onFocusInput}
-              onBlur={onBlur}
-            />
+          <ComboInput>
+            <InputWrapper>
+              <img src="/icons/search-blue.svg" width={20} height={20} />
+              <Input
+                placeholder="Nhập tên công việc, công ty..."
+                value={input}
+                onChange={e => handleChangeInput(e)}
+                onFocus={onFocusInput}
+                onBlur={onBlur}
+              />
 
-            {check && (
-              <>
-                <SearchDetail
-                  setValueInput={setInput}
-                  historyListSearch={history}
-                  keyListSearch={listKeyword}
-                  popularSearch={popularSearch}
-                  setCheck={setCheck}
-                  isHaveInput={isHaveInput}
-                  isListing={false}
-                  selectFindingItem={handleSearch}
-                />
-              </>
+              {check && (
+                <>
+                  <SearchDetail
+                    setValueInput={setInput}
+                    historyListSearch={history}
+                    keyListSearch={listKeyword}
+                    popularSearch={popularSearch}
+                    setCheck={setCheck}
+                    isHaveInput={isHaveInput}
+                    isListing={false}
+                    selectFindingItem={handleSearch}
+                  />
+                </>
+              )}
+            </InputWrapper>
+
+            <InputWrapper>
+              <Location
+                citiesConfig={citiesConfig}
+                setCityId={setCityId}
+                setDistrictId={setDistrictId}
+              />
+            </InputWrapper>
+
+            <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
+          </ComboInput>
+
+          <Popular>
+            <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
+
+            {popularItem.length > 0 && (
+              <PopularWrapper>
+                {popularItem.map((item, index) => (
+                  <ItemPopularWrapper
+                    key={index}
+                    onClick={() => router.push(item.url)}
+                  >
+                    <img src="/icons/dash-icon.svg" />
+                    <ItemPopular>{item.name}</ItemPopular>
+                  </ItemPopularWrapper>
+                ))}
+              </PopularWrapper>
             )}
-          </InputWrapper>
-
-          <InputWrapper>
-            <Location
-              citiesConfig={citiesConfig}
-              setCityId={setCityId}
-              setDistrictId={setDistrictId}
-            />
-          </InputWrapper>
-
-          <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
+          </Popular>
         </FilterWrapper>
-
-        <Sologan>
-          <Link
-            href={Resources.pages.createJobseeker}
-            className="slogan"
-            onClick={pushClickCreateProfileGA}
-          >
-            {'"Có hồ sơ - Có việc làm"'}
-          </Link>{' '}
-          <span className="only-pc">
-            Tạo hồ sơ ứng viên ngay, chỉ mất vài phút
-          </span>
-        </Sologan>
       </HomeSearchContent>
     </HomeSearchWrapper>
   );

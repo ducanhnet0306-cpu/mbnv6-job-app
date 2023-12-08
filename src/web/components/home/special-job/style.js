@@ -10,13 +10,10 @@ export const SpecialJobWrapper = styled.div`
   gap: 24px;
   margin: 0 auto;
   position: relative;
-  border-radius: 32px;
-  padding: 32px;
-  background-image: linear-gradient(#3f7de4, #a3c3f8);
-  box-shadow: -2px -2px 10px 0px #ffffff85 inset;
+  background-color: #ffffff;
 
   ${device.up.lg`
-    max-width: 1052px;
+    max-width: 100vw;
   `};
 
   ${device.down.lg`
@@ -25,18 +22,35 @@ export const SpecialJobWrapper = styled.div`
   `}
 `;
 
+export const SpecialJobContentWrapper = styled.div`
+  margin: 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+`;
+
+export const SpecialJobTitleWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  &.sub-title {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+`;
+
 export const SpecialJobTitle = styled.div`
   display: flex;
-  justify-content: center;
   align-items: center;
   gap: 12px;
 
-  h2 {
-    font-size: 28px;
+  span {
+    font-size: 32px;
     font-weight: 700;
-    line-height: 32.2px;
-    text-align: center;
-    color: #fff;
+    line-height: 37px;
+    text-align: left;
+    color: #043c9a;
   }
 
   ${device.down.lg`
@@ -50,12 +64,10 @@ export const SpecialJobTitle = styled.div`
 export const SpecialJobList = styled.div`
   display: flex;
   flex-flow: row wrap;
-  row-gap: 16px;
-  column-gap: 8px;
-  padding: 0 8px;
+  row-gap: 24px;
+  column-gap: calc((100% - (3 * 363px)) / 2);
 
   ${device.down.lg`
-    padding: 0 4px;
     column-gap: 8px;
   `}
 `;
@@ -87,21 +99,19 @@ export const SpecialJobViewMore = styled.button`
 `;
 
 const JobCardWrapper = styled.div`
-  width: 188px;
-  height: 281px;
-  border-radius: 2px;
+  width: 31%;
+  height: 381px;
+  border-radius: 8px;
   border: solid 1px #ecedef;
-  padding: 8px;
-  background-color: #fff;
   position: relative;
+  box-shadow: 0px 4px 8px 0px #00000029;
 
   &:hover {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
   }
 
   ${device.down.lg`
-    width: calc(50% - 4px);
-    height: 255px;
+    width: 100%;
     padding: 4px;
     border: none;
 
@@ -114,10 +124,10 @@ const JobCardWrapper = styled.div`
 const SpecialBadge = styled.span`
   position: absolute;
   z-index: 10;
-  top: -1px;
-  left: -1px;
-  width: 69px;
-  height: 20px;
+  bottom: 12px;
+  left: 0px;
+  width: 92px;
+  height: 22px;
   padding: 0 6px;
   display: flex;
   gap: 2px;
@@ -126,10 +136,11 @@ const SpecialBadge = styled.span`
   background-repeat: no-repeat;
 
   span {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 14px;
     color: #fff;
+    margin-left: 12px;
   }
 `;
 
@@ -142,23 +153,15 @@ const FavoriteIconWrapper = styled.div`
 
 const CoverContainer = styled.div`
   position: relative;
-  border-radius: 2px;
-  width: 172px;
-  height: 138px;
-  background: linear-gradient(180deg, #ffcc21 0%, #ffc400 71.55%);
-  padding: 1px;
+  width: 100%;
+  height: 204px;
 
   .bgr-img {
     width: 100%;
     height: 100%;
-    background-color: #fff;
+    background-color: red;
     border-radius: inherit;
   }
-
-  ${device.down.lg`
-    width: 100%;
-    height: 118px;
-  `}
 `;
 
 const Content = styled.div`
@@ -175,8 +178,9 @@ const Content = styled.div`
 `;
 
 const JobTitle = styled.div`
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
 
   a::after {
     content: '';
@@ -224,7 +228,6 @@ const TimeAndLocationWrapper = styled.div`
   gap: 8px;
   white-space: nowrap;
   overflow: hidden;
-  margin-top: auto;
 `;
 
 const TimeAndLocationItem = styled.div`
@@ -242,52 +245,55 @@ const TimeAndLocationItem = styled.div`
   }
 `;
 
-export const SpecialJobItem = ({ item, categoryConfig, onTrackingGA }) => (
-  <JobCardWrapper
-    onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
-  >
-    <SpecialBadge>
-      <span>Nổi bật</span>
-      <img src="/icons/special-job.svg" width={18} height={18} />
-    </SpecialBadge>
+export const SpecialJobItem = ({ item, categoryConfig, onTrackingGA }) => {
+  console.log('item', item);
+  return (
+    <JobCardWrapper
+      onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
+    >
+      <SpecialBadge>
+        <span>Nổi bật</span>
+        <img src="/icons/special-job.svg" width={16} height={16} />
+      </SpecialBadge>
 
-    <CoverContainer>
-      <FavoriteIconWrapper>
+      <CoverContainer>
+        {/* <FavoriteIconWrapper>
         <FavoriteClassifiedIcon id={item.id} />
-      </FavoriteIconWrapper>
+      </FavoriteIconWrapper> */}
 
-      <div className="bgr-img">
-        <ListingCover item={item} categoryConfig={categoryConfig} />
-      </div>
-    </CoverContainer>
+        <div className="bgr-img">
+          <ListingCover item={item} categoryConfig={categoryConfig} />
+        </div>
+      </CoverContainer>
 
-    <Content>
-      <JobTitle>
-        <Link href={item.url}>
-          <span>{item.title}</span>
-        </Link>
-      </JobTitle>
+      <Content>
+        <JobTitle>
+          <Link href={item.url}>
+            <span>{item.title}</span>
+          </Link>
+        </JobTitle>
 
-      {item.recruiter_name && (
-        <RecruiterName>{item.recruiter_name}</RecruiterName>
-      )}
+        {item.recruiter_name && (
+          <RecruiterName>{item.recruiter_name}</RecruiterName>
+        )}
 
-      <Salary>{item.price_display}</Salary>
+        <Salary>{item.price_display}</Salary>
 
-      <TimeAndLocationWrapper>
-        <TimeAndLocationItem>
-          <img src="/icons/clock.svg" width={16} height={16} />
-          <span>{item.publish_display}</span>
-        </TimeAndLocationItem>
+        <TimeAndLocationWrapper>
+          <TimeAndLocationItem>
+            <img src="/icons/clock.svg" width={16} height={16} />
+            <span>{item.publish_display}</span>
+          </TimeAndLocationItem>
 
-        <TimeAndLocationItem>
-          <img src="/icons/location.svg" width={16} height={16} />
-          <span>{item.location}</span>
-        </TimeAndLocationItem>
-      </TimeAndLocationWrapper>
-    </Content>
-  </JobCardWrapper>
-);
+          <TimeAndLocationItem>
+            <img src="/icons/location.svg" width={16} height={16} />
+            <span>{item.location}</span>
+          </TimeAndLocationItem>
+        </TimeAndLocationWrapper>
+      </Content>
+    </JobCardWrapper>
+  );
+};
 
 SpecialJobItem.defaultProps = {
   onTrackingGA: () => void 0
