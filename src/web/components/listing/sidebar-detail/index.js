@@ -20,6 +20,7 @@ import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
 import { copyPhone } from '@/utils/common';
 import { toast } from 'react-toastify';
+import { getDetailListingGA } from '@/utils/ga';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -30,7 +31,14 @@ const notRenderParams = [
   'Tên công ty',
   'Nhà tuyển dụng'
 ];
-export const SidebarDetail = ({ detail, loading, onClose, onApply }) => {
+export const SidebarDetail = ({
+  detail,
+  loading,
+  onClose,
+  onApply,
+  onChat,
+  categoryConfig
+}) => {
   const [userInfo, setUserInfo] = useState({});
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
@@ -58,7 +66,7 @@ export const SidebarDetail = ({ detail, loading, onClose, onApply }) => {
       phone: detail.phone,
       post_hidden_microsite: true
     };
-    if (!detail.is_anonymous && detail.user_id != 0) {
+    if (!detail.is_anonymous && detail.user_id > 0) {
       const res = await classifiedServices.getProfile({ id: detail.user_id });
       if (res.success && detail.phone == res.data.phone) {
         setUserInfo({ ...contact, ...res.data });
@@ -97,7 +105,17 @@ export const SidebarDetail = ({ detail, loading, onClose, onApply }) => {
     return f;
   };
 
+  const pushCallGA = () => {
+    const data = {
+      event: 'click_call',
+      ...getDetailListingGA(detail, categoryConfig)
+    };
+    dataLayer.push(data);
+  };
+
   const onCopyPhone = () => {
+    pushCallGA();
+
     navigator.clipboard.writeText(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };
@@ -158,20 +176,20 @@ export const SidebarDetail = ({ detail, loading, onClose, onApply }) => {
           )}
 
           {!detail.is_anonymous && allowChat && (
-            <button className="default">
+            <button className="default" onClick={onChat} type="button">
               <img alt="Chat" src="/icons/chat.svg" />
             </button>
           )}
 
           <a href={`tel:${userInfo.phone}`}>
-            <button className="default" onClick={onCopyPhone}>
+            <button className="default" onClick={onCopyPhone} type="button">
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>
         </Buttons>
       </DetailHeader>
 
-      <DetailBody>
+      <DetailBody className="mb-scroll-y">
         <DetailBlock>
           <h3>Thông tin cơ bản</h3>
 
@@ -206,22 +224,23 @@ export const SidebarDetail = ({ detail, loading, onClose, onApply }) => {
           />
         </DetailBlock>
 
-        <Divider />
-
         {detail.job_skills && (
           <>
+            <Divider />
+
             <DetailBlock>
               <h3>Yêu cầu ứng viên</h3>
               <JobDescription
                 dangerouslySetInnerHTML={{ __html: detail.job_skills }}
               />
             </DetailBlock>
-            <Divider />
           </>
         )}
 
         {detail.job_benefits && (
           <>
+            <Divider />
+
             <DetailBlock>
               <h3>Quyền lợi</h3>
               <JobDescription

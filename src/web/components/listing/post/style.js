@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import styled, { css } from 'styled-components';
-import { FavoriteClassifiedIcon, ListingCover } from 'components/common';
+import { FavoriteClassifiedIcon } from 'components/common';
 import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
-import { Constant, Resources } from '@/resources';
-import { getCoverBackgroundColor } from '@/utils/common';
+import { Resources } from '@/resources';
+import {
+  getCoverBackgroundColor,
+  getSpecialListingDefaultCover
+} from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 
 export const JobContainer = styled.div`
@@ -14,10 +17,10 @@ export const JobContainer = styled.div`
 
 export const ViewMoreWrapper = styled.div`
   align-self: center;
-  margin-bottom: 8px;
+  margin-bottom: 24px;
 
   ${device.down.lg`
-    margin: 16px 0 24px;
+    margin: 0;
   `}
 `;
 
@@ -28,7 +31,6 @@ export const JobListingContainer = styled.div`
 `;
 
 export const JobListing = styled.div`
-  padding: 0 16px;
   width: 100%;
   max-width: ${props => (props.showDetail ? '420px' : '100%')};
 
@@ -41,63 +43,62 @@ export const JobListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 16px;
+  border-radius: 2px;
   background-color: #fff;
+  padding: 0 16px;
 
   ${device.down.lg`
-    padding: 0;
-    gap: 0;
+    border: none;
+    border-radius: 0;
+    padding: 24px 16px;
   `}
 `;
 
 const JobItemWrapper = styled.div`
   position: relative;
   border: solid 1px;
-  border-color: ${props => (props.isUrgent ? '#B7EFC3' : '#DADCDF')};
-  background-color: ${props => (props.isUrgent ? '#f2fbf6' : '#fff')};
-  border-radius: 8px;
+  border-color: ${props => (props.isUrgent ? '#23A95D' : '#ECEDEF')};
+  background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
+  border-radius: 4px;
   padding: 16px;
 
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
+  .quick-view {
+    display: none;
   }
 
-  @media (max-width: ${size.lg}px) {
-    border: none;
-    border-radius: 0;
+  &.active {
+    border: solid 1px var(--default);
+  }
 
-    &:hover {
-      box-shadow: none;
+  &:hover:not(.active) {
+    cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
+
+    .quick-view {
+      display: block;
     }
   }
 
-  ${device.up.lg`
-    width: 634px;
-    height: 176px;
-  `}
+  @media (max-width: ${size.lg}px) {
+    padding: 12px;
+
+    &:hover {
+      box-shadow: none;
+
+      .quick-view {
+        display: none;
+      }
+    }
+  }
 `;
 
 const JobItemContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-`;
-
-const JobItemMain = styled.div`
-  display: flex;
-  gap: 8px;
-`;
-
-const JobItemCover = styled.div`
-  width: 116px;
-  height: 116px;
-  border: ${props => (props.isUrgent ? 'solid 1px #dfe7eb' : 'none')};
-  border-radius: 2px;
 
   ${device.down.lg`
-    width: 86px;
-    height: 86px;
-    border: none;
+    gap: 4px;
   `}
 `;
 
@@ -105,11 +106,7 @@ const JobItemDescription = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 2px;
-
-  ${device.down.lg`
-    gap: 0;
-  `}
+  gap: 4px;
 `;
 
 const JobItemUrgentBadge = styled.div`
@@ -129,52 +126,49 @@ const JobItemUrgentBadge = styled.div`
   background-repeat: no-repeat;
 `;
 
-const JobItemTitle = styled.span`
-  font-size: 15px;
-  line-height: 22.5px;
+const JobItemTitle = styled(Link)`
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  color: #000;
 
-  a::after {
-    content: '';
-    position: absolute;
-    inset: -1px; // border 1px.
-    z-index: 5;
-  }
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
-  a > span {
-    overflow: hidden;
+  ${device.down.lg`
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    white-space: wrap;
+  `}
+`;
+
+const JobItemSalary = styled.div`
+  height: 24px;
+  display: flex;
+  justify-content: space-between;
+
+  span.salary {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+    color: ${props => (props.isUrgent ? '#187741' : '#d14200')};
+  }
+
+  button {
+    padding-right: 4px;
   }
 
   ${device.down.lg`
-    font-size: 14px;
-    line-height: 21px;
+    height: 21px;
 
-    a::after {
-      inset: 0;
+    span.salary {
+      line-height: 21px;
+      font-size: 14px;
+      color: #187741;
     }
   `}
-`;
-
-const JobItemRecruiterName = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
-  line-height: 21px;
-  color: #64646d;
-
-  ${device.down.lg`
-    gap: 4px;
-  `}
-`;
-
-const JobItemSalary = styled.span`
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 22.5px;
-  color: #d14200;
 `;
 
 const JobItemExtra = styled.div`
@@ -213,78 +207,115 @@ const FavoriteIconWrapper = styled.div`
   margin-left: auto;
 `;
 
-const SplitLine = styled.div`
-  height: 1px;
-  background-color: #dadcdf;
+const JobCompany = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--gray70);
+  height: 32px;
 
-  ${device.up.lg`
-    display: none;
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 645px;
+    text-overflow: ellipsis;
+  }
+
+  ${device.down.lg`
+    span {
+      max-width: unset;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: unset;
+    }
   `}
 `;
 
 export const JobItem = ({
   item,
   isUrgent,
-  hasSplit,
-  categoryConfig,
-  onTrackingGA,
-  post_listing
+  post_listing,
+  onClick,
+  isActive
 }) => (
   <>
     <JobItemWrapper
+      className={isActive ? 'active' : ''}
       isUrgent={isUrgent}
-      onClick={() => onTrackingGA(item, post_listing)}
+      onClick={() => onClick(item, post_listing)}
     >
       <JobItemContent>
-        <JobItemMain>
-          <JobItemCover isUrgent={isUrgent}>
-            <ListingCover item={item} categoryConfig={categoryConfig} />
-          </JobItemCover>
+        {isActive && <ActiveBorder />}
 
-          <JobItemDescription>
-            {isUrgent && (
-              <JobItemUrgentBadge>
-                <span>Tuyển gấp</span>
-                <img src="/icons/urgent-job.svg" width={18} height={18} />
-              </JobItemUrgentBadge>
-            )}
+        {isUrgent && (
+          <JobItemUrgentBadge>
+            <span>Tuyển gấp</span>
+            <img src="/icons/urgent-job.svg" width={18} height={18} />
+          </JobItemUrgentBadge>
+        )}
 
-            <JobItemTitle>
-              <Link href={item.url}>
-                <span>{item.title}</span>
-              </Link>
-            </JobItemTitle>
+        <JobCompany>
+          {item.job_company_name ? (
+            <>
+              <img
+                src={item.job_company_avatar}
+                alt="Company avatar"
+                width={32}
+                height={32}
+              />
+              <span>{item.job_company_name}</span>
+            </>
+          ) : (
+            <span>Nhà tuyển dụng cá nhân</span>
+          )}
+        </JobCompany>
 
-            <JobItemRecruiterName>
-              {item.recruiter_verified && (
-                <img src="/icons/check-blue.svg" width={16} height={16} />
-              )}
-              <span>{item.recruiter_name}</span>
-            </JobItemRecruiterName>
+        <JobItemDescription>
+          <JobItemTitle href={item.url} target="_blank">
+            {item.title}
+          </JobItemTitle>
 
-            <JobItemSalary>{item.price_display}</JobItemSalary>
-          </JobItemDescription>
-        </JobItemMain>
+          <JobItemSalary isUrgent={isUrgent}>
+            <span className="salary">{item.price_display}</span>
 
-        <JobItemExtra>
-          <ExtraItem>
-            <img src="/icons/clock.svg" width={16} height={16} />
-            <span>{item.publish_display}</span>
-          </ExtraItem>
+            <div className="quick-view">
+              <Button desktopSize="small" variant={ButtonVariant.outline}>
+                <span>Xem nhanh</span>
+                <img
+                  alt=""
+                  src="/icons/quick-view.svg"
+                  width={16}
+                  height={16}
+                />
+              </Button>
+            </div>
+          </JobItemSalary>
 
-          <Location>
-            <img src="/icons/location.svg" width={16} height={16} />
-            <span>{item.location}</span>
-          </Location>
+          <JobItemExtra>
+            <ExtraItem>
+              <img src="/icons/clock.svg" width={16} height={16} />
+              <span>{item.publish_display}</span>
+            </ExtraItem>
 
-          <FavoriteIconWrapper>
-            <FavoriteClassifiedIcon id={item.id} />
-          </FavoriteIconWrapper>
-        </JobItemExtra>
+            <Location>
+              <img src="/icons/location.svg" width={16} height={16} />
+              <span>{item.location}</span>
+            </Location>
+
+            <FavoriteIconWrapper>
+              <FavoriteClassifiedIcon id={item.id} />
+            </FavoriteIconWrapper>
+          </JobItemExtra>
+        </JobItemDescription>
+
+        {isActive && <ActiveRectangle />}
       </JobItemContent>
     </JobItemWrapper>
-
-    {hasSplit && <SplitLine />}
   </>
 );
 
@@ -491,6 +522,8 @@ const SpecialJobItemWrapper = styled.div`
 
   &:hover {
     cursor: pointer;
+    box-shadow: 0px 4px 8px 0px #00000029;
+
     .quick-view {
       display: block;
     }
@@ -514,7 +547,7 @@ const SpecialJobBadge = styled.div`
   position: absolute;
   right: 0;
   top: 0;
-  z-index: 99;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -590,6 +623,7 @@ const SpecialJobCompany = styled.div`
   font-weight: 400;
   line-height: 18px;
   color: var(--gray70);
+  height: 32px;
 
   span {
     overflow: hidden;
@@ -611,18 +645,20 @@ const SpecialJobCompany = styled.div`
 `;
 
 const SpecialJobSalary = styled.div`
+  height: 24px;
   display: flex;
   justify-content: space-between;
 
   span.salary {
     font-size: 15px;
     font-weight: 700;
-    line-height: 24px;
+    line-height: 23px;
     color: var(--default);
   }
 
   button {
     width: unset;
+    padding-right: 4px;
   }
 `;
 
@@ -756,6 +792,7 @@ const ShrinkSpecialJobItemWrapper = styled.div`
   border-radius: 4px;
   border: solid 1px #a1d6e7;
   position: relative;
+  background-color: #fff;
 
   .quick-view {
     display: none;
@@ -767,11 +804,18 @@ const ShrinkSpecialJobItemWrapper = styled.div`
 
   &:hover:not(.active) {
     cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
 
     .quick-view {
       display: block;
     }
   }
+
+  ${device.down.lg`
+    &:hover {
+      box-shadow: none;
+    }
+  `}
 `;
 
 const ShrinkSpecialJobDescription = styled.div`
@@ -792,7 +836,7 @@ const ActiveBorder = styled.div`
   border-bottom-right-radius: 4px;
 `;
 
-const Rectangle = styled.div`
+const ActiveRectangle = styled.div`
   position: absolute;
   right: -10px;
   top: calc(50% - 5px);
@@ -803,8 +847,51 @@ const Rectangle = styled.div`
   border-bottom: 5px solid transparent;
 `;
 
+const Divider = styled.div`
+  width: 100%;
+  height: 1px;
+  background-color: #ecedef;
+`;
+
+const ShrinkSpecialCovers = styled.div`
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+`;
+
+const DefaultShrinkCover = styled.div`
+  width: 113.33px;
+  height: 63.75px;
+  background-color: #ecedef;
+  border-radius: 8px;
+  display: flex;
+`;
+
+const DefaultCoverImg = styled.img`
+  margin: auto;
+  width: 63px;
+  height: 63px;
+  object-fit: none;
+  content: url('/images/thumbnail-desktop.png');
+  object-position: ${props =>
+    `-${props.position?.x}px -${props.position?.y}px`};
+`;
+
+const ShrinkCover = styled.img`
+  width: 113.33px;
+  height: 63.75px;
+  object-fit: cover;
+`;
+
 /** Special job item bị co lại (khi mở detail sidebar). */
-export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
+export const ShrinkSpecialJobItem = ({
+  item,
+  onClick,
+  isActive,
+  categoryConfig
+}) => {
+  const covers = item.covers?.length > 0 ? item.covers.slice(0, 3) : [];
+
   return (
     <ShrinkSpecialJobItemWrapper
       className={isActive ? 'active' : ''}
@@ -843,7 +930,13 @@ export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
             <span className="salary">{item.price_display}</span>
             <div className="quick-view">
               <Button desktopSize="small" variant={ButtonVariant.outline}>
-                Xem nhanh
+                <span>Xem nhanh</span>
+                <img
+                  alt=""
+                  src="/icons/quick-view.svg"
+                  width={16}
+                  height={16}
+                />
               </Button>
             </div>
           </SpecialJobSalary>
@@ -854,10 +947,45 @@ export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
         </ShrinkSpecialJobDescription>
       </div>
 
-      {isActive && <Rectangle />}
+      <Divider />
+
+      <ShrinkSpecialCovers>
+        {covers.length > 0 ? (
+          <>
+            {covers.map((cover, index) => (
+              <ShrinkCover key={index} src={cover} alt="" />
+            ))}
+          </>
+        ) : (
+          <DefaultShrinkCover>
+            <DefaultCoverImg
+              alt="Cover"
+              position={getSpecialListingDefaultCover(item, categoryConfig)}
+            />
+          </DefaultShrinkCover>
+        )}
+      </ShrinkSpecialCovers>
+
+      {isActive && <ActiveRectangle />}
     </ShrinkSpecialJobItemWrapper>
   );
 };
+
+export const SpecialWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 2px;
+  background-color: #fff;
+  padding: 0 16px 16px;
+
+  ${device.down.lg`
+    border: none;
+    border-radius: 0;
+    gap: 24px;
+    padding: 0 16px 24px;
+  `}
+`;
 
 export const SpecialJobItem = ({ item, jobConfig, onClick }) => {
   return (
@@ -900,7 +1028,8 @@ export const SpecialJobItem = ({ item, jobConfig, onClick }) => {
           <span className="salary">{item.price_display}</span>
           <div className="quick-view">
             <Button desktopSize="small" variant={ButtonVariant.outline}>
-              Xem nhanh
+              <span>Xem nhanh</span>
+              <img alt="" src="/icons/quick-view.svg" width={16} height={16} />
             </Button>
           </div>
         </SpecialJobSalary>

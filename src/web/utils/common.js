@@ -109,6 +109,16 @@ export const getListingCover = (item, categoryConfig = {}) => {
   return { imgSrc, position, hasImg };
 };
 
+export const getSpecialListingDefaultCover = (item, categoryConfig = {}) => {
+  let position = null;
+
+  const catId =
+    item.job_types?.length > 0 ? item.job_types[0] : item.subcategory_id;
+  position = categoryConfig[catId]?.pos;
+
+  return position;
+};
+
 /** Chỉ lấy những key liên quan job. */
 export const getClassifiedProperties = (src, remove) => {
   let temp = {};

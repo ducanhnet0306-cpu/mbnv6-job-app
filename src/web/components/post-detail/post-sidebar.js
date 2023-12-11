@@ -14,6 +14,7 @@ import { SplitLine } from '../common';
 import { Button, ButtonVariant } from '../common/form';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
+import { getDetailListingGA } from '@/utils/ga';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -95,20 +96,10 @@ const PostSidebar = ({
 
   const getHiddenPhone = (phone = '') => `${phone.substring(0, 4)}******`;
 
-  const getGAData = () => ({
-    post_id: detail.id,
-    post_category: categoryConfig[detail.category_id]?.name || null,
-    post_category2: categoryConfig[detail.subcategory_id]?.name || null,
-    company_id: detail.company_id || null,
-    company_name: detail.company_name || null,
-    salary: detail.price_display,
-    location: detail.location
-  });
-
   const pushCallGA = () => {
     const data = {
       event: 'click_call',
-      ...getGAData()
+      ...getDetailListingGA(detail, categoryConfig)
     };
     dataLayer.push(data);
   };
@@ -116,7 +107,7 @@ const PostSidebar = ({
   const pushChatGA = () => {
     const data = {
       event: 'click_chat',
-      ...getGAData()
+      ...getDetailListingGA(detail, categoryConfig)
     };
     dataLayer.push(data);
   };
@@ -124,7 +115,7 @@ const PostSidebar = ({
   const pushApplyGA = () => {
     const data = {
       event: 'click_apply_job',
-      ...getGAData()
+      ...getDetailListingGA(detail, categoryConfig)
     };
     dataLayer.push(data);
   };

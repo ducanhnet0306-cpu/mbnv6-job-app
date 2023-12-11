@@ -31,12 +31,15 @@ export const classifiedServices = {
         property_subtype: 2521,
         brand_id: 0,
         job_types: [4, 5, 7],
-        job_company_name: 'CTCP MBN ',
+        job_company_name: i % 2 === 0 ? 'CTCP MBN ' : '',
         job_company_avatar: '/images/default-avatar.png',
         title: 'Tuyển Nhân Viên Bán Hàng Tiện Lợi Vinmart',
         covers:
           i % 2 === 0
             ? [
+                'https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg',
+                'https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg',
+                'https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg',
                 'https://cloud.muaban.net/images/thumb-glist/2022/07/05/310/f0e04532183b422ab8ef69854caf4bdb.jpg'
               ]
             : [],

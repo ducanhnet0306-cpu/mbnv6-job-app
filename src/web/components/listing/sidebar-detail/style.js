@@ -5,6 +5,10 @@ export const SidebarDetailWrapper = styled.div`
   width: 100%;
   border-radius: 4px;
   border: solid 1px var(--gray30);
+  position: sticky;
+  top: 10px;
+  height: fit-content;
+  margin-bottom: 12px;
 `;
 
 export const DetailHeader = styled.div`
@@ -62,8 +66,7 @@ export const DetailSalary = styled.div`
 export const Loading = styled.div`
   display: flex;
   width: 100%;
-  height: 100%;
-  max-height: 700px;
+  height: calc(100vh - 20px);
   background-color: #fff;
   position: relative;
 
@@ -118,6 +121,7 @@ export const DetailBody = styled.div`
   flex-direction: column;
   gap: 24px;
   padding: 24px 16px;
+  max-height: calc(100dvh - 156px - 20px);
 `;
 
 export const Divider = styled.div`
