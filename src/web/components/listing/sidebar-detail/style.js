@@ -284,3 +284,9 @@ export const JobDescriptionContent = styled.div`
   white-space: pre-line;
   font-size: 15px;
 `;
+
+export const ButtonWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+`;

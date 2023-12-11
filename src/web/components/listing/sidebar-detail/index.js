@@ -1,5 +1,6 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
+  ButtonWrapper,
   Buttons,
   DetailBlock,
   DetailBody,
@@ -18,9 +19,15 @@ import {
 } from './style';
 import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
-import { copyPhone } from '@/utils/common';
+import { copyPhone, toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
+import { ImageSlider } from './cover-slider';
+import { useAppContext } from '@/context';
+import {
+  addFavoriteClassified,
+  deleteFavoriteClassified
+} from '@/utils/favorites';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -39,9 +46,17 @@ export const SidebarDetail = ({
   onChat,
   categoryConfig
 }) => {
+  const {
+    state: {
+      user: { authorized, favoriteClassifieds }
+    },
+    dispatch
+  } = useAppContext();
+
   const [userInfo, setUserInfo] = useState({});
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
+  const [liked, setLiked] = useState(false);
 
   useEffect(() => {
     if (detail) {
@@ -59,6 +74,12 @@ export const SidebarDetail = ({
       }
     }
   }, [detail]);
+
+  useEffect(() => {
+    if (detail) {
+      setLiked(favoriteClassifieds.includes(detail.id));
+    }
+  }, [detail, favoriteClassifieds]);
 
   const getDetailUser = async () => {
     const contact = {
@@ -118,6 +139,20 @@ export const SidebarDetail = ({
 
     navigator.clipboard.writeText(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
+  };
+
+  const onLike = () => {
+    liked
+      ? deleteFavoriteClassified(detail.id, authorized, dispatch)
+      : addFavoriteClassified(detail.id, authorized, dispatch);
+  };
+
+  const onShare = () => {
+    toastUnimplementFeature();
+  };
+
+  const onReport = () => {
+    toastUnimplementFeature();
   };
 
   if (loading) {
@@ -247,9 +282,34 @@ export const SidebarDetail = ({
                 dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
               />
             </DetailBlock>
-            <Divider />
           </>
         )}
+
+        {detail.images.length > 0 && (
+          <>
+            <Divider />
+
+            <DetailBlock>
+              <h3>Mô tả nơi làm việc</h3>
+              <ImageSlider images={detail.images} />
+            </DetailBlock>
+          </>
+        )}
+
+        <ButtonWrapper>
+          <Button onClick={onLike} mobileSize="medium">
+            <img alt="save" src="/icons/favorite.svg" />
+            <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
+          </Button>
+          <Button onClick={onShare} mobileSize="medium">
+            <img alt="share" src="/icons/share-arrow.svg" />
+            <span>Chia sẻ</span>
+          </Button>
+          <Button onClick={onReport} mobileSize="medium">
+            <img alt="report" src="/icons/report.svg" />
+            <span>Báo vi phạm</span>
+          </Button>
+        </ButtonWrapper>
       </DetailBody>
     </SidebarDetailWrapper>
   );
