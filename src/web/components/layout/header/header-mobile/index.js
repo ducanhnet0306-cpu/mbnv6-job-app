@@ -50,8 +50,6 @@ const HeaderMobile = ({ menuConfig, config }) => {
 
   if (!config.mobile.header.mobile) return <></>;
 
-  console.log('menu_bottom', menu_bottom);
-
   return (
     <MenuMobileWrapper config={config}>
       <MenuMobileListWrapper>
