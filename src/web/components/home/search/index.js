@@ -22,9 +22,34 @@ import SearchDetail from '@/components/layout/header/header-top/header-search/se
 import { filterServices, searchServices } from '@/services';
 import { useAppContext } from '@/context';
 import { getPopularSearchs } from './data';
+import Slider from 'react-slick';
 
 const limit = 5;
 const limitForPopularPC = 10;
+
+const slideSettings = {
+  dots: false,
+  infinite: false,
+  speed: 500,
+  initialSlide: 0,
+  slidesToShow: 6,
+  slidesToScroll: 6,
+  lazyLoad: false,
+  autoplay: false,
+  variableWidth: true,
+  swipe: false,
+  responsive: [
+    {
+      breakpoint: 992,
+      settings: {
+        arrows: false,
+        swipe: true,
+        slidesToShow: 3,
+        slidesToScroll: 3
+      }
+    }
+  ]
+};
 
 const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   const router = useRouter();
@@ -131,8 +156,76 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   };
 
   return (
-    <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
-      <HomeSearchContent>
+    <div>
+      <HomeSearchWrapper cover={cover} coverMobile={cover}>
+        <HomeSearchContent className="pc-only">
+          <TitleHome>
+            <span className="sub-title">Việc tìm đúng người</span>
+            <span className="title">Người tìm đúng việc</span>
+          </TitleHome>
+          <FilterWrapper>
+            <ComboInput>
+              <InputWrapper>
+                <img src="/icons/search-blue.svg" width={20} height={20} />
+                <Input
+                  placeholder="Nhập tên công việc, công ty..."
+                  value={input}
+                  onChange={e => handleChangeInput(e)}
+                  onFocus={onFocusInput}
+                  onBlur={onBlur}
+                />
+
+                {check && (
+                  <>
+                    <SearchDetail
+                      setValueInput={setInput}
+                      historyListSearch={history}
+                      keyListSearch={listKeyword}
+                      popularSearch={popularSearch}
+                      setCheck={setCheck}
+                      isHaveInput={isHaveInput}
+                      isListing={false}
+                      selectFindingItem={handleSearch}
+                    />
+                  </>
+                )}
+              </InputWrapper>
+
+              <InputWrapper>
+                <Location
+                  citiesConfig={citiesConfig}
+                  setCityId={setCityId}
+                  setDistrictId={setDistrictId}
+                />
+              </InputWrapper>
+
+              <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
+            </ComboInput>
+
+            <Popular>
+              <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
+
+              {popularItem.length > 0 && (
+                <PopularWrapper>
+                  <Slider {...slideSettings}>
+                    {popularItem.map((item, index) => (
+                      <ItemPopularWrapper
+                        key={index}
+                        onClick={() => router.push(item.url)}
+                      >
+                        <img src="/icons/dash-icon.svg" />
+                        <ItemPopular>{item.name}</ItemPopular>
+                      </ItemPopularWrapper>
+                    ))}
+                  </Slider>
+                </PopularWrapper>
+              )}
+            </Popular>
+          </FilterWrapper>
+        </HomeSearchContent>
+      </HomeSearchWrapper>
+
+      <HomeSearchContent className="mobile-only">
         <TitleHome>
           <span className="sub-title">Việc tìm đúng người</span>
           <span className="title">Người tìm đúng việc</span>
@@ -181,21 +274,23 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
             {popularItem.length > 0 && (
               <PopularWrapper>
-                {popularItem.map((item, index) => (
-                  <ItemPopularWrapper
-                    key={index}
-                    onClick={() => router.push(item.url)}
-                  >
-                    <img src="/icons/dash-icon.svg" />
-                    <ItemPopular>{item.name}</ItemPopular>
-                  </ItemPopularWrapper>
-                ))}
+                <Slider {...slideSettings}>
+                  {popularItem.map((item, index) => (
+                    <ItemPopularWrapper
+                      key={index}
+                      onClick={() => router.push(item.url)}
+                    >
+                      <img src="/icons/dash-icon.svg" />
+                      <ItemPopular>{item.name}</ItemPopular>
+                    </ItemPopularWrapper>
+                  ))}
+                </Slider>
               </PopularWrapper>
             )}
           </Popular>
         </FilterWrapper>
       </HomeSearchContent>
-    </HomeSearchWrapper>
+    </div>
   );
 };
 

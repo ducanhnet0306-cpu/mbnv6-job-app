@@ -39,9 +39,19 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
       <JobCardHomeWrapper onClick={() => onTrackingGA(item, post_listing)}>
         <DesktopWrapper>
           <CoverWrapper>
-            <img src="/images/bg-search-desktop.jpg" width={32} height={32} />
+            {item.job_company_name ? (
+              <>
+                <img
+                  src="/images/bg-search-desktop.jpg"
+                  width={32}
+                  height={32}
+                />
 
-            {item.job_company_name && <span>{item.job_company_name}</span>}
+                <span>{item.job_company_name}</span>
+              </>
+            ) : (
+              <span>Nhà tuyển dụng cá nhân</span>
+            )}
           </CoverWrapper>
           <Content>
             <JobHomeOverview>

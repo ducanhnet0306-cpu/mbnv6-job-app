@@ -10,7 +10,7 @@ export const CategoryWrapper = styled.div`
   border-radius: 16px;
 
   ${device.down.lg`
-    padding: 16px 8px;
+    padding: 24px 16px;
     gap: 8px;
     justify-content: space-around;
     border-radius: 0;
@@ -27,6 +27,10 @@ export const CardCategory = styled.div`
   border-radius: 12px;
   position: relative;
   border: 1px solid #dadcdf;
+
+  ${device.down.md`
+    width: 100%;
+  `}
 `;
 
 export const CategoryTitle = styled.div`
@@ -34,6 +38,11 @@ export const CategoryTitle = styled.div`
   font-weight: 700;
   line-height: 40px;
   color: #000000;
+
+  ${device.down.md`
+    font-size: 20px;
+    line-height: 30px
+  `}
 `;
 
 export const CategoryContent = styled.div`
@@ -41,6 +50,10 @@ export const CategoryContent = styled.div`
   gap: 16px;
   justify-content: space-between;
   width: 100%;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 export const CardCategoryImage = styled.div`

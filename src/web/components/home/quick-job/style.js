@@ -14,14 +14,16 @@ export const QuickJobContainer = styled.div`
   .slick-track {
     display: flex;
     gap: 8px;
+    padding: 0 16px;
   }
 
   ${device.down.lg`
     .slick-track {
-      padding: 0 16px;
+      padding: 0 12px;
     }
 
     border-radius: 0;
+    padding: 16px 12px;
   `}
 `;
 
@@ -35,10 +37,16 @@ export const QuickJobTitle = styled.div`
     font-size: 20px;
     font-weight: 700;
     line-height: 30px;
+
+    ${device.down.md`
+      font-size: 18px;
+      line-height: 27px;
+    `}
   }
 
   ${device.down.lg`
-    padding: 0 8px;
+    padding: 0;
+    gap: 8px;
   `}
 `;
 

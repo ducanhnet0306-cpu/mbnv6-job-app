@@ -18,7 +18,7 @@ export const SpecialJobWrapper = styled.div`
   `};
 
   ${device.down.lg`
-    padding: 32px 0;
+    padding: 0 16px;
     border-radius: 0;
   `}
 `;
@@ -28,6 +28,10 @@ export const SpecialJobContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+
+  ${device.down.md`
+    margin: 24px 0;
+  `}
 `;
 
 export const SpecialJobTitleWrapper = styled.div`
@@ -52,6 +56,11 @@ export const SpecialJobTitle = styled.div`
     line-height: 37px;
     text-align: left;
     color: #043c9a;
+
+    ${device.down.md`
+      font-size: 24px;
+      line-height: 32px;
+    `}
   }
 
   ${device.down.lg`
@@ -105,13 +114,8 @@ const JobCardWrapper = styled.div`
   position: relative;
   box-shadow: 0px 4px 8px 0px #00000029;
 
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
-  }
-
   ${device.down.lg`
     width: 100%;
-    padding: 4px;
     border: none;
 
     &:hover {
@@ -172,10 +176,6 @@ const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-
-  ${device.down.lg`
-    padding: 0 4px 8px;
-  `}
 `;
 
 const JobTitle = styled.div`
@@ -205,10 +205,22 @@ const JobTitle = styled.div`
 
 const JobCompany = styled.div`
   display: flex;
+  align-items: center;
   gap: 8px;
 
   img {
     border-radius: 50%;
+  }
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #64646d;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: max-content;
   }
 `;
 

@@ -29,9 +29,13 @@ export const LatestJobListWrapper = styled.div`
 `;
 
 export const LatestJobTitleWrapper = styled.div`
-  padding: 0 24px;
+  padding: 0 16px;
   display: flex;
   flex-direction: column;
+
+  ${device.down.md`
+    padding: 0 16px 16px 16px;
+  `}
 `;
 
 export const LatestJobTitle = styled.div`
@@ -42,7 +46,7 @@ export const LatestJobTitle = styled.div`
   line-height: 36px;
 
   ${device.down.lg`
-    padding: 16px;
+    padding-top: 16px;
     font-size: 18px;
     line-height: 27px;
     gap: 8px;
@@ -67,8 +71,7 @@ export const LatestJobList = styled.div`
   padding: 0 8px;
 
   ${device.down.lg`
-    padding: 0;
+    padding: 0 16px;
     flex-direction: column;
-    gap: 1px;
   `}
 `;

@@ -14,9 +14,16 @@ import { ViewMoreButton } from '@/components/common/form';
 import { getSelectJobGA } from '@/utils/ga';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
+import { useAppContext } from '@/context';
 
 const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
   const router = useRouter();
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const nextTotal = total - items.length;
 
@@ -43,7 +50,7 @@ const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
             <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>
           </LatestJobTitleWrapper>
 
-          <LineHR />
+          {!isMobile && <LineHR />}
 
           <LatestJobList>
             {items.map(item => (

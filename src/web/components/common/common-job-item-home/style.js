@@ -6,7 +6,7 @@ export const JobCardHomeWrapper = styled.div`
   gap: 8px;
   width: calc(33.33% - 12px);
   height: 149px;
-  padding: 16px 16px 8px 16px;
+  padding: 16px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
   position: relative;
@@ -29,10 +29,18 @@ export const JobCardHomeWrapper = styled.div`
 
 export const CoverWrapper = styled.div`
   display: flex;
+  align-items: center;
   gap: 8px;
 
   img {
     border-radius: 50%;
+  }
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #64646d;
   }
 `;
 
@@ -49,10 +57,9 @@ export const Content = styled.div`
   gap: 2px;
   width: 100%;
   justify-content: space-between;
-  padding-left: 8px;
 
   ${device.down.lg`
-    width: calc(100% - 86px);
+    width: 100%;
   `}
 `;
 

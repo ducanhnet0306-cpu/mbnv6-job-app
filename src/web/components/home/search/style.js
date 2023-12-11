@@ -11,7 +11,7 @@ export const HomeSearchWrapper = styled.div`
   position: relative;
 
   @media (max-width: ${size.lg}px) {
-    height: 380px;
+    height: 360px;
     background-image: url(${props => props.coverMobile});
   }
 
@@ -28,13 +28,21 @@ export const HomeSearchWrapper = styled.div`
 `;
 
 export const HomeSearchContent = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin: 183px auto auto;
   padding: 8px;
-  border-radius: 8px;
-  z-index: 2;
+  z-index: 15;
+
+  ${device.down.md`
+    margin: -156px auto auto;
+    background-color: #ffffff;
+    padding: 12px;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+  `}
 `;
 
 export const FilterWrapper = styled.div`
@@ -45,8 +53,8 @@ export const FilterWrapper = styled.div`
   padding: 16px;
   border-radius: 8px;
 
-  ${device.down.lg`
-    flex-direction: column;
+  ${device.down.md`
+    padding: 0;
   `}
 `;
 
@@ -83,7 +91,7 @@ export const InputWrapper = styled.div`
 
   ${device.down.lg`
     height: 40px;
-    width: 320px;
+    width: 100%;
   `}
 `;
 
@@ -95,10 +103,15 @@ export const SearchButton = styled.button`
   color: #fff;
   background-color: var(--default);
   border-radius: 8px;
+  max-width: 340px;
 
   font-weight: 700;
   font-size: 15px;
   line-height: 22.5px;
+
+  ${device.down.md`
+    max-width: 100%;
+  `}
 `;
 
 export const DropdownSearch = styled.div`
@@ -448,18 +461,37 @@ export const TitleHome = styled.div`
     font-size: 32px;
     font-weight: 700;
     line-height: 48px;
+
+    ${device.down.md`
+      font-size: 20px;
+      line-height: 30px;
+    `}
   }
 
   .sub-title {
     font-size: 20px;
     font-weight: 700;
     line-height: 30px;
+
+    ${device.down.md`
+      font-size: 16px;
+      line-height: 24px;
+    `}
   }
+
+  ${device.down.md`
+    color: #000;
+    margin: 0;
+  `}
 `;
 
 export const ComboInput = styled.div`
   display: flex;
   gap: 8px;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 export const Popular = styled.div`
@@ -478,12 +510,18 @@ export const Popular = styled.div`
 export const PopularWrapper = styled.div`
   display: flex;
   gap: 12px;
+
+  .slick-track {
+    display: flex;
+    gap: 12px;
+  }
 `;
 
 export const ItemPopularWrapper = styled.div`
-  display: flex;
+  display: flex !important;
   gap: 3px;
   align-items: center;
+  width: fit-content !important;
 `;
 
 export const ItemPopular = styled.div`
@@ -491,4 +529,5 @@ export const ItemPopular = styled.div`
   font-weight: 700;
   line-height: 18px;
   color: #000000;
+  width: max-content;
 `;
