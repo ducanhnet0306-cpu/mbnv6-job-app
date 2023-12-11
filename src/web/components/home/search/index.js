@@ -16,8 +16,6 @@ import {
   ItemPopularWrapper,
   ItemPopular
 } from './style';
-import Link from 'next/link';
-import { Resources } from '@/resources';
 import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
 import { filterServices, searchServices } from '@/services';
 import { useAppContext } from '@/context';

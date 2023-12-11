@@ -514,6 +514,11 @@ export const PopularWrapper = styled.div`
   .slick-track {
     display: flex;
     gap: 12px;
+    margin-left: -12px;
+
+    ${device.down.md`
+      margin-left: 2px;
+    `}
   }
 `;
 
