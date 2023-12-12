@@ -338,7 +338,6 @@ const DefaultCover = ({ item, jobConfig }) => {
 };
 
 export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
-  console.log('item', item);
   return (
     <JobCardWrapper
       onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
