@@ -147,12 +147,6 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     }
   };
 
-  const pushClickCreateProfileGA = () => {
-    dataLayer.push({
-      event: 'click_create_profile'
-    });
-  };
-
   return (
     <div>
       <HomeSearchWrapper cover={cover} coverMobile={cover}>

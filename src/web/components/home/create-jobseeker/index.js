@@ -13,6 +13,18 @@ import { dataContentCreateJobseekerHome } from './data';
 
 const CreateJobseekerHome = () => {
   const router = useRouter();
+
+  const pushClickCreateProfileGA = () => {
+    dataLayer.push({
+      event: 'click_create_profile'
+    });
+  };
+
+  const onClickCreateJobseeker = () => {
+    pushClickCreateProfileGA();
+    router.push(Resources.pages.createJobseeker);
+  };
+
   return (
     <>
       <Container>
@@ -26,7 +38,7 @@ const CreateJobseekerHome = () => {
 
             <Button
               variant={ButtonVariant.solidBlue}
-              onClick={() => router.push(Resources.pages.createJobseeker)}
+              onClick={onClickCreateJobseeker}
             >
               <span>Tạo hồ sơ ngay</span>
             </Button>
