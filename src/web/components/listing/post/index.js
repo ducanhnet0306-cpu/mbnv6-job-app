@@ -13,7 +13,8 @@ import {
   JobListingContainer,
   JobListing,
   ShrinkSpecialJobItem,
-  SpecialWrapper
+  SpecialWrapper,
+  SilimarList
 } from './style';
 import { SplitLine } from '@/components/common';
 import { numberWithDots } from '@/utils/common';
@@ -45,49 +46,51 @@ const SpecialJob = ({
 
   return (
     <>
-      <SpecialWrapper>
-        {specials?.length > 0 && (
-          <>
-            {specials.map(item => (
-              <Fragment key={item.id}>
-                {!isMobile && showDetail ? (
-                  <ShrinkSpecialJobItem
-                    item={{ ...item }}
-                    onTrackingGA={onTrackingGA}
-                    onClick={onClick}
-                    isActive={item.id === activeItem?.id}
-                    categoryConfig={categoryConfig}
-                  />
-                ) : (
-                  <SpecialJobItem
-                    item={{ ...item }}
-                    jobConfig={jobConfig}
-                    onTrackingGA={onTrackingGA}
-                    onClick={onClick}
-                  />
-                )}
-              </Fragment>
-            ))}
-          </>
-        )}
-      </SpecialWrapper>
+      {specials?.length > 0 && (
+        <>
+          <SpecialWrapper>
+            <>
+              {specials.map(item => (
+                <Fragment key={item.id}>
+                  {!isMobile && showDetail ? (
+                    <ShrinkSpecialJobItem
+                      item={{ ...item }}
+                      onTrackingGA={onTrackingGA}
+                      onClick={onClick}
+                      isActive={item.id === activeItem?.id}
+                      categoryConfig={categoryConfig}
+                    />
+                  ) : (
+                    <SpecialJobItem
+                      item={{ ...item }}
+                      jobConfig={jobConfig}
+                      onTrackingGA={onTrackingGA}
+                      onClick={onClick}
+                    />
+                  )}
+                </Fragment>
+              ))}
+            </>
+          </SpecialWrapper>
 
-      {isMobile && (
-        <SplitLine heightDesktop={0} heightMobile={8} bgrcolor="#f5f7f9" />
+          {isMobile && (
+            <SplitLine heightDesktop={0} heightMobile={8} bgrcolor="#f5f7f9" />
+          )}
+        </>
       )}
     </>
   );
 };
 
-const Similar = ({ similars = [], onClickJob }) => {
+const Similar = ({ similars = [], onClickJob, detail }) => {
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
   return (
     <SimilarWrapper>
-      <h2 className="panel-title">Có thể bạn đang tìm</h2>
+      <h2 className="panel-title">Tin đăng tương tự</h2>
 
-      <JobListWrapper>
+      <SilimarList>
         {similars.map(item => (
           <JobItem
             key={item.id}
@@ -95,9 +98,10 @@ const Similar = ({ similars = [], onClickJob }) => {
             isUrgent={item.is_urgent}
             onClick={onClickJob}
             post_listing={Constant.ga.post_list_name.similar}
+            isActive={item.id === detail?.id}
           />
         ))}
-      </JobListWrapper>
+      </SilimarList>
     </SimilarWrapper>
   );
 };
@@ -254,29 +258,35 @@ const ListingPosting = ({
           categoryConfig={categoryConfig}
         />
 
-        <JobListWrapper>
-          {classifieds?.map(item => (
-            <JobItem
-              key={item.id}
-              item={item}
-              isUrgent={item.is_urgent}
-              onClick={onClickJob}
-              post_listing={Constant.ga.post_list_name.listing}
-              isActive={item.id === detail?.id}
-            />
-          ))}
+        {classifieds.length > 0 && (
+          <JobListWrapper>
+            {classifieds?.map(item => (
+              <JobItem
+                key={item.id}
+                item={item}
+                isUrgent={item.is_urgent}
+                onClick={onClickJob}
+                post_listing={Constant.ga.post_list_name.listing}
+                isActive={item.id === detail?.id}
+              />
+            ))}
 
-          {nextTotal > 0 && (
-            <ViewMoreWrapper>
-              <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
-                {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-                {!getMoreLoading && <img src="/icons/arrow-down-blue.svg" />}
-              </ViewMoreButton>
-            </ViewMoreWrapper>
-          )}
-        </JobListWrapper>
+            {nextTotal > 0 && (
+              <ViewMoreWrapper>
+                <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
+                  {`Xem thêm ${numberWithDots(nextTotal)} tin`}
+                  {!getMoreLoading && <img src="/icons/arrow-down-blue.svg" />}
+                </ViewMoreButton>
+              </ViewMoreWrapper>
+            )}
+          </JobListWrapper>
+        )}
 
-        <Similar similars={similars} onClickJob={onClickJob} />
+        {classifieds.length > 0 && similars.length > 0 && (
+          <SplitLine heightDesktop={32} heightMobile={24} />
+        )}
+
+        <Similar similars={similars} onClickJob={onClickJob} detail={detail} />
       </JobListing>
 
       {!isMobile && detail && (

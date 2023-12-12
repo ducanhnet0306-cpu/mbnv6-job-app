@@ -384,18 +384,16 @@ export const SimilarWrapper = styled.div`
   border-radius: 2px;
 
   h2.panel-title {
-    margin: 16px 16px 0px 16px;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 32px;
-    color: var(--cement-darkest);
+    padding: 0 16px 8px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 27px;
+    color: #000;
   }
 
   ${device.down.lg`
-    padding: 16px 0px;
-
     h2.panel-title {
-      padding: 0 8px;
+      padding: 8px 16px;
       font-size: 18px;
       line-height: 27px;
     }
@@ -406,6 +404,7 @@ export const SilimarList = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding: 0 16px;
 
   ${device.down.lg`
     gap: 8px;
