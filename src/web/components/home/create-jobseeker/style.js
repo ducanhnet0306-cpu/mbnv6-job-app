@@ -56,7 +56,7 @@ export const CreateJobseekerHomeList = styled.div`
   border: 1px solid #808089;
   gap: 10px;
   padding: 24px;
-  width: calc(50% - 16px);
+  width: calc(50% - 8px);
 
   span {
     font-size: 16px;

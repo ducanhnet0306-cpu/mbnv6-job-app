@@ -50,7 +50,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
                 <span>{item.job_company_name}</span>
               </>
             ) : (
-              <span>Nhà tuyển dụng cá nhân</span>
+              <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
             )}
           </CoverWrapper>
           <Content>

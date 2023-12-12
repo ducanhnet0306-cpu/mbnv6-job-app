@@ -70,7 +70,7 @@ const PotentialCandidateCardWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: calc(33.33333% - 15px);
+  width: calc(33.33333% - 16px);
   height: 149px;
   padding: 12px;
   border: solid 1px #dadcdf;

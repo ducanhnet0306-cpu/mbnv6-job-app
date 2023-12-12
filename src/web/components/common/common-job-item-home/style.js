@@ -4,7 +4,7 @@ import { styled } from 'styled-components';
 export const JobCardHomeWrapper = styled.div`
   display: flex;
   gap: 8px;
-  width: calc(33.33% - 12px);
+  width: calc(33.33% - 16px);
   height: 149px;
   padding: 16px;
   border: solid 1px #dadcdf;
@@ -42,6 +42,10 @@ export const CoverWrapper = styled.div`
     line-height: 18px;
     color: #64646d;
   }
+
+  .personal-jobseeker {
+    padding: 7px 0;
+  }
 `;
 
 export const DesktopWrapper = styled.div`
@@ -54,7 +58,7 @@ export const DesktopWrapper = styled.div`
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   width: 100%;
   justify-content: space-between;
 
@@ -66,7 +70,7 @@ export const Content = styled.div`
 export const JobHomeOverview = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 `;
 
 export const JobHomeTitle = styled.span`

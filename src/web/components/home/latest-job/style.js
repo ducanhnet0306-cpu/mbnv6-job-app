@@ -68,7 +68,7 @@ export const LatestJobList = styled.div`
   display: flex;
   flex-flow: row wrap;
   gap: 16px;
-  padding: 0 8px;
+  padding: 0 8px 0 24px;
 
   ${device.down.lg`
     padding: 0 16px;
