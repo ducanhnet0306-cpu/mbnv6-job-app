@@ -38,7 +38,7 @@ const slideSettings = {
   swipe: false,
   responsive: [
     {
-      breakpoint: 992,
+      breakpoint: 767,
       settings: {
         arrows: false,
         swipe: true,

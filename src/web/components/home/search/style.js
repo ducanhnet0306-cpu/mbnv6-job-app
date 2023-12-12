@@ -10,8 +10,8 @@ export const HomeSearchWrapper = styled.div`
   background-size: cover;
   position: relative;
 
-  @media (max-width: ${size.lg}px) {
-    height: 360px;
+  @media (max-width: ${size.md}px) {
+    height: 178px;
     background-image: url(${props => props.coverMobile});
   }
 
@@ -37,7 +37,7 @@ export const HomeSearchContent = styled.div`
   z-index: 15;
 
   ${device.down.md`
-    margin: -156px auto auto;
+    margin: -22px auto auto;
     background-color: #ffffff;
     padding: 12px;
     border-top-left-radius: 24px;
