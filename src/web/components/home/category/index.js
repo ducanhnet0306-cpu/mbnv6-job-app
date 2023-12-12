@@ -9,6 +9,7 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-toastify';
 
 const Category = () => {
   const router = useRouter();
@@ -20,7 +21,7 @@ const Category = () => {
         <CategoryContent>
           <CardCategory
             className="company"
-            onClick={() => router.push(Resources.pages.listing)}
+            onClick={() => toast.info('Tính năng đang được phát triển!')}
           >
             <CardCategoryImage>
               <img src="/images/classified.png" />

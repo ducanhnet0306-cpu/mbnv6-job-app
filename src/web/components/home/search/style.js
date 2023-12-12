@@ -527,6 +527,7 @@ export const ItemPopularWrapper = styled.div`
   gap: 3px;
   align-items: center;
   width: fit-content !important;
+  cursor: pointer;
 `;
 
 export const ItemPopular = styled.div`
