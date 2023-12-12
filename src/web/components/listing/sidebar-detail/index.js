@@ -40,11 +40,12 @@ const notRenderParams = [
 ];
 export const SidebarDetail = ({
   detail,
-  loading,
+  loadingDetail,
   onClose,
   onApply,
   onChat,
-  categoryConfig
+  categoryConfig,
+  loadingApply
 }) => {
   const {
     state: {
@@ -155,7 +156,7 @@ export const SidebarDetail = ({
     toastUnimplementFeature();
   };
 
-  if (loading) {
+  if (loadingDetail) {
     return (
       <SidebarDetailWrapper>
         <Loading>
@@ -171,18 +172,21 @@ export const SidebarDetail = ({
         <DetailCompany>
           {detail.job_company_name ? (
             <>
-              <img
-                className="avatar"
-                src={detail.job_company_avatar}
-                alt="Company"
-                width={32}
-                height={32}
-              />
+              {detail.job_company_avatar && (
+                <img
+                  className="avatar"
+                  src={detail.job_company_avatar}
+                  alt="Company"
+                  width={32}
+                  height={32}
+                />
+              )}
               <span className="company-name">{detail.job_company_name}</span>
             </>
           ) : (
             <span className="company-name">Nhà tuyển dụng cá nhân</span>
           )}
+
           <button className="close" type="button" onClick={onClose}>
             <img src="/icons/x-button-gray.svg" alt="" />
           </button>
@@ -205,7 +209,11 @@ export const SidebarDetail = ({
 
         <Buttons>
           {!detail.is_anonymous && (
-            <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={onApply}
+              disabled={loadingApply}
+            >
               Ứng tuyển ngay
             </Button>
           )}
@@ -285,7 +293,7 @@ export const SidebarDetail = ({
           </>
         )}
 
-        {detail.images.length > 0 && (
+        {detail.images?.length > 0 && (
           <>
             <Divider />
 

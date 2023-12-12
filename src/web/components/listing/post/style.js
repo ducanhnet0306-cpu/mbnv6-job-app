@@ -32,7 +32,7 @@ export const JobListingContainer = styled.div`
 
 export const JobListing = styled.div`
   width: 100%;
-  max-width: ${props => (props.showDetail ? '420px' : '100%')};
+  max-width: ${props => (props.showDetail ? '428px' : '100%')};
 
   ${device.down.lg`
     max-width: 100vw;
@@ -83,10 +83,10 @@ const JobItemWrapper = styled.div`
     padding: 12px;
 
     &:hover {
-      box-shadow: none;
+      box-shadow: none !important;
 
       .quick-view {
-        display: none;
+        display: none !important;
       }
     }
   }
@@ -515,6 +515,7 @@ const SpecialJobItemWrapper = styled.div`
   overflow: hidden;
   display: flex;
   gap: 16px;
+  height: 136px;
 
   .quick-view {
     display: none;
@@ -645,6 +646,7 @@ const SpecialJobCompany = styled.div`
 `;
 
 const SpecialJobSalary = styled.div`
+  flex: none;
   height: 24px;
   display: flex;
   justify-content: space-between;
@@ -860,8 +862,8 @@ const ShrinkSpecialCovers = styled.div`
 `;
 
 const DefaultShrinkCover = styled.div`
-  width: 113.33px;
-  height: 63.75px;
+  width: 113px;
+  height: 64px;
   background-color: #ecedef;
   border-radius: 8px;
   display: flex;

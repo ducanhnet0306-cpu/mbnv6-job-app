@@ -46,7 +46,6 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   } = useAppContext();
 
   const [liked, setLiked] = useState(false);
-  const [showPhone, setShowPhone] = useState(false);
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
 

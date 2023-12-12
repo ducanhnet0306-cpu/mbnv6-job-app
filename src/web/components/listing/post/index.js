@@ -26,6 +26,7 @@ import { classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA } from '@/utils/ga';
+import { ModalDetail } from '../modal-detail';
 
 const SpecialJob = ({
   specials,
@@ -125,10 +126,10 @@ const ListingPosting = ({
     }
   } = useAppContext();
 
-  const [sorts, setSorts] = useState(SortItems);
+  // const [sorts, setSorts] = useState(SortItems);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [openApply, setOpenApply] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loadingApply, setLoadingApply] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -187,7 +188,7 @@ const ListingPosting = ({
       return;
     }
 
-    setLoading(true);
+    setLoadingApply(true);
 
     const checkApplyResp = await jobServices.checkApplied({
       recruiter_id: detail.user_id,
@@ -202,7 +203,7 @@ const ListingPosting = ({
       toast.info(msg);
     }
 
-    setLoading(false);
+    setLoadingApply(false);
   };
 
   const pushChatGA = () => {
@@ -281,11 +282,24 @@ const ListingPosting = ({
       {!isMobile && detail && (
         <SidebarDetail
           detail={detail}
-          loading={loadingDetail}
+          loadingDetail={loadingDetail}
           onClose={onCloseDetail}
           onApply={onApply}
           onChat={onClickChat}
           categoryConfig={categoryConfig}
+          loadingApply={loadingApply}
+        />
+      )}
+
+      {isMobile && detail && (
+        <ModalDetail
+          detail={detail}
+          loadingDetail={loadingDetail}
+          onClose={onCloseDetail}
+          onApply={onApply}
+          onChat={onClickChat}
+          categoryConfig={categoryConfig}
+          loadingApply={loadingApply}
         />
       )}
 
