@@ -3,6 +3,7 @@ import { Constant } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import { getCoverBackgroundColor } from '@/utils/common';
 import Link from 'next/link';
+import { useMemo } from 'react';
 import { css, styled } from 'styled-components';
 
 export const SpecialJobWrapper = styled.div`
@@ -326,8 +327,10 @@ const DefaultCover = ({ item, jobConfig }) => {
   const getJobName = id =>
     jobConfig?.job_types?.find(i => i.id === id)?.name || '';
 
+  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+
   return (
-    <DefaultCoverWrapper bgColor={getCoverBackgroundColor()}>
+    <DefaultCoverWrapper bgColor={bgColor}>
       <span className="job-types">{getJobNames(item.job_types)}</span>
       {item.job_company_name && (
         <span className="company">{item.job_company_name}</span>

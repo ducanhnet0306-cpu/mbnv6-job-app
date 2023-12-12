@@ -9,6 +9,7 @@ import {
   getSpecialListingDefaultCover
 } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
+import { useMemo } from 'react';
 
 export const JobContainer = styled.div`
   max-width: 749px;
@@ -778,8 +779,10 @@ const DefaultCover = ({ item, jobConfig }) => {
   const getJobName = id =>
     jobConfig?.job_types?.find(i => i.id === id)?.name || '';
 
+  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+
   return (
-    <DefaultCoverWrapper bgColor={getCoverBackgroundColor()}>
+    <DefaultCoverWrapper bgColor={bgColor}>
       <span className="job-types">{getJobNames(item.job_types)}</span>
       {item.job_company_name && (
         <span className="company">{item.job_company_name}</span>

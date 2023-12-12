@@ -7,6 +7,7 @@ import {
   toVnDate
 } from '@/utils/common';
 import Link from 'next/link';
+import { useMemo } from 'react';
 import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
@@ -328,7 +329,7 @@ const AvatarBackground = styled.div`
   }
 `;
 
-export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
+export const PotentialCandidateItem = ({ item, jobTypes }) => {
   const getJobName = id => jobTypes.find(i => i.id === id)?.name || id;
   const jobNames = item.job_types?.map(i => getJobName(i)).join(', ');
 
@@ -337,6 +338,9 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
   const name = item.full_name.split(' ');
   //Lấy ký tự cuối của Tên (name.length - 1)
   const firstLetter = name[name.length - 1].charAt(0);
+
+  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+
   return (
     <>
       <PotentialCandidateCardWrapper>
@@ -345,7 +349,7 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
             {item.avatar ? (
               <img className="avatar" src={item.avatar} alt="avatar" />
             ) : (
-              <AvatarBackground bgColor={getCoverBackgroundColor()}>
+              <AvatarBackground bgColor={bgColor}>
                 <span>{firstLetter.toUpperCase()}</span>
               </AvatarBackground>
             )}
