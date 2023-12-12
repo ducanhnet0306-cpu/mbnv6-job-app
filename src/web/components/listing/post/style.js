@@ -882,6 +882,15 @@ const ShrinkCover = styled.img`
   width: 113.33px;
   height: 63.75px;
   object-fit: cover;
+  border-radius: 2px;
+`;
+
+const AvailableImageCount = styled.span`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #000;
+  margin: auto;
 `;
 
 /** Special job item bị co lại (khi mở detail sidebar). */
@@ -891,7 +900,7 @@ export const ShrinkSpecialJobItem = ({
   isActive,
   categoryConfig
 }) => {
-  const covers = item.covers?.length > 0 ? item.covers.slice(0, 3) : [];
+  const covers = item.covers || [];
 
   return (
     <ShrinkSpecialJobItemWrapper
@@ -953,9 +962,15 @@ export const ShrinkSpecialJobItem = ({
       <ShrinkSpecialCovers>
         {covers.length > 0 ? (
           <>
-            {covers.map((cover, index) => (
-              <ShrinkCover key={index} src={cover} alt="" />
-            ))}
+            <ShrinkCover src={covers[0]} alt="" />
+
+            {item.total_images > 1 && (
+              <DefaultShrinkCover>
+                <AvailableImageCount>
+                  +{item.total_images - 1}
+                </AvailableImageCount>
+              </DefaultShrinkCover>
+            )}
           </>
         ) : (
           <DefaultShrinkCover>

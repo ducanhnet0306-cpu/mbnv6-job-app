@@ -380,7 +380,16 @@ export function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min) + min);
 }
 
-const backgrounds = ['#F49755'];
+const backgrounds = [
+  '#E97293',
+  '#ED6F67',
+  '#F49755',
+  '#F7B64B',
+  '#56B786',
+  '#2ECBBE',
+  '#62B7ED',
+  '#8384E3'
+];
 export const getCoverBackgroundColor = () => {
   const random = getRandomInt(0, backgrounds.length - 1);
   return backgrounds[random];
