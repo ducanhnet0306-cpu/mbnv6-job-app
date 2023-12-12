@@ -27,6 +27,7 @@ import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
   copyPhone,
+  toVnDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
@@ -220,14 +221,23 @@ export const ModalDetail = ({
               <span>{detail.location}</span>
             </div>
 
-            <div className="item">
-              <img src="/icons/clock.svg" width={16} height={16} />
-              <span>{detail.publish_display}</span>
-            </div>
+            {(detail.job_submission_expired || detail.service_end) && (
+              <div className="item">
+                <img
+                  src="/icons/submission-expired.svg"
+                  width={16}
+                  height={16}
+                />
+                <span>Hạn nộp hồ sơ:</span>
+                <span>
+                  {toVnDate(
+                    detail.job_submission_expired || detail.service_end
+                  )}
+                </span>
+              </div>
+            )}
           </TimeAndLocation>
         </DetailOverview>
-
-        <div ref={pinnedRef} />
 
         <Buttons isFixed={scrollOver}>
           {!detail.is_anonymous && (
@@ -252,6 +262,8 @@ export const ModalDetail = ({
             </button>
           </a>
         </Buttons>
+
+        <div ref={pinnedRef} />
       </DetailHeader>
 
       <SplitLine heightDesktop={0} heightMobile={16} bgrcolor="transparent" />

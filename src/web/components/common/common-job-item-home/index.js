@@ -35,40 +35,43 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
   );
 
   return (
-    <>
-      <JobCardHomeWrapper onClick={() => onTrackingGA(item, post_listing)}>
-        <DesktopWrapper>
-          <CoverWrapper>
-            {item.job_company_name ? (
-              <>
+    <JobCardHomeWrapper
+      className="job-item"
+      onClick={() => onTrackingGA(item, post_listing)}
+    >
+      <DesktopWrapper>
+        <CoverWrapper>
+          {item.job_company_name ? (
+            <>
+              {item.job_company_avatar && (
                 <img src={item.job_company_avatar} width={32} height={32} />
+              )}
 
-                <span>{item.job_company_name}</span>
-              </>
-            ) : (
-              <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
-            )}
-          </CoverWrapper>
-          <Content>
-            <JobHomeOverview>
-              <JobHomeTitle>
-                <Link href={item.url}>{item.title}</Link>
-              </JobHomeTitle>
-              {/* <RecruiterName>
+              <span>{item.job_company_name}</span>
+            </>
+          ) : (
+            <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
+          )}
+        </CoverWrapper>
+        <Content>
+          <JobHomeOverview>
+            <JobHomeTitle>
+              <Link href={item.url}>{item.title}</Link>
+            </JobHomeTitle>
+            {/* <RecruiterName>
                 {item.recruiter_verified && (
                   <img src="/icons/check-blue.svg" width={16} height={16} />
                 )}
                 <span>{item.recruiter_name}</span>
               </RecruiterName> */}
-              <Salary>
-                {item.price_display ? item.price_display : 'Thỏa thuận'}
-              </Salary>
-            </JobHomeOverview>
-            <RenderExtend item={item} />
-          </Content>
-        </DesktopWrapper>
-      </JobCardHomeWrapper>
-    </>
+            <Salary>
+              {item.price_display ? item.price_display : 'Thỏa thuận'}
+            </Salary>
+          </JobHomeOverview>
+          <RenderExtend item={item} />
+        </Content>
+      </DesktopWrapper>
+    </JobCardHomeWrapper>
   );
 };
 

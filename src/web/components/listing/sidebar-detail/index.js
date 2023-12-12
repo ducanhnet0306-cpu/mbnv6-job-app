@@ -19,7 +19,7 @@ import {
 } from './style';
 import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
-import { copyPhone, toastUnimplementFeature } from '@/utils/common';
+import { copyPhone, toVnDate, toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';
@@ -201,10 +201,15 @@ export const SidebarDetail = ({
             <span>{detail.location}</span>
           </div>
 
-          <div className="item">
-            <img src="/icons/clock.svg" width={16} height={16} />
-            <span>{detail.publish_display}</span>
-          </div>
+          {(detail.job_submission_expired || detail.service_end) && (
+            <div className="item">
+              <img src="/icons/submission-expired.svg" width={16} height={16} />
+              <span>Hạn nộp hồ sơ:</span>
+              <span>
+                {toVnDate(detail.job_submission_expired || detail.service_end)}
+              </span>
+            </div>
+          )}
         </TimeAndLocation>
 
         <Buttons>

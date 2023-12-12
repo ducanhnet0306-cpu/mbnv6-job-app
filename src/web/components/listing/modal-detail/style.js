@@ -118,7 +118,7 @@ export const Loading = styled.div`
 
 export const TimeAndLocation = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 16px;
 
   .item {
     display: flex;
