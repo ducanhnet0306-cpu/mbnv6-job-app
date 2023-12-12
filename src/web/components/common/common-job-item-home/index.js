@@ -41,11 +41,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
           <CoverWrapper>
             {item.job_company_name ? (
               <>
-                <img
-                  src="/images/bg-search-desktop.jpg"
-                  width={32}
-                  height={32}
-                />
+                <img src={item.job_company_avatar} width={32} height={32} />
 
                 <span>{item.job_company_name}</span>
               </>

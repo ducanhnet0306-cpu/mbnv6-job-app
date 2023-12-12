@@ -222,6 +222,10 @@ const JobCompany = styled.div`
     white-space: nowrap;
     width: max-content;
   }
+
+  .personal-jobseeker {
+    padding: 7px 0;
+  }
 `;
 
 const Salary = styled.span`
@@ -334,6 +338,7 @@ const DefaultCover = ({ item, jobConfig }) => {
 };
 
 export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
+  console.log('item', item);
   return (
     <JobCardWrapper
       onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
@@ -353,9 +358,15 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
 
       <Content>
         <JobCompany>
-          <img src="/images/bg-search-desktop.jpg" width={32} height={32} />
+          {item.job_company_name ? (
+            <>
+              <img src={item.job_company_avatar} width={32} height={32} />
 
-          {item.job_company_name && <span>{item.job_company_name}</span>}
+              <span>{item.job_company_name}</span>
+            </>
+          ) : (
+            <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
+          )}
         </JobCompany>
 
         <JobTitle>
