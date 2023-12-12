@@ -64,18 +64,18 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="/images/bg-search-desktop.jpg"
+        cover="/images/bg-search-desktop.png"
         coverMobile="/images/bg-search-mobile.png"
         citiesConfig={citiesConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
       {banners?.length > 0 && <Banner items={banners} />}
 
-      <SplitLine heightMobile={15} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <SpecialJob
         title="Việc làm nổi bật"
@@ -84,7 +84,7 @@ const Home = props => {
         jobConfig={jobConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <Category />
 
@@ -95,7 +95,7 @@ const Home = props => {
         next_total={urgentJobs?.next_total}
       /> */}
 
-      <SplitLine heightMobile={15} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <LatestJob
         title="Việc làm mới nhất"
@@ -105,11 +105,11 @@ const Home = props => {
         categoryConfig={categoryConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <CreateJobseekerHome />
 
-      <SplitLine heightMobile={15} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <PotentialCandidate
         title="Ứng viên tiềm năng"
@@ -119,7 +119,7 @@ const Home = props => {
         jobConfig={jobConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       {/* <Recruiter
         title="Doanh nghiệp đang tuyển"
@@ -127,7 +127,7 @@ const Home = props => {
         total={recruiters?.total}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={32} /> */}
+      <SplitLine heightMobile={16} heightDesktop={32} /> */}
 
       <SEO data={seo} />
     </>
