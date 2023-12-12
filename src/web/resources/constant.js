@@ -135,5 +135,11 @@ export const Constant = {
   },
   syscodes: {
     noExperienceId: 601
+  },
+  event: {
+    connect: 'connect',
+    error: 'error',
+    notification: 'notification',
+    join_room: 'join_room'
   }
 };
