@@ -538,10 +538,6 @@ export const ParameterItem = styled.div`
       color: #000;
     }
   }
-
-  ${device.down.lg`
-    display: block;
-  `}
 `;
 
 export const DetailBlock = styled.div`
