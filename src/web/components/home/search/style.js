@@ -34,7 +34,7 @@ export const HomeSearchContent = styled.div`
   gap: 8px;
   margin: 183px auto auto;
   padding: 8px;
-  z-index: 15;
+  z-index: 6;
 
   ${device.down.md`
     margin: -22px auto auto;
