@@ -18,6 +18,7 @@ import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import Notification from '@/components/common/notification';
 import { commonServices, locationServices } from '@/services';
+import ChatNotification from '@/components/common/notification/chat';
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
@@ -158,16 +159,19 @@ const HeadNav = ({ menuConfig, config }) => {
   return (
     <MenuWrapper>
       {isChatSandbox && (
-        <RightTopbarIcon
-          icon={
-            <img
-              src="/icons/message.svg"
-              width="20px"
-              height="20px"
-              onClick={chatHandler}
-            />
-          }
-        />
+        <>
+          <RightTopbarIcon
+            icon={
+              <img
+                src="/icons/message.svg"
+                width="20px"
+                height="20px"
+                onClick={chatHandler}
+              />
+            }
+          />
+          <ChatNotification />
+        </>
       )}
 
       <RightTopbarIcon
