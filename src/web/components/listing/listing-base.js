@@ -262,6 +262,7 @@ const ListingBase = props => {
   };
 
   const onFilterChanged = async filter => {
+    setDetail(null);
     setFilters(filter);
 
     if (filter.tag_id) {
