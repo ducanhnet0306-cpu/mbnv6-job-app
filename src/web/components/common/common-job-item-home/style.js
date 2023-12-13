@@ -31,6 +31,7 @@ export const CoverWrapper = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
+  height: 32px;
 
   img {
     border-radius: 50%;
@@ -41,10 +42,6 @@ export const CoverWrapper = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #64646d;
-  }
-
-  .personal-jobseeker {
-    padding: 7px 0;
   }
 `;
 

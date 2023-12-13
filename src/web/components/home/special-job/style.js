@@ -362,7 +362,9 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
         <JobCompany>
           {item.job_company_name ? (
             <>
-              <img src={item.job_company_avatar} width={32} height={32} />
+              {item.job_company_avatar && (
+                <img src={item.job_company_avatar} width={32} height={32} />
+              )}
 
               <span>{item.job_company_name}</span>
             </>

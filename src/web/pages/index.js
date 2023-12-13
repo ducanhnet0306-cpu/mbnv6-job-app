@@ -75,8 +75,6 @@ const Home = props => {
 
       {banners?.length > 0 && <Banner items={banners} />}
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
-
       <SpecialJob
         title="Việc làm nổi bật"
         data={specialJobs}
@@ -170,7 +168,7 @@ Home.getInitialProps = async () => {
   });
   const specialJobTask = getApiResp(classifiedServices.getSpecials, {
     offset: 0,
-    limit: 10,
+    limit: 6,
     category_id: Constant.catId
   });
   const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {

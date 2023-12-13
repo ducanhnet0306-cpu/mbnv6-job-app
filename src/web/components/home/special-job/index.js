@@ -22,19 +22,8 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
   const [specialJobs, setSpecialJobs] = useState(
     data || { items: [], next_total: 0 }
   );
-  const [specialJobItems, setSpecialJobItem] = useState([]);
 
   const { items, next_total } = specialJobs;
-
-  useEffect(() => {
-    if (items.length > 0) {
-      if (items.length > limit) {
-        setSpecialJobItem(items.slice(0, limit));
-      } else {
-        setSpecialJobItem(items);
-      }
-    }
-  }, [items]);
 
   const onViewMore = async () => {
     setLoading(true);
@@ -61,42 +50,51 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
 
   return (
     <>
-      <SpecialJobWrapper>
-        <Container>
-          <SpecialJobContentWrapper>
-            <SpecialJobTitleWrapper>
-              <SpecialJobTitle>
-                <span>{title}</span>
-                <img src="/icons/special-job.svg" width={24} height={24} />
-              </SpecialJobTitle>
+      {items.length > 0 && (
+        <>
+          <SplitLine heightMobile={16} heightDesktop={32} />
+          <SpecialJobWrapper>
+            <Container>
+              <SpecialJobContentWrapper>
+                <SpecialJobTitleWrapper>
+                  <SpecialJobTitle>
+                    <span>{title}</span>
+                    <img src="/icons/special-job.svg" width={24} height={24} />
+                  </SpecialJobTitle>
 
-              <span className="sub-title">
-                Tin đăng có tỉ lệ tìm được việc cao
-              </span>
-            </SpecialJobTitleWrapper>
+                  <span className="sub-title">
+                    Tin đăng có tỉ lệ tìm được việc cao
+                  </span>
+                </SpecialJobTitleWrapper>
 
-            <SpecialJobList>
-              {specialJobItems.map(item => (
-                <SpecialJobItem
-                  key={item.id}
-                  item={item}
-                  onTrackingGA={onTrackingGA}
-                  jobConfig={jobConfig}
-                />
-              ))}
-            </SpecialJobList>
+                <SpecialJobList>
+                  {items.map(item => (
+                    <SpecialJobItem
+                      key={item.id}
+                      item={item}
+                      onTrackingGA={onTrackingGA}
+                      jobConfig={jobConfig}
+                    />
+                  ))}
+                </SpecialJobList>
 
-            {next_total > 0 && (
-              <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
-                {`Xem thêm ${numberWithDots(next_total)} tin`}
-                {!loading && (
-                  <img src="/icons/special-down.svg" width={24} height={24} />
+                {next_total > 0 && (
+                  <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
+                    {`Xem thêm ${numberWithDots(next_total)} tin`}
+                    {!loading && (
+                      <img
+                        src="/icons/special-down.svg"
+                        width={24}
+                        height={24}
+                      />
+                    )}
+                  </SpecialJobViewMore>
                 )}
-              </SpecialJobViewMore>
-            )}
-          </SpecialJobContentWrapper>
-        </Container>
-      </SpecialJobWrapper>
+              </SpecialJobContentWrapper>
+            </Container>
+          </SpecialJobWrapper>
+        </>
+      )}
     </>
   );
 };
