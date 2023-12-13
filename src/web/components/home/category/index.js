@@ -9,7 +9,7 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
-import { toast } from 'react-toastify';
+import { toastUnimplementFeature } from '@/utils/common';
 
 const Category = () => {
   const router = useRouter();
@@ -21,7 +21,7 @@ const Category = () => {
         <CategoryContent>
           <CardCategory
             className="company"
-            onClick={() => toast.info('Tính năng đang được phát triển!')}
+            onClick={() => toastUnimplementFeature()}
           >
             <CardCategoryImage>
               <img src="/images/classified.png" />
