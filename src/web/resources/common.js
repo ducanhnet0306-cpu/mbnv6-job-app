@@ -28,7 +28,8 @@ export const Resources = {
     listing: '/tim-viec-lam',
     createJobseeker: '/create-jobseeker',
     appliedCandidates: '/dashboard/candidates',
-    personal: '/dashboard/personal'
+    personal: '/dashboard/personal',
+    notify: '/account/notification'
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,

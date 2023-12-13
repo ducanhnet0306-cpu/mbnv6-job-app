@@ -1,6 +1,17 @@
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import Link from 'next/link';
+import { TabItem, TabWrapper } from '@/components/common/notification/style';
+import ModalRemoveNotify from '@/components/common/notification/modal-remove';
+import { useAppContext } from '@/context';
+import { useEffect, useState } from 'react';
+import { storage } from '@/browser/storage';
+import { inboxServices, jobServices } from '@/services';
+import { Constant, Resources } from '@/resources';
+import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/navigation';
+import { Button } from '@/components/common/form';
+import { toast } from 'react-toastify';
 
 export const UserMenuWrapper = styled.div`
   position: absolute;
@@ -344,3 +355,467 @@ export const UserMenuItem = styled.div`
     }
   }
 `;
+
+/**-------------Notify--------------- */
+const NotifyContainer = styled.div`
+  background-color: #fff;
+  margin-bottom: 40px;
+`;
+
+const LoadMore = styled.div`
+  position: absolute;
+  bottom: 0;
+  background-color: #ffffff;
+  width: 100%;
+  text-align: center;
+  padding-top: 7px;
+  border-top: 1px solid #ecedef;
+  height: 40px;
+  cursor: pointer;
+
+  span {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #000000;
+  }
+`;
+
+const TabIds = {
+  notify: 'notify',
+  candidate: 'recruit'
+};
+
+const limit = 5;
+
+export const NotificationHome = ({ setShowMenu }) => {
+  const {
+    state: {
+      user: { authorized, self, unread }
+    },
+    dispatch
+  } = useAppContext();
+
+  const [activeTab, setActiveTab] = useState(TabIds.notify);
+  const [commonInboxes, setCommonInboxes] = useState([]);
+  const [candidateInboxes, setCandidateInboxes] = useState([]);
+  const [itemRemove, setItemRemove] = useState(false);
+  const [hiddenModal, setHiddenModal] = useState(false);
+  const [activeModalRemove, setActiveModalRemove] = useState(false);
+  const [commonInboxesLimit, setCommonInboxesLimit] = useState([]);
+  const [candidateInboxesLimit, setCandidateInboxesLimit] = useState([]);
+
+  /** Effects */
+  useEffect(() => {
+    if (authorized) {
+      getInboxes();
+      getHiddenModalStorage();
+      getUnreads();
+    }
+  }, [authorized]);
+
+  useEffect(() => {
+    if (commonInboxes.length >= limit) {
+      setCommonInboxesLimit(commonInboxes.slice(0, limit));
+    } else {
+      setCommonInboxesLimit(commonInboxes);
+    }
+  }, [commonInboxes]);
+
+  useEffect(() => {
+    if (candidateInboxes.length >= limit) {
+      setCandidateInboxesLimit(candidateInboxes.slice(0, limit));
+    } else {
+      setCandidateInboxesLimit(candidateInboxes);
+    }
+  }, [candidateInboxes]);
+
+  /** Functions */
+  const getInboxes = async () => {
+    const resp = await inboxServices.getInboxesPrivate({ id: self.id });
+    if (resp.success) {
+      const items = resp.data.items || [];
+      setCommonInboxes(
+        items.filter(i => i.code !== Constant.notify.code.candidate)
+      );
+      setCandidateInboxes(
+        items.filter(i => i.code === Constant.notify.code.candidate)
+      );
+    }
+  };
+
+  const getUnreads = async () => {
+    const resp = await jobServices.getUnread();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_UNREAD,
+        payload: { data: resp.data.total }
+      });
+    }
+  };
+
+  const getHiddenModalStorage = () => {
+    setHiddenModal(
+      storage.getCache(Constant.storageKey.hiddenConfirmDeleteInboxModal)
+    );
+  };
+
+  const onSelectTab = tabId => setActiveTab(tabId);
+
+  return (
+    <NotifyContainer>
+      <TabWrapper>
+        <TabItem
+          title="Thông báo"
+          activeTab={activeTab}
+          id={TabIds.notify}
+          onSelect={onSelectTab}
+        />
+        <TabItem
+          title="Ứng viên"
+          activeTab={activeTab}
+          id={TabIds.candidate}
+          onSelect={onSelectTab}
+          unread={unread}
+        />
+      </TabWrapper>
+
+      <TabContent
+        id={TabIds.notify}
+        activeTab={activeTab}
+        items={commonInboxesLimit}
+        needAuthDescription="Những thông tin hoạt động và tin tức mới nhất trên tài khoản của bạn sẽ xuất hiện tại đây."
+        authorized={authorized}
+        hiddenModal={hiddenModal}
+        setActiveModalRemove={setActiveModalRemove}
+        setItemRemove={setItemRemove}
+        onReload={getInboxes}
+      />
+      <TabContent
+        id={TabIds.candidate}
+        activeTab={activeTab}
+        items={candidateInboxesLimit}
+        needAuthDescription="Vui lòng đăng nhập để nhận thông báo"
+        authorized={authorized}
+        hiddenModal={hiddenModal}
+        setActiveModalRemove={setActiveModalRemove}
+        setItemRemove={setItemRemove}
+        setShowMenu={setShowMenu}
+        onReload={getInboxes}
+      />
+
+      {!hiddenModal && (
+        <ModalRemoveNotify
+          isActive={activeModalRemove}
+          setIsActive={setActiveModalRemove}
+          itemRemove={itemRemove}
+          getHiddenModalStorage={getHiddenModalStorage}
+          onReload={getInboxes}
+        />
+      )}
+    </NotifyContainer>
+  );
+};
+
+const EmptyWrapper = styled.div`
+  padding: 48px 0 40px 0;
+  display: flex;
+`;
+
+const EmptyContent = styled.div`
+  margin: auto;
+  width: 336px;
+  height: 314px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  button {
+    width: 240px;
+    height: 40px;
+  }
+`;
+
+const EmptyDescription = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+  width: 294px;
+  height: 74px;
+  margin-bottom: 10px;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #454749;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #454749;
+  }
+`;
+
+const NeedAuthorized = ({ description }) => {
+  const router = useRouter();
+
+  const onLogin = () => {
+    router.push(Resources.mbnPages.login(router.asPath));
+  };
+
+  return (
+    <EmptyWrapper>
+      <EmptyContent>
+        <img alt="noti" src="/images/inbox/empty.png" />
+        <EmptyDescription>
+          <div>
+            <h2>Chưa có thông báo mới.</h2>
+            <p>{description}</p>
+          </div>
+        </EmptyDescription>
+        <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
+          Đăng nhập ngay
+        </Button>
+      </EmptyContent>
+    </EmptyWrapper>
+  );
+};
+
+const Empty = () => (
+  <EmptyWrapper>
+    <EmptyContent>
+      <img alt="noti" src="/images/inbox/empty.png" />
+      <EmptyDescription>
+        <div>
+          <h2>Chưa có thông báo mới</h2>
+        </div>
+      </EmptyDescription>
+    </EmptyContent>
+  </EmptyWrapper>
+);
+
+const NotifyItemWrapper = styled.div`
+  width: 100%;
+  padding: 16px;
+  cursor: pointer;
+  background-color: var(
+    ${props => (props.read ? '--state-white' : '--blue-lightest')}
+  );
+  position: relative;
+`;
+
+const NotifyItemMain = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+const NotifyIconWrapper = styled.div`
+  margin-right: 16px;
+`;
+
+const NotifyIcon = styled.div`
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  position: relative;
+  img {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+`;
+
+const NotifyInfo = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+`;
+
+const NotifyInfoContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  .title {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+  .content {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  span {
+    font-size: 11px;
+    line-height: 14px;
+    color: #717375;
+  }
+`;
+
+const ButtonRemove = styled.button`
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  background: url('/icons/delete-icon.svg') no-repeat center;
+  opacity: 0.6;
+  padding: 12px;
+`;
+
+const NotifyItem = ({
+  item,
+  setItemRemove,
+  hiddenModal,
+  setActiveModal,
+  setShowMenu,
+  onReload
+}) => {
+  const router = useRouter();
+
+  const handleMarkRead = async inbox => {
+    if (item.is_read_only) {
+      if (item.action === Constant.notify.action.openNewTab) {
+        window.open(inbox.target_url);
+      } else {
+        router.push(inbox.target_url);
+      }
+    } else {
+      const resp = await inboxServices.markReadInboxesPrivate(inbox.id);
+      if (resp.success) {
+        onItemActionFired(inbox);
+
+        setTimeout(() => {
+          if (setShowMenu) {
+            setShowMenu(false);
+          }
+        }, 500);
+      }
+    }
+  };
+
+  const onItemActionFired = item => {
+    if (item.action === Constant.notify.action.popup) {
+    } else {
+      router.push(item.target_url ?? '#');
+    }
+  };
+
+  const removeInboxes = async id => {
+    const resp = await inboxServices.deleteInboxesPrivate(id);
+    if (resp.success) {
+      toast.success(resp.data.message);
+      onReload();
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const handleRemove = id => {
+    if (hiddenModal) {
+      removeInboxes(id);
+    } else {
+      setActiveModal(true);
+      setItemRemove(id);
+    }
+  };
+
+  const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
+  const icon = `/images/inbox/${iconName}.png`;
+
+  return (
+    <NotifyItemWrapper read={item.is_read}>
+      <div className="flex-middle">
+        <NotifyItemMain onClick={() => handleMarkRead(item)}>
+          <NotifyIconWrapper>
+            <NotifyIcon>
+              <img src={icon} alt="" />
+            </NotifyIcon>
+          </NotifyIconWrapper>
+          <NotifyInfo>
+            <NotifyInfoContent>
+              <p className="title">{item.type_name}</p>
+              <p
+                dangerouslySetInnerHTML={{ __html: item.subject }}
+                className="content"
+              />
+              <span>{item.created_display}</span>
+            </NotifyInfoContent>
+          </NotifyInfo>
+        </NotifyItemMain>
+
+        {!item.is_read_only && (
+          <ButtonRemove onClick={() => handleRemove(item.id)} />
+        )}
+      </div>
+    </NotifyItemWrapper>
+  );
+};
+
+const TabContentWrapper = styled.div`
+  display: ${props => (props.active ? 'block' : 'none')};
+
+  ${device.down.md`
+    :last-child {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+  }  
+  `}
+`;
+
+const TabContent = ({
+  id,
+  activeTab,
+  items,
+  authorized,
+  needAuthDescription,
+  setItemRemove,
+  hiddenModal,
+  setActiveModalRemove,
+  setShowMenu,
+  onReload
+}) => {
+  const isEmpty = !items || items?.length === 0;
+  const router = useRouter();
+
+  const loadMore = () => {
+    setShowMenu(false);
+    router.push(Resources.pages.notify);
+  };
+
+  return (
+    <TabContentWrapper active={id === activeTab}>
+      {authorized ? (
+        <>
+          {isEmpty ? (
+            <Empty />
+          ) : (
+            <>
+              {items?.map((item, index) => (
+                <NotifyItem
+                  key={index}
+                  item={item}
+                  setItemRemove={setItemRemove}
+                  hiddenModal={hiddenModal}
+                  setActiveModal={setActiveModalRemove}
+                  setShowMenu={setShowMenu}
+                  onReload={onReload}
+                />
+              ))}
+
+              <LoadMore onClick={loadMore}>
+                <span>Xem thêm</span>
+              </LoadMore>
+            </>
+          )}
+        </>
+      ) : (
+        <NeedAuthorized description={needAuthDescription} />
+      )}
+    </TabContentWrapper>
+  );
+};
