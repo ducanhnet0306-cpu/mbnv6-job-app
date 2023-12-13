@@ -1,15 +1,11 @@
 import Link from 'next/link';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { FavoriteClassifiedIcon } from 'components/common';
 import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
-import {
-  getCoverBackgroundColor,
-  getSpecialListingDefaultCover
-} from '@/utils/common';
+import { getSpecialListingDefaultCover } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { useMemo } from 'react';
 
 export const JobContainer = styled.div`
   max-width: 749px;
@@ -772,14 +768,12 @@ const DefaultCoverWrapper = styled.div`
   }
 `;
 
-const DefaultCover = ({ item, jobConfig }) => {
+const DefaultCover = ({ item, jobConfig, bgColor }) => {
   const getJobNames = (job_types = []) =>
     job_types.map(id => getJobName(id)).join(', ');
 
   const getJobName = id =>
     jobConfig?.job_types?.find(i => i.id === id)?.name || '';
-
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   return (
     <DefaultCoverWrapper bgColor={bgColor}>
@@ -1006,7 +1000,12 @@ export const SpecialWrapper = styled.div`
   `}
 `;
 
-export const SpecialJobItem = ({ item, jobConfig, onClick }) => {
+export const SpecialJobItem = ({
+  item,
+  jobConfig,
+  onClick,
+  defaultBgColor
+}) => {
   return (
     <SpecialJobItemWrapper onClick={() => onClick(item)}>
       <SpecialJobBadge>
@@ -1018,7 +1017,11 @@ export const SpecialJobItem = ({ item, jobConfig, onClick }) => {
         {item.covers?.length > 0 ? (
           <img src={item.covers[0]} alt={item.title} />
         ) : (
-          <DefaultCover item={item} jobConfig={jobConfig} />
+          <DefaultCover
+            item={item}
+            jobConfig={jobConfig}
+            bgColor={defaultBgColor}
+          />
         )}
       </SpecialJobCoverContainer>
 

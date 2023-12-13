@@ -118,7 +118,8 @@ export const Loading = styled.div`
 
 export const TimeAndLocation = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 8px 16px;
+  flex-wrap: wrap;
 
   .item {
     display: flex;
@@ -336,10 +337,10 @@ export const ButtonWrapper = styled.div`
   display: flex;
   margin-top: 8px;
   gap: 12px;
+  justify-content: space-between;
 
   button {
     padding: 6px 8px !important;
-    width: fit-content;
 
     span {
       font-weight: 400 !important;

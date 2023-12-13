@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -17,7 +17,11 @@ import {
   SilimarList
 } from './style';
 import { SplitLine } from '@/components/common';
-import { numberWithDots } from '@/utils/common';
+import {
+  bodyOverflow,
+  getCoverBackgroundColor,
+  numberWithDots
+} from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
 import { Constant } from '@/resources';
@@ -44,13 +48,18 @@ const SpecialJob = ({
     }
   } = useAppContext();
 
+  const defaultBgColors = useMemo(() => {
+    const ids = specials.map(item => item.id);
+    return ids.map(() => getCoverBackgroundColor());
+  }, [specials]);
+
   return (
     <>
       {specials?.length > 0 && (
         <>
           <SpecialWrapper>
             <>
-              {specials.map(item => (
+              {specials.map((item, index) => (
                 <Fragment key={item.id}>
                   {!isMobile && showDetail ? (
                     <ShrinkSpecialJobItem
@@ -66,6 +75,7 @@ const SpecialJob = ({
                       jobConfig={jobConfig}
                       onTrackingGA={onTrackingGA}
                       onClick={onClick}
+                      defaultBgColor={defaultBgColors[index]}
                     />
                   )}
                 </Fragment>
@@ -143,6 +153,13 @@ const ListingPosting = ({
   //     }
   //   }
   // }, [filterConfig]);
+
+  useEffect(() => {
+    // Case đóng form ứng tuyển.
+    if (isMobile && detail && !openApply) {
+      bodyOverflow(true);
+    }
+  }, [isMobile, detail, openApply]);
 
   const onClickSpecial = item => {
     if (item.id !== detail?.id) {

@@ -658,13 +658,13 @@ export const ButtonWrapper = styled.div`
   display: flex;
   gap: 8px;
   padding-top: 8px;
+  justify-content: space-between;
 
   ${device.down.lg`
     gap: 12px;
 
     button {
       padding: 6px 8px !important;
-      width: fit-content;
       
       span {
         font-weight: 400 !important;
