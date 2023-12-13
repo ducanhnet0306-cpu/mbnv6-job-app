@@ -191,8 +191,8 @@ const HeadNav = ({ menuConfig, config }) => {
         />
 
         <AddPostingButton onClick={toastUnimplementFeature}>
-          Đăng tin
-          <img src="/icons/post.svg" width="20px" height="20px" />
+          Đăng tin / Tìm ứng viên
+          <img src="/icons/login-icon.svg" width="20px" height="20px" />
         </AddPostingButton>
       </ButtonWrapper>
     </MenuWrapper>

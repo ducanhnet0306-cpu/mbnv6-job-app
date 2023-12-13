@@ -1,42 +1,42 @@
 import Slider from 'react-slick';
-import {
-  ImageReaction,
-  ImageItemWrapper,
-  LikeButton,
-  ShareButton,
-  SliderWrapper,
-  ImageCount
-} from './style';
-import { useState } from 'react';
+import { ImageItemWrapper, SliderWrapper } from './style';
+import { useEffect, useState } from 'react';
 import ZoomBox from './zoom-box';
+import { bodyOverflow } from '@/utils/common';
 
 const slideSettings = {
   dots: false,
   infinite: false,
   speed: 500,
   initialSlide: 0,
-  slidesToShow: 1,
-  slidesToScroll: 1,
+  slidesToShow: 3,
+  slidesToScroll: 3,
   lazyLoad: false,
   autoplay: false,
-  variableWidth: false,
-  swipe: false,
-  arrows: true,
+  variableWidth: true,
+  swipe: true,
+  arrows: false,
   useTransform: true,
   responsive: [
     {
       breakpoint: 992,
       settings: {
-        swipe: false
+        slidesToShow: 1,
+        slidesToScroll: 1
       }
     }
   ]
 };
 
-const ImageSlide = ({ items, onLike, onShare, liked }) => {
-  const [currentSlide, setCurrentSlide] = useState(1);
+const ImageSlide = ({ items }) => {
   const [isZoomImg, setIsZoomImg] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
+
+  useEffect(() => {
+    bodyOverflow(isZoomImg);
+
+    return () => bodyOverflow(false);
+  }, [isZoomImg]);
 
   const handleClickImg = index => {
     setPhotoIndex(index);
@@ -57,23 +57,13 @@ const ImageSlide = ({ items, onLike, onShare, liked }) => {
 
   return (
     <SliderWrapper>
-      <Slider
-        {...slideSettings}
-        beforeChange={(current, next) => setCurrentSlide(next + 1)}
-      >
+      <Slider {...slideSettings}>
         {items?.map((item, index) => (
           <ImageItemWrapper key={item.id} onClick={() => handleClickImg(index)}>
             <img src={item.url} alt="image" />
           </ImageItemWrapper>
         ))}
       </Slider>
-
-      <ImageReaction>
-        <ShareButton onClick={onShare} />
-        <LikeButton onClick={onLike} liked={liked} />
-      </ImageReaction>
-
-      <ImageCount>{`${currentSlide}/${items.length}`}</ImageCount>
 
       {isZoomImg && (
         <ZoomBox

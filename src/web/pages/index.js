@@ -28,6 +28,7 @@ import {
 import { useEffect } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
+import CreateJobseekerHome from '@/components/home/create-jobseeker';
 
 const Home = props => {
   const {
@@ -63,30 +64,27 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="/images/bg-search-desktop.svg"
+        cover="/images/bg-search-desktop.png"
         coverMobile="/images/bg-search-mobile.png"
         citiesConfig={citiesConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={20} />
-
-      <Category />
-
-      <SplitLine heightMobile={15} heightDesktop={20} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
       {banners?.length > 0 && <Banner items={banners} />}
 
-      <SplitLine heightMobile={15} heightDesktop={20} />
-
       <SpecialJob
         title="Việc làm nổi bật"
         data={specialJobs}
         categoryConfig={categoryConfig}
+        jobConfig={jobConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={20} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
+
+      <Category />
 
       {/* <UrgentJob
         title="Tuyển gấp"
@@ -95,16 +93,21 @@ const Home = props => {
         next_total={urgentJobs?.next_total}
       /> */}
 
-      <SplitLine heightMobile={15} heightDesktop={20} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <LatestJob
         title="Việc làm mới nhất"
+        subTitle="Tin đăng có tỉ lệ tìm được việc cao"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
         categoryConfig={categoryConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={20} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
+
+      <CreateJobseekerHome />
+
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       <PotentialCandidate
         title="Ứng viên tiềm năng"
@@ -114,15 +117,15 @@ const Home = props => {
         jobConfig={jobConfig}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={20} />
+      <SplitLine heightMobile={16} heightDesktop={32} />
 
       {/* <Recruiter
-        title="Doanh nghiệp đã được xác thực"
+        title="Doanh nghiệp đang tuyển"
         items={recruiters?.items || []}
         total={recruiters?.total}
       />
 
-      <SplitLine heightMobile={15} heightDesktop={20} /> */}
+      <SplitLine heightMobile={16} heightDesktop={32} /> */}
 
       <SEO data={seo} />
     </>
@@ -165,7 +168,7 @@ Home.getInitialProps = async () => {
   });
   const specialJobTask = getApiResp(classifiedServices.getSpecials, {
     offset: 0,
-    limit: 10,
+    limit: 6,
     category_id: Constant.catId
   });
   const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {

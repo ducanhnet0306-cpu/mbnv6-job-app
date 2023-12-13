@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -9,53 +9,109 @@ import {
   JobContainer,
   SpecialJobWrapper,
   SpecialJobItem,
-  ViewMoreWrapper
+  ViewMoreWrapper,
+  JobListingContainer,
+  JobListing,
+  ShrinkSpecialJobItem,
+  SpecialWrapper,
+  SilimarList
 } from './style';
 import { SplitLine } from '@/components/common';
-import { numberWithDots } from '@/utils/common';
+import {
+  bodyOverflow,
+  getCoverBackgroundColor,
+  numberWithDots
+} from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
 import { Constant } from '@/resources';
+import { useAppContext } from '@/context';
+import { SidebarDetail } from '../sidebar-detail';
+import { classifiedServices, jobServices } from '@/services';
+import { toast } from 'react-toastify';
+import JobApply from '@/components/job-apply';
+import { getDetailListingGA } from '@/utils/ga';
+import { ModalDetail } from '../modal-detail';
 
-export const SpecialJob = ({ specials, categoryConfig, onTrackingGA }) =>
-  specials?.length > 0 && (
+const SpecialJob = ({
+  specials,
+  jobConfig,
+  onTrackingGA,
+  onClick,
+  showDetail,
+  activeItem,
+  categoryConfig
+}) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const defaultBgColors = useMemo(() => {
+    const ids = specials.map(item => item.id);
+    return ids.map(() => getCoverBackgroundColor());
+  }, [specials]);
+
+  return (
     <>
-      <SpecialJobWrapper>
-        {specials.map(item => (
-          <SpecialJobItem
-            key={item.id}
-            item={{ ...item }}
-            categoryConfig={categoryConfig}
-            onTrackingGA={onTrackingGA}
-          />
-        ))}
-      </SpecialJobWrapper>
+      {specials?.length > 0 && (
+        <>
+          <SpecialWrapper>
+            <>
+              {specials.map((item, index) => (
+                <Fragment key={item.id}>
+                  {!isMobile && showDetail ? (
+                    <ShrinkSpecialJobItem
+                      item={{ ...item }}
+                      onTrackingGA={onTrackingGA}
+                      onClick={onClick}
+                      isActive={item.id === activeItem?.id}
+                      categoryConfig={categoryConfig}
+                    />
+                  ) : (
+                    <SpecialJobItem
+                      item={{ ...item }}
+                      jobConfig={jobConfig}
+                      onTrackingGA={onTrackingGA}
+                      onClick={onClick}
+                      defaultBgColor={defaultBgColors[index]}
+                    />
+                  )}
+                </Fragment>
+              ))}
+            </>
+          </SpecialWrapper>
 
-      <SplitLine heightMobile={8} heightDesktop={8} />
+          {isMobile && (
+            <SplitLine heightDesktop={0} heightMobile={8} bgrcolor="#f5f7f9" />
+          )}
+        </>
+      )}
     </>
   );
+};
 
-export const Similar = ({ similars = [], categoryConfig, onTrackingGA }) => {
+const Similar = ({ similars = [], onClickJob, detail }) => {
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
   return (
     <SimilarWrapper>
-      <h2 className="panel-title">Có thể bạn đang tìm</h2>
+      <h2 className="panel-title">Tin đăng tương tự</h2>
 
-      <JobListWrapper>
-        {similars.map((item, index) => (
+      <SilimarList>
+        {similars.map(item => (
           <JobItem
             key={item.id}
             item={item}
             isUrgent={item.is_urgent}
-            hasSplit={index < similars.length - 1}
-            categoryConfig={categoryConfig}
-            onTrackingGA={onTrackingGA}
+            onClick={onClickJob}
             post_listing={Constant.ga.post_list_name.similar}
+            isActive={item.id === detail?.id}
           />
         ))}
-      </JobListWrapper>
+      </SilimarList>
     </SimilarWrapper>
   );
 };
@@ -66,15 +122,28 @@ const ListingPosting = ({
   specials,
   total,
   onViewMore,
-  loading,
+  getMoreLoading,
   filterConfig,
   sortBy,
   onChangeSort,
+  onTrackingGA,
+  jobConfig,
+  setDetail,
+  detail,
   categoryConfig,
-  jobseeker,
-  onTrackingGA
+  citiesConfig
 }) => {
-  const [sorts, setSorts] = useState(SortItems);
+  const {
+    state: {
+      user: { authorized },
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  // const [sorts, setSorts] = useState(SortItems);
+  const [loadingDetail, setLoadingDetail] = useState(false);
+  const [openApply, setOpenApply] = useState(false);
+  const [loadingApply, setLoadingApply] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -85,11 +154,102 @@ const ListingPosting = ({
   //   }
   // }, [filterConfig]);
 
+  useEffect(() => {
+    // Case đóng form ứng tuyển.
+    if (isMobile && detail && !openApply) {
+      bodyOverflow(true);
+    }
+  }, [isMobile, detail, openApply]);
+
+  const onClickSpecial = item => {
+    if (item.id !== detail?.id) {
+      onTrackingGA(item, Constant.ga.post_list_name.special);
+      getDetail(item.id);
+    }
+  };
+
+  const onClickJob = (item, post_listing) => {
+    if (item.id !== detail?.id) {
+      onTrackingGA(item, post_listing);
+      getDetail(item.id);
+    }
+  };
+
+  const getDetail = async id => {
+    setLoadingDetail(true);
+
+    const resp = await classifiedServices.getDetail({ id });
+    if (resp.success) {
+      setDetail(resp.data);
+    } else {
+      toast.error(resp.error.message);
+      setDetail(null);
+    }
+
+    setLoadingDetail(false);
+  };
+
+  const onCloseDetail = () => {
+    setDetail(null);
+  };
+
+  const pushApplyGA = () => {
+    const data = {
+      event: 'click_apply_job',
+      ...getDetailListingGA(detail, categoryConfig)
+    };
+    dataLayer.push(data);
+  };
+
+  const onApply = async () => {
+    pushApplyGA();
+
+    if (!authorized) {
+      setOpenApply(true);
+      return;
+    }
+
+    setLoadingApply(true);
+
+    const checkApplyResp = await jobServices.checkApplied({
+      recruiter_id: detail.user_id,
+      classified_id: detail.id
+    });
+    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+      setOpenApply(true);
+    } else {
+      const msg =
+        checkApplyResp.error.message ||
+        'Bạn đã ứng tuyển tin đăng này trước đó';
+      toast.info(msg);
+    }
+
+    setLoadingApply(false);
+  };
+
+  const pushChatGA = () => {
+    const data = {
+      event: 'click_chat',
+      ...getDetailListingGA(detail, categoryConfig)
+    };
+    dataLayer.push(data);
+  };
+
+  const onClickChat = () => {
+    pushChatGA();
+    openChat();
+  };
+
+  const openChat = () => {
+    window.open(`/chatroom/join/${detail.user_id}-${detail.id}`);
+  };
+
   const nextTotal = total - classifieds.length;
 
   return (
-    <JobContainer>
-      {/* <SortByWrapper>
+    <JobListingContainer>
+      <JobListing showDetail={!!detail}>
+        {/* <SortByWrapper>
         <span>Lọc tin theo:</span>
         <SortByRadioWrapper>
           {sorts.map(s => (
@@ -105,41 +265,80 @@ const ListingPosting = ({
         </SortByRadioWrapper>
       </SortByWrapper> */}
 
-      <SpecialJob
-        specials={specials}
-        categoryConfig={categoryConfig}
-        onTrackingGA={onTrackingGA}
-      />
+        <SpecialJob
+          specials={specials}
+          jobConfig={jobConfig}
+          onTrackingGA={onTrackingGA}
+          onClick={onClickSpecial}
+          showDetail={!!detail}
+          activeItem={detail}
+          categoryConfig={categoryConfig}
+        />
 
-      <JobListWrapper>
-        {classifieds?.map(item => (
-          <JobItem
-            key={item.id}
-            item={item}
-            isUrgent={item.is_urgent}
-            hasSplit
-            categoryConfig={categoryConfig}
-            onTrackingGA={onTrackingGA}
-            post_listing={Constant.ga.post_list_name.listing}
-          />
-        ))}
+        {classifieds.length > 0 && (
+          <JobListWrapper>
+            {classifieds?.map(item => (
+              <JobItem
+                key={item.id}
+                item={item}
+                isUrgent={item.is_urgent}
+                onClick={onClickJob}
+                post_listing={Constant.ga.post_list_name.listing}
+                isActive={item.id === detail?.id}
+              />
+            ))}
 
-        {nextTotal > 0 && (
-          <ViewMoreWrapper>
-            <ViewMoreButton onClick={onViewMore} disabled={loading}>
-              {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-              {!loading && <img src="/icons/arrow-down-blue.svg" />}
-            </ViewMoreButton>
-          </ViewMoreWrapper>
+            {nextTotal > 0 && (
+              <ViewMoreWrapper>
+                <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
+                  {`Xem thêm ${numberWithDots(nextTotal)} tin`}
+                  {!getMoreLoading && <img src="/icons/arrow-down-blue.svg" />}
+                </ViewMoreButton>
+              </ViewMoreWrapper>
+            )}
+          </JobListWrapper>
         )}
-      </JobListWrapper>
 
-      <Similar
-        similars={similars}
-        categoryConfig={categoryConfig}
-        onTrackingGA={onTrackingGA}
-      />
-    </JobContainer>
+        {classifieds.length > 0 && similars.length > 0 && (
+          <SplitLine heightDesktop={32} heightMobile={24} />
+        )}
+
+        <Similar similars={similars} onClickJob={onClickJob} detail={detail} />
+      </JobListing>
+
+      {!isMobile && detail && (
+        <SidebarDetail
+          detail={detail}
+          loadingDetail={loadingDetail}
+          onClose={onCloseDetail}
+          onApply={onApply}
+          onChat={onClickChat}
+          categoryConfig={categoryConfig}
+          loadingApply={loadingApply}
+        />
+      )}
+
+      {isMobile && detail && (
+        <ModalDetail
+          detail={detail}
+          loadingDetail={loadingDetail}
+          onClose={onCloseDetail}
+          onApply={onApply}
+          onChat={onClickChat}
+          categoryConfig={categoryConfig}
+          loadingApply={loadingApply}
+        />
+      )}
+
+      {openApply && (
+        <JobApply
+          setActive={setOpenApply}
+          detail={detail}
+          categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
+        />
+      )}
+    </JobListingContainer>
   );
 };
 

@@ -109,6 +109,16 @@ export const getListingCover = (item, categoryConfig = {}) => {
   return { imgSrc, position, hasImg };
 };
 
+export const getSpecialListingDefaultCover = (item, categoryConfig = {}) => {
+  let position = null;
+
+  const catId =
+    item.job_types?.length > 0 ? item.job_types[0] : item.subcategory_id;
+  position = categoryConfig[catId]?.pos;
+
+  return position;
+};
+
 /** Chỉ lấy những key liên quan job. */
 export const getClassifiedProperties = (src, remove) => {
   let temp = {};
@@ -362,4 +372,25 @@ export const getCandidateLocationDetail = (locations = [], citiesConfig) => {
 //** Format date with date-fns */
 export const formatDate = (date, typeFormat) => {
   return format(new Date(date), typeFormat);
+};
+
+export function getRandomInt(min, max) {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min) + min);
+}
+
+const backgrounds = [
+  '#E97293',
+  '#ED6F67',
+  '#F49755',
+  '#F7B64B',
+  '#56B786',
+  '#2ECBBE',
+  '#62B7ED',
+  '#8384E3'
+];
+export const getCoverBackgroundColor = () => {
+  const random = getRandomInt(0, backgrounds.length - 1);
+  return backgrounds[random];
 };

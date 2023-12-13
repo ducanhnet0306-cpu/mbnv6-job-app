@@ -47,7 +47,7 @@ const MenuMobileItemWrapper = styled.li`
 
   &.activeMenu {
     span {
-      color: var(--default);
+      color: #02296a;
     }
   }
 
@@ -85,6 +85,15 @@ const Icon = styled.span`
   height: 20px;
   background: url(${props => mobileIconDefault(props.icon, props.active)})
     no-repeat center;
+
+  ${props =>
+    props.active &&
+    `
+    background-color: #02296A1A;
+    width: 60px;
+    height: 30px;
+    border-radius: 16px;
+  `}
 `;
 
 const NotiNum = styled.div`

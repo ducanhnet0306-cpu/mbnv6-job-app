@@ -4,7 +4,8 @@ import { styled } from 'styled-components';
 export const BannerWrapper = styled.div``;
 
 export const SlideWrapper = styled.div`
-  height: 250px;
+  height: 300px;
+
   .slick-list {
     border-radius: 16px;
     overflow: hidden;
@@ -18,8 +19,8 @@ export const SlideWrapper = styled.div`
 `;
 
 export const BannerItem = styled.div`
-  height: 250px;
-  width: 990px !important;
+  height: 300px;
+  width: 1136px !important;
 
   img {
     width: 100%;
