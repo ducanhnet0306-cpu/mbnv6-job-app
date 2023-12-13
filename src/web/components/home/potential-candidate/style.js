@@ -337,7 +337,7 @@ export const PotentialCandidateItem = ({ item, jobTypes }) => {
   const candidateStatus = getCandidateStatus(item.is_ready);
 
   const name = item.full_name.split(' ');
-  //Lấy ký tự cuối của Tên (name.length - 1)
+  //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name[name.length - 1].charAt(0);
 
   const bgColor = useMemo(() => getCoverBackgroundColor(), []);
