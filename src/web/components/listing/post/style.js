@@ -259,12 +259,14 @@ export const JobItem = ({
         <JobCompany>
           {item.job_company_name ? (
             <>
-              <img
-                src={item.job_company_avatar}
-                alt="Company avatar"
-                width={32}
-                height={32}
-              />
+              {item.job_company_avatar && (
+                <img
+                  src={item.job_company_avatar}
+                  alt="Company avatar"
+                  width={32}
+                  height={32}
+                />
+              )}
               <span>{item.job_company_name}</span>
             </>
           ) : (
