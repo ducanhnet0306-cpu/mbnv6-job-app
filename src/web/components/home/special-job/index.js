@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
-import { Container } from '@/components/common';
+import { Container, SplitLine } from '@/components/common';
 
 const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
   const [loading, setLoading] = useState(false);
