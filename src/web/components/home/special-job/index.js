@@ -8,13 +8,11 @@ import {
   SpecialJobWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { Container } from '@/components/common';
-
-const limit = 6;
 
 const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
   const [loading, setLoading] = useState(false);
@@ -30,7 +28,7 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
 
     const resp = await classifiedServices.getSpecials({
       offset: specialJobs.items.length,
-      limit: 10,
+      limit: 6,
       category_id: Constant.catId
     });
     if (resp.success) {
