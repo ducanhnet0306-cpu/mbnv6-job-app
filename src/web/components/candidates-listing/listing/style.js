@@ -5,6 +5,7 @@ import { device, size } from '@/styles/break-points';
 import {
   getCandidateStatus,
   getCandidatesLocation,
+  numberWithDots,
   toVnDate
 } from '@/utils/common';
 import styled from 'styled-components';
@@ -347,7 +348,7 @@ const UpdatedAndView = ({ updated, view }) => (
 
     <Item>
       <img alt="updated" src="/icons/eye-fill.svg" />
-      <span>{view || 0} lượt xem</span>
+      <span>{numberWithDots(view || 0)} lượt xem</span>
     </Item>
   </LocationAndUpdatedWrapper>
 );

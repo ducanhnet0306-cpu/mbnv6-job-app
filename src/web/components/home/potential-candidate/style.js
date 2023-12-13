@@ -4,6 +4,7 @@ import { device, size } from '@/styles/break-points';
 import {
   getCandidateStatus,
   getCoverBackgroundColor,
+  numberWithDots,
   toVnDate
 } from '@/utils/common';
 import Link from 'next/link';
@@ -269,7 +270,7 @@ const UpdatedAndView = ({ updated, view }) => (
   <LocationAndUpdatedWrapper>
     <Item>
       <img alt="updated" src="/icons/eye-fill.svg" />
-      <span className="name">{view || 0} lượt xem</span>
+      <span className="name">{numberWithDots(view || 0)} lượt xem</span>
     </Item>
 
     {updated && (
