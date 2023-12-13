@@ -3,18 +3,27 @@ import {
   LatestJobListWrapper,
   LatestJobList,
   LatestJobTitle,
-  LatestJobWrapper
+  LatestJobWrapper,
+  LatestJobSubTitle,
+  LatestJobTitleWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
-import CommonJobItem from '@/components/common/common-job-item';
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 import { getSelectJobGA } from '@/utils/ga';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
+import CommonJobItemHome from '@/components/common/common-job-item-home';
+import { useAppContext } from '@/context';
 
-const LatestJob = ({ title, items, total, categoryConfig }) => {
+const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
   const router = useRouter();
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const nextTotal = total - items.length;
 
@@ -34,16 +43,20 @@ const LatestJob = ({ title, items, total, categoryConfig }) => {
     <Container>
       <LatestJobWrapper>
         <LatestJobListWrapper>
-          <LatestJobTitle>{title}</LatestJobTitle>
-          <LineHR />
+          <LatestJobTitleWrapper>
+            <LatestJobTitle>
+              <span>{title}</span> <img src="/icons/lightning.svg" />
+            </LatestJobTitle>
+            <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>
+          </LatestJobTitleWrapper>
+
+          {!isMobile && <LineHR />}
 
           <LatestJobList>
             {items.map(item => (
-              <CommonJobItem
+              <CommonJobItemHome
                 key={item.id}
                 item={item}
-                hasSplit
-                categoryConfig={categoryConfig}
                 onTrackingGA={onClickItem}
                 post_listing={Constant.ga.post_list_name.latest}
               />

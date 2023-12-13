@@ -28,9 +28,11 @@ const mediumCss = css`
 
 const smallCss = css`
   height: 24px;
-  padding: 3px 12px;
+  padding: 3px 8px;
   font-size: 12px;
   line-height: 18px;
+  border-radius: 6px;
+  gap: 4px;
 
   img {
     width: 16px;

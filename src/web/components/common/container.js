@@ -8,7 +8,7 @@ export const Container = styled.div`
   padding: 0;
 
   ${device.up.lg`
-    max-width: 990px;
+    max-width: 1136px;
   `};
 `;
 const ContainerWrapper = ({ children }) => {

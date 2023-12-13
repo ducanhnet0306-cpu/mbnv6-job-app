@@ -11,7 +11,7 @@ import {
 } from './style';
 import { Constant } from '@/resources';
 import ClassifiedNote from './note';
-import ListingPosting, { Similar } from './post';
+import ListingPosting from './post';
 import ListingQuickLink from './quicklink';
 import SEO from '../common/seo';
 import ListingTag from './tag';
@@ -33,6 +33,7 @@ import PropTypes from 'prop-types';
 import { Jobseeker } from './jobseeker';
 import { useAppContext } from '@/context';
 import { getSelectJobGA } from '@/utils/ga';
+import { SidebarDetail } from './sidebar-detail';
 
 const propTypes = {
   /** Filter values. */
@@ -128,6 +129,7 @@ const ListingBase = props => {
   );
 
   const [loading, setLoading] = useState(false);
+  const [detail, setDetail] = useState(null);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -260,6 +262,7 @@ const ListingBase = props => {
   };
 
   const onFilterChanged = async filter => {
+    setDetail(null);
     setFilters(filter);
 
     if (filter.tag_id) {
@@ -303,12 +306,12 @@ const ListingBase = props => {
     onFilterChanged({ ...filters, sort: sortBy });
   };
 
-  const empty = classifiedList.items.length === 0;
-
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({ ...data, post_listing });
   };
+
+  const empty = classifiedList.items.length === 0;
 
   return (
     <>
@@ -334,64 +337,57 @@ const ListingBase = props => {
         </ListingTitleWrapper>
 
         <ListingContent>
-          <ListingMain>
+          <ListingMain showDetail={!!detail}>
             {showTags && <ListingTag items={currentFilterValues.tags} />}
 
             {showLinks && <ListingLink items={currentFilterValues.links} />}
 
-            {empty ? (
-              <>
-                <ClassifiedNote status="empty" />
-                <Similar
-                  similars={classifiedList.similars}
-                  categoryConfig={categoryConfig}
-                  onTrackingGA={onTrackingGA}
-                />
-              </>
-            ) : (
-              <>
-                {isMobile && (
-                  <Jobseeker
-                    jobseeker={jobseeker}
-                    authorized={authorized}
-                    self={self}
-                    citiesConfig={citiesConfig}
-                    jobConfig={jobConfig}
-                  />
-                )}
-
-                <ListingPosting
-                  classifieds={classifiedList.items}
-                  similars={classifiedList.similars}
-                  total={classifiedList.total}
-                  specials={specialList.items}
-                  onViewMore={onViewMore}
-                  loading={loading}
-                  sortBy={
-                    currentFilterValues?.filters[Constant.filters.field.sort] ||
-                    0
-                  }
-                  filterConfig={filterConfig}
-                  onChangeSort={onChangeSort}
-                  categoryConfig={categoryConfig}
-                  jobseeker={jobseeker}
-                  onTrackingGA={onTrackingGA}
-                />
-              </>
+            {isMobile && (
+              <Jobseeker
+                jobseeker={jobseeker}
+                authorized={authorized}
+                self={self}
+                citiesConfig={citiesConfig}
+                jobConfig={jobConfig}
+              />
             )}
+
+            {empty && <ClassifiedNote status="empty" />}
+
+            <ListingPosting
+              classifieds={classifiedList.items}
+              similars={classifiedList.similars}
+              total={classifiedList.total}
+              specials={specialList.items}
+              onViewMore={onViewMore}
+              getMoreLoading={loading}
+              sortBy={
+                currentFilterValues?.filters[Constant.filters.field.sort] || 0
+              }
+              filterConfig={filterConfig}
+              onChangeSort={onChangeSort}
+              jobConfig={jobConfig}
+              onTrackingGA={onTrackingGA}
+              detail={detail}
+              setDetail={setDetail}
+              categoryConfig={categoryConfig}
+              citiesConfig={citiesConfig}
+            />
           </ListingMain>
 
-          <ListingSidebar>
-            <Jobseeker
-              jobseeker={jobseeker}
-              authorized={authorized}
-              self={self}
-              citiesConfig={citiesConfig}
-              jobConfig={jobConfig}
-            />
+          {!detail && (
+            <ListingSidebar>
+              <Jobseeker
+                jobseeker={jobseeker}
+                authorized={authorized}
+                self={self}
+                citiesConfig={citiesConfig}
+                jobConfig={jobConfig}
+              />
 
-            <ListingQuickLink quicklink={quickLinks} />
-          </ListingSidebar>
+              <ListingQuickLink quicklink={quickLinks} />
+            </ListingSidebar>
+          )}
         </ListingContent>
 
         <SplitLine heightMobile={12} heightDesktop={22} />

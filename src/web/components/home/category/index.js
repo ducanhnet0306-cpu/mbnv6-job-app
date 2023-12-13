@@ -1,60 +1,75 @@
 import { Container } from 'components/common';
-import { CardCategory, CategoryWrapper } from './style';
-import Link from 'next/link';
+import {
+  CardCategory,
+  CardCategoryContent,
+  CardCategoryImage,
+  CategoryContent,
+  CategoryTitle,
+  CategoryWrapper
+} from './style';
 import { Resources } from '@/resources';
-import { toast } from 'react-toastify';
+import { useRouter } from 'next/navigation';
+import { toastUnimplementFeature } from '@/utils/common';
 
 const Category = () => {
+  const router = useRouter();
   return (
     <Container>
       <CategoryWrapper>
-        <Link href={Resources.pages.listing}>
-          <CardCategory className="job">
-            <div className="icon-background" />
-            <img src="/icons/category-3.svg" alt="Việc làm đang tuyển" />
-            <span>
-              Việc làm <br />
-              đang tuyển
-            </span>
-          </CardCategory>
-        </Link>
+        <CategoryTitle>Dành cho nhà tuyển dụng</CategoryTitle>
 
-        <Link href={Resources.pages.candidates}>
-          <CardCategory className="candidate">
-            <div className="icon-background" />
-            <img src="/icons/ho-so-ung-vien.svg" alt="Hồ sơ ứng viên" />
-            <span>
-              Hồ sơ
-              <br />
-              ứng viên
-            </span>
-          </CardCategory>
-        </Link>
+        <CategoryContent>
+          <CardCategory
+            className="company"
+            onClick={() => toastUnimplementFeature()}
+          >
+            <CardCategoryImage>
+              <img src="/images/classified.png" />
+            </CardCategoryImage>
 
-        {/* <Link href={Resources.pages.recruiters}>
-          <CardCategory className="company">
-            <div className="icon-background" />
-            <img src="/icons/thong-tin-doanh-nghiep.svg" />
-            <span>
-              Thông tin
-              <br /> doanh nghiệp
-            </span>
+            <CardCategoryContent>
+              <span className="title">Đăng tin & quản lý đăng tin</span>
+              <span className="sub-title">
+                Đăng tin để tiếp cận hơn <b>1m+</b> ứng viên tiềm năng. <br />{' '}
+                Xem và thống kê hiệu quả trực quan
+              </span>
+            </CardCategoryContent>
           </CardCategory>
-        </Link> */}
 
-        <div onClick={() => toast.info('Tính năng đang được phát triển')}>
-          <CardCategory className="company">
-            <div className="icon-background" />
-            <img
-              src="/icons/thong-tin-doanh-nghiep.svg"
-              alt="Thông tin doanh nghiệp"
-            />
-            <span>
-              Thông tin
-              <br /> doanh nghiệp
-            </span>
+          <CardCategory
+            className="job"
+            onClick={() => router.push(Resources.pages.candidates)}
+          >
+            <CardCategoryImage>
+              <img src="/images/find-jobseeker.png" />
+            </CardCategoryImage>
+
+            <CardCategoryContent>
+              <span className="title">Tìm kiếm ứng viên</span>
+              <span className="sub-title">
+                Chủ động tìm kiếm ứng viên từ kho hồ sơ với <b>50.000+</b> hồ sơ
+                chất lượng cao
+              </span>
+            </CardCategoryContent>
           </CardCategory>
-        </div>
+
+          <CardCategory
+            className="candidate"
+            onClick={() => router.push(Resources.pages.appliedCandidates)}
+          >
+            <CardCategoryImage>
+              <img src="/images/manage-jobseeker.png" />
+            </CardCategoryImage>
+
+            <CardCategoryContent>
+              <span className="title">Quản lý ứng viên</span>
+              <span className="sub-title">
+                Xem lại hồ sơ ứng viên đã mua/ứng tuyển. Đặt trạng thái hồ sơ để
+                phân loại hồ sơ
+              </span>
+            </CardCategoryContent>
+          </CardCategory>
+        </CategoryContent>
       </CategoryWrapper>
     </Container>
   );

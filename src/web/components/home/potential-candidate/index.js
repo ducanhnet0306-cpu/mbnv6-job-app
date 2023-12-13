@@ -11,6 +11,7 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
+import { useAppContext } from '@/context';
 
 const PotentialCandidate = ({
   title,
@@ -20,6 +21,11 @@ const PotentialCandidate = ({
   jobConfig
 }) => {
   const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const nextTotal = total - items.length;
 
@@ -32,7 +38,8 @@ const PotentialCandidate = ({
       <PotentialCandidateWrapper>
         <PotentialCandidateListWrapper>
           <PotentialCandidateTitle>{title}</PotentialCandidateTitle>
-          <LineHR />
+
+          {!isMobile && <LineHR />}
 
           <PotentialCandidateList>
             {items?.map(item => (

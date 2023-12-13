@@ -14,25 +14,39 @@ export const QuickJobContainer = styled.div`
   .slick-track {
     display: flex;
     gap: 8px;
+    padding: 0 16px;
   }
 
   ${device.down.lg`
     .slick-track {
-      padding: 0 16px;
+      padding: 0 12px;
     }
 
     border-radius: 0;
+    padding: 16px 12px;
   `}
 `;
 
-export const QuickJobTitle = styled.h2`
+export const QuickJobTitle = styled.div`
+  display: flex;
+  gap: 10px;
+  align-items: center;
   padding: 0 16px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 27px;
+
+  span {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+
+    ${device.down.md`
+      font-size: 18px;
+      line-height: 27px;
+    `}
+  }
 
   ${device.down.lg`
-    padding: 0 8px;
+    padding: 0;
+    gap: 8px;
   `}
 `;
 

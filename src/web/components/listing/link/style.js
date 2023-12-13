@@ -6,10 +6,13 @@ import { styled } from 'styled-components';
 export const ListingLinkWrapper = styled.div`
   border-radius: 8px 8px 2px 2px;
   background-color: #fff;
-  height: 216px;
 
   .slick-slider {
-    padding: 16px 0;
+    padding: 16px 0 40px;
+
+    .slick-list {
+      padding: 8px 24px;
+    }
 
     button.slick-arrow {
       width: 32px;
@@ -37,20 +40,28 @@ export const ListingLinkWrapper = styled.div`
     height: 100%;
 
     .slick-slider {
-      padding: 16px 0 34px 0;
+      padding: 0;
+      padding-bottom: 36px;
+
+      .slick-list {
+        padding: 0 8px;
+      }
 
       .slick-slide {
-        padding: 0 4px;
-
         > div {
+          min-height: 112px;
           display: flex;
           //** TODO: Chỉnh gap theo width của tổng item để full content khi ở mobile */
-          gap: calc((100% - (4 * 82px)) / 3);
+          gap: calc((100% - (4 * 80px) - 16px) / 3);
 
           &:nth-child(2) {
             margin-top: 8px;
           }
         }
+      }
+
+      .slick-dots {
+        bottom: 12px;
       }
     }
   }
@@ -66,6 +77,7 @@ const ListingLinkItemWrapper = styled(Link)`
   line-height: 24px;
   color: #212325;
   text-align: center;
+  margin-right: 8px;
 
   &:hover {
     span {
@@ -74,7 +86,9 @@ const ListingLinkItemWrapper = styled(Link)`
   }
 
   ${device.down.lg`
-    width: 82px;
+    padding: 8px 0;
+    width: 80px;
+    margin: 0;
   `}
 `;
 
@@ -83,7 +97,6 @@ const BackgroundImage = styled.div`
   background-color: transparent;
   border-radius: 12px;
   border: 1px solid var(--cement-lighter);
-  margin-bottom: 8px;
   background-origin: content-box;
   background-position: ${props => props.position};
 
@@ -98,8 +111,8 @@ const BackgroundImage = styled.div`
 
   ${props => {
     return device.down.lg(`
-    width: 56px !important;
-    height: 56px !important;
+    width: 48px !important;
+    height: 48px !important;
     padding: 5px;
     background-image: url('${Resources.images.staticUrl}/images/category-mobile.png');
   `);
