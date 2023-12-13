@@ -8,7 +8,8 @@ import {
   AddPostingButton,
   UserMenuWrapper,
   DropdownWrapper,
-  NotifyWrapper
+  NotifyWrapper,
+  NotificationHome
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -16,7 +17,6 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import Notification from '@/components/common/notification';
 import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
@@ -109,7 +109,7 @@ const TopbarNotification = () => {
       {showMenu && (
         <NotifyWrapper ref={ref}>
           <div className="scroll">
-            <Notification setShowMenu={setShowMenu} />
+            <NotificationHome setShowMenu={setShowMenu} />
           </div>
         </NotifyWrapper>
       )}
