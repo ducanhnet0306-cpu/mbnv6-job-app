@@ -149,8 +149,7 @@ Home.config = {
     header: {
       main: true,
       mobile: true,
-      showSearch: false,
-      showChat: true
+      showSearch: false
     },
     footer: true,
     onTop: false

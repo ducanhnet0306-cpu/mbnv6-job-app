@@ -19,7 +19,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
         onClick={onBack}
       />
 
-      <Logo config={config} />
+      <Logo />
 
       <span />
 

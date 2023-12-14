@@ -36,8 +36,7 @@ export const defaultLayout = {
     header: {
       main: false,
       mobile: false,
-      showSearch: false,
-      showChat: true
+      showSearch: false
     },
     footer: false,
     onTop: false

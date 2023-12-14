@@ -48,7 +48,7 @@ export const SearchInput = styled.div`
 
   ${device.down.md`
     padding: 3px 6px;
-    width: 240px;
+    width: 92px;
 
     .search-icon {
       display: none;
