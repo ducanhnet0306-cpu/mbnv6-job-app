@@ -472,13 +472,18 @@ export const JobBodyWrapper = styled.div`
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   background-color: #fff;
 
   ${device.down.lg`
     padding: 16px 16px 24px;
-    gap: 24px;
   `}
+`;
+
+export const JobBodyMain = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 `;
 
 export const ParameterWrapper = styled.div`
@@ -676,37 +681,61 @@ export const ButtonWrapper = styled.div`
 
 export const NoteService = styled.div`
   width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background-color: #dadcdf;
-  margin-bottom: 16px;
+  background-color: #ecedef;
   padding: 12px;
-  border-radius: 8px;
 
-  div {
-    width: 100%;
-    p {
-      white-space: nowrap;
-      ${device.down.md`
-        font-size: 12px !important;
+  .desktop-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    img {
+      width: 64px;
+      height: 64px;
+
+      ${device.down.lg`
+        width: 40px;
+        height: 40px;
+      `}
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      p.title {
+        color: #000000;
+        font-size: 14px;
+        line-height: 21px;
+        font-weight: 700;
+
+        .service-end {
+          color: #b31312;
+        }
+      }
+
+      ${device.down.lg`
+        p.title {
+          line-height: 18px;
+          font-size: 12px;
+        }
       `}
     }
   }
 
-  img {
-    width: 80px;
-    height: 80px;
+  .sub-title {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #000000;
 
-    ${device.down.md`
-      width: 48px;
-      height: 48px;
-    `}
+    &.mobile-only {
+      margin-top: 4px;
+    }
   }
 
   ${device.down.md`
-    border-radius: 0px;
-    gap: 4px;
-    padding: 8px;
+    border-radius: 8px;
   `}
 `;

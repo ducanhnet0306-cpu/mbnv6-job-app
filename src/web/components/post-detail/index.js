@@ -22,9 +22,15 @@ import {
   Divider,
   DetailBlock,
   DetailCompany,
-  JobHeaderInfo
+  JobHeaderInfo,
+  JobBodyMain
 } from './style';
-import { copyPhone, toVnDate, toastUnimplementFeature } from '@/utils/common';
+import {
+  copyPhone,
+  formatDate,
+  toVnDate,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
 import { useAppContext } from '@/context';
 import {
@@ -35,6 +41,7 @@ import { getDetailListingGA } from '@/utils/ga';
 import { classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
+import { Constant } from '@/resources';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -233,13 +240,6 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
   return (
     <Container>
-      {detail.message && (
-        <NoteService>
-          <img src="/images/timetable.png" />
-          <div dangerouslySetInnerHTML={{ __html: detail.message }}></div>
-        </NoteService>
-      )}
-
       <PostInfoWrapper>
         <MainInfo>
           <JobHeaderWrapper>
@@ -318,88 +318,119 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
           </JobHeaderWrapper>
 
           <JobBodyWrapper>
-            <ParameterWrapper>
-              <h1>Thông tin cơ bản</h1>
+            {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
+            {detail.message && (
+              <NoteService>
+                <div className="desktop-wrapper">
+                  <img src="/images/timetable.png" alt="" />
+                  <div>
+                    <p className="title">
+                      Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
+                      <span className="service-end">
+                        {formatDate(
+                          detail.service_end,
+                          Constant.dateFormat.serviceExpired
+                        )}
+                        .
+                      </span>
+                    </p>
 
-              <ParameterListWrapper>
-                <ParameterList>
-                  {leftParams?.map((item, index) => (
-                    <ParameterItem key={index}>
-                      <span className="label">{item.label}</span>
-                      <span className="value">{item.value}</span>
-                    </ParameterItem>
-                  ))}
-                </ParameterList>
+                    <p className="sub-title pc-only">
+                      Có thể việc làm này đã không còn tuyển dụng.
+                    </p>
+                  </div>
+                </div>
 
-                <ParameterList>
-                  {rightParams?.map((item, index) => (
-                    <ParameterItem key={index}>
-                      <span className="label">{item.label}</span>
-                      <span className="value">{item.value}</span>
-                    </ParameterItem>
-                  ))}
-                </ParameterList>
-              </ParameterListWrapper>
-            </ParameterWrapper>
-
-            <Divider />
-
-            <JobDescription>
-              <h3 className="title">Mô tả công việc</h3>
-              <JobDescriptionContent
-                dangerouslySetInnerHTML={{ __html: detail.body }}
-                ref={detectPhone}
-              />
-            </JobDescription>
-
-            {detail.job_skills && (
-              <>
-                <Divider />
-                <DetailBlock>
-                  <h3 className="title">Yêu cầu ứng viên</h3>
-                  <JobDescriptionContent
-                    dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-                  />
-                </DetailBlock>
-              </>
+                <p className="sub-title mobile-only">
+                  Có thể việc làm này đã không còn tuyển dụng.
+                </p>
+              </NoteService>
             )}
 
-            {detail.job_benefits && (
-              <>
-                <Divider />
-                <DetailBlock>
-                  <h3 className="title">Quyền lợi</h3>
-                  <JobDescriptionContent
-                    dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-                  />
-                </DetailBlock>
-              </>
-            )}
+            <JobBodyMain>
+              <ParameterWrapper>
+                <h1>Thông tin cơ bản</h1>
 
-            {detail.images?.length > 0 && (
-              <>
-                <Divider />
-                <DetailBlock>
-                  <h3 className="title">Mô tả nơi làm việc</h3>
-                  <ImageSlide items={detail.images} />
-                </DetailBlock>
-              </>
-            )}
+                <ParameterListWrapper>
+                  <ParameterList>
+                    {leftParams?.map((item, index) => (
+                      <ParameterItem key={index}>
+                        <span className="label">{item.label}</span>
+                        <span className="value">{item.value}</span>
+                      </ParameterItem>
+                    ))}
+                  </ParameterList>
 
-            <ButtonWrapper>
-              <Button onClick={onLike} mobileSize="medium">
-                <img alt="save" src="/icons/favorite.svg" />
-                <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
-              </Button>
-              <Button onClick={onShare} mobileSize="medium">
-                <img alt="share" src="/icons/share-arrow.svg" />
-                <span>Chia sẻ</span>
-              </Button>
-              <Button onClick={onReport} mobileSize="medium">
-                <img alt="report" src="/icons/report.svg" />
-                <span>Báo vi phạm</span>
-              </Button>
-            </ButtonWrapper>
+                  <ParameterList>
+                    {rightParams?.map((item, index) => (
+                      <ParameterItem key={index}>
+                        <span className="label">{item.label}</span>
+                        <span className="value">{item.value}</span>
+                      </ParameterItem>
+                    ))}
+                  </ParameterList>
+                </ParameterListWrapper>
+              </ParameterWrapper>
+
+              <Divider />
+
+              <JobDescription>
+                <h3 className="title">Mô tả công việc</h3>
+                <JobDescriptionContent
+                  dangerouslySetInnerHTML={{ __html: detail.body }}
+                  ref={detectPhone}
+                />
+              </JobDescription>
+
+              {detail.job_skills && (
+                <>
+                  <Divider />
+                  <DetailBlock>
+                    <h3 className="title">Yêu cầu ứng viên</h3>
+                    <JobDescriptionContent
+                      dangerouslySetInnerHTML={{ __html: detail.job_skills }}
+                    />
+                  </DetailBlock>
+                </>
+              )}
+
+              {detail.job_benefits && (
+                <>
+                  <Divider />
+                  <DetailBlock>
+                    <h3 className="title">Quyền lợi</h3>
+                    <JobDescriptionContent
+                      dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
+                    />
+                  </DetailBlock>
+                </>
+              )}
+
+              {detail.images?.length > 0 && (
+                <>
+                  <Divider />
+                  <DetailBlock>
+                    <h3 className="title">Mô tả nơi làm việc</h3>
+                    <ImageSlide items={detail.images} />
+                  </DetailBlock>
+                </>
+              )}
+
+              <ButtonWrapper>
+                <Button onClick={onLike} mobileSize="medium">
+                  <img alt="save" src="/icons/favorite.svg" />
+                  <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
+                </Button>
+                <Button onClick={onShare} mobileSize="medium">
+                  <img alt="share" src="/icons/share-arrow.svg" />
+                  <span>Chia sẻ</span>
+                </Button>
+                <Button onClick={onReport} mobileSize="medium">
+                  <img alt="report" src="/icons/report.svg" />
+                  <span>Báo vi phạm</span>
+                </Button>
+              </ButtonWrapper>
+            </JobBodyMain>
           </JobBodyWrapper>
         </MainInfo>
 

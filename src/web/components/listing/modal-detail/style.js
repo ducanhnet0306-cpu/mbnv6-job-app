@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
 export const Backdrop = styled.div`
@@ -174,8 +175,75 @@ export const Buttons = styled.div`
 export const DetailBody = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   padding: 0 16px 24px;
+`;
+
+export const DetailBodyMain = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+`;
+
+export const NoteService = styled.div`
+  width: 100%;
+  background-color: #ecedef;
+  padding: 12px;
+
+  .desktop-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    img {
+      width: 64px;
+      height: 64px;
+
+      ${device.down.lg`
+        width: 40px;
+        height: 40px;
+      `}
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      p.title {
+        color: #000000;
+        font-size: 14px;
+        line-height: 21px;
+        font-weight: 700;
+
+        .service-end {
+          color: #b31312;
+        }
+      }
+
+      ${device.down.lg`
+        p.title {
+          line-height: 18px;
+          font-size: 12px;
+        }
+      `}
+    }
+  }
+
+  .sub-title {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #000000;
+
+    &.mobile-only {
+      margin-top: 4px;
+    }
+  }
+
+  ${device.down.md`
+    border-radius: 8px;
+  `}
 `;
 
 export const Divider = styled.div`

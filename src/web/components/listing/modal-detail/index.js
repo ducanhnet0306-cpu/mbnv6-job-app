@@ -20,13 +20,16 @@ import {
   DetailOverview,
   CloseButton,
   ModalDetailDialog,
-  CreatorWrapper
+  CreatorWrapper,
+  NoteService,
+  DetailBodyMain
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
   copyPhone,
+  formatDate,
   toVnDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -39,7 +42,7 @@ import {
   deleteFavoriteClassified
 } from '@/utils/favorites';
 import { SplitLine } from '@/components/common';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -269,80 +272,111 @@ export const ModalDetail = ({
       <SplitLine heightDesktop={0} heightMobile={16} bgrcolor="transparent" />
 
       <DetailBody>
-        <DetailBlock>
-          <h3>Thông tin cơ bản</h3>
+        {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
+        {detail.message && (
+          <NoteService>
+            <div className="desktop-wrapper">
+              <img src="/images/timetable.png" alt="" />
+              <div>
+                <p className="title">
+                  Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
+                  <span className="service-end">
+                    {formatDate(
+                      detail.service_end,
+                      Constant.dateFormat.serviceExpired
+                    )}
+                    .
+                  </span>
+                </p>
 
-          <ParameterList>
-            {params?.map((item, index) => (
-              <ParameterItem key={index}>
-                <span className="label">{item.label}</span>
-                <span className="value">{item.value}</span>
-              </ParameterItem>
-            ))}
-          </ParameterList>
-        </DetailBlock>
+                <p className="sub-title pc-only">
+                  Có thể việc làm này đã không còn tuyển dụng.
+                </p>
+              </div>
+            </div>
 
-        <Divider />
-
-        <DetailBlock>
-          <h3>Mô tả công việc</h3>
-          <JobDescription
-            dangerouslySetInnerHTML={{ __html: detail.body }}
-            ref={detectPhone}
-          />
-        </DetailBlock>
-
-        {detail.job_skills && (
-          <>
-            <Divider />
-
-            <DetailBlock>
-              <h3>Yêu cầu ứng viên</h3>
-              <JobDescription
-                dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-              />
-            </DetailBlock>
-          </>
+            <p className="sub-title mobile-only">
+              Có thể việc làm này đã không còn tuyển dụng.
+            </p>
+          </NoteService>
         )}
 
-        {detail.job_benefits && (
-          <>
-            <Divider />
+        <DetailBodyMain>
+          <DetailBlock>
+            <h3>Thông tin cơ bản</h3>
 
-            <DetailBlock>
-              <h3>Quyền lợi</h3>
-              <JobDescription
-                dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-              />
-            </DetailBlock>
-          </>
-        )}
+            <ParameterList>
+              {params?.map((item, index) => (
+                <ParameterItem key={index}>
+                  <span className="label">{item.label}</span>
+                  <span className="value">{item.value}</span>
+                </ParameterItem>
+              ))}
+            </ParameterList>
+          </DetailBlock>
 
-        {detail.images?.length > 0 && (
-          <>
-            <Divider />
+          <Divider />
 
-            <DetailBlock>
-              <h3>Mô tả nơi làm việc</h3>
-              <ImageSlider images={detail.images} />
-            </DetailBlock>
-          </>
-        )}
+          <DetailBlock>
+            <h3>Mô tả công việc</h3>
+            <JobDescription
+              dangerouslySetInnerHTML={{ __html: detail.body }}
+              ref={detectPhone}
+            />
+          </DetailBlock>
 
-        <ButtonWrapper>
-          <Button onClick={onLike} mobileSize="medium">
-            <img alt="save" src="/icons/favorite.svg" />
-            <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
-          </Button>
-          <Button onClick={onShare} mobileSize="medium">
-            <img alt="share" src="/icons/share-arrow.svg" />
-            <span>Chia sẻ</span>
-          </Button>
-          <Button onClick={onReport} mobileSize="medium">
-            <img alt="report" src="/icons/report.svg" />
-            <span>Báo vi phạm</span>
-          </Button>
-        </ButtonWrapper>
+          {detail.job_skills && (
+            <>
+              <Divider />
+
+              <DetailBlock>
+                <h3>Yêu cầu ứng viên</h3>
+                <JobDescription
+                  dangerouslySetInnerHTML={{ __html: detail.job_skills }}
+                />
+              </DetailBlock>
+            </>
+          )}
+
+          {detail.job_benefits && (
+            <>
+              <Divider />
+
+              <DetailBlock>
+                <h3>Quyền lợi</h3>
+                <JobDescription
+                  dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
+                />
+              </DetailBlock>
+            </>
+          )}
+
+          {detail.images?.length > 0 && (
+            <>
+              <Divider />
+
+              <DetailBlock>
+                <h3>Mô tả nơi làm việc</h3>
+                <ImageSlider images={detail.images} />
+              </DetailBlock>
+            </>
+          )}
+
+          <ButtonWrapper>
+            <Button onClick={onLike} mobileSize="medium">
+              <img alt="save" src="/icons/favorite.svg" />
+              <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
+            </Button>
+            <Button onClick={onShare} mobileSize="medium">
+              <img alt="share" src="/icons/share-arrow.svg" />
+              <span>Chia sẻ</span>
+            </Button>
+            <Button onClick={onReport} mobileSize="medium">
+              <img alt="report" src="/icons/report.svg" />
+              <span>Báo vi phạm</span>
+            </Button>
+          </ButtonWrapper>
+        </DetailBodyMain>
       </DetailBody>
 
       <Divider />
