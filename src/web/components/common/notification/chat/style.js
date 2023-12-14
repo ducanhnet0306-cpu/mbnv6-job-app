@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const UnreadCount = styled.div`
+export const UnreadCount = styled.span`
   position: absolute;
   right: 525px;
   top: 10px;
