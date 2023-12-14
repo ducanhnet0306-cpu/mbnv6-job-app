@@ -1,9 +1,16 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
+
+const displayMobile = `
+  ${device.down.lg`
+    right: 5px;
+  `}
+`;
 
 export const UnreadCount = styled.span`
   position: absolute;
   right: 375px;
-  top: 10px;
+  top: 5px;
   background-color: #bf1d28;
   width: 22px;
   height: 16px;
@@ -21,4 +28,5 @@ export const UnreadCount = styled.span`
   border: 1px;
   color: #fff;
   letter-spacing: 0rem;
+  ${props => (props.config?.mobile?.header?.showChat ? displayMobile : null)}
 `;

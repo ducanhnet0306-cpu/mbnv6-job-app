@@ -12,6 +12,7 @@ import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/common/form';
 import { toast } from 'react-toastify';
+import { displayMobile } from '@/components/common';
 
 export const UserMenuWrapper = styled.div`
   position: absolute;
@@ -251,10 +252,7 @@ export const MenuWrapper = styled.div`
   padding: 0;
   margin: 0;
 
-  ${device.down.lg`
-    display: none;
-    flex: 0;
-  `};
+  ${props => (props.showChatMobile ? displayMobile : null)}
 `;
 
 export const MenuItemWrapper = styled.li`
@@ -322,6 +320,13 @@ export const TopbarWrapper = styled.div`
   position: relative;
 `;
 
+const displayIconMobile = `
+  ${device.down.lg`
+    height: 32px;
+    width: 32px;
+  `}
+`;
+
 export const TopbarIcon = styled.span`
   height: 40px;
   width: 40px;
@@ -332,6 +337,8 @@ export const TopbarIcon = styled.span`
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  ${props =>
+    props.config?.mobile?.header?.showChat ? displayIconMobile : null}
 `;
 
 export const DropdownWrapper = styled.div`

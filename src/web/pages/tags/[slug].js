@@ -42,7 +42,8 @@ Tags.config = {
     header: {
       main: true,
       mobile: true,
-      showSearch: true
+      showSearch: true,
+      showChat: true
     },
     footer: true,
     onTop: false

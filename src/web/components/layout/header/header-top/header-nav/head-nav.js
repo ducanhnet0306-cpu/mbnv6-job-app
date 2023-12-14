@@ -21,8 +21,10 @@ import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
-const RightTopbarIcon = ({ icon, onClick }) => (
-  <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
+const RightTopbarIcon = ({ icon, onClick, config }) => (
+  <TopbarIcon onClick={onClick} config={config}>
+    {icon}
+  </TopbarIcon>
 );
 
 const TopbarUser = ({
@@ -120,9 +122,11 @@ const TopbarNotification = () => {
 const HeadNav = ({ menuConfig, config }) => {
   const {
     state: {
-      user: { authorized, self }
+      user: { authorized, self },
+      common
     }
   } = useAppContext();
+  const { isMobile } = common;
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
@@ -157,10 +161,11 @@ const HeadNav = ({ menuConfig, config }) => {
     window.open(`/chatroom/join/0-0`);
   };
   return (
-    <MenuWrapper>
-      {isChatSandbox && (
+    <MenuWrapper showChatMobile={config?.mobile?.header?.showChat}>
+      {isChatSandbox && config?.mobile?.header?.showChat && (
         <>
           <RightTopbarIcon
+            config={config}
             icon={
               <img
                 src="/icons/message.svg"
@@ -170,31 +175,35 @@ const HeadNav = ({ menuConfig, config }) => {
               />
             }
           />
-          <ChatNotification />
+          <ChatNotification config={config} />
         </>
       )}
 
-      <RightTopbarIcon
-        icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
-      />
+      {!isMobile && (
+        <>
+          <RightTopbarIcon
+            icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
+          />
 
-      <TopbarNotification authorized={authorized} self={self} />
+          <TopbarNotification authorized={authorized} self={self} />
 
-      <ButtonWrapper>
-        <TopbarUser
-          authorized={authorized}
-          self={self}
-          menuConfig={menuConfig}
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-          config={config}
-        />
+          <ButtonWrapper>
+            <TopbarUser
+              authorized={authorized}
+              self={self}
+              menuConfig={menuConfig}
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+              config={config}
+            />
 
-        <AddPostingButton onClick={toastUnimplementFeature}>
-          Đăng tin / Tìm ứng viên
-          <img src="/icons/login-icon.svg" width="20px" height="20px" />
-        </AddPostingButton>
-      </ButtonWrapper>
+            <AddPostingButton onClick={toastUnimplementFeature}>
+              Đăng tin / Tìm ứng viên
+              <img src="/icons/login-icon.svg" width="20px" height="20px" />
+            </AddPostingButton>
+          </ButtonWrapper>
+        </>
+      )}
     </MenuWrapper>
   );
 };

@@ -178,7 +178,8 @@ Detail.config = {
       main: true,
       mobile: false,
       showSearch: false,
-      showBack: true
+      showBack: true,
+      showChat: false
     },
     footer: true,
     onTop: false

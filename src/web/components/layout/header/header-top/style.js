@@ -15,10 +15,17 @@ export const HeaderTopWrapper = styled.div`
     padding: 16px 12px;
     justify-content: ${props =>
       props.config.mobile.header.showSearch ||
-      props.config.mobile.header.showBack
+      props.config.mobile.header.showBack ||
+      props.config.mobile.header.showChat
         ? 'space-between'
         : 'center'};
   }
+`;
+
+const displayMobile = `
+  ${device.down.lg`
+    display: none;
+  `}
 `;
 
 const LogoWrapper = styled.div`
@@ -26,6 +33,11 @@ const LogoWrapper = styled.div`
   align-items: center;
   justify-content: start;
 
+  ${props =>
+    props.config?.mobile?.header?.showSearch &&
+    props.config?.mobile?.header?.showChat
+      ? displayMobile
+      : null}
   ${device.down.lg`
     a, img {
       width: 123px;
@@ -34,9 +46,9 @@ const LogoWrapper = styled.div`
   `}
 `;
 
-export const Logo = () => {
+export const Logo = ({ config }) => {
   return (
-    <LogoWrapper>
+    <LogoWrapper config={config}>
       <Link href={`${Resources.url.rootUrl}/`}>
         <Image
           src={Resources.icon.logo}
