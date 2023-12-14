@@ -116,7 +116,6 @@ export const GoodCandidateBadge = styled.div`
   background: #084ab9a6;
   position: absolute;
   bottom: 4px;
-  width: 72px;
 
   span {
     font-size: 10px;
