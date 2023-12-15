@@ -221,15 +221,13 @@ export const SidebarDetail = ({
         </TimeAndLocation>
 
         <Buttons>
-          {!detail.is_anonymous && (
-            <Button
-              variant={ButtonVariant.solidGreen}
-              onClick={onApply}
-              disabled={loadingApply}
-            >
-              Ứng tuyển ngay
-            </Button>
-          )}
+          <Button
+            variant={ButtonVariant.solidGreen}
+            onClick={onApply}
+            disabled={loadingApply}
+          >
+            Ứng tuyển ngay
+          </Button>
 
           {!detail.is_anonymous && allowChat && (
             <button className="default" onClick={onChat} type="button">

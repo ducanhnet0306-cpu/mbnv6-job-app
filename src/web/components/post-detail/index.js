@@ -291,15 +291,13 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
             </JobHeaderInfo>
 
             <Buttons isFixed={scrollOver}>
-              {!detail.is_anonymous && (
-                <Button
-                  variant={ButtonVariant.solidGreen}
-                  onClick={onApply}
-                  disabled={loadingApply}
-                >
-                  Ứng tuyển ngay
-                </Button>
-              )}
+              <Button
+                variant={ButtonVariant.solidGreen}
+                onClick={onApply}
+                disabled={loadingApply}
+              >
+                Ứng tuyển ngay
+              </Button>
 
               {!detail.is_anonymous && allowChat && (
                 <button className="default" onClick={onClickChat} type="button">
