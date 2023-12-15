@@ -43,6 +43,7 @@ export const SpecialJobTitleWrapper = styled.div`
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
+    color: #000;
   }
 
   ${device.down.lg`
