@@ -58,6 +58,7 @@ const JobItemWrapper = styled.div`
   background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
   border-radius: 4px;
   padding: 16px;
+  max-height: 149px;
 
   .quick-view {
     display: none;
@@ -78,6 +79,7 @@ const JobItemWrapper = styled.div`
 
   @media (max-width: ${size.lg}px) {
     padding: 12px;
+    max-height: 155px;
 
     &:hover {
       box-shadow: none !important;
@@ -133,6 +135,9 @@ const JobItemTitle = styled(Link)`
   overflow: hidden;
   text-overflow: ellipsis;
 
+  position: relative;
+  z-index: 15;
+
   ${device.down.lg`
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -151,6 +156,13 @@ const JobItemSalary = styled.div`
     font-weight: 700;
     line-height: 23px;
     color: ${props => (props.isUrgent ? '#187741' : '#d14200')};
+
+    &::after {
+      position: absolute;
+      z-index: 10;
+      content: '';
+      inset: -1px;
+    }
   }
 
   button {
@@ -241,11 +253,7 @@ export const JobItem = ({
   isActive
 }) => (
   <>
-    <JobItemWrapper
-      className={isActive ? 'active' : ''}
-      isUrgent={isUrgent}
-      onClick={() => onClick(item, post_listing)}
-    >
+    <JobItemWrapper className={isActive ? 'active' : ''} isUrgent={isUrgent}>
       <JobItemContent>
         {isActive && <ActiveBorder />}
 
@@ -279,7 +287,10 @@ export const JobItem = ({
             {item.title}
           </JobItemTitle>
 
-          <JobItemSalary isUrgent={isUrgent}>
+          <JobItemSalary
+            isUrgent={isUrgent}
+            onClick={() => onClick(item, post_listing)}
+          >
             <span className="salary">{item.price_display}</span>
 
             <div className="quick-view">
@@ -612,6 +623,9 @@ const SpecialJobTitle = styled(Link)`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+
+  position: relative;
+  z-index: 15;
 `;
 
 const SpecialJobCompany = styled.div`
@@ -654,6 +668,13 @@ const SpecialJobSalary = styled.div`
     font-weight: 700;
     line-height: 23px;
     color: var(--default);
+
+    &::after {
+      position: absolute;
+      z-index: 10;
+      content: '';
+      inset: -1px;
+    }
   }
 
   button {
@@ -902,10 +923,7 @@ export const ShrinkSpecialJobItem = ({
   const covers = item.covers || [];
 
   return (
-    <ShrinkSpecialJobItemWrapper
-      className={isActive ? 'active' : ''}
-      onClick={() => onClick(item)}
-    >
+    <ShrinkSpecialJobItemWrapper className={isActive ? 'active' : ''}>
       {isActive && <ActiveBorder />}
 
       <SpecialJobBadge>
@@ -936,7 +954,9 @@ export const ShrinkSpecialJobItem = ({
           </SpecialJobTitle>
 
           <SpecialJobSalary>
-            <span className="salary">{item.price_display}</span>
+            <span className="salary" onClick={() => onClick(item)}>
+              {item.price_display}
+            </span>
             <div className="quick-view">
               <Button desktopSize="small" variant={ButtonVariant.outline}>
                 <span>Xem nhanh</span>
@@ -1009,7 +1029,7 @@ export const SpecialJobItem = ({
   defaultBgColor
 }) => {
   return (
-    <SpecialJobItemWrapper onClick={() => onClick(item)}>
+    <SpecialJobItemWrapper>
       <SpecialJobBadge>
         <img src="/icons/special-job.svg" width={18} height={18} />
         <span>Nổi bật</span>
@@ -1049,7 +1069,10 @@ export const SpecialJobItem = ({
         </SpecialJobTitle>
 
         <SpecialJobSalary>
-          <span className="salary">{item.price_display}</span>
+          <span className="salary" onClick={() => onClick(item)}>
+            {item.price_display}
+          </span>
+
           <div className="quick-view">
             <Button desktopSize="small" variant={ButtonVariant.outline}>
               <span>Xem nhanh</span>
