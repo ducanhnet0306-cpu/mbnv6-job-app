@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { getSpecialListingDefaultCover } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
+import { useState } from 'react';
 
 export const JobContainer = styled.div`
   max-width: 749px;
@@ -60,10 +61,6 @@ const JobItemWrapper = styled.div`
   padding: 16px;
   max-height: 149px;
 
-  .quick-view {
-    display: none;
-  }
-
   &.active {
     border: solid 1px var(--default);
   }
@@ -71,7 +68,9 @@ const JobItemWrapper = styled.div`
   &:hover:not(.active) {
     cursor: pointer;
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
+  }
 
+  &.has-over-effect:hover {
     .quick-view {
       display: block;
     }
@@ -138,6 +137,10 @@ const JobItemTitle = styled(Link)`
   position: relative;
   z-index: 15;
 
+  &:hover {
+    text-decoration: underline;
+  }
+
   ${device.down.lg`
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -150,6 +153,10 @@ const JobItemSalary = styled.div`
   height: 24px;
   display: flex;
   justify-content: space-between;
+
+  .quick-view {
+    display: none;
+  }
 
   span.salary {
     font-size: 15px;
@@ -251,16 +258,32 @@ export const JobItem = ({
   post_listing,
   onClick,
   isActive
-}) => (
-  <>
-    <JobItemWrapper className={isActive ? 'active' : ''} isUrgent={isUrgent}>
+}) => {
+  const [hasHoverEffect, setHasHoverEffect] = useState(true);
+
+  const getWrapperClasses = () => {
+    const classNames = [];
+
+    if (isActive) {
+      classNames.push('active');
+    }
+
+    if (!isActive && hasHoverEffect) {
+      classNames.push('has-over-effect');
+    }
+
+    return classNames.join(' ');
+  };
+
+  return (
+    <JobItemWrapper className={getWrapperClasses()} isUrgent={isUrgent}>
       <JobItemContent>
         {isActive && <ActiveBorder />}
 
         {isUrgent && (
           <JobItemUrgentBadge>
             <span>Tuyển gấp</span>
-            <img src="/icons/urgent-job.svg" width={18} height={18} />
+            <img src="/icons/urgent-job.svg" width={18} height={18} alt="" />
           </JobItemUrgentBadge>
         )}
 
@@ -283,15 +306,25 @@ export const JobItem = ({
         </JobCompany>
 
         <JobItemDescription>
-          <JobItemTitle href={item.url} target="_blank">
+          <JobItemTitle
+            href={item.url}
+            target="_blank"
+            onMouseOver={() => setHasHoverEffect(false)}
+            onMouseLeave={() => setHasHoverEffect(true)}
+          >
             {item.title}
           </JobItemTitle>
 
           <JobItemSalary
             isUrgent={isUrgent}
-            onClick={() => onClick(item, post_listing)}
+            className={isActive ? 'active' : ''}
           >
-            <span className="salary">{item.price_display}</span>
+            <span
+              className="salary"
+              onClick={() => onClick(item, post_listing)}
+            >
+              {item.price_display}
+            </span>
 
             <div className="quick-view">
               <Button desktopSize="small" variant={ButtonVariant.outline}>
@@ -308,16 +341,19 @@ export const JobItem = ({
 
           <JobItemExtra>
             <ExtraItem>
-              <img src="/icons/clock.svg" width={16} height={16} />
+              <img src="/icons/clock.svg" width={16} height={16} alt="" />
               <span>{item.publish_display}</span>
             </ExtraItem>
 
             <Location>
-              <img src="/icons/location.svg" width={16} height={16} />
+              <img src="/icons/location.svg" width={16} height={16} alt="" />
               <span>{item.location}</span>
             </Location>
 
-            <FavoriteIconWrapper>
+            <FavoriteIconWrapper
+              onMouseOver={() => setHasHoverEffect(false)}
+              onMouseLeave={() => setHasHoverEffect(true)}
+            >
               <FavoriteClassifiedIcon id={item.id} />
             </FavoriteIconWrapper>
           </JobItemExtra>
@@ -326,8 +362,8 @@ export const JobItem = ({
         {isActive && <ActiveRectangle />}
       </JobItemContent>
     </JobItemWrapper>
-  </>
-);
+  );
+};
 
 const CreateCVWrapper = styled.div`
   display: flex;
@@ -533,7 +569,9 @@ const SpecialJobItemWrapper = styled.div`
   &:hover {
     cursor: pointer;
     box-shadow: 0px 4px 8px 0px #00000029;
+  }
 
+  &.has-over-effect:hover {
     .quick-view {
       display: block;
     }
@@ -545,7 +583,7 @@ const SpecialJobItemWrapper = styled.div`
     border: none;
     box-shadow: 0px 4px 8px 0px #00000029;
 
-    &:hover {
+    &:hover, &.has-over-effect:hover {
       .quick-view {
         display: none;
       }
@@ -626,6 +664,10 @@ const SpecialJobTitle = styled(Link)`
 
   position: relative;
   z-index: 15;
+
+  &:hover {
+    text-decoration: underline;
+  }
 `;
 
 const SpecialJobCompany = styled.div`
@@ -713,24 +755,6 @@ const SpecialJobTimeAndLocationItem = styled.div`
     }
   }
 `;
-
-const SpecialJobTimeAndLocation = item => (
-  <>
-    <SpecialJobTimeAndLocationItem className="location">
-      <img src="/icons/location.svg" width={16} height={16} />
-      <span>{item.location}</span>
-    </SpecialJobTimeAndLocationItem>
-
-    <SpecialJobTimeAndLocationItem className="time">
-      <img src="/icons/clock.svg" width={16} height={16} />
-      <span>{item.publish_display}</span>
-    </SpecialJobTimeAndLocationItem>
-
-    <SpecialJobFavoriteIconWrapper>
-      <FavoriteClassifiedIcon id={item.id} />
-    </SpecialJobFavoriteIconWrapper>
-  </>
-);
 
 const SpecialJobFavoriteIconWrapper = styled.div`
   position: relative;
@@ -826,7 +850,9 @@ const ShrinkSpecialJobItemWrapper = styled.div`
   &:hover:not(.active) {
     cursor: pointer;
     box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
+  }
 
+  &.has-over-effect:hover {
     .quick-view {
       display: block;
     }
@@ -922,12 +948,28 @@ export const ShrinkSpecialJobItem = ({
 }) => {
   const covers = item.covers || [];
 
+  const [hasHoverEffect, setHasHoverEffect] = useState(true);
+
+  const getWrapperClasses = () => {
+    const classNames = [];
+
+    if (isActive) {
+      classNames.push('active');
+    }
+
+    if (!isActive && hasHoverEffect) {
+      classNames.push('has-over-effect');
+    }
+
+    return classNames.join(' ');
+  };
+
   return (
-    <ShrinkSpecialJobItemWrapper className={isActive ? 'active' : ''}>
+    <ShrinkSpecialJobItemWrapper className={getWrapperClasses()}>
       {isActive && <ActiveBorder />}
 
       <SpecialJobBadge>
-        <img src="/icons/special-job.svg" width={18} height={18} />
+        <img src="/icons/special-job.svg" width={18} height={18} alt="" />
         <span>Nổi bật</span>
       </SpecialJobBadge>
 
@@ -949,7 +991,12 @@ export const ShrinkSpecialJobItem = ({
             )}
           </SpecialJobCompany>
 
-          <SpecialJobTitle href={item.url} target="_blank">
+          <SpecialJobTitle
+            href={item.url}
+            target="_blank"
+            onMouseOver={() => setHasHoverEffect(false)}
+            onMouseLeave={() => setHasHoverEffect(true)}
+          >
             {item.title}
           </SpecialJobTitle>
 
@@ -957,6 +1004,7 @@ export const ShrinkSpecialJobItem = ({
             <span className="salary" onClick={() => onClick(item)}>
               {item.price_display}
             </span>
+
             <div className="quick-view">
               <Button desktopSize="small" variant={ButtonVariant.outline}>
                 <span>Xem nhanh</span>
@@ -971,7 +1019,22 @@ export const ShrinkSpecialJobItem = ({
           </SpecialJobSalary>
 
           <SpecialJobTimeAndLocationWrapper>
-            <SpecialJobTimeAndLocation {...item} />
+            <SpecialJobTimeAndLocationItem className="location">
+              <img src="/icons/location.svg" width={16} height={16} alt="" />
+              <span>{item.location}</span>
+            </SpecialJobTimeAndLocationItem>
+
+            <SpecialJobTimeAndLocationItem className="time">
+              <img src="/icons/clock.svg" width={16} height={16} alt="" />
+              <span>{item.publish_display}</span>
+            </SpecialJobTimeAndLocationItem>
+
+            <SpecialJobFavoriteIconWrapper
+              onMouseOver={() => setHasHoverEffect(false)}
+              onMouseLeave={() => setHasHoverEffect(true)}
+            >
+              <FavoriteClassifiedIcon id={item.id} />
+            </SpecialJobFavoriteIconWrapper>
           </SpecialJobTimeAndLocationWrapper>
         </ShrinkSpecialJobDescription>
       </div>
@@ -1028,10 +1091,22 @@ export const SpecialJobItem = ({
   onClick,
   defaultBgColor
 }) => {
+  const [hasHoverEffect, setHasHoverEffect] = useState(true);
+
+  const getWrapperClasses = () => {
+    const classNames = [];
+
+    if (hasHoverEffect) {
+      classNames.push('has-over-effect');
+    }
+
+    return classNames.join(' ');
+  };
+
   return (
-    <SpecialJobItemWrapper>
+    <SpecialJobItemWrapper className={getWrapperClasses()}>
       <SpecialJobBadge>
-        <img src="/icons/special-job.svg" width={18} height={18} />
+        <img src="/icons/special-job.svg" width={18} height={18} alt="" />
         <span>Nổi bật</span>
       </SpecialJobBadge>
 
@@ -1064,7 +1139,12 @@ export const SpecialJobItem = ({
           )}
         </SpecialJobCompany>
 
-        <SpecialJobTitle href={item.url} target="_blank">
+        <SpecialJobTitle
+          href={item.url}
+          target="_blank"
+          onMouseOver={() => setHasHoverEffect(false)}
+          onMouseLeave={() => setHasHoverEffect(true)}
+        >
           {item.title}
         </SpecialJobTitle>
 
@@ -1082,7 +1162,22 @@ export const SpecialJobItem = ({
         </SpecialJobSalary>
 
         <SpecialJobTimeAndLocationWrapper>
-          <SpecialJobTimeAndLocation {...item} />
+          <SpecialJobTimeAndLocationItem className="location">
+            <img src="/icons/location.svg" width={16} height={16} alt="" />
+            <span>{item.location}</span>
+          </SpecialJobTimeAndLocationItem>
+
+          <SpecialJobTimeAndLocationItem className="time">
+            <img src="/icons/clock.svg" width={16} height={16} alt="" />
+            <span>{item.publish_display}</span>
+          </SpecialJobTimeAndLocationItem>
+
+          <SpecialJobFavoriteIconWrapper
+            onMouseOver={() => setHasHoverEffect(false)}
+            onMouseLeave={() => setHasHoverEffect(true)}
+          >
+            <FavoriteClassifiedIcon id={item.id} />
+          </SpecialJobFavoriteIconWrapper>
         </SpecialJobTimeAndLocationWrapper>
       </SpecialJobDescription>
     </SpecialJobItemWrapper>
