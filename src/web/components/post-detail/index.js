@@ -274,17 +274,10 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <span>{detail.location}</span>
                 </div>
 
-                {(detail.job_submission_expired || detail.service_end) && (
-                  <div className="item">
-                    <img src="/icons/submission-expired.svg" />
-                    <span>Hạn nộp hồ sơ:</span>
-                    <span>
-                      {toVnDate(
-                        detail.job_submission_expired || detail.service_end
-                      )}
-                    </span>
-                  </div>
-                )}
+                <div className="item">
+                  <img src="/icons/clock.svg" width={16} height={16} />
+                  <span>{detail.publish_display}</span>
+                </div>
               </JobLocationAndTime>
             </JobHeaderInfo>
 
