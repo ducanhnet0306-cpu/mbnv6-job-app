@@ -123,6 +123,7 @@ const HeadNav = ({ menuConfig, config }) => {
       user: { authorized, self }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
@@ -156,6 +157,15 @@ const HeadNav = ({ menuConfig, config }) => {
   const chatHandler = () => {
     window.open(`/chatroom/join/0-0`);
   };
+
+  const onSwitch = () => {
+    if (authorized) {
+      router.push(Resources.pages.candidates);
+    } else {
+      router.push('/promo');
+    }
+  };
+
   return (
     <MenuWrapper>
       {isChatSandbox && (
@@ -190,7 +200,7 @@ const HeadNav = ({ menuConfig, config }) => {
           config={config}
         />
 
-        <AddPostingButton onClick={toastUnimplementFeature}>
+        <AddPostingButton onClick={onSwitch}>
           Đăng tin / Tìm ứng viên
           <img src="/icons/login-icon.svg" width="20px" height="20px" />
         </AddPostingButton>
