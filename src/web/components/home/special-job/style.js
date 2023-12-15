@@ -39,11 +39,18 @@ export const SpecialJobTitleWrapper = styled.div`
   display: flex;
   flex-direction: column;
 
-  &.sub-title {
+  .sub-title {
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
   }
+
+  ${device.down.lg`
+    .sub-title {
+      font-size: 14px;
+      line-height: 21px;
+    }
+  `}
 `;
 
 export const SpecialJobTitle = styled.div`
@@ -118,10 +125,6 @@ const JobCardWrapper = styled.div`
   ${device.down.lg`
     width: 100%;
     border: none;
-
-    &:hover {
-      box-shadow: none;
-    }
   `}
 `;
 
