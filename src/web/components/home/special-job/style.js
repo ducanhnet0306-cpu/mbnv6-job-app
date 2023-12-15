@@ -336,8 +336,8 @@ const DefaultCover = ({ item, jobConfig }) => {
   return (
     <DefaultCoverWrapper bgColor={bgColor}>
       <span className="job-types">{getJobNames(item.job_types)}</span>
-      {item.job_company_name && (
-        <span className="company">{item.job_company_name}</span>
+      {item.company_name && (
+        <span className="company">{item.company_name}</span>
       )}
       <span className="salary">{item.price_display}</span>
     </DefaultCoverWrapper>
@@ -364,13 +364,13 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
 
       <Content>
         <JobCompany>
-          {item.job_company_name ? (
+          {item.company_name ? (
             <>
-              {item.job_company_avatar && (
-                <img src={item.job_company_avatar} width={32} height={32} />
+              {item.company_image && (
+                <img src={item.company_image} width={32} height={32} />
               )}
 
-              <span>{item.job_company_name}</span>
+              <span>{item.company_name}</span>
             </>
           ) : (
             <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>

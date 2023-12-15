@@ -288,17 +288,17 @@ export const JobItem = ({
         )}
 
         <JobCompany>
-          {item.job_company_name ? (
+          {item.company_name ? (
             <>
-              {item.job_company_avatar && (
+              {item.company_image && (
                 <img
-                  src={item.job_company_avatar}
+                  src={item.company_image}
                   alt="Company avatar"
                   width={32}
                   height={32}
                 />
               )}
-              <span>{item.job_company_name}</span>
+              <span>{item.company_name}</span>
             </>
           ) : (
             <span>Nhà tuyển dụng cá nhân</span>
@@ -825,8 +825,8 @@ const DefaultCover = ({ item, jobConfig, bgColor }) => {
   return (
     <DefaultCoverWrapper bgColor={bgColor}>
       <span className="job-types">{getJobNames(item.job_types)}</span>
-      {item.job_company_name && (
-        <span className="company">{item.job_company_name}</span>
+      {item.company_name && (
+        <span className="company">{item.company_name}</span>
       )}
       <span className="salary">{item.price_display}</span>
     </DefaultCoverWrapper>
@@ -976,15 +976,17 @@ export const ShrinkSpecialJobItem = ({
       <div>
         <ShrinkSpecialJobDescription>
           <SpecialJobCompany>
-            {item.job_company_name ? (
+            {item.company_name ? (
               <>
-                <img
-                  src={item.job_company_avatar}
-                  alt="Company avatar"
-                  width={32}
-                  height={32}
-                />
-                <span>{item.job_company_name}</span>
+                {item.company_image && (
+                  <img
+                    src={item.company_image}
+                    alt="Company avatar"
+                    width={32}
+                    height={32}
+                  />
+                )}
+                <span>{item.company_name}</span>
               </>
             ) : (
               <span>Nhà tuyển dụng cá nhân</span>
@@ -1124,15 +1126,17 @@ export const SpecialJobItem = ({
 
       <SpecialJobDescription>
         <SpecialJobCompany>
-          {item.job_company_name ? (
+          {item.company_name ? (
             <>
-              <img
-                src={item.job_company_avatar}
-                alt="Company avatar"
-                width={32}
-                height={32}
-              />
-              <span>{item.job_company_name}</span>
+              {company_image && (
+                <img
+                  src={item.company_image}
+                  alt="Company avatar"
+                  width={32}
+                  height={32}
+                />
+              )}
+              <span>{item.company_name}</span>
             </>
           ) : (
             <span>Nhà tuyển dụng cá nhân</span>

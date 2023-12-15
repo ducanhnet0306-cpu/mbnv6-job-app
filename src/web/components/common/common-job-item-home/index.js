@@ -41,13 +41,13 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
     >
       <DesktopWrapper>
         <CoverWrapper>
-          {item.job_company_name ? (
+          {item.company_name ? (
             <>
-              {item.job_company_avatar && (
-                <img src={item.job_company_avatar} width={32} height={32} />
+              {item.company_image && (
+                <img src={item.company_image} width={32} height={32} />
               )}
 
-              <span>{item.job_company_name}</span>
+              <span>{item.company_name}</span>
             </>
           ) : (
             <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
