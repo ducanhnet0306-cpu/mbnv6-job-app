@@ -53,6 +53,8 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   const router = useRouter();
   const { socket } = useSocketContext();
 
+  const { key } = router.query;
+
   function handleResize() {
     const size = { width: window.innerWidth, height: window.innerHeight };
     const isMobile = size.width < Constant.layout.width.lg;
@@ -71,15 +73,12 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   }, []);
 
   useEffect(() => {
-    if (router.isReady) {
-      const { key } = router.query;
-      if (key) {
-        checkLogin(key);
-      } else {
-        validToken();
-      }
+    if (key) {
+      checkLogin(key);
+    } else if (config.auth && !authorized) {
+      validToken();
     }
-  }, [router.isReady]);
+  }, [config.auth]);
 
   const checkLogin = async tokenKey => {
     const resp = await userServices.getToken({ request_id: tokenKey });
