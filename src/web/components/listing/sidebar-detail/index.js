@@ -178,18 +178,18 @@ export const SidebarDetail = ({
     <SidebarDetailWrapper>
       <DetailHeader>
         <DetailCompany>
-          {detail.job_company_name ? (
+          {detail.business ? (
             <>
-              {detail.job_company_avatar && (
+              {detail.business.image && (
                 <img
                   className="avatar"
-                  src={detail.job_company_avatar}
+                  src={detail.business.image}
                   alt="Company"
                   width={32}
                   height={32}
                 />
               )}
-              <span className="company-name">{detail.job_company_name}</span>
+              <span className="company-name">{detail.business.name}</span>
             </>
           ) : (
             <span className="company-name">Nhà tuyển dụng cá nhân</span>

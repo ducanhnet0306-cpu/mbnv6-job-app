@@ -47,8 +47,8 @@ const Detail = props => {
       post_id: item.id,
       post_category: categoryConfig[item.category_id]?.name,
       post_category2: categoryConfig[item.subcategory_id]?.name,
-      company_id: item.company_id || null,
-      company_name: item.company_name || null,
+      company_id: detail.business?.user_id || null,
+      company_name: detail.business?.name || null,
       salary: item.price_display,
       location: item.location
     };
@@ -99,7 +99,7 @@ const Detail = props => {
               employmentType: detail.job_contract_type_name,
               hiringOrganization: {
                 '@type': 'Organization',
-                name: detail.job_company_name
+                name: detail.business?.name
                 // "sameAs" : "https://muaban.net/",
                 // "logo" : "https://muaban.net/images/logo.png"
               },

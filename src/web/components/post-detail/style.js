@@ -333,6 +333,10 @@ export const DetailCompany = styled.div`
   align-items: center;
   max-width: calc(100% - 28px);
 
+  img.avatar {
+    border-radius: 50%;
+  }
+
   span.company-name {
     font-size: 12px;
     font-weight: 400;
@@ -456,7 +460,7 @@ export const JobCompanyWrapper = styled.div`
     img.avatar {
       width: 64px;
       height: 64px;
-      border-radius: 50%;
+      border-radius: 2px;
     }
 
     span {

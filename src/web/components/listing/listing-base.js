@@ -153,6 +153,8 @@ const ListingBase = props => {
       trackingSearch(filters);
       setFilters(filters);
       setCurrentFilterValues(filterValues);
+
+      setDetail(null);
     }
   }, [props.id]);
 

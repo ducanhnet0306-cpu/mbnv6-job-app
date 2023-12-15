@@ -196,19 +196,19 @@ export const ModalDetail = ({
 
         <DetailOverview>
           <DetailCompany>
-            {detail.job_company_name ? (
+            {detail.business ? (
               <>
-                {detail.job_company_avatar && (
+                {detail.business.image && (
                   <img
                     className="avatar"
-                    src={detail.job_company_avatar}
+                    src={detail.business.image}
                     alt="Company"
                     width={48}
                     height={48}
                   />
                 )}
 
-                <span className="company-name">{detail.job_company_name}</span>
+                <span className="company-name">{detail.business.name}</span>
               </>
             ) : (
               <span className="company-name">Nhà tuyển dụng cá nhân</span>
@@ -380,14 +380,14 @@ export const ModalDetail = ({
       <Divider />
 
       <CreatorWrapper isButtonFixed={scrollOver}>
-        {detail.job_company_name ? (
+        {detail.business ? (
           <>
             <h3>Thông tin doanh nghiệp</h3>
             <div className="info">
-              {detail.job_company_avatar && (
-                <img alt="" src={detail.job_company_avatar} />
+              {detail.business.image && (
+                <img alt="" src={detail.business.image} />
               )}
-              <span>{detail.job_company_name}</span>
+              <span>{detail.business.name}</span>
             </div>
           </>
         ) : (

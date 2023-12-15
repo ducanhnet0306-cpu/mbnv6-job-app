@@ -26,6 +26,10 @@ export const DetailCompany = styled.div`
   gap: 8px;
   align-items: center;
 
+  img.avatar {
+    border-radius: 50%;
+  }
+
   span.company-name {
     font-size: 12px;
     font-weight: 400;
