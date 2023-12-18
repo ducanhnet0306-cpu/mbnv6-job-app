@@ -47,8 +47,8 @@ const Detail = props => {
       post_id: item.id,
       post_category: categoryConfig[item.category_id]?.name,
       post_category2: categoryConfig[item.subcategory_id]?.name,
-      company_id: detail.business?.user_id || null,
-      company_name: detail.business?.name || null,
+      company_id: item.business?.user_id || null,
+      company_name: item.business?.name || null,
       salary: item.price_display,
       location: item.location
     };
