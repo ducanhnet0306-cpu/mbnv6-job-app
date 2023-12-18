@@ -2,6 +2,7 @@ import ListingBase from '@/components/listing/listing-base';
 import { Constant } from '@/resources';
 import {
   classifiedServices,
+  commonServices,
   filterServices,
   getApiResp,
   getCommonConfig,
@@ -93,14 +94,16 @@ ListingLevel1.getInitialProps = async ({ query }) => {
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
     const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+    const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
-    const [classified, quicklink, specials, seo, filterConfig] =
+    const [classified, quicklink, specials, seo, filterConfig, jobConfig] =
       await Promise.all([
         classifiedTask,
         quicklinkTask,
         specialTask,
         seoTask,
-        filterConfigTask
+        filterConfigTask,
+        jobConfigTask
       ]);
 
     const id = filterValues.key_query;
@@ -112,7 +115,8 @@ ListingLevel1.getInitialProps = async ({ query }) => {
       specials,
       seo,
       filterValues,
-      filterConfig
+      filterConfig,
+      jobConfig
     };
   }
 

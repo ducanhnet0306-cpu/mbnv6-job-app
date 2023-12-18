@@ -97,8 +97,8 @@ export const getListingCover = (item, categoryConfig = {}) => {
   let imgSrc;
   let position = null;
   let hasImg = false;
-  if (item.job_company_avatar) {
-    imgSrc = item.job_company_avatar;
+  if (item.company_image) {
+    imgSrc = item.company_image;
     hasImg = true;
   } else {
     const catId =

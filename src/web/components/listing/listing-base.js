@@ -17,12 +17,7 @@ import SEO from '../common/seo';
 import ListingTag from './tag';
 import ListingLink from './link';
 import Filter from './filter';
-import {
-  classifiedServices,
-  commonServices,
-  filterServices,
-  getApiResp
-} from '@/services';
+import { classifiedServices, filterServices, getApiResp } from '@/services';
 import {
   convertObjectToObjectByID,
   convertObjectToParam,
@@ -33,7 +28,6 @@ import PropTypes from 'prop-types';
 import { Jobseeker } from './jobseeker';
 import { useAppContext } from '@/context';
 import { getSelectJobGA } from '@/utils/ga';
-import { SidebarDetail } from './sidebar-detail';
 
 const propTypes = {
   /** Filter values. */
@@ -86,7 +80,8 @@ const ListingBase = props => {
     seo,
     filterConfig,
     categoryConfig,
-    citiesConfig
+    citiesConfig,
+    jobConfig
   } = props;
 
   // Location hash for paging.
@@ -112,7 +107,6 @@ const ListingBase = props => {
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
   const [currentPage, setCurrentPage] = useState(1);
-  const [jobConfig, setJobConfig] = useState({});
 
   /* Record filter */
   const [filters, setFilters] = useState(
@@ -153,6 +147,8 @@ const ListingBase = props => {
       trackingSearch(filters);
       setFilters(filters);
       setCurrentFilterValues(filterValues);
+
+      setDetail(null);
     }
   }, [props.id]);
 
@@ -178,12 +174,6 @@ const ListingBase = props => {
   }, [router]);
 
   useEffect(() => {
-    if (authorized) {
-      getJobConfig();
-    }
-  }, [authorized]);
-
-  useEffect(() => {
     if (classifiedList.items.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
@@ -191,13 +181,6 @@ const ListingBase = props => {
       });
     }
   }, [classifiedList]);
-
-  const getJobConfig = async () => {
-    const resp = await commonServices.getJobConfig();
-    if (resp.success) {
-      setJobConfig(resp.data);
-    }
-  };
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList.total > 0;
@@ -404,7 +387,8 @@ ListingBase.propTypes = propTypes;
 
 ListingBase.defaultProps = {
   classified: { total: 0, items: [] },
-  specials: { total: 0, items: [] }
+  specials: { total: 0, items: [] },
+  jobConfig: {}
 };
 
 export default ListingBase;
