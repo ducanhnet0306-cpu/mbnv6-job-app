@@ -1,11 +1,7 @@
-import { useEffect, useState } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import { device } from 'styles/break-points';
 import { Constant, Resources } from '@/resources';
-import { jobServices } from '@/services';
-import { toastUnimplementFeature } from '@/utils/common';
 
 export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
@@ -32,183 +28,115 @@ export const MenuMobileListWrapper = styled.ul`
   height: 74px;
   margin: 0;
   list-style: none;
+
+  > li {
+    height: 100%;
+  }
 `;
 
 const MenuMobileItemWrapper = styled.li`
-  display: flex;
-  justify-content: center;
-  align-items: center;
   flex: 1;
-  padding-bottom: 10px;
-  cursor: pointer;
-  position: relative;
-  width: 72px;
-  height: 74px;
 
-  &.activeMenu {
-    span {
-      color: #02296a;
-    }
-  }
-
-  > a,
-  .personal {
+  > a {
+    padding: 6px 0 10px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
     align-items: center;
-    color: var(--cement-dark);
-  }
 
-  span {
-    font-size: 10px;
-    line-height: 15px;
-    text-align: center;
+    span.title {
+      color: #000;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+    }
   }
 `;
 
-const AddPostItem = styled(Link)`
+const MenuIconWrapper = styled.div`
+  display: flex;
   position: relative;
-  top: -12px;
-`;
-
-const AddPostIcon = styled.span`
-  background: url('/icons/add_posting.svg') no-repeat center;
-  width: 48px;
-  height: 48px;
-`;
-
-const mobileIconDefault = (icon, active) =>
-  `/icons/${icon}${active ? '-active' : ''}.svg`;
-const Icon = styled.span`
-  width: 20px;
-  height: 20px;
-  background: url(${props => mobileIconDefault(props.icon, props.active)})
-    no-repeat center;
+  width: 60px;
+  padding: 6px 0;
+  border-radius: 8px;
 
   ${props =>
-    props.active &&
-    `
-    background-color: #02296A1A;
-    width: 60px;
-    height: 30px;
-    border-radius: 16px;
-  `}
+    props.bgColor &&
+    css`
+      background-color: ${props.bgColor};
+    `}
+
+  > img {
+    margin: auto;
+  }
+`;
+
+const MenuIcon = styled.img`
+  width: 20px;
+  height: 20px;
 `;
 
 const NotiNum = styled.div`
   position: absolute;
+  top: 0;
+  right: 0;
+
   font-size: 10px;
   color: #ffffff;
-  border-radius: 50%;
-  padding: 0px 6px;
-  width: 20px;
-  height: 20px;
-  background-color: #ff424e;
-  top: 2px;
-  right: 12px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  line-height: 15px;
+  font-weight: 700;
+
+  padding: 0.5px 4px;
+  background-color: #d93843;
+  border-radius: 8px;
 `;
 
-const UNIMPLEMENT_MENUS = ['manage_listing'];
+const BgrColor = {
+  employer: '#084AB9',
+  jobseeker: '#23A95D'
+};
 
 /* Header Components */
-export const MenuMobileItem = ({
-  item,
-  setShowPersonal,
-  active,
-  setActive
-}) => {
-  const [totalUnread, setTotalUnread] = useState(0);
+export const MenuMobileItem = ({ item, authType, badgeCount }) => {
+  const renderLink = () => (
+    <MenuMobileItemWrapper>
+      <Link href={item.url} prefetch={false}>
+        <MenuIconWrapper bgColor={BgrColor[item.code]}>
+          <MenuIcon alt="" src={item.icon_url} />
+          {badgeCount > 0 && <NotiNum>{badgeCount}</NotiNum>}
+        </MenuIconWrapper>
 
-  useEffect(() => {
-    if (item.code === Constant.menu.code.personal) {
-      getBadge();
-    }
-  }, []);
-
-  const getBadge = async () => {
-    const res = await jobServices.getUnread();
-    if (res.success) {
-      setTotalUnread(res.data.total);
-    }
-  };
-
-  const router = useRouter();
-  const routerActive = () => {
-    setTimeout(() => {
-      if (router.pathname === Resources.pages.personal) {
-        onClickMenuItem({ code: 'personal' }, true);
-      } else {
-        setShowPersonal(false);
-        if (router.pathname == item.url) {
-          setActive(item.code);
-        }
-        // bodyOverflow(false);
-      }
-    }, 100);
-  };
-
-  useEffect(() => {
-    routerActive();
-  }, [router.pathname]);
-
-  const onClickMenuItem = (item, showPersonal) => {
-    if (UNIMPLEMENT_MENUS.includes(item.code)) {
-      toastUnimplementFeature();
-      return;
-    }
-
-    setActive(item.code);
-    setShowPersonal(showPersonal);
-    // bodyOverflow(showPersonal);
-    if (showPersonal) {
-      router.push(Resources.pages.personal);
-    }
-  };
-
-  return (
-    <MenuMobileItemWrapper className={active == item.code ? 'activeMenu' : ''}>
-      {item.action == 'link' ? (
-        <>
-          {item.code == 'add_posting' ? (
-            <AddPostItem
-              href={'#'}
-              prefetch={false}
-              onClick={toastUnimplementFeature}
-            >
-              <AddPostIcon />
-              <span className="title">{item.name}</span>
-            </AddPostItem>
-          ) : (
-            <Link
-              href={UNIMPLEMENT_MENUS.includes(item.code) ? '#' : item.url}
-              prefetch={false}
-              onClick={() => {
-                onClickMenuItem(item, false);
-              }}
-            >
-              <Icon icon={item.code} active={active === item.code} />
-              <span>{item.name}</span>
-            </Link>
-          )}
-        </>
-      ) : (
-        <div
-          className="personal"
-          onClick={() => {
-            onClickMenuItem(item, true);
-          }}
-        >
-          <Icon icon={item.code} active={active === item.code} />
-          <span>{item.name}</span>
-          {totalUnread > 0 && <NotiNum>{totalUnread}</NotiNum>}
-        </div>
-      )}
+        <span className="title">{item.name}</span>
+      </Link>
     </MenuMobileItemWrapper>
   );
+
+  const renderChat = () => (
+    <MenuMobileItemWrapper>
+      <Link href={Resources.pages.chat()} prefetch={false} target="_blank">
+        <MenuIconWrapper>
+          <MenuIcon alt="" src={item.icon_url} />
+          {badgeCount > 0 && <NotiNum>{badgeCount}</NotiNum>}
+        </MenuIconWrapper>
+
+        <span className="title">{item.name}</span>
+      </Link>
+    </MenuMobileItemWrapper>
+  );
+
+  const renderContent = () => {
+    switch (item.action) {
+      case Constant.menu.action.link:
+        return renderLink();
+
+      case Constant.menu.action.chat:
+        return renderChat();
+    }
+  };
+
+  if (item.auth_type && item.auth_type !== authType) {
+    return null;
+  }
+
+  return <>{renderContent()}</>;
 };

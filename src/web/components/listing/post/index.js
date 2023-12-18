@@ -24,7 +24,7 @@ import {
 } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
 import { classifiedServices, jobServices } from '@/services';
@@ -241,7 +241,12 @@ const ListingPosting = ({
   };
 
   const openChat = () => {
-    window.open(`/chatroom/join/${detail.user_id}-${detail.id}`);
+    window.open(
+      Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: detail.id
+      })
+    );
   };
 
   const nextTotal = total - classifieds.length;

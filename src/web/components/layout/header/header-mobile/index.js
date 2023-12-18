@@ -1,28 +1,28 @@
 import { useEffect, useState } from 'react';
-import PersonalMobile from './personal-mobile';
 import {
   MenuMobileWrapper,
   MenuMobileListWrapper,
   MenuMobileItem
 } from './style';
 import { useAppContext } from 'context';
-import { commonServices, locationServices } from '@/services';
+import { commonServices, jobServices, locationServices } from '@/services';
+import { Constant } from '@/resources';
+import { userAction } from '@/context/actions/user-action';
 
 const HeaderMobile = ({ menuConfig, config }) => {
   const { menu_bottom } = menuConfig;
 
   const {
     state: {
-      user: { authorized, self }
-    }
+      user: { authorized, authType, unread },
+      chat: { notification }
+    },
+    dispatch
   } = useAppContext();
 
-  const [showPersonal, setShowPersonal] = useState(false);
-  const [active, setActive] = useState('home');
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
 
-  //** Effects */
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
@@ -33,7 +33,22 @@ const HeaderMobile = ({ menuConfig, config }) => {
     }
   }, []);
 
-  //** Functions */
+  useEffect(() => {
+    if (authorized) {
+      getUnreads();
+    }
+  }, [authorized]);
+
+  const getUnreads = async () => {
+    const resp = await jobServices.getUnread();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_UNREAD,
+        payload: { data: resp.data.total }
+      });
+    }
+  };
+
   const getJobConfig = async () => {
     const resp = await commonServices.getJobConfig();
     if (resp.success) {
@@ -50,6 +65,19 @@ const HeaderMobile = ({ menuConfig, config }) => {
 
   if (!config.mobile.header.mobile) return <></>;
 
+  const getBadge = item => {
+    switch (item.code) {
+      case Constant.menu.code.chat:
+        return notification;
+
+      case Constant.menu.code.notify:
+        return unread;
+
+      default:
+        return null;
+    }
+  };
+
   return (
     <MenuMobileWrapper config={config}>
       <MenuMobileListWrapper>
@@ -57,25 +85,11 @@ const HeaderMobile = ({ menuConfig, config }) => {
           <MenuMobileItem
             key={item.id}
             item={item}
-            active={active}
-            setActive={setActive}
-            setShowPersonal={setShowPersonal}
+            authType={authType}
+            badgeCount={getBadge(item)}
           />
         ))}
       </MenuMobileListWrapper>
-
-      {showPersonal && (
-        <PersonalMobile
-          showPersonal={showPersonal}
-          setShowPersonal={setShowPersonal}
-          menuConfig={menuConfig}
-          authorized={authorized}
-          self={self}
-          config={config}
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-        />
-      )}
     </MenuMobileWrapper>
   );
 };

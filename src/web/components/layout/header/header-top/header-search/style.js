@@ -7,6 +7,10 @@ export const SearchWrapper = styled.div`
 
   ${props => (props.showSearchPC ? displayPC : null)}
   ${props => (props.showSearchMobile ? displayMobile : null)}
+
+  ${device.down.lg`
+    width: 100%;
+  `}
 `;
 
 export const SearchInner = styled.div`
@@ -23,7 +27,8 @@ export const SearchInput = styled.div`
   display: flex;
   gap: 8px;
   padding: 6px 16px;
-  width: 360px;
+  max-width: 360px;
+  width: 100%;
   border: solid 1px #ecedef;
   border-radius: 4px 0px 0px 4px;
 
@@ -48,7 +53,6 @@ export const SearchInput = styled.div`
 
   ${device.down.md`
     padding: 3px 6px;
-    width: 92px;
 
     .search-icon {
       display: none;
@@ -57,6 +61,7 @@ export const SearchInput = styled.div`
 `;
 
 export const SearchButton = styled.button`
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;

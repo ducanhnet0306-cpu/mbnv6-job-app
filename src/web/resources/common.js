@@ -29,7 +29,8 @@ export const Resources = {
     createJobseeker: '/create-jobseeker',
     appliedCandidates: '/dashboard/candidates',
     personal: '/dashboard/personal',
-    notify: '/account/notification'
+    notify: '/account/notification',
+    chat: p => `/chatroom/join/${p?.user_id || 0}-${p?.classified_id || 0}`
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,

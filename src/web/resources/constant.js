@@ -11,8 +11,17 @@ export const Constant = {
   menu: {
     code: {
       personal: 'personal',
-      notification: 'notification',
-      manage: 'manage'
+      notify: 'notify',
+      manage: 'manage',
+      chat: 'chat'
+    },
+    action: {
+      link: 'link',
+      signIn: 'sign-in',
+      signOut: 'sign-out',
+      popup: 'popup',
+      list: 'list',
+      chat: 'chat'
     }
   },
   storageKey: {
@@ -144,5 +153,9 @@ export const Constant = {
   },
   dateFormat: {
     serviceExpired: 'dd/MM/yyyy'
+  },
+  authType: {
+    jobseeker: 'jobseeker',
+    employer: 'employer'
   }
 };

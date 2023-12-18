@@ -10,9 +10,12 @@ export const HeaderTopWrapper = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 16px 40px;
+  gap: 8px;
+  height: 56px;
 
   @media (max-width: ${size.lg}px) {
-    padding: 16px 12px;
+    padding: 10px 12px;
+
     justify-content: ${props =>
       props.config.mobile.header.showSearch ||
       props.config.mobile.header.showBack
@@ -26,17 +29,21 @@ const LogoWrapper = styled.div`
   align-items: center;
   justify-content: start;
 
-  ${device.down.lg`
-    a, img {
+  @media (max-width: ${size.lg}px) {
+    a,
+    img {
       width: 123px;
       height: 20px;
     }
-  `}
+
+    display: ${props =>
+      props.config.mobile.header.showLogo ? 'flex' : 'none'};
+  }
 `;
 
-export const Logo = () => {
+export const Logo = ({ config }) => {
   return (
-    <LogoWrapper>
+    <LogoWrapper config={config}>
       <Link href={`${Resources.url.rootUrl}/`}>
         <Image
           src={Resources.icon.logo}

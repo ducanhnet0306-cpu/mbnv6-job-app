@@ -157,7 +157,7 @@ const HeaderSearch = ({ config, filterValues }) => {
           )}
         </SearchInput>
         <SearchButton onClick={selectFindingItem}>
-          <span>Tìm ngay</span>
+          <span>Tìm việc</span>
           <img
             src="/icons/search-white.svg"
             className="mobile-search-icon"

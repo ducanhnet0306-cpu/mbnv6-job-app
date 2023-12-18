@@ -155,7 +155,7 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const chatHandler = () => {
-    window.open(`/chatroom/join/0-0`);
+    window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
   };
 
   const onSwitch = () => {

@@ -27,7 +27,8 @@ export const defaultLayout = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: true
     },
     footer: true,
     onTop: false
@@ -36,7 +37,9 @@ export const defaultLayout = {
     header: {
       main: false,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: true,
+      showHamburgerMenu: false
     },
     footer: false,
     onTop: false

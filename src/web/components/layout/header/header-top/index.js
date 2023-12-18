@@ -2,6 +2,7 @@ import { BackIcon, HeaderTopWrapper, Logo } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
 import { useRouter } from 'next/router';
+import HamburgerMenu from './hamburger-menu';
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
@@ -19,11 +20,13 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
         onClick={onBack}
       />
 
-      <Logo />
+      <Logo config={config} />
 
       <span />
 
       <HeaderSearch config={config} filterValues={filterValues} />
+
+      <HamburgerMenu config={config} />
 
       <HeadNavBlock menuConfig={menuConfig} config={config} />
     </HeaderTopWrapper>
