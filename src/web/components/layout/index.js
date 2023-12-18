@@ -75,7 +75,7 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   useEffect(() => {
     if (key) {
       checkLogin(key);
-    } else if (config.auth && !authorized) {
+    } else if (!authorized) {
       validToken();
     }
   }, [config.auth]);
