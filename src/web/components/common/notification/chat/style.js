@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const UnreadCount = styled.span`
   position: absolute;
-  right: 525px;
+  right: 460px;
   top: 10px;
   background-color: #bf1d28;
   width: 22px;
