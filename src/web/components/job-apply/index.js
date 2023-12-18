@@ -49,8 +49,8 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
         post_id: detail.id,
         post_category: categoryConfig[detail.category_id]?.name || null,
         post_category2: categoryConfig[detail.subcategory_id]?.name || null,
-        company_id: detail.company_id || null,
-        company_name: detail.company_name || null,
+        company_id: detail.business?.user_id || null,
+        company_name: detail.business?.name || null,
         salary: detail.price_display,
         location: detail.location
       });
@@ -160,8 +160,8 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       post_id: detail.id,
       post_category: categoryConfig[detail.category_id]?.name || null,
       post_category2: categoryConfig[detail.subcategory_id]?.name || null,
-      company_id: detail.company_id || null,
-      company_name: detail.company_name || null,
+      company_id: detail.business?.user_id || null,
+      company_name: detail.business?.name || null,
       salary: detail.price_display,
       location: detail.location,
       experience: getJobConfigValue('experience', data.experience),

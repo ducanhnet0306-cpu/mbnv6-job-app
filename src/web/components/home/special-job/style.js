@@ -39,11 +39,19 @@ export const SpecialJobTitleWrapper = styled.div`
   display: flex;
   flex-direction: column;
 
-  &.sub-title {
+  .sub-title {
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
+    color: #000;
   }
+
+  ${device.down.lg`
+    .sub-title {
+      font-size: 14px;
+      line-height: 21px;
+    }
+  `}
 `;
 
 export const SpecialJobTitle = styled.div`
@@ -118,10 +126,6 @@ const JobCardWrapper = styled.div`
   ${device.down.lg`
     width: 100%;
     border: none;
-
-    &:hover {
-      box-shadow: none;
-    }
   `}
 `;
 
@@ -332,8 +336,8 @@ const DefaultCover = ({ item, jobConfig }) => {
   return (
     <DefaultCoverWrapper bgColor={bgColor}>
       <span className="job-types">{getJobNames(item.job_types)}</span>
-      {item.job_company_name && (
-        <span className="company">{item.job_company_name}</span>
+      {item.company_name && (
+        <span className="company">{item.company_name}</span>
       )}
       <span className="salary">{item.price_display}</span>
     </DefaultCoverWrapper>
@@ -360,13 +364,13 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
 
       <Content>
         <JobCompany>
-          {item.job_company_name ? (
+          {item.company_name ? (
             <>
-              {item.job_company_avatar && (
-                <img src={item.job_company_avatar} width={32} height={32} />
+              {item.company_image && (
+                <img src={item.company_image} width={32} height={32} />
               )}
 
-              <span>{item.job_company_name}</span>
+              <span>{item.company_name}</span>
             </>
           ) : (
             <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>

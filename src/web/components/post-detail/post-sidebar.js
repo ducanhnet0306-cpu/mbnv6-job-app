@@ -8,19 +8,19 @@ const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
   return (
     <PostSidebarWrapper>
       <JobCompanyWrapper>
-        {detail.job_company_name ? (
+        {detail.business ? (
           <>
             <h3>Thông tin doanh nghiệp</h3>
             <div className="creator">
-              {detail.job_company_avatar && (
+              {detail.business.image && (
                 <img
                   className="avatar"
                   alt="avatar"
-                  src={detail.job_company_avatar}
+                  src={detail.business.image}
                 />
               )}
 
-              <span>{detail.job_company_name}</span>
+              <span>{detail.business.name}</span>
             </div>
           </>
         ) : (

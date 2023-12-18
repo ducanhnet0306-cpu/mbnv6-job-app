@@ -165,6 +165,11 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
       if (!temp[key]) delete temp[key];
     }
 
+    // query.key của phần login, nếu page có key trong query (khác check login) cần dùng tên khác.
+    if (temp.key) {
+      delete temp.key;
+    }
+
     return temp;
   };
 

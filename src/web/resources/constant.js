@@ -141,5 +141,8 @@ export const Constant = {
     error: 'error',
     notification: 'notification',
     join_room: 'join_room'
+  },
+  dateFormat: {
+    serviceExpired: 'dd/MM/yyyy'
   }
 };
