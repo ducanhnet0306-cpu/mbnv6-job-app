@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const UnreadCount = styled.span`
   position: absolute;
-  right: 375px;
+  right: 525px;
   top: 10px;
   background-color: #bf1d28;
   width: 22px;
@@ -16,7 +16,7 @@ export const UnreadCount = styled.span`
   justify-content: center;
   align-items: center;
 
-  padding: 0.5px, 4px, 0.5px, 4px;
+  padding: 0.5px 4px 0.5px 4px;
   border-radius: 8px;
   border: 1px;
   color: #fff;
