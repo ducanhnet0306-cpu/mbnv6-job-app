@@ -144,6 +144,7 @@ const ListingPosting = ({
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
+  const [firstOpenDetail, setFirstOpenDetail] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -161,10 +162,29 @@ const ListingPosting = ({
     }
   }, [isMobile, detail, openApply]);
 
+  useEffect(() => {
+    if (detail) {
+      if (firstOpenDetail) {
+        const element = document.getElementById(detail.id);
+        if (element) {
+          element.scrollIntoView({ block: 'center' });
+        }
+        setFirstOpenDetail(false);
+      }
+    }
+
+    if (!detail) {
+      setFirstOpenDetail(true);
+    }
+  }, [detail]);
+
   const onClickSpecial = item => {
     if (item.id !== detail?.id) {
       onTrackingGA(item, Constant.ga.post_list_name.special);
       getDetail(item.id);
+
+      // Không áp dụng cuộn đối với tin nổi bật.
+      setFirstOpenDetail(false);
     }
   };
 

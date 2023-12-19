@@ -276,7 +276,11 @@ export const JobItem = ({
   };
 
   return (
-    <JobItemWrapper className={getWrapperClasses()} isUrgent={isUrgent}>
+    <JobItemWrapper
+      id={item.id}
+      className={getWrapperClasses()}
+      isUrgent={isUrgent}
+    >
       <JobItemContent>
         {isActive && <ActiveBorder />}
 
