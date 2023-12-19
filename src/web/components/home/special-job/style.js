@@ -212,6 +212,7 @@ const JobCompany = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
+  height: 32px;
 
   img {
     border-radius: 50%;
@@ -226,10 +227,6 @@ const JobCompany = styled.div`
     overflow: hidden;
     white-space: nowrap;
     width: max-content;
-  }
-
-  .personal-jobseeker {
-    padding: 7px 0;
   }
 `;
 
@@ -373,7 +370,7 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
               <span>{item.company_name}</span>
             </>
           ) : (
-            <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
+            <span>Nhà tuyển dụng cá nhân</span>
           )}
         </JobCompany>
 

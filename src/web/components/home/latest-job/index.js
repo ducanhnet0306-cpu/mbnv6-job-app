@@ -15,6 +15,9 @@ import { getSelectJobGA } from '@/utils/ga';
 import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
 import { useAppContext } from '@/context';
+import { useEffect, useState } from 'react';
+
+const limitMobile = 6;
 
 const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
   const router = useRouter();
@@ -25,7 +28,22 @@ const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
     }
   } = useAppContext();
 
-  const nextTotal = total - items.length;
+  const [latestJobItems, setLatestJobItems] = useState([]);
+  const [nextTotal, setNextTotal] = useState();
+
+  useEffect(() => {
+    if (isMobile) {
+      setLatestJobItems(items.slice(0, limitMobile));
+    } else {
+      setLatestJobItems(items);
+    }
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (latestJobItems.length > 0) {
+      setNextTotal(total - latestJobItems.length);
+    }
+  }, [latestJobItems]);
 
   const onViewMore = () => {
     router.push(Resources.pages.listing);
@@ -53,7 +71,7 @@ const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
           {!isMobile && <LineHR />}
 
           <LatestJobList>
-            {items.map(item => (
+            {latestJobItems.map(item => (
               <CommonJobItemHome
                 key={item.id}
                 item={item}
