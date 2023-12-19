@@ -1,0 +1,187 @@
+import styled from 'styled-components';
+
+export const EmployerWrapper = styled.div`
+  background-color: #fff;
+`;
+
+export const EmployerHeader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 12px;
+`;
+
+export const UserInfo = styled.div`
+  margin-top: 8px;
+  padding: 0 12px;
+  display: flex;
+  gap: 16px;
+
+  .avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+  }
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #000;
+
+    &.full-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+    }
+  }
+`;
+
+export const DefaultAvatar = styled.div`
+  background-color: ${props => props.bgColor};
+
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  span {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+    color: #fff;
+  }
+`;
+
+export const UnauthorizeContent = styled.div`
+  margin-top: 8px;
+  padding: 0 12px;
+  height: 54px;
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #000;
+  }
+
+  .sign-in {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+    color: var(--default);
+    text-decoration: underline;
+  }
+`;
+
+export const UltilityWrapper = styled.div`
+  padding: 24px 12px 8px;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+`;
+
+export const UltilityItem = styled.div`
+  width: 106.67px;
+  background: url(${props => props.bgImg}) center no-repeat;
+  padding: 16px 0;
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    background-color: #fff;
+    position: relative;
+
+    img {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  span.name {
+    max-width: calc(100% - 36px);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #fff;
+    text-align: center;
+  }
+`;
+
+export const Bagde = styled.div`
+  display: flex;
+  padding: 0.5px 4px;
+  background-color: #ff424f;
+  border-radius: 8px;
+  color: #fff;
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  span {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+  }
+`;
+
+export const MBPayWrapper = styled.div`
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3.title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+    color: var(--gray70);
+  }
+`;
+
+export const MBPayContent = styled.div`
+  background: url('/images/menus/mbpay_bgr.png') center no-repeat;
+  background-color: #f4f3f6;
+  box-shadow: 0px 1px 4px 0px #00000029;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .balance-wrapper {
+    display: flex;
+    justify-content: space-between;
+
+    .balance-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      span.title {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 18px;
+        color: var(--gray70);
+      }
+
+      h2.balance {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 21px;
+        color: #00000029;
+      }
+    }
+  }
+`;

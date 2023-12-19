@@ -1,4 +1,4 @@
-import { Constant, Resources } from '@/resources';
+import { Resources } from '@/resources';
 import React from 'react';
 import {
   AddPostingButton,
@@ -21,7 +21,6 @@ import {
   PromoContentTitle,
   PromoContentTitleWrapper,
   PromoContentWrapper,
-  PromoHeaderLogoWrapper,
   PromoHeaderTopBarWrapper,
   PromoHeaderWrapper,
   PromoJobseekerSourceBG,
@@ -43,7 +42,7 @@ import {
   promoBenefitData,
   promoContentTopData
 } from './data';
-import { getCommonConfig } from '@/services';
+import { EmployerLogo } from '../common/logo';
 
 const RightTopBarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -59,10 +58,7 @@ const PromoComponent = () => {
   return (
     <PromoWrapper>
       <PromoHeaderWrapper>
-        <PromoHeaderLogoWrapper>
-          <img src="/icons/logo-promo.svg" />
-          <span className="title">Dành cho nhà tuyển dụng</span>
-        </PromoHeaderLogoWrapper>
+        <EmployerLogo />
 
         <PromoHeaderTopBarWrapper>
           <RightTopBarIcon

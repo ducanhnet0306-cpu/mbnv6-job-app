@@ -1,30 +1,32 @@
+import EmployerHome from '@/components/employer-home';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
-const Employer = () => {
-  return <>Employer</>;
+const Employer = props => {
+  return <EmployerHome {...props} />;
 };
 
 Employer.config = {
   auth: false,
   layout: Constant.layout.style.common,
-  footer: true,
+  footer: false,
   desktop: {
     header: {
-      main: true,
+      main: false,
       mobile: false,
       showSearch: false
     },
-    footer: true,
+    footer: false,
     onTop: true
   },
   mobile: {
     header: {
-      main: true,
-      mobile: false,
-      showSearch: false
+      main: false,
+      mobile: true,
+      showSearch: false,
+      showLogo: false
     },
-    footer: true,
+    footer: false,
     onTop: false
   },
   isBgr: true
