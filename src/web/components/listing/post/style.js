@@ -233,23 +233,17 @@ const JobCompany = styled.div`
   color: var(--gray70);
   height: 32px;
 
+  img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
   span {
     overflow: hidden;
     white-space: nowrap;
     max-width: 645px;
     text-overflow: ellipsis;
   }
-
-  ${device.down.lg`
-    span {
-      max-width: unset;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      white-space: unset;
-    }
-  `}
 `;
 
 export const JobItem = ({
@@ -690,17 +684,6 @@ const SpecialJobCompany = styled.div`
     max-width: 332px;
     text-overflow: ellipsis;
   }
-
-  ${device.down.lg`
-    span {
-      max-width: unset;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      white-space: unset;
-    }
-  `}
 `;
 
 const SpecialJobSalary = styled.div`
@@ -920,10 +903,10 @@ const DefaultShrinkCover = styled.div`
 
 const DefaultCoverImg = styled.img`
   margin: auto;
-  width: 63px;
-  height: 63px;
+  width: 64px;
+  height: 64px;
   object-fit: none;
-  content: url('/images/thumbnail-desktop.png');
+  content: url('/images/thumbnail-mobile.png');
   object-position: ${props =>
     `-${props.position?.x}px -${props.position?.y}px`};
 `;

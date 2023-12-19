@@ -272,8 +272,6 @@ const ListingPosting = ({
 
   const nextTotal = total - classifieds.length;
 
-  console.log('!!detail', !!detail);
-
   return (
     <JobListingContainer>
       <JobListing showDetail={!!detail}>
