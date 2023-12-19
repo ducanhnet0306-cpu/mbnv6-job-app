@@ -34,22 +34,20 @@ const CommonJobItem = ({
     <JobCardWrapper onClick={() => onTrackingGA(item, post_listing)}>
       <FlexStyle>
         <DesktopWrapper>
-          <BackgroundWrapper>
-            <CoverWrapper>
-              <ListingCover item={item} categoryConfig={categoryConfig} />
-            </CoverWrapper>
-          </BackgroundWrapper>
           <Content>
             <JobOverview>
+              <RecruiterName>
+                {item.recruiter_name ? (
+                  <span>{item.recruiter_name}</span>
+                ) : (
+                  <span>Nhà tuyển dụng cá nhân</span>
+                )}
+              </RecruiterName>
+
               <JobTitle>
                 <Link href={item.url}>{item.title}</Link>
               </JobTitle>
-              <RecruiterName>
-                {item.recruiter_verified && (
-                  <img src="/icons/check-blue.svg" width={16} height={16} />
-                )}
-                <span>{item.recruiter_name}</span>
-              </RecruiterName>
+
               <Salary>
                 {item.price_display ? item.price_display : 'Thỏa thuận'}
               </Salary>

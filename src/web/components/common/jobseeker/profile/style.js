@@ -285,7 +285,7 @@ export const ProfileBadgeWrapper = styled.div`
 
 export const ButtonWrapper = styled.div`
   display: flex;
-  gap: 4px;
+  gap: 24px;
 
   ${device.down.md`
     justify-content: space-between;
