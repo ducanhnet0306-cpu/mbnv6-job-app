@@ -8,34 +8,60 @@ import {
   SpecialJobWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { Container, SplitLine } from '@/components/common';
+import { useAppContext } from '@/context';
+
+const limitMobile = 4;
+const limitPC = 6;
 
 const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [loading, setLoading] = useState(false);
-
   const [specialJobs, setSpecialJobs] = useState(
-    data || { items: [], next_total: 0 }
+    data || { items: [], total: 0 }
   );
+  const [specialJobItems, setSpecialJobItems] = useState([]);
+  const [nextTotal, setNextTotal] = useState();
 
-  const { items, next_total } = specialJobs;
+  const { items, total } = specialJobs;
+
+  useEffect(() => {
+    if (isMobile) {
+      setSpecialJobItems(items.slice(0, limitMobile));
+    } else {
+      setSpecialJobItems(items);
+    }
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (specialJobItems.length > 0) {
+      setNextTotal(total - specialJobItems.length);
+    }
+  }, [specialJobItems]);
 
   const onViewMore = async () => {
     setLoading(true);
 
     const resp = await classifiedServices.getSpecials({
-      offset: specialJobs.items.length,
-      limit: 6,
+      offset: specialJobItems.length,
+      limit: isMobile ? limitMobile : limitPC,
       category_id: Constant.catId
     });
     if (resp.success) {
       setSpecialJobs({
-        next_total: resp.data.next_total,
+        total: resp.data.total,
         items: [...specialJobs.items, ...resp.data.items]
       });
+      setSpecialJobItems([...specialJobItems, ...resp.data.items]);
     }
 
     setLoading(false);
@@ -48,7 +74,7 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
 
   return (
     <>
-      {items.length > 0 && (
+      {specialJobItems.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={32} />
           <SpecialJobWrapper>
@@ -66,7 +92,7 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
                 </SpecialJobTitleWrapper>
 
                 <SpecialJobList>
-                  {items.map(item => (
+                  {specialJobItems.map(item => (
                     <SpecialJobItem
                       key={item.id}
                       item={item}
@@ -76,9 +102,9 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
                   ))}
                 </SpecialJobList>
 
-                {next_total > 0 && (
+                {nextTotal > 0 && (
                   <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
-                    {`Xem thêm ${numberWithDots(next_total)} tin`}
+                    {`Xem thêm ${numberWithDots(nextTotal)} tin`}
                     {!loading && (
                       <img
                         src="/icons/special-down.svg"
