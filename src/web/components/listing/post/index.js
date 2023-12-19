@@ -164,7 +164,7 @@ const ListingPosting = ({
 
   useEffect(() => {
     if (detail) {
-      if (firstOpenDetail) {
+      if (!isMobile && firstOpenDetail) {
         const element = document.getElementById(detail.id);
         if (element) {
           element.scrollIntoView({ block: 'center' });
