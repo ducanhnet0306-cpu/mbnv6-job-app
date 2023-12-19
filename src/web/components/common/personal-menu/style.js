@@ -18,16 +18,17 @@ export const PersonalInfoDefaultWapper = styled.div`
   align-items: center;
 `;
 
-const unauthCss = css`
-  padding: 0;
-`;
 export const JobseekerWrapper = styled.div`
-  padding: 16px 12px 16px 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
+  padding: 16px;
 
-  ${props => !props.auth && unauthCss}
+  ${props =>
+    props.auth &&
+    css`
+      padding: 8px 16px;
+    `}
 `;
 
 export const JobseekerContent = styled.div`
@@ -40,22 +41,23 @@ export const JobseekerContent = styled.div`
   box-shadow: 0px 2px 4px 0px #00000029;
 `;
 
-export const JobseekerHeader = styled.div`
+export const JobseekerUserInfo = styled.div`
   display: flex;
-  align-items: center;
   gap: 8px;
+  align-items: center;
 
   span.full-name {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+    color: #000;
   }
 `;
 
 export const Avatar = styled.img`
-  width: 48px;
-  height: 48px;
-  border-radius: 80px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
 `;
 
 export const Info = styled.div`
@@ -286,7 +288,7 @@ const MBN_VLN_MAPPINGS = {
   change_password: Resources.mbnPages.changePassword
 };
 
-const PersonalMenuItem = ({ menu, self, authorized, config }) => {
+export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   const {
     state: {
       user: { unread }
@@ -296,7 +298,7 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
 
   const router = useRouter();
 
-  const [isActive, setIsActive] = useState(router.pathname);
+  const [activeItem, setActiveItem] = useState(router.pathname);
   const isCandidates = menu.code === Constant.candidates;
 
   useEffect(() => {
@@ -350,86 +352,86 @@ const PersonalMenuItem = ({ menu, self, authorized, config }) => {
       }
 
       router.push(item.url);
-      setIsActive(item.url);
+      setActiveItem(item.url);
     }
   };
 
-  if (menu.auth_type == '' || menu.auth_type == self?.auth_type) {
-    return (
-      <>
-        {menu.action == 'link' ? (
-          <PersonalMenuTitle
-            onClick={() => onClickMenuItem(menu)}
-            className={isActive == menu.url && 'active'}
-          >
-            <span className="label">
-              <img
-                alt="icon"
-                src={
-                  isActive == menu.url
-                    ? `/icons/personal/${menu.code}_active.svg`
-                    : menu.icon_url
-                }
-              />
-              <span>{menu.name}</span>
-              {isCandidates && unread > 0 && <NotiNum>{unread}</NotiNum>}
-            </span>
-
-            {isActive == menu.url ? (
-              <img
-                alt="icon"
-                src="/icons/personal-arrow-right-blue.svg"
-                width={16}
-                height={16}
-              />
-            ) : (
-              <img
-                alt="icon"
-                src="/icons/personal-arrow-right.svg"
-                width={16}
-                height={16}
-              />
-            )}
-          </PersonalMenuTitle>
-        ) : (
-          <PersonalMenuTitle onClick={onLogout}>
-            <span className="label">
-              <img alt="icon" src={menu.icon_url} />
-              <span>{menu.name}</span>
-            </span>
-            <img
-              alt="icon"
-              src="/icons/personal-arrow-right.svg"
-              width={16}
-              height={16}
-            />
-          </PersonalMenuTitle>
-        )}
-      </>
-    );
+  if (menu.auth_type && menu.auth_type !== authType) {
+    return null;
   }
-  return <></>;
-};
 
-export const MenuGroup = ({ self, items, title, authorized, config }) => {
-  return (
-    <div>
-      <MenuGroupTitle>
-        <span>{title}</span>
-      </MenuGroupTitle>
-      <div>
-        {items?.map(item => (
-          <PersonalMenuItem
-            key={item.id}
-            menu={item}
-            self={self}
-            authorized={authorized}
-            config={config}
-          />
-        ))}
-      </div>
-    </div>
+  const chatHandler = () => {
+    window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+  };
+
+  const renderLink = () => (
+    <PersonalMenuTitle
+      onClick={() => onClickMenuItem(menu)}
+      className={activeItem == menu.url && 'active'}
+    >
+      <span className="label">
+        <img
+          alt="icon"
+          src={
+            activeItem == menu.url
+              ? `/icons/personal/${menu.code}_active.svg`
+              : menu.icon_url
+          }
+        />
+        <span>{menu.name}</span>
+        {isCandidates && unread > 0 && <NotiNum>{unread}</NotiNum>}
+      </span>
+
+      {activeItem == menu.url ? (
+        <img
+          alt="icon"
+          src="/icons/personal-arrow-right-blue.svg"
+          width={16}
+          height={16}
+        />
+      ) : (
+        <img alt="icon" src="/icons/arrow-right.svg" width={16} height={16} />
+      )}
+    </PersonalMenuTitle>
   );
+
+  const renderChat = () => (
+    <PersonalMenuTitle onClick={chatHandler}>
+      <span className="label">
+        <img alt="icon" src={menu.icon_url} />
+        <span>{menu.name}</span>
+      </span>
+      <img alt="icon" src="/icons/arrow-right.svg" width={16} height={16} />
+    </PersonalMenuTitle>
+  );
+
+  const renderLogout = () =>
+    authorized && (
+      <PersonalMenuTitle onClick={onLogout}>
+        <span className="label">
+          <img alt="icon" src={menu.icon_url} />
+          <span>{menu.name}</span>
+        </span>
+      </PersonalMenuTitle>
+    );
+
+  const renderContent = () => {
+    switch (menu.action) {
+      case Constant.menu.action.link:
+        return renderLink();
+
+      case Constant.menu.action.chat:
+        return renderChat();
+
+      case Constant.menu.action.signOut:
+        return renderLogout();
+
+      default:
+        return null;
+    }
+  };
+
+  return <>{renderContent()}</>;
 };
 
 export const CardTitle = styled.div`

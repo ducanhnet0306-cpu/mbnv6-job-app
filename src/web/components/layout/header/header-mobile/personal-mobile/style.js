@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 import { Resources } from 'resources';
-import { device } from 'styles/break-points';
 // import { jobApi } from "apis/job-api";
 
 export const HeaderWrapper = styled.div`
@@ -10,20 +9,6 @@ export const HeaderWrapper = styled.div`
   height: 50px;
 `;
 
-export const PersonalWrapper = styled.div`
-  position: fixed;
-  width: 100%;
-  height: 90%;
-  top: 0px;
-  left: 0px;
-  background-color: var(--state-white);
-  overflow-y: auto;
-  display: ${props => (props.showPersonal ? 'block' : 'none')};
-  z-index: -1;
-  ${device.up.lg`
-    display: none;
-  `}
-`;
 export const PersonalInfoWapper = styled.div`
   padding: 12px 20px;
   border-top: 1px solid var(--cement-lighter);

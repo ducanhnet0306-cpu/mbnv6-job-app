@@ -334,6 +334,10 @@ export const getMissingFields = count => {
 
 //** Get location từ locations[] */
 export const getCandidatesLocation = (locations, citiesConfig) => {
+  if (Object.keys(citiesConfig).length === 0) {
+    return '';
+  }
+
   let label = '';
   if (locations?.length > 0) {
     //** Hiện tại data chưa đúng. Data đúng thì location[0] luôn có parent == 0 */

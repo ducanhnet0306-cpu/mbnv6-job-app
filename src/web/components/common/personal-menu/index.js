@@ -2,15 +2,15 @@ import { Resources } from '@/resources';
 import {
   Avatar,
   CardTitle,
-  JobseekerHeader,
+  JobseekerMenuItem,
+  JobseekerUserInfo,
   JobseekerWrapper,
-  MenuGroup,
-  NoProfile,
-  PersonalButtons,
-  PersonalInfoDefaultWapper
+  NoProfile
 } from './style';
 import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
+import { Button, ButtonVariant } from '../form';
+import { useRouter } from 'next/router';
 
 export const JobseekerCard = ({
   authorized,
@@ -18,6 +18,8 @@ export const JobseekerCard = ({
   jobConfig,
   citiesConfig
 }) => {
+  const router = useRouter();
+
   const {
     state: {
       user: { jobseeker }
@@ -26,71 +28,74 @@ export const JobseekerCard = ({
 
   const avatar = self?.image_url || Resources.images.defaultAvatar;
 
+  const onClickSwitch = () => {
+    if (authorized) {
+      router.push(Resources.pages.employer);
+    } else {
+      router.push(Resources.mbnPages.login(Resources.pages.employer));
+    }
+  };
+
   return (
     <JobseekerWrapper auth={authorized}>
-      {authorized && (
-        <JobseekerHeader>
-          <Avatar src={avatar} alt="avatar" />
-          <span className="full-name">{self?.full_name || self?.phone}</span>
-        </JobseekerHeader>
+      {!authorized && (
+        <Button
+          variant={ButtonVariant.outlineGray}
+          onClick={() => {
+            router.push(Resources.mbnPages.login(router.asPath));
+          }}
+        >
+          <span>Đăng nhập</span>
+        </Button>
       )}
 
-      <JobseekerBox
-        self={self}
-        jobseeker={jobseeker}
-        jobConfig={jobConfig}
-        citiesConfig={citiesConfig}
-        authorized={authorized}
-        contentStyle={authorized ? null : { borderRadius: 0 }}
-        noneJobseekerContent={
-          <>
-            <CardTitle>
-              <h2 className="title">Hồ sơ của tôi</h2>
-              <span className="view-button" />
-            </CardTitle>
-            <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
-          </>
-        }
-        unauthorizedContent={
-          <PersonalInfoDefaultWapper>
-            <img
-              width={80}
-              height={80}
-              alt="avatar"
-              src={Resources.images.defaultAvatar}
-            />
-            <PersonalButtons />
-          </PersonalInfoDefaultWapper>
-        }
-      />
+      {authorized && (
+        <>
+          <JobseekerUserInfo>
+            <Avatar src={avatar} alt="avatar" />
+            <span className="full-name">{self?.full_name || self?.phone}</span>
+          </JobseekerUserInfo>
+
+          <JobseekerBox
+            self={self}
+            jobseeker={jobseeker}
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            authorized={authorized}
+            contentStyle={authorized ? null : { borderRadius: 0 }}
+            noneJobseekerContent={
+              <>
+                <CardTitle>
+                  <h2 className="title">Hồ sơ của tôi</h2>
+                  <span className="view-button" />
+                </CardTitle>
+                <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
+              </>
+            }
+          />
+        </>
+      )}
+
+      <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
+        <span>Đăng tin / Tìm ứng viên</span>
+        <img alt="" src="/icons/menus/switch.svg" />
+      </Button>
     </JobseekerWrapper>
   );
 };
 
-const PersonalMenu = ({ authorized, self, menuConfig, config }) => {
+const PersonalMenu = ({ authorized, menuConfig, config, authType }) => {
   return (
     <div>
-      <MenuGroup
-        items={menuConfig.utilities}
-        self={self}
-        title="Tiện ích"
-        authorized={authorized}
-        config={config}
-      />
-      <MenuGroup
-        items={menuConfig.mbpay_wallet}
-        self={self}
-        title="Ví MBPay+"
-        authorized={authorized}
-        config={config}
-      />
-      <MenuGroup
-        items={menuConfig.personal}
-        self={self}
-        title="Cá nhân"
-        authorized={authorized}
-        config={config}
-      />
+      {menuConfig.personal_jobseeker?.map(item => (
+        <JobseekerMenuItem
+          key={item.id}
+          menu={item}
+          authorized={authorized}
+          config={config}
+          authType={authType}
+        />
+      ))}
     </div>
   );
 };

@@ -28,7 +28,7 @@ export const DrawerBackdrop = styled.div`
 `;
 
 export const DrawerContainer = styled.div`
-  width: 83%;
+  width: calc(100% - 60px);
   height: 100%;
   position: fixed;
   top: 0;

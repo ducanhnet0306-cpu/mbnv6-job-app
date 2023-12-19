@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Resources } from 'resources';
-import { device, size } from 'styles/break-points';
+import { size } from 'styles/break-points';
 
 /* Header Styled */
 export const HeaderTopWrapper = styled.div`
@@ -18,7 +18,8 @@ export const HeaderTopWrapper = styled.div`
 
     justify-content: ${props =>
       props.config.mobile.header.showSearch ||
-      props.config.mobile.header.showBack
+      props.config.mobile.header.showBack ||
+      props.config.mobile.header.showHamburgerMenu
         ? 'space-between'
         : 'center'};
   }
@@ -37,7 +38,7 @@ const LogoWrapper = styled.div`
     }
 
     display: ${props =>
-      props.config.mobile.header.showLogo ? 'flex' : 'none'};
+      props.config.mobile.header.showLogo === false ? 'none' : 'flex'};
   }
 `;
 

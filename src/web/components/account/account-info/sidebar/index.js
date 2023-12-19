@@ -23,12 +23,12 @@ const AccountInfoSidebar = ({
         displayMobile={displayMobile}
       >
         <div className="wrapper">
-          <JobseekerCard
+          {/* <JobseekerCard
             authorized={authorized}
             citiesConfig={citiesConfig}
             jobConfig={jobConfig}
             self={data}
-          />
+          /> */}
 
           <AccountInfoDetailMenuWrapper>
             <PersonalMenu

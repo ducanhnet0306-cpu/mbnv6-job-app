@@ -31,7 +31,8 @@ const TopbarUser = ({
   menuConfig,
   config,
   jobConfig,
-  citiesConfig
+  citiesConfig,
+  authType
 }) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
@@ -74,6 +75,7 @@ const TopbarUser = ({
                 authorized={authorized}
                 menuConfig={menuConfig}
                 config={config}
+                authType={authType}
               />
             </div>
           </UserMenuWrapper>
@@ -120,7 +122,7 @@ const TopbarNotification = () => {
 const HeadNav = ({ menuConfig, config }) => {
   const {
     state: {
-      user: { authorized, self }
+      user: { authorized, self, authType }
     }
   } = useAppContext();
   const router = useRouter();
@@ -198,6 +200,7 @@ const HeadNav = ({ menuConfig, config }) => {
           jobConfig={jobConfig}
           citiesConfig={citiesConfig}
           config={config}
+          authType={authType}
         />
 
         <AddPostingButton onClick={onSwitch}>

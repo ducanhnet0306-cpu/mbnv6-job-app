@@ -26,7 +26,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
       <HeaderSearch config={config} filterValues={filterValues} />
 
-      <HamburgerMenu config={config} />
+      <HamburgerMenu config={config} menuConfig={menuConfig} />
 
       <HeadNavBlock menuConfig={menuConfig} config={config} />
     </HeaderTopWrapper>

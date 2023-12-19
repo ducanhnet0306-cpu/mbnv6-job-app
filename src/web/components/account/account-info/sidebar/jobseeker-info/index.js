@@ -7,7 +7,7 @@ import {
   Info,
   JobseekerArrowButton,
   JobseekerContent,
-  JobseekerHeader,
+  JobseekerUserInfo,
   JobseekerWrapper,
   RenderInfo
 } from '@/components/common/personal-menu/style';
@@ -51,10 +51,10 @@ export const JobseekerProfile = ({
 
   return (
     <JobseekerWrapper>
-      <JobseekerHeader>
+      <JobseekerUserInfo>
         <Avatar src={avatar} alt="avatar" />
         <span className="full-name">{self?.full_name}</span>
-      </JobseekerHeader>
+      </JobseekerUserInfo>
 
       <JobseekerContent onClick={onClickCard}>
         <Info>
