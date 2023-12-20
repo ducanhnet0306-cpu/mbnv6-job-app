@@ -11,6 +11,7 @@ import Meta from '@/components/common/seo/meta';
 import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
@@ -21,11 +22,12 @@ const PAGE_LIMIT = 10;
 
 const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const router = useRouter();
-  const { query } = router;
+
   const {
     state: {
       user: { self, authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const [jobConfig, setJobConfig] = useState({});
@@ -54,6 +56,11 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
       page_type: 'Profile Employer',
       page_platform: 'Web',
       page_category: 'Quản lý ứng viên'
+    });
+
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.employer }
     });
   }, []);
 

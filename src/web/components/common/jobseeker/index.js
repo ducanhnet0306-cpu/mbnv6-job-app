@@ -68,6 +68,11 @@ const Jobseeker = props => {
       page_type: 'Profile',
       page_platform: 'Web'
     });
+
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.jobseeker }
+    });
   }, []);
 
   useEffect(() => {

@@ -28,6 +28,7 @@ import PropTypes from 'prop-types';
 import { Jobseeker } from './jobseeker';
 import { useAppContext } from '@/context';
 import { getSelectJobGA } from '@/utils/ga';
+import { userAction } from '@/context/actions/user-action';
 
 const propTypes = {
   /** Filter values. */
@@ -69,7 +70,8 @@ const ListingBase = props => {
     state: {
       user: { authorized, self, jobseeker },
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const {
@@ -132,6 +134,11 @@ const ListingBase = props => {
       page_type: 'Listing',
       page_platform: 'Web',
       page_category: 'Jobs'
+    });
+
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.jobseeker }
     });
   }, []);
 

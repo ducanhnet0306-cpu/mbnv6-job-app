@@ -1,5 +1,5 @@
-import { Resources } from '@/resources';
-import React from 'react';
+import { Constant, Resources } from '@/resources';
+import React, { useEffect } from 'react';
 import {
   AddPostingButton,
   ButtonPromo,
@@ -43,6 +43,8 @@ import {
   promoContentTopData
 } from './data';
 import { EmployerLogo } from '../common/logo';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 
 const RightTopBarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -50,6 +52,15 @@ const RightTopBarIcon = ({ icon, onClick }) => (
 
 const PromoComponent = () => {
   const router = useRouter();
+
+  const { dispatch } = useAppContext();
+
+  useEffect(() => {
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.employer }
+    });
+  }, []);
 
   const onClickToLogin = () => {
     router.push(Resources.mbnPages.login(Resources.pages.candidates));

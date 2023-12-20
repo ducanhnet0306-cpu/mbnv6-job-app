@@ -1,6 +1,7 @@
 import CandidateDetail from '@/components/candidate-detail';
 import Meta from '@/components/common/seo/meta';
 import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 import { Constant } from '@/resources';
 import {
   commonServices,
@@ -19,7 +20,8 @@ const Candidate = props => {
   const {
     state: {
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const id = router.query.id;
@@ -32,6 +34,11 @@ const Candidate = props => {
       event: 'page_view',
       page_type: 'Candidate detail',
       page_platform: 'Web'
+    });
+
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.employer }
     });
   }, []);
 

@@ -1,6 +1,8 @@
 import { Container } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,
@@ -15,6 +17,8 @@ import { useEffect, useState } from 'react';
 const CreateJobseeker = ({ citiesConfig, seo }) => {
   const router = useRouter();
 
+  const { dispatch } = useAppContext();
+
   const [jobConfig, setJobConfig] = useState({});
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
 
@@ -23,6 +27,11 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
       getJobConfig();
     }
     getJobseeker();
+
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.jobseeker }
+    });
   }, []);
 
   useEffect(() => {
