@@ -23,7 +23,7 @@ export const AppliedHeader = styled.div`
   line-height: 24px;
 
   ${device.down.md`
-    padding-left: 16px;
+    padding-left: 12px;
   `}
 `;
 
@@ -32,5 +32,8 @@ export const AppliedList = styled.div`
   flex-wrap: wrap;
   gap: 16px;
   background-color: var(--state-white);
-  padding: 0 12px;
+
+  ${device.down.md`
+    padding: 0 12px;
+  `}
 `;
