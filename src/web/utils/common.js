@@ -116,6 +116,11 @@ export const getSpecialListingDefaultCover = (item, categoryConfig = {}) => {
     item.job_types?.length > 0 ? item.job_types[0] : item.subcategory_id;
   position = categoryConfig[catId]?.pos;
 
+  // Do dùng chung 1 hình với MBN, mà size MBN > size VLN nên phải tính toán lại position phía client.
+  // Dùng hình của mobile để k bị quá kích thước, position lệch 8px.
+  if (position) {
+    position = { x: +position.x + 8, y: +position.y + 8 };
+  }
   return position;
 };
 

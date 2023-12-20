@@ -94,7 +94,7 @@ const ListingLinkItemWrapper = styled(Link)`
 
 const BackgroundImage = styled.div`
   position: relative;
-  background-color: transparent;
+  background-color: #fbfbfd;
   border-radius: 12px;
   border: 1px solid var(--cement-lighter);
   background-origin: content-box;
@@ -113,8 +113,10 @@ const BackgroundImage = styled.div`
     return device.down.lg(`
     width: 48px !important;
     height: 48px !important;
-    padding: 5px;
+    padding: 2px;
     background-image: url('${Resources.images.staticUrl}/images/category-mobile.png');
+    border: none;
+    background-color: transparent;
   `);
   }}
 `;
