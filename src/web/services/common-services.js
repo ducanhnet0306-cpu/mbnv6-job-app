@@ -289,7 +289,7 @@ const menus = {
       action: 'link',
       auth_type: 'employer',
       is_auth: true,
-      is_anonymous: true,
+      is_anonymous: false,
       name: 'Thông tin tài khoản',
       site_id: 3
     },
@@ -304,7 +304,7 @@ const menus = {
       action: 'link',
       auth_type: 'employer',
       is_auth: true,
-      is_anonymous: true,
+      is_anonymous: false,
       name: 'Thay đổi mật khẩu',
       site_id: 3
     },

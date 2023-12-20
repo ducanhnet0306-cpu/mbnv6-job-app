@@ -1,7 +1,5 @@
 import styled, { css } from 'styled-components';
-import Link from 'next/link';
 import { device } from 'styles/break-points';
-import { Constant, Resources } from '@/resources';
 
 export const MenuMobileWrapper = styled.div`
   ${device.down.lg`
@@ -36,20 +34,17 @@ export const MenuMobileListWrapper = styled.ul`
 
 const MenuMobileItemWrapper = styled.li`
   flex: 1;
+  padding: 6px 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
 
-  > a {
-    padding: 6px 0 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: center;
-
-    span.title {
-      color: #000;
-      font-size: 12px;
-      font-weight: 400;
-      line-height: 18px;
-    }
+  span.title {
+    color: #000;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
   }
 `;
 
@@ -97,46 +92,24 @@ const BgrColor = {
 };
 
 /* Header Components */
-export const MenuMobileItem = ({ item, authType, badgeCount }) => {
-  const renderLink = () => (
-    <MenuMobileItemWrapper>
-      <Link href={item.url} prefetch={false}>
-        <MenuIconWrapper bgColor={BgrColor[item.code]}>
-          <MenuIcon alt="" src={item.icon_url} />
-          {badgeCount > 0 && <NotiNum>{badgeCount}</NotiNum>}
-        </MenuIconWrapper>
-
-        <span className="title">{item.name}</span>
-      </Link>
-    </MenuMobileItemWrapper>
-  );
-
-  const renderChat = () => (
-    <MenuMobileItemWrapper>
-      <Link href={Resources.pages.chat()} prefetch={false} target="_blank">
-        <MenuIconWrapper>
-          <MenuIcon alt="" src={item.icon_url} />
-          {badgeCount > 0 && <NotiNum>{badgeCount}</NotiNum>}
-        </MenuIconWrapper>
-
-        <span className="title">{item.name}</span>
-      </Link>
-    </MenuMobileItemWrapper>
-  );
-
-  const renderContent = () => {
-    switch (item.action) {
-      case Constant.menu.action.link:
-        return renderLink();
-
-      case Constant.menu.action.chat:
-        return renderChat();
-    }
-  };
-
+export const MenuMobileItem = ({
+  item,
+  authType,
+  badgeCount,
+  onClickMenuItem
+}) => {
   if (item.auth_type && item.auth_type !== authType) {
     return null;
   }
 
-  return <>{renderContent()}</>;
+  return (
+    <MenuMobileItemWrapper onClick={() => onClickMenuItem(item)}>
+      <MenuIconWrapper bgColor={BgrColor[item.code]}>
+        <MenuIcon alt="" src={item.icon_url} />
+        {badgeCount > 0 && <NotiNum>{badgeCount}</NotiNum>}
+      </MenuIconWrapper>
+
+      <span className="title">{item.name}</span>
+    </MenuMobileItemWrapper>
+  );
 };

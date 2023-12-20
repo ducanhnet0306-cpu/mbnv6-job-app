@@ -78,7 +78,7 @@ export const UnauthorizeContent = styled.div`
   }
 `;
 
-export const UltilityWrapper = styled.div`
+export const UtilityWrapper = styled.div`
   padding: 24px 12px 8px;
   display: flex;
   gap: 8px;

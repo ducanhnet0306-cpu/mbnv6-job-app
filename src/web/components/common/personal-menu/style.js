@@ -1,5 +1,5 @@
 import { Constant, Resources } from '@/resources';
-import { toastUnimplementFeature } from '@/utils/common';
+import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -277,16 +277,6 @@ const UNIMPLEMENT_MENUS = [
   'saved_favorites',
   'saved_searches'
 ];
-
-/** Map url MBN và VLN theo code-url. */
-const MBN_VLN_MAPPINGS = {
-  deposit: Resources.mbnPages.deposit,
-  coupon: Resources.mbnPages.coupon,
-  invoice: Resources.mbnPages.invoices,
-  transaction: Resources.mbnPages.transactions,
-  profile: Resources.mbnPages.profile,
-  change_password: Resources.mbnPages.changePassword
-};
 
 export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   const {

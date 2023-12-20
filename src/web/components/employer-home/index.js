@@ -14,20 +14,25 @@ import {
   PersonalMenu,
   PersonalWrapper,
   UltilityItem,
-  UltilityWrapper,
+  UtilityWrapper,
   UnauthorizeContent,
   UnauthorizeMBPayContent,
   UserInfo
 } from './style';
 import { EmployerLogo } from '../common/logo';
 import { Button, ButtonVariant } from '../common/form';
-import { getCoverBackgroundColor, numberWithDots } from '@/utils/common';
+import {
+  MBN_VLN_MAPPINGS,
+  getCoverBackgroundColor,
+  numberWithDots
+} from '@/utils/common';
 import { Constant, Resources } from '@/resources';
 import { jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { SplitLine } from '../common';
+import { storage } from '@/browser/storage';
 
-const UltilityConfig = {
+const UtilityConfig = {
   candidates: { bgImg: '/images/menus/candidates.png' },
   manage_candidates: { bgImg: '/images/menus/manage_candidates.png' },
   manage_listing: { bgImg: '/images/menus/manage_listing.png' }
@@ -95,12 +100,46 @@ const EmployerHome = ({ menuConfig }) => {
     router.push(Resources.mbnPages.login(router.asPath));
   };
 
+  const onAddPosting = () => {
+    router.push(Resources.mbnPages.addPost);
+  };
+
+  const onClickMenuItem = item => {
+    const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
+
+    if (item.is_auth && item.is_anonymous === false && !authorized) {
+      // Nếu là page của MBN thì cần returnUrl là page hiện tại (/employer).
+      if (isMBNPage) {
+        router.push(Resources.mbnPages.login(router.asPath));
+      } else {
+        router.push(Resources.mbnPages.login(item.url));
+      }
+    } else {
+      if (isMBNPage) {
+        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
+        if (typeof mbnUrl === 'function') {
+          const url = mbnUrl({
+            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
+          });
+          router.push(url);
+        } else {
+          router.push(mbnUrl);
+        }
+
+        return;
+      }
+
+      router.push(item.url);
+    }
+  };
+
   const renderHeader = () => (
     <EmployerHeader>
       <EmployerLogo />
       <Button
         variant={ButtonVariant.outlineGray}
         style={{ color: '#01163A', borderColor: '#01163A', width: '120px' }}
+        onClick={onAddPosting}
       >
         Đăng tin
       </Button>
@@ -136,10 +175,14 @@ const EmployerHome = ({ menuConfig }) => {
       </UnauthorizeContent>
     );
 
-  const renderUltilities = () => (
-    <UltilityWrapper>
+  const renderUtilities = () => (
+    <UtilityWrapper>
       {menuConfig.utilities.map(menu => (
-        <UltilityItem key={menu.id} bgImg={UltilityConfig[menu.code]?.bgImg}>
+        <UltilityItem
+          key={menu.id}
+          bgImg={UtilityConfig[menu.code]?.bgImg}
+          onClick={() => onClickMenuItem(menu)}
+        >
           <div className="icon">
             <img alt="" src={menu.icon_url} />
             {menu.code === Constant.menu.code.manageCandidate && unread > 0 && (
@@ -151,7 +194,7 @@ const EmployerHome = ({ menuConfig }) => {
           <span className="name">{menu.name}</span>
         </UltilityItem>
       ))}
-    </UltilityWrapper>
+    </UtilityWrapper>
   );
 
   const renderMBPayMenus = () => (
@@ -160,6 +203,7 @@ const EmployerHome = ({ menuConfig }) => {
         <div
           key={menu.id}
           className={'menu-item' + (authorized ? ' auth' : '')}
+          onClick={() => onClickMenuItem(menu)}
         >
           <img alt="" src={menu.icon_url} />
           <span>{menu.name}</span>
@@ -196,14 +240,31 @@ const EmployerHome = ({ menuConfig }) => {
     </MBPayWrapper>
   );
 
+  const onLogout = async () => {
+    await userServices.logout();
+    storage.removeCache(Constant.storageKey.token);
+
+    router.push(Resources.mbnPages.logout(router.asPath));
+  };
+
+  const renderLogout = menu =>
+    authorized && (
+      <PersonalMenu key={menu.id} onClick={onLogout}>
+        <img className="icon" alt="" src={menu.icon_url} />
+        <span className="name">{menu.name}</span>
+        <img className="arrow" alt="" src="/icons/personal-arrow-right.svg" />
+      </PersonalMenu>
+    );
   const renderPersonal = () => (
     <PersonalWrapper>
       <h3 className="title">Cá nhân</h3>
 
       <div>
         {menuConfig.personal_employer?.map(menu =>
-          menu.action === Constant.menu.action.signOut && !authorized ? null : (
-            <PersonalMenu key={menu.id}>
+          menu.action === Constant.menu.action.signOut ? (
+            renderLogout(menu)
+          ) : (
+            <PersonalMenu key={menu.id} onClick={() => onClickMenuItem(menu)}>
               <img className="icon" alt="" src={menu.icon_url} />
               <span className="name">{menu.name}</span>
               <img
@@ -224,7 +285,7 @@ const EmployerHome = ({ menuConfig }) => {
 
       {renderHeader()}
       {renderUserInfo()}
-      {renderUltilities()}
+      {renderUtilities()}
       {renderMBPay()}
 
       <SplitLine bgrcolor="#fff" heightMobile={authorized ? 40 : 24} />

@@ -6,10 +6,13 @@ import {
 } from './style';
 import { useAppContext } from 'context';
 import { commonServices, jobServices, locationServices } from '@/services';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/router';
 
 const HeaderMobile = ({ menuConfig, config }) => {
+  const router = useRouter();
+
   const { menu_bottom } = menuConfig;
 
   const {
@@ -63,8 +66,6 @@ const HeaderMobile = ({ menuConfig, config }) => {
     }
   };
 
-  if (!config.mobile.header.mobile) return <></>;
-
   const getBadge = item => {
     switch (item.code) {
       case Constant.menu.code.chat:
@@ -78,6 +79,20 @@ const HeaderMobile = ({ menuConfig, config }) => {
     }
   };
 
+  const onClickMenuItem = item => {
+    if (item.is_auth && item.is_anonymous === false && !authorized) {
+      router.push(Resources.mbnPages.login(item.url));
+    } else {
+      if (item.action === Constant.menu.action.chat) {
+        window.open(Resources.pages.chat(), '_blank');
+      } else {
+        router.push(item.url);
+      }
+    }
+  };
+
+  if (!config.mobile.header.mobile) return <></>;
+
   return (
     <MenuMobileWrapper config={config}>
       <MenuMobileListWrapper>
@@ -87,6 +102,7 @@ const HeaderMobile = ({ menuConfig, config }) => {
             item={item}
             authType={authType}
             badgeCount={getBadge(item)}
+            onClickMenuItem={onClickMenuItem}
           />
         ))}
       </MenuMobileListWrapper>

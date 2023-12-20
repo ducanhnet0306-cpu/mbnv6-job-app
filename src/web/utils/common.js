@@ -401,3 +401,13 @@ export const getCoverBackgroundColor = () => {
   const random = getRandomInt(0, backgrounds.length - 1);
   return backgrounds[random];
 };
+
+/** Map url MBN và VLN theo code-url. */
+export const MBN_VLN_MAPPINGS = {
+  deposit: Resources.mbnPages.deposit,
+  coupon: Resources.mbnPages.coupon,
+  invoice: Resources.mbnPages.invoices,
+  transaction: Resources.mbnPages.transactions,
+  profile: Resources.mbnPages.profile,
+  change_password: Resources.mbnPages.changePassword
+};
