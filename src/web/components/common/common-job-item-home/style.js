@@ -42,6 +42,10 @@ export const CoverWrapper = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #64646d;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 100%;
   }
 `;
 

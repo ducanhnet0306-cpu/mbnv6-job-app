@@ -40,7 +40,8 @@ const SpecialJob = ({
   onClick,
   showDetail,
   activeItem,
-  categoryConfig
+  categoryConfig,
+  isSpecial
 }) => {
   const {
     state: {
@@ -66,7 +67,9 @@ const SpecialJob = ({
                       item={{ ...item }}
                       onTrackingGA={onTrackingGA}
                       onClick={onClick}
-                      isActive={item.id === activeItem?.id}
+                      isActive={
+                        item.id === activeItem?.id && isSpecial ? true : false
+                      }
                       categoryConfig={categoryConfig}
                     />
                   ) : (
@@ -144,6 +147,8 @@ const ListingPosting = ({
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
+  const [firstOpenDetail, setFirstOpenDetail] = useState(false);
+  const [isDetailSpecial, setIsDetailSpecial] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -161,17 +166,38 @@ const ListingPosting = ({
     }
   }, [isMobile, detail, openApply]);
 
+  useEffect(() => {
+    if (detail) {
+      if (!isMobile && firstOpenDetail) {
+        const element = document.getElementById(detail.id);
+        if (element) {
+          element.scrollIntoView({ block: 'center' });
+        }
+        setFirstOpenDetail(false);
+      }
+    }
+
+    if (!detail) {
+      setFirstOpenDetail(true);
+    }
+  }, [detail]);
+
   const onClickSpecial = item => {
-    if (item.id !== detail?.id) {
+    if (item.id !== detail?.id || !isDetailSpecial) {
       onTrackingGA(item, Constant.ga.post_list_name.special);
       getDetail(item.id);
+      setIsDetailSpecial(true);
+
+      // Không áp dụng cuộn đối với tin nổi bật.
+      setFirstOpenDetail(false);
     }
   };
 
   const onClickJob = (item, post_listing) => {
-    if (item.id !== detail?.id) {
+    if (item.id !== detail?.id || isDetailSpecial) {
       onTrackingGA(item, post_listing);
       getDetail(item.id);
+      setIsDetailSpecial(false);
     }
   };
 
@@ -278,6 +304,7 @@ const ListingPosting = ({
           showDetail={!!detail}
           activeItem={detail}
           categoryConfig={categoryConfig}
+          isSpecial={isDetailSpecial}
         />
 
         {classifieds.length > 0 && (
@@ -289,7 +316,9 @@ const ListingPosting = ({
                 isUrgent={item.is_urgent}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.listing}
-                isActive={item.id === detail?.id}
+                isActive={
+                  item.id === detail?.id && !isDetailSpecial ? true : false
+                }
               />
             ))}
 
