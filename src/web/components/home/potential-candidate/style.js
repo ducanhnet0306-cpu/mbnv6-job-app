@@ -335,7 +335,7 @@ export const PotentialCandidateItem = ({ item, jobTypes }) => {
 
   const candidateStatus = getCandidateStatus(item.is_ready);
 
-  const name = item.full_name.split(' ');
+  const name = item.full_name.trim().split(' ');
   //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name[name.length - 1].charAt(0);
 
