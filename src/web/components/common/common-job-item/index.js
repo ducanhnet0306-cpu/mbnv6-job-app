@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import {
   Content,
-  CoverWrapper,
   DesktopWrapper,
   JobOverview,
   JobTitle,
@@ -12,15 +11,12 @@ import {
   JobItemExtra,
   ExtraItem,
   Location,
-  BackgroundWrapper,
   FlexStyle,
   ReadWrapper,
   Circle,
   Title
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
-import { Divider } from './style';
-import { ListingCover } from '../listing-cover';
 
 const CommonJobItem = ({
   item,
@@ -30,7 +26,6 @@ const CommonJobItem = ({
   post_listing
 }) => (
   <>
-    <Divider />
     <JobCardWrapper onClick={() => onTrackingGA(item, post_listing)}>
       <FlexStyle>
         <DesktopWrapper>
@@ -52,10 +47,10 @@ const CommonJobItem = ({
                 {item.price_display ? item.price_display : 'Thỏa thuận'}
               </Salary>
             </JobOverview>
-            <RenderExtend className="pc-only" item={item} />
+            <RenderExtend item={item} />
           </Content>
         </DesktopWrapper>
-        <RenderExtend className="mobile-only" item={item} />
+        {/* <RenderExtend className="mobile-only" item={item} /> */}
 
         {showIsRead && (
           <ReadWrapper>

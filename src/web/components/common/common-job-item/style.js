@@ -11,18 +11,14 @@ export const JobCardWrapper = styled.div`
   background-color: var(--state-white);
   box-shadow: 0px 1px 8px 0px #00000014;
 
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
-  }
-
-  ${device.down.lg`
+  ${device.down.md`
     flex-direction: column;
-    padding: 12px;
-    border: 0;
     width: 100%;
+  `}
 
+  ${device.up.lg`
     &:hover {
-      box-shadow: none;
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
     }
   `}
 `;
@@ -60,10 +56,6 @@ export const DesktopWrapper = styled.div`
   flex-direction: row;
   width: 100%;
   border-bottom: 1px solid #ecedef;
-
-  ${device.down.md`
-    border-bottom: 0
-  `}
 `;
 
 export const Content = styled.div`
@@ -75,7 +67,7 @@ export const Content = styled.div`
   padding: 16px;
 
   ${device.down.lg`
-    padding: 0;
+    padding: 12px;
   `}
 `;
 
@@ -188,7 +180,7 @@ export const ReadWrapper = styled.div`
   padding: 8px 16px;
 
   ${device.down.md`
-    padding: 0;
+    padding: 8px 12px;
   `}
 `;
 

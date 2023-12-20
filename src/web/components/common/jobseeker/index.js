@@ -230,8 +230,6 @@ const Jobseeker = props => {
                 setTotalApplied={setTotalApplied}
               />
 
-              {isMobile && <LineGrey height="8px" />}
-
               <SimilarJob
                 items={similar?.items}
                 categoryConfig={categoryConfig}

@@ -32,4 +32,5 @@ export const AppliedList = styled.div`
   flex-wrap: wrap;
   gap: 16px;
   background-color: var(--state-white);
+  padding: 0 12px;
 `;

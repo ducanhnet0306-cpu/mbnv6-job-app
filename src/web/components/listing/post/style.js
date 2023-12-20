@@ -17,7 +17,7 @@ export const ViewMoreWrapper = styled.div`
   align-self: center;
 
   ${device.down.lg`
-    margin: 0;
+    margin-bottom: 48px;
   `}
 `;
 
