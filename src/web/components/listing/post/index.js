@@ -40,7 +40,8 @@ const SpecialJob = ({
   onClick,
   showDetail,
   activeItem,
-  categoryConfig
+  categoryConfig,
+  isSpecial
 }) => {
   const {
     state: {
@@ -66,7 +67,9 @@ const SpecialJob = ({
                       item={{ ...item }}
                       onTrackingGA={onTrackingGA}
                       onClick={onClick}
-                      isActive={item.id === activeItem?.id}
+                      isActive={
+                        item.id === activeItem?.id && isSpecial ? true : false
+                      }
                       categoryConfig={categoryConfig}
                     />
                   ) : (
@@ -145,6 +148,7 @@ const ListingPosting = ({
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
   const [firstOpenDetail, setFirstOpenDetail] = useState(false);
+  const [isSpecial, setIsSpecial] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -182,6 +186,7 @@ const ListingPosting = ({
     if (item.id !== detail?.id) {
       onTrackingGA(item, Constant.ga.post_list_name.special);
       getDetail(item.id);
+      setIsSpecial(true);
 
       // Không áp dụng cuộn đối với tin nổi bật.
       setFirstOpenDetail(false);
@@ -192,6 +197,7 @@ const ListingPosting = ({
     if (item.id !== detail?.id) {
       onTrackingGA(item, post_listing);
       getDetail(item.id);
+      setIsSpecial(false);
     }
   };
 
@@ -293,6 +299,7 @@ const ListingPosting = ({
           showDetail={!!detail}
           activeItem={detail}
           categoryConfig={categoryConfig}
+          isSpecial={isSpecial}
         />
 
         {classifieds.length > 0 && (
@@ -304,7 +311,7 @@ const ListingPosting = ({
                 isUrgent={item.is_urgent}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.listing}
-                isActive={item.id === detail?.id}
+                isActive={item.id === detail?.id && !isSpecial ? true : false}
               />
             ))}
 
