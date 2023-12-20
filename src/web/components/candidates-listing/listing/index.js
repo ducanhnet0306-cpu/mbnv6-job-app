@@ -69,13 +69,6 @@ const CandidateListing = ({
 
   return (
     <div>
-      <ListingTitleWrapper>
-        <h2>Danh sách ứng viên</h2>
-        {!isMobile && (
-          <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
-        )}
-      </ListingTitleWrapper>
-
       {isEmpty && <ClassifiedNote status="empty" />}
 
       <CandidateListingWrapper isEmpty={similar.length == 0}>

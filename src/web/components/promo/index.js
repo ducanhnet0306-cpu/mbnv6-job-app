@@ -85,7 +85,7 @@ const PromoComponent = () => {
           />
 
           <AddPostingButton onClick={() => router.push('/')}>
-            Tìm ứng viên
+            Tìm việc làm
             <img src="/icons/login-icon-white.svg" width="20px" height="20px" />
           </AddPostingButton>
         </PromoHeaderTopBarWrapper>

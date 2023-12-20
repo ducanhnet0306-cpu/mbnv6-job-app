@@ -6,7 +6,7 @@ export const ContentClassifiedEmpty = styled.div`
   gap: 16px;
   align-items: center;
   padding: 16px;
-  margin: 8px 0;
+  margin-bottom: 8px;
   border-radius: 4px;
   background-color: var(--state-white);
 

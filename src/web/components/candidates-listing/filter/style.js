@@ -5,7 +5,11 @@ import styled from 'styled-components';
 
 export const CandidatesFilterContainer = styled.div`
   background-color: var(--state-white);
-  padding: 12px 0px 12px 0px;
+  padding: 16px 24px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 
   ${device.down.lg`
     padding: 8px;
@@ -200,7 +204,7 @@ export const FilterMainCandidate = props => {
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 260px;
+  max-width: 45%;
 
   .slick-arrow {
     width: 32px !important;
@@ -215,4 +219,16 @@ export const FilterRight = styled.div`
   ${device.down.md`
     max-width: 542px;
   `}
+`;
+
+export const FilterTitleWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+  }
 `;

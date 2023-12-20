@@ -18,7 +18,7 @@ Candidates.config = {
   footer: true,
   desktop: {
     header: {
-      main: true,
+      main: false,
       mobile: false,
       showSearch: false
     },

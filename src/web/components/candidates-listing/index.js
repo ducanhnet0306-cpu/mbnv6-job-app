@@ -14,9 +14,19 @@ import CandidateListing from './listing';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
-import { ListingContent, ListingMain } from './style';
+import {
+  CandidatesContent,
+  CandidatesContentHeader,
+  CandidatesContentWrapper,
+  CandidatesWrapper,
+  ListingContent,
+  ListingMain,
+  SidebarCommon
+} from './style';
 import { getCandidateGA } from '@/utils/ga';
+import Sidebar from '../common/sidebar';
 import { userAction } from '@/context/actions/user-action';
+import HeaderEmployer from '../common/header-employer';
 
 const defaultValue = {
   changed_at: 0,
@@ -37,12 +47,13 @@ const CandidatesListing = props => {
   const router = useRouter();
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     },
     dispatch
   } = useAppContext();
 
-  const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
+  const { jobFilterConfig, citiesConfig, filterConfig, jobConfig, menuConfig } =
+    props;
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
   const [params, setParams] = useState(defaultValue);
@@ -187,49 +198,57 @@ const CandidatesListing = props => {
 
       <SlickStyle />
 
-      <CandidatesFilter
-        jobConfig={jobFilterConfig}
-        setParams={filter}
-        params={params}
-        citiesConfig={citiesConfig}
-        filterConfig={filterConfig}
-      />
+      <CandidatesWrapper>
+        <SidebarCommon>
+          <Sidebar
+            data={self}
+            menuConfig={menuConfig}
+            authorized={authorized}
+            displayPC={true}
+            displayMobile={false}
+          />
+        </SidebarCommon>
 
-      <Container>
-        <Breadcrumb
-          data={[
-            { url: '/', name: 'Trang chủ' },
-            { url: Resources.pages.candidates, name: 'Hồ sơ ứng viên' }
-          ]}
-          layoutStyle={Constant.layout.style.common}
-        />
+        <CandidatesContentWrapper>
+          <CandidatesContentHeader>
+            <HeaderEmployer />
+          </CandidatesContentHeader>
 
-        <ListingContent>
-          <ListingMain>
-            <CandidateListing
-              items={jobSeekers?.items}
-              total={jobSeekers?.total}
+          <CandidatesContent>
+            <CandidatesFilter
+              jobConfig={jobFilterConfig}
+              setParams={filter}
+              params={params}
               citiesConfig={citiesConfig}
-              jobFilterConfig={jobFilterConfig}
-              jobConfig={jobConfig}
-              onViewMore={onViewMore}
-              authorized={authorized}
-              getTotalView={getTotalView}
-              onBuyView={onBuyView}
-              totalView={totalView}
-              openPaidInvoiceSuccess={openPaidInvoiceSuccess}
-              setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
-              similar={jobSeekers?.similars}
-              openBuyView={openBuyView}
-              setOpenBuyView={setOpenBuyView}
-              selectedUserId={selectedUserId}
-              onToggleOpenDetail={onToggleOpenDetail}
+              filterConfig={filterConfig}
             />
-          </ListingMain>
-        </ListingContent>
-      </Container>
 
-      <SplitLine heightDesktop={24} heightMobile={12} />
+            <ListingContent>
+              <ListingMain>
+                <CandidateListing
+                  items={jobSeekers?.items}
+                  total={jobSeekers?.total}
+                  citiesConfig={citiesConfig}
+                  jobFilterConfig={jobFilterConfig}
+                  jobConfig={jobConfig}
+                  onViewMore={onViewMore}
+                  authorized={authorized}
+                  getTotalView={getTotalView}
+                  onBuyView={onBuyView}
+                  totalView={totalView}
+                  openPaidInvoiceSuccess={openPaidInvoiceSuccess}
+                  setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
+                  similar={jobSeekers?.similars}
+                  openBuyView={openBuyView}
+                  setOpenBuyView={setOpenBuyView}
+                  selectedUserId={selectedUserId}
+                  onToggleOpenDetail={onToggleOpenDetail}
+                />
+              </ListingMain>
+            </ListingContent>
+          </CandidatesContent>
+        </CandidatesContentWrapper>
+      </CandidatesWrapper>
     </>
   );
 };
