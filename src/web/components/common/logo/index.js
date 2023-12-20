@@ -13,6 +13,7 @@ const PromoHeaderLogoWrapper = styled.div`
   .title {
     font-size: 10px;
     line-height: 15px;
+    color: #01163a;
   }
 `;
 

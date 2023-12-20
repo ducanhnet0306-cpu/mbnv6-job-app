@@ -29,6 +29,8 @@ import { useEffect } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 
 const Home = props => {
   const {
@@ -45,6 +47,8 @@ const Home = props => {
     seo
   } = props;
 
+  const { dispatch } = useAppContext();
+
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
 
@@ -54,6 +58,11 @@ const Home = props => {
       event: 'page_view',
       page_type: 'Home',
       page_platform: 'Web'
+    });
+
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.jobseeker }
     });
   }, []);
 

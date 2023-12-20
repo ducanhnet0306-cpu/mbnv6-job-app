@@ -104,7 +104,7 @@ const menus = {
       action: 'link',
       auth_type: 'jobseeker',
       is_auth: true,
-      is_anonymous: true,
+      is_anonymous: false,
       name: 'Tìm ứng viên',
       site_id: 3
     },

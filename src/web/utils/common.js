@@ -90,6 +90,9 @@ export const convertFilterValues = p => {
 };
 
 export const numberWithDots = x => {
+  if (x === null || x === undefined) {
+    return '';
+  }
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 

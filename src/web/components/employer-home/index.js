@@ -1,25 +1,31 @@
 import { useAppContext } from '@/context';
 import Meta from '../common/seo/meta';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import {
   Bagde,
   DefaultAvatar,
   EmployerHeader,
   EmployerWrapper,
+  MBPayBalance,
   MBPayContent,
+  MBPayMenu,
   MBPayWrapper,
+  PersonalMenu,
+  PersonalWrapper,
   UltilityItem,
   UltilityWrapper,
   UnauthorizeContent,
+  UnauthorizeMBPayContent,
   UserInfo
 } from './style';
 import { EmployerLogo } from '../common/logo';
 import { Button, ButtonVariant } from '../common/form';
-import { getCoverBackgroundColor } from '@/utils/common';
+import { getCoverBackgroundColor, numberWithDots } from '@/utils/common';
 import { Constant, Resources } from '@/resources';
-import { jobServices } from '@/services';
+import { jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import { SplitLine } from '../common';
 
 const UltilityConfig = {
   candidates: { bgImg: '/images/menus/candidates.png' },
@@ -38,6 +44,15 @@ const EmployerHome = ({ menuConfig }) => {
     dispatch
   } = useAppContext();
 
+  const [account, setAccount] = useState({});
+
+  useEffect(() => {
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.employer }
+    });
+  }, []);
+
   useEffect(() => {
     // Page Employer home chỉ hiển thị mobile, desktop sẽ về home.
     if (!isMobile) {
@@ -48,6 +63,7 @@ const EmployerHome = ({ menuConfig }) => {
   useEffect(() => {
     if (authorized) {
       getUnreads();
+      getAccount();
     }
   }, [authorized]);
 
@@ -58,6 +74,13 @@ const EmployerHome = ({ menuConfig }) => {
         type: userAction.SET_UNREAD,
         payload: { data: resp.data.total }
       });
+    }
+  };
+
+  const getAccount = async () => {
+    const resp = await userServices.getAccount();
+    if (resp.success) {
+      setAccount(resp.data);
     }
   };
 
@@ -72,76 +95,141 @@ const EmployerHome = ({ menuConfig }) => {
     router.push(Resources.mbnPages.login(router.asPath));
   };
 
+  const renderHeader = () => (
+    <EmployerHeader>
+      <EmployerLogo />
+      <Button
+        variant={ButtonVariant.outlineGray}
+        style={{ color: '#01163A', borderColor: '#01163A', width: '120px' }}
+      >
+        Đăng tin
+      </Button>
+    </EmployerHeader>
+  );
+
+  const renderUserInfo = () =>
+    authorized ? (
+      <UserInfo>
+        {self.image_url ? (
+          <img alt="avatar" className="avatar" src={self.image_url} />
+        ) : (
+          <DefaultAvatar bgColor={bgColor}>
+            <span>{firstLetter.toUpperCase()}</span>
+          </DefaultAvatar>
+        )}
+
+        <div>
+          <div>
+            <span>Xin chào,</span>
+          </div>
+          <div>
+            <span className="full-name">{self.full_name || self.phone}</span>
+          </div>
+        </div>
+      </UserInfo>
+    ) : (
+      <UnauthorizeContent>
+        <span>Xin chào, Nhà tuyển dụng</span>
+        <div className="sign-in" onClick={onLogin}>
+          Đăng nhập ngay
+        </div>
+      </UnauthorizeContent>
+    );
+
+  const renderUltilities = () => (
+    <UltilityWrapper>
+      {menuConfig.utilities.map(menu => (
+        <UltilityItem key={menu.id} bgImg={UltilityConfig[menu.code]?.bgImg}>
+          <div className="icon">
+            <img alt="" src={menu.icon_url} />
+            {menu.code === Constant.menu.code.manageCandidate && unread > 0 && (
+              <Bagde>
+                <span>{unread}</span>
+              </Bagde>
+            )}
+          </div>
+          <span className="name">{menu.name}</span>
+        </UltilityItem>
+      ))}
+    </UltilityWrapper>
+  );
+
+  const renderMBPayMenus = () => (
+    <MBPayMenu>
+      {menuConfig.mbpay_wallet?.map(menu => (
+        <div
+          key={menu.id}
+          className={'menu-item' + (authorized ? ' auth' : '')}
+        >
+          <img alt="" src={menu.icon_url} />
+          <span>{menu.name}</span>
+        </div>
+      ))}
+    </MBPayMenu>
+  );
+
+  const renderMBPay = () => (
+    <MBPayWrapper>
+      <h3 className="title">Ví Pay+</h3>
+      {authorized ? (
+        <MBPayContent>
+          <MBPayBalance>
+            <div className="balance-item">
+              <span className="title">Tài khoản chính</span>
+              <h2 className="balance">
+                {numberWithDots(account?.account_amount)} VNĐ
+              </h2>
+            </div>
+
+            <div className="balance-item bonus">
+              <span className="title">Khuyến mãi</span>
+              <h2 className="balance">
+                {numberWithDots(account?.account_bonus)} VNĐ
+              </h2>
+            </div>
+          </MBPayBalance>
+          {renderMBPayMenus()}
+        </MBPayContent>
+      ) : (
+        <UnauthorizeMBPayContent>{renderMBPayMenus()}</UnauthorizeMBPayContent>
+      )}
+    </MBPayWrapper>
+  );
+
+  const renderPersonal = () => (
+    <PersonalWrapper>
+      <h3 className="title">Cá nhân</h3>
+
+      <div>
+        {menuConfig.personal_employer?.map(menu =>
+          menu.action === Constant.menu.action.signOut && !authorized ? null : (
+            <PersonalMenu key={menu.id}>
+              <img className="icon" alt="" src={menu.icon_url} />
+              <span className="name">{menu.name}</span>
+              <img
+                className="arrow"
+                alt=""
+                src="/icons/personal-arrow-right.svg"
+              />
+            </PersonalMenu>
+          )
+        )}
+      </div>
+    </PersonalWrapper>
+  );
+
   return (
     <EmployerWrapper>
       <Meta title="Nhà tuyển dụng" />
 
-      <EmployerHeader>
-        <EmployerLogo />
-        <Button
-          variant={ButtonVariant.outlineGray}
-          style={{ color: '#01163A', borderColor: '#01163A', width: '120px' }}
-        >
-          Đăng tin
-        </Button>
-      </EmployerHeader>
+      {renderHeader()}
+      {renderUserInfo()}
+      {renderUltilities()}
+      {renderMBPay()}
 
-      {authorized ? (
-        <UserInfo>
-          {self.image_url ? (
-            <img alt="avatar" className="avatar" src={self.image_url} />
-          ) : (
-            <DefaultAvatar bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
-            </DefaultAvatar>
-          )}
+      <SplitLine bgrcolor="#fff" heightMobile={authorized ? 40 : 24} />
 
-          <div>
-            <div>
-              <span>Xin chào,</span>
-            </div>
-            <div>
-              <span className="full-name">{self.full_name || self.phone}</span>
-            </div>
-          </div>
-        </UserInfo>
-      ) : (
-        <UnauthorizeContent>
-          <span>Xin chào, Nhà tuyển dụng</span>
-          <div className="sign-in" onClick={onLogin}>
-            Đăng nhập ngay
-          </div>
-        </UnauthorizeContent>
-      )}
-
-      <UltilityWrapper>
-        {menuConfig.utilities.map(menu => (
-          <UltilityItem key={menu.id} bgImg={UltilityConfig[menu.code]?.bgImg}>
-            <div className="icon">
-              <img alt="" src={menu.icon_url} />
-              {menu.code === Constant.menu.code.manageCandidate &&
-                unread > 0 && (
-                  <Bagde>
-                    <span>{unread}</span>
-                  </Bagde>
-                )}
-            </div>
-            <span className="name">{menu.name}</span>
-          </UltilityItem>
-        ))}
-      </UltilityWrapper>
-
-      <MBPayWrapper>
-        <h3 className="title">Ví Pay+</h3>
-        <MBPayContent>
-          <div className="balance-wrapper">
-            <div className="balance-item">
-              <span className="title">Tài khoản chính</span>
-              <h2 className="balance">120000</h2>
-            </div>
-          </div>
-        </MBPayContent>
-      </MBPayWrapper>
+      {renderPersonal()}
     </EmployerWrapper>
   );
 };
