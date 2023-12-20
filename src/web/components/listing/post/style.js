@@ -15,7 +15,7 @@ export const JobContainer = styled.div`
 
 export const ViewMoreWrapper = styled.div`
   align-self: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 
   ${device.down.lg`
     margin-bottom: 48px;
