@@ -1,8 +1,14 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import { getCandidateStatus, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getCoverBackgroundColor,
+  numberWithDots,
+  toVnDate
+} from '@/utils/common';
 import Link from 'next/link';
+import { useMemo } from 'react';
 import { styled } from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
@@ -43,7 +49,7 @@ export const PotentialCandidateTitle = styled.h2`
   line-height: 32px;
 
   ${device.down.lg`
-    padding: 16px;
+    padding: 16px 16px 0 16px;
     font-size: 18px;
     line-height: 27px;
   `}
@@ -53,7 +59,7 @@ export const PotentialCandidateList = styled.div`
   display: flex;
   flex-flow: row wrap;
   gap: 16px;
-  padding: 0 0 0 16px;
+  padding: 0 8px 0 24px;
 
   ${device.down.lg`
     padding: 0 12px;
@@ -64,8 +70,9 @@ export const PotentialCandidateList = styled.div`
 
 const PotentialCandidateCardWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  width: calc(50% - 15px);
+  width: calc(33.33333% - 16px);
   height: 149px;
   padding: 12px;
   border: solid 1px #dadcdf;
@@ -77,7 +84,6 @@ const PotentialCandidateCardWrapper = styled.div`
   }
 
   ${device.down.lg`
-    flex-direction: column;
     padding: 8px;
     width: 100%;
     height: 144px;
@@ -87,24 +93,16 @@ const PotentialCandidateCardWrapper = styled.div`
 
 const Cover = styled.div`
   flex: none;
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
   position: relative;
 
   img.avatar {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 4px;
   }
-
-  ${device.down.lg`
-    width: 80px;
-    height: 80px;
-    img {
-      border-radius: 4px;
-    }
-  `}
 `;
 
 export const GoodCandidateBadge = styled.div`
@@ -112,16 +110,15 @@ export const GoodCandidateBadge = styled.div`
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border-radius: 8px;
+  padding: 1px 5px;
+  left: 4px;
+  border-radius: 4px;
   background: #084ab9a6;
-  padding: 1px 8px;
-
   position: absolute;
-  left: 7px;
   bottom: 4px;
 
   span {
-    font-size: 12px;
+    font-size: 10px;
     line-height: 18px;
     color: #fff;
 
@@ -270,17 +267,17 @@ const Item = styled.div`
 
 const UpdatedAndView = ({ updated, view }) => (
   <LocationAndUpdatedWrapper>
+    <Item>
+      <img alt="updated" src="/icons/eye-fill.svg" />
+      <span className="name">{numberWithDots(view || 0)} lượt xem</span>
+    </Item>
+
     {updated && (
       <Item>
         <img alt="updated" src="/icons/potential-candidate-time.svg" />
         <span className="name">{toVnDate(updated)}</span>
       </Item>
     )}
-
-    <Item>
-      <img alt="updated" src="/icons/eye-fill.svg" />
-      <span className="name">{view || 0} lượt xem</span>
-    </Item>
   </LocationAndUpdatedWrapper>
 );
 
@@ -315,33 +312,47 @@ const JobName = styled.div`
   `}
 `;
 
-export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
+const AvatarBackground = styled.div`
+  background-color: ${props => props.bgColor};
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  span {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 42px;
+    color: #ffffff;
+  }
+`;
+
+export const PotentialCandidateItem = ({ item, jobTypes }) => {
   const getJobName = id => jobTypes.find(i => i.id === id)?.name || id;
   const jobNames = item.job_types?.map(i => getJobName(i)).join(', ');
 
   const candidateStatus = getCandidateStatus(item.is_ready);
-  const getCityName = () => {
-    if (item.locations) {
-      const city = citiesConfig[item.locations[0]];
 
-      if (city?.parent > 0) {
-        return citiesConfig[city.parent]?.name;
-      } else {
-        return city?.name;
-      }
-    }
-  };
+  const name = item.full_name.split(' ');
+  //Lấy chữ cuối của Tên (name.length - 1)
+  const firstLetter = name[name.length - 1].charAt(0);
+
+  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   return (
     <>
       <PotentialCandidateCardWrapper>
         <DesktopWrapper>
           <Cover>
-            <img
-              className="avatar"
-              src={item.avatar || Resources.images.defaultAvatar}
-              alt="avatar"
-            />
+            {item.avatar ? (
+              <img className="avatar" src={item.avatar} alt="avatar" />
+            ) : (
+              <AvatarBackground bgColor={bgColor}>
+                <span>{firstLetter.toUpperCase()}</span>
+              </AvatarBackground>
+            )}
 
             {item.is_satisfied && (
               <GoodCandidateBadge>
@@ -373,22 +384,13 @@ export const PotentialCandidateItem = ({ item, jobTypes, citiesConfig }) => {
             )}
 
             <UpdatedAndView updated={item.changed_at} view={item.view} />
-
-            <div className="pc-only">
-              <JobName>
-                <span className="icon" />
-                <span className="title">{jobNames}</span>
-              </JobName>
-            </div>
           </Content>
         </DesktopWrapper>
 
-        <div className="mobile-only">
-          <JobName>
-            <span className="icon" />
-            <span className="title">{jobNames}</span>
-          </JobName>
-        </div>
+        <JobName>
+          <span className="icon" />
+          <span className="title">{jobNames}</span>
+        </JobName>
       </PotentialCandidateCardWrapper>
     </>
   );

@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Container, SplitLine } from '../common';
+import { useEffect, useRef, useState } from 'react';
+import { Container } from '../common';
 import ImageSlide from './image-slide';
 import PostSidebar from './post-sidebar';
 import {
-  JobInfoWrapper,
-  JobInfoItem,
+  JobHeaderWrapper,
+  JobLocationAndTime,
   MainInfo,
   PostInfoWrapper,
-  JobCompanyWrapper,
   ParameterList,
   ParameterItem,
   ParameterWrapper,
@@ -15,20 +14,36 @@ import {
   JobDescriptionContent,
   ButtonWrapper,
   ParameterListWrapper,
-  ParameterLabel,
-  ParameterIcon,
-  NoteService
+  NoteService,
+  PostTitle,
+  PostSalary,
+  Buttons,
+  JobBodyWrapper,
+  Divider,
+  DetailBlock,
+  DetailCompany,
+  JobHeaderInfo,
+  JobBodyMain
 } from './style';
-import { copyPhone, toVnDate, toastUnimplementFeature } from '@/utils/common';
-import { Button } from '../common/form';
-import SimilarPost from './similar-post';
-import Link from 'next/link';
+import {
+  copyPhone,
+  formatDate,
+  toVnDate,
+  toastUnimplementFeature
+} from '@/utils/common';
+import { Button, ButtonVariant } from '../common/form';
 import { useAppContext } from '@/context';
 import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { Resources } from '@/resources';
+import { getDetailListingGA } from '@/utils/ga';
+import { classifiedServices, jobServices } from '@/services';
+import { toast } from 'react-toastify';
+import JobApply from '../job-apply';
+import { Constant } from '@/resources';
+
+const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
 const notRenderParams = [
@@ -46,13 +61,26 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   } = useAppContext();
 
   const [liked, setLiked] = useState(false);
-  const [showPhone, setShowPhone] = useState(false);
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
+  const [userInfo, setUserInfo] = useState({});
+
+  const [openApply, setOpenApply] = useState(false);
+  const [loadingApply, setLoadingApply] = useState(false);
+
+  const [scrollOver, setScrollOver] = useState(false);
+
+  const pinnedRef = useRef();
 
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
   }, [detail, favoriteClassifieds]);
+
+  useEffect(() => {
+    if (detail) {
+      getDetailUser();
+    }
+  }, [detail]);
 
   useEffect(() => {
     if (detail?.parameters) {
@@ -68,10 +96,45 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     }
   }, [detail?.parameters]);
 
+  useEffect(() => {
+    const onScroll = event => {
+      // 100px của header + breadcrumbs.
+      const offset = 100;
+      const pinnedOffset = pinnedRef.current?.offsetTop + offset;
+      if (window.scrollY > pinnedOffset) {
+        setScrollOver(true);
+      } else {
+        setScrollOver(false);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll);
+
+    return () => window.removeEventListener('scroll', onscroll);
+  }, []);
+
   const onLike = () => {
     liked
       ? deleteFavoriteClassified(detail.id, authorized, dispatch)
       : addFavoriteClassified(detail.id, authorized, dispatch);
+  };
+
+  const getDetailUser = async () => {
+    const contact = {
+      full_name: detail.contact_name,
+      phone: detail.phone,
+      post_hidden_microsite: true
+    };
+    if (!detail.is_anonymous && detail.user_id > 0) {
+      const res = await classifiedServices.getProfile({ id: detail.user_id });
+      if (res.success && detail.phone == res.data.phone) {
+        setUserInfo({ ...contact, ...res.data });
+      } else {
+        setUserInfo({ ...contact });
+      }
+    } else {
+      setUserInfo({ ...contact });
+    }
   };
 
   const onShare = () => {
@@ -109,203 +172,272 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     return f;
   };
 
-  const detectPhoneDetail = el => {
-    if (detectPhone(el)) {
-      setShowPhone(false);
-    }
-  };
-
   const openChat = () => {
     window.open(`/chatroom/join/${detail.user_id}-${detail.id}`);
   };
 
-  const compary_verified = detail.job_compary_verified;
-  const company_avatar =
-    detail.job_company_avatar || Resources.images.defaultCompany;
+  const pushApplyGA = () => {
+    const data = {
+      event: 'click_apply_job',
+      ...getDetailListingGA(detail, categoryConfig)
+    };
+    dataLayer.push(data);
+  };
+
+  const onApply = async () => {
+    pushApplyGA();
+
+    if (!authorized) {
+      setOpenApply(true);
+      return;
+    }
+
+    setLoadingApply(true);
+
+    const checkApplyResp = await jobServices.checkApplied({
+      recruiter_id: detail.user_id,
+      classified_id: detail.id
+    });
+    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+      setOpenApply(true);
+    } else {
+      const msg =
+        checkApplyResp.error.message ||
+        'Bạn đã ứng tuyển tin đăng này trước đó';
+      toast.info(msg);
+    }
+
+    setLoadingApply(false);
+  };
+
+  const pushChatGA = () => {
+    const data = {
+      event: 'click_chat',
+      ...getDetailListingGA(detail, categoryConfig)
+    };
+    dataLayer.push(data);
+  };
+
+  const onClickChat = () => {
+    pushChatGA();
+    openChat();
+  };
+
+  const pushCallGA = () => {
+    const data = {
+      event: 'click_call',
+      ...getDetailListingGA(detail, categoryConfig)
+    };
+    dataLayer.push(data);
+  };
+
+  const onCopyPhone = () => {
+    pushCallGA();
+
+    navigator.clipboard.writeText(userInfo.phone);
+    toast.success('Đã sao chép số điện thoại');
+  };
 
   return (
     <Container>
-      {detail.message && (
-        <NoteService>
-          <img src="/images/timetable.png" />
-          <div dangerouslySetInnerHTML={{ __html: detail.message }}></div>
-        </NoteService>
-      )}
       <PostInfoWrapper>
         <MainInfo>
-          {detail.images?.length > 0 && (
-            <>
-              <ImageSlide
-                items={detail.images}
-                onShare={onShare}
-                onLike={onLike}
-                liked={liked}
-              />
-              <SplitLine heightDesktop={8} />
-            </>
-          )}
-
-          <JobInfoWrapper>
-            <JobInfoItem>
-              <h1 className="title">{detail.title}</h1>
-              <h1 className="salary">{detail.price_display}</h1>
-            </JobInfoItem>
-
-            <JobInfoItem>
-              <div className="flex-middle">
-                <img src="/icons/post-detail-location.svg" />
-                {detail.location}
-              </div>
-
-              {!detail.job_submission_expired && !detail.service_end ? (
-                ''
-              ) : (
-                <div className="flex-middle">
-                  <img src="/icons/post-detail-submission-expired.svg" />
-                  <div>
-                    Hạn nộp hồ sơ:{' '}
-                    {toVnDate(
-                      detail.job_submission_expired || detail.service_end
+          <JobHeaderWrapper>
+            <JobHeaderInfo>
+              <DetailCompany>
+                {detail.business ? (
+                  <>
+                    {detail.business.image && (
+                      <img
+                        className="avatar"
+                        src={detail.business.image}
+                        alt="Company"
+                        width={48}
+                        height={48}
+                      />
                     )}
-                  </div>
-                </div>
-              )}
-            </JobInfoItem>
-          </JobInfoWrapper>
 
-          <SplitLine heightDesktop={8} heightMobile={8} />
-
-          <JobCompanyWrapper>
-            <img className="avatar" alt="avatar" src={company_avatar} />
-            <div>
-              <div className="flex-middle">
-                <span>{detail.job_company_name}</span>
-                {compary_verified && (
-                  <img
-                    className="verified"
-                    src="/icons/verified.svg"
-                    alt="verified"
-                  />
+                    <span className="company-name">{detail.business.name}</span>
+                  </>
+                ) : (
+                  <span className="company-name">Nhà tuyển dụng cá nhân</span>
                 )}
-              </div>
+              </DetailCompany>
 
-              {compary_verified && (
-                <Link href={detail.company_url}>
-                  Xem thông tin doanh nghiệp
-                </Link>
+              <PostTitle>{detail.title}</PostTitle>
+
+              <PostSalary>{detail.price_display}</PostSalary>
+
+              <JobLocationAndTime>
+                <div className="item">
+                  <img src="/icons/post-detail-location.svg" />
+                  <span>{detail.location}</span>
+                </div>
+
+                <div className="item">
+                  <img src="/icons/clock.svg" width={16} height={16} />
+                  <span>{detail.publish_display}</span>
+                </div>
+              </JobLocationAndTime>
+            </JobHeaderInfo>
+
+            <Buttons isFixed={scrollOver}>
+              <Button
+                variant={ButtonVariant.solidGreen}
+                onClick={onApply}
+                disabled={loadingApply}
+              >
+                Ứng tuyển ngay
+              </Button>
+
+              {!detail.is_anonymous && allowChat && (
+                <button className="default" onClick={onClickChat} type="button">
+                  <img alt="Chat" src="/icons/chat.svg" />
+                </button>
               )}
-            </div>
-          </JobCompanyWrapper>
 
-          <SplitLine heightDesktop={8} heightMobile={8} />
+              <a href={`tel:${userInfo.phone}`}>
+                <button className="default" onClick={onCopyPhone} type="button">
+                  <img alt="Call" src="/icons/phone.svg" />
+                </button>
+              </a>
+            </Buttons>
 
-          <ParameterWrapper>
-            <h1>Thông tin tuyển dụng</h1>
+            <div ref={pinnedRef} />
+          </JobHeaderWrapper>
 
-            <SplitLine
-              heightDesktop={1}
-              heightMobile={1}
-              bgrcolor="var(--cement-lighter)"
-            />
+          <JobBodyWrapper>
+            {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
+            {detail.message && (
+              <NoteService>
+                <div className="desktop-wrapper">
+                  <img src="/images/timetable.png" alt="" />
+                  <div>
+                    <p className="title">
+                      Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
+                      <span className="service-end">
+                        {formatDate(
+                          detail.service_end,
+                          Constant.dateFormat.serviceExpired
+                        )}
+                        .
+                      </span>
+                    </p>
 
-            <ParameterListWrapper>
-              <ParameterList>
-                {leftParams?.map((item, index) => (
-                  <ParameterItem key={index}>
-                    <ParameterLabel>
-                      <ParameterIcon position={item.pos} />
-                      <span className="label">{item.label}</span>
-                    </ParameterLabel>
-                    <span className="value">{item.value}</span>
-                  </ParameterItem>
-                ))}
-              </ParameterList>
-
-              <ParameterList>
-                {rightParams?.map((item, index) => (
-                  <ParameterItem key={index}>
-                    <ParameterLabel>
-                      <ParameterIcon position={item.pos} />
-                      <span className="label">{item.label}</span>
-                    </ParameterLabel>
-                    <span className="value">{item.value}</span>
-                  </ParameterItem>
-                ))}
-              </ParameterList>
-            </ParameterListWrapper>
-          </ParameterWrapper>
-
-          <SplitLine heightDesktop={8} heightMobile={8} />
-
-          <JobDescription>
-            <div>
-              <h5 className="title">Mô tả công việc</h5>
-              <JobDescriptionContent
-                dangerouslySetInnerHTML={{ __html: detail.body }}
-                ref={detectPhoneDetail}
-              />
-              {showPhone && detail.phone && (
-                <div className="phone-contact" ref={detectPhone}>
-                  <span>Liên hệ:</span>
-                  <div className="phone-wrapper">
-                    <span className="phone-hidden" data-phone={detail.phone}>
-                      <span>{phoneStar}</span>
-                      <span className="show-phone">Hiện số</span>
-                    </span>
-                    <span className="tool-tips">Đã sao chép</span>
+                    <p className="sub-title pc-only">
+                      Có thể việc làm này đã không còn tuyển dụng.
+                    </p>
                   </div>
                 </div>
+
+                <p className="sub-title mobile-only">
+                  Có thể việc làm này đã không còn tuyển dụng.
+                </p>
+              </NoteService>
+            )}
+
+            <JobBodyMain>
+              <ParameterWrapper>
+                <h1>Thông tin cơ bản</h1>
+
+                <ParameterListWrapper>
+                  <ParameterList>
+                    {leftParams?.map((item, index) => (
+                      <ParameterItem key={index}>
+                        <span className="label">{item.label}</span>
+                        <span className="value">{item.value}</span>
+                      </ParameterItem>
+                    ))}
+                  </ParameterList>
+
+                  <ParameterList>
+                    {rightParams?.map((item, index) => (
+                      <ParameterItem key={index}>
+                        <span className="label">{item.label}</span>
+                        <span className="value">{item.value}</span>
+                      </ParameterItem>
+                    ))}
+                  </ParameterList>
+                </ParameterListWrapper>
+              </ParameterWrapper>
+
+              <Divider />
+
+              <JobDescription>
+                <h3 className="title">Mô tả công việc</h3>
+                <JobDescriptionContent
+                  dangerouslySetInnerHTML={{ __html: detail.body }}
+                  ref={detectPhone}
+                />
+              </JobDescription>
+
+              {detail.job_skills && (
+                <>
+                  <Divider />
+                  <DetailBlock>
+                    <h3 className="title">Yêu cầu ứng viên</h3>
+                    <JobDescriptionContent
+                      dangerouslySetInnerHTML={{ __html: detail.job_skills }}
+                    />
+                  </DetailBlock>
+                </>
               )}
-            </div>
 
-            {detail.job_skills && (
-              <div>
-                <h5 className="title">Yêu cầu ứng viên</h5>
-                <JobDescriptionContent
-                  dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-                />
-              </div>
-            )}
+              {detail.job_benefits && (
+                <>
+                  <Divider />
+                  <DetailBlock>
+                    <h3 className="title">Quyền lợi</h3>
+                    <JobDescriptionContent
+                      dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
+                    />
+                  </DetailBlock>
+                </>
+              )}
 
-            {detail.job_benefits && (
-              <div>
-                <h5 className="title">Quyền lợi</h5>
-                <JobDescriptionContent
-                  dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-                />
-              </div>
-            )}
+              {detail.images?.length > 0 && (
+                <>
+                  <Divider />
+                  <DetailBlock>
+                    <h3 className="title">Mô tả nơi làm việc</h3>
+                    <ImageSlide items={detail.images} />
+                  </DetailBlock>
+                </>
+              )}
 
-            <ButtonWrapper>
-              <Button onClick={onLike} mobileSize="medium">
-                <img alt="save" src="/icons/favorite.svg" />
-                <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
-              </Button>
-              <Button onClick={onShare} mobileSize="medium">
-                <img alt="share" src="/icons/share-arrow.svg" />
-                <span>Chia sẻ</span>
-              </Button>
-              <Button onClick={onReport} mobileSize="medium">
-                <img alt="report" src="/icons/report.svg" />
-                <span>Báo vi phạm</span>
-              </Button>
-            </ButtonWrapper>
-          </JobDescription>
+              <ButtonWrapper>
+                <Button onClick={onLike} mobileSize="medium">
+                  <img alt="save" src="/icons/favorite.svg" />
+                  <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
+                </Button>
+                <Button onClick={onShare} mobileSize="medium">
+                  <img alt="share" src="/icons/share-arrow.svg" />
+                  <span>Chia sẻ</span>
+                </Button>
+                <Button onClick={onReport} mobileSize="medium">
+                  <img alt="report" src="/icons/report.svg" />
+                  <span>Báo vi phạm</span>
+                </Button>
+              </ButtonWrapper>
+            </JobBodyMain>
+          </JobBodyWrapper>
         </MainInfo>
 
         <PostSidebar
           detail={detail}
-          authorized={authorized}
-          openChat={openChat}
           categoryConfig={categoryConfig}
-          citiesConfig={citiesConfig}
+          similars={similars}
+          userInfo={userInfo}
         />
       </PostInfoWrapper>
 
-      <SplitLine heightDesktop={8} heightMobile={8} />
-
-      {similars?.length > 0 && (
-        <SimilarPost items={similars} categoryConfig={categoryConfig} />
+      {openApply && (
+        <JobApply
+          setActive={setOpenApply}
+          detail={detail}
+          categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
+        />
       )}
     </Container>
   );

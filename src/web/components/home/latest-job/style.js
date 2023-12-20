@@ -28,18 +28,40 @@ export const LatestJobListWrapper = styled.div`
   `}
 `;
 
-export const LatestJobTitle = styled.h2`
+export const LatestJobTitleWrapper = styled.div`
   padding: 0 16px;
   display: flex;
+  flex-direction: column;
+
+  ${device.down.md`
+    padding: 0 16px 16px 16px;
+  `}
+`;
+
+export const LatestJobTitle = styled.div`
+  display: flex;
   gap: 12px;
-  align-items: center;
   font-size: 24px;
-  line-height: 32px;
+  font-weight: 700;
+  line-height: 36px;
 
   ${device.down.lg`
-    padding: 16px;
+    padding-top: 16px;
     font-size: 18px;
     line-height: 27px;
+    gap: 8px;
+  `}
+`;
+
+export const LatestJobSubTitle = styled.div`
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #000;
+
+  ${device.down.md`
+    font-size: 14px;
+    line-height: 21px;
   `}
 `;
 
@@ -47,11 +69,10 @@ export const LatestJobList = styled.div`
   display: flex;
   flex-flow: row wrap;
   gap: 16px;
-  padding: 0 8px;
+  padding: 0 8px 0 24px;
 
   ${device.down.lg`
-    padding: 0;
+    padding: 0 16px;
     flex-direction: column;
-    gap: 1px;
   `}
 `;

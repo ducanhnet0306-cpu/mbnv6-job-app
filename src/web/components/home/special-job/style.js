@@ -1,7 +1,9 @@
-import { FavoriteClassifiedIcon, ListingCover } from '@/components/common';
+import { FavoriteClassifiedIcon } from '@/components/common';
 import { Constant } from '@/resources';
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
+import { getCoverBackgroundColor } from '@/utils/common';
 import Link from 'next/link';
+import { useMemo } from 'react';
 import { css, styled } from 'styled-components';
 
 export const SpecialJobWrapper = styled.div`
@@ -10,33 +12,64 @@ export const SpecialJobWrapper = styled.div`
   gap: 24px;
   margin: 0 auto;
   position: relative;
-  border-radius: 32px;
-  padding: 32px;
-  background-image: linear-gradient(#3f7de4, #a3c3f8);
-  box-shadow: -2px -2px 10px 0px #ffffff85 inset;
+  background-color: #ffffff;
 
   ${device.up.lg`
-    max-width: 1052px;
+    max-width: 100vw;
   `};
 
   ${device.down.lg`
-    padding: 32px 0;
+    padding: 0 16px;
     border-radius: 0;
+  `}
+`;
+
+export const SpecialJobContentWrapper = styled.div`
+  margin: 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  ${device.down.md`
+    margin: 24px 0;
+  `}
+`;
+
+export const SpecialJobTitleWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  .sub-title {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #000;
+  }
+
+  ${device.down.lg`
+    .sub-title {
+      font-size: 14px;
+      line-height: 21px;
+    }
   `}
 `;
 
 export const SpecialJobTitle = styled.div`
   display: flex;
-  justify-content: center;
   align-items: center;
   gap: 12px;
 
-  h2 {
-    font-size: 28px;
+  span {
+    font-size: 32px;
     font-weight: 700;
-    line-height: 32.2px;
-    text-align: center;
-    color: #fff;
+    line-height: 37px;
+    text-align: left;
+    color: #043c9a;
+
+    ${device.down.md`
+      font-size: 24px;
+      line-height: 32px;
+    `}
   }
 
   ${device.down.lg`
@@ -50,14 +83,10 @@ export const SpecialJobTitle = styled.div`
 export const SpecialJobList = styled.div`
   display: flex;
   flex-flow: row wrap;
-  row-gap: 16px;
-  column-gap: 8px;
-  padding: 0 8px;
-
+  gap: 24px;
   ${device.down.lg`
-    padding: 0 4px;
     column-gap: 8px;
-  `}
+  `};
 `;
 
 const disableButton = css`
@@ -87,109 +116,86 @@ export const SpecialJobViewMore = styled.button`
 `;
 
 const JobCardWrapper = styled.div`
-  width: 188px;
-  height: 281px;
-  border-radius: 2px;
+  width: calc(33.33333% - 16px);
+  height: 389px;
+  border-radius: 8px;
   border: solid 1px #ecedef;
-  padding: 8px;
-  background-color: #fff;
   position: relative;
-
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
-  }
+  box-shadow: 0px 4px 8px 0px #00000029;
 
   ${device.down.lg`
-    width: calc(50% - 4px);
-    height: 255px;
-    padding: 4px;
+    width: 100%;
     border: none;
-
-    &:hover {
-      box-shadow: none;
-    }
   `}
 `;
 
 const SpecialBadge = styled.span`
   position: absolute;
   z-index: 10;
-  top: -1px;
-  left: -1px;
-  width: 69px;
-  height: 20px;
+  bottom: 12px;
+  left: 0px;
+  width: 92px;
+  height: 22px;
   padding: 0 6px;
   display: flex;
   gap: 2px;
   align-items: center;
-  background-image: url('/images/special-bg.png');
+  background-image: url('/images/special-home-bg.png');
   background-repeat: no-repeat;
 
   span {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 14px;
     color: #fff;
+    margin-left: 12px;
   }
 `;
 
 const FavoriteIconWrapper = styled.div`
-  position: absolute;
-  top: 4px;
-  right: 4px;
+  position: relative;
   z-index: 5;
 `;
 
 const CoverContainer = styled.div`
   position: relative;
-  border-radius: 2px;
-  width: 172px;
-  height: 138px;
-  background: linear-gradient(180deg, #ffcc21 0%, #ffc400 71.55%);
-  padding: 1px;
+  width: 100%;
+  height: 204px;
 
-  .bgr-img {
+  img {
     width: 100%;
     height: 100%;
-    background-color: #fff;
-    border-radius: inherit;
+    object-fit: cover;
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
   }
 
-  ${device.down.lg`
-    width: 100%;
-    height: 118px;
-  `}
+  div {
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
+  }
 `;
 
 const Content = styled.div`
-  margin-top: 4px;
-  height: 123px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-
-  ${device.down.lg`
-    padding: 0 4px 8px;
-    height: 125px;
-  `}
+  gap: 8px;
 `;
 
 const JobTitle = styled.div`
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
   a::after {
     content: '';
     position: absolute;
     inset: -1px; // border 1px.
     z-index: 3;
-  }
-
-  a > span {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
 
   ${device.down.lg`
@@ -202,18 +208,33 @@ const JobTitle = styled.div`
   `}
 `;
 
-const RecruiterName = styled.span`
-  overflow: hidden;
-  font-size: 13px;
-  line-height: 21px;
-  color: #808089;
+const JobCompany = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+
+  img {
+    border-radius: 50%;
+  }
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #64646d;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: max-content;
+  }
 `;
 
 const Salary = styled.span`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: #d14200;
+  color: #084ab9;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -224,7 +245,6 @@ const TimeAndLocationWrapper = styled.div`
   gap: 8px;
   white-space: nowrap;
   overflow: hidden;
-  margin-top: auto;
 `;
 
 const TimeAndLocationItem = styled.div`
@@ -238,56 +258,151 @@ const TimeAndLocationItem = styled.div`
 
   span {
     font-size: 13px;
-    line-height: 20px;
+    line-height: 19.5px;
   }
 `;
 
-export const SpecialJobItem = ({ item, categoryConfig, onTrackingGA }) => (
-  <JobCardWrapper
-    onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
-  >
-    <SpecialBadge>
-      <span>Nổi bật</span>
-      <img src="/icons/special-job.svg" width={18} height={18} />
-    </SpecialBadge>
+const DefaultCoverWrapper = styled.div`
+  width: 100%;
+  height: 100%;
+  padding: 16px 24px;
+  background-color: ${props => props.bgColor};
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 
-    <CoverContainer>
-      <FavoriteIconWrapper>
-        <FavoriteClassifiedIcon id={item.id} />
-      </FavoriteIconWrapper>
+  .job-types {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+  }
 
-      <div className="bgr-img">
-        <ListingCover item={item} categoryConfig={categoryConfig} />
-      </div>
-    </CoverContainer>
+  .company {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+  }
 
-    <Content>
-      <JobTitle>
-        <Link href={item.url}>
-          <span>{item.title}</span>
-        </Link>
-      </JobTitle>
+  .salary {
+    margin-top: auto;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 32px;
+  }
 
-      {item.recruiter_name && (
-        <RecruiterName>{item.recruiter_name}</RecruiterName>
+  @media (max-width: ${size.lg}px) {
+    padding: 16px;
+
+    .job-types {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+
+    .company {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+
+    .salary {
+      margin-top: auto;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 30px;
+    }
+  }
+`;
+
+const SubInfoWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+const DefaultCover = ({ item, jobConfig }) => {
+  const getJobNames = (job_types = []) =>
+    job_types.map(id => getJobName(id)).join(', ');
+
+  const getJobName = id =>
+    jobConfig?.job_types?.find(i => i.id === id)?.name || '';
+
+  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+
+  return (
+    <DefaultCoverWrapper bgColor={bgColor}>
+      <span className="job-types">{getJobNames(item.job_types)}</span>
+      {item.company_name && (
+        <span className="company">{item.company_name}</span>
       )}
+      <span className="salary">{item.price_display}</span>
+    </DefaultCoverWrapper>
+  );
+};
 
-      <Salary>{item.price_display}</Salary>
+export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
+  return (
+    <JobCardWrapper
+      onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
+    >
+      <SpecialBadge>
+        <span>Nổi bật</span>
+        <img src="/icons/special-job.svg" width={16} height={16} />
+      </SpecialBadge>
 
-      <TimeAndLocationWrapper>
-        <TimeAndLocationItem>
-          <img src="/icons/clock.svg" width={16} height={16} />
-          <span>{item.publish_display}</span>
-        </TimeAndLocationItem>
+      <CoverContainer>
+        {item.covers?.length > 0 ? (
+          <img src={item.covers[0]} alt={item.title} />
+        ) : (
+          <DefaultCover item={item} jobConfig={jobConfig} />
+        )}
+      </CoverContainer>
 
-        <TimeAndLocationItem>
-          <img src="/icons/location.svg" width={16} height={16} />
-          <span>{item.location}</span>
-        </TimeAndLocationItem>
-      </TimeAndLocationWrapper>
-    </Content>
-  </JobCardWrapper>
-);
+      <Content>
+        <JobCompany>
+          {item.company_name ? (
+            <>
+              {item.company_image && (
+                <img src={item.company_image} width={32} height={32} />
+              )}
+
+              <span>{item.company_name}</span>
+            </>
+          ) : (
+            <span>Nhà tuyển dụng cá nhân</span>
+          )}
+        </JobCompany>
+
+        <JobTitle>
+          <Link href={item.url}>
+            <span>{item.title}</span>
+          </Link>
+        </JobTitle>
+
+        <Salary>{item.price_display}</Salary>
+
+        <SubInfoWrapper>
+          <TimeAndLocationWrapper>
+            <TimeAndLocationItem>
+              <img src="/icons/location.svg" width={16} height={16} />
+              <span>{item.location}</span>
+            </TimeAndLocationItem>
+
+            <TimeAndLocationItem>
+              <img src="/icons/clock.svg" width={16} height={16} />
+              <span>{item.publish_display}</span>
+            </TimeAndLocationItem>
+          </TimeAndLocationWrapper>
+
+          <FavoriteIconWrapper>
+            <FavoriteClassifiedIcon id={item.id} />
+          </FavoriteIconWrapper>
+        </SubInfoWrapper>
+      </Content>
+    </JobCardWrapper>
+  );
+};
 
 SpecialJobItem.defaultProps = {
   onTrackingGA: () => void 0

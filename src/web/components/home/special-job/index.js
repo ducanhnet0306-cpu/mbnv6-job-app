@@ -1,42 +1,71 @@
 import {
+  SpecialJobContentWrapper,
   SpecialJobItem,
   SpecialJobList,
   SpecialJobTitle,
+  SpecialJobTitleWrapper,
   SpecialJobViewMore,
   SpecialJobWrapper
 } from './style';
 import { numberWithDots } from '@/utils/common';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
+import { Container, SplitLine } from '@/components/common';
+import { useAppContext } from '@/context';
 
-const SpecialJob = ({ data, title, categoryConfig }) => {
+const limitMobile = 4;
+const limitPC = 6;
+
+const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [loading, setLoading] = useState(false);
-
   const [specialJobs, setSpecialJobs] = useState(
-    data || { items: [], next_total: 0 }
+    data || { items: [], total: 0 }
   );
+  const [specialJobItems, setSpecialJobItems] = useState([]);
+  const [nextTotal, setNextTotal] = useState();
+
+  const { items, total } = specialJobs;
+
+  useEffect(() => {
+    if (isMobile) {
+      setSpecialJobItems(items.slice(0, limitMobile));
+    } else {
+      setSpecialJobItems(items);
+    }
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (specialJobItems.length > 0) {
+      setNextTotal(total - specialJobItems.length);
+    }
+  }, [specialJobItems]);
 
   const onViewMore = async () => {
     setLoading(true);
 
     const resp = await classifiedServices.getSpecials({
-      offset: specialJobs.items.length,
-      limit: 10,
+      offset: specialJobItems.length,
+      limit: isMobile ? limitMobile : limitPC,
       category_id: Constant.catId
     });
     if (resp.success) {
       setSpecialJobs({
-        next_total: resp.data.next_total,
+        total: resp.data.total,
         items: [...specialJobs.items, ...resp.data.items]
       });
+      setSpecialJobItems([...specialJobItems, ...resp.data.items]);
     }
 
     setLoading(false);
   };
-
-  const { items, next_total } = specialJobs;
 
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -44,32 +73,53 @@ const SpecialJob = ({ data, title, categoryConfig }) => {
   };
 
   return (
-    <SpecialJobWrapper>
-      <SpecialJobTitle>
-        <h2>{title}</h2>
-        <img src="/icons/special-job.svg" width={32} height={32} />
-      </SpecialJobTitle>
+    <>
+      {specialJobItems.length > 0 && (
+        <>
+          <SplitLine heightMobile={16} heightDesktop={32} />
+          <SpecialJobWrapper>
+            <Container>
+              <SpecialJobContentWrapper>
+                <SpecialJobTitleWrapper>
+                  <SpecialJobTitle>
+                    <span>{title}</span>
+                    <img src="/icons/special-job.svg" width={24} height={24} />
+                  </SpecialJobTitle>
 
-      <SpecialJobList>
-        {items.map(item => (
-          <SpecialJobItem
-            key={item.id}
-            item={item}
-            categoryConfig={categoryConfig}
-            onTrackingGA={onTrackingGA}
-          />
-        ))}
-      </SpecialJobList>
+                  <span className="sub-title">
+                    Tin đăng có tỉ lệ tìm được việc cao
+                  </span>
+                </SpecialJobTitleWrapper>
 
-      {next_total > 0 && (
-        <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
-          {`Xem thêm ${numberWithDots(next_total)} tin`}
-          {!loading && (
-            <img src="/icons/special-down.svg" width={24} height={24} />
-          )}
-        </SpecialJobViewMore>
+                <SpecialJobList>
+                  {specialJobItems.map(item => (
+                    <SpecialJobItem
+                      key={item.id}
+                      item={item}
+                      onTrackingGA={onTrackingGA}
+                      jobConfig={jobConfig}
+                    />
+                  ))}
+                </SpecialJobList>
+
+                {nextTotal > 0 && (
+                  <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
+                    {`Xem thêm ${numberWithDots(nextTotal)} tin`}
+                    {!loading && (
+                      <img
+                        src="/icons/special-down.svg"
+                        width={24}
+                        height={24}
+                      />
+                    )}
+                  </SpecialJobViewMore>
+                )}
+              </SpecialJobContentWrapper>
+            </Container>
+          </SpecialJobWrapper>
+        </>
       )}
-    </SpecialJobWrapper>
+    </>
   );
 };
 

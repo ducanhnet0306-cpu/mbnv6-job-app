@@ -1,0 +1,360 @@
+import { Button, ButtonVariant } from '@/components/common/form';
+import {
+  ButtonWrapper,
+  Buttons,
+  DetailBodyMain,
+  DetailBlock,
+  DetailBody,
+  DetailCompany,
+  DetailHeader,
+  DetailSalary,
+  DetailTitle,
+  Divider,
+  JobDescription,
+  Loading,
+  NoteService,
+  ParameterItem,
+  ParameterList,
+  ParameterListWrapper,
+  SidebarDetailWrapper,
+  TimeAndLocation
+} from './style';
+import { useEffect, useState } from 'react';
+import { classifiedServices } from '@/services';
+import {
+  copyPhone,
+  formatDate,
+  toVnDate,
+  toastUnimplementFeature
+} from '@/utils/common';
+import { toast } from 'react-toastify';
+import { getDetailListingGA } from '@/utils/ga';
+import { ImageSlider } from './cover-slider';
+import { useAppContext } from '@/context';
+import {
+  addFavoriteClassified,
+  deleteFavoriteClassified
+} from '@/utils/favorites';
+import { Constant } from '@/resources';
+
+const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
+
+// TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
+const notRenderParams = [
+  'Chứng chỉ, kỹ năng',
+  'Các quyền lợi khác',
+  'Tên công ty',
+  'Nhà tuyển dụng'
+];
+export const SidebarDetail = ({
+  detail,
+  loadingDetail,
+  onClose,
+  onApply,
+  onChat,
+  categoryConfig,
+  loadingApply
+}) => {
+  const {
+    state: {
+      user: { authorized, favoriteClassifieds }
+    },
+    dispatch
+  } = useAppContext();
+
+  const [userInfo, setUserInfo] = useState({});
+  const [leftParams, setLeftParams] = useState([]);
+  const [rightParams, setRightParams] = useState([]);
+  const [liked, setLiked] = useState(false);
+
+  useEffect(() => {
+    if (detail) {
+      getDetailUser();
+
+      if (detail.parameters) {
+        const params = detail.parameters?.filter(
+          p => notRenderParams.includes(p.label) === false
+        );
+
+        const length = params.length;
+        const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
+        setLeftParams(params.slice(0, sliceIndex));
+        setRightParams(params.slice(sliceIndex));
+      }
+    }
+  }, [detail]);
+
+  useEffect(() => {
+    if (detail) {
+      setLiked(favoriteClassifieds.includes(detail.id));
+    }
+  }, [detail, favoriteClassifieds]);
+
+  const getDetailUser = async () => {
+    const contact = {
+      full_name: detail.contact_name,
+      phone: detail.phone,
+      post_hidden_microsite: true
+    };
+    if (!detail.is_anonymous && detail.user_id > 0) {
+      const res = await classifiedServices.getProfile({ id: detail.user_id });
+      if (res.success && detail.phone == res.data.phone) {
+        setUserInfo({ ...contact, ...res.data });
+      } else {
+        setUserInfo({ ...contact });
+      }
+    } else {
+      setUserInfo({ ...contact });
+    }
+  };
+
+  const showPhoneHandle = child => {
+    child.querySelectorAll('span').forEach(item => {
+      if (item.dataset.phone) {
+        item.innerText = item.dataset.phone;
+        copyPhone(item);
+      }
+      if (item.classList.value == 'tool-tips') {
+        item.classList.add('show');
+        setTimeout(() => {
+          item.classList.remove('show');
+        }, 6000);
+      }
+    });
+  };
+
+  const detectPhone = el => {
+    let f = false;
+    if (!el) return f;
+    el.querySelectorAll('div.phone-wrapper').forEach(child => {
+      child.onclick = () => {
+        showPhoneHandle(child);
+      };
+      f = true;
+    });
+    return f;
+  };
+
+  const pushCallGA = () => {
+    const data = {
+      event: 'click_call',
+      ...getDetailListingGA(detail, categoryConfig)
+    };
+    dataLayer.push(data);
+  };
+
+  const onCopyPhone = () => {
+    pushCallGA();
+
+    navigator.clipboard.writeText(userInfo.phone);
+    toast.success('Đã sao chép số điện thoại');
+  };
+
+  const onLike = () => {
+    liked
+      ? deleteFavoriteClassified(detail.id, authorized, dispatch)
+      : addFavoriteClassified(detail.id, authorized, dispatch);
+  };
+
+  const onShare = () => {
+    toastUnimplementFeature();
+  };
+
+  const onReport = () => {
+    toastUnimplementFeature();
+  };
+
+  if (loadingDetail) {
+    return (
+      <SidebarDetailWrapper>
+        <Loading>
+          <div className="block-spinner" />
+        </Loading>
+      </SidebarDetailWrapper>
+    );
+  }
+
+  return (
+    <SidebarDetailWrapper>
+      <DetailHeader>
+        <DetailCompany>
+          {detail.business ? (
+            <>
+              {detail.business.image && (
+                <img
+                  className="avatar"
+                  src={detail.business.image}
+                  alt="Company"
+                  width={32}
+                  height={32}
+                />
+              )}
+              <span className="company-name">{detail.business.name}</span>
+            </>
+          ) : (
+            <span className="company-name">Nhà tuyển dụng cá nhân</span>
+          )}
+
+          <button className="close" type="button" onClick={onClose}>
+            <img src="/icons/x-button-gray.svg" alt="" />
+          </button>
+        </DetailCompany>
+
+        <DetailTitle>{detail.title}</DetailTitle>
+        <DetailSalary>{detail.price_display}</DetailSalary>
+
+        <TimeAndLocation>
+          <div className="item">
+            <img src="/icons/location.svg" width={16} height={16} />
+            <span>{detail.location}</span>
+          </div>
+
+          <div className="item">
+            <img src="/icons/clock.svg" width={16} height={16} />
+            <span>{detail.publish_display}</span>
+          </div>
+        </TimeAndLocation>
+
+        <Buttons>
+          <Button
+            variant={ButtonVariant.solidGreen}
+            onClick={onApply}
+            disabled={loadingApply}
+          >
+            Ứng tuyển ngay
+          </Button>
+
+          {!detail.is_anonymous && allowChat && (
+            <button className="default" onClick={onChat} type="button">
+              <img alt="Chat" src="/icons/chat.svg" />
+            </button>
+          )}
+
+          <a href={`tel:${userInfo.phone}`}>
+            <button className="default" onClick={onCopyPhone} type="button">
+              <img alt="Call" src="/icons/phone.svg" />
+            </button>
+          </a>
+        </Buttons>
+      </DetailHeader>
+
+      <DetailBody className="mb-scroll-y">
+        {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
+        {detail.message && (
+          <NoteService>
+            <div className="desktop-wrapper">
+              <img src="/images/timetable.png" alt="" />
+              <div>
+                <p className="title">
+                  Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
+                  <span className="service-end">
+                    {formatDate(
+                      detail.service_end,
+                      Constant.dateFormat.serviceExpired
+                    )}
+                    .
+                  </span>
+                </p>
+
+                <p className="sub-title pc-only">
+                  Có thể việc làm này đã không còn tuyển dụng.
+                </p>
+              </div>
+            </div>
+
+            <p className="sub-title mobile-only">
+              Có thể việc làm này đã không còn tuyển dụng.
+            </p>
+          </NoteService>
+        )}
+        <DetailBodyMain>
+          <DetailBlock>
+            <h3>Thông tin cơ bản</h3>
+
+            <ParameterListWrapper>
+              <ParameterList>
+                {leftParams?.map((item, index) => (
+                  <ParameterItem key={index}>
+                    <span className="label">{item.label}</span>
+                    <span className="value">{item.value}</span>
+                  </ParameterItem>
+                ))}
+              </ParameterList>
+
+              <ParameterList>
+                {rightParams?.map((item, index) => (
+                  <ParameterItem key={index}>
+                    <span className="label">{item.label}</span>
+                    <span className="value">{item.value}</span>
+                  </ParameterItem>
+                ))}
+              </ParameterList>
+            </ParameterListWrapper>
+          </DetailBlock>
+
+          <Divider />
+
+          <DetailBlock>
+            <h3>Mô tả công việc</h3>
+            <JobDescription
+              dangerouslySetInnerHTML={{ __html: detail.body }}
+              ref={detectPhone}
+            />
+          </DetailBlock>
+
+          {detail.job_skills && (
+            <>
+              <Divider />
+
+              <DetailBlock>
+                <h3>Yêu cầu ứng viên</h3>
+                <JobDescription
+                  dangerouslySetInnerHTML={{ __html: detail.job_skills }}
+                />
+              </DetailBlock>
+            </>
+          )}
+
+          {detail.job_benefits && (
+            <>
+              <Divider />
+
+              <DetailBlock>
+                <h3>Quyền lợi</h3>
+                <JobDescription
+                  dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
+                />
+              </DetailBlock>
+            </>
+          )}
+
+          {detail.images?.length > 0 && (
+            <>
+              <Divider />
+
+              <DetailBlock>
+                <h3>Mô tả nơi làm việc</h3>
+                <ImageSlider images={detail.images} />
+              </DetailBlock>
+            </>
+          )}
+
+          <ButtonWrapper>
+            <Button onClick={onLike} mobileSize="medium">
+              <img alt="save" src="/icons/favorite.svg" />
+              <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
+            </Button>
+            <Button onClick={onShare} mobileSize="medium">
+              <img alt="share" src="/icons/share-arrow.svg" />
+              <span>Chia sẻ</span>
+            </Button>
+            <Button onClick={onReport} mobileSize="medium">
+              <img alt="report" src="/icons/report.svg" />
+              <span>Báo vi phạm</span>
+            </Button>
+          </ButtonWrapper>
+        </DetailBodyMain>
+      </DetailBody>
+    </SidebarDetailWrapper>
+  );
+};

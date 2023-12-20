@@ -4,7 +4,7 @@ import GlobalStyle from 'styles/global-style';
 import { Constant, Resources } from 'resources';
 import Header from './header';
 import ChatSupport from './footer/chat-support';
-import { useAppContext } from '@/context';
+import { useAppContext, useSocketContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
 import { storage } from '@/browser/storage';
 import { jobseekerServices, userServices } from '@/services';
@@ -51,6 +51,9 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
     dispatch
   } = useAppContext();
   const router = useRouter();
+  const { socket } = useSocketContext();
+
+  const { key } = router.query;
 
   function handleResize() {
     const size = { width: window.innerWidth, height: window.innerHeight };
@@ -70,15 +73,12 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
   }, []);
 
   useEffect(() => {
-    if (router.isReady) {
-      const { key } = router.query;
-      if (key) {
-        checkLogin(key);
-      } else {
-        validToken();
-      }
+    if (key) {
+      checkLogin(key);
+    } else if (!authorized) {
+      validToken();
     }
-  }, [router.isReady]);
+  }, [config.auth]);
 
   const checkLogin = async tokenKey => {
     const resp = await userServices.getToken({ request_id: tokenKey });
@@ -101,7 +101,11 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
       });
-
+      const { user_uid, id } = resp.data;
+      socket.emit(Constant.event.join_room, {
+        user_uid: user_uid,
+        user_id: id
+      });
       getJobSeeker();
     } else {
       if (config.auth) {

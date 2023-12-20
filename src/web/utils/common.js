@@ -97,8 +97,8 @@ export const getListingCover = (item, categoryConfig = {}) => {
   let imgSrc;
   let position = null;
   let hasImg = false;
-  if (item.job_company_avatar) {
-    imgSrc = item.job_company_avatar;
+  if (item.company_image) {
+    imgSrc = item.company_image;
     hasImg = true;
   } else {
     const catId =
@@ -107,6 +107,21 @@ export const getListingCover = (item, categoryConfig = {}) => {
   }
 
   return { imgSrc, position, hasImg };
+};
+
+export const getSpecialListingDefaultCover = (item, categoryConfig = {}) => {
+  let position = null;
+
+  const catId =
+    item.job_types?.length > 0 ? item.job_types[0] : item.subcategory_id;
+  position = categoryConfig[catId]?.pos;
+
+  // Do dùng chung 1 hình với MBN, mà size MBN > size VLN nên phải tính toán lại position phía client.
+  // Dùng hình của mobile để k bị quá kích thước, position lệch 8px.
+  if (position) {
+    position = { x: +position.x + 8, y: +position.y + 8 };
+  }
+  return position;
 };
 
 /** Chỉ lấy những key liên quan job. */
@@ -362,4 +377,25 @@ export const getCandidateLocationDetail = (locations = [], citiesConfig) => {
 //** Format date with date-fns */
 export const formatDate = (date, typeFormat) => {
   return format(new Date(date), typeFormat);
+};
+
+export function getRandomInt(min, max) {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min) + min);
+}
+
+const backgrounds = [
+  '#E97293',
+  '#ED6F67',
+  '#F49755',
+  '#F7B64B',
+  '#56B786',
+  '#2ECBBE',
+  '#62B7ED',
+  '#8384E3'
+];
+export const getCoverBackgroundColor = () => {
+  const random = getRandomInt(0, backgrounds.length - 1);
+  return backgrounds[random];
 };

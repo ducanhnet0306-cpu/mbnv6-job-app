@@ -1,13 +1,27 @@
 import { getSelectJobGA } from '@/utils/ga';
-import CommonJobItem from '../common/common-job-item';
 import {
+  ArrowButtons,
   SimilarPostHeader,
   SimilarPostList,
   SimilarPostWrapper
 } from './style';
 import { Constant } from '@/resources';
+import { useEffect, useState } from 'react';
+import CommonJobItemHome from '../common/common-job-item-home';
 
+const OFFSET = 4;
 const SimilarPost = ({ items = [], categoryConfig }) => {
+  const [similars, setSimilars] = useState([]);
+  const [page, setPage] = useState(1);
+  const [totalPage, setTotalPage] = useState(0);
+
+  useEffect(() => {
+    const delta = Math.floor(items.length / OFFSET);
+    const totalPage = items.length % OFFSET === 0 ? delta : delta + 1;
+    setTotalPage(totalPage);
+    setSimilars(items.slice(0, OFFSET));
+  }, [items]);
+
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
@@ -16,16 +30,51 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
     });
   };
 
+  const sliceSimilars = page => {
+    const from = (page - 1) * OFFSET;
+    return items.slice(from, from + OFFSET);
+  };
+
+  const onGetPrevs = () => {
+    if (page > 1) {
+      const newPage = page - 1;
+      setPage(newPage);
+      setSimilars(sliceSimilars(newPage));
+    }
+  };
+
+  const onGetNexts = () => {
+    if (page < totalPage) {
+      const newPage = page + 1;
+      setPage(newPage);
+      setSimilars(sliceSimilars(newPage));
+    }
+  };
+
   return (
     <SimilarPostWrapper>
-      <SimilarPostHeader>Việc làm tương tự</SimilarPostHeader>
+      <SimilarPostHeader>
+        <h3>Việc làm tương tự</h3>
+
+        <ArrowButtons>
+          <button type="button" onClick={onGetPrevs} disabled={page < 2}>
+            <img alt="" src="/icons/similar-arrow-left.svg" />
+          </button>
+          <button
+            type="button"
+            onClick={onGetNexts}
+            disabled={page === totalPage}
+          >
+            <img alt="" src="/icons/similar-arrow-right.svg" />
+          </button>
+        </ArrowButtons>
+      </SimilarPostHeader>
+
       <SimilarPostList>
-        {items.map((item, index) => (
-          <CommonJobItem
+        {similars.map(item => (
+          <CommonJobItemHome
             key={item.id}
             item={item}
-            hasSplit={index < items.length - 1}
-            categoryConfig={categoryConfig}
             onTrackingGA={onTrackingGA}
             post_listing={Constant.ga.post_list_name.similar}
           />

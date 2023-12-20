@@ -8,7 +8,8 @@ import {
   AddPostingButton,
   UserMenuWrapper,
   DropdownWrapper,
-  NotifyWrapper
+  NotifyWrapper,
+  NotificationHome
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -16,8 +17,8 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import Notification from '@/components/common/notification';
 import { commonServices, locationServices } from '@/services';
+import ChatNotification from '@/components/common/notification/chat';
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
@@ -108,7 +109,7 @@ const TopbarNotification = () => {
       {showMenu && (
         <NotifyWrapper ref={ref}>
           <div className="scroll">
-            <Notification setShowMenu={setShowMenu} />
+            <NotificationHome setShowMenu={setShowMenu} />
           </div>
         </NotifyWrapper>
       )}
@@ -158,16 +159,19 @@ const HeadNav = ({ menuConfig, config }) => {
   return (
     <MenuWrapper>
       {isChatSandbox && (
-        <RightTopbarIcon
-          icon={
-            <img
-              src="/icons/message.svg"
-              width="20px"
-              height="20px"
-              onClick={chatHandler}
-            />
-          }
-        />
+        <>
+          <RightTopbarIcon
+            icon={
+              <img
+                src="/icons/message.svg"
+                width="20px"
+                height="20px"
+                onClick={chatHandler}
+              />
+            }
+          />
+          <ChatNotification />
+        </>
       )}
 
       <RightTopbarIcon
@@ -187,8 +191,8 @@ const HeadNav = ({ menuConfig, config }) => {
         />
 
         <AddPostingButton onClick={toastUnimplementFeature}>
-          Đăng tin
-          <img src="/icons/post.svg" width="20px" height="20px" />
+          Đăng tin / Tìm ứng viên
+          <img src="/icons/login-icon.svg" width="20px" height="20px" />
         </AddPostingButton>
       </ButtonWrapper>
     </MenuWrapper>

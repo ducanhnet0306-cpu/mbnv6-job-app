@@ -1,12 +1,7 @@
 import { FavoriteCandidateIcon } from '@/components/common';
-import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import {
-  getCandidateStatus,
-  getCandidatesLocation,
-  toVnDate
-} from '@/utils/common';
+import { getCandidateStatus, numberWithDots, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
 export const ListingTitleWrapper = styled.div`
@@ -336,6 +331,35 @@ const DesktopWrapper = styled.div`
   flex: 1;
 `;
 
+const GoodCandidateBadge = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 1px 8px;
+  left: 7px;
+  border-radius: 8px;
+  background: #084ab9a6;
+  position: absolute;
+  bottom: 4px;
+
+  span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #fff;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
+
+  ${device.down.lg`
+    gap: 2px;
+    padding: 1px 5px;
+    left: 6px;
+  `}
+`;
+
 const UpdatedAndView = ({ updated, view }) => (
   <LocationAndUpdatedWrapper>
     {updated && (
@@ -347,7 +371,7 @@ const UpdatedAndView = ({ updated, view }) => (
 
     <Item>
       <img alt="updated" src="/icons/eye-fill.svg" />
-      <span>{view || 0} lượt xem</span>
+      <span>{numberWithDots(view || 0)} lượt xem</span>
     </Item>
   </LocationAndUpdatedWrapper>
 );
@@ -373,7 +397,7 @@ export const CandidateItem = ({
 
             {item.is_satisfied && (
               <GoodCandidateBadge>
-                <img src="/icons/good-candidate.svg" />
+                <img src="/icons/good-candidate.svg" width={16} height={16} />
                 <span>Hồ sơ tốt</span>
               </GoodCandidateBadge>
             )}
