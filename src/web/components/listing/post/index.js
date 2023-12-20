@@ -148,7 +148,7 @@ const ListingPosting = ({
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
   const [firstOpenDetail, setFirstOpenDetail] = useState(false);
-  const [isSpecial, setIsSpecial] = useState(false);
+  const [isDetailSpecial, setIsDetailSpecial] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -183,10 +183,10 @@ const ListingPosting = ({
   }, [detail]);
 
   const onClickSpecial = item => {
-    if (item.id !== detail?.id) {
+    if (item.id !== detail?.id || !isDetailSpecial) {
       onTrackingGA(item, Constant.ga.post_list_name.special);
       getDetail(item.id);
-      setIsSpecial(true);
+      setIsDetailSpecial(true);
 
       // Không áp dụng cuộn đối với tin nổi bật.
       setFirstOpenDetail(false);
@@ -194,10 +194,10 @@ const ListingPosting = ({
   };
 
   const onClickJob = (item, post_listing) => {
-    if (item.id !== detail?.id) {
+    if (item.id !== detail?.id || isDetailSpecial) {
       onTrackingGA(item, post_listing);
       getDetail(item.id);
-      setIsSpecial(false);
+      setIsDetailSpecial(false);
     }
   };
 
@@ -299,7 +299,7 @@ const ListingPosting = ({
           showDetail={!!detail}
           activeItem={detail}
           categoryConfig={categoryConfig}
-          isSpecial={isSpecial}
+          isSpecial={isDetailSpecial}
         />
 
         {classifieds.length > 0 && (
@@ -311,7 +311,9 @@ const ListingPosting = ({
                 isUrgent={item.is_urgent}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.listing}
-                isActive={item.id === detail?.id && !isSpecial ? true : false}
+                isActive={
+                  item.id === detail?.id && !isDetailSpecial ? true : false
+                }
               />
             ))}
 
