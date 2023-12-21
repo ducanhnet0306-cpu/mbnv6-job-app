@@ -21,5 +21,6 @@ export const LayoutContent = styled.div`
 `;
 
 export const MainContent = styled.div`
-  margin: 24px 40px;
+  margin: 24px auto;
+  max-width: 1054px;
 `;

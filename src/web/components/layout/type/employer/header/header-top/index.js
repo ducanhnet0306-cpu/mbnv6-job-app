@@ -19,7 +19,7 @@ const HeaderTop = ({ config, menuConfig }) => {
         onClick={onBack}
       />
 
-      <EmployerLogo />
+      <EmployerLogo config={config} />
 
       <span />
 

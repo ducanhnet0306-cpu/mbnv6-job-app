@@ -177,7 +177,11 @@ const HeadNav = ({ menuConfig, config }) => {
           authType={authType}
         />
 
-        <Button variant={ButtonVariant.solidGreen} onClick={onSwitch}>
+        <Button
+          variant={ButtonVariant.solidGreen}
+          onClick={onSwitch}
+          style={{ flex: 'none', width: 'fit-content' }}
+        >
           <span>Đăng tin / Tìm ứng viên</span>
           <img src="/icons/menus/switch.svg" width="20px" height="20px" />
         </Button>
