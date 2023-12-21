@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  AvatarBackground,
   ContactBlock,
   ContactButton,
   ContactContent,
@@ -15,7 +16,7 @@ import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { numberWithDots } from '@/utils/common';
+import { getCoverBackgroundColor, numberWithDots } from '@/utils/common';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { FavoriteCandidateIcon } from '@/components/common';
@@ -27,7 +28,8 @@ const SidebarDetail = ({
   jobConfig,
   authorized,
   onReload,
-  totalView
+  totalView,
+  bgColor
 }) => {
   const router = useRouter();
 
@@ -99,8 +101,6 @@ const SidebarDetail = ({
     });
   };
 
-  const avatar = detail.avatar || Resources.images.defaultAvatar;
-
   const onCopy = (value, toastMsg) => {
     navigator.clipboard.writeText(value);
     toast.info(toastMsg);
@@ -112,6 +112,10 @@ const SidebarDetail = ({
       ...getCandidateGA(detail, citiesConfig)
     });
   };
+
+  const name = detail?.full_name?.trim().split(' ');
+  //Lấy chữ cuối của Tên (name.length - 1)
+  const firstLetter = name?.[name?.length - 1].charAt(0);
 
   const renderButton = () => (
     <>
@@ -154,7 +158,13 @@ const SidebarDetail = ({
         <ContactBlock>
           <ContactContent>
             <div className="avatar">
-              <img src={avatar} alt="avatar" className="avatar" />
+              {detail.avatar ? (
+                <img className="avatar" src={detail.avatar} alt="avatar" />
+              ) : (
+                <AvatarBackground bgColor={bgColor}>
+                  <span>{firstLetter?.toUpperCase()}</span>
+                </AvatarBackground>
+              )}
               {detail.is_satisfied && (
                 <GoodCandidateBadge>
                   <img src="/icons/good-candidate.svg" />

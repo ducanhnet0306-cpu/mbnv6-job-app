@@ -25,7 +25,8 @@ const ModalDetail = ({
   authorized,
   onReload,
   onClose,
-  totalView
+  totalView,
+  bgColor
 }) => {
   const router = useRouter();
   const {
@@ -160,7 +161,11 @@ const ModalDetail = ({
         footer={renderFooter()}
         body={
           <CandidateContent>
-            <LeftColumn detail={detail} totalView={totalView} />
+            <LeftColumn
+              detail={detail}
+              totalView={totalView}
+              bgColor={bgColor}
+            />
 
             <RightColumn
               detail={detail}

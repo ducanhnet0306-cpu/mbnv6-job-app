@@ -10,7 +10,8 @@ export const CreateJobseekerHomeWrapper = styled.div`
 
   ${device.down.md`
     flex-direction: column;
-    margin: 24px 32px
+    margin: 24px 32px;
+    gap: 24px;
   `}
 `;
 

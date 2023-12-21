@@ -5,11 +5,7 @@ import { getClassifiedProperties } from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
 import { useRouter } from 'next/router';
-import {
-  classifiedServices,
-  commonServices,
-  getCommonConfig
-} from '@/services';
+import { classifiedServices, getCommonConfig } from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
@@ -208,6 +204,10 @@ Detail.getInitialProps = async ({ res, query }) => {
       const index = similar.items.findIndex(i => i.id == classified_id);
       if (index > -1) {
         similar.items.splice(index, 1);
+      }
+      const limit = 8;
+      if (similar.items.length > limit) {
+        similar.items.splice(limit);
       }
     }
 

@@ -1,7 +1,13 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import { getCandidateStatus, numberWithDots, toVnDate } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getCoverBackgroundColor,
+  numberWithDots,
+  toVnDate
+} from '@/utils/common';
+import { useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 
 export const ListingTitleWrapper = styled.div`
@@ -141,7 +147,7 @@ export const CandidateList = styled.div`
 const CandidateCardWrapper = styled.div`
   display: flex;
   gap: 8px;
-  width: 100%;
+  width: 400px;
   padding: 12px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -361,6 +367,23 @@ const GoodCandidateBadge = styled.div`
   `}
 `;
 
+const AvatarBackground = styled.div`
+  background-color: ${props => props.bgColor};
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  span {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 42px;
+    color: #ffffff;
+  }
+`;
+
 const UpdatedAndView = ({ updated, view }) => (
   <LocationAndUpdatedWrapper>
     {updated && (
@@ -382,19 +405,31 @@ export const CandidateItem = ({
   citiesConfig,
   jobTypes,
   openDetail,
-  selected
+  selected,
+  setBgColor
 }) => {
   const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
-  const avatar = item.avatar || Resources.images.defaultAvatar;
+
+  const name = item.full_name.trim().split(' ');
+  //Lấy chữ cuối của Tên (name.length - 1)
+  const firstLetter = name[name.length - 1].charAt(0);
+
+  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   return (
     <>
       <CandidateCardWrapper className={selected ? 'active' : ''}>
         <DesktopWrapper>
           <Cover>
-            <img className="avatar" src={avatar} alt="avatar" />
+            {item.avatar ? (
+              <img className="avatar" src={item.avatar} alt="avatar" />
+            ) : (
+              <AvatarBackground bgColor={bgColor}>
+                <span>{firstLetter.toUpperCase()}</span>
+              </AvatarBackground>
+            )}
 
             {item.is_satisfied && (
               <GoodCandidateBadge>
@@ -406,7 +441,10 @@ export const CandidateItem = ({
 
           <Content>
             <CandidateNameWrapper>
-              <span className="full-name" onClick={() => openDetail(item)}>
+              <span
+                className="full-name"
+                onClick={() => openDetail(item, bgColor)}
+              >
                 {item.full_name}
               </span>
 
