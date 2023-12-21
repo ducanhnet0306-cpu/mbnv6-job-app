@@ -539,3 +539,20 @@ export const CallButton = styled.button`
     content: url('/icons/phone-white.svg');
   }
 `;
+
+export const AvatarBackground = styled.div`
+  background-color: ${props => props.bgColor};
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  span {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 42px;
+    color: #ffffff;
+  }
+`;

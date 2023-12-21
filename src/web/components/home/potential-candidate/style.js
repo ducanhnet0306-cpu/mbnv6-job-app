@@ -25,8 +25,7 @@ export const PotentialCandidateWrapper = styled.div`
     padding-bottom: 24px;
     gap: 16px;
     border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border: none;
   `}
 `;
 
@@ -62,7 +61,7 @@ export const PotentialCandidateList = styled.div`
   padding: 0 8px 0 24px;
 
   ${device.down.lg`
-    padding: 0 12px;
+    padding: 0 16px;
     flex-direction: column;
     gap: 0;
   `}
@@ -139,7 +138,6 @@ const DesktopWrapper = styled.div`
   flex-direction: row;
   gap: 8px;
   flex: 1;
-  position: relative;
   max-width: 100%;
 
   ${device.down.lg`
@@ -189,7 +187,7 @@ const CandidateNameWrapper = styled.div`
   a::after {
     content: '';
     position: absolute;
-    inset: -17px; // padding: 16, border 1.
+    inset: -1px;
     z-index: 1;
   }
 
@@ -200,16 +198,15 @@ const CandidateNameWrapper = styled.div`
     }
 
     a::after {
-      inset: -12px -12px -56px -12px;
-      /* bottom: padding 12, gap: 8, job type height 36 */
+      inset: -1px;
     }
   }
 `;
 
 const FavoriteIconWrapper = styled.div`
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 12px;
+  right: 12px;
   z-index: 2;
 `;
 

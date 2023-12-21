@@ -15,6 +15,7 @@ export const LatestJobWrapper = styled.div`
     padding-bottom: 24px;
     gap: 16px;
     border-radius: 0;
+    border: none;
   `}
 `;
 

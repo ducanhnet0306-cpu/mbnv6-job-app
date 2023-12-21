@@ -4,13 +4,14 @@ import {
   formatDate,
   getCandidateLocationDetail,
   getCandidateStatus,
+  getCoverBackgroundColor,
   numberWithDots,
   readSalary,
   toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import { useAppContext } from '@/context';
 import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
 import { Cover } from '../listing/style';
@@ -382,6 +383,23 @@ export const CallButton = styled.button`
   }
 `;
 
+const AvatarBackground = styled.div`
+  background-color: ${props => props.bgColor};
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  span {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 42px;
+    color: #ffffff;
+  }
+`;
+
 const Input = ({ locked, verified, label, value, onCopy }) => {
   if (!locked && !value) return null;
   return (
@@ -415,15 +433,18 @@ const Input = ({ locked, verified, label, value, onCopy }) => {
   );
 };
 
-export const LeftColumn = ({ detail, totalView }) => {
+export const LeftColumn = ({ detail, totalView, bgColor }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const avatar = detail.avatar || Resources.images.defaultAvatar;
   const candidateStatus = getCandidateStatus(detail.is_ready);
+
+  const name = detail?.full_name?.trim().split(' ');
+  //Lấy chữ cuối của Tên (name.length - 1)
+  const firstLetter = name?.[name.length - 1].charAt(0);
 
   const onCopy = (value, toastMsg) => {
     navigator.clipboard.writeText(value);
@@ -435,7 +456,13 @@ export const LeftColumn = ({ detail, totalView }) => {
       <ProfileWrapper>
         <ProfileContent>
           <Cover>
-            <img className="avatar" alt="avatar" src={avatar} />
+            {detail.avatar ? (
+              <img className="avatar" src={detail.avatar} alt="avatar" />
+            ) : (
+              <AvatarBackground bgColor={bgColor}>
+                <span>{firstLetter?.toUpperCase()}</span>
+              </AvatarBackground>
+            )}
 
             {detail.is_satisfied && (
               <GoodCandidateBadge>

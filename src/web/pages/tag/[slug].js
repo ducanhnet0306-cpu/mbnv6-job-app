@@ -60,7 +60,7 @@ Tags.getInitialProps = async ({ query }) => {
   let filterValues = {};
   const { slug, ...queryParams } = query;
   const getFilterValuesResp = await filterServices.getFilterValues({
-    path: `/tags/${slug}`,
+    path: `/tag/${slug}`,
     ...queryParams
   });
   if (getFilterValuesResp.success) {
