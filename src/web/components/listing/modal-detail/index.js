@@ -1,6 +1,5 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
-  Backdrop,
   ButtonWrapper,
   Buttons,
   DetailBlock,
@@ -14,12 +13,9 @@ import {
   Loading,
   ParameterItem,
   ParameterList,
-  ModalDetailWrapper,
   TimeAndLocation,
-  ModalDetailContent,
   DetailOverview,
   CloseButton,
-  ModalDetailDialog,
   CreatorWrapper,
   NoteService,
   DetailBodyMain
@@ -30,7 +26,6 @@ import {
   bodyOverflow,
   copyPhone,
   formatDate,
-  toVnDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
@@ -43,6 +38,7 @@ import {
 } from '@/utils/favorites';
 import { SplitLine } from '@/components/common';
 import { Constant, Resources } from '@/resources';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -101,9 +97,7 @@ export const ModalDetail = ({
   }, [detail, favoriteClassifieds]);
 
   const onScroll = event => {
-    // 50px height ModalDetailDialog bị trừ đi.
-    const offset = 50;
-    const pinnedOffset = pinnedRef.current?.offsetTop + offset;
+    const pinnedOffset = pinnedRef.current?.offsetTop;
     if (event.target.scrollTop > pinnedOffset) {
       setScrollOver(true);
     } else {
@@ -189,11 +183,11 @@ export const ModalDetail = ({
 
   const renderDetail = () => (
     <>
-      <DetailHeader>
-        <CloseButton type="button" onClick={onClose}>
-          <img src="/icons/x-button-gray.svg" alt="" />
-        </CloseButton>
+      <CloseButton type="button" onClick={onClose}>
+        <img src="/icons/x-button-gray.svg" alt="" />
+      </CloseButton>
 
+      <DetailHeader>
         <DetailOverview>
           <DetailCompany>
             {detail.business ? (
@@ -255,9 +249,7 @@ export const ModalDetail = ({
 
         <div ref={pinnedRef} />
       </DetailHeader>
-
       <SplitLine heightDesktop={0} heightMobile={16} bgrcolor="transparent" />
-
       <DetailBody>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
         {detail.message && (
@@ -365,9 +357,7 @@ export const ModalDetail = ({
           </ButtonWrapper>
         </DetailBodyMain>
       </DetailBody>
-
       <Divider />
-
       <CreatorWrapper isButtonFixed={scrollOver}>
         {detail.business ? (
           <>
@@ -400,15 +390,16 @@ export const ModalDetail = ({
 
   return (
     <>
-      <Backdrop />
-
-      <ModalDetailWrapper onScroll={onScroll}>
-        <ModalDetailDialog>
-          <ModalDetailContent>
-            {loadingDetail ? renderLoading() : renderDetail()}
-          </ModalDetailContent>
-        </ModalDetailDialog>
-      </ModalDetailWrapper>
+      <Popup
+        zIndex={300}
+        closeWhenClickOutside={false}
+        type={PopupType.subModal}
+        onClose={onClose}
+        open={open}
+        scrollBody
+        body={loadingDetail ? renderLoading() : renderDetail()}
+        onScrollBody={onScroll}
+      />
     </>
   );
 };
