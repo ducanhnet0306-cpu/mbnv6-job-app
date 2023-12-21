@@ -20,6 +20,7 @@ export const JobCardHomeWrapper = styled.div`
     flex-direction: column;
     padding: 12px;
     width: 100%;
+    height: 155px;
 
     &:hover {
       box-shadow: none;
@@ -87,7 +88,7 @@ export const JobHomeTitle = styled.span`
   a::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px;
     z-index: 1;
   }
 
@@ -119,11 +120,7 @@ export const Salary = styled.span`
 
 export const JobItemExtra = styled.div`
   display: flex;
-  gap: 16px;
-
-  ${device.down.lg`
-    gap: 8px;
-  `}
+  gap: 8px;
 `;
 
 export const ExtraItem = styled.div`
