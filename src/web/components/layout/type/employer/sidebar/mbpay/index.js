@@ -40,7 +40,7 @@ const LineDash = styled.div`
   border: 1px dashed #dadcdf;
 `;
 
-const MBPayWallet = ({ data, account, authorized }) => {
+const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
   const router = useRouter();
   return (
     <SidebarItemsWrapper>
@@ -70,7 +70,7 @@ const MBPayWallet = ({ data, account, authorized }) => {
         {data.map(item => (
           <SidebarItemWrapper
             key={item.id}
-            onClick={() => router.push(item.url)}
+            onClick={() => onClickMenuItem(item)}
           >
             <img src={item.icon_url} width={24} height={24} />
             <span className="content">{item.name}</span>

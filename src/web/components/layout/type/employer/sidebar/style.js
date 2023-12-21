@@ -116,3 +116,17 @@ export const SidebarItemWrapper = styled.div`
   ${props =>
     props.isActive && 'background-color: #DCF4FD; span {font-weight: 700;}'}
 `;
+
+export const WelcomeContent = styled.div`
+  height: 40px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+
+  span {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+`;

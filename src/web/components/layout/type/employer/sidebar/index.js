@@ -4,16 +4,20 @@ import {
   ButtonClassified,
   LineDot,
   SidebarFlex,
-  SidebarWrapper
+  SidebarWrapper,
+  WelcomeContent
 } from './style';
 import Utilities from './utilities';
 import MBPayWallet from './mbpay';
 import { userServices } from '@/services';
 import Personal from './personal';
 import { Resources } from '@/resources';
-import { useRouter } from 'next/navigation';
+import { MBN_VLN_MAPPINGS } from '@/utils/common';
+import { useRouter } from 'next/router';
 
 const Sidebar = ({ data, authorized, menuConfig }) => {
+  const router = useRouter();
+
   const [account, setAccount] = useState({});
 
   useEffect(() => {
@@ -29,13 +33,41 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
     }
   };
 
+  const onClickMenuItem = item => {
+    if (item.is_auth && item.is_anonymous === false && !authorized) {
+      router.push(Resources.mbnPages.login(router.asPath));
+    } else {
+      if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
+        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
+        if (typeof mbnUrl === 'function') {
+          const url = mbnUrl({
+            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
+          });
+          router.push(url);
+        } else {
+          router.push(mbnUrl);
+        }
+
+        return;
+      }
+
+      router.push(item.url);
+    }
+  };
+
   return (
     <SidebarWrapper>
       <SidebarFlex>
-        <AccountName>
-          <img src={data?.image_url} width={40} height={40} />
-          <span className="full-name">{data?.full_name}</span>
-        </AccountName>
+        {authorized ? (
+          <AccountName>
+            <img src={data?.image_url} width={40} height={40} />
+            <span className="full-name">{data?.full_name}</span>
+          </AccountName>
+        ) : (
+          <WelcomeContent>
+            <span>Xin chào, Nhà tuyển dụng</span>
+          </WelcomeContent>
+        )}
 
         <LineDot />
 
@@ -52,15 +84,22 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
 
         <LineDot />
 
-        <Utilities data={menuConfig.utilities} />
+        <Utilities
+          data={menuConfig.utilities}
+          onClickMenuItem={onClickMenuItem}
+        />
 
         <MBPayWallet
           data={menuConfig.mbpay_wallet}
           account={account}
           authorized={authorized}
+          onClickMenuItem={onClickMenuItem}
         />
 
-        <Personal data={menuConfig.personal_employer} />
+        <Personal
+          data={menuConfig.personal_employer}
+          onClickMenuItem={onClickMenuItem}
+        />
       </SidebarFlex>
     </SidebarWrapper>
   );

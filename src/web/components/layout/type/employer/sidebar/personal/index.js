@@ -10,7 +10,7 @@ import { Constant, Resources } from '@/resources';
 import { storage } from '@/browser/storage';
 import { userServices } from '@/services';
 
-const Personal = ({ data }) => {
+const Personal = ({ data, onClickMenuItem }) => {
   const router = useRouter();
 
   const onLogout = async () => {
@@ -25,7 +25,7 @@ const Personal = ({ data }) => {
     if (item.action === Constant.menu.action.signOut) {
       onLogout();
     } else {
-      router.push(item.url);
+      onClickMenuItem(item);
     }
   };
 
