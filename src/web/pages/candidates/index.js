@@ -31,7 +31,9 @@ Candidates.config = {
     header: {
       main: true,
       mobile: true,
-      showSearch: false
+      showSearch: false,
+      showLogo: true,
+      showBack: true
     },
     footer: true,
     onTop: false

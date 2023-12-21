@@ -155,7 +155,7 @@ const ModalDetail = ({
         open
         onClose={onClose}
         scrollBody
-        type={PopupType.mobileFull}
+        type={PopupType.subModal}
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
         footer={renderFooter()}

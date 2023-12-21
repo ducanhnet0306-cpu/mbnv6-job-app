@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const ListingContent = styled.div`
@@ -23,4 +24,8 @@ export const CandidatesContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  ${device.down.lg`
+    gap: 0
+  `}
 `;
