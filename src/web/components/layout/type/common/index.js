@@ -15,7 +15,12 @@ const CommonLayout = ({
   menuConfig,
   filterValues
 }) => {
-  const { dispatch } = useAppContext();
+  const {
+    state: {
+      user: { authorized }
+    },
+    dispatch
+  } = useAppContext();
 
   useEffect(() => {
     dispatch({
