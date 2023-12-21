@@ -10,6 +10,7 @@ export const CandidatesFilterContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow: hidden;
 
   ${device.down.lg`
     padding: 8px;
@@ -17,7 +18,7 @@ export const CandidatesFilterContainer = styled.div`
 `;
 
 const FilterSubWrapper = styled.div`
-  width: 280px;
+  width: 240px;
   height: 40px;
   display: flex;
   align-items: center;

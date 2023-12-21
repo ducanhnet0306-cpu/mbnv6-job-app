@@ -36,6 +36,7 @@ export const CandidatesContentWrapper = styled.div`
 
   ${device.down.md`
     width: 100%;
+    gap: 0;
   `}
 `;
 

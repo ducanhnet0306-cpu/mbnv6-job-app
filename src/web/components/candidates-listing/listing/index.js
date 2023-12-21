@@ -5,7 +5,7 @@ import {
   CandidateListWrapper,
   CandidateListingWrapper,
   CandidateTotalView,
-  ListingTitleWrapper,
+  ListingCandidateImage,
   SimilarTitle,
   StyledCandidateListing
 } from './style';
@@ -121,7 +121,7 @@ const CandidateListing = ({
             />
           </CandidateListWrapper>
 
-          {!isMobile && isOpenDetail && (
+          {!isMobile && isOpenDetail ? (
             <SidebarDetail
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
@@ -130,6 +130,10 @@ const CandidateListing = ({
               user_id={selectedUserId}
               onReload={getTotalView}
             />
+          ) : (
+            <ListingCandidateImage>
+              <img src="/images/listing-candidates.png" />
+            </ListingCandidateImage>
           )}
         </StyledCandidateListing>
       </CandidateListingWrapper>

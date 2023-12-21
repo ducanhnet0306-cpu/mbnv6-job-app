@@ -39,6 +39,14 @@ const settings = {
         slidesToScroll: 1,
         slidesToShow: 1
       }
+    },
+    {
+      breakpoint: 1336,
+      settings: {
+        arrows: true,
+        slidesToScroll: 3,
+        slidesToShow: 2
+      }
     }
   ]
 };

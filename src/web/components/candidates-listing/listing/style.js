@@ -42,6 +42,7 @@ export const CandidateListingWrapper = styled.div`
 export const StyledCandidateListing = styled.div`
   display: flex;
   gap: 24px;
+  position: relative;
 
   ${device.down.lg`
     gap: 8px;
@@ -469,3 +470,18 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
     </TotalView>
   );
 };
+
+export const ListingCandidateImage = styled.div`
+  flex: 1;
+  position: sticky;
+  top: 112px;
+  height: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 112px;
+
+  ${device.down.lg`
+    display: none;
+  `}
+`;
