@@ -13,14 +13,7 @@ import Personal from './personal';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
 
-const Sidebar = ({
-  data,
-  authorized,
-  menuConfig,
-  displayPC,
-  displayMobile
-}) => {
-  const router = useRouter();
+const Sidebar = ({ data, authorized, menuConfig }) => {
   const [account, setAccount] = useState({});
 
   useEffect(() => {
@@ -37,7 +30,7 @@ const Sidebar = ({
   };
 
   return (
-    <SidebarWrapper displayMobile={displayMobile} displayPC={displayPC}>
+    <SidebarWrapper>
       <SidebarFlex>
         <AccountName>
           <img src={data?.image_url} width={40} height={40} />

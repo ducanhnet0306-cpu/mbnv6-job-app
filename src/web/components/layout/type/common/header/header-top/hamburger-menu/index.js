@@ -2,9 +2,9 @@ import { Drawer } from '@/components/common';
 import { useEffect, useState } from 'react';
 import { HamburgerMenuWrapper } from './style';
 import { useAppContext } from '@/context';
-import PersonalMobile from '../../header-mobile/personal-mobile';
 import { commonServices, locationServices } from '@/services';
 import { useRouter } from 'next/router';
+import PersonalMobile from '../../../personal-mobile';
 
 const HamburgerMenu = ({ config, menuConfig }) => {
   const router = useRouter();

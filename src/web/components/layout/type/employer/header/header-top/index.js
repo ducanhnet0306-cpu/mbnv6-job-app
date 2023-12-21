@@ -1,0 +1,31 @@
+import { BackIcon, HeaderTopWrapper, Logo } from './style';
+import HeadNavBlock from './header-nav';
+import { useRouter } from 'next/router';
+import { EmployerLogo } from '@/components/common/logo';
+
+const HeaderTop = ({ config, menuConfig }) => {
+  const router = useRouter();
+
+  const onBack = () => {
+    router.back();
+  };
+
+  return (
+    <HeaderTopWrapper config={config}>
+      <BackIcon
+        src="/icons/chevron-left.svg"
+        alt="back"
+        showBack={config.mobile.header.showBack}
+        onClick={onBack}
+      />
+
+      <EmployerLogo />
+
+      <span />
+
+      <HeadNavBlock menuConfig={menuConfig} config={config} />
+    </HeaderTopWrapper>
+  );
+};
+
+export default HeaderTop;

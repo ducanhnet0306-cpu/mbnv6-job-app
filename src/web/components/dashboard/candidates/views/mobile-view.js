@@ -6,7 +6,6 @@ import {
   CandidatesWrapper,
   GoodCandidateBadge
 } from './style';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import {
   Badge,
   CandidateInfo,
@@ -24,6 +23,7 @@ import NoData from '../no-data';
 import Link from 'next/link';
 import { getCandidatesLocation } from '@/utils/common';
 import { Resources } from '@/resources';
+import { LineHR } from '@/components/common';
 
 const RenderCandidateMobileView = ({
   listRecruiter,

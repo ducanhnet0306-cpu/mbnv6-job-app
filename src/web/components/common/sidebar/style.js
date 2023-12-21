@@ -1,23 +1,10 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
-const displayPC = `
-  ${device.up.lg`
-    display: block;
-  `}
-`;
-
-const displayMobile = `
-  ${device.down.lg`
-    display: block;
-  `}
-`;
-
 export const SidebarWrapper = styled.div`
-  display: none;
-
-  ${props => (props.displayPC ? displayPC : null)};
-  ${props => (props.displayMobile ? displayMobile : null)};
+  ${device.down.lg`
+    display: none;
+  `}
 `;
 
 export const SidebarFlex = styled.div`

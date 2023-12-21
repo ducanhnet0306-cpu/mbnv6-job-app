@@ -1,16 +1,9 @@
 import { styled } from 'styled-components';
 import { device } from '@/styles/break-points';
 import { Fragment, useEffect, useState } from 'react';
-import {
-  ModalAll,
-  ModalGroup,
-  ModalList,
-  ModalListGroup,
-  ModalSlider
-} from './modal-type';
 import { updateLabel } from '../style';
-import { Logo } from '@/components/layout/header/header-top/style';
 import { InputSelect } from '@/components/common/form';
+import { Logo } from '@/components/layout/type/common/header/header-top/style';
 
 export const ModalWrapper = styled.div`
   display: flex;

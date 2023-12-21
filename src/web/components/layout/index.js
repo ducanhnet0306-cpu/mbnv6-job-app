@@ -1,8 +1,7 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import GlobalStyle from 'styles/global-style';
 import { Constant, Resources } from 'resources';
-import Header from './header';
 import ChatSupport from './footer/chat-support';
 import { useAppContext, useSocketContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
@@ -11,16 +10,16 @@ import { jobseekerServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
-import { LayoutWrapper } from './style';
+import CommonLayout from './type/common';
+import EmployerLayout from './type/employer';
 
-const Footer = dynamic(() => import('./footer'), { ssr: true });
 const Toast = dynamic(() => import('components/common/toast.js'), {
   ssr: false
 });
 
 export const defaultLayout = {
   auth: false,
-  layout: Constant.layout.style.account,
+  layout: Constant.layout.style.common,
   footer: true,
   isPage: '',
   desktop: {
@@ -46,13 +45,16 @@ export const defaultLayout = {
   }
 };
 
-const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
+const Layout = props => {
   const {
     state: {
       user: { authorized }
     },
     dispatch
   } = useAppContext();
+
+  const { config } = props;
+
   const router = useRouter();
   const { socket } = useSocketContext();
 
@@ -127,23 +129,25 @@ const Layout = ({ children, config, footer, menuConfig, filterValues }) => {
     }
   };
 
-  const memoizedFooter = useMemo(() => {
-    return <Footer config={config} data={footer} />;
-  }, [config, footer]);
+  const renderLayout = () => {
+    switch (config.layout) {
+      case Constant.layout.style.common:
+        return <CommonLayout {...props} />;
+
+      case Constant.layout.style.employer:
+        return <EmployerLayout {...props} />;
+
+      default:
+        return <>{props.children}</>;
+    }
+  };
 
   return (
     <>
       <GlobalStyle isBgr={config.isBgr} />
-      <Header
-        config={config}
-        menuConfig={menuConfig}
-        filterValues={filterValues}
-      />
-      <LayoutWrapper config={config}>
-        {config.auth && !authorized ? null : children}
-      </LayoutWrapper>
 
-      {config.footer ? memoizedFooter : null}
+      {renderLayout()}
+
       <Toast />
       <ChatSupport />
     </>

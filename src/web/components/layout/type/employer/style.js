@@ -1,0 +1,25 @@
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
+
+export const LayoutWrapper = styled.div`
+  display: flex;
+`;
+
+export const SidebarWrapper = styled.div`
+  background-color: #fafcff;
+  padding: 16px 0;
+  width: 232px;
+  flex: none;
+
+  ${device.down.lg`
+    display: none;
+  `}
+`;
+
+export const LayoutContent = styled.div`
+  width: 100%;
+`;
+
+export const MainContent = styled.div`
+  margin: 24px 40px;
+`;

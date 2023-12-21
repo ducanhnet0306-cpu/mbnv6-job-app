@@ -32,12 +32,6 @@ export const CandidatesContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: 80%;
-
-  ${device.down.md`
-    width: 100%;
-    gap: 0;
-  `}
 `;
 
 export const CandidatesContentHeader = styled.div`
@@ -52,9 +46,4 @@ export const CandidatesContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 0 40px 24px 40px;
-
-  ${device.down.md`
-    padding: 0;
-  `}
 `;

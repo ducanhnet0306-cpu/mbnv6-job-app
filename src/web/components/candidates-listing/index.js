@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
-import { Breadcrumb, Container, SplitLine } from '../common';
 import { Constant, Resources } from '@/resources';
 import {
   getApiResp,
@@ -26,7 +25,7 @@ import {
 import { getCandidateGA } from '@/utils/ga';
 import Sidebar from '../common/sidebar';
 import { userAction } from '@/context/actions/user-action';
-import HeaderEmployer from '../common/header-employer';
+import HeaderEmployer from '../layout/type/employer/header-employer';
 
 const defaultValue = {
   changed_at: 0,
@@ -47,8 +46,7 @@ const CandidatesListing = props => {
   const router = useRouter();
   const {
     state: {
-      user: { authorized, self },
-      common: { isMobile }
+      user: { authorized }
     },
     dispatch
   } = useAppContext();
@@ -199,67 +197,41 @@ const CandidatesListing = props => {
 
       <SlickStyle />
 
-      <CandidatesWrapper>
-        <SidebarCommon>
-          <Sidebar
-            data={self}
-            menuConfig={menuConfig}
-            authorized={authorized}
-            displayPC={true}
-            displayMobile={false}
+      <CandidatesContentWrapper>
+        <CandidatesContent>
+          <CandidatesFilter
+            jobConfig={jobFilterConfig}
+            setParams={filter}
+            params={params}
+            citiesConfig={citiesConfig}
+            filterConfig={filterConfig}
           />
-        </SidebarCommon>
 
-        <CandidatesContentWrapper>
-          <CandidatesContentHeader>
-            <HeaderEmployer />
-          </CandidatesContentHeader>
-
-          <CandidatesContent>
-            <CandidatesFilter
-              jobConfig={jobFilterConfig}
-              setParams={filter}
-              params={params}
-              citiesConfig={citiesConfig}
-              filterConfig={filterConfig}
-            />
-
-            {/* {isMobile && (
-              <Breadcrumb
-                data={[
-                  { url: '/', name: 'Trang chủ' },
-                  { url: Resources.pages.candidates, name: 'Hồ sơ ứng viên' }
-                ]}
-                layoutStyle={Constant.layout.style.common}
+          <ListingContent>
+            <ListingMain>
+              <CandidateListing
+                items={jobSeekers?.items}
+                total={jobSeekers?.total}
+                citiesConfig={citiesConfig}
+                jobFilterConfig={jobFilterConfig}
+                jobConfig={jobConfig}
+                onViewMore={onViewMore}
+                authorized={authorized}
+                getTotalView={getTotalView}
+                onBuyView={onBuyView}
+                totalView={totalView}
+                openPaidInvoiceSuccess={openPaidInvoiceSuccess}
+                setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
+                similar={jobSeekers?.similars}
+                openBuyView={openBuyView}
+                setOpenBuyView={setOpenBuyView}
+                selectedUserId={selectedUserId}
+                onToggleOpenDetail={onToggleOpenDetail}
               />
-            )} */}
-
-            <ListingContent>
-              <ListingMain>
-                <CandidateListing
-                  items={jobSeekers?.items}
-                  total={jobSeekers?.total}
-                  citiesConfig={citiesConfig}
-                  jobFilterConfig={jobFilterConfig}
-                  jobConfig={jobConfig}
-                  onViewMore={onViewMore}
-                  authorized={authorized}
-                  getTotalView={getTotalView}
-                  onBuyView={onBuyView}
-                  totalView={totalView}
-                  openPaidInvoiceSuccess={openPaidInvoiceSuccess}
-                  setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
-                  similar={jobSeekers?.similars}
-                  openBuyView={openBuyView}
-                  setOpenBuyView={setOpenBuyView}
-                  selectedUserId={selectedUserId}
-                  onToggleOpenDetail={onToggleOpenDetail}
-                />
-              </ListingMain>
-            </ListingContent>
-          </CandidatesContent>
-        </CandidatesContentWrapper>
-      </CandidatesWrapper>
+            </ListingMain>
+          </ListingContent>
+        </CandidatesContent>
+      </CandidatesContentWrapper>
     </>
   );
 };

@@ -2,7 +2,7 @@ export const Constant = {
   layout: {
     style: {
       common: 1,
-      account: 2
+      employer: 2
     },
     width: {
       lg: 992

@@ -14,13 +14,14 @@ const Candidates = props => {
 
 Candidates.config = {
   auth: false,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
     header: {
-      main: false,
+      main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: false
     },
     footer: true,
     onTop: true

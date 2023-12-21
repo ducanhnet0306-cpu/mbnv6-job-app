@@ -1,4 +1,4 @@
-import { Container } from '@/components/common';
+import { Container, LineHR } from '@/components/common';
 import {
   PotentialCandidateListWrapper,
   PotentialCandidateItem,
@@ -10,7 +10,6 @@ import { numberWithDots } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
 

@@ -19,7 +19,6 @@ import {
   TitleStyle,
   WrapperCandidate
 } from './style';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import {
   Badge,
   CandidateInfo,
@@ -43,6 +42,7 @@ import { CompanyName } from '@/components/candidate-detail/style';
 import { GoodCandidateBadge } from '../views/style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
+import { LineHR } from '@/components/common';
 
 const status = [
   {

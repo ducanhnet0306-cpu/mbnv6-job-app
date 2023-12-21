@@ -1,4 +1,4 @@
-import { Container } from '@/components/common';
+import { Container, LineHR } from '@/components/common';
 import {
   LatestJobListWrapper,
   LatestJobList,
@@ -12,7 +12,6 @@ import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 import { getSelectJobGA } from '@/utils/ga';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';

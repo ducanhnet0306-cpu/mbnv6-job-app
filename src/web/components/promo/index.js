@@ -34,9 +34,7 @@ import {
   PromoTopContentWrapper,
   PromoWrapper
 } from './style';
-import { TopbarIcon } from '@/components/layout/header/header-top/header-nav/style';
 import { useRouter } from 'next/navigation';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import {
   PromoJobseekerSourceData,
   promoBenefitData,
@@ -45,6 +43,8 @@ import {
 import { EmployerLogo } from '../common/logo';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
+import { LineHR } from '../common';
+import { TopbarIcon } from '../layout/type/common/header/header-top/header-nav/style';
 
 const RightTopBarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -84,10 +84,10 @@ const PromoComponent = () => {
             icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
           />
 
-          <AddPostingButton onClick={() => router.push('/')}>
+          {/* <AddPostingButton onClick={() => router.push('/')}>
             Tìm việc làm
             <img src="/icons/login-icon-white.svg" width="20px" height="20px" />
-          </AddPostingButton>
+          </AddPostingButton> */}
         </PromoHeaderTopBarWrapper>
       </PromoHeaderWrapper>
 

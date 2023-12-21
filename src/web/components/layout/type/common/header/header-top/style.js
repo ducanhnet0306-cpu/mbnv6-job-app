@@ -11,7 +11,7 @@ export const HeaderTopWrapper = styled.div`
   justify-content: space-between;
   padding: 16px 40px;
   gap: 8px;
-  height: 56px;
+  height: 80px;
 
   @media (max-width: ${size.lg}px) {
     padding: 10px 12px;
@@ -29,6 +29,9 @@ const LogoWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: start;
+
+  display: ${props =>
+    props.config.desktop.header.showLogo === false ? 'none' : 'flex'};
 
   @media (max-width: ${size.lg}px) {
     a,

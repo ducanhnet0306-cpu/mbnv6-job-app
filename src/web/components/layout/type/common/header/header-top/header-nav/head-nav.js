@@ -1,15 +1,10 @@
-import { toastUnimplementFeature } from '@/utils/common';
 import {
   MenuWrapper,
   TopbarIcon,
   ButtonWrapper,
-  LoginButton,
   UserMenuItem,
-  AddPostingButton,
   UserMenuWrapper,
-  DropdownWrapper,
-  NotifyWrapper,
-  NotificationHome
+  DropdownWrapper
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -19,6 +14,9 @@ import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
+import { NotifyDropDown } from '@/components/common/notify-dropdown';
+import { Button, ButtonVariant } from '@/components/common/form';
+
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
@@ -88,34 +86,10 @@ const TopbarUser = ({
     router.push(Resources.mbnPages.login(router.asPath));
   };
 
-  return <LoginButton onClick={onLogin}>Đăng nhập</LoginButton>;
-};
-
-const TopbarNotification = () => {
-  const [showMenu, setShowMenu] = useState(false);
-  const ref = useRef();
-
-  useOnClickOutside(ref, () => {
-    if (showMenu) {
-      setShowMenu(false);
-    }
-  });
-
   return (
-    <DropdownWrapper>
-      <RightTopbarIcon
-        onClick={() => setShowMenu(!showMenu)}
-        icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
-      />
-
-      {showMenu && (
-        <NotifyWrapper ref={ref}>
-          <div className="scroll">
-            <NotificationHome setShowMenu={setShowMenu} />
-          </div>
-        </NotifyWrapper>
-      )}
-    </DropdownWrapper>
+    <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
+      Đăng nhập
+    </Button>
   );
 };
 
@@ -190,7 +164,7 @@ const HeadNav = ({ menuConfig, config }) => {
         icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
       />
 
-      <TopbarNotification authorized={authorized} self={self} />
+      <NotifyDropDown authorized={authorized} self={self} />
 
       <ButtonWrapper>
         <TopbarUser
@@ -203,10 +177,10 @@ const HeadNav = ({ menuConfig, config }) => {
           authType={authType}
         />
 
-        <AddPostingButton onClick={onSwitch}>
-          Đăng tin / Tìm ứng viên
-          <img src="/icons/login-icon.svg" width="20px" height="20px" />
-        </AddPostingButton>
+        <Button variant={ButtonVariant.solidGreen} onClick={onSwitch}>
+          <span>Đăng tin / Tìm ứng viên</span>
+          <img src="/icons/menus/switch.svg" width="20px" height="20px" />
+        </Button>
       </ButtonWrapper>
     </MenuWrapper>
   );
