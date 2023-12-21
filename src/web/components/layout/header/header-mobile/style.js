@@ -87,8 +87,8 @@ const NotiNum = styled.div`
 `;
 
 const BgrColor = {
-  employer: '#084AB9',
-  jobseeker: '#23A95D'
+  employer: '#23A95D',
+  jobseeker: '#084AB9'
 };
 
 /* Header Components */
