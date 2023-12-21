@@ -82,6 +82,7 @@ export const ButtonClassified = styled.div`
   padding: 8px 0;
   border-radius: 8px;
   margin: 0 16px;
+  cursor: pointer;
 
   .title {
     font-size: 15px;
@@ -125,4 +126,6 @@ export const SidebarItemWrapper = styled.div`
   }
 
   ${props => props.isLogout && 'margin-top: 48px;'}
+  ${props =>
+    props.isActive && 'background-color: #DCF4FD; span {font-weight: 700;}'}
 `;

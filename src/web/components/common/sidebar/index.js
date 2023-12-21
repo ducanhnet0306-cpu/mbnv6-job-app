@@ -10,6 +10,8 @@ import Utilities from './utilities';
 import MBPayWallet from './mbpay';
 import { userServices } from '@/services';
 import Personal from './personal';
+import { Resources } from '@/resources';
+import { useRouter } from 'next/navigation';
 
 const Sidebar = ({
   data,
@@ -18,6 +20,7 @@ const Sidebar = ({
   displayPC,
   displayMobile
 }) => {
+  const router = useRouter();
   const [account, setAccount] = useState({});
 
   useEffect(() => {
@@ -43,10 +46,16 @@ const Sidebar = ({
 
         <LineDot />
 
-        <ButtonClassified>
-          <img src="/icons/classified-icon-white.svg" width={24} height={24} />
-          <span className="title">Đăng tin</span>
-        </ButtonClassified>
+        <a href={Resources.mbnPages.addPost} target="_blank">
+          <ButtonClassified>
+            <img
+              src="/icons/classified-icon-white.svg"
+              width={24}
+              height={24}
+            />
+            <span className="title">Đăng tin</span>
+          </ButtonClassified>
+        </a>
 
         <LineDot />
 
