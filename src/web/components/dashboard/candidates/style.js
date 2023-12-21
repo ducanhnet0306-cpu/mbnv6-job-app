@@ -145,6 +145,8 @@ export const TitleCandidate = styled.div`
   width: 100%;
 
   &.candidate {
+    flex: none;
+    width: 100%;
     max-width: 320px;
   }
 
@@ -171,6 +173,7 @@ export const CandidateWrapper = styled.div`
 
 export const CandidateInfoWrapper = styled.div`
   width: 100%;
+  max-width: 320px;
   display: flex;
   gap: 8px;
 `;

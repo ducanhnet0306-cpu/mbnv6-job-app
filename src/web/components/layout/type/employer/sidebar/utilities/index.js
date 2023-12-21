@@ -16,6 +16,7 @@ const Utilities = ({ data }) => {
       <SidebarItemsContent>
         {data.map(item => (
           <SidebarItemWrapper
+            key={item.id}
             onClick={() => router.push(item.url)}
             isActive={item.url === router.pathname}
           >

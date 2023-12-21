@@ -7,8 +7,8 @@ import {
 } from './style';
 import dynamic from 'next/dynamic';
 import Header from './header';
-import Sidebar from '@/components/common/sidebar';
 import { useAppContext } from '@/context';
+import Sidebar from './sidebar';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 

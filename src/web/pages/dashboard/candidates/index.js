@@ -1,4 +1,3 @@
-import AccountInfoSidebar from '@/components/account/account-info/sidebar';
 import {
   AccountContainer,
   AccountContentMain,
@@ -12,7 +11,7 @@ import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
@@ -20,7 +19,7 @@ import React, { useEffect, useState } from 'react';
 
 const PAGE_LIMIT = 10;
 
-const Candidates = ({ citiesConfig, menuConfig, config }) => {
+const Candidates = ({ citiesConfig }) => {
   const router = useRouter();
 
   const {
@@ -210,46 +209,22 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
           btnRight={btnRight}
           onPrev={onBack}
         />
-        <AccountContainer paddingMobileZero={true}>
-          <AccountContentWrapper>
-            <AccountInfoSidebar
-              data={self}
-              displayPC={true}
-              displayMobile={false}
-              menuConfig={menuConfig}
-              authorized={authorized}
-              config={config}
-              citiesConfig={citiesConfig}
-              jobConfig={jobConfig}
-            />
 
-            <AccountContentMain>
-              <PageSectionGap
-                style={{
-                  margin: '0 auto',
-                  maxWidth: 1093,
-                  width: '100%'
-                }}
-              >
-                <CandidatesContent
-                  jobConfig={jobConfig}
-                  params={params}
-                  setParams={setParams}
-                  listRecruiter={listRecruiter}
-                  setListRecruiter={setListRecruiter}
-                  pagination={pagination}
-                  onPageChange={onPageChange}
-                  candidateFilterConfig={candidateFilterConfig}
-                  openSearch={openSearch}
-                  setOpenSearch={setOpenSearch}
-                  searchValue={searchValue}
-                  setSearchValue={setSearchValue}
-                  citiesConfig={citiesConfig}
-                />
-              </PageSectionGap>
-            </AccountContentMain>
-          </AccountContentWrapper>
-        </AccountContainer>
+        <CandidatesContent
+          jobConfig={jobConfig}
+          params={params}
+          setParams={setParams}
+          listRecruiter={listRecruiter}
+          setListRecruiter={setListRecruiter}
+          pagination={pagination}
+          onPageChange={onPageChange}
+          candidateFilterConfig={candidateFilterConfig}
+          openSearch={openSearch}
+          setOpenSearch={setOpenSearch}
+          searchValue={searchValue}
+          setSearchValue={setSearchValue}
+          citiesConfig={citiesConfig}
+        />
       </AccountWrapper>
     </>
   );
@@ -257,7 +232,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
 Candidates.config = {
   auth: true,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: false,
   desktop: {
     header: {
@@ -265,6 +240,7 @@ Candidates.config = {
       mobile: false,
       showSearch: false
     },
+    sidebar: true,
     footer: false,
     onTop: true
   },

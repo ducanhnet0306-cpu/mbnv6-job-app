@@ -44,7 +44,7 @@ const MBPayWallet = ({ data, account, authorized }) => {
   const router = useRouter();
   return (
     <SidebarItemsWrapper>
-      <SidebarItemsTitle>Ví Pay+</SidebarItemsTitle>
+      <SidebarItemsTitle>Ví MBPay+</SidebarItemsTitle>
 
       {authorized && (
         <MBPayContent>
@@ -68,7 +68,10 @@ const MBPayWallet = ({ data, account, authorized }) => {
 
       <SidebarItemsContent>
         {data.map(item => (
-          <SidebarItemWrapper onClick={() => router.push(item.url)}>
+          <SidebarItemWrapper
+            key={item.id}
+            onClick={() => router.push(item.url)}
+          >
             <img src={item.icon_url} width={24} height={24} />
             <span className="content">{item.name}</span>
           </SidebarItemWrapper>
