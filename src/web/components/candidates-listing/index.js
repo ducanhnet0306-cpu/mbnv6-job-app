@@ -20,7 +20,6 @@ import {
   ListingMain
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
-import { userAction } from '@/context/actions/user-action';
 
 const defaultValue = {
   changed_at: 0,
@@ -42,8 +41,7 @@ const CandidatesListing = props => {
   const {
     state: {
       user: { authorized }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const { jobFilterConfig, citiesConfig, filterConfig, jobConfig, menuConfig } =
@@ -68,11 +66,6 @@ const CandidatesListing = props => {
       page_type: 'Listing',
       page_platform: 'Web',
       page_category: 'Candidates'
-    });
-
-    dispatch({
-      type: userAction.AUTH_TYPE,
-      payload: { authType: Constant.authType.employer }
     });
   }, []);
 

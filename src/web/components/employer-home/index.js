@@ -52,13 +52,6 @@ const EmployerHome = ({ menuConfig }) => {
   const [account, setAccount] = useState({});
 
   useEffect(() => {
-    dispatch({
-      type: userAction.AUTH_TYPE,
-      payload: { authType: Constant.authType.employer }
-    });
-  }, []);
-
-  useEffect(() => {
     // Page Employer home chỉ hiển thị mobile, desktop sẽ về home.
     if (!isMobile) {
       router.push('/');

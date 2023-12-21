@@ -1,16 +1,8 @@
-import {
-  AccountContainer,
-  AccountContentMain,
-  AccountContentWrapper,
-  AccountNavigator,
-  AccountWrapper,
-  PageSectionGap
-} from '@/components/account/style';
+import { AccountNavigator, AccountWrapper } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
-import { userAction } from '@/context/actions/user-action';
 import { Constant } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
@@ -25,8 +17,7 @@ const Candidates = ({ citiesConfig }) => {
   const {
     state: {
       user: { self, authorized }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const [jobConfig, setJobConfig] = useState({});
@@ -55,11 +46,6 @@ const Candidates = ({ citiesConfig }) => {
       page_type: 'Profile Employer',
       page_platform: 'Web',
       page_category: 'Quản lý ứng viên'
-    });
-
-    dispatch({
-      type: userAction.AUTH_TYPE,
-      payload: { authType: Constant.authType.employer }
     });
   }, []);
 
@@ -238,7 +224,8 @@ Candidates.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: false
     },
     sidebar: true,
     footer: false,
@@ -247,7 +234,7 @@ Candidates.config = {
   mobile: {
     header: {
       main: false,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: false,

@@ -1,5 +1,4 @@
-import { Constant, Resources } from '@/resources';
-import React, { useEffect } from 'react';
+import { Resources } from '@/resources';
 import {
   ButtonPromo,
   PromoBenefitBG,
@@ -37,20 +36,9 @@ import {
   promoBenefitData,
   promoContentTopData
 } from './data';
-import { useAppContext } from '@/context';
-import { userAction } from '@/context/actions/user-action';
 
 const PromoComponent = () => {
   const router = useRouter();
-
-  const { dispatch } = useAppContext();
-
-  useEffect(() => {
-    dispatch({
-      type: userAction.AUTH_TYPE,
-      payload: { authType: Constant.authType.employer }
-    });
-  }, []);
 
   const onClickToLogin = () => {
     router.push(Resources.mbnPages.login(Resources.pages.candidates));

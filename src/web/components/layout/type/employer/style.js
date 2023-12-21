@@ -30,4 +30,9 @@ export const MainContent = styled.div`
       max-width: 100%;
       margin: 0;
     `}
+
+  ${device.down.lg`
+      margin: 0;
+      max-width: 100vw;
+    `}
 `;

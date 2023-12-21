@@ -15,7 +15,8 @@ Promo.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: true
     },
     sidebar: false,
     fullWidth: true,

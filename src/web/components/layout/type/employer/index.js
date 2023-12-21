@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   LayoutContent,
   LayoutWrapper,
@@ -9,6 +9,8 @@ import dynamic from 'next/dynamic';
 import Header from './header';
 import { useAppContext } from '@/context';
 import Sidebar from './sidebar';
+import { Constant } from '@/resources';
+import { userAction } from '@/context/actions/user-action';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
@@ -16,8 +18,16 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   const {
     state: {
       user: { authorized, self }
-    }
+    },
+    dispatch
   } = useAppContext();
+
+  useEffect(() => {
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.employer }
+    });
+  }, []);
 
   const memoizedFooter = useMemo(
     () => <Footer config={config} data={footer} />,

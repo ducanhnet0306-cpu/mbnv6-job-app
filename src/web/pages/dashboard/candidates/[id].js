@@ -12,7 +12,6 @@ import Meta from '@/components/common/seo/meta';
 import CandidateDetailContent from '@/components/dashboard/candidates/detail';
 import { ModalPassword } from '@/components/dashboard/candidates/modal/modal-password';
 import { useAppContext } from '@/context';
-import { userAction } from '@/context/actions/user-action';
 import { Constant } from '@/resources';
 import { commonServices, getCommonConfig } from '@/services';
 import { useRouter } from 'next/router';
@@ -23,8 +22,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const {
     state: {
       user: { self, authorized }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const [openResetPassword, setOpenResetPassword] = useState(false);
@@ -35,11 +33,6 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
-
-    dispatch({
-      type: userAction.AUTH_TYPE,
-      payload: { authType: Constant.authType.employer }
-    });
   }, []);
 
   useEffect(() => {
@@ -112,14 +105,16 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
 Candidates.config = {
   auth: true,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: false,
   desktop: {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: false
     },
+    sidebar: true,
     footer: false,
     onTop: true
   },

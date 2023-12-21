@@ -1,7 +1,10 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { LayoutWrapper } from './style';
 import dynamic from 'next/dynamic';
 import Header from './header';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
+import { Constant } from '@/resources';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
@@ -12,6 +15,15 @@ const CommonLayout = ({
   menuConfig,
   filterValues
 }) => {
+  const { dispatch } = useAppContext();
+
+  useEffect(() => {
+    dispatch({
+      type: userAction.AUTH_TYPE,
+      payload: { authType: Constant.authType.jobseeker }
+    });
+  }, []);
+
   const memoizedFooter = useMemo(
     () => <Footer config={config} data={footer} />,
     [config, footer]

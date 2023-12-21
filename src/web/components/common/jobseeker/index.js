@@ -1,7 +1,7 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
-import { BackgroundLinear, LineGrey, PageContainer } from './style';
+import { BackgroundLinear, PageContainer } from './style';
 import JobseekerProfile from './profile';
 import {
   classifiedServices,
@@ -67,11 +67,6 @@ const Jobseeker = props => {
       event: 'page_view',
       page_type: 'Profile',
       page_platform: 'Web'
-    });
-
-    dispatch({
-      type: userAction.AUTH_TYPE,
-      payload: { authType: Constant.authType.jobseeker }
     });
   }, []);
 
