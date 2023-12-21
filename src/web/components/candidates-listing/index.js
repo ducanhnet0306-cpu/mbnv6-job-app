@@ -47,7 +47,8 @@ const CandidatesListing = props => {
   const router = useRouter();
   const {
     state: {
-      user: { authorized, self }
+      user: { authorized, self },
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -222,6 +223,16 @@ const CandidatesListing = props => {
               citiesConfig={citiesConfig}
               filterConfig={filterConfig}
             />
+
+            {/* {isMobile && (
+              <Breadcrumb
+                data={[
+                  { url: '/', name: 'Trang chủ' },
+                  { url: Resources.pages.candidates, name: 'Hồ sơ ứng viên' }
+                ]}
+                layoutStyle={Constant.layout.style.common}
+              />
+            )} */}
 
             <ListingContent>
               <ListingMain>
