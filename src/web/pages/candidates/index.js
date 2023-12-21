@@ -23,6 +23,7 @@ Candidates.config = {
       showSearch: false,
       showLogo: false
     },
+    sidebar: true,
     footer: true,
     onTop: true
   },

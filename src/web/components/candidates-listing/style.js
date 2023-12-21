@@ -1,4 +1,3 @@
-import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const ListingContent = styled.div`
@@ -14,32 +13,10 @@ export const ListingMain = styled.div`
   width: 100%;
 `;
 
-export const CandidatesWrapper = styled.div`
-  display: flex;
-`;
-
-export const SidebarCommon = styled.div`
-  background-color: #fafcff;
-  padding: 16px 0;
-  width: 20%;
-
-  ${device.down.md`
-    width: 0;
-  `}
-`;
-
 export const CandidatesContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-`;
-
-export const CandidatesContentHeader = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 16px;
-  background-color: #ffff;
 `;
 
 export const CandidatesContent = styled.div`

@@ -15,17 +15,12 @@ import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import {
   CandidatesContent,
-  CandidatesContentHeader,
   CandidatesContentWrapper,
-  CandidatesWrapper,
   ListingContent,
-  ListingMain,
-  SidebarCommon
+  ListingMain
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
-import Sidebar from '../common/sidebar';
 import { userAction } from '@/context/actions/user-action';
-import HeaderEmployer from '../layout/type/employer/header-employer';
 
 const defaultValue = {
   changed_at: 0,
