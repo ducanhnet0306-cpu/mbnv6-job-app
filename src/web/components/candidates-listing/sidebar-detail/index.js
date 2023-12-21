@@ -28,7 +28,8 @@ const SidebarDetail = ({
   jobConfig,
   authorized,
   onReload,
-  totalView
+  totalView,
+  bgColor
 }) => {
   const router = useRouter();
 
@@ -115,8 +116,6 @@ const SidebarDetail = ({
   const name = detail?.full_name?.trim().split(' ');
   //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name?.[name?.length - 1].charAt(0);
-
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   const renderButton = () => (
     <>

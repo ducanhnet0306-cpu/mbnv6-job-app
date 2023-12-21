@@ -433,7 +433,7 @@ const Input = ({ locked, verified, label, value, onCopy }) => {
   );
 };
 
-export const LeftColumn = ({ detail, totalView }) => {
+export const LeftColumn = ({ detail, totalView, bgColor }) => {
   const {
     state: {
       common: { isMobile }
@@ -445,8 +445,6 @@ export const LeftColumn = ({ detail, totalView }) => {
   const name = detail?.full_name?.trim().split(' ');
   //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name?.[name.length - 1].charAt(0);
-
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   const onCopy = (value, toastMsg) => {
     navigator.clipboard.writeText(value);
