@@ -5,14 +5,6 @@ export const PromoWrapper = styled.div`
   flex-direction: column;
 `;
 
-export const PromoHeaderWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 40px;
-  background-color: #ffffff;
-`;
-
 export const PromoHeaderLogoWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -26,29 +18,6 @@ export const PromoHeaderLogoWrapper = styled.div`
     font-size: 10px;
     line-height: 15px;
   }
-`;
-
-export const PromoHeaderTopBarWrapper = styled.div`
-  display: flex;
-  gap: 16px;
-`;
-
-export const AddPostingButton = styled.div`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  height: 40px;
-  width: fit-content;
-  background-color: #084ab9;
-  padding: 8px 16px;
-  border-radius: 8px;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 22.5px;
-  cursor: pointer;
 `;
 
 export const PromoContainer = styled.div`

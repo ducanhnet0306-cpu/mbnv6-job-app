@@ -1,7 +1,6 @@
 import { Constant, Resources } from '@/resources';
 import React, { useEffect } from 'react';
 import {
-  AddPostingButton,
   ButtonPromo,
   PromoBenefitBG,
   PromoBenefitContent,
@@ -21,8 +20,6 @@ import {
   PromoContentTitle,
   PromoContentTitleWrapper,
   PromoContentWrapper,
-  PromoHeaderTopBarWrapper,
-  PromoHeaderWrapper,
   PromoJobseekerSourceBG,
   PromoJobseekerSourceContent,
   PromoJobseekerSourceContentItem,
@@ -40,15 +37,8 @@ import {
   promoBenefitData,
   promoContentTopData
 } from './data';
-import { EmployerLogo } from '../common/logo';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
-import { LineHR } from '../common';
-import { TopbarIcon } from '../layout/type/common/header/header-top/header-nav/style';
-
-const RightTopBarIcon = ({ icon, onClick }) => (
-  <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
-);
 
 const PromoComponent = () => {
   const router = useRouter();
@@ -68,31 +58,6 @@ const PromoComponent = () => {
 
   return (
     <PromoWrapper>
-      <PromoHeaderWrapper>
-        <EmployerLogo />
-
-        <PromoHeaderTopBarWrapper>
-          <RightTopBarIcon
-            icon={<img src="/icons/message.svg" width="20px" height="20px" />}
-          />
-
-          <RightTopBarIcon
-            icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
-          />
-
-          <RightTopBarIcon
-            icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
-          />
-
-          {/* <AddPostingButton onClick={() => router.push('/')}>
-            Tìm việc làm
-            <img src="/icons/login-icon-white.svg" width="20px" height="20px" />
-          </AddPostingButton> */}
-        </PromoHeaderTopBarWrapper>
-      </PromoHeaderWrapper>
-
-      <LineHR />
-
       <PromoTopContentWrapper>
         <PromoTopContentBG>
           <PromoContainer>
@@ -170,7 +135,7 @@ const PromoComponent = () => {
 
             <PromoJobseekerSourceContent>
               {PromoJobseekerSourceData.map(item => (
-                <PromoJobseekerSourceContentItem>
+                <PromoJobseekerSourceContentItem key={item.id}>
                   <PromoJobseekerSourceContentTitle>
                     <div></div>
                     <span className="title">{item.title}</span>

@@ -9,14 +9,16 @@ const Promo = () => {
 
 Promo.config = {
   auth: false,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
     header: {
-      main: false,
+      main: true,
       mobile: false,
       showSearch: false
     },
+    sidebar: false,
+    fullWidth: true,
     footer: true,
     onTop: true
   },
@@ -33,9 +35,7 @@ Promo.config = {
 };
 
 Promo.getInitialProps = async () => {
-  const commonConfigTask = getCommonConfig();
-
-  const [commonConfig] = await Promise.all([commonConfigTask]);
+  const commonConfig = await getCommonConfig();
 
   return {
     footer: commonConfig.footer
