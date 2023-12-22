@@ -416,3 +416,5 @@ export const MBN_VLN_MAPPINGS = {
   profile: Resources.mbnPages.profile,
   change_password: Resources.mbnPages.changePassword
 };
+
+export const copyJSON = source => JSON.parse(JSON.stringify(source));

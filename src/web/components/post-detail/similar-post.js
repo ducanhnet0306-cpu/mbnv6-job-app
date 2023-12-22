@@ -20,6 +20,7 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
     const totalPage = items.length % OFFSET === 0 ? delta : delta + 1;
     setTotalPage(totalPage);
     setSimilars(items.slice(0, OFFSET));
+    setPage(1);
   }, [items]);
 
   const onTrackingGA = (item, post_listing) => {
