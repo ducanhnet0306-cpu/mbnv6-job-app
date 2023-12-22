@@ -399,3 +399,5 @@ export const getCoverBackgroundColor = () => {
   const random = getRandomInt(0, backgrounds.length - 1);
   return backgrounds[random];
 };
+
+export const copyJSON = source => JSON.parse(JSON.stringify(source));

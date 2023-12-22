@@ -13,12 +13,17 @@ export const QuickJobContainer = styled.div`
   height: 300px;
 
   .slick-list {
-    padding: 0 16px;
+    margin: 0 16px;
   }
 
   .slick-track {
     display: flex;
     gap: 8px;
+
+    &::before,
+    &::after {
+      display: none;
+    }
   }
 
   ${device.down.lg`
@@ -26,7 +31,7 @@ export const QuickJobContainer = styled.div`
     gap: 8px; 
 
     .slick-list {
-      padding: 0;
+      margin: 0;
     }
 
     border-radius: 0;
