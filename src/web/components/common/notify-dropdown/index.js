@@ -2,7 +2,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { useRef, useState } from 'react';
 import {
   DropdownWrapper,
-  NotificationHome,
+  Notification,
   NotifyWrapper,
   TopbarIcon
 } from './style';
@@ -28,13 +28,11 @@ export const NotifyDropDown = () => {
         icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
       />
 
-      {showMenu && (
-        <NotifyWrapper ref={ref}>
-          <div className="scroll">
-            <NotificationHome setShowMenu={setShowMenu} />
-          </div>
-        </NotifyWrapper>
-      )}
+      <NotifyWrapper ref={ref} show={showMenu}>
+        <div className="scroll">
+          <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
+        </div>
+      </NotifyWrapper>
     </DropdownWrapper>
   );
 };

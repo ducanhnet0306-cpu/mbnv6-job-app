@@ -25,6 +25,8 @@ export const TopbarIcon = styled.span`
 `;
 
 export const NotifyWrapper = styled.div`
+  display: ${props => (props.show ? 'block' : 'none')};
+
   position: absolute;
   right: 0;
   margin-top: 6px;
@@ -69,7 +71,7 @@ const TabIds = {
 };
 
 const limit = 5;
-export const NotificationHome = ({ setShowMenu }) => {
+export const Notification = ({ showMenu, setShowMenu }) => {
   const {
     state: {
       user: { authorized, self, unread }
@@ -88,12 +90,12 @@ export const NotificationHome = ({ setShowMenu }) => {
 
   /** Effects */
   useEffect(() => {
-    if (authorized) {
+    if (showMenu && authorized) {
       getInboxes();
       getHiddenModalStorage();
       getUnreads();
     }
-  }, [authorized]);
+  }, [authorized, showMenu]);
 
   useEffect(() => {
     if (commonInboxes.length >= limit) {
