@@ -2,7 +2,7 @@ import { Constant, Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { jobServices, userServices } from '@/services';
@@ -284,7 +284,6 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
 
   const router = useRouter();
 
-  const [activeItem, setActiveItem] = useState(router.pathname);
   const isCandidates = menu.code === Constant.candidates;
 
   useEffect(() => {
@@ -338,7 +337,6 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
       }
 
       router.push(item.url);
-      setActiveItem(item.url);
     }
   };
 
@@ -351,33 +349,14 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   };
 
   const renderLink = () => (
-    <PersonalMenuTitle
-      onClick={() => onClickMenuItem(menu)}
-      className={activeItem == menu.url && 'active'}
-    >
+    <PersonalMenuTitle onClick={() => onClickMenuItem(menu)}>
       <span className="label">
-        <img
-          alt="icon"
-          src={
-            activeItem == menu.url
-              ? `/icons/personal/${menu.code}_active.svg`
-              : menu.icon_url
-          }
-        />
+        <img alt="icon" src={menu.icon_url} />
         <span>{menu.name}</span>
         {isCandidates && unread > 0 && <NotiNum>{unread}</NotiNum>}
       </span>
 
-      {activeItem == menu.url ? (
-        <img
-          alt="icon"
-          src="/icons/personal-arrow-right-blue.svg"
-          width={16}
-          height={16}
-        />
-      ) : (
-        <img alt="icon" src="/icons/arrow-right.svg" width={16} height={16} />
-      )}
+      <img alt="icon" src="/icons/arrow-right.svg" width={16} height={16} />
     </PersonalMenuTitle>
   );
 
