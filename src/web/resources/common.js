@@ -46,7 +46,9 @@ export const Resources = {
     register: `${MBNUrl}/account/register`,
     login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
     addPost: `${MBNUrl}/dang-tin`,
-    logout: path => `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`
+    logout: path =>
+      `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`,
+    manageListing: `${MBNUrl}/dashboard/manage-listing`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

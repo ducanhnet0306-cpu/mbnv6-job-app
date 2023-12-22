@@ -35,6 +35,7 @@ export const ListingTitleWrapper = styled.div`
 export const CandidateListingWrapper = styled.div`
   padding: 16px;
   background-color: #fff;
+  border-radius: 4px;
 
   ${device.down.lg`
     padding: 0;

@@ -23,7 +23,7 @@ export const CandidatesContentWrapper = styled.div`
 export const CandidatesContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 
   ${device.down.lg`
     gap: 0
