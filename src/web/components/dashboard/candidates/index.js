@@ -18,6 +18,9 @@ import RenderCandidatePCView from './views/pc-view';
 import ModalSearchCandidate from './modal/modal-search';
 import { getCandidateGA } from '@/utils/ga';
 import Popup, { PopupType } from '@/components/common/popup';
+import { CandidateFilterQuick } from './filter/style';
+import { configFilterCandidates } from './filter/data';
+import { LineGrey } from '@/components/common/jobseeker/style';
 
 const PAGE_LIMIT = 10;
 
@@ -83,7 +86,15 @@ const CandidatesContent = ({
     <CandidatesWrapper>
       <CandidatesContentWrapper>
         <TitleWrapper>
-          <h4>Quản lý ứng viên</h4>
+          <span>Quản lý ứng viên</span>
+
+          {!isMobile && (
+            <CandidateFilterQuick
+              list={configFilterCandidates.quick}
+              params={params}
+              setParams={setParams}
+            />
+          )}
         </TitleWrapper>
 
         <CandidatesFilter
@@ -94,6 +105,8 @@ const CandidatesContent = ({
           valueInput={searchValue}
           setValueInput={setSearchValue}
         />
+
+        {!isMobile && <LineGrey height="8px" />}
 
         <CandidatesListWrapper>
           <TitleCandidatesWrapper>

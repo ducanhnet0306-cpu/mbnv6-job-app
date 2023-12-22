@@ -16,14 +16,17 @@ export const CandidatesWrapper = styled.div`
 
 export const CandidatesContentWrapper = styled.div`
   ${device.up.lg`
-    padding: 24px;
+    
   `}
 `;
 
 export const TitleWrapper = styled.div`
   ${device.up.lg`
     margin-bottom: 16px;
-    display: block;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    padding: 16px 24px 0 24px;
   `}
   display: none;
   h4 {
@@ -31,6 +34,18 @@ export const TitleWrapper = styled.div`
     font-size: 24px;
     font-weight: 400;
     line-height: 28px;
+    ${device.down.lg`
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+    `}
+  }
+
+  span {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+
     ${device.down.lg`
       font-size: 18px;
       font-weight: 700;
@@ -114,9 +129,8 @@ export const CandidatesListWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  padding: 16px 0px 0px 0px;
+  padding: 24px;
   ${device.up.lg`
-    border-top: 1px solid var(--cement-lighter);
     height: auto;
   `}
 
@@ -208,10 +222,13 @@ export const FullName = styled.div`
   font-size: 15px;
   font-weight: 700;
   line-height: 21px;
-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+
+  ${device.up.lg`
+    width: calc(320px - 88px);
+  `}
 `;
 
 export const BadgeWrapper = styled.div`

@@ -8,6 +8,7 @@ import {
 import { configFilterCandidates } from './data';
 import ModalFilterType from '../modal/modal-filter';
 import ModalFilterCheckboxType from '../modal/modal-filter-checkbox';
+import { useAppContext } from '@/context';
 
 const CandidatesFilter = ({
   candidateFilterConfig,
@@ -17,6 +18,12 @@ const CandidatesFilter = ({
   valueInput,
   setValueInput
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [activeFilterModal, setActiveFilterModal] = useState(false);
   const [activeFilterCheckboxModal, setActiveFilterCheckboxModal] =
     useState(false);
@@ -45,11 +52,13 @@ const CandidatesFilter = ({
         setValueInput={setValueInput}
       />
 
-      <CandidateFilterQuick
-        list={configFilterCandidates.quick}
-        params={params}
-        setParams={setParams}
-      />
+      {isMobile && (
+        <CandidateFilterQuick
+          list={configFilterCandidates.quick}
+          params={params}
+          setParams={setParams}
+        />
+      )}
 
       {activeFilterModal && (
         <ModalFilterType

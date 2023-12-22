@@ -3,7 +3,7 @@ import Meta from '@/components/common/seo/meta';
 import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
@@ -37,6 +37,7 @@ const Candidates = ({ citiesConfig }) => {
     rowPerPage: PAGE_LIMIT,
     totalRows: 0
   });
+  const [fetchWhenMount, setFetchWhenMount] = useState(false);
 
   //** Effects */
   useEffect(() => {
@@ -99,27 +100,41 @@ const Candidates = ({ citiesConfig }) => {
         keyword: keyword
       });
     }
+
+    setFetchWhenMount(true);
   }, []);
 
   useEffect(() => {
     if (authorized) {
       const delayFetchData = setTimeout(() => {
         let convertParams = resetQuery(params);
-        router.push(
-          {
-            pathname: '/dashboard/candidates',
-            query: convertParams
-          },
-          undefined,
-          { shallow: true }
-        );
 
         getListCandidates(convertParams);
+
+        if (fetchWhenMount) {
+          router.replace(
+            {
+              pathname: Resources.pages.appliedCandidates,
+              query: convertParams
+            },
+            null,
+            { shallow: true }
+          );
+        } else {
+          router.push(
+            {
+              pathname: Resources.pages.appliedCandidates,
+              query: convertParams
+            },
+            null,
+            { shallow: true }
+          );
+        }
       }, 300);
 
       return () => clearTimeout(delayFetchData);
     }
-  }, [params, authorized]);
+  }, [params, authorized, fetchWhenMount]);
 
   //** Functions */
   const getJobConfig = async () => {
