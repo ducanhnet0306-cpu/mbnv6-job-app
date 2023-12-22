@@ -1,6 +1,6 @@
 import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import {
   CallButton,
   CandidateDetailWrapper,
@@ -33,6 +33,7 @@ import {
   getCandidateLocationDetail,
   getCandidatesLocation,
   getCandidateStatus,
+  getCoverBackgroundColor,
   readSalary
 } from '@/utils/common';
 import { useAppContext } from '@/context';
@@ -43,6 +44,7 @@ import { GoodCandidateBadge } from '../views/style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { LineHR } from '@/components/common';
+import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
 
 const status = [
   {
@@ -209,6 +211,12 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     router.back();
   };
 
+  const name = candidateDetail?.jobseeker?.full_name?.trim().split(' ');
+  //Lấy chữ cuối của Tên (name.length - 1)
+  const firstLetter = name?.[name.length - 1].charAt(0);
+
+  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+
   let benefits = [];
   if (Array.isArray(candidateDetail.jobseeker?.benefit_ids)) {
     benefits = candidateDetail.jobseeker?.benefit_ids?.map(b =>
@@ -231,7 +239,17 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       <WrapperCandidate>
         <CandidateInfoWrapper>
           <ImageWrapper>
-            <img src={avatar} className="avatar" alt="" />
+            {candidateDetail.avatar ? (
+              <img
+                className="avatar"
+                src={candidateDetail.avatar}
+                alt="avatar"
+              />
+            ) : (
+              <AvatarBackground bgColor={bgColor}>
+                <span>{firstLetter?.toUpperCase()}</span>
+              </AvatarBackground>
+            )}
 
             {candidateDetail.jobseeker?.is_satisfied && (
               <GoodCandidateBadge>

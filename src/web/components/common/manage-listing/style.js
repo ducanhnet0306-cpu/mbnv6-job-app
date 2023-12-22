@@ -9,6 +9,7 @@ export const ManageListingClassifiedWrapper = styled.div`
   align-items: center;
   background-color: #ffff;
   min-height: 671px;
+  min-width: 1054px;
   border-radius: 4px;
 
   .title-wrapper {
@@ -55,6 +56,7 @@ export const ManageListingClassifiedWrapper = styled.div`
 
   ${device.down.md`
     margin: 16px;
-      border-radius: 8px;
+    border-radius: 8px;
+    min-width: unset;
   `}
 `;

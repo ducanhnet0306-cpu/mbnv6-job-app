@@ -1,13 +1,5 @@
 import { storage } from '@/browser/storage';
-import AccountInfoSidebar from '@/components/account/account-info/sidebar';
-import {
-  AccountContainer,
-  AccountContentMain,
-  AccountContentWrapper,
-  AccountNavigator,
-  AccountWrapper,
-  PageSectionGap
-} from '@/components/account/style';
+import { AccountNavigator } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import CandidateDetailContent from '@/components/dashboard/candidates/detail';
 import { ModalPassword } from '@/components/dashboard/candidates/modal/modal-password';
@@ -21,7 +13,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self, authorized }
+      user: { self }
     }
   } = useAppContext();
 
@@ -65,38 +57,19 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     <>
       <Meta title="Quản lý ứng viên" />
 
-      <AccountWrapper bgMobileWhite={true}>
+      <div>
         <AccountNavigator
           title="Hồ sơ ứng viên"
           onPrev={onBack}
           btnLeft={true}
           btnRight={() => <div></div>}
         />
-        <AccountContainer paddingMobileZero={true}>
-          <AccountContentWrapper>
-            <AccountInfoSidebar
-              data={self}
-              displayPC={true}
-              displayMobile={false}
-              menuConfig={menuConfig}
-              authorized={authorized}
-              config={config}
-              citiesConfig={citiesConfig}
-              jobConfig={jobConfig}
-            />
-
-            <AccountContentMain>
-              <PageSectionGap>
-                <CandidateDetailContent
-                  jobConfig={jobConfig}
-                  self={self}
-                  citiesConfig={citiesConfig}
-                />
-              </PageSectionGap>
-            </AccountContentMain>
-          </AccountContentWrapper>
-        </AccountContainer>
-      </AccountWrapper>
+        <CandidateDetailContent
+          jobConfig={jobConfig}
+          self={self}
+          citiesConfig={citiesConfig}
+        />
+      </div>
 
       {openResetPassword && <ModalPassword onClose={onCompleteResetPassword} />}
     </>

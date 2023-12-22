@@ -130,7 +130,7 @@ const Candidates = ({ citiesConfig }) => {
             { shallow: true }
           );
         }
-      }, 300);
+      }, 1000);
 
       return () => clearTimeout(delayFetchData);
     }
