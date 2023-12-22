@@ -196,6 +196,8 @@ const CandidatesListing = props => {
             params={params}
             citiesConfig={citiesConfig}
             filterConfig={filterConfig}
+            onBuyView={onBuyView}
+            totalView={totalView}
           />
 
           <ListingContent>
