@@ -1,14 +1,10 @@
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import Avatar from './avatar';
-import { Constant } from '@/resources';
-import Link from 'next/link';
-import { Button } from '@/components/common/form';
-import { toCommas } from '@/utils/common';
-import { jobServices } from '@/services';
+import { Resources } from '@/resources';
+import { Button, ButtonVariant } from '@/components/common/form';
+import { JobseekerBox } from '@/components/jobseeker-box';
 
 const displayPC = `
   ${device.up.lg`
@@ -285,3 +281,116 @@ export const SocialWrapper = styled.div`
     }
   }
 `;
+
+const JobseekerWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+`;
+
+const JobseekerUserInfo = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  span.full-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+`;
+
+const Avatar = styled.img`
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+`;
+
+const CardTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2.title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+
+  .view-button {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+  }
+`;
+
+const NoProfile = styled.p`
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--default);
+`;
+
+export const JobseekerInfo = ({
+  authorized,
+  self,
+  jobConfig,
+  citiesConfig
+}) => {
+  const router = useRouter();
+
+  const {
+    state: {
+      user: { jobseeker }
+    }
+  } = useAppContext();
+
+  const avatar = self?.image_url || Resources.images.defaultAvatar;
+
+  return (
+    <JobseekerWrapper>
+      {!authorized && (
+        <Button
+          variant={ButtonVariant.outlineGray}
+          onClick={() => {
+            router.push(Resources.mbnPages.login(router.asPath));
+          }}
+        >
+          <span>Đăng nhập</span>
+        </Button>
+      )}
+
+      {authorized && (
+        <>
+          <JobseekerUserInfo>
+            <Avatar src={avatar} alt="avatar" />
+            <span className="full-name">{self?.full_name || self?.phone}</span>
+          </JobseekerUserInfo>
+
+          <JobseekerBox
+            self={self}
+            jobseeker={jobseeker}
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            authorized={authorized}
+            contentStyle={authorized ? null : { borderRadius: 0 }}
+            noneJobseekerContent={
+              <>
+                <CardTitle>
+                  <h2 className="title">Hồ sơ của tôi</h2>
+                  <span className="view-button" />
+                </CardTitle>
+                <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
+              </>
+            }
+          />
+        </>
+      )}
+    </JobseekerWrapper>
+  );
+};

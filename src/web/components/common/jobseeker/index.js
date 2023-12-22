@@ -45,7 +45,7 @@ const Jobseeker = props => {
   const { categoryConfig, citiesConfig, menuConfig, config } = props;
   const {
     state: {
-      user: { authorized, self, jobseeker },
+      user: { authorized, self, jobseeker, authType },
       common: { isMobile }
     },
     dispatch
@@ -164,6 +164,7 @@ const Jobseeker = props => {
               config={config}
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
+              authType={authType}
             />
 
             <AccountNavigator
