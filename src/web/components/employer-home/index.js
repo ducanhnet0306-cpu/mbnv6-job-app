@@ -248,6 +248,7 @@ const EmployerHome = ({ menuConfig }) => {
         <img className="arrow" alt="" src="/icons/personal-arrow-right.svg" />
       </PersonalMenu>
     );
+
   const renderPersonal = () => (
     <PersonalWrapper>
       <h3 className="title">Cá nhân</h3>

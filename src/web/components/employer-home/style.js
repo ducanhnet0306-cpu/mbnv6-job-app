@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const EmployerWrapper = styled.div`
   background-color: #fff;
-  height: calc(100vh - 74px);
+  min-height: calc(100vh - 74px);
 `;
 
 export const EmployerHeader = styled.div`

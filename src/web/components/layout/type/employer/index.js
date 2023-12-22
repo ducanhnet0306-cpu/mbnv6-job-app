@@ -36,7 +36,7 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
 
   return (
     <div>
-      <LayoutWrapper>
+      <LayoutWrapper config={config}>
         {config.desktop.sidebar && (
           <SidebarWrapper>
             <Sidebar
