@@ -1,22 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ManageListingClassifiedWrapper } from './style';
 import { Resources } from '@/resources';
-import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useRouter } from 'next/router';
 import { AccountNavigator } from '@/components/account/style';
-import { PopupType } from '../popup';
 
 const ManageListingClassified = () => {
   const router = useRouter();
-
-  const [openSearch, setOpenSearch] = useState(false);
-  const [searchValue, setSearchValue] = useState();
-
-  const btnRight = () => {
-    return (
-      <ButtonSearchWhite type="button" onClick={() => setOpenSearch(true)} />
-    );
-  };
 
   const onBack = () => {
     router.back();
@@ -26,7 +15,7 @@ const ManageListingClassified = () => {
       <AccountNavigator
         title="Quản lý tin đăng"
         btnLeft={true}
-        btnRight={btnRight}
+        btnRight={() => {}}
         onPrev={onBack}
       />
 
@@ -40,21 +29,6 @@ const ManageListingClassified = () => {
           <div className="button-classified">Xem quản lý tin ở Muaban.net</div>
         </a>
       </ManageListingClassifiedWrapper>
-
-      {openSearch && (
-        <Popup
-          open
-          onClose={() => setOpenSearch(false)}
-          type={PopupType.mobileFull}
-          body={
-            <ModalSearchCandidate
-              setOpenSearch={setOpenSearch}
-              valueInput={searchValue}
-              setValueInput={setSearchValue}
-            />
-          }
-        />
-      )}
     </>
   );
 };

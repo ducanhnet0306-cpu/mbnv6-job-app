@@ -73,6 +73,7 @@ const AccountNavigatorWrapper = styled.div`
   justify-content: space-between;
   padding: 10px 15px;
   border-bottom: 1px solid var(--cement-light);
+  height: 50px;
   ${device.up.md`
     display: none;
   `}

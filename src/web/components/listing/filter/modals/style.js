@@ -1,9 +1,10 @@
 import { styled } from 'styled-components';
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import { Fragment, useEffect, useState } from 'react';
 import { updateLabel } from '../style';
 import { InputSelect } from '@/components/common/form';
-import { Logo } from '@/components/layout/type/common/header/header-top/style';
+import Link from 'next/link';
+import Image from 'next/image';
 
 export const ModalWrapper = styled.div`
   display: flex;
@@ -16,6 +17,7 @@ const TitleWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   width: 100%;
+  height: 57px;
   padding: 16px;
   border-bottom: 1px solid var(--cement-lighter);
   h6 {
@@ -42,13 +44,42 @@ const BackButton = styled.button`
   height: 24px;
 `;
 
+const LogoWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  span {
+    font-size: 10px;
+    line-height: 15px;
+  }
+`;
+
+const LogoEmployer = ({ config }) => {
+  return (
+    <LogoWrapper config={config}>
+      <Image
+        src="/logo/employer.svg"
+        alt="Mua bán bất động sản"
+        title="Mua bán bất động sản"
+        width={110}
+        height={22}
+        unoptimized={true}
+        priority={true}
+      />
+      <span>Dành cho nhà tuyển dụng</span>
+    </LogoWrapper>
+  );
+};
+
 export const ModalHeader = props => {
   const { label, onClose, isAll } = props;
   return (
     <>
       <TitleWrapper>
         <div>{!isAll && <BackButton onClick={onClose} />}</div>
-        {label ? <h6>{label}</h6> : <Logo />}
+        {label ? <h6>{label}</h6> : <LogoEmployer />}
 
         <div>{isAll && <CloseButton onClick={onClose} />}</div>
       </TitleWrapper>

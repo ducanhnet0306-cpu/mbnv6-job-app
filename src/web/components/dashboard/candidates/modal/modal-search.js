@@ -59,7 +59,7 @@ const ModalSearchCandidate = props => {
           <img src="/icons/search-icon.svg" width={24} height={24} />
 
           <Input
-            placeholder="Nhập tên công việc, công ty..."
+            placeholder="Nhập email, số điện thoại"
             value={valueInput}
             onChange={onChangeInput}
             onKeyDown={handleKeyDown}
