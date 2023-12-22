@@ -272,11 +272,7 @@ const NotiNum = styled.div`
   line-height: 15px;
 `;
 
-const UNIMPLEMENT_MENUS = [
-  'manage_listing',
-  'saved_favorites',
-  'saved_searches'
-];
+const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
 
 export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   const {

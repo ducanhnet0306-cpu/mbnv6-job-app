@@ -20,8 +20,7 @@ const Category = () => {
 
         <CategoryContent>
           <CardCategory
-            className="company"
-            onClick={() => toastUnimplementFeature()}
+            onClick={() => router.push(Resources.pages.manageListing)}
           >
             <CardCategoryImage>
               <img src="/images/classified.png" />
@@ -36,10 +35,7 @@ const Category = () => {
             </CardCategoryContent>
           </CardCategory>
 
-          <CardCategory
-            className="job"
-            onClick={() => router.push(Resources.pages.candidates)}
-          >
+          <CardCategory onClick={() => router.push(Resources.pages.candidates)}>
             <CardCategoryImage>
               <img src="/images/find-jobseeker.png" />
             </CardCategoryImage>
@@ -54,7 +50,6 @@ const Category = () => {
           </CardCategory>
 
           <CardCategory
-            className="candidate"
             onClick={() => router.push(Resources.pages.appliedCandidates)}
           >
             <CardCategoryImage>

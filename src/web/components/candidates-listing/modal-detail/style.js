@@ -4,14 +4,13 @@ import {
   formatDate,
   getCandidateLocationDetail,
   getCandidateStatus,
-  getCoverBackgroundColor,
   numberWithDots,
   readSalary,
   toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
-import { Fragment, useMemo } from 'react';
+import { Fragment } from 'react';
 import { useAppContext } from '@/context';
 import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
 import { Cover } from '../listing/style';
@@ -433,7 +432,7 @@ const Input = ({ locked, verified, label, value, onCopy }) => {
   );
 };
 
-export const LeftColumn = ({ detail, totalView }) => {
+export const LeftColumn = ({ detail, totalView, bgColor }) => {
   const {
     state: {
       common: { isMobile }
@@ -445,8 +444,6 @@ export const LeftColumn = ({ detail, totalView }) => {
   const name = detail?.full_name?.trim().split(' ');
   //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name?.[name.length - 1].charAt(0);
-
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   const onCopy = (value, toastMsg) => {
     navigator.clipboard.writeText(value);

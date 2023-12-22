@@ -25,7 +25,8 @@ const ModalDetail = ({
   authorized,
   onReload,
   onClose,
-  totalView
+  totalView,
+  bgColor
 }) => {
   const router = useRouter();
   const {
@@ -154,13 +155,17 @@ const ModalDetail = ({
         open
         onClose={onClose}
         scrollBody
-        type={PopupType.mobileFull}
+        type={PopupType.subModal}
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
         footer={renderFooter()}
         body={
           <CandidateContent>
-            <LeftColumn detail={detail} totalView={totalView} />
+            <LeftColumn
+              detail={detail}
+              totalView={totalView}
+              bgColor={bgColor}
+            />
 
             <RightColumn
               detail={detail}

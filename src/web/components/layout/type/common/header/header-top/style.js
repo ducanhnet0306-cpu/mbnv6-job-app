@@ -14,6 +14,7 @@ export const HeaderTopWrapper = styled.div`
   height: 80px;
 
   @media (max-width: ${size.lg}px) {
+    height: 57px;
     padding: 10px 12px;
 
     justify-content: ${props =>
@@ -31,7 +32,7 @@ const LogoWrapper = styled.div`
   justify-content: start;
 
   display: ${props =>
-    props.config.desktop.header.showLogo === false ? 'none' : 'flex'};
+    props.config?.desktop?.header?.showLogo === false ? 'none' : 'flex'};
 
   @media (max-width: ${size.lg}px) {
     a,
@@ -41,7 +42,7 @@ const LogoWrapper = styled.div`
     }
 
     display: ${props =>
-      props.config.mobile.header.showLogo === false ? 'none' : 'flex'};
+      props.config?.mobile?.header?.showLogo === false ? 'none' : 'flex'};
   }
 `;
 

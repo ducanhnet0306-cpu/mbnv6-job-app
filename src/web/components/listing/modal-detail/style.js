@@ -1,57 +1,14 @@
 import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
-export const Backdrop = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 500;
-  width: 100vw;
-  height: 100vh;
-  background-color: #000;
-  opacity: 0.3;
-
-  animation: fadeIn 1s;
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 0.3;
-    }
-  }
-`;
-
-export const ModalDetailWrapper = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 501;
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  outline: 0;
-`;
-
-export const ModalDetailDialog = styled.div`
-  position: relative;
-  margin-top: 50px;
-  height: calc(100% - 50px);
-`;
-
-export const ModalDetailContent = styled.div`
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
-  background-color: #fff;
-`;
-
 export const DetailHeader = styled.div`
   padding: 16px;
   display: flex;
   flex-direction: column;
   box-shadow: 0px 4px 8px 0px #00000014;
+
+  position: relative;
+  top: -24px; // x-close button height (sticky).
 `;
 
 export const DetailOverview = styled.div`
@@ -79,14 +36,15 @@ export const DetailCompany = styled.div`
 `;
 
 export const CloseButton = styled.button`
-  position: absolute;
+  position: sticky;
   top: 14px;
-  right: 14px;
+  left: 90%;
   background-color: var(--gray30);
   width: 24px;
   height: 24px;
   border-radius: 50%;
   display: flex;
+  z-index: 100;
 
   > img {
     width: 16px;

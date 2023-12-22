@@ -15,17 +15,11 @@ import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import {
   CandidatesContent,
-  CandidatesContentHeader,
   CandidatesContentWrapper,
-  CandidatesWrapper,
   ListingContent,
-  ListingMain,
-  SidebarCommon
+  ListingMain
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
-import Sidebar from '../common/sidebar';
-import { userAction } from '@/context/actions/user-action';
-import HeaderEmployer from '../layout/type/employer/header-employer';
 
 const defaultValue = {
   changed_at: 0,
@@ -47,8 +41,7 @@ const CandidatesListing = props => {
   const {
     state: {
       user: { authorized }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const { jobFilterConfig, citiesConfig, filterConfig, jobConfig, menuConfig } =
@@ -64,6 +57,7 @@ const CandidatesListing = props => {
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
+  const [bgColor, setBgColor] = useState();
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -72,11 +66,6 @@ const CandidatesListing = props => {
       page_type: 'Listing',
       page_platform: 'Web',
       page_category: 'Candidates'
-    });
-
-    dispatch({
-      type: userAction.AUTH_TYPE,
-      payload: { authType: Constant.authType.employer }
     });
   }, []);
 
@@ -167,13 +156,15 @@ const CandidatesListing = props => {
     setSelectedUserId(null);
   };
 
-  const onToggleOpenDetail = item => {
+  const onToggleOpenDetail = (item, color) => {
     if (item) {
       dataLayer.push({
         event: 'select_candidate',
         ...getCandidateGA(item, citiesConfig)
       });
     }
+
+    setBgColor(color);
 
     const userId = item?.user_id;
     setSelectedUserId(userId);
@@ -227,6 +218,7 @@ const CandidatesListing = props => {
                 setOpenBuyView={setOpenBuyView}
                 selectedUserId={selectedUserId}
                 onToggleOpenDetail={onToggleOpenDetail}
+                bgColor={bgColor}
               />
             </ListingMain>
           </ListingContent>

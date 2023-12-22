@@ -8,7 +8,7 @@ const ManageListing = () => {
 
 ManageListing.config = {
   auth: false,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
     header: {
@@ -17,15 +17,16 @@ ManageListing.config = {
       showSearch: false
     },
     footer: true,
-    onTop: true
+    onTop: true,
+    sidebar: true
   },
   mobile: {
     header: {
-      main: true,
-      mobile: true,
+      main: false,
+      mobile: false,
       showSearch: false
     },
-    footer: true,
+    footer: false,
     onTop: false
   },
   isBgr: true

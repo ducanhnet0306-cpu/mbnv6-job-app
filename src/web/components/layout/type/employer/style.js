@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const LayoutWrapper = styled.div`
   display: flex;
@@ -23,4 +23,16 @@ export const LayoutContent = styled.div`
 export const MainContent = styled.div`
   margin: 24px auto;
   max-width: 1054px;
+
+  ${props =>
+    props.config.desktop.fullWidth &&
+    css`
+      max-width: 100%;
+      margin: 0;
+    `}
+
+  ${device.down.lg`
+      margin: 0;
+      max-width: 100vw;
+    `}
 `;

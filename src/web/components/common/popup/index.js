@@ -37,7 +37,8 @@ const Popup = ({
   type,
   width,
   height,
-  zIndex
+  zIndex,
+  onScrollBody
 }) => {
   const {
     state: {
@@ -132,7 +133,9 @@ const Popup = ({
                 )}
               </ModalHeader>
             )}
-            <ModalBody className={getBodyClass()}>{body}</ModalBody>
+            <ModalBody className={getBodyClass()} onScroll={onScrollBody}>
+              {body}
+            </ModalBody>
             {footer && (
               <ModalFooter className="modal-footer">{footer}</ModalFooter>
             )}
@@ -169,7 +172,9 @@ Popup.propTypes = {
   /** Height modal content. Eg `100%`.
    * @default ''
    */
-  height: PropTypes.string
+  height: PropTypes.string,
+  /** Callback scroll body popup. */
+  onScrollBody: PropTypes.func
 };
 
 Popup.defaultProps = {
@@ -179,7 +184,8 @@ Popup.defaultProps = {
   headerConfig: null,
   type: PopupType.mobileFull,
   width: '522px',
-  height: ''
+  height: '',
+  onScrollBody: () => void 0
 };
 
 export default Popup;

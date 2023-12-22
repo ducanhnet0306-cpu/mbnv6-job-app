@@ -8,7 +8,7 @@ const Employer = props => {
 
 Employer.config = {
   auth: false,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: false,
   desktop: {
     header: {

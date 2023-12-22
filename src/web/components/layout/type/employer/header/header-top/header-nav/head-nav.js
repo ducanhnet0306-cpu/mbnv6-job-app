@@ -56,11 +56,7 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const onSwitch = () => {
-    if (authorized) {
-      router.push(Resources.pages.candidates);
-    } else {
-      router.push('/promo');
-    }
+    router.push('/');
   };
 
   return (

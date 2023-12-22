@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AvatarBackground,
   ContactBlock,
@@ -16,7 +16,7 @@ import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { getCoverBackgroundColor, numberWithDots } from '@/utils/common';
+import { numberWithDots } from '@/utils/common';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { FavoriteCandidateIcon } from '@/components/common';
@@ -28,7 +28,8 @@ const SidebarDetail = ({
   jobConfig,
   authorized,
   onReload,
-  totalView
+  totalView,
+  bgColor
 }) => {
   const router = useRouter();
 
@@ -111,12 +112,9 @@ const SidebarDetail = ({
       ...getCandidateGA(detail, citiesConfig)
     });
   };
-
   const name = detail?.full_name?.trim().split(' ');
   //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name?.[name?.length - 1].charAt(0);
-
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   const renderButton = () => (
     <>

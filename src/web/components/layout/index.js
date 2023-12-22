@@ -29,6 +29,7 @@ export const defaultLayout = {
       showSearch: false,
       showLogo: true
     },
+    sidebar: true,
     footer: true,
     onTop: false
   },

@@ -28,12 +28,9 @@ export const AccountContentMain = styled.div`
   flex-direction: column;
   gap: 24px;
   margin-top: 16px;
-  ${device.up.lg`
-    width: calc(100% - 324px - 16px);
-  `}
+
   ${device.down.md`
     margin-top: 0;
-    width: 100%;
   `}
 `;
 

@@ -14,7 +14,8 @@ export const HeaderTopWrapper = styled.div`
   height: 75px;
 
   @media (max-width: ${size.lg}px) {
-    padding: 10px 12px;
+    height: 57px;
+    padding: 9.5px 12px;
 
     justify-content: ${props =>
       props.config.mobile.header.showSearch ||

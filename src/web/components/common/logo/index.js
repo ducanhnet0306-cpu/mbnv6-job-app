@@ -7,7 +7,11 @@ const PromoHeaderLogoWrapper = styled.div`
   gap: 2px;
 
   display: ${props =>
-    props.config.desktop.header.showLogo === false ? 'none' : 'flex'};
+    !props.config
+      ? 'flex'
+      : props.config.desktop?.header?.showLogo
+      ? 'flex'
+      : 'none'};
 
   img {
     width: 100%;
@@ -22,7 +26,11 @@ const PromoHeaderLogoWrapper = styled.div`
 
   @media (max-width: ${size.lg}px) {
     display: ${props =>
-      props.config.mobile.header.showLogo === false ? 'none' : 'flex'};
+      !props.config
+        ? 'flex'
+        : props.config.mobile?.header?.showLogo
+        ? 'flex'
+        : 'none'};
   }
 `;
 

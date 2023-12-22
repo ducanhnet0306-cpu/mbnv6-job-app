@@ -7,7 +7,7 @@ import {
   numberWithDots,
   toVnDate
 } from '@/utils/common';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 
 export const ListingTitleWrapper = styled.div`
@@ -405,7 +405,8 @@ export const CandidateItem = ({
   citiesConfig,
   jobTypes,
   openDetail,
-  selected
+  selected,
+  setBgColor
 }) => {
   const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
@@ -440,7 +441,10 @@ export const CandidateItem = ({
 
           <Content>
             <CandidateNameWrapper>
-              <span className="full-name" onClick={() => openDetail(item)}>
+              <span
+                className="full-name"
+                onClick={() => openDetail(item, bgColor)}
+              >
                 {item.full_name}
               </span>
 
