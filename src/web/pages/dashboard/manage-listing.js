@@ -7,7 +7,7 @@ const ManageListing = () => {
 };
 
 ManageListing.config = {
-  auth: false,
+  auth: true,
   layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
