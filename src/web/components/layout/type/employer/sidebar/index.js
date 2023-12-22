@@ -55,6 +55,14 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
     }
   };
 
+  const onAddPosting = () => {
+    if (authorized) {
+      router.push(Resources.mbnPages.addPost);
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
+  };
+
   return (
     <SidebarWrapper>
       <SidebarFlex>
@@ -71,16 +79,10 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
 
         <LineDot />
 
-        <a href={Resources.mbnPages.addPost} target="_blank">
-          <ButtonClassified>
-            <img
-              src="/icons/classified-icon-white.svg"
-              width={24}
-              height={24}
-            />
-            <span className="title">Đăng tin</span>
-          </ButtonClassified>
-        </a>
+        <ButtonClassified onClick={onAddPosting}>
+          <img src="/icons/classified-icon-white.svg" width={24} height={24} />
+          <span className="title">Đăng tin</span>
+        </ButtonClassified>
 
         <LineDot />
 

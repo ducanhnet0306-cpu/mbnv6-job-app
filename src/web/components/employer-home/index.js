@@ -112,7 +112,11 @@ const EmployerHome = ({ menuConfig }) => {
   };
 
   const onAddPosting = () => {
-    router.push(Resources.mbnPages.addPost);
+    if (authorized) {
+      router.push(Resources.mbnPages.addPost);
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
   };
 
   const onClickMenuItem = item => {
