@@ -104,7 +104,6 @@ export const PromoContentItem = styled.div`
   border: 2px solid #dadcdf;
   background: #fbfbfd;
   max-width: 350px;
-  cursor: pointer;
 `;
 
 export const PromoContentItemLogo = styled.div`
