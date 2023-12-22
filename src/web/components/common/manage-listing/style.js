@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const ManageListingClassifiedWrapper = styled.div`
@@ -8,6 +9,7 @@ export const ManageListingClassifiedWrapper = styled.div`
   align-items: center;
   background-color: #ffff;
   min-height: 671px;
+  border-radius: 4px;
 
   .title-wrapper {
     display: flex;
@@ -21,11 +23,21 @@ export const ManageListingClassifiedWrapper = styled.div`
     font-size: 20px;
     font-weight: 700;
     line-height: 30px;
+
+    ${device.down.md`
+      font-size: 16px;
+      line-height: 24px;
+    `}
   }
 
   .sub-title {
     font-size: 16px;
     line-height: 24px;
+
+    ${device.down.md`
+      font-size: 14px;
+      line-height: 21px;
+    `}
   }
 
   .button-classified {
@@ -40,4 +52,9 @@ export const ManageListingClassifiedWrapper = styled.div`
     line-height: 23px;
     color: #ffff;
   }
+
+  ${device.down.md`
+    margin: 16px;
+      border-radius: 8px;
+  `}
 `;
