@@ -2,6 +2,8 @@ import styled from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const UserMenuWrapper = styled.div`
+  display: ${props => (props.show ? 'block' : 'none')};
+
   position: absolute;
   right: 0;
   margin-top: 6px;

@@ -58,26 +58,24 @@ const TopbarUser = ({
           <img src="/icons/chevron-down.svg" width="20px" height="20px" />
         </UserMenuItem>
 
-        {showMenu && (
-          <UserMenuWrapper ref={ref}>
-            <div className="scroll">
-              <JobseekerCard
-                self={self}
-                authorized={authorized}
-                jobConfig={jobConfig}
-                citiesConfig={citiesConfig}
-              />
+        <UserMenuWrapper ref={ref} show={showMenu}>
+          <div className="scroll">
+            <JobseekerCard
+              self={self}
+              authorized={authorized}
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+            />
 
-              <PersonalMenu
-                self={self}
-                authorized={authorized}
-                menuConfig={menuConfig}
-                config={config}
-                authType={authType}
-              />
-            </div>
-          </UserMenuWrapper>
-        )}
+            <PersonalMenu
+              self={self}
+              authorized={authorized}
+              menuConfig={menuConfig}
+              config={config}
+              authType={authType}
+            />
+          </div>
+        </UserMenuWrapper>
       </DropdownWrapper>
     );
   }
