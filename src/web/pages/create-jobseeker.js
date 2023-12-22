@@ -1,4 +1,4 @@
-import { Container } from '@/components/common';
+import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
 import { Constant, Resources } from '@/resources';
@@ -55,7 +55,9 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
       <Meta title="Tạo hồ sơ" />
 
       {checkingJobseeker ? (
-        <Container>Loading...</Container>
+        <Container>
+          <PageLoader />
+        </Container>
       ) : (
         <CreateJobseekerStep
           jobConfig={jobConfig}

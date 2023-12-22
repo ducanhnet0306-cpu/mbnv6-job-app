@@ -47,7 +47,14 @@ const PotentialCandidate = ({
   }, [potentialCandidateItems]);
 
   const onViewMore = () => {
-    router.push(Resources.pages.candidates);
+    if (isMobile) {
+      router.push({
+        pathname: Resources.pages.employer,
+        query: { redirectUrl: Resources.pages.candidates }
+      });
+    } else {
+      router.push(Resources.pages.candidates);
+    }
   };
 
   return (

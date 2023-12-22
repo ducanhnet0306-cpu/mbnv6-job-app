@@ -29,7 +29,7 @@ import {
 import { Constant, Resources } from '@/resources';
 import { jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
-import { SplitLine } from '../common';
+import { PageLoader, SplitLine } from '../common';
 import { storage } from '@/browser/storage';
 
 const UtilityConfig = {
@@ -50,6 +50,19 @@ const EmployerHome = ({ menuConfig }) => {
   } = useAppContext();
 
   const [account, setAccount] = useState({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Employer home sẽ là trang đệm cho trường hợp từ Home page (vieclam.net)
+    // qua các trang /candidates, /dashboard/candidates, /manage-listing, ... (Employer layout)
+    // để khi user back sẽ về home employer. CHỈ HOẠT ĐỘNG TRÊN MOBILE.
+    const { redirectUrl } = router.query;
+    if (redirectUrl) {
+      redirect(redirectUrl);
+    } else {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     // Page Employer home chỉ hiển thị mobile, desktop sẽ về home.
@@ -64,6 +77,11 @@ const EmployerHome = ({ menuConfig }) => {
       getAccount();
     }
   }, [authorized]);
+
+  const redirect = async url => {
+    await router.replace(router.pathname, null, { shallow: true });
+    router.push(url);
+  };
 
   const getUnreads = async () => {
     const resp = await jobServices.getUnread();
@@ -272,6 +290,10 @@ const EmployerHome = ({ menuConfig }) => {
       </div>
     </PersonalWrapper>
   );
+
+  if (loading) {
+    return <PageLoader />;
+  }
 
   return (
     <EmployerWrapper>
