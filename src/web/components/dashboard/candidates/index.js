@@ -2,6 +2,7 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import React from 'react';
 import {
+  CandidatesContentTitle,
   CandidatesContentWrapper,
   CandidatesListWrapper,
   CandidatesWrapper,
@@ -82,31 +83,32 @@ const CandidatesContent = ({
   };
 
   if (Object.keys(jobConfig).length == 0) return null;
+
   return (
     <CandidatesWrapper>
       <CandidatesContentWrapper>
-        <TitleWrapper>
-          <span>Quản lý ứng viên</span>
+        <CandidatesContentTitle>
+          <TitleWrapper>
+            <span>Quản lý ứng viên</span>
 
-          {!isMobile && (
-            <CandidateFilterQuick
-              list={configFilterCandidates.quick}
-              params={params}
-              setParams={setParams}
-            />
-          )}
-        </TitleWrapper>
+            {!isMobile && (
+              <CandidateFilterQuick
+                list={configFilterCandidates.quick}
+                params={params}
+                setParams={setParams}
+              />
+            )}
+          </TitleWrapper>
 
-        <CandidatesFilter
-          candidateFilterConfig={candidateFilterConfig}
-          params={params}
-          setParams={setParams}
-          handleKeyword={handleKeyword}
-          valueInput={searchValue}
-          setValueInput={setSearchValue}
-        />
-
-        {!isMobile && <LineGrey height="8px" />}
+          <CandidatesFilter
+            candidateFilterConfig={candidateFilterConfig}
+            params={params}
+            setParams={setParams}
+            handleKeyword={handleKeyword}
+            valueInput={searchValue}
+            setValueInput={setSearchValue}
+          />
+        </CandidatesContentTitle>
 
         <CandidatesListWrapper>
           <TitleCandidatesWrapper>

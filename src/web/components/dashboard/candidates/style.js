@@ -9,15 +9,12 @@ import styled from 'styled-components';
 export const CandidatesWrapper = styled.div`
   width: 100%;
   border-radius: 4px;
-  ${device.up.lg`
-    background-color: var(--state-white);
-  `}
 `;
 
 export const CandidatesContentWrapper = styled.div`
-  ${device.up.lg`
-    
-  `}
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 `;
 
 export const TitleWrapper = styled.div`
@@ -130,6 +127,8 @@ export const CandidatesListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   padding: 24px;
+  background-color: var(--state-white);
+  border-radius: 4px;
   ${device.up.lg`
     height: auto;
   `}
@@ -137,6 +136,13 @@ export const CandidatesListWrapper = styled.div`
   ${device.down.md`
     padding: 0;
   `}
+`;
+
+export const CandidatesContentTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  background-color: var(--state-white);
+  border-radius: 4px;
 `;
 
 export const TitleCandidatesWrapper = styled.div`
