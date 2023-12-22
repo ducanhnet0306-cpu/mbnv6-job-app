@@ -44,8 +44,7 @@ const CandidatesListing = props => {
     }
   } = useAppContext();
 
-  const { jobFilterConfig, citiesConfig, filterConfig, jobConfig, menuConfig } =
-    props;
+  const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
   const [params, setParams] = useState(defaultValue);
@@ -80,9 +79,9 @@ const CandidatesListing = props => {
         setSelectedUserId(data.user_id);
       }
       setParams(data);
-      getJobSeekers(data);
+      getJobSeekers(data, true);
     } else {
-      getJobSeekers(params);
+      getJobSeekers(params, true);
     }
   }, []);
 
@@ -95,20 +94,31 @@ const CandidatesListing = props => {
     }
   }, [authorized, invoiceId]);
 
-  const getJobSeekers = async data => {
+  const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
     }
 
-    router.push(
-      {
-        pathname: Resources.pages.candidates,
-        hash: queryString.stringify(data)
-      },
-      null,
-      { shallow: true }
-    );
+    if (fetchWhenMount) {
+      router.replace(
+        {
+          pathname: Resources.pages.candidates,
+          hash: queryString.stringify(data)
+        },
+        null,
+        { shallow: true }
+      );
+    } else {
+      router.push(
+        {
+          pathname: Resources.pages.candidates,
+          hash: queryString.stringify(data)
+        },
+        null,
+        { shallow: true }
+      );
+    }
   };
 
   const onViewMore = async () => {

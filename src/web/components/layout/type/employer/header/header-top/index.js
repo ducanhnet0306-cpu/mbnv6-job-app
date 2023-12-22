@@ -1,4 +1,4 @@
-import { BackIcon, HeaderTopWrapper, Logo } from './style';
+import { BackIcon, HeaderTopWrapper } from './style';
 import HeadNavBlock from './header-nav';
 import { useRouter } from 'next/router';
 import { EmployerLogo } from '@/components/common/logo';
