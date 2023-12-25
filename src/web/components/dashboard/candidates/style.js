@@ -1,14 +1,15 @@
-import {
-  GoodCandidate,
-  JobStatus
-} from '@/components/common/jobseeker/profile/style';
-import { device, size } from '@/styles/break-points';
+import { JobStatus } from '@/components/common/jobseeker/profile/style';
+import { device } from '@/styles/break-points';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
 export const CandidatesWrapper = styled.div`
-  width: 100%;
+  width: 1054px;
   border-radius: 4px;
+
+  ${device.down.lg`
+    width: 100%;
+  `}
 `;
 
 export const CandidatesContentWrapper = styled.div`
@@ -193,7 +194,6 @@ export const CandidateWrapper = styled.div`
 
 export const CandidateInfoWrapper = styled.div`
   width: 100%;
-  max-width: 320px;
   display: flex;
   gap: 8px;
 `;
@@ -202,6 +202,7 @@ export const ImageWrapper = styled.div`
   width: 80px;
   height: 80px;
   position: relative;
+  flex: none;
 
   img.avatar {
     width: 100%;
@@ -231,10 +232,6 @@ export const FullName = styled.div`
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-
-  ${device.up.lg`
-    width: calc(320px - 88px);
-  `}
 `;
 
 export const BadgeWrapper = styled.div`

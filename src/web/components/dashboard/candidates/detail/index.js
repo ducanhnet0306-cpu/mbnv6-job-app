@@ -85,8 +85,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
 
-  const avatar =
-    candidateDetail.jobseeker?.avatar || Resources.images.defaultAvatar;
   const location = getCandidatesLocation(
     candidateDetail.jobseeker?.locations,
     citiesConfig
@@ -239,10 +237,10 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       <WrapperCandidate>
         <CandidateInfoWrapper>
           <ImageWrapper>
-            {candidateDetail.avatar ? (
+            {candidateDetail.jobseeker?.avatar ? (
               <img
                 className="avatar"
-                src={candidateDetail.avatar}
+                src={candidateDetail.jobseeker.avatar}
                 alt="avatar"
               />
             ) : (
