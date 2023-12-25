@@ -87,19 +87,19 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
         <LineDot />
 
         <Utilities
-          data={menuConfig.utilities}
+          data={menuConfig?.utilities}
           onClickMenuItem={onClickMenuItem}
         />
 
         <MBPayWallet
-          data={menuConfig.mbpay_wallet}
+          data={menuConfig?.mbpay_wallet}
           account={account}
           authorized={authorized}
           onClickMenuItem={onClickMenuItem}
         />
 
         <Personal
-          data={menuConfig.personal_employer}
+          data={menuConfig?.personal_employer}
           onClickMenuItem={onClickMenuItem}
         />
       </SidebarFlex>

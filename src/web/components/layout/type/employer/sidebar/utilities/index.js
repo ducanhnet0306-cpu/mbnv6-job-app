@@ -7,17 +7,17 @@ import {
 } from '../style';
 import { useRouter } from 'next/router';
 
-const Utilities = ({ data }) => {
+const Utilities = ({ data, onClickMenuItem }) => {
   const router = useRouter();
 
   return (
     <SidebarItemsWrapper>
       <SidebarItemsTitle>Tiện ích</SidebarItemsTitle>
       <SidebarItemsContent>
-        {data.map(item => (
+        {data?.map(item => (
           <SidebarItemWrapper
             key={item.id}
-            onClick={() => router.push(item.url)}
+            onClick={() => onClickMenuItem(item)}
             isActive={item.url === router.pathname}
           >
             <img src={item.icon_url} width={24} height={24} />

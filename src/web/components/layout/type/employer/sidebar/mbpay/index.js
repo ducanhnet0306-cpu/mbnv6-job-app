@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation';
 import React from 'react';
 import {
   SidebarItemWrapper,
@@ -41,7 +40,6 @@ const LineDash = styled.div`
 `;
 
 const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
-  const router = useRouter();
   return (
     <SidebarItemsWrapper>
       <SidebarItemsTitle>Ví MBPay+</SidebarItemsTitle>
@@ -67,7 +65,7 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
       )}
 
       <SidebarItemsContent>
-        {data.map(item => (
+        {data?.map(item => (
           <SidebarItemWrapper
             key={item.id}
             onClick={() => onClickMenuItem(item)}

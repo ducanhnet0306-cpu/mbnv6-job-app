@@ -33,7 +33,7 @@ const Personal = ({ data, onClickMenuItem }) => {
     <SidebarItemsWrapper>
       <SidebarItemsTitle>Cá nhân</SidebarItemsTitle>
       <SidebarItemsContent>
-        {data.map(item => (
+        {data?.map(item => (
           <SidebarItemWrapper
             key={item.id}
             isLogout={item.action === Constant.menu.action.signOut}
