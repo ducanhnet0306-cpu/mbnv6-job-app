@@ -5,7 +5,8 @@ import {
   getCoverBackgroundColor,
   numberWithDots,
   readSalary,
-  toVnDate
+  toVnDate,
+  toastUnimplementFeature
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
@@ -512,6 +513,11 @@ export const LeftColumn = ({
     toast.info(toastMsg);
   };
 
+  const onChat = () => {
+    trackingChatCandidate();
+    toastUnimplementFeature();
+  };
+
   const trackingChatCandidate = () => {
     dataLayer.push({
       event: 'click_chat_candidate',
@@ -603,10 +609,7 @@ export const LeftColumn = ({
 
         <div className="buy-button">
           {detail.is_paid ? (
-            <Button
-              variant={ButtonVariant.solidBlue}
-              onClick={trackingChatCandidate}
-            >
+            <Button variant={ButtonVariant.solidBlue} onClick={onChat}>
               <img
                 alt=""
                 src="/icons/candidate-message.svg"

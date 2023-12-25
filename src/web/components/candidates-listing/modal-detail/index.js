@@ -17,7 +17,10 @@ import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
 import { getCandidateGA } from '@/utils/ga';
-import { getCoverBackgroundColor } from '@/utils/common';
+import {
+  getCoverBackgroundColor,
+  toastUnimplementFeature
+} from '@/utils/common';
 
 const ModalDetail = ({
   user_id,
@@ -110,6 +113,11 @@ const ModalDetail = ({
     });
   };
 
+  const onChat = () => {
+    trackingChatCandidate();
+    toastUnimplementFeature();
+  };
+
   const trackingChatCandidate = () => {
     dataLayer.push({
       event: 'click_chat_candidate',
@@ -121,10 +129,7 @@ const ModalDetail = ({
     <>
       {detail.is_paid ? (
         <ButtonWrapper>
-          <Button
-            variant={ButtonVariant.outline}
-            onClick={trackingChatCandidate}
-          >
+          <Button variant={ButtonVariant.outline} onClick={onChat}>
             <img
               alt=""
               src="/icons/message-solid-blue.svg"
