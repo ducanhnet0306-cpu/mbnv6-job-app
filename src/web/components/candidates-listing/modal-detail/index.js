@@ -17,6 +17,7 @@ import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
 import { getCandidateGA } from '@/utils/ga';
+import { getCoverBackgroundColor } from '@/utils/common';
 
 const ModalDetail = ({
   user_id,
@@ -25,8 +26,7 @@ const ModalDetail = ({
   authorized,
   onReload,
   onClose,
-  totalView,
-  bgColor
+  totalView
 }) => {
   const router = useRouter();
   const {
@@ -164,7 +164,7 @@ const ModalDetail = ({
             <LeftColumn
               detail={detail}
               totalView={totalView}
-              bgColor={bgColor}
+              bgColor={getCoverBackgroundColor(detail.user_id)}
             />
 
             <RightColumn

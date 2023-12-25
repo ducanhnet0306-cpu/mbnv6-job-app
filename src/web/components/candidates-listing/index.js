@@ -56,7 +56,6 @@ const CandidatesListing = props => {
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
-  const [bgColor, setBgColor] = useState();
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -166,15 +165,13 @@ const CandidatesListing = props => {
     setSelectedUserId(null);
   };
 
-  const onToggleOpenDetail = (item, color) => {
+  const onToggleOpenDetail = item => {
     if (item) {
       dataLayer.push({
         event: 'select_candidate',
         ...getCandidateGA(item, citiesConfig)
       });
     }
-
-    setBgColor(color);
 
     const userId = item?.user_id;
     setSelectedUserId(userId);
@@ -230,7 +227,6 @@ const CandidatesListing = props => {
                 setOpenBuyView={setOpenBuyView}
                 selectedUserId={selectedUserId}
                 onToggleOpenDetail={onToggleOpenDetail}
-                bgColor={bgColor}
               />
             </ListingMain>
           </ListingContent>

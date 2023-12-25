@@ -408,7 +408,6 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
 
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
-
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
@@ -434,10 +433,7 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
 
           <Content>
             <CandidateNameWrapper>
-              <span
-                className="full-name"
-                onClick={() => openDetail(item, bgColor)}
-              >
+              <span className="full-name" onClick={() => openDetail(item)}>
                 {item.full_name}
               </span>
 

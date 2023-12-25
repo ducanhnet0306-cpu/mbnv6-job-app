@@ -16,7 +16,7 @@ import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { numberWithDots } from '@/utils/common';
+import { getCoverBackgroundColor, numberWithDots } from '@/utils/common';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { FavoriteCandidateIcon } from '@/components/common';
@@ -28,8 +28,7 @@ const SidebarDetail = ({
   jobConfig,
   authorized,
   onReload,
-  totalView,
-  bgColor
+  totalView
 }) => {
   const router = useRouter();
 
@@ -160,7 +159,9 @@ const SidebarDetail = ({
               {detail.avatar ? (
                 <img className="avatar" src={detail.avatar} alt="avatar" />
               ) : (
-                <AvatarBackground bgColor={bgColor}>
+                <AvatarBackground
+                  bgColor={getCoverBackgroundColor(detail.user_id)}
+                >
                   <span>{firstLetter?.toUpperCase()}</span>
                 </AvatarBackground>
               )}
