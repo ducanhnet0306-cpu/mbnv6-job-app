@@ -18,6 +18,11 @@ export const CandidatesContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+  width: 1054px;
+
+  ${device.down.lg`
+    width: 100%;
+  `}
 `;
 
 export const CandidatesContent = styled.div`

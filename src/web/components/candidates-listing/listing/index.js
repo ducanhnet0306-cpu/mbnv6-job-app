@@ -72,7 +72,7 @@ const CandidateListing = ({
     <div>
       {isEmpty && <ClassifiedNote status="empty" />}
 
-      <CandidateListingWrapper isEmpty={similar.length == 0}>
+      <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         {isEmpty && similar?.length > 0 && (
           <SimilarTitle>Hồ sơ tương tự</SimilarTitle>
         )}
@@ -122,7 +122,7 @@ const CandidateListing = ({
             />
           </CandidateListWrapper>
 
-          {!isMobile && isOpenDetail ? (
+          {!isMobile && isOpenDetail && (
             <SidebarDetail
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
@@ -132,7 +132,9 @@ const CandidateListing = ({
               onReload={getTotalView}
               bgColor={bgColor}
             />
-          ) : (
+          )}
+
+          {!isMobile && !isOpenDetail && !isEmpty && (
             <ListingCandidateImage>
               <img src="/images/listing-candidates.png" />
             </ListingCandidateImage>

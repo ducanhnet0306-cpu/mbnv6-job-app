@@ -37,6 +37,8 @@ export const CandidateListingWrapper = styled.div`
   background-color: #fff;
   border-radius: 4px;
 
+  display: ${props => (props.show ? 'block' : 'none')};
+
   ${device.down.lg`
     padding: 0;
     padding-bottom: 8px;
