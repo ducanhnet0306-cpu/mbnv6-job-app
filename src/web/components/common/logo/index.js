@@ -1,7 +1,7 @@
 import { size } from '@/styles/break-points';
 import styled from 'styled-components';
 
-const PromoHeaderLogoWrapper = styled.div`
+const LogoWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -35,8 +35,8 @@ const PromoHeaderLogoWrapper = styled.div`
 `;
 
 export const EmployerLogo = ({ config }) => (
-  <PromoHeaderLogoWrapper config={config}>
+  <LogoWrapper config={config}>
     <img src="/logo/employer.svg" />
     <span className="title">Dành cho nhà tuyển dụng</span>
-  </PromoHeaderLogoWrapper>
+  </LogoWrapper>
 );
