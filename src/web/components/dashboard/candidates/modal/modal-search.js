@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import { ModalHeader } from '@/components/listing/filter/modals/style';
 import styled from 'styled-components';
 import queryString from 'query-string';
+import { EmployerLogo } from '@/components/common/logo';
 
 const SearchWrapper = styled.div`
   padding: 16px 12px;
@@ -20,10 +20,7 @@ const InputSearchWrapper = styled.div`
   background-color: #ffffff;
 `;
 
-export const Input = styled.input.attrs(props => ({
-  type: 'text',
-  placeholder: props.placeholder
-}))`
+const Input = styled.input`
   width: 100%;
   height: 100%;
   font-size: 14px;
@@ -31,6 +28,37 @@ export const Input = styled.input.attrs(props => ({
   margin-left: 4px;
   ${props => props.pointer && 'cursor: pointer'}
 `;
+
+const HeaderWrapper = styled.div`
+  height: 57px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-bottom: solid 1px #ecedef;
+
+  .logo {
+    width: 115px;
+    height: 37px;
+  }
+`;
+
+const Header = ({ onClose }) => (
+  <HeaderWrapper>
+    <span />
+    <div className="logo">
+      <EmployerLogo />
+    </div>
+    <img
+      width={24}
+      height={24}
+      src="/icons/x-button.svg"
+      alt="Close"
+      onClick={onClose}
+    />
+  </HeaderWrapper>
+);
 
 const ModalSearchCandidate = props => {
   const { handleKeyDown, setOpenSearch, valueInput, setValueInput } = props;
@@ -52,13 +80,14 @@ const ModalSearchCandidate = props => {
 
   return (
     <>
-      <ModalHeader onClose={onCloseSearch} isAll={true} />
+      <Header onClose={onCloseSearch} />
 
       <SearchWrapper>
         <InputSearchWrapper>
           <img src="/icons/search-icon.svg" width={24} height={24} />
 
           <Input
+            type="text"
             placeholder="Nhập email, số điện thoại"
             value={valueInput}
             onChange={onChangeInput}

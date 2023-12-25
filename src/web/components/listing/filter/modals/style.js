@@ -6,6 +6,7 @@ import { InputSelect } from '@/components/common/form';
 import Link from 'next/link';
 import Image from 'next/image';
 import { EmployerLogo } from '@/components/common/logo';
+import { Logo } from '@/components/layout/type/common/header/header-top/style';
 
 export const ModalWrapper = styled.div`
   display: flex;
@@ -51,7 +52,7 @@ export const ModalHeader = props => {
     <>
       <TitleWrapper>
         <div>{!isAll && <BackButton onClick={onClose} />}</div>
-        {label ? <h6>{label}</h6> : <EmployerLogo />}
+        {label ? <h6>{label}</h6> : <Logo />}
 
         <div>{isAll && <CloseButton onClick={onClose} />}</div>
       </TitleWrapper>
