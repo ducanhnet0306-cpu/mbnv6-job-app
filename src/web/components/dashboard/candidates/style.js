@@ -226,7 +226,7 @@ export const ImageWrapper = styled.div`
 export const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   width: calc(100% - 80px);
   flex: 1;
 

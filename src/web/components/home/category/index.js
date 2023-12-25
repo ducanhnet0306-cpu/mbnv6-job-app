@@ -22,6 +22,8 @@ const Category = () => {
 
   const onClickCard = url => {
     if (isMobile) {
+      // Mobile cần qua trang đệm là home page của employer (/employer)
+      // để khi vào các trang của employer thì back về vẫn là home page của employer (/employer).
       router.push({
         pathname: Resources.pages.employer,
         query: { redirectUrl: url }
