@@ -29,6 +29,7 @@ export const AccountInfoContentLeft = styled.div`
     }
     margin-right: 24px;
     width: 324px;
+    flex: none;
   `}
 
   ${device.down.lg`
