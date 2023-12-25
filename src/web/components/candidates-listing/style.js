@@ -18,7 +18,7 @@ export const CandidatesContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: 1054px;
+  width: var(--employer-container-width);
 
   ${device.down.lg`
     width: 100%;

@@ -9,7 +9,7 @@ export const ManageListingClassifiedWrapper = styled.div`
   align-items: center;
   background-color: #ffff;
   min-height: 671px;
-  min-width: 1054px;
+  min-width: var(--employer-container-width);
   border-radius: 4px;
 
   .title-wrapper {

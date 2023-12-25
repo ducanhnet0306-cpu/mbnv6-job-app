@@ -34,7 +34,7 @@ export const LayoutContent = styled.div`
 
 export const MainContent = styled.div`
   margin: 24px auto;
-  max-width: 1054px;
+  max-width: var(--employer-container-width);
 
   ${props =>
     props.config.desktop.fullWidth &&
