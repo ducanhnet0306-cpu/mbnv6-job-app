@@ -136,7 +136,7 @@ const HeadNav = ({ menuConfig, config }) => {
     if (authorized) {
       router.push(Resources.pages.candidates);
     } else {
-      router.push('/promo');
+      router.push(Resources.pages.promo);
     }
   };
 

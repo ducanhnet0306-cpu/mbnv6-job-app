@@ -22,18 +22,31 @@ export const JobseekerCard = ({
 
   const {
     state: {
-      user: { jobseeker }
+      user: { jobseeker },
+      common: { isMobile }
     }
   } = useAppContext();
 
   const avatar = self?.image_url || Resources.images.defaultAvatar;
 
-  const onClickSwitch = () => {
+  const switchMobile = () => {
     if (authorized) {
       router.push(Resources.pages.employer);
     } else {
       router.push(Resources.mbnPages.login(Resources.pages.employer));
     }
+  };
+
+  const switchDesktop = () => {
+    if (authorized) {
+      router.push(Resources.pages.candidates);
+    } else {
+      router.push(Resources.pages.promo);
+    }
+  };
+
+  const onClickSwitch = () => {
+    isMobile ? switchMobile() : switchDesktop();
   };
 
   return (
