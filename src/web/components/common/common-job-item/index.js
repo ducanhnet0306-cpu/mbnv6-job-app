@@ -32,8 +32,8 @@ const CommonJobItem = ({
           <Content>
             <JobOverview>
               <RecruiterName>
-                {item.recruiter_name ? (
-                  <span>{item.recruiter_name}</span>
+                {item.company_name ? (
+                  <span>{item.company_name}</span>
                 ) : (
                   <span>Nhà tuyển dụng cá nhân</span>
                 )}
