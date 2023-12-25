@@ -7,19 +7,31 @@ export const QuickJobContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 16px 0;
   background-color: #fff;
   border-radius: 16px;
+  padding: 16px 0 64px;
+  height: 300px;
+
+  .slick-list {
+    margin: 0 16px;
+  }
 
   .slick-track {
     display: flex;
     gap: 8px;
-    padding: 0 16px;
+
+    &::before,
+    &::after {
+      display: none;
+    }
   }
 
   ${device.down.lg`
-    .slick-track {
-      padding: 0 12px;
+    height: unset;
+    gap: 8px; 
+
+    .slick-list {
+      margin: 0;
     }
 
     border-radius: 0;

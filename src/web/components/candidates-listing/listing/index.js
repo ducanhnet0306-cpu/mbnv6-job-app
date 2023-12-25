@@ -37,7 +37,8 @@ const CandidateListing = ({
   openBuyView,
   setOpenBuyView,
   selectedUserId,
-  onToggleOpenDetail
+  onToggleOpenDetail,
+  bgColor
 }) => {
   loadFavoriteCandidates();
 
@@ -136,6 +137,7 @@ const CandidateListing = ({
               totalView={totalView}
               user_id={selectedUserId}
               onReload={getTotalView}
+              bgColor={bgColor}
             />
           )}
         </StyledCandidateListing>
@@ -166,6 +168,7 @@ const CandidateListing = ({
           totalView={totalView}
           user_id={selectedUserId}
           onReload={getTotalView}
+          bgColor={bgColor}
         />
       )}
     </div>

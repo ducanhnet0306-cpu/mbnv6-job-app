@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Constant, Resources } from 'resources';
 import Meta from 'components/common/seo/meta';
-import { getClassifiedProperties } from 'utils/common';
+import { copyJSON, getClassifiedProperties } from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
 import { useRouter } from 'next/router';
-import {
-  classifiedServices,
-  commonServices,
-  getCommonConfig
-} from '@/services';
+import { classifiedServices, getCommonConfig } from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
@@ -204,10 +200,14 @@ Detail.getInitialProps = async ({ res, query }) => {
       ...similarParams
     });
     if (similarResp.success) {
-      similar = similarResp.data;
+      similar = copyJSON(similarResp.data);
       const index = similar.items.findIndex(i => i.id == classified_id);
       if (index > -1) {
         similar.items.splice(index, 1);
+      }
+      const limit = 8;
+      if (similar.items.length > limit) {
+        similar.items.splice(limit);
       }
     }
 

@@ -710,6 +710,14 @@ const SpecialJobSalary = styled.div`
     width: unset;
     padding-right: 4px;
   }
+
+  ${device.down.lg`
+    span.salary {
+      &::after {
+        inset: 0;
+      }
+    }
+  `}
 `;
 
 const SpecialJobTimeAndLocationWrapper = styled.div`

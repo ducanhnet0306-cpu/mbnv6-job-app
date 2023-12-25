@@ -124,6 +124,7 @@ const JobCardWrapper = styled.div`
   box-shadow: 0px 4px 8px 0px #00000029;
 
   ${device.down.lg`
+    height: 371px;
     width: 100%;
     border: none;
   `}
@@ -174,6 +175,10 @@ const CoverContainer = styled.div`
     border-top-right-radius: 8px;
     border-top-left-radius: 8px;
   }
+
+  ${device.down.lg`
+    height: 185px;
+  `}
 `;
 
 const Content = styled.div`
@@ -242,7 +247,7 @@ const Salary = styled.span`
 
 const TimeAndLocationWrapper = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 16px;
   white-space: nowrap;
   overflow: hidden;
 `;
