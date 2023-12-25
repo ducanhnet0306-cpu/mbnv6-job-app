@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import {
   Badge,
   CandidateInfo,
@@ -25,9 +25,8 @@ import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail
 
 const PCItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
   const name = item.full_name.trim().split(' ');
-  //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name[name.length - 1].charAt(0);
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+  const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
     <CandidateWrapper onClick={e => onClickItem(e, item)}>

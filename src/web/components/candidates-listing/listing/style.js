@@ -1,5 +1,4 @@
 import { FavoriteCandidateIcon } from '@/components/common';
-import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateStatus,
@@ -7,7 +6,6 @@ import {
   numberWithDots,
   toVnDate
 } from '@/utils/common';
-import { useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 
 export const ListingTitleWrapper = styled.div`
@@ -403,23 +401,15 @@ const UpdatedAndView = ({ updated, view }) => (
   </LocationAndUpdatedWrapper>
 );
 
-export const CandidateItem = ({
-  item,
-  citiesConfig,
-  jobTypes,
-  openDetail,
-  selected,
-  setBgColor
-}) => {
+export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
   const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
 
   const name = item.full_name.trim().split(' ');
-  //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name[name.length - 1].charAt(0);
 
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+  const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
     <>

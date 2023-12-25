@@ -1,9 +1,11 @@
 import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
-import React, { Fragment, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
   CallButton,
   CandidateDetailWrapper,
+  CandidateInfo,
+  CandidateInfoWrapper,
   HeaderTitle,
   HideMobileView,
   InfoContent,
@@ -19,20 +21,11 @@ import {
   TitleStyle,
   WrapperCandidate
 } from './style';
-import {
-  Badge,
-  CandidateInfo,
-  CandidateInfoWrapper,
-  FullName,
-  ImageWrapper,
-  RenderDate
-} from '../style';
-import { Resources } from '@/resources';
+import { Badge, FullName, ImageWrapper, RenderDate } from '../style';
 import {
   formatDate,
   getCandidateLocationDetail,
   getCandidatesLocation,
-  getCandidateStatus,
   getCoverBackgroundColor,
   readSalary
 } from '@/utils/common';
@@ -210,10 +203,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   const name = candidateDetail?.jobseeker?.full_name?.trim().split(' ');
-  //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name?.[name.length - 1].charAt(0);
-
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+  const bgColor = getCoverBackgroundColor(candidateDetail?.jobseeker?.user_id);
 
   let benefits = [];
   if (Array.isArray(candidateDetail.jobseeker?.benefit_ids)) {

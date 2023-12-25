@@ -402,9 +402,19 @@ const backgrounds = [
   '#62B7ED',
   '#8384E3'
 ];
-export const getCoverBackgroundColor = () => {
-  const random = getRandomInt(0, backgrounds.length - 1);
-  return backgrounds[random];
+const bgrMapping = {};
+export const getCoverBackgroundColor = id => {
+  if (!id) {
+    return backgrounds[0];
+  }
+
+  if (bgrMapping[id]) {
+    return bgrMapping[id];
+  }
+
+  const random = id % backgrounds.length;
+  bgrMapping[id] = backgrounds[random];
+  return bgrMapping[id];
 };
 
 /** Map url MBN và VLN theo code-url. */

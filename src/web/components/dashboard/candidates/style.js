@@ -193,9 +193,14 @@ export const CandidateWrapper = styled.div`
 `;
 
 export const CandidateInfoWrapper = styled.div`
-  width: 100%;
   display: flex;
   gap: 8px;
+  width: 320px;
+  flex: none;
+
+  ${device.down.lg`
+    width: 100%;
+  `}
 `;
 
 export const ImageWrapper = styled.div`
@@ -222,7 +227,12 @@ export const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-width: calc(100% - 88px);
+  width: calc(100% - 80px);
+  flex: 1;
+
+  ${device.down.lg`
+    width: calc(100% - 80px - 8px);
+  `}
 `;
 
 export const FullName = styled.div`

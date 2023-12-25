@@ -1,6 +1,6 @@
 import { useAppContext } from '@/context';
 import Meta from '../common/seo/meta';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import {
   Bagde,
@@ -101,11 +101,12 @@ const EmployerHome = ({ menuConfig }) => {
   };
 
   let firstLetter = '';
+  let bgColor = '';
   if (self) {
     const names = (self.full_name || self.phone)?.split(' ');
     firstLetter = names[names.length - 1].charAt(0);
+    bgColor = getCoverBackgroundColor(self.id);
   }
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
 
   const onLogin = () => {
     router.push(Resources.mbnPages.login(router.asPath));

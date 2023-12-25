@@ -10,7 +10,7 @@ import {
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
-import { Fragment, useMemo } from 'react';
+import { Fragment } from 'react';
 import { getCandidateGA } from '@/utils/ga';
 
 export const CandidateDetailContainer = styled.div`
@@ -505,7 +505,7 @@ export const LeftColumn = ({
     const name = detail.full_name.trim().split(' ');
     firstLetter = name[name.length - 1].charAt(0);
   }
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+  const bgColor = getCoverBackgroundColor(detail?.user_id);
 
   const onCopy = (value, toastMsg) => {
     navigator.clipboard.writeText(value);

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -17,11 +17,7 @@ import {
   SilimarList
 } from './style';
 import { SplitLine } from '@/components/common';
-import {
-  bodyOverflow,
-  getCoverBackgroundColor,
-  numberWithDots
-} from '@/utils/common';
+import { bodyOverflow, numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
@@ -49,11 +45,6 @@ const SpecialJob = ({
     }
   } = useAppContext();
 
-  const defaultBgColors = useMemo(() => {
-    const ids = specials.map(item => item.id);
-    return ids.map(() => getCoverBackgroundColor());
-  }, [specials]);
-
   return (
     <>
       {specials?.length > 0 && (
@@ -78,7 +69,6 @@ const SpecialJob = ({
                       jobConfig={jobConfig}
                       onTrackingGA={onTrackingGA}
                       onClick={onClick}
-                      defaultBgColor={defaultBgColors[index]}
                     />
                   )}
                 </Fragment>
