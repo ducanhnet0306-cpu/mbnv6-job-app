@@ -1,5 +1,4 @@
 import { FavoriteCandidateIcon } from '@/components/common';
-import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateStatus,
@@ -7,7 +6,6 @@ import {
   numberWithDots,
   toVnDate
 } from '@/utils/common';
-import { useEffect, useMemo } from 'react';
 import styled from 'styled-components';
 
 export const ListingTitleWrapper = styled.div`
@@ -35,6 +33,9 @@ export const ListingTitleWrapper = styled.div`
 export const CandidateListingWrapper = styled.div`
   padding: 16px;
   background-color: #fff;
+  border-radius: 4px;
+
+  display: ${props => (props.show ? 'block' : 'none')};
 
   ${device.down.lg`
     padding: 0;
@@ -48,6 +49,7 @@ export const CandidateListingWrapper = styled.div`
 export const StyledCandidateListing = styled.div`
   display: flex;
   gap: 24px;
+  position: relative;
 
   ${device.down.lg`
     gap: 8px;
@@ -399,23 +401,14 @@ const UpdatedAndView = ({ updated, view }) => (
   </LocationAndUpdatedWrapper>
 );
 
-export const CandidateItem = ({
-  item,
-  citiesConfig,
-  jobTypes,
-  openDetail,
-  selected,
-  setBgColor
-}) => {
+export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
   const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
   const candidateStatus = getCandidateStatus(item.is_ready);
 
   const name = item.full_name.trim().split(' ');
-  //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name[name.length - 1].charAt(0);
-
-  const bgColor = useMemo(() => getCoverBackgroundColor(), []);
+  const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
     <>
@@ -440,10 +433,7 @@ export const CandidateItem = ({
 
           <Content>
             <CandidateNameWrapper>
-              <span
-                className="full-name"
-                onClick={() => openDetail(item, bgColor)}
-              >
+              <span className="full-name" onClick={() => openDetail(item)}>
                 {item.full_name}
               </span>
 
@@ -507,3 +497,18 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
     </TotalView>
   );
 };
+
+export const ListingCandidateImage = styled.div`
+  flex: 1;
+  position: sticky;
+  top: 112px;
+  height: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 112px;
+
+  ${device.down.lg`
+    display: none;
+  `}
+`;

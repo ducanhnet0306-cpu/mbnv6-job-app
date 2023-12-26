@@ -20,8 +20,70 @@ import {
   CandidatesWrapper,
   GoodCandidateBadge
 } from './style';
-import { getCandidatesLocation } from '@/utils/common';
-import { Resources } from '@/resources';
+import { getCandidatesLocation, getCoverBackgroundColor } from '@/utils/common';
+import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
+
+const PCItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
+  const name = item.full_name.trim().split(' ');
+  const firstLetter = name[name.length - 1].charAt(0);
+  const bgColor = getCoverBackgroundColor(item.user_id);
+
+  return (
+    <CandidateWrapper onClick={e => onClickItem(e, item)}>
+      <CandidateInfoWrapper>
+        <ImageWrapper>
+          {item.avatar ? (
+            <img className="avatar" src={item.avatar} alt="avatar" />
+          ) : (
+            <AvatarBackground bgColor={bgColor}>
+              <span>{firstLetter.toUpperCase()}</span>
+            </AvatarBackground>
+          )}
+
+          {item?.is_satisfied && (
+            <GoodCandidateBadge>
+              <img src="/icons/good-candidate.svg" />
+              <span className="name">Hồ sơ tốt</span>
+            </GoodCandidateBadge>
+          )}
+        </ImageWrapper>
+
+        <CandidateInfo>
+          <FullName>{item.full_name}</FullName>
+          <Badge item={item} />
+          <RenderDate
+            item={item}
+            location={getCandidatesLocation(item.locations, citiesConfig)}
+          />
+        </CandidateInfo>
+      </CandidateInfoWrapper>
+
+      <ClassifiedWrapper>
+        {item.classified_url ? (
+          <>
+            <IconClassified />
+            <ClassifiedContent>
+              <span className="mbn">Muaban.net - </span>
+              <Link href={item.classified_url}>{item.classified_title}</Link>
+            </ClassifiedContent>
+          </>
+        ) : (
+          <CandidatesWrapper>
+            <IconClassified />
+            <CandidatesContent>Hồ sơ từ vieclam.net</CandidatesContent>
+          </CandidatesWrapper>
+        )}
+      </ClassifiedWrapper>
+
+      <JobWrapper>
+        <span className="icon"></span>
+        <span className="title">{getJobNames(item.job_types)}</span>
+      </JobWrapper>
+
+      <Status item={item} />
+    </CandidateWrapper>
+  );
+};
 
 const RenderCandidatePCView = ({
   listRecruiter,
@@ -33,69 +95,26 @@ const RenderCandidatePCView = ({
 }) => {
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
+      console.log('root');
       trackingSelectCandidate(item);
       rootDetail(item.id);
     } else {
+      console.log('tracking');
       trackingClassified(item);
     }
   };
-
-  const getAvatar = candidate =>
-    candidate.avatar || Resources.images.defaultAvatar;
 
   return (
     <>
       {listRecruiter && listRecruiter.length > 0 ? (
         listRecruiter.map(item => (
-          <CandidateWrapper key={item.id} onClick={e => onClickItem(e, item)}>
-            <CandidateInfoWrapper>
-              <ImageWrapper>
-                <img src={getAvatar(item)} alt="avatar" className="avatar" />
-
-                {item?.is_satisfied && (
-                  <GoodCandidateBadge>
-                    <img src="/icons/good-candidate.svg" />
-                    <span className="name">Hồ sơ tốt</span>
-                  </GoodCandidateBadge>
-                )}
-              </ImageWrapper>
-
-              <CandidateInfo>
-                <FullName>{item.full_name}</FullName>
-                <Badge item={item} />
-                <RenderDate
-                  item={item}
-                  location={getCandidatesLocation(item.locations, citiesConfig)}
-                />
-              </CandidateInfo>
-            </CandidateInfoWrapper>
-
-            <ClassifiedWrapper>
-              {item.classified_url ? (
-                <>
-                  <IconClassified />
-                  <ClassifiedContent>
-                    <span className="mbn">Muaban.net - </span>
-                    <Link href={item.classified_url}>
-                      {item.classified_title}
-                    </Link>
-                  </ClassifiedContent>
-                </>
-              ) : (
-                <CandidatesWrapper>
-                  <IconClassified />
-                  <CandidatesContent>Hồ sơ từ vieclam.net</CandidatesContent>
-                </CandidatesWrapper>
-              )}
-            </ClassifiedWrapper>
-
-            <JobWrapper>
-              <span className="icon"></span>
-              <span className="title">{getJobNames(item.job_types)}</span>
-            </JobWrapper>
-
-            <Status item={item} />
-          </CandidateWrapper>
+          <PCItem
+            key={item.id}
+            onClickItem={onClickItem}
+            citiesConfig={citiesConfig}
+            getJobNames={getJobNames}
+            item={item}
+          />
         ))
       ) : (
         <NoData />

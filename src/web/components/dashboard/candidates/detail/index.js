@@ -4,6 +4,8 @@ import React, { Fragment, useEffect, useState } from 'react';
 import {
   CallButton,
   CandidateDetailWrapper,
+  CandidateInfo,
+  CandidateInfoWrapper,
   HeaderTitle,
   HideMobileView,
   InfoContent,
@@ -19,21 +21,12 @@ import {
   TitleStyle,
   WrapperCandidate
 } from './style';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
-import {
-  Badge,
-  CandidateInfo,
-  CandidateInfoWrapper,
-  FullName,
-  ImageWrapper,
-  RenderDate
-} from '../style';
-import { Resources } from '@/resources';
+import { Badge, FullName, ImageWrapper, RenderDate } from '../style';
 import {
   formatDate,
   getCandidateLocationDetail,
   getCandidatesLocation,
-  getCandidateStatus,
+  getCoverBackgroundColor,
   readSalary
 } from '@/utils/common';
 import { useAppContext } from '@/context';
@@ -43,6 +36,8 @@ import { CompanyName } from '@/components/candidate-detail/style';
 import { GoodCandidateBadge } from '../views/style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
+import { LineHR } from '@/components/common';
+import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
 
 const status = [
   {
@@ -83,8 +78,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
 
-  const avatar =
-    candidateDetail.jobseeker?.avatar || Resources.images.defaultAvatar;
   const location = getCandidatesLocation(
     candidateDetail.jobseeker?.locations,
     citiesConfig
@@ -209,6 +202,10 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     router.back();
   };
 
+  const name = candidateDetail?.jobseeker?.full_name?.trim().split(' ');
+  const firstLetter = name?.[name.length - 1].charAt(0);
+  const bgColor = getCoverBackgroundColor(candidateDetail?.jobseeker?.user_id);
+
   let benefits = [];
   if (Array.isArray(candidateDetail.jobseeker?.benefit_ids)) {
     benefits = candidateDetail.jobseeker?.benefit_ids?.map(b =>
@@ -231,7 +228,17 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       <WrapperCandidate>
         <CandidateInfoWrapper>
           <ImageWrapper>
-            <img src={avatar} className="avatar" alt="" />
+            {candidateDetail.jobseeker?.avatar ? (
+              <img
+                className="avatar"
+                src={candidateDetail.jobseeker.avatar}
+                alt="avatar"
+              />
+            ) : (
+              <AvatarBackground bgColor={bgColor}>
+                <span>{firstLetter?.toUpperCase()}</span>
+              </AvatarBackground>
+            )}
 
             {candidateDetail.jobseeker?.is_satisfied && (
               <GoodCandidateBadge>

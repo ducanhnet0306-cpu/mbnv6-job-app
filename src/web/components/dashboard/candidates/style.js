@@ -1,29 +1,30 @@
-import {
-  GoodCandidate,
-  JobStatus
-} from '@/components/common/jobseeker/profile/style';
-import { device, size } from '@/styles/break-points';
+import { JobStatus } from '@/components/common/jobseeker/profile/style';
+import { device } from '@/styles/break-points';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
 export const CandidatesWrapper = styled.div`
-  width: 100%;
+  width: var(--employer-container-width);
   border-radius: 4px;
-  ${device.up.lg`
-    background-color: var(--state-white);
+
+  ${device.down.lg`
+    width: 100%;
   `}
 `;
 
 export const CandidatesContentWrapper = styled.div`
-  ${device.up.lg`
-    padding: 24px;
-  `}
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 `;
 
 export const TitleWrapper = styled.div`
   ${device.up.lg`
     margin-bottom: 16px;
-    display: block;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    padding: 16px 24px 0 24px;
   `}
   display: none;
   h4 {
@@ -31,6 +32,18 @@ export const TitleWrapper = styled.div`
     font-size: 24px;
     font-weight: 400;
     line-height: 28px;
+    ${device.down.lg`
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 24px;
+    `}
+  }
+
+  span {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+
     ${device.down.lg`
       font-size: 18px;
       font-weight: 700;
@@ -114,15 +127,23 @@ export const CandidatesListWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  padding: 16px 0px 0px 0px;
+  padding: 24px;
+  background-color: var(--state-white);
+  border-radius: 4px;
   ${device.up.lg`
-    border-top: 1px solid var(--cement-lighter);
     height: auto;
   `}
 
   ${device.down.md`
     padding: 0;
   `}
+`;
+
+export const CandidatesContentTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  background-color: var(--state-white);
+  border-radius: 4px;
 `;
 
 export const TitleCandidatesWrapper = styled.div`
@@ -145,6 +166,8 @@ export const TitleCandidate = styled.div`
   width: 100%;
 
   &.candidate {
+    flex: none;
+    width: 100%;
     max-width: 320px;
   }
 
@@ -170,15 +193,21 @@ export const CandidateWrapper = styled.div`
 `;
 
 export const CandidateInfoWrapper = styled.div`
-  width: 100%;
   display: flex;
   gap: 8px;
+  width: 320px;
+  flex: none;
+
+  ${device.down.lg`
+    width: 100%;
+  `}
 `;
 
 export const ImageWrapper = styled.div`
   width: 80px;
   height: 80px;
   position: relative;
+  flex: none;
 
   img.avatar {
     width: 100%;
@@ -197,15 +226,19 @@ export const ImageWrapper = styled.div`
 export const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  max-width: calc(100% - 88px);
+  gap: 6px;
+  width: calc(100% - 80px);
+  flex: 1;
+
+  ${device.down.lg`
+    width: calc(100% - 80px - 8px);
+  `}
 `;
 
 export const FullName = styled.div`
   font-size: 15px;
   font-weight: 700;
   line-height: 21px;
-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

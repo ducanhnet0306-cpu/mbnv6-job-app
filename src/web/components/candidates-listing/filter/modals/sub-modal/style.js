@@ -1,5 +1,4 @@
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
-import { device } from '@/styles/break-points';
+import { LineHR } from '@/components/common';
 import { removeAccents } from '@/utils/common';
 import queryString from 'query-string';
 import { Fragment, useEffect, useState } from 'react';

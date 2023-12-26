@@ -2,9 +2,10 @@ import {
   AccountInfoContentLeft,
   AccountInfoDetailMenuWrapper,
   AccountManageWrapper,
+  JobseekerInfo,
   SocialWrapper
 } from './style';
-import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
+import PersonalMenu from '@/components/common/personal-menu';
 
 const AccountInfoSidebar = ({
   data,
@@ -14,7 +15,8 @@ const AccountInfoSidebar = ({
   authorized,
   config,
   citiesConfig,
-  jobConfig
+  jobConfig,
+  authType
 }) => {
   return (
     <>
@@ -23,7 +25,7 @@ const AccountInfoSidebar = ({
         displayMobile={displayMobile}
       >
         <div className="wrapper">
-          <JobseekerCard
+          <JobseekerInfo
             authorized={authorized}
             citiesConfig={citiesConfig}
             jobConfig={jobConfig}
@@ -36,6 +38,7 @@ const AccountInfoSidebar = ({
               menuConfig={menuConfig}
               self={data}
               config={config}
+              authType={authType}
             />
           </AccountInfoDetailMenuWrapper>
 

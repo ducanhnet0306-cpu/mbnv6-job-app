@@ -46,8 +46,6 @@ export const SimilarJobList = styled.div`
   background-color: var(--state-white);
 
   ${device.down.md`
-    gap: 1px;
-    padding: 0;
-    padding-bottom: 24px;
+    padding: 0 12px 24px 12px;
   `}
 `;

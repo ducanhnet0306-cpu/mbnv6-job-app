@@ -198,7 +198,7 @@ const JobseekerProfile = ({
             {!isMobile ? (
               <div className="button">
                 <Button
-                  variant={ButtonVariant.ghostBlueColor}
+                  variant={ButtonVariant.solidBlue}
                   size="small"
                   mobileSize="small"
                   onClick={onClickCard}
@@ -227,7 +227,7 @@ const JobseekerProfile = ({
 
             <div className="button">
               <Button
-                variant={ButtonVariant.solidAqua}
+                variant={ButtonVariant.solidBlue}
                 mobileSize="small"
                 onClick={onEdit}
                 style={{ position: 'relative' }}

@@ -227,3 +227,16 @@ export const ModalFooter = styled.div`
     padding: 8px 8px 24px 8px;
   `}
 `;
+
+export const CandidateInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: calc(100% - 88px);
+`;
+
+export const CandidateInfoWrapper = styled.div`
+  width: 100%;
+  display: flex;
+  gap: 8px;
+`;

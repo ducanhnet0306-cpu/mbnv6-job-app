@@ -4,7 +4,10 @@ import { FavoriteClassifiedIcon } from 'components/common';
 import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
-import { getSpecialListingDefaultCover } from '@/utils/common';
+import {
+  getCoverBackgroundColor,
+  getSpecialListingDefaultCover
+} from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useState } from 'react';
 
@@ -15,10 +18,10 @@ export const JobContainer = styled.div`
 
 export const ViewMoreWrapper = styled.div`
   align-self: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 
   ${device.down.lg`
-    margin: 0;
+    margin-bottom: 48px;
   `}
 `;
 
@@ -1082,12 +1085,7 @@ export const SpecialWrapper = styled.div`
   `}
 `;
 
-export const SpecialJobItem = ({
-  item,
-  jobConfig,
-  onClick,
-  defaultBgColor
-}) => {
+export const SpecialJobItem = ({ item, jobConfig, onClick }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
   const getWrapperClasses = () => {
@@ -1114,7 +1112,7 @@ export const SpecialJobItem = ({
           <DefaultCover
             item={item}
             jobConfig={jobConfig}
-            bgColor={defaultBgColor}
+            bgColor={getCoverBackgroundColor(item.id)}
           />
         )}
       </SpecialJobCoverContainer>

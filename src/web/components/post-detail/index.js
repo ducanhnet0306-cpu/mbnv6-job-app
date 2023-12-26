@@ -41,7 +41,7 @@ import { getDetailListingGA } from '@/utils/ga';
 import { classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -173,7 +173,12 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   };
 
   const openChat = () => {
-    window.open(`/chatroom/join/${detail.user_id}-${detail.id}`);
+    window.open(
+      Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: detail.id
+      })
+    );
   };
 
   const pushApplyGA = () => {

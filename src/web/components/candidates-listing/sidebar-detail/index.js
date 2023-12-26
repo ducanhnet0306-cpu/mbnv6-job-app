@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AvatarBackground,
   ContactBlock,
@@ -16,7 +16,11 @@ import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { getCoverBackgroundColor, numberWithDots } from '@/utils/common';
+import {
+  getCoverBackgroundColor,
+  numberWithDots,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { FavoriteCandidateIcon } from '@/components/common';
@@ -28,8 +32,7 @@ const SidebarDetail = ({
   jobConfig,
   authorized,
   onReload,
-  totalView,
-  bgColor
+  totalView
 }) => {
   const router = useRouter();
 
@@ -113,18 +116,19 @@ const SidebarDetail = ({
     });
   };
 
+  const onChat = () => {
+    trackingChatCandidate();
+    toastUnimplementFeature();
+  };
+
   const name = detail?.full_name?.trim().split(' ');
-  //Lấy chữ cuối của Tên (name.length - 1)
   const firstLetter = name?.[name?.length - 1].charAt(0);
 
   const renderButton = () => (
     <>
       {detail.is_paid ? (
         <>
-          <Button
-            variant={ButtonVariant.solidBlue}
-            onClick={trackingChatCandidate}
-          >
+          <Button variant={ButtonVariant.solidBlue} onClick={onChat}>
             <img
               alt=""
               src="/icons/candidate-message.svg"
@@ -161,7 +165,9 @@ const SidebarDetail = ({
               {detail.avatar ? (
                 <img className="avatar" src={detail.avatar} alt="avatar" />
               ) : (
-                <AvatarBackground bgColor={bgColor}>
+                <AvatarBackground
+                  bgColor={getCoverBackgroundColor(detail.user_id)}
+                >
                   <span>{firstLetter?.toUpperCase()}</span>
                 </AvatarBackground>
               )}

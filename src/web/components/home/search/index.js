@@ -16,11 +16,11 @@ import {
   ItemPopularWrapper,
   ItemPopular
 } from './style';
-import SearchDetail from '@/components/layout/header/header-top/header-search/search-detail';
 import { filterServices, searchServices } from '@/services';
 import { useAppContext } from '@/context';
 import { getPopularSearchs } from './data';
 import Slider from 'react-slick';
+import SearchDetail from '@/components/layout/type/common/header/header-top/header-search/search-detail';
 
 const limit = 5;
 const limitForPopularPC = 10;
