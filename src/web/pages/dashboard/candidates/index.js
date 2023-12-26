@@ -16,7 +16,7 @@ const Candidates = ({ citiesConfig }) => {
 
   const {
     state: {
-      user: { self, authorized }
+      user: { self }
     }
   } = useAppContext();
 
@@ -37,7 +37,6 @@ const Candidates = ({ citiesConfig }) => {
     rowPerPage: PAGE_LIMIT,
     totalRows: 0
   });
-  const [fetchWhenMount, setFetchWhenMount] = useState(false);
 
   //** Effects */
   useEffect(() => {
@@ -57,7 +56,7 @@ const Candidates = ({ citiesConfig }) => {
   }, []);
 
   useEffect(() => {
-    setParams({ ...params, keyword: searchValue });
+    getListCandidates({ ...params, keyword: searchValue }, true);
   }, [searchValue]);
 
   useEffect(() => {
@@ -68,73 +67,48 @@ const Candidates = ({ citiesConfig }) => {
 
   useEffect(() => {
     let temp = { ...params };
-    const queryParams = queryString.parse(location.search, {
-      parseNumbers: true
-    });
 
-    const { keyword } = queryString.parse(location.search);
+    let data = {};
 
-    //** queryParams.status_ids khi chọn 1 opt [Trạng thái] thì type of value là number */
-    //** khi chọn trên 1 opt thì type of value của queryParams.status_ids là Array */
-    //** nếu queryParams.status_ids là number thì sẽ đổi thành Array */
-    if (queryParams.status_ids) {
-      if (typeof queryParams.status_ids == 'number') {
-        setParams({
-          ...temp,
-          ...queryParams,
-          keyword: keyword,
-          status_ids: [queryParams.status_ids]
-        });
-      } else {
-        setParams({
-          ...temp,
-          ...queryParams,
-          keyword: keyword,
-          status_ids: queryParams.status_ids
-        });
-      }
-    } else {
-      setParams({
-        ...temp,
-        ...queryParams,
-        keyword: keyword
+    if (location.search) {
+      const queryParams = queryString.parse(location.search, {
+        parseNumbers: true
       });
-    }
+      const { keyword } = queryString.parse(location.search);
 
-    setFetchWhenMount(true);
-  }, []);
-
-  useEffect(() => {
-    if (authorized) {
-      const delayFetchData = setTimeout(() => {
-        let convertParams = resetQuery(params);
-
-        getListCandidates(convertParams);
-
-        if (fetchWhenMount) {
-          router.replace(
-            {
-              pathname: Resources.pages.appliedCandidates,
-              query: convertParams
-            },
-            null,
-            { shallow: true }
-          );
+      //** queryParams.status_ids khi chọn 1 opt [Trạng thái] thì type of value là number */
+      //** khi chọn trên 1 opt thì type of value của queryParams.status_ids là Array */
+      //** nếu queryParams.status_ids là number thì sẽ đổi thành Array */
+      if (queryParams.status_ids) {
+        if (typeof queryParams.status_ids == 'number') {
+          data = {
+            ...temp,
+            ...queryParams,
+            keyword: keyword,
+            status_ids: [queryParams.status_ids]
+          };
         } else {
-          router.push(
-            {
-              pathname: Resources.pages.appliedCandidates,
-              query: convertParams
-            },
-            null,
-            { shallow: true }
-          );
+          data = {
+            ...temp,
+            ...queryParams,
+            keyword: keyword,
+            status_ids: queryParams.status_ids
+          };
         }
-      }, 1000);
+      } else {
+        data = {
+          ...temp,
+          ...queryParams,
+          keyword: keyword
+        };
+      }
 
-      return () => clearTimeout(delayFetchData);
+      setParams(data);
+      getListCandidates(data, true);
+    } else {
+      getListCandidates(params, true);
     }
-  }, [params, authorized, fetchWhenMount]);
+  }, []);
 
   //** Functions */
   const getJobConfig = async () => {
@@ -151,18 +125,42 @@ const Candidates = ({ citiesConfig }) => {
     }
   };
 
-  const getListCandidates = async (data = {}) => {
+  const getListCandidates = async (data, fetchWhenMount = false) => {
     const query = {
       ...data,
-      offset: (params.page - 1) * PAGE_LIMIT,
+      offset: (data.page - 1) * PAGE_LIMIT,
       limit: PAGE_LIMIT,
       site_id: Constant.siteId
     };
-    const resp = await jobServices.getAppliedCandidates(query);
+
+    setParams(data);
+
+    let convertParams = resetQuery(query);
+    const resp = await jobServices.getAppliedCandidates(convertParams);
 
     if (resp.success) {
       setListRecruiter(resp.data.items);
       setPagination({ ...pagination, totalRows: resp.data.total });
+    }
+
+    if (fetchWhenMount) {
+      router.replace(
+        {
+          pathname: Resources.pages.appliedCandidates,
+          query: queryString.stringify(convertParams)
+        },
+        null,
+        { shallow: true }
+      );
+    } else {
+      router.push(
+        {
+          pathname: Resources.pages.appliedCandidates,
+          query: queryString.stringify(convertParams)
+        },
+        null,
+        { shallow: true }
+      );
     }
   };
 
@@ -180,8 +178,8 @@ const Candidates = ({ citiesConfig }) => {
     return temp;
   };
 
-  const onPageChange = newPage => {
-    setParams({
+  const onPageChange = async newPage => {
+    getListCandidates({
       ...params,
       page: newPage
     });
@@ -199,6 +197,11 @@ const Candidates = ({ citiesConfig }) => {
     router.back();
   };
 
+  const filter = data => {
+    setParams(data);
+    getListCandidates(data, true);
+  };
+
   return (
     <>
       <Meta title="Quản lý ứng viên" />
@@ -214,7 +217,7 @@ const Candidates = ({ citiesConfig }) => {
         <CandidatesContent
           jobConfig={jobConfig}
           params={params}
-          setParams={setParams}
+          setParams={filter}
           listRecruiter={listRecruiter}
           setListRecruiter={setListRecruiter}
           pagination={pagination}
