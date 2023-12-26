@@ -2,7 +2,7 @@ export const Constant = {
   layout: {
     style: {
       common: 1,
-      account: 2
+      employer: 2
     },
     width: {
       lg: 992
@@ -11,8 +11,18 @@ export const Constant = {
   menu: {
     code: {
       personal: 'personal',
-      notification: 'notification',
-      manage: 'manage'
+      notify: 'notify',
+      manageListing: 'manage_listing',
+      chat: 'chat',
+      manageCandidate: 'manage_candidates'
+    },
+    action: {
+      link: 'link',
+      signIn: 'sign-in',
+      signOut: 'sign-out',
+      popup: 'popup',
+      list: 'list',
+      chat: 'chat'
     }
   },
   storageKey: {
@@ -144,5 +154,9 @@ export const Constant = {
   },
   dateFormat: {
     serviceExpired: 'dd/MM/yyyy'
+  },
+  authType: {
+    jobseeker: 'jobseeker',
+    employer: 'employer'
   }
 };

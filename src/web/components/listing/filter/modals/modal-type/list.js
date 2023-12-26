@@ -1,11 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { styled } from 'styled-components';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { CheckboxItem } from './slider';
 import { removeAccents } from '@/utils/common';
 import { Constant } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
+import { LineHR } from '@/components/common';
 
 export const InputWrapper = styled.div`
   padding: 0px 16px;

@@ -1,12 +1,4 @@
-import AccountInfoSidebar from '@/components/account/account-info/sidebar';
-import {
-  AccountContainer,
-  AccountContentMain,
-  AccountContentWrapper,
-  AccountNavigator,
-  AccountWrapper,
-  PageSectionGap
-} from '@/components/account/style';
+import { AccountNavigator, AccountWrapper } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import CandidatesContent from '@/components/dashboard/candidates';
 import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
@@ -19,9 +11,9 @@ import React, { useEffect, useState } from 'react';
 
 const PAGE_LIMIT = 10;
 
-const Candidates = ({ citiesConfig, menuConfig, config }) => {
+const Candidates = ({ citiesConfig }) => {
   const router = useRouter();
-  const { query } = router;
+
   const {
     state: {
       user: { self, authorized }
@@ -45,6 +37,7 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
     rowPerPage: PAGE_LIMIT,
     totalRows: 0
   });
+  const [fetchWhenMount, setFetchWhenMount] = useState(false);
 
   //** Effects */
   useEffect(() => {
@@ -107,27 +100,41 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
         keyword: keyword
       });
     }
+
+    setFetchWhenMount(true);
   }, []);
 
   useEffect(() => {
     if (authorized) {
       const delayFetchData = setTimeout(() => {
         let convertParams = resetQuery(params);
-        router.push(
-          {
-            pathname: '/dashboard/candidates',
-            query: convertParams
-          },
-          undefined,
-          { shallow: true }
-        );
 
         getListCandidates(convertParams);
-      }, 300);
+
+        if (fetchWhenMount) {
+          router.replace(
+            {
+              pathname: Resources.pages.appliedCandidates,
+              query: convertParams
+            },
+            null,
+            { shallow: true }
+          );
+        } else {
+          router.push(
+            {
+              pathname: Resources.pages.appliedCandidates,
+              query: convertParams
+            },
+            null,
+            { shallow: true }
+          );
+        }
+      }, 1000);
 
       return () => clearTimeout(delayFetchData);
     }
-  }, [params, authorized]);
+  }, [params, authorized, fetchWhenMount]);
 
   //** Functions */
   const getJobConfig = async () => {
@@ -203,46 +210,22 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
           btnRight={btnRight}
           onPrev={onBack}
         />
-        <AccountContainer paddingMobileZero={true}>
-          <AccountContentWrapper>
-            <AccountInfoSidebar
-              data={self}
-              displayPC={true}
-              displayMobile={false}
-              menuConfig={menuConfig}
-              authorized={authorized}
-              config={config}
-              citiesConfig={citiesConfig}
-              jobConfig={jobConfig}
-            />
 
-            <AccountContentMain>
-              <PageSectionGap
-                style={{
-                  margin: '0 auto',
-                  maxWidth: 1093,
-                  width: '100%'
-                }}
-              >
-                <CandidatesContent
-                  jobConfig={jobConfig}
-                  params={params}
-                  setParams={setParams}
-                  listRecruiter={listRecruiter}
-                  setListRecruiter={setListRecruiter}
-                  pagination={pagination}
-                  onPageChange={onPageChange}
-                  candidateFilterConfig={candidateFilterConfig}
-                  openSearch={openSearch}
-                  setOpenSearch={setOpenSearch}
-                  searchValue={searchValue}
-                  setSearchValue={setSearchValue}
-                  citiesConfig={citiesConfig}
-                />
-              </PageSectionGap>
-            </AccountContentMain>
-          </AccountContentWrapper>
-        </AccountContainer>
+        <CandidatesContent
+          jobConfig={jobConfig}
+          params={params}
+          setParams={setParams}
+          listRecruiter={listRecruiter}
+          setListRecruiter={setListRecruiter}
+          pagination={pagination}
+          onPageChange={onPageChange}
+          candidateFilterConfig={candidateFilterConfig}
+          openSearch={openSearch}
+          setOpenSearch={setOpenSearch}
+          searchValue={searchValue}
+          setSearchValue={setSearchValue}
+          citiesConfig={citiesConfig}
+        />
       </AccountWrapper>
     </>
   );
@@ -250,21 +233,23 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
 
 Candidates.config = {
   auth: true,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: false,
   desktop: {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: false
     },
+    sidebar: true,
     footer: false,
     onTop: true
   },
   mobile: {
     header: {
       main: false,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: false,

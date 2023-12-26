@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Breadcrumb, Container, MobileHeader } from '../common';
+import { Breadcrumb, MobileHeader } from '../common';
 import {
   CandidateContent,
+  CandidateDetailContainer,
   CandidateDetailWrapper,
   LeftColumn,
   RightColumn
@@ -113,7 +114,7 @@ const CandidateDetail = ({
   };
 
   return (
-    <Container>
+    <CandidateDetailContainer>
       {!isMobile && (
         <Breadcrumb
           data={[
@@ -168,7 +169,7 @@ const CandidateDetail = ({
           isMobile={isMobile}
         />
       )}
-    </Container>
+    </CandidateDetailContainer>
   );
 };
 

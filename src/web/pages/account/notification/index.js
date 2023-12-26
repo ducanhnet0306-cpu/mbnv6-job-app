@@ -3,8 +3,8 @@ import { getCommonConfig } from '@/services';
 import Notification from '@/components/common/notification';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import Meta from '@/components/common/seo/meta';
+import { LineHR } from '@/components/common';
 
 const PageContainter = styled.div`
   width: 100%;

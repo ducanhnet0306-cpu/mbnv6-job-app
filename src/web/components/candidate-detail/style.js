@@ -1,17 +1,26 @@
 import styled, { css } from 'styled-components';
-import { Resources } from '@/resources';
 import {
   formatDate,
   getCandidateStatus,
+  getCoverBackgroundColor,
   numberWithDots,
   readSalary,
-  toVnDate
+  toVnDate,
+  toastUnimplementFeature
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 import { getCandidateGA } from '@/utils/ga';
+
+export const CandidateDetailContainer = styled.div`
+  width: var(--employer-container-width);
+
+  ${device.down.lg`
+    width: 100%;
+  `}
+`;
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -467,18 +476,46 @@ const Input = ({ locked, verified, label, value, onCopy }) => (
   </ContactInput>
 );
 
+const AvatarBackground = styled.div`
+  background-color: ${props => props.bgColor};
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  span {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 42px;
+    color: #ffffff;
+  }
+`;
+
 export const LeftColumn = ({
   detail,
   citiesConfig,
   onUnlockCandidate,
   totalView
 }) => {
-  const avatar = detail.avatar || Resources.images.defaultAvatar;
   const candidateStatus = getCandidateStatus(detail.is_ready);
+
+  let firstLetter = '';
+  if (detail?.full_name) {
+    const name = detail.full_name.trim().split(' ');
+    firstLetter = name[name.length - 1].charAt(0);
+  }
+  const bgColor = getCoverBackgroundColor(detail?.user_id);
 
   const onCopy = (value, toastMsg) => {
     navigator.clipboard.writeText(value);
     toast.info(toastMsg);
+  };
+
+  const onChat = () => {
+    trackingChatCandidate();
+    toastUnimplementFeature();
   };
 
   const trackingChatCandidate = () => {
@@ -493,7 +530,13 @@ export const LeftColumn = ({
       <ProfileWrapper>
         <ProfileContent>
           <Cover>
-            <img className="avatar" alt="avatar" src={avatar} />
+            {detail.avatar ? (
+              <img className="avatar" src={detail.avatar} alt="avatar" />
+            ) : (
+              <AvatarBackground bgColor={bgColor}>
+                <span>{firstLetter.toUpperCase()}</span>
+              </AvatarBackground>
+            )}
 
             {detail.is_satisfied && (
               <GoodCandidateBadge>
@@ -566,10 +609,7 @@ export const LeftColumn = ({
 
         <div className="buy-button">
           {detail.is_paid ? (
-            <Button
-              variant={ButtonVariant.solidBlue}
-              onClick={trackingChatCandidate}
-            >
+            <Button variant={ButtonVariant.solidBlue} onClick={onChat}>
               <img
                 alt=""
                 src="/icons/candidate-message.svg"

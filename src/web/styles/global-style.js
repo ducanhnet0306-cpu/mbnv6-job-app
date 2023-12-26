@@ -87,6 +87,9 @@ const GlobalStyle = createGlobalStyle`
   --bg-disabled: #0000001F;
   --text-disabled: #00000061;
   --text-error: #BF1D28;
+
+  /* Width. */
+  --employer-container-width: 1054px;
 }
 
 

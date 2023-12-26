@@ -20,7 +20,7 @@ import {
 import Popup, { PopupType } from '../popup';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
+import { LineHR } from '../split-line';
 
 const OptionsContent = styled.div`
   background-color: var(--state-white);

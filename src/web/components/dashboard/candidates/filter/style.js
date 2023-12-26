@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 export const CandidatesFilterWrapper = styled.div`
   margin-bottom: 16px;
+  padding: 0 24px;
   ${device.down.lg`
     margin-top: 8px;
     padding: 0 12px;
@@ -199,17 +200,15 @@ export const CandidatesFilterAdvance = props => {
 };
 
 const CandidatesFilterQuickWrapper = styled.div`
-  margin-top: 10px;
-  ${device.down.lg`
-  margin-top: 16px;
-`}
   display: flex;
   align-items: center;
+
   .options-wrapper {
     display: flex;
     align-items: center;
     margin-right: 16px;
   }
+
   input {
     width: 20px !important;
     height: 20px !important;
@@ -223,22 +222,29 @@ const CandidatesFilterQuickWrapper = styled.div`
     padding: 0;
     border-radius: 50%;
     cursor: pointer;
+
     &:checked {
       background-color: #084ab9;
       border-color: #084ab9;
       box-shadow: 0 0 0 1px #084ab9 !important;
       border: 4px solid var(--state-white) !important;
     }
+
     &:disabled {
       outline-color: var(--cement-light) !important;
     }
   }
+
   label {
     font-size: 14px;
     margin-left: 4px;
     font-weight: 400;
     cursor: pointer;
   }
+
+  ${device.down.lg`
+    margin-top: 16px;
+  `}
 `;
 
 export const CandidateFilterQuick = props => {

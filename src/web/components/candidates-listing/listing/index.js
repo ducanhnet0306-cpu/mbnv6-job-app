@@ -5,7 +5,7 @@ import {
   CandidateListWrapper,
   CandidateListingWrapper,
   CandidateTotalView,
-  ListingTitleWrapper,
+  ListingCandidateImage,
   SimilarTitle,
   StyledCandidateListing
 } from './style';
@@ -37,8 +37,7 @@ const CandidateListing = ({
   openBuyView,
   setOpenBuyView,
   selectedUserId,
-  onToggleOpenDetail,
-  bgColor
+  onToggleOpenDetail
 }) => {
   loadFavoriteCandidates();
 
@@ -70,16 +69,9 @@ const CandidateListing = ({
 
   return (
     <div>
-      <ListingTitleWrapper>
-        <h2>Danh sách ứng viên</h2>
-        {!isMobile && (
-          <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
-        )}
-      </ListingTitleWrapper>
-
       {isEmpty && <ClassifiedNote status="empty" />}
 
-      <CandidateListingWrapper isEmpty={similar.length == 0}>
+      <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         {isEmpty && similar?.length > 0 && (
           <SimilarTitle>Hồ sơ tương tự</SimilarTitle>
         )}
@@ -137,8 +129,13 @@ const CandidateListing = ({
               totalView={totalView}
               user_id={selectedUserId}
               onReload={getTotalView}
-              bgColor={bgColor}
             />
+          )}
+
+          {!isMobile && !isOpenDetail && !isEmpty && (
+            <ListingCandidateImage>
+              <img src="/images/listing-candidates.png" />
+            </ListingCandidateImage>
           )}
         </StyledCandidateListing>
       </CandidateListingWrapper>
@@ -168,7 +165,6 @@ const CandidateListing = ({
           totalView={totalView}
           user_id={selectedUserId}
           onReload={getTotalView}
-          bgColor={bgColor}
         />
       )}
     </div>

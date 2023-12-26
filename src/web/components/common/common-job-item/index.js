@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import {
   Content,
-  CoverWrapper,
   DesktopWrapper,
   JobOverview,
   JobTitle,
@@ -12,15 +11,12 @@ import {
   JobItemExtra,
   ExtraItem,
   Location,
-  BackgroundWrapper,
   FlexStyle,
   ReadWrapper,
   Circle,
   Title
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
-import { Divider } from './style';
-import { ListingCover } from '../listing-cover';
 
 const CommonJobItem = ({
   item,
@@ -30,34 +26,31 @@ const CommonJobItem = ({
   post_listing
 }) => (
   <>
-    <Divider />
     <JobCardWrapper onClick={() => onTrackingGA(item, post_listing)}>
       <FlexStyle>
         <DesktopWrapper>
-          <BackgroundWrapper>
-            <CoverWrapper>
-              <ListingCover item={item} categoryConfig={categoryConfig} />
-            </CoverWrapper>
-          </BackgroundWrapper>
           <Content>
             <JobOverview>
+              <RecruiterName>
+                {item.company_name ? (
+                  <span>{item.company_name}</span>
+                ) : (
+                  <span>Nhà tuyển dụng cá nhân</span>
+                )}
+              </RecruiterName>
+
               <JobTitle>
                 <Link href={item.url}>{item.title}</Link>
               </JobTitle>
-              <RecruiterName>
-                {item.recruiter_verified && (
-                  <img src="/icons/check-blue.svg" width={16} height={16} />
-                )}
-                <span>{item.recruiter_name}</span>
-              </RecruiterName>
+
               <Salary>
                 {item.price_display ? item.price_display : 'Thỏa thuận'}
               </Salary>
             </JobOverview>
-            <RenderExtend className="pc-only" item={item} />
+            <RenderExtend item={item} />
           </Content>
         </DesktopWrapper>
-        <RenderExtend className="mobile-only" item={item} />
+        {/* <RenderExtend className="mobile-only" item={item} /> */}
 
         {showIsRead && (
           <ReadWrapper>

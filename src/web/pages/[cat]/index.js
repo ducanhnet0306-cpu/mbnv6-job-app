@@ -43,7 +43,10 @@ ListingLevel1.config = {
     header: {
       main: true,
       mobile: true,
-      showSearch: true
+      showSearch: true,
+      showLogo: false,
+      showBack: true,
+      showHamburgerMenu: true
     },
     footer: true,
     onTop: false

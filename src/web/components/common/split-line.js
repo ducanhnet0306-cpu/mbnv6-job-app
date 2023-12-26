@@ -21,3 +21,7 @@ const StyledSplitLine = styled.div`
   ${props =>
     props.bgrcolor ? `background-color: ${props.bgrcolor} !important;` : ''}
 `;
+
+export const LineHR = styled.div`
+  border-bottom: 1px solid #ecedef;
+`;

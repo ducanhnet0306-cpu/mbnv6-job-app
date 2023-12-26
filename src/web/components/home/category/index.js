@@ -9,10 +9,30 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
-import { toastUnimplementFeature } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 const Category = () => {
   const router = useRouter();
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const onClickCard = url => {
+    if (isMobile) {
+      // Mobile cần qua trang đệm là home page của employer (/employer)
+      // để khi vào các trang của employer thì back về vẫn là home page của employer (/employer).
+      router.push({
+        pathname: Resources.pages.employer,
+        query: { redirectUrl: url }
+      });
+    } else {
+      router.push(url);
+    }
+  };
+
   return (
     <Container>
       <CategoryWrapper>
@@ -20,8 +40,7 @@ const Category = () => {
 
         <CategoryContent>
           <CardCategory
-            className="company"
-            onClick={() => toastUnimplementFeature()}
+            onClick={() => onClickCard(Resources.pages.manageListing)}
           >
             <CardCategoryImage>
               <img src="/images/classified.png" />
@@ -36,10 +55,7 @@ const Category = () => {
             </CardCategoryContent>
           </CardCategory>
 
-          <CardCategory
-            className="job"
-            onClick={() => router.push(Resources.pages.candidates)}
-          >
+          <CardCategory onClick={() => onClickCard(Resources.pages.candidates)}>
             <CardCategoryImage>
               <img src="/images/find-jobseeker.png" />
             </CardCategoryImage>
@@ -54,8 +70,7 @@ const Category = () => {
           </CardCategory>
 
           <CardCategory
-            className="candidate"
-            onClick={() => router.push(Resources.pages.appliedCandidates)}
+            onClick={() => onClickCard(Resources.pages.appliedCandidates)}
           >
             <CardCategoryImage>
               <img src="/images/manage-jobseeker.png" />

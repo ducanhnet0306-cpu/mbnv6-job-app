@@ -149,7 +149,8 @@ Home.config = {
     header: {
       main: true,
       mobile: true,
-      showSearch: false
+      showSearch: false,
+      showHamburgerMenu: true
     },
     footer: true,
     onTop: false

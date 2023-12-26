@@ -17,6 +17,10 @@ import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
 import { getCandidateGA } from '@/utils/ga';
+import {
+  getCoverBackgroundColor,
+  toastUnimplementFeature
+} from '@/utils/common';
 
 const ModalDetail = ({
   user_id,
@@ -25,8 +29,7 @@ const ModalDetail = ({
   authorized,
   onReload,
   onClose,
-  totalView,
-  bgColor
+  totalView
 }) => {
   const router = useRouter();
   const {
@@ -110,6 +113,11 @@ const ModalDetail = ({
     });
   };
 
+  const onChat = () => {
+    trackingChatCandidate();
+    toastUnimplementFeature();
+  };
+
   const trackingChatCandidate = () => {
     dataLayer.push({
       event: 'click_chat_candidate',
@@ -121,10 +129,7 @@ const ModalDetail = ({
     <>
       {detail.is_paid ? (
         <ButtonWrapper>
-          <Button
-            variant={ButtonVariant.outline}
-            onClick={trackingChatCandidate}
-          >
+          <Button variant={ButtonVariant.outline} onClick={onChat}>
             <img
               alt=""
               src="/icons/message-solid-blue.svg"
@@ -155,7 +160,7 @@ const ModalDetail = ({
         open
         onClose={onClose}
         scrollBody
-        type={PopupType.mobileFull}
+        type={PopupType.subModal}
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
         footer={renderFooter()}
@@ -164,7 +169,7 @@ const ModalDetail = ({
             <LeftColumn
               detail={detail}
               totalView={totalView}
-              bgColor={bgColor}
+              bgColor={getCoverBackgroundColor(detail.user_id)}
             />
 
             <RightColumn

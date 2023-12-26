@@ -3,18 +3,13 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { device } from 'styles/break-points';
-import { Resources, Constant } from 'resources';
+import { Resources } from 'resources';
 import { displayMobile, displayPC } from 'components/common/display';
 import Image from 'next/image';
 
 /* Footer styled */
 export const FooterWrapper = styled.div`
-  background-color: var(
-    ${props =>
-      props.config.layout == Constant.layout.style.account
-        ? '--state-base'
-        : '--state-white'}
-  );
+  background-color: var(--state-white);
   display: none;
   ${props => (props.config.desktop.footer ? displayPC : null)}
   ${props => (props.config.mobile.footer ? displayMobile : null)}
