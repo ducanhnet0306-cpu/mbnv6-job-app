@@ -1,5 +1,5 @@
 import { useAppContext, useSocketContext } from '@/context';
-import { UnreadCount } from './style';
+import { Notification, UnreadCount } from './style';
 import { useEffect } from 'react';
 import { Constant } from '@/resources';
 
@@ -18,7 +18,15 @@ const ChatNotification = () => {
     }
   }, [authorized]);
 
-  return <>{notification > 0 && <UnreadCount>{notification}</UnreadCount>}</>;
+  return (
+    <>
+      {notification > 0 && (
+        <UnreadCount>
+          <Notification>{notification}</Notification>
+        </UnreadCount>
+      )}
+    </>
+  );
 };
 
 export default ChatNotification;
