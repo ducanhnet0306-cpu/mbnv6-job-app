@@ -69,7 +69,9 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
         {authorized ? (
           <AccountName>
             <img src={data?.image_url} width={40} height={40} />
-            <span className="full-name">{data?.full_name}</span>
+            <span className="full-name">
+              {data?.full_name ? data?.full_name : data?.phone}
+            </span>
           </AccountName>
         ) : (
           <WelcomeContent>
