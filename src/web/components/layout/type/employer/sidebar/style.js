@@ -119,6 +119,7 @@ export const SidebarItemWrapper = styled.div`
   ${props => props.isLogout && 'margin-top: 48px;'}
   ${props =>
     props.isActive && 'background-color: #DCF4FD; span {font-weight: 700;}'}
+  ${props => (props.isLogout && !props.isAuthorized ? 'display: none;' : '')}
 `;
 
 export const WelcomeContent = styled.div`

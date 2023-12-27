@@ -105,6 +105,7 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
         <Personal
           data={menuConfig?.personal_employer}
           onClickMenuItem={onClickMenuItem}
+          authorized={authorized}
         />
       </SidebarFlex>
     </SidebarWrapper>
