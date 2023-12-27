@@ -38,25 +38,6 @@ export const UserInfo = styled.div`
   }
 `;
 
-export const DefaultAvatar = styled.div`
-  background-color: ${props => props.bgColor};
-
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  span {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 30px;
-    color: #fff;
-  }
-`;
-
 export const UnauthorizeContent = styled.div`
   margin-top: 8px;
   padding: 0 12px;
