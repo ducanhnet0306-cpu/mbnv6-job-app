@@ -74,15 +74,15 @@ const CandidatesListing = props => {
         setInvoiceId(data.invoice_id);
         delete data.invoice_id;
       }
-      if (data.user_id) {
-        setSelectedUserId(data.user_id);
-      }
+
+      setSelectedUserId(data?.user_id || null);
+
       setParams(data);
       getJobSeekers(data, true);
     } else {
       getJobSeekers(params, true);
     }
-  }, []);
+  }, [router.asPath]);
 
   useEffect(() => {
     // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
@@ -176,17 +176,17 @@ const CandidatesListing = props => {
     const userId = item?.user_id;
     setSelectedUserId(userId);
 
-    const data = queryString.parse(location.hash, { parseNumbers: true });
-    if (userId) {
-      data.user_id = userId;
-    } else {
-      delete data.user_id;
+    if (!userId) {
+      const data = queryString.parse(location.hash, { parseNumbers: true });
+      if (data.user_id) {
+        delete data.user_id;
+        router.push(
+          { pathname: router.pathname, hash: queryString.stringify(data) },
+          null,
+          { shallow: true }
+        );
+      }
     }
-    router.push(
-      { pathname: router.pathname, hash: queryString.stringify(data) },
-      null,
-      { shallow: true }
-    );
   };
 
   return (
