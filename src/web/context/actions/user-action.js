@@ -25,5 +25,6 @@ export const userAction = {
   ),
   SET_JOBSEEKER: ActionType.Success(PREFIX + 'LOAD_JOBSEEKER'),
   SET_UNREAD: ActionType.Success(PREFIX + 'SET_UNREAD'),
-  AUTH_TYPE: ActionType.Success(PREFIX + 'AUTH_TYPE')
+  AUTH_TYPE: ActionType.Success(PREFIX + 'AUTH_TYPE'),
+  SET_ACCOUNT: ActionType.Success(PREFIX + 'SET_ACCOUNT')
 };

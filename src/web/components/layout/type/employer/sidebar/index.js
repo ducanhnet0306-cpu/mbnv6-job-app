@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from 'react';
 import {
   AccountName,
   ButtonClassified,
@@ -9,35 +8,26 @@ import {
 } from './style';
 import Utilities from './utilities';
 import MBPayWallet from './mbpay';
-import { userServices } from '@/services';
 import Personal from './personal';
 import { Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS } from '@/utils/common';
 import { useRouter } from 'next/router';
 
-const Sidebar = ({ data, authorized, menuConfig }) => {
+const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const router = useRouter();
 
-  const [account, setAccount] = useState({});
-
-  useEffect(() => {
-    if (authorized) {
-      getAccount();
-    }
-  }, [authorized]);
-
-  const getAccount = async () => {
-    const resp = await userServices.getAccount();
-    if (resp.success) {
-      setAccount(resp.data);
-    }
-  };
-
   const onClickMenuItem = item => {
+    const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
+
     if (item.is_auth && item.is_anonymous === false && !authorized) {
-      router.push(Resources.mbnPages.login(router.asPath));
+      // Nếu là page của MBN thì cần returnUrl là page hiện tại.
+      if (isMBNPage) {
+        router.push(Resources.mbnPages.login(router.asPath));
+      } else {
+        router.push(Resources.mbnPages.login(item.url));
+      }
     } else {
-      if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
+      if (isMBNPage) {
         const mbnUrl = MBN_VLN_MAPPINGS[item.code];
         if (typeof mbnUrl === 'function') {
           const url = mbnUrl({
@@ -63,13 +53,17 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
     }
   };
 
+  const avatar = data?.image_url || Resources.images.defaultAvatar;
+
   return (
     <SidebarWrapper>
       <SidebarFlex>
         {authorized ? (
           <AccountName>
-            <img src={data?.image_url} width={40} height={40} />
-            <span className="full-name">{data?.full_name}</span>
+            <img src={avatar} width={40} height={40} />
+            <span className="full-name">
+              {data?.full_name ? data?.full_name : data?.phone}
+            </span>
           </AccountName>
         ) : (
           <WelcomeContent>
@@ -101,6 +95,7 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
         <Personal
           data={menuConfig?.personal_employer}
           onClickMenuItem={onClickMenuItem}
+          authorized={authorized}
         />
       </SidebarFlex>
     </SidebarWrapper>

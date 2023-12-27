@@ -28,6 +28,10 @@ export const AccountName = styled.div`
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: fit-content;
   }
 `;
 
@@ -115,6 +119,7 @@ export const SidebarItemWrapper = styled.div`
   ${props => props.isLogout && 'margin-top: 48px;'}
   ${props =>
     props.isActive && 'background-color: #DCF4FD; span {font-weight: 700;}'}
+  ${props => (props.isLogout && !props.isAuthorized ? 'display: none;' : '')}
 `;
 
 export const WelcomeContent = styled.div`

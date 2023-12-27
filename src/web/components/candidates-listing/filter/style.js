@@ -18,7 +18,7 @@ export const CandidatesFilterContainer = styled.div`
 `;
 
 const FilterSubWrapper = styled.div`
-  width: 240px;
+  width: 220px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -155,7 +155,7 @@ const FilterMainWrapper = styled.div`
   background: var(--state-white);
   cursor: pointer;
   height: 40px;
-  width: 100px;
+  width: 88px;
 
   span {
     font-size: 14px;
@@ -205,7 +205,7 @@ export const FilterMainCandidate = props => {
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 45%;
+  max-width: 422px;
 
   .slick-arrow {
     width: 32px !important;
@@ -215,6 +215,14 @@ export const FilterRight = styled.div`
   .slick-track {
     display: flex !important;
     margin: 0 !important;
+  }
+
+  .slick-next {
+    right: -16px;
+  }
+
+  .slick-prev {
+    left: -16px;
   }
 
   ${device.down.md`

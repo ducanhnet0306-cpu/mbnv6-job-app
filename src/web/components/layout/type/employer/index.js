@@ -11,13 +11,14 @@ import { useAppContext } from '@/context';
 import Sidebar from './sidebar';
 import { Constant } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
+import { userServices } from '@/services';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
 const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   const {
     state: {
-      user: { authorized, self }
+      user: { account, authorized, self }
     },
     dispatch
   } = useAppContext();
@@ -28,6 +29,22 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
       payload: { authType: Constant.authType.employer }
     });
   }, []);
+
+  useEffect(() => {
+    if (authorized) {
+      getAccount();
+    }
+  }, [authorized]);
+
+  const getAccount = async () => {
+    const resp = await userServices.getAccount();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_ACCOUNT,
+        payload: { account: resp.data }
+      });
+    }
+  };
 
   const memoizedFooter = useMemo(
     () => <Footer config={config} data={footer} />,
@@ -43,6 +60,7 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
               data={self}
               menuConfig={menuConfig}
               authorized={authorized}
+              account={account}
             />
           </SidebarWrapper>
         )}

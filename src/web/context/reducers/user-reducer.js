@@ -12,7 +12,8 @@ export const userInitialState = {
   favoriteCandidates: [],
   jobseeker: null,
   unread: 0,
-  authType: Constant.authType.jobseeker
+  authType: Constant.authType.jobseeker,
+  account: null
 };
 
 function userReducer(state = userInitialState, action) {
@@ -91,6 +92,9 @@ function userReducer(state = userInitialState, action) {
     case userAction.AUTH_TYPE: {
       return { ...state, authType: payload.authType };
     }
+
+    case userAction.SET_ACCOUNT:
+      return { ...state, account: payload.account };
 
     default:
       return state;

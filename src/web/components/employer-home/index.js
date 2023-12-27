@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import {
   Bagde,
-  DefaultAvatar,
   EmployerHeader,
   EmployerWrapper,
   MBPayBalance,
@@ -165,13 +164,11 @@ const EmployerHome = ({ menuConfig }) => {
   const renderUserInfo = () =>
     authorized ? (
       <UserInfo>
-        {self.image_url ? (
-          <img alt="avatar" className="avatar" src={self.image_url} />
-        ) : (
-          <DefaultAvatar bgColor={bgColor}>
-            <span>{firstLetter.toUpperCase()}</span>
-          </DefaultAvatar>
-        )}
+        <img
+          alt="avatar"
+          className="avatar"
+          src={self.image_url || Resources.images.defaultAvatar}
+        />
 
         <div>
           <div>

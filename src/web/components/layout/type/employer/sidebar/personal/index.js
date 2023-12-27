@@ -10,7 +10,7 @@ import { Constant, Resources } from '@/resources';
 import { storage } from '@/browser/storage';
 import { userServices } from '@/services';
 
-const Personal = ({ data, onClickMenuItem }) => {
+const Personal = ({ data, onClickMenuItem, authorized }) => {
   const router = useRouter();
 
   const onLogout = async () => {
@@ -37,6 +37,7 @@ const Personal = ({ data, onClickMenuItem }) => {
           <SidebarItemWrapper
             key={item.id}
             isLogout={item.action === Constant.menu.action.signOut}
+            isAuthorized={authorized}
             onClick={() => onClickItem(item)}
           >
             <img src={item.icon_url} width={24} height={24} />
