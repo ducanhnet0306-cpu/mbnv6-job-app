@@ -20,7 +20,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
 
     if (item.is_auth && item.is_anonymous === false && !authorized) {
-      // Nếu là page của MBN thì cần returnUrl là page hiện tại (/employer).
+      // Nếu là page của MBN thì cần returnUrl là page hiện tại.
       if (isMBNPage) {
         router.push(Resources.mbnPages.login(router.asPath));
       } else {
