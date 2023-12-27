@@ -56,7 +56,7 @@ export const ContactContent = styled.div`
         font-weight: 700;
         line-height: 23px;
         color: #000000;
-        max-width: 270px;
+        max-width: 280px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -555,4 +555,33 @@ export const AvatarBackground = styled.div`
     line-height: 42px;
     color: #ffffff;
   }
+`;
+
+export const JobStatus = styled.div`
+  height: 24px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url(${props => props.icon}) center no-repeat;
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+
+    color: ${props => props.color};
+  }
+
+  ${device.down.lg`
+  height: 22px;
+  .name {
+    line-height: 18px;
+  }
+`}
 `;

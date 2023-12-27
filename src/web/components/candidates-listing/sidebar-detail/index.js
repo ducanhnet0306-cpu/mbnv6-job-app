@@ -6,6 +6,7 @@ import {
   ContactContent,
   DetailWrapper,
   GoodCandidateBadge,
+  JobStatus,
   LockInput,
   MainInfo
 } from './style';
@@ -17,8 +18,8 @@ import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
+  getCandidateStatus,
   getCoverBackgroundColor,
-  numberWithDots,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
@@ -156,6 +157,8 @@ const SidebarDetail = ({
     </>
   );
 
+  const candidateStatus = getCandidateStatus(detail.is_ready);
+
   return (
     <>
       <DetailWrapper>
@@ -187,9 +190,14 @@ const SidebarDetail = ({
                 >
                   {detail.full_name}
                 </Link>
-                <span className="view">
-                  Đã xem: {numberWithDots(detail.view || 0)}
-                </span>
+
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
               </div>
 
               <div className="input">
