@@ -17,10 +17,17 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const router = useRouter();
 
   const onClickMenuItem = item => {
+    const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
+
     if (item.is_auth && item.is_anonymous === false && !authorized) {
-      router.push(Resources.mbnPages.login(router.asPath));
+      // Nếu là page của MBN thì cần returnUrl là page hiện tại (/employer).
+      if (isMBNPage) {
+        router.push(Resources.mbnPages.login(router.asPath));
+      } else {
+        router.push(Resources.mbnPages.login(item.url));
+      }
     } else {
-      if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
+      if (isMBNPage) {
         const mbnUrl = MBN_VLN_MAPPINGS[item.code];
         if (typeof mbnUrl === 'function') {
           const url = mbnUrl({
