@@ -1,6 +1,7 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import {
+  getCandidateStatus,
   getCoverBackgroundColor,
   numberWithDots,
   toVnDate
@@ -169,7 +170,6 @@ const CandidateCardWrapper = styled.div`
   flex-direction: column;
     padding: 8px;
     width: 100%;
-    height: 144px;
     margin: 16px 0 0 0;
   `}
 `;
@@ -294,7 +294,6 @@ const JobName = styled.div`
   }
 
   ${device.down.lg`
-    height: 36px;
     .title {
       font-size: 12px;
       line-height: 18px;
@@ -338,6 +337,35 @@ const GoodCandidateBadge = styled.div`
   `}
 `;
 
+const JobStatus = styled.div`
+  height: 24px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url(${props => props.icon}) center no-repeat;
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+
+    color: ${props => props.color};
+  }
+
+  ${device.down.lg`
+    height: 22px;
+    .name {
+      line-height: 18px;
+    }
+  `}
+`;
+
 const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
   width: 100%;
@@ -374,6 +402,7 @@ const UpdatedAndView = ({ updated, view }) => (
 export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
   const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
+  const candidateStatus = getCandidateStatus(item.is_ready);
 
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
@@ -410,23 +439,24 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
             </FavoriteIconWrapper>
           </CandidateNameWrapper>
 
+          {item.is_ready && (
+            <JobStatus
+              icon={candidateStatus.icon}
+              color={candidateStatus.color}
+            >
+              <span className="icon" />
+              <span className="name">{candidateStatus.name}</span>
+            </JobStatus>
+          )}
+
           <UpdatedAndView updated={item.changed_at} view={item.view} />
 
-          <div className="pc-only">
-            <JobName>
-              <span className="icon" />
-              <span className="title">{jobsName}</span>
-            </JobName>
-          </div>
+          <JobName>
+            <span className="icon" />
+            <span className="title">{jobsName}</span>
+          </JobName>
         </Content>
       </DesktopWrapper>
-
-      <div className="mobile-only">
-        <JobName>
-          <span className="icon" />
-          <span className="title">{jobsName}</span>
-        </JobName>
-      </div>
     </CandidateCardWrapper>
   );
 };

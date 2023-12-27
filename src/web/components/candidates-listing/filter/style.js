@@ -57,7 +57,7 @@ const FilterSubContent = styled.div`
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      width: 120px;
+      width: 80px;
     `}
   }
 `;
