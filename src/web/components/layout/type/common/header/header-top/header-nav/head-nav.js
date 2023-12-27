@@ -144,17 +144,19 @@ const HeadNav = ({ menuConfig, config }) => {
     <MenuWrapper>
       {isChatSandbox && (
         <>
-          <RightTopbarIcon
-            icon={
-              <img
-                src="/icons/message.svg"
-                width="20px"
-                height="20px"
-                onClick={chatHandler}
-              />
-            }
-          />
-          <ChatNotification />
+          <div>
+            <RightTopbarIcon
+              icon={
+                <img
+                  src="/icons/message.svg"
+                  width="20px"
+                  height="20px"
+                  onClick={chatHandler}
+                />
+              }
+            />
+            <ChatNotification />
+          </div>
         </>
       )}
 
