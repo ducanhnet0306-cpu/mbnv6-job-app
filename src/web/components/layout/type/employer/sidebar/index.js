@@ -63,12 +63,14 @@ const Sidebar = ({ data, authorized, menuConfig }) => {
     }
   };
 
+  const avatar = data?.image_url || Resources.images.defaultAvatar;
+
   return (
     <SidebarWrapper>
       <SidebarFlex>
         {authorized ? (
           <AccountName>
-            <img src={data?.image_url} width={40} height={40} />
+            <img src={avatar} width={40} height={40} />
             <span className="full-name">
               {data?.full_name ? data?.full_name : data?.phone}
             </span>
