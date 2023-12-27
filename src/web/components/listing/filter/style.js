@@ -9,7 +9,7 @@ export const FilterWrapper = styled.div`
   width: 100%;
 
   ${device.up.lg`
-    gap: 36px;
+    gap: 32px;
   `}
 
   ${props =>
@@ -25,7 +25,7 @@ export const FilterWrapper = styled.div`
 
 export const FilterLeft = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 12px;
 
   ${device.down.md`
     gap: 10px;

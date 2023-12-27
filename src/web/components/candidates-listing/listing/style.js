@@ -412,12 +412,21 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
 
           <UpdatedAndView updated={item.changed_at} view={item.view} />
 
-          <JobName>
-            <span className="icon" />
-            <span className="title">{jobsName}</span>
-          </JobName>
+          <div className="pc-only">
+            <JobName>
+              <span className="icon" />
+              <span className="title">{jobsName}</span>
+            </JobName>
+          </div>
         </Content>
       </DesktopWrapper>
+
+      <div className="mobile-only">
+        <JobName>
+          <span className="icon" />
+          <span className="title">{jobsName}</span>
+        </JobName>
+      </div>
     </CandidateCardWrapper>
   );
 };
