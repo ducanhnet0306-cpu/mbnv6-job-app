@@ -2,8 +2,12 @@ import styled from 'styled-components';
 
 export const UnreadCount = styled.span`
   position: absolute;
-  right: 460px;
+  width: 30px;
   top: 10px;
+  margin-left: 20px;
+`;
+
+export const Notification = styled.span`
   background-color: #bf1d28;
   width: 22px;
   height: 16px;
