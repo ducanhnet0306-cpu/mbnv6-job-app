@@ -29,8 +29,6 @@ const Personal = ({ data, onClickMenuItem, authorized }) => {
     }
   };
 
-  console.log('data', data);
-
   return (
     <SidebarItemsWrapper>
       <SidebarItemsTitle>Cá nhân</SidebarItemsTitle>
