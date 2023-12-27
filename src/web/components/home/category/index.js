@@ -16,20 +16,38 @@ const Category = () => {
 
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { authorized }
     }
   } = useAppContext();
 
-  const onClickCard = url => {
-    if (isMobile) {
-      // Mobile cần qua trang đệm là home page của employer (/employer)
-      // để khi vào các trang của employer thì back về vẫn là home page của employer (/employer).
-      router.push({
-        pathname: Resources.pages.employer,
-        query: { redirectUrl: url }
-      });
+  const onClickCard = (url, isNeedLogin = false) => {
+    if (isNeedLogin) {
+      if (authorized) {
+        if (isMobile) {
+          // Mobile cần qua trang đệm là home page của employer (/employer)
+          // để khi vào các trang của employer thì back về vẫn là home page của employer (/employer).
+          router.push({
+            pathname: Resources.pages.employer,
+            query: { redirectUrl: url }
+          });
+        } else {
+          router.push(url);
+        }
+      } else {
+        router.push(Resources.mbnPages.login(url));
+      }
     } else {
-      router.push(url);
+      if (isMobile) {
+        // Mobile cần qua trang đệm là home page của employer (/employer)
+        // để khi vào các trang của employer thì back về vẫn là home page của employer (/employer).
+        router.push({
+          pathname: Resources.pages.employer,
+          query: { redirectUrl: url }
+        });
+      } else {
+        router.push(url);
+      }
     }
   };
 
@@ -40,7 +58,7 @@ const Category = () => {
 
         <CategoryContent>
           <CardCategory
-            onClick={() => onClickCard(Resources.pages.manageListing)}
+            onClick={() => onClickCard(Resources.pages.manageListing, true)}
           >
             <CardCategoryImage>
               <img src="/images/classified.png" />
@@ -70,7 +88,7 @@ const Category = () => {
           </CardCategory>
 
           <CardCategory
-            onClick={() => onClickCard(Resources.pages.appliedCandidates)}
+            onClick={() => onClickCard(Resources.pages.appliedCandidates, true)}
           >
             <CardCategoryImage>
               <img src="/images/manage-jobseeker.png" />
