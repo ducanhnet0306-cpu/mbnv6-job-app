@@ -95,11 +95,9 @@ const RenderCandidatePCView = ({
 }) => {
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
-      console.log('root');
       trackingSelectCandidate(item);
       rootDetail(item.id);
     } else {
-      console.log('tracking');
       trackingClassified(item);
     }
   };

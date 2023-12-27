@@ -1,7 +1,6 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import {
-  getCandidateStatus,
   getCoverBackgroundColor,
   numberWithDots,
   toVnDate
@@ -249,35 +248,6 @@ const FavoriteIconWrapper = styled.div`
   z-index: 5;
 `;
 
-const JobStatus = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url(${props => props.icon}) center no-repeat;
-  }
-
-  .name {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-
-    color: ${props => props.color};
-  }
-
-  ${device.down.lg`
-    height: 22px;
-    .name {
-      line-height: 18px;
-    }
-  `}
-`;
-
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
   gap: 32px;
@@ -291,7 +261,7 @@ const Item = styled.div`
   span {
     font-size: 13px;
     line-height: 20px;
-    color: var(--gray70);
+    color: #717171;
   }
 
   ${device.down.lg`
@@ -304,7 +274,6 @@ const Item = styled.div`
 const JobName = styled.div`
   display: flex;
   gap: 4px;
-  height: 40px;
 
   .icon {
     min-width: 16px;
@@ -316,6 +285,7 @@ const JobName = styled.div`
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;
+    color: #000;
 
     overflow: hidden;
     display: -webkit-box;
@@ -387,90 +357,77 @@ const AvatarBackground = styled.div`
 
 const UpdatedAndView = ({ updated, view }) => (
   <LocationAndUpdatedWrapper>
+    <Item>
+      <img alt="updated" src="/icons/eye-fill.svg" />
+      <span>{numberWithDots(view || 0)} lượt xem</span>
+    </Item>
+
     {updated && (
       <Item>
         <img alt="updated" src="/icons/potential-candidate-time.svg" />
         <span>{toVnDate(updated)}</span>
       </Item>
     )}
-
-    <Item>
-      <img alt="updated" src="/icons/eye-fill.svg" />
-      <span>{numberWithDots(view || 0)} lượt xem</span>
-    </Item>
   </LocationAndUpdatedWrapper>
 );
 
 export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
   const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
-  const candidateStatus = getCandidateStatus(item.is_ready);
 
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
-    <>
-      <CandidateCardWrapper className={selected ? 'active' : ''}>
-        <DesktopWrapper>
-          <Cover>
-            {item.avatar ? (
-              <img className="avatar" src={item.avatar} alt="avatar" />
-            ) : (
-              <AvatarBackground bgColor={bgColor}>
-                <span>{firstLetter.toUpperCase()}</span>
-              </AvatarBackground>
-            )}
+    <CandidateCardWrapper className={selected ? 'active' : ''}>
+      <DesktopWrapper>
+        <Cover>
+          {item.avatar ? (
+            <img className="avatar" src={item.avatar} alt="avatar" />
+          ) : (
+            <AvatarBackground bgColor={bgColor}>
+              <span>{firstLetter.toUpperCase()}</span>
+            </AvatarBackground>
+          )}
 
-            {item.is_satisfied && (
-              <GoodCandidateBadge>
-                <img src="/icons/good-candidate.svg" width={16} height={16} />
-                <span>Hồ sơ tốt</span>
-              </GoodCandidateBadge>
-            )}
-          </Cover>
+          {item.is_satisfied && (
+            <GoodCandidateBadge>
+              <img src="/icons/good-candidate.svg" width={16} height={16} />
+              <span>Hồ sơ tốt</span>
+            </GoodCandidateBadge>
+          )}
+        </Cover>
 
-          <Content>
-            <CandidateNameWrapper>
-              <span className="full-name" onClick={() => openDetail(item)}>
-                {item.full_name}
-              </span>
+        <Content>
+          <CandidateNameWrapper>
+            <span className="full-name" onClick={() => openDetail(item)}>
+              {item.full_name}
+            </span>
 
-              <FavoriteIconWrapper>
-                <FavoriteCandidateIcon id={item.user_id} />
-              </FavoriteIconWrapper>
-            </CandidateNameWrapper>
+            <FavoriteIconWrapper>
+              <FavoriteCandidateIcon id={item.user_id} />
+            </FavoriteIconWrapper>
+          </CandidateNameWrapper>
 
-            {item.is_ready && (
-              <JobStatus
-                icon={candidateStatus.icon}
-                color={candidateStatus.color}
-              >
-                <span className="icon" />
-                <span className="name">{candidateStatus.name}</span>
-              </JobStatus>
-            )}
+          <UpdatedAndView updated={item.changed_at} view={item.view} />
 
-            <UpdatedAndView updated={item.changed_at} view={item.view} />
+          <div className="pc-only">
+            <JobName>
+              <span className="icon" />
+              <span className="title">{jobsName}</span>
+            </JobName>
+          </div>
+        </Content>
+      </DesktopWrapper>
 
-            <div className="pc-only">
-              <JobName>
-                <span className="icon" />
-                <span className="title">{jobsName}</span>
-              </JobName>
-            </div>
-          </Content>
-        </DesktopWrapper>
-
-        <div className="mobile-only">
-          <JobName>
-            <span className="icon" />
-            <span className="title">{jobsName}</span>
-          </JobName>
-        </div>
-      </CandidateCardWrapper>
-    </>
+      <div className="mobile-only">
+        <JobName>
+          <span className="icon" />
+          <span className="title">{jobsName}</span>
+        </JobName>
+      </div>
+    </CandidateCardWrapper>
   );
 };
 

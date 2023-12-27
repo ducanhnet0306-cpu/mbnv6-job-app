@@ -7,7 +7,8 @@ import {
   getApiResp,
   invoiceServices,
   jobseekerServices,
-  recruiterServices
+  recruiterServices,
+  userServices
 } from '@/services';
 import CandidateListing from './listing';
 import { useAppContext } from '@/context';
@@ -20,6 +21,7 @@ import {
   ListingMain
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
+import { userAction } from '@/context/actions/user-action';
 
 const defaultValue = {
   changed_at: 0,
@@ -41,7 +43,8 @@ const CandidatesListing = props => {
   const {
     state: {
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
@@ -74,15 +77,15 @@ const CandidatesListing = props => {
         setInvoiceId(data.invoice_id);
         delete data.invoice_id;
       }
-      if (data.user_id) {
-        setSelectedUserId(data.user_id);
-      }
+
+      setSelectedUserId(data?.user_id || null);
+
       setParams(data);
       getJobSeekers(data, true);
     } else {
       getJobSeekers(params, true);
     }
-  }, []);
+  }, [router.asPath]);
 
   useEffect(() => {
     // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
@@ -92,6 +95,12 @@ const CandidatesListing = props => {
       setInvoiceId(0);
     }
   }, [authorized, invoiceId]);
+
+  useEffect(() => {
+    if (authorized) {
+      getTotalView();
+    }
+  }, [authorized]);
 
   const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);
@@ -143,6 +152,21 @@ const CandidatesListing = props => {
     }
   };
 
+  const getAccount = async () => {
+    const resp = await userServices.getAccount();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_ACCOUNT,
+        payload: { account: resp.data }
+      });
+    }
+  };
+
+  const onPaymentSuccess = () => {
+    getTotalView();
+    getAccount();
+  };
+
   const checkPayment = async invoice_id => {
     const resp = await invoiceServices.getInvoice({ id: invoice_id });
     if (resp.success && resp.data.is_paid) {
@@ -176,17 +200,17 @@ const CandidatesListing = props => {
     const userId = item?.user_id;
     setSelectedUserId(userId);
 
-    const data = queryString.parse(location.hash, { parseNumbers: true });
-    if (userId) {
-      data.user_id = userId;
-    } else {
-      delete data.user_id;
+    if (!userId) {
+      const data = queryString.parse(location.hash, { parseNumbers: true });
+      if (data.user_id) {
+        delete data.user_id;
+        router.push(
+          { pathname: router.pathname, hash: queryString.stringify(data) },
+          null,
+          { shallow: true }
+        );
+      }
     }
-    router.push(
-      { pathname: router.pathname, hash: queryString.stringify(data) },
-      null,
-      { shallow: true }
-    );
   };
 
   return (
@@ -217,7 +241,6 @@ const CandidatesListing = props => {
                 jobConfig={jobConfig}
                 onViewMore={onViewMore}
                 authorized={authorized}
-                getTotalView={getTotalView}
                 onBuyView={onBuyView}
                 totalView={totalView}
                 openPaidInvoiceSuccess={openPaidInvoiceSuccess}
@@ -227,6 +250,7 @@ const CandidatesListing = props => {
                 setOpenBuyView={setOpenBuyView}
                 selectedUserId={selectedUserId}
                 onToggleOpenDetail={onToggleOpenDetail}
+                onPaymentSuccess={onPaymentSuccess}
               />
             </ListingMain>
           </ListingContent>

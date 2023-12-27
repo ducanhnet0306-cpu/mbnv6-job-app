@@ -26,8 +26,8 @@ const settings = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 3,
-  slidesToScroll: 3,
+  slidesToShow: 2,
+  slidesToScroll: 2,
   variableWidth: true,
   arrows: true,
   swipe: true,
@@ -38,14 +38,6 @@ const settings = {
         arrows: false,
         slidesToScroll: 1,
         slidesToShow: 1
-      }
-    },
-    {
-      breakpoint: 1336,
-      settings: {
-        arrows: true,
-        slidesToScroll: 3,
-        slidesToShow: 2
       }
     }
   ]

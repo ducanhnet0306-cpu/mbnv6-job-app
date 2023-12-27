@@ -21,6 +21,11 @@ export const MenuWrapper = styled.div`
   padding: 0;
   margin: 0;
 
+  > button {
+    flex: none;
+    width: fit-content;
+  }
+
   ${device.down.lg`
     display: none;
     flex: 0;
