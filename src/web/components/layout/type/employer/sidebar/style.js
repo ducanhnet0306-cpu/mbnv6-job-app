@@ -28,6 +28,10 @@ export const AccountName = styled.div`
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: fit-content;
   }
 `;
 
