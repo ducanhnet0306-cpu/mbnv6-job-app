@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from 'react';
 import {
   AccountName,
   ButtonClassified,
@@ -9,29 +8,13 @@ import {
 } from './style';
 import Utilities from './utilities';
 import MBPayWallet from './mbpay';
-import { userServices } from '@/services';
 import Personal from './personal';
 import { Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS } from '@/utils/common';
 import { useRouter } from 'next/router';
 
-const Sidebar = ({ data, authorized, menuConfig }) => {
+const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const router = useRouter();
-
-  const [account, setAccount] = useState({});
-
-  useEffect(() => {
-    if (authorized) {
-      getAccount();
-    }
-  }, [authorized]);
-
-  const getAccount = async () => {
-    const resp = await userServices.getAccount();
-    if (resp.success) {
-      setAccount(resp.data);
-    }
-  };
 
   const onClickMenuItem = item => {
     if (item.is_auth && item.is_anonymous === false && !authorized) {

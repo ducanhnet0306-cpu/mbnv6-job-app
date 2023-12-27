@@ -7,7 +7,8 @@ import {
   getApiResp,
   invoiceServices,
   jobseekerServices,
-  recruiterServices
+  recruiterServices,
+  userServices
 } from '@/services';
 import CandidateListing from './listing';
 import { useAppContext } from '@/context';
@@ -20,6 +21,7 @@ import {
   ListingMain
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
+import { userAction } from '@/context/actions/user-action';
 
 const defaultValue = {
   changed_at: 0,
@@ -41,7 +43,8 @@ const CandidatesListing = props => {
   const {
     state: {
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
@@ -93,6 +96,12 @@ const CandidatesListing = props => {
     }
   }, [authorized, invoiceId]);
 
+  useEffect(() => {
+    if (authorized) {
+      getTotalView();
+    }
+  }, [authorized]);
+
   const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
@@ -141,6 +150,21 @@ const CandidatesListing = props => {
     if (resp.success) {
       setTotalView(resp.data.total);
     }
+  };
+
+  const getAccount = async () => {
+    const resp = await userServices.getAccount();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_ACCOUNT,
+        payload: { account: resp.data }
+      });
+    }
+  };
+
+  const onPaymentSuccess = () => {
+    getTotalView();
+    getAccount();
   };
 
   const checkPayment = async invoice_id => {
@@ -217,7 +241,6 @@ const CandidatesListing = props => {
                 jobConfig={jobConfig}
                 onViewMore={onViewMore}
                 authorized={authorized}
-                getTotalView={getTotalView}
                 onBuyView={onBuyView}
                 totalView={totalView}
                 openPaidInvoiceSuccess={openPaidInvoiceSuccess}
@@ -227,6 +250,7 @@ const CandidatesListing = props => {
                 setOpenBuyView={setOpenBuyView}
                 selectedUserId={selectedUserId}
                 onToggleOpenDetail={onToggleOpenDetail}
+                onPaymentSuccess={onPaymentSuccess}
               />
             </ListingMain>
           </ListingContent>
