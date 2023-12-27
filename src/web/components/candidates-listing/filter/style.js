@@ -205,7 +205,7 @@ export const FilterMainCandidate = props => {
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 45%;
+  max-width: 360px;
 
   .slick-arrow {
     width: 32px !important;
