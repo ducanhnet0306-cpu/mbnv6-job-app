@@ -28,6 +28,10 @@ const HeadNav = () => {
     router.push('/');
   };
 
+  const onLogin = () => {
+    router.push(Resources.mbnPages.login(router.asPath));
+  };
+
   return (
     <MenuWrapper>
       {allowChat && (
@@ -51,6 +55,12 @@ const HeadNav = () => {
       />
 
       <NotifyDropDown authorized={authorized} self={self} />
+
+      {!authorized && (
+        <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
+          Đăng nhập
+        </Button>
+      )}
 
       <Button variant={ButtonVariant.solidBlue} onClick={onSwitch}>
         <span>Tìm việc làm</span>
