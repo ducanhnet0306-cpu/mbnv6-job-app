@@ -40,28 +40,32 @@ const UtilityConfig = {
 const EmployerHome = ({ menuConfig }) => {
   const router = useRouter();
 
+  // Login key.
+  const { key } = router.query;
+
   const {
     state: {
-      user: { authorized, self, unread },
+      user: { account, authorized, self, unread },
       common: { isMobile }
     },
     dispatch
   } = useAppContext();
 
-  const [account, setAccount] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Employer home sẽ là trang đệm cho trường hợp từ Home page (vieclam.net)
-    // qua các trang /candidates, /dashboard/candidates, /manage-listing, ... (Employer layout)
-    // để khi user back sẽ về home employer. CHỈ HOẠT ĐỘNG TRÊN MOBILE.
-    const { redirectUrl } = router.query;
-    if (redirectUrl) {
-      redirect(redirectUrl);
-    } else {
-      setLoading(false);
+    // Nếu có key (login key) cần chờ valid token xong mới check redirect.
+    if (!key) {
+      checkRedirect();
     }
   }, []);
+
+  useEffect(() => {
+    // Valid token xong sẽ check redirect.
+    if (authorized && loading) {
+      checkRedirect();
+    }
+  }, [authorized]);
 
   useEffect(() => {
     // Page Employer home chỉ hiển thị mobile, desktop sẽ về home.
@@ -73,9 +77,20 @@ const EmployerHome = ({ menuConfig }) => {
   useEffect(() => {
     if (authorized) {
       getUnreads();
-      getAccount();
     }
   }, [authorized]);
+
+  const checkRedirect = () => {
+    // Employer home sẽ là trang đệm cho trường hợp từ Home page (vieclam.net)
+    // qua các trang /candidates, /dashboard/candidates, /manage-listing, ... (Employer layout)
+    // để khi user back sẽ về home employer. CHỈ HOẠT ĐỘNG TRÊN MOBILE.
+    const { redirectUrl } = router.query;
+    if (redirectUrl) {
+      redirect(redirectUrl);
+    } else {
+      setLoading(false);
+    }
+  };
 
   const redirect = async url => {
     await router.replace(router.pathname, null, { shallow: true });
@@ -89,13 +104,6 @@ const EmployerHome = ({ menuConfig }) => {
         type: userAction.SET_UNREAD,
         payload: { data: resp.data.total }
       });
-    }
-  };
-
-  const getAccount = async () => {
-    const resp = await userServices.getAccount();
-    if (resp.success) {
-      setAccount(resp.data);
     }
   };
 

@@ -15,30 +15,34 @@ import { Constant } from '@/resources';
 const AppContext = createContext({});
 const SocketContext = createContext({});
 
+const cancelSocket = process.env.NEXT_PUBLIC_CANCEL_SOCKET === 'true';
+
 const AppProvider = ({ children, values }) => {
   const [state, dispatch] = useReducer(rootReducer, appInitialState);
   const [socket] = useState(() => socketConn());
 
   useEffect(() => {
-    socket.connect();
-    socket.on(Constant.event.connect, () => {
-      console.log('Connected to socket server');
-    });
-
-    socket.on(Constant.event.notification, res => {
-      dispatch({
-        type: chatAction.NOTIFICATION,
-        payload: { notification: res }
+    if (!cancelSocket) {
+      socket.connect();
+      socket.on(Constant.event.connect, () => {
+        console.log('Connected to socket server');
       });
-    });
 
-    socket.on(Constant.event.error, res => {
-      console.log('error', res);
-    });
+      socket.on(Constant.event.notification, res => {
+        dispatch({
+          type: chatAction.NOTIFICATION,
+          payload: { notification: res }
+        });
+      });
 
-    return () => {
-      socket.off('notification');
-    };
+      socket.on(Constant.event.error, res => {
+        console.log('error', res);
+      });
+
+      return () => {
+        socket.off('notification');
+      };
+    }
   }, []);
 
   return (

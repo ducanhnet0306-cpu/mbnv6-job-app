@@ -79,12 +79,14 @@ const Layout = props => {
   }, []);
 
   useEffect(() => {
-    if (key) {
-      checkLogin(key);
-    } else if (!authorized) {
-      validToken();
+    if (router.isReady) {
+      if (key) {
+        checkLogin(key);
+      } else if (!authorized) {
+        validToken();
+      }
     }
-  }, [config.auth]);
+  }, [config.auth, router.isReady]);
 
   const checkLogin = async tokenKey => {
     const resp = await userServices.getToken({ request_id: tokenKey });
