@@ -21,33 +21,33 @@ const Category = () => {
     }
   } = useAppContext();
 
-  const onClickCard = (url, isNeedLogin = false) => {
-    if (isNeedLogin) {
-      if (authorized) {
-        if (isMobile) {
-          // Mobile cần qua trang đệm là home page của employer (/employer)
-          // để khi vào các trang của employer thì back về vẫn là home page của employer (/employer).
-          router.push({
-            pathname: Resources.pages.employer,
-            query: { redirectUrl: url }
-          });
-        } else {
-          router.push(url);
-        }
-      } else {
-        router.push(Resources.mbnPages.login(url));
-      }
+  const redirectDesktop = (url, isNeedLogin) => {
+    if (isNeedLogin && !authorized) {
+      router.push(Resources.mbnPages.login(url));
     } else {
-      if (isMobile) {
-        // Mobile cần qua trang đệm là home page của employer (/employer)
-        // để khi vào các trang của employer thì back về vẫn là home page của employer (/employer).
-        router.push({
-          pathname: Resources.pages.employer,
-          query: { redirectUrl: url }
-        });
-      } else {
-        router.push(url);
-      }
+      router.push(url);
+    }
+  };
+
+  const redirectMobile = (url, isNeedLogin) => {
+    if (isNeedLogin && !authorized) {
+      const returnUrl = encodeURIComponent(
+        `${Resources.pages.employer}?redirectUrl=${url}`
+      );
+      router.push(Resources.mbnPages.login(returnUrl));
+    } else {
+      router.push({
+        pathname: Resources.pages.employer,
+        query: { redirectUrl: url }
+      });
+    }
+  };
+
+  const onClickCard = (url, isNeedLogin = false) => {
+    if (isMobile) {
+      redirectMobile(url, isNeedLogin);
+    } else {
+      redirectDesktop(url, isNeedLogin);
     }
   };
 
