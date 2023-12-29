@@ -37,14 +37,14 @@ const Meta = props => {
       <meta name="distribution" content="Global" />
       <meta name="revisit-after" content="1 days" />
       {/* <meta httpEquiv="audience" content="General" /> */}
-      <meta name="dcterms.rightsHolder" content="Muaban.net" />
+      <meta name="dcterms.rightsHolder" content="Vieclam.net" />
       <meta name="dcterms.dateCopyrighted" content="2009" />
       <meta property="og:site_name" content="Mua bán bất động sản" />
       <meta property="og:locale" content="vi_VN" />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={og_image} />
-      <meta property="og:title" content={`${title} - Muaban.net`} />
+      <meta property="og:title" content={`${title} - Vieclam.net`} />
       <meta property="og:description" content={description} />
       <meta property="fb:app_id" content={Resources.config.FB_APP_ID} />
       <link rel="canonical" href={canonical} />
