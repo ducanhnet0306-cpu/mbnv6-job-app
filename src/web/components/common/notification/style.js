@@ -326,16 +326,16 @@ const Emtpy = () => (
 export const TabContent = ({
   id,
   activeTab,
-  items,
   authorized,
   needAuthDescription,
   setItemRemove,
   hiddenModal,
   setActiveModalRemove,
   setShowMenu,
-  onReload
+  onReload,
+  data
 }) => {
-  const isEmpty = !items || items?.length === 0;
+  const isEmpty = !data || data.items?.length === 0;
 
   return (
     <TabContentWrapper active={id === activeTab}>
@@ -345,7 +345,7 @@ export const TabContent = ({
             <Emtpy />
           ) : (
             <>
-              {items?.map((item, index) => (
+              {data.items?.map((item, index) => (
                 <NotifyItem
                   key={index}
                   item={item}

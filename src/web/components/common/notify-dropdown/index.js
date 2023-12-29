@@ -29,9 +29,7 @@ export const NotifyDropDown = () => {
       />
 
       <NotifyWrapper ref={ref} show={showMenu}>
-        <div className="scroll">
-          <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
-        </div>
+        <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
       </NotifyWrapper>
     </DropdownWrapper>
   );

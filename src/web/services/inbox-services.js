@@ -1,8 +1,12 @@
-import { method, privateApi } from './api';
+import { method, privateApi, publicApi } from './api';
+import { getCache } from './cache';
 
 export const inboxServices = {
-  getInboxesPrivate: p =>
-    privateApi(`/mail/v1/inboxes/${p.id}/latest?site_id=3`),
+  getPublicInboxes: () => {
+    const url = '/mail/v1/inboxes/latest?site_id=3';
+    return getCache(url, () => publicApi(url));
+  },
+  getPrivateInboxes: () => privateApi(`/mail/v1/inboxes/job-latest`),
   deleteInboxesPrivate: id =>
     privateApi(`/mail/v1/inboxes/${id}`, method.delete),
   markReadInboxesPrivate: id =>

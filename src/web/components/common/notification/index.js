@@ -36,7 +36,7 @@ const Notification = ({ setShowMenu }) => {
   }, [authorized]);
 
   const getInboxes = async () => {
-    const resp = await inboxServices.getInboxesPrivate({ id: self.id });
+    const resp = await inboxServices.getPrivateInboxes({ id: self.id });
     if (resp.success) {
       const items = resp.data.items || [];
       setCommonInboxes(
