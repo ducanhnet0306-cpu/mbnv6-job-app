@@ -49,14 +49,14 @@ const ModalCandidateLocation = props => {
   useEffect(() => {
     if (isActive) {
       if (params.city_id == citiesConfig[params.city_id].id) {
-        setInputCity(citiesConfig[params.city_id].name);
+        setInputCity(citiesConfig[params.city_id]?.name);
       }
 
       if (params.city_id == 0) {
         setInputDistrict('');
         setInputCity('');
       } else if (params.district_id == citiesConfig[params.district_id].id) {
-        setInputDistrict(citiesConfig[params.district_id].name);
+        setInputDistrict(citiesConfig[params.district_id]?.name);
       }
 
       if (params.city_id && params.district_id == 0) {
@@ -75,11 +75,11 @@ const ModalCandidateLocation = props => {
       setValue('city_id', 0);
       setValue('district_id', '');
     } else if (city_id && district_id == 0) {
-      setValueInputLocation(citiesConfig[city_id].name);
+      setValueInputLocation(citiesConfig[city_id]?.name);
       setValue('city_id', city_id);
       setValue('district_id', '');
     } else {
-      setValueInputLocation(citiesConfig[district_id].name);
+      setValueInputLocation(citiesConfig[district_id]?.name);
       setValue('city_id', city_id);
       setValue('district_id', district_id);
     }
