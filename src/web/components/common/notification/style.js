@@ -159,7 +159,7 @@ const NotifyItem = ({
         router.push(inbox.target_url);
       }
     } else {
-      const resp = await inboxServices.markReadInboxesPrivate(inbox.id);
+      const resp = await inboxServices.markInboxAsRead(inbox.id);
       if (resp.success) {
         onItemActionFired(inbox);
 
@@ -180,7 +180,7 @@ const NotifyItem = ({
   };
 
   const removeInboxes = async id => {
-    const resp = await inboxServices.deleteInboxesPrivate(id);
+    const resp = await inboxServices.deleteInbox(id);
     if (resp.success) {
       toast.success(resp.data.message);
       onReload();

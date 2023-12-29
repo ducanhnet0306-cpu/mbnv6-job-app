@@ -6,55 +6,73 @@ import { Constant } from '@/resources';
 import { storage } from '@/browser/storage';
 import ModalRemoveNotify from './modal-remove';
 import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/router';
 
-const TabIds = {
-  notify: 'notify',
-  candidate: 'recruit'
-};
+const TabIds = Constant.notify.tabId;
+const Limit = 10;
 
 const Notification = ({ setShowMenu }) => {
   const {
     state: {
       user: { authorized, self, unread }
-    },
-    dispatch
+    }
   } = useAppContext();
 
-  const [activeTab, setActiveTab] = useState(TabIds.notify);
-  const [commonInboxes, setCommonInboxes] = useState([]);
-  const [candidateInboxes, setCandidateInboxes] = useState([]);
+  const router = useRouter();
+
+  const [activeTab, setActiveTab] = useState(TabIds.common);
+  const [commonInbox, setCommonInbox] = useState([]);
+  const [candidateInbox, setCandidateInbox] = useState([]);
   const [itemRemove, setItemRemove] = useState(false);
   const [hiddenModal, setHiddenModal] = useState(false);
   const [activeModalRemove, setActiveModalRemove] = useState(false);
+  const [commonQueries, setCommonQueries] = useState({
+    offset: 0,
+    limit: Limit
+  });
+  const [candidateQueries, setCandidateQueries] = useState({
+    offset: 0,
+    limit: Limit
+  });
+
+  useEffect(() => {
+    const { active } = router.query;
+    if (active === TabIds.candidate) {
+      setActiveTab(TabIds.candidate);
+    } else {
+      setActiveTab(TabIds.common);
+    }
+
+    getHiddenModalStorage();
+  }, []);
 
   useEffect(() => {
     if (authorized) {
-      getInboxes();
-      getHiddenModalStorage();
-      getUnreads();
+      getCommonInboxes(commonQueries);
+      getCandidateInboxes(candidateQueries);
+    } else {
+      getPublicInboxes();
     }
   }, [authorized]);
 
-  const getInboxes = async () => {
-    const resp = await inboxServices.getPrivateInboxes({ id: self.id });
+  const getPublicInboxes = async () => {
+    const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
-      const items = resp.data.items || [];
-      setCommonInboxes(
-        items.filter(i => i.code !== Constant.notify.code.candidate)
-      );
-      setCandidateInboxes(
-        items.filter(i => i.code === Constant.notify.code.candidate)
-      );
+      setCommonInbox(resp.data);
     }
   };
 
-  const getUnreads = async () => {
-    const resp = await jobServices.getUnread();
+  const getCommonInboxes = async data => {
+    const resp = await inboxServices.getCommonInboxes(data);
     if (resp.success) {
-      dispatch({
-        type: userAction.SET_UNREAD,
-        payload: { data: resp.data.total }
-      });
+      setCommonInbox(resp.data);
+    }
+  };
+
+  const getCandidateInboxes = async data => {
+    const resp = await inboxServices.getCandidateInboxes(data);
+    if (resp.success) {
+      setCandidateInbox(resp.data);
     }
   };
 
@@ -72,7 +90,7 @@ const Notification = ({ setShowMenu }) => {
         <TabItem
           title="Thông báo"
           activeTab={activeTab}
-          id={TabIds.notify}
+          id={TabIds.common}
           onSelect={onSelectTab}
         />
         <TabItem
@@ -85,27 +103,27 @@ const Notification = ({ setShowMenu }) => {
       </TabWrapper>
 
       <TabContent
-        id={TabIds.notify}
+        id={TabIds.common}
         activeTab={activeTab}
-        items={commonInboxes}
+        items={commonInbox}
         needAuthDescription="Những thông tin hoạt động và tin tức mới nhất trên tài khoản của bạn sẽ xuất hiện tại đây."
         authorized={authorized}
         hiddenModal={hiddenModal}
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
-        onReload={getInboxes}
+        onReload={getCommonInboxes}
       />
       <TabContent
         id={TabIds.candidate}
         activeTab={activeTab}
-        items={candidateInboxes}
+        items={candidateInbox}
         needAuthDescription="Vui lòng đăng nhập để nhận thông báo"
         authorized={authorized}
         hiddenModal={hiddenModal}
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
         setShowMenu={setShowMenu}
-        onReload={getInboxes}
+        onReload={getCandidateInboxes}
       />
 
       {!hiddenModal && (
@@ -114,7 +132,9 @@ const Notification = ({ setShowMenu }) => {
           setIsActive={setActiveModalRemove}
           itemRemove={itemRemove}
           getHiddenModalStorage={getHiddenModalStorage}
-          onReload={getInboxes}
+          onReload={
+            activeTab === TabIds.common ? getCommonInboxes : getCandidateInboxes
+          }
         />
       )}
     </NotifyContainer>

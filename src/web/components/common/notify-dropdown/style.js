@@ -34,7 +34,7 @@ export const NotifyWrapper = styled.div`
   background-color: #fff;
   box-shadow: 0px 1px 4px 0px #00000033;
   width: 360px;
-  max-height: 620px;
+  height: 620px;
   border-radius: 16px;
   overflow: hidden;
 
@@ -64,11 +64,6 @@ const NotifyContainer = styled.div`
   background-color: #fff;
 `;
 
-const TabIds = {
-  common: 'common',
-  candidate: 'candidate'
-};
-
 const ViewMore = styled.div`
   height: 40px;
   display: flex;
@@ -77,6 +72,9 @@ const ViewMore = styled.div`
   background-color: #fff;
   border-top: solid 1px #ecedef;
   cursor: pointer;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
 
   span {
     font-size: 12px;
@@ -91,6 +89,8 @@ const defaultInbox = {
   is_view_more: false,
   total: 0
 };
+
+const TabIds = Constant.notify.tabId;
 export const Notification = ({ showMenu, setShowMenu }) => {
   const {
     state: {
@@ -121,7 +121,7 @@ export const Notification = ({ showMenu, setShowMenu }) => {
 
   /** Functions */
   const getPrivateInboxes = async () => {
-    const resp = await inboxServices.getPrivateInboxes();
+    const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success && resp.data) {
       const { common, candidate } = resp.data;
       setCommonInbox(common || defaultInbox);
@@ -130,7 +130,7 @@ export const Notification = ({ showMenu, setShowMenu }) => {
   };
 
   const getPublicInboxes = async () => {
-    const resp = await inboxServices.getPublicInboxes();
+    const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       setCommonInbox(resp.data);
     }
