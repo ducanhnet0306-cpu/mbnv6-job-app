@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const PaginationWrapper = styled.div`
@@ -16,8 +16,8 @@ export const PaginationWrapper = styled.div`
       color: var(--cement-light);
       cursor: default;
       img {
-        filter: invert(100%);
-        -webkit-filter: invert(100%);
+        filter: invert(75%);
+        -webkit-filter: invert(75%);
       }
     }
   }
@@ -62,6 +62,16 @@ export const ButtonPrev = styled(ButtonPrevNextBase)`
       display: none;
     `};
   }
+
+  ${props =>
+    !props.hasArrowTitle &&
+    css`
+      width: 40px;
+
+      > div:first-child {
+        width: 16px;
+      }
+    `}
 `;
 export const ButtonNext = styled(ButtonPrevNextBase)`
   position: relative;
@@ -78,6 +88,16 @@ export const ButtonNext = styled(ButtonPrevNextBase)`
       width: 14px;
     `};
   }
+
+  ${props =>
+    !props.hasArrowTitle &&
+    css`
+      width: 40px;
+
+      > div:last-child {
+        width: 16px;
+      }
+    `}
 `;
 export const ButtonIndex = styled.button`
   width: 40px;

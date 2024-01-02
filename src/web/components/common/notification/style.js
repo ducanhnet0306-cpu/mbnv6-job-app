@@ -139,6 +139,7 @@ const ButtonRemove = styled.button`
   background: url('/icons/delete-icon.svg') no-repeat center;
   opacity: 0.6;
   padding: 12px;
+  margin-left: auto;
 `;
 
 const NotifyItem = ({
@@ -365,3 +366,9 @@ export const TabContent = ({
     </TabContentWrapper>
   );
 };
+
+export const PaginationWrapper = styled.div`
+  padding: 16px 0 24px;
+  display: flex;
+  justify-content: center;
+`;
