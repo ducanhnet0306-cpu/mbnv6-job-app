@@ -2,6 +2,7 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import React from 'react';
 import {
+  CandidatesContentTitle,
   CandidatesContentWrapper,
   CandidatesListWrapper,
   CandidatesWrapper,
@@ -18,6 +19,9 @@ import RenderCandidatePCView from './views/pc-view';
 import ModalSearchCandidate from './modal/modal-search';
 import { getCandidateGA } from '@/utils/ga';
 import Popup, { PopupType } from '@/components/common/popup';
+import { CandidateFilterQuick } from './filter/style';
+import { configFilterCandidates } from './filter/data';
+import { LineGrey } from '@/components/common/jobseeker/style';
 
 const PAGE_LIMIT = 10;
 
@@ -79,21 +83,32 @@ const CandidatesContent = ({
   };
 
   if (Object.keys(jobConfig).length == 0) return null;
+
   return (
     <CandidatesWrapper>
       <CandidatesContentWrapper>
-        <TitleWrapper>
-          <h4>Quản lý ứng viên</h4>
-        </TitleWrapper>
+        <CandidatesContentTitle>
+          <TitleWrapper>
+            <span>Quản lý ứng viên</span>
 
-        <CandidatesFilter
-          candidateFilterConfig={candidateFilterConfig}
-          params={params}
-          setParams={setParams}
-          handleKeyword={handleKeyword}
-          valueInput={searchValue}
-          setValueInput={setSearchValue}
-        />
+            {!isMobile && (
+              <CandidateFilterQuick
+                list={configFilterCandidates.quick}
+                params={params}
+                setParams={setParams}
+              />
+            )}
+          </TitleWrapper>
+
+          <CandidatesFilter
+            candidateFilterConfig={candidateFilterConfig}
+            params={params}
+            setParams={setParams}
+            handleKeyword={handleKeyword}
+            valueInput={searchValue}
+            setValueInput={setSearchValue}
+          />
+        </CandidatesContentTitle>
 
         <CandidatesListWrapper>
           <TitleCandidatesWrapper>

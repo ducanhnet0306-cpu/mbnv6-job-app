@@ -5,7 +5,12 @@ import styled from 'styled-components';
 
 export const CandidatesFilterContainer = styled.div`
   background-color: var(--state-white);
-  padding: 12px 0px 12px 0px;
+  padding: 16px 24px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
 
   ${device.down.lg`
     padding: 8px;
@@ -13,7 +18,7 @@ export const CandidatesFilterContainer = styled.div`
 `;
 
 const FilterSubWrapper = styled.div`
-  width: 280px;
+  width: 220px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -52,7 +57,7 @@ const FilterSubContent = styled.div`
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      width: 120px;
+      width: 80px;
     `}
   }
 `;
@@ -150,7 +155,7 @@ const FilterMainWrapper = styled.div`
   background: var(--state-white);
   cursor: pointer;
   height: 40px;
-  width: 100px;
+  width: 88px;
 
   span {
     font-size: 14px;
@@ -200,7 +205,7 @@ export const FilterMainCandidate = props => {
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 260px;
+  max-width: 422px;
 
   .slick-arrow {
     width: 32px !important;
@@ -212,7 +217,27 @@ export const FilterRight = styled.div`
     margin: 0 !important;
   }
 
+  .slick-next {
+    right: -16px;
+  }
+
+  .slick-prev {
+    left: -16px;
+  }
+
   ${device.down.md`
     max-width: 542px;
   `}
+`;
+
+export const FilterTitleWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+  }
 `;

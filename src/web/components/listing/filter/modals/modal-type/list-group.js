@@ -8,11 +8,11 @@ import {
   Input,
   InputWrapper
 } from './list';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { removeAccents } from '@/utils/common';
 import { Constant } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
+import { LineHR } from '@/components/common';
 
 export const ModalListGroup = props => {
   const {

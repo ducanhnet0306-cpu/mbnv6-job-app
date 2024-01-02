@@ -1,5 +1,5 @@
+import { LineHR } from '@/components/common';
 import Popup, { PopupType } from '@/components/common/popup';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';

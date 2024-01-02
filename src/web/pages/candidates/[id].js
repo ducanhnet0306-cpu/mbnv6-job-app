@@ -65,7 +65,7 @@ const Candidate = props => {
 
 Candidate.config = {
   auth: false,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
     header: {
@@ -73,6 +73,7 @@ Candidate.config = {
       mobile: false,
       showSearch: true
     },
+    sidebar: true,
     footer: true,
     onTop: true
   },

@@ -1,7 +1,7 @@
 import { device, size } from 'styles/break-points';
 import styled, { css } from 'styled-components';
 import { Fragment, createRef, useEffect, useState } from 'react';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
+import { LineHR } from '@/components/common';
 
 export const HomeSearchWrapper = styled.div`
   display: flex;

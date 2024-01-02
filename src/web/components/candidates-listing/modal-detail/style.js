@@ -4,14 +4,13 @@ import {
   formatDate,
   getCandidateLocationDetail,
   getCandidateStatus,
-  getCoverBackgroundColor,
   numberWithDots,
   readSalary,
   toVnDate
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
-import { Fragment, useMemo } from 'react';
+import { Fragment } from 'react';
 import { useAppContext } from '@/context';
 import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
 import { Cover } from '../listing/style';

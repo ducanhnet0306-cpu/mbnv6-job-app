@@ -5,7 +5,7 @@ import {
   CandidateListWrapper,
   CandidateListingWrapper,
   CandidateTotalView,
-  ListingTitleWrapper,
+  ListingCandidateImage,
   SimilarTitle,
   StyledCandidateListing
 } from './style';
@@ -28,7 +28,6 @@ const CandidateListing = ({
   jobFilterConfig,
   jobConfig,
   onViewMore,
-  getTotalView,
   onBuyView,
   totalView,
   openPaidInvoiceSuccess,
@@ -38,7 +37,7 @@ const CandidateListing = ({
   setOpenBuyView,
   selectedUserId,
   onToggleOpenDetail,
-  bgColor
+  onPaymentSuccess
 }) => {
   loadFavoriteCandidates();
 
@@ -49,12 +48,6 @@ const CandidateListing = ({
   } = useAppContext();
 
   const [isOpenDetail, setIsOpenDetail] = useState(false);
-
-  useEffect(() => {
-    if (authorized) {
-      getTotalView();
-    }
-  }, [authorized]);
 
   useEffect(() => {
     const open = selectedUserId > 0;
@@ -70,16 +63,9 @@ const CandidateListing = ({
 
   return (
     <div>
-      <ListingTitleWrapper>
-        <h2>Danh sách ứng viên</h2>
-        {!isMobile && (
-          <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
-        )}
-      </ListingTitleWrapper>
-
       {isEmpty && <ClassifiedNote status="empty" />}
 
-      <CandidateListingWrapper isEmpty={similar.length == 0}>
+      <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         {isEmpty && similar?.length > 0 && (
           <SimilarTitle>Hồ sơ tương tự</SimilarTitle>
         )}
@@ -136,9 +122,14 @@ const CandidateListing = ({
               authorized={authorized}
               totalView={totalView}
               user_id={selectedUserId}
-              onReload={getTotalView}
-              bgColor={bgColor}
+              onReload={onPaymentSuccess}
             />
+          )}
+
+          {!isMobile && !isOpenDetail && !isEmpty && (
+            <ListingCandidateImage>
+              <img src="/images/listing-candidates.png" />
+            </ListingCandidateImage>
           )}
         </StyledCandidateListing>
       </CandidateListingWrapper>
@@ -147,7 +138,7 @@ const CandidateListing = ({
         <BuyViewModal
           onClose={() => setOpenBuyView(false)}
           backButtonTitle="Quay lại danh sách"
-          successCallback={getTotalView}
+          successCallback={onPaymentSuccess}
           totalView={totalView}
         />
       )}
@@ -167,8 +158,7 @@ const CandidateListing = ({
           onClose={onCloseDetail}
           totalView={totalView}
           user_id={selectedUserId}
-          onReload={getTotalView}
-          bgColor={bgColor}
+          onReload={onPaymentSuccess}
         />
       )}
     </div>

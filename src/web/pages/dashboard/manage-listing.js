@@ -1,14 +1,15 @@
 import { Container } from '@/components/common';
+import ManageListingClassified from '@/components/common/manage-listing';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
 const ManageListing = () => {
-  return <Container>Manage listing</Container>;
+  return <ManageListingClassified />;
 };
 
 ManageListing.config = {
-  auth: false,
-  layout: Constant.layout.style.common,
+  auth: true,
+  layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
     header: {
@@ -17,15 +18,16 @@ ManageListing.config = {
       showSearch: false
     },
     footer: true,
-    onTop: true
+    onTop: true,
+    sidebar: true
   },
   mobile: {
     header: {
-      main: true,
-      mobile: true,
+      main: false,
+      mobile: false,
       showSearch: false
     },
-    footer: true,
+    footer: false,
     onTop: false
   },
   isBgr: true

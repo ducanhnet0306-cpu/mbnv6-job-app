@@ -1,16 +1,12 @@
 import { styled } from 'styled-components';
-import { device } from '@/styles/break-points';
+import { device, size } from '@/styles/break-points';
 import { Fragment, useEffect, useState } from 'react';
-import {
-  ModalAll,
-  ModalGroup,
-  ModalList,
-  ModalListGroup,
-  ModalSlider
-} from './modal-type';
 import { updateLabel } from '../style';
-import { Logo } from '@/components/layout/header/header-top/style';
 import { InputSelect } from '@/components/common/form';
+import Link from 'next/link';
+import Image from 'next/image';
+import { EmployerLogo } from '@/components/common/logo';
+import { Logo } from '@/components/layout/type/common/header/header-top/style';
 
 export const ModalWrapper = styled.div`
   display: flex;
@@ -23,6 +19,7 @@ const TitleWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   width: 100%;
+  height: 57px;
   padding: 16px;
   border-bottom: 1px solid var(--cement-lighter);
   h6 {

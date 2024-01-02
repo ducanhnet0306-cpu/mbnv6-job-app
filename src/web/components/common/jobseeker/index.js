@@ -1,7 +1,7 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
-import { BackgroundLinear, LineGrey, PageContainer } from './style';
+import { BackgroundLinear, PageContainer } from './style';
 import JobseekerProfile from './profile';
 import {
   classifiedServices,
@@ -31,9 +31,8 @@ const AccountContentMain = styled.div`
   flex-direction: column;
   gap: 24px;
   margin-top: 16px;
-  ${device.up.lg`
-    width: calc(100% - 324px - 16px);
-  `}
+  width: calc(100% - 324px - 24px);
+
   ${device.down.md`
     margin-top: 0;
     width: 100%;
@@ -45,7 +44,7 @@ const Jobseeker = props => {
   const { categoryConfig, citiesConfig, menuConfig, config } = props;
   const {
     state: {
-      user: { authorized, self, jobseeker },
+      user: { authorized, self, jobseeker, authType },
       common: { isMobile }
     },
     dispatch
@@ -164,6 +163,7 @@ const Jobseeker = props => {
               config={config}
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
+              authType={authType}
             />
 
             <AccountNavigator
@@ -229,8 +229,6 @@ const Jobseeker = props => {
                 categoryConfig={categoryConfig}
                 setTotalApplied={setTotalApplied}
               />
-
-              {isMobile && <LineGrey height="8px" />}
 
               <SimilarJob
                 items={similar?.items}

@@ -90,6 +90,9 @@ export const convertFilterValues = p => {
 };
 
 export const numberWithDots = x => {
+  if (x === null || x === undefined) {
+    return '';
+  }
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 
@@ -339,6 +342,10 @@ export const getMissingFields = count => {
 
 //** Get location từ locations[] */
 export const getCandidatesLocation = (locations, citiesConfig) => {
+  if (Object.keys(citiesConfig).length === 0) {
+    return '';
+  }
+
   let label = '';
   if (locations?.length > 0) {
     //** Hiện tại data chưa đúng. Data đúng thì location[0] luôn có parent == 0 */
@@ -395,9 +402,29 @@ const backgrounds = [
   '#62B7ED',
   '#8384E3'
 ];
-export const getCoverBackgroundColor = () => {
-  const random = getRandomInt(0, backgrounds.length - 1);
-  return backgrounds[random];
+const bgrMapping = {};
+export const getCoverBackgroundColor = id => {
+  if (!id) {
+    return backgrounds[0];
+  }
+
+  if (bgrMapping[id]) {
+    return bgrMapping[id];
+  }
+
+  const random = id % backgrounds.length;
+  bgrMapping[id] = backgrounds[random];
+  return bgrMapping[id];
+};
+
+/** Map url MBN và VLN theo code-url. */
+export const MBN_VLN_MAPPINGS = {
+  deposit: Resources.mbnPages.deposit,
+  coupon: Resources.mbnPages.coupon,
+  invoice: Resources.mbnPages.invoices,
+  transaction: Resources.mbnPages.transactions,
+  profile: Resources.mbnPages.profile,
+  change_password: Resources.mbnPages.changePassword
 };
 
 export const copyJSON = source => JSON.parse(JSON.stringify(source));

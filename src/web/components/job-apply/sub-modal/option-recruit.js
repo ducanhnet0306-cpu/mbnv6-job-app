@@ -1,7 +1,7 @@
+import { LineHR } from '@/components/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { Tooltip } from '@/components/common/recruit/style';
-import { LineHR } from '@/components/layout/header/header-top/header-search/search-detail/style';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';

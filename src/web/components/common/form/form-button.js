@@ -143,6 +143,22 @@ const OutlineButton = styled(StyledButton)`
   }
 `;
 
+const OutlineGrayButton = styled(StyledButton)`
+  background-color: var(--state-white);
+  color: #212325;
+  border: solid 1px #212325;
+  &:hover {
+    background-color: var(--cement-lightest);
+  }
+  &:disabled {
+    background-color: var(--cement-lighter) !important;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
+`;
+
 const DefaultButton = styled(StyledButton)`
   background-color: var(--gray30);
   color: #212325;
@@ -217,7 +233,8 @@ export const ButtonVariant = {
   solidBlue: 'solidBlue',
   ghost: 'ghost',
   solidAqua: 'solidAqua',
-  ghostBlueColor: 'ghostBlueColor'
+  ghostBlueColor: 'ghostBlueColor',
+  outlineGray: 'outlineGray'
 };
 
 const Buttons = {
@@ -227,7 +244,8 @@ const Buttons = {
   [ButtonVariant.solidBlue]: SolidBlueButton,
   [ButtonVariant.ghost]: GhostButton,
   [ButtonVariant.solidAqua]: SolidAquaButton,
-  [ButtonVariant.ghostBlueColor]: GhostButtonBlueColor
+  [ButtonVariant.ghostBlueColor]: GhostButtonBlueColor,
+  [ButtonVariant.outlineGray]: OutlineGrayButton
 };
 
 export const Button = props => {

@@ -7,6 +7,7 @@ import {
   FilterMainCandidate,
   FilterRight,
   FilterSub,
+  FilterTitleWrapper,
   SelectedFilter
 } from './style';
 import ModalCandidatesFilter from './modals';
@@ -17,6 +18,7 @@ import { useAppContext } from '@/context';
 import queryString from 'query-string';
 import { CandidatesSubFilter } from './modals/sub-modal';
 import { bodyOverflow } from '@/utils/common';
+import { CandidateTotalView } from '../listing/style';
 
 const fieldRender = ['job_types'];
 
@@ -24,8 +26,8 @@ const settings = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 1,
-  slidesToScroll: 1,
+  slidesToShow: 2,
+  slidesToScroll: 2,
   variableWidth: true,
   arrows: true,
   swipe: true,
@@ -35,14 +37,22 @@ const settings = {
       settings: {
         arrows: false,
         slidesToScroll: 1,
-        slidesToShow: 2
+        slidesToShow: 1
       }
     }
   ]
 };
 
 const CandidatesFilter = props => {
-  const { setParams, jobConfig, params, citiesConfig, filterConfig } = props;
+  const {
+    setParams,
+    jobConfig,
+    params,
+    citiesConfig,
+    filterConfig,
+    onBuyView,
+    totalView
+  } = props;
 
   const {
     handleSubmit,
@@ -191,19 +201,25 @@ const CandidatesFilter = props => {
   return (
     <>
       <CandidatesFilterContainer>
-        <Container>
-          <FilterWrapper isGap={selectedFilter.length > 0}>
-            <FilterLeft>
-              <FilterMainCandidate handleClick={openModal} count={getCount()} />
-              {filterLocationItem}
-              {!isMobile && filterJobItem}
-            </FilterLeft>
+        {!isMobile && (
+          <FilterTitleWrapper>
+            <span className="title">Tìm kiếm ứng viên</span>
 
-            <FilterRight isMaxWidth="260">
-              <Slider {...settings}>{selectedFilter}</Slider>
-            </FilterRight>
-          </FilterWrapper>
-        </Container>
+            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+          </FilterTitleWrapper>
+        )}
+
+        <FilterWrapper isGap={selectedFilter.length > 0}>
+          <FilterLeft>
+            <FilterMainCandidate handleClick={openModal} count={getCount()} />
+            {filterLocationItem}
+            {!isMobile && filterJobItem}
+          </FilterLeft>
+
+          <FilterRight>
+            <Slider {...settings}>{selectedFilter}</Slider>
+          </FilterRight>
+        </FilterWrapper>
       </CandidatesFilterContainer>
 
       {active && (

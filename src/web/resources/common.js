@@ -29,7 +29,11 @@ export const Resources = {
     createJobseeker: '/create-jobseeker',
     appliedCandidates: '/dashboard/candidates',
     personal: '/dashboard/personal',
-    notify: '/account/notification'
+    notify: '/account/notification',
+    chat: p => `/chatroom/join/${p?.user_id || 0}-${p?.classified_id || 0}`,
+    employer: '/employer',
+    manageListing: '/dashboard/manage-listing',
+    promo: '/promo'
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
@@ -43,7 +47,9 @@ export const Resources = {
     register: `${MBNUrl}/account/register`,
     login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
     addPost: `${MBNUrl}/dang-tin`,
-    logout: path => `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`
+    logout: path =>
+      `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`,
+    manageListing: `${MBNUrl}/dashboard/manage-listing`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

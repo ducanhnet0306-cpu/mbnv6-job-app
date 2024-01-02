@@ -2,20 +2,26 @@ import React, { useEffect, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
-import { Breadcrumb, Container, SplitLine } from '../common';
 import { Constant, Resources } from '@/resources';
 import {
   getApiResp,
   invoiceServices,
   jobseekerServices,
-  recruiterServices
+  recruiterServices,
+  userServices
 } from '@/services';
 import CandidateListing from './listing';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
-import { ListingContent, ListingMain } from './style';
+import {
+  CandidatesContent,
+  CandidatesContentWrapper,
+  ListingContent,
+  ListingMain
+} from './style';
 import { getCandidateGA } from '@/utils/ga';
+import { userAction } from '@/context/actions/user-action';
 
 const defaultValue = {
   changed_at: 0,
@@ -37,7 +43,8 @@ const CandidatesListing = props => {
   const {
     state: {
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
@@ -52,7 +59,6 @@ const CandidatesListing = props => {
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
-  const [bgColor, setBgColor] = useState();
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -71,15 +77,15 @@ const CandidatesListing = props => {
         setInvoiceId(data.invoice_id);
         delete data.invoice_id;
       }
-      if (data.user_id) {
-        setSelectedUserId(data.user_id);
-      }
+
+      setSelectedUserId(data?.user_id || null);
+
       setParams(data);
-      getJobSeekers(data);
+      getJobSeekers(data, true);
     } else {
-      getJobSeekers(params);
+      getJobSeekers(params, true);
     }
-  }, []);
+  }, [router.asPath]);
 
   useEffect(() => {
     // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
@@ -90,20 +96,37 @@ const CandidatesListing = props => {
     }
   }, [authorized, invoiceId]);
 
-  const getJobSeekers = async data => {
+  useEffect(() => {
+    if (authorized) {
+      getTotalView();
+    }
+  }, [authorized]);
+
+  const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
     }
 
-    router.push(
-      {
-        pathname: Resources.pages.candidates,
-        hash: queryString.stringify(data)
-      },
-      null,
-      { shallow: true }
-    );
+    if (fetchWhenMount) {
+      router.replace(
+        {
+          pathname: Resources.pages.candidates,
+          hash: queryString.stringify(data)
+        },
+        null,
+        { shallow: true }
+      );
+    } else {
+      router.push(
+        {
+          pathname: Resources.pages.candidates,
+          hash: queryString.stringify(data)
+        },
+        null,
+        { shallow: true }
+      );
+    }
   };
 
   const onViewMore = async () => {
@@ -129,6 +152,21 @@ const CandidatesListing = props => {
     }
   };
 
+  const getAccount = async () => {
+    const resp = await userServices.getAccount();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_ACCOUNT,
+        payload: { account: resp.data }
+      });
+    }
+  };
+
+  const onPaymentSuccess = () => {
+    getTotalView();
+    getAccount();
+  };
+
   const checkPayment = async invoice_id => {
     const resp = await invoiceServices.getInvoice({ id: invoice_id });
     if (resp.success && resp.data.is_paid) {
@@ -151,7 +189,7 @@ const CandidatesListing = props => {
     setSelectedUserId(null);
   };
 
-  const onToggleOpenDetail = (item, color) => {
+  const onToggleOpenDetail = item => {
     if (item) {
       dataLayer.push({
         event: 'select_candidate',
@@ -159,22 +197,20 @@ const CandidatesListing = props => {
       });
     }
 
-    setBgColor(color);
-
     const userId = item?.user_id;
     setSelectedUserId(userId);
 
-    const data = queryString.parse(location.hash, { parseNumbers: true });
-    if (userId) {
-      data.user_id = userId;
-    } else {
-      delete data.user_id;
+    if (!userId) {
+      const data = queryString.parse(location.hash, { parseNumbers: true });
+      if (data.user_id) {
+        delete data.user_id;
+        router.push(
+          { pathname: router.pathname, hash: queryString.stringify(data) },
+          null,
+          { shallow: true }
+        );
+      }
     }
-    router.push(
-      { pathname: router.pathname, hash: queryString.stringify(data) },
-      null,
-      { shallow: true }
-    );
   };
 
   return (
@@ -183,50 +219,43 @@ const CandidatesListing = props => {
 
       <SlickStyle />
 
-      <CandidatesFilter
-        jobConfig={jobFilterConfig}
-        setParams={filter}
-        params={params}
-        citiesConfig={citiesConfig}
-        filterConfig={filterConfig}
-      />
+      <CandidatesContentWrapper>
+        <CandidatesContent>
+          <CandidatesFilter
+            jobConfig={jobFilterConfig}
+            setParams={filter}
+            params={params}
+            citiesConfig={citiesConfig}
+            filterConfig={filterConfig}
+            onBuyView={onBuyView}
+            totalView={totalView}
+          />
 
-      <Container>
-        <Breadcrumb
-          data={[
-            { url: '/', name: 'Trang chủ' },
-            { url: Resources.pages.candidates, name: 'Hồ sơ ứng viên' }
-          ]}
-          layoutStyle={Constant.layout.style.common}
-        />
-
-        <ListingContent>
-          <ListingMain>
-            <CandidateListing
-              items={jobSeekers?.items}
-              total={jobSeekers?.total}
-              citiesConfig={citiesConfig}
-              jobFilterConfig={jobFilterConfig}
-              jobConfig={jobConfig}
-              onViewMore={onViewMore}
-              authorized={authorized}
-              getTotalView={getTotalView}
-              onBuyView={onBuyView}
-              totalView={totalView}
-              openPaidInvoiceSuccess={openPaidInvoiceSuccess}
-              setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
-              similar={jobSeekers?.similars}
-              openBuyView={openBuyView}
-              setOpenBuyView={setOpenBuyView}
-              selectedUserId={selectedUserId}
-              onToggleOpenDetail={onToggleOpenDetail}
-              bgColor={bgColor}
-            />
-          </ListingMain>
-        </ListingContent>
-      </Container>
-
-      <SplitLine heightDesktop={24} heightMobile={12} />
+          <ListingContent>
+            <ListingMain>
+              <CandidateListing
+                items={jobSeekers?.items}
+                total={jobSeekers?.total}
+                citiesConfig={citiesConfig}
+                jobFilterConfig={jobFilterConfig}
+                jobConfig={jobConfig}
+                onViewMore={onViewMore}
+                authorized={authorized}
+                onBuyView={onBuyView}
+                totalView={totalView}
+                openPaidInvoiceSuccess={openPaidInvoiceSuccess}
+                setOpenPaidInvoiceSuccess={setOpenPaidInvoiceSuccess}
+                similar={jobSeekers?.similars}
+                openBuyView={openBuyView}
+                setOpenBuyView={setOpenBuyView}
+                selectedUserId={selectedUserId}
+                onToggleOpenDetail={onToggleOpenDetail}
+                onPaymentSuccess={onPaymentSuccess}
+              />
+            </ListingMain>
+          </ListingContent>
+        </CandidatesContent>
+      </CandidatesContentWrapper>
     </>
   );
 };

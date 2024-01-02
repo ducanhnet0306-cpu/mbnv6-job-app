@@ -5,24 +5,20 @@ export const JobCardWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: calc(50% - 8px);
-  padding: 16px 16px 8px 16px;
-  border: solid 1px #dadcdf;
+  border: 1px solid #ecedef;
   border-radius: 4px;
   position: relative;
   background-color: var(--state-white);
+  box-shadow: 0px 1px 8px 0px #00000014;
 
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
-  }
-
-  ${device.down.lg`
+  ${device.down.md`
     flex-direction: column;
-    padding: 12px;
-    border: 0;
     width: 100%;
+  `}
 
+  ${device.up.lg`
     &:hover {
-      box-shadow: none;
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
     }
   `}
 `;
@@ -59,36 +55,37 @@ export const DesktopWrapper = styled.div`
   display: flex;
   flex-direction: row;
   width: 100%;
+  border-bottom: 1px solid #ecedef;
 `;
 
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
-  width: calc(100% - 118px);
+  width: 100%;
   justify-content: space-between;
-  padding-left: 8px;
+  padding: 16px;
 
   ${device.down.lg`
-    width: calc(100% - 86px);
+    padding: 12px;
   `}
 `;
 
 export const JobOverview = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 `;
 
 export const JobTitle = styled.span`
-  font-size: 15px;
-  line-height: 23px;
   color: #010203;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 
   a::after {
     content: '';
@@ -107,9 +104,17 @@ export const RecruiterName = styled.div`
   display: flex;
   align-items: center;
   gap: 2px;
-  font-size: 14px;
-  line-height: 21px;
-  color: #64646d;
+  height: 32px;
+
+  span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #64646d;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+  }
 
   ${device.down.lg`
     gap: 4px;
@@ -170,7 +175,11 @@ export const ReadWrapper = styled.div`
   flex-direction: row;
   gap: 12px;
   align-items: center;
-  margin-top: 8px;
+  padding: 8px 16px;
+
+  ${device.down.md`
+    padding: 8px 12px;
+  `}
 `;
 
 export const Circle = styled.div`

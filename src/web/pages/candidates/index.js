@@ -14,22 +14,26 @@ const Candidates = props => {
 
 Candidates.config = {
   auth: false,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: false
     },
+    sidebar: true,
     footer: true,
     onTop: true
   },
   mobile: {
     header: {
       main: true,
-      mobile: true,
-      showSearch: false
+      mobile: false,
+      showSearch: false,
+      showLogo: true,
+      showBack: true
     },
     footer: true,
     onTop: false

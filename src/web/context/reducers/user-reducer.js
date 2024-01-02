@@ -1,3 +1,4 @@
+import { Constant } from '@/resources';
 import { userAction } from '../actions/user-action';
 
 export const userInitialState = {
@@ -10,7 +11,9 @@ export const userInitialState = {
   favoriteClassifieds: [],
   favoriteCandidates: [],
   jobseeker: null,
-  unread: 0
+  unread: 0,
+  authType: Constant.authType.jobseeker,
+  account: null
 };
 
 function userReducer(state = userInitialState, action) {
@@ -85,6 +88,13 @@ function userReducer(state = userInitialState, action) {
     case userAction.SET_UNREAD: {
       return { ...state, unread: payload.data };
     }
+
+    case userAction.AUTH_TYPE: {
+      return { ...state, authType: payload.authType };
+    }
+
+    case userAction.SET_ACCOUNT:
+      return { ...state, account: payload.account };
 
     default:
       return state;

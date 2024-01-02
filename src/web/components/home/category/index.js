@@ -9,10 +9,48 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
-import { toastUnimplementFeature } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 const Category = () => {
   const router = useRouter();
+
+  const {
+    state: {
+      common: { isMobile },
+      user: { authorized }
+    }
+  } = useAppContext();
+
+  const redirectDesktop = (url, isNeedLogin) => {
+    if (isNeedLogin && !authorized) {
+      router.push(Resources.mbnPages.login(url));
+    } else {
+      router.push(url);
+    }
+  };
+
+  const redirectMobile = (url, isNeedLogin) => {
+    if (isNeedLogin && !authorized) {
+      const returnUrl = encodeURIComponent(
+        `${Resources.pages.employer}?redirectUrl=${url}`
+      );
+      router.push(Resources.mbnPages.login(returnUrl));
+    } else {
+      router.push({
+        pathname: Resources.pages.employer,
+        query: { redirectUrl: url }
+      });
+    }
+  };
+
+  const onClickCard = (url, isNeedLogin = false) => {
+    if (isMobile) {
+      redirectMobile(url, isNeedLogin);
+    } else {
+      redirectDesktop(url, isNeedLogin);
+    }
+  };
+
   return (
     <Container>
       <CategoryWrapper>
@@ -20,8 +58,7 @@ const Category = () => {
 
         <CategoryContent>
           <CardCategory
-            className="company"
-            onClick={() => toastUnimplementFeature()}
+            onClick={() => onClickCard(Resources.pages.manageListing, true)}
           >
             <CardCategoryImage>
               <img src="/images/classified.png" />
@@ -36,10 +73,7 @@ const Category = () => {
             </CardCategoryContent>
           </CardCategory>
 
-          <CardCategory
-            className="job"
-            onClick={() => router.push(Resources.pages.candidates)}
-          >
+          <CardCategory onClick={() => onClickCard(Resources.pages.candidates)}>
             <CardCategoryImage>
               <img src="/images/find-jobseeker.png" />
             </CardCategoryImage>
@@ -54,8 +88,7 @@ const Category = () => {
           </CardCategory>
 
           <CardCategory
-            className="candidate"
-            onClick={() => router.push(Resources.pages.appliedCandidates)}
+            onClick={() => onClickCard(Resources.pages.appliedCandidates, true)}
           >
             <CardCategoryImage>
               <img src="/images/manage-jobseeker.png" />
