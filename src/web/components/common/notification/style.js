@@ -139,6 +139,7 @@ const ButtonRemove = styled.button`
   background: url('/icons/delete-icon.svg') no-repeat center;
   opacity: 0.6;
   padding: 12px;
+  margin-left: auto;
 `;
 
 const NotifyItem = ({
@@ -159,7 +160,7 @@ const NotifyItem = ({
         router.push(inbox.target_url);
       }
     } else {
-      const resp = await inboxServices.markReadInboxesPrivate(inbox.id);
+      const resp = await inboxServices.markInboxAsRead(inbox.id);
       if (resp.success) {
         onItemActionFired(inbox);
 
@@ -180,7 +181,7 @@ const NotifyItem = ({
   };
 
   const removeInboxes = async id => {
-    const resp = await inboxServices.deleteInboxesPrivate(id);
+    const resp = await inboxServices.deleteInbox(id);
     if (resp.success) {
       toast.success(resp.data.message);
       onReload();
@@ -326,16 +327,16 @@ const Emtpy = () => (
 export const TabContent = ({
   id,
   activeTab,
-  items,
   authorized,
   needAuthDescription,
   setItemRemove,
   hiddenModal,
   setActiveModalRemove,
   setShowMenu,
-  onReload
+  onReload,
+  data
 }) => {
-  const isEmpty = !items || items?.length === 0;
+  const isEmpty = !data || data.items?.length === 0;
 
   return (
     <TabContentWrapper active={id === activeTab}>
@@ -345,7 +346,7 @@ export const TabContent = ({
             <Emtpy />
           ) : (
             <>
-              {items?.map((item, index) => (
+              {data.items?.map((item, index) => (
                 <NotifyItem
                   key={index}
                   item={item}
@@ -365,3 +366,9 @@ export const TabContent = ({
     </TabContentWrapper>
   );
 };
+
+export const PaginationWrapper = styled.div`
+  padding: 16px 0 24px;
+  display: flex;
+  justify-content: center;
+`;

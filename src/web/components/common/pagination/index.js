@@ -8,7 +8,7 @@ import {
 } from './style';
 import { Constant } from '@/resources';
 
-const Pagination = ({ pagination, onPageChange }) => {
+const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
   const {
     state: {
       common: { isMobile }
@@ -41,7 +41,7 @@ const Pagination = ({ pagination, onPageChange }) => {
     if (listIndexButton.length <= 0 && totalPages > 0) {
       setListIndexButton(genPaginationButton(page, totalPages));
     }
-  });
+  }, [totalRows, totalPages, rowPerPage]);
 
   const genPaginationButton = (selectedPage, totalPages) => {
     const remainBtnLeftRight = isMobile ? 2 : 3;
@@ -77,8 +77,12 @@ const Pagination = ({ pagination, onPageChange }) => {
     }
   };
 
-  const arrowLeft = `/icons/arrow-left.svg`;
-  const arrowRight = `/icons/arrow-right.svg`;
+  const arrowLeft = hasArrowTitle
+    ? `/icons/arrow-left.svg`
+    : '/icons/chevron-left.svg';
+  const arrowRight = hasArrowTitle
+    ? `/icons/arrow-right.svg`
+    : '/icons/chevron-right.svg';
 
   return (
     <PaginationWrapper>
@@ -88,11 +92,12 @@ const Pagination = ({ pagination, onPageChange }) => {
           handlePageChange(page - 1);
         }}
         disabled={disableBtnPrev}
+        hasArrowTitle={hasArrowTitle}
       >
-        <div>
+        <div className="icon">
           <img src={arrowLeft}></img>
         </div>
-        <div>Trang trước</div>
+        {hasArrowTitle && <div className="title">Trang trước</div>}
       </ButtonPrev>
 
       {listIndexButton &&
@@ -118,14 +123,19 @@ const Pagination = ({ pagination, onPageChange }) => {
           handlePageChange(page + 1);
         }}
         disabled={disableBtnNext}
+        hasArrowTitle={hasArrowTitle}
       >
-        <div>Tiếp theo</div>
-        <div>
+        {hasArrowTitle && <div className="title">Tiếp theo</div>}
+        <div className="icon">
           <img src={arrowRight}></img>
         </div>
       </ButtonNext>
     </PaginationWrapper>
   );
+};
+
+Pagination.defaultProps = {
+  hasArrowTitle: true
 };
 
 export default Pagination;

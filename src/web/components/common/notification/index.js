@@ -1,60 +1,111 @@
 import { useEffect, useState } from 'react';
-import { NotifyContainer, TabContent, TabItem, TabWrapper } from './style';
-import { inboxServices, jobServices } from '@/services';
+import {
+  NotifyContainer,
+  PaginationWrapper,
+  TabContent,
+  TabItem,
+  TabWrapper
+} from './style';
+import { inboxServices } from '@/services';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { storage } from '@/browser/storage';
 import ModalRemoveNotify from './modal-remove';
-import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/router';
+import Pagination from '../pagination';
 
-const TabIds = {
-  notify: 'notify',
-  candidate: 'recruit'
-};
+const TabIds = Constant.notify.tabId;
+const Limit = 10;
 
 const Notification = ({ setShowMenu }) => {
   const {
     state: {
-      user: { authorized, self, unread }
-    },
-    dispatch
+      user: { authorized }
+    }
   } = useAppContext();
 
-  const [activeTab, setActiveTab] = useState(TabIds.notify);
-  const [commonInboxes, setCommonInboxes] = useState([]);
-  const [candidateInboxes, setCandidateInboxes] = useState([]);
+  const router = useRouter();
+
+  const [activeTab, setActiveTab] = useState(TabIds.common);
+  const [commonInbox, setCommonInbox] = useState({ items: [], total: 0 });
+  const [candidateInbox, setCandidateInbox] = useState({ items: [], total: 0 });
   const [itemRemove, setItemRemove] = useState(false);
   const [hiddenModal, setHiddenModal] = useState(false);
   const [activeModalRemove, setActiveModalRemove] = useState(false);
+  const [commonQueries, setCommonQueries] = useState({
+    offset: 0,
+    limit: Limit
+  });
+  const [candidateQueries, setCandidateQueries] = useState({
+    offset: 0,
+    limit: Limit
+  });
+  const [latestPrivateInboxes, setLatestPrivateInboxes] = useState({});
+  const [commonPagination, setCommonPagination] = useState({
+    rowPerPage: Limit,
+    totalRows: 0
+  });
+
+  const [candidatePagination, setCandidatePagination] = useState({
+    rowPerPage: Limit,
+    totalRows: 0,
+    page: 1
+  });
+
+  useEffect(() => {
+    const { active } = router.query;
+    if (active === TabIds.candidate) {
+      setActiveTab(TabIds.candidate);
+    } else {
+      setActiveTab(TabIds.common);
+    }
+
+    getHiddenModalStorage();
+  }, []);
 
   useEffect(() => {
     if (authorized) {
-      getInboxes();
-      getHiddenModalStorage();
-      getUnreads();
+      getCommonInboxes(commonQueries);
+      getCandidateInboxes(candidateQueries);
+      getLatestPrivateInboxes();
+    } else {
+      getPublicInboxes();
     }
   }, [authorized]);
 
-  const getInboxes = async () => {
-    const resp = await inboxServices.getInboxesPrivate({ id: self.id });
+  const getPublicInboxes = async () => {
+    const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
-      const items = resp.data.items || [];
-      setCommonInboxes(
-        items.filter(i => i.code !== Constant.notify.code.candidate)
-      );
-      setCandidateInboxes(
-        items.filter(i => i.code === Constant.notify.code.candidate)
-      );
+      setCommonInbox(resp.data);
     }
   };
 
-  const getUnreads = async () => {
-    const resp = await jobServices.getUnread();
+  const getCommonInboxes = async data => {
+    const resp = await inboxServices.getCommonInboxes(data);
     if (resp.success) {
-      dispatch({
-        type: userAction.SET_UNREAD,
-        payload: { data: resp.data.total }
-      });
+      setCommonInbox(resp.data);
+      setCommonPagination(prev => ({
+        ...prev,
+        totalRows: resp.data.total
+      }));
+    }
+  };
+
+  const getCandidateInboxes = async data => {
+    const resp = await inboxServices.getCandidateInboxes(data);
+    if (resp.success) {
+      setCandidateInbox(resp.data);
+      setCandidatePagination(prev => ({
+        ...prev,
+        totalRows: resp.data.total
+      }));
+    }
+  };
+
+  const getLatestPrivateInboxes = async () => {
+    const resp = await inboxServices.getLatestPrivateInboxes();
+    if (resp.success) {
+      setLatestPrivateInboxes(resp.data);
     }
   };
 
@@ -62,6 +113,30 @@ const Notification = ({ setShowMenu }) => {
     setHiddenModal(
       storage.getCache(Constant.storageKey.hiddenConfirmDeleteInboxModal)
     );
+  };
+
+  const onReloadCommon = () => {
+    getLatestPrivateInboxes();
+    getCommonInboxes(commonQueries);
+  };
+
+  const onReloadCandidate = () => {
+    getLatestPrivateInboxes();
+    getCandidateInboxes(candidateQueries);
+  };
+
+  const onCandidatePageChange = newPage => {
+    const newQueries = { ...candidateQueries, offset: (newPage - 1) * Limit };
+    setCandidateQueries(newQueries);
+    setCandidatePagination({ ...candidatePagination, page: newPage });
+    getCandidateInboxes({ ...newQueries });
+  };
+
+  const onCommonPageChange = newPage => {
+    const newQueries = { ...commonQueries, offset: (newPage - 1) * Limit };
+    setCommonQueries(newQueries);
+    setCommonPagination({ ...commonPagination, page: newPage });
+    getCommonInboxes({ ...newQueries });
   };
 
   const onSelectTab = tabId => setActiveTab(tabId);
@@ -72,41 +147,63 @@ const Notification = ({ setShowMenu }) => {
         <TabItem
           title="Thông báo"
           activeTab={activeTab}
-          id={TabIds.notify}
+          id={TabIds.common}
           onSelect={onSelectTab}
+          unread={latestPrivateInboxes?.common?.total}
         />
         <TabItem
           title="Ứng viên"
           activeTab={activeTab}
           id={TabIds.candidate}
           onSelect={onSelectTab}
-          unread={unread}
+          unread={latestPrivateInboxes?.candidate?.total}
         />
       </TabWrapper>
 
       <TabContent
-        id={TabIds.notify}
+        id={TabIds.common}
         activeTab={activeTab}
-        items={commonInboxes}
         needAuthDescription="Những thông tin hoạt động và tin tức mới nhất trên tài khoản của bạn sẽ xuất hiện tại đây."
         authorized={authorized}
         hiddenModal={hiddenModal}
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
-        onReload={getInboxes}
+        onReload={onReloadCommon}
+        data={commonInbox}
       />
+
       <TabContent
         id={TabIds.candidate}
         activeTab={activeTab}
-        items={candidateInboxes}
         needAuthDescription="Vui lòng đăng nhập để nhận thông báo"
         authorized={authorized}
         hiddenModal={hiddenModal}
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
         setShowMenu={setShowMenu}
-        onReload={getInboxes}
+        onReload={onReloadCandidate}
+        data={candidateInbox}
       />
+
+      {activeTab === TabIds.common && commonInbox.total > Limit && (
+        <PaginationWrapper>
+          <Pagination
+            pagination={commonPagination}
+            onPageChange={onCommonPageChange}
+            hasArrowTitle={false}
+          />
+        </PaginationWrapper>
+      )}
+
+      {activeTab === TabIds.candidate && candidateInbox.total > Limit && (
+        <PaginationWrapper>
+          <Pagination
+            pagination={candidatePagination}
+            onPageChange={onCandidatePageChange}
+            hasArrowTitle={false}
+          />
+        </PaginationWrapper>
+      )}
 
       {!hiddenModal && (
         <ModalRemoveNotify
@@ -114,7 +211,9 @@ const Notification = ({ setShowMenu }) => {
           setIsActive={setActiveModalRemove}
           itemRemove={itemRemove}
           getHiddenModalStorage={getHiddenModalStorage}
-          onReload={getInboxes}
+          onReload={
+            activeTab === TabIds.common ? onReloadCommon : onReloadCandidate
+          }
         />
       )}
     </NotifyContainer>

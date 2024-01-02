@@ -130,6 +130,10 @@ export const Constant = {
     action: {
       popup: 'popup',
       openNewTab: 'open-new-tab'
+    },
+    tabId: {
+      common: 'common',
+      candidate: 'candidate'
     }
   },
   jobServiceId: 7001,
