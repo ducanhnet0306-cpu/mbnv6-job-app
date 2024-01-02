@@ -76,7 +76,7 @@ export const ModalContent = props => {
           checked
         )
       : null;
-    const resp = await inboxServices.deleteInboxesPrivate(id);
+    const resp = await inboxServices.deleteInbox(id);
 
     if (resp.success) {
       toast.success(resp.data.message);

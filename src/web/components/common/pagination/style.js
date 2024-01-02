@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const PaginationWrapper = styled.div`
@@ -16,16 +16,16 @@ export const PaginationWrapper = styled.div`
       color: var(--cement-light);
       cursor: default;
       img {
-        filter: invert(100%);
-        -webkit-filter: invert(100%);
+        filter: invert(75%);
+        -webkit-filter: invert(75%);
       }
     }
   }
   > button:last-child {
     margin-left: 8px;
     ${device.down.lg`
-    margin-left: 6px;
-  `};
+      margin-left: 6px;
+    `};
   }
   ${device.down.lg`
     text-align: center;
@@ -39,17 +39,14 @@ const ButtonPrevNextBase = styled.button`
     height: 100%;
   }
   ${device.down.lg`
-    width: 35px;
-    height: 35px;
-  `};
-  ${device.down.sm`
     width: 33px;
     height: 33px;
   `};
 `;
+
 export const ButtonPrev = styled(ButtonPrevNextBase)`
   position: relative;
-  > div:first-child {
+  > div.icon {
     width: 15px;
     position: relative;
     top: 1px;
@@ -57,20 +54,38 @@ export const ButtonPrev = styled(ButtonPrevNextBase)`
       width: 14px;
     `};
   }
-  > div:last-child {
+  > div.title {
     ${device.down.lg`
       display: none;
     `};
   }
+
+  ${props =>
+    !props.hasArrowTitle &&
+    css`
+      width: 40px;
+      ${device.down.lg`
+        width: 33px;
+        height: 33px;
+      `};
+
+      > div:first-child {
+        width: 16px;
+
+        ${device.down.lg`
+          width: 14px;
+        `};
+      }
+    `}
 `;
 export const ButtonNext = styled(ButtonPrevNextBase)`
   position: relative;
-  > div:first-child {
+  > div.title {
     ${device.down.lg`
       display: none;
     `};
   }
-  > div:last-child {
+  > div.icon {
     width: 15px;
     position: relative;
     top: 2px;
@@ -78,6 +93,24 @@ export const ButtonNext = styled(ButtonPrevNextBase)`
       width: 14px;
     `};
   }
+
+  ${props =>
+    !props.hasArrowTitle &&
+    css`
+      width: 40px;
+      ${device.down.lg`
+        width: 33px;
+        height: 33px;
+      `};
+
+      > div.icon {
+        width: 16px;
+
+        ${device.down.lg`
+          width: 14px;
+        `};
+      }
+    `}
 `;
 export const ButtonIndex = styled.button`
   width: 40px;
