@@ -273,6 +273,7 @@ const NotiNum = styled.div`
 `;
 
 const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
+const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   const {
@@ -345,7 +346,11 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   }
 
   const chatHandler = () => {
-    window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+    if (allowChat) {
+      window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+    } else {
+      toastUnimplementFeature();
+    }
   };
 
   const renderLink = () => (
