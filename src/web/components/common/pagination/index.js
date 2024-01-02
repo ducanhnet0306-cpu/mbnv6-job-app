@@ -94,10 +94,10 @@ const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
         disabled={disableBtnPrev}
         hasArrowTitle={hasArrowTitle}
       >
-        <div>
+        <div className="icon">
           <img src={arrowLeft}></img>
         </div>
-        {hasArrowTitle && <div>Trang trước</div>}
+        {hasArrowTitle && <div className="title">Trang trước</div>}
       </ButtonPrev>
 
       {listIndexButton &&
@@ -125,8 +125,8 @@ const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
         disabled={disableBtnNext}
         hasArrowTitle={hasArrowTitle}
       >
-        {hasArrowTitle && <div>Tiếp theo</div>}
-        <div>
+        {hasArrowTitle && <div className="title">Tiếp theo</div>}
+        <div className="icon">
           <img src={arrowRight}></img>
         </div>
       </ButtonNext>

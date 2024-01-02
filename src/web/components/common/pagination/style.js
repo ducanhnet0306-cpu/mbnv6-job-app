@@ -24,8 +24,8 @@ export const PaginationWrapper = styled.div`
   > button:last-child {
     margin-left: 8px;
     ${device.down.lg`
-    margin-left: 6px;
-  `};
+      margin-left: 6px;
+    `};
   }
   ${device.down.lg`
     text-align: center;
@@ -39,17 +39,14 @@ const ButtonPrevNextBase = styled.button`
     height: 100%;
   }
   ${device.down.lg`
-    width: 35px;
-    height: 35px;
-  `};
-  ${device.down.sm`
     width: 33px;
     height: 33px;
   `};
 `;
+
 export const ButtonPrev = styled(ButtonPrevNextBase)`
   position: relative;
-  > div:first-child {
+  > div.icon {
     width: 15px;
     position: relative;
     top: 1px;
@@ -57,7 +54,7 @@ export const ButtonPrev = styled(ButtonPrevNextBase)`
       width: 14px;
     `};
   }
-  > div:last-child {
+  > div.title {
     ${device.down.lg`
       display: none;
     `};
@@ -67,20 +64,28 @@ export const ButtonPrev = styled(ButtonPrevNextBase)`
     !props.hasArrowTitle &&
     css`
       width: 40px;
+      ${device.down.lg`
+        width: 33px;
+        height: 33px;
+      `};
 
       > div:first-child {
         width: 16px;
+
+        ${device.down.lg`
+          width: 14px;
+        `};
       }
     `}
 `;
 export const ButtonNext = styled(ButtonPrevNextBase)`
   position: relative;
-  > div:first-child {
+  > div.title {
     ${device.down.lg`
       display: none;
     `};
   }
-  > div:last-child {
+  > div.icon {
     width: 15px;
     position: relative;
     top: 2px;
@@ -93,9 +98,17 @@ export const ButtonNext = styled(ButtonPrevNextBase)`
     !props.hasArrowTitle &&
     css`
       width: 40px;
+      ${device.down.lg`
+        width: 33px;
+        height: 33px;
+      `};
 
-      > div:last-child {
+      > div.icon {
         width: 16px;
+
+        ${device.down.lg`
+          width: 14px;
+        `};
       }
     `}
 `;
