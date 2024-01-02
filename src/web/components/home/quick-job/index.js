@@ -36,7 +36,7 @@ const QuickJob = ({ title, items }) => {
     <Container>
       <QuickJobContainer>
         <QuickJobTitle>
-          <img src="/icons/find-job-icon.svg" width={36} height={36} />
+          <img src="/images/find-job-icon.png" width={36} height={36} />
           <span>{title}</span>
         </QuickJobTitle>
 
