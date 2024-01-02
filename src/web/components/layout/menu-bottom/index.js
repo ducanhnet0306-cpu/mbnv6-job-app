@@ -9,6 +9,9 @@ import { commonServices, jobServices, locationServices } from '@/services';
 import { Constant, Resources } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
+import { toastUnimplementFeature } from '@/utils/common';
+
+const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 const MenuBottom = ({ menuConfig, config }) => {
   const router = useRouter();
@@ -80,6 +83,11 @@ const MenuBottom = ({ menuConfig, config }) => {
   };
 
   const onClickMenuItem = item => {
+    if (item.code === Constant.menu.code.chat && !allowChat) {
+      toastUnimplementFeature();
+      return;
+    }
+
     if (item.is_auth && item.is_anonymous === false && !authorized) {
       router.push(Resources.mbnPages.login(item.url));
     } else {
