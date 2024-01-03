@@ -54,7 +54,8 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
     const resp = await classifiedServices.getSpecials({
       offset: specialJobItems.length,
       limit: isMobile ? limitMobile : limitPC,
-      category_id: Constant.catId
+      category_id: Constant.catId,
+      page_type: 'home'
     });
     if (resp.success) {
       setSpecialJobs({
