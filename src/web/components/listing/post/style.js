@@ -560,6 +560,7 @@ const SpecialJobItemWrapper = styled.div`
   border: solid 1px var(--gray30);
   overflow: hidden;
   display: flex;
+  align-items: center;
   gap: 16px;
   height: 136px;
 
@@ -643,9 +644,8 @@ const SpecialJobDescription = styled.div`
   flex-direction: column;
   gap: 8px;
   padding-right: 12px;
-  margin: 6px 0;
   max-width: 459px;
-  flex: 1;
+  width: 100%;
 
   ${device.down.lg`
     padding: 0 12px;
@@ -655,9 +655,9 @@ const SpecialJobDescription = styled.div`
 `;
 
 const SpecialJobTitle = styled(Link)`
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 27px;
   color: #000;
   overflow: hidden;
   white-space: nowrap;
@@ -669,6 +669,16 @@ const SpecialJobTitle = styled(Link)`
   &:hover {
     text-decoration: underline;
   }
+`;
+
+const ShrinkSpecialJobTitle = styled.span`
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+  color: #000;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 `;
 
 const SpecialJobCompany = styled.div`
@@ -991,14 +1001,7 @@ export const ShrinkSpecialJobItem = ({
             )}
           </SpecialJobCompany>
 
-          <SpecialJobTitle
-            href={item.url}
-            target="_blank"
-            onMouseOver={() => setHasHoverEffect(false)}
-            onMouseLeave={() => setHasHoverEffect(true)}
-          >
-            {item.title}
-          </SpecialJobTitle>
+          <ShrinkSpecialJobTitle>{item.title}</ShrinkSpecialJobTitle>
 
           <SpecialJobSalary>
             <span className="salary" onClick={() => onClick(item)}>
