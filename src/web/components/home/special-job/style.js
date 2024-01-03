@@ -188,9 +188,9 @@ const Content = styled.div`
 `;
 
 const JobTitle = styled.div`
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 24px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -203,9 +203,6 @@ const JobTitle = styled.div`
   }
 
   ${device.down.lg`
-    font-size: 14px;
-    line-height: 21px;
-
     a::after {
       inset: 0; 
     }
@@ -235,10 +232,9 @@ const JobCompany = styled.div`
 `;
 
 const Salary = styled.span`
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: #084ab9;
+  font-size: 16px;
+  line-height: 24px;
+  color: #bf1d28;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

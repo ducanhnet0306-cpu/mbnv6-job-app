@@ -85,10 +85,6 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
                     <span>{title}</span>
                     <img src="/icons/special-job.svg" width={24} height={24} />
                   </SpecialJobTitle>
-
-                  <span className="sub-title">
-                    Tin đăng có tỉ lệ tìm được việc cao
-                  </span>
                 </SpecialJobTitleWrapper>
 
                 <SpecialJobList>
