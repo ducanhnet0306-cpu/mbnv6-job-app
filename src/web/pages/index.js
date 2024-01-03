@@ -97,7 +97,6 @@ const Home = props => {
 
       <LatestJob
         title="Việc làm mới nhất"
-        subTitle="Tin đăng có tỉ lệ tìm được việc cao"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
         categoryConfig={categoryConfig}

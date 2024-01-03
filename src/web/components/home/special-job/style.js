@@ -120,7 +120,12 @@ const JobCardWrapper = styled.div`
   border-radius: 8px;
   border: solid 1px #ecedef;
   position: relative;
-  box-shadow: 0px 4px 8px 0px #00000029;
+  box-shadow: 0px 1px 8px 0px #00000029;
+  transition: all 0.25s ease-out;
+
+  &:hover {
+    box-shadow: 0px 1px 8px 0px #262de629;
+  }
 
   ${device.down.lg`
     height: 371px;
@@ -194,6 +199,11 @@ const JobTitle = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: all 0.25s ease-out;
+
+  :hover {
+    color: #084ab9;
+  }
 
   a::after {
     content: '';

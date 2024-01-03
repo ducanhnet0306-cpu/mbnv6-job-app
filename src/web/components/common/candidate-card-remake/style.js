@@ -9,6 +9,7 @@ export const CandidateCardWrapper = styled.div`
   border-radius: 8px;
   position: relative;
   margin-top: 28px;
+  transition: all 0.25s ease-out;
 
   &:hover {
     box-shadow: 0px 1px 8px 0px #00000029;
