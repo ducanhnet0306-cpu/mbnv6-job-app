@@ -91,6 +91,8 @@ const BgrColor = {
   jobseeker: '#084AB9'
 };
 
+const maxBadge = 99;
+
 /* Header Components */
 export const MenuMobileItem = ({
   item,
@@ -106,7 +108,9 @@ export const MenuMobileItem = ({
     <MenuMobileItemWrapper onClick={() => onClickMenuItem(item)}>
       <MenuIconWrapper bgColor={BgrColor[item.code]}>
         <MenuIcon alt="" src={item.icon_url} />
-        {badgeCount > 0 && badgeCount <= 99 && <NotiNum>{badgeCount}</NotiNum>}
+        {badgeCount > 0 && (
+          <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
+        )}
       </MenuIconWrapper>
 
       <span className="title">{item.name}</span>
