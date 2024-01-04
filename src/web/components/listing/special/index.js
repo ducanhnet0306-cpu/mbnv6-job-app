@@ -3,6 +3,7 @@ import { useAppContext } from '@/context';
 import { SpecialWrapper } from './style';
 import { Fragment } from 'react';
 import { ShrinkSpecialJobItem, SpecialJobItemPC } from './pc-item';
+import { SpecialJobItemMobile } from './mobile-item';
 
 const SpecialJob = ({
   specials,
@@ -29,7 +30,12 @@ const SpecialJob = ({
               {specials.map(item => (
                 <Fragment key={item.id}>
                   {isMobile ? (
-                    <div>mobile item</div>
+                    <SpecialJobItemMobile
+                      item={{ ...item }}
+                      jobConfig={jobConfig}
+                      onTrackingGA={onTrackingGA}
+                      onClick={onClick}
+                    />
                   ) : showDetail ? (
                     <ShrinkSpecialJobItem
                       item={{ ...item }}

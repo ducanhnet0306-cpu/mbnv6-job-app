@@ -96,10 +96,6 @@ const ItemWrapper = styled.div`
   gap: 16px;
   height: 136px;
 
-  .quick-view {
-    display: none;
-  }
-
   &:hover {
     cursor: pointer;
     box-shadow: 0px 4px 8px 0px #00000029;
@@ -211,7 +207,7 @@ const Salary = styled.span`
   font-size: 15px;
   font-weight: 400;
   line-height: 23px;
-  color: #d14200;
+  color: #bf1d28;
 
   &::after {
     position: absolute;
@@ -225,7 +221,7 @@ const ShrinkSalary = styled.span`
   font-size: 15px;
   font-weight: 400;
   line-height: 23px;
-  color: #d14200;
+  color: #bf1d28;
 
   &::after {
     position: absolute;
@@ -264,7 +260,7 @@ const LocationAndTimeItem = styled.div`
   }
 `;
 
-const SpecialJobFavoriteIconWrapper = styled.div`
+const FavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 20;
   margin-left: auto;
@@ -334,12 +330,12 @@ export const ShrinkSpecialJobItem = ({
             <TitleWrapper>
               <ShrinkTitle>{item.title}</ShrinkTitle>
 
-              <SpecialJobFavoriteIconWrapper
+              <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
                 onMouseLeave={() => setHasHoverEffect(true)}
               >
                 <FavoriteClassifiedIcon id={item.id} />
-              </SpecialJobFavoriteIconWrapper>
+              </FavoriteIconWrapper>
             </TitleWrapper>
 
             <ShrinkSalary onClick={() => onClick(item)}>
@@ -400,7 +396,7 @@ export const ShrinkSpecialJobItem = ({
 const DefaultCoverWrapper = styled.div`
   width: 100%;
   height: 100%;
-  padding: 8px 12px;
+  padding: 12px;
   background-color: ${props => props.bgColor};
   color: #fff;
   display: flex;
@@ -415,7 +411,7 @@ const DefaultCoverWrapper = styled.div`
 
   .company {
     font-size: 10px;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 15px;
   }
 
@@ -528,12 +524,12 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             {item.title}
           </Title>
 
-          <SpecialJobFavoriteIconWrapper
+          <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
           >
             <FavoriteClassifiedIcon id={item.id} />
-          </SpecialJobFavoriteIconWrapper>
+          </FavoriteIconWrapper>
         </TitleWrapper>
 
         <ExtraWrapper>
