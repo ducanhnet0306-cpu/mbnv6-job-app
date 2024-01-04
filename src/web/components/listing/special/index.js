@@ -1,4 +1,3 @@
-import { SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
 import { SpecialWrapper } from './style';
 import { Fragment } from 'react';
@@ -56,10 +55,6 @@ const SpecialJob = ({
               ))}
             </>
           </SpecialWrapper>
-
-          {isMobile && (
-            <SplitLine heightDesktop={0} heightMobile={8} bgrcolor="#f5f7f9" />
-          )}
         </>
       )}
     </>
