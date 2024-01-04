@@ -13,10 +13,6 @@ const ShrinkItemWrapper = styled.div`
   position: relative;
   background-color: #fff;
 
-  .quick-view {
-    display: none;
-  }
-
   &.active {
     border: solid 1px var(--default);
   }
@@ -27,8 +23,8 @@ const ShrinkItemWrapper = styled.div`
   }
 
   &.has-hover-effect:hover {
-    .quick-view {
-      display: block;
+    .classified-title {
+      color: var(--default);
     }
   }
 `;
@@ -102,8 +98,12 @@ const ItemWrapper = styled.div`
   }
 
   &.has-hover-effect:hover {
+    .salary {
+      display: none;
+    }
+
     .quick-view {
-      display: block;
+      transform: translateX(0) !important;
     }
   }
 `;
@@ -203,6 +203,13 @@ const Company = styled.div`
     max-width: 332px;
     text-overflow: ellipsis;
   }
+
+  &::after {
+    position: absolute;
+    z-index: 10;
+    content: '';
+    inset: -1px;
+  }
 `;
 
 const Salary = styled.span`
@@ -212,13 +219,6 @@ const Salary = styled.span`
   font-weight: 400;
   line-height: 23px;
   color: #bf1d28;
-
-  &::after {
-    position: absolute;
-    z-index: 10;
-    content: '';
-    inset: -1px;
-  }
 `;
 
 const ShrinkSalary = styled.span`
@@ -238,6 +238,7 @@ const ShrinkSalary = styled.span`
 const ExtraWrapper = styled.div`
   display: flex;
   gap: 24px;
+  position: relative;
 `;
 
 const LocationAndTimeItem = styled.div`
@@ -332,7 +333,9 @@ export const ShrinkSpecialJobItem = ({
 
           <ShrinkMainContent>
             <TitleWrapper>
-              <ShrinkTitle>{item.title}</ShrinkTitle>
+              <ShrinkTitle className="classified-title">
+                {item.title}
+              </ShrinkTitle>
 
               <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
@@ -419,7 +422,7 @@ const DefaultCoverWrapper = styled.div`
     line-height: 15px;
   }
 
-  .salary {
+  .cover-salary {
     margin-top: auto;
     font-size: 16px;
     font-weight: 700;
@@ -440,7 +443,7 @@ const DefaultCover = ({ item, jobConfig, bgColor }) => {
       {item.company_name && (
         <span className="company">{item.company_name}</span>
       )}
-      <span className="salary">{item.price_display}</span>
+      <span className="cover-salary">{item.price_display}</span>
     </DefaultCoverWrapper>
   );
 };
@@ -465,6 +468,32 @@ const ActiveRectangle = styled.div`
   border-top: 5px solid transparent;
   border-left: 10px solid var(--default);
   border-bottom: 5px solid transparent;
+`;
+
+const QuickViewWrapper = styled.div`
+  margin-left: auto;
+  transform: translateX(150%);
+  transition: transform 0.5s;
+  position: absolute;
+  right: 0;
+
+  > button {
+    height: 36px;
+    width: 132px;
+    border-radius: 4px;
+    border: solid 1px var(--default);
+    padding: 8px 0;
+    color: var(--default);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    span {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 14px;
+    }
+  }
 `;
 
 export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
@@ -500,7 +529,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
       </CoverContainer>
 
       <Description>
-        <Company>
+        <Company onClick={() => onClick(item)}>
           {item.company_name ? (
             <>
               {company_image && (
@@ -553,7 +582,19 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             </div>
           </LocationAndTimeItem>
 
-          <Salary onClick={() => onClick(item)}>{item.price_display}</Salary>
+          <Salary className="salary">{item.price_display}</Salary>
+
+          <QuickViewWrapper className="quick-view">
+            <button>
+              <span>Xem nhanh</span>
+              <img
+                alt="quick view"
+                src="/icons/quick-view.svg"
+                width={20}
+                height={20}
+              />
+            </button>
+          </QuickViewWrapper>
         </ExtraWrapper>
       </Description>
     </ItemWrapper>
