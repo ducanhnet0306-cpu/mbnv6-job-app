@@ -127,7 +127,7 @@ const JobItemUrgentBadge = styled.div`
   background-repeat: no-repeat;
 `;
 
-const JobItemTitle = styled(Link)`
+const JobItemTitle = styled.div`
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
@@ -138,9 +138,13 @@ const JobItemTitle = styled(Link)`
   text-overflow: ellipsis;
 
   position: relative;
-  z-index: 15;
 
-  &:hover {
+  span {
+    position: relative;
+    z-index: 15;
+  }
+
+  a:hover {
     text-decoration: underline;
   }
 
@@ -308,12 +312,12 @@ export const JobItem = ({
 
         <JobItemDescription>
           <JobItemTitle
-            href={item.url}
-            target="_blank"
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
           >
-            {item.title}
+            <Link href={item.url} target="_blank">
+              <span>{item.title}</span>
+            </Link>
           </JobItemTitle>
 
           <JobItemSalary
