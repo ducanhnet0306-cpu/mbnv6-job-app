@@ -56,7 +56,8 @@ export const ModalDetail = ({
   onApply,
   onChat,
   categoryConfig,
-  loadingApply
+  loadingApply,
+  openApply
 }) => {
   const {
     state: {
@@ -392,7 +393,7 @@ export const ModalDetail = ({
     <>
       <Popup
         zIndex={300}
-        closeWhenClickOutside={false}
+        closeWhenClickOutside={!openApply}
         type={PopupType.subModal}
         onClose={onClose}
         open={open}

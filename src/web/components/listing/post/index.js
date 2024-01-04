@@ -302,6 +302,7 @@ const ListingPosting = ({
           onChat={onClickChat}
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
+          openApply={openApply}
         />
       )}
 
