@@ -97,7 +97,6 @@ const Home = props => {
 
       <LatestJob
         title="Việc làm mới nhất"
-        subTitle="Tin đăng có tỉ lệ tìm được việc cao"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
         categoryConfig={categoryConfig}
@@ -170,7 +169,8 @@ Home.getInitialProps = async () => {
   const specialJobTask = getApiResp(classifiedServices.getSpecials, {
     offset: 0,
     limit: 6,
-    category_id: Constant.catId
+    category_id: Constant.catId,
+    page_type: 'home'
   });
   const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {
     offset: 0,

@@ -7,13 +7,16 @@ export const JobCardHomeWrapper = styled.div`
   width: calc(33.33% - 16px);
   height: 149px;
   padding: 16px;
-  border: solid 1px #dadcdf;
+  border: solid 1px ${props => (props.isUrgent ? '#23A95D' : '#dadcdf')};
   border-radius: 4px;
   position: relative;
-  background-color: var(--state-white);
+  background-color: ${props =>
+    props.isUrgent ? '#F2FBF6' : 'var(--state-white)'};
+  box-shadow: 0px 1px 8px 0px #00000014;
+  transition: all 0.25s ease-out;
 
   &:hover {
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
+    box-shadow: 0px 1px 16px 0px #262de629;
   }
 
   ${device.down.lg`
@@ -25,7 +28,7 @@ export const JobCardHomeWrapper = styled.div`
     &:hover {
       box-shadow: none;
     }
-  `}
+  `};
 `;
 
 export const CoverWrapper = styled.div`
@@ -36,6 +39,7 @@ export const CoverWrapper = styled.div`
 
   img {
     border-radius: 50%;
+    border: 1px solid #ecedef;
   }
 
   span {
@@ -46,7 +50,7 @@ export const CoverWrapper = styled.div`
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    width: 100%;
+    width: ${props => (props.isUrgent ? 'calc(100% - 110px)' : '100%')};
   }
 `;
 
@@ -55,6 +59,7 @@ export const DesktopWrapper = styled.div`
   flex-direction: column;
   width: 100%;
   gap: 8px;
+  position: relative;
 `;
 
 export const Content = styled.div`
@@ -84,6 +89,11 @@ export const JobHomeTitle = styled.span`
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 100%;
+  transition: all 0.25s ease-out;
+
+  :hover {
+    color: #02296a;
+  }
 
   a::after {
     content: '';
@@ -115,7 +125,7 @@ export const Salary = styled.span`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: #d14200;
+  color: ${props => (props.isUrgent ? '#187741' : '#d14200')};
 `;
 
 export const JobItemExtra = styled.div`
@@ -176,4 +186,15 @@ export const Title = styled.div`
   font-weight: 400;
   line-height: 21px;
   color: ${props => (props.isRead ? '#078959' : '#BF1D28')};
+`;
+
+export const TitleUrgent = styled.div`
+  position: absolute;
+  top: -16px;
+  right: -16px;
+
+  ${device.down.md`
+    top: -12px;
+    right: -12px;
+  `}
 `;

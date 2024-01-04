@@ -64,7 +64,7 @@ const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
             <LatestJobTitle>
               <span>{title}</span> <img src="/icons/lightning.svg" />
             </LatestJobTitle>
-            <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>
+            {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
           </LatestJobTitleWrapper>
 
           {!isMobile && <LineHR />}

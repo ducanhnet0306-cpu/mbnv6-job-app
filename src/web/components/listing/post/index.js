@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   JobListWrapper,
   JobItem,
@@ -6,14 +6,9 @@ import {
   SortByWrapper,
   SortByRadioWrapper,
   Radio,
-  JobContainer,
-  SpecialJobWrapper,
-  SpecialJobItem,
   ViewMoreWrapper,
   JobListingContainer,
   JobListing,
-  ShrinkSpecialJobItem,
-  SpecialWrapper,
   SilimarList
 } from './style';
 import { SplitLine } from '@/components/common';
@@ -28,62 +23,7 @@ import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
-
-const SpecialJob = ({
-  specials,
-  jobConfig,
-  onTrackingGA,
-  onClick,
-  showDetail,
-  activeItem,
-  categoryConfig,
-  isSpecial
-}) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
-  return (
-    <>
-      {specials?.length > 0 && (
-        <>
-          <SpecialWrapper>
-            <>
-              {specials.map((item, index) => (
-                <Fragment key={item.id}>
-                  {!isMobile && showDetail ? (
-                    <ShrinkSpecialJobItem
-                      item={{ ...item }}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                      isActive={
-                        item.id === activeItem?.id && isSpecial ? true : false
-                      }
-                      categoryConfig={categoryConfig}
-                    />
-                  ) : (
-                    <SpecialJobItem
-                      item={{ ...item }}
-                      jobConfig={jobConfig}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                    />
-                  )}
-                </Fragment>
-              ))}
-            </>
-          </SpecialWrapper>
-
-          {isMobile && (
-            <SplitLine heightDesktop={0} heightMobile={8} bgrcolor="#f5f7f9" />
-          )}
-        </>
-      )}
-    </>
-  );
-};
+import SpecialJob from '../special';
 
 const Similar = ({ similars = [], onClickJob, detail }) => {
   const showSimilar = similars.length > 0;

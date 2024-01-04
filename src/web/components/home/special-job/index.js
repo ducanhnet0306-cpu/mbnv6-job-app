@@ -54,7 +54,8 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
     const resp = await classifiedServices.getSpecials({
       offset: specialJobItems.length,
       limit: isMobile ? limitMobile : limitPC,
-      category_id: Constant.catId
+      category_id: Constant.catId,
+      page_type: 'home'
     });
     if (resp.success) {
       setSpecialJobs({
@@ -85,10 +86,6 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
                     <span>{title}</span>
                     <img src="/icons/special-job.svg" width={24} height={24} />
                   </SpecialJobTitle>
-
-                  <span className="sub-title">
-                    Tin đăng có tỉ lệ tìm được việc cao
-                  </span>
                 </SpecialJobTitleWrapper>
 
                 <SpecialJobList>

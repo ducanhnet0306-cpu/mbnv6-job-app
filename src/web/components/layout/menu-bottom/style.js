@@ -81,7 +81,7 @@ const NotiNum = styled.div`
   line-height: 15px;
   font-weight: 700;
 
-  padding: 0.5px 4px;
+  padding: 0px 4px;
   background-color: #d93843;
   border-radius: 8px;
 `;
@@ -90,6 +90,8 @@ const BgrColor = {
   employer: '#23A95D',
   jobseeker: '#084AB9'
 };
+
+const maxBadge = 99;
 
 /* Header Components */
 export const MenuMobileItem = ({
@@ -106,7 +108,9 @@ export const MenuMobileItem = ({
     <MenuMobileItemWrapper onClick={() => onClickMenuItem(item)}>
       <MenuIconWrapper bgColor={BgrColor[item.code]}>
         <MenuIcon alt="" src={item.icon_url} />
-        {badgeCount > 0 && <NotiNum>{badgeCount}</NotiNum>}
+        {badgeCount > 0 && (
+          <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
+        )}
       </MenuIconWrapper>
 
       <span className="title">{item.name}</span>

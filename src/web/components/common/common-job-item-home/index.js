@@ -11,7 +11,8 @@ import {
   JobItemExtra,
   Location,
   RecruiterName,
-  Salary
+  Salary,
+  TitleUrgent
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 
@@ -38,9 +39,15 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
     <JobCardHomeWrapper
       className="job-item"
       onClick={() => onTrackingGA(item, post_listing)}
+      isUrgent={item.is_urgent}
     >
       <DesktopWrapper>
-        <CoverWrapper>
+        {item.is_urgent && (
+          <TitleUrgent>
+            <img src="/images/urgent.png" />
+          </TitleUrgent>
+        )}
+        <CoverWrapper isUrgent={item.is_urgent}>
           {item.company_name ? (
             <>
               {item.company_image && (
@@ -64,7 +71,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
                 )}
                 <span>{item.recruiter_name}</span>
               </RecruiterName> */}
-            <Salary>
+            <Salary isUrgent={item.is_urgent}>
               {item.price_display ? item.price_display : 'Thỏa thuận'}
             </Salary>
           </JobHomeOverview>

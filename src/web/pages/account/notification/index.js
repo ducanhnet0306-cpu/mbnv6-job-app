@@ -5,6 +5,8 @@ import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import Meta from '@/components/common/seo/meta';
 import { LineHR } from '@/components/common';
+import { useRouter } from 'next/router';
+import { useAppContext } from '@/context';
 
 const PageContainter = styled.div`
   width: 100%;
@@ -18,7 +20,7 @@ const PageContainter = styled.div`
 
   ${device.down.md`
     margin: 0px;
-    height: calc(100vh - 74px);
+    height: 100vh;
     overflow: auto;
   `}
 `;
@@ -27,7 +29,8 @@ const PageHeader = styled.div`
   height: 50px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  padding: 0 12px;
 
   h3 {
     font-size: 18px;
@@ -38,12 +41,29 @@ const PageHeader = styled.div`
 `;
 
 const NotificationPage = () => {
+  const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   return (
     <>
       <Meta title="Thông báo" />
       <PageContainter>
         <PageHeader>
+          {isMobile ? (
+            <img
+              className="icon"
+              onClick={() => router.back()}
+              src="/icons/chevron-left.svg"
+            />
+          ) : (
+            <div></div>
+          )}
+
           <h3>Thông báo</h3>
+          <div></div>
         </PageHeader>
         <LineHR />
 
@@ -69,7 +89,7 @@ NotificationPage.config = {
   mobile: {
     header: {
       main: false,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: false,

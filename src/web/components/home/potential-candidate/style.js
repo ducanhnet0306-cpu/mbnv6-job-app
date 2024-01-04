@@ -39,11 +39,12 @@ export const PotentialCandidateListWrapper = styled.div`
 `;
 
 export const PotentialCandidateTitle = styled.h2`
-  padding: 0 16px;
+  padding: 0 24px;
   display: flex;
   gap: 12px;
   align-items: center;
   font-size: 24px;
+  font-weight: 700;
   line-height: 32px;
 
   ${device.down.lg`
@@ -57,7 +58,7 @@ export const PotentialCandidateList = styled.div`
   display: flex;
   flex-flow: row wrap;
   gap: 16px;
-  padding: 0 8px 0 24px;
+  padding: 0 8px 0 16px;
 
   ${device.down.lg`
     padding: 0 16px;
