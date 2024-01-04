@@ -193,6 +193,10 @@ const Company = styled.div`
   color: var(--gray70);
   height: 32px;
 
+  img {
+    border: solid 1px #ecedef;
+  }
+
   span {
     overflow: hidden;
     white-space: nowrap;

@@ -77,7 +77,6 @@ const DefaultCoverWrapper = styled.div`
 `;
 
 const DefaultCover = ({ item, jobConfig, bgColor }) => {
-  console.log('item :>> ', item);
   const getJobNames = (job_types = []) =>
     job_types.map(id => getJobName(id)).join(', ');
 
@@ -111,6 +110,10 @@ const Company = styled.div`
   line-height: 18px;
   color: var(--gray70);
   height: 36px;
+
+  img {
+    border: solid 1px #ecedef;
+  }
 
   span {
     overflow: hidden;

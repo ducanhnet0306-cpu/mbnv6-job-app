@@ -24,6 +24,8 @@ import JobApply from '@/components/job-apply';
 import { getDetailListingGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
 import SpecialJob from '../special';
+import { JobItemPC } from '../job-item/pc-item';
+import { JobItemMobile } from '../job-item/mobile-item';
 
 const Similar = ({ similars = [], onClickJob, detail }) => {
   const showSimilar = similars.length > 0;
@@ -239,18 +241,27 @@ const ListingPosting = ({
 
         {classifieds.length > 0 && (
           <JobListWrapper>
-            {classifieds?.map(item => (
-              <JobItem
-                key={item.id}
-                item={item}
-                isUrgent={item.is_urgent}
-                onClick={onClickJob}
-                post_listing={Constant.ga.post_list_name.listing}
-                isActive={
-                  item.id === detail?.id && !isDetailSpecial ? true : false
-                }
-              />
-            ))}
+            {isMobile
+              ? classifieds?.map(item => (
+                  <JobItemMobile
+                    key={item.id}
+                    item={item}
+                    isUrgent={item.is_urgent}
+                    onClick={onClickJob}
+                    post_listing={Constant.ga.post_list_name.listing}
+                  />
+                ))
+              : classifieds?.map(item => (
+                  <JobItemPC
+                    key={item.id}
+                    item={item}
+                    isUrgent={item.is_urgent}
+                    onClick={onClickJob}
+                    post_listing={Constant.ga.post_list_name.listing}
+                    isActive={item.id === detail?.id && !isDetailSpecial}
+                    showDetail={!!detail}
+                  />
+                ))}
 
             {nextTotal > 0 && (
               <ViewMoreWrapper>
