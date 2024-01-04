@@ -1,7 +1,6 @@
 import { Container, LineHR } from '@/components/common';
 import {
   PotentialCandidateListWrapper,
-  PotentialCandidateItem,
   PotentialCandidateList,
   PotentialCandidateTitle,
   PotentialCandidateWrapper
@@ -12,6 +11,7 @@ import { Resources } from '@/resources';
 import { ViewMoreButton } from '@/components/common/form';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
+import CandidateCard from '@/components/common/candidate-card-remake';
 
 const limitMobile = 6;
 
@@ -67,7 +67,7 @@ const PotentialCandidate = ({
 
           <PotentialCandidateList>
             {potentialCandidateItems?.map(item => (
-              <PotentialCandidateItem
+              <CandidateCard
                 key={item.user_id}
                 item={{ ...item }}
                 citiesConfig={citiesConfig}
