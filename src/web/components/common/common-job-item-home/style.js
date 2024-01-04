@@ -39,6 +39,7 @@ export const CoverWrapper = styled.div`
 
   img {
     border-radius: 50%;
+    border: 1px solid #ecedef;
   }
 
   span {
