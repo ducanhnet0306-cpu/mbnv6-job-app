@@ -1,4 +1,5 @@
 import { device } from '@/styles/break-points';
+import Link from 'next/link';
 import styled from 'styled-components';
 
 export const SidebarDetailWrapper = styled.div`
@@ -55,18 +56,22 @@ export const DetailCompany = styled.div`
   }
 `;
 
-export const DetailTitle = styled.h3`
-  font-size: 14px;
+export const DetailTitle = styled(Link)`
+  font-size: 18px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 27px;
   color: #000;
+
+  &:hover {
+    text-decoration: underline;
+  }
 `;
 
 export const DetailSalary = styled.div`
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 23px;
-  color: var(--default);
+  line-height: 24px;
+  color: #bf1d28;
 `;
 
 export const Loading = styled.div`

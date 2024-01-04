@@ -55,9 +55,9 @@ export const CloseButton = styled.button`
 `;
 
 export const DetailTitle = styled.h3`
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 24px;
   color: #000;
 `;
 
@@ -65,7 +65,7 @@ export const DetailSalary = styled.div`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: var(--default);
+  color: #bf1d28;
 `;
 
 export const Loading = styled.div`

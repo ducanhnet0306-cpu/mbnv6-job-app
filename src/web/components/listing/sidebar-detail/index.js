@@ -200,7 +200,11 @@ export const SidebarDetail = ({
           </button>
         </DetailCompany>
 
-        <DetailTitle>{detail.title}</DetailTitle>
+        <div>
+          <DetailTitle href={detail.url} target="_blank">
+            {detail.title}
+          </DetailTitle>
+        </div>
         <DetailSalary>{detail.price_display}</DetailSalary>
 
         <TimeAndLocation>
