@@ -27,6 +27,7 @@ export const DetailCompany = styled.div`
   align-items: center;
 
   img.avatar {
+    border: solid 1px #ecedef;
     border-radius: 50%;
   }
 

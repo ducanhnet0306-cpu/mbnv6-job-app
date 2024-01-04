@@ -24,6 +24,7 @@ export const DetailCompany = styled.div`
   max-width: calc(100% - 28px);
 
   img.avatar {
+    border: solid 1px #ecedef;
     border-radius: 50%;
   }
 
