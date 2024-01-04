@@ -16,7 +16,7 @@ export const dataContentCreateJobseekerHome = [
   },
   {
     id: 4,
-    imgUrl: '/icons/create-jobseeker-home/create-jobseeker-home-icon-3.svg',
+    imgUrl: '/icons/create-jobseeker-home/create-jobseeker-home-icon-4.svg',
     title: 'Ứng tuyển đi làm ngay'
   }
 ];
