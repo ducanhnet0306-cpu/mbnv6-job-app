@@ -34,10 +34,6 @@ export const ContentPopup = ({ show, setActive, setShowCopyAlert }) => {
     if (isBrowser) {
       setUrlToShare(location.href);
     }
-
-    if (show) {
-      ZaloSocialSDK?.reload();
-    }
   }, [show]);
 
   const onShareFacebook = () => {
@@ -73,7 +69,12 @@ export const ContentPopup = ({ show, setActive, setShowCopyAlert }) => {
 
   return (
     <>
-      <Script id="zalo-jssdk" src="https://sp.zalo.me/plugins/sdk.js" />
+      <Script
+        id="zalo-jssdk"
+        src="https://sp.zalo.me/plugins/sdk.js"
+        onReady={() => ZaloSocialSDK.reload()}
+      />
+
       <BackDrop className={getBackdropClass()} />
 
       <ShareMethodWrapper ref={shareListRef} show={show}>
