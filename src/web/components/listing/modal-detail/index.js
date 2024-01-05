@@ -18,7 +18,8 @@ import {
   CloseButton,
   CreatorWrapper,
   NoteService,
-  DetailBodyMain
+  DetailBodyMain,
+  ParameterIcon
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -288,6 +289,7 @@ export const ModalDetail = ({
             <ParameterList>
               {params?.map((item, index) => (
                 <ParameterItem key={index}>
+                  <ParameterIcon position={item.pos} />
                   <span className="label">{item.label}</span>
                   <span className="value">{item.value}</span>
                 </ParameterItem>

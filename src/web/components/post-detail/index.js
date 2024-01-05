@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Container } from '../common';
+import { Container, SplitLine } from '../common';
 import ImageSlide from './image-slide';
 import PostSidebar from './post-sidebar';
 import {
@@ -23,14 +23,10 @@ import {
   DetailBlock,
   DetailCompany,
   JobHeaderInfo,
-  JobBodyMain
+  JobBodyMain,
+  ParameterIcon
 } from './style';
-import {
-  copyPhone,
-  formatDate,
-  toVnDate,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { copyPhone, formatDate, toastUnimplementFeature } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
 import { useAppContext } from '@/context';
 import {
@@ -311,6 +307,8 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
 
+          <SplitLine heightDesktop={16} />
+
           <JobBodyWrapper>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
             {detail.message && (
@@ -349,6 +347,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <ParameterList>
                     {leftParams?.map((item, index) => (
                       <ParameterItem key={index}>
+                        <ParameterIcon position={item.pos} />
                         <span className="label">{item.label}</span>
                         <span className="value">{item.value}</span>
                       </ParameterItem>
@@ -358,6 +357,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <ParameterList>
                     {rightParams?.map((item, index) => (
                       <ParameterItem key={index}>
+                        <ParameterIcon position={item.pos} />
                         <span className="label">{item.label}</span>
                         <span className="value">{item.value}</span>
                       </ParameterItem>

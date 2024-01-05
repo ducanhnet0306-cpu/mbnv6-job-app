@@ -21,12 +21,7 @@ import {
 } from './style';
 import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
-import {
-  copyPhone,
-  formatDate,
-  toVnDate,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { copyPhone, formatDate, toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';

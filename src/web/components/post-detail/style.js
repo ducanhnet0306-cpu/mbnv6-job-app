@@ -507,7 +507,7 @@ export const ParameterWrapper = styled.div`
 export const ParameterListWrapper = styled.div`
   display: flex;
   flex-flow: row wrap;
-  gap: 12px 16px;
+  gap: 24px 16px;
 `;
 
 export const ParameterList = styled.div`
@@ -517,36 +517,39 @@ export const ParameterList = styled.div`
   width: calc(50% - 16px);
 
   ${device.down.lg`
-    gap: 12px;
+    gap: 24px;
     width: 100%;
   `}
 `;
 
 export const ParameterItem = styled.div`
   display: flex;
-  flex-wrap: wrap;
   gap: 4px;
   align-items: center;
 
-  > span {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #000;
 
-    &.label {
-      font-weight: 700;
-      white-space: nowrap;
-      color: #808089;
-
-      &::after {
-        content: ':';
-      }
-    }
-
-    &.value {
-      color: #000;
+  .label {
+    white-space: nowrap;
+    &::after {
+      content: ':';
     }
   }
+`;
+
+export const ParameterIcon = styled.span`
+  width: 24px;
+  height: 24px;
+  scale: 0.8333;
+  background: url('/images/category-desktop.png') center no-repeat;
+  background-position: ${props =>
+    `-${props.position?.x}px -${props.position?.y}px`};
+
+  ${device.down.lg`
+    background-image: url('/images/category-mobile.png');
+  `};
 `;
 
 export const DetailBlock = styled.div`

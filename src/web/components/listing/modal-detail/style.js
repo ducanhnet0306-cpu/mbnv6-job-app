@@ -231,7 +231,7 @@ export const DetailBlock = styled.div`
 export const ParameterList = styled.div`
   display: flex;
   flex-flow: column;
-  gap: 12px;
+  gap: 24px;
 `;
 
 export const ParameterItem = styled.div`
@@ -241,24 +241,27 @@ export const ParameterItem = styled.div`
 
   font-size: 14px;
   line-height: 21px;
+  color: #000;
 
-  span.label {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #808089;
-
-    &:after {
+  .label {
+    white-space: nowrap;
+    &::after {
       content: ':';
     }
   }
+`;
 
-  span.value {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    color: #000;
-  }
+export const ParameterIcon = styled.span`
+  width: 24px;
+  height: 24px;
+  scale: 0.8333;
+  background: url('/images/category-desktop.png') center no-repeat;
+  background-position: ${props =>
+    `-${props.position?.x}px -${props.position?.y}px`};
+
+  ${device.down.lg`
+    background-image: url('/images/category-mobile.png');
+  `};
 `;
 
 export const JobDescription = styled.div`
