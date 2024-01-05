@@ -471,7 +471,8 @@ export const JobCompanyWrapper = styled.div`
     img.avatar {
       width: 64px;
       height: 64px;
-      border-radius: 2px;
+      border-radius: 50%;
+      border: solid 1px #ecedef;
     }
 
     span {
