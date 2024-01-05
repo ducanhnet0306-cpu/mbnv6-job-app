@@ -27,6 +27,12 @@ import { JobItemPC } from '../job-item/pc-item';
 import { JobItemMobile } from '../job-item/mobile-item';
 
 const Similar = ({ similars = [], onClickJob, detail }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
