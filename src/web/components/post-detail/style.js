@@ -233,12 +233,27 @@ export const UserInfoWrapper = styled.div`
 `;
 
 export const SliderWrapper = styled.div`
-  .slick-track {
-    display: flex;
-    gap: 16px;
+  .slick-slider {
+    .slick-arrow {
+      background-color: #fff;
+      opacity: 1;
+    }
 
-    &::before {
-      display: none;
+    .slick-prev {
+      left: 8px;
+    }
+
+    .slick-next {
+      right: 8px;
+    }
+
+    .slick-track {
+      display: flex;
+      gap: 16px;
+
+      &::before {
+        display: none;
+      }
     }
   }
 `;
