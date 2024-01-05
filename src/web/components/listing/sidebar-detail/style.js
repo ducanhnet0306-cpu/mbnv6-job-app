@@ -111,7 +111,7 @@ export const Buttons = styled.div`
   right: 16px;
   bottom: 12px;
 
-  button.default {
+  .default {
     flex: none;
     width: 40px;
     height: 40px;

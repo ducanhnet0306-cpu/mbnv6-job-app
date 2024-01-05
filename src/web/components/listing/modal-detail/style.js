@@ -119,7 +119,7 @@ export const Buttons = styled.div`
       z-index: 100;
     `}
 
-  button.default {
+  .default {
     flex: none;
     width: 40px;
     height: 40px;
@@ -406,7 +406,8 @@ export const CreatorWrapper = styled.div`
     > img {
       width: 64px;
       height: 64px;
-      border-radius: 2px;
+      border: solid 1px #ecedef;
+      border-radius: 50%;
     }
 
     > span {

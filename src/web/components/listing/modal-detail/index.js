@@ -40,6 +40,7 @@ import {
 import { SplitLine } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
+import ShareButton from '@/components/common/share-button';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -247,6 +248,10 @@ export const ModalDetail = ({
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>
+
+          <div className="default">
+            <ShareButton turnOffOverflowWhenClose={false} />
+          </div>
         </Buttons>
 
         <div ref={pinnedRef} />
@@ -349,10 +354,7 @@ export const ModalDetail = ({
               <img alt="save" src="/icons/favorite.svg" />
               <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
             </Button>
-            <Button onClick={onShare} mobileSize="medium">
-              <img alt="share" src="/icons/share-arrow.svg" />
-              <span>Chia sẻ</span>
-            </Button>
+
             <Button onClick={onReport} mobileSize="medium">
               <img alt="report" src="/icons/report.svg" />
               <span>Báo vi phạm</span>

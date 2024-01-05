@@ -16,7 +16,7 @@ import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import Script from 'next/script';
 
-const ShareButton = () => {
+const ShareButton = ({ turnOffOverflowWhenClose }) => {
   const {
     state: {
       common: { isMobile }
@@ -54,7 +54,7 @@ const ShareButton = () => {
   }, [showShareMethod]);
 
   useEffect(() => {
-    if (showShareMethod && isMobile) {
+    if (showShareMethod && isMobile && turnOffOverflowWhenClose) {
       bodyOverflow(true);
       return () => bodyOverflow(false);
     }
@@ -152,6 +152,10 @@ const ShareButton = () => {
       </ShareButtonWrapper>
     </>
   );
+};
+
+ShareButton.defaultProps = {
+  turnOffOverflowWhenClose: true
 };
 
 export default ShareButton;

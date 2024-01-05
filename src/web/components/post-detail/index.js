@@ -420,10 +420,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <img alt="save" src="/icons/favorite.svg" />
                   <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
                 </Button>
-                <Button onClick={onShare} mobileSize="medium">
-                  <img alt="share" src="/icons/share-arrow.svg" />
-                  <span>Chia sẻ</span>
-                </Button>
+
                 <Button onClick={onReport} mobileSize="medium">
                   <img alt="report" src="/icons/report.svg" />
                   <span>Báo vi phạm</span>
