@@ -307,7 +307,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
 
-          <SplitLine heightDesktop={16} />
+          <SplitLine heightDesktop={16} heightMobile={0} />
 
           <JobBodyWrapper>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
