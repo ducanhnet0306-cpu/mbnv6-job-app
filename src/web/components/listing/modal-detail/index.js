@@ -250,7 +250,7 @@ export const ModalDetail = ({
           </a>
 
           <div className="default">
-            <ShareButton turnOffOverflowWhenClose={false} />
+            <ShareButton turnOffOverflowWhenClose={false} detail={detail} />
           </div>
         </Buttons>
 

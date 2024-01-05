@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
   BackDrop,
   ButtonClose,
@@ -8,19 +8,17 @@ import {
   ShareMethodWrapper
 } from './style';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { isBrowser } from '@/utils/common';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import Script from 'next/script';
 
-export const ContentPopup = ({ show, setActive, setShowCopyAlert }) => {
+export const ContentPopup = ({ show, setActive, setShowCopyAlert, detail }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-
-  const [urlToShare, setUrlToShare] = useState('');
+  const urlToShare = `${Resources.url.rootUrl}${detail?.url}`;
 
   const shareListRef = useRef(null);
 
@@ -29,12 +27,6 @@ export const ContentPopup = ({ show, setActive, setShowCopyAlert }) => {
       setActive(false);
     }
   });
-
-  useEffect(() => {
-    if (isBrowser) {
-      setUrlToShare(location.href);
-    }
-  }, [show]);
 
   const onShareFacebook = () => {
     const url = `https://www.facebook.com/sharer.php?u=${urlToShare}`;

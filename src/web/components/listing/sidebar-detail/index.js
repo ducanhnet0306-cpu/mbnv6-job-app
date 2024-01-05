@@ -237,7 +237,7 @@ export const SidebarDetail = ({
           </a>
 
           <div className="default">
-            <ShareButton />
+            <ShareButton detail={detail} />
           </div>
         </Buttons>
       </DetailHeader>

@@ -305,7 +305,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
               </a>
 
               <div className="default">
-                <ShareButton />
+                <ShareButton detail={detail} />
               </div>
             </Buttons>
 

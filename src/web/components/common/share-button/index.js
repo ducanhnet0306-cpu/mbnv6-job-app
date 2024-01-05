@@ -9,7 +9,7 @@ const ContentPopup = dynamic(() =>
   import('components/common/share-button/content-popup')
 );
 
-const ShareButton = ({ turnOffOverflowWhenClose }) => {
+const ShareButton = ({ turnOffOverflowWhenClose, detail }) => {
   const {
     state: {
       common: { isMobile }
@@ -41,6 +41,7 @@ const ShareButton = ({ turnOffOverflowWhenClose }) => {
             show={showShareMethod}
             setActive={setShowShareMethod}
             setShowCopyAlert={setShowCopyAlert}
+            detail={detail}
           />
         )}
 
