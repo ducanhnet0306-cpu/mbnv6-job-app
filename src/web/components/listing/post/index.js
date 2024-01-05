@@ -35,16 +35,27 @@ const Similar = ({ similars = [], onClickJob, detail }) => {
       <h2 className="panel-title">Tin đăng tương tự</h2>
 
       <SilimarList>
-        {similars.map(item => (
-          <JobItem
-            key={item.id}
-            item={item}
-            isUrgent={item.is_urgent}
-            onClick={onClickJob}
-            post_listing={Constant.ga.post_list_name.similar}
-            isActive={item.id === detail?.id}
-          />
-        ))}
+        {isMobile
+          ? similars?.map(item => (
+              <JobItemMobile
+                key={item.id}
+                item={item}
+                isUrgent={item.is_urgent}
+                onClick={onClickJob}
+                post_listing={Constant.ga.post_list_name.similar}
+              />
+            ))
+          : similars?.map(item => (
+              <JobItemPC
+                key={item.id}
+                item={item}
+                isUrgent={item.is_urgent}
+                onClick={onClickJob}
+                post_listing={Constant.ga.post_list_name.similar}
+                isActive={item.id === detail?.id}
+                showDetail={!!detail}
+              />
+            ))}
       </SilimarList>
     </SimilarWrapper>
   );
