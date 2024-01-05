@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   JobListWrapper,
-  JobItem,
   SimilarWrapper,
   SortByWrapper,
   SortByRadioWrapper,

@@ -226,6 +226,16 @@ const GhostButtonBlueColor = styled(StyledButton)`
   background-color: var(--state-white);
 `;
 
+const RoundedButton = styled(StyledButton)`
+  border-radius: 50%;
+  width: 40px !important;
+`;
+
+const BlueRounededButton = styled(RoundedButton)`
+  border-color: var(--default);
+  background-color: #fff;
+`;
+
 export const ButtonVariant = {
   default: 'default',
   outline: 'outline',
@@ -234,7 +244,9 @@ export const ButtonVariant = {
   ghost: 'ghost',
   solidAqua: 'solidAqua',
   ghostBlueColor: 'ghostBlueColor',
-  outlineGray: 'outlineGray'
+  outlineGray: 'outlineGray',
+  rounded: 'rounded',
+  blueRounded: 'blueRouned'
 };
 
 const Buttons = {
@@ -245,12 +257,14 @@ const Buttons = {
   [ButtonVariant.ghost]: GhostButton,
   [ButtonVariant.solidAqua]: SolidAquaButton,
   [ButtonVariant.ghostBlueColor]: GhostButtonBlueColor,
-  [ButtonVariant.outlineGray]: OutlineGrayButton
+  [ButtonVariant.outlineGray]: OutlineGrayButton,
+  [ButtonVariant.rounded]: RoundedButton,
+  [ButtonVariant.blueRounded]: BlueRounededButton
 };
 
 export const Button = props => {
   const { spinner, variant, disabled, size, style } = props;
-  const className = spinner ? 'button-spinner' : '';
+  const className = props.className + (spinner ? ' button-spinner' : '');
   const RenderButton = Buttons[variant];
 
   return (
@@ -300,7 +314,8 @@ Button.propTypes = {
   mobileSize: PropTypes.string,
   onClick: PropTypes.func,
   /** JSX style. */
-  style: PropTypes.object
+  style: PropTypes.object,
+  className: PropTypes.string
 };
 
 Button.defaultProps = {

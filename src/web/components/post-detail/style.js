@@ -281,10 +281,6 @@ const RoundedButton = styled.button`
   `}
 `;
 
-export const ShareButton = styled(RoundedButton)`
-  background-image: url('/icons/share.svg');
-`;
-
 export const LikeButton = styled(RoundedButton)`
   background-image: url('/icons/heart-white.svg');
   background-color: ${props => (props.liked ? '#FF641E' : '#dadcdfb2')};
@@ -310,7 +306,7 @@ export const ImageCount = styled.div`
 export const JobHeaderWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 24px 16px;
   background-color: var(--state-white);
   border-radius: 8px;
   position: relative;
@@ -318,6 +314,7 @@ export const JobHeaderWrapper = styled.div`
   ${device.down.lg`
     border-radius: 0;
     box-shadow: 0px 4px 8px 0px #00000014;
+    padding: 16px;
   `}
 `;
 
@@ -387,9 +384,9 @@ export const Buttons = styled.div`
   display: flex;
   gap: 16px;
   right: 16px;
-  bottom: 16px;
+  bottom: 24px;
 
-  button.default {
+  .default {
     flex: none;
     width: 40px;
     height: 40px;

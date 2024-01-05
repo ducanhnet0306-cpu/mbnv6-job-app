@@ -38,6 +38,7 @@ import { classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 import { Constant, Resources } from '@/resources';
+import ShareButton from '../common/share-button';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -302,6 +303,10 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <img alt="Call" src="/icons/phone.svg" />
                 </button>
               </a>
+
+              <div className="default">
+                <ShareButton />
+              </div>
             </Buttons>
 
             <div ref={pinnedRef} />
