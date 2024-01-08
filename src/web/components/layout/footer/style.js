@@ -107,7 +107,13 @@ const AppAndConnection = () => {
     <>
       <AppAndConnectionList>
         <li>
-          <img src="/images/qr.png" className="img-qr" width={84} height={84} />
+          <img
+            src="/images/qr.png"
+            className="img-qr"
+            width={84}
+            height={84}
+            alt="qr"
+          />
         </li>
 
         <li>
@@ -118,7 +124,12 @@ const AppAndConnection = () => {
               target="_blank"
               aria-label="Tải Muaban.net trên Google Play"
             >
-              <img src="/images/chplay.png" width={123} height={36} />
+              <img
+                src="/images/chplay.png"
+                width={123}
+                height={36}
+                alt="chplay"
+              />
             </Link>
 
             <Link
@@ -127,7 +138,12 @@ const AppAndConnection = () => {
               target="_blank"
               aria-label="Tải Muaban.net trên App Store"
             >
-              <img src="/images/apple-store.png" width={123} height={36} />
+              <img
+                src="/images/apple-store.png"
+                width={123}
+                height={36}
+                alt="apple-store"
+              />
             </Link>
           </ColumnWrapper>
         </li>
@@ -142,7 +158,12 @@ const AppAndConnection = () => {
             rel="nofollow noreferrer"
             target="_blank"
           >
-            <img src="/images/dmca_protected.png" width={124} height={24} />
+            <img
+              src="/images/dmca_protected.png"
+              width={124}
+              height={24}
+              alt="dmca"
+            />
           </a>
         </li>
 
@@ -153,7 +174,7 @@ const AppAndConnection = () => {
             target="_blank"
             aria-label="Bộ Công Thương"
           >
-            <img src="/images/gov.png" width={127} height={49} />
+            <img src="/images/gov.png" width={127} height={49} alt="gov" />
           </Link>
         </li>
       </DMCAAndRegister>
@@ -281,7 +302,7 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang Zalo của Muaban.net"
         >
-          <img src="/images/zalo.png" />
+          <img src="/images/zalo.png" alt="zalo" />
         </Link>
 
         <Link
@@ -290,7 +311,7 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang Youtube của Muaban.net"
         >
-          <img src="/images/youtube.png" />
+          <img src="/images/youtube.png" alt="youtube" />
         </Link>
 
         <Link
@@ -299,12 +320,18 @@ const SocialNetwork = () => (
           target="_blank"
           aria-label="Trang facebook của Muaban.net"
         >
-          <img src="/images/facebook.png" />
+          <img src="/images/facebook.png" alt="facebook" />
         </Link>
       </SocialNetworkList>
     </ColumnWrapper>
 
-    <img src="/images/qr.png" className="img-qr-mobi" width={84} height={84} />
+    <img
+      src="/images/qr.png"
+      className="img-qr-mobi"
+      width={84}
+      height={84}
+      alt="qr"
+    />
   </SocialNetwordWrapper>
 );
 
@@ -345,14 +372,20 @@ export const FooterContent = ({ about, info, help }) => (
     <FooterInfoWrapper>
       <ContactColumnWrapper>
         <ContactColumn>
-          <ColumnTitle>Liên hệ</ColumnTitle>
-          <span>
-            <b>Hotline:</b> 02873001234
-          </span>
-          <span>
-            <b>Email:</b>{' '}
-            <a href="mailto:trogiup@muaban.net">trogiup@muaban.net</a>
-          </span>
+          <li>
+            <ColumnTitle>Liên hệ</ColumnTitle>
+          </li>
+          <li>
+            <span>
+              <b>Hotline:</b> 02873001234
+            </span>
+          </li>
+          <li>
+            <span>
+              <b>Email:</b>{' '}
+              <a href="mailto:trogiup@muaban.net">trogiup@muaban.net</a>
+            </span>
+          </li>
         </ContactColumn>
 
         <SocialNetwork />
