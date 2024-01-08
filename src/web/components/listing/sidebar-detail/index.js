@@ -21,12 +21,7 @@ import {
 } from './style';
 import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
-import {
-  copyPhone,
-  formatDate,
-  toVnDate,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { copyPhone, formatDate, toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';
@@ -36,6 +31,7 @@ import {
   deleteFavoriteClassified
 } from '@/utils/favorites';
 import { Constant } from '@/resources';
+import ShareButton from '@/components/common/share-button';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -200,7 +196,11 @@ export const SidebarDetail = ({
           </button>
         </DetailCompany>
 
-        <DetailTitle>{detail.title}</DetailTitle>
+        <div>
+          <DetailTitle href={detail.url} target="_blank">
+            {detail.title}
+          </DetailTitle>
+        </div>
         <DetailSalary>{detail.price_display}</DetailSalary>
 
         <TimeAndLocation>
@@ -235,6 +235,10 @@ export const SidebarDetail = ({
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>
+
+          <div className="default">
+            <ShareButton detail={detail} />
+          </div>
         </Buttons>
       </DetailHeader>
 
@@ -344,10 +348,7 @@ export const SidebarDetail = ({
               <img alt="save" src="/icons/favorite.svg" />
               <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
             </Button>
-            <Button onClick={onShare} mobileSize="medium">
-              <img alt="share" src="/icons/share-arrow.svg" />
-              <span>Chia sẻ</span>
-            </Button>
+
             <Button onClick={onReport} mobileSize="medium">
               <img alt="report" src="/icons/report.svg" />
               <span>Báo vi phạm</span>

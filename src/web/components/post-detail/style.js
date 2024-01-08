@@ -233,12 +233,27 @@ export const UserInfoWrapper = styled.div`
 `;
 
 export const SliderWrapper = styled.div`
-  .slick-track {
-    display: flex;
-    gap: 16px;
+  .slick-slider {
+    .slick-arrow {
+      background-color: #fff;
+      opacity: 1;
+    }
 
-    &::before {
-      display: none;
+    .slick-prev {
+      left: 8px;
+    }
+
+    .slick-next {
+      right: 8px;
+    }
+
+    .slick-track {
+      display: flex;
+      gap: 16px;
+
+      &::before {
+        display: none;
+      }
     }
   }
 `;
@@ -281,10 +296,6 @@ const RoundedButton = styled.button`
   `}
 `;
 
-export const ShareButton = styled(RoundedButton)`
-  background-image: url('/icons/share.svg');
-`;
-
 export const LikeButton = styled(RoundedButton)`
   background-image: url('/icons/heart-white.svg');
   background-color: ${props => (props.liked ? '#FF641E' : '#dadcdfb2')};
@@ -310,14 +321,15 @@ export const ImageCount = styled.div`
 export const JobHeaderWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 24px 16px;
   background-color: var(--state-white);
-  box-shadow: 0px 4px 8px 0px #00000014;
-  border-radius: 8px 8px 0 0;
+  border-radius: 8px;
   position: relative;
 
   ${device.down.lg`
     border-radius: 0;
+    box-shadow: 0px 4px 8px 0px #00000014;
+    padding: 16px;
   `}
 `;
 
@@ -334,6 +346,7 @@ export const DetailCompany = styled.div`
   max-width: calc(100% - 28px);
 
   img.avatar {
+    border: solid 1px #ecedef;
     border-radius: 50%;
   }
 
@@ -386,9 +399,9 @@ export const Buttons = styled.div`
   display: flex;
   gap: 16px;
   right: 16px;
-  bottom: 16px;
+  bottom: 24px;
 
-  button.default {
+  .default {
     flex: none;
     width: 40px;
     height: 40px;
@@ -424,17 +437,27 @@ export const Buttons = styled.div`
 `;
 
 export const PostTitle = styled.h1`
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 30px;
   color: #000;
+
+  ${device.down.lg`
+    font-size: 15px;
+    line-height: 23px;
+  `}
 `;
 
 export const PostSalary = styled.h2`
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 23px;
-  color: var(--default);
+  line-height: 30px;
+  color: #bf1d28;
+
+  ${device.down.lg`
+    font-size: 15px;
+    line-height: 23px;
+  `}
 `;
 
 export const JobCompanyWrapper = styled.div`
@@ -460,7 +483,8 @@ export const JobCompanyWrapper = styled.div`
     img.avatar {
       width: 64px;
       height: 64px;
-      border-radius: 2px;
+      border-radius: 50%;
+      border: solid 1px #ecedef;
     }
 
     span {
@@ -478,9 +502,11 @@ export const JobBodyWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   background-color: #fff;
+  border-radius: 8px;
 
   ${device.down.lg`
     padding: 16px 16px 24px;
+    border-radius: 0;
   `}
 `;
 
@@ -507,7 +533,7 @@ export const ParameterWrapper = styled.div`
 export const ParameterListWrapper = styled.div`
   display: flex;
   flex-flow: row wrap;
-  gap: 12px 16px;
+  gap: 24px 16px;
 `;
 
 export const ParameterList = styled.div`
@@ -517,36 +543,39 @@ export const ParameterList = styled.div`
   width: calc(50% - 16px);
 
   ${device.down.lg`
-    gap: 12px;
+    gap: 24px;
     width: 100%;
   `}
 `;
 
 export const ParameterItem = styled.div`
   display: flex;
-  flex-wrap: wrap;
   gap: 4px;
   align-items: center;
 
-  > span {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #000;
 
-    &.label {
-      font-weight: 700;
-      white-space: nowrap;
-      color: #808089;
-
-      &::after {
-        content: ':';
-      }
-    }
-
-    &.value {
-      color: #000;
+  .label {
+    white-space: nowrap;
+    &::after {
+      content: ':';
     }
   }
+`;
+
+export const ParameterIcon = styled.span`
+  width: 24px;
+  height: 24px;
+  scale: 0.8333;
+  background: url('/images/category-desktop.png') center no-repeat;
+  background-position: ${props =>
+    `-${props.position?.x}px -${props.position?.y}px`};
+
+  ${device.down.lg`
+    background-image: url('/images/category-mobile.png');
+  `};
 `;
 
 export const DetailBlock = styled.div`

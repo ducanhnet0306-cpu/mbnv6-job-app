@@ -5,7 +5,7 @@ import styled from 'styled-components';
 const NoProfile = styled.div`
   display: flex;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 18px;
   color: var(--default);
@@ -13,7 +13,7 @@ const NoProfile = styled.div`
 
 const JobseekerBoxWrapper = styled.div`
   ${device.down.lg`
-    padding: 16px;
+    padding: 16px 12px;
     background-color: #fff;
   `}
 `;

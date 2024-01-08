@@ -52,14 +52,19 @@ export const JobseekerBox = ({
 
       <Row>
         <RowItem>
-          <img alt="" src="/icons/location-icon-fill.svg" />
+          <img
+            alt=""
+            src="/icons/location-icon-fill.svg"
+            width={16}
+            height={16}
+          />
           <span className="title">
             {getCandidatesLocation(jobseeker.locations, citiesConfig)}
           </span>
         </RowItem>
 
         <RowItem>
-          <img alt="" src="/icons/eye-fill.svg" />
+          <img alt="" src="/icons/eye-fill.svg" width={16} height={16} />
           <span className="title">
             {numberWithDots(jobseeker.view || 0)} lượt xem
           </span>

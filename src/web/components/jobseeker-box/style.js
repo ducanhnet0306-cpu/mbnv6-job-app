@@ -41,7 +41,7 @@ export const GoodCandidate = styled.div`
 export const Content = styled.div`
   background-color: #fff;
   border-radius: 8px;
-  padding: 8px;
+  padding: 8px 16px;
   box-shadow: 0px 2px 4px 0px #00000029;
   cursor: pointer;
   min-height: 87px;
@@ -151,7 +151,6 @@ export const Row = styled.div`
 export const RowItem = styled.span`
   display: flex;
   gap: 4px;
-  padding: 0 8px;
   white-space: nowrap;
   width: 100%;
 

@@ -13,6 +13,6 @@ export const SpecialWrapper = styled.div`
     border: none;
     border-radius: 0;
     gap: 24px;
-    padding: 0 16px 24px;
+    padding: 0 16px;
   `}
 `;
