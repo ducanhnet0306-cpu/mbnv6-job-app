@@ -13,10 +13,6 @@ const ShrinkItemWrapper = styled.div`
   position: relative;
   background-color: #fff;
 
-  .quick-view {
-    display: none;
-  }
-
   &.active {
     border: solid 1px var(--default);
   }
@@ -27,8 +23,8 @@ const ShrinkItemWrapper = styled.div`
   }
 
   &.has-hover-effect:hover {
-    .quick-view {
-      display: block;
+    .classified-title {
+      color: var(--default);
     }
   }
 `;
@@ -96,18 +92,18 @@ const ItemWrapper = styled.div`
   gap: 16px;
   height: 136px;
 
-  .quick-view {
-    display: none;
-  }
-
   &:hover {
     cursor: pointer;
     box-shadow: 0px 4px 8px 0px #00000029;
   }
 
   &.has-hover-effect:hover {
+    .salary {
+      display: none;
+    }
+
     .quick-view {
-      display: block;
+      transform: translateX(0) !important;
     }
   }
 `;
@@ -197,21 +193,16 @@ const Company = styled.div`
   color: var(--gray70);
   height: 32px;
 
+  img {
+    border: solid 1px #ecedef;
+  }
+
   span {
     overflow: hidden;
     white-space: nowrap;
     max-width: 332px;
     text-overflow: ellipsis;
   }
-`;
-
-const Salary = styled.span`
-  margin-left: auto;
-
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 23px;
-  color: #d14200;
 
   &::after {
     position: absolute;
@@ -221,11 +212,20 @@ const Salary = styled.span`
   }
 `;
 
+const Salary = styled.span`
+  margin-left: auto;
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 23px;
+  color: #bf1d28;
+`;
+
 const ShrinkSalary = styled.span`
   font-size: 15px;
   font-weight: 400;
   line-height: 23px;
-  color: #d14200;
+  color: #bf1d28;
 
   &::after {
     position: absolute;
@@ -238,6 +238,7 @@ const ShrinkSalary = styled.span`
 const ExtraWrapper = styled.div`
   display: flex;
   gap: 24px;
+  position: relative;
 `;
 
 const LocationAndTimeItem = styled.div`
@@ -264,7 +265,7 @@ const LocationAndTimeItem = styled.div`
   }
 `;
 
-const SpecialJobFavoriteIconWrapper = styled.div`
+const FavoriteIconWrapper = styled.div`
   position: relative;
   z-index: 20;
   margin-left: auto;
@@ -332,14 +333,16 @@ export const ShrinkSpecialJobItem = ({
 
           <ShrinkMainContent>
             <TitleWrapper>
-              <ShrinkTitle>{item.title}</ShrinkTitle>
+              <ShrinkTitle className="classified-title">
+                {item.title}
+              </ShrinkTitle>
 
-              <SpecialJobFavoriteIconWrapper
+              <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
                 onMouseLeave={() => setHasHoverEffect(true)}
               >
                 <FavoriteClassifiedIcon id={item.id} />
-              </SpecialJobFavoriteIconWrapper>
+              </FavoriteIconWrapper>
             </TitleWrapper>
 
             <ShrinkSalary onClick={() => onClick(item)}>
@@ -400,7 +403,7 @@ export const ShrinkSpecialJobItem = ({
 const DefaultCoverWrapper = styled.div`
   width: 100%;
   height: 100%;
-  padding: 8px 12px;
+  padding: 12px;
   background-color: ${props => props.bgColor};
   color: #fff;
   display: flex;
@@ -415,11 +418,11 @@ const DefaultCoverWrapper = styled.div`
 
   .company {
     font-size: 10px;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 15px;
   }
 
-  .salary {
+  .cover-salary {
     margin-top: auto;
     font-size: 16px;
     font-weight: 700;
@@ -440,7 +443,7 @@ const DefaultCover = ({ item, jobConfig, bgColor }) => {
       {item.company_name && (
         <span className="company">{item.company_name}</span>
       )}
-      <span className="salary">{item.price_display}</span>
+      <span className="cover-salary">{item.price_display}</span>
     </DefaultCoverWrapper>
   );
 };
@@ -465,6 +468,32 @@ const ActiveRectangle = styled.div`
   border-top: 5px solid transparent;
   border-left: 10px solid var(--default);
   border-bottom: 5px solid transparent;
+`;
+
+const QuickViewWrapper = styled.div`
+  margin-left: auto;
+  transform: translateX(150%);
+  transition: transform 0.5s;
+  position: absolute;
+  right: 0;
+
+  > button {
+    height: 36px;
+    width: 132px;
+    border-radius: 4px;
+    border: solid 1px var(--default);
+    padding: 8px 0;
+    color: var(--default);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    span {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 14px;
+    }
+  }
 `;
 
 export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
@@ -500,7 +529,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
       </CoverContainer>
 
       <Description>
-        <Company>
+        <Company onClick={() => onClick(item)}>
           {item.company_name ? (
             <>
               {company_image && (
@@ -528,12 +557,12 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             {item.title}
           </Title>
 
-          <SpecialJobFavoriteIconWrapper
+          <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
           >
             <FavoriteClassifiedIcon id={item.id} />
-          </SpecialJobFavoriteIconWrapper>
+          </FavoriteIconWrapper>
         </TitleWrapper>
 
         <ExtraWrapper>
@@ -553,7 +582,19 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             </div>
           </LocationAndTimeItem>
 
-          <Salary onClick={() => onClick(item)}>{item.price_display}</Salary>
+          <Salary className="salary">{item.price_display}</Salary>
+
+          <QuickViewWrapper className="quick-view">
+            <button>
+              <span>Xem nhanh</span>
+              <img
+                alt="quick view"
+                src="/icons/quick-view.svg"
+                width={20}
+                height={20}
+              />
+            </button>
+          </QuickViewWrapper>
         </ExtraWrapper>
       </Description>
     </ItemWrapper>

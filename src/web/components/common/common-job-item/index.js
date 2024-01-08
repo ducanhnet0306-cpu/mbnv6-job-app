@@ -33,7 +33,13 @@ const CommonJobItem = ({
             <JobOverview>
               <RecruiterName>
                 {item.company_name ? (
-                  <span>{item.company_name}</span>
+                  <>
+                    {item.company_image && (
+                      <img src={item.company_image} width={32} height={32} />
+                    )}
+
+                    <span>{item.company_name}</span>
+                  </>
                 ) : (
                   <span>Nhà tuyển dụng cá nhân</span>
                 )}

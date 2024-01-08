@@ -1,8 +1,8 @@
-import { SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
 import { SpecialWrapper } from './style';
 import { Fragment } from 'react';
 import { ShrinkSpecialJobItem, SpecialJobItemPC } from './pc-item';
+import { SpecialJobItemMobile } from './mobile-item';
 
 const SpecialJob = ({
   specials,
@@ -29,7 +29,12 @@ const SpecialJob = ({
               {specials.map(item => (
                 <Fragment key={item.id}>
                   {isMobile ? (
-                    <div>mobile item</div>
+                    <SpecialJobItemMobile
+                      item={{ ...item }}
+                      jobConfig={jobConfig}
+                      onTrackingGA={onTrackingGA}
+                      onClick={onClick}
+                    />
                   ) : showDetail ? (
                     <ShrinkSpecialJobItem
                       item={{ ...item }}
@@ -50,10 +55,6 @@ const SpecialJob = ({
               ))}
             </>
           </SpecialWrapper>
-
-          {isMobile && (
-            <SplitLine heightDesktop={0} heightMobile={8} bgrcolor="#f5f7f9" />
-          )}
         </>
       )}
     </>

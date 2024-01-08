@@ -18,7 +18,8 @@ import {
   CloseButton,
   CreatorWrapper,
   NoteService,
-  DetailBodyMain
+  DetailBodyMain,
+  ParameterIcon
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -39,6 +40,7 @@ import {
 import { SplitLine } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
+import ShareButton from '@/components/common/share-button';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -56,7 +58,8 @@ export const ModalDetail = ({
   onApply,
   onChat,
   categoryConfig,
-  loadingApply
+  loadingApply,
+  openApply
 }) => {
   const {
     state: {
@@ -245,6 +248,10 @@ export const ModalDetail = ({
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>
+
+          <div className="default">
+            <ShareButton turnOffOverflowWhenClose={false} detail={detail} />
+          </div>
         </Buttons>
 
         <div ref={pinnedRef} />
@@ -287,6 +294,7 @@ export const ModalDetail = ({
             <ParameterList>
               {params?.map((item, index) => (
                 <ParameterItem key={index}>
+                  <ParameterIcon position={item.pos} />
                   <span className="label">{item.label}</span>
                   <span className="value">{item.value}</span>
                 </ParameterItem>
@@ -346,10 +354,7 @@ export const ModalDetail = ({
               <img alt="save" src="/icons/favorite.svg" />
               <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
             </Button>
-            <Button onClick={onShare} mobileSize="medium">
-              <img alt="share" src="/icons/share-arrow.svg" />
-              <span>Chia sẻ</span>
-            </Button>
+
             <Button onClick={onReport} mobileSize="medium">
               <img alt="report" src="/icons/report.svg" />
               <span>Báo vi phạm</span>
@@ -392,7 +397,7 @@ export const ModalDetail = ({
     <>
       <Popup
         zIndex={300}
-        closeWhenClickOutside={false}
+        closeWhenClickOutside={!openApply}
         type={PopupType.subModal}
         onClose={onClose}
         open={open}
