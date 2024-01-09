@@ -119,7 +119,6 @@ export const CandidatesFilterAdvance = props => {
     params,
     setParams,
     candidateFilterConfig,
-    handleKeyword,
     valueInput,
     setValueInput
   } = props;
@@ -169,7 +168,6 @@ export const CandidatesFilterAdvance = props => {
   };
 
   const handleChangeInput = e => {
-    handleKeyword(e.target.value);
     setValueInput(e.target.value);
   };
 
