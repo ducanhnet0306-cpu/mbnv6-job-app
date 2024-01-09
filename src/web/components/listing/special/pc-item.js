@@ -213,12 +213,11 @@ const Company = styled.div`
 `;
 
 const Salary = styled.span`
-  margin-left: auto;
-
   font-size: 15px;
   font-weight: 400;
   line-height: 23px;
   color: #bf1d28;
+  white-space: nowrap;
 `;
 
 const ShrinkSalary = styled.span`
@@ -237,8 +236,13 @@ const ShrinkSalary = styled.span`
 
 const ExtraWrapper = styled.div`
   display: flex;
-  gap: 24px;
   position: relative;
+  justify-content: space-between;
+`;
+
+const LocationAndTimeWrapper = styled.div`
+  display: flex;
+  gap: 24px;
 `;
 
 const LocationAndTimeItem = styled.div`
@@ -566,21 +570,28 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
         </TitleWrapper>
 
         <ExtraWrapper>
-          <LocationAndTimeItem>
-            <img src="/icons/location-gray.svg" width={16} height={16} alt="" />
-            <div>
-              <div className="label">Địa điểm làm việc</div>
-              <div className="title">{item.location}</div>
-            </div>
-          </LocationAndTimeItem>
+          <LocationAndTimeWrapper>
+            <LocationAndTimeItem>
+              <img
+                src="/icons/location-gray.svg"
+                width={16}
+                height={16}
+                alt=""
+              />
+              <div>
+                <div className="label">Địa điểm làm việc</div>
+                <div className="title">{item.location}</div>
+              </div>
+            </LocationAndTimeItem>
 
-          <LocationAndTimeItem>
-            <img src="/icons/clock-gray.svg" width={16} height={16} alt="" />{' '}
-            <div>
-              <div className="label">Ngày đăng tin</div>
-              <div className="title">{item.publish_display}</div>
-            </div>
-          </LocationAndTimeItem>
+            <LocationAndTimeItem>
+              <img src="/icons/clock-gray.svg" width={16} height={16} alt="" />{' '}
+              <div>
+                <div className="label">Ngày đăng tin</div>
+                <div className="title">{item.publish_display}</div>
+              </div>
+            </LocationAndTimeItem>
+          </LocationAndTimeWrapper>
 
           <Salary className="salary">{item.price_display}</Salary>
 
