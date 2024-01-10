@@ -77,13 +77,12 @@ const JobItemWrapper = styled.div`
   gap: 8px;
   align-items: center;
   padding: 16px 0;
-  width: 158.33px;
+  width: 150px;
   position: relative;
   border-radius: 8px;
-  border: solid 1px #fff;
 
   &:hover {
-    span {
+    span.title {
       color: var(--default);
     }
   }
@@ -119,13 +118,14 @@ const JobDescription = styled.div`
 `;
 
 const JobItemTitle = styled.span`
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 22.5px;
+  line-height: 24px;
 
   ${device.down.lg`
     font-size: 14px;
     line-height: 21px;
+    color: #000;
   `}
 `;
 
@@ -138,6 +138,7 @@ const JobItemCount = styled.span`
   ${device.down.lg`
     font-size: 12px;
     line-height: 18px;
+    color: #000;
   `}
 `;
 
@@ -152,6 +153,19 @@ const BackgroundImage = styled.div`
     height: 42px;
     background-image: url('/images/category-mobile.png');
   }
+
+  > .hot {
+    position: absolute;
+    top: 0;
+    right: 8px;
+    padding: 0 6px;
+    border-radius: 8px;
+
+    color: #fff;
+    background-color: rgb(200, 21, 43);
+    font-size: 11px;
+    line-height: 16px;
+  }
 `;
 
 export const QuickJobItem = ({ item }) => {
@@ -159,11 +173,13 @@ export const QuickJobItem = ({ item }) => {
     <JobItemWrapper>
       <BackgroundImage
         position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-      />
+      >
+        {item.hot && <span className="hot">HOT</span>}
+      </BackgroundImage>
 
       <JobDescription>
         <Link href={item.url}>
-          <JobItemTitle>{item.name}</JobItemTitle>
+          <JobItemTitle className="title">{item.name}</JobItemTitle>
         </Link>
         <JobItemCount>{numberWithDots(item.total || 0)} công việc</JobItemCount>
       </JobDescription>

@@ -2,13 +2,10 @@ import { Constant, Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect } from 'react';
 import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
-import { jobServices, userServices } from '@/services';
+import { userServices } from '@/services';
 import { storage } from '@/browser/storage';
-import { useAppContext } from '@/context';
-import { userAction } from '@/context/actions/user-action';
 
 export const PersonalInfoDefaultWapper = styled.div`
   display: flex;
@@ -215,19 +212,6 @@ export const PersonalButtons = () => {
   );
 };
 
-const MenuGroupTitle = styled.div`
-  background-color: #ecedef;
-  padding: 7px 13px;
-  height: 40px;
-
-  span {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 23px;
-    color: #717171;
-  }
-`;
-
 const PersonalMenuTitle = styled.div`
   display: flex;
   justify-content: space-between;
@@ -276,32 +260,7 @@ const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
-  const {
-    state: {
-      user: { unread }
-    },
-    dispatch
-  } = useAppContext();
-
   const router = useRouter();
-
-  const isCandidates = menu.code === Constant.candidates;
-
-  useEffect(() => {
-    if (isCandidates) {
-      getBadge();
-    }
-  }, []);
-
-  const getBadge = async () => {
-    const resp = await jobServices.getUnread();
-    if (resp.success) {
-      dispatch({
-        type: userAction.SET_UNREAD,
-        payload: { data: resp.data.total }
-      });
-    }
-  };
 
   const onLogout = async () => {
     await userServices.logout();
@@ -358,7 +317,6 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
       <span className="label">
         <img alt="icon" src={menu.icon_url} />
         <span>{menu.name}</span>
-        {isCandidates && unread > 0 && <NotiNum>{unread}</NotiNum>}
       </span>
 
       <img alt="icon" src="/icons/arrow-right.svg" width={16} height={16} />

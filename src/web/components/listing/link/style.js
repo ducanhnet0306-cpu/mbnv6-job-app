@@ -80,7 +80,7 @@ const ListingLinkItemWrapper = styled(Link)`
   margin-right: 8px;
 
   &:hover {
-    span {
+    span.title {
       color: var(--default);
     }
   }
@@ -99,6 +99,19 @@ const BackgroundImage = styled.div`
   border: 1px solid var(--cement-lighter);
   background-origin: content-box;
   background-position: ${props => props.position};
+
+  > .hot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0 5px;
+    border-radius: 8px;
+
+    color: #fff;
+    background-color: rgb(200, 21, 43);
+    font-size: 11px;
+    line-height: 14px;
+  }
 
   ${props => {
     return device.up.lg(`
@@ -123,9 +136,9 @@ const BackgroundImage = styled.div`
 
 export const ListingLinkItem = ({ item }) => (
   <ListingLinkItemWrapper href={item.url}>
-    <BackgroundImage
-      position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-    />
-    <span>{item.name}</span>
+    <BackgroundImage position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}>
+      {item.hot && <span className="hot">HOT</span>}
+    </BackgroundImage>
+    <span className="title">{item.name}</span>
   </ListingLinkItemWrapper>
 );

@@ -91,7 +91,7 @@ export const JobseekerCard = ({
 
       <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
         <span>Đăng tin / Tìm ứng viên</span>
-        <img alt="" src="/icons/menus/switch.svg" />
+        <img alt="switch" src="/icons/menus/switch.svg" />
       </Button>
     </JobseekerWrapper>
   );
