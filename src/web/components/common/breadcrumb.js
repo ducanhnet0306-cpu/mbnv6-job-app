@@ -96,7 +96,12 @@ export const Breadcrumb = ({ data }) => {
             </BreadcrumbItem>
 
             {index < data.length - 1 && (
-              <img src="/icons/breadcrumb-arrow-right.svg" alt="arrow" />
+              <img
+                src="/icons/breadcrumb-arrow-right.svg"
+                alt="arrow"
+                width={16}
+                height={16}
+              />
             )}
           </Fragment>
         ))}

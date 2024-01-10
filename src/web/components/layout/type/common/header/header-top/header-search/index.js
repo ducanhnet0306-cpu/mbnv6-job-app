@@ -128,6 +128,7 @@ const HeaderSearch = ({ config, filterValues }) => {
             className="search-icon"
             width="24px"
             height="24px"
+            alt="search"
           />
           <input
             type="text"
@@ -164,6 +165,7 @@ const HeaderSearch = ({ config, filterValues }) => {
               className="mobile-search-icon"
               width="20px"
               height="20px"
+              alt="search"
             />
           </SearchButton>
         )}

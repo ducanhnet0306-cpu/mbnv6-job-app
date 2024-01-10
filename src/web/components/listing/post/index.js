@@ -283,7 +283,14 @@ const ListingPosting = ({
               <ViewMoreWrapper>
                 <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
                   {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-                  {!getMoreLoading && <img src="/icons/arrow-down-blue.svg" />}
+                  {!getMoreLoading && (
+                    <img
+                      src="/icons/arrow-down-blue.svg"
+                      width={20}
+                      height={20}
+                      alt="more"
+                    />
+                  )}
                 </ViewMoreButton>
               </ViewMoreWrapper>
             )}

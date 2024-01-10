@@ -81,12 +81,17 @@ export const QuickLinkBlock = ({ item }) => {
           {wrap ? (
             <>
               <span>Xem thêm</span>
-              <img src="/icons/chevron-down.svg" width={16} height={16} />
+              <img
+                src="/icons/chevron-down.svg"
+                width={16}
+                height={16}
+                alt=""
+              />
             </>
           ) : (
             <>
               <span>Thu gọn</span>
-              <img src="/icons/chevron-up.svg" width={16} height={16} />
+              <img src="/icons/chevron-up.svg" width={16} height={16} alt="" />
             </>
           )}
         </ButtonWatchMore>

@@ -354,7 +354,7 @@ export const Location = props => {
           onChange={() => void 0}
           value={valueInput || ''}
         />
-        <img src="/icons/chevron-down.svg" width={24} height={24} />
+        <img src="/icons/chevron-down.svg" width={24} height={24} alt="" />
       </InputLocationWrapper>
 
       {checkDropdown && (
