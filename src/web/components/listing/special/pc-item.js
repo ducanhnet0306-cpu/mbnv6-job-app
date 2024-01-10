@@ -281,6 +281,35 @@ const Divider = styled.div`
   background-color: #ecedef;
 `;
 
+const ShrinkLocationAndTimeWrapper = styled.div`
+  display: flex;
+  gap: 24px;
+`;
+
+const ShrinkLocationAndTime = styled.div`
+  display: flex;
+  gap: 4px;
+
+  .label {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+    color: #b1b3b5;
+  }
+
+  .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 220px;
+
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--gray70);
+  }
+`;
+
 /** Special job item bị co lại (khi mở detail sidebar). */
 export const ShrinkSpecialJobItem = ({
   item,
@@ -353,14 +382,14 @@ export const ShrinkSpecialJobItem = ({
               {item.price_display}
             </ShrinkSalary>
 
-            <ExtraWrapper>
-              <LocationAndTimeItem>
+            <ShrinkLocationAndTimeWrapper>
+              <ShrinkLocationAndTime>
                 <img src="/icons/location.svg" width={16} height={16} alt="" />
                 <div>
                   <div className="label">Địa điểm làm việc</div>
                   <div className="title">{item.location}</div>
                 </div>
-              </LocationAndTimeItem>
+              </ShrinkLocationAndTime>
 
               <LocationAndTimeItem>
                 <img src="/icons/clock.svg" width={16} height={16} alt="" />{' '}
@@ -369,7 +398,7 @@ export const ShrinkSpecialJobItem = ({
                   <div className="title">{item.publish_display}</div>
                 </div>
               </LocationAndTimeItem>
-            </ExtraWrapper>
+            </ShrinkLocationAndTimeWrapper>
           </ShrinkMainContent>
         </ShrinkDescription>
       </div>
