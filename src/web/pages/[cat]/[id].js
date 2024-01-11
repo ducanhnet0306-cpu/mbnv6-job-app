@@ -95,7 +95,7 @@ const Detail = props => {
               employmentType: detail.job_contract_type_name,
               hiringOrganization: {
                 '@type': 'Organization',
-                name: detail.business?.name
+                name: detail.job_company_name
                 // "sameAs" : "https://muaban.net/",
                 // "logo" : "https://muaban.net/images/logo.png"
               },
