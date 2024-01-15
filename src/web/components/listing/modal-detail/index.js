@@ -25,7 +25,7 @@ import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
-  copyPhone,
+  copyToClipboard,
   formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -130,7 +130,7 @@ export const ModalDetail = ({
     child.querySelectorAll('span').forEach(item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
-        copyPhone(item);
+        copyToClipboard(item.textContent);
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -164,7 +164,7 @@ export const ModalDetail = ({
   const onCopyPhone = () => {
     pushCallGA();
 
-    navigator.clipboard.writeText(userInfo.phone);
+    copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };
 
@@ -172,10 +172,6 @@ export const ModalDetail = ({
     liked
       ? deleteFavoriteClassified(detail.id, authorized, dispatch)
       : addFavoriteClassified(detail.id, authorized, dispatch);
-  };
-
-  const onShare = () => {
-    toastUnimplementFeature();
   };
 
   const onReport = () => {

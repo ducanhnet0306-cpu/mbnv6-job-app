@@ -23,6 +23,7 @@ import {
 } from './style';
 import { Badge, FullName, ImageWrapper, RenderDate } from '../style';
 import {
+  copyToClipboard,
   formatDate,
   getCandidateLocationDetail,
   getCandidatesLocation,
@@ -191,7 +192,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   const copyPhoneNumber = phone => {
-    navigator.clipboard.writeText(phone);
+    copyToClipboard(phone);
     setActiveCopyPhone(true);
     setTimeout(() => {
       setActiveCopyPhone(false);

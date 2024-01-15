@@ -21,7 +21,11 @@ import {
 } from './style';
 import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
-import { copyPhone, formatDate, toastUnimplementFeature } from '@/utils/common';
+import {
+  copyToClipboard,
+  formatDate,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';
@@ -108,7 +112,7 @@ export const SidebarDetail = ({
     child.querySelectorAll('span').forEach(item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
-        copyPhone(item);
+        copyToClipboard(item.textContent);
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -142,7 +146,7 @@ export const SidebarDetail = ({
   const onCopyPhone = () => {
     pushCallGA();
 
-    navigator.clipboard.writeText(userInfo.phone);
+    copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };
 
@@ -150,10 +154,6 @@ export const SidebarDetail = ({
     liked
       ? deleteFavoriteClassified(detail.id, authorized, dispatch)
       : addFavoriteClassified(detail.id, authorized, dispatch);
-  };
-
-  const onShare = () => {
-    toastUnimplementFeature();
   };
 
   const onReport = () => {

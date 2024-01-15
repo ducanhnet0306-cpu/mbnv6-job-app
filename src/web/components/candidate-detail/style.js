@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components';
 import {
+  copyToClipboard,
   formatDate,
   getCandidateStatus,
   getCoverBackgroundColor,
@@ -509,7 +510,7 @@ export const LeftColumn = ({
   const bgColor = getCoverBackgroundColor(detail?.user_id);
 
   const onCopy = (value, toastMsg) => {
-    navigator.clipboard.writeText(value);
+    copyToClipboard(value);
     toast.info(toastMsg);
   };
 
