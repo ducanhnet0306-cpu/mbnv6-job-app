@@ -105,6 +105,10 @@ const ItemWrapper = styled.div`
     .quick-view {
       transform: translateX(0) !important;
     }
+
+    .classified-title {
+      color: var(--default);
+    }
   }
 `;
 
@@ -586,6 +590,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             target="_blank"
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
+            className="classified-title"
           >
             {item.title}
           </Title>

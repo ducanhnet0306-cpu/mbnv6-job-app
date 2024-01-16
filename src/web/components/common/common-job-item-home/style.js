@@ -151,6 +151,7 @@ export const Location = styled(ExtraItem)`
   span {
     overflow: hidden;
     text-overflow: ellipsis;
+    width: 170px;
   }
 `;
 

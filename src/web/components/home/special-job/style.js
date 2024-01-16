@@ -258,7 +258,25 @@ const TimeAndLocationWrapper = styled.div`
   overflow: hidden;
 `;
 
-const TimeAndLocationItem = styled.div`
+const LocationItem = styled.div`
+  display: flex;
+  gap: 2px;
+  align-items: center;
+
+  .icon {
+    flex: 0 0 16px;
+  }
+
+  span {
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 19.5px;
+    text-overflow: ellipsis;
+    width: 175px;
+  }
+`;
+
+const TimeItem = styled.div`
   display: flex;
   gap: 2px;
   align-items: center;
@@ -395,15 +413,15 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
 
         <SubInfoWrapper>
           <TimeAndLocationWrapper>
-            <TimeAndLocationItem>
+            <LocationItem>
               <img src="/icons/location.svg" width={16} height={16} />
               <span>{item.location}</span>
-            </TimeAndLocationItem>
+            </LocationItem>
 
-            <TimeAndLocationItem>
+            <TimeItem>
               <img src="/icons/clock.svg" width={16} height={16} />
               <span>{item.publish_display}</span>
-            </TimeAndLocationItem>
+            </TimeItem>
           </TimeAndLocationWrapper>
 
           <FavoriteIconWrapper>

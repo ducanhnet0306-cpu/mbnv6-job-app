@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components';
 import { Resources } from '@/resources';
 import {
+  copyToClipboard,
   formatDate,
   getCandidateLocationDetail,
   getCandidateStatus,
@@ -446,7 +447,7 @@ export const LeftColumn = ({ detail, totalView, bgColor }) => {
   const firstLetter = name?.[name.length - 1].charAt(0);
 
   const onCopy = (value, toastMsg) => {
-    navigator.clipboard.writeText(value);
+    copyToClipboard(value);
     toast.info(toastMsg);
   };
 
