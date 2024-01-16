@@ -221,7 +221,11 @@ const Salary = styled.span`
   font-weight: 400;
   line-height: 23px;
   color: #bf1d28;
+
   white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 const ShrinkSalary = styled.span`
