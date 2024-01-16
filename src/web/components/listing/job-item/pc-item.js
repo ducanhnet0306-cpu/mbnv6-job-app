@@ -31,7 +31,7 @@ const JobItemWrapper = styled.div`
       transform: translateX(0) !important;
     }
 
-    .classified-title {
+    .classified-title span {
       color: var(--default);
     }
   }
@@ -283,6 +283,7 @@ export const JobItemPC = ({
               <JobItemTitle
                 onMouseOver={() => setHasHoverEffect(false)}
                 onMouseLeave={() => setHasHoverEffect(true)}
+                className="classified-title"
               >
                 {showDetail ? (
                   <span>{item.title}</span>

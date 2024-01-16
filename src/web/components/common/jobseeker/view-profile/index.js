@@ -9,7 +9,12 @@ import {
   ProfileInfo,
   ViewProfileContent
 } from './style';
-import { formatDate, getCandidateStatus, readSalary } from '@/utils/common';
+import {
+  copyToClipboard,
+  formatDate,
+  getCandidateStatus,
+  readSalary
+} from '@/utils/common';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
@@ -34,7 +39,7 @@ const ViewProfile = ({
   );
 
   const onCopy = () => {
-    navigator.clipboard.writeText(jobseeker.phone);
+    copyToClipboard(jobseeker.phone);
     toast.info('Đã sao chép số điện thoại');
   };
 

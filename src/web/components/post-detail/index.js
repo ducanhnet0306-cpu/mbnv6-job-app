@@ -26,7 +26,11 @@ import {
   JobBodyMain,
   ParameterIcon
 } from './style';
-import { copyPhone, formatDate, toastUnimplementFeature } from '@/utils/common';
+import {
+  copyToClipboard,
+  formatDate,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
 import { useAppContext } from '@/context';
 import {
@@ -134,10 +138,6 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     }
   };
 
-  const onShare = () => {
-    toastUnimplementFeature();
-  };
-
   const onReport = () => {
     toastUnimplementFeature();
   };
@@ -146,7 +146,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     child.querySelectorAll('span').forEach(item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
-        copyPhone(item);
+        copyToClipboard(item.textContent);
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -236,7 +236,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   const onCopyPhone = () => {
     pushCallGA();
 
-    navigator.clipboard.writeText(userInfo.phone);
+    copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };
 

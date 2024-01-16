@@ -19,15 +19,15 @@ import { FavoriteClassifiedIcon } from '../favorite-icon';
 const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
   const RenderExtend = ({ item, className }) => (
     <JobItemExtra className={className}>
-      <ExtraItem>
-        <img src="/icons/clock.svg" width={16} height={16} />
-        <span>{item.publish_display}</span>
-      </ExtraItem>
-
       <Location>
         <img src="/icons/location.svg" width={16} height={16} />
         <span>{item.location}</span>
       </Location>
+
+      <ExtraItem>
+        <img src="/icons/clock.svg" width={16} height={16} />
+        <span>{item.publish_display}</span>
+      </ExtraItem>
 
       <FavoriteIconWrapper>
         <FavoriteClassifiedIcon id={item.id} />

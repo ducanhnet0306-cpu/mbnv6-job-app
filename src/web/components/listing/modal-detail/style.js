@@ -249,6 +249,12 @@ export const ParameterItem = styled.div`
       content: ':';
     }
   }
+
+  .value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 `;
 
 export const ParameterIcon = styled.span`

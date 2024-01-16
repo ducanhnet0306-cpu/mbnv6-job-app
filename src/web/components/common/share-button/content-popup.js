@@ -11,6 +11,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import Script from 'next/script';
+import { copyToClipboard } from '@/utils/common';
 
 export const ContentPopup = ({ show, setActive, setShowCopyAlert, detail }) => {
   const {
@@ -49,7 +50,7 @@ export const ContentPopup = ({ show, setActive, setShowCopyAlert, detail }) => {
   };
 
   const onShareLink = () => {
-    navigator.clipboard.writeText(urlToShare);
+    copyToClipboard(urlToShare);
     setShowCopyAlert(true);
     setActive(false);
 
