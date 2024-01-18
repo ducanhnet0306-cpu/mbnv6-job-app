@@ -18,6 +18,7 @@ import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
+  copyToClipboard,
   getCandidateStatus,
   getCoverBackgroundColor,
   toastUnimplementFeature
@@ -106,7 +107,7 @@ const SidebarDetail = ({
   };
 
   const onCopy = (value, toastMsg) => {
-    navigator.clipboard.writeText(value);
+    copyToClipboard(value);
     toast.info(toastMsg);
   };
 

@@ -4,6 +4,7 @@ import { device } from 'styles/break-points';
 
 export const SearchWrapper = styled.div`
   display: none;
+  width: 452px;
 
   ${props => (props.showSearchPC ? displayPC : null)}
   ${props => (props.showSearchMobile ? displayMobile : null)}
@@ -16,10 +17,6 @@ export const SearchWrapper = styled.div`
 export const SearchInner = styled.div`
   display: flex;
   height: 40px;
-
-  ${device.down.md`
-    height: 32px;
-  `}
 `;
 
 export const SearchInput = styled.div`
@@ -27,7 +24,6 @@ export const SearchInput = styled.div`
   display: flex;
   gap: 8px;
   padding: 6px 16px;
-  max-width: 360px;
   width: 100%;
   border: solid 1px #ecedef;
   border-radius: 4px 0px 0px 4px;
@@ -53,6 +49,7 @@ export const SearchInput = styled.div`
 
   ${device.down.md`
     padding: 3px 6px;
+    border-radius: 8px;
 
     .search-icon {
       display: none;
@@ -67,6 +64,7 @@ export const SearchButton = styled.button`
   justify-content: center;
   padding: 8px 16px;
   border: solid 1px #ecedef;
+  border-left: none;
   border-radius: 0px 4px 4px 0px;
   color: var(--default);
   background-color: #fff;

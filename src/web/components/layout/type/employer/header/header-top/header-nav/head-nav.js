@@ -44,6 +44,7 @@ const HeadNav = () => {
                   width="20px"
                   height="20px"
                   onClick={chatHandler}
+                  alt="chat"
                 />
               }
             />
@@ -53,7 +54,14 @@ const HeadNav = () => {
       )}
 
       <RightTopbarIcon
-        icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
+        icon={
+          <img
+            src="/icons/heart.svg"
+            width="20px"
+            height="20px"
+            alt="favorite"
+          />
+        }
       />
 
       <NotifyDropDown authorized={authorized} self={self} />
@@ -66,7 +74,12 @@ const HeadNav = () => {
 
       <Button variant={ButtonVariant.solidBlue} onClick={onSwitch}>
         <span>Tìm việc làm</span>
-        <img src="/icons/menus/switch.svg" width="20px" height="20px" />
+        <img
+          src="/icons/menus/switch.svg"
+          width="20px"
+          height="20px"
+          alt="switch"
+        />
       </Button>
     </MenuWrapper>
   );

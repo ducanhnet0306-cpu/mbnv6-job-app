@@ -78,7 +78,14 @@ const Applied = props => {
           <ViewMoreWrapper>
             <ViewMoreButton onClick={onViewMore} disabled={loading}>
               {`Xem thêm tin đăng`}
-              {!loading && <img src="/icons/arrow-down-blue.svg" />}
+              {!loading && (
+                <img
+                  src="/icons/arrow-down-blue.svg"
+                  width={20}
+                  height={20}
+                  alt="more"
+                />
+              )}
             </ViewMoreButton>
           </ViewMoreWrapper>
         )}

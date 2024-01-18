@@ -52,13 +52,6 @@ const CandidatesContent = ({
     router.push(`${Resources.pages.appliedCandidates}/${id}`);
   };
 
-  const handleKeyword = value => {
-    let temp = { ...params };
-    temp.keyword = value;
-    temp.page = 1;
-    setParams(temp);
-  };
-
   const getJobNames = (job_types = []) =>
     job_types.map(id => getJobName(id)).join(', ');
 
@@ -104,7 +97,6 @@ const CandidatesContent = ({
             candidateFilterConfig={candidateFilterConfig}
             params={params}
             setParams={setParams}
-            handleKeyword={handleKeyword}
             valueInput={searchValue}
             setValueInput={setSearchValue}
           />

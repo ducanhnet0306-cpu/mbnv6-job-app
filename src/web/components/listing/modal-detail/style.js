@@ -24,6 +24,7 @@ export const DetailCompany = styled.div`
   max-width: calc(100% - 28px);
 
   img.avatar {
+    border: solid 1px #ecedef;
     border-radius: 50%;
   }
 
@@ -54,9 +55,9 @@ export const CloseButton = styled.button`
 `;
 
 export const DetailTitle = styled.h3`
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 24px;
   color: #000;
 `;
 
@@ -64,7 +65,7 @@ export const DetailSalary = styled.div`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: var(--default);
+  color: #bf1d28;
 `;
 
 export const Loading = styled.div`
@@ -118,7 +119,7 @@ export const Buttons = styled.div`
       z-index: 100;
     `}
 
-  button.default {
+  .default {
     flex: none;
     width: 40px;
     height: 40px;
@@ -230,7 +231,7 @@ export const DetailBlock = styled.div`
 export const ParameterList = styled.div`
   display: flex;
   flex-flow: column;
-  gap: 12px;
+  gap: 24px;
 `;
 
 export const ParameterItem = styled.div`
@@ -240,24 +241,33 @@ export const ParameterItem = styled.div`
 
   font-size: 14px;
   line-height: 21px;
+  color: #000;
 
-  span.label {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #808089;
-
-    &:after {
+  .label {
+    white-space: nowrap;
+    &::after {
       content: ':';
     }
   }
 
-  span.value {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    color: #000;
+  .value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+`;
+
+export const ParameterIcon = styled.span`
+  width: 24px;
+  height: 24px;
+  scale: 0.8333;
+  background: url('/images/category-desktop.png') center no-repeat;
+  background-position: ${props =>
+    `-${props.position?.x}px -${props.position?.y}px`};
+
+  ${device.down.lg`
+    background-image: url('/images/category-mobile.png');
+  `};
 `;
 
 export const JobDescription = styled.div`
@@ -402,7 +412,8 @@ export const CreatorWrapper = styled.div`
     > img {
       width: 64px;
       height: 64px;
-      border-radius: 2px;
+      border: solid 1px #ecedef;
+      border-radius: 50%;
     }
 
     > span {

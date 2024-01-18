@@ -25,13 +25,13 @@ export const NotifyDropDown = () => {
     <DropdownWrapper>
       <RightTopbarIcon
         onClick={() => setShowMenu(!showMenu)}
-        icon={<img src="/icons/bell.svg" width="20px" height="20px" />}
+        icon={
+          <img src="/icons/bell.svg" width="20px" height="20px" alt="notify" />
+        }
       />
 
       <NotifyWrapper ref={ref} show={showMenu}>
-        <div className="scroll">
-          <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
-        </div>
+        <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
       </NotifyWrapper>
     </DropdownWrapper>
   );

@@ -15,14 +15,15 @@ const slideSettings = {
   autoplay: false,
   variableWidth: true,
   swipe: true,
-  arrows: false,
+  arrows: true,
   useTransform: true,
   responsive: [
     {
       breakpoint: 992,
       settings: {
         slidesToShow: 1,
-        slidesToScroll: 1
+        slidesToScroll: 1,
+        arrows: false
       }
     }
   ]

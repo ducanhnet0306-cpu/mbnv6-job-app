@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Container } from '../common';
+import { Container, SplitLine } from '../common';
 import ImageSlide from './image-slide';
 import PostSidebar from './post-sidebar';
 import {
@@ -23,12 +23,12 @@ import {
   DetailBlock,
   DetailCompany,
   JobHeaderInfo,
-  JobBodyMain
+  JobBodyMain,
+  ParameterIcon
 } from './style';
 import {
-  copyPhone,
+  copyToClipboard,
   formatDate,
-  toVnDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
@@ -42,6 +42,7 @@ import { classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 import { Constant, Resources } from '@/resources';
+import ShareButton from '../common/share-button';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -137,10 +138,6 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     }
   };
 
-  const onShare = () => {
-    toastUnimplementFeature();
-  };
-
   const onReport = () => {
     toastUnimplementFeature();
   };
@@ -149,7 +146,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     child.querySelectorAll('span').forEach(item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
-        copyPhone(item);
+        copyToClipboard(item.textContent);
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -239,7 +236,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   const onCopyPhone = () => {
     pushCallGA();
 
-    navigator.clipboard.writeText(userInfo.phone);
+    copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };
 
@@ -306,10 +303,16 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <img alt="Call" src="/icons/phone.svg" />
                 </button>
               </a>
+
+              <div className="default">
+                <ShareButton detail={detail} />
+              </div>
             </Buttons>
 
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
+
+          <SplitLine heightDesktop={16} heightMobile={0} />
 
           <JobBodyWrapper>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
@@ -349,6 +352,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <ParameterList>
                     {leftParams?.map((item, index) => (
                       <ParameterItem key={index}>
+                        <ParameterIcon position={item.pos} />
                         <span className="label">{item.label}</span>
                         <span className="value">{item.value}</span>
                       </ParameterItem>
@@ -358,6 +362,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <ParameterList>
                     {rightParams?.map((item, index) => (
                       <ParameterItem key={index}>
+                        <ParameterIcon position={item.pos} />
                         <span className="label">{item.label}</span>
                         <span className="value">{item.value}</span>
                       </ParameterItem>
@@ -415,10 +420,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <img alt="save" src="/icons/favorite.svg" />
                   <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
                 </Button>
-                <Button onClick={onShare} mobileSize="medium">
-                  <img alt="share" src="/icons/share-arrow.svg" />
-                  <span>Chia sẻ</span>
-                </Button>
+
                 <Button onClick={onReport} mobileSize="medium">
                   <img alt="report" src="/icons/report.svg" />
                   <span>Báo vi phạm</span>

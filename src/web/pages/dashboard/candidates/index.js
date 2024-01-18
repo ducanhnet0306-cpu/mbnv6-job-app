@@ -10,6 +10,7 @@ import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
 
 const PAGE_LIMIT = 10;
+const defaultPage = 1;
 
 const Candidates = ({ citiesConfig }) => {
   const router = useRouter();
@@ -56,7 +57,14 @@ const Candidates = ({ citiesConfig }) => {
   }, []);
 
   useEffect(() => {
-    getListCandidates({ ...params, keyword: searchValue }, true);
+    const debouncing = setTimeout(() => {
+      getListCandidates(
+        { ...params, keyword: searchValue, page: defaultPage },
+        true
+      );
+    }, 300);
+
+    return () => clearTimeout(debouncing);
   }, [searchValue]);
 
   useEffect(() => {

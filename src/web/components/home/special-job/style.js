@@ -120,7 +120,12 @@ const JobCardWrapper = styled.div`
   border-radius: 8px;
   border: solid 1px #ecedef;
   position: relative;
-  box-shadow: 0px 4px 8px 0px #00000029;
+  box-shadow: 0px 1px 8px 0px #00000029;
+  transition: all 0.25s ease-out;
+
+  &:hover {
+    box-shadow: 0px 1px 8px 0px #262de629;
+  }
 
   ${device.down.lg`
     height: 371px;
@@ -188,12 +193,17 @@ const Content = styled.div`
 `;
 
 const JobTitle = styled.div`
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 24px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: all 0.25s ease-out;
+
+  :hover {
+    color: #084ab9;
+  }
 
   a::after {
     content: '';
@@ -203,9 +213,6 @@ const JobTitle = styled.div`
   }
 
   ${device.down.lg`
-    font-size: 14px;
-    line-height: 21px;
-
     a::after {
       inset: 0; 
     }
@@ -220,6 +227,7 @@ const JobCompany = styled.div`
 
   img {
     border-radius: 50%;
+    border: 1px solid #ecedef;
   }
 
   span {
@@ -235,10 +243,9 @@ const JobCompany = styled.div`
 `;
 
 const Salary = styled.span`
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-  color: #084ab9;
+  font-size: 16px;
+  line-height: 24px;
+  color: #bf1d28;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -251,7 +258,25 @@ const TimeAndLocationWrapper = styled.div`
   overflow: hidden;
 `;
 
-const TimeAndLocationItem = styled.div`
+const LocationItem = styled.div`
+  display: flex;
+  gap: 2px;
+  align-items: center;
+
+  .icon {
+    flex: 0 0 16px;
+  }
+
+  span {
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 19.5px;
+    text-overflow: ellipsis;
+    width: 175px;
+  }
+`;
+
+const TimeItem = styled.div`
   display: flex;
   gap: 2px;
   align-items: center;
@@ -388,15 +413,15 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
 
         <SubInfoWrapper>
           <TimeAndLocationWrapper>
-            <TimeAndLocationItem>
+            <LocationItem>
               <img src="/icons/location.svg" width={16} height={16} />
               <span>{item.location}</span>
-            </TimeAndLocationItem>
+            </LocationItem>
 
-            <TimeAndLocationItem>
+            <TimeItem>
               <img src="/icons/clock.svg" width={16} height={16} />
               <span>{item.publish_display}</span>
-            </TimeAndLocationItem>
+            </TimeItem>
           </TimeAndLocationWrapper>
 
           <FavoriteIconWrapper>

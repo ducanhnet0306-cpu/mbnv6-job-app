@@ -39,7 +39,7 @@ export const HomeSearchContent = styled.div`
   ${device.down.md`
     margin: -22px auto auto;
     background-color: #ffffff;
-    padding: 12px;
+    padding: 24px 12px;
     border-top-left-radius: 24px;
     border-top-right-radius: 24px;
   `}
@@ -354,7 +354,7 @@ export const Location = props => {
           onChange={() => void 0}
           value={valueInput || ''}
         />
-        <img src="/icons/chevron-down.svg" width={24} height={24} />
+        <img src="/icons/chevron-down.svg" width={24} height={24} alt="" />
       </InputLocationWrapper>
 
       {checkDropdown && (

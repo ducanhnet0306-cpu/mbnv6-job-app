@@ -245,7 +245,7 @@ const MainInfoWrapper = styled.div`
   padding: 16px 12px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
   max-height: 564px;
 `;
 
@@ -394,6 +394,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
     <MainInfoWrapper className="mb-scroll-y">
       <MainInfoBlock>
         <h3 className="title">Thông tin cá nhân</h3>
+        <Divider />
 
         <Gender>
           <div className="item">
@@ -421,10 +422,9 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
 
       {showBenefit && (
         <>
-          <Divider />
-
           <MainInfoBlock>
             <h3 className="title">Mong muốn về công việc của tôi</h3>
+            <Divider />
 
             {constract_type && (
               <TextDisplay label="Loại hình công việc" value={constract_type} />
@@ -449,9 +449,9 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
 
       {showExperience && (
         <>
-          <Divider />
           <MainInfoBlock>
             <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
+            <Divider />
 
             {experience && (
               <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />

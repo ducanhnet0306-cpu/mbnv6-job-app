@@ -148,9 +148,9 @@ export const getClassifiedProperties = (src, remove) => {
   return temp;
 };
 
-export const copyPhone = el => {
+export const copyToClipboard = value => {
   const textArea = document.createElement('textarea');
-  textArea.value = el.textContent;
+  textArea.value = value;
   document.body.appendChild(textArea);
   textArea.select();
   document.execCommand('Copy');

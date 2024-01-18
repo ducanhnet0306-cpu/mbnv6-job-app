@@ -55,7 +55,12 @@ const TopbarUser = ({
           <span className="avatar">
             <img src={avatar} alt="avatar" />
           </span>
-          <img src="/icons/chevron-down.svg" width="20px" height="20px" />
+          <img
+            src="/icons/chevron-down.svg"
+            width="20px"
+            height="20px"
+            alt=""
+          />
         </UserMenuItem>
 
         <UserMenuWrapper ref={ref} show={showMenu}>
@@ -152,6 +157,7 @@ const HeadNav = ({ menuConfig, config }) => {
                   width="20px"
                   height="20px"
                   onClick={chatHandler}
+                  alt="chat"
                 />
               }
             />
@@ -161,7 +167,14 @@ const HeadNav = ({ menuConfig, config }) => {
       )}
 
       <RightTopbarIcon
-        icon={<img src="/icons/heart.svg" width="20px" height="20px" />}
+        icon={
+          <img
+            src="/icons/heart.svg"
+            width="20px"
+            height="20px"
+            alt="favorite"
+          />
+        }
       />
 
       <NotifyDropDown authorized={authorized} self={self} />
@@ -183,7 +196,12 @@ const HeadNav = ({ menuConfig, config }) => {
           style={{ flex: 'none', width: 'fit-content' }}
         >
           <span>Đăng tin / Tìm ứng viên</span>
-          <img src="/icons/menus/switch.svg" width="20px" height="20px" />
+          <img
+            src="/icons/menus/switch.svg"
+            width="20px"
+            height="20px"
+            alt="switch"
+          />
         </Button>
       </ButtonWrapper>
     </MenuWrapper>

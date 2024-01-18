@@ -12,7 +12,15 @@ const slideSettings = {
   autoplay: false,
   variableWidth: true,
   swipe: true,
-  arrows: false
+  arrows: true,
+  responsive: [
+    {
+      breakpoint: 768,
+      settings: {
+        arrows: false
+      }
+    }
+  ]
 };
 
 const ImageItem = styled.img`
@@ -24,10 +32,29 @@ const ImageItem = styled.img`
   object-fit: cover;
 `;
 
+const SlideWrapper = styled.div`
+  .slick-slider {
+    .slick-arrow {
+      background-color: #fff;
+      opacity: 1;
+    }
+
+    .slick-prev {
+      left: 8px;
+    }
+
+    .slick-next {
+      right: 8px;
+    }
+  }
+`;
+
 export const ImageSlider = ({ images }) => (
-  <Slider {...slideSettings}>
-    {images.map(item => (
-      <ImageItem key={item.id} alt="" src={item.thumb_url} />
-    ))}
-  </Slider>
+  <SlideWrapper>
+    <Slider {...slideSettings}>
+      {images.map(item => (
+        <ImageItem key={item.id} alt="" src={item.thumb_url} />
+      ))}
+    </Slider>
+  </SlideWrapper>
 );

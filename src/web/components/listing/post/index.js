@@ -1,19 +1,13 @@
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   JobListWrapper,
-  JobItem,
   SimilarWrapper,
   SortByWrapper,
   SortByRadioWrapper,
   Radio,
-  JobContainer,
-  SpecialJobWrapper,
-  SpecialJobItem,
   ViewMoreWrapper,
   JobListingContainer,
   JobListing,
-  ShrinkSpecialJobItem,
-  SpecialWrapper,
   SilimarList
 } from './style';
 import { SplitLine } from '@/components/common';
@@ -28,64 +22,17 @@ import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
+import SpecialJob from '../special';
+import { JobItemPC } from '../job-item/pc-item';
+import { JobItemMobile } from '../job-item/mobile-item';
 
-const SpecialJob = ({
-  specials,
-  jobConfig,
-  onTrackingGA,
-  onClick,
-  showDetail,
-  activeItem,
-  categoryConfig,
-  isSpecial
-}) => {
+const Similar = ({ similars = [], onClickJob, detail }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  return (
-    <>
-      {specials?.length > 0 && (
-        <>
-          <SpecialWrapper>
-            <>
-              {specials.map((item, index) => (
-                <Fragment key={item.id}>
-                  {!isMobile && showDetail ? (
-                    <ShrinkSpecialJobItem
-                      item={{ ...item }}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                      isActive={
-                        item.id === activeItem?.id && isSpecial ? true : false
-                      }
-                      categoryConfig={categoryConfig}
-                    />
-                  ) : (
-                    <SpecialJobItem
-                      item={{ ...item }}
-                      jobConfig={jobConfig}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                    />
-                  )}
-                </Fragment>
-              ))}
-            </>
-          </SpecialWrapper>
-
-          {isMobile && (
-            <SplitLine heightDesktop={0} heightMobile={8} bgrcolor="#f5f7f9" />
-          )}
-        </>
-      )}
-    </>
-  );
-};
-
-const Similar = ({ similars = [], onClickJob, detail }) => {
   const showSimilar = similars.length > 0;
   if (!showSimilar) return null;
 
@@ -94,16 +41,27 @@ const Similar = ({ similars = [], onClickJob, detail }) => {
       <h2 className="panel-title">Tin đăng tương tự</h2>
 
       <SilimarList>
-        {similars.map(item => (
-          <JobItem
-            key={item.id}
-            item={item}
-            isUrgent={item.is_urgent}
-            onClick={onClickJob}
-            post_listing={Constant.ga.post_list_name.similar}
-            isActive={item.id === detail?.id}
-          />
-        ))}
+        {isMobile
+          ? similars?.map(item => (
+              <JobItemMobile
+                key={item.id}
+                item={item}
+                isUrgent={item.is_urgent}
+                onClick={onClickJob}
+                post_listing={Constant.ga.post_list_name.similar}
+              />
+            ))
+          : similars?.map(item => (
+              <JobItemPC
+                key={item.id}
+                item={item}
+                isUrgent={item.is_urgent}
+                onClick={onClickJob}
+                post_listing={Constant.ga.post_list_name.similar}
+                isActive={item.id === detail?.id}
+                showDetail={!!detail}
+              />
+            ))}
       </SilimarList>
     </SimilarWrapper>
   );
@@ -299,24 +257,40 @@ const ListingPosting = ({
 
         {classifieds.length > 0 && (
           <JobListWrapper>
-            {classifieds?.map(item => (
-              <JobItem
-                key={item.id}
-                item={item}
-                isUrgent={item.is_urgent}
-                onClick={onClickJob}
-                post_listing={Constant.ga.post_list_name.listing}
-                isActive={
-                  item.id === detail?.id && !isDetailSpecial ? true : false
-                }
-              />
-            ))}
+            {isMobile
+              ? classifieds?.map(item => (
+                  <JobItemMobile
+                    key={item.id}
+                    item={item}
+                    isUrgent={item.is_urgent}
+                    onClick={onClickJob}
+                    post_listing={Constant.ga.post_list_name.listing}
+                  />
+                ))
+              : classifieds?.map(item => (
+                  <JobItemPC
+                    key={item.id}
+                    item={item}
+                    isUrgent={item.is_urgent}
+                    onClick={onClickJob}
+                    post_listing={Constant.ga.post_list_name.listing}
+                    isActive={item.id === detail?.id && !isDetailSpecial}
+                    showDetail={!!detail}
+                  />
+                ))}
 
             {nextTotal > 0 && (
               <ViewMoreWrapper>
                 <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
                   {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-                  {!getMoreLoading && <img src="/icons/arrow-down-blue.svg" />}
+                  {!getMoreLoading && (
+                    <img
+                      src="/icons/arrow-down-blue.svg"
+                      width={20}
+                      height={20}
+                      alt="more"
+                    />
+                  )}
                 </ViewMoreButton>
               </ViewMoreWrapper>
             )}
@@ -351,6 +325,7 @@ const ListingPosting = ({
           onChat={onClickChat}
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
+          openApply={openApply}
         />
       )}
 

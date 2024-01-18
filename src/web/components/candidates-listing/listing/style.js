@@ -31,7 +31,7 @@ export const ListingTitleWrapper = styled.div`
 `;
 
 export const CandidateListingWrapper = styled.div`
-  padding: 16px;
+  padding: 16px 24px;
   background-color: #fff;
   border-radius: 4px;
 
@@ -73,7 +73,6 @@ export const CandidateListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: 420px;
 
   ${device.down.lg`
     gap: 8px;

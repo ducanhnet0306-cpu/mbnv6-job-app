@@ -103,8 +103,13 @@ export const JobTitle = styled.span`
 export const RecruiterName = styled.div`
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
   height: 32px;
+
+  img {
+    border-radius: 50%;
+    border: 1px solid #ecedef;
+  }
 
   span {
     font-size: 12px;

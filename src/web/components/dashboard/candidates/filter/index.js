@@ -14,7 +14,6 @@ const CandidatesFilter = ({
   candidateFilterConfig,
   params,
   setParams,
-  handleKeyword,
   valueInput,
   setValueInput
 }) => {
@@ -47,7 +46,6 @@ const CandidatesFilter = ({
         params={params}
         setParams={setParams}
         candidateFilterConfig={candidateFilterConfig}
-        handleKeyword={handleKeyword}
         valueInput={valueInput}
         setValueInput={setValueInput}
       />

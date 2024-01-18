@@ -5,9 +5,8 @@ import {
   MenuMobileItem
 } from './style';
 import { useAppContext } from 'context';
-import { commonServices, jobServices, locationServices } from '@/services';
+import { commonServices, inboxServices, locationServices } from '@/services';
 import { Constant, Resources } from '@/resources';
-import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
 import { toastUnimplementFeature } from '@/utils/common';
 
@@ -20,14 +19,14 @@ const MenuBottom = ({ menuConfig, config }) => {
 
   const {
     state: {
-      user: { authorized, authType, unread },
+      user: { authorized, authType },
       chat: { notification }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
+  const [unread, setUnread] = useState(0);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -41,17 +40,14 @@ const MenuBottom = ({ menuConfig, config }) => {
 
   useEffect(() => {
     if (authorized) {
-      getUnreads();
+      getUnreadInboxes();
     }
   }, [authorized]);
 
-  const getUnreads = async () => {
-    const resp = await jobServices.getUnread();
+  const getUnreadInboxes = async () => {
+    const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success) {
-      dispatch({
-        type: userAction.SET_UNREAD,
-        payload: { data: resp.data.total }
-      });
+      setUnread(resp.data.total_unreads);
     }
   };
 

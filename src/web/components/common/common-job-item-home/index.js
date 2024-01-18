@@ -11,22 +11,23 @@ import {
   JobItemExtra,
   Location,
   RecruiterName,
-  Salary
+  Salary,
+  TitleUrgent
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 
 const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
   const RenderExtend = ({ item, className }) => (
     <JobItemExtra className={className}>
-      <ExtraItem>
-        <img src="/icons/clock.svg" width={16} height={16} />
-        <span>{item.publish_display}</span>
-      </ExtraItem>
-
       <Location>
         <img src="/icons/location.svg" width={16} height={16} />
         <span>{item.location}</span>
       </Location>
+
+      <ExtraItem>
+        <img src="/icons/clock.svg" width={16} height={16} />
+        <span>{item.publish_display}</span>
+      </ExtraItem>
 
       <FavoriteIconWrapper>
         <FavoriteClassifiedIcon id={item.id} />
@@ -38,9 +39,15 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
     <JobCardHomeWrapper
       className="job-item"
       onClick={() => onTrackingGA(item, post_listing)}
+      isUrgent={item.is_urgent}
     >
       <DesktopWrapper>
-        <CoverWrapper>
+        {item.is_urgent && (
+          <TitleUrgent>
+            <img src="/images/urgent.png" />
+          </TitleUrgent>
+        )}
+        <CoverWrapper isUrgent={item.is_urgent}>
           {item.company_name ? (
             <>
               {item.company_image && (
@@ -64,7 +71,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
                 )}
                 <span>{item.recruiter_name}</span>
               </RecruiterName> */}
-            <Salary>
+            <Salary isUrgent={item.is_urgent}>
               {item.price_display ? item.price_display : 'Thỏa thuận'}
             </Salary>
           </JobHomeOverview>
