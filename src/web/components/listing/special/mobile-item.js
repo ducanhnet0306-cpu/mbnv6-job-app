@@ -210,8 +210,8 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
                 <img
                   src={item.company_image}
                   alt="Company avatar"
-                  width={32}
-                  height={32}
+                  width={34}
+                  height={34}
                 />
               )}
               <span>{item.company_name}</span>

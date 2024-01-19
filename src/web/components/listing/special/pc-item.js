@@ -161,7 +161,7 @@ const TitleWrapper = styled.div`
 `;
 
 const Title = styled(Link)`
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 27px;
   color: #000;
@@ -178,7 +178,7 @@ const Title = styled(Link)`
 `;
 
 const ShrinkTitle = styled.span`
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 27px;
   color: #000;
@@ -577,8 +577,8 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
                 <img
                   src={item.company_image}
                   alt="Company avatar"
-                  width={32}
-                  height={32}
+                  width={34}
+                  height={34}
                 />
               )}
               <span>{item.company_name}</span>
