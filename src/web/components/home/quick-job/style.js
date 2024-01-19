@@ -181,7 +181,11 @@ export const QuickJobItem = ({ item }) => {
         <Link href={item.url}>
           <JobItemTitle className="title">{item.name}</JobItemTitle>
         </Link>
-        <JobItemCount>{numberWithDots(item.total || 0)} công việc</JobItemCount>
+        {item.total > 0 && (
+          <JobItemCount>
+            {numberWithDots(item.total || 0)} công việc
+          </JobItemCount>
+        )}
       </JobDescription>
     </JobItemWrapper>
   );
