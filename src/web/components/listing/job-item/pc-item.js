@@ -74,7 +74,7 @@ const TitleWrapper = styled.div`
 `;
 
 const JobItemTitle = styled.div`
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 27px;
   color: #000;
@@ -262,8 +262,8 @@ export const JobItemPC = ({
                 <img
                   src={item.company_image}
                   alt="Company avatar"
-                  width={32}
-                  height={32}
+                  width={34}
+                  height={34}
                 />
               )}
               <span>{item.company_name}</span>
