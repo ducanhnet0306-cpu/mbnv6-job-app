@@ -10,7 +10,7 @@ const JobItemWrapper = styled.div`
   background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
   border-radius: 4px;
   padding: 16px;
-  height: ${props => (props.showDetail ? '184px' : '158px')};
+  height: ${props => (props.showDetail ? '181px' : '146px')};
   overflow: hidden;
 
   &.active {
@@ -76,7 +76,7 @@ const TitleWrapper = styled.div`
 const JobItemTitle = styled.div`
   font-size: 16px;
   font-weight: 700;
-  line-height: 27px;
+  line-height: 24px;
   color: #000;
 
   white-space: nowrap;

@@ -42,6 +42,12 @@ const ShrinkMainContent = styled.div`
   gap: 12px;
 `;
 
+const ShrinkTitleWrapper = styled.div`
+  display: flex;
+  gap: 12px;
+  align-items: center;
+`;
+
 const ShrinkSpecialCovers = styled.div`
   display: flex;
   gap: 12px;
@@ -176,9 +182,9 @@ const Title = styled(Link)`
 `;
 
 const ShrinkTitle = styled.span`
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 27px;
+  line-height: 21px;
   color: #000;
   overflow: hidden;
   white-space: nowrap;
@@ -372,7 +378,7 @@ export const ShrinkSpecialJobItem = ({
           </Company>
 
           <ShrinkMainContent>
-            <TitleWrapper>
+            <ShrinkTitleWrapper>
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
@@ -383,7 +389,7 @@ export const ShrinkSpecialJobItem = ({
               >
                 <FavoriteClassifiedIcon id={item.id} />
               </FavoriteIconWrapper>
-            </TitleWrapper>
+            </ShrinkTitleWrapper>
 
             <ShrinkSalary onClick={() => onClick(item)}>
               {item.price_display}
