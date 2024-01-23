@@ -12,12 +12,13 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { commonServices, locationServices } from '@/services';
+import { commonServices, inboxServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button, ButtonVariant } from '@/components/common/form';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
+const maxBadge = 99;
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -106,6 +107,8 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
+  const [totalNotifyAuthorized, setTotalNotifyAuthorized] = useState(0);
+  const [totalNotifyUnAuthorized, setTotalNotifyUnAuthorized] = useState(0);
 
   //** Effects */
   useEffect(() => {
@@ -117,6 +120,14 @@ const HeadNav = ({ menuConfig, config }) => {
       getCitiesConfig();
     }
   }, []);
+
+  useEffect(() => {
+    if (authorized) {
+      getUnreadInboxesAuthorized();
+    } else {
+      getUnreadInboxesUnAuthorized();
+    }
+  }, [authorized]);
 
   //** Functions */
   const getJobConfig = async () => {
@@ -130,6 +141,20 @@ const HeadNav = ({ menuConfig, config }) => {
     const resp = await locationServices.getCities();
     if (resp.success) {
       setCitiesConfig(resp.data);
+    }
+  };
+
+  const getUnreadInboxesAuthorized = async () => {
+    const resp = await inboxServices.getLatestPrivateInboxes();
+    if (resp.success) {
+      setTotalNotifyAuthorized(resp.data.total_unreads);
+    }
+  };
+
+  const getUnreadInboxesUnAuthorized = async () => {
+    const resp = await inboxServices.getLatestPublicInboxes();
+    if (resp.success) {
+      setTotalNotifyUnAuthorized(resp.data.total);
     }
   };
 
@@ -177,7 +202,12 @@ const HeadNav = ({ menuConfig, config }) => {
         }
       />
 
-      <NotifyDropDown authorized={authorized} self={self} />
+      <NotifyDropDown
+        badgeCount={
+          authorized ? totalNotifyAuthorized : totalNotifyUnAuthorized
+        }
+        maxBadge={maxBadge}
+      />
 
       <ButtonWrapper>
         <TopbarUser
