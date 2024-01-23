@@ -84,13 +84,13 @@ const AvailableImageCount = styled.span`
 const ItemWrapper = styled.div`
   position: relative;
   background-color: #fff;
-  border-radius: 8px;
+  border-radius: 4px;
   border: solid 1px var(--gray30);
   overflow: hidden;
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 136px;
+  height: 146px;
 
   &:hover {
     cursor: pointer;
@@ -133,8 +133,8 @@ const SpecialBadge = styled.div`
 `;
 
 const CoverContainer = styled.div`
-  width: 242px;
-  height: 136px;
+  width: 259px;
+  height: 146px;
   flex: none;
 
   img {
@@ -145,16 +145,14 @@ const CoverContainer = styled.div`
 `;
 
 const Description = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   padding-right: 12px;
-  max-width: 459px;
+  max-width: 442px;
   width: 100%;
   flex: none;
 `;
 
 const TitleWrapper = styled.div`
+  margin-top: 8px;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -163,7 +161,7 @@ const TitleWrapper = styled.div`
 const Title = styled(Link)`
   font-size: 16px;
   font-weight: 700;
-  line-height: 27px;
+  line-height: 24px;
   color: #000;
   overflow: hidden;
   white-space: nowrap;
@@ -223,7 +221,7 @@ const Salary = styled.span`
   color: #bf1d28;
 
   white-space: nowrap;
-  max-width: 150px;
+  max-width: 125px;
   overflow: hidden;
   text-overflow: ellipsis;
 `;
@@ -243,6 +241,7 @@ const ShrinkSalary = styled.span`
 `;
 
 const ExtraWrapper = styled.div`
+  margin-top: 12px;
   display: flex;
   position: relative;
   justify-content: space-between;
@@ -444,7 +443,7 @@ export const ShrinkSpecialJobItem = ({
 const DefaultCoverWrapper = styled.div`
   width: 100%;
   height: 100%;
-  padding: 12px;
+  padding: 16px 12px;
   background-color: ${props => props.bgColor};
   color: #fff;
   display: flex;
@@ -459,7 +458,7 @@ const DefaultCoverWrapper = styled.div`
 
   .company {
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 400;
     line-height: 15px;
   }
 
