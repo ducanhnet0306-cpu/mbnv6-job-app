@@ -118,6 +118,7 @@ export const ModalInputSearch = props => {
                 selectFindingItem={selectFindingItem}
                 valueInput={valueInput}
                 popularSearch={popularSearch}
+                setActive={setActive}
               />
             </>
           )}

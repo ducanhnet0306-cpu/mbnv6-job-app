@@ -178,6 +178,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                       isHaveInput={isHaveInput}
                       isListing={false}
                       selectFindingItem={handleSearch}
+                      setActive={() => {}}
                     />
                   </>
                 )}
@@ -245,6 +246,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                     isHaveInput={isHaveInput}
                     isListing={false}
                     selectFindingItem={handleSearch}
+                    setActive={() => {}}
                   />
                 </>
               )}
