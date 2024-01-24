@@ -148,12 +148,6 @@ const BackgroundImage = styled.div`
   background-image: url('/images/category-desktop.png');
   background-position: ${props => props.position};
 
-  @media (max-width: ${size.lg}px) {
-    width: 42px;
-    height: 42px;
-    background-image: url('/images/category-mobile.png');
-  }
-
   > .hot {
     position: absolute;
     top: 2px;
@@ -166,6 +160,16 @@ const BackgroundImage = styled.div`
     background-color: #c8152b;
     font-size: 11px;
     line-height: 16px;
+  }
+
+  @media (max-width: ${size.lg}px) {
+    width: 42px;
+    height: 42px;
+    background-image: url('/images/category-mobile.png');
+
+    > .hot {
+      left: 50px;
+    }
   }
 `;
 
