@@ -342,13 +342,15 @@ const ListingBase = props => {
             {showLinks && <ListingLink items={currentFilterValues.links} />}
 
             {isMobile && (
-              <Jobseeker
-                jobseeker={jobseeker}
-                authorized={authorized}
-                self={self}
-                citiesConfig={citiesConfig}
-                jobConfig={jobConfig}
-              />
+              <div className="mobile-only">
+                <Jobseeker
+                  jobseeker={jobseeker}
+                  authorized={authorized}
+                  self={self}
+                  citiesConfig={citiesConfig}
+                  jobConfig={jobConfig}
+                />
+              </div>
             )}
 
             {empty && <ClassifiedNote status="empty" />}
