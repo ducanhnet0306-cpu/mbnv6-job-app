@@ -5,8 +5,11 @@ import { useRouter } from 'next/router';
 import ChatNotification from '@/components/common/notification/chat';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
+import { useEffect, useState } from 'react';
+import { inboxServices } from '@/services';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
+const maxBadge = 99;
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -19,6 +22,31 @@ const HeadNav = () => {
     }
   } = useAppContext();
   const router = useRouter();
+
+  const [totalNotifyAuthorized, setTotalNotifyAuthorized] = useState(0);
+  const [totalNotifyUnAuthorized, setTotalNotifyUnAuthorized] = useState(0);
+
+  useEffect(() => {
+    if (authorized) {
+      getUnreadInboxesAuthorized();
+    } else {
+      getUnreadInboxesUnAuthorized();
+    }
+  }, [authorized]);
+
+  const getUnreadInboxesAuthorized = async () => {
+    const resp = await inboxServices.getLatestPrivateInboxes();
+    if (resp.success) {
+      setTotalNotifyAuthorized(resp.data.total_unreads);
+    }
+  };
+
+  const getUnreadInboxesUnAuthorized = async () => {
+    const resp = await inboxServices.getLatestPublicInboxes();
+    if (resp.success) {
+      setTotalNotifyUnAuthorized(resp.data.total);
+    }
+  };
 
   const chatHandler = () => {
     window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
@@ -64,7 +92,12 @@ const HeadNav = () => {
         }
       />
 
-      <NotifyDropDown authorized={authorized} self={self} />
+      <NotifyDropDown
+        badgeCount={
+          authorized ? totalNotifyAuthorized : totalNotifyUnAuthorized
+        }
+        maxBadge={maxBadge}
+      />
 
       {!authorized && (
         <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>

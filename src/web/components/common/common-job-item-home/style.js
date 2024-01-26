@@ -91,16 +91,18 @@ export const JobHomeTitle = styled.span`
   width: 100%;
   transition: all 0.25s ease-out;
 
-  :hover {
-    color: #02296a;
-  }
-
   a::after {
     content: '';
     position: absolute;
     inset: -1px;
     z-index: 1;
   }
+
+  ${device.up.lg`
+    :hover {
+      color: #02296a;
+    }
+  `}
 
   ${device.down.lg`
     font-size: 14px;

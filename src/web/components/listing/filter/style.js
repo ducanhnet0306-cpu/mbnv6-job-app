@@ -124,11 +124,13 @@ const FilterSubContent = styled.div`
     font-size: 14px;
     line-height: 20px;
     color: #64646d;
+    white-space: nowrap;
   }
 
   .content {
     font-size: 14px;
     line-height: 20px;
+    white-space: nowrap;
   }
 `;
 
