@@ -14,6 +14,15 @@ export const ListingLinkWrapper = styled.div`
       padding: 8px 24px;
     }
 
+    .slick-track {
+      display: flex;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
     button.slick-arrow {
       width: 32px;
       height: 32px;
