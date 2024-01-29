@@ -26,7 +26,8 @@ const MenuBottom = ({ menuConfig, config }) => {
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
-  const [unread, setUnread] = useState(0);
+  const [totalNotifyAuthorized, setTotalNotifyAuthorized] = useState(0);
+  const [totalNotifyUnAuthorized, setTotalNotifyUnAuthorized] = useState(0);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -40,14 +41,23 @@ const MenuBottom = ({ menuConfig, config }) => {
 
   useEffect(() => {
     if (authorized) {
-      getUnreadInboxes();
+      getUnreadInboxesAuthorized();
+    } else {
+      getUnreadInboxesUnAuthorized();
     }
   }, [authorized]);
 
-  const getUnreadInboxes = async () => {
+  const getUnreadInboxesAuthorized = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success) {
-      setUnread(resp.data.total_unreads);
+      setTotalNotifyAuthorized(resp.data.total_unreads);
+    }
+  };
+
+  const getUnreadInboxesUnAuthorized = async () => {
+    const resp = await inboxServices.getLatestPublicInboxes();
+    if (resp.success) {
+      setTotalNotifyUnAuthorized(resp.data.total);
     }
   };
 
@@ -71,7 +81,7 @@ const MenuBottom = ({ menuConfig, config }) => {
         return notification;
 
       case Constant.menu.code.notify:
-        return unread;
+        return authorized ? totalNotifyAuthorized : totalNotifyUnAuthorized;
 
       default:
         return null;

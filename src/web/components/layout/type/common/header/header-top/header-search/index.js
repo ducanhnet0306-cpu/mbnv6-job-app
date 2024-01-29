@@ -152,6 +152,7 @@ const HeaderSearch = ({ config, filterValues }) => {
                   selectFindingItem={selectFindingItem}
                   valueInput={valueInput}
                   popularSearch={popularSearch}
+                  setActive={() => {}}
                 />
               )}
             </>

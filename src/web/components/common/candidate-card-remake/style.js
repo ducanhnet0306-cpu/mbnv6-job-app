@@ -18,6 +18,10 @@ export const CandidateCardWrapper = styled.div`
   ${device.down.lg`
     margin-top: 48px;
     width: 100%;
+
+    &:hover {
+      box-shadow: none;
+    }
   `}
 `;
 

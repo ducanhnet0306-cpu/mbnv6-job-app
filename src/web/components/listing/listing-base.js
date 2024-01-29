@@ -88,6 +88,7 @@ const ListingBase = props => {
   const hashID = convertURLtoID(router.asPath);
   const hashPath = getHash(router.asPath);
   const hashPage = Math.max(1, parseInt(hashPath.page || 1));
+  const hashFocusId = parseInt(hashPath.focus_id || 0);
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
@@ -124,6 +125,7 @@ const ListingBase = props => {
 
   const [loading, setLoading] = useState(false);
   const [detail, setDetail] = useState(null);
+  const [loadMultiPageDone, setLoadMultiPageDone] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -174,6 +176,18 @@ const ListingBase = props => {
   }, [router]);
 
   useEffect(() => {
+    if (!router.isReady) return;
+
+    const getDataDone = hashPage === 1 || (hashPage > 1 && loadMultiPageDone);
+    if (hashFocusId > 0 && getDataDone) {
+      const element = document.getElementById(hashFocusId);
+      if (element) {
+        element.scrollIntoView({ block: 'center' });
+      }
+    }
+  }, [router, loadMultiPageDone]);
+
+  useEffect(() => {
     if (classifiedList.items.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
@@ -190,10 +204,11 @@ const ListingBase = props => {
   const getClassifiedsAtPage = async pages => {
     let newItems = [];
     let total = 0;
+    setLoadMultiPageDone(false);
     for (const page of pages) {
       let resp = await classifiedServices.getClassifieds({
         ...filters,
-        offset: page * Constant.pagination.limit,
+        offset: (page - 1) * Constant.pagination.limit,
         limit: Constant.pagination.limit
       });
       if (resp.success) {
@@ -204,6 +219,7 @@ const ListingBase = props => {
     const data = { total, items: newItems };
     _classifieds[hashID] = data;
     setClassifiedList(data);
+    setLoadMultiPageDone(true);
   };
 
   const showLinks =
@@ -326,13 +342,15 @@ const ListingBase = props => {
             {showLinks && <ListingLink items={currentFilterValues.links} />}
 
             {isMobile && (
-              <Jobseeker
-                jobseeker={jobseeker}
-                authorized={authorized}
-                self={self}
-                citiesConfig={citiesConfig}
-                jobConfig={jobConfig}
-              />
+              <div className="mobile-only">
+                <Jobseeker
+                  jobseeker={jobseeker}
+                  authorized={authorized}
+                  self={self}
+                  citiesConfig={citiesConfig}
+                  jobConfig={jobConfig}
+                />
+              </div>
             )}
 
             {empty && <ClassifiedNote status="empty" />}

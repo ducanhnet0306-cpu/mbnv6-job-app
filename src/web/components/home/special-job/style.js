@@ -123,9 +123,11 @@ const JobCardWrapper = styled.div`
   box-shadow: 0px 1px 8px 0px #00000029;
   transition: all 0.25s ease-out;
 
-  &:hover {
-    box-shadow: 0px 1px 8px 0px #262de629;
-  }
+  ${device.up.lg`
+      &:hover {
+        box-shadow: 0px 1px 8px 0px #262de629;
+      }
+  `}
 
   ${device.down.lg`
     height: 371px;
@@ -201,16 +203,18 @@ const JobTitle = styled.div`
   white-space: nowrap;
   transition: all 0.25s ease-out;
 
-  :hover {
-    color: #084ab9;
-  }
-
   a::after {
     content: '';
     position: absolute;
     inset: -1px; // border 1px.
     z-index: 3;
   }
+
+  ${device.up.lg`
+    :hover {
+      color: #084ab9;
+    }
+  `}
 
   ${device.down.lg`
     a::after {
