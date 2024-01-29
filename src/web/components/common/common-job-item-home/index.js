@@ -15,8 +15,11 @@ import {
   TitleUrgent
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
+import { serviceMapping } from '@/utils/common';
 
 const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
+  const isUrgent = serviceMapping(item.service_id).isUrgent;
+
   const RenderExtend = ({ item, className }) => (
     <JobItemExtra className={className}>
       <Location>
@@ -39,15 +42,15 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
     <JobCardHomeWrapper
       className="job-item"
       onClick={() => onTrackingGA(item, post_listing)}
-      isUrgent={item.is_urgent}
+      isUrgent={isUrgent}
     >
       <DesktopWrapper>
-        {item.is_urgent && (
+        {isUrgent && (
           <TitleUrgent>
             <img src="/images/urgent.png" />
           </TitleUrgent>
         )}
-        <CoverWrapper isUrgent={item.is_urgent}>
+        <CoverWrapper isUrgent={isUrgent}>
           {item.company_name ? (
             <>
               {item.company_image && (
@@ -71,7 +74,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
                 )}
                 <span>{item.recruiter_name}</span>
               </RecruiterName> */}
-            <Salary isUrgent={item.is_urgent}>
+            <Salary isUrgent={isUrgent}>
               {item.price_display ? item.price_display : 'Thỏa thuận'}
             </Salary>
           </JobHomeOverview>
