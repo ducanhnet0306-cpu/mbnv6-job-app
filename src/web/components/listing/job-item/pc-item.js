@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { FavoriteClassifiedIcon } from '@/components/common';
 import styled from 'styled-components';
+import { serviceMapping } from '@/utils/common';
 
 const JobItemWrapper = styled.div`
   position: relative;
@@ -216,13 +217,14 @@ const QuickViewWrapper = styled.div`
 
 export const JobItemPC = ({
   item,
-  isUrgent,
   post_listing,
   onClick,
   isActive,
   showDetail
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
+
+  const isUrgent = serviceMapping(item.service_id).isUrgent;
 
   const getWrapperClasses = () => {
     const classNames = [];
