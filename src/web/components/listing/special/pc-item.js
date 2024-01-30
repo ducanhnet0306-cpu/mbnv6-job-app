@@ -178,7 +178,7 @@ const Title = styled(Link)`
 `;
 
 const ShrinkTitle = styled.span`
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 21px;
   color: #000;
@@ -529,6 +529,7 @@ const QuickViewWrapper = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #fff;
 
     span {
       font-size: 12px;

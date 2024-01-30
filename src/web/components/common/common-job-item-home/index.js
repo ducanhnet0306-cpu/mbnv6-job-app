@@ -65,7 +65,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
         </CoverWrapper>
         <Content>
           <JobHomeOverview>
-            <JobHomeTitle>
+            <JobHomeTitle isUrgent={isUrgent}>
               <Link href={item.url}>{item.title}</Link>
             </JobHomeTitle>
             {/* <RecruiterName>
