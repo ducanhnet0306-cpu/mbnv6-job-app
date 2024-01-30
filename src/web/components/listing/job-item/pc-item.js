@@ -88,10 +88,6 @@ const JobItemTitle = styled.div`
     position: relative;
     z-index: 15;
   }
-
-  a:hover {
-    text-decoration: underline;
-  }
 `;
 
 const JobItemSalary = styled.div`

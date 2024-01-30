@@ -175,10 +175,6 @@ const Title = styled(Link)`
 
   position: relative;
   z-index: 15;
-
-  &:hover {
-    text-decoration: underline;
-  }
 `;
 
 const ShrinkTitle = styled.span`
