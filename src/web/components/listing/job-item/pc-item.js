@@ -52,19 +52,19 @@ const JobItemDescription = styled.div`
 `;
 
 const JobItemUrgentBadge = styled.div`
-  position: relative;
-  top: 1px;
-  left: -9px;
+  position: absolute;
+  top: 0px;
+  right: -2px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   padding: 1px 0 1px 6px;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
   color: #fff;
   width: 82px;
-  background-image: url('/images/urgent-bg.png');
+  background-image: url('/images/urgent-bg-2.png');
   background-repeat: no-repeat;
 `;
 
@@ -252,8 +252,8 @@ export const JobItemPC = ({
 
         {isUrgent && (
           <JobItemUrgentBadge>
-            <span>Tuyển gấp</span>
             <img src="/icons/urgent-job.svg" width={18} height={18} alt="" />
+            <span>Tuyển gấp</span>
           </JobItemUrgentBadge>
         )}
 
