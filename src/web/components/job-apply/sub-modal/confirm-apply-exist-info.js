@@ -6,7 +6,7 @@ import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 
-const ConfirmQuitContentWrapper = styled.div`
+const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -166,7 +166,7 @@ export const ConfirmApplyExistInfoModal = ({
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Xác nhận hồ sơ' }}
         body={
-          <ConfirmQuitContentWrapper>
+          <ContentWrapper>
             <p>Bạn có muốn ứng tuyển bằng hồ sơ đã tạo sẵn.</p>
             <CandidateWrapper>
               <TopColumn>
@@ -221,7 +221,7 @@ export const ConfirmApplyExistInfoModal = ({
                 </BottomItem>
               </BottomInfo>
             </CandidateWrapper>
-          </ConfirmQuitContentWrapper>
+          </ContentWrapper>
         }
         footer={
           <ModalFooter>
