@@ -25,6 +25,7 @@ import AccountInfoSidebar from '@/components/account/account-info/sidebar';
 import { userAction } from '@/context/actions/user-action';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
+import queryString from 'query-string';
 
 const AccountContentMain = styled.div`
   display: flex;
@@ -59,6 +60,7 @@ const Jobseeker = props => {
   const [openEdit, setOpenEdit] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
   const [totalApplied, setTotalApplied] = useState(0);
+  const [returnUrl, setReturnUrl] = useState('');
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -93,6 +95,17 @@ const Jobseeker = props => {
       getSimilar();
     }
   }, [jobseeker]);
+
+  useEffect(() => {
+    if (location.hash) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      if (hash.open_edit === 1) {
+        const returnUrl = hash.return_url + '#updated_jobseeker=1';
+        setReturnUrl(returnUrl);
+        setOpenEdit(true);
+      }
+    }
+  }, []);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -140,6 +153,10 @@ const Jobseeker = props => {
   const onCloseAndReload = () => {
     getJobSeeker();
     setOpenEdit(false);
+
+    if (returnUrl) {
+      router.push(returnUrl);
+    }
   };
 
   const onClickEdit = () => {
@@ -210,7 +227,8 @@ const Jobseeker = props => {
                     onEditProfile={onClickEdit}
                   />
                 )}
-                {openEdit && (
+
+                {openEdit && jobseeker && (
                   <EditInfoModal
                     onClose={() => setOpenEdit(false)}
                     onCloseAndReload={onCloseAndReload}
