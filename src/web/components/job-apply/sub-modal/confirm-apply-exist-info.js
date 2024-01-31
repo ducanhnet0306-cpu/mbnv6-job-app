@@ -1,12 +1,16 @@
 import styled from 'styled-components';
 import { Resources } from 'resources';
-import { getCandidateStatus, getCandidatesLocation } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getCandidatesLocation,
+  numberWithDots
+} from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 
-const ConfirmQuitContentWrapper = styled.div`
+const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -166,7 +170,7 @@ export const ConfirmApplyExistInfoModal = ({
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Xác nhận hồ sơ' }}
         body={
-          <ConfirmQuitContentWrapper>
+          <ContentWrapper>
             <p>Bạn có muốn ứng tuyển bằng hồ sơ đã tạo sẵn.</p>
             <CandidateWrapper>
               <TopColumn>
@@ -217,11 +221,11 @@ export const ConfirmApplyExistInfoModal = ({
                     width={16}
                     height={16}
                   />
-                  <span>{jobseeker?.view || 0} lượt xem</span>
+                  <span>{numberWithDots(jobseeker?.view || 0)} lượt xem</span>
                 </BottomItem>
               </BottomInfo>
             </CandidateWrapper>
-          </ConfirmQuitContentWrapper>
+          </ContentWrapper>
         }
         footer={
           <ModalFooter>

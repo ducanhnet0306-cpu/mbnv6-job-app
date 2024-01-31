@@ -7,6 +7,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { useEffect, useState } from 'react';
 import { inboxServices } from '@/services';
+import { DropdownWrapper } from '@/components/common/notify-dropdown/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -63,22 +64,20 @@ const HeadNav = () => {
   return (
     <MenuWrapper>
       {allowChat && (
-        <>
-          <div>
-            <RightTopbarIcon
-              icon={
-                <img
-                  src="/icons/message.svg"
-                  width="20px"
-                  height="20px"
-                  onClick={chatHandler}
-                  alt="chat"
-                />
-              }
-            />
-            <ChatNotification />
-          </div>
-        </>
+        <DropdownWrapper>
+          <RightTopbarIcon
+            icon={
+              <img
+                src="/icons/message.svg"
+                width="20px"
+                height="20px"
+                onClick={chatHandler}
+                alt="chat"
+              />
+            }
+          />
+          <ChatNotification />
+        </DropdownWrapper>
       )}
 
       <RightTopbarIcon
