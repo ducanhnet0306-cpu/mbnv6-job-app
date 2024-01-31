@@ -1,6 +1,10 @@
 import styled from 'styled-components';
 import { Resources } from 'resources';
-import { getCandidateStatus, getCandidatesLocation } from '@/utils/common';
+import {
+  getCandidateStatus,
+  getCandidatesLocation,
+  numberWithDots
+} from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { SatisfiedStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
@@ -217,7 +221,7 @@ export const ConfirmApplyExistInfoModal = ({
                     width={16}
                     height={16}
                   />
-                  <span>{jobseeker?.view || 0} lượt xem</span>
+                  <span>{numberWithDots(jobseeker?.view || 0)} lượt xem</span>
                 </BottomItem>
               </BottomInfo>
             </CandidateWrapper>
