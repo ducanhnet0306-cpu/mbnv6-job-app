@@ -1,6 +1,6 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BackgroundLinear, PageContainer } from './style';
 import JobseekerProfile from './profile';
 import {
@@ -41,6 +41,8 @@ const AccountContentMain = styled.div`
   `}
 `;
 
+const limit = 6;
+
 const Jobseeker = props => {
   const { categoryConfig, citiesConfig, menuConfig, config } = props;
   const {
@@ -72,6 +74,12 @@ const Jobseeker = props => {
   }, []);
 
   useEffect(() => {
+    if (jobseeker) {
+      getSimilar();
+    }
+  }, [jobseeker]);
+
+  useEffect(() => {
     if (authorized) {
       getJobConfig();
       getJobSeeker();
@@ -89,12 +97,6 @@ const Jobseeker = props => {
       }
     }
   }, [self]);
-
-  useEffect(() => {
-    if (jobseeker) {
-      getSimilar();
-    }
-  }, [jobseeker]);
 
   useEffect(() => {
     if (location.hash) {
@@ -125,22 +127,20 @@ const Jobseeker = props => {
   };
 
   const getSimilar = async () => {
-    const resp = await classifiedServices.getSimilars({
-      city_id: jobseeker.city_id,
-      district_id: jobseeker.district_id,
-      job_type: jobseeker.job_type,
-      price: jobseeker.price,
-      category_id: Constant.catId
+    let locationsArray = jobseeker.locations;
+    const cityId = locationsArray.splice(0, 1)[0];
+    const districtIds = locationsArray;
+
+    const resp = await classifiedServices.getSimilarsJob({
+      city_id: cityId,
+      district_ids: districtIds,
+      job_types: jobseeker.job_types,
+      limit: limit,
+      offset: 0
     });
 
     if (resp.success) {
-      let similar = resp.data;
-      const limit = 6;
-      if (similar.items.length > limit) {
-        similar.items.splice(limit);
-      }
-
-      setSimilar(similar);
+      setSimilar(resp.data);
     }
   };
 
@@ -248,10 +248,12 @@ const Jobseeker = props => {
                 setTotalApplied={setTotalApplied}
               />
 
-              <SimilarJob
-                items={similar?.items}
-                categoryConfig={categoryConfig}
-              />
+              {similar?.items && (
+                <SimilarJob
+                  items={similar?.items}
+                  categoryConfig={categoryConfig}
+                />
+              )}
             </AccountContentMain>
           </AccountContentWrapper>
         </AccountContainer>
