@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { FavoriteClassifiedIcon } from '@/components/common';
 import styled from 'styled-components';
+import { serviceMapping } from '@/utils/common';
 
 const JobItemWrapper = styled.div`
   position: relative;
@@ -11,15 +12,20 @@ const JobItemWrapper = styled.div`
   border-radius: 4px;
   padding: 16px;
   height: ${props => (props.showDetail ? '181px' : '146px')};
-  overflow: hidden;
+  overflow: ${props => !props.showDetail && 'hidden'};
+  transition: all 0.25s ease-in-out;
 
   &.active {
-    border: solid 1px var(--default);
+    border: solid 1px
+      ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
   }
 
   &:hover:not(.active) {
     cursor: pointer;
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
+    box-shadow: ${props =>
+      props.isUrgent
+        ? '0px 1px 8px 0px #00000014'
+        : 'rgba(0, 0, 0, 0.3) 0px 1px 7px 0px'};
   }
 
   &.has-hover-effect:hover {
@@ -32,7 +38,7 @@ const JobItemWrapper = styled.div`
     }
 
     .classified-title span {
-      color: var(--default);
+      color: ${props => (props.isUrgent ? '#064F25' : 'var(--default)')};
     }
   }
 `;
@@ -51,19 +57,19 @@ const JobItemDescription = styled.div`
 `;
 
 const JobItemUrgentBadge = styled.div`
-  position: relative;
-  top: 1px;
-  left: -9px;
+  position: absolute;
+  top: 0px;
+  right: -2px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   padding: 1px 0 1px 6px;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
   color: #fff;
   width: 82px;
-  background-image: url('/images/urgent-bg.png');
+  background-image: url('/images/urgent-bg-2.png');
   background-repeat: no-repeat;
 `;
 
@@ -86,10 +92,6 @@ const JobItemTitle = styled.div`
   > a {
     position: relative;
     z-index: 15;
-  }
-
-  a:hover {
-    text-decoration: underline;
   }
 `;
 
@@ -172,7 +174,7 @@ const ActiveBorder = styled.div`
   position: absolute;
   width: 4px;
   height: calc(100% - 8px);
-  background-color: var(--default);
+  background-color: ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
   border-top-right-radius: 4px;
   border-bottom-right-radius: 4px;
 `;
@@ -184,7 +186,8 @@ const ActiveRectangle = styled.div`
   width: 0;
   height: 0;
   border-top: 5px solid transparent;
-  border-left: 10px solid var(--default);
+  border-left: 10px solid
+    ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
   border-bottom: 5px solid transparent;
 `;
 
@@ -199,12 +202,14 @@ const QuickViewWrapper = styled.div`
     height: 36px;
     width: 132px;
     border-radius: 4px;
-    border: solid 1px var(--default);
+    border: solid 1px
+      ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
     padding: 8px 0;
-    color: var(--default);
+    color: ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #fff;
 
     span {
       font-size: 12px;
@@ -216,13 +221,14 @@ const QuickViewWrapper = styled.div`
 
 export const JobItemPC = ({
   item,
-  isUrgent,
   post_listing,
   onClick,
   isActive,
   showDetail
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
+
+  const isUrgent = serviceMapping(item.service_id).isUrgent;
 
   const getWrapperClasses = () => {
     const classNames = [];
@@ -246,12 +252,13 @@ export const JobItemPC = ({
       showDetail={showDetail}
     >
       <JobItemContent>
-        {isActive && <ActiveBorder />}
+        {isActive && <ActiveBorder isUrgent={isUrgent} />}
+        {isActive && <ActiveRectangle isUrgent={isUrgent} />}
 
         {isUrgent && (
           <JobItemUrgentBadge>
-            <span>Tuyển gấp</span>
             <img src="/icons/urgent-job.svg" width={18} height={18} alt="" />
+            <span>Tuyển gấp</span>
           </JobItemUrgentBadge>
         )}
 
@@ -336,23 +343,30 @@ export const JobItemPC = ({
                   <span className="salary display">{item.price_display}</span>
                 </JobItemSalary>
 
-                <QuickViewWrapper className="quick-view">
+                <QuickViewWrapper className="quick-view" isUrgent={isUrgent}>
                   <button>
                     <span>Xem nhanh</span>
-                    <img
-                      alt="quick view"
-                      src="/icons/quick-view.svg"
-                      width={20}
-                      height={20}
-                    />
+                    {isUrgent ? (
+                      <img
+                        alt="quick view"
+                        src="/icons/quick-view-urgent.svg"
+                        width={20}
+                        height={20}
+                      />
+                    ) : (
+                      <img
+                        alt="quick view"
+                        src="/icons/quick-view.svg"
+                        width={20}
+                        height={20}
+                      />
+                    )}
                   </button>
                 </QuickViewWrapper>
               </>
             )}
           </JobItemExtra>
         </JobItemDescription>
-
-        {isActive && <ActiveRectangle />}
       </JobItemContent>
     </JobItemWrapper>
   );

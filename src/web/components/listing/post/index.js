@@ -46,7 +46,6 @@ const Similar = ({ similars = [], onClickJob, detail }) => {
               <JobItemMobile
                 key={item.id}
                 item={item}
-                isUrgent={item.is_urgent}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
               />
@@ -55,7 +54,6 @@ const Similar = ({ similars = [], onClickJob, detail }) => {
               <JobItemPC
                 key={item.id}
                 item={item}
-                isUrgent={item.is_urgent}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
                 isActive={item.id === detail?.id}

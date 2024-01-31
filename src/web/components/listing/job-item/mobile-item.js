@@ -1,4 +1,5 @@
 import { FavoriteClassifiedIcon } from '@/components/common';
+import { serviceMapping } from '@/utils/common';
 import styled from 'styled-components';
 
 const JobItemWrapper = styled.div`
@@ -27,19 +28,19 @@ const JobItemDescription = styled.div`
 `;
 
 const JobItemUrgentBadge = styled.div`
-  position: relative;
-  top: 1px;
-  left: -9px;
+  position: absolute;
+  top: 0px;
+  right: -2px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   padding: 1px 0 1px 6px;
   font-size: 10px;
   font-weight: 700;
   line-height: 14px;
   color: #fff;
   width: 82px;
-  background-image: url('/images/urgent-bg.png');
+  background-image: url('/images/urgent-bg-2.png');
   background-repeat: no-repeat;
 `;
 
@@ -122,23 +123,24 @@ const JobCompany = styled.div`
   span {
     overflow: hidden;
     white-space: nowrap;
-    max-width: 645px;
+    max-width: ${props => (props.isUrgent ? 'calc(100% - 90px)' : '645px')};
     text-overflow: ellipsis;
   }
 `;
 
-export const JobItemMobile = ({ item, isUrgent, post_listing, onClick }) => {
+export const JobItemMobile = ({ item, post_listing, onClick }) => {
+  const isUrgent = serviceMapping(item.service_id).isUrgent;
   return (
     <JobItemWrapper id={item.id} isUrgent={isUrgent}>
       <JobItemContent>
         {isUrgent && (
           <JobItemUrgentBadge>
-            <span>Tuyển gấp</span>
             <img src="/icons/urgent-job.svg" width={18} height={18} alt="" />
+            <span>Tuyển gấp</span>
           </JobItemUrgentBadge>
         )}
 
-        <JobCompany>
+        <JobCompany isUrgent={isUrgent}>
           {item.company_name ? (
             <>
               {item.company_image && (
