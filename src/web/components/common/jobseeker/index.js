@@ -82,7 +82,6 @@ const Jobseeker = props => {
   useEffect(() => {
     if (authorized) {
       getJobConfig();
-      getJobSeeker();
     }
   }, [authorized]);
 
@@ -128,8 +127,8 @@ const Jobseeker = props => {
 
   const getSimilar = async () => {
     let locationsArray = jobseeker.locations;
-    const cityId = locationsArray.splice(0, 1)[0];
-    const districtIds = locationsArray;
+    const cityId = locationsArray[0];
+    const districtIds = locationsArray.slice(1, locationsArray.length - 1);
 
     const resp = await classifiedServices.getSimilarsJob({
       city_id: cityId,
