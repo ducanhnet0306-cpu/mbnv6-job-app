@@ -28,19 +28,22 @@ const FavoriteClassifiedIcon = ({ id, width, height }) => {
       : addFavoriteClassified(id, authorized, dispatch);
   };
 
-  return (
-    <FavoriteWrapper
-      liked={liked}
-      onClick={onLike}
-      width={width}
-      height={height}
-    >
-      <img
-        src={liked ? '/icons/heart-white.svg' : '/icons/heart-outline.svg'}
-        alt="favorite"
-      />
-    </FavoriteWrapper>
-  );
+  return null;
+
+  // Tạm thời đóng chức năng 'Thích tin'
+  // return (
+  //   <FavoriteWrapper
+  //     liked={liked}
+  //     onClick={onLike}
+  //     width={width}
+  //     height={height}
+  //   >
+  //     <img
+  //       src={liked ? '/icons/heart-white.svg' : '/icons/heart-outline.svg'}
+  //       alt="favorite"
+  //     />
+  //   </FavoriteWrapper>
+  // );
 };
 
 const FavoriteCandidateIcon = ({
@@ -69,23 +72,26 @@ const FavoriteCandidateIcon = ({
       : addFavoriteCandidate(id, authorized, dispatch);
   };
 
-  return (
-    <FavoriteWrapper
-      liked={liked}
-      onClick={onLike}
-      width={width}
-      height={height}
-    >
-      <img
-        src={
-          liked
-            ? likedIcon || '/icons/heart-white.svg'
-            : notLikeIcon || '/icons/heart-outline.svg'
-        }
-        alt="favorite"
-      />
-    </FavoriteWrapper>
-  );
+  return null;
+
+  // Tạm thời đóng chức năng 'Thích tin'
+  // return (
+  //   <FavoriteWrapper
+  //     liked={liked}
+  //     onClick={onLike}
+  //     width={width}
+  //     height={height}
+  //   >
+  //     <img
+  //       src={
+  //         liked
+  //           ? likedIcon || '/icons/heart-white.svg'
+  //           : notLikeIcon || '/icons/heart-outline.svg'
+  //       }
+  //       alt="favorite"
+  //     />
+  //   </FavoriteWrapper>
+  // );
 };
 
 FavoriteClassifiedIcon.defaultProps = {

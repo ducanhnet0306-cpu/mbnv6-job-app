@@ -115,9 +115,12 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   }, []);
 
   const onLike = () => {
-    liked
-      ? deleteFavoriteClassified(detail.id, authorized, dispatch)
-      : addFavoriteClassified(detail.id, authorized, dispatch);
+    // Tạm thời đóng chức năng 'Thích Tin'
+    // liked
+    //   ? deleteFavoriteClassified(detail.id, authorized, dispatch)
+    //   : addFavoriteClassified(detail.id, authorized, dispatch);
+
+    toastUnimplementFeature();
   };
 
   const getDetailUser = async () => {
