@@ -27,6 +27,10 @@ export const classifiedServices = {
     const url = `/job/v1/classifieds/similar?${query.stringify(p)}`;
     return getCache(url, () => publicApi(url));
   },
+  getSimilarsJob: p => {
+    const url = `/job/v1/classifieds/suggest?${query.stringify(p)}`;
+    return getCache(url, () => privateApi(url));
+  },
   getUrgentJobs: async p => {
     const items = [];
     for (let i = 0; i < p.limit; i++) {
