@@ -128,7 +128,7 @@ const Jobseeker = props => {
   const getSimilar = async () => {
     let locationsArray = jobseeker.locations;
     const cityId = locationsArray[0];
-    const districtIds = locationsArray.slice(1, locationsArray.length - 1);
+    const districtIds = locationsArray.slice(1, locationsArray.length);
 
     const resp = await classifiedServices.getSimilarsJob({
       city_id: cityId,
