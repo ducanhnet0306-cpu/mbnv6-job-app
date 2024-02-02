@@ -428,3 +428,9 @@ export const MBN_VLN_MAPPINGS = {
 };
 
 export const copyJSON = source => JSON.parse(JSON.stringify(source));
+
+const SERVICES = {
+  8: { label: 'Tuyển gấp', isUrgent: true }, // VIPS.
+  16: { label: 'Tuyển gấp', isUrgent: true } // Special: Mua Special tặng VIPS.
+};
+export const serviceMapping = service_id => SERVICES[service_id] || {};

@@ -22,6 +22,7 @@ import {
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
+import { getHash } from '@/utils/common';
 
 const defaultValue = {
   changed_at: 0,
@@ -36,6 +37,18 @@ const defaultValue = {
   district_id: 0,
   offset: 0,
   limit: 20
+};
+
+const getPages = page => {
+  let arr = [];
+  for (let i = 1; i <= page; i++) {
+    arr.push(i);
+  }
+  return arr;
+};
+
+const convertURLtoID = url => {
+  return url.replace(/[^a-zA-Z0-9]/g, '');
 };
 
 const CandidatesListing = props => {
@@ -53,12 +66,16 @@ const CandidatesListing = props => {
   const [params, setParams] = useState(defaultValue);
   //---------//
   const [jobSeekers, setJobSeekers] = useState();
-  const [offset, setOffset] = useState(Constant.pagination.limit);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Location hash for paging.
+  const hashPath = getHash(router.asPath);
+  const hashPage = Math.max(1, parseInt(hashPath.page || 1));
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -81,11 +98,12 @@ const CandidatesListing = props => {
       setSelectedUserId(data?.user_id || null);
 
       setParams(data);
-      getJobSeekers(data, true);
+      const pages = getPages(hashPage);
+      getJobseekersAtPage(pages, data);
     } else {
       getJobSeekers(params, true);
     }
-  }, [router.asPath]);
+  }, []);
 
   useEffect(() => {
     // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
@@ -130,19 +148,54 @@ const CandidatesListing = props => {
   };
 
   const onViewMore = async () => {
+    const offset = currentPage * Constant.pagination.limit;
+    const newPage = currentPage + 1;
+    setCurrentPage(newPage);
+
     const data = {
       ...params,
       offset: offset,
-      limit: Constant.pagination.limit
+      limit: Constant.pagination.limit,
+      page: newPage
     };
+
     const resp = await getApiResp(jobseekerServices.getJobSeekers, data);
     if (resp?.items) {
-      setOffset(offset + Constant.pagination.limit);
       setJobSeekers({
         total: resp.total,
         items: [...jobSeekers.items, ...resp.items]
       });
+
+      router.push(
+        {
+          pathname: Resources.pages.candidates,
+          hash: queryString.stringify(data)
+        },
+        null,
+        { shallow: true }
+      );
     }
+  };
+
+  const getJobseekersAtPage = async (pages, data) => {
+    let newItems = [];
+    let total = 0;
+
+    for (const page of pages) {
+      let resp = await jobseekerServices.getJobSeekers({
+        ...data,
+        offset: (page - 1) * Constant.pagination.limit,
+        limit: Constant.pagination.limit
+      });
+
+      if (resp.success) {
+        newItems = newItems.concat(resp.data.items);
+        total = resp.data.total;
+      }
+    }
+
+    const results = { total, items: newItems };
+    setJobSeekers(results);
   };
 
   const getTotalView = async () => {
@@ -184,8 +237,9 @@ const CandidatesListing = props => {
 
   const filter = data => {
     const { user_id, ...params } = data;
-    setParams(params);
-    getJobSeekers(params);
+    setParams({ ...params, offset: 0 });
+    getJobSeekers({ ...params, offset: 0, page: 1 });
+    setCurrentPage(1);
     setSelectedUserId(null);
   };
 

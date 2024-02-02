@@ -536,4 +536,11 @@ export const ItemPopular = styled.div`
   line-height: 18px;
   color: #000000;
   width: max-content;
+  height: 20px;
+
+  ${device.up.lg`
+    &:hover {
+      border-bottom: 2px solid;
+    }
+  `}
 `;

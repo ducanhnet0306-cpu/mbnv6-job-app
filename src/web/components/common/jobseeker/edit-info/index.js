@@ -2,16 +2,12 @@ import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
-import { device } from '@/styles/break-points';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 import { editInfoConfig } from './data';
 import { ModalOptionRecruit } from '@/components/job-apply/sub-modal/option-recruit';
 import { LocationModal } from '../../recruit';
-import {
-  AddEmailModal,
-  AddPhoneModal
-} from '@/components/job-apply/sub-modal/validate-candidate';
+import { AddEmailModal } from '@/components/job-apply/sub-modal/validate-candidate';
 import { bodyOverflow } from '@/utils/common';
 import Popup, { PopupType } from '../../popup';
 import { Constant } from '@/resources';
@@ -93,6 +89,7 @@ export const EditInfoModal = ({
     control,
     watch,
     setError,
+    setFocus,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
 
