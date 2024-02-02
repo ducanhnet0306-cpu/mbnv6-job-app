@@ -153,7 +153,7 @@ export const InputLocation = ({
         <input {...register(item.name, getValidation())} type="hidden" />
       </StyledInput>
 
-      {item.satisfiedRequired && <SatisfiedRequired />}
+      {!formValue && item.satisfiedRequired && <SatisfiedRequired />}
 
       {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
     </InputWrapper>

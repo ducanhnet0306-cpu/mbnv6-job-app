@@ -65,7 +65,7 @@ const IconCamera = styled.div`
 `;
 
 export const InputUpload = props => {
-  const { item, setValue, control } = props;
+  const { item, setValue, control, watch } = props;
 
   const [files, setFiles] = useState([]);
   const [firstRender, setFirstRender] = useState(true);
@@ -75,7 +75,6 @@ export const InputUpload = props => {
   const file = files.length > 1 ? files[1] : files[0] || null;
 
   /** Effects */
-
   useEffect(() => {
     if (value && file?.url !== value) {
       setFiles([{ url: value, status: Constant.upload.image.status.success }]);
@@ -98,7 +97,7 @@ export const InputUpload = props => {
     <InputWrapper>
       <UploadAvatar file={file} setFiles={setFiles} label={item.label} />
 
-      {item.satisfiedRequired && <SatisfiedRequired />}
+      {!watch(item.name) && item.satisfiedRequired && <SatisfiedRequired />}
     </InputWrapper>
   );
 };

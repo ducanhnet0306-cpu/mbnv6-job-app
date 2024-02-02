@@ -67,7 +67,7 @@ export const OptionApi = props => {
             />
           </StyledInput>
 
-          {item.satisfiedRequired && <SatisfiedRequired />}
+          {!formValue && item.satisfiedRequired && <SatisfiedRequired />}
 
           {errors?.[item.name] && (
             <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>

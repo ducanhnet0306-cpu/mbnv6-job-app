@@ -146,6 +146,7 @@ export const InputGroup = props => {
                 jobConfig={props.jobConfig}
                 hiddenFields={props.hiddenFields}
                 setError={props.setError}
+                watch={props.watch}
               />
             ))}
           </Stack>
