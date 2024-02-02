@@ -58,7 +58,7 @@ export const SpecialJobTitle = styled.div`
   align-items: center;
   gap: 12px;
 
-  span {
+  .title {
     font-size: 32px;
     font-weight: 700;
     line-height: 37px;
@@ -70,13 +70,6 @@ export const SpecialJobTitle = styled.div`
       line-height: 32px;
     `}
   }
-
-  ${device.down.lg`
-    h2 {
-      font-size: 28px;
-      line-height: 42px;
-    }
-  `}
 `;
 
 export const SpecialJobList = styled.div`

@@ -83,7 +83,7 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
               <SpecialJobContentWrapper>
                 <SpecialJobTitleWrapper>
                   <SpecialJobTitle>
-                    <span>{title}</span>
+                    <h2 className="title">{title}</h2>
                     <img src="/icons/special-job.svg" width={24} height={24} />
                   </SpecialJobTitle>
                 </SpecialJobTitleWrapper>

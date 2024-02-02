@@ -64,6 +64,11 @@ const FooterRightMenuItemWrapper = styled.li`
   `}
 `;
 
+const Title = styled.h3`
+  font-size: 14px;
+  line-height: 20px;
+`;
+
 const FooterMenuItem = item => {
   const att = {};
   if (item.target_blank) att.target = '_blank';
@@ -72,7 +77,7 @@ const FooterMenuItem = item => {
   return (
     <FooterRightMenuItemWrapper key={item.id}>
       <a href={item.url} {...att}>
-        {item.name}
+        <Title>{item.name}</Title>
       </a>
     </FooterRightMenuItemWrapper>
   );
@@ -118,64 +123,72 @@ const AppAndConnection = () => {
 
         <li>
           <ColumnWrapper>
-            <Link
-              href="https://play.google.com/store/apps/details?id=net.muaban.docbao"
-              rel="nofollow noreferrer"
-              target="_blank"
-              aria-label="Tải Muaban.net trên Google Play"
-            >
-              <img
-                src="/images/chplay.png"
-                width={123}
-                height={36}
-                alt="chplay"
-              />
-            </Link>
+            <h3>
+              <Link
+                href="https://play.google.com/store/apps/details?id=net.muaban.docbao"
+                rel="nofollow noreferrer"
+                target="_blank"
+                aria-label="Tải Muaban.net trên Google Play"
+              >
+                <img
+                  src="/images/chplay.png"
+                  width={123}
+                  height={36}
+                  alt="chplay"
+                />
+              </Link>
+            </h3>
 
-            <Link
-              href="https://apps.apple.com/vn/app/mua-ban-%C4%91%C4%83ng-tin-rao-v%E1%BA%B7t/id1034726283"
-              rel="nofollow noreferrer"
-              target="_blank"
-              aria-label="Tải Muaban.net trên App Store"
-            >
-              <img
-                src="/images/apple-store.png"
-                width={123}
-                height={36}
-                alt="apple-store"
-              />
-            </Link>
+            <h3>
+              <Link
+                href="https://apps.apple.com/vn/app/mua-ban-%C4%91%C4%83ng-tin-rao-v%E1%BA%B7t/id1034726283"
+                rel="nofollow noreferrer"
+                target="_blank"
+                aria-label="Tải Muaban.net trên App Store"
+              >
+                <img
+                  src="/images/apple-store.png"
+                  width={123}
+                  height={36}
+                  alt="apple-store"
+                />
+              </Link>
+            </h3>
           </ColumnWrapper>
         </li>
       </AppAndConnectionList>
 
       <DMCAAndRegister>
         <li>
-          <a
-            href={`//www.dmca.com/Protection/Status.aspx?ID=123e32a1-48c0-4151-aa3b-3e80b4d96192&amp;refurl=${refurl}`}
-            title="DMCA.com Protection Status"
-            className="dmca-badge"
-            rel="nofollow noreferrer"
-            target="_blank"
-          >
-            <img
-              src="/images/dmca_protected.png"
-              width={124}
-              height={24}
-              alt="dmca"
-            />
-          </a>
+          <h3>
+            <a
+              href={`//www.dmca.com/Protection/Status.aspx?ID=123e32a1-48c0-4151-aa3b-3e80b4d96192&amp;refurl=${refurl}`}
+              title="DMCA.com Protection Status"
+              className="dmca-badge"
+              rel="nofollow noreferrer"
+              target="_blank"
+            >
+              <img
+                src="/images/dmca_protected.png"
+                width={124}
+                height={24}
+                alt="dmca"
+              />
+            </a>
+          </h3>
         </li>
 
         <li>
-          <Link
-            href="http://online.gov.vn/HomePage/WebsiteDisplay.aspx?DocId=9110"
-            rel="nofollow noreferrer"
-            target="_blank"
-            aria-label="Bộ Công Thương"
-          >
-            <img src="/images/gov.png" width={127} height={49} alt="gov" />
-          </Link>
+          <h3>
+            <Link
+              href="http://online.gov.vn/HomePage/WebsiteDisplay.aspx?DocId=9110"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Bộ Công Thương"
+            >
+              <img src="/images/gov.png" width={127} height={49} alt="gov" />
+            </Link>
+          </h3>
         </li>
       </DMCAAndRegister>
     </>
@@ -296,32 +309,38 @@ const SocialNetwork = () => (
     <ColumnWrapper>
       <ColumnTitle>Mạng xã hội</ColumnTitle>
       <SocialNetworkList>
-        <Link
-          href="https://zalo.me/2756777849210475923"
-          rel="nofollow noreferrer"
-          target="_blank"
-          aria-label="Trang Zalo của Muaban.net"
-        >
-          <img src="/images/zalo.png" alt="zalo" />
-        </Link>
+        <h3>
+          <Link
+            href="https://zalo.me/2756777849210475923"
+            rel="nofollow noreferrer"
+            target="_blank"
+            aria-label="Trang Zalo của Muaban.net"
+          >
+            <img src="/images/zalo.png" alt="zalo" />
+          </Link>
+        </h3>
 
-        <Link
-          href="http://youtube.com/c/baomuabantv"
-          rel="nofollow noreferrer"
-          target="_blank"
-          aria-label="Trang Youtube của Muaban.net"
-        >
-          <img src="/images/youtube.png" alt="youtube" />
-        </Link>
+        <h3>
+          <Link
+            href="http://youtube.com/c/baomuabantv"
+            rel="nofollow noreferrer"
+            target="_blank"
+            aria-label="Trang Youtube của Muaban.net"
+          >
+            <img src="/images/youtube.png" alt="youtube" />
+          </Link>
+        </h3>
 
-        <Link
-          href="https://www.facebook.com/baomuaban"
-          rel="nofollow noreferrer"
-          target="_blank"
-          aria-label="Trang facebook của Muaban.net"
-        >
-          <img src="/images/facebook.png" alt="facebook" />
-        </Link>
+        <h3>
+          <Link
+            href="https://www.facebook.com/baomuaban"
+            rel="nofollow noreferrer"
+            target="_blank"
+            aria-label="Trang facebook của Muaban.net"
+          >
+            <img src="/images/facebook.png" alt="facebook" />
+          </Link>
+        </h3>
       </SocialNetworkList>
     </ColumnWrapper>
 
