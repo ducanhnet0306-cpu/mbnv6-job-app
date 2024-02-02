@@ -52,8 +52,8 @@ export const Logo = ({ config }) => {
       <Link href={`${Resources.url.rootUrl}/`}>
         <Image
           src={Resources.icon.logo}
-          alt="Mua bán bất động sản"
-          title="Mua bán bất động sản"
+          alt="Việc làm"
+          title="Việc làm"
           width={180}
           height={30}
           unoptimized={true}
