@@ -29,10 +29,12 @@ const SpecialBadge = styled.div`
   background-image: url('/images/listing-special-bg-mobile.png');
   background-repeat: no-repeat;
 
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 14px;
-  color: #fff;
+  h2 {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 14px;
+    color: #fff;
+  }
 `;
 
 const CoverContainer = styled.div`
@@ -123,7 +125,7 @@ const Company = styled.div`
   }
 `;
 
-const Title = styled.div`
+const Title = styled.h2`
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
@@ -186,7 +188,7 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
   return (
     <ItemWrapper>
       <SpecialBadge>
-        <span>Nổi bật</span>
+        <h2>Nổi bật</h2>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
       </SpecialBadge>
 

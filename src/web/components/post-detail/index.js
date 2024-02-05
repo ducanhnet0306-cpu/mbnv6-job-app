@@ -349,7 +349,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
             <JobBodyMain>
               <ParameterWrapper>
-                <h1>Thông tin cơ bản</h1>
+                <h2>Thông tin cơ bản</h2>
 
                 <ParameterListWrapper>
                   <ParameterList>
@@ -377,7 +377,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
               <Divider />
 
               <JobDescription>
-                <h3 className="title">Mô tả công việc</h3>
+                <h2 className="title">Mô tả công việc</h2>
                 <JobDescriptionContent
                   dangerouslySetInnerHTML={{ __html: detail.body }}
                   ref={detectPhone}
@@ -412,7 +412,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                 <>
                   <Divider />
                   <DetailBlock>
-                    <h3 className="title">Mô tả nơi làm việc</h3>
+                    <h4 className="title">Mô tả nơi làm việc</h4>
                     <ImageSlide items={detail.images} />
                   </DetailBlock>
                 </>
