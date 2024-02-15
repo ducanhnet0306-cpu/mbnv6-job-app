@@ -468,7 +468,7 @@ export const JobCompanyWrapper = styled.div`
   border-radius: 8px;
   background-color: var(--state-white);
 
-  > h3 {
+  > h4 {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
@@ -522,7 +522,7 @@ export const ParameterWrapper = styled.div`
   gap: 12px;
   background-color: var(--state-white);
 
-  > h1 {
+  > h2 {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
@@ -583,7 +583,7 @@ export const DetailBlock = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > h3.title {
+  > h4.title {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
@@ -596,7 +596,7 @@ export const JobDescription = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  h3.title {
+  h2.title {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;

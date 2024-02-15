@@ -46,7 +46,7 @@ const DescriptionNote = styled.ul`
 `;
 
 export const InputArea = props => {
-  const { item, errors, control } = props;
+  const { item, errors, control, watch } = props;
 
   const [focused, setFocused] = useState(false);
 
@@ -90,7 +90,9 @@ export const InputArea = props => {
               />
             </TextAreaWrapper>
 
-            {item.satisfiedRequired && <SatisfiedRequired />}
+            {!watch(item.name) && item.satisfiedRequired && (
+              <SatisfiedRequired />
+            )}
           </InputWrapper>
         )}
       />

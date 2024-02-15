@@ -56,7 +56,7 @@ export const DetailCompany = styled.div`
   }
 `;
 
-export const DetailTitle = styled(Link)`
+export const DetailTitle = styled.h2`
   font-size: 18px;
   font-weight: 700;
   line-height: 27px;

@@ -332,7 +332,7 @@ const ListingBase = props => {
         />
 
         <ListingTitleWrapper>
-          <h2>{seoData?.title || ''}</h2>
+          <h1>{seoData?.title || ''}</h1>
         </ListingTitleWrapper>
 
         <ListingContent>

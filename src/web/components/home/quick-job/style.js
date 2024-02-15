@@ -45,7 +45,7 @@ export const QuickJobTitle = styled.div`
   align-items: center;
   padding: 0 16px;
 
-  span {
+  .title {
     font-size: 20px;
     font-weight: 700;
     line-height: 30px;

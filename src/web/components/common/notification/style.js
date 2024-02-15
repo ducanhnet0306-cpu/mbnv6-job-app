@@ -4,6 +4,7 @@ import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
+import { useAppContext } from '@/context';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
@@ -289,9 +290,18 @@ const EmptyDescription = styled.div`
 
 const NeedAuthorized = ({ description }) => {
   const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const onLogin = () => {
-    router.push(Resources.mbnPages.login(router.asPath));
+    if (isMobile) {
+      location.replace(Resources.mbnPages.login(router.asPath));
+    } else {
+      location.href = Resources.mbnPages.login(router.asPath);
+    }
   };
 
   return (

@@ -36,6 +36,7 @@ import {
 } from '@/utils/favorites';
 import { Constant } from '@/resources';
 import ShareButton from '@/components/common/share-button';
+import Link from 'next/link';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -197,8 +198,10 @@ export const SidebarDetail = ({
         </DetailCompany>
 
         <div>
-          <DetailTitle href={detail.url} target="_blank">
-            {detail.title}
+          <DetailTitle>
+            <Link href={detail.url} target="_blank">
+              {detail.title}
+            </Link>
           </DetailTitle>
         </div>
         <DetailSalary>{detail.price_display}</DetailSalary>

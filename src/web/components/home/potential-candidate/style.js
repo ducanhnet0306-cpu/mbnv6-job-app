@@ -38,7 +38,7 @@ export const PotentialCandidateListWrapper = styled.div`
   `}
 `;
 
-export const PotentialCandidateTitle = styled.h2`
+export const PotentialCandidateTitle = styled.h3`
   padding: 0 24px;
   display: flex;
   gap: 12px;
