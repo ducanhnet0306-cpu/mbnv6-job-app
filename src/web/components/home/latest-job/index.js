@@ -62,7 +62,8 @@ const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
         <LatestJobListWrapper>
           <LatestJobTitleWrapper>
             <LatestJobTitle>
-              <span>{title}</span> <img src="/icons/lightning.svg" />
+              <h2 className="title">{title}</h2>{' '}
+              <img src="/icons/lightning.svg" />
             </LatestJobTitle>
             {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
           </LatestJobTitleWrapper>
