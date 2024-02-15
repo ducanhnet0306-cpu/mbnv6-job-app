@@ -118,9 +118,18 @@ const SidebarDetail = ({
     });
   };
 
+  const openChat = () => {
+    window.open(
+      Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: 0
+      })
+    );
+  };
+
   const onChat = () => {
     trackingChatCandidate();
-    toastUnimplementFeature();
+    openChat();
   };
 
   const name = detail?.full_name?.trim().split(' ');

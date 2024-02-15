@@ -516,7 +516,16 @@ export const LeftColumn = ({
 
   const onChat = () => {
     trackingChatCandidate();
-    toastUnimplementFeature();
+    openChat();
+  };
+
+  const openChat = () => {
+    window.open(
+      Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: 0
+      })
+    );
   };
 
   const trackingChatCandidate = () => {
