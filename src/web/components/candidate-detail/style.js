@@ -14,6 +14,7 @@ import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 import { getCandidateGA } from '@/utils/ga';
+import { Resources } from '@/resources';
 
 export const CandidateDetailContainer = styled.div`
   width: var(--employer-container-width);
