@@ -343,7 +343,7 @@ export const SidebarDetail = ({
               <Divider />
 
               <DetailBlock>
-                <h3>Mô tả nơi làm việc</h3>
+                <h4>Mô tả nơi làm việc</h4>
                 <ImageSlider images={detail.images} />
               </DetailBlock>
             </>
