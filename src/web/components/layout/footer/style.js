@@ -67,6 +67,7 @@ const FooterRightMenuItemWrapper = styled.li`
 const Title = styled.h3`
   font-size: 12px;
   line-height: 18px;
+  color: #000;
 `;
 
 const FooterMenuItem = item => {
