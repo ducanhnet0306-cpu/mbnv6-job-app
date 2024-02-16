@@ -233,7 +233,6 @@ const ColumnTitle = styled.span`
   font-size: 14px;
   line-height: 21px;
   width: max-content;
-  padding-bottom: 8px;
 `;
 
 const FooterInfoWrapper = styled.div`
@@ -357,6 +356,12 @@ const ContactColumn = styled.ul`
     text-decoration: underline;
   }
 
+  .flex_column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   ${device.down.lg`
     flex-direction: row;
     flex-wrap: wrap;
@@ -391,35 +396,36 @@ export const FooterContent = ({ support, candidate, employer }) => (
     <FooterInfoWrapper>
       <ContactColumnWrapper>
         <ContactColumn>
-          <div>
-            <li>
-              <ColumnTitle>Trung tâm hỗ trợ</ColumnTitle>
-            </li>
-            <li>
-              <span>
-                <b>Hotline:</b> 02873001234
-              </span>
-            </li>
-            <li>
-              <span>
-                <b>Email:</b>{' '}
-                <a href="mailto:trogiup@muaban.net">
-                  <span className="underline">trogiup@muaban.net</span>
-                </a>
-              </span>
-            </li>
-
+          <div className="flex_column">
+            <div>
+              <li>
+                <ColumnTitle>Trung tâm hỗ trợ</ColumnTitle>
+              </li>
+            </div>
             <div className="about">
+              <li>
+                <span>
+                  <b>Hotline:</b> 02873001234
+                </span>
+              </li>
+              <li>
+                <span>
+                  <b>Email:</b>{' '}
+                  <a href="mailto:trogiup@muaban.net">
+                    <span className="underline">trogiup@muaban.net</span>
+                  </a>
+                </span>
+              </li>
               {support?.length > 0 && <FooterMenuList items={support} />}
             </div>
           </div>
 
-          <div>
+          <div className="flex_column">
             <ColumnTitle>Dành cho ứng viên</ColumnTitle>
             {candidate?.length > 0 && <FooterMenuList items={candidate} />}
           </div>
 
-          <div>
+          <div className="flex_column">
             <ColumnTitle>Dành cho nhà tuyển dụng</ColumnTitle>
             {employer?.length > 0 && <FooterMenuList items={employer} />}
           </div>
