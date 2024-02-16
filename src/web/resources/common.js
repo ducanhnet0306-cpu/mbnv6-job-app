@@ -8,6 +8,7 @@ export const Resources = {
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
   icon: {
     logo: staticUrl + '/logo/vieclam.svg',
+    logoFooter: staticUrl + '/logo/vieclam-footer.svg',
     staticUrl: staticUrl
   },
   images: {
