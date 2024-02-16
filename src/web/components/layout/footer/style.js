@@ -233,6 +233,7 @@ const ColumnTitle = styled.span`
   font-size: 14px;
   line-height: 21px;
   width: max-content;
+  padding-bottom: 8px;
 `;
 
 const FooterInfoWrapper = styled.div`
@@ -293,21 +294,21 @@ const SocialNetwork = () => (
       <SocialNetworkList>
         <h3>
           <Link
-            href="https://zalo.me/2756777849210475923"
+            href="https://www.tiktok.com/@vieclamnet"
             rel="nofollow noreferrer"
             target="_blank"
-            aria-label="Trang Zalo của Muaban.net"
+            aria-label="Trang Tiktok của Vieclam.net"
           >
-            <img src="/images/zalo.png" alt="zalo" />
+            <img src="/images/tiktok.png" alt="tiktok" />
           </Link>
         </h3>
 
         <h3>
           <Link
-            href="http://youtube.com/c/baomuabantv"
+            href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
             rel="nofollow noreferrer"
             target="_blank"
-            aria-label="Trang Youtube của Muaban.net"
+            aria-label="Trang Youtube của Vieclam.net"
           >
             <img src="/images/youtube.png" alt="youtube" />
           </Link>
@@ -315,10 +316,10 @@ const SocialNetwork = () => (
 
         <h3>
           <Link
-            href="https://www.facebook.com/baomuaban"
+            href="https://www.facebook.com/profile.php?id=61555386943851"
             rel="nofollow noreferrer"
             target="_blank"
-            aria-label="Trang facebook của Muaban.net"
+            aria-label="Trang facebook của Vieclam.net"
           >
             <img src="/images/facebook.png" alt="facebook" />
           </Link>
@@ -409,7 +410,6 @@ export const FooterContent = ({ support, candidate, employer }) => (
             </li>
 
             <div className="about">
-              <span>Về chúng tôi</span>
               {support?.length > 0 && <FooterMenuList items={support} />}
             </div>
           </div>
