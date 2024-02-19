@@ -226,6 +226,13 @@ export const DetailBlock = styled.div`
     line-height: 24px;
     color: #000;
   }
+
+  > h4 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #000;
+  }
 `;
 
 export const ParameterList = styled.div`
