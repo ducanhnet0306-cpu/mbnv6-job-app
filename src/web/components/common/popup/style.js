@@ -173,3 +173,8 @@ export const CloseIcon = styled.button.attrs({ type: 'button' })`
   width: 24px;
   height: 24px;
 `;
+
+export const TransparentIcon = styled.div`
+  width: 24px;
+  height: 24px;
+`;
