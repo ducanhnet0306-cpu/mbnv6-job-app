@@ -541,7 +541,7 @@ export const ItemPopular = styled.div`
   ${device.up.lg`
     &:hover {
       text-decoration: underline;
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: 1px;
     }
   `}
 `;

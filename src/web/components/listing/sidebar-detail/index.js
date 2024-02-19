@@ -152,9 +152,12 @@ export const SidebarDetail = ({
   };
 
   const onLike = () => {
-    liked
-      ? deleteFavoriteClassified(detail.id, authorized, dispatch)
-      : addFavoriteClassified(detail.id, authorized, dispatch);
+    // Tạm thời đóng chức năng 'Thích Tin'
+    // liked
+    //   ? deleteFavoriteClassified(detail.id, authorized, dispatch)
+    //   : addFavoriteClassified(detail.id, authorized, dispatch);
+
+    toastUnimplementFeature();
   };
 
   const onReport = () => {
@@ -340,7 +343,7 @@ export const SidebarDetail = ({
               <Divider />
 
               <DetailBlock>
-                <h3>Mô tả nơi làm việc</h3>
+                <h4>Mô tả nơi làm việc</h4>
                 <ImageSlider images={detail.images} />
               </DetailBlock>
             </>

@@ -220,8 +220,8 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
       <HomeSearchContent className="mobile-only">
         <TitleHome>
-          <span className="sub-title">Việc tìm đúng người</span>
-          <span className="title">Người tìm đúng việc</span>
+          <h1 className="sub-title">Việc tìm đúng người</h1>
+          <h1 className="title">Người tìm đúng việc</h1>
         </TitleHome>
         <FilterWrapper>
           <ComboInput>

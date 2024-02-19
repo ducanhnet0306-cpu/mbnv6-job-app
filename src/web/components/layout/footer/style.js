@@ -43,7 +43,6 @@ const AppAndConnectionList = styled.ul`
   gap: 13px;
 
   ${device.down.lg`
-    flex-direction: column;
     .img-qr {
       display: none;
     }
@@ -65,8 +64,9 @@ const FooterRightMenuItemWrapper = styled.li`
 `;
 
 const Title = styled.h3`
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #000;
 `;
 
 const FooterMenuItem = item => {
@@ -86,7 +86,7 @@ const FooterMenuItem = item => {
 const FooterMenuListWrapper = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 `;
 
 const FooterMenuList = ({ items }) => (
@@ -97,7 +97,7 @@ const FooterMenuList = ({ items }) => (
 
 const DMCAAndRegister = styled.ul`
   display: flex;
-  flex-direction: column;
+  gap: 8px;
 `;
 
 const AppAndConnection = () => {
@@ -114,7 +114,7 @@ const AppAndConnection = () => {
         <li>
           <img
             src="/images/qr.png"
-            className="img-qr"
+            // className="img-qr"
             width={84}
             height={84}
             alt="qr"
@@ -186,7 +186,7 @@ const AppAndConnection = () => {
               target="_blank"
               aria-label="Bộ Công Thương"
             >
-              <img src="/images/gov.png" width={127} height={49} alt="gov" />
+              <img src="/images/gov.png" width={127} height={39} alt="gov" />
             </Link>
           </h3>
         </li>
@@ -198,7 +198,7 @@ const AppAndConnection = () => {
 const FooterLogoWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 
   height: 68px;
 
@@ -216,7 +216,7 @@ const FooterLogoWrapper = styled.div`
 const FooterLogo = () => (
   <FooterLogoWrapper>
     <Image
-      src={Resources.icon.logo}
+      src={Resources.icon.logoFooter}
       alt=""
       width={252}
       height={42}
@@ -228,10 +228,11 @@ const FooterLogo = () => (
 );
 
 const ColumnTitle = styled.span`
-  color: #003a9b;
+  color: #084ab9;
   font-weight: 700;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 21px;
+  width: max-content;
 `;
 
 const FooterInfoWrapper = styled.div`
@@ -246,6 +247,7 @@ const FooterInfoWrapper = styled.div`
 
 const ContactColumnWrapper = styled(ColumnWrapper)`
   gap: 16px;
+  width: 100%;
 
   .img-qr-mobi {
     display: none;
@@ -258,21 +260,6 @@ const ContactColumnWrapper = styled(ColumnWrapper)`
 
     .img-qr-mobi {
       display: block;
-    }
-  `}
-`;
-
-const AboutAndSupportColumnWrapper = styled(ColumnWrapper)`
-  flex-grow: 2;
-  flex-direction: row;
-  justify-content: space-evenly;
-
-  ${device.down.lg`
-    justify-content: unset;
-    gap: 16px;
-
-    > div {
-      width: calc(50% - 8px);
     }
   `}
 `;
@@ -296,11 +283,6 @@ const SocialNetworkList = styled.div`
 
   ${device.down.lg`
     gap: 16px;
-
-     img {
-      width: 24px;
-      height: 24px;
-    }
   `}
 `;
 
@@ -311,21 +293,21 @@ const SocialNetwork = () => (
       <SocialNetworkList>
         <h3>
           <Link
-            href="https://zalo.me/2756777849210475923"
+            href="https://www.tiktok.com/@vieclamnet"
             rel="nofollow noreferrer"
             target="_blank"
-            aria-label="Trang Zalo của Muaban.net"
+            aria-label="Trang Tiktok của Vieclam.net"
           >
-            <img src="/images/zalo.png" alt="zalo" />
+            <img src="/images/tiktok.png" alt="tiktok" />
           </Link>
         </h3>
 
         <h3>
           <Link
-            href="http://youtube.com/c/baomuabantv"
+            href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
             rel="nofollow noreferrer"
             target="_blank"
-            aria-label="Trang Youtube của Muaban.net"
+            aria-label="Trang Youtube của Vieclam.net"
           >
             <img src="/images/youtube.png" alt="youtube" />
           </Link>
@@ -333,10 +315,10 @@ const SocialNetwork = () => (
 
         <h3>
           <Link
-            href="https://www.facebook.com/baomuaban"
+            href="https://www.facebook.com/profile.php?id=61555386943851"
             rel="nofollow noreferrer"
             target="_blank"
-            aria-label="Trang facebook của Muaban.net"
+            aria-label="Trang facebook của Vieclam.net"
           >
             <img src="/images/facebook.png" alt="facebook" />
           </Link>
@@ -344,34 +326,57 @@ const SocialNetwork = () => (
       </SocialNetworkList>
     </ColumnWrapper>
 
-    <img
+    {/* <img
       src="/images/qr.png"
       className="img-qr-mobi"
       width={84}
       height={84}
       alt="qr"
-    />
+    /> */}
   </SocialNetwordWrapper>
 );
 
 const ContactColumn = styled.ul`
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   gap: 8px;
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 18px;
 
-  a {
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .underline {
     text-decoration: underline;
   }
+
+  .flex_column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  ${device.down.lg`
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px;
+  `}
 `;
 
 const AppAndConnectionColumn = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 16px;
 
-  .social-network {
+  /* .social-network {
     display: none;
-  }
+  } */
 
   ${device.down.lg`
     .social-network {
@@ -384,52 +389,57 @@ const AppAndConnectionColumn = styled.div`
   `}
 `;
 
-export const FooterContent = ({ about, info, help }) => (
+export const FooterContent = ({ support, candidate, employer }) => (
   <FooterContentWrapper>
     <FooterLogo />
 
     <FooterInfoWrapper>
       <ContactColumnWrapper>
         <ContactColumn>
-          <li>
-            <ColumnTitle>Liên hệ</ColumnTitle>
-          </li>
-          <li>
-            <span>
-              <b>Hotline:</b> 02873001234
-            </span>
-          </li>
-          <li>
-            <span>
-              <b>Email:</b>{' '}
-              <a href="mailto:trogiup@muaban.net">trogiup@muaban.net</a>
-            </span>
-          </li>
+          <div className="flex_column">
+            <div>
+              <li>
+                <ColumnTitle>Trung tâm hỗ trợ</ColumnTitle>
+              </li>
+            </div>
+            <div className="about">
+              <li>
+                <span>
+                  <b>Hotline:</b> 02873001234
+                </span>
+              </li>
+              <li>
+                <span>
+                  <b>Email:</b>{' '}
+                  <a href="mailto:trogiup@muaban.net">
+                    <span className="underline">trogiup@muaban.net</span>
+                  </a>
+                </span>
+              </li>
+              {support?.length > 0 && <FooterMenuList items={support} />}
+            </div>
+          </div>
+
+          <div className="flex_column">
+            <ColumnTitle>Dành cho ứng viên</ColumnTitle>
+            {candidate?.length > 0 && <FooterMenuList items={candidate} />}
+          </div>
+
+          <div className="flex_column">
+            <ColumnTitle>Dành cho nhà tuyển dụng</ColumnTitle>
+            {employer?.length > 0 && <FooterMenuList items={employer} />}
+          </div>
+
+          <AppAndConnectionColumn>
+            <SocialNetwork />
+
+            <ColumnWrapper>
+              <ColumnTitle>Ứng dụng &amp; Kết nối</ColumnTitle>
+              <AppAndConnection />
+            </ColumnWrapper>
+          </AppAndConnectionColumn>
         </ContactColumn>
-
-        <SocialNetwork />
       </ContactColumnWrapper>
-
-      <AboutAndSupportColumnWrapper>
-        <div>
-          <ColumnTitle>Về chúng tôi</ColumnTitle>
-          {about?.length > 0 && <FooterMenuList items={about} />}
-        </div>
-
-        <div>
-          <ColumnTitle>Hỗ trợ</ColumnTitle>
-          {help?.length > 0 && <FooterMenuList items={help} />}
-        </div>
-      </AboutAndSupportColumnWrapper>
-
-      <AppAndConnectionColumn>
-        <SocialNetwork />
-
-        <ColumnWrapper>
-          <ColumnTitle>Ứng dụng &amp; Kết nối</ColumnTitle>
-          <AppAndConnection />
-        </ColumnWrapper>
-      </AppAndConnectionColumn>
     </FooterInfoWrapper>
   </FooterContentWrapper>
 );
