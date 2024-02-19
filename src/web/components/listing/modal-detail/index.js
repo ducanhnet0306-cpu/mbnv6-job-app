@@ -169,9 +169,12 @@ export const ModalDetail = ({
   };
 
   const onLike = () => {
-    liked
-      ? deleteFavoriteClassified(detail.id, authorized, dispatch)
-      : addFavoriteClassified(detail.id, authorized, dispatch);
+    // Tạm thời đóng chức năng 'Thích Tin'
+    // liked
+    //   ? deleteFavoriteClassified(detail.id, authorized, dispatch)
+    //   : addFavoriteClassified(detail.id, authorized, dispatch);
+
+    toastUnimplementFeature();
   };
 
   const onReport = () => {
@@ -339,7 +342,7 @@ export const ModalDetail = ({
               <Divider />
 
               <DetailBlock>
-                <h3>Mô tả nơi làm việc</h3>
+                <h4>Mô tả nơi làm việc</h4>
                 <ImageSlider images={detail.images} />
               </DetailBlock>
             </>
@@ -362,7 +365,7 @@ export const ModalDetail = ({
       <CreatorWrapper isButtonFixed={scrollOver}>
         {detail.business ? (
           <>
-            <h3>Thông tin doanh nghiệp</h3>
+            <h4>Thông tin doanh nghiệp</h4>
             <div className="info">
               {detail.business.image && (
                 <img alt="" src={detail.business.image} />
@@ -372,7 +375,7 @@ export const ModalDetail = ({
           </>
         ) : (
           <>
-            <h3>Thông tin người đăng</h3>
+            <h4>Thông tin người đăng</h4>
             <div className="info">
               <img alt="" src={avatar} />
               <span>{userInfo.full_name}</span>
