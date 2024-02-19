@@ -160,6 +160,7 @@ export const EditExistInfoModal = ({
                           control={control}
                           hiddenFields={hiddenFields}
                           activeNoExperience={activeNoExperience}
+                          watch={watch}
                         />
                       ))}
                     </Stack>
