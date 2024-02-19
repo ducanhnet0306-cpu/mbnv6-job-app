@@ -43,7 +43,6 @@ const AppAndConnectionList = styled.ul`
   gap: 13px;
 
   ${device.down.lg`
-    flex-direction: column;
     .img-qr {
       display: none;
     }
@@ -115,7 +114,7 @@ const AppAndConnection = () => {
         <li>
           <img
             src="/images/qr.png"
-            className="img-qr"
+            // className="img-qr"
             width={84}
             height={84}
             alt="qr"
@@ -187,7 +186,7 @@ const AppAndConnection = () => {
               target="_blank"
               aria-label="Bộ Công Thương"
             >
-              <img src="/images/gov.png" width={127} height={49} alt="gov" />
+              <img src="/images/gov.png" width={127} height={39} alt="gov" />
             </Link>
           </h3>
         </li>
