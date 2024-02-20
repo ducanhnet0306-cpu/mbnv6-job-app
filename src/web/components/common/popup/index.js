@@ -11,7 +11,8 @@ import {
   ModalDialog,
   ModalFooter,
   ModalHeader,
-  ModalWrapper
+  ModalWrapper,
+  TransparentIcon
 } from './style';
 import { useAppContext } from '@/context';
 
@@ -123,11 +124,11 @@ const Popup = ({
                 {headerConfig.hasBack ? (
                   <BackIcon onClick={onBack} />
                 ) : (
-                  <span />
+                  <TransparentIcon />
                 )}
                 <h2 className="modal-title">{headerConfig.title}</h2>
                 {headerConfig.hasClose === false ? (
-                  <span />
+                  <TransparentIcon />
                 ) : (
                   <CloseIcon onClick={onClose} />
                 )}

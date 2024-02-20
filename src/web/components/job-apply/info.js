@@ -85,6 +85,7 @@ const JobApplyInfo = props => {
     clearErrors,
     register,
     control,
+    watch,
     formState: { errors }
   } = useForm({
     mode: 'onBlur',
@@ -181,6 +182,7 @@ const JobApplyInfo = props => {
                           jobConfig={jobConfig}
                           detail={detail}
                           control={control}
+                          watch={watch}
                         />
                       ))}
                     </Stack>

@@ -156,14 +156,14 @@ const SidebarDetail = ({
         </Button>
       )}
 
-      <button className="favorite">
+      {/* <button className="favorite">
         <FavoriteCandidateIcon
           notLikeIcon="/icons/favorite-blue.svg"
           width={28}
           height={28}
           id={detail.user_id}
         />
-      </button>
+      </button> */}
     </>
   );
 
