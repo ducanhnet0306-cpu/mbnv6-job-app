@@ -220,7 +220,8 @@ export const DetailBlock = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > h4 {
+  > h3,
+  h4 {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;

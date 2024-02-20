@@ -379,6 +379,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
                         activeNoExperience={activeNoExperience}
                         citiesConfig={citiesConfig}
                         onOpenLocation={onOpenLocation}
+                        watch={watch}
                       />
                     ))}
                   </Stack>
