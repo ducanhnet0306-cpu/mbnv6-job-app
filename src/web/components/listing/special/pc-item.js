@@ -179,7 +179,7 @@ const Title = styled.h2`
   z-index: 15;
 `;
 
-const ShrinkTitle = styled.h2`
+const ShrinkTitle = styled.div`
   font-size: 16px;
   font-weight: 700;
   line-height: 21px;
