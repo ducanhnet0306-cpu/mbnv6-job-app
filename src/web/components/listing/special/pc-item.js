@@ -132,7 +132,7 @@ const SpecialBadge = styled.div`
   background-image: url('/images/listing-special-bg.png');
   background-repeat: no-repeat;
 
-  h2 {
+  span {
     font-size: 12px;
     font-weight: 700;
     line-height: 14px;
@@ -179,7 +179,7 @@ const Title = styled.h2`
   z-index: 15;
 `;
 
-const ShrinkTitle = styled.span`
+const ShrinkTitle = styled.h2`
   font-size: 16px;
   font-weight: 700;
   line-height: 21px;
@@ -352,7 +352,7 @@ export const ShrinkSpecialJobItem = ({
 
       <SpecialBadge>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
-        <h2>Nổi bật</h2>
+        <span>Nổi bật</span>
       </SpecialBadge>
 
       <div>
@@ -558,7 +558,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
     <ItemWrapper className={getWrapperClasses()}>
       <SpecialBadge>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
-        <h2>Nổi bật</h2>
+        <span>Nổi bật</span>
       </SpecialBadge>
 
       <CoverContainer>
