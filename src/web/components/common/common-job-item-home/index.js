@@ -47,7 +47,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
       <DesktopWrapper>
         {isUrgent && (
           <TitleUrgent>
-            <img src="/images/urgent.png" />
+            <img src="/icons/urgent.svg" alt="" />
           </TitleUrgent>
         )}
         <CoverWrapper isUrgent={isUrgent}>

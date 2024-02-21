@@ -54,7 +54,7 @@ export const CloseButton = styled.button`
   }
 `;
 
-export const DetailTitle = styled.h3`
+export const DetailTitle = styled.h2`
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
@@ -220,7 +220,8 @@ export const DetailBlock = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > h3 {
+  > h3,
+  h4 {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
@@ -397,7 +398,7 @@ export const CreatorWrapper = styled.div`
 
   padding-bottom: ${props => (props.isButtonFixed ? '88px' : '12px')};
 
-  > h3 {
+  > h4 {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;

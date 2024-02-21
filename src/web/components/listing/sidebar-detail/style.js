@@ -56,7 +56,7 @@ export const DetailCompany = styled.div`
   }
 `;
 
-export const DetailTitle = styled(Link)`
+export const DetailTitle = styled.h2`
   font-size: 18px;
   font-weight: 700;
   line-height: 27px;
@@ -215,6 +215,13 @@ export const DetailBlock = styled.div`
   gap: 12px;
 
   > h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #212325;
+  }
+
+  > h4 {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;

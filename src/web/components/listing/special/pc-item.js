@@ -132,10 +132,12 @@ const SpecialBadge = styled.div`
   background-image: url('/images/listing-special-bg.png');
   background-repeat: no-repeat;
 
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 14px;
-  color: #fff;
+  h2 {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 14px;
+    color: #fff;
+  }
 `;
 
 const CoverContainer = styled.div`
@@ -164,7 +166,7 @@ const TitleWrapper = styled.div`
   align-items: center;
 `;
 
-const Title = styled(Link)`
+const Title = styled.h2`
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
@@ -350,7 +352,7 @@ export const ShrinkSpecialJobItem = ({
 
       <SpecialBadge>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
-        <span>Nổi bật</span>
+        <h2>Nổi bật</h2>
       </SpecialBadge>
 
       <div>
@@ -556,7 +558,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
     <ItemWrapper className={getWrapperClasses()}>
       <SpecialBadge>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
-        <span>Nổi bật</span>
+        <h2>Nổi bật</h2>
       </SpecialBadge>
 
       <CoverContainer>
@@ -591,14 +593,16 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
         </Company>
 
         <TitleWrapper>
-          <Title
-            href={item.url}
-            target="_blank"
-            onMouseOver={() => setHasHoverEffect(false)}
-            onMouseLeave={() => setHasHoverEffect(true)}
-            className="classified-title"
-          >
-            {item.title}
+          <Title>
+            <Link
+              href={item.url}
+              target="_blank"
+              onMouseOver={() => setHasHoverEffect(false)}
+              onMouseLeave={() => setHasHoverEffect(true)}
+              className="classified-title"
+            >
+              {item.title}
+            </Link>
           </Title>
 
           <FavoriteIconWrapper

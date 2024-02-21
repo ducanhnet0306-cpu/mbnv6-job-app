@@ -33,7 +33,7 @@ export const CardCategory = styled.div`
   `}
 `;
 
-export const CategoryTitle = styled.div`
+export const CategoryTitle = styled.h3`
   font-size: 32px;
   font-weight: 700;
   line-height: 40px;

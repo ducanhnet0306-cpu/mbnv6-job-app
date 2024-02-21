@@ -115,7 +115,7 @@ const ModalDetail = ({
 
   const onChat = () => {
     trackingChatCandidate();
-    toastUnimplementFeature();
+    openChat();
   };
 
   const trackingChatCandidate = () => {
@@ -123,6 +123,15 @@ const ModalDetail = ({
       event: 'click_chat_candidate',
       ...getCandidateGA(detail, citiesConfig)
     });
+  };
+
+  const openChat = () => {
+    window.open(
+      Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: 0
+      })
+    );
   };
 
   const renderFooter = () => (

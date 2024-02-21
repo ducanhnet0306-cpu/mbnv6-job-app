@@ -42,9 +42,17 @@ export const LatestJobTitleWrapper = styled.div`
 export const LatestJobTitle = styled.div`
   display: flex;
   gap: 12px;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 36px;
+
+  .title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 36px;
+
+    ${device.down.lg`
+    font-size: 18px;
+    line-height: 27px;
+  `}
+  }
 
   ${device.down.lg`
     padding-top: 16px;

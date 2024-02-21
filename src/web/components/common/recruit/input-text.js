@@ -32,7 +32,7 @@ const defaultProps = {
 };
 
 const InputText = props => {
-  const { item, errors, onKeyDown, showRequired, control } = props;
+  const { item, errors, onKeyDown, showRequired, control, watch } = props;
 
   const [focused, setFocused] = useState(false);
 
@@ -81,7 +81,9 @@ const InputText = props => {
               />
             </StyledInput>
 
-            {item.satisfiedRequired && <SatisfiedRequired />}
+            {!watch(item.name) && item.satisfiedRequired && (
+              <SatisfiedRequired />
+            )}
 
             {errors[item.name] && (
               <ErrorSpan>{errors[item.name].message}</ErrorSpan>

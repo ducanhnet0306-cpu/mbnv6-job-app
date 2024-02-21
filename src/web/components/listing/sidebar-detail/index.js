@@ -36,6 +36,7 @@ import {
 } from '@/utils/favorites';
 import { Constant } from '@/resources';
 import ShareButton from '@/components/common/share-button';
+import Link from 'next/link';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -151,9 +152,12 @@ export const SidebarDetail = ({
   };
 
   const onLike = () => {
-    liked
-      ? deleteFavoriteClassified(detail.id, authorized, dispatch)
-      : addFavoriteClassified(detail.id, authorized, dispatch);
+    // Tạm thời đóng chức năng 'Thích Tin'
+    // liked
+    //   ? deleteFavoriteClassified(detail.id, authorized, dispatch)
+    //   : addFavoriteClassified(detail.id, authorized, dispatch);
+
+    toastUnimplementFeature();
   };
 
   const onReport = () => {
@@ -197,8 +201,10 @@ export const SidebarDetail = ({
         </DetailCompany>
 
         <div>
-          <DetailTitle href={detail.url} target="_blank">
-            {detail.title}
+          <DetailTitle>
+            <Link href={detail.url} target="_blank">
+              {detail.title}
+            </Link>
           </DetailTitle>
         </div>
         <DetailSalary>{detail.price_display}</DetailSalary>
@@ -337,7 +343,7 @@ export const SidebarDetail = ({
               <Divider />
 
               <DetailBlock>
-                <h3>Mô tả nơi làm việc</h3>
+                <h4>Mô tả nơi làm việc</h4>
                 <ImageSlider images={detail.images} />
               </DetailBlock>
             </>

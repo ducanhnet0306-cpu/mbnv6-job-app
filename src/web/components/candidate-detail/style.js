@@ -14,6 +14,7 @@ import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 import { getCandidateGA } from '@/utils/ga';
+import { Resources } from '@/resources';
 
 export const CandidateDetailContainer = styled.div`
   width: var(--employer-container-width);
@@ -516,7 +517,16 @@ export const LeftColumn = ({
 
   const onChat = () => {
     trackingChatCandidate();
-    toastUnimplementFeature();
+    openChat();
+  };
+
+  const openChat = () => {
+    window.open(
+      Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: 0
+      })
+    );
   };
 
   const trackingChatCandidate = () => {
