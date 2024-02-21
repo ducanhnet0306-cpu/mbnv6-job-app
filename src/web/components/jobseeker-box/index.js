@@ -37,7 +37,7 @@ export const JobseekerBox = ({
   const renderHasJobseeker = () => (
     <>
       <CardTitle>
-        <h2 className="title">Hồ sơ của tôi</h2>
+        <div className="title">Hồ sơ của tôi</div>
         <span className="view-button" />
       </CardTitle>
 
