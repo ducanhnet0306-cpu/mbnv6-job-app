@@ -448,7 +448,7 @@ export const PostTitle = styled.h1`
   `}
 `;
 
-export const PostSalary = styled.h2`
+export const PostSalary = styled.div`
   font-size: 20px;
   font-weight: 700;
   line-height: 30px;

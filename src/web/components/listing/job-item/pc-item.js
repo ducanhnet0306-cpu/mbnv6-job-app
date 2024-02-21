@@ -79,7 +79,18 @@ const TitleWrapper = styled.div`
   align-items: center;
 `;
 
-const JobItemTitle = styled.div`
+const ShrinkTitle = styled.div`
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #000;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+
+const JobItemTitle = styled.h2`
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
@@ -283,22 +294,18 @@ export const JobItemPC = ({
         <JobItemDescription>
           <TitleWrapper>
             {showDetail ? (
-              <JobItemTitle className="classified-title">
+              <ShrinkTitle className="classified-title">
                 <span>{item.title}</span>
-              </JobItemTitle>
+              </ShrinkTitle>
             ) : (
               <JobItemTitle
                 onMouseOver={() => setHasHoverEffect(false)}
                 onMouseLeave={() => setHasHoverEffect(true)}
                 className="classified-title"
               >
-                {showDetail ? (
+                <Link href={item.url} target="_blank">
                   <span>{item.title}</span>
-                ) : (
-                  <Link href={item.url} target="_blank">
-                    <span>{item.title}</span>
-                  </Link>
-                )}
+                </Link>
               </JobItemTitle>
             )}
 

@@ -127,7 +127,7 @@ export const CardTitle = styled.div`
   justify-content: space-between;
   align-items: center;
 
-  h2.title {
+  .title {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
