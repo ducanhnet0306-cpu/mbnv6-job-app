@@ -63,7 +63,7 @@ const FooterRightMenuItemWrapper = styled.li`
   `}
 `;
 
-const Title = styled.h3`
+const Title = styled.span`
   font-size: 12px;
   line-height: 18px;
   color: #000;
@@ -227,7 +227,7 @@ const FooterLogo = () => (
   </FooterLogoWrapper>
 );
 
-const ColumnTitle = styled.span`
+const ColumnTitle = styled.h3`
   color: #084ab9;
   font-weight: 700;
   font-size: 14px;
