@@ -29,7 +29,7 @@ const SpecialBadge = styled.div`
   background-image: url('/images/listing-special-bg-mobile.png');
   background-repeat: no-repeat;
 
-  h2 {
+  span {
     font-size: 12px;
     font-weight: 700;
     line-height: 14px;
@@ -188,7 +188,7 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
   return (
     <ItemWrapper>
       <SpecialBadge>
-        <h2>Nổi bật</h2>
+        <span>Nổi bật</span>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
       </SpecialBadge>
 

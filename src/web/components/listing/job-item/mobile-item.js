@@ -44,7 +44,7 @@ const JobItemUrgentBadge = styled.div`
   background-repeat: no-repeat;
 `;
 
-const JobItemTitle = styled.div`
+const JobItemTitle = styled.h2`
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
