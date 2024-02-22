@@ -83,11 +83,11 @@ function userReducer(state = userInitialState, action) {
     }
 
     case userAction.SET_JOBSEEKER: {
-      return { ...state, jobseeker: payload.data };
+      return { ...state, jobseeker: payload.data, loadJobseekerError: false };
     }
 
     case userAction.GET_JOBSEEKER_ERROR: {
-      return { ...state, loadJobseekerError: true };
+      return { ...state, jobseeker: null, loadJobseekerError: true };
     }
 
     case userAction.SET_UNREAD: {
