@@ -9,13 +9,18 @@ import {
 import { Constant, Resources } from '@/resources';
 import { storage } from '@/browser/storage';
 import { userServices } from '@/services';
+import useLogoutBroadcast from '@/hooks/use-logout-broadcast';
 
 const Personal = ({ data, onClickMenuItem, authorized }) => {
   const router = useRouter();
 
+  const dispatchLogoutBroadcast = useLogoutBroadcast();
+
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
+
+    dispatchLogoutBroadcast();
 
     // Sidebar của employer, và employer k có homepage nên redirect về /candidates.
     router.push(Resources.mbnPages.logout(Resources.pages.candidates));

@@ -162,5 +162,8 @@ export const Constant = {
   authType: {
     jobseeker: 'jobseeker',
     employer: 'employer'
+  },
+  broadcastChannel: {
+    logout: 'logout'
   }
 };
