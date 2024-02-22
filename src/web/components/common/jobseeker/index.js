@@ -171,6 +171,14 @@ const Jobseeker = props => {
     });
   };
 
+  const onPress = () => {
+    if (history.length === 1) {
+      router.push('/');
+    } else {
+      router.back();
+    }
+  };
+
   return (
     <>
       <AccountWrapper bgMobileWhite={true}>
@@ -191,7 +199,7 @@ const Jobseeker = props => {
             <AccountNavigator
               title="Hồ sơ của tôi"
               btnLeft={false}
-              onPress={() => router.back()}
+              onPress={onPress}
             />
 
             <AccountContentMain>
