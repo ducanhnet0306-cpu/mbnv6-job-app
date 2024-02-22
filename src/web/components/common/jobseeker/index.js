@@ -81,7 +81,7 @@ const Jobseeker = props => {
 
   useEffect(() => {
     if (loadJobseekerError) {
-      router.push(Resources.pages.createJobseeker);
+      router.replace(Resources.pages.createJobseeker);
     }
   }, [loadJobseekerError]);
 
