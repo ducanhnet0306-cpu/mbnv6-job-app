@@ -319,6 +319,14 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
     return result;
   };
 
+  const onClickBack = () => {
+    if (history.length === 1) {
+      router.push('/');
+    } else {
+      router.back();
+    }
+  };
+
   return (
     <StepContainer>
       <StepWrapper>
@@ -326,7 +334,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
           <ModalHeader>
             {step > STEP.INFORMATION && <BackIcon onClick={onBack} />}
             <h6>Tạo hồ sơ</h6>
-            <CloseIcon onClick={() => router.back()} />
+            <CloseIcon onClick={onClickBack} />
           </ModalHeader>
 
           <StepContent>
