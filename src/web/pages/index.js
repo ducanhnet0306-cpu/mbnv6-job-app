@@ -29,6 +29,8 @@ import { useEffect } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
+import { isBrowser } from '@/utils/common';
+import { toast } from 'react-toastify';
 
 const Home = props => {
   const {
@@ -56,6 +58,16 @@ const Home = props => {
       page_platform: 'Web'
     });
   }, []);
+
+  if (isBrowser) {
+    const logoutMessage = sessionStorage.getItem(
+      Constant.storageKey.logoutMessage
+    );
+    if (logoutMessage) {
+      toast.error(logoutMessage);
+      sessionStorage.removeItem(Constant.storageKey.logoutMessage);
+    }
+  }
 
   return (
     <>
