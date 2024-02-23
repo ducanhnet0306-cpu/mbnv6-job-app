@@ -129,6 +129,8 @@ const Layout = props => {
         type: userAction.SET_JOBSEEKER,
         payload: { data: { ...resp.data } }
       });
+    } else {
+      dispatch({ type: userAction.GET_JOBSEEKER_ERROR, payload: {} });
     }
   };
 
