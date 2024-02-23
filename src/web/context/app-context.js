@@ -11,7 +11,6 @@ import { appInitialState, rootReducer } from './reducers';
 import socketConn from 'services/socket';
 import { chatAction } from './actions/chat-aciton';
 import { Constant } from '@/resources';
-import { toast } from 'react-toastify';
 import useLogoutBroadcast, { logoutUid } from '@/hooks/use-logout-broadcast';
 import { isBrowser } from '@/utils/common';
 
@@ -37,12 +36,13 @@ const AppProvider = ({ children, values }) => {
   if (isBrowser) {
     window.onfocus = () => {
       if (toastMsg) {
-        toast.error('Đã đăng xuất tài khoản, bạn cần đăng nhập lại');
+        sessionStorage.setItem(
+          Constant.storageKey.logoutMessage,
+          'Đã đăng xuất tài khoản, bạn cần đăng nhập lại'
+        );
+
+        location.href = '/';
         setToastMsg(false);
-        // Settimeout để đợi user đọc error message ở trên.
-        setTimeout(() => {
-          location.href = '/';
-        }, 1500);
       }
     };
   }
