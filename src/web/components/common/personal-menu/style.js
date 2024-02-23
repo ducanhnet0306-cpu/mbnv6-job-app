@@ -6,6 +6,7 @@ import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { userServices } from '@/services';
 import { storage } from '@/browser/storage';
+import useLogoutBroadcast from '@/hooks/use-logout-broadcast';
 
 export const PersonalInfoDefaultWapper = styled.div`
   display: flex;
@@ -262,9 +263,13 @@ const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   const router = useRouter();
 
+  const dispatchLogoutBroadcast = useLogoutBroadcast();
+
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
+
+    dispatchLogoutBroadcast();
 
     // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,
