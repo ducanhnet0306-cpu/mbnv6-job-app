@@ -1,6 +1,6 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BackgroundLinear, PageContainer } from './style';
 import JobseekerProfile from './profile';
 import {
@@ -13,7 +13,7 @@ import SimilarJob from './similar-job';
 import Applied from './applied';
 import { EditInfoModal } from './edit-info';
 import { ResetPasswordModal } from './reset-password';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import {
   AccountContainer,
@@ -47,7 +47,7 @@ const Jobseeker = props => {
   const { categoryConfig, citiesConfig, menuConfig, config } = props;
   const {
     state: {
-      user: { authorized, self, jobseeker, authType },
+      user: { authorized, self, jobseeker, authType, loadJobseekerError },
       common: { isMobile }
     },
     dispatch
@@ -78,6 +78,12 @@ const Jobseeker = props => {
       getSimilar();
     }
   }, [jobseeker]);
+
+  useEffect(() => {
+    if (loadJobseekerError) {
+      router.replace(Resources.pages.createJobseeker);
+    }
+  }, [loadJobseekerError]);
 
   useEffect(() => {
     if (authorized) {
@@ -165,6 +171,14 @@ const Jobseeker = props => {
     });
   };
 
+  const onPress = () => {
+    if (history.length === 1) {
+      router.push('/');
+    } else {
+      router.back();
+    }
+  };
+
   return (
     <>
       <AccountWrapper bgMobileWhite={true}>
@@ -185,7 +199,7 @@ const Jobseeker = props => {
             <AccountNavigator
               title="Hồ sơ của tôi"
               btnLeft={false}
-              onPress={() => router.back()}
+              onPress={onPress}
             />
 
             <AccountContentMain>

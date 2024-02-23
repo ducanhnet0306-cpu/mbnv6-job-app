@@ -123,7 +123,7 @@ const AppAndConnection = () => {
 
         <li>
           <ColumnWrapper>
-            <h3>
+            <div>
               <Link
                 href="https://play.google.com/store/apps/details?id=net.muaban.docbao"
                 rel="nofollow noreferrer"
@@ -137,9 +137,9 @@ const AppAndConnection = () => {
                   alt="chplay"
                 />
               </Link>
-            </h3>
+            </div>
 
-            <h3>
+            <div>
               <Link
                 href="https://apps.apple.com/vn/app/mua-ban-%C4%91%C4%83ng-tin-rao-v%E1%BA%B7t/id1034726283"
                 rel="nofollow noreferrer"
@@ -153,14 +153,14 @@ const AppAndConnection = () => {
                   alt="apple-store"
                 />
               </Link>
-            </h3>
+            </div>
           </ColumnWrapper>
         </li>
       </AppAndConnectionList>
 
       <DMCAAndRegister>
         <li>
-          <h3>
+          <div>
             <a
               href={`//www.dmca.com/Protection/Status.aspx?ID=123e32a1-48c0-4151-aa3b-3e80b4d96192&amp;refurl=${refurl}`}
               title="DMCA.com Protection Status"
@@ -175,11 +175,11 @@ const AppAndConnection = () => {
                 alt="dmca"
               />
             </a>
-          </h3>
+          </div>
         </li>
 
         <li>
-          <h3>
+          <div>
             <Link
               href="http://online.gov.vn/HomePage/WebsiteDisplay.aspx?DocId=9110"
               rel="nofollow noreferrer"
@@ -188,7 +188,7 @@ const AppAndConnection = () => {
             >
               <img src="/images/gov.png" width={127} height={39} alt="gov" />
             </Link>
-          </h3>
+          </div>
         </li>
       </DMCAAndRegister>
     </>
@@ -291,7 +291,7 @@ const SocialNetwork = () => (
     <ColumnWrapper>
       <ColumnTitle>Mạng xã hội</ColumnTitle>
       <SocialNetworkList>
-        <h3>
+        <div>
           <Link
             href="https://www.tiktok.com/@vieclamnet"
             rel="nofollow noreferrer"
@@ -300,9 +300,9 @@ const SocialNetwork = () => (
           >
             <img src="/images/tiktok.png" alt="tiktok" />
           </Link>
-        </h3>
+        </div>
 
-        <h3>
+        <div>
           <Link
             href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
             rel="nofollow noreferrer"
@@ -311,9 +311,9 @@ const SocialNetwork = () => (
           >
             <img src="/images/youtube.png" alt="youtube" />
           </Link>
-        </h3>
+        </div>
 
-        <h3>
+        <div>
           <Link
             href="https://www.facebook.com/profile.php?id=61555386943851"
             rel="nofollow noreferrer"
@@ -322,7 +322,7 @@ const SocialNetwork = () => (
           >
             <img src="/images/facebook.png" alt="facebook" />
           </Link>
-        </h3>
+        </div>
       </SocialNetworkList>
     </ColumnWrapper>
 

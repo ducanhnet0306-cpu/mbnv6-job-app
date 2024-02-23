@@ -24,6 +24,7 @@ export const userAction = {
     PREFIX + 'DELETE_FAVORITE_CANDIDATE'
   ),
   SET_JOBSEEKER: ActionType.Success(PREFIX + 'LOAD_JOBSEEKER'),
+  GET_JOBSEEKER_ERROR: ActionType.Success(PREFIX + 'GET_JOBSEEKER_ERROR'),
   SET_UNREAD: ActionType.Success(PREFIX + 'SET_UNREAD'),
   AUTH_TYPE: ActionType.Success(PREFIX + 'AUTH_TYPE'),
   SET_ACCOUNT: ActionType.Success(PREFIX + 'SET_ACCOUNT')
