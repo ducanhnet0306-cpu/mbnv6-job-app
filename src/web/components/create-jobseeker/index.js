@@ -263,7 +263,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
   };
 
   const redirectJobseeker = () => {
-    router.replace(Resources.pages.jobseeker);
+    location.replace(Resources.pages.jobseeker);
   };
 
   if (addSuccess && counter === 0) {
