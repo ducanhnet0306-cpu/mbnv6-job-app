@@ -50,6 +50,7 @@ const CandidateCard = ({ item, jobTypes }) => {
                   src="/icons/jobseeker-good-profile.svg"
                   width={16}
                   height={16}
+                  alt=""
                 />
                 <span>Hồ sơ tốt</span>
               </GoodCandidate>

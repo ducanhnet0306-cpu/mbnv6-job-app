@@ -70,7 +70,7 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
             key={item.id}
             onClick={() => onClickMenuItem(item)}
           >
-            <img src={item.icon_url} width={24} height={24} />
+            <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>
           </SidebarItemWrapper>
         ))}

@@ -84,7 +84,12 @@ const ModalSearchCandidate = props => {
 
       <SearchWrapper>
         <InputSearchWrapper>
-          <img src="/icons/search-icon.svg" width={24} height={24} />
+          <img
+            src="/icons/search-icon.svg"
+            width={24}
+            height={24}
+            alt="search-icon"
+          />
 
           <Input
             type="text"

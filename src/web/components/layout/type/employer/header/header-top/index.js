@@ -7,7 +7,11 @@ const HeaderTop = ({ config, menuConfig }) => {
   const router = useRouter();
 
   const onBack = () => {
-    router.back();
+    if (history.length === 1) {
+      router.push('/');
+    } else {
+      router.back();
+    }
   };
 
   return (

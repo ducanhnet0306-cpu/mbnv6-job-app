@@ -80,7 +80,7 @@ const PotentialCandidate = ({
         {nextTotal > 0 && (
           <ViewMoreButton onClick={onViewMore}>
             {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
-            <img src="/icons/arrow-right-green.svg" />
+            <img src="/icons/arrow-right-green.svg" alt="" />
           </ViewMoreButton>
         )}
       </PotentialCandidateWrapper>

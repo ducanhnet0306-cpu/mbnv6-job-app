@@ -16,7 +16,12 @@ const UrgentJob = ({ title, items, next_total }) => {
         <UrgentJobListWrapper>
           <UrgentJobTitleWrapper>
             <h2>{title}</h2>
-            <img src="/icons/urgent-job.svg" width="24px" height="24px" />
+            <img
+              src="/icons/urgent-job.svg"
+              width="24px"
+              height="24px"
+              alt=""
+            />
           </UrgentJobTitleWrapper>
 
           <UrgentJobList>
@@ -29,7 +34,7 @@ const UrgentJob = ({ title, items, next_total }) => {
         {next_total > 0 && (
           <ViewMoreButton>
             {`Xem thêm ${numberWithDots(next_total)} tin`}
-            <img src="/icons/arrow-right-green.svg" />
+            <img src="/icons/arrow-right-green.svg" alt="" />
           </ViewMoreButton>
         )}
       </UrgentJobWrapper>

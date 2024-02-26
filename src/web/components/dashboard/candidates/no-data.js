@@ -12,7 +12,7 @@ const NoData = () => {
   return (
     <NoDataWrapper>
       <ImageNoDataWrapper>
-        <img src="/images/error.png" />
+        <img src="/images/error.png" alt="error" />
       </ImageNoDataWrapper>
       <p>Chưa có ứng viên nào ứng tuyển</p>
 

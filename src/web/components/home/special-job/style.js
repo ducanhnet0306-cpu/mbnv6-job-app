@@ -374,7 +374,7 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
     >
       <SpecialBadge>
         <span>Nổi bật</span>
-        <img src="/icons/special-job.svg" width={16} height={16} />
+        <img src="/icons/special-job.svg" width={16} height={16} alt="" />
       </SpecialBadge>
 
       <CoverContainer>
@@ -390,7 +390,7 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
           {item.company_name ? (
             <>
               {item.company_image && (
-                <img src={item.company_image} width={32} height={32} />
+                <img src={item.company_image} width={32} height={32} alt="" />
               )}
 
               <span>{item.company_name}</span>
@@ -411,12 +411,17 @@ export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
         <SubInfoWrapper>
           <TimeAndLocationWrapper>
             <LocationItem>
-              <img src="/icons/location.svg" width={16} height={16} />
+              <img
+                src="/icons/location.svg"
+                width={16}
+                height={16}
+                alt="location"
+              />
               <span>{item.location}</span>
             </LocationItem>
 
             <TimeItem>
-              <img src="/icons/clock.svg" width={16} height={16} />
+              <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
               <span>{item.publish_display}</span>
             </TimeItem>
           </TimeAndLocationWrapper>

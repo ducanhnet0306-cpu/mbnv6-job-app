@@ -42,7 +42,7 @@ const PCItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
 
           {item?.is_satisfied && (
             <GoodCandidateBadge>
-              <img src="/icons/good-candidate.svg" />
+              <img src="/icons/good-candidate.svg" alt="" />
               <span className="name">Hồ sơ tốt</span>
             </GoodCandidateBadge>
           )}

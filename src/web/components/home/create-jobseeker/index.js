@@ -47,7 +47,7 @@ const CreateJobseekerHome = () => {
           <CreateJobseekerHomeContentBox>
             {dataContentCreateJobseekerHome.map((item, index) => (
               <CreateJobseekerHomeList key={index}>
-                <img src={item.imgUrl} width={48} height={48} />
+                <img src={item.imgUrl} width={48} height={48} alt="" />
                 <span>{item.title}</span>
               </CreateJobseekerHomeList>
             ))}

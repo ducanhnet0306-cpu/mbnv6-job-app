@@ -57,6 +57,7 @@ const NotificationPage = () => {
               className="icon"
               onClick={() => router.back()}
               src="/icons/chevron-left.svg"
+              alt=""
             />
           ) : (
             <div></div>
