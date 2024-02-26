@@ -61,7 +61,7 @@ const Category = () => {
             onClick={() => onClickCard(Resources.pages.manageListing, true)}
           >
             <CardCategoryImage>
-              <img src="/images/classified.png" />
+              <img src="/images/classified.png" alt="" />
             </CardCategoryImage>
 
             <CardCategoryContent>
@@ -75,7 +75,7 @@ const Category = () => {
 
           <CardCategory onClick={() => onClickCard(Resources.pages.candidates)}>
             <CardCategoryImage>
-              <img src="/images/find-jobseeker.png" />
+              <img src="/images/find-jobseeker.png" alt="" />
             </CardCategoryImage>
 
             <CardCategoryContent>
@@ -91,7 +91,7 @@ const Category = () => {
             onClick={() => onClickCard(Resources.pages.appliedCandidates, true)}
           >
             <CardCategoryImage>
-              <img src="/images/manage-jobseeker.png" />
+              <img src="/images/manage-jobseeker.png" alt="" />
             </CardCategoryImage>
 
             <CardCategoryContent>

@@ -421,7 +421,12 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
 
           {item.is_satisfied && (
             <GoodCandidateBadge>
-              <img src="/icons/good-candidate.svg" width={16} height={16} />
+              <img
+                src="/icons/good-candidate.svg"
+                width={16}
+                height={16}
+                alt=""
+              />
               <span>Hồ sơ tốt</span>
             </GoodCandidateBadge>
           )}
@@ -463,7 +468,7 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
 export const CandidateTotalView = ({ onBuyView, totalView }) => {
   return (
     <TotalView>
-      <img src="/icons/view-icon.svg" height={20} width={20} />
+      <img src="/icons/view-icon.svg" height={20} width={20} alt="" />
       {totalView > 0 ? (
         <div className="available">
           <div>

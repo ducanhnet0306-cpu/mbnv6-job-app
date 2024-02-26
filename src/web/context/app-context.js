@@ -42,7 +42,7 @@ const AppProvider = ({ children, values }) => {
         );
 
         location.href = '/';
-        setToastMsg(false);
+        // setToastMsg(false);
       }
     };
   }

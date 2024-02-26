@@ -63,7 +63,7 @@ const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
           <LatestJobTitleWrapper>
             <LatestJobTitle>
               <h2 className="title">{title}</h2>{' '}
-              <img src="/icons/lightning.svg" />
+              <img src="/icons/lightning.svg" alt="" />
             </LatestJobTitle>
             {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
           </LatestJobTitleWrapper>
@@ -85,7 +85,7 @@ const LatestJob = ({ title, items, total, categoryConfig, subTitle }) => {
         {nextTotal > 0 && (
           <ViewMoreButton onClick={onViewMore}>
             {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-            <img src="/icons/arrow-right-green.svg" />
+            <img src="/icons/arrow-right-green.svg" alt="" />
           </ViewMoreButton>
         )}
       </LatestJobWrapper>

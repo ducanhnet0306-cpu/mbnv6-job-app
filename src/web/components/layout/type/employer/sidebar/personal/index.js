@@ -45,7 +45,7 @@ const Personal = ({ data, onClickMenuItem, authorized }) => {
             isAuthorized={authorized}
             onClick={() => onClickItem(item)}
           >
-            <img src={item.icon_url} width={24} height={24} />
+            <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>
           </SidebarItemWrapper>
         ))}

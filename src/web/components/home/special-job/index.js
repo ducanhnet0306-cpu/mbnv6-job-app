@@ -84,7 +84,12 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
                 <SpecialJobTitleWrapper>
                   <SpecialJobTitle>
                     <h2 className="title">{title}</h2>
-                    <img src="/icons/special-job.svg" width={24} height={24} />
+                    <img
+                      src="/icons/special-job.svg"
+                      width={24}
+                      height={24}
+                      alt=""
+                    />
                   </SpecialJobTitle>
                 </SpecialJobTitleWrapper>
 
@@ -107,6 +112,7 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
                         src="/icons/special-down.svg"
                         width={24}
                         height={24}
+                        alt=""
                       />
                     )}
                   </SpecialJobViewMore>

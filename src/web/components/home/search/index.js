@@ -160,7 +160,12 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
           <FilterWrapper>
             <ComboInput>
               <InputWrapper>
-                <img src="/icons/search-blue.svg" width={20} height={20} />
+                <img
+                  src="/icons/search-blue.svg"
+                  width={20}
+                  height={20}
+                  alt="search-icon"
+                />
                 <Input
                   placeholder="Nhập tên công việc, công ty..."
                   value={input}
@@ -208,7 +213,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                         key={index}
                         onClick={() => router.push(item.url)}
                       >
-                        <img src="/icons/dash-icon.svg" />
+                        <img src="/icons/dash-icon.svg" alt="" />
                         <ItemPopular>{item.name}</ItemPopular>
                       </ItemPopularWrapper>
                     ))}
@@ -228,7 +233,12 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
         <FilterWrapper>
           <ComboInput>
             <InputWrapper>
-              <img src="/icons/search-blue.svg" width={20} height={20} />
+              <img
+                src="/icons/search-blue.svg"
+                width={20}
+                height={20}
+                alt="search-icon"
+              />
               <Input
                 placeholder="Nhập tên công việc, công ty..."
                 value={input}
@@ -276,7 +286,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                       key={index}
                       onClick={() => router.push(item.url)}
                     >
-                      <img src="/icons/dash-icon.svg" />
+                      <img src="/icons/dash-icon.svg" alt="" />
                       <ItemPopular>{item.name}</ItemPopular>
                     </ItemPopularWrapper>
                   ))}
