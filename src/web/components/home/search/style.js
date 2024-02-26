@@ -347,7 +347,12 @@ export const Location = props => {
   return (
     <>
       <InputLocationWrapper onFocus={handleFocus} tabIndex={1}>
-        <img src="/icons/search-location-blue.svg" width={20} height={20} />
+        <img
+          src="/icons/search-location-blue.svg"
+          width={20}
+          height={20}
+          alt="search-location-blue"
+        />
         <Input
           pointer
           readOnly
@@ -368,7 +373,12 @@ export const Location = props => {
             <Title>
               {expand !== null ? (
                 <IconBack pointer={true} onClick={handleBack}>
-                  <img src="/icons/arrow-left.svg" width={24} height={24} />
+                  <img
+                    src="/icons/arrow-left.svg"
+                    width={24}
+                    height={24}
+                    alt=""
+                  />
                 </IconBack>
               ) : (
                 <IconBack />
@@ -396,6 +406,7 @@ export const Location = props => {
                                 src="/icons/tick-blue.svg"
                                 width={16}
                                 height={11}
+                                alt=""
                               />
                             )}
                           </DistrictsItem>
@@ -420,12 +431,14 @@ export const Location = props => {
                           src="/icons/tick-blue.svg"
                           width={16}
                           height={11}
+                          alt=""
                         />
                       ) : (
                         <img
                           src="/icons/arrow-right.svg"
                           width={24}
                           height={24}
+                          alt=""
                         />
                       )}
                     </div>

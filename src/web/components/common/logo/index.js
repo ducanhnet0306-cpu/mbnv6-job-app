@@ -36,7 +36,7 @@ const LogoWrapper = styled.div`
 
 export const EmployerLogo = ({ config }) => (
   <LogoWrapper config={config}>
-    <img src="/logo/employer.svg" />
+    <img src="/logo/employer.svg" alt="logo-employer" />
     <span className="title">Dành cho nhà tuyển dụng</span>
   </LogoWrapper>
 );

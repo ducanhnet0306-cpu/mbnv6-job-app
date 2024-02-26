@@ -60,14 +60,14 @@ const PromoComponent = () => {
                     Đăng tin/ Tìm ứng viên
                   </ButtonPromo>
                 </PromoContentTitle>
-                <img src="/images/promo-pic.png" />
+                <img src="/images/promo-pic.png" alt="" />
               </PromoContentTitleWrapper>
 
               <PromoContent>
                 {promoContentTopData.map(item => (
                   <PromoContentItem key={item.id}>
                     <PromoContentItemLogo>
-                      <img src={item.icon} />
+                      <img src={item.icon} alt="" />
                     </PromoContentItemLogo>
 
                     <PromoContentItemTitle>
@@ -93,7 +93,7 @@ const PromoComponent = () => {
               <PromoBenefitContent>
                 {promoBenefitData.map(item => (
                   <PromoBenefitContentItem key={item.id}>
-                    <img src={item.icon} />
+                    <img src={item.icon} alt="" />
                     <span>{item.title}</span>
                   </PromoBenefitContentItem>
                 ))}
@@ -109,7 +109,7 @@ const PromoComponent = () => {
               </ButtonPromo>
             </PromoBenefitContentWrapper>
 
-            <img src="/icons/promo/bg-benefit-promo.png" />
+            <img src="/icons/promo/bg-benefit-promo.png" alt="" />
           </PromoBenefitWrapper>
         </PromoContainer>
       </PromoBenefitBG>
@@ -130,7 +130,7 @@ const PromoComponent = () => {
                   </PromoJobseekerSourceContentTitle>
 
                   <PromoJobseekerSourceContentSubTitle>
-                    <img src={item.icon} />
+                    <img src={item.icon} alt="" />
                     <span className="sub-title">{item.subTitle}</span>
                   </PromoJobseekerSourceContentSubTitle>
                 </PromoJobseekerSourceContentItem>

@@ -20,7 +20,7 @@ const Utilities = ({ data, onClickMenuItem }) => {
             onClick={() => onClickMenuItem(item)}
             isActive={item.url === router.pathname}
           >
-            <img src={item.icon_url} width={24} height={24} />
+            <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>
           </SidebarItemWrapper>
         ))}

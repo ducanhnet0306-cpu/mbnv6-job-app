@@ -211,12 +211,17 @@ export const SidebarDetail = ({
 
         <TimeAndLocation>
           <div className="item">
-            <img src="/icons/location.svg" width={16} height={16} />
+            <img
+              src="/icons/location.svg"
+              width={16}
+              height={16}
+              alt="location"
+            />
             <span>{detail.location}</span>
           </div>
 
           <div className="item">
-            <img src="/icons/clock.svg" width={16} height={16} />
+            <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
             <span>{detail.publish_display}</span>
           </div>
         </TimeAndLocation>

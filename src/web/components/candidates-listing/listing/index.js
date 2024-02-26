@@ -97,7 +97,7 @@ const CandidateListing = ({
                 {nextTotal > 0 && (
                   <ViewMoreButton onClick={onViewMore}>
                     {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
-                    <img src="/icons/arrow-right-green.svg" />
+                    <img src="/icons/arrow-right-green.svg" alt="" />
                   </ViewMoreButton>
                 )}
               </>
@@ -128,7 +128,7 @@ const CandidateListing = ({
 
           {!isMobile && !isOpenDetail && !isEmpty && (
             <ListingCandidateImage>
-              <img src="/images/listing-candidates.png" />
+              <img src="/images/listing-candidates.png" alt="" />
             </ListingCandidateImage>
           )}
         </StyledCandidateListing>

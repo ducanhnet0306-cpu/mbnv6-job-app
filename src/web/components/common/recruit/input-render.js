@@ -124,7 +124,7 @@ export const InputGroup = props => {
         <h3 className="label">{item.label}</h3>
 
         <ButtonAdd onClick={handleAdd}>
-          <img src="/icons/plus-blue.svg" />
+          <img src="/icons/plus-blue.svg" alt="" />
           <span className="label">Thêm</span>
         </ButtonAdd>
       </LabelGroup>

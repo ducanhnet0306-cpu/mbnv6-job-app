@@ -60,7 +60,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
       <SidebarFlex>
         {authorized ? (
           <AccountName>
-            <img src={avatar} width={40} height={40} />
+            <img src={avatar} width={40} height={40} alt="" />
             <span className="full-name">
               {data?.full_name ? data?.full_name : data?.phone}
             </span>
@@ -74,7 +74,12 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
         <LineDot />
 
         <ButtonClassified onClick={onAddPosting}>
-          <img src="/icons/classified-icon-white.svg" width={24} height={24} />
+          <img
+            src="/icons/classified-icon-white.svg"
+            width={24}
+            height={24}
+            alt=""
+          />
           <span className="title">Đăng tin</span>
         </ButtonClassified>
 
