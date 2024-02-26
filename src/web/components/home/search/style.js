@@ -21,9 +21,6 @@ export const HomeSearchWrapper = styled.div`
     inset: 0px;
     z-index: 1;
     cursor: pointer;
-    background: linear-gradient(0deg, #64646d, #64646d),
-      linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
-    opacity: 0.3;
   }
 `;
 
