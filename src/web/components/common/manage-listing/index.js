@@ -1,34 +1,46 @@
-import React from 'react';
-import { ManageListingClassifiedWrapper } from './style';
-import { Resources } from '@/resources';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { AccountNavigator } from '@/components/account/style';
+import ManageListingFilter from './filter';
+import { ManageListingContainer } from './style';
+import { manageServices } from '@/services/manage-services';
 
 const ManageListingClassified = () => {
   const router = useRouter();
 
+  const [filters, setFilters] = useState({});
+  const [filterTabs, setFilterTabs] = useState([]);
+
+  //-------------Effects----------------------
+  useEffect(() => {
+    getFilters();
+  }, []);
+  //-------------Functions----------------------
   const onBack = () => {
     router.back();
   };
+
+  const getFilters = async () => {
+    const resp = await manageServices.getClassifiedFilters();
+
+    if (resp.success) {
+      setFilters({ ...resp.data });
+      setFilterTabs(resp.data.tabs);
+    }
+  };
+
   return (
     <>
       <AccountNavigator
-        title="Quản lý tin đăng"
+        title="Quản lý tin"
         btnLeft={true}
         btnRight={() => {}}
         onPrev={onBack}
       />
 
-      <ManageListingClassifiedWrapper>
-        <img src="/images/develop-feature.png" width={360} alt="" />
-        <div className="title-wrapper">
-          <span className="title">Tính năng đang được phát triển</span>
-          <span className="sub-title">Xin lỗi vì sự bất tiện này</span>
-        </div>
-        <a href={Resources.mbnPages.manageListing} target="_blank">
-          <div className="button-classified">Xem quản lý tin ở Muaban.net</div>
-        </a>
-      </ManageListingClassifiedWrapper>
+      <ManageListingContainer>
+        <ManageListingFilter tabs={filterTabs} filters={filters} />
+      </ManageListingContainer>
     </>
   );
 };
