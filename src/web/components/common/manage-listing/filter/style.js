@@ -18,10 +18,19 @@ const TabsContainer = styled.div`
   }
 `;
 
-export const TabsItem = ({ item, active }) => {
+export const TabsItem = ({ item, params, setParams }) => {
+  const onChooseTab = item => {
+    setParams({ ...params, status_id: item.id });
+  };
+
   return (
-    <TabsContainer key={item.id} className={active && 'active'}>
-      {item.name} {item.total && item.total > 0 ? `(${item.total})` : ``}
+    <TabsContainer
+      key={item.id}
+      className={params.status_id === item.id && 'active'}
+      onClick={() => onChooseTab(item)}
+    >
+      {item.name ? item.name : 'Tất cả'}{' '}
+      {item.total && item.total > 0 ? `(${item.total})` : ``}
     </TabsContainer>
   );
 };

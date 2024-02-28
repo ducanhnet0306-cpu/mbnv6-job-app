@@ -2,9 +2,10 @@ import { Container } from '@/components/common';
 import ManageListingClassified from '@/components/common/manage-listing';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
+import { manageServices } from '@/services/manage-services';
 
-const ManageListing = () => {
-  return <ManageListingClassified />;
+const ManageListing = ({ filters }) => {
+  return <ManageListingClassified filters={filters} />;
 };
 
 ManageListing.config = {
@@ -35,10 +36,12 @@ ManageListing.config = {
 
 ManageListing.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
+  const filters = await manageServices.getClassifiedFilters();
 
   return {
     menuConfig: commonConfig.config,
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    filters: filters
   };
 };
 

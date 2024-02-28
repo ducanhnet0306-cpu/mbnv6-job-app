@@ -1,10 +1,10 @@
-import Popup, { PopupType } from '@/components/common/popup';
-import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { SelectData } from './style';
 
 export const SelectPopupWrapper = styled.div`
+  position: relative;
   display: flex;
   justify-content: space-between;
   min-width: ${props => props.minWidth}px;
@@ -17,6 +17,12 @@ export const SelectPopupWrapper = styled.div`
   span {
     font-size: 14px;
     line-height: 21px;
+
+    &::after {
+      position: absolute;
+      content: '';
+      inset: 0;
+    }
   }
 
   input {
@@ -32,13 +38,7 @@ export const SelectPopupWrapper = styled.div`
   }
 `;
 
-const SelectPopup = ({ data, title, minWidth }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
+const SelectPopup = ({ data, title, minWidth, params, setParams }) => {
   const [selected, setSelected] = useState([]);
   const [openPopup, setOpenPopup] = useState(false);
 
@@ -51,24 +51,21 @@ const SelectPopup = ({ data, title, minWidth }) => {
 
   return (
     <>
-      <SelectPopupWrapper
-        minWidth={minWidth}
-        onClick={() => setOpenPopup(true)}
-      >
-        <span>{selected.name}</span>
+      <SelectPopupWrapper minWidth={minWidth}>
+        <span onClick={() => setOpenPopup(true)}>{selected.name}</span>
         <img src="/icons/chevron-down.svg" alt="" />
-      </SelectPopupWrapper>
 
-      <Popup
-        open={openPopup}
-        scrollBody
-        onClose={() => setOpenPopup(false)}
-        type={isMobile ? PopupType.mobileFull : PopupType.center}
-        closeWhenClickOutside={true}
-        height={isMobile ? '100%' : '572px'}
-        headerConfig={{ title: title }}
-        body={<></>}
-      />
+        {openPopup && (
+          <SelectData
+            data={data}
+            setParams={setParams}
+            params={params}
+            setSelected={setSelected}
+            setOpenPopup={setOpenPopup}
+            openPopup={openPopup}
+          />
+        )}
+      </SelectPopupWrapper>
     </>
   );
 };

@@ -17,23 +17,25 @@ const settings = {
   swipe: true
 };
 
-const ManageListingFilterMobile = ({ tabs, filters }) => {
+const ManageListingFilterMobile = ({ tabs, filters, params, setParams }) => {
   return (
     <ManageListingFilterContainerMobile>
       <FilterInputs>
         <SelectPopup
           minWidth={164}
           title="Quản lý dịch vụ"
-          data={filters.services}
+          data={filters}
+          setParams={setParams}
+          params={params}
         />
 
-        <InputFilter minWidth={164} />
+        <InputFilter minWidth={164} setParams={setParams} params={params} />
       </FilterInputs>
 
       <FilterTabsMobile>
         <Slider {...settings}>
           {tabs.map(tab => (
-            <TabsItem item={tab} />
+            <TabsItem item={tab} setParams={setParams} params={params} />
           ))}
         </Slider>
       </FilterTabsMobile>

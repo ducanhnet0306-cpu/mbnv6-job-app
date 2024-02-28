@@ -4,28 +4,74 @@ import { AccountNavigator } from '@/components/account/style';
 import ManageListingFilter from './filter';
 import { ManageListingContainer } from './style';
 import { manageServices } from '@/services/manage-services';
+import ManageListingList from './list';
 
-const ManageListingClassified = () => {
+const defaultParams = {
+  page: 0,
+  status_id: 0,
+  classified_id: 0,
+  service_id: 0
+};
+
+const defaultLimit = 20;
+
+const ManageListingClassified = ({ filters }) => {
   const router = useRouter();
 
-  const [filters, setFilters] = useState({});
   const [filterTabs, setFilterTabs] = useState([]);
+  const [params, setParams] = useState(defaultParams);
+  const [classifieds, setClassifieds] = useState([]);
 
   //-------------Effects----------------------
   useEffect(() => {
-    getFilters();
-  }, []);
+    getClassifiedStatistic(params);
+  }, [params.service_id]);
+
+  useEffect(() => {
+    getClassifieds({ ...params, limit: defaultLimit });
+  }, [params]);
+
   //-------------Functions----------------------
   const onBack = () => {
     router.back();
   };
 
-  const getFilters = async () => {
-    const resp = await manageServices.getClassifiedFilters();
+  const cleanQueryString = obj => {
+    const newObj = { ...obj };
+    for (let prop in newObj) {
+      if (!newObj[prop] || newObj[prop] == 0) {
+        delete newObj[prop];
+      }
+    }
+    return newObj;
+  };
+
+  const getClassifiedStatistic = async params => {
+    const resp = await manageServices.getClassifiedStatistic(
+      cleanQueryString(params)
+    );
+    if (resp.success) {
+      const arrMerge = filters.data.tabs.map(tab => {
+        const obj = resp.data.find(o => o.status_id === tab.id);
+        if (obj) {
+          return { ...tab, ...obj };
+        }
+        return { ...tab, status_id: tab.id, total: 0 };
+      });
+
+      arrMerge[0].total = arrMerge
+        .map(item => item.total)
+        .reduce((a, b) => a + b);
+
+      setFilterTabs(arrMerge);
+    }
+  };
+
+  const getClassifieds = async params => {
+    const resp = await manageServices.getClassifieds(cleanQueryString(params));
 
     if (resp.success) {
-      setFilters({ ...resp.data });
-      setFilterTabs(resp.data.tabs);
+      setClassifieds(resp.data);
     }
   };
 
@@ -39,7 +85,13 @@ const ManageListingClassified = () => {
       />
 
       <ManageListingContainer>
-        <ManageListingFilter tabs={filterTabs} filters={filters} />
+        <ManageListingFilter
+          tabs={filterTabs}
+          setParams={setParams}
+          params={params}
+        />
+
+        <ManageListingList classifieds={classifieds} />
       </ManageListingContainer>
     </>
   );

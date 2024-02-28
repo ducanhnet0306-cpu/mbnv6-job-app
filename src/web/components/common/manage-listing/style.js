@@ -9,4 +9,8 @@ export const ManageListingContainer = styled.div`
   ${device.up.lg`
     min-width: var(--employer-container-width);
   `}
+
+  ${device.down.md`
+    gap: 1px;
+  `}
 `;
