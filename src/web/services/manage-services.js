@@ -1,5 +1,5 @@
 import queryString from 'query-string';
-import { privateApi } from './api';
+import { method, privateApi } from './api';
 
 export const manageServices = {
   getClassifiedFilters: () =>
@@ -13,5 +13,11 @@ export const manageServices = {
   getClassifieds: p =>
     privateApi(
       `/listing/v1/classifieds/my-classifieds?${queryString.stringify(p)}`
+    ),
+  getClassifiedsTracking: p =>
+    privateApi(
+      `/listing/v1/classifieds/my-classifieds/tracking`,
+      method.post,
+      p
     )
 };
