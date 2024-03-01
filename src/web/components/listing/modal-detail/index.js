@@ -59,7 +59,8 @@ export const ModalDetail = ({
   onChat,
   categoryConfig,
   loadingApply,
-  openApply
+  openApply,
+  openWarningInvalidInfo
 }) => {
   const {
     state: {
@@ -397,11 +398,13 @@ export const ModalDetail = ({
     </Loading>
   );
 
+  const allowCloseWhenClickOutside = !openApply && !openWarningInvalidInfo;
+
   return (
     <>
       <Popup
         zIndex={300}
-        closeWhenClickOutside={!openApply}
+        closeWhenClickOutside={allowCloseWhenClickOutside}
         type={PopupType.subModal}
         onClose={onClose}
         open={open}

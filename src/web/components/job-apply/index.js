@@ -13,6 +13,7 @@ import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
+import WarningInvalidInfoModal from '../post-detail/warning-invalid-info-modal';
 
 const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const {
@@ -31,6 +32,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const [openEditInfo, setOpenEditInfo] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -59,19 +61,37 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
 
   useEffect(() => {
     if (self) {
-      checkApplied();
+      checkCanApply();
     } else {
       setOpenApply(true);
     }
   }, [self]);
 
-  const checkApplied = async () => {
+  const checkCanApply = async () => {
+    const jobseeker = await getJobSeeker();
+
+    // Kiểm tra tài khoản được phép ứng tuyển khi hồ sơ vi phạm/chờ duyệt.
+    if (jobseeker?.allow_apply === false) {
+      setOpenWarnInvalidProfile(true);
+      setOpenApply(false);
+    } else {
+      await checkApplied(jobseeker);
+    }
+  };
+
+  const checkApplied = async jobseeker => {
     const checkApplyResp = await jobServices.checkApplied({
       recruiter_id: detail.user_id,
       classified_id: detail.id
     });
     if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
-      getJobSeeker();
+      // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
+      if (jobseeker) {
+        setOpenApplyExistInfo(true);
+        setOpenApply(false);
+      } else {
+        setOpenApply(true);
+      }
     } else {
       const msg =
         checkApplyResp.error.message ||
@@ -83,13 +103,11 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
-    // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
     if (resp.success && resp.data) {
       setJobseeker(resp.data);
-      setOpenApplyExistInfo(true);
-      setOpenApply(false);
+      return resp.data;
     } else {
-      setOpenApply(true);
+      return null;
     }
   };
 
@@ -224,6 +242,10 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
           data={dataPassword}
           dispatch={dispatch}
         />
+      )}
+
+      {openWarnInvalidProfile && (
+        <WarningInvalidInfoModal onClose={() => setActive(false)} />
       )}
     </>
   );
