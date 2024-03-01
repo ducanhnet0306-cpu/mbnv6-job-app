@@ -14,7 +14,8 @@ export const userInitialState = {
   loadJobseekerError: false,
   unread: 0,
   authType: Constant.authType.jobseeker,
-  account: null
+  account: null,
+  unreadInbox: 0
 };
 
 function userReducer(state = userInitialState, action) {
@@ -100,6 +101,9 @@ function userReducer(state = userInitialState, action) {
 
     case userAction.SET_ACCOUNT:
       return { ...state, account: payload.account };
+
+    case userAction.SET_UNREAD_INBOX:
+      return { ...state, unreadInbox: payload.unread };
 
     default:
       return state;
