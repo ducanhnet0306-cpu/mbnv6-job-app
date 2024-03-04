@@ -6,7 +6,7 @@ import {
   numberWithDots
 } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { SatisfiedStatus } from '@/components/jobseeker-box/style';
+import { ProfileStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 
@@ -179,7 +179,7 @@ export const ConfirmApplyExistInfoModal = ({
                 <CandidateInfo>
                   <div className="full-name">{jobseeker?.full_name}</div>
 
-                  <SatisfiedStatus jobseeker={jobseeker} />
+                  <ProfileStatus jobseeker={jobseeker} />
 
                   <Status
                     icon={candidateStatus.icon}

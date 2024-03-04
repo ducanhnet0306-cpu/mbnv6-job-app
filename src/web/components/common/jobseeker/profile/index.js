@@ -29,7 +29,7 @@ import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
-import { SatisfiedStatus } from '@/components/jobseeker-box/style';
+import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
 
 const Tooltip = styled.div`
@@ -128,7 +128,7 @@ const JobseekerProfile = ({
                 <h3 className="full-name">{jobseeker.full_name}</h3>
                 <BadgeWrapper isSatisfied={jobseeker.is_satisfied}>
                   <div className="satisfied-wrapper">
-                    <SatisfiedStatus jobseeker={jobseeker} />
+                    <ProfileStatus jobseeker={jobseeker} />
                   </div>
 
                   {jobseeker.publish ? (

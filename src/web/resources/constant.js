@@ -166,5 +166,10 @@ export const Constant = {
   },
   broadcastChannel: {
     logout: 'logout'
+  },
+  reviewStatus: {
+    waiting: 1000,
+    approved: 1001,
+    rejected: 1002
   }
 };
