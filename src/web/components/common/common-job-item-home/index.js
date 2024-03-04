@@ -23,12 +23,12 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
   const RenderExtend = ({ item, className }) => (
     <JobItemExtra className={className}>
       <Location>
-        <img src="/icons/location.svg" width={16} height={16} />
+        <img src="/icons/location.svg" width={16} height={16} alt="location" />
         <span>{item.location}</span>
       </Location>
 
       <ExtraItem>
-        <img src="/icons/clock.svg" width={16} height={16} />
+        <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
         <span>{item.publish_display}</span>
       </ExtraItem>
 
@@ -54,7 +54,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
           {item.company_name ? (
             <>
               {item.company_image && (
-                <img src={item.company_image} width={32} height={32} />
+                <img src={item.company_image} width={32} height={32} alt="" />
               )}
 
               <span>{item.company_name}</span>
@@ -70,7 +70,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
             </JobHomeTitle>
             {/* <RecruiterName>
                 {item.recruiter_verified && (
-                  <img src="/icons/check-blue.svg" width={16} height={16} />
+                  <img src="/icons/check-blue.svg" width={16} height={16} alt="" />
                 )}
                 <span>{item.recruiter_name}</span>
               </RecruiterName> */}

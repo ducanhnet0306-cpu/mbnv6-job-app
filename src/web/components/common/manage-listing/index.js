@@ -20,7 +20,7 @@ const ManageListingClassified = () => {
       />
 
       <ManageListingClassifiedWrapper>
-        <img src="/images/develop-feature.png" width={360} />
+        <img src="/images/develop-feature.png" width={360} alt="" />
         <div className="title-wrapper">
           <span className="title">Tính năng đang được phát triển</span>
           <span className="sub-title">Xin lỗi vì sự bất tiện này</span>

@@ -35,7 +35,12 @@ const CommonJobItem = ({
                 {item.company_name ? (
                   <>
                     {item.company_image && (
-                      <img src={item.company_image} width={32} height={32} />
+                      <img
+                        src={item.company_image}
+                        width={32}
+                        height={32}
+                        alt=""
+                      />
                     )}
 
                     <span>{item.company_name}</span>
@@ -80,12 +85,12 @@ CommonJobItem.defaultProps = {
 const RenderExtend = ({ item, className }) => (
   <JobItemExtra className={className}>
     <ExtraItem>
-      <img src="/icons/clock.svg" width={16} height={16} />
+      <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
       <span>{item.publish_display}</span>
     </ExtraItem>
 
     <Location>
-      <img src="/icons/location.svg" width={16} height={16} />
+      <img src="/icons/location.svg" width={16} height={16} alt="location" />
       <span>{item.location}</span>
     </Location>
 

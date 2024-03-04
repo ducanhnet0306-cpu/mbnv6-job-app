@@ -154,7 +154,12 @@ const JobseekerProfile = ({
               {!isMobile && (
                 <UpdateStatus>
                   <div className="flex">
-                    <img src="/icons/note-icon.svg" width={20} height={20} />
+                    <img
+                      src="/icons/note-icon.svg"
+                      width={20}
+                      height={20}
+                      alt="note"
+                    />
                     <span>Bạn đang tìm việc?</span>
                   </div>
                   <Switch
@@ -210,7 +215,12 @@ const JobseekerProfile = ({
             ) : (
               <UpdateStatus>
                 <div className="flex">
-                  <img src="/icons/note-icon.svg" width={20} height={20} />
+                  <img
+                    src="/icons/note-icon.svg"
+                    width={20}
+                    height={20}
+                    alt="note"
+                  />
                   <span>Bạn đang tìm việc?</span>
                 </div>
                 <Switch

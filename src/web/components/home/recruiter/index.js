@@ -51,7 +51,7 @@ const Recruiter = ({ title, items, total }) => {
       {nextTotal > 0 && (
         <ViewMoreButton>
           {`Xem thêm doanh nghiệp`}
-          <img src="/icons/arrow-right-green.svg" />
+          <img src="/icons/arrow-right-green.svg" alt="" />
         </ViewMoreButton>
       )}
     </RecruiterWrapper>

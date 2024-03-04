@@ -243,7 +243,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
             {candidateDetail.jobseeker?.is_satisfied && (
               <GoodCandidateBadge>
-                <img src="/icons/good-candidate.svg" />
+                <img src="/icons/good-candidate.svg" alt="" />
                 <span>Hồ sơ tốt</span>
               </GoodCandidateBadge>
             )}

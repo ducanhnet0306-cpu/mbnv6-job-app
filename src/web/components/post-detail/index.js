@@ -275,12 +275,17 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
               <JobLocationAndTime>
                 <div className="item">
-                  <img src="/icons/post-detail-location.svg" />
+                  <img src="/icons/post-detail-location.svg" alt="location" />
                   <span>{detail.location}</span>
                 </div>
 
                 <div className="item">
-                  <img src="/icons/clock.svg" width={16} height={16} />
+                  <img
+                    src="/icons/clock.svg"
+                    width={16}
+                    height={16}
+                    alt="clock"
+                  />
                   <span>{detail.publish_display}</span>
                 </div>
               </JobLocationAndTime>

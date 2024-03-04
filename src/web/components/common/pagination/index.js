@@ -95,7 +95,7 @@ const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
         hasArrowTitle={hasArrowTitle}
       >
         <div className="icon">
-          <img src={arrowLeft}></img>
+          <img src={arrowLeft} alt="arrow" />
         </div>
         {hasArrowTitle && <div className="title">Trang trước</div>}
       </ButtonPrev>
@@ -127,7 +127,7 @@ const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
       >
         {hasArrowTitle && <div className="title">Tiếp theo</div>}
         <div className="icon">
-          <img src={arrowRight}></img>
+          <img src={arrowRight} alt="arrow" />
         </div>
       </ButtonNext>
     </PaginationWrapper>

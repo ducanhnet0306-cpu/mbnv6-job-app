@@ -17,10 +17,8 @@ import {
 import SlickStyle from '@/styles/slick';
 import Banner from '@/components/home/banner';
 import SpecialJob from '@/components/home/special-job';
-import UrgentJob from '@/components/home/urgent-job';
 import LatestJob from '@/components/home/latest-job';
 import PotentialCandidate from '@/components/home/potential-candidate';
-import Recruiter from '@/components/home/recruiter';
 import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
@@ -29,13 +27,14 @@ import { useEffect } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
+import { isBrowser } from '@/utils/common';
+import { toast } from 'react-toastify';
 
 const Home = props => {
   const {
     quickJobs,
     banners,
     specialJobs,
-    // urgentJobs,
     latestJobs,
     potentialCandidates,
     recruiters,
@@ -57,6 +56,16 @@ const Home = props => {
     });
   }, []);
 
+  if (isBrowser) {
+    const logoutMessage = sessionStorage.getItem(
+      Constant.storageKey.logoutMessage
+    );
+    if (logoutMessage) {
+      toast.error(logoutMessage);
+      sessionStorage.removeItem(Constant.storageKey.logoutMessage);
+    }
+  }
+
   return (
     <>
       <Meta {...seo} />
@@ -64,7 +73,7 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="/images/bg-search-desktop.png"
+        cover="/images/bg-search-desktop.webp"
         coverMobile="/images/bg-search-mobile.png"
         citiesConfig={citiesConfig}
       />
@@ -85,13 +94,6 @@ const Home = props => {
       <SplitLine heightMobile={16} heightDesktop={32} />
 
       <Category />
-
-      {/* <UrgentJob
-        title="Tuyển gấp"
-        items={urgentJobs?.items || []}
-        total={urgentJobs?.total}
-        next_total={urgentJobs?.next_total}
-      /> */}
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
@@ -172,10 +174,6 @@ Home.getInitialProps = async () => {
     category_id: Constant.catId,
     page_type: 'home'
   });
-  const urgentJobTask = getApiResp(classifiedServices.getUrgentJobs, {
-    offset: 0,
-    limit: 6
-  });
   const latestJobTask = getApiResp(classifiedServices.getLatestJobs, null);
   const potentialCandidateTask = getApiResp(
     jobseekerServices.getPotentialCandidates,
@@ -192,7 +190,6 @@ Home.getInitialProps = async () => {
     filterValues,
     banners,
     specialJobs,
-    urgentJobs,
     latestJobs,
     potentialCandidates,
     recruiters,
@@ -203,7 +200,6 @@ Home.getInitialProps = async () => {
     filterValuesTask,
     bannerTask,
     specialJobTask,
-    urgentJobTask,
     latestJobTask,
     potentialCandidateTask,
     recruiterTask,
@@ -224,7 +220,6 @@ Home.getInitialProps = async () => {
     quickJobs,
     banners,
     specialJobs,
-    urgentJobs,
     latestJobs,
     potentialCandidates,
     recruiters,

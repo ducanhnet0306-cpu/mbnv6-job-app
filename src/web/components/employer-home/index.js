@@ -20,16 +20,13 @@ import {
 } from './style';
 import { EmployerLogo } from '../common/logo';
 import { Button, ButtonVariant } from '../common/form';
-import {
-  MBN_VLN_MAPPINGS,
-  getCoverBackgroundColor,
-  numberWithDots
-} from '@/utils/common';
+import { MBN_VLN_MAPPINGS, numberWithDots } from '@/utils/common';
 import { Constant, Resources } from '@/resources';
 import { jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { PageLoader, SplitLine } from '../common';
 import { storage } from '@/browser/storage';
+import useLogoutBroadcast from '@/hooks/use-logout-broadcast';
 
 const UtilityConfig = {
   candidates: { bgImg: '/images/menus/candidates.png' },
@@ -50,6 +47,8 @@ const EmployerHome = ({ menuConfig }) => {
     },
     dispatch
   } = useAppContext();
+
+  const dispatchLogoutBroadcast = useLogoutBroadcast();
 
   const [loading, setLoading] = useState(true);
 
@@ -106,14 +105,6 @@ const EmployerHome = ({ menuConfig }) => {
       });
     }
   };
-
-  let firstLetter = '';
-  let bgColor = '';
-  if (self) {
-    const names = (self.full_name || self.phone)?.split(' ');
-    firstLetter = names[names.length - 1].charAt(0);
-    bgColor = getCoverBackgroundColor(self.id);
-  }
 
   const onLogin = () => {
     router.push(Resources.mbnPages.login(router.asPath));
@@ -264,6 +255,8 @@ const EmployerHome = ({ menuConfig }) => {
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
+
+    dispatchLogoutBroadcast();
 
     router.push(Resources.mbnPages.logout(router.asPath));
   };
