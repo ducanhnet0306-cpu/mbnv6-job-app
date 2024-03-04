@@ -3,7 +3,12 @@ import React from 'react';
 import ManageListingListMobile from './mobile';
 import ManageListingListPC from './desktop';
 
-const ManageListingList = ({ classifieds }) => {
+const ManageListingList = ({
+  classifieds,
+  fetchAfterAction,
+  onPageChange,
+  pagination
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -12,9 +17,19 @@ const ManageListingList = ({ classifieds }) => {
   return (
     <>
       {isMobile ? (
-        <ManageListingListMobile classifieds={classifieds} />
+        <ManageListingListMobile
+          classifieds={classifieds}
+          fetchAfterAction={fetchAfterAction}
+          pagination={pagination}
+          onPageChange={onPageChange}
+        />
       ) : (
-        <ManageListingListPC classifieds={classifieds} />
+        <ManageListingListPC
+          classifieds={classifieds}
+          fetchAfterAction={fetchAfterAction}
+          pagination={pagination}
+          onPageChange={onPageChange}
+        />
       )}
     </>
   );

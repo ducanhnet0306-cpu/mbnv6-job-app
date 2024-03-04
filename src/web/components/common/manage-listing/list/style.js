@@ -4,6 +4,11 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Constant } from '@/resources';
+import Popup, { PopupType } from '../../popup';
+import { useAppContext } from '@/context';
+import { manageServices } from '@/services/manage-services';
+import { toast } from 'react-toastify';
+import { device } from '@/styles/break-points';
 
 const StatusWrapper = styled.div`
   display: flex;
@@ -94,7 +99,8 @@ export const InfoClassified = ({ item }) => {
 };
 
 const ButtonWrapper = styled.div`
-  width: ${props => (props.code === 'buy' ? '140' : '108')}px;
+  width: ${props =>
+    props.code === 'buy' || props.code === 'show' ? '140' : '108'}px;
   height: 40px;
   display: flex;
   gap: 8px;
@@ -122,32 +128,88 @@ const ButtonWrapper = styled.div`
   }
 `;
 
-const ButtonsClassified = ({ item }) => {
+const ButtonsClassified = ({ item, fetchAfterAction, classified }) => {
+  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
+  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
+
   const handleClickButton = item => {
     if (item.code === 'hide') {
       // do action
+      setIsOpenConfirmBox(true);
+      setInfoConfirmBox({
+        image: '/images/alert.png',
+        title: `Bạn chắc chắn muốn ${item.label}?`,
+        onConfirm: async () => {
+          setInfoConfirmBox(defaultConfirmBox);
+          const resp = await manageServices.hideClassified(classified.id);
+
+          if (resp.success) {
+            toast.success(`${item.label} thành công`);
+            fetchAfterAction();
+          } else {
+            toast.error(resp.error.message);
+          }
+
+          setIsOpenConfirmBox(false);
+        }
+      });
+    } else if (item.code === 'show') {
+      showClassified(item, classified, fetchAfterAction);
     } else {
       toastUnimplementFeature();
     }
   };
 
+  const showClassified = async (item, classified, fetchAfterAction) => {
+    const resp = await manageServices.showClassified(classified.id);
+
+    if (resp.success) {
+      toast.success(`${item.label} thành công`);
+      fetchAfterAction();
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
   return (
-    <ButtonWrapper code={item.code} onClick={() => handleClickButton(item)}>
-      <img
-        src={`/icons/icon-${item.code}.svg`}
-        alt={item.code}
-        width={20}
-        height={20}
-      />
-      <span>{item.label}</span>
-    </ButtonWrapper>
+    <>
+      <ButtonWrapper code={item.code} onClick={() => handleClickButton(item)}>
+        <img
+          src={`/icons/icon-${item.code}.svg`}
+          alt={item.code}
+          width={20}
+          height={20}
+        />
+        <span>{item.label}</span>
+      </ButtonWrapper>
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
+        />
+      )}
+    </>
   );
 };
 
-export const renderButtonsClassified = (item, updatedDataTracking) => {
+export const renderButtonsClassified = (
+  item,
+  updatedDataTracking,
+  fetchAfterAction
+) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
-    const buttons = commands.map(b => <ButtonsClassified item={b} />);
+    const buttons = commands.map(b => (
+      <ButtonsClassified
+        item={b}
+        classified={item}
+        fetchAfterAction={fetchAfterAction}
+      />
+    ));
 
     return buttons;
   }
@@ -179,13 +241,37 @@ const MenuItem = styled.div`
 
   &:hover {
     background-color: #dcf4fd;
-    border-radius: 8px;
+
+    &:first-child {
+      border-top-right-radius: 8px;
+      border-top-left-radius: 8px;
+    }
+
+    &:last-child {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
   }
 `;
 
-const RenderExpand = ({ commands, setExpand, expand, classified }) => {
+const defaultConfirmBox = {
+  image: '',
+  title: '',
+  onConfirm: () => {}
+};
+
+const RenderExpand = ({
+  commands,
+  setExpand,
+  expand,
+  classified,
+  fetchAfterAction
+}) => {
   const ref = useRef();
   const router = useRouter();
+
+  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
+  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   useEffect(() => {
     if (expand) {
@@ -197,7 +283,24 @@ const RenderExpand = ({ commands, setExpand, expand, classified }) => {
     if (item.code === 'edit') {
       router.push(`${Resources.mbnPages.addPost}#id=${classified.id}`);
     } else if (item.code === 'hide') {
-      // do action
+      setIsOpenConfirmBox(true);
+      setInfoConfirmBox({
+        image: '/images/alert.png',
+        title: `Bạn chắc chắn muốn ${item.label}?`,
+        onConfirm: async () => {
+          setInfoConfirmBox(defaultConfirmBox);
+          const resp = await manageServices.hideClassified(classified.id);
+
+          if (resp.success) {
+            toast.success(`${item.label} thành công`);
+            fetchAfterAction();
+          } else {
+            toast.error(resp.error.message);
+          }
+
+          setIsOpenConfirmBox(false);
+        }
+      });
     } else {
       toastUnimplementFeature();
     }
@@ -211,11 +314,23 @@ const RenderExpand = ({ commands, setExpand, expand, classified }) => {
       onBlur={() => setExpand(false)}
     >
       {commands.map(b => (
-        <MenuItem onClick={() => handleClickButton(b)}>
-          <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
-          <span>{b.label}</span>
-        </MenuItem>
+        <>
+          <MenuItem onClick={() => handleClickButton(b)}>
+            <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
+            <span>{b.label}</span>
+          </MenuItem>
+        </>
       ))}
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
+        />
+      )}
     </MenuItemWrapper>
   );
 };
@@ -232,7 +347,7 @@ const ButtonExpand = styled.div`
   border-radius: 8px;
 `;
 
-const ButtonClassifiedExpand = ({ item, classified }) => {
+const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
   const [expand, setExpand] = useState(false);
 
   return (
@@ -245,18 +360,25 @@ const ButtonClassifiedExpand = ({ item, classified }) => {
           setExpand={setExpand}
           expand={expand}
           classified={classified}
+          fetchAfterAction={fetchAfterAction}
         />
       )}
     </ButtonExpand>
   );
 };
 
-export const renderButtonsPopupClassified = item => {
+export const renderButtonsPopupClassified = (item, fetchAfterAction) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.popup);
 
     if (commands.length > 0) {
-      return <ButtonClassifiedExpand item={commands} classified={item} />;
+      return (
+        <ButtonClassifiedExpand
+          item={commands}
+          classified={item}
+          fetchAfterAction={fetchAfterAction}
+        />
+      );
     }
   }
 };
@@ -290,4 +412,229 @@ export const ClassifiedBadge = serviceId => {
     );
 
   return null;
+};
+
+const BtnClose = styled.div`
+  border: 1px solid #02296a;
+  color: #212325cc;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  width: 50%;
+  height: 39px;
+  margin-right: 8px;
+  cursor: pointer;
+
+  font-family: Arial;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+`;
+
+const BtnSubmit = styled(BtnClose)`
+  border: 1px solid #ffffff;
+  color: white;
+  background: #02296a;
+`;
+
+const BodyConfirmBoxWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  span {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
+export const ConfirmBox = ({
+  setIsOpenConfirmBox,
+  isOpenConfirmBox,
+  image,
+  title,
+  onConfirm
+}) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const renderFooter = () => (
+    <>
+      <BtnClose onClick={() => setIsOpenConfirmBox(false)}>Đóng</BtnClose>
+      <BtnSubmit onClick={onConfirm}>Đồng ý</BtnSubmit>
+    </>
+  );
+
+  return (
+    <Popup
+      open={isOpenConfirmBox}
+      onClose={() => setIsOpenConfirmBox(false)}
+      closeWhenClickOutside={false}
+      type={isMobile ? PopupType.mobileFull : PopupType.center}
+      height="243px"
+      width="400px"
+      headerConfig={{ title: 'Xác nhận' }}
+      footer={renderFooter()}
+      body={
+        <BodyConfirmBoxWrapper>
+          <img src={image} alt="" />
+          <span>{title}</span>
+        </BodyConfirmBoxWrapper>
+      }
+    />
+  );
+};
+
+const ClassifiedPerformanceWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: ${props => props.width};
+`;
+
+const ClassifiedPerformanceTitle = styled.span`
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  color: #000000;
+`;
+
+const ClassifiedPerformanceBoxWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+
+  ${device.down.md`
+    gap: 4px;
+    justify-content: space-between;
+  `}
+`;
+
+const ClassifiedPerformanceBox = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid #084ab9;
+  padding: 4px 12px;
+  min-width: 115px;
+  width: 100%;
+
+  .title {
+    font-family: Arial;
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .content {
+    font-family: Arial;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #084ab9;
+  }
+
+  ${device.down.md`
+    min-width: 100px;
+  `}
+`;
+
+const ClassifiedPerformanceDetail = styled.div`
+  position: relative;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  ::after {
+    content: url('/icons/quick-view-black.svg');
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    span {
+      color: #084ab9;
+    }
+
+    ::after {
+      content: url('/icons/quick-view-blue.svg');
+      width: 16px;
+      height: 16px;
+    }
+  }
+`;
+
+export const ClassifiedPerformance = ({ data, item, width }) => {
+  return (
+    <ClassifiedPerformanceWrapper width={width}>
+      <ClassifiedPerformanceTitle>Hiệu quả đăng tin</ClassifiedPerformanceTitle>
+
+      <ClassifiedPerformanceBoxWrapper>
+        <ClassifiedPerformanceBox>
+          <span className="title">Vị trí</span>
+          <span className="content">
+            {item.is_hidden ? '-' : `Trang ${data?.page}`}
+          </span>
+        </ClassifiedPerformanceBox>
+        <ClassifiedPerformanceBox>
+          <span className="title">Lượt xem tin</span>
+          <span className="content">{item.total_views}</span>
+        </ClassifiedPerformanceBox>
+        <ClassifiedPerformanceBox>
+          <span className="title">Lượt ứng tuyển</span>
+          <span className="content">{data?.page}</span>
+        </ClassifiedPerformanceBox>
+      </ClassifiedPerformanceBoxWrapper>
+
+      <ClassifiedPerformanceDetail>
+        <span>Xem thống kê chi tiết</span>
+      </ClassifiedPerformanceDetail>
+    </ClassifiedPerformanceWrapper>
+  );
+};
+
+const ManageListingNotFoundWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  min-height: ${props => props.minHeight};
+
+  span {
+    font-family: Arial;
+    font-size: 16px;
+    line-height: 24px;
+  }
+`;
+
+export const ManageListingNotFound = ({ minHeight }) => {
+  return (
+    <ManageListingNotFoundWrapper minHeight={minHeight}>
+      <img src="/images/manage-listing-not-found.png" alt="" />
+      <span>Không tìm thấy kết quả phù hợp</span>
+    </ManageListingNotFoundWrapper>
+  );
 };

@@ -21,7 +21,6 @@ import { getCandidateGA } from '@/utils/ga';
 import Popup, { PopupType } from '@/components/common/popup';
 import { CandidateFilterQuick } from './filter/style';
 import { configFilterCandidates } from './filter/data';
-import { LineGrey } from '@/components/common/jobseeker/style';
 
 const PAGE_LIMIT = 10;
 

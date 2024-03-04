@@ -1,8 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { ManageListingListPCContainer, ManageListingListPCItem } from './style';
+import {
+  ManageListingListPCContainer,
+  ManageListingListPCItem,
+  PaginationWrapper
+} from './style';
 import { manageServices } from '@/services/manage-services';
+import Pagination from '@/components/common/pagination';
+import { ManageListingNotFound } from '../style';
 
-const ManageListingListPC = ({ classifieds }) => {
+const ManageListingListPC = ({
+  classifieds,
+  fetchAfterAction,
+  onPageChange,
+  pagination
+}) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
 
@@ -41,7 +52,9 @@ const ManageListingListPC = ({ classifieds }) => {
     }, 5000);
   };
 
-  console.log('classifieds', classifieds);
+  if (classifieds.length == 0) {
+    return <ManageListingNotFound minHeight="559px" />;
+  }
 
   return (
     <ManageListingListPCContainer>
@@ -49,12 +62,21 @@ const ManageListingListPC = ({ classifieds }) => {
         classifieds.map(classified => (
           <ManageListingListPCItem
             item={classified}
-            dataTracking={dataTracking}
-            setDataTracking={setDataTracking}
+            dataTracking={classifiedTracking.find(
+              e => e.classified_id === classified.id
+            )}
             updateDataTracking={updateDataTracking}
-            classifiedTracking={classifiedTracking}
+            fetchAfterAction={fetchAfterAction}
           />
         ))}
+
+      <PaginationWrapper>
+        <Pagination
+          pagination={pagination}
+          onPageChange={onPageChange}
+          isChangeColor={true}
+        />
+      </PaginationWrapper>
     </ManageListingListPCContainer>
   );
 };

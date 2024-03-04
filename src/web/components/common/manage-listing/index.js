@@ -7,7 +7,7 @@ import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 
 const defaultParams = {
-  page: 0,
+  page: 1,
   status_id: 0,
   classified_id: 0,
   service_id: 0
@@ -21,6 +21,11 @@ const ManageListingClassified = ({ filters }) => {
   const [filterTabs, setFilterTabs] = useState([]);
   const [params, setParams] = useState(defaultParams);
   const [classifieds, setClassifieds] = useState([]);
+  const [pagination, setPagination] = useState({
+    page: 1,
+    rowPerPage: defaultLimit,
+    totalRows: 0
+  });
 
   //-------------Effects----------------------
   useEffect(() => {
@@ -30,6 +35,13 @@ const ManageListingClassified = ({ filters }) => {
   useEffect(() => {
     getClassifieds({ ...params, limit: defaultLimit });
   }, [params]);
+
+  useEffect(() => {
+    let item = filterTabs.find(e => e.id === params.status_id);
+    if (item && item.total) {
+      setPagination({ ...pagination, totalRows: item.total });
+    }
+  }, [params, filterTabs]);
 
   //-------------Functions----------------------
   const onBack = () => {
@@ -75,6 +87,25 @@ const ManageListingClassified = ({ filters }) => {
     }
   };
 
+  const fetchAfterAction = () => {
+    const pageNum = params.page ?? 0;
+    const offset = pageNum > 1 ? (pageNum - 1) * defaultLimit : 0;
+    getClassifieds({ ...params, offset: offset, limit: defaultLimit });
+  };
+
+  const onPageChange = newPage => {
+    getClassifieds({
+      ...params,
+      offset: (newPage - 1) * defaultLimit,
+      limit: defaultLimit,
+      page: newPage
+    });
+
+    setPagination({ ...pagination, page: newPage });
+
+    window.scroll(0, 0);
+  };
+
   return (
     <>
       <AccountNavigator
@@ -91,7 +122,12 @@ const ManageListingClassified = ({ filters }) => {
           params={params}
         />
 
-        <ManageListingList classifieds={classifieds} />
+        <ManageListingList
+          classifieds={classifieds}
+          fetchAfterAction={fetchAfterAction}
+          pagination={pagination}
+          onPageChange={onPageChange}
+        />
       </ManageListingContainer>
     </>
   );

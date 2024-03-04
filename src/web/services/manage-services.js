@@ -19,5 +19,9 @@ export const manageServices = {
       `/listing/v1/classifieds/my-classifieds/tracking`,
       method.post,
       p
-    )
+    ),
+  hideClassified: id =>
+    privateApi(`/listing/v1/classifieds/${id}/hide`, method.put),
+  showClassified: id =>
+    privateApi(`/listing/v1/classifieds/${id}/show`, method.put)
 };
