@@ -65,7 +65,6 @@ const ManageListingListPC = ({
             dataTracking={classifiedTracking.find(
               e => e.classified_id === classified.id
             )}
-            updateDataTracking={updateDataTracking}
             fetchAfterAction={fetchAfterAction}
           />
         ))}

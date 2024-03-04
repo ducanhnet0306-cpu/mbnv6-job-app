@@ -61,7 +61,6 @@ const LineVertical = styled.div`
 export const ManageListingListPCItem = ({
   item,
   dataTracking,
-  updateDataTracking,
   fetchAfterAction
 }) => {
   return (
@@ -73,11 +72,7 @@ export const ManageListingListPCItem = ({
           <InfoClassified item={item} />
 
           <InfoClassifiedButtonsWrapper>
-            {renderButtonsClassified(
-              item,
-              updateDataTracking,
-              fetchAfterAction
-            )}
+            {renderButtonsClassified(item, fetchAfterAction)}
             {renderButtonsPopupClassified(item, fetchAfterAction)}
           </InfoClassifiedButtonsWrapper>
         </InfoClassifiedDetailWrapper>

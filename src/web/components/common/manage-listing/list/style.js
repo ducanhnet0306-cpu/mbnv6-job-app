@@ -196,11 +196,7 @@ const ButtonsClassified = ({ item, fetchAfterAction, classified }) => {
   );
 };
 
-export const renderButtonsClassified = (
-  item,
-  updatedDataTracking,
-  fetchAfterAction
-) => {
+export const renderButtonsClassified = (item, fetchAfterAction) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
     const buttons = commands.map(b => (
@@ -573,7 +569,8 @@ const ClassifiedPerformanceDetail = styled.div`
     height: 16px;
   }
 
-  &:hover {
+  ${device.up.lg`
+    &:hover {
     span {
       color: #084ab9;
     }
@@ -584,9 +581,15 @@ const ClassifiedPerformanceDetail = styled.div`
       height: 16px;
     }
   }
+  `}
 `;
 
 export const ClassifiedPerformance = ({ data, item, width }) => {
+  const router = useRouter();
+  const handleClick = () => {
+    router.push(`/dashboard/manage-listing/detail#id=${item.id}`);
+  };
+
   return (
     <ClassifiedPerformanceWrapper width={width}>
       <ClassifiedPerformanceTitle>Hiệu quả đăng tin</ClassifiedPerformanceTitle>
@@ -608,7 +611,7 @@ export const ClassifiedPerformance = ({ data, item, width }) => {
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>
 
-      <ClassifiedPerformanceDetail>
+      <ClassifiedPerformanceDetail onClick={handleClick}>
         <span>Xem thống kê chi tiết</span>
       </ClassifiedPerformanceDetail>
     </ClassifiedPerformanceWrapper>

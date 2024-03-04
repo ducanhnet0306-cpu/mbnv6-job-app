@@ -23,5 +23,7 @@ export const manageServices = {
   hideClassified: id =>
     privateApi(`/listing/v1/classifieds/${id}/hide`, method.put),
   showClassified: id =>
-    privateApi(`/listing/v1/classifieds/${id}/show`, method.put)
+    privateApi(`/listing/v1/classifieds/${id}/show`, method.put),
+  getTotalApplied: p =>
+    privateApi(`/job/v1/classifieds/tracking`, method.post, p)
 };

@@ -5,6 +5,7 @@ import ManageListingFilter from './filter';
 import { ManageListingContainer } from './style';
 import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
+import Meta from '../seo/meta';
 
 const defaultParams = {
   page: 1,
@@ -108,6 +109,8 @@ const ManageListingClassified = ({ filters }) => {
 
   return (
     <>
+      <Meta title="Quản lý tin" />
+
       <AccountNavigator
         title="Quản lý tin"
         btnLeft={true}
