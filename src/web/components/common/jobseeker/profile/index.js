@@ -1,4 +1,4 @@
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   ActionWrapper,
   BadgeWrapper,
@@ -114,6 +114,19 @@ const JobseekerProfile = ({
 
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
+  const onChangePublish = e => {
+    const allowPublish =
+      jobseeker.review_status !== Constant.reviewStatus.waiting &&
+      jobseeker.review_status !== Constant.reviewStatus.rejected;
+    if (allowPublish) {
+      onToggleStatus();
+    } else {
+      toast.error(
+        'Tài khoản của bạn chưa thể tìm việc do vi phạm hoặc đang chờ xét duyệt'
+      );
+    }
+  };
+
   return (
     <ProfileWrapper>
       <Content>
@@ -165,7 +178,7 @@ const JobseekerProfile = ({
                   <Switch
                     checked={jobseeker.publish || false}
                     isSmall
-                    onChange={onToggleStatus}
+                    onChange={onChangePublish}
                   />
 
                   <Tooltip>
@@ -226,7 +239,7 @@ const JobseekerProfile = ({
                 <Switch
                   checked={jobseeker.publish || false}
                   isSmall
-                  onChange={onToggleStatus}
+                  onChange={onChangePublish}
                 />
 
                 <Tooltip>
