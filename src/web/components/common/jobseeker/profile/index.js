@@ -6,7 +6,6 @@ import {
   Content,
   ContentProfile,
   Divider,
-  EditImage,
   JobStatus,
   MissingFieldBadge,
   Profile,
@@ -31,6 +30,8 @@ import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
+import { useState } from 'react';
+import Popup, { PopupType } from '../../popup';
 
 const Tooltip = styled.div`
   position: absolute;
@@ -70,6 +71,31 @@ const Tooltip = styled.div`
   `}
 `;
 
+const WarningWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px 16px 24px;
+  position: relative;
+
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+    background: url('/icons/x-button.svg') center no-repeat;
+  }
+
+  p {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #000;
+  }
+`;
+
 const JobseekerProfile = ({
   jobseeker,
   reloadJobseeker,
@@ -77,6 +103,8 @@ const JobseekerProfile = ({
   onEdit,
   totalApplied
 }) => {
+  const [openWarning, setOpenWarning] = useState(false);
+
   const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
 
@@ -115,15 +143,10 @@ const JobseekerProfile = ({
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
   const onChangePublish = e => {
-    const allowPublish =
-      jobseeker.review_status !== Constant.reviewStatus.waiting &&
-      jobseeker.review_status !== Constant.reviewStatus.rejected;
-    if (allowPublish) {
-      onToggleStatus();
+    if (jobseeker.allow_apply === false) {
+      setOpenWarning(true);
     } else {
-      toast.error(
-        'Tài khoản của bạn chưa thể tìm việc do vi phạm hoặc đang chờ xét duyệt'
-      );
+      onToggleStatus();
     }
   };
 
@@ -266,6 +289,37 @@ const JobseekerProfile = ({
           </ButtonWrapper>
         </ActionWrapper>
       </Content>
+
+      {openWarning && (
+        <Popup
+          type={PopupType.center}
+          open
+          width="344px"
+          closeWhenClickOutside
+          onClose={() => setOpenWarning(false)}
+          body={
+            <WarningWrapper>
+              <button
+                className="close-btn"
+                onClick={() => setOpenWarning(false)}
+              />
+              <p>
+                Hồ sơ vi phạm sẽ không thể bật trạng thái tìm việc, vui lòng
+                chỉnh sửa hồ sơ
+              </p>
+              <Button
+                variant={ButtonVariant.solidBlue}
+                onClick={() => {
+                  setOpenWarning(false);
+                  onEdit();
+                }}
+              >
+                Sửa hồ sơ
+              </Button>
+            </WarningWrapper>
+          }
+        />
+      )}
     </ProfileWrapper>
   );
 };

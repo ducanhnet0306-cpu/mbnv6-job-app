@@ -71,7 +71,7 @@ export const InputPlaceholder = styled.div`
       ? `
       left: 0;
       top: 14px;
-      background: #ffffff;
+      background: transparent;
       font-size: 12px;
       font-weight: 700;
       line-height: 18px;
@@ -206,7 +206,7 @@ export const InputTextSub = styled.span`
   right: 20px;
   top: 0;
   padding: 0 10px;
-  background: #fff;
+  background: ${props => (props.hasReviewError ? '#ffe9e9' : '#fff')};
   font-size: 12px;
   color: #b1b3b5;
   transform: translate(14px, -12px);
