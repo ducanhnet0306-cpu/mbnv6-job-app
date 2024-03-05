@@ -1,19 +1,15 @@
 import { Constant, Resources } from 'resources';
 import { useEffect } from 'react';
 import { storage } from '@/browser/storage';
-import useLogoutBroadcast from '@/hooks/use-logout-broadcast';
 import { useRouter } from 'next/router';
 
 const Logout = () => {
   const router = useRouter();
 
-  const dispatchLogoutBroadcast = useLogoutBroadcast();
-
   useEffect(() => {
     if (!router.isReady) return;
 
     storage.removeCache(Constant.storageKey.token);
-    dispatchLogoutBroadcast();
 
     const timeout = setTimeout(() => {
       onLogoutSuccess();
