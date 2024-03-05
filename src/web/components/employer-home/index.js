@@ -26,7 +26,6 @@ import { jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { PageLoader, SplitLine } from '../common';
 import { storage } from '@/browser/storage';
-import useLogoutBroadcast from '@/hooks/use-logout-broadcast';
 
 const UtilityConfig = {
   candidates: { bgImg: '/images/menus/candidates.png' },
@@ -47,8 +46,6 @@ const EmployerHome = ({ menuConfig }) => {
     },
     dispatch
   } = useAppContext();
-
-  const dispatchLogoutBroadcast = useLogoutBroadcast();
 
   const [loading, setLoading] = useState(true);
 
@@ -255,8 +252,6 @@ const EmployerHome = ({ menuConfig }) => {
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
-
-    dispatchLogoutBroadcast();
 
     router.push(Resources.mbnPages.logout(router.asPath));
   };
