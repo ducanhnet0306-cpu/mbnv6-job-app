@@ -61,6 +61,7 @@ const LineVertical = styled.div`
 export const ManageListingListPCItem = ({
   item,
   dataTracking,
+  totalApplied,
   fetchAfterAction
 }) => {
   return (
@@ -79,7 +80,11 @@ export const ManageListingListPCItem = ({
 
         <LineVertical />
 
-        <ClassifiedPerformance data={dataTracking} item={item} />
+        <ClassifiedPerformance
+          data={dataTracking}
+          item={item}
+          totalApplied={totalApplied}
+        />
       </InfoClassifiedWrapper>
     </ManageListingListPCItemWrapper>
   );

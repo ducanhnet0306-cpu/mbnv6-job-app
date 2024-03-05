@@ -3,6 +3,7 @@ import {
   AppliedActionTitle,
   ButtonBack,
   ButtonsAction,
+  ButtonsActionMobile,
   Info,
   ManageListingDetailApplied,
   ManageListingDetailContainer,
@@ -141,6 +142,13 @@ const ManageListingDetail = () => {
           </ManageListingDetailApplied>
         </ManageListingDetailPerformance>
       </ManageListingDetailContainer>
+
+      {isMobile && (
+        <ButtonsActionMobile>
+          {renderButtonsClassified(detail, fetchAfterAction)}
+          {renderButtonsPopupClassified(detail, fetchAfterAction)}
+        </ButtonsActionMobile>
+      )}
     </>
   );
 };

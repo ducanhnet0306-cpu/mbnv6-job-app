@@ -12,6 +12,7 @@ const FlexColumn = styled.div`
 
 export const ManageListingDetailContainer = styled(FlexColumn)`
   gap: 16px;
+  overflow-y: auto;
 
   ${device.up.lg`
     min-width: var(--employer-container-width);
@@ -103,4 +104,16 @@ export const AppliedActionTitle = styled.div`
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
+`;
+
+export const ButtonsActionMobile = styled.div`
+  display: flex;
+  gap: 4px;
+  position: sticky;
+  justify-content: space-between;
+  bottom: 0;
+  background-color: #fff;
+  padding: 12px 16px 24px 16px;
+  border-top: 1px solid #ebebf0;
+  width: 100vw;
 `;

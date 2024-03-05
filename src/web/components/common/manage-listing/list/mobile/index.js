@@ -6,6 +6,7 @@ import {
   PaginationWrapper
 } from './style';
 import Pagination from '@/components/common/pagination';
+import { ManageListingNotFound } from '../style';
 
 const ManageListingListMobile = ({
   classifieds,
@@ -50,6 +51,10 @@ const ManageListingListMobile = ({
       }
     }, 5000);
   };
+
+  if (classifieds.length == 0) {
+    return <ManageListingNotFound minHeight="calc(559px + 150px)" />;
+  }
 
   return (
     <ManageListingListMobileContainer>

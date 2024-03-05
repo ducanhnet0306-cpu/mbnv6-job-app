@@ -16,12 +16,14 @@ const ManageListingListPC = ({
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
+  const [totalApplied, setTotalApplied] = useState([]);
 
   useEffect(() => {
     if (classifieds.length > 0) {
       let list = [];
       classifieds.forEach(item => list.push(item.id));
       getClassifiedsTracking(list);
+      getTotalApplied(list);
     }
   }, [classifieds]);
 
@@ -32,6 +34,14 @@ const ManageListingListPC = ({
 
     if (resp.success) {
       setClassifiedTracking(resp.data);
+    }
+  };
+
+  const getTotalApplied = async list => {
+    const resp = await manageServices.getTotalApplied({ classified_id: list });
+
+    if (resp.success) {
+      setTotalApplied(resp.data);
     }
   };
 
@@ -63,6 +73,9 @@ const ManageListingListPC = ({
           <ManageListingListPCItem
             item={classified}
             dataTracking={classifiedTracking.find(
+              e => e.classified_id === classified.id
+            )}
+            totalApplied={totalApplied.find(
               e => e.classified_id === classified.id
             )}
             fetchAfterAction={fetchAfterAction}

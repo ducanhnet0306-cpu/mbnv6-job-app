@@ -584,7 +584,7 @@ const ClassifiedPerformanceDetail = styled.div`
   `}
 `;
 
-export const ClassifiedPerformance = ({ data, item, width }) => {
+export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
   const router = useRouter();
   const handleClick = () => {
     router.push(`/dashboard/manage-listing/detail#id=${item.id}`);
@@ -607,7 +607,9 @@ export const ClassifiedPerformance = ({ data, item, width }) => {
         </ClassifiedPerformanceBox>
         <ClassifiedPerformanceBox>
           <span className="title">Lượt ứng tuyển</span>
-          <span className="content">{data?.page}</span>
+          <span className="content">
+            {totalApplied?.total_applied ? totalApplied.total_applied : 0}
+          </span>
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>
 
@@ -622,15 +624,31 @@ const ManageListingNotFoundWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   background-color: #fff;
   min-height: ${props => props.minHeight};
+
+  img {
+    ${device.down.md`
+      width: 164px;
+      height: 164px;
+      margin-top: 64px;
+    `}
+  }
 
   span {
     font-family: Arial;
     font-size: 16px;
     line-height: 24px;
+
+    ${device.down.md`
+      font-size: 14px;
+      line-height: 21px;
+    `}
   }
+
+  ${device.up.lg`
+    justify-content: center;
+  `}
 `;
 
 export const ManageListingNotFound = ({ minHeight }) => {
