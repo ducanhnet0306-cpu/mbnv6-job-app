@@ -96,6 +96,18 @@ const ManageListingDetail = () => {
     router.back();
   };
 
+  const updateDataTracking = async id => {
+    setTimeout(async () => {
+      const resp = await manageServices.getClassifiedsTracking({
+        classified_id: [id]
+      });
+
+      if (resp.success) {
+        setClassifiedTracking(resp.data[0]);
+      }
+    }, 5000);
+  };
+
   return (
     <>
       <Meta title="Thống kê hiệu quả" />
@@ -121,7 +133,11 @@ const ManageListingDetail = () => {
 
             {!isMobile && (
               <ButtonsAction>
-                {renderButtonsClassified(detail, fetchAfterAction)}
+                {renderButtonsClassified(
+                  detail,
+                  fetchAfterAction,
+                  updateDataTracking
+                )}
                 {renderButtonsPopupClassified(detail, fetchAfterAction)}
               </ButtonsAction>
             )}
@@ -157,7 +173,11 @@ const ManageListingDetail = () => {
 
       {isMobile && (
         <ButtonsActionMobile>
-          {renderButtonsClassified(detail, fetchAfterAction)}
+          {renderButtonsClassified(
+            detail,
+            fetchAfterAction,
+            updateDataTracking
+          )}
           {renderButtonsPopupClassified(detail, fetchAfterAction)}
         </ButtonsActionMobile>
       )}

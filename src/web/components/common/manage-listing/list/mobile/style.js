@@ -7,7 +7,8 @@ import {
   renderButtonsClassified,
   renderButtonsPopupClassified
 } from '../style';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { manageServices } from '@/services/manage-services';
 
 export const ManageListingListMobileContainer = styled.div`
   display: flex;
@@ -37,20 +38,61 @@ const ButtonsAction = styled.div`
 
 export const ManageListingListMobileItem = ({
   item,
-  dataTracking,
-  updateDataTracking,
-  fetchAfterAction
+  classifiedTracking,
+  fetchAfterAction,
+  totalApplied
 }) => {
+  const [dataTracking, setDataTracking] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+  }, []);
+
+  useEffect(() => {
+    if (dataTracking.is_updating && !isLoading) {
+      setTimeout(() => {
+        updateDataTracking(item.id);
+      }, 10000);
+    }
+  }, [dataTracking, isLoading]);
+
+  useEffect(() => {
+    let data = classifiedTracking.find(e => e.classified_id === item.id);
+
+    if (data) {
+      setDataTracking(data);
+    }
+  }, [classifiedTracking]);
+
+  const updateDataTracking = async id => {
+    setTimeout(async () => {
+      const resp = await manageServices.getClassifiedsTracking({
+        classified_id: [id]
+      });
+
+      if (resp.success) {
+        setDataTracking(resp.data[0]);
+      }
+    }, 5000);
+  };
+
   return (
     <ManageListingListMobileItemWrapper key={item.id}>
       <ClassifiedBadge serviceId={item.service_id} />
       <ClassifiedStatus item={item} />
 
       <InfoClassified item={item} />
-      <ClassifiedPerformance data={dataTracking} item={item} />
+      <ClassifiedPerformance
+        data={dataTracking}
+        item={item}
+        totalApplied={totalApplied}
+      />
 
       <ButtonsAction>
-        {renderButtonsClassified(item, updateDataTracking, fetchAfterAction)}
+        {renderButtonsClassified(item, fetchAfterAction, updateDataTracking)}
         {renderButtonsPopupClassified(item, fetchAfterAction)}
       </ButtonsAction>
     </ManageListingListMobileItemWrapper>

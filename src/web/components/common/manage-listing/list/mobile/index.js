@@ -16,12 +16,14 @@ const ManageListingListMobile = ({
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
+  const [totalApplied, setTotalApplied] = useState([]);
 
   useEffect(() => {
     if (classifieds.length > 0) {
       let list = [];
       classifieds.forEach(item => list.push(item.id));
       getClassifiedsTracking(list);
+      getTotalApplied(list);
     }
   }, [classifieds]);
 
@@ -35,21 +37,12 @@ const ManageListingListMobile = ({
     }
   };
 
-  const updateDataTracking = async id => {
-    setDataTracking({
-      is_updating: true,
-      message: 'Đang cập nhật'
-    });
+  const getTotalApplied = async list => {
+    const resp = await manageServices.getTotalApplied({ ids: list });
 
-    setTimeout(async () => {
-      const resp = await manageServices.getClassifiedsTracking({
-        classified_id: [id]
-      });
-
-      if (resp.success) {
-        setDataTracking(resp.data[0]);
-      }
-    }, 5000);
+    if (resp.success) {
+      setTotalApplied(resp.data);
+    }
   };
 
   if (classifieds.length == 0) {
@@ -62,10 +55,10 @@ const ManageListingListMobile = ({
         classifieds.map(classified => (
           <ManageListingListMobileItem
             item={classified}
-            dataTracking={classifiedTracking.find(
+            classifiedTracking={classifiedTracking}
+            totalApplied={totalApplied.find(
               e => e.classified_id === classified.id
             )}
-            updateDataTracking={updateDataTracking}
             fetchAfterAction={fetchAfterAction}
           />
         ))}

@@ -474,12 +474,6 @@ export const ConfirmBox = ({
   title,
   onConfirm
 }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
   const renderFooter = () => (
     <>
       <BtnClose onClick={() => setIsOpenConfirmBox(false)}>Đóng</BtnClose>
@@ -492,7 +486,7 @@ export const ConfirmBox = ({
       open={isOpenConfirmBox}
       onClose={() => setIsOpenConfirmBox(false)}
       closeWhenClickOutside={false}
-      type={isMobile ? PopupType.mobileFull : PopupType.center}
+      type={PopupType.center}
       height="243px"
       width="400px"
       headerConfig={{ title: 'Xác nhận' }}
