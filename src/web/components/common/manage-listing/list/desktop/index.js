@@ -59,6 +59,7 @@ const ManageListingListPC = ({
               e => e.classified_id === classified.id
             )}
             fetchAfterAction={fetchAfterAction}
+            key={classified.id}
           />
         ))}
 

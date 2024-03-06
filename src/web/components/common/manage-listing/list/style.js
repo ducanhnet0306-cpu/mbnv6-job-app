@@ -217,6 +217,7 @@ export const renderButtonsClassified = (
     const commands = item.commands.filter(i => i.inline);
     const buttons = commands.map(b => (
       <ButtonsClassified
+        key={b.code}
         item={b}
         classified={item}
         fetchAfterAction={fetchAfterAction}
@@ -328,7 +329,7 @@ const RenderExpand = ({
     >
       {commands.map(b => (
         <>
-          <MenuItem onClick={() => handleClickButton(b)}>
+          <MenuItem onClick={() => handleClickButton(b)} key={b.code}>
             <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
             <span>{b.label}</span>
           </MenuItem>

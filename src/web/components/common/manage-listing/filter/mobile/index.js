@@ -35,7 +35,12 @@ const ManageListingFilterMobile = ({ tabs, filters, params, setParams }) => {
       <FilterTabsMobile>
         <Slider {...settings}>
           {tabs.map(tab => (
-            <TabsItem item={tab} setParams={setParams} params={params} />
+            <TabsItem
+              key={tab.id}
+              item={tab}
+              setParams={setParams}
+              params={params}
+            />
           ))}
         </Slider>
       </FilterTabsMobile>
