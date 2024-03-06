@@ -166,5 +166,15 @@ export const Constant = {
   },
   broadcastChannel: {
     logout: 'logout'
+  },
+  badgeServicesManager: {
+    8: {
+      label: 'Tuyển gấp',
+      background: '#078959'
+    },
+    16: {
+      label: 'Nổi bật',
+      background: '#BF1D28'
+    }
   }
 };

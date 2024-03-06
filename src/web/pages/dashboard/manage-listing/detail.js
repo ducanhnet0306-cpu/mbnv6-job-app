@@ -1,13 +1,13 @@
-import { Container } from '@/components/common';
-import ManageListingClassified from '@/components/common/manage-listing';
+import ManageListingDetail from '@/components/common/manage-listing/detail';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
+import React from 'react';
 
-const ManageListing = () => {
-  return <ManageListingClassified />;
+const ManageListingDetailPage = () => {
+  return <ManageListingDetail />;
 };
 
-ManageListing.config = {
+ManageListingDetailPage.config = {
   auth: true,
   layout: Constant.layout.style.employer,
   footer: true,
@@ -33,7 +33,7 @@ ManageListing.config = {
   isBgr: true
 };
 
-ManageListing.getInitialProps = async () => {
+ManageListingDetailPage.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
 
   return {
@@ -42,4 +42,4 @@ ManageListing.getInitialProps = async () => {
   };
 };
 
-export default ManageListing;
+export default ManageListingDetailPage;

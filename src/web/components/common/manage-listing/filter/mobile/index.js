@@ -1,0 +1,46 @@
+import React from 'react';
+import { FilterTabsMobile, ManageListingFilterContainerMobile } from './style';
+import { FilterInputs, FilterTabs } from '../desktop/style';
+import SelectPopup from '../select-popup';
+import InputFilter from '../input-filter';
+import Slider from 'react-slick';
+import { TabsItem } from '../style';
+
+const settings = {
+  dots: false,
+  infinite: false,
+  speed: 500,
+  slidesToShow: 2,
+  slidesToScroll: 2,
+  variableWidth: true,
+  arrows: false,
+  swipe: true
+};
+
+const ManageListingFilterMobile = ({ tabs, filters, params, setParams }) => {
+  return (
+    <ManageListingFilterContainerMobile>
+      <FilterInputs>
+        <SelectPopup
+          minWidth={164}
+          title="Quản lý dịch vụ"
+          data={filters}
+          setParams={setParams}
+          params={params}
+        />
+
+        <InputFilter minWidth={164} setParams={setParams} params={params} />
+      </FilterInputs>
+
+      <FilterTabsMobile>
+        <Slider {...settings}>
+          {tabs.map(tab => (
+            <TabsItem item={tab} setParams={setParams} params={params} />
+          ))}
+        </Slider>
+      </FilterTabsMobile>
+    </ManageListingFilterContainerMobile>
+  );
+};
+
+export default ManageListingFilterMobile;
