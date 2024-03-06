@@ -129,7 +129,7 @@ const ReviewStatus = ({ icon, bgrColor, title, color }) => (
 );
 
 export const ProfileStatus = ({ jobseeker }) => {
-  if (jobseeker.review_status === Constant.reviewStatus.waiting) {
+  if (jobseeker.process_state === Constant.reviewStatus.waiting) {
     return (
       <ReviewStatus
         icon="/icons/jobseeker-waiting-review.svg"
@@ -140,7 +140,7 @@ export const ProfileStatus = ({ jobseeker }) => {
     );
   }
 
-  if (jobseeker.review_status === Constant.reviewStatus.rejected) {
+  if (jobseeker.process_state === Constant.reviewStatus.rejected) {
     return (
       <ReviewStatus
         icon="/icons/jobseeker-rejected.svg"

@@ -86,7 +86,7 @@ export const EditInfoModal = ({
   const has_experience = watch('has_experience');
 
   const hasReviewError =
-    jobseeker?.review_status === Constant.reviewStatus.rejected &&
+    jobseeker?.process_state === Constant.reviewStatus.rejected &&
     jobseeker?.error_message &&
     Object.keys(jobseeker.error_message).length > 0;
 
