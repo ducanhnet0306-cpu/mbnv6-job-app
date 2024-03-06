@@ -19,7 +19,12 @@ const ManageListingFilterPC = ({ tabs, filters, params, setParams }) => {
         <FilterTabs>
           {tabs &&
             tabs.map(tab => (
-              <TabsItem item={tab} setParams={setParams} params={params} />
+              <TabsItem
+                key={tab.id}
+                item={tab}
+                setParams={setParams}
+                params={params}
+              />
             ))}
         </FilterTabs>
 
