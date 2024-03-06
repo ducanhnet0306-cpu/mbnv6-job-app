@@ -43,6 +43,7 @@ import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
+import WarningInvalidInfoModal from './warning-invalid-info-modal';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -56,9 +57,8 @@ const notRenderParams = [
 const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds }
-    },
-    dispatch
+      user: { authorized, favoriteClassifieds, jobseeker }
+    }
   } = useAppContext();
 
   const [liked, setLiked] = useState(false);
@@ -68,6 +68,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
+  const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
 
   const [scrollOver, setScrollOver] = useState(false);
 
@@ -194,6 +195,11 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
     if (!authorized) {
       setOpenApply(true);
+      return;
+    }
+
+    if (jobseeker?.allow_apply === false) {
+      setOpenWarnInvalidProfile(true);
       return;
     }
 
@@ -452,6 +458,12 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+        />
+      )}
+
+      {openWarnInvalidProfile && (
+        <WarningInvalidInfoModal
+          onClose={() => setOpenWarnInvalidProfile(false)}
         />
       )}
     </Container>

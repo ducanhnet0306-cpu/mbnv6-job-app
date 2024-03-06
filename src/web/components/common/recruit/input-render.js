@@ -15,6 +15,8 @@ import { useFieldArray } from 'react-hook-form';
 import { Fragment, useEffect } from 'react';
 import { InputValidate } from './input-validate';
 import { InputUpload } from './input-upload';
+import { Constant } from '@/resources';
+import InputWithError from '../jobseeker/edit-info/input-with-error';
 
 export const LabelGroup = styled.div`
   display: flex;
@@ -60,7 +62,7 @@ const Stack = styled.div`
 `;
 
 export const InputGroup = props => {
-  const { item, getValues } = props;
+  const { item, getValues, inputErrors } = props;
 
   const { fields, append } = useFieldArray({
     control: props.control,
@@ -107,7 +109,7 @@ export const InputGroup = props => {
 
   const getInputItem = (item, index, input) => {
     const result = JSON.parse(JSON.stringify(input));
-    if (input.input_type === 'date_range') {
+    if (input.input_type === Constant.input_type.date_range) {
       result.start_date.name = `${item.name}.${index}.${input.start_date.name}`;
       result.end_date.name = `${item.name}.${index}.${input.end_date.name}`;
       result.name = `${input.name}_${index}`;
@@ -116,6 +118,17 @@ export const InputGroup = props => {
     }
 
     return result;
+  };
+
+  const getReviewErrors = (field, index) => {
+    // inputErrors của InputGroup có dạng [{ "field": [{ id, name, desc }] }]
+    if (inputErrors?.length > 0) {
+      const errors = inputErrors[index];
+      if (errors && Object.keys(errors).length > 0) {
+        return errors[field];
+      }
+    }
+    return null;
   };
 
   return (
@@ -133,20 +146,23 @@ export const InputGroup = props => {
         <Fragment key={field.id}>
           <Stack>
             {item.items.map(input => (
-              <InputRender
+              <InputWithError
                 key={input.id}
-                item={getInputItem(item, index, input)}
-                errors={props.errors}
-                setValue={props.setValue}
-                getValues={getValues}
-                clearErrors={props.clearErrors}
-                register={props.register}
-                openOptions={props.openOptions}
-                control={props.control}
-                jobConfig={props.jobConfig}
-                hiddenFields={props.hiddenFields}
-                setError={props.setError}
-                watch={props.watch}
+                inputErrors={getReviewErrors(input.name, index)}
+                inputProps={{
+                  item: getInputItem(item, index, input),
+                  errors: props.errors,
+                  setValue: props.setValue,
+                  getValues,
+                  clearErrors: props.clearErrors,
+                  register: props.register,
+                  setError: props.setError,
+                  openOptions: props.openOptions,
+                  jobConfig: props.jobConfig,
+                  control: props.control,
+                  watch: props.watch,
+                  hiddenFields: props.hiddenFields
+                }}
               />
             ))}
           </Stack>
@@ -165,21 +181,21 @@ export const InputRender = props => {
     <>
       {
         {
-          text: <InputText {...props} />,
-          option: <InputOption {...props} />,
-          item: <InputItem {...props} />,
-          textarea: <InputArea {...props} />,
-          phone: <InputPhone {...props} />,
-          email: <InputEmail {...props} />,
-          option_api: <OptionApi {...props} />,
-          range: <InputRange {...props} />,
-          radio: <InputRadio {...props} />,
-          location: <InputLocation {...props} />,
-          group: <InputGroup {...props} />,
-          number: <InputNumber {...props} />,
-          date_range: <InputDate {...props} />,
-          validate: <InputValidate {...props} />,
-          upload: <InputUpload {...props} />
+          [Constant.input_type.text]: <InputText {...props} />,
+          [Constant.input_type.option]: <InputOption {...props} />,
+          [Constant.input_type.item]: <InputItem {...props} />,
+          [Constant.input_type.textarea]: <InputArea {...props} />,
+          [Constant.input_type.phone]: <InputPhone {...props} />,
+          [Constant.input_type.email]: <InputEmail {...props} />,
+          [Constant.input_type.option_api]: <OptionApi {...props} />,
+          [Constant.input_type.range]: <InputRange {...props} />,
+          [Constant.input_type.radio]: <InputRadio {...props} />,
+          [Constant.input_type.location]: <InputLocation {...props} />,
+          [Constant.input_type.group]: <InputGroup {...props} />,
+          [Constant.input_type.number]: <InputNumber {...props} />,
+          [Constant.input_type.date_range]: <InputDate {...props} />,
+          [Constant.input_type.validate]: <InputValidate {...props} />,
+          [Constant.input_type.upload]: <InputUpload {...props} />
         }[item.input_type]
       }
     </>

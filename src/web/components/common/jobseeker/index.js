@@ -107,8 +107,10 @@ const Jobseeker = props => {
     if (location.hash) {
       const hash = queryString.parse(location.hash, { parseNumbers: true });
       if (hash.open_edit === 1) {
-        const returnUrl = hash.return_url + '#updated_jobseeker=1';
-        setReturnUrl(returnUrl);
+        if (hash.return_url) {
+          const returnUrl = hash.return_url + '#updated_jobseeker=1';
+          setReturnUrl(returnUrl);
+        }
         setOpenEdit(true);
       }
     }

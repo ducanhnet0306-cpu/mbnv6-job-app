@@ -11,7 +11,7 @@ import { AddEmailModal } from '@/components/job-apply/sub-modal/validate-candida
 import { bodyOverflow } from '@/utils/common';
 import Popup, { PopupType } from '../../popup';
 import { Constant } from '@/resources';
-import { InputRender } from '../../recruit/input-render';
+import InputWithError from './input-with-error';
 
 const ModalInputWrapper = styled.div`
   padding: 16px 12px;
@@ -41,16 +41,6 @@ const BlockDetail = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #212325;
-  }
-`;
-
-const GroupWrapper = styled.div`
-  h3.label {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #000;
-    margin-bottom: 8px;
   }
 `;
 
@@ -90,10 +80,15 @@ export const EditInfoModal = ({
     watch,
     setError,
     setFocus,
-    formState: { errors }
+    formState: { errors, dirtyFields }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
 
   const has_experience = watch('has_experience');
+
+  const hasReviewError =
+    jobseeker?.process_state === Constant.reviewStatus.rejected &&
+    jobseeker?.error_message &&
+    Object.keys(jobseeker.error_message).length > 0;
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
@@ -167,16 +162,70 @@ export const EditInfoModal = ({
     }
   };
 
-  const renderFooter = () => (
-    <Button
-      type="submit"
-      form="edit-info"
-      variant={ButtonVariant.solidBlue}
-      spinner={loading}
-    >
-      Lưu chỉnh sửa
-    </Button>
-  );
+  /** dirtyFields: { field: true } hoặc { field: [{ child: true }]},
+   * reviewErrors: { field: [] } hoặc { field: [{ child: [] }]}
+   */
+  const checkDisableSave = (dirtyFields, reviewErrors) => {
+    let disableSave = false;
+
+    if (hasReviewError) {
+      // Chỉ enable save button khi đã sửa hết fields lỗi.
+      const errorKeyValuePairs = Object.entries(reviewErrors);
+      for (const [errorField, errors] of errorKeyValuePairs) {
+        if (errors.length > 0) {
+          if (dirtyFields.hasOwnProperty(errorField) === false) {
+            disableSave = true;
+            break;
+          }
+
+          const dirtyField = dirtyFields[errorField];
+          // Case useFieldArray (experiences) cần loop danh sách errors cũng như dirtyFields.
+          // Lúc này dirtyFields có dạng { field: [{ child: true }]},
+          // reviewErrors có dạng { field: [{ child: [] }]}.
+          if (Array.isArray(dirtyField)) {
+            let index = 0;
+            for (const errorOfArray of errors) {
+              const dirtyFieldOfArray = dirtyField[index++];
+              // Case field đó chưa "dirty" (== null).
+              if (!dirtyFieldOfArray) {
+                disableSave = true;
+                break;
+              }
+
+              if (checkDisableSave(dirtyFieldOfArray, errorOfArray)) {
+                disableSave = true;
+                break;
+              }
+            }
+          }
+        }
+      }
+    }
+    return disableSave;
+  };
+
+  const renderFooter = () => {
+    let disableSave = checkDisableSave(dirtyFields, jobseeker.error_message);
+
+    return (
+      <Button
+        type="submit"
+        form="edit-info"
+        variant={ButtonVariant.solidBlue}
+        spinner={loading}
+        disabled={disableSave}
+      >
+        Lưu chỉnh sửa
+      </Button>
+    );
+  };
+
+  const getReviewErrors = name => {
+    if (hasReviewError) {
+      return jobseeker.error_message[name];
+    }
+    return null;
+  };
 
   return (
     <>
@@ -204,24 +253,28 @@ export const EditInfoModal = ({
 
                   <Stack>
                     {ele.items.map(item => (
-                      <InputRender
+                      <InputWithError
                         key={item.id}
-                        item={item}
-                        errors={errors}
-                        setValue={setValue}
-                        getValues={getValues}
-                        clearErrors={clearErrors}
-                        register={register}
-                        setError={setError}
-                        openOptions={openOptions}
-                        openValidate={openValidate}
-                        jobConfig={jobConfig}
-                        control={control}
-                        watch={watch}
-                        hiddenFields={hiddenFields}
-                        activeNoExperience={activeNoExperience}
-                        citiesConfig={citiesConfig}
-                        onOpenLocation={onOpenLocation}
+                        inputErrors={getReviewErrors(item.name)}
+                        inputProps={{
+                          item,
+                          errors,
+                          setValue,
+                          getValues,
+                          clearErrors,
+                          register,
+                          setError,
+                          openOptions,
+                          openValidate,
+                          jobConfig,
+                          control,
+                          watch,
+                          hiddenFields,
+                          activeNoExperience,
+                          citiesConfig,
+                          onOpenLocation,
+                          initialValue: jobseeker[item.name]
+                        }}
                       />
                     ))}
                   </Stack>
@@ -259,21 +312,6 @@ export const EditInfoModal = ({
         />
       )}
 
-      {/* {openAddPhone && (
-        <AddPhoneModal
-          active={openAddPhone}
-          setActive={setOpenAddPhone}
-          jobConfig={jobConfig}
-          item={itemActive}
-          setValueForm={setValue}
-          clearErrorsForm={clearErrors}
-          setDataAddPassword={() => void 0}
-          setUserExisted={() => void 0}
-          self={self}
-          dispatch={dispatch}
-        />
-      )} */}
-
       {openAddEmail && (
         <AddEmailModal
           active={openAddEmail}
@@ -283,6 +321,7 @@ export const EditInfoModal = ({
           setValueForm={setValue}
           clearErrorsForm={clearErrors}
           valueForm={getValues('email')}
+          initialValue={jobseeker.email}
         />
       )}
     </>
