@@ -61,7 +61,7 @@ export const ButtonsAction = styled(FlexRow)`
   gap: 8px;
   align-items: end;
   justify-content: flex-end;
-  width: 100%;
+  width: 50%;
 `;
 
 export const ManageListingDetailPerformance = styled(FlexRow)`

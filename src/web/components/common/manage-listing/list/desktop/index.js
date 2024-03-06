@@ -14,7 +14,6 @@ const ManageListingListPC = ({
   onPageChange,
   pagination
 }) => {
-  const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
 
@@ -38,28 +37,11 @@ const ManageListingListPC = ({
   };
 
   const getTotalApplied = async list => {
-    const resp = await manageServices.getTotalApplied({ classified_id: list });
+    const resp = await manageServices.getTotalApplied({ ids: list });
 
     if (resp.success) {
       setTotalApplied(resp.data);
     }
-  };
-
-  const updateDataTracking = async id => {
-    setDataTracking({
-      is_updating: true,
-      message: 'Đang cập nhật'
-    });
-
-    setTimeout(async () => {
-      const resp = await manageServices.getClassifiedsTracking({
-        classified_id: [id]
-      });
-
-      if (resp.success) {
-        setDataTracking(resp.data[0]);
-      }
-    }, 5000);
   };
 
   if (classifieds.length == 0) {
@@ -72,9 +54,7 @@ const ManageListingListPC = ({
         classifieds.map(classified => (
           <ManageListingListPCItem
             item={classified}
-            dataTracking={classifiedTracking.find(
-              e => e.classified_id === classified.id
-            )}
+            classifiedTracking={classifiedTracking}
             totalApplied={totalApplied.find(
               e => e.classified_id === classified.id
             )}

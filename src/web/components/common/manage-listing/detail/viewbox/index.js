@@ -92,7 +92,9 @@ const TooltipContent = styled.div`
 `;
 
 const ViewBoxClassified = ({
-  item,
+  dataBox1,
+  dataBox2,
+  dataBox3,
   titleBox1,
   titleBox2,
   titleBox3,
@@ -102,12 +104,12 @@ const ViewBoxClassified = ({
     <ViewClassified>
       <ViewBox>
         <span className="title">{titleBox1}</span>
-        <span className="content">{item.total_views}</span>
+        <span className="content">{dataBox1}</span>
       </ViewBox>
 
       <ViewBox>
         <span className="title">{titleBox2}</span>
-        <span className="content">{item.total_views}</span>
+        <span className="content">{dataBox2}</span>
       </ViewBox>
 
       <ViewBox className="last_child">
@@ -123,7 +125,7 @@ const ViewBoxClassified = ({
             </TooltipWrapper>
           </div>
         </ButtonTooltip>
-        <span className="content">{item.total_views}</span>
+        <span className="content">{dataBox3}</span>
       </ViewBox>
     </ViewClassified>
   );

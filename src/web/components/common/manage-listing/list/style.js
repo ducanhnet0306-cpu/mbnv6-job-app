@@ -43,6 +43,7 @@ const InfoClassifiedDetail = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
 `;
 
 const ClassifiedTitle = styled.div`
@@ -128,7 +129,12 @@ const ButtonWrapper = styled.div`
   }
 `;
 
-const ButtonsClassified = ({ item, fetchAfterAction, classified }) => {
+const ButtonsClassified = ({
+  item,
+  fetchAfterAction,
+  classified,
+  updateDataTracking
+}) => {
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
@@ -154,18 +160,24 @@ const ButtonsClassified = ({ item, fetchAfterAction, classified }) => {
         }
       });
     } else if (item.code === 'show') {
-      showClassified(item, classified, fetchAfterAction);
+      showClassified(item, classified, fetchAfterAction, updateDataTracking);
     } else {
       toastUnimplementFeature();
     }
   };
 
-  const showClassified = async (item, classified, fetchAfterAction) => {
+  const showClassified = async (
+    item,
+    classified,
+    fetchAfterAction,
+    updateDataTracking
+  ) => {
     const resp = await manageServices.showClassified(classified.id);
 
     if (resp.success) {
       toast.success(`${item.label} thành công`);
       fetchAfterAction();
+      updateDataTracking(classified.id);
     } else {
       toast.error(resp.error.message);
     }
@@ -196,7 +208,11 @@ const ButtonsClassified = ({ item, fetchAfterAction, classified }) => {
   );
 };
 
-export const renderButtonsClassified = (item, fetchAfterAction) => {
+export const renderButtonsClassified = (
+  item,
+  fetchAfterAction,
+  updateDataTracking
+) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
     const buttons = commands.map(b => (
@@ -204,6 +220,7 @@ export const renderButtonsClassified = (item, fetchAfterAction) => {
         item={b}
         classified={item}
         fetchAfterAction={fetchAfterAction}
+        updateDataTracking={updateDataTracking}
       />
     ));
 
@@ -598,7 +615,15 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
         <ClassifiedPerformanceBox>
           <span className="title">Vị trí</span>
           <span className="content">
-            {item.is_hidden ? '-' : `Trang ${data?.page}`}
+            {data?.is_updating ? (
+              <img src="/icons/spinner.svg" alt="" />
+            ) : item.is_hidden || data?.page === 0 ? (
+              '-'
+            ) : data?.page ? (
+              `Trang ${data?.page}`
+            ) : (
+              ''
+            )}
           </span>
         </ClassifiedPerformanceBox>
         <ClassifiedPerformanceBox>
@@ -608,7 +633,7 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
         <ClassifiedPerformanceBox>
           <span className="title">Lượt ứng tuyển</span>
           <span className="content">
-            {totalApplied?.total_applied ? totalApplied.total_applied : 0}
+            {totalApplied?.apply_total ? totalApplied.apply_total : 0}
           </span>
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>

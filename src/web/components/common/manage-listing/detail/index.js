@@ -40,12 +40,13 @@ const ManageListingDetail = () => {
       common: { isMobile }
     }
   } = useAppContext();
-  const { position, id } = queryString.parse(location.hash, {
+  const { id } = queryString.parse(location.hash, {
     parseNumbers: true
   });
 
   const [detail, setDetail] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
+  const [totalApplied, setTotalApplied] = useState([]);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -53,6 +54,7 @@ const ManageListingDetail = () => {
       if (id) {
         getDetailClassified(id);
         getDetailClassifiedsTracking(id);
+        getTotalApplied(id);
       }
     }
   }, [location.hash]);
@@ -75,6 +77,14 @@ const ManageListingDetail = () => {
 
     if (resp.success) {
       setClassifiedTracking(resp.data[0]);
+    }
+  };
+
+  const getTotalApplied = async id => {
+    const resp = await manageServices.getTotalApplied({ ids: [id] });
+
+    if (resp.success) {
+      setTotalApplied(resp.data);
     }
   };
 
@@ -131,7 +141,9 @@ const ManageListingDetail = () => {
             <AppliedActionTitle>Hoạt động tuyển dụng</AppliedActionTitle>
 
             <ViewBoxClassified
-              item={detail}
+              dataBox1={totalApplied[0]?.apply_total}
+              dataBox2={0}
+              dataBox3={0}
               titleBox1="Lượt ứng tuyển"
               titleBox2="Lượt liên hệ"
               titleBox3="Tỉ lệ tương tác"

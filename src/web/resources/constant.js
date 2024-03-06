@@ -168,29 +168,13 @@ export const Constant = {
     logout: 'logout'
   },
   badgeServicesManager: {
-    1: {
-      label: 'VIP 3',
-      background: '#808089'
-    },
-    2: {
-      label: 'VIP 2',
-      background: '#078959'
-    },
-    4: {
-      label: 'VIP 1',
-      background: '#FFC400'
-    },
     8: {
-      label: 'VIP S',
-      background: '#FF641E'
+      label: 'Tuyển gấp',
+      background: '#078959'
     },
     16: {
       label: 'Nổi bật',
       background: '#BF1D28'
-    },
-    128: {
-      label: 'Tin thường',
-      background: '#B1B3B5'
     }
   }
 };

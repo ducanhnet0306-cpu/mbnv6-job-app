@@ -7,8 +7,9 @@ import {
   renderButtonsClassified,
   renderButtonsPopupClassified
 } from '../style';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
+import { manageServices } from '@/services/manage-services';
 
 export const ManageListingListPCContainer = styled.div`
   display: flex;
@@ -60,10 +61,47 @@ const LineVertical = styled.div`
 
 export const ManageListingListPCItem = ({
   item,
-  dataTracking,
+  classifiedTracking,
   totalApplied,
   fetchAfterAction
 }) => {
+  const [dataTracking, setDataTracking] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let data = classifiedTracking.find(e => e.classified_id === item.id);
+
+    if (data) {
+      setDataTracking(data);
+    }
+  }, [classifiedTracking]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+  }, []);
+
+  useEffect(() => {
+    if (dataTracking.is_updating && !isLoading) {
+      setTimeout(() => {
+        updateDataTracking(item.id);
+      }, 10000);
+    }
+  }, [dataTracking, isLoading]);
+
+  const updateDataTracking = async id => {
+    setTimeout(async () => {
+      const resp = await manageServices.getClassifiedsTracking({
+        classified_id: [id]
+      });
+
+      if (resp.success) {
+        setDataTracking(resp.data[0]);
+      }
+    }, 5000);
+  };
+
   return (
     <ManageListingListPCItemWrapper key={item.id}>
       <ClassifiedBadge serviceId={item.service_id} />
@@ -73,7 +111,11 @@ export const ManageListingListPCItem = ({
           <InfoClassified item={item} />
 
           <InfoClassifiedButtonsWrapper>
-            {renderButtonsClassified(item, fetchAfterAction)}
+            {renderButtonsClassified(
+              item,
+              fetchAfterAction,
+              updateDataTracking
+            )}
             {renderButtonsPopupClassified(item, fetchAfterAction)}
           </InfoClassifiedButtonsWrapper>
         </InfoClassifiedDetailWrapper>

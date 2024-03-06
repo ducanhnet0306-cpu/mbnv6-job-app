@@ -32,7 +32,7 @@ const PositionClassifiedTitle = styled.div`
 `;
 
 const PositionWrapper = styled.ul`
-  margin-top: 53px;
+  margin-top: ${props => props.isMargin && '53px'};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -112,6 +112,25 @@ const PushClassified = styled.div`
   color: #808089;
 `;
 
+const MessageWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  span {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
+  }
+`;
+
 const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
   const {
     state: {
@@ -144,6 +163,12 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
 
   //-----------------Effects--------------------
   useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+  }, []);
+
+  useEffect(() => {
     setColor(getColorByPos(data));
     if (data.is_updating && !isLoading) {
       setTimeout(() => {
@@ -175,27 +200,38 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
         </span>
       </PositionClassifiedTitle>
 
-      <PositionWrapper>
-        {listBgr.map((bgr, index) => {
-          return <PositionItem key={index} bgrColor={bgr} />;
-        })}
+      <PositionWrapper isMargin={data.message ? false : true}>
+        {data.message && data.message != '' ? (
+          <MessageWrapper>
+            <span>{data.message}</span>
+            <img src="/images/position-disable.png" alt="" />
+          </MessageWrapper>
+        ) : (
+          <>
+            {listBgr.map((bgr, index) => {
+              return <PositionItem key={index} bgrColor={bgr} />;
+            })}
 
-        <PositionNote
-          pos={isMobile ? posDirect + 17 : posDirect + 30}
-          colorText={isColor}
-        >
-          <div className="content">
-            <p className="label">Trang {data.page}</p>
-            {data.index ? <p className="pos">(Vị Trí {data.index})</p> : ''}
-          </div>
-          <div className="triangle"></div>
-        </PositionNote>
+            <PositionNote
+              pos={isMobile ? posDirect + 17 : posDirect + 30}
+              colorText={isColor}
+            >
+              <div className="content">
+                <p className="label">Trang {data.page}</p>
+                {data.index ? <p className="pos">(Vị Trí {data.index})</p> : ''}
+              </div>
+              <div className="triangle"></div>
+            </PositionNote>
+          </>
+        )}
       </PositionWrapper>
 
       <PositionClassifiedInfoViews>
         <PushClassified>Đẩy tin lúc: {data.up_latest}</PushClassified>
         <ViewBoxClassified
-          item={item}
+          dataBox1={item.total_views}
+          dataBox2={0}
+          dataBox3={0}
           titleBox1="Lượt xem tin"
           titleBox2="Lượt hiển thị"
           titleBox3="Tỉ lệ xem tin"
