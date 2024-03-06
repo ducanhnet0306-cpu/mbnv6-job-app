@@ -6,9 +6,10 @@ export const PaginationWrapper = styled.div`
     cursor: pointer;
     color: var(--cement-darkest);
     font-size: 16px;
-    border: 1px solid var(--cement-light);
+    border: ${props => !props.isChangeColor && '1px solid var(--cement-light)'};
     border-radius: 8px;
-    background-color: var(--state-white);
+    background-color: ${props =>
+      props.isChangeColor ? '#DCF4FD' : 'var(--state-white)'};
     justify-content: space-evenly;
     display: inline-flex;
     align-items: center;
@@ -131,8 +132,10 @@ export const ButtonIndex = styled.button`
   ${props =>
     props.isActive
       ? `
-    background: var(--blue-lightest) !important;
-    color: var(--default) !important;
+    background: ${
+      props.isChangeColor ? '#084AB9' : 'var(--blue-lightest)'
+    } !important;
+    color: ${props.isChangeColor ? '#ffffff' : 'var(--default)'}   !important;
     border-color: var(--default) !important;
     `
       : null}

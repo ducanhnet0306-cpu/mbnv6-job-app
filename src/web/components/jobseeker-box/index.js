@@ -3,9 +3,9 @@ import {
   CardTitle,
   Content,
   Profile,
+  ProfileStatus,
   Row,
-  RowItem,
-  SatisfiedStatus
+  RowItem
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
@@ -41,7 +41,7 @@ export const JobseekerBox = ({
         <span className="view-button" />
       </CardTitle>
 
-      <SatisfiedStatus jobseeker={jobseeker} />
+      <ProfileStatus jobseeker={jobseeker} />
 
       <Row>
         <RowItem>

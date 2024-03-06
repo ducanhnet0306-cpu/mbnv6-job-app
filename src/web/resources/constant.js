@@ -96,7 +96,18 @@ export const Constant = {
     disable: 'disable',
     phone: 'phone',
     email: 'email',
-    option_api: 'option_api'
+    option_api: 'option_api',
+    text: 'text',
+    item: 'item',
+    textarea: 'textarea',
+    range: 'range',
+    radio: 'radio',
+    location: 'location',
+    group: 'group',
+    number: 'number',
+    date_range: 'date_range',
+    validate: 'validate',
+    upload: 'upload'
   },
   input_name: {
     birth_year: 'birth_year',
@@ -166,5 +177,20 @@ export const Constant = {
   },
   broadcastChannel: {
     logout: 'logout'
+  },
+  badgeServicesManager: {
+    8: {
+      label: 'Tuyển gấp',
+      background: '#078959'
+    },
+    16: {
+      label: 'Nổi bật',
+      background: '#BF1D28'
+    }
+  },
+  reviewStatus: {
+    waiting: 1000,
+    approved: 1001,
+    rejected: 1002
   }
 };

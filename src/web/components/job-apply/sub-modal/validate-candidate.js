@@ -154,7 +154,14 @@ const BackIcon = styled.button`
   height: 24px;
 `;
 
-const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
+/** initialValue */
+const RenderEmail = ({
+  item,
+  moveBack,
+  setValueForm,
+  valueForm,
+  initialValue
+}) => {
   const {
     register,
     handleSubmit,
@@ -163,7 +170,9 @@ const RenderEmail = ({ item, moveBack, setValueForm, valueForm }) => {
   } = useForm({ mode: 'onBlur', defaultValues: { [item.name]: valueForm } });
 
   const onSubmit = data => {
-    setValueForm(item.name, data.email);
+    setValueForm(item.name, data.email, {
+      shouldDirty: initialValue !== data.email
+    });
     moveBack();
   };
 
@@ -553,7 +562,8 @@ export const AddPhoneModal = ({
 };
 
 export const AddEmailModal = props => {
-  const { active, setActive, item, setValueForm, valueForm } = props;
+  const { active, setActive, item, setValueForm, valueForm, initialValue } =
+    props;
 
   return (
     <>
@@ -565,6 +575,7 @@ export const AddEmailModal = props => {
             moveBack={() => setActive(false)}
             setValueForm={setValueForm}
             valueForm={valueForm}
+            initialValue={initialValue}
           />
         </SubModalDialog>
       </SubModalWrapper>

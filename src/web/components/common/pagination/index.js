@@ -8,7 +8,12 @@ import {
 } from './style';
 import { Constant } from '@/resources';
 
-const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
+const Pagination = ({
+  pagination,
+  onPageChange,
+  hasArrowTitle,
+  isChangeColor
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -77,15 +82,11 @@ const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
     }
   };
 
-  const arrowLeft = hasArrowTitle
-    ? `/icons/arrow-left.svg`
-    : '/icons/chevron-left.svg';
-  const arrowRight = hasArrowTitle
-    ? `/icons/arrow-right.svg`
-    : '/icons/chevron-right.svg';
+  const arrowLeft = '/icons/chevron-left.svg';
+  const arrowRight = '/icons/chevron-right.svg';
 
   return (
-    <PaginationWrapper>
+    <PaginationWrapper isChangeColor={isChangeColor}>
       <ButtonPrev
         onClick={e => {
           e.preventDefault();
@@ -106,6 +107,7 @@ const Pagination = ({ pagination, onPageChange, hasArrowTitle }) => {
             key={index}
             isActive={btn == page}
             disabled={btn == Constant.pagination.dots || btn == page}
+            isChangeColor={isChangeColor}
             onClick={e => {
               e.preventDefault();
               if (btn != Constant.pagination.dots) {

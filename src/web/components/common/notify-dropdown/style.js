@@ -7,6 +7,7 @@ import ModalRemoveNotify from '../notification/modal-remove';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
+import { userAction } from '@/context/actions/user-action';
 
 export const DropdownWrapper = styled.div`
   position: relative;
@@ -112,7 +113,8 @@ export const Notification = ({ showMenu, setShowMenu }) => {
   const {
     state: {
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const router = useRouter();
@@ -137,12 +139,17 @@ export const Notification = ({ showMenu, setShowMenu }) => {
   }, [authorized, showMenu]);
 
   /** Functions */
+  const dispatchUnreadInbox = unread => {
+    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
+  };
+
   const getPrivateInboxes = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success && resp.data) {
       const { common, candidate } = resp.data;
       setCommonInbox(common || defaultInbox);
       setCandidateInbox(candidate || defaultInbox);
+      dispatchUnreadInbox(resp.data.total_unreads);
     }
   };
 
@@ -150,6 +157,7 @@ export const Notification = ({ showMenu, setShowMenu }) => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       setCommonInbox(resp.data);
+      dispatchUnreadInbox(resp.data.total);
     }
   };
 

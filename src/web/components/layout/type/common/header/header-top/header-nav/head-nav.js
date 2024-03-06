@@ -16,6 +16,7 @@ import { commonServices, inboxServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button, ButtonVariant } from '@/components/common/form';
+import { userAction } from '@/context/actions/user-action';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -100,15 +101,14 @@ const TopbarUser = ({
 const HeadNav = ({ menuConfig, config }) => {
   const {
     state: {
-      user: { authorized, self, authType }
-    }
+      user: { authorized, self, authType, unreadInbox }
+    },
+    dispatch
   } = useAppContext();
   const router = useRouter();
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
-  const [totalNotifyAuthorized, setTotalNotifyAuthorized] = useState(0);
-  const [totalNotifyUnAuthorized, setTotalNotifyUnAuthorized] = useState(0);
 
   //** Effects */
   useEffect(() => {
@@ -144,17 +144,21 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  const dispatchUnreadInbox = unread => {
+    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
+  };
+
   const getUnreadInboxesAuthorized = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success) {
-      setTotalNotifyAuthorized(resp.data.total_unreads);
+      dispatchUnreadInbox(resp.data.total_unreads);
     }
   };
 
   const getUnreadInboxesUnAuthorized = async () => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
-      setTotalNotifyUnAuthorized(resp.data.total);
+      dispatchUnreadInbox(resp.data.total);
     }
   };
 
@@ -200,12 +204,7 @@ const HeadNav = ({ menuConfig, config }) => {
         }
       />
 
-      <NotifyDropDown
-        badgeCount={
-          authorized ? totalNotifyAuthorized : totalNotifyUnAuthorized
-        }
-        maxBadge={maxBadge}
-      />
+      <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
 
       <ButtonWrapper>
         <TopbarUser

@@ -1,4 +1,4 @@
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   ActionWrapper,
   BadgeWrapper,
@@ -6,7 +6,6 @@ import {
   Content,
   ContentProfile,
   Divider,
-  EditImage,
   JobStatus,
   MissingFieldBadge,
   Profile,
@@ -29,8 +28,10 @@ import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
-import { SatisfiedStatus } from '@/components/jobseeker-box/style';
+import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
+import { useState } from 'react';
+import Popup, { PopupType } from '../../popup';
 
 const Tooltip = styled.div`
   position: absolute;
@@ -70,6 +71,31 @@ const Tooltip = styled.div`
   `}
 `;
 
+const WarningWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px 16px 24px;
+  position: relative;
+
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+    background: url('/icons/x-button.svg') center no-repeat;
+  }
+
+  p {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #000;
+  }
+`;
+
 const JobseekerProfile = ({
   jobseeker,
   reloadJobseeker,
@@ -77,6 +103,8 @@ const JobseekerProfile = ({
   onEdit,
   totalApplied
 }) => {
+  const [openWarning, setOpenWarning] = useState(false);
+
   const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
 
@@ -114,6 +142,14 @@ const JobseekerProfile = ({
 
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
+  const onChangePublish = e => {
+    if (jobseeker.allow_apply === false) {
+      setOpenWarning(true);
+    } else {
+      onToggleStatus();
+    }
+  };
+
   return (
     <ProfileWrapper>
       <Content>
@@ -128,7 +164,7 @@ const JobseekerProfile = ({
                 <h3 className="full-name">{jobseeker.full_name}</h3>
                 <BadgeWrapper isSatisfied={jobseeker.is_satisfied}>
                   <div className="satisfied-wrapper">
-                    <SatisfiedStatus jobseeker={jobseeker} />
+                    <ProfileStatus jobseeker={jobseeker} />
                   </div>
 
                   {jobseeker.publish ? (
@@ -165,7 +201,7 @@ const JobseekerProfile = ({
                   <Switch
                     checked={jobseeker.publish || false}
                     isSmall
-                    onChange={onToggleStatus}
+                    onChange={onChangePublish}
                   />
 
                   <Tooltip>
@@ -226,7 +262,7 @@ const JobseekerProfile = ({
                 <Switch
                   checked={jobseeker.publish || false}
                   isSmall
-                  onChange={onToggleStatus}
+                  onChange={onChangePublish}
                 />
 
                 <Tooltip>
@@ -253,6 +289,37 @@ const JobseekerProfile = ({
           </ButtonWrapper>
         </ActionWrapper>
       </Content>
+
+      {openWarning && (
+        <Popup
+          type={PopupType.center}
+          open
+          width="344px"
+          closeWhenClickOutside
+          onClose={() => setOpenWarning(false)}
+          body={
+            <WarningWrapper>
+              <button
+                className="close-btn"
+                onClick={() => setOpenWarning(false)}
+              />
+              <p>
+                Hồ sơ vi phạm sẽ không thể bật trạng thái tìm việc, vui lòng
+                chỉnh sửa hồ sơ
+              </p>
+              <Button
+                variant={ButtonVariant.solidBlue}
+                onClick={() => {
+                  setOpenWarning(false);
+                  onEdit();
+                }}
+              >
+                Sửa hồ sơ
+              </Button>
+            </WarningWrapper>
+          }
+        />
+      )}
     </ProfileWrapper>
   );
 };

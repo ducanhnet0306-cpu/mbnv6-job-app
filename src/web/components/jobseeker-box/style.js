@@ -1,3 +1,4 @@
+import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
@@ -88,6 +89,70 @@ export const SatisfiedStatus = ({ jobseeker }) => (
     )}
   </>
 );
+
+const ReviewStatusWrapper = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: fit-content;
+  border-radius: 16px;
+  padding: 4px 8px;
+  background-color: ${props => props.bgrColor};
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    background: url(${props => props.icon}) center no-repeat;
+  }
+
+  .name {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+
+    color: ${props => props.textColor || '#fff'};
+  }
+
+  ${device.down.lg`
+    height: 22px;
+    .name {
+      line-height: 18px;
+    }
+  `}
+`;
+
+const ReviewStatus = ({ icon, bgrColor, title, color }) => (
+  <ReviewStatusWrapper icon={icon} bgrColor={bgrColor} textColor={color}>
+    <span className="icon" />
+    <span className="name">{title}</span>
+  </ReviewStatusWrapper>
+);
+
+export const ProfileStatus = ({ jobseeker }) => {
+  if (jobseeker.process_state === Constant.reviewStatus.waiting) {
+    return (
+      <ReviewStatus
+        icon="/icons/jobseeker-waiting-review.svg"
+        bgrColor="#FFD400"
+        title="Đang chờ xét duyệt"
+        color="#000000"
+      />
+    );
+  }
+
+  if (jobseeker.process_state === Constant.reviewStatus.rejected) {
+    return (
+      <ReviewStatus
+        icon="/icons/jobseeker-rejected.svg"
+        bgrColor="#E11D31"
+        title="Hồ sơ vi phạm"
+        color="#fff"
+      />
+    );
+  }
+
+  return <SatisfiedStatus jobseeker={jobseeker} />;
+};
 
 const WarningAddField = styled.div`
   display: flex;

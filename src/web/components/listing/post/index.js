@@ -25,6 +25,7 @@ import { ModalDetail } from '../modal-detail';
 import SpecialJob from '../special';
 import { JobItemPC } from '../job-item/pc-item';
 import { JobItemMobile } from '../job-item/mobile-item';
+import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 
 const Similar = ({ similars = [], onClickJob, detail }) => {
   const {
@@ -84,7 +85,7 @@ const ListingPosting = ({
 }) => {
   const {
     state: {
-      user: { authorized },
+      user: { authorized, jobseeker },
       common: { isMobile }
     }
   } = useAppContext();
@@ -95,6 +96,7 @@ const ListingPosting = ({
   const [loadingApply, setLoadingApply] = useState(false);
   const [firstOpenDetail, setFirstOpenDetail] = useState(false);
   const [isDetailSpecial, setIsDetailSpecial] = useState(false);
+  const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -178,6 +180,11 @@ const ListingPosting = ({
 
     if (!authorized) {
       setOpenApply(true);
+      return;
+    }
+
+    if (jobseeker?.allow_apply === false) {
+      setOpenWarnInvalidProfile(true);
       return;
     }
 
@@ -324,6 +331,7 @@ const ListingPosting = ({
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
           openApply={openApply}
+          openWarningInvalidInfo={openWarnInvalidProfile}
         />
       )}
 
@@ -333,6 +341,12 @@ const ListingPosting = ({
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+        />
+      )}
+
+      {openWarnInvalidProfile && (
+        <WarningInvalidInfoModal
+          onClose={() => setOpenWarnInvalidProfile(false)}
         />
       )}
     </JobListingContainer>
