@@ -114,7 +114,7 @@ const Jobseeker = props => {
         setOpenEdit(true);
       }
     }
-  }, []);
+  }, [location.hash]);
 
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
