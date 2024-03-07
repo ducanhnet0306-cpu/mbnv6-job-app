@@ -12,7 +12,6 @@ const FlexColumn = styled.div`
 
 export const ManageListingDetailContainer = styled(FlexColumn)`
   gap: 16px;
-  overflow-y: auto;
 
   ${device.up.lg`
     min-width: var(--employer-container-width);

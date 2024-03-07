@@ -27,10 +27,10 @@ import ViewBoxClassified from './viewbox';
 import StatusCandidate from './status';
 
 const status = [
-  { id: 1, label: 'Hồ sơ mới', total: 10, color: '#1A94FF' },
-  { id: 2, label: 'Chờ liên hệ', total: 5, color: '#FFD400' },
-  { id: 3, label: 'Đã liên hệ', total: 7, color: '#23A95D' },
-  { id: 4, label: 'Không phù hợp', total: 3, color: '#B1B3B5' }
+  { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
+  { id: 2, label: 'Chờ liên hệ', color: '#FFD400', total: 0 },
+  { id: 3, label: 'Đã liên hệ', color: '#23A95D', total: 0 },
+  { id: 4, label: 'Không phù hợp', color: '#B1B3B5', total: 0 }
 ];
 
 const ManageListingDetail = () => {
@@ -47,6 +47,7 @@ const ManageListingDetail = () => {
   const [detail, setDetail] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
+  const [statusClassified, setStatusClassified] = useState([]);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -55,6 +56,7 @@ const ManageListingDetail = () => {
         getDetailClassified(id);
         getDetailClassifiedsTracking(id);
         getTotalApplied(id);
+        getStatusClassified(id);
       }
     }
   }, [location.hash]);
@@ -88,6 +90,14 @@ const ManageListingDetail = () => {
     }
   };
 
+  const getStatusClassified = async id => {
+    const resp = await manageServices.getStatusByClassifiedId(id);
+
+    if (resp.success) {
+      setStatusClassified(resp.data);
+    }
+  };
+
   const fetchAfterAction = () => {
     getDetailClassified(id);
   };
@@ -95,6 +105,8 @@ const ManageListingDetail = () => {
   const onBack = () => {
     router.back();
   };
+
+  console.log('statusClassified', statusClassified[1]);
 
   const updateDataTracking = async id => {
     setTimeout(async () => {
@@ -157,7 +169,9 @@ const ManageListingDetail = () => {
             <AppliedActionTitle>Hoạt động tuyển dụng</AppliedActionTitle>
 
             <ViewBoxClassified
-              dataBox1={totalApplied[0]?.apply_total}
+              dataBox1={
+                totalApplied[0]?.apply_total ? totalApplied[0]?.apply_total : 0
+              }
               dataBox2={0}
               dataBox3={0}
               titleBox1="Lượt ứng tuyển"
@@ -166,7 +180,10 @@ const ManageListingDetail = () => {
               titleTooltip="Dựa trên tỉ lệ giữa tổng lượt liên hệ và ứng tuyển so với lượt xem tin"
             />
 
-            <StatusCandidate status={status} />
+            <StatusCandidate
+              status={status}
+              statusClassified={statusClassified}
+            />
           </ManageListingDetailApplied>
         </ManageListingDetailPerformance>
       </ManageListingDetailContainer>

@@ -9,6 +9,7 @@ import { useAppContext } from '@/context';
 import { manageServices } from '@/services/manage-services';
 import { toast } from 'react-toastify';
 import { device } from '@/styles/break-points';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const StatusWrapper = styled.div`
   display: flex;
@@ -253,19 +254,21 @@ const MenuItem = styled.div`
     line-height: 21px;
   }
 
-  &:hover {
-    background-color: #dcf4fd;
+  ${device.up.lg`
+    &:hover {
+      background-color: #dcf4fd;
 
-    &:first-child {
-      border-top-right-radius: 8px;
-      border-top-left-radius: 8px;
-    }
+      &:first-child {
+        border-top-right-radius: 8px;
+        border-top-left-radius: 8px;
+      }
 
-    &:last-child {
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
+      &:last-child {
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+      }
     }
-  }
+  `}
 `;
 
 const defaultConfirmBox = {
@@ -287,15 +290,15 @@ const RenderExpand = ({
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
-  useEffect(() => {
+  useOnClickOutside(ref, () => {
     if (expand) {
-      ref.current.focus();
+      setExpand(false);
     }
-  }, [expand]);
+  });
 
   const handleClickButton = item => {
     if (item.code === 'edit') {
-      router.push(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+      window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
     } else if (item.code === 'hide') {
       setIsOpenConfirmBox(true);
       setInfoConfirmBox({
@@ -321,12 +324,7 @@ const RenderExpand = ({
   };
 
   return (
-    <MenuItemWrapper
-      tabIndex={1}
-      ref={ref}
-      onFocus={() => {}}
-      onBlur={() => setExpand(false)}
-    >
+    <MenuItemWrapper ref={ref}>
       {commands.map(b => (
         <>
           <MenuItem onClick={() => handleClickButton(b)} key={b.code}>
