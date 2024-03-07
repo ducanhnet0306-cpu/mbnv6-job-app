@@ -18,9 +18,16 @@ const TabsContainer = styled.div`
   }
 `;
 
-export const TabsItem = ({ item, params, setParams }) => {
+export const TabsItem = ({
+  item,
+  params,
+  setParams,
+  pagination,
+  setPagination
+}) => {
   const onChooseTab = item => {
-    setParams({ ...params, status_id: item.id });
+    setParams({ ...params, status_id: item.id, page: 1, offset: 0 });
+    setPagination({ ...pagination, page: 1 });
   };
 
   return (

@@ -77,6 +77,12 @@ const ManageListingClassified = ({ filters }) => {
         .reduce((a, b) => a + b);
 
       setFilterTabs(arrMerge);
+    } else {
+      const arrMerge = filters.data.tabs.map(tab => {
+        return { ...tab, status_id: tab.id, total: 0 };
+      });
+
+      setFilterTabs(arrMerge);
     }
   };
 
@@ -123,6 +129,8 @@ const ManageListingClassified = ({ filters }) => {
           tabs={filterTabs}
           setParams={setParams}
           params={params}
+          pagination={pagination}
+          setPagination={setPagination}
         />
 
         <ManageListingList

@@ -6,7 +6,13 @@ import { VLNServices } from '@/utils/common';
 
 const dataService = [{ id: 0, name: 'Loại dịch vụ' }, ...VLNServices];
 
-const ManageListingFilter = ({ tabs, setParams, params }) => {
+const ManageListingFilter = ({
+  tabs,
+  setParams,
+  params,
+  pagination,
+  setPagination
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -21,6 +27,8 @@ const ManageListingFilter = ({ tabs, setParams, params }) => {
           filters={dataService}
           setParams={setParams}
           params={params}
+          pagination={pagination}
+          setPagination={setPagination}
         />
       ) : (
         <ManageListingFilterPC
@@ -28,6 +36,8 @@ const ManageListingFilter = ({ tabs, setParams, params }) => {
           filters={dataService}
           setParams={setParams}
           params={params}
+          pagination={pagination}
+          setPagination={setPagination}
         />
       )}
     </>

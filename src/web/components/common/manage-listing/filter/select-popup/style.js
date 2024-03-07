@@ -54,7 +54,9 @@ export const SelectData = ({
   setParams,
   setSelected,
   setOpenPopup,
-  openPopup
+  openPopup,
+  pagination,
+  setPagination
 }) => {
   const ref = useRef();
 
@@ -65,7 +67,8 @@ export const SelectData = ({
   });
 
   const onChooseService = item => {
-    setParams({ ...params, service_id: item.id });
+    setParams({ ...params, service_id: item.id, page: 1, offset: 0 });
+    setPagination({ ...pagination, page: 1 });
     setSelected(item);
     setOpenPopup(false);
   };

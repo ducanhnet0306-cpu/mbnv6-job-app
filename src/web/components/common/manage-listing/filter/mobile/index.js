@@ -17,7 +17,14 @@ const settings = {
   swipe: true
 };
 
-const ManageListingFilterMobile = ({ tabs, filters, params, setParams }) => {
+const ManageListingFilterMobile = ({
+  tabs,
+  filters,
+  params,
+  setParams,
+  pagination,
+  setPagination
+}) => {
   return (
     <ManageListingFilterContainerMobile>
       <FilterInputs>
@@ -27,6 +34,8 @@ const ManageListingFilterMobile = ({ tabs, filters, params, setParams }) => {
           data={filters}
           setParams={setParams}
           params={params}
+          pagination={pagination}
+          setPagination={setPagination}
         />
 
         <InputFilter minWidth={164} setParams={setParams} params={params} />
@@ -40,6 +49,8 @@ const ManageListingFilterMobile = ({ tabs, filters, params, setParams }) => {
               item={tab}
               setParams={setParams}
               params={params}
+              pagination={pagination}
+              setPagination={setPagination}
             />
           ))}
         </Slider>
