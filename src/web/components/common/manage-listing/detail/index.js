@@ -106,8 +106,6 @@ const ManageListingDetail = () => {
     router.back();
   };
 
-  console.log('statusClassified', statusClassified[1]);
-
   const updateDataTracking = async id => {
     setTimeout(async () => {
       const resp = await manageServices.getClassifiedsTracking({

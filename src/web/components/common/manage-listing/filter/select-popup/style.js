@@ -58,11 +58,11 @@ export const SelectData = ({
 }) => {
   const ref = useRef();
 
-  useEffect(() => {
+  useOnClickOutside(ref, () => {
     if (openPopup) {
-      ref.current.focus();
+      setOpenPopup(false);
     }
-  }, [openPopup]);
+  });
 
   const onChooseService = item => {
     setParams({ ...params, service_id: item.id });
@@ -71,12 +71,7 @@ export const SelectData = ({
   };
 
   return (
-    <SelectDataWrapper
-      tabIndex={1}
-      ref={ref}
-      onFocus={() => {}}
-      onBlur={() => setOpenPopup(false)}
-    >
+    <SelectDataWrapper ref={ref}>
       {data &&
         data.map(item => (
           <>
