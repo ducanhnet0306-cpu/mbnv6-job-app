@@ -788,8 +788,6 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
     router.push(`/dashboard/manage-listing/detail#id=${item.id}`);
   };
 
-  console.log('data', data);
-
   return (
     <ClassifiedPerformanceWrapper width={width}>
       <ClassifiedPerformanceTitle>Hiệu quả đăng tin</ClassifiedPerformanceTitle>
