@@ -115,7 +115,7 @@ const ManageListingClassified = ({ filters }) => {
     const pageNum = params.page ?? 0;
     const offset = pageNum > 1 ? (pageNum - 1) * defaultLimit : 0;
     getClassifieds({ ...params, offset: offset, limit: defaultLimit });
-    getClassifiedStatistic({ ...params });
+    getClassifiedStatistic({ ...params, status_id: 0 });
   };
 
   const onPageChange = newPage => {
