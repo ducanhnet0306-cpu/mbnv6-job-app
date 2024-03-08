@@ -11,8 +11,9 @@ import { Constant } from '@/resources';
 const defaultParams = {
   page: 1,
   status_id: 0,
-  classified_id: 0,
+  keyword: '',
   service_id: 0,
+  service_ids: [],
   subcategory_id: Constant.catId
 };
 
@@ -24,6 +25,7 @@ const ManageListingClassified = ({ filters }) => {
   const [filterTabs, setFilterTabs] = useState([]);
   const [params, setParams] = useState(defaultParams);
   const [classifieds, setClassifieds] = useState([]);
+  const [keyWord, setKeyWord] = useState('');
   const [pagination, setPagination] = useState({
     page: 1,
     rowPerPage: defaultLimit,
@@ -33,7 +35,7 @@ const ManageListingClassified = ({ filters }) => {
   //-------------Effects----------------------
   useEffect(() => {
     getClassifiedStatistic(params);
-  }, [params.service_id]);
+  }, [params.service_id, params.service_ids]);
 
   useEffect(() => {
     getClassifieds({ ...params, limit: defaultLimit });
@@ -45,6 +47,19 @@ const ManageListingClassified = ({ filters }) => {
       setPagination({ ...pagination, totalRows: item.total });
     }
   }, [params, filterTabs]);
+
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      getClassifieds({
+        ...params,
+        limit: defaultLimit,
+        keyword: keyWord
+      });
+      getClassifiedStatistic({ ...params, keyword: keyWord });
+    }, 500);
+
+    return () => clearTimeout(debouncing);
+  }, [keyWord]);
 
   //-------------Functions----------------------
   const onBack = () => {
@@ -134,6 +149,8 @@ const ManageListingClassified = ({ filters }) => {
           params={params}
           pagination={pagination}
           setPagination={setPagination}
+          keyWord={keyWord}
+          setKeyWord={setKeyWord}
         />
 
         <ManageListingList

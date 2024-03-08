@@ -1,6 +1,6 @@
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { device } from '@/styles/break-points';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 const SelectDataWrapper = styled.div`
@@ -52,12 +52,18 @@ export const SelectData = ({
   data,
   params,
   setParams,
+  selected,
   setSelected,
   setOpenPopup,
   openPopup,
   pagination,
   setPagination
 }) => {
+  const RV = 128;
+  const VIP1 = 4;
+  const VIP2 = 2;
+  const VIP3 = 1;
+
   const ref = useRef();
 
   useOnClickOutside(ref, () => {
@@ -67,7 +73,24 @@ export const SelectData = ({
   });
 
   const onChooseService = item => {
-    setParams({ ...params, service_id: item.id, page: 1, offset: 0 });
+    if (item.id === RV) {
+      setParams({
+        ...params,
+        service_ids: [RV, VIP1, VIP2, VIP3],
+        service_id: 0,
+        page: 1,
+        offset: 0
+      });
+    } else {
+      setParams({
+        ...params,
+        service_id: item.id,
+        service_ids: [],
+        page: 1,
+        offset: 0
+      });
+    }
+
     setPagination({ ...pagination, page: 1 });
     setSelected(item);
     setOpenPopup(false);
@@ -80,12 +103,12 @@ export const SelectData = ({
           <>
             <SelectItem
               key={item.id}
-              className={params.service_id === item.id && 'active'}
+              className={selected.id === item.id && 'active'}
               onClick={() => onChooseService(item)}
             >
               {item.name}
 
-              {params.service_id === item.id && (
+              {selected.id === item.id && (
                 <img src="/icons/tick-blue.svg" alt="" width={16} height={16} />
               )}
             </SelectItem>

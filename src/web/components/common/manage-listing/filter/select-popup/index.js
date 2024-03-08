@@ -68,6 +68,7 @@ const SelectPopup = ({
             data={data}
             setParams={setParams}
             params={params}
+            selected={selected}
             setSelected={setSelected}
             setOpenPopup={setOpenPopup}
             openPopup={openPopup}
