@@ -54,7 +54,7 @@ const StatusProcess = styled.div`
   background: ${props => props.color};
 `;
 
-const StatusCandidate = ({ status }) => {
+const StatusCandidate = ({ status, statusClassified }) => {
   return (
     <StatusCandidateWrapper>
       <StatusCandidateTitle>Trạng thái hồ sơ</StatusCandidateTitle>
@@ -67,8 +67,19 @@ const StatusCandidate = ({ status }) => {
           </StatusLeft>
 
           <StatusRight>
-            <StatusProcess color={item.color} width={item.total * 10} />
-            <span>{item.total}</span>
+            <StatusProcess
+              color={item.color}
+              width={
+                statusClassified[item.id]?.total
+                  ? statusClassified[item.id].total * 10
+                  : 0
+              }
+            />
+            <span>
+              {statusClassified && statusClassified[item.id]?.total
+                ? statusClassified[item.id].total
+                : 0}
+            </span>
           </StatusRight>
         </StatusCandidateItem>
       ))}

@@ -1,5 +1,7 @@
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { device } from '@/styles/break-points';
-import React from 'react';
+import { bodyOverflow } from '@/utils/common';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 const ViewClassified = styled.div`
@@ -53,6 +55,7 @@ const ButtonTooltip = styled.div`
 
   .image {
     position: relative;
+    display: flex;
   }
 `;
 
@@ -100,6 +103,15 @@ const ViewBoxClassified = ({
   titleBox3,
   titleTooltip
 }) => {
+  const ref = useRef();
+
+  const [openTooltip, setOpenTooltip] = useState(false);
+
+  useOnClickOutside(ref, () => {
+    if (openTooltip) {
+      setOpenTooltip(false);
+    }
+  });
   return (
     <ViewClassified>
       <ViewBox>
@@ -115,14 +127,20 @@ const ViewBoxClassified = ({
       <ViewBox className="last_child">
         <ButtonTooltip>
           <span className="title">{titleBox3}</span>
-          <div className="image">
+          <div
+            className="image"
+            onClick={() => setOpenTooltip(!openTooltip)}
+            ref={ref}
+          >
             <img src="/icons/tooltip-button.svg" alt="" />
 
-            <TooltipWrapper>
-              <TooltipContent>
-                <span>{titleTooltip}</span>
-              </TooltipContent>
-            </TooltipWrapper>
+            {openTooltip && (
+              <TooltipWrapper>
+                <TooltipContent>
+                  <span>{titleTooltip}</span>
+                </TooltipContent>
+              </TooltipWrapper>
+            )}
           </div>
         </ButtonTooltip>
         <span className="content">{dataBox3}</span>

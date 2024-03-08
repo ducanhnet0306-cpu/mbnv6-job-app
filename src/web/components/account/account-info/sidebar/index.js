@@ -56,6 +56,8 @@ const AccountInfoSidebar = ({
                         src={'/icons/nvcs-phone.svg'}
                         alt=""
                         className="small"
+                        width={24}
+                        height={24}
                       />
                       <span>{data.manage_mobile}</span>
                     </a>
@@ -63,7 +65,12 @@ const AccountInfoSidebar = ({
 
                   {data.manage_zalo && (
                     <a href={'https://zalo.me/' + data.manage_zalo}>
-                      <img src={'/icons/nvcs-zalo.svg'} alt="" />
+                      <img
+                        src={'/icons/nvcs-zalo.svg'}
+                        alt=""
+                        width={24}
+                        height={24}
+                      />
                       <span>{data.manage_zalo}</span>
                     </a>
                   )}

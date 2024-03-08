@@ -86,7 +86,7 @@ export const ManageListingListPCItem = ({
     if (dataTracking.is_updating && !isLoading) {
       setTimeout(() => {
         updateDataTracking(item.id);
-      }, 10000);
+      }, 5000);
     }
   }, [dataTracking, isLoading]);
 

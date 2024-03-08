@@ -1,5 +1,5 @@
 import { Resources } from '@/resources';
-import { toastUnimplementFeature } from '@/utils/common';
+import { bodyOverflow, toastUnimplementFeature } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
@@ -9,6 +9,7 @@ import { useAppContext } from '@/context';
 import { manageServices } from '@/services/manage-services';
 import { toast } from 'react-toastify';
 import { device } from '@/styles/break-points';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const StatusWrapper = styled.div`
   display: flex;
@@ -253,19 +254,21 @@ const MenuItem = styled.div`
     line-height: 21px;
   }
 
-  &:hover {
-    background-color: #dcf4fd;
+  ${device.up.lg`
+    &:hover {
+      background-color: #dcf4fd;
 
-    &:first-child {
-      border-top-right-radius: 8px;
-      border-top-left-radius: 8px;
-    }
+      &:first-child {
+        border-top-right-radius: 8px;
+        border-top-left-radius: 8px;
+      }
 
-    &:last-child {
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
+      &:last-child {
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+      }
     }
-  }
+  `}
 `;
 
 const defaultConfirmBox = {
@@ -282,20 +285,19 @@ const RenderExpand = ({
   fetchAfterAction
 }) => {
   const ref = useRef();
-  const router = useRouter();
 
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
-  useEffect(() => {
+  useOnClickOutside(ref, () => {
     if (expand) {
-      ref.current.focus();
+      setExpand(false);
     }
-  }, [expand]);
+  });
 
   const handleClickButton = item => {
     if (item.code === 'edit') {
-      router.push(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+      window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
     } else if (item.code === 'hide') {
       setIsOpenConfirmBox(true);
       setInfoConfirmBox({
@@ -321,12 +323,7 @@ const RenderExpand = ({
   };
 
   return (
-    <MenuItemWrapper
-      tabIndex={1}
-      ref={ref}
-      onFocus={() => {}}
-      onBlur={() => setExpand(false)}
-    >
+    <MenuItemWrapper ref={ref}>
       {commands.map(b => (
         <>
           <MenuItem onClick={() => handleClickButton(b)} key={b.code}>
@@ -361,15 +358,204 @@ const ButtonExpand = styled.div`
   border-radius: 8px;
 `;
 
+const RenderExpandMobileBackDrop = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 8000;
+  width: 100vw;
+  height: 100vh;
+  background: #71737566;
+
+  animation: fadeIn 1s;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+`;
+
+const RenderExpandMobileWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 8001;
+  width: calc(100vw - 16px);
+  position: fixed;
+  bottom: 28px;
+  right: 8px;
+
+  animation: fadeIn 1s;
+
+  @keyframes fadeIn {
+    0% {
+      height: 0px;
+    }
+    100% {
+      height: auto;
+    }
+  }
+`;
+
+const MenuItemMobile = styled.div`
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #ecedef;
+  padding: 16px;
+  transition: all 0.25s ease-in;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  span {
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
+const ButtonsAction = styled.div`
+  background-color: #fff;
+  border-radius: 8px;
+`;
+
+const ButtonClose = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 8px;
+  transition: all 0.25s ease-in;
+
+  span {
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
+const RenderExpandMobile = ({
+  commands,
+  expand,
+  setExpand,
+  classified,
+  fetchAfterAction
+}) => {
+  const ref = useRef();
+
+  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
+  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
+
+  useOnClickOutside(ref, () => {
+    if (expand && !isOpenConfirmBox) {
+      onCloseExpand();
+    }
+  });
+
+  useEffect(() => {
+    bodyOverflow(expand);
+  }, [expand]);
+
+  const handleClickButton = item => {
+    if (item.code === 'edit') {
+      window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+    } else if (item.code === 'hide') {
+      setIsOpenConfirmBox(true);
+      setInfoConfirmBox({
+        image: '/images/alert.png',
+        title: `Bạn chắc chắn muốn ${item.label}?`,
+        onConfirm: async () => {
+          setInfoConfirmBox(defaultConfirmBox);
+          const resp = await manageServices.hideClassified(classified.id);
+
+          if (resp.success) {
+            toast.success(`${item.label} thành công`);
+            fetchAfterAction();
+          } else {
+            toast.error(resp.error.message);
+          }
+
+          setIsOpenConfirmBox(false);
+        }
+      });
+    } else {
+      toastUnimplementFeature();
+    }
+  };
+
+  const onCloseExpand = () => {
+    setExpand(false);
+  };
+
+  return (
+    <>
+      <RenderExpandMobileBackDrop />
+
+      <RenderExpandMobileWrapper ref={ref}>
+        <ButtonsAction>
+          {commands.map(item => (
+            <MenuItemMobile
+              onClick={() => handleClickButton(item)}
+              key={item.code}
+            >
+              <img src={`/icons/icon-${item.code}.svg`} alt={item.code} />
+              <span>{item.label}</span>
+            </MenuItemMobile>
+          ))}
+        </ButtonsAction>
+
+        <ButtonClose onClick={onCloseExpand}>
+          <img src={`/icons/x-button.svg`} alt="close" width={16} height={16} />
+          <span>Hủy</span>
+        </ButtonClose>
+      </RenderExpandMobileWrapper>
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
+        />
+      )}
+    </>
+  );
+};
+
 const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   const [expand, setExpand] = useState(false);
 
   return (
-    <ButtonExpand onClick={() => setExpand(true)}>
-      <img src="/icons/3-dot.svg" alt="" />
+    <>
+      <ButtonExpand onClick={() => setExpand(true)}>
+        <img src="/icons/3-dot.svg" alt="" />
 
-      {expand && (
-        <RenderExpand
+        {expand && !isMobile && (
+          <RenderExpand
+            commands={item}
+            setExpand={setExpand}
+            expand={expand}
+            classified={classified}
+            fetchAfterAction={fetchAfterAction}
+          />
+        )}
+      </ButtonExpand>
+
+      {expand && isMobile && (
+        <RenderExpandMobile
           commands={item}
           setExpand={setExpand}
           expand={expand}
@@ -377,7 +563,7 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
           fetchAfterAction={fetchAfterAction}
         />
       )}
-    </ButtonExpand>
+    </>
   );
 };
 

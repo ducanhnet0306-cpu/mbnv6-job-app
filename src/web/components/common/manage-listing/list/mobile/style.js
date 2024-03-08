@@ -5,7 +5,8 @@ import {
   ClassifiedStatus,
   InfoClassified,
   renderButtonsClassified,
-  renderButtonsPopupClassified
+  renderButtonsPopupClassified,
+  renderButtonsPopupClassifiedMobile
 } from '../style';
 import { useEffect, useState } from 'react';
 import { manageServices } from '@/services/manage-services';
@@ -33,7 +34,7 @@ const ButtonsAction = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
 `;
 
 export const ManageListingListMobileItem = ({
