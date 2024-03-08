@@ -11,6 +11,7 @@ const TabsContainer = styled.div`
 
   font-size: 14px;
   line-height: 21px;
+  white-space: nowrap;
 
   &.active {
     background-color: #000000;
