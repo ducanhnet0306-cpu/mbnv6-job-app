@@ -78,7 +78,7 @@ const ManageListingClassified = ({ filters }) => {
 
   const getClassifiedStatistic = async params => {
     const resp = await manageServices.getClassifiedStatistic(
-      cleanQueryString(params)
+      cleanQueryString({ ...params, status_id: 0 })
     );
     if (resp.success) {
       const arrMerge = filters.data.tabs.map(tab => {
@@ -115,7 +115,7 @@ const ManageListingClassified = ({ filters }) => {
     const pageNum = params.page ?? 0;
     const offset = pageNum > 1 ? (pageNum - 1) * defaultLimit : 0;
     getClassifieds({ ...params, offset: offset, limit: defaultLimit });
-    getClassifiedStatistic({ ...params, status_id: 0 });
+    getClassifiedStatistic({ ...params });
   };
 
   const onPageChange = newPage => {
