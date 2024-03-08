@@ -38,7 +38,15 @@ export const SelectPopupWrapper = styled.div`
   }
 `;
 
-const SelectPopup = ({ data, title, minWidth, params, setParams }) => {
+const SelectPopup = ({
+  data,
+  title,
+  minWidth,
+  params,
+  setParams,
+  pagination,
+  setPagination
+}) => {
   const [selected, setSelected] = useState([]);
   const [openPopup, setOpenPopup] = useState(false);
 
@@ -63,6 +71,8 @@ const SelectPopup = ({ data, title, minWidth, params, setParams }) => {
             setSelected={setSelected}
             setOpenPopup={setOpenPopup}
             openPopup={openPopup}
+            pagination={pagination}
+            setPagination={setPagination}
           />
         )}
       </SelectPopupWrapper>

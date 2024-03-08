@@ -6,11 +6,11 @@ export const ManageListingFilterContainerMobile = styled.div`
   gap: 16px;
   padding: 12px;
   background-color: #fff;
-  overflow: hidden;
 `;
 
 export const FilterTabsMobile = styled.div`
   width: 100%;
+  overflow: hidden;
 
   .slick-arrow {
     width: 32px !important;

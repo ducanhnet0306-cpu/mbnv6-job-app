@@ -162,7 +162,11 @@ const JobseekerProfile = ({
             <ProfileInfo>
               <ProfileBadgeWrapper>
                 <h3 className="full-name">{jobseeker.full_name}</h3>
-                <BadgeWrapper isSatisfied={jobseeker.is_satisfied}>
+                <BadgeWrapper
+                  hasProgressBar={
+                    !jobseeker.is_satisfied && jobseeker.allow_apply
+                  }
+                >
                   <div className="satisfied-wrapper">
                     <ProfileStatus jobseeker={jobseeker} />
                   </div>

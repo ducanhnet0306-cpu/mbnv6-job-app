@@ -12,7 +12,6 @@ const FlexColumn = styled.div`
 
 export const ManageListingDetailContainer = styled(FlexColumn)`
   gap: 16px;
-  overflow-y: auto;
 
   ${device.up.lg`
     min-width: var(--employer-container-width);
@@ -110,7 +109,7 @@ export const ButtonsActionMobile = styled.div`
   display: flex;
   gap: 4px;
   position: sticky;
-  justify-content: space-between;
+  justify-content: flex-end;
   bottom: 0;
   background-color: #fff;
   padding: 12px 16px 24px 16px;

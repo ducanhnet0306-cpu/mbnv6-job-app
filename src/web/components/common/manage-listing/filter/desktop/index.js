@@ -10,7 +10,14 @@ import { TabsItem } from '../style';
 import SelectPopup from '../select-popup';
 import InputFilter from '../input-filter';
 
-const ManageListingFilterPC = ({ tabs, filters, params, setParams }) => {
+const ManageListingFilterPC = ({
+  tabs,
+  filters,
+  params,
+  setParams,
+  pagination,
+  setPagination
+}) => {
   return (
     <ManageListingFilterContainer>
       <TitleFilter>Quản lý tin tuyển dụng</TitleFilter>
@@ -24,6 +31,8 @@ const ManageListingFilterPC = ({ tabs, filters, params, setParams }) => {
                 item={tab}
                 setParams={setParams}
                 params={params}
+                pagination={pagination}
+                setPagination={setPagination}
               />
             ))}
         </FilterTabs>
@@ -35,6 +44,8 @@ const ManageListingFilterPC = ({ tabs, filters, params, setParams }) => {
             data={filters}
             setParams={setParams}
             params={params}
+            pagination={pagination}
+            setPagination={setPagination}
           />
 
           <InputFilter minWidth={220} setParams={setParams} params={params} />

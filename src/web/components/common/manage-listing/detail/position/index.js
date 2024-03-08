@@ -32,7 +32,7 @@ const PositionClassifiedTitle = styled.div`
 `;
 
 const PositionWrapper = styled.ul`
-  margin-top: ${props => props.isMargin && '53px'};
+  margin: ${props => props.isMargin && '53px auto 0'};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -212,10 +212,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
               return <PositionItem key={index} bgrColor={bgr} />;
             })}
 
-            <PositionNote
-              pos={isMobile ? posDirect + 17 : posDirect + 30}
-              colorText={isColor}
-            >
+            <PositionNote pos={posDirect + 3} colorText={isColor}>
               <div className="content">
                 <p className="label">Trang {data.page}</p>
                 {data.index ? <p className="pos">(Vị Trí {data.index})</p> : ''}
