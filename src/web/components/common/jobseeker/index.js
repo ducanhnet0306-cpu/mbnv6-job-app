@@ -116,6 +116,17 @@ const Jobseeker = props => {
     }
   }, [location.hash]);
 
+  const onRemoveEditInHash = () => {
+    if (location.hash) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      if (hash.open_edit && !hash.return_url) {
+        delete hash.open_edit;
+        const hashString = queryString.stringify(hash);
+        router.replace({ pathname: router.pathname, hash: hashString });
+      }
+    }
+  };
+
   const getJobSeeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
@@ -160,6 +171,7 @@ const Jobseeker = props => {
   const onCloseAndReload = () => {
     getJobSeeker();
     setOpenEdit(false);
+    onRemoveEditInHash();
 
     if (returnUrl) {
       router.push(returnUrl);
@@ -245,7 +257,10 @@ const Jobseeker = props => {
 
                 {openEdit && jobseeker && (
                   <EditInfoModal
-                    onClose={() => setOpenEdit(false)}
+                    onClose={() => {
+                      setOpenEdit(false);
+                      onRemoveEditInHash();
+                    }}
                     onCloseAndReload={onCloseAndReload}
                     jobConfig={jobConfig}
                     jobseeker={jobseeker}
