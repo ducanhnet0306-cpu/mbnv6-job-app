@@ -6,12 +6,14 @@ import { ManageListingContainer } from './style';
 import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
+import { Constant } from '@/resources';
 
 const defaultParams = {
   page: 1,
   status_id: 0,
   classified_id: 0,
-  service_id: 0
+  service_id: 0,
+  subcategory_id: Constant.catId
 };
 
 const defaultLimit = 20;
