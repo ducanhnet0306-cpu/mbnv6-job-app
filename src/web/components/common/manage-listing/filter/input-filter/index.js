@@ -2,13 +2,17 @@ import React from 'react';
 import { SelectPopupWrapper } from '../select-popup';
 import { numberOnly } from '@/utils/common';
 
-const InputFilter = ({ minWidth, setParams, params }) => {
+const InputFilter = ({ minWidth, keyWord, setKeyWord }) => {
   const onChangeInput = e => {
-    setParams({ ...params, classified_id: numberOnly(e.target.value) });
+    setKeyWord(numberOnly(e.target.value));
   };
   return (
     <SelectPopupWrapper minWidth={minWidth}>
-      <input placeholder="Nhập mã tin" onChange={e => onChangeInput(e)} />
+      <input
+        placeholder="Nhập mã tin"
+        onChange={e => onChangeInput(e)}
+        value={keyWord}
+      />
 
       <img src="/icons/search-icon.svg" alt="" />
     </SelectPopupWrapper>

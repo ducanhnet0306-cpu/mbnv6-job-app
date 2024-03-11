@@ -16,7 +16,9 @@ const ManageListingFilterPC = ({
   params,
   setParams,
   pagination,
-  setPagination
+  setPagination,
+  keyWord,
+  setKeyWord
 }) => {
   return (
     <ManageListingFilterContainer>
@@ -48,7 +50,11 @@ const ManageListingFilterPC = ({
             setPagination={setPagination}
           />
 
-          <InputFilter minWidth={220} setParams={setParams} params={params} />
+          <InputFilter
+            minWidth={220}
+            keyWord={keyWord}
+            setKeyWord={setKeyWord}
+          />
         </FilterInputs>
       </FilterContentContainer>
     </ManageListingFilterContainer>
