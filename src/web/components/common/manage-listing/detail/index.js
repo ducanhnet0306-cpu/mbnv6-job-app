@@ -6,10 +6,13 @@ import {
   ButtonsActionMobile,
   Info,
   ManageListingDetailApplied,
+  ManageListingDetailCandidates,
   ManageListingDetailContainer,
   ManageListingDetailInfo,
   ManageListingDetailPerformance,
-  ManageListingDetailPosition
+  ManageListingDetailPosition,
+  TabsTitle,
+  TabsWrapper
 } from './style';
 import Meta from '../../seo/meta';
 import { useRouter } from 'next/router';
@@ -25,6 +28,9 @@ import { AccountNavigator } from '@/components/account/style';
 import PositionClassified from './position';
 import ViewBoxClassified from './viewbox';
 import StatusCandidate from './status';
+import CandidatesApplied from './candidates-applied';
+import CandidatesSuggestion from './candidates-suggestion';
+import { commonServices, jobServices } from '@/services';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -33,7 +39,9 @@ const status = [
   { id: 4, label: 'Không phù hợp', color: '#B1B3B5', total: 0 }
 ];
 
-const ManageListingDetail = () => {
+const defaultLimitCandidates = 8;
+
+const ManageListingDetail = ({ citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
@@ -48,6 +56,9 @@ const ManageListingDetail = () => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
   const [statusClassified, setStatusClassified] = useState([]);
+  const [activeTab, setActiveTab] = useState('tab1');
+  const [appliedCandidates, setAppliedCandidates] = useState([]);
+  const [jobConfig, setJobConfig] = useState({});
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -57,9 +68,16 @@ const ManageListingDetail = () => {
         getDetailClassifiedsTracking(id);
         getTotalApplied(id);
         getStatusClassified(id);
+        getAppliedCandidates(id);
       }
     }
   }, [location.hash]);
+
+  useEffect(() => {
+    if (Object.keys(jobConfig).length == 0) {
+      getJobConfig();
+    }
+  }, []);
 
   //------------------Functions---------------------
   const getDetailClassified = async id => {
@@ -90,11 +108,30 @@ const ManageListingDetail = () => {
     }
   };
 
+  const getAppliedCandidates = async id => {
+    const resp = await jobServices.getAppliedCandidates({
+      classified_id: id,
+      limit: defaultLimitCandidates,
+      site_id: 3
+    });
+
+    if (resp.success) {
+      setAppliedCandidates(resp.data.items);
+    }
+  };
+
   const getStatusClassified = async id => {
     const resp = await manageServices.getStatusByClassifiedId(id);
 
     if (resp.success) {
       setStatusClassified(resp.data);
+    }
+  };
+
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
     }
   };
 
@@ -117,6 +154,16 @@ const ManageListingDetail = () => {
       }
     }, 5000);
   };
+
+  const handleTabs = tab => {
+    if (tab === 'tab1') {
+      setActiveTab('tab1');
+    } else if (tab === 'tab2') {
+      setActiveTab('tab2');
+    }
+  };
+
+  console.log('appliedCandidates', appliedCandidates);
 
   return (
     <>
@@ -184,6 +231,36 @@ const ManageListingDetail = () => {
             />
           </ManageListingDetailApplied>
         </ManageListingDetailPerformance>
+
+        {/* <ManageListingDetailCandidates>
+          <TabsWrapper>
+            <TabsTitle
+              className={activeTab === 'tab1' && 'active'}
+              onClick={() => handleTabs('tab1')}
+            >
+              <span>Người ứng tuyển</span>
+            </TabsTitle>
+            <TabsTitle
+              className={activeTab === 'tab2' && 'active'}
+              onClick={() => handleTabs('tab2')}
+            >
+              <span>Gợi ý ứng viên</span> <img src="/icons/star.svg" alt="" />
+            </TabsTitle>
+          </TabsWrapper>
+
+          {activeTab === 'tab1' ? (
+            <CandidatesApplied
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              data={appliedCandidates}
+            />
+          ) : (
+            <CandidatesSuggestion
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+            />
+          )}
+        </ManageListingDetailCandidates> */}
       </ManageListingDetailContainer>
 
       {isMobile && (

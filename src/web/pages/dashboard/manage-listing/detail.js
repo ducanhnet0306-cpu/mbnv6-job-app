@@ -1,10 +1,10 @@
 import ManageListingDetail from '@/components/common/manage-listing/detail';
 import { Constant } from '@/resources';
-import { getCommonConfig } from '@/services';
+import { commonServices, getApiResp, getCommonConfig } from '@/services';
 import React from 'react';
 
-const ManageListingDetailPage = () => {
-  return <ManageListingDetail />;
+const ManageListingDetailPage = ({ citiesConfig }) => {
+  return <ManageListingDetail citiesConfig={citiesConfig} />;
 };
 
 ManageListingDetailPage.config = {
@@ -38,7 +38,8 @@ ManageListingDetailPage.getInitialProps = async () => {
 
   return {
     menuConfig: commonConfig.config,
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    citiesConfig: commonConfig.cities
   };
 };
 
