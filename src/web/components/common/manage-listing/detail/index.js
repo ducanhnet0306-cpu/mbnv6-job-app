@@ -193,7 +193,6 @@ const ManageListingDetail = () => {
             fetchAfterAction,
             updateDataTracking
           )}
-          {renderButtonsPopupClassified(detail, fetchAfterAction)}
         </ButtonsActionMobile>
       )}
     </>
