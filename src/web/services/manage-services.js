@@ -27,5 +27,8 @@ export const manageServices = {
   getTotalApplied: p =>
     privateApi(`/job/v1/classifieds/tracking`, method.post, p),
   getStatusByClassifiedId: id =>
-    privateApi(`/job/v1/classifieds/${id}/tracking`)
+    privateApi(`/job/v1/classifieds/${id}/tracking`),
+  pushClassified: p =>
+    privateApi(`/listing/v1/classifieds/${p.id}/up-now`, method.post, p),
+  buyService: p => privateApi(`/listing/v1/services/buy`, method.post, p)
 };

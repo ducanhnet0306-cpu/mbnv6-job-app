@@ -1,5 +1,9 @@
 import { Resources } from '@/resources';
-import { bodyOverflow, toastUnimplementFeature } from '@/utils/common';
+import {
+  bodyOverflow,
+  toCommas,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
@@ -10,6 +14,20 @@ import { manageServices } from '@/services/manage-services';
 import { toast } from 'react-toastify';
 import { device } from '@/styles/break-points';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { Button, ButtonVariant } from '../../form';
+import { LineGrey } from '../../jobseeker/style';
+import { userServices } from '@/services';
+import { userAction } from '@/context/actions/user-action';
+
+const keyCode = {
+  upFree: 'up_free_now',
+  upBuy: 'up_buy',
+  upHistory: 'up_history',
+  upNow: 'up_now',
+  hide: 'hide',
+  show: 'show',
+  edit: 'edit'
+};
 
 const StatusWrapper = styled.div`
   display: flex;
@@ -101,6 +119,7 @@ export const InfoClassified = ({ item }) => {
 };
 
 const ButtonWrapper = styled.div`
+  position: relative;
   width: ${props =>
     props.code === 'buy' || props.code === 'show' ? '140' : '108'}px;
   height: 40px;
@@ -117,7 +136,7 @@ const ButtonWrapper = styled.div`
   border-radius: 8px;
   cursor: pointer;
 
-  span {
+  .content {
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
@@ -140,8 +159,15 @@ const ButtonsClassified = ({
   classified,
   updateDataTracking
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
+  const [showPushClassified, setShowPushClassified] = useState(false);
 
   const handleClickButton = item => {
     if (item.code === 'hide') {
@@ -166,6 +192,8 @@ const ButtonsClassified = ({
       });
     } else if (item.code === 'show') {
       showClassified(item, classified, fetchAfterAction, updateDataTracking);
+    } else if (item.code === 'refresh') {
+      setShowPushClassified(true);
     } else {
       toastUnimplementFeature();
     }
@@ -197,7 +225,18 @@ const ButtonsClassified = ({
           width={20}
           height={20}
         />
-        <span>{item.label}</span>
+        <span className="content">{item.label}</span>
+
+        {showPushClassified && !isMobile && (
+          <RenderExpand
+            commands={item.childs}
+            classified={classified}
+            expand={showPushClassified}
+            setExpand={setShowPushClassified}
+            updateDataTracking={updateDataTracking}
+            width="240px"
+          />
+        )}
       </ButtonWrapper>
 
       {isOpenConfirmBox && (
@@ -243,19 +282,22 @@ const MenuItemWrapper = styled.div`
   border-radius: 8px;
   box-shadow: 0px 1px 8px 0px #00000014;
   background: #ffffff;
-  width: 215px;
+  width: ${props => props.width};
 `;
 
-const MenuItem = styled.div`
+const MenuItemManageButton = styled.div`
   display: flex;
   gap: 8px;
   border-bottom: 1px solid #ecedef;
   padding: 10px 16px;
   transition: all 0.25s ease-in;
+  white-space: nowrap;
 
-  span {
+  .title {
     font-size: 14px;
+    font-weight: 400;
     line-height: 21px;
+    color: #000000;
   }
 
   ${device.up.lg`
@@ -286,12 +328,18 @@ const RenderExpand = ({
   setExpand,
   expand,
   classified,
-  fetchAfterAction
+  fetchAfterAction,
+  updateDataTracking,
+  width
 }) => {
   const ref = useRef();
 
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
+  const [dataDescribe, setDataDescribe] = useState({});
+  const [activeDescribe, setActiveDescribe] = useState(false);
+  const [isBuySucceed, setIsBuySucceed] = useState(false);
+  const [activeHistory, setActiveHistory] = useState(false);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -300,40 +348,68 @@ const RenderExpand = ({
   });
 
   const handleClickButton = item => {
-    if (item.code === 'edit') {
-      window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
-    } else if (item.code === 'hide') {
-      setIsOpenConfirmBox(true);
-      setInfoConfirmBox({
-        image: '/images/alert.png',
-        title: `Bạn chắc chắn muốn ${item.label}?`,
-        onConfirm: async () => {
-          setInfoConfirmBox(defaultConfirmBox);
-          const resp = await manageServices.hideClassified(classified.id);
+    switch (item.code) {
+      case keyCode.edit:
+        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        break;
 
-          if (resp.success) {
-            toast.success(`${item.label} thành công`);
-            fetchAfterAction();
-          } else {
-            toast.error(resp.error.message);
+      case keyCode.hide:
+        setIsOpenConfirmBox(true);
+        setInfoConfirmBox({
+          image: '/images/alert.png',
+          title: `Bạn chắc chắn muốn ${item.label}?`,
+          onConfirm: async () => {
+            setInfoConfirmBox(defaultConfirmBox);
+            const resp = await manageServices.hideClassified(classified.id);
+
+            if (resp.success) {
+              toast.success(`${item.label} thành công`);
+              fetchAfterAction();
+            } else {
+              toast.error(resp.error.message);
+            }
+
+            setIsOpenConfirmBox(false);
           }
+        });
+        break;
 
-          setIsOpenConfirmBox(false);
-        }
-      });
-    } else {
-      toastUnimplementFeature();
+      case keyCode.upFree:
+      case keyCode.upNow:
+        pushClassified();
+        break;
+
+      default:
+        toastUnimplementFeature();
+        break;
+    }
+  };
+
+  const pushClassified = async () => {
+    const resp = await manageServices.pushClassified({ id: classified.id });
+
+    if (resp.success) {
+      if (resp.data.is_popup) {
+        setDataDescribe(resp.data);
+        setActiveDescribe(true);
+      } else {
+        toast.success(resp.data.message);
+        updateDataTracking(classified.id);
+      }
     }
   };
 
   return (
-    <MenuItemWrapper ref={ref}>
+    <MenuItemWrapper width={width} ref={ref}>
       {commands.map(b => (
         <>
-          <MenuItem onClick={() => handleClickButton(b)} key={b.code}>
+          <MenuItemManageButton
+            onClick={() => handleClickButton(b)}
+            key={b.code}
+          >
             <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
-            <span>{b.label}</span>
-          </MenuItem>
+            <span className="title">{b.label}</span>
+          </MenuItemManageButton>
         </>
       ))}
 
@@ -344,6 +420,33 @@ const RenderExpand = ({
           image={infoConfirmBox.image}
           title={infoConfirmBox.title}
           onConfirm={infoConfirmBox.onConfirm}
+        />
+      )}
+
+      {isBuySucceed && (
+        <PopupSucceed
+          open={isBuySucceed}
+          setOpen={setIsBuySucceed}
+          setActiveHistory={setActiveHistory}
+        />
+      )}
+
+      {activeHistory && (
+        <PopupHistory
+          open={activeHistory}
+          setOpen={setActiveHistory}
+          classified={classified}
+        />
+      )}
+
+      {activeDescribe && (
+        <PopupDescribe
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          classified={classified}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
         />
       )}
     </MenuItemWrapper>
@@ -362,7 +465,7 @@ const ButtonExpand = styled.div`
   border-radius: 8px;
 
   ${device.down.md`
-    width: 20%;
+    width: 30%;
   `}
 `;
 
@@ -558,6 +661,7 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
             expand={expand}
             classified={classified}
             fetchAfterAction={fetchAfterAction}
+            width="215px"
           />
         )}
       </ButtonExpand>
@@ -691,6 +795,286 @@ export const ConfirmBox = ({
           <img src={image} alt="" />
           <span>{title}</span>
         </BodyConfirmBoxWrapper>
+      }
+    />
+  );
+};
+
+const BodyPushClassified = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+
+  .describe,
+  .amount {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
+const Amount = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #edf8fc;
+  border-radius: 4px;
+  padding: 8px;
+
+  .amount {
+    color: #084ab9;
+    font-weight: 700;
+  }
+`;
+
+const PopupDescribe = ({
+  activeDescribe,
+  setActiveDescribe,
+  dataDescribe,
+  classified,
+  updateDataTracking,
+  setIsBuySucceed
+}) => {
+  const {
+    state: {
+      common: { isMobile }
+    },
+    dispatch
+  } = useAppContext();
+
+  const [notEnoughMoney, setNotEnoughMoney] = useState('');
+
+  const pushNow = async () => {
+    const day = new Date();
+    let hour = day.getHours();
+    let params = {
+      up_days: 1,
+      up_times: [hour + 1],
+      service_id: dataDescribe.up_service_id,
+      quantity: dataDescribe.quantity,
+      classified_id: classified.id,
+      service_date: day.toISOString().split('T')[0],
+      description: classified.title
+    };
+
+    const resp = await manageServices.buyService(params);
+
+    if (resp.success) {
+      const self = await userServices.getSelf();
+      if (self.success) {
+        dispatch({
+          type: userAction.LOGIN,
+          payload: { self: self.data }
+        });
+      }
+
+      const account = await userServices.getAccount();
+      if (account.success) {
+        dispatch({
+          type: userAction.SET_ACCOUNT,
+          payload: { account: account.data }
+        });
+      }
+
+      updateDataTracking(classified.id);
+      setIsBuySucceed(true);
+      setActiveDescribe(false);
+    } else {
+      if (resp.error.code == 'account_balance_is_not_enough') {
+        setNotEnoughMoney(resp.error.message);
+      }
+    }
+  };
+
+  const renderFooter = () => (
+    <>
+      <Button variant={ButtonVariant.solidBlue} onClick={pushNow}>
+        <span>Thanh toán</span>
+      </Button>
+    </>
+  );
+
+  return (
+    <Popup
+      open={activeDescribe}
+      onClose={() => setActiveDescribe(false)}
+      closeWhenClickOutside={false}
+      type={isMobile ? PopupType.pinBottom : PopupType.center}
+      height="540px"
+      width="480px"
+      headerConfig={{ hasClose: true }}
+      footer={renderFooter()}
+      body={
+        <BodyPushClassified>
+          <img src="" alt="" />
+          <span className="describe">{dataDescribe.description}</span>
+          <LineGrey height="1px" />
+          <Amount>
+            <span className="describe">Phí đẩy tin</span>
+            <span className="amount">{toCommas(dataDescribe.amount)} đ</span>
+          </Amount>
+        </BodyPushClassified>
+      }
+    />
+  );
+};
+
+const BodySucceedWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  padding: 10px 24px 32px 24px;
+`;
+
+const BodySucceedHeaderWrapper = styled.div`
+  display: flex;
+  justify-content: flex-end;
+`;
+
+const BodySucceedContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+`;
+
+const BodySucceedContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  .title {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
+const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
+  const handleClick = () => {
+    setOpen(false);
+    setActiveHistory(true);
+  };
+
+  return (
+    <Popup
+      open={open}
+      closeWhenClickOutside={false}
+      type={PopupType.center}
+      width="360px"
+      height="313px"
+      body={
+        <BodySucceedWrapper>
+          <BodySucceedHeaderWrapper>
+            <img
+              src="/icons/x-button.svg"
+              alt=""
+              onClick={() => setOpen(false)}
+              width={20}
+              height={20}
+            />
+          </BodySucceedHeaderWrapper>
+
+          <BodySucceedContentWrapper>
+            <BodySucceedContent>
+              <img src="/images/payment-success.png" alt="" />
+              <span className="title">Mua đẩy tin thành công</span>
+            </BodySucceedContent>
+
+            <Button
+              variant={ButtonVariant.solidBlue}
+              style={{ width: '240px' }}
+              onClick={handleClick}
+            >
+              <span>Xem lịch đẩy tin</span>
+            </Button>
+          </BodySucceedContentWrapper>
+        </BodySucceedWrapper>
+      }
+    />
+  );
+};
+
+const BodyHistoryWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  align-items: center;
+`;
+
+const BodyHistoryTabs = styled.div`
+  display: flex;
+  background-color: #ecedef;
+  width: 416px;
+  height: 53px;
+  padding: 8px;
+  border-radius: 8px;
+
+  .header {
+    width: 200px;
+    height: 37px;
+    text-align: center;
+    padding-top: 8px;
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+    border-radius: 4px;
+  }
+
+  .active {
+    box-shadow: -1px -1px 1px 0px #00000014;
+    background-color: #ffffff;
+  }
+`;
+
+const PopupHistory = ({ open, setOpen, classified }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const [activeTab, setActiveTab] = useState('tab1');
+
+  const handleTabs = tab => {
+    if (tab === 'tab1') {
+      setActiveTab('tab1');
+    } else if (tab === 'tab2') {
+      setActiveTab('tab2');
+    }
+  };
+
+  return (
+    <Popup
+      open={open}
+      onClose={() => setOpen(false)}
+      closeWhenClickOutside={false}
+      type={isMobile ? PopupType.pinBottom : PopupType.center}
+      width={isMobile ? '100vw' : '480px'}
+      height="540px"
+      headerConfig={{ title: 'Lịch đẩy tin', hasBack: true, hasClose: true }}
+      body={
+        <BodyHistoryWrapper>
+          <BodyHistoryTabs>
+            <span
+              className={`header ${activeTab === 'tab1' && 'active'}`}
+              onClick={() => handleTabs('tab1')}
+            >
+              Lịch chờ đẩy
+            </span>
+            <span
+              className={`header ${activeTab === 'tab2' && 'active'}`}
+              onClick={() => handleTabs('tab2')}
+            >
+              Lịch đã đẩy
+            </span>
+          </BodyHistoryTabs>
+        </BodyHistoryWrapper>
       }
     />
   );
