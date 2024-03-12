@@ -46,7 +46,7 @@ const DescriptionNote = styled.ul`
 `;
 
 export const InputArea = props => {
-  const { item, errors, control, watch } = props;
+  const { item, errors, control, watch, hasReviewError } = props;
 
   const [focused, setFocused] = useState(false);
 
@@ -75,7 +75,11 @@ export const InputArea = props => {
                 ))}
               </DescriptionNote>
 
-              <InputTextSub error={!!errors[item.name]} focused={focused}>
+              <InputTextSub
+                error={!!errors[item.name]}
+                focused={focused}
+                hasReviewError={hasReviewError}
+              >
                 {field.value.length}/{item.max_length}
               </InputTextSub>
 

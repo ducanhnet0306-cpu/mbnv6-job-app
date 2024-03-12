@@ -1,34 +1,165 @@
-import React from 'react';
-import { ManageListingClassifiedWrapper } from './style';
-import { Resources } from '@/resources';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { AccountNavigator } from '@/components/account/style';
+import ManageListingFilter from './filter';
+import { ManageListingContainer } from './style';
+import { manageServices } from '@/services/manage-services';
+import ManageListingList from './list';
+import Meta from '../seo/meta';
+import { Constant } from '@/resources';
 
-const ManageListingClassified = () => {
+const defaultParams = {
+  page: 1,
+  status_id: 0,
+  keyword: '',
+  service_id: 0,
+  service_ids: [],
+  subcategory_id: Constant.catId
+};
+
+const defaultLimit = 20;
+
+const ManageListingClassified = ({ filters }) => {
   const router = useRouter();
 
+  const [filterTabs, setFilterTabs] = useState([]);
+  const [params, setParams] = useState(defaultParams);
+  const [classifieds, setClassifieds] = useState([]);
+  const [keyWord, setKeyWord] = useState('');
+  const [pagination, setPagination] = useState({
+    page: 1,
+    rowPerPage: defaultLimit,
+    totalRows: 0
+  });
+
+  //-------------Effects----------------------
+  useEffect(() => {
+    getClassifiedStatistic(params);
+  }, [params.service_id, params.service_ids]);
+
+  useEffect(() => {
+    getClassifieds({ ...params, limit: defaultLimit });
+  }, [params]);
+
+  useEffect(() => {
+    let item = filterTabs.find(e => e.id === params.status_id);
+    if (item && item.total) {
+      setPagination({ ...pagination, totalRows: item.total });
+    }
+  }, [params, filterTabs]);
+
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      getClassifieds({
+        ...params,
+        limit: defaultLimit,
+        keyword: keyWord
+      });
+      getClassifiedStatistic({ ...params, keyword: keyWord });
+    }, 500);
+
+    return () => clearTimeout(debouncing);
+  }, [keyWord]);
+
+  //-------------Functions----------------------
   const onBack = () => {
     router.back();
   };
+
+  const cleanQueryString = obj => {
+    const newObj = { ...obj };
+    for (let prop in newObj) {
+      if (!newObj[prop] || newObj[prop] == 0) {
+        delete newObj[prop];
+      }
+    }
+    return newObj;
+  };
+
+  const getClassifiedStatistic = async params => {
+    const resp = await manageServices.getClassifiedStatistic(
+      cleanQueryString({ ...params, status_id: 0 })
+    );
+    if (resp.success) {
+      const arrMerge = filters.data.tabs.map(tab => {
+        const obj = resp.data.find(o => o.status_id === tab.id);
+        if (obj) {
+          return { ...tab, ...obj };
+        }
+        return { ...tab, status_id: tab.id, total: 0 };
+      });
+
+      arrMerge[0].total = arrMerge
+        .map(item => item.total)
+        .reduce((a, b) => a + b);
+
+      setFilterTabs(arrMerge);
+    } else {
+      const arrMerge = filters.data.tabs.map(tab => {
+        return { ...tab, status_id: tab.id, total: 0 };
+      });
+
+      setFilterTabs(arrMerge);
+    }
+  };
+
+  const getClassifieds = async params => {
+    const resp = await manageServices.getClassifieds(cleanQueryString(params));
+
+    if (resp.success) {
+      setClassifieds(resp.data);
+    }
+  };
+
+  const fetchAfterAction = () => {
+    const pageNum = params.page ?? 0;
+    const offset = pageNum > 1 ? (pageNum - 1) * defaultLimit : 0;
+    getClassifieds({ ...params, offset: offset, limit: defaultLimit });
+    getClassifiedStatistic({ ...params });
+  };
+
+  const onPageChange = newPage => {
+    getClassifieds({
+      ...params,
+      offset: (newPage - 1) * defaultLimit,
+      limit: defaultLimit,
+      page: newPage
+    });
+
+    setPagination({ ...pagination, page: newPage });
+
+    window.scroll(0, 0);
+  };
+
   return (
     <>
+      <Meta title="Quản lý tin" />
+
       <AccountNavigator
-        title="Quản lý tin đăng"
+        title="Quản lý tin"
         btnLeft={true}
         btnRight={() => {}}
         onPrev={onBack}
       />
 
-      <ManageListingClassifiedWrapper>
-        <img src="/images/develop-feature.png" width={360} alt="" />
-        <div className="title-wrapper">
-          <span className="title">Tính năng đang được phát triển</span>
-          <span className="sub-title">Xin lỗi vì sự bất tiện này</span>
-        </div>
-        <a href={Resources.mbnPages.manageListing} target="_blank">
-          <div className="button-classified">Xem quản lý tin ở Muaban.net</div>
-        </a>
-      </ManageListingClassifiedWrapper>
+      <ManageListingContainer>
+        <ManageListingFilter
+          tabs={filterTabs}
+          setParams={setParams}
+          params={params}
+          pagination={pagination}
+          setPagination={setPagination}
+          keyWord={keyWord}
+          setKeyWord={setKeyWord}
+        />
+
+        <ManageListingList
+          classifieds={classifieds}
+          fetchAfterAction={fetchAfterAction}
+          pagination={pagination}
+          onPageChange={onPageChange}
+        />
+      </ManageListingContainer>
     </>
   );
 };

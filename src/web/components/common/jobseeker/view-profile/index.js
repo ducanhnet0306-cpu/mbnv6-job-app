@@ -20,7 +20,7 @@ import { Button, ButtonVariant } from '../../form';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
 import Popup, { PopupType } from '../../popup';
-import { SatisfiedStatus } from '@/components/jobseeker-box/style';
+import { ProfileStatus } from '@/components/jobseeker-box/style';
 
 const ViewProfile = ({
   jobseeker,
@@ -73,7 +73,7 @@ const ViewProfile = ({
             <h3 className="full-name">{jobseeker.full_name}</h3>
             <BadgeWrapper>
               <div className="satisfied-wrapper">
-                <SatisfiedStatus jobseeker={jobseeker} />
+                <ProfileStatus jobseeker={jobseeker} />
               </div>
 
               <JobStatus

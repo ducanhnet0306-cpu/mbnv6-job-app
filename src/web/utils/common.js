@@ -434,3 +434,9 @@ const SERVICES = {
   16: { label: 'Tuyển gấp', isUrgent: true } // Special: Mua Special tặng VIPS.
 };
 export const serviceMapping = service_id => SERVICES[service_id] || {};
+
+export const VLNServices = [
+  { id: 128, name: 'Tin thường' },
+  { id: 16, name: 'Tin nổi bật' },
+  { id: 8, name: 'Tin tuyển gấp' }
+];

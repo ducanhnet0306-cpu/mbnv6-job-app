@@ -34,6 +34,7 @@ const Detail = props => {
 
   useEffect(() => {
     viewJobGA(detail);
+    classifiedServices.addTracking({ id: detail.id });
   }, [detail]);
 
   const viewJobGA = item => {

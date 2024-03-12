@@ -19,6 +19,7 @@ export const StyledInput = styled.div`
   border: 1px solid #dadcdf;
   border-radius: 4px;
   position: relative;
+  background: #fff;
   transition: all 0.2s;
 
   &[aria-invalid='true'] {
@@ -71,7 +72,7 @@ export const InputPlaceholder = styled.div`
       ? `
       left: 0;
       top: 14px;
-      background: #ffffff;
+      background: transparent;
       font-size: 12px;
       font-weight: 700;
       line-height: 18px;
@@ -122,7 +123,8 @@ export const Input = styled.input`
   width: 100%;
   height: 100%;
   border: 0px;
-  background-color: transparent;
+  border-radius: 4px;
+  background-color: #fff;
   padding-right: 40px;
   text-overflow: ellipsis;
   &:disabled {
@@ -207,6 +209,7 @@ export const InputTextSub = styled.span`
   top: 0;
   padding: 0 10px;
   background: #fff;
+  border-radius: 4px;
   font-size: 12px;
   color: #b1b3b5;
   transform: translate(14px, -12px);

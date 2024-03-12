@@ -2,6 +2,7 @@ import { device, size } from 'styles/break-points';
 import styled, { css } from 'styled-components';
 import { Fragment, createRef, useEffect, useState } from 'react';
 import { LineHR } from '@/components/common';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
@@ -233,6 +234,7 @@ const IconBack = styled.div`
 
 const InputLocationWrapper = styled.div`
   width: 100%;
+  height: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -271,15 +273,9 @@ export const Location = props => {
     }
   }, [citiesConfig]);
 
-  useEffect(() => {
-    if (checkDropdown) {
-      ref.current.focus();
-    }
-  }, [checkDropdown]);
-
   /** Function */
   const handleFocus = () => {
-    setCheckDropdown(true);
+    setCheckDropdown(!checkDropdown);
 
     if (!districtName || !activeDistrict) {
       setExpand(null);
@@ -331,19 +327,21 @@ export const Location = props => {
     setOpenDistrict(true);
   };
 
-  const handleBlur = () => {
-    setCheckDropdown(false);
-    setExpand(null);
-  };
-
   const handleBack = () => {
     setExpand(null);
     setOpenDistrict(false);
   };
 
+  useOnClickOutside(ref, () => {
+    if (checkDropdown) {
+      setCheckDropdown(false);
+      setExpand(null);
+    }
+  });
+
   return (
     <>
-      <InputLocationWrapper onFocus={handleFocus} tabIndex={1}>
+      <InputLocationWrapper onClick={handleFocus}>
         <img
           src="/icons/search-location-blue.svg"
           width={20}
@@ -361,12 +359,7 @@ export const Location = props => {
 
       {checkDropdown && (
         <>
-          <DropdownLocation
-            tabIndex={1}
-            ref={ref}
-            onFocus={() => {}}
-            onBlur={handleBlur}
-          >
+          <DropdownLocation ref={ref}>
             <Title>
               {expand !== null ? (
                 <IconBack pointer={true} onClick={handleBack}>

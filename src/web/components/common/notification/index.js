@@ -13,6 +13,7 @@ import { storage } from '@/browser/storage';
 import ModalRemoveNotify from './modal-remove';
 import { useRouter } from 'next/router';
 import Pagination from '../pagination';
+import { userAction } from '@/context/actions/user-action';
 
 const TabIds = Constant.notify.tabId;
 const Limit = 10;
@@ -21,7 +22,8 @@ const Notification = ({ setShowMenu }) => {
   const {
     state: {
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const router = useRouter();
@@ -73,10 +75,15 @@ const Notification = ({ setShowMenu }) => {
     }
   }, [authorized]);
 
+  const dispatchUnreadInbox = unread => {
+    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
+  };
+
   const getPublicInboxes = async () => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       setCommonInbox(resp.data);
+      dispatchUnreadInbox(resp.data.total);
     }
   };
 
@@ -106,6 +113,7 @@ const Notification = ({ setShowMenu }) => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success) {
       setLatestPrivateInboxes(resp.data);
+      dispatchUnreadInbox(resp.data.total_unreads);
     }
   };
 
