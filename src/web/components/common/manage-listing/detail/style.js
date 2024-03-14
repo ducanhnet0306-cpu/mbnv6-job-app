@@ -4,10 +4,17 @@ import { device } from '@/styles/break-points';
 import {
   getCandidatesLocation,
   getCoverBackgroundColor,
+  numberWithDots,
   toVnDate
 } from '@/utils/common';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { LineGrey } from '../../jobseeker/style';
+import { RowItem } from '@/components/jobseeker-box/style';
+import { WrapperNotFound } from '../style';
+import { ManageListingNotFound } from '../list/style';
+import { Button, ButtonVariant } from '../../form';
+import { FavoriteWrapper } from '../../favorite-icon/style';
+import { useMemo } from 'react';
 
 const status = [
   {
@@ -290,6 +297,14 @@ const ImageWrapper = styled.div`
       border-radius: 4px;
     }
   `}
+
+  ${({ mobile }) =>
+    mobile &&
+    css`
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+    `}
 `;
 
 const AvatarBackground = styled.div`
@@ -307,18 +322,30 @@ const AvatarBackground = styled.div`
     line-height: 42px;
     color: #ffffff;
   }
+
+  ${({ mobile }) =>
+    mobile &&
+    css`
+      width: 80px;
+    `}
 `;
 
 const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
   width: calc(100% - 80px);
   flex: 1;
 
   ${device.down.lg`
     width: calc(100% - 80px - 8px);
   `}
+
+  ${({ mobile }) =>
+    !mobile &&
+    css`
+      justify-content: flex-start;
+    `}
 `;
 
 const JobTypes = styled.div`
@@ -333,7 +360,7 @@ const JobTypes = styled.div`
   `}
 
   .icon {
-    height: 16px;
+    height: 20px;
     width: 16px;
     background: url('/icons/job-icon.svg') center no-repeat;
   }
@@ -480,6 +507,62 @@ const DateItem = styled.div`
     font-size: 12px;
     line-height: 18px;
     color: var(--gray70);
+  }
+`;
+
+const ViewJob = styled.div`
+  display: flex;
+  gap: 32px;
+
+  span {
+    width: auto;
+  }
+`;
+const CandidatesSuggestsWrapper = styled.div`
+  width: 100%;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid #ecedef;
+  border-left: 1px solid #ecedef;
+  border-right: 1px solid #ecedef;
+  cursor: pointer;
+  flex-wrap: wrap;
+
+  :nth-of-type(3) {
+    width: 200px;
+  }
+  :nth-of-type(4) {
+    width: 148px;
+  }
+
+  ${device.down.md`
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid #ecedef;
+  `}
+
+  ${({ mobile }) =>
+    mobile &&
+    css`
+      > :nth-of-type(2) {
+        padding-left: 87px;
+      }
+    `}
+`;
+
+const ContentLevel = styled.div`
+  width: 100%;
+  font-size: 14px;
+`;
+
+const InfoTop = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  button {
+    background-color: transparent;
   }
 `;
 
@@ -644,5 +727,119 @@ export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
         </StatusListWrapper> */}
       </StatusCandidates>
     </CandidatesListWrapper>
+  );
+};
+
+export const CandidatesSuggestionItem = ({
+  item,
+  citiesConfig,
+  jobConfig,
+  index,
+  isMobile,
+  onHeart,
+  heart
+}) => {
+  const name = item.full_name.trim().split(' ');
+  const firstLetter = name[name?.length - 1].charAt(0);
+  const bgColor = getCoverBackgroundColor(item.user_id);
+
+  const getJobNames = (job_types = []) =>
+    job_types.map(id => getJobName(id)).join(', ');
+
+  const getJobName = id => jobConfig.job_types.find(i => i.id === id)?.name;
+
+  const education = id => jobConfig.education.find(i => i.id === id)?.name;
+  const experience = id => jobConfig.experience.find(i => i.id === id)?.name;
+
+  return (
+    <CandidatesSuggestsWrapper key={index} mobile={isMobile}>
+      <CandidatesInfoWrapper>
+        <ImageWrapper mobile={isMobile}>
+          {item.avatar ? (
+            <img className="avatar" src={item.avatar} alt="avatar" />
+          ) : (
+            <AvatarBackground bgColor={bgColor} mobile={isMobile}>
+              <span>{firstLetter.toUpperCase()}</span>
+            </AvatarBackground>
+          )}
+
+          {item?.is_satisfied && (
+            <GoodCandidateBadge>
+              <img src="/icons/good-candidate.svg" alt="" />
+              <span className="name">Hồ sơ tốt</span>
+            </GoodCandidateBadge>
+          )}
+        </ImageWrapper>
+
+        <CandidateInfo mobile={isMobile}>
+          <InfoTop>
+            <FullName>{item.full_name}</FullName>
+            <button onClick={onHeart}>
+              <img
+                src={
+                  index === heart.index && heart?.isHeart
+                    ? '/icons/heart-red.svg'
+                    : '/icons/heart-outline.svg'
+                }
+                width="15px"
+                height="16px"
+                alt="favorite"
+              />
+            </button>
+          </InfoTop>
+          <Badge item={item} />
+
+          <ViewJob>
+            <DateItem>
+              <span className="icon"></span>
+              <span className="title">{toVnDate(item?.changed_at)}</span>
+            </DateItem>
+            <RowItem>
+              <img alt="" src="/icons/eye-fill.svg" width={16} height={16} />
+              <span className="title">
+                {numberWithDots(item.view || 0)} lượt xem
+              </span>
+            </RowItem>
+          </ViewJob>
+          {isMobile && (
+            <JobTypesCandidates
+              item={item}
+              getJobNames={getJobNames}
+              line={3}
+              height={!isMobile ? 63 : 40}
+            />
+          )}
+        </CandidateInfo>
+      </CandidatesInfoWrapper>
+
+      {!isMobile && (
+        <JobTypesCandidates
+          item={item}
+          getJobNames={getJobNames}
+          line={3}
+          height={!isMobile ? 63 : 40}
+        />
+      )}
+      {!isMobile && (
+        <>
+          <ContentLevel>{experience(item?.experience)}</ContentLevel>
+          <ContentLevel>{education(item?.education)}</ContentLevel>
+        </>
+      )}
+    </CandidatesSuggestsWrapper>
+  );
+};
+
+export const ContentNotFound = ({ onClick, isMobile }) => {
+  return (
+    <>
+      <WrapperNotFound isMobile={isMobile}>
+        <ManageListingNotFound />
+
+        <Button variant={ButtonVariant.outline} onClick={onClick}>
+          <span>Tìm kiếm hồ sơ phù hợp</span>
+        </Button>
+      </WrapperNotFound>
+    </>
   );
 };
