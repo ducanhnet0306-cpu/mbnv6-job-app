@@ -6,7 +6,7 @@ const data = {
   descriptions:
     'Tin đăng sẽ tự động được đẩy lên vị trí đầu tiên của trang trong các khung giờ có lượt truy cập cao nhất ',
   max_up_days: 5,
-  service_end: '2024-03-16T10:25:13.389369+07:00',
+  service_end: '2024-03-18T10:25:13.389369+07:00',
   service_id: 16,
   service_prices: [
     {

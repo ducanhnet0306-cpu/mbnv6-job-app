@@ -1,6 +1,7 @@
 import { Resources } from '@/resources';
 import {
   bodyOverflow,
+  formatDate,
   toCommas,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -490,6 +491,7 @@ const RenderExpand = ({
           open={activePushAuto}
           setOpen={setActivePushAuto}
           classified={classified}
+          updateDataTracking={updateDataTracking}
         />
       )}
     </MenuItemWrapper>
@@ -1289,51 +1291,75 @@ const LineGrey = styled.div`
 `;
 
 const PushHistory = ({ data }) => {
-  if (data?.length === 0) {
-    return (
-      <NotfoundWrapper>
-        <img src="/images/notfound.png" alt="" width={165} height={165} />
-        <span className="content_error">Không có lượt đẩy tin</span>
-        <span className="notify">* Lịch sử chỉ ghi nhận 30 ngày gần nhất</span>
-      </NotfoundWrapper>
-    );
-  }
   return (
     <>
-      <BodyHistoryContent>
-        <span>Thời gian</span>
-        <span>Ngày</span>
-      </BodyHistoryContent>
+      {!data || data?.length === 0 ? (
+        <NotfoundWrapper>
+          <img src="/images/notfound.png" alt="" width={165} height={165} />
+          <span className="content_error">Không có lượt đẩy tin</span>
+          <span className="notify">
+            * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+          </span>
+        </NotfoundWrapper>
+      ) : (
+        <>
+          <BodyHistoryContent>
+            <span>Thời gian</span>
+            <span>Ngày</span>
+          </BodyHistoryContent>
 
-      {data &&
-        data.map((item, index) => (
-          <Fragment key={index}>
-            <LineGrey height="1px" width="calc(100% - 44px)" />
-            <BodyHistoryContent>
-              <span>{item.up_time}</span>
-              <span>{item.up_date}</span>
-            </BodyHistoryContent>
-          </Fragment>
-        ))}
+          {data &&
+            data.map((item, index) => (
+              <Fragment key={index}>
+                <LineGrey height="1px" width="calc(100% - 44px)" />
+                <BodyHistoryContent>
+                  <span>{item.up_time}</span>
+                  <span>{item.up_date}</span>
+                </BodyHistoryContent>
+              </Fragment>
+            ))}
+        </>
+      )}
     </>
   );
 };
 
-const PopupPushAuto = ({ open, setOpen, classified }) => {
+const PopupPushAuto = ({ open, setOpen, classified, updateDataTracking }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  // const MAX_COUNT = options.length;
   const [countDays, setCountDays] = useState(1);
+  const [quantity, setQuantity] = useState(0);
   const [option, setOption] = useState({});
+  const [upOptions, setUpOptions] = useState([]);
+  const [upQuantity, setUpQuantity] = useState(0);
+  const [totalPush, setTotalPush] = useState(0);
+  const [upTimes, setUpTimes] = useState([]);
 
   //----------------Effects-------------------
   useEffect(() => {
     getOptions();
   }, []);
+
+  useEffect(() => {
+    getUpOptions();
+  }, [option]);
+
+  useEffect(() => {
+    const upTimes = generateUpTimes(quantity, countDays, option.service_end);
+
+    let upQuantity = 0;
+    upTimes.forEach(upTime => {
+      upQuantity += upTime.length;
+    });
+
+    setUpQuantity(upQuantity);
+    setTotalPush(countDays * quantity);
+    setUpTimes(upTimes);
+  }, [countDays, quantity]);
 
   //----------------Functions-------------------
   const onMinus = () => {
@@ -1344,39 +1370,74 @@ const PopupPushAuto = ({ open, setOpen, classified }) => {
     setCountDays(prev => prev + 1);
   };
 
-  console.log('option', option);
-
-  const calcMaxUpCount = (serviceEnd, maxUpDays) => {
-    const upAt = new Date().getHours();
-    let totalUpCount = 0;
-
-    for (let i = 1; i <= maxUpDays; i++) {
-      // Ngày bắt đầu.
-      if (i === 1) {
-        totalUpCount += calcAvailableUpTimes(upAt, 24, upAt);
-      }
-      // Ngày hết hạn dịch vụ.
-      else if (i === maxUpDays) {
-        totalUpCount += calcAvailableUpTimes(0, serviceEnd.getHours(), 0);
-      } else {
-        // Các ngày còn lại đc phép up tối đa khung giờ.
-        totalUpCount += MAX_COUNT;
-      }
-    }
-
-    return totalUpCount;
+  const getBeginOfDay = date => {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
   };
 
-  const calcAvailableUpTimes = (startHour, endHour, upAt) => {
-    let count = 0;
+  const getAvailableUpTimes = (startHour, endHour, upAt) => {
+    const times = [];
 
-    for (const hour of options) {
+    for (const hour of upOptions) {
       if (startHour < hour - 1 && hour < endHour && upAt < hour - 1) {
-        count++;
+        times.push(hour);
       }
     }
 
-    return count;
+    return times;
+  };
+
+  function getRandomInt(max) {
+    return Math.floor(Math.random() * max);
+  }
+
+  const generateUpTimePerDay = (upCount, availableTimes) => {
+    let times = [];
+    if (upCount >= availableTimes.length) {
+      times = [...availableTimes];
+    } else {
+      const temp = [...availableTimes];
+      for (let count = 0; count < upCount && temp.length > 0; count++) {
+        const randomIndex = getRandomInt(temp.length);
+        times.push(temp[randomIndex]);
+        temp.splice(randomIndex, 1);
+      }
+    }
+
+    return times;
+  };
+
+  const generateUpTimes = (upsPerDay, upDays, serviceEnd) => {
+    const upTimes = [];
+    const upAt = new Date().getHours();
+    const endDate = new Date(serviceEnd);
+
+    let availableTimes = [];
+
+    let day = new Date();
+    const now = new Date();
+    let dayCount = 1;
+    while (
+      getBeginOfDay(day) <= getBeginOfDay(serviceEnd) &&
+      dayCount <= upDays
+    ) {
+      const isFirstDay = getBeginOfDay(now) === getBeginOfDay(day);
+      const isEndOfService = getBeginOfDay(day) === getBeginOfDay(serviceEnd);
+      if (isEndOfService) {
+        availableTimes = getAvailableUpTimes(0, endDate.getHours(), 0);
+      } else if (isFirstDay) {
+        availableTimes = getAvailableUpTimes(upAt, 24, upAt);
+      } else {
+        // Các ngày còn lại đc phép up tối đa khung giờ.
+        availableTimes = [...upOptions];
+      }
+      upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes));
+      day.setDate(day.getDate() + 1);
+      dayCount++;
+    }
+
+    return upTimes;
   };
 
   const getOptions = async () => {
@@ -1387,36 +1448,53 @@ const PopupPushAuto = ({ open, setOpen, classified }) => {
     }
   };
 
+  const getUpOptions = () => {
+    if (option) {
+      const arr = [];
+      option.up_options?.map(e => arr.push(e.id));
+      setUpOptions(arr);
+    }
+  };
+
   const renderFooter = () => (
     <Button variant={ButtonVariant.solidBlue}>
       <span>Thanh toán</span>
     </Button>
   );
 
-  return (
-    <Popup
-      open={open}
-      onClose={() => setOpen(false)}
-      scrollBody={true}
-      closeWhenClickOutside={false}
-      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
-      width="480px"
-      height={isMobile ? '610px' : '540px'}
-      headerConfig={{ hasClose: true }}
-      footer={renderFooter()}
-      body={
-        <PushAuto
-          classified={classified}
-          option={option}
-          setOption={setOption}
-          onMinus={onMinus}
-          onPlus={onPlus}
-          countDays={countDays}
-          setCountDays={setCountDays}
-        />
-      }
-    />
-  );
+  if (option.max_up_days > 0) {
+    return (
+      <Popup
+        open={open}
+        onClose={() => setOpen(false)}
+        scrollBody={true}
+        closeWhenClickOutside={false}
+        type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+        width="480px"
+        height={isMobile ? '610px' : '540px'}
+        headerConfig={{ hasClose: true }}
+        footer={renderFooter()}
+        body={
+          <PushAuto
+            classified={classified}
+            option={option}
+            setOption={setOption}
+            onMinus={onMinus}
+            onPlus={onPlus}
+            countDays={countDays}
+            setCountDays={setCountDays}
+            quantity={quantity}
+            setQuantity={setQuantity}
+            upQuantity={upQuantity}
+            updateDataTracking={updateDataTracking}
+            totalPush={totalPush}
+            upTimes={upTimes}
+            getRandomInt={getRandomInt}
+          />
+        }
+      />
+    );
+  }
 };
 
 const PushAutoWrapper = styled.div`
@@ -1487,7 +1565,71 @@ const NumberWrapper = styled.div`
 
 const ShowPushClassified = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 4px;
+
+  .show-title {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #b1b3b5;
+  }
+
+  .active {
+    color: #000000;
+  }
+`;
+
+const AmountWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #edf8fc;
+  border-radius: 4px;
+  padding: 8px;
+  width: 100%;
+`;
+
+const AMountItem = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .amount {
+    font-family: Arial;
+    font-size: 13px;
+    line-height: 20px;
+    color: #64646d;
+  }
+
+  .amount-total-title,
+  .amount-total {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .amount-total {
+    font-weight: 700;
+    color: #084ab9;
+  }
+`;
+
+const TotalUpWrapper = styled.div`
+  font-family: Arial;
+  font-size: 14px;
+  line-height: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+const Notify = styled.div`
+  font-family: Arial;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 18px;
+  color: #808089;
 `;
 
 const PushAuto = ({
@@ -1497,15 +1639,31 @@ const PushAuto = ({
   onMinus,
   onPlus,
   countDays,
-  setCountDays
+  setCountDays,
+  quantity,
+  setQuantity,
+  upQuantity,
+  updateDataTracking,
+  totalPush,
+  upTimes,
+  getRandomInt
 }) => {
   const [selected, setSelected] = useState(0);
+  const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
 
   const onSelected = item => {
     setSelected(item);
+    setQuantity(item);
 
     if (selected === item) {
       setSelected(0);
+      setQuantity(0);
+    }
+  };
+
+  const handleOpenPushHistoryExpected = () => {
+    if (quantity > 0 && countDays > 0) {
+      setOpenPushHistoryExpected(true);
     }
   };
 
@@ -1536,7 +1694,7 @@ const PushAuto = ({
       <TurnPushWrapper>
         <span className="tooltip">Chọn số ngày đẩy tin:</span>
         <CalculateDayWrapper>
-          {countDays < 1 ? (
+          {countDays <= 1 ? (
             <img src="/icons/minus-disabled.png" alt="" />
           ) : (
             <img src="/icons/minus.png" alt="" onClick={onMinus} />
@@ -1552,13 +1710,156 @@ const PushAuto = ({
         </CalculateDayWrapper>
       </TurnPushWrapper>
 
-      <ShowPushClassified>
-        <span className="show-title">Xem lịch đẩy tin của bạn</span>
-        <img />
+      {quantity > 0 && (
+        <TotalUpWrapper>
+          <span>
+            Tổng số lượt đẩy: <b>{upQuantity} lượt</b>
+          </span>
+
+          {upQuantity < totalPush && (
+            <Notify>
+              *Số lượt đẩy tin tự động giảm do thời điểm mua dịch vụ nằm sau các
+              khung giờ đẩy mặc định của hệ thống.
+            </Notify>
+          )}
+        </TotalUpWrapper>
+      )}
+
+      <ShowPushClassified onClick={handleOpenPushHistoryExpected}>
+        <span
+          className={`show-title ${countDays > 0 && quantity > 0 && 'active'}`}
+        >
+          Xem lịch đẩy tin của bạn
+        </span>
+        {countDays > 0 && quantity > 0 ? (
+          <img src="/icons/quick-view-black.svg" alt="" />
+        ) : (
+          <img src="/icons/quick-view-disable.svg" alt="" />
+        )}
       </ShowPushClassified>
 
       <LineGrey height="1px" />
+
+      <AmountWrapper>
+        <AMountItem>
+          <span className="amount">Phí đẩy tin</span>
+          <span className="amount">{toCommas('20000')} đ</span>
+        </AMountItem>
+
+        <AMountItem>
+          <span className="amount-total-title">Thành tiền</span>
+          <span className="amount-total">{toCommas('200000')} đ</span>
+        </AMountItem>
+      </AmountWrapper>
+
+      {openPushHistoryExpected && (
+        <PushHistoryExpected
+          open={openPushHistoryExpected}
+          setOpen={setOpenPushHistoryExpected}
+          upTimes={upTimes}
+          getRandomInt={getRandomInt}
+        />
+      )}
     </PushAutoWrapper>
+  );
+};
+
+const BodyHistoryExpectedContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 32px;
+`;
+
+const BodyHistoryExpectedContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px;
+`;
+
+const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  // function getRandomInt(max) {
+  //   return Math.floor(Math.random() * max);
+  // }
+
+  const getMinutes = minute => {
+    if (minute < 10) {
+      return '0' + minute;
+    } else {
+      return minute;
+    }
+  };
+
+  const getNextDate = day => {
+    return new Date().getTime() + parseInt(day) * 24 * 60 * 60 * 1000;
+  };
+
+  useEffect(() => {
+    if (getRandomInt(59) < 10) {
+      console.log('getRandomInt(59)', getRandomInt(59));
+    }
+  }, []);
+
+  return (
+    <Popup
+      open={open}
+      onClose={() => setOpen(false)}
+      closeWhenClickOutside={false}
+      scrollBody={true}
+      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+      height={isMobile ? '610px' : '540px'}
+      width="480px"
+      headerConfig={{
+        title: 'Lịch đẩy tin',
+        hasClose: true
+      }}
+      body={
+        <BodyHistoryExpectedContentWrapper>
+          <BodyHistoryContent>
+            <span>
+              Đây là lịch đẩy tin dự tính, lịch đẩy chính xác sẽ được cập nhật
+              khi bạn mua dịch vụ
+            </span>
+          </BodyHistoryContent>
+          <BodyHistoryExpectedContent>
+            <BodyHistoryContent>
+              <span>Thời gian</span>
+              <span>Ngày</span>
+            </BodyHistoryContent>
+
+            {upTimes.map((upTime, index) => (
+              <Fragment key={index}>
+                {upTime.map(item => (
+                  <Fragment key={item}>
+                    {upTime.length > 0 && (
+                      <>
+                        <LineGrey height="1px" width="calc(100% - 44px)" />
+                        <BodyHistoryContent>
+                          <span>
+                            {item - 1 < 10 ? `0${item - 1}` : item - 1}:
+                            {getMinutes(getRandomInt(59))}
+                          </span>
+                          <span>
+                            {formatDate(getNextDate(index), 'dd/MM/yyyy')}
+                          </span>
+                        </BodyHistoryContent>
+                      </>
+                    )}
+                  </Fragment>
+                ))}
+              </Fragment>
+            ))}
+          </BodyHistoryExpectedContent>
+        </BodyHistoryExpectedContentWrapper>
+      }
+    />
   );
 };
 
