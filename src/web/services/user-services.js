@@ -27,6 +27,5 @@ export const userServices = {
   checkRegisterKey: p =>
     privateApi(`/identity/v1/recruiter_agent/register?register_key=${p}`),
   chatRoomRequest: p =>
-    privateApi(`/identity/v1/users/chat-room-request`, method.post, p),
-  getAccount: () => privateApi('/identity/v1/users/account')
+    privateApi(`/identity/v1/users/chat-room-request`, method.post, p)
 };
