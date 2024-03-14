@@ -5,7 +5,7 @@ import {
   toastUnimplementFeature
 } from '@/utils/common';
 import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Constant } from '@/resources';
 import Popup, { PopupType } from '../../popup';
@@ -15,7 +15,6 @@ import { toast } from 'react-toastify';
 import { device } from '@/styles/break-points';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { Button, ButtonVariant } from '../../form';
-import { LineGrey } from '../../jobseeker/style';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 
@@ -168,6 +167,7 @@ const ButtonsClassified = ({
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [showPushClassified, setShowPushClassified] = useState(false);
+  const [commands, setCommands] = useState(item.childs);
 
   const handleClickButton = item => {
     if (item.code === 'hide') {
@@ -229,7 +229,8 @@ const ButtonsClassified = ({
 
         {showPushClassified && !isMobile && (
           <RenderExpand
-            commands={item.childs}
+            commands={commands}
+            setCommands={setCommands}
             classified={classified}
             expand={showPushClassified}
             setExpand={setShowPushClassified}
@@ -238,6 +239,18 @@ const ButtonsClassified = ({
           />
         )}
       </ButtonWrapper>
+
+      {showPushClassified && isMobile && (
+        <RenderExpandMobile
+          commands={commands}
+          setCommands={setCommands}
+          classified={classified}
+          expand={showPushClassified}
+          setExpand={setShowPushClassified}
+          updateDataTracking={updateDataTracking}
+          width="240px"
+        />
+      )}
 
       {isOpenConfirmBox && (
         <ConfirmBox
@@ -325,6 +338,7 @@ const defaultConfirmBox = {
 
 const RenderExpand = ({
   commands,
+  setCommands,
   setExpand,
   expand,
   classified,
@@ -340,6 +354,7 @@ const RenderExpand = ({
   const [activeDescribe, setActiveDescribe] = useState(false);
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
+  const [activePushAuto, setActivePushAuto] = useState(false);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -379,6 +394,14 @@ const RenderExpand = ({
         pushClassified();
         break;
 
+      case keyCode.upHistory:
+        setActiveHistory(true);
+        break;
+
+      case keyCode.upBuy:
+        setActivePushAuto(true);
+        break;
+
       default:
         toastUnimplementFeature();
         break;
@@ -395,6 +418,18 @@ const RenderExpand = ({
       } else {
         toast.success(resp.data.message);
         updateDataTracking(classified.id);
+        let temp = [...commands];
+        let newList = temp.filter(e => e.code !== 'up_free_now');
+        newList.unshift({
+          code: 'up_now',
+          disabled: false,
+          inline: false,
+          label: 'Đẩy tin ngay',
+          popup: false
+        });
+        setCommands(newList);
+
+        setExpand(false);
       }
     }
   };
@@ -447,6 +482,14 @@ const RenderExpand = ({
           classified={classified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+        />
+      )}
+
+      {activePushAuto && (
+        <PopupPushAuto
+          open={activePushAuto}
+          setOpen={setActivePushAuto}
+          classified={classified}
         />
       )}
     </MenuItemWrapper>
@@ -554,50 +597,91 @@ const ButtonClose = styled.div`
 
 const RenderExpandMobile = ({
   commands,
+  setCommands,
   expand,
   setExpand,
   classified,
-  fetchAfterAction
+  fetchAfterAction,
+  updateDataTracking
 }) => {
   const ref = useRef();
 
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-
-  useOnClickOutside(ref, () => {
-    if (expand && !isOpenConfirmBox) {
-      onCloseExpand();
-    }
-  });
+  const [dataDescribe, setDataDescribe] = useState({});
+  const [activeDescribe, setActiveDescribe] = useState(false);
+  const [isBuySucceed, setIsBuySucceed] = useState(false);
+  const [activeHistory, setActiveHistory] = useState(false);
 
   useEffect(() => {
     bodyOverflow(expand);
   }, [expand]);
 
   const handleClickButton = item => {
-    if (item.code === 'edit') {
-      window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
-    } else if (item.code === 'hide') {
-      setIsOpenConfirmBox(true);
-      setInfoConfirmBox({
-        image: '/images/alert.png',
-        title: `Bạn chắc chắn muốn ${item.label}?`,
-        onConfirm: async () => {
-          setInfoConfirmBox(defaultConfirmBox);
-          const resp = await manageServices.hideClassified(classified.id);
+    switch (item.code) {
+      case keyCode.edit:
+        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        break;
 
-          if (resp.success) {
-            toast.success(`${item.label} thành công`);
-            fetchAfterAction();
-          } else {
-            toast.error(resp.error.message);
+      case keyCode.hide:
+        setIsOpenConfirmBox(true);
+        setInfoConfirmBox({
+          image: '/images/alert.png',
+          title: `Bạn chắc chắn muốn ${item.label}?`,
+          onConfirm: async () => {
+            setInfoConfirmBox(defaultConfirmBox);
+            const resp = await manageServices.hideClassified(classified.id);
+
+            if (resp.success) {
+              toast.success(`${item.label} thành công`);
+              fetchAfterAction();
+            } else {
+              toast.error(resp.error.message);
+            }
+
+            setIsOpenConfirmBox(false);
           }
+        });
+        break;
 
-          setIsOpenConfirmBox(false);
-        }
-      });
-    } else {
-      toastUnimplementFeature();
+      case keyCode.upFree:
+      case keyCode.upNow:
+        pushClassified();
+        break;
+
+      case keyCode.upHistory:
+        setActiveHistory(true);
+        break;
+
+      default:
+        toastUnimplementFeature();
+        break;
+    }
+  };
+
+  const pushClassified = async () => {
+    const resp = await manageServices.pushClassified({ id: classified.id });
+
+    if (resp.success) {
+      if (resp.data.is_popup) {
+        setDataDescribe(resp.data);
+        setActiveDescribe(true);
+      } else {
+        toast.success(resp.data.message);
+        updateDataTracking(classified.id);
+        let temp = [...commands];
+        let newList = temp.filter(e => e.code !== 'up_free_now');
+        newList.unshift({
+          code: 'up_now',
+          disabled: false,
+          inline: false,
+          label: 'Đẩy tin ngay',
+          popup: false
+        });
+        setCommands(newList);
+
+        setExpand(false);
+      }
     }
   };
 
@@ -635,6 +719,33 @@ const RenderExpandMobile = ({
           image={infoConfirmBox.image}
           title={infoConfirmBox.title}
           onConfirm={infoConfirmBox.onConfirm}
+        />
+      )}
+
+      {isBuySucceed && (
+        <PopupSucceed
+          open={isBuySucceed}
+          setOpen={setIsBuySucceed}
+          setActiveHistory={setActiveHistory}
+        />
+      )}
+
+      {activeHistory && (
+        <PopupHistory
+          open={activeHistory}
+          setOpen={setActiveHistory}
+          classified={classified}
+        />
+      )}
+
+      {activeDescribe && (
+        <PopupDescribe
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          classified={classified}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
         />
       )}
     </>
@@ -903,14 +1014,14 @@ const PopupDescribe = ({
       open={activeDescribe}
       onClose={() => setActiveDescribe(false)}
       closeWhenClickOutside={false}
-      type={isMobile ? PopupType.pinBottom : PopupType.center}
-      height="540px"
+      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+      height={isMobile ? '610px' : '540px'}
       width="480px"
       headerConfig={{ hasClose: true }}
       footer={renderFooter()}
       body={
         <BodyPushClassified>
-          <img src="" alt="" />
+          <img src="" alt="" width={328} height={292} />
           <span className="describe">{dataDescribe.description}</span>
           <LineGrey height="1px" />
           <Amount>
@@ -955,6 +1066,12 @@ const BodySucceedContent = styled.div`
   }
 `;
 
+const PopupWrapper = styled.div`
+  .modal-content {
+    margin: 0 8px;
+  }
+`;
+
 const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
   const handleClick = () => {
     setOpen(false);
@@ -962,55 +1079,60 @@ const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
   };
 
   return (
-    <Popup
-      open={open}
-      closeWhenClickOutside={false}
-      type={PopupType.center}
-      width="360px"
-      height="313px"
-      body={
-        <BodySucceedWrapper>
-          <BodySucceedHeaderWrapper>
-            <img
-              src="/icons/x-button.svg"
-              alt=""
-              onClick={() => setOpen(false)}
-              width={20}
-              height={20}
-            />
-          </BodySucceedHeaderWrapper>
+    <PopupWrapper>
+      <Popup
+        open={open}
+        closeWhenClickOutside={false}
+        type={PopupType.center}
+        width="360px"
+        height="313px"
+        body={
+          <BodySucceedWrapper>
+            <BodySucceedHeaderWrapper>
+              <img
+                src="/icons/x-button.svg"
+                alt=""
+                onClick={() => setOpen(false)}
+                width={20}
+                height={20}
+              />
+            </BodySucceedHeaderWrapper>
 
-          <BodySucceedContentWrapper>
-            <BodySucceedContent>
-              <img src="/images/payment-success.png" alt="" />
-              <span className="title">Mua đẩy tin thành công</span>
-            </BodySucceedContent>
+            <BodySucceedContentWrapper>
+              <BodySucceedContent>
+                <img src="/images/payment-success.png" alt="" />
+                <span className="title">Mua đẩy tin thành công</span>
+              </BodySucceedContent>
 
-            <Button
-              variant={ButtonVariant.solidBlue}
-              style={{ width: '240px' }}
-              onClick={handleClick}
-            >
-              <span>Xem lịch đẩy tin</span>
-            </Button>
-          </BodySucceedContentWrapper>
-        </BodySucceedWrapper>
-      }
-    />
+              <Button
+                variant={ButtonVariant.solidBlue}
+                style={{ width: '240px' }}
+                onClick={handleClick}
+              >
+                <span>Xem lịch đẩy tin</span>
+              </Button>
+            </BodySucceedContentWrapper>
+          </BodySucceedWrapper>
+        }
+      />
+    </PopupWrapper>
   );
 };
 
 const BodyHistoryWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  padding-top: 16px;
-  align-items: center;
+  padding: 16px 32px;
+  gap: 16px;
+
+  ${device.down.md`
+    padding: 16px;
+  `}
 `;
 
 const BodyHistoryTabs = styled.div`
   display: flex;
   background-color: #ecedef;
-  width: 416px;
   height: 53px;
   padding: 8px;
   border-radius: 8px;
@@ -1030,6 +1152,37 @@ const BodyHistoryTabs = styled.div`
     box-shadow: -1px -1px 1px 0px #00000014;
     background-color: #ffffff;
   }
+
+  ${device.down.md`
+    height: 41px;
+    padding: 6px;
+
+    .header {
+      width: 158px;
+      height: 29px;
+      padding-top: 4px;
+      font-weight: 700;
+    }
+  `}
+`;
+
+const BodyHistoryContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+`;
+
+const BodyHistoryContent = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  span {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
 `;
 
 const PopupHistory = ({ open, setOpen, classified }) => {
@@ -1040,7 +1193,14 @@ const PopupHistory = ({ open, setOpen, classified }) => {
   } = useAppContext();
 
   const [activeTab, setActiveTab] = useState('tab1');
+  const [data, setData] = useState({});
 
+  //--------------------Effects---------------------
+  useEffect(() => {
+    getHistoryData();
+  }, []);
+
+  //--------------------Functions---------------------
   const handleTabs = tab => {
     if (tab === 'tab1') {
       setActiveTab('tab1');
@@ -1049,15 +1209,29 @@ const PopupHistory = ({ open, setOpen, classified }) => {
     }
   };
 
+  const getHistoryData = async () => {
+    const resp = await manageServices.getHistoryPush({ id: classified.id });
+
+    if (resp.success) {
+      setData(resp.data);
+    }
+  };
+
   return (
     <Popup
       open={open}
       onClose={() => setOpen(false)}
       closeWhenClickOutside={false}
-      type={isMobile ? PopupType.pinBottom : PopupType.center}
-      width={isMobile ? '100vw' : '480px'}
-      height="540px"
-      headerConfig={{ title: 'Lịch đẩy tin', hasBack: true, hasClose: true }}
+      scrollBody={true}
+      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+      height={isMobile ? '610px' : '540px'}
+      width="480px"
+      headerConfig={{
+        title: 'Lịch đẩy tin',
+        hasBack: true,
+        hasClose: true,
+        onBack: () => setOpen(false)
+      }}
       body={
         <BodyHistoryWrapper>
           <BodyHistoryTabs>
@@ -1074,9 +1248,317 @@ const PopupHistory = ({ open, setOpen, classified }) => {
               Lịch đã đẩy
             </span>
           </BodyHistoryTabs>
+
+          <BodyHistoryContentWrapper>
+            {activeTab === 'tab1' ? (
+              <PushHistory data={data.waiting} />
+            ) : (
+              <PushHistory data={data.completed} />
+            )}
+          </BodyHistoryContentWrapper>
         </BodyHistoryWrapper>
       }
     />
+  );
+};
+
+const NotfoundWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  .content_error,
+  .notify {
+    font-family: Arial;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .notify {
+    color: #64646d;
+  }
+`;
+
+const LineGrey = styled.div`
+  width: ${props => (props.width ? props.width : '100%')};
+  height: ${props => props.height};
+  background-color: #ecedef;
+  margin: 0 auto;
+`;
+
+const PushHistory = ({ data }) => {
+  if (data?.length === 0) {
+    return (
+      <NotfoundWrapper>
+        <img src="/images/notfound.png" alt="" width={165} height={165} />
+        <span className="content_error">Không có lượt đẩy tin</span>
+        <span className="notify">* Lịch sử chỉ ghi nhận 30 ngày gần nhất</span>
+      </NotfoundWrapper>
+    );
+  }
+  return (
+    <>
+      <BodyHistoryContent>
+        <span>Thời gian</span>
+        <span>Ngày</span>
+      </BodyHistoryContent>
+
+      {data &&
+        data.map((item, index) => (
+          <Fragment key={index}>
+            <LineGrey height="1px" width="calc(100% - 44px)" />
+            <BodyHistoryContent>
+              <span>{item.up_time}</span>
+              <span>{item.up_date}</span>
+            </BodyHistoryContent>
+          </Fragment>
+        ))}
+    </>
+  );
+};
+
+const PopupPushAuto = ({ open, setOpen, classified }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  // const MAX_COUNT = options.length;
+  const [countDays, setCountDays] = useState(1);
+  const [option, setOption] = useState({});
+
+  //----------------Effects-------------------
+  useEffect(() => {
+    getOptions();
+  }, []);
+
+  //----------------Functions-------------------
+  const onMinus = () => {
+    setCountDays(prev => prev - 1);
+  };
+
+  const onPlus = () => {
+    setCountDays(prev => prev + 1);
+  };
+
+  console.log('option', option);
+
+  const calcMaxUpCount = (serviceEnd, maxUpDays) => {
+    const upAt = new Date().getHours();
+    let totalUpCount = 0;
+
+    for (let i = 1; i <= maxUpDays; i++) {
+      // Ngày bắt đầu.
+      if (i === 1) {
+        totalUpCount += calcAvailableUpTimes(upAt, 24, upAt);
+      }
+      // Ngày hết hạn dịch vụ.
+      else if (i === maxUpDays) {
+        totalUpCount += calcAvailableUpTimes(0, serviceEnd.getHours(), 0);
+      } else {
+        // Các ngày còn lại đc phép up tối đa khung giờ.
+        totalUpCount += MAX_COUNT;
+      }
+    }
+
+    return totalUpCount;
+  };
+
+  const calcAvailableUpTimes = (startHour, endHour, upAt) => {
+    let count = 0;
+
+    for (const hour of options) {
+      if (startHour < hour - 1 && hour < endHour && upAt < hour - 1) {
+        count++;
+      }
+    }
+
+    return count;
+  };
+
+  const getOptions = async () => {
+    const resp = await manageServices.getOptionPush({ id: classified.id });
+
+    if (resp.success) {
+      setOption(resp.data);
+    }
+  };
+
+  const renderFooter = () => (
+    <Button variant={ButtonVariant.solidBlue}>
+      <span>Thanh toán</span>
+    </Button>
+  );
+
+  return (
+    <Popup
+      open={open}
+      onClose={() => setOpen(false)}
+      scrollBody={true}
+      closeWhenClickOutside={false}
+      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+      width="480px"
+      height={isMobile ? '610px' : '540px'}
+      headerConfig={{ hasClose: true }}
+      footer={renderFooter()}
+      body={
+        <PushAuto
+          classified={classified}
+          option={option}
+          setOption={setOption}
+          onMinus={onMinus}
+          onPlus={onPlus}
+          countDays={countDays}
+          setCountDays={setCountDays}
+        />
+      }
+    />
+  );
+};
+
+const PushAutoWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+
+  .tooltip {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .image_push_auto {
+    margin: 0 auto;
+  }
+`;
+
+const TurnPushWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const TurnPush = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+`;
+
+const TurnPushItem = styled.div`
+  width: 100%;
+  height: 50px;
+  text-align: center;
+  padding-top: 16px;
+  border-radius: 4px;
+  border: 1px solid #b1b3b5;
+  background-color: #ffffff;
+
+  &.active {
+    background-color: #dcf4fd;
+    border: 1px solid #084ab9;
+    color: #084ab9;
+  }
+`;
+
+const CalculateDayWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+  align-items: center;
+`;
+
+const NumberWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 32px;
+  border: 1px solid #dadcdf;
+  border-radius: 4px;
+
+  font-family: Arial;
+  font-size: 15px;
+  line-height: 23px;
+`;
+
+const ShowPushClassified = styled.div`
+  display: flex;
+  gap: 8px;
+`;
+
+const PushAuto = ({
+  classified,
+  option,
+  setOption,
+  onMinus,
+  onPlus,
+  countDays,
+  setCountDays
+}) => {
+  const [selected, setSelected] = useState(0);
+
+  const onSelected = item => {
+    setSelected(item);
+
+    if (selected === item) {
+      setSelected(0);
+    }
+  };
+
+  return (
+    <PushAutoWrapper>
+      <img src="" alt="" width={328} height={292} className="image_push_auto" />
+      <span className="tooltip">{option.descriptions}</span>
+
+      <LineGrey height="1px" />
+
+      <TurnPushWrapper>
+        <span className="tooltip">Chọn số lượt đẩy trong ngày:</span>
+        <TurnPush>
+          {option &&
+            option.up_counts &&
+            option.up_counts.map(item => (
+              <TurnPushItem
+                key={item}
+                onClick={() => onSelected(item)}
+                className={selected === item && 'active'}
+              >
+                {item} lượt
+              </TurnPushItem>
+            ))}
+        </TurnPush>
+      </TurnPushWrapper>
+
+      <TurnPushWrapper>
+        <span className="tooltip">Chọn số ngày đẩy tin:</span>
+        <CalculateDayWrapper>
+          {countDays < 1 ? (
+            <img src="/icons/minus-disabled.png" alt="" />
+          ) : (
+            <img src="/icons/minus.png" alt="" onClick={onMinus} />
+          )}
+
+          <NumberWrapper>{countDays}</NumberWrapper>
+
+          {countDays === option.max_up_days ? (
+            <img src="/icons/plus-disable.png" alt="" />
+          ) : (
+            <img src="/icons/plus.png" alt="" onClick={onPlus} />
+          )}
+        </CalculateDayWrapper>
+      </TurnPushWrapper>
+
+      <ShowPushClassified>
+        <span className="show-title">Xem lịch đẩy tin của bạn</span>
+        <img />
+      </ShowPushClassified>
+
+      <LineGrey height="1px" />
+    </PushAutoWrapper>
   );
 };
 

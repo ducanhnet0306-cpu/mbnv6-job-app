@@ -71,6 +71,11 @@ export const ModalDialog = styled.div`
     max-width: 400px;
   }
 
+  &.dialog-pin-bottom-custom {
+    align-items: center;
+    max-width: 400px;
+  }
+
   @media (max-width: ${size.lg}px) {
     height: 100%;
 
@@ -111,6 +116,18 @@ export const ModalDialog = styled.div`
 
       .modal-content {
         max-height: 480px;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+
+    &.dialog-pin-bottom-custom {
+      align-items: end;
+      margin: 0;
+      max-width: 100vw;
+
+      .modal-content {
+        max-height: ${props => props.height};
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }

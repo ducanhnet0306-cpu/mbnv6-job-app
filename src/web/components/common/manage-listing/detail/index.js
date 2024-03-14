@@ -82,7 +82,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
   //------------------Functions---------------------
   const getDetailClassified = async id => {
     const resp = await manageServices.getClassifieds({
-      classified_id: id
+      classified_id: id,
+      site_id: 3
     });
 
     if (resp.success) {
