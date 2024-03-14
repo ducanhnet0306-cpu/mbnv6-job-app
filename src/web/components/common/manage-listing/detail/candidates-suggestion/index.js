@@ -1,11 +1,41 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
+  CandidatesSuggestionItem,
   CandidatesTabsWrapper,
+  ContentNotFound,
   TitleCandidatesTabs,
   TitleCandidatesTabsWrapper
 } from '../style';
+import { useAppContext } from '@/context';
+import { CandidatesMoreList } from '../../style';
+import { toastUnimplementFeature } from '@/utils/common';
+import { Button, ButtonVariant } from '@/components/common/form';
 
-const CandidatesSuggestion = ({ citiesConfig }) => {
+const CandidatesSuggestion = ({ citiesConfig, jobConfig, data }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const [heart, setHeart] = useState({ index: 0, isHeart: false });
+
+  const handleSearch = () => {
+    toastUnimplementFeature();
+  };
+
+  const onHeart = index => {
+    // setHeart({
+    //   index,
+    //   isHeart: !heart.isHeart
+    // });
+    toastUnimplementFeature();
+  };
+
+  const clickMore = () => {
+    toastUnimplementFeature();
+  };
+
   return (
     <CandidatesTabsWrapper>
       <TitleCandidatesTabsWrapper>
@@ -20,6 +50,41 @@ const CandidatesSuggestion = ({ citiesConfig }) => {
           Trình độ học vấn
         </TitleCandidatesTabs>
       </TitleCandidatesTabsWrapper>
+
+      {data?.length > 0 ? (
+        <>
+          {data.map((item, index) => (
+            <CandidatesSuggestionItem
+              item={item}
+              isMobile={isMobile}
+              index={index}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              onHeart={() => onHeart(index)}
+              heart={heart}
+            />
+          ))}
+        </>
+      ) : (
+        <ContentNotFound onClick={handleSearch} isMobile={isMobile} />
+      )}
+      {data?.length > 0 && (
+        <CandidatesMoreList mobile={isMobile}>
+          {!isMobile ? (
+            <>
+              <Button variant={ButtonVariant.ghost} onClick={clickMore}>
+                <span>Hiển thị thêm hồ sơ</span>
+                <img src="/icons/quick-view-blue.svg" alt="" />
+              </Button>{' '}
+            </>
+          ) : (
+            <button onClick={clickMore}>
+              <span>Hiển thị thêm hồ sơ</span>
+              <img src="/icons/quick-view-blue.svg" alt="" />
+            </button>
+          )}
+        </CandidatesMoreList>
+      )}
     </CandidatesTabsWrapper>
   );
 };

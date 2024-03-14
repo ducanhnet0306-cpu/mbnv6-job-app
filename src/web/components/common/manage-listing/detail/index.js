@@ -30,7 +30,7 @@ import ViewBoxClassified from './viewbox';
 import StatusCandidate from './status';
 import CandidatesApplied from './candidates-applied';
 import CandidatesSuggestion from './candidates-suggestion';
-import { commonServices, jobServices } from '@/services';
+import { commonServices, jobServices, jobseekerServices } from '@/services';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -40,6 +40,7 @@ const status = [
 ];
 
 const defaultLimitCandidates = 8;
+const defaultLimitCandidatesMobile = 4;
 
 const ManageListingDetail = ({ citiesConfig }) => {
   const router = useRouter();
@@ -59,6 +60,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [activeTab, setActiveTab] = useState('tab1');
   const [appliedCandidates, setAppliedCandidates] = useState([]);
   const [jobConfig, setJobConfig] = useState({});
+  const [suggestionCandidates, setSuggestionCandidates] = useState([]);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -72,6 +74,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
       }
     }
   }, [location.hash]);
+
+  useEffect(() => {
+    getSuggestionCandidates();
+  }, [isMobile]);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -164,7 +170,20 @@ const ManageListingDetail = ({ citiesConfig }) => {
     }
   };
 
-  console.log('appliedCandidates', appliedCandidates);
+  const getSuggestionCandidates = async () => {
+    const limit = !isMobile
+      ? defaultLimitCandidates
+      : defaultLimitCandidatesMobile;
+    const resp = await jobseekerServices.getJobSeekers({
+      city_id: 30,
+      limit: limit,
+      job_types: 15
+    });
+
+    if (resp.success) {
+      setSuggestionCandidates(resp.data.items);
+    }
+  };
 
   return (
     <>
@@ -255,11 +274,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
               jobConfig={jobConfig}
               data={appliedCandidates}
             />
-          ) : (
+          ) : activeTab === 'tab2' ? (
             <CandidatesSuggestion
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
+              data={suggestionCandidates}
             />
+          ) : (
+            <></>
           )}
         </ManageListingDetailCandidates> */}
       </ManageListingDetailContainer>
