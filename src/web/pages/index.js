@@ -29,6 +29,9 @@ import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
 import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
+import { trackingImpression } from '@/utils/listing';
+
+const trackingIds = [];
 
 const Home = props => {
   const {
@@ -54,6 +57,13 @@ const Home = props => {
       page_type: 'Home',
       page_platform: 'Web'
     });
+  }, []);
+
+  useEffect(() => {
+    let t = setInterval(() => {
+      trackingImpression(trackingIds);
+    }, 300);
+    return () => clearInterval(t);
   }, []);
 
   if (isBrowser) {
@@ -89,6 +99,7 @@ const Home = props => {
         data={specialJobs}
         categoryConfig={categoryConfig}
         jobConfig={jobConfig}
+        trackingIds={trackingIds}
       />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
@@ -102,6 +113,7 @@ const Home = props => {
         items={latestJobs?.items || []}
         total={latestJobs?.total}
         categoryConfig={categoryConfig}
+        trackingIds={trackingIds}
       />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
