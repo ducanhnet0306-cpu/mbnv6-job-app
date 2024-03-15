@@ -21,6 +21,7 @@ class MyDocument extends Document {
   //   // Step 4: Pass styleTags as a prop
   //   return { ...page, styleTags };
   // }
+  // Rebuild Robot.txt 11:00 15-03-2024
 
   static async getInitialProps(ctx) {
     const sheet = new ServerStyleSheet();
