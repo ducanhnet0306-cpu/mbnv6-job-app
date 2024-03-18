@@ -17,7 +17,7 @@ const renderPreloads = items => {
 };
 const Meta = props => {
   const { description, keyword, preloads, fontCss } = props;
-  const title = props.title || 'Mua bán nhà đất';
+  const title = props.title || 'Vieclam.net';
   const robots = props.robots || 'index,follow';
   const og_image = props.og_image || Resources.images.og_image;
   let canonical = props.canonical || '';
@@ -30,16 +30,16 @@ const Meta = props => {
       {keyword && <meta name="keywords" content={keyword} />}
       <meta name="robots" content={robots} />
       <meta name="msnbot" content={robots} />
-      <meta name="copyright" content="Công ty Cổ phần Mua Bán" />
-      <meta name="author" content="Công ty Cổ phần Mua Bán" />
-      <meta name="generator" content="Công ty Cổ phần Mua Bán" />
+      <meta name="copyright" content="Công ty Cổ phần Định Anh" />
+      <meta name="author" content="Công ty Cổ phần Định Anh" />
+      <meta name="generator" content="Công ty Cổ phần Định Anh" />
       <meta name="resource-type" content="Document" />
       <meta name="distribution" content="Global" />
       <meta name="revisit-after" content="1 days" />
       {/* <meta httpEquiv="audience" content="General" /> */}
       <meta name="dcterms.rightsHolder" content="Vieclam.net" />
       <meta name="dcterms.dateCopyrighted" content="2009" />
-      <meta property="og:site_name" content="Mua bán bất động sản" />
+      <meta property="og:site_name" content="Vieclam.net" />
       <meta property="og:locale" content="vi_VN" />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={canonical} />

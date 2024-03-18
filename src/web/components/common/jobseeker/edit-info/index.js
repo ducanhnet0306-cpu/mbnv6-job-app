@@ -168,7 +168,7 @@ export const EditInfoModal = ({
   const checkDisableSave = (dirtyFields, reviewErrors) => {
     let disableSave = false;
 
-    if (hasReviewError) {
+    if (hasReviewError && reviewErrors) {
       // Chỉ enable save button khi đã sửa hết fields lỗi.
       const errorKeyValuePairs = Object.entries(reviewErrors);
       for (const [errorField, errors] of errorKeyValuePairs) {
@@ -185,6 +185,11 @@ export const EditInfoModal = ({
           if (Array.isArray(dirtyField)) {
             let index = 0;
             for (const errorOfArray of errors) {
+              if (!errorOfArray) {
+                index++;
+                continue;
+              }
+
               const dirtyFieldOfArray = dirtyField[index++];
               // Case field đó chưa "dirty" (== null).
               if (!dirtyFieldOfArray) {
