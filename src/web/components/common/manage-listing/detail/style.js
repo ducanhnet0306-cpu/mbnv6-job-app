@@ -752,7 +752,7 @@ export const CandidatesSuggestionItem = ({
   const experience = id => jobConfig.experience.find(i => i.id === id)?.name;
 
   return (
-    <CandidatesSuggestsWrapper key={index} mobile={isMobile}>
+    <CandidatesSuggestsWrapper key={item.id} mobile={isMobile}>
       <CandidatesInfoWrapper>
         <ImageWrapper mobile={isMobile}>
           {item.avatar ? (

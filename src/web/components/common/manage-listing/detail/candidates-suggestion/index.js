@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import {
   CandidatesSuggestionItem,
   CandidatesTabsWrapper,
@@ -54,15 +54,17 @@ const CandidatesSuggestion = ({ citiesConfig, jobConfig, data }) => {
       {data?.length > 0 ? (
         <>
           {data.map((item, index) => (
-            <CandidatesSuggestionItem
-              item={item}
-              isMobile={isMobile}
-              index={index}
-              citiesConfig={citiesConfig}
-              jobConfig={jobConfig}
-              onHeart={() => onHeart(index)}
-              heart={heart}
-            />
+            <Fragment key={item.id}>
+              <CandidatesSuggestionItem
+                item={item}
+                isMobile={isMobile}
+                index={index}
+                citiesConfig={citiesConfig}
+                jobConfig={jobConfig}
+                onHeart={() => onHeart(index)}
+                heart={heart}
+              />
+            </Fragment>
           ))}
         </>
       ) : (
