@@ -2128,7 +2128,7 @@ const ClassifiedPerformanceBox = styled.div`
 
   ${device.down.md`
     min-width: 100px;
-    padding: 4px 8px;
+    padding: 4px 4px;
   `}
 `;
 
