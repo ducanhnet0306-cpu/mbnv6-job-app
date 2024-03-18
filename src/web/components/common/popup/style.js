@@ -127,7 +127,7 @@ export const ModalDialog = styled.div`
       max-width: 100vw;
 
       .modal-content {
-        max-height: ${props => props.height};
+        max-height: calc(100% - 186px);
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }

@@ -20,6 +20,9 @@ import { manageServices } from '@/services/manage-services';
 import queryString from 'query-string';
 import {
   InfoClassified,
+  PopupDescribe,
+  PopupPushAuto,
+  RenderButtonsClassified,
   renderButtonsClassified,
   renderButtonsPopupClassified
 } from '../list/style';
@@ -61,6 +64,11 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [appliedCandidates, setAppliedCandidates] = useState([]);
   const [jobConfig, setJobConfig] = useState({});
   const [suggestionCandidates, setSuggestionCandidates] = useState([]);
+  const [activePushAuto, setActivePushAuto] = useState(false);
+  const [activeDescribe, setActiveDescribe] = useState(false);
+  const [classifiedItem, setClassifiedItem] = useState({});
+  const [dataDescribe, setDataDescribe] = useState({});
+  const [isBuySucceed, setIsBuySucceed] = useState(false);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -210,11 +218,20 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
             {!isMobile && (
               <ButtonsAction>
-                {renderButtonsClassified(
-                  detail,
-                  fetchAfterAction,
-                  updateDataTracking
-                )}
+                <RenderButtonsClassified
+                  item={detail}
+                  fetchAfterAction={fetchAfterAction}
+                  updateDataTracking={updateDataTracking}
+                  activePushAuto={activePushAuto}
+                  setActivePushAuto={setActivePushAuto}
+                  activeDescribe={activeDescribe}
+                  setActiveDescribe={setActiveDescribe}
+                  setClassifiedItem={setClassifiedItem}
+                  dataDescribe={dataDescribe}
+                  setDataDescribe={setDataDescribe}
+                  isBuySucceed={isBuySucceed}
+                  setIsBuySucceed={setIsBuySucceed}
+                />
                 {renderButtonsPopupClassified(detail, fetchAfterAction)}
               </ButtonsAction>
             )}
@@ -288,12 +305,41 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
       {isMobile && (
         <ButtonsActionMobile>
-          {renderButtonsClassified(
-            detail,
-            fetchAfterAction,
-            updateDataTracking
-          )}
+          <RenderButtonsClassified
+            item={detail}
+            fetchAfterAction={fetchAfterAction}
+            updateDataTracking={updateDataTracking}
+            activePushAuto={activePushAuto}
+            setActivePushAuto={setActivePushAuto}
+            activeDescribe={activeDescribe}
+            setActiveDescribe={setActiveDescribe}
+            setClassifiedItem={setClassifiedItem}
+            dataDescribe={dataDescribe}
+            setDataDescribe={setDataDescribe}
+            isBuySucceed={isBuySucceed}
+            setIsBuySucceed={setIsBuySucceed}
+          />
         </ButtonsActionMobile>
+      )}
+
+      {activePushAuto && (
+        <PopupPushAuto
+          open={activePushAuto}
+          setOpen={setActivePushAuto}
+          classified={classifiedItem}
+          updateDataTracking={updateDataTracking}
+        />
+      )}
+
+      {activeDescribe && (
+        <PopupDescribe
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          classified={classifiedItem}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
+        />
       )}
     </>
   );

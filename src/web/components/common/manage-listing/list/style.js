@@ -18,6 +18,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { Button, ButtonVariant } from '../../form';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import queryString from 'query-string';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -157,7 +158,16 @@ const ButtonsClassified = ({
   item,
   fetchAfterAction,
   classified,
-  updateDataTracking
+  updateDataTracking,
+  activePushAuto,
+  setActivePushAuto,
+  activeDescribe,
+  setActiveDescribe,
+  setClassifiedItem,
+  dataDescribe,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed
 }) => {
   const {
     state: {
@@ -195,6 +205,7 @@ const ButtonsClassified = ({
       showClassified(item, classified, fetchAfterAction, updateDataTracking);
     } else if (item.code === 'refresh') {
       setShowPushClassified(true);
+      setClassifiedItem(classified);
     } else {
       toastUnimplementFeature();
     }
@@ -228,7 +239,7 @@ const ButtonsClassified = ({
         />
         <span className="content">{item.label}</span>
 
-        {showPushClassified && !isMobile && (
+        {!isMobile && (
           <RenderExpand
             commands={commands}
             setCommands={setCommands}
@@ -237,6 +248,11 @@ const ButtonsClassified = ({
             setExpand={setShowPushClassified}
             updateDataTracking={updateDataTracking}
             width="240px"
+            setDataDescribe={setDataDescribe}
+            isBuySucceed={isBuySucceed}
+            setIsBuySucceed={setIsBuySucceed}
+            setActivePushAuto={setActivePushAuto}
+            setActiveDescribe={setActiveDescribe}
           />
         )}
       </ButtonWrapper>
@@ -250,6 +266,11 @@ const ButtonsClassified = ({
           setExpand={setShowPushClassified}
           updateDataTracking={updateDataTracking}
           width="240px"
+          setDataDescribe={setDataDescribe}
+          isBuySucceed={isBuySucceed}
+          setIsBuySucceed={setIsBuySucceed}
+          setActivePushAuto={setActivePushAuto}
+          setActiveDescribe={setActiveDescribe}
         />
       )}
 
@@ -266,24 +287,46 @@ const ButtonsClassified = ({
   );
 };
 
-export const renderButtonsClassified = (
+export const RenderButtonsClassified = ({
   item,
   fetchAfterAction,
-  updateDataTracking
-) => {
+  updateDataTracking,
+  activePushAuto,
+  setActivePushAuto,
+  activeDescribe,
+  setActiveDescribe,
+  setClassifiedItem,
+  dataDescribe,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed
+}) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
-    const buttons = commands.map(b => (
-      <ButtonsClassified
-        key={b.code}
-        item={b}
-        classified={item}
-        fetchAfterAction={fetchAfterAction}
-        updateDataTracking={updateDataTracking}
-      />
-    ));
-
-    return buttons;
+    if (commands.length > 0) {
+      return (
+        <>
+          {commands.map(b => (
+            <ButtonsClassified
+              key={b.code}
+              item={b}
+              classified={item}
+              fetchAfterAction={fetchAfterAction}
+              updateDataTracking={updateDataTracking}
+              activePushAuto={activePushAuto}
+              setActivePushAuto={setActivePushAuto}
+              activeDescribe={activeDescribe}
+              setActiveDescribe={setActiveDescribe}
+              setClassifiedItem={setClassifiedItem}
+              dataDescribe={dataDescribe}
+              setDataDescribe={setDataDescribe}
+              isBuySucceed={isBuySucceed}
+              setIsBuySucceed={setIsBuySucceed}
+            />
+          ))}
+        </>
+      );
+    }
   }
 };
 
@@ -291,7 +334,7 @@ const MenuItemWrapper = styled.div`
   position: absolute;
   right: 0;
   bottom: 48px;
-  display: flex;
+  display: ${props => (props.expand ? 'flex' : 'none')};
   flex-direction: column;
   border-radius: 8px;
   box-shadow: 0px 1px 8px 0px #00000014;
@@ -345,17 +388,18 @@ const RenderExpand = ({
   classified,
   fetchAfterAction,
   updateDataTracking,
-  width
+  width,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed,
+  setActivePushAuto,
+  setActiveDescribe
 }) => {
   const ref = useRef();
 
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-  const [dataDescribe, setDataDescribe] = useState({});
-  const [activeDescribe, setActiveDescribe] = useState(false);
-  const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
-  const [activePushAuto, setActivePushAuto] = useState(false);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -436,18 +480,19 @@ const RenderExpand = ({
   };
 
   return (
-    <MenuItemWrapper width={width} ref={ref}>
-      {commands.map(b => (
-        <>
-          <MenuItemManageButton
-            onClick={() => handleClickButton(b)}
-            key={b.code}
-          >
-            <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
-            <span className="title">{b.label}</span>
-          </MenuItemManageButton>
-        </>
-      ))}
+    <MenuItemWrapper width={width} ref={ref} expand={expand}>
+      {commands &&
+        commands.map(b => (
+          <>
+            <MenuItemManageButton
+              onClick={() => handleClickButton(b)}
+              key={b.code}
+            >
+              <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
+              <span className="title">{b.label}</span>
+            </MenuItemManageButton>
+          </>
+        ))}
 
       {isOpenConfirmBox && (
         <ConfirmBox
@@ -472,26 +517,6 @@ const RenderExpand = ({
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={classified}
-        />
-      )}
-
-      {activeDescribe && (
-        <PopupDescribe
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          classified={classified}
-          updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
-        />
-      )}
-
-      {activePushAuto && (
-        <PopupPushAuto
-          open={activePushAuto}
-          setOpen={setActivePushAuto}
-          classified={classified}
-          updateDataTracking={updateDataTracking}
         />
       )}
     </MenuItemWrapper>
@@ -604,15 +629,17 @@ const RenderExpandMobile = ({
   setExpand,
   classified,
   fetchAfterAction,
-  updateDataTracking
+  updateDataTracking,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed,
+  setActivePushAuto,
+  setActiveDescribe
 }) => {
   const ref = useRef();
 
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-  const [dataDescribe, setDataDescribe] = useState({});
-  const [activeDescribe, setActiveDescribe] = useState(false);
-  const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
 
   useEffect(() => {
@@ -653,6 +680,10 @@ const RenderExpandMobile = ({
 
       case keyCode.upHistory:
         setActiveHistory(true);
+        break;
+
+      case keyCode.upBuy:
+        setActivePushAuto(true);
         break;
 
       default:
@@ -739,17 +770,6 @@ const RenderExpandMobile = ({
           classified={classified}
         />
       )}
-
-      {activeDescribe && (
-        <PopupDescribe
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          classified={classified}
-          updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
-        />
-      )}
     </>
   );
 };
@@ -767,7 +787,7 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
       <ButtonExpand onClick={() => setExpand(true)}>
         <img src="/icons/3-dot.svg" alt="" />
 
-        {expand && !isMobile && (
+        {!isMobile && (
           <RenderExpand
             commands={item}
             setExpand={setExpand}
@@ -894,22 +914,24 @@ export const ConfirmBox = ({
   );
 
   return (
-    <Popup
-      open={isOpenConfirmBox}
-      onClose={() => setIsOpenConfirmBox(false)}
-      closeWhenClickOutside={false}
-      type={PopupType.center}
-      height="243px"
-      width="400px"
-      headerConfig={{ title: 'Xác nhận' }}
-      footer={renderFooter()}
-      body={
-        <BodyConfirmBoxWrapper>
-          <img src={image} alt="" />
-          <span>{title}</span>
-        </BodyConfirmBoxWrapper>
-      }
-    />
+    <PopupWrapper>
+      <Popup
+        open={isOpenConfirmBox}
+        onClose={() => setIsOpenConfirmBox(false)}
+        closeWhenClickOutside={false}
+        type={PopupType.center}
+        height="243px"
+        width="400px"
+        headerConfig={{ title: 'Xác nhận' }}
+        footer={renderFooter()}
+        body={
+          <BodyConfirmBoxWrapper>
+            <img src={image} alt="" />
+            <span>{title}</span>
+          </BodyConfirmBoxWrapper>
+        }
+      />
+    </PopupWrapper>
   );
 };
 
@@ -929,22 +951,7 @@ const BodyPushClassified = styled.div`
   }
 `;
 
-const Amount = styled.div`
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: #edf8fc;
-  border-radius: 4px;
-  padding: 8px;
-
-  .amount {
-    color: #084ab9;
-    font-weight: 700;
-  }
-`;
-
-const PopupDescribe = ({
+export const PopupDescribe = ({
   activeDescribe,
   setActiveDescribe,
   dataDescribe,
@@ -966,8 +973,7 @@ const PopupDescribe = ({
     let hour = day.getHours();
     let params = {
       up_days: 1,
-      up_times: [hour + 1],
-      service_id: dataDescribe.up_service_id,
+      job_up_times: [[hour + 1]],
       quantity: dataDescribe.quantity,
       classified_id: classified.id,
       service_date: day.toISOString().split('T')[0],
@@ -1006,7 +1012,10 @@ const PopupDescribe = ({
   const renderFooter = () => (
     <>
       <Button variant={ButtonVariant.solidBlue} onClick={pushNow}>
-        <span>Thanh toán</span>
+        <span>
+          Thanh toán{' '}
+          {dataDescribe.amount > 0 && `${toCommas(dataDescribe.amount)} Đ`}
+        </span>
       </Button>
     </>
   );
@@ -1017,19 +1026,31 @@ const PopupDescribe = ({
       onClose={() => setActiveDescribe(false)}
       closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
-      height={isMobile ? '610px' : '540px'}
+      height={!isMobile ? '540px' : '100%'}
       width="480px"
       headerConfig={{ hasClose: true }}
       footer={renderFooter()}
       body={
         <BodyPushClassified>
-          <img src="" alt="" width={328} height={292} />
+          <img
+            src="/images/push-classified/up-now.gif"
+            alt=""
+            width={328}
+            height={292}
+          />
           <span className="describe">{dataDescribe.description}</span>
           <LineGrey height="1px" />
-          <Amount>
-            <span className="describe">Phí đẩy tin</span>
-            <span className="amount">{toCommas(dataDescribe.amount)} đ</span>
-          </Amount>
+          <AmountWrapper>
+            <AMountItem>
+              <span className="amount-total-title">Phí đẩy tin</span>
+              <Discount>
+                <span className="amount discount">{toCommas('50000')} đ</span>
+                <span className="amount-total">
+                  {toCommas(dataDescribe.amount)} đ
+                </span>
+              </Discount>
+            </AMountItem>
+          </AmountWrapper>
         </BodyPushClassified>
       }
     />
@@ -1226,7 +1247,7 @@ const PopupHistory = ({ open, setOpen, classified }) => {
       closeWhenClickOutside={false}
       scrollBody={true}
       type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
-      height={isMobile ? '610px' : '540px'}
+      height={!isMobile ? '540px' : '100%'}
       width="480px"
       headerConfig={{
         title: 'Lịch đẩy tin',
@@ -1324,12 +1345,19 @@ const PushHistory = ({ data }) => {
   );
 };
 
-const PopupPushAuto = ({ open, setOpen, classified, updateDataTracking }) => {
+export const PopupPushAuto = ({
+  open,
+  setOpen,
+  classified,
+  updateDataTracking
+}) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { authorized }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [countDays, setCountDays] = useState(1);
   const [quantity, setQuantity] = useState(0);
@@ -1338,15 +1366,39 @@ const PopupPushAuto = ({ open, setOpen, classified, updateDataTracking }) => {
   const [upQuantity, setUpQuantity] = useState(0);
   const [totalPush, setTotalPush] = useState(0);
   const [upTimes, setUpTimes] = useState([]);
+  const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
+  const [totalAmount, setTotalAmount] = useState(0);
+  const [discount, setDiscount] = useState(0);
+
+  const { classified_id } = queryString.parse(location.hash, {
+    parseNumbers: true
+  });
 
   //----------------Effects-------------------
   useEffect(() => {
-    getOptions();
+    if (authorized) {
+      if (classified_id) {
+        getOptions(classified_id);
+        router.replace('/dashboard/manage-listing');
+      }
+    }
+  }, [authorized]);
+
+  useEffect(() => {
+    if (!classified_id) {
+      getOptions(classified.id);
+    }
   }, []);
 
   useEffect(() => {
     getUpOptions();
   }, [option]);
+
+  useEffect(() => {
+    if (option) {
+      calcPrice(option, upQuantity);
+    }
+  }, [upQuantity, countDays, option]);
 
   useEffect(() => {
     const upTimes = generateUpTimes(quantity, countDays, option.service_end);
@@ -1440,8 +1492,8 @@ const PopupPushAuto = ({ open, setOpen, classified, updateDataTracking }) => {
     return upTimes;
   };
 
-  const getOptions = async () => {
-    const resp = await manageServices.getOptionPush({ id: classified.id });
+  const getOptions = async id => {
+    const resp = await manageServices.getOptionPush({ id: id });
 
     if (resp.success) {
       setOption(resp.data);
@@ -1456,45 +1508,181 @@ const PopupPushAuto = ({ open, setOpen, classified, updateDataTracking }) => {
     }
   };
 
+  const buyPushAuto = async () => {
+    let params = {
+      up_days: countDays,
+      job_up_times: upTimes,
+      service_id: option.service_id,
+      quantity: upQuantity,
+      amount: 20000,
+      classified_id: classified.id,
+      description: classified.title
+    };
+
+    const resp = await manageServices.buyService(params);
+
+    if (resp.success) {
+      const self = await userServices.getSelf();
+      if (self.success) {
+        dispatch({
+          type: userAction.LOGIN,
+          payload: { self: self.data }
+        });
+      }
+
+      const account = await userServices.getAccount();
+      if (account.success) {
+        dispatch({
+          type: userAction.SET_ACCOUNT,
+          payload: { account: account.data }
+        });
+      }
+
+      updateDataTracking(classified.id);
+      setOpen(false);
+    } else {
+      if (resp.error.code == 'account_balance_is_not_enough') {
+        setIsNotEnoughMoney(true);
+      }
+    }
+  };
+
+  const calcPrice = (option, quantity) => {
+    const service = option.service_prices?.find(
+      e => e.quantity_from <= quantity && quantity <= e.quantity_to
+    );
+
+    if (service) {
+      setTotalAmount(
+        (service.amount - service.amount * (service.discount / 100)) * quantity
+      );
+      setDiscount(service.amount * (service.discount / 100) * quantity);
+    } else {
+      setTotalAmount(0);
+      setDiscount(0);
+    }
+  };
+
+  const handleOtherPayment = () => {
+    router.push(
+      Resources.mbnPages.deposit({
+        returnUrl: `${Resources.url.rootUrl}${router.asPath}#classified_id=${classified.id}&action=push_auto`
+      })
+    );
+  };
+
   const renderFooter = () => (
-    <Button variant={ButtonVariant.solidBlue}>
-      <span>Thanh toán</span>
+    <Button
+      variant={ButtonVariant.solidBlue}
+      onClick={buyPushAuto}
+      disabled={totalAmount === 0}
+    >
+      <span>Thanh toán {totalAmount > 0 && `${toCommas(totalAmount)} Đ`}</span>
     </Button>
   );
 
   if (option.max_up_days > 0) {
     return (
-      <Popup
-        open={open}
-        onClose={() => setOpen(false)}
-        scrollBody={true}
-        closeWhenClickOutside={false}
-        type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
-        width="480px"
-        height={isMobile ? '610px' : '540px'}
-        headerConfig={{ hasClose: true }}
-        footer={renderFooter()}
-        body={
-          <PushAuto
-            classified={classified}
-            option={option}
-            setOption={setOption}
-            onMinus={onMinus}
-            onPlus={onPlus}
-            countDays={countDays}
-            setCountDays={setCountDays}
-            quantity={quantity}
-            setQuantity={setQuantity}
-            upQuantity={upQuantity}
-            updateDataTracking={updateDataTracking}
-            totalPush={totalPush}
-            upTimes={upTimes}
-            getRandomInt={getRandomInt}
+      <>
+        <Popup
+          open={open}
+          onClose={() => setOpen(false)}
+          scrollBody={true}
+          closeWhenClickOutside={false}
+          type={isMobile ? PopupType.mobileFull : PopupType.center}
+          width="480px"
+          height={!isMobile && '540px'}
+          headerConfig={{ hasClose: true }}
+          footer={renderFooter()}
+          body={
+            <PushAuto
+              classified={classified}
+              option={option}
+              setOption={setOption}
+              onMinus={onMinus}
+              onPlus={onPlus}
+              countDays={countDays}
+              setCountDays={setCountDays}
+              quantity={quantity}
+              setQuantity={setQuantity}
+              upQuantity={upQuantity}
+              updateDataTracking={updateDataTracking}
+              totalPush={totalPush}
+              upTimes={upTimes}
+              getRandomInt={getRandomInt}
+              totalAmount={totalAmount}
+              discount={discount}
+            />
+          }
+        />
+
+        {isNotEnoughMoney && (
+          <Popup
+            open={isNotEnoughMoney}
+            closeWhenClickOutside={false}
+            isSubModal={true}
+            type={PopupType.center}
+            width="344px"
+            height="217px"
+            body={
+              <NotEnoughMoney
+                onClose={() => setIsNotEnoughMoney(false)}
+                handleOtherPayment={handleOtherPayment}
+              />
+            }
           />
-        }
-      />
+        )}
+      </>
     );
   }
+};
+
+const NotEnoughMoneyWrapper = styled.div`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 16px;
+  align-items: center;
+  justify-content: center;
+
+  .title-not-enough {
+    font-family: Arial;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+  }
+
+  .content-not-enough {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+  }
+`;
+
+const CloseButton = styled.div`
+  position: absolute;
+  top: 8px;
+  right: 8px;
+`;
+
+const NotEnoughMoney = ({ onClose, handleOtherPayment }) => {
+  return (
+    <NotEnoughMoneyWrapper>
+      <CloseButton onClick={onClose}>
+        <img src="/icons/x-button.svg" alt="close" width={24} height={24} />
+      </CloseButton>
+
+      <span className="title-not-enough">Tài khoản không đủ để thanh toán</span>
+      <span className="content-not-enough">
+        Bạn cần nạp tiền để tiếp tục thanh toán mua lượt đẩy tin
+      </span>
+      <Button variant={ButtonVariant.solidBlue} onClick={handleOtherPayment}>
+        Thanh toán phương thức khác
+      </Button>
+    </NotEnoughMoneyWrapper>
+  );
 };
 
 const PushAutoWrapper = styled.div`
@@ -1511,6 +1699,7 @@ const PushAutoWrapper = styled.div`
 
   .image_push_auto {
     margin: 0 auto;
+    max-width: calc(480px - 32px);
   }
 `;
 
@@ -1535,6 +1724,7 @@ const TurnPushItem = styled.div`
   border-radius: 4px;
   border: 1px solid #b1b3b5;
   background-color: #ffffff;
+  cursor: pointer;
 
   &.active {
     background-color: #dcf4fd;
@@ -1547,6 +1737,10 @@ const CalculateDayWrapper = styled.div`
   display: flex;
   gap: 16px;
   align-items: center;
+
+  img {
+    cursor: pointer;
+  }
 `;
 
 const NumberWrapper = styled.div`
@@ -1566,6 +1760,7 @@ const NumberWrapper = styled.div`
 const ShowPushClassified = styled.div`
   display: flex;
   gap: 4px;
+  cursor: pointer;
 
   .show-title {
     font-family: Arial;
@@ -1610,8 +1805,11 @@ const AMountItem = styled.div`
   }
 
   .amount-total {
-    font-weight: 700;
     color: #084ab9;
+  }
+
+  .discount {
+    text-decoration: line-through;
   }
 `;
 
@@ -1632,6 +1830,12 @@ const Notify = styled.div`
   color: #808089;
 `;
 
+const Discount = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+`;
+
 const PushAuto = ({
   classified,
   option,
@@ -1646,7 +1850,9 @@ const PushAuto = ({
   updateDataTracking,
   totalPush,
   upTimes,
-  getRandomInt
+  getRandomInt,
+  totalAmount,
+  discount
 }) => {
   const [selected, setSelected] = useState(0);
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
@@ -1669,7 +1875,13 @@ const PushAuto = ({
 
   return (
     <PushAutoWrapper>
-      <img src="" alt="" width={328} height={292} className="image_push_auto" />
+      <img
+        src="/images/push-classified/up-auto.gif"
+        alt=""
+        className="image_push_auto"
+        width={328}
+        height={292}
+      />
       <span className="tooltip">{option.descriptions}</span>
 
       <LineGrey height="1px" />
@@ -1742,13 +1954,25 @@ const PushAuto = ({
 
       <AmountWrapper>
         <AMountItem>
-          <span className="amount">Phí đẩy tin</span>
-          <span className="amount">{toCommas('20000')} đ</span>
+          <span className="amount">Đơn giá</span>
+          <Discount>
+            <span className="amount discount">{toCommas('50000')} đ</span>
+            <span className="amount">
+              {toCommas(option.service_prices[0].amount)} đ
+            </span>
+          </Discount>
+        </AMountItem>
+
+        <AMountItem>
+          <span className="amount">Chiết khấu số lượt</span>
+          <span className="amount">
+            {discount > 0 ? `-${toCommas(discount)}` : discount} đ
+          </span>
         </AMountItem>
 
         <AMountItem>
           <span className="amount-total-title">Thành tiền</span>
-          <span className="amount-total">{toCommas('200000')} đ</span>
+          <span className="amount-total">{toCommas(totalAmount)} đ</span>
         </AMountItem>
       </AmountWrapper>
 
@@ -1785,27 +2009,17 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
     }
   } = useAppContext();
 
-  // function getRandomInt(max) {
-  //   return Math.floor(Math.random() * max);
-  // }
-
-  const getMinutes = minute => {
-    if (minute < 10) {
-      return '0' + minute;
+  const getNumber = number => {
+    if (number < 10) {
+      return '0' + number;
     } else {
-      return minute;
+      return number;
     }
   };
 
   const getNextDate = day => {
     return new Date().getTime() + parseInt(day) * 24 * 60 * 60 * 1000;
   };
-
-  useEffect(() => {
-    if (getRandomInt(59) < 10) {
-      console.log('getRandomInt(59)', getRandomInt(59));
-    }
-  }, []);
 
   return (
     <Popup
@@ -1843,8 +2057,7 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
                         <LineGrey height="1px" width="calc(100% - 44px)" />
                         <BodyHistoryContent>
                           <span>
-                            {item - 1 < 10 ? `0${item - 1}` : item - 1}:
-                            {getMinutes(getRandomInt(59))}
+                            {getNumber(item - 1)}:{getNumber(getRandomInt(59))}
                           </span>
                           <span>
                             {formatDate(getNextDate(index), 'dd/MM/yyyy')}
@@ -1915,6 +2128,7 @@ const ClassifiedPerformanceBox = styled.div`
 
   ${device.down.md`
     min-width: 100px;
+    padding: 4px 8px;
   `}
 `;
 
@@ -1957,6 +2171,25 @@ const ClassifiedPerformanceDetail = styled.div`
   `}
 `;
 
+const DropClassified = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .title-drop {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #f23838;
+  }
+
+  .drop-wrapper {
+    display: flex;
+    align-items: center;
+  }
+`;
+
 export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
   const router = useRouter();
   const handleClick = () => {
@@ -1976,7 +2209,26 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
             ) : item.is_hidden || data?.page === 0 ? (
               '-'
             ) : data?.page ? (
-              `Trang ${data?.page}`
+              <DropClassified>
+                <span>Trang {data?.page}</span>
+                <div>
+                  {!item.has_schedule && (
+                    <>
+                      {data.page - 1 > 0 && (
+                        <div className="drop-wrapper">
+                          <span className="title-drop">-{data.page - 1}</span>
+                          <img
+                            src="/icons/drop-classified.svg"
+                            alt=""
+                            width={12}
+                            height={12}
+                          />
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </DropClassified>
             ) : (
               ''
             )}
