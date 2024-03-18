@@ -1309,6 +1309,10 @@ const LineGrey = styled.div`
   height: ${props => props.height};
   background-color: #ecedef;
   margin: 0 auto;
+
+  ${device.down.md`
+    width: 100%;
+  `}
 `;
 
 const PushHistory = ({ data }) => {
@@ -1993,6 +1997,10 @@ const BodyHistoryExpectedContentWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 16px 32px;
+
+  ${device.down.md`
+    padding: 16px 16px;
+  `}
 `;
 
 const BodyHistoryExpectedContent = styled.div`
@@ -2027,8 +2035,8 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
       onClose={() => setOpen(false)}
       closeWhenClickOutside={false}
       scrollBody={true}
-      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
-      height={isMobile ? '610px' : '540px'}
+      type={isMobile ? PopupType.mobileFull : PopupType.center}
+      height={!isMobile && '540px'}
       width="480px"
       headerConfig={{
         title: 'Lịch đẩy tin',
