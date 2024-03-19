@@ -6,15 +6,24 @@ import {
   PaginationWrapper
 } from './style';
 import Pagination from '@/components/common/pagination';
-import { ManageListingNotFound } from '../style';
+import { ManageListingNotFound, PopupDescribe, PopupPushAuto } from '../style';
 
 const ManageListingListMobile = ({
   classifieds,
   fetchAfterAction,
   onPageChange,
-  pagination
+  pagination,
+  activePushAuto,
+  setActivePushAuto,
+  activeDescribe,
+  setActiveDescribe,
+  dataDescribe,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed
 }) => {
   const [dataTracking, setDataTracking] = useState({});
+  const [classifiedItem, setClassifiedItem] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
 
@@ -45,6 +54,18 @@ const ManageListingListMobile = ({
     }
   };
 
+  const updateDataTracking = async id => {
+    setTimeout(async () => {
+      const resp = await manageServices.getClassifiedsTracking({
+        classified_id: [id]
+      });
+
+      if (resp.success) {
+        setDataTracking(resp.data[0]);
+      }
+    }, 5000);
+  };
+
   if (classifieds.length == 0) {
     return <ManageListingNotFound minHeight="calc(559px + 150px)" />;
   }
@@ -55,12 +76,25 @@ const ManageListingListMobile = ({
         classifieds.map(classified => (
           <ManageListingListMobileItem
             item={classified}
-            classifiedTracking={classifiedTracking}
+            classifiedTracking={classifiedTracking.find(
+              e => e.classified_id === classified.id
+            )}
             totalApplied={totalApplied.find(
               e => e.classified_id === classified.id
             )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
+            activePushAuto={activePushAuto}
+            setActivePushAuto={setActivePushAuto}
+            activeDescribe={activeDescribe}
+            setActiveDescribe={setActiveDescribe}
+            setClassifiedItem={setClassifiedItem}
+            dataDescribe={dataDescribe}
+            setDataDescribe={setDataDescribe}
+            isBuySucceed={isBuySucceed}
+            setIsBuySucceed={setIsBuySucceed}
+            dataTracking={dataTracking}
+            updateDataTracking={updateDataTracking}
           />
         ))}
 
@@ -71,6 +105,26 @@ const ManageListingListMobile = ({
           isChangeColor={true}
         />
       </PaginationWrapper>
+
+      {activePushAuto && (
+        <PopupPushAuto
+          open={activePushAuto}
+          setOpen={setActivePushAuto}
+          classified={classifiedItem}
+          updateDataTracking={updateDataTracking}
+        />
+      )}
+
+      {activeDescribe && (
+        <PopupDescribe
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          classified={classifiedItem}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
+        />
+      )}
     </ManageListingListMobileContainer>
   );
 };

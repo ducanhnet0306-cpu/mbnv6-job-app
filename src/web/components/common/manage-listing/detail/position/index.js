@@ -53,7 +53,6 @@ const PositionItem = styled.li`
 
 const PositionNote = styled.div`
   position: absolute;
-  z-index: 2;
   color: ${props => props.bgrColor};
   padding: 2px 4px;
   background-color: var(--state-white);
@@ -129,6 +128,11 @@ const MessageWrapper = styled.div`
       line-height: 18px;
     `}
   }
+
+  .message {
+    display: flex;
+    align-items: center;
+  }
 `;
 
 const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
@@ -155,10 +159,6 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
   const [isLoading, setIsLoading] = useState(true);
   const posDirect = data.pos
     ? (isMobile ? 2.7 : 2.9) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
-    : 0;
-  const posMaxDirect = data.min_pos
-    ? (isMobile ? 2.7 : 2.9) * data.min_pos +
-      3 * (Math.floor(data.min_pos / 10) - 1)
     : 0;
 
   //-----------------Effects--------------------
@@ -203,7 +203,10 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       <PositionWrapper isMargin={data.message ? false : true}>
         {data.message && data.message != '' ? (
           <MessageWrapper>
-            <span>{data.message}</span>
+            <span className="message">
+              <img src="/icons/spinner.svg" alt="" />
+              {data.message}
+            </span>
             <img src="/images/position-disable.png" alt="" />
           </MessageWrapper>
         ) : (

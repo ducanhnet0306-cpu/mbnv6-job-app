@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const ManageListingContainer = styled.div`
   display: flex;
@@ -13,4 +13,70 @@ export const ManageListingContainer = styled.div`
   ${device.down.md`
     gap: 1px;
   `}
+`;
+
+export const WrapperNotFound = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  height: 353px;
+
+  > div {
+    img {
+      width: 164px;
+      height: 164px;
+    }
+  }
+
+  button {
+    width: 240px;
+  }
+
+  ${({ isMobile }) =>
+    isMobile &&
+    css`
+      > div {
+        img {
+          margin-top: 0;
+        }
+      }
+      height: 361px;
+      button {
+        width: 80%;
+      }
+    `}
+`;
+
+export const CandidatesMoreList = styled.div`
+  display: flex;
+  width: 100%;
+  margin-top: 15px;
+  justify-content: center;
+
+  ${({ mobile }) =>
+    mobile &&
+    css`
+      justify-content: end;
+    `}
+
+  button {
+    width: 240px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    line-height: 18px;
+    font-size: 12px;
+    background-color: #dcf4fd;
+    color: #084ab9;
+    font-weight: 700;
+    ${({ mobile }) =>
+      mobile &&
+      css`
+        background-color: transparent;
+        width: auto;
+        justify-content: end;
+      `}
+  }
 `;

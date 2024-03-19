@@ -4,9 +4,8 @@ import {
   ClassifiedPerformance,
   ClassifiedStatus,
   InfoClassified,
-  renderButtonsClassified,
-  renderButtonsPopupClassified,
-  renderButtonsPopupClassifiedMobile
+  RenderButtonsClassified,
+  renderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
 import { manageServices } from '@/services/manage-services';
@@ -41,10 +40,31 @@ export const ManageListingListMobileItem = ({
   item,
   classifiedTracking,
   fetchAfterAction,
-  totalApplied
+  totalApplied,
+  activePushAuto,
+  setActivePushAuto,
+  activeDescribe,
+  setActiveDescribe,
+  setClassifiedItem,
+  dataDescribe,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed,
+  dataTracking,
+  updateDataTracking
 }) => {
-  const [dataTracking, setDataTracking] = useState({});
+  const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (Object.entries(dataTracking).length > 0) {
+      if (classifiedTracking?.classified_id === dataTracking.classified_id) {
+        setData(dataTracking);
+      }
+    } else {
+      setData(classifiedTracking);
+    }
+  }, [dataTracking, classifiedTracking]);
 
   useEffect(() => {
     setTimeout(() => {
@@ -53,32 +73,12 @@ export const ManageListingListMobileItem = ({
   }, []);
 
   useEffect(() => {
-    if (dataTracking.is_updating && !isLoading) {
+    if (data && data.is_updating && !isLoading) {
       setTimeout(() => {
         updateDataTracking(item.id);
-      }, 10000);
+      }, 5000);
     }
-  }, [dataTracking, isLoading]);
-
-  useEffect(() => {
-    let data = classifiedTracking.find(e => e.classified_id === item.id);
-
-    if (data) {
-      setDataTracking(data);
-    }
-  }, [classifiedTracking]);
-
-  const updateDataTracking = async id => {
-    setTimeout(async () => {
-      const resp = await manageServices.getClassifiedsTracking({
-        classified_id: [id]
-      });
-
-      if (resp.success) {
-        setDataTracking(resp.data[0]);
-      }
-    }, 5000);
-  };
+  }, [data, isLoading]);
 
   return (
     <ManageListingListMobileItemWrapper key={item.id}>
@@ -87,13 +87,26 @@ export const ManageListingListMobileItem = ({
 
       <InfoClassified item={item} />
       <ClassifiedPerformance
-        data={dataTracking}
+        data={data}
         item={item}
         totalApplied={totalApplied}
       />
 
       <ButtonsAction>
-        {renderButtonsClassified(item, fetchAfterAction, updateDataTracking)}
+        <RenderButtonsClassified
+          item={item}
+          fetchAfterAction={fetchAfterAction}
+          updateDataTracking={updateDataTracking}
+          activePushAuto={activePushAuto}
+          setActivePushAuto={setActivePushAuto}
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          setClassifiedItem={setClassifiedItem}
+          dataDescribe={dataDescribe}
+          setDataDescribe={setDataDescribe}
+          isBuySucceed={isBuySucceed}
+          setIsBuySucceed={setIsBuySucceed}
+        />
         {renderButtonsPopupClassified(item, fetchAfterAction)}
       </ButtonsAction>
     </ManageListingListMobileItemWrapper>

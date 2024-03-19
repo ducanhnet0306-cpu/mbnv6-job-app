@@ -4,7 +4,7 @@ import {
   ClassifiedPerformance,
   ClassifiedStatus,
   InfoClassified,
-  renderButtonsClassified,
+  RenderButtonsClassified,
   renderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
@@ -63,18 +63,31 @@ export const ManageListingListPCItem = ({
   item,
   classifiedTracking,
   totalApplied,
-  fetchAfterAction
+  fetchAfterAction,
+  activePushAuto,
+  setActivePushAuto,
+  activeDescribe,
+  setActiveDescribe,
+  setClassifiedItem,
+  dataDescribe,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed,
+  dataTracking,
+  updateDataTracking
 }) => {
-  const [dataTracking, setDataTracking] = useState({});
   const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState({});
 
   useEffect(() => {
-    let data = classifiedTracking.find(e => e.classified_id === item.id);
-
-    if (data) {
-      setDataTracking(data);
+    if (Object.entries(dataTracking).length > 0) {
+      if (classifiedTracking?.classified_id === dataTracking.classified_id) {
+        setData(dataTracking);
+      }
+    } else {
+      setData(classifiedTracking);
     }
-  }, [classifiedTracking]);
+  }, [dataTracking, classifiedTracking]);
 
   useEffect(() => {
     setTimeout(() => {
@@ -83,24 +96,12 @@ export const ManageListingListPCItem = ({
   }, []);
 
   useEffect(() => {
-    if (dataTracking.is_updating && !isLoading) {
+    if (data && data.is_updating && !isLoading) {
       setTimeout(() => {
         updateDataTracking(item.id);
       }, 5000);
     }
-  }, [dataTracking, isLoading]);
-
-  const updateDataTracking = async id => {
-    setTimeout(async () => {
-      const resp = await manageServices.getClassifiedsTracking({
-        classified_id: [id]
-      });
-
-      if (resp.success) {
-        setDataTracking(resp.data[0]);
-      }
-    }, 5000);
-  };
+  }, [data, isLoading]);
 
   return (
     <ManageListingListPCItemWrapper key={item.id}>
@@ -111,11 +112,20 @@ export const ManageListingListPCItem = ({
           <InfoClassified item={item} />
 
           <InfoClassifiedButtonsWrapper>
-            {renderButtonsClassified(
-              item,
-              fetchAfterAction,
-              updateDataTracking
-            )}
+            <RenderButtonsClassified
+              item={item}
+              fetchAfterAction={fetchAfterAction}
+              updateDataTracking={updateDataTracking}
+              activePushAuto={activePushAuto}
+              setActivePushAuto={setActivePushAuto}
+              activeDescribe={activeDescribe}
+              setActiveDescribe={setActiveDescribe}
+              setClassifiedItem={setClassifiedItem}
+              dataDescribe={dataDescribe}
+              setDataDescribe={setDataDescribe}
+              isBuySucceed={isBuySucceed}
+              setIsBuySucceed={setIsBuySucceed}
+            />
             {renderButtonsPopupClassified(item, fetchAfterAction)}
           </InfoClassifiedButtonsWrapper>
         </InfoClassifiedDetailWrapper>
@@ -123,7 +133,7 @@ export const ManageListingListPCItem = ({
         <LineVertical />
 
         <ClassifiedPerformance
-          data={dataTracking}
+          data={data}
           item={item}
           totalApplied={totalApplied}
         />
