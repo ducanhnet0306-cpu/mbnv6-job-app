@@ -264,8 +264,6 @@ const ButtonsClassified = ({
           updateDataTracking={updateDataTracking}
           width="240px"
           setDataDescribe={setDataDescribe}
-          isBuySucceed={isBuySucceed}
-          setIsBuySucceed={setIsBuySucceed}
           setActivePushAuto={setActivePushAuto}
           setActiveDescribe={setActiveDescribe}
           setActiveHistory={setActiveHistory}
@@ -523,20 +521,6 @@ const RenderExpandMobileBackDrop = styled.div`
   width: 100vw;
   height: 100vh;
   background: #71737566;
-
-  animation: fadeIn 1s;
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    50% {
-      opacity: 0.5;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
 `;
 
 const RenderExpandMobileWrapper = styled.div`
@@ -548,17 +532,18 @@ const RenderExpandMobileWrapper = styled.div`
   position: fixed;
   bottom: 28px;
   right: 8px;
+  /* transition: all 1s ease-in;
 
   animation: fadeIn 1s;
 
   @keyframes fadeIn {
     0% {
-      height: 0px;
+      height: 160px;
     }
     100% {
-      height: auto;
+      height: fit-content;
     }
-  }
+  } */
 `;
 
 const MenuItemMobile = styled.div`
@@ -607,8 +592,6 @@ const RenderExpandMobile = ({
   fetchAfterAction,
   updateDataTracking,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
   setActivePushAuto,
   setActiveDescribe,
   setActiveHistory
@@ -618,8 +601,15 @@ const RenderExpandMobile = ({
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
+  useOnClickOutside(ref, () => {
+    if (expand) {
+      setExpand(false);
+    }
+  });
+
   useEffect(() => {
     bodyOverflow(expand);
+    return () => bodyOverflow(false);
   }, [expand]);
 
   const handleClickButton = item => {
@@ -656,10 +646,12 @@ const RenderExpandMobile = ({
 
       case keyCode.upHistory:
         setActiveHistory(true);
+        setExpand(false);
         break;
 
       case keyCode.upBuy:
         setActivePushAuto(true);
+        setExpand(false);
         break;
 
       default:
@@ -675,6 +667,7 @@ const RenderExpandMobile = ({
       if (resp.data.is_popup) {
         setDataDescribe(resp.data);
         setActiveDescribe(true);
+        setExpand(false);
       } else {
         toast.success(resp.data.message);
         updateDataTracking(classified.id);
@@ -1143,6 +1136,7 @@ const BodyHistoryWrapper = styled.div`
 
 const BodyHistoryTabs = styled.div`
   display: flex;
+  justify-content: center;
   background-color: #ecedef;
   height: 53px;
   padding: 8px;
@@ -1170,7 +1164,7 @@ const BodyHistoryTabs = styled.div`
     padding: 6px;
 
     .header {
-      width: 158px;
+      width: 100%;
       height: 29px;
       padding-top: 4px;
       font-weight: 700;
@@ -1240,9 +1234,7 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
       width="480px"
       headerConfig={{
         title: 'Lịch đẩy tin',
-        hasBack: true,
-        hasClose: true,
-        onBack: () => setOpen(false)
+        hasClose: true
       }}
       body={
         <BodyHistoryWrapper>
@@ -1403,9 +1395,17 @@ export const PopupPushAuto = ({
       upQuantity += upTime.length;
     });
 
+    // sort theo khung giờ từ nhỏ -> lớn
+    const sortUptimes = upTimes.map(upTime => {
+      const sort = upTime.sort(function (a, b) {
+        return a - b;
+      });
+      return sort;
+    });
+
     setUpQuantity(upQuantity);
     setTotalPush(countDays * quantity);
-    setUpTimes(upTimes);
+    setUpTimes(sortUptimes);
   }, [countDays, quantity]);
 
   //----------------Functions-------------------
@@ -1597,17 +1597,13 @@ export const PopupPushAuto = ({
           footer={renderFooter()}
           body={
             <PushAuto
-              classified={classified}
               option={option}
-              setOption={setOption}
               onMinus={onMinus}
               onPlus={onPlus}
               countDays={countDays}
-              setCountDays={setCountDays}
               quantity={quantity}
               setQuantity={setQuantity}
               upQuantity={upQuantity}
-              updateDataTracking={updateDataTracking}
               totalPush={totalPush}
               upTimes={upTimes}
               getRandomInt={getRandomInt}
@@ -1837,18 +1833,51 @@ const Discount = styled.div`
   align-items: center;
 `;
 
+const TooltipWrapper = styled.div`
+  position: relative;
+`;
+
+const Tooltip = styled.div`
+  background: #454749;
+  padding: 6px;
+  border-radius: 2px;
+  position: absolute;
+  bottom: 43px;
+  left: -4px;
+  width: 177px;
+  white-space: break-spaces;
+  text-align: center;
+
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    line-height: 13.8px;
+    color: #ffffff;
+  }
+
+  &::before {
+    content: ' ';
+    left: 20px;
+    border: solid transparent;
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    border-width: 8px;
+    margin-left: calc(9px * -1);
+    top: 100%;
+    border-top-color: var(--cement-darker);
+  }
+`;
+
 const PushAuto = ({
-  classified,
   option,
-  setOption,
   onMinus,
   onPlus,
   countDays,
-  setCountDays,
   quantity,
   setQuantity,
   upQuantity,
-  updateDataTracking,
   totalPush,
   upTimes,
   getRandomInt,
@@ -1857,6 +1886,16 @@ const PushAuto = ({
 }) => {
   const [selected, setSelected] = useState(0);
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (showTooltip) {
+        setShowTooltip(false);
+      }
+    }, 5000);
+    return () => clearTimeout(timeout);
+  }, [showTooltip]);
 
   const onSelected = item => {
     setSelected(item);
@@ -1866,6 +1905,10 @@ const PushAuto = ({
       setSelected(0);
       setQuantity(0);
     }
+  };
+
+  const onShowTooltip = () => {
+    setShowTooltip(true);
   };
 
   const handleOpenPushHistoryExpected = () => {
@@ -1916,7 +1959,16 @@ const PushAuto = ({
           <NumberWrapper>{countDays}</NumberWrapper>
 
           {countDays === option.max_up_days ? (
-            <img src="/icons/plus-disable.png" alt="" />
+            <TooltipWrapper onClick={onShowTooltip}>
+              <img src="/icons/plus-disable.png" alt="" />
+              {showTooltip && (
+                <Tooltip>
+                  <span>
+                    Số ngày đẩy tin không được vượt quá số ngày hiển thị
+                  </span>
+                </Tooltip>
+              )}
+            </TooltipWrapper>
           ) : (
             <img src="/icons/plus.png" alt="" onClick={onPlus} />
           )}
