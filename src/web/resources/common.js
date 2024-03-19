@@ -37,10 +37,7 @@ export const Resources = {
     promo: '/promo'
   },
   mbnPages: {
-    deposit: p =>
-      `${MBNUrl}/dashboard/deposit#${queryString.stringify(p, {
-        encode: false
-      })}`,
+    deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
     coupon: p => `${MBNUrl}/dashboard/coupon?${queryString.stringify(p)}`,
     transactions: p =>
       `${MBNUrl}/dashboard/transactions?${queryString.stringify(p)}`,
