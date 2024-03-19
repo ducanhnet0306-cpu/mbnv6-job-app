@@ -25,6 +25,7 @@ const ManageListingList = ({
   const [activeDescribe, setActiveDescribe] = useState(false);
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
+  const [activeHistory, setActiveHistory] = useState(false);
 
   useEffect(() => {
     if (authorized) {
@@ -81,6 +82,8 @@ const ManageListingList = ({
           setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
+          activeHistory={activeHistory}
+          setActiveHistory={setActiveHistory}
         />
       ) : (
         <ManageListingListPC
@@ -96,6 +99,8 @@ const ManageListingList = ({
           setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
+          activeHistory={activeHistory}
+          setActiveHistory={setActiveHistory}
         />
       )}
     </>
