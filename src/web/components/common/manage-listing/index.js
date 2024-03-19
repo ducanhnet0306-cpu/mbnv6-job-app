@@ -14,7 +14,8 @@ const defaultParams = {
   keyword: '',
   service_id: 0,
   service_ids: [],
-  subcategory_id: Constant.catId
+  subcategory_id: Constant.catId,
+  site_id: 3
 };
 
 const defaultLimit = 20;

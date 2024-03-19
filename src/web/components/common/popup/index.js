@@ -20,7 +20,8 @@ export const PopupType = {
   mobileFull: 'mobile_full',
   pinBottom: 'pin_bottom',
   center: 'center',
-  subModal: 'sub_modal'
+  subModal: 'sub_modal',
+  pinBottomCustom: 'pin_bottom_custom'
 };
 
 /**
@@ -84,6 +85,10 @@ const Popup = ({
       case PopupType.pinBottom:
         className += ' dialog-pin-bottom';
         break;
+
+      case PopupType.pinBottomCustom:
+        className += ' dialog-pin-bottom-custom';
+        break;
     }
 
     return className;
@@ -117,7 +122,12 @@ const Popup = ({
         aria-modal="true"
         zIndex={zIndex}
       >
-        <ModalDialog ref={ref} className={getDialogClass()} width={width}>
+        <ModalDialog
+          ref={ref}
+          className={getDialogClass()}
+          height={height}
+          width={width}
+        >
           <ModalContent className="modal-content" height={height}>
             {headerConfig && (
               <ModalHeader>
