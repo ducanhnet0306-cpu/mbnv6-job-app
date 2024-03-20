@@ -21,7 +21,9 @@ import queryString from 'query-string';
 import {
   InfoClassified,
   PopupDescribe,
+  PopupHistory,
   PopupPushAuto,
+  PopupSucceed,
   RenderButtonsClassified,
   renderButtonsClassified,
   renderButtonsPopupClassified
@@ -66,6 +68,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [suggestionCandidates, setSuggestionCandidates] = useState([]);
   const [activePushAuto, setActivePushAuto] = useState(false);
   const [activeDescribe, setActiveDescribe] = useState(false);
+  const [activeHistory, setActiveHistory] = useState(false);
   const [classifiedItem, setClassifiedItem] = useState({});
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
@@ -231,6 +234,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
                   setDataDescribe={setDataDescribe}
                   isBuySucceed={isBuySucceed}
                   setIsBuySucceed={setIsBuySucceed}
+                  setActiveHistory={setActiveHistory}
                 />
                 {renderButtonsPopupClassified(detail, fetchAfterAction)}
               </ButtonsAction>
@@ -318,6 +322,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             setDataDescribe={setDataDescribe}
             isBuySucceed={isBuySucceed}
             setIsBuySucceed={setIsBuySucceed}
+            setActiveHistory={setActiveHistory}
           />
         </ButtonsActionMobile>
       )}
@@ -328,6 +333,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           setOpen={setActivePushAuto}
           classified={classifiedItem}
           updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
         />
       )}
 
@@ -339,6 +345,22 @@ const ManageListingDetail = ({ citiesConfig }) => {
           classified={classifiedItem}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+        />
+      )}
+
+      {isBuySucceed && (
+        <PopupSucceed
+          open={isBuySucceed}
+          setOpen={setIsBuySucceed}
+          setActiveHistory={setActiveHistory}
+        />
+      )}
+
+      {activeHistory && (
+        <PopupHistory
+          open={activeHistory}
+          setOpen={setActiveHistory}
+          classified={classifiedItem}
         />
       )}
     </>

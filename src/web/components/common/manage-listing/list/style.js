@@ -159,15 +159,13 @@ const ButtonsClassified = ({
   fetchAfterAction,
   classified,
   updateDataTracking,
-  activePushAuto,
   setActivePushAuto,
-  activeDescribe,
   setActiveDescribe,
   setClassifiedItem,
-  dataDescribe,
   setDataDescribe,
   isBuySucceed,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setActiveHistory
 }) => {
   const {
     state: {
@@ -249,10 +247,9 @@ const ButtonsClassified = ({
             updateDataTracking={updateDataTracking}
             width="240px"
             setDataDescribe={setDataDescribe}
-            isBuySucceed={isBuySucceed}
-            setIsBuySucceed={setIsBuySucceed}
             setActivePushAuto={setActivePushAuto}
             setActiveDescribe={setActiveDescribe}
+            setActiveHistory={setActiveHistory}
           />
         )}
       </ButtonWrapper>
@@ -267,10 +264,9 @@ const ButtonsClassified = ({
           updateDataTracking={updateDataTracking}
           width="240px"
           setDataDescribe={setDataDescribe}
-          isBuySucceed={isBuySucceed}
-          setIsBuySucceed={setIsBuySucceed}
           setActivePushAuto={setActivePushAuto}
           setActiveDescribe={setActiveDescribe}
+          setActiveHistory={setActiveHistory}
         />
       )}
 
@@ -291,15 +287,13 @@ export const RenderButtonsClassified = ({
   item,
   fetchAfterAction,
   updateDataTracking,
-  activePushAuto,
   setActivePushAuto,
-  activeDescribe,
   setActiveDescribe,
   setClassifiedItem,
-  dataDescribe,
   setDataDescribe,
   isBuySucceed,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setActiveHistory
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -313,15 +307,13 @@ export const RenderButtonsClassified = ({
               classified={item}
               fetchAfterAction={fetchAfterAction}
               updateDataTracking={updateDataTracking}
-              activePushAuto={activePushAuto}
               setActivePushAuto={setActivePushAuto}
-              activeDescribe={activeDescribe}
               setActiveDescribe={setActiveDescribe}
               setClassifiedItem={setClassifiedItem}
-              dataDescribe={dataDescribe}
               setDataDescribe={setDataDescribe}
               isBuySucceed={isBuySucceed}
               setIsBuySucceed={setIsBuySucceed}
+              setActiveHistory={setActiveHistory}
             />
           ))}
         </>
@@ -390,16 +382,14 @@ const RenderExpand = ({
   updateDataTracking,
   width,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
   setActivePushAuto,
-  setActiveDescribe
+  setActiveDescribe,
+  setActiveHistory
 }) => {
   const ref = useRef();
 
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-  const [activeHistory, setActiveHistory] = useState(false);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -503,22 +493,6 @@ const RenderExpand = ({
           onConfirm={infoConfirmBox.onConfirm}
         />
       )}
-
-      {isBuySucceed && (
-        <PopupSucceed
-          open={isBuySucceed}
-          setOpen={setIsBuySucceed}
-          setActiveHistory={setActiveHistory}
-        />
-      )}
-
-      {activeHistory && (
-        <PopupHistory
-          open={activeHistory}
-          setOpen={setActiveHistory}
-          classified={classified}
-        />
-      )}
     </MenuItemWrapper>
   );
 };
@@ -547,20 +521,6 @@ const RenderExpandMobileBackDrop = styled.div`
   width: 100vw;
   height: 100vh;
   background: #71737566;
-
-  animation: fadeIn 1s;
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    50% {
-      opacity: 0.5;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
 `;
 
 const RenderExpandMobileWrapper = styled.div`
@@ -572,17 +532,18 @@ const RenderExpandMobileWrapper = styled.div`
   position: fixed;
   bottom: 28px;
   right: 8px;
+  /* transition: all 1s ease-in;
 
   animation: fadeIn 1s;
 
   @keyframes fadeIn {
     0% {
-      height: 0px;
+      height: 160px;
     }
     100% {
-      height: auto;
+      height: fit-content;
     }
-  }
+  } */
 `;
 
 const MenuItemMobile = styled.div`
@@ -631,19 +592,24 @@ const RenderExpandMobile = ({
   fetchAfterAction,
   updateDataTracking,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
   setActivePushAuto,
-  setActiveDescribe
+  setActiveDescribe,
+  setActiveHistory
 }) => {
   const ref = useRef();
 
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-  const [activeHistory, setActiveHistory] = useState(false);
+
+  useOnClickOutside(ref, () => {
+    if (expand) {
+      setExpand(false);
+    }
+  });
 
   useEffect(() => {
     bodyOverflow(expand);
+    return () => bodyOverflow(false);
   }, [expand]);
 
   const handleClickButton = item => {
@@ -680,10 +646,12 @@ const RenderExpandMobile = ({
 
       case keyCode.upHistory:
         setActiveHistory(true);
+        setExpand(false);
         break;
 
       case keyCode.upBuy:
         setActivePushAuto(true);
+        setExpand(false);
         break;
 
       default:
@@ -699,6 +667,7 @@ const RenderExpandMobile = ({
       if (resp.data.is_popup) {
         setDataDescribe(resp.data);
         setActiveDescribe(true);
+        setExpand(false);
       } else {
         toast.success(resp.data.message);
         updateDataTracking(classified.id);
@@ -752,22 +721,6 @@ const RenderExpandMobile = ({
           image={infoConfirmBox.image}
           title={infoConfirmBox.title}
           onConfirm={infoConfirmBox.onConfirm}
-        />
-      )}
-
-      {isBuySucceed && (
-        <PopupSucceed
-          open={isBuySucceed}
-          setOpen={setIsBuySucceed}
-          setActiveHistory={setActiveHistory}
-        />
-      )}
-
-      {activeHistory && (
-        <PopupHistory
-          open={activeHistory}
-          setOpen={setActiveHistory}
-          classified={classified}
         />
       )}
     </>
@@ -965,8 +918,9 @@ export const PopupDescribe = ({
     },
     dispatch
   } = useAppContext();
+  const router = useRouter();
 
-  const [notEnoughMoney, setNotEnoughMoney] = useState('');
+  const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
 
   const pushNow = async () => {
     const day = new Date();
@@ -1004,9 +958,17 @@ export const PopupDescribe = ({
       setActiveDescribe(false);
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
-        setNotEnoughMoney(resp.error.message);
+        setIsNotEnoughMoney(true);
       }
     }
+  };
+
+  const handleOtherPayment = () => {
+    router.push(
+      Resources.mbnPages.deposit({
+        returnUrl: `${Resources.url.rootUrl}${router.asPath}#classified_id=${classified.id}&action=push_now`
+      })
+    );
   };
 
   const renderFooter = () => (
@@ -1021,39 +983,58 @@ export const PopupDescribe = ({
   );
 
   return (
-    <Popup
-      open={activeDescribe}
-      onClose={() => setActiveDescribe(false)}
-      closeWhenClickOutside={false}
-      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
-      height={!isMobile ? '540px' : '100%'}
-      width="480px"
-      headerConfig={{ hasClose: true }}
-      footer={renderFooter()}
-      body={
-        <BodyPushClassified>
-          <img
-            src="/images/push-classified/up-now.gif"
-            alt=""
-            width={328}
-            height={292}
-          />
-          <span className="describe">{dataDescribe.description}</span>
-          <LineGrey height="1px" />
-          <AmountWrapper>
-            <AMountItem>
-              <span className="amount-total-title">Phí đẩy tin</span>
-              <Discount>
-                <span className="amount discount">{toCommas('50000')} đ</span>
-                <span className="amount-total">
-                  {toCommas(dataDescribe.amount)} đ
-                </span>
-              </Discount>
-            </AMountItem>
-          </AmountWrapper>
-        </BodyPushClassified>
-      }
-    />
+    <>
+      <Popup
+        open={activeDescribe}
+        onClose={() => setActiveDescribe(false)}
+        closeWhenClickOutside={false}
+        type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+        height={!isMobile ? '540px' : '100%'}
+        width="480px"
+        headerConfig={{ hasClose: true }}
+        footer={renderFooter()}
+        body={
+          <BodyPushClassified>
+            <img
+              src="/images/push-classified/up-now.gif"
+              alt=""
+              width={328}
+              height={292}
+            />
+            <span className="describe">{dataDescribe.description}</span>
+            <LineGrey height="1px" />
+            <AmountWrapper>
+              <AMountItem>
+                <span className="amount-total-title">Phí đẩy tin</span>
+                <Discount>
+                  <span className="amount discount">{toCommas('50000')} đ</span>
+                  <span className="amount-total">
+                    {toCommas(dataDescribe.amount)} đ
+                  </span>
+                </Discount>
+              </AMountItem>
+            </AmountWrapper>
+          </BodyPushClassified>
+        }
+      />
+
+      {isNotEnoughMoney && (
+        <Popup
+          open={isNotEnoughMoney}
+          closeWhenClickOutside={false}
+          isSubModal={true}
+          type={PopupType.center}
+          width="344px"
+          height="217px"
+          body={
+            <NotEnoughMoney
+              onClose={() => setIsNotEnoughMoney(false)}
+              handleOtherPayment={handleOtherPayment}
+            />
+          }
+        />
+      )}
+    </>
   );
 };
 
@@ -1095,7 +1076,7 @@ const PopupWrapper = styled.div`
   }
 `;
 
-const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
+export const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
   const handleClick = () => {
     setOpen(false);
     setActiveHistory(true);
@@ -1155,6 +1136,7 @@ const BodyHistoryWrapper = styled.div`
 
 const BodyHistoryTabs = styled.div`
   display: flex;
+  justify-content: center;
   background-color: #ecedef;
   height: 53px;
   padding: 8px;
@@ -1169,6 +1151,7 @@ const BodyHistoryTabs = styled.div`
     font-size: 14px;
     line-height: 21px;
     border-radius: 4px;
+    cursor: pointer;
   }
 
   .active {
@@ -1181,7 +1164,7 @@ const BodyHistoryTabs = styled.div`
     padding: 6px;
 
     .header {
-      width: 158px;
+      width: 100%;
       height: 29px;
       padding-top: 4px;
       font-weight: 700;
@@ -1208,7 +1191,7 @@ const BodyHistoryContent = styled.div`
   }
 `;
 
-const PopupHistory = ({ open, setOpen, classified }) => {
+export const PopupHistory = ({ open, setOpen, classified }) => {
   const {
     state: {
       common: { isMobile }
@@ -1251,9 +1234,7 @@ const PopupHistory = ({ open, setOpen, classified }) => {
       width="480px"
       headerConfig={{
         title: 'Lịch đẩy tin',
-        hasBack: true,
-        hasClose: true,
-        onBack: () => setOpen(false)
+        hasClose: true
       }}
       body={
         <BodyHistoryWrapper>
@@ -1353,13 +1334,15 @@ export const PopupPushAuto = ({
   open,
   setOpen,
   classified,
-  updateDataTracking
+  updateDataTracking,
+  setIsBuySucceed
 }) => {
   const {
     state: {
       common: { isMobile },
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
   const router = useRouter();
 
@@ -1412,9 +1395,17 @@ export const PopupPushAuto = ({
       upQuantity += upTime.length;
     });
 
+    // sort theo khung giờ từ nhỏ -> lớn
+    const sortUptimes = upTimes.map(upTime => {
+      const sort = upTime.sort(function (a, b) {
+        return a - b;
+      });
+      return sort;
+    });
+
     setUpQuantity(upQuantity);
     setTotalPush(countDays * quantity);
-    setUpTimes(upTimes);
+    setUpTimes(sortUptimes);
   }, [countDays, quantity]);
 
   //----------------Functions-------------------
@@ -1501,6 +1492,11 @@ export const PopupPushAuto = ({
 
     if (resp.success) {
       setOption(resp.data);
+
+      if (resp.data.message) {
+        toast.error(resp.data.message);
+        setOpen(false);
+      }
     }
   };
 
@@ -1544,6 +1540,7 @@ export const PopupPushAuto = ({
 
       updateDataTracking(classified.id);
       setOpen(false);
+      setIsBuySucceed(true);
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
@@ -1600,17 +1597,13 @@ export const PopupPushAuto = ({
           footer={renderFooter()}
           body={
             <PushAuto
-              classified={classified}
               option={option}
-              setOption={setOption}
               onMinus={onMinus}
               onPlus={onPlus}
               countDays={countDays}
-              setCountDays={setCountDays}
               quantity={quantity}
               setQuantity={setQuantity}
               upQuantity={upQuantity}
-              updateDataTracking={updateDataTracking}
               totalPush={totalPush}
               upTimes={upTimes}
               getRandomInt={getRandomInt}
@@ -1840,18 +1833,51 @@ const Discount = styled.div`
   align-items: center;
 `;
 
+const TooltipWrapper = styled.div`
+  position: relative;
+`;
+
+const Tooltip = styled.div`
+  background: #454749;
+  padding: 6px;
+  border-radius: 2px;
+  position: absolute;
+  bottom: 43px;
+  left: -4px;
+  width: 177px;
+  white-space: break-spaces;
+  text-align: center;
+
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    line-height: 13.8px;
+    color: #ffffff;
+  }
+
+  &::before {
+    content: ' ';
+    left: 20px;
+    border: solid transparent;
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    border-width: 8px;
+    margin-left: calc(9px * -1);
+    top: 100%;
+    border-top-color: var(--cement-darker);
+  }
+`;
+
 const PushAuto = ({
-  classified,
   option,
-  setOption,
   onMinus,
   onPlus,
   countDays,
-  setCountDays,
   quantity,
   setQuantity,
   upQuantity,
-  updateDataTracking,
   totalPush,
   upTimes,
   getRandomInt,
@@ -1860,6 +1886,16 @@ const PushAuto = ({
 }) => {
   const [selected, setSelected] = useState(0);
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (showTooltip) {
+        setShowTooltip(false);
+      }
+    }, 5000);
+    return () => clearTimeout(timeout);
+  }, [showTooltip]);
 
   const onSelected = item => {
     setSelected(item);
@@ -1869,6 +1905,10 @@ const PushAuto = ({
       setSelected(0);
       setQuantity(0);
     }
+  };
+
+  const onShowTooltip = () => {
+    setShowTooltip(true);
   };
 
   const handleOpenPushHistoryExpected = () => {
@@ -1919,7 +1959,16 @@ const PushAuto = ({
           <NumberWrapper>{countDays}</NumberWrapper>
 
           {countDays === option.max_up_days ? (
-            <img src="/icons/plus-disable.png" alt="" />
+            <TooltipWrapper onClick={onShowTooltip}>
+              <img src="/icons/plus-disable.png" alt="" />
+              {showTooltip && (
+                <Tooltip>
+                  <span>
+                    Số ngày đẩy tin không được vượt quá số ngày hiển thị
+                  </span>
+                </Tooltip>
+              )}
+            </TooltipWrapper>
           ) : (
             <img src="/icons/plus.png" alt="" onClick={onPlus} />
           )}
@@ -2034,6 +2083,7 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
       open={open}
       onClose={() => setOpen(false)}
       closeWhenClickOutside={false}
+      isSubModal={true}
       scrollBody={true}
       type={isMobile ? PopupType.mobileFull : PopupType.center}
       height={!isMobile && '540px'}
