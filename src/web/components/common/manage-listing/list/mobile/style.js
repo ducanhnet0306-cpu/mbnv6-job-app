@@ -41,17 +41,15 @@ export const ManageListingListMobileItem = ({
   classifiedTracking,
   fetchAfterAction,
   totalApplied,
-  activePushAuto,
   setActivePushAuto,
-  activeDescribe,
   setActiveDescribe,
   setClassifiedItem,
-  dataDescribe,
   setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
   dataTracking,
-  updateDataTracking
+  updateDataTracking,
+  setActiveHistory
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
@@ -97,15 +95,13 @@ export const ManageListingListMobileItem = ({
           item={item}
           fetchAfterAction={fetchAfterAction}
           updateDataTracking={updateDataTracking}
-          activePushAuto={activePushAuto}
           setActivePushAuto={setActivePushAuto}
-          activeDescribe={activeDescribe}
           setActiveDescribe={setActiveDescribe}
           setClassifiedItem={setClassifiedItem}
-          dataDescribe={dataDescribe}
           setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveHistory={setActiveHistory}
         />
         {renderButtonsPopupClassified(item, fetchAfterAction)}
       </ButtonsAction>

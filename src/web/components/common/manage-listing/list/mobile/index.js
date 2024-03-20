@@ -6,7 +6,13 @@ import {
   PaginationWrapper
 } from './style';
 import Pagination from '@/components/common/pagination';
-import { ManageListingNotFound, PopupDescribe, PopupPushAuto } from '../style';
+import {
+  ManageListingNotFound,
+  PopupDescribe,
+  PopupHistory,
+  PopupPushAuto,
+  PopupSucceed
+} from '../style';
 
 const ManageListingListMobile = ({
   classifieds,
@@ -20,7 +26,9 @@ const ManageListingListMobile = ({
   dataDescribe,
   setDataDescribe,
   isBuySucceed,
-  setIsBuySucceed
+  setIsBuySucceed,
+  activeHistory,
+  setActiveHistory
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedItem, setClassifiedItem] = useState({});
@@ -84,17 +92,15 @@ const ManageListingListMobile = ({
             )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
-            activePushAuto={activePushAuto}
             setActivePushAuto={setActivePushAuto}
-            activeDescribe={activeDescribe}
             setActiveDescribe={setActiveDescribe}
             setClassifiedItem={setClassifiedItem}
-            dataDescribe={dataDescribe}
             setDataDescribe={setDataDescribe}
             isBuySucceed={isBuySucceed}
             setIsBuySucceed={setIsBuySucceed}
             dataTracking={dataTracking}
             updateDataTracking={updateDataTracking}
+            setActiveHistory={setActiveHistory}
           />
         ))}
 
@@ -112,6 +118,7 @@ const ManageListingListMobile = ({
           setOpen={setActivePushAuto}
           classified={classifiedItem}
           updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
         />
       )}
 
@@ -123,6 +130,22 @@ const ManageListingListMobile = ({
           classified={classifiedItem}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+        />
+      )}
+
+      {isBuySucceed && (
+        <PopupSucceed
+          open={isBuySucceed}
+          setOpen={setIsBuySucceed}
+          setActiveHistory={setActiveHistory}
+        />
+      )}
+
+      {activeHistory && (
+        <PopupHistory
+          open={activeHistory}
+          setOpen={setActiveHistory}
+          classified={classifiedItem}
         />
       )}
     </ManageListingListMobileContainer>

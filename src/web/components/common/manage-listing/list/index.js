@@ -5,6 +5,7 @@ import ManageListingListPC from './desktop';
 import queryString from 'query-string';
 import { toast } from 'react-toastify';
 import { manageServices } from '@/services/manage-services';
+import { useRouter } from 'next/router';
 
 const ManageListingList = ({
   classifieds,
@@ -18,11 +19,13 @@ const ManageListingList = ({
       user: { authorized }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [activePushAuto, setActivePushAuto] = useState(false);
   const [activeDescribe, setActiveDescribe] = useState(false);
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
+  const [activeHistory, setActiveHistory] = useState(false);
 
   useEffect(() => {
     if (authorized) {
@@ -39,6 +42,7 @@ const ManageListingList = ({
             setActivePushAuto(true);
           } else if (action === 'push_now') {
             pushClassified(classified_id);
+            router.replace('/dashboard/manage-listing');
           }
         }
 
@@ -78,6 +82,8 @@ const ManageListingList = ({
           setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
+          activeHistory={activeHistory}
+          setActiveHistory={setActiveHistory}
         />
       ) : (
         <ManageListingListPC
@@ -93,6 +99,8 @@ const ManageListingList = ({
           setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
+          activeHistory={activeHistory}
+          setActiveHistory={setActiveHistory}
         />
       )}
     </>
