@@ -30,19 +30,21 @@ const ManageListingList = ({
   useEffect(() => {
     if (authorized) {
       if (location.hash) {
-        const { classified_id, action, payment_success } = queryString.parse(
-          location.hash,
-          {
-            parseNumbers: true
-          }
-        );
+        const hash = queryString.parse(location.hash, { parseNumbers: true });
+        const { classified_id, action, payment_success } = hash;
 
         if (classified_id && action) {
           if (action === 'push_auto') {
             setActivePushAuto(true);
           } else if (action === 'push_now') {
             pushClassified(classified_id);
-            router.replace('/dashboard/manage-listing');
+
+            delete hash.action;
+            delete hash.classified_id;
+            router.replace({
+              pathname: router.pathname,
+              hash: queryString.stringify(hash)
+            });
           }
         }
 
