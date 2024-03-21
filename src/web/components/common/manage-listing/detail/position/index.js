@@ -157,7 +157,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const posDirect = data.pos
-    ? (isMobile ? 2.7 : 2.9) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
+    ? (isMobile ? 2.7 : 4.0) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
     : 0;
 
   //-----------------Effects--------------------
