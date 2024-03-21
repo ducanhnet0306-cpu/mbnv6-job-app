@@ -968,13 +968,12 @@ export const PopupDescribe = ({
     const hash = queryString.parse(location.hash);
     hash.classified_id = classified.id;
     hash.action = 'push_now';
-    hash.is_vln = 1;
 
     const returnUrl = `${Resources.url.rootUrl}${
       router.pathname
     }#${queryString.stringify(hash)}`;
 
-    router.push(Resources.mbnPages.deposit({ returnUrl }));
+    router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
   };
 
   const renderFooter = () => (
@@ -1627,13 +1626,12 @@ export const PopupPushAuto = ({
     const hash = queryString.parse(location.hash);
     hash.classified_id = classified.id;
     hash.action = 'push_auto';
-    hash.is_vln = 1;
 
     const returnUrl = `${Resources.url.rootUrl}${
       router.pathname
     }#${queryString.stringify(hash)}`;
 
-    router.push(Resources.mbnPages.deposit({ returnUrl }));
+    router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
   };
 
   const renderFooter = () => (
