@@ -157,7 +157,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const posDirect = data.pos
-    ? (isMobile ? 2.7 : 2.9) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
+    ? (isMobile ? 2.7 : 4.0) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
     : 0;
 
   //-----------------Effects--------------------
@@ -217,7 +217,8 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
             <PositionNote pos={posDirect + 3} colorText={isColor}>
               <div className="content">
                 <p className="label">Trang {data.page}</p>
-                {data.index ? <p className="pos">(Vị Trí {data.index})</p> : ''}
+
+                <p className="pos">(Vị Trí {data.job_index})</p>
               </div>
               <div className="triangle"></div>
             </PositionNote>
