@@ -107,9 +107,7 @@ const UploadAvatar = props => {
   }, [modalUpload]);
 
   const handleEditImage = (item, e) => {
-    handleModalUpload();
     e.stopPropagation();
-
     if (
       jobseeker.process_state === Constant.reviewStatus.rejected ||
       jobseeker.process_state == Constant.reviewStatus.waiting
@@ -119,7 +117,7 @@ const UploadAvatar = props => {
       toast.warn(msg);
       return;
     }
-    // uploadRef.current?.click();
+    handleModalUpload();
   };
 
   const handleModalUpload = () => {
