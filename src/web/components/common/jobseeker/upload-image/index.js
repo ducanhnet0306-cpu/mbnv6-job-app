@@ -62,6 +62,7 @@ export const UploadAvatarJobseeker = props => {
         setFiles={setFiles}
         disableBtn={disabled}
         setDisableBtn={setDisabled}
+        fileUrl={fileUrl}
       />
     </InputWrapper>
   );
@@ -91,13 +92,30 @@ const ImageWrapper = styled.div`
 `;
 
 const UploadAvatar = props => {
-  const { setFiles, file } = props;
+  const { setFiles, file, fileUrl } = props;
 
   const uploadRef = useRef();
+  const [modalUpload, setModalUpload] = useState(false);
+
+  useEffect(() => {
+    if (!modalUpload) {
+      if (uploadRef.current) {
+        uploadRef.current.value = '';
+      }
+    }
+  }, [modalUpload]);
 
   const handleEditImage = (item, e) => {
+    handleModalUpload();
     e.stopPropagation();
+    // uploadRef.current?.click();
+  };
 
+  const handleModalUpload = () => {
+    setModalUpload(!modalUpload);
+  };
+
+  const handleUpload = () => {
     uploadRef.current?.click();
   };
 
@@ -119,6 +137,10 @@ const UploadAvatar = props => {
           wrapperStyle={{ display: 'none' }}
           files={file ? [file] : []}
           setFiles={setFiles}
+          modalUpload={modalUpload}
+          handleModalUpload={handleModalUpload}
+          handleUpload={handleUpload}
+          fileUrl={fileUrl}
         ></UploadBase>
       </UploadImageWrapper>
     </>
