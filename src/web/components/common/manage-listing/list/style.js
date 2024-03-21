@@ -1196,16 +1196,16 @@ const BodyHistoryContent = styled.div`
   }
 `;
 
-const columnsWaitingPush = [
-  { id: 'index', type: 'index', label: 'STT', align: 'center' },
-  { id: 'up_time', label: 'Thời gian', align: 'center' },
-  { id: 'up_date', label: 'Ngày', align: 'center' }
-];
+// const columnsWaitingPush = [
+//   { id: 'index', type: 'index', label: 'STT', align: 'center' },
+//   { id: 'up_time', label: 'Thời gian', align: 'center' },
+//   { id: 'up_date', label: 'Ngày', align: 'center' }
+// ];
 
-const columnsCompletedPush = [
-  { id: 'up_time', label: 'Thời gian', align: 'center' },
-  { id: 'up_date', label: 'Ngày', align: 'center' }
-];
+// const columnsCompletedPush = [
+//   { id: 'up_time', label: 'Thời gian', align: 'center' },
+//   { id: 'up_date', label: 'Ngày', align: 'center' }
+// ];
 
 export const PopupHistory = ({ open, setOpen, classified }) => {
   const {
@@ -1271,8 +1271,6 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
 
           <BodyHistoryContentWrapper>
             {activeTab === 'tab1' ? (
-              <PushHistory data={data.waiting} />
-            ) : (
               // <>
               //   {data.waiting?.length > 0 ? (
               //     <Table rows={data.waiting} columns={columnsWaitingPush} />
@@ -1291,6 +1289,8 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
               //     </NotfoundWrapper>
               //   )}
               // </>
+              <PushHistory data={data.waiting} />
+            ) : (
               <PushHistory data={data.completed} />
               // <>
               //   {data.completed?.length > 0 ? (
