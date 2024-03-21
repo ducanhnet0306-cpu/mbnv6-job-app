@@ -51,12 +51,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { authorized }
     }
   } = useAppContext();
-  const { id } = queryString.parse(location.hash, {
-    parseNumbers: true
-  });
+  const hash = queryString.parse(location.hash, { parseNumbers: true });
+  const { id } = hash;
 
   const [detail, setDetail] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -87,6 +87,32 @@ const ManageListingDetail = ({ citiesConfig }) => {
   }, [location.hash]);
 
   useEffect(() => {
+    if (authorized && location.hash) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      const { classified_id, action, payment_success } = hash;
+
+      if (classified_id && action) {
+        if (action === 'push_auto') {
+          setActivePushAuto(true);
+        } else if (action === 'push_now') {
+          pushClassified(classified_id);
+
+          delete hash.action;
+          delete hash.classified_id;
+          router.replace({
+            pathname: router.pathname,
+            hash: queryString.stringify(hash)
+          });
+        }
+      }
+
+      if (payment_success === 1) {
+        toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
+      }
+    }
+  }, [authorized, location.hash]);
+
+  useEffect(() => {
     getSuggestionCandidates();
   }, [isMobile]);
 
@@ -97,6 +123,19 @@ const ManageListingDetail = ({ citiesConfig }) => {
   }, []);
 
   //------------------Functions---------------------
+  const pushClassified = async id => {
+    const resp = await manageServices.pushClassified({ id: id });
+
+    if (resp.success) {
+      if (resp.data.is_popup) {
+        setDataDescribe(resp.data);
+        setActiveDescribe(true);
+      } else {
+        setActiveDescribe(false);
+      }
+    }
+  };
+
   const getDetailClassified = async id => {
     const resp = await manageServices.getClassifieds({
       classified_id: id,
@@ -194,6 +233,11 @@ const ManageListingDetail = ({ citiesConfig }) => {
     if (resp.success) {
       setSuggestionCandidates(resp.data.items);
     }
+  };
+
+  const onReload = () => {
+    getDetailClassified(id);
+    getDetailClassifiedsTracking(id);
   };
 
   return (
@@ -333,7 +377,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
           setOpen={setActivePushAuto}
           classified={classifiedItem}
           updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
+          setIsBuySucceed={isSuccess => {
+            if (isSuccess) {
+              onReload();
+            }
+            setIsBuySucceed(isSuccess);
+          }}
         />
       )}
 
@@ -344,7 +393,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
           dataDescribe={dataDescribe}
           classified={classifiedItem}
           updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
+          setIsBuySucceed={isSuccess => {
+            if (isSuccess) {
+              onReload();
+            }
+            setIsBuySucceed(isSuccess);
+          }}
         />
       )}
 
