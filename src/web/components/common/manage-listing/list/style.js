@@ -162,7 +162,7 @@ const ButtonsClassified = ({
   updateDataTracking,
   setActivePushAuto,
   setActiveDescribe,
-  setClassifiedItem,
+  setSelectedClassified,
   setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
@@ -204,7 +204,9 @@ const ButtonsClassified = ({
       showClassified(item, classified, fetchAfterAction, updateDataTracking);
     } else if (item.code === 'refresh') {
       setShowPushClassified(true);
-      setClassifiedItem(classified);
+      if (setSelectedClassified) {
+        setSelectedClassified(classified);
+      }
     } else {
       toastUnimplementFeature();
     }
@@ -290,7 +292,7 @@ export const RenderButtonsClassified = ({
   updateDataTracking,
   setActivePushAuto,
   setActiveDescribe,
-  setClassifiedItem,
+  setSelectedClassified,
   setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
@@ -310,7 +312,7 @@ export const RenderButtonsClassified = ({
               updateDataTracking={updateDataTracking}
               setActivePushAuto={setActivePushAuto}
               setActiveDescribe={setActiveDescribe}
-              setClassifiedItem={setClassifiedItem}
+              setSelectedClassified={setSelectedClassified}
               setDataDescribe={setDataDescribe}
               isBuySucceed={isBuySucceed}
               setIsBuySucceed={setIsBuySucceed}
@@ -930,7 +932,7 @@ export const PopupDescribe = ({
       up_days: 1,
       job_up_times: [[hour + 1]],
       quantity: dataDescribe.quantity,
-      classified_id: classified.id,
+      classified_id: dataDescribe.classified_id,
       service_date: day.toISOString().split('T')[0],
       description: classified.title
     };
@@ -960,6 +962,8 @@ export const PopupDescribe = ({
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
+      } else {
+        toast.error(resp.error.message);
       }
     }
   };
@@ -1410,30 +1414,12 @@ export const PopupPushAuto = ({
   const [discount, setDiscount] = useState(0);
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
 
-  const hash = queryString.parse(location.hash, { parseNumbers: true });
-  const { classified_id } = hash;
-
   //----------------Effects-------------------
   useEffect(() => {
-    if (authorized) {
-      if (classified_id) {
-        getOptions(classified_id);
-
-        delete hash.action;
-        delete hash.classified_id;
-        router.replace({
-          pathname: router.pathname,
-          hash: queryString.stringify(hash)
-        });
-      }
-    }
-  }, [authorized]);
-
-  useEffect(() => {
-    if (!classified_id) {
+    if (classified) {
       getOptions(classified.id);
     }
-  }, []);
+  }, [classified]);
 
   useEffect(() => {
     getUpOptions();
@@ -1567,12 +1553,20 @@ export const PopupPushAuto = ({
   };
 
   const buyPushAuto = async () => {
+    const service = option.service_prices.find(
+      i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
+    );
+    if (!service) {
+      console.error('Không tìm thấy bảng giá');
+      return;
+    }
+
     let params = {
       up_days: countDays,
       job_up_times: upTimes,
       service_id: option.service_id,
       quantity: upQuantity,
-      amount: 20000,
+      amount: service.amount,
       classified_id: classified.id,
       description: classified.title
     };

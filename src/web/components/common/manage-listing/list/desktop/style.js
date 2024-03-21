@@ -66,7 +66,7 @@ export const ManageListingListPCItem = ({
   fetchAfterAction,
   setActivePushAuto,
   setActiveDescribe,
-  setClassifiedItem,
+  setSelectedClassified,
   setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
@@ -116,7 +116,7 @@ export const ManageListingListPCItem = ({
               updateDataTracking={updateDataTracking}
               setActivePushAuto={setActivePushAuto}
               setActiveDescribe={setActiveDescribe}
-              setClassifiedItem={setClassifiedItem}
+              setSelectedClassified={setSelectedClassified}
               setDataDescribe={setDataDescribe}
               isBuySucceed={isBuySucceed}
               setIsBuySucceed={setIsBuySucceed}
