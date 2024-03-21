@@ -217,7 +217,8 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
             <PositionNote pos={posDirect + 3} colorText={isColor}>
               <div className="content">
                 <p className="label">Trang {data.page}</p>
-                {data.index ? <p className="pos">(Vị Trí {data.index})</p> : ''}
+
+                <p className="pos">(Vị Trí {data.job_index})</p>
               </div>
               <div className="triangle"></div>
             </PositionNote>
