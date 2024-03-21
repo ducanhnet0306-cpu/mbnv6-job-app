@@ -28,11 +28,12 @@ const ManageListingListPC = ({
   isBuySucceed,
   setIsBuySucceed,
   activeHistory,
-  setActiveHistory
+  setActiveHistory,
+  selectedClassified,
+  setSelectedClassified
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
-  const [classifiedItem, setClassifiedItem] = useState({});
   const [dataTracking, setDataTracking] = useState({});
 
   useEffect(() => {
@@ -94,7 +95,7 @@ const ManageListingListPC = ({
             key={classified.id}
             setActivePushAuto={setActivePushAuto}
             setActiveDescribe={setActiveDescribe}
-            setClassifiedItem={setClassifiedItem}
+            setSelectedClassified={setSelectedClassified}
             setDataDescribe={setDataDescribe}
             isBuySucceed={isBuySucceed}
             setIsBuySucceed={setIsBuySucceed}
@@ -116,7 +117,7 @@ const ManageListingListPC = ({
         <PopupPushAuto
           open={activePushAuto}
           setOpen={setActivePushAuto}
-          classified={classifiedItem}
+          classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
         />
@@ -127,7 +128,7 @@ const ManageListingListPC = ({
           activeDescribe={activeDescribe}
           setActiveDescribe={setActiveDescribe}
           dataDescribe={dataDescribe}
-          classified={classifiedItem}
+          classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
         />
@@ -145,7 +146,7 @@ const ManageListingListPC = ({
         <PopupHistory
           open={activeHistory}
           setOpen={setActiveHistory}
-          classified={classifiedItem}
+          classified={selectedClassified}
         />
       )}
     </ManageListingListPCContainer>

@@ -43,7 +43,7 @@ export const ManageListingListMobileItem = ({
   totalApplied,
   setActivePushAuto,
   setActiveDescribe,
-  setClassifiedItem,
+  setSelectedClassified,
   setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
@@ -97,7 +97,7 @@ export const ManageListingListMobileItem = ({
           updateDataTracking={updateDataTracking}
           setActivePushAuto={setActivePushAuto}
           setActiveDescribe={setActiveDescribe}
-          setClassifiedItem={setClassifiedItem}
+          setSelectedClassified={setSelectedClassified}
           setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
