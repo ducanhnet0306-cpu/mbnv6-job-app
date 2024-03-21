@@ -965,12 +965,14 @@ export const PopupDescribe = ({
 
   const handleOtherPayment = () => {
     const hash = queryString.parse(location.hash);
-    let returnUrl = `${Resources.url.rootUrl}${router.asPath}`;
     hash.classified_id = classified.id;
     hash.action = 'push_now';
-    returnUrl = `${Resources.url.rootUrl}${
+    hash.is_vln = 1;
+
+    const returnUrl = `${Resources.url.rootUrl}${
       router.pathname
     }#${queryString.stringify(hash)}`;
+
     router.push(Resources.mbnPages.deposit({ returnUrl }));
   };
 
@@ -1574,12 +1576,14 @@ export const PopupPushAuto = ({
 
   const handleOtherPayment = () => {
     const hash = queryString.parse(location.hash);
-    let returnUrl = `${Resources.url.rootUrl}${router.asPath}`;
     hash.classified_id = classified.id;
     hash.action = 'push_auto';
-    returnUrl = `${Resources.url.rootUrl}${
+    hash.is_vln = 1;
+
+    const returnUrl = `${Resources.url.rootUrl}${
       router.pathname
     }#${queryString.stringify(hash)}`;
+
     router.push(Resources.mbnPages.deposit({ returnUrl }));
   };
 
