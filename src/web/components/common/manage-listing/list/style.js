@@ -19,6 +19,7 @@ import { Button, ButtonVariant } from '../../form';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import queryString from 'query-string';
+import Table from '../../table';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -1196,6 +1197,17 @@ const BodyHistoryContent = styled.div`
   }
 `;
 
+const columnsWaitingPush = [
+  { id: 'index', type: 'index', label: 'STT', align: 'center' },
+  { id: 'up_time', label: 'Thời gian', align: 'center' },
+  { id: 'up_date', label: 'Ngày', align: 'center' }
+];
+
+const columnsCompletedPush = [
+  { id: 'up_time', label: 'Thời gian', align: 'center' },
+  { id: 'up_date', label: 'Ngày', align: 'center' }
+];
+
 export const PopupHistory = ({ open, setOpen, classified }) => {
   const {
     state: {
@@ -1262,7 +1274,43 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
             {activeTab === 'tab1' ? (
               <PushHistory data={data.waiting} />
             ) : (
+              // <>
+              //   {data.waiting?.length > 0 ? (
+              //     <Table rows={data.waiting} columns={columnsWaitingPush} />
+              //   ) : (
+              //     <NotfoundWrapper>
+              //       <img
+              //         src="/images/notfound.png"
+              //         alt=""
+              //         width={165}
+              //         height={165}
+              //       />
+              //       <span className="content_error">Không có lượt đẩy tin</span>
+              //       <span className="notify">
+              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+              //       </span>
+              //     </NotfoundWrapper>
+              //   )}
+              // </>
               <PushHistory data={data.completed} />
+              // <>
+              //   {data.completed?.length > 0 ? (
+              //     <Table rows={data.completed} columns={columnsCompletedPush} />
+              //   ) : (
+              //     <NotfoundWrapper>
+              //       <img
+              //         src="/images/notfound.png"
+              //         alt=""
+              //         width={165}
+              //         height={165}
+              //       />
+              //       <span className="content_error">Không có lượt đẩy tin</span>
+              //       <span className="notify">
+              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+              //       </span>
+              //     </NotfoundWrapper>
+              //   )}
+              // </>
             )}
           </BodyHistoryContentWrapper>
         </BodyHistoryWrapper>
@@ -1361,6 +1409,7 @@ export const PopupPushAuto = ({
   const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
   const [totalAmount, setTotalAmount] = useState(0);
   const [discount, setDiscount] = useState(0);
+  const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
 
   const hash = queryString.parse(location.hash, { parseNumbers: true });
   const { classified_id } = hash;
@@ -1620,10 +1669,9 @@ export const PopupPushAuto = ({
               setQuantity={setQuantity}
               upQuantity={upQuantity}
               totalPush={totalPush}
-              upTimes={upTimes}
-              getRandomInt={getRandomInt}
               totalAmount={totalAmount}
               discount={discount}
+              setOpenPushHistoryExpected={setOpenPushHistoryExpected}
             />
           }
         />
@@ -1642,6 +1690,15 @@ export const PopupPushAuto = ({
                 handleOtherPayment={handleOtherPayment}
               />
             }
+          />
+        )}
+
+        {openPushHistoryExpected && (
+          <PushHistoryExpected
+            open={openPushHistoryExpected}
+            setOpen={setOpenPushHistoryExpected}
+            upTimes={upTimes}
+            getRandomInt={getRandomInt}
           />
         )}
       </>
@@ -1894,13 +1951,11 @@ const PushAuto = ({
   setQuantity,
   upQuantity,
   totalPush,
-  upTimes,
-  getRandomInt,
   totalAmount,
-  discount
+  discount,
+  setOpenPushHistoryExpected
 }) => {
   const [selected, setSelected] = useState(0);
-  const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
@@ -2043,15 +2098,6 @@ const PushAuto = ({
           <span className="amount-total">{toCommas(totalAmount)} đ</span>
         </AMountItem>
       </AmountWrapper>
-
-      {openPushHistoryExpected && (
-        <PushHistoryExpected
-          open={openPushHistoryExpected}
-          setOpen={setOpenPushHistoryExpected}
-          upTimes={upTimes}
-          getRandomInt={getRandomInt}
-        />
-      )}
     </PushAutoWrapper>
   );
 };
