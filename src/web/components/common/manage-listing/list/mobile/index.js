@@ -28,10 +28,11 @@ const ManageListingListMobile = ({
   isBuySucceed,
   setIsBuySucceed,
   activeHistory,
-  setActiveHistory
+  setActiveHistory,
+  selectedClassified,
+  setSelectedClassified
 }) => {
   const [dataTracking, setDataTracking] = useState({});
-  const [classifiedItem, setClassifiedItem] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
 
@@ -94,7 +95,7 @@ const ManageListingListMobile = ({
             key={classified.id}
             setActivePushAuto={setActivePushAuto}
             setActiveDescribe={setActiveDescribe}
-            setClassifiedItem={setClassifiedItem}
+            setSelectedClassified={setSelectedClassified}
             setDataDescribe={setDataDescribe}
             isBuySucceed={isBuySucceed}
             setIsBuySucceed={setIsBuySucceed}
@@ -116,7 +117,7 @@ const ManageListingListMobile = ({
         <PopupPushAuto
           open={activePushAuto}
           setOpen={setActivePushAuto}
-          classified={classifiedItem}
+          classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
         />
@@ -127,7 +128,7 @@ const ManageListingListMobile = ({
           activeDescribe={activeDescribe}
           setActiveDescribe={setActiveDescribe}
           dataDescribe={dataDescribe}
-          classified={classifiedItem}
+          classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
         />
@@ -145,7 +146,7 @@ const ManageListingListMobile = ({
         <PopupHistory
           open={activeHistory}
           setOpen={setActiveHistory}
-          classified={classifiedItem}
+          classified={selectedClassified}
         />
       )}
     </ManageListingListMobileContainer>

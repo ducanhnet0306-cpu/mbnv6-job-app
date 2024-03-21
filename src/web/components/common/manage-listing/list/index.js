@@ -26,34 +26,46 @@ const ManageListingList = ({
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
+  const [selectedClassified, setSelectedClassified] = useState(null);
 
   useEffect(() => {
-    if (authorized) {
-      if (location.hash) {
-        const hash = queryString.parse(location.hash, { parseNumbers: true });
-        const { classified_id, action, payment_success } = hash;
+    if (authorized && location.hash) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      const { classified_id, action, payment_success } = hash;
 
-        if (classified_id && action) {
-          if (action === 'push_auto') {
-            setActivePushAuto(true);
-          } else if (action === 'push_now') {
-            pushClassified(classified_id);
+      // Nạp tiền thành công cần mở lại popup đẩy tin.
+      if (classified_id && action && payment_success === 1) {
+        toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
 
-            delete hash.action;
-            delete hash.classified_id;
-            router.replace({
-              pathname: router.pathname,
-              hash: queryString.stringify(hash)
-            });
-          }
-        }
+        openModalUpJob(classified_id, action);
 
-        if (payment_success && payment_success === 1) {
-          toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
-        }
+        delete hash.action;
+        delete hash.classified_id;
+        delete hash.payment_success;
+
+        router.replace({
+          pathname: router.pathname,
+          hash: queryString.stringify(hash)
+        });
       }
     }
   }, [authorized, location.hash]);
+
+  const openModalUpJob = async (classified_id, action) => {
+    const resp = await manageServices.getClassifieds({
+      id: classified_id,
+      site_id: 3
+    });
+    if (resp.success && resp.data?.length > 0) {
+      setSelectedClassified(resp.data[0]);
+
+      if (action === 'push_auto') {
+        setActivePushAuto(true);
+      } else {
+        pushClassified(classified_id);
+      }
+    }
+  };
 
   const pushClassified = async id => {
     const resp = await manageServices.pushClassified({ id: id });
@@ -86,6 +98,8 @@ const ManageListingList = ({
           setIsBuySucceed={setIsBuySucceed}
           activeHistory={activeHistory}
           setActiveHistory={setActiveHistory}
+          selectedClassified={selectedClassified}
+          setSelectedClassified={setSelectedClassified}
         />
       ) : (
         <ManageListingListPC
@@ -103,6 +117,8 @@ const ManageListingList = ({
           setIsBuySucceed={setIsBuySucceed}
           activeHistory={activeHistory}
           setActiveHistory={setActiveHistory}
+          selectedClassified={selectedClassified}
+          setSelectedClassified={setSelectedClassified}
         />
       )}
     </>
