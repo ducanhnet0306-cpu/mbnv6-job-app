@@ -96,15 +96,15 @@ const UploadAvatar = props => {
   const { setFiles, file, jobseeker, fileUrl } = props;
 
   const uploadRef = useRef();
-  const [modalUpload, setModalUpload] = useState(false);
+  const [modalCropAvatar, setModalCropAvatar] = useState(false);
 
   useEffect(() => {
-    if (!modalUpload) {
+    if (!modalCropAvatar) {
       if (uploadRef.current) {
         uploadRef.current.value = '';
       }
     }
-  }, [modalUpload]);
+  }, [modalCropAvatar]);
 
   const handleEditImage = (item, e) => {
     e.stopPropagation();
@@ -121,7 +121,7 @@ const UploadAvatar = props => {
   };
 
   const handleModalUpload = () => {
-    setModalUpload(!modalUpload);
+    setModalCropAvatar(!modalCropAvatar);
   };
 
   const handleUpload = () => {
@@ -146,7 +146,7 @@ const UploadAvatar = props => {
           wrapperStyle={{ display: 'none' }}
           files={file ? [file] : []}
           setFiles={setFiles}
-          modalUpload={modalUpload}
+          modalUpload={modalCropAvatar}
           handleModalUpload={handleModalUpload}
           handleUpload={handleUpload}
           fileUrl={fileUrl}
