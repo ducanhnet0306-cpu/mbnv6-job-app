@@ -134,6 +134,18 @@ const MessageWrapper = styled.div`
     align-items: center;
   }
 `;
+const listBgr = [
+  '#168D54',
+  '#549C3E',
+  '#88A82C',
+  '#B5B31B',
+  '#E5BE0A',
+  '#FCB707',
+  '#F49C14',
+  '#ED7F22',
+  '#E56230',
+  '#DD453E'
+];
 
 const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
   const {
@@ -141,19 +153,6 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       common: { isMobile }
     }
   } = useAppContext();
-
-  const listBgr = [
-    '#168D54',
-    '#549C3E',
-    '#88A82C',
-    '#B5B31B',
-    '#E5BE0A',
-    '#FCB707',
-    '#F49C14',
-    '#ED7F22',
-    '#E56230',
-    '#DD453E'
-  ];
 
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -227,7 +226,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       </PositionWrapper>
 
       <PositionClassifiedInfoViews>
-        <PushClassified>Đẩy tin lúc: {data.up_latest}</PushClassified>
+        <PushClassified>{item.up_display}</PushClassified>
         <ViewBoxClassified
           dataBox1={item.total_views}
           dataBox2={0}

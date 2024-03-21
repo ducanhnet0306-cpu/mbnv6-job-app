@@ -964,11 +964,16 @@ export const PopupDescribe = ({
   };
 
   const handleOtherPayment = () => {
-    router.push(
-      Resources.mbnPages.deposit({
-        returnUrl: `${Resources.url.rootUrl}${router.asPath}#classified_id=${classified.id}&action=push_now`
-      })
-    );
+    const hash = queryString.parse(location.hash);
+    hash.classified_id = classified.id;
+    hash.action = 'push_now';
+    hash.is_vln = 1;
+
+    const returnUrl = `${Resources.url.rootUrl}${
+      router.pathname
+    }#${queryString.stringify(hash)}`;
+
+    router.push(Resources.mbnPages.deposit({ returnUrl }));
   };
 
   const renderFooter = () => (
@@ -1357,16 +1362,21 @@ export const PopupPushAuto = ({
   const [totalAmount, setTotalAmount] = useState(0);
   const [discount, setDiscount] = useState(0);
 
-  const { classified_id } = queryString.parse(location.hash, {
-    parseNumbers: true
-  });
+  const hash = queryString.parse(location.hash, { parseNumbers: true });
+  const { classified_id } = hash;
 
   //----------------Effects-------------------
   useEffect(() => {
     if (authorized) {
       if (classified_id) {
         getOptions(classified_id);
-        router.replace('/dashboard/manage-listing');
+
+        delete hash.action;
+        delete hash.classified_id;
+        router.replace({
+          pathname: router.pathname,
+          hash: queryString.stringify(hash)
+        });
       }
     }
   }, [authorized]);
@@ -1565,11 +1575,16 @@ export const PopupPushAuto = ({
   };
 
   const handleOtherPayment = () => {
-    router.push(
-      Resources.mbnPages.deposit({
-        returnUrl: `${Resources.url.rootUrl}${router.asPath}#classified_id=${classified.id}&action=push_auto`
-      })
-    );
+    const hash = queryString.parse(location.hash);
+    hash.classified_id = classified.id;
+    hash.action = 'push_auto';
+    hash.is_vln = 1;
+
+    const returnUrl = `${Resources.url.rootUrl}${
+      router.pathname
+    }#${queryString.stringify(hash)}`;
+
+    router.push(Resources.mbnPages.deposit({ returnUrl }));
   };
 
   const renderFooter = () => (
