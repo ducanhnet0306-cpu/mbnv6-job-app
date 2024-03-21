@@ -158,6 +158,7 @@ const JobseekerProfile = ({
             <UploadAvatarJobseeker
               fileUrl={avatar}
               reloadJobseeker={reloadJobseeker}
+              jobseeker={jobseeker}
             />
             <ProfileInfo>
               <ProfileBadgeWrapper>

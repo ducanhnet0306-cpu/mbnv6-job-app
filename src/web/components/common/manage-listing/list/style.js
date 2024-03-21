@@ -19,6 +19,7 @@ import { Button, ButtonVariant } from '../../form';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import queryString from 'query-string';
+import Table from '../../table';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -161,7 +162,7 @@ const ButtonsClassified = ({
   updateDataTracking,
   setActivePushAuto,
   setActiveDescribe,
-  setClassifiedItem,
+  setSelectedClassified,
   setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
@@ -203,7 +204,9 @@ const ButtonsClassified = ({
       showClassified(item, classified, fetchAfterAction, updateDataTracking);
     } else if (item.code === 'refresh') {
       setShowPushClassified(true);
-      setClassifiedItem(classified);
+      if (setSelectedClassified) {
+        setSelectedClassified(classified);
+      }
     } else {
       toastUnimplementFeature();
     }
@@ -289,7 +292,7 @@ export const RenderButtonsClassified = ({
   updateDataTracking,
   setActivePushAuto,
   setActiveDescribe,
-  setClassifiedItem,
+  setSelectedClassified,
   setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
@@ -309,7 +312,7 @@ export const RenderButtonsClassified = ({
               updateDataTracking={updateDataTracking}
               setActivePushAuto={setActivePushAuto}
               setActiveDescribe={setActiveDescribe}
-              setClassifiedItem={setClassifiedItem}
+              setSelectedClassified={setSelectedClassified}
               setDataDescribe={setDataDescribe}
               isBuySucceed={isBuySucceed}
               setIsBuySucceed={setIsBuySucceed}
@@ -929,7 +932,7 @@ export const PopupDescribe = ({
       up_days: 1,
       job_up_times: [[hour + 1]],
       quantity: dataDescribe.quantity,
-      classified_id: classified.id,
+      classified_id: dataDescribe.classified_id,
       service_date: day.toISOString().split('T')[0],
       description: classified.title
     };
@@ -959,16 +962,22 @@ export const PopupDescribe = ({
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
+      } else {
+        toast.error(resp.error.message);
       }
     }
   };
 
   const handleOtherPayment = () => {
-    router.push(
-      Resources.mbnPages.deposit({
-        returnUrl: `${Resources.url.rootUrl}${router.asPath}#classified_id=${classified.id}&action=push_now`
-      })
-    );
+    const hash = queryString.parse(location.hash);
+    hash.classified_id = classified.id;
+    hash.action = 'push_now';
+
+    const returnUrl = `${Resources.url.rootUrl}${
+      router.pathname
+    }#${queryString.stringify(hash)}`;
+
+    router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
   };
 
   const renderFooter = () => (
@@ -1191,6 +1200,17 @@ const BodyHistoryContent = styled.div`
   }
 `;
 
+// const columnsWaitingPush = [
+//   { id: 'index', type: 'index', label: 'STT', align: 'center' },
+//   { id: 'up_time', label: 'Thời gian', align: 'center' },
+//   { id: 'up_date', label: 'Ngày', align: 'center' }
+// ];
+
+// const columnsCompletedPush = [
+//   { id: 'up_time', label: 'Thời gian', align: 'center' },
+//   { id: 'up_date', label: 'Ngày', align: 'center' }
+// ];
+
 export const PopupHistory = ({ open, setOpen, classified }) => {
   const {
     state: {
@@ -1255,9 +1275,45 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
 
           <BodyHistoryContentWrapper>
             {activeTab === 'tab1' ? (
+              // <>
+              //   {data.waiting?.length > 0 ? (
+              //     <Table rows={data.waiting} columns={columnsWaitingPush} />
+              //   ) : (
+              //     <NotfoundWrapper>
+              //       <img
+              //         src="/images/notfound.png"
+              //         alt=""
+              //         width={165}
+              //         height={165}
+              //       />
+              //       <span className="content_error">Không có lượt đẩy tin</span>
+              //       <span className="notify">
+              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+              //       </span>
+              //     </NotfoundWrapper>
+              //   )}
+              // </>
               <PushHistory data={data.waiting} />
             ) : (
               <PushHistory data={data.completed} />
+              // <>
+              //   {data.completed?.length > 0 ? (
+              //     <Table rows={data.completed} columns={columnsCompletedPush} />
+              //   ) : (
+              //     <NotfoundWrapper>
+              //       <img
+              //         src="/images/notfound.png"
+              //         alt=""
+              //         width={165}
+              //         height={165}
+              //       />
+              //       <span className="content_error">Không có lượt đẩy tin</span>
+              //       <span className="notify">
+              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+              //       </span>
+              //     </NotfoundWrapper>
+              //   )}
+              // </>
             )}
           </BodyHistoryContentWrapper>
         </BodyHistoryWrapper>
@@ -1356,26 +1412,14 @@ export const PopupPushAuto = ({
   const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
   const [totalAmount, setTotalAmount] = useState(0);
   const [discount, setDiscount] = useState(0);
-
-  const { classified_id } = queryString.parse(location.hash, {
-    parseNumbers: true
-  });
+  const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
 
   //----------------Effects-------------------
   useEffect(() => {
-    if (authorized) {
-      if (classified_id) {
-        getOptions(classified_id);
-        router.replace('/dashboard/manage-listing');
-      }
-    }
-  }, [authorized]);
-
-  useEffect(() => {
-    if (!classified_id) {
+    if (classified) {
       getOptions(classified.id);
     }
-  }, []);
+  }, [classified]);
 
   useEffect(() => {
     getUpOptions();
@@ -1509,12 +1553,20 @@ export const PopupPushAuto = ({
   };
 
   const buyPushAuto = async () => {
+    const service = option.service_prices.find(
+      i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
+    );
+    if (!service) {
+      console.error('Không tìm thấy bảng giá');
+      return;
+    }
+
     let params = {
       up_days: countDays,
       job_up_times: upTimes,
       service_id: option.service_id,
       quantity: upQuantity,
-      amount: 20000,
+      amount: service.amount,
       classified_id: classified.id,
       description: classified.title
     };
@@ -1565,11 +1617,15 @@ export const PopupPushAuto = ({
   };
 
   const handleOtherPayment = () => {
-    router.push(
-      Resources.mbnPages.deposit({
-        returnUrl: `${Resources.url.rootUrl}${router.asPath}#classified_id=${classified.id}&action=push_auto`
-      })
-    );
+    const hash = queryString.parse(location.hash);
+    hash.classified_id = classified.id;
+    hash.action = 'push_auto';
+
+    const returnUrl = `${Resources.url.rootUrl}${
+      router.pathname
+    }#${queryString.stringify(hash)}`;
+
+    router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
   };
 
   const renderFooter = () => (
@@ -1605,10 +1661,9 @@ export const PopupPushAuto = ({
               setQuantity={setQuantity}
               upQuantity={upQuantity}
               totalPush={totalPush}
-              upTimes={upTimes}
-              getRandomInt={getRandomInt}
               totalAmount={totalAmount}
               discount={discount}
+              setOpenPushHistoryExpected={setOpenPushHistoryExpected}
             />
           }
         />
@@ -1627,6 +1682,15 @@ export const PopupPushAuto = ({
                 handleOtherPayment={handleOtherPayment}
               />
             }
+          />
+        )}
+
+        {openPushHistoryExpected && (
+          <PushHistoryExpected
+            open={openPushHistoryExpected}
+            setOpen={setOpenPushHistoryExpected}
+            upTimes={upTimes}
+            getRandomInt={getRandomInt}
           />
         )}
       </>
@@ -1879,13 +1943,11 @@ const PushAuto = ({
   setQuantity,
   upQuantity,
   totalPush,
-  upTimes,
-  getRandomInt,
   totalAmount,
-  discount
+  discount,
+  setOpenPushHistoryExpected
 }) => {
   const [selected, setSelected] = useState(0);
-  const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
@@ -2028,15 +2090,6 @@ const PushAuto = ({
           <span className="amount-total">{toCommas(totalAmount)} đ</span>
         </AMountItem>
       </AmountWrapper>
-
-      {openPushHistoryExpected && (
-        <PushHistoryExpected
-          open={openPushHistoryExpected}
-          setOpen={setOpenPushHistoryExpected}
-          upTimes={upTimes}
-          getRandomInt={getRandomInt}
-        />
-      )}
     </PushAutoWrapper>
   );
 };

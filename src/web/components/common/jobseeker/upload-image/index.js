@@ -8,7 +8,7 @@ import { jobseekerServices } from '@/services';
 import { UploadBase } from '../../upload-base';
 
 export const UploadAvatarJobseeker = props => {
-  const { fileUrl, reloadJobseeker } = props;
+  const { fileUrl, reloadJobseeker, jobseeker } = props;
 
   const [files, setFiles] = useState([]);
   const [disabled, setDisabled] = useState(false);
@@ -62,6 +62,7 @@ export const UploadAvatarJobseeker = props => {
         setFiles={setFiles}
         disableBtn={disabled}
         setDisableBtn={setDisabled}
+        jobseeker={jobseeker}
         fileUrl={fileUrl}
       />
     </InputWrapper>
@@ -92,7 +93,7 @@ const ImageWrapper = styled.div`
 `;
 
 const UploadAvatar = props => {
-  const { setFiles, file, fileUrl } = props;
+  const { setFiles, file, jobseeker, fileUrl } = props;
 
   const uploadRef = useRef();
   const [modalUpload, setModalUpload] = useState(false);
@@ -108,6 +109,16 @@ const UploadAvatar = props => {
   const handleEditImage = (item, e) => {
     handleModalUpload();
     e.stopPropagation();
+
+    if (
+      jobseeker.process_state === Constant.reviewStatus.rejected ||
+      jobseeker.process_state == Constant.reviewStatus.waiting
+    ) {
+      const msg =
+        'Vui lòng vào Sửa hồ sơ để cập nhật thông tin khi hồ sơ vi phạm hoặc đang chờ xét duyệt';
+      toast.warn(msg);
+      return;
+    }
     // uploadRef.current?.click();
   };
 

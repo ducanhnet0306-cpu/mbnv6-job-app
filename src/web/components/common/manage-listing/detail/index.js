@@ -36,6 +36,7 @@ import StatusCandidate from './status';
 import CandidatesApplied from './candidates-applied';
 import CandidatesSuggestion from './candidates-suggestion';
 import { commonServices, jobServices, jobseekerServices } from '@/services';
+import { toast } from 'react-toastify';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -51,12 +52,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { authorized }
     }
   } = useAppContext();
-  const { id } = queryString.parse(location.hash, {
-    parseNumbers: true
-  });
+  const hash = queryString.parse(location.hash, { parseNumbers: true });
+  const { id } = hash;
 
   const [detail, setDetail] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -69,7 +70,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [activePushAuto, setActivePushAuto] = useState(false);
   const [activeDescribe, setActiveDescribe] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
-  const [classifiedItem, setClassifiedItem] = useState({});
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
 
@@ -87,6 +87,34 @@ const ManageListingDetail = ({ citiesConfig }) => {
   }, [location.hash]);
 
   useEffect(() => {
+    if (
+      authorized &&
+      location.hash &&
+      detail &&
+      Object.keys(detail).length > 0
+    ) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      const { classified_id, action, payment_success } = hash;
+
+      // Nạp tiền thành công cần mở lại popup đẩy tin.
+      if (classified_id && action && payment_success === 1) {
+        toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
+
+        openModalUpJob(detail.id, action);
+
+        delete hash.action;
+        delete hash.classified_id;
+        delete hash.payment_success;
+
+        router.replace({
+          pathname: router.pathname,
+          hash: queryString.stringify(hash)
+        });
+      }
+    }
+  }, [authorized, location.hash, detail]);
+
+  useEffect(() => {
     getSuggestionCandidates();
   }, [isMobile]);
 
@@ -97,14 +125,38 @@ const ManageListingDetail = ({ citiesConfig }) => {
   }, []);
 
   //------------------Functions---------------------
+
+  const openModalUpJob = async (classified_id, action) => {
+    if (action === 'push_auto') {
+      setActivePushAuto(true);
+    } else {
+      pushClassified(classified_id);
+    }
+  };
+
+  const pushClassified = async id => {
+    const resp = await manageServices.pushClassified({ id: id });
+
+    if (resp.success) {
+      if (resp.data.is_popup) {
+        setDataDescribe(resp.data);
+        setActiveDescribe(true);
+      } else {
+        setActiveDescribe(false);
+      }
+    }
+  };
+
   const getDetailClassified = async id => {
     const resp = await manageServices.getClassifieds({
       classified_id: id,
       site_id: 3
     });
 
-    if (resp.success) {
+    if (resp.success && resp.data?.length > 0) {
       setDetail(resp.data[0]);
+    } else {
+      toast.error('Không tìm thấy tin đăng');
     }
   };
 
@@ -196,6 +248,11 @@ const ManageListingDetail = ({ citiesConfig }) => {
     }
   };
 
+  const onReload = () => {
+    getDetailClassified(id);
+    getDetailClassifiedsTracking(id);
+  };
+
   return (
     <>
       <Meta title="Thống kê hiệu quả" />
@@ -229,7 +286,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
                   setActivePushAuto={setActivePushAuto}
                   activeDescribe={activeDescribe}
                   setActiveDescribe={setActiveDescribe}
-                  setClassifiedItem={setClassifiedItem}
                   dataDescribe={dataDescribe}
                   setDataDescribe={setDataDescribe}
                   isBuySucceed={isBuySucceed}
@@ -317,7 +373,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
             setActivePushAuto={setActivePushAuto}
             activeDescribe={activeDescribe}
             setActiveDescribe={setActiveDescribe}
-            setClassifiedItem={setClassifiedItem}
             dataDescribe={dataDescribe}
             setDataDescribe={setDataDescribe}
             isBuySucceed={isBuySucceed}
@@ -331,9 +386,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
         <PopupPushAuto
           open={activePushAuto}
           setOpen={setActivePushAuto}
-          classified={classifiedItem}
+          classified={detail}
           updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
+          setIsBuySucceed={isSuccess => {
+            if (isSuccess) {
+              onReload();
+            }
+            setIsBuySucceed(isSuccess);
+          }}
         />
       )}
 
@@ -342,9 +402,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
           activeDescribe={activeDescribe}
           setActiveDescribe={setActiveDescribe}
           dataDescribe={dataDescribe}
-          classified={classifiedItem}
+          classified={detail}
           updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
+          setIsBuySucceed={isSuccess => {
+            if (isSuccess) {
+              onReload();
+            }
+            setIsBuySucceed(isSuccess);
+          }}
         />
       )}
 
@@ -360,7 +425,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
         <PopupHistory
           open={activeHistory}
           setOpen={setActiveHistory}
-          classified={classifiedItem}
+          classified={detail}
         />
       )}
     </>
