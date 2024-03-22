@@ -1386,6 +1386,19 @@ const PushHistory = ({ data }) => {
   );
 };
 
+const PriceTableWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+
+  .title_price_table {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
 export const PopupPushAuto = ({
   open,
   setOpen,
@@ -1395,8 +1408,7 @@ export const PopupPushAuto = ({
 }) => {
   const {
     state: {
-      common: { isMobile },
-      user: { authorized }
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -1411,8 +1423,10 @@ export const PopupPushAuto = ({
   const [upTimes, setUpTimes] = useState([]);
   const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
   const [totalAmount, setTotalAmount] = useState(0);
-  const [discount, setDiscount] = useState(0);
+  const [discountPrice, setDiscountPrice] = useState(0);
+  const [discountPercent, setDiscountPercent] = useState(0);
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
+  const [openPriceTable, setOpenPriceTable] = useState(false);
 
   //----------------Effects-------------------
   useEffect(() => {
@@ -1609,10 +1623,12 @@ export const PopupPushAuto = ({
       setTotalAmount(
         (service.amount - service.amount * (service.discount / 100)) * quantity
       );
-      setDiscount(service.amount * (service.discount / 100) * quantity);
+      setDiscountPrice(service.amount * (service.discount / 100) * quantity);
+      setDiscountPercent(service.discount);
     } else {
       setTotalAmount(0);
-      setDiscount(0);
+      setDiscountPrice(0);
+      setDiscountPercent(0);
     }
   };
 
@@ -1638,6 +1654,37 @@ export const PopupPushAuto = ({
     </Button>
   );
 
+  const columnsPriceTable = [
+    {
+      id: 'buy_turn',
+      label: 'Số lượt mua',
+      align: 'center',
+      render: (item, index) => (
+        <span>
+          {index !== option.service_prices.length - 1 ? (
+            <span>
+              {item.quantity_from} - {item.quantity_to} lượt
+            </span>
+          ) : (
+            <span>20 lượt trở lên</span>
+          )}
+        </span>
+      )
+    },
+    {
+      id: 'discount',
+      label: 'Giảm giá',
+      align: 'center',
+      render: item => <span>{item.discount}%</span>
+    },
+    {
+      id: 'final_amount',
+      label: 'Thành tiền',
+      align: 'center',
+      render: item => <span>{toCommas(item.final_amount)}/lượt</span>
+    }
+  ];
+
   if (option.max_up_days > 0) {
     return (
       <>
@@ -1649,7 +1696,7 @@ export const PopupPushAuto = ({
           type={isMobile ? PopupType.mobileFull : PopupType.center}
           width="480px"
           height={!isMobile && '540px'}
-          headerConfig={{ hasClose: true }}
+          headerConfig={{ title: 'Đẩy tin tự động', hasClose: true }}
           footer={renderFooter()}
           body={
             <PushAuto
@@ -1662,8 +1709,10 @@ export const PopupPushAuto = ({
               upQuantity={upQuantity}
               totalPush={totalPush}
               totalAmount={totalAmount}
-              discount={discount}
+              discountPrice={discountPrice}
+              discountPercent={discountPercent}
               setOpenPushHistoryExpected={setOpenPushHistoryExpected}
+              setOpenPriceTable={setOpenPriceTable}
             />
           }
         />
@@ -1691,6 +1740,30 @@ export const PopupPushAuto = ({
             setOpen={setOpenPushHistoryExpected}
             upTimes={upTimes}
             getRandomInt={getRandomInt}
+          />
+        )}
+
+        {openPriceTable && (
+          <Popup
+            open={openPriceTable}
+            closeWhenClickOutside={false}
+            onClose={() => setOpenPriceTable(false)}
+            isSubModal={true}
+            type={isMobile ? PopupType.mobileFull : PopupType.center}
+            width="480px"
+            height={!isMobile && '540px'}
+            headerConfig={{ title: 'Giảm giá đẩy tin', hasClose: true }}
+            body={
+              <PriceTableWrapper>
+                <span className="title_price_table">
+                  Mua càng nhiều giảm càng lớn
+                </span>
+                <Table
+                  columns={columnsPriceTable}
+                  rows={option.service_prices}
+                />
+              </PriceTableWrapper>
+            }
           />
         )}
       </>
@@ -1758,6 +1831,10 @@ const PushAutoWrapper = styled.div`
     line-height: 21px;
   }
 
+  .discount_title {
+    color: #078959;
+  }
+
   .image_push_auto {
     margin: 0 auto;
     max-width: calc(480px - 32px);
@@ -1770,9 +1847,15 @@ const TurnPushWrapper = styled.div`
   gap: 8px;
 `;
 
+const TurnPushWrapperRow = styled(TurnPushWrapper)`
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+`;
+
 const TurnPush = styled.div`
   display: flex;
-  gap: 4px;
+  gap: 8px;
   align-items: center;
   justify-content: center;
 `;
@@ -1829,20 +1912,28 @@ const ShowPushClassified = styled.div`
     font-weight: 700;
     line-height: 18px;
     color: #b1b3b5;
+    border-bottom: 1px solid #b1b3b5;
   }
 
   .active {
     color: #000000;
+    border-bottom: 1px solid;
   }
 `;
 
 const AmountWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 12px;
+`;
+
+const AmountItemWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
   gap: 4px;
   background-color: #edf8fc;
-  border-radius: 4px;
-  padding: 8px;
+  border-radius: 16px;
+  padding: 12px;
   width: 100%;
 `;
 
@@ -1863,10 +1954,7 @@ const AMountItem = styled.div`
     font-family: Arial;
     font-size: 14px;
     line-height: 21px;
-  }
-
-  .amount-total {
-    color: #084ab9;
+    font-weight: 700;
   }
 
   .discount {
@@ -1899,6 +1987,8 @@ const Discount = styled.div`
 
 const TooltipWrapper = styled.div`
   position: relative;
+  width: 28px;
+  height: 28px;
 `;
 
 const Tooltip = styled.div`
@@ -1907,7 +1997,7 @@ const Tooltip = styled.div`
   border-radius: 2px;
   position: absolute;
   bottom: 43px;
-  left: -4px;
+  right: -4px;
   width: 177px;
   white-space: break-spaces;
   text-align: center;
@@ -1921,7 +2011,7 @@ const Tooltip = styled.div`
 
   &::before {
     content: ' ';
-    left: 20px;
+    right: 10px;
     border: solid transparent;
     height: 0;
     width: 0;
@@ -1934,6 +2024,48 @@ const Tooltip = styled.div`
   }
 `;
 
+const TitlePushWrapper = styled.div`
+  background-color: #f4f3f6;
+  width: 100%;
+  padding: 0 16px;
+  border-radius: 16px;
+
+  ul {
+    padding: 12px 20px;
+  }
+
+  .underline {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+`;
+
+const DiscountPercentWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .percent {
+    background-color: #bf1d28;
+    border-radius: 8px;
+    width: fit-content;
+    height: 15px;
+    padding: 0.5px 4px;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    color: #ffffff;
+  }
+`;
+
+const TitlePush = styled.div`
+  font-family: Arial;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+`;
+
 const PushAuto = ({
   option,
   onMinus,
@@ -1944,8 +2076,10 @@ const PushAuto = ({
   upQuantity,
   totalPush,
   totalAmount,
-  discount,
-  setOpenPushHistoryExpected
+  discountPrice,
+  discountPercent,
+  setOpenPushHistoryExpected,
+  setOpenPriceTable
 }) => {
   const [selected, setSelected] = useState(0);
   const [showTooltip, setShowTooltip] = useState(false);
@@ -1979,6 +2113,10 @@ const PushAuto = ({
     }
   };
 
+  const handleOpenPriceTable = () => {
+    setOpenPriceTable(true);
+  };
+
   return (
     <PushAutoWrapper>
       <img
@@ -1988,12 +2126,34 @@ const PushAuto = ({
         width={328}
         height={292}
       />
-      <span className="tooltip">{option.descriptions}</span>
+
+      <TitlePushWrapper>
+        <ul>
+          <li>
+            <span className="tooltip">
+              Tự động đẩy tin lên vị trí đầu tiên vào 1 tới 3 khung giờ có lượt
+              truy cập cao nhất trang trong ngày.
+            </span>
+          </li>
+          <li>
+            <span className="tooltip discount_title">
+              Mừng ra mắt,{' '}
+              <b>
+                giảm giá lên tới 80%.{' '}
+                <span className="underline" onClick={handleOpenPriceTable}>
+                  Xem bảng giá
+                </span>
+              </b>
+            </span>
+          </li>
+        </ul>
+      </TitlePushWrapper>
 
       <LineGrey height="1px" />
 
       <TurnPushWrapper>
-        <span className="tooltip">Chọn số lượt đẩy trong ngày:</span>
+        <TitlePush>Thông tin dịch vụ:</TitlePush>
+        <span className="tooltip">Số lượt đẩy trong 1 ngày?</span>
         <TurnPush>
           {option &&
             option.up_counts &&
@@ -2009,20 +2169,36 @@ const PushAuto = ({
         </TurnPush>
       </TurnPushWrapper>
 
-      <TurnPushWrapper>
-        <span className="tooltip">Chọn số ngày đẩy tin:</span>
+      <TurnPushWrapperRow>
+        <span className="tooltip">Số ngày đẩy tin?</span>
         <CalculateDayWrapper>
           {countDays <= 1 ? (
-            <img src="/icons/minus-disabled.png" alt="" />
+            <img
+              src="/icons/minus-disabled.png"
+              alt=""
+              width={28}
+              height={28}
+            />
           ) : (
-            <img src="/icons/minus.png" alt="" onClick={onMinus} />
+            <img
+              src="/icons/minus.png"
+              alt=""
+              onClick={onMinus}
+              width={28}
+              height={28}
+            />
           )}
 
           <NumberWrapper>{countDays}</NumberWrapper>
 
           {countDays === option.max_up_days ? (
             <TooltipWrapper onClick={onShowTooltip}>
-              <img src="/icons/plus-disable.png" alt="" />
+              <img
+                src="/icons/plus-disable.png"
+                alt=""
+                width={28}
+                height={28}
+              />
               {showTooltip && (
                 <Tooltip>
                   <span>
@@ -2032,63 +2208,86 @@ const PushAuto = ({
               )}
             </TooltipWrapper>
           ) : (
-            <img src="/icons/plus.png" alt="" onClick={onPlus} />
+            <img
+              src="/icons/plus.png"
+              alt=""
+              onClick={onPlus}
+              width={28}
+              height={28}
+            />
           )}
         </CalculateDayWrapper>
-      </TurnPushWrapper>
+      </TurnPushWrapperRow>
 
-      {quantity > 0 && (
-        <TotalUpWrapper>
-          <span>
-            Tổng số lượt đẩy: <b>{upQuantity} lượt</b>
-          </span>
-
-          {upQuantity < totalPush && (
-            <Notify>
-              *Số lượt đẩy tin tự động giảm do thời điểm mua dịch vụ nằm sau các
-              khung giờ đẩy mặc định của hệ thống.
-            </Notify>
+      <TurnPushWrapperRow>
+        <div>
+          {quantity > 0 && (
+            <TotalUpWrapper>
+              <span>
+                Tổng số lượt đẩy: <b>{upQuantity} lượt</b>
+              </span>
+            </TotalUpWrapper>
           )}
-        </TotalUpWrapper>
-      )}
+        </div>
 
-      <ShowPushClassified onClick={handleOpenPushHistoryExpected}>
-        <span
-          className={`show-title ${countDays > 0 && quantity > 0 && 'active'}`}
-        >
-          Xem lịch đẩy tin của bạn
-        </span>
-        {countDays > 0 && quantity > 0 ? (
-          <img src="/icons/quick-view-black.svg" alt="" />
-        ) : (
-          <img src="/icons/quick-view-disable.svg" alt="" />
-        )}
-      </ShowPushClassified>
+        <ShowPushClassified onClick={handleOpenPushHistoryExpected}>
+          <span
+            className={`show-title ${
+              countDays > 0 && quantity > 0 && 'active'
+            }`}
+          >
+            Xem lịch đẩy tin của bạn
+          </span>
+        </ShowPushClassified>
+      </TurnPushWrapperRow>
+
+      {upQuantity < totalPush && (
+        <Notify>
+          *Số lượt đẩy tin tự động giảm do thời điểm mua dịch vụ nằm sau các
+          khung giờ đẩy mặc định của hệ thống.
+        </Notify>
+      )}
 
       <LineGrey height="1px" />
 
       <AmountWrapper>
-        <AMountItem>
-          <span className="amount">Đơn giá</span>
-          <Discount>
-            <span className="amount discount">{toCommas('50000')} đ</span>
+        <TitlePush>Chi tiết thanh toán:</TitlePush>
+        <AmountItemWrapper>
+          <AMountItem>
+            <span className="amount">Tổng số lượt đẩy</span>
+            <span className="amount">{upQuantity} lượt</span>
+          </AMountItem>
+
+          <AMountItem>
+            <span className="amount">Đơn giá</span>
+            <Discount>
+              <span className="amount">
+                {toCommas(option.service_prices[0].amount)} đ
+              </span>
+            </Discount>
+          </AMountItem>
+
+          <AMountItem>
+            <DiscountPercentWrapper>
+              <span className="amount">Khuyến mãi hiện tại</span>
+              {discountPercent > 0 && (
+                <span className="percent">-{discountPercent}%</span>
+              )}
+            </DiscountPercentWrapper>
+
             <span className="amount">
-              {toCommas(option.service_prices[0].amount)} đ
+              {discountPrice > 0
+                ? `-${toCommas(discountPrice)}`
+                : discountPrice}{' '}
+              đ
             </span>
-          </Discount>
-        </AMountItem>
+          </AMountItem>
 
-        <AMountItem>
-          <span className="amount">Chiết khấu số lượt</span>
-          <span className="amount">
-            {discount > 0 ? `-${toCommas(discount)}` : discount} đ
-          </span>
-        </AMountItem>
-
-        <AMountItem>
-          <span className="amount-total-title">Thành tiền</span>
-          <span className="amount-total">{toCommas(totalAmount)} đ</span>
-        </AMountItem>
+          <AMountItem>
+            <span className="amount-total-title">Thành tiền</span>
+            <span className="amount-total">{toCommas(totalAmount)} đ</span>
+          </AMountItem>
+        </AmountItemWrapper>
       </AmountWrapper>
     </PushAutoWrapper>
   );
