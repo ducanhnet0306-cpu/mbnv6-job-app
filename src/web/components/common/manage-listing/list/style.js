@@ -985,7 +985,8 @@ export const PopupDescribe = ({
       <Button variant={ButtonVariant.solidBlue} onClick={pushNow}>
         <span>
           Thanh toán{' '}
-          {dataDescribe.amount > 0 && `${toCommas(dataDescribe.amount)} Đ`}
+          {dataDescribe.final_amount > 0 &&
+            `${toCommas(dataDescribe.final_amount)} Đ`}
         </span>
       </Button>
     </>
@@ -1012,17 +1013,19 @@ export const PopupDescribe = ({
             />
             <span className="describe">{dataDescribe.description}</span>
             <LineGrey height="1px" />
-            <AmountWrapper>
+            <AmountItemWrapper>
               <AMountItem>
                 <span className="amount-total-title">Phí đẩy tin</span>
                 <Discount>
-                  <span className="amount discount">{toCommas('50000')} đ</span>
-                  <span className="amount-total">
+                  <span className="amount discount">
                     {toCommas(dataDescribe.amount)} đ
+                  </span>
+                  <span className="amount-total">
+                    {toCommas(dataDescribe.final_amount)} đ
                   </span>
                 </Discount>
               </AMountItem>
-            </AmountWrapper>
+            </AmountItemWrapper>
           </BodyPushClassified>
         }
       />
@@ -1620,9 +1623,7 @@ export const PopupPushAuto = ({
     );
 
     if (service) {
-      setTotalAmount(
-        (service.amount - service.amount * (service.discount / 100)) * quantity
-      );
+      setTotalAmount(service.final_amount * quantity);
       setDiscountPrice(service.amount * (service.discount / 100) * quantity);
       setDiscountPercent(service.discount);
     } else {
@@ -1666,7 +1667,7 @@ export const PopupPushAuto = ({
               {item.quantity_from} - {item.quantity_to} lượt
             </span>
           ) : (
-            <span>20 lượt trở lên</span>
+            <span>{item.quantity_from} lượt trở lên</span>
           )}
         </span>
       )
