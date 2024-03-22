@@ -53,7 +53,7 @@ export const UploadBase = forwardRef((props, ref) => {
 
     const onCrop = () => {
       const cropper = cropperRef.current?.cropper
-        .getCroppedCanvas()
+        .getCroppedCanvas({ width: 300, height: 300 })
         .toDataURL();
 
       setFiles([
