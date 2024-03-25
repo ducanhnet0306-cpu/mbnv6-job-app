@@ -7,13 +7,32 @@ import {
   TitleCandidatesTabsWrapper
 } from '../style';
 import { useAppContext } from '@/context';
+import { CandidatesMoreList } from '../../style';
+import { Button, ButtonVariant } from '@/components/common/form';
+import { useRouter } from 'next/router';
+import { Resources } from '@/resources';
+import queryString from 'query-string';
 
-const CandidatesApplied = ({ citiesConfig, jobConfig, data }) => {
+const CandidatesApplied = ({ citiesConfig, jobConfig, data, classifiedId }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+  const router = useRouter();
+
+  const clickMore = () => {
+    const params = {
+      classified_id: classifiedId,
+      page: 1,
+      site_id: 3,
+      limit: 20
+    };
+    router.push({
+      pathname: Resources.pages.appliedCandidates,
+      search: queryString.stringify(params)
+    });
+  };
 
   return (
     <CandidatesTabsWrapper>
@@ -48,6 +67,24 @@ const CandidatesApplied = ({ citiesConfig, jobConfig, data }) => {
             )}
           </>
         ))}
+
+      {data?.length > 0 && (
+        <CandidatesMoreList mobile={isMobile}>
+          {!isMobile ? (
+            <>
+              <Button variant={ButtonVariant.ghost} onClick={clickMore}>
+                <span>Tất cả hồ sơ</span>
+                <img src="/icons/quick-view-blue.svg" alt="" />
+              </Button>{' '}
+            </>
+          ) : (
+            <button onClick={clickMore}>
+              <span>Tất cả hồ sơ</span>
+              <img src="/icons/quick-view-blue.svg" alt="" />
+            </button>
+          )}
+        </CandidatesMoreList>
+      )}
     </CandidatesTabsWrapper>
   );
 };

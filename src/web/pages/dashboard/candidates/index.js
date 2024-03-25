@@ -58,10 +58,12 @@ const Candidates = ({ citiesConfig }) => {
 
   useEffect(() => {
     const debouncing = setTimeout(() => {
-      getListCandidates(
-        { ...params, keyword: searchValue, page: defaultPage },
-        true
-      );
+      if (searchValue !== undefined) {
+        getListCandidates(
+          { ...params, keyword: searchValue, page: defaultPage },
+          true
+        );
+      }
     }, 300);
 
     return () => clearTimeout(debouncing);

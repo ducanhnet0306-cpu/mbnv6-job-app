@@ -350,6 +350,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               data={appliedCandidates}
+              classifiedId={id}
             />
           ) : activeTab === 'tab2' ? (
             <CandidatesSuggestion
