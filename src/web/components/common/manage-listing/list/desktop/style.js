@@ -51,6 +51,7 @@ const InfoClassifiedButtonsWrapper = styled.div`
   gap: 8px;
   align-items: center;
   justify-content: flex-end;
+  z-index: 1;
 `;
 
 const LineVertical = styled.div`

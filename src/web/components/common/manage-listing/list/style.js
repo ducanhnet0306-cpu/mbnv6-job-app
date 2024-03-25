@@ -76,6 +76,13 @@ const ClassifiedTitle = styled.div`
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+  z-index: 1;
+
+  ${device.up.lg`
+    &:hover {
+      color: var(--default);
+    }
+  `}
 `;
 
 const ClassifiedContent = styled.div`
@@ -101,10 +108,12 @@ const ClassifiedId = styled.div`
   color: #64646d;
 `;
 
-export const InfoClassified = ({ item }) => {
+export const InfoClassified = ({ item, isShowExpired = false }) => {
   return (
     <InfoClassifiedDetail>
-      <ClassifiedTitle>{item.title}</ClassifiedTitle>
+      <ClassifiedTitle onClick={() => window.open(item.url)}>
+        {item.title}
+      </ClassifiedTitle>
       <ClassifiedContent>
         <ClassifiedSalaryAndLocation>
           <img src="/icons/salary-icon.svg" alt="salary" />
@@ -116,6 +125,11 @@ export const InfoClassified = ({ item }) => {
         </ClassifiedSalaryAndLocation>
       </ClassifiedContent>
       <ClassifiedId>Mã tin: {item.id}</ClassifiedId>
+      {isShowExpired && item.service_end && (
+        <ClassifiedId>
+          Ngày hết hạn: {formatDate(item.service_end, 'dd/MM/yyyy')}
+        </ClassifiedId>
+      )}
     </InfoClassifiedDetail>
   );
 };
@@ -535,18 +549,6 @@ const RenderExpandMobileWrapper = styled.div`
   position: fixed;
   bottom: 28px;
   right: 8px;
-  /* transition: all 1s ease-in;
-
-  animation: fadeIn 1s;
-
-  @keyframes fadeIn {
-    0% {
-      height: 160px;
-    }
-    100% {
-      height: fit-content;
-    }
-  } */
 `;
 
 const MenuItemMobile = styled.div`
@@ -905,6 +907,14 @@ const BodyPushClassified = styled.div`
     font-size: 14px;
     line-height: 21px;
   }
+
+  .image_push_now {
+    max-width: calc(480px - 32px);
+
+    ${device.down.md`
+      max-width: calc(100vw - 32px);
+    `}
+  }
 `;
 
 export const PopupDescribe = ({
@@ -1015,8 +1025,7 @@ export const PopupDescribe = ({
             <img
               src="/images/push-classified/up-now.gif"
               alt=""
-              width={328}
-              height={292}
+              className="image_push_now"
             />
             <span className="describe">{dataDescribe.description}</span>
             <LineGrey height="1px" />
@@ -1210,16 +1219,16 @@ const BodyHistoryContent = styled.div`
   }
 `;
 
-// const columnsWaitingPush = [
-//   { id: 'index', type: 'index', label: 'STT', align: 'center' },
-//   { id: 'up_time', label: 'Thời gian', align: 'center' },
-//   { id: 'up_date', label: 'Ngày', align: 'center' }
-// ];
+const columnsWaitingPush = [
+  { id: 'index', type: 'index', label: 'STT', align: 'center' },
+  { id: 'up_time', label: 'Thời gian', align: 'center' },
+  { id: 'up_date', label: 'Ngày', align: 'center' }
+];
 
-// const columnsCompletedPush = [
-//   { id: 'up_time', label: 'Thời gian', align: 'center' },
-//   { id: 'up_date', label: 'Ngày', align: 'center' }
-// ];
+const columnsCompletedPush = [
+  { id: 'up_time', label: 'Thời gian', align: 'center' },
+  { id: 'up_date', label: 'Ngày', align: 'center' }
+];
 
 export const PopupHistory = ({ open, setOpen, classified }) => {
   const {
@@ -1285,45 +1294,43 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
 
           <BodyHistoryContentWrapper>
             {activeTab === 'tab1' ? (
-              // <>
-              //   {data.waiting?.length > 0 ? (
-              //     <Table rows={data.waiting} columns={columnsWaitingPush} />
-              //   ) : (
-              //     <NotfoundWrapper>
-              //       <img
-              //         src="/images/notfound.png"
-              //         alt=""
-              //         width={165}
-              //         height={165}
-              //       />
-              //       <span className="content_error">Không có lượt đẩy tin</span>
-              //       <span className="notify">
-              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-              //       </span>
-              //     </NotfoundWrapper>
-              //   )}
-              // </>
-              <PushHistory data={data.waiting} />
+              <>
+                {data.waiting?.length > 0 ? (
+                  <Table rows={data.waiting} columns={columnsWaitingPush} />
+                ) : (
+                  <NotfoundWrapper>
+                    <img
+                      src="/images/notfound.png"
+                      alt=""
+                      width={165}
+                      height={165}
+                    />
+                    <span className="content_error">Không có lượt đẩy tin</span>
+                    <span className="notify">
+                      * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+                    </span>
+                  </NotfoundWrapper>
+                )}
+              </>
             ) : (
-              <PushHistory data={data.completed} />
-              // <>
-              //   {data.completed?.length > 0 ? (
-              //     <Table rows={data.completed} columns={columnsCompletedPush} />
-              //   ) : (
-              //     <NotfoundWrapper>
-              //       <img
-              //         src="/images/notfound.png"
-              //         alt=""
-              //         width={165}
-              //         height={165}
-              //       />
-              //       <span className="content_error">Không có lượt đẩy tin</span>
-              //       <span className="notify">
-              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-              //       </span>
-              //     </NotfoundWrapper>
-              //   )}
-              // </>
+              <>
+                {data.completed?.length > 0 ? (
+                  <Table rows={data.completed} columns={columnsCompletedPush} />
+                ) : (
+                  <NotfoundWrapper>
+                    <img
+                      src="/images/notfound.png"
+                      alt=""
+                      width={165}
+                      height={165}
+                    />
+                    <span className="content_error">Không có lượt đẩy tin</span>
+                    <span className="notify">
+                      * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+                    </span>
+                  </NotfoundWrapper>
+                )}
+              </>
             )}
           </BodyHistoryContentWrapper>
         </BodyHistoryWrapper>
@@ -1361,40 +1368,6 @@ const LineGrey = styled.div`
     width: 100%;
   `}
 `;
-
-const PushHistory = ({ data }) => {
-  return (
-    <>
-      {!data || data?.length === 0 ? (
-        <NotfoundWrapper>
-          <img src="/images/notfound.png" alt="" width={165} height={165} />
-          <span className="content_error">Không có lượt đẩy tin</span>
-          <span className="notify">
-            * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-          </span>
-        </NotfoundWrapper>
-      ) : (
-        <>
-          <BodyHistoryContent>
-            <span>Thời gian</span>
-            <span>Ngày</span>
-          </BodyHistoryContent>
-
-          {data &&
-            data.map((item, index) => (
-              <Fragment key={index}>
-                <LineGrey height="1px" width="calc(100% - 44px)" />
-                <BodyHistoryContent>
-                  <span>{item.up_time}</span>
-                  <span>{item.up_date}</span>
-                </BodyHistoryContent>
-              </Fragment>
-            ))}
-        </>
-      )}
-    </>
-  );
-};
 
 const PriceTableWrapper = styled.div`
   display: flex;
@@ -1849,6 +1822,10 @@ const PushAutoWrapper = styled.div`
   .image_push_auto {
     margin: 0 auto;
     max-width: calc(480px - 32px);
+
+    ${device.down.md`
+      max-width: calc(100vw - 32px);
+    `}
   }
 `;
 
@@ -2134,8 +2111,6 @@ const PushAuto = ({
         src="/images/push-classified/up-auto.gif"
         alt=""
         className="image_push_auto"
-        width={328}
-        height={292}
       />
 
       <TitlePushWrapper>
@@ -2454,7 +2429,6 @@ const ClassifiedPerformanceBox = styled.div`
 `;
 
 const ClassifiedPerformanceDetail = styled.div`
-  position: relative;
   display: flex;
   gap: 4px;
   align-items: center;
@@ -2472,7 +2446,13 @@ const ClassifiedPerformanceDetail = styled.div`
   }
 
   ::after {
-    content: url('/icons/quick-view-black.svg');
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .img {
+    background: url('/icons/quick-view-black.svg') center center no-repeat;
     width: 16px;
     height: 16px;
   }
@@ -2483,8 +2463,8 @@ const ClassifiedPerformanceDetail = styled.div`
       color: #084ab9;
     }
 
-    ::after {
-      content: url('/icons/quick-view-blue.svg');
+    .img {
+      background: url('/icons/quick-view-blue.svg')center center no-repeat;
       width: 16px;
       height: 16px;
     }
@@ -2569,6 +2549,7 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
 
       <ClassifiedPerformanceDetail onClick={handleClick}>
         <span>Xem thống kê chi tiết</span>
+        <span className="img"></span>
       </ClassifiedPerformanceDetail>
     </ClassifiedPerformanceWrapper>
   );

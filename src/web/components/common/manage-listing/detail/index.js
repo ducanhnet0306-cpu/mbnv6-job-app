@@ -274,7 +274,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           )}
 
           <Info>
-            <InfoClassified item={detail} />
+            <InfoClassified item={detail} isShowExpired={true} />
 
             {!isMobile && (
               <ButtonsAction>
