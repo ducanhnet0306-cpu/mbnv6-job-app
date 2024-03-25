@@ -202,10 +202,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       <PositionWrapper isMargin={data.message ? false : true}>
         {data.message && data.message != '' ? (
           <MessageWrapper>
-            <span className="message">
-              <img src="/icons/spinner.svg" alt="" />
-              {data.message}
-            </span>
+            <span className="message">{data.message}</span>
             <img src="/images/position-disable.png" alt="" />
           </MessageWrapper>
         ) : (
