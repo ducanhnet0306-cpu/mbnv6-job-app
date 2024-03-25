@@ -924,8 +924,10 @@ export const PopupDescribe = ({
   const router = useRouter();
 
   const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const pushNow = async () => {
+    setLoading(true);
     const day = new Date();
     let hour = day.getHours();
     let params = {
@@ -959,6 +961,7 @@ export const PopupDescribe = ({
       updateDataTracking(classified.id);
       setIsBuySucceed(true);
       setActiveDescribe(false);
+      setLoading(false);
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
@@ -982,7 +985,11 @@ export const PopupDescribe = ({
 
   const renderFooter = () => (
     <>
-      <Button variant={ButtonVariant.solidBlue} onClick={pushNow}>
+      <Button
+        variant={ButtonVariant.solidBlue}
+        onClick={pushNow}
+        disabled={loading}
+      >
         <span>
           Thanh toán{' '}
           {dataDescribe.final_amount > 0 &&
@@ -1430,6 +1437,7 @@ export const PopupPushAuto = ({
   const [discountPercent, setDiscountPercent] = useState(0);
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
   const [openPriceTable, setOpenPriceTable] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   //----------------Effects-------------------
   useEffect(() => {
@@ -1570,6 +1578,7 @@ export const PopupPushAuto = ({
   };
 
   const buyPushAuto = async () => {
+    setLoading(true);
     const service = option.service_prices.find(
       i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
     );
@@ -1610,6 +1619,7 @@ export const PopupPushAuto = ({
       updateDataTracking(classified.id);
       setOpen(false);
       setIsBuySucceed(true);
+      setLoading(false);
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
@@ -1649,7 +1659,7 @@ export const PopupPushAuto = ({
     <Button
       variant={ButtonVariant.solidBlue}
       onClick={buyPushAuto}
-      disabled={totalAmount === 0}
+      disabled={totalAmount === 0 || loading}
     >
       <span>Thanh toán {totalAmount > 0 && `${toCommas(totalAmount)} Đ`}</span>
     </Button>
