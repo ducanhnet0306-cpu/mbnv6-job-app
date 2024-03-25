@@ -25,7 +25,6 @@ import {
   PopupPushAuto,
   PopupSucceed,
   RenderButtonsClassified,
-  renderButtonsClassified,
   renderButtonsPopupClassified
 } from '../list/style';
 import { useAppContext } from '@/context';
@@ -37,6 +36,7 @@ import CandidatesApplied from './candidates-applied';
 import CandidatesSuggestion from './candidates-suggestion';
 import { commonServices, jobServices, jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
+import { Resources } from '@/resources';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -210,7 +210,11 @@ const ManageListingDetail = ({ citiesConfig }) => {
   };
 
   const onBack = () => {
-    router.back();
+    if (history.length === 1) {
+      router.push(Resources.pages.manageListing);
+    } else {
+      router.back();
+    }
   };
 
   const updateDataTracking = async id => {
