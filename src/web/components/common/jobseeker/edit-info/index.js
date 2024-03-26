@@ -278,8 +278,7 @@ export const EditInfoModal = ({
                           activeNoExperience,
                           citiesConfig,
                           onOpenLocation,
-                          initialValue: jobseeker[item.name],
-                          jobseeker: jobseeker
+                          initialValue: jobseeker[item.name]
                         }}
                       />
                     ))}
