@@ -2754,7 +2754,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                 {data && (
                   <ServiceHistoryMobileWrapper>
                     {data.map((item, index) => (
-                      <ServiceHistoryContentWrapper>
+                      <ServiceHistoryContentWrapper key={item.id}>
                         <ServiceHistoryContentMobileWrapper>
                           <ServiceHistoryContentMobile>
                             <span className="title_content_mobile">
