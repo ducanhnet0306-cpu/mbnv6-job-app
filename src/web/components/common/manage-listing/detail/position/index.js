@@ -8,6 +8,7 @@ import { filterServices } from '@/services';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { Resources } from '@/resources';
+import queryString from 'query-string';
 
 const PositionClassifiedTitle = styled.div`
   display: flex;
@@ -203,13 +204,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
 
       if (resp.success && resp.data.url) {
         let url = resp.data.url;
-        const listingParam = {};
 
-        if (data.page > 1) {
-          listingParam.page = data.page;
-        }
-
-        url += `#${convertObjectToParam(listingParam)}`;
         router.push(url);
       } else {
         toast.error(Resources.generalError);
