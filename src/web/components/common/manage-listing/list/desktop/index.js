@@ -43,6 +43,7 @@ const ManageListingListPC = ({
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
   const [dataTracking, setDataTracking] = useState({});
+  const [activeTab, setActiveTab] = useState('waiting_push');
 
   useEffect(() => {
     if (classifieds.length > 0) {
@@ -129,6 +130,7 @@ const ManageListingListPC = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -140,6 +142,7 @@ const ManageListingListPC = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -156,6 +159,8 @@ const ManageListingListPC = ({
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={selectedClassified}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
         />
       )}
 

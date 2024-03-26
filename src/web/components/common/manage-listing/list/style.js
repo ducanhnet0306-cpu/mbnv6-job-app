@@ -936,7 +936,8 @@ export const PopupDescribe = ({
   dataDescribe,
   classified,
   updateDataTracking,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setActiveTab
 }) => {
   const {
     state: {
@@ -985,6 +986,7 @@ export const PopupDescribe = ({
       setIsBuySucceed(true);
       setActiveDescribe(false);
       setLoading(false);
+      setActiveTab('pushed');
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
@@ -1243,14 +1245,19 @@ const columnsCompletedPush = [
   { id: 'up_date', label: 'Ngày', align: 'center' }
 ];
 
-export const PopupHistory = ({ open, setOpen, classified }) => {
+export const PopupHistory = ({
+  open,
+  setOpen,
+  classified,
+  activeTab,
+  setActiveTab
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const [activeTab, setActiveTab] = useState('tab1');
   const [data, setData] = useState({});
 
   //--------------------Effects---------------------
@@ -1260,10 +1267,10 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
 
   //--------------------Functions---------------------
   const handleTabs = tab => {
-    if (tab === 'tab1') {
-      setActiveTab('tab1');
-    } else if (tab === 'tab2') {
-      setActiveTab('tab2');
+    if (tab === 'waiting_push') {
+      setActiveTab('waiting_push');
+    } else if (tab === 'pushed') {
+      setActiveTab('pushed');
     }
   };
 
@@ -1275,10 +1282,15 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
     }
   };
 
+  const onClosePopup = () => {
+    setActiveTab('waiting_push');
+    setOpen(false);
+  };
+
   return (
     <Popup
       open={open}
-      onClose={() => setOpen(false)}
+      onClose={onClosePopup}
       closeWhenClickOutside={false}
       scrollBody={true}
       type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
@@ -1292,21 +1304,21 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
         <BodyHistoryWrapper>
           <BodyHistoryTabs>
             <span
-              className={`header ${activeTab === 'tab1' && 'active'}`}
-              onClick={() => handleTabs('tab1')}
+              className={`header ${activeTab === 'waiting_push' && 'active'}`}
+              onClick={() => handleTabs('waiting_push')}
             >
               Lịch chờ đẩy
             </span>
             <span
-              className={`header ${activeTab === 'tab2' && 'active'}`}
-              onClick={() => handleTabs('tab2')}
+              className={`header ${activeTab === 'pushed' && 'active'}`}
+              onClick={() => handleTabs('pushed')}
             >
               Lịch đã đẩy
             </span>
           </BodyHistoryTabs>
 
           <BodyHistoryContentWrapper>
-            {activeTab === 'tab1' ? (
+            {activeTab === 'waiting_push' ? (
               <>
                 {data.waiting?.length > 0 ? (
                   <Table rows={data.waiting} columns={columnsWaitingPush} />
@@ -1400,7 +1412,8 @@ export const PopupPushAuto = ({
   setOpen,
   classified,
   updateDataTracking,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setActiveTab
 }) => {
   const {
     state: {
@@ -1614,6 +1627,7 @@ export const PopupPushAuto = ({
       setOpen(false);
       setIsBuySucceed(true);
       setLoading(false);
+      setActiveTab('waiting_push');
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
