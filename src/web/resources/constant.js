@@ -192,5 +192,6 @@ export const Constant = {
     waiting: 1000,
     approved: 1001,
     rejected: 1002
-  }
+  },
+  maxGetTracking: 10
 };
