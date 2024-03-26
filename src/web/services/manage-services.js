@@ -16,7 +16,7 @@ export const manageServices = {
     ),
   getClassifiedsTracking: p =>
     privateApi(
-      `/listing/v1/classifieds/my-classifieds/tracking`,
+      `/listing/v1/classifieds/my-classifieds/job-tracking`,
       method.post,
       p
     ),
