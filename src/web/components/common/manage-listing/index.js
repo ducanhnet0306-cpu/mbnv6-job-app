@@ -15,7 +15,8 @@ const defaultParams = {
   service_id: 0,
   service_ids: [],
   subcategory_id: Constant.catId,
-  site_id: 3
+  site_id: 3,
+  keyword: ''
 };
 
 const defaultLimit = 20;
@@ -26,7 +27,6 @@ const ManageListingClassified = ({ filters }) => {
   const [filterTabs, setFilterTabs] = useState([]);
   const [params, setParams] = useState(defaultParams);
   const [classifieds, setClassifieds] = useState([]);
-  const [keyWord, setKeyWord] = useState('');
   const [pagination, setPagination] = useState({
     page: 1,
     rowPerPage: defaultLimit,
@@ -35,11 +35,31 @@ const ManageListingClassified = ({ filters }) => {
 
   //-------------Effects----------------------
   useEffect(() => {
-    getClassifiedStatistic(params);
-  }, [params.service_id, params.service_ids]);
+    if (params.keyword) {
+      const debouncing = setTimeout(() => {
+        getClassifiedStatistic({ ...params, keyword: params.keyword });
+      }, 500);
+
+      return () => clearTimeout(debouncing);
+    } else {
+      getClassifiedStatistic(params);
+    }
+  }, [params.service_id, params.service_ids, params.keyword]);
 
   useEffect(() => {
-    getClassifieds({ ...params, limit: defaultLimit });
+    if (params.keyword) {
+      const debouncing = setTimeout(() => {
+        getClassifieds({
+          ...params,
+          limit: defaultLimit,
+          keyword: params.keyword
+        });
+      }, 500);
+
+      return () => clearTimeout(debouncing);
+    } else {
+      getClassifieds({ ...params, limit: defaultLimit });
+    }
   }, [params]);
 
   useEffect(() => {
@@ -48,19 +68,6 @@ const ManageListingClassified = ({ filters }) => {
       setPagination({ ...pagination, totalRows: item.total });
     }
   }, [params, filterTabs]);
-
-  useEffect(() => {
-    const debouncing = setTimeout(() => {
-      getClassifieds({
-        ...params,
-        limit: defaultLimit,
-        keyword: keyWord
-      });
-      getClassifiedStatistic({ ...params, keyword: keyWord });
-    }, 500);
-
-    return () => clearTimeout(debouncing);
-  }, [keyWord]);
 
   //-------------Functions----------------------
   const onBack = () => {
@@ -151,8 +158,6 @@ const ManageListingClassified = ({ filters }) => {
           params={params}
           pagination={pagination}
           setPagination={setPagination}
-          keyWord={keyWord}
-          setKeyWord={setKeyWord}
         />
 
         <ManageListingList
