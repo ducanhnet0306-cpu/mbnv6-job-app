@@ -1398,7 +1398,7 @@ export const PopupPushAuto = ({
   const router = useRouter();
 
   const [countDays, setCountDays] = useState(1);
-  const [quantity, setQuantity] = useState(0);
+  const [quantity, setQuantity] = useState(1);
   const [option, setOption] = useState({});
   const [upOptions, setUpOptions] = useState([]);
   const [upQuantity, setUpQuantity] = useState(0);
@@ -1430,25 +1430,32 @@ export const PopupPushAuto = ({
   }, [upQuantity, countDays, option]);
 
   useEffect(() => {
-    const upTimes = generateUpTimes(quantity, countDays, option.service_end);
+    if (
+      countDays > 0 &&
+      quantity > 0 &&
+      upOptions.length > 0 &&
+      option.service_end
+    ) {
+      const upTimes = generateUpTimes(quantity, countDays, option.service_end);
 
-    let upQuantity = 0;
-    upTimes.forEach(upTime => {
-      upQuantity += upTime.length;
-    });
-
-    // sort theo khung giờ từ nhỏ -> lớn
-    const sortUptimes = upTimes.map(upTime => {
-      const sort = upTime.sort(function (a, b) {
-        return a - b;
+      let upQuantity = 0;
+      upTimes.forEach(upTime => {
+        upQuantity += upTime.length;
       });
-      return sort;
-    });
 
-    setUpQuantity(upQuantity);
-    setTotalPush(countDays * quantity);
-    setUpTimes(sortUptimes);
-  }, [countDays, quantity]);
+      // sort theo khung giờ từ nhỏ -> lớn
+      const sortUptimes = upTimes.map(upTime => {
+        const sort = upTime.sort(function (a, b) {
+          return a - b;
+        });
+        return sort;
+      });
+
+      setUpQuantity(upQuantity);
+      setTotalPush(countDays * quantity);
+      setUpTimes(sortUptimes);
+    }
+  }, [countDays, quantity, option.service_end, upOptions]);
 
   //----------------Functions-------------------
   const onMinus = () => {
@@ -1521,6 +1528,7 @@ export const PopupPushAuto = ({
         // Các ngày còn lại đc phép up tối đa khung giờ.
         availableTimes = [...upOptions];
       }
+
       upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes));
       day.setDate(day.getDate() + 1);
       dayCount++;
@@ -2069,7 +2077,6 @@ const PushAuto = ({
   setOpenPushHistoryExpected,
   setOpenPriceTable
 }) => {
-  const [selected, setSelected] = useState(0);
   const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
@@ -2082,11 +2089,9 @@ const PushAuto = ({
   }, [showTooltip]);
 
   const onSelected = item => {
-    setSelected(item);
     setQuantity(item);
 
-    if (selected === item) {
-      setSelected(0);
+    if (quantity === item) {
       setQuantity(0);
     }
   };
@@ -2147,7 +2152,7 @@ const PushAuto = ({
               <TurnPushItem
                 key={item}
                 onClick={() => onSelected(item)}
-                className={selected === item && 'active'}
+                className={quantity === item && 'active'}
               >
                 {item} lượt
               </TurnPushItem>
