@@ -19,13 +19,15 @@ import { useRouter } from 'next/router';
 import { manageServices } from '@/services/manage-services';
 import queryString from 'query-string';
 import {
+  ConfirmBox,
   InfoClassified,
   PopupDescribe,
   PopupHistory,
   PopupPushAuto,
+  PopupServiceHistory,
   PopupSucceed,
   RenderButtonsClassified,
-  renderButtonsPopupClassified
+  RenderButtonsPopupClassified
 } from '../list/style';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '@/components/account/style';
@@ -47,6 +49,12 @@ const status = [
 
 const defaultLimitCandidates = 8;
 const defaultLimitCandidatesMobile = 4;
+
+const defaultConfirmBox = {
+  image: '',
+  title: '',
+  onConfirm: () => {}
+};
 
 const ManageListingDetail = ({ citiesConfig }) => {
   const router = useRouter();
@@ -70,8 +78,11 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [activePushAuto, setActivePushAuto] = useState(false);
   const [activeDescribe, setActiveDescribe] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
+  const [activeServiceHistory, setActiveServiceHistory] = useState(false);
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
+  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
+  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -292,11 +303,18 @@ const ManageListingDetail = ({ citiesConfig }) => {
                   setActiveDescribe={setActiveDescribe}
                   dataDescribe={dataDescribe}
                   setDataDescribe={setDataDescribe}
-                  isBuySucceed={isBuySucceed}
-                  setIsBuySucceed={setIsBuySucceed}
                   setActiveHistory={setActiveHistory}
+                  setIsOpenConfirmBox={setIsOpenConfirmBox}
+                  setInfoConfirmBox={setInfoConfirmBox}
                 />
-                {renderButtonsPopupClassified(detail, fetchAfterAction)}
+
+                <RenderButtonsPopupClassified
+                  item={detail}
+                  fetchAfterAction={fetchAfterAction}
+                  setActiveServiceHistory={setActiveServiceHistory}
+                  setIsOpenConfirmBox={setIsOpenConfirmBox}
+                  setInfoConfirmBox={setInfoConfirmBox}
+                />
               </ButtonsAction>
             )}
           </Info>
@@ -380,9 +398,9 @@ const ManageListingDetail = ({ citiesConfig }) => {
             setActiveDescribe={setActiveDescribe}
             dataDescribe={dataDescribe}
             setDataDescribe={setDataDescribe}
-            isBuySucceed={isBuySucceed}
-            setIsBuySucceed={setIsBuySucceed}
             setActiveHistory={setActiveHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
           />
         </ButtonsActionMobile>
       )}
@@ -431,6 +449,24 @@ const ManageListingDetail = ({ citiesConfig }) => {
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={detail}
+        />
+      )}
+
+      {activeServiceHistory && (
+        <PopupServiceHistory
+          open={activeServiceHistory}
+          setOpen={setActiveServiceHistory}
+          classified={detail}
+        />
+      )}
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
         />
       )}
     </>

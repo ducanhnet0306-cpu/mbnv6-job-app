@@ -7,6 +7,12 @@ import { toast } from 'react-toastify';
 import { manageServices } from '@/services/manage-services';
 import { useRouter } from 'next/router';
 
+const defaultConfirmBox = {
+  image: '',
+  title: '',
+  onConfirm: () => {}
+};
+
 const ManageListingList = ({
   classifieds,
   fetchAfterAction,
@@ -26,7 +32,10 @@ const ManageListingList = ({
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
+  const [activeServiceHistory, setActiveServiceHistory] = useState(false);
   const [selectedClassified, setSelectedClassified] = useState(null);
+  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
+  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   useEffect(() => {
     if (authorized && location.hash) {
@@ -100,6 +109,12 @@ const ManageListingList = ({
           setActiveHistory={setActiveHistory}
           selectedClassified={selectedClassified}
           setSelectedClassified={setSelectedClassified}
+          activeServiceHistory={activeServiceHistory}
+          setActiveServiceHistory={setActiveServiceHistory}
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          infoConfirmBox={infoConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       ) : (
         <ManageListingListPC
@@ -119,6 +134,12 @@ const ManageListingList = ({
           setActiveHistory={setActiveHistory}
           selectedClassified={selectedClassified}
           setSelectedClassified={setSelectedClassified}
+          activeServiceHistory={activeServiceHistory}
+          setActiveServiceHistory={setActiveServiceHistory}
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          infoConfirmBox={infoConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       )}
     </>

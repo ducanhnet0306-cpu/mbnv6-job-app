@@ -39,5 +39,7 @@ export const manageServices = {
       `/listing/v1/classifieds/${p.id}/job-up-settings`,
       method.post,
       p
-    )
+    ),
+  getServiceHistory: p =>
+    privateApi(`/listing/v1/classifieds/${p.id}/service-history`)
 };

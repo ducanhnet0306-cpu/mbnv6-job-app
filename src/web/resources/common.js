@@ -5,6 +5,7 @@ const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 const rootUrl = process.env.NEXT_PUBLIC_ROOT;
 
 export const Resources = {
+  generalError: 'Có lỗi xảy ra trong quá trình xử lý, bạn hãy thử lại sau!',
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
   icon: {
     logo: staticUrl + '/logo/vieclam.svg',

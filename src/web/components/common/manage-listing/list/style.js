@@ -28,7 +28,8 @@ const keyCode = {
   upNow: 'up_now',
   hide: 'hide',
   show: 'show',
-  edit: 'edit'
+  edit: 'edit',
+  service: 'service'
 };
 
 const StatusWrapper = styled.div`
@@ -178,9 +179,9 @@ const ButtonsClassified = ({
   setActiveDescribe,
   setSelectedClassified,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
-  setActiveHistory
+  setActiveHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const {
     state: {
@@ -188,8 +189,6 @@ const ButtonsClassified = ({
     }
   } = useAppContext();
 
-  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
-  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [showPushClassified, setShowPushClassified] = useState(false);
   const [commands, setCommands] = useState(item.childs);
 
@@ -267,6 +266,8 @@ const ButtonsClassified = ({
             setActivePushAuto={setActivePushAuto}
             setActiveDescribe={setActiveDescribe}
             setActiveHistory={setActiveHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
           />
         )}
       </ButtonWrapper>
@@ -284,16 +285,8 @@ const ButtonsClassified = ({
           setActivePushAuto={setActivePushAuto}
           setActiveDescribe={setActiveDescribe}
           setActiveHistory={setActiveHistory}
-        />
-      )}
-
-      {isOpenConfirmBox && (
-        <ConfirmBox
-          isOpenConfirmBox={isOpenConfirmBox}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
-          image={infoConfirmBox.image}
-          title={infoConfirmBox.title}
-          onConfirm={infoConfirmBox.onConfirm}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       )}
     </>
@@ -308,9 +301,9 @@ export const RenderButtonsClassified = ({
   setActiveDescribe,
   setSelectedClassified,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
-  setActiveHistory
+  setActiveHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -328,9 +321,9 @@ export const RenderButtonsClassified = ({
               setActiveDescribe={setActiveDescribe}
               setSelectedClassified={setSelectedClassified}
               setDataDescribe={setDataDescribe}
-              isBuySucceed={isBuySucceed}
-              setIsBuySucceed={setIsBuySucceed}
               setActiveHistory={setActiveHistory}
+              setIsOpenConfirmBox={setIsOpenConfirmBox}
+              setInfoConfirmBox={setInfoConfirmBox}
             />
           ))}
         </>
@@ -401,12 +394,12 @@ const RenderExpand = ({
   setDataDescribe,
   setActivePushAuto,
   setActiveDescribe,
-  setActiveHistory
+  setActiveHistory,
+  setActiveServiceHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const ref = useRef();
-
-  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
-  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -452,6 +445,10 @@ const RenderExpand = ({
 
       case keyCode.upBuy:
         setActivePushAuto(true);
+        break;
+
+      case keyCode.service:
+        setActiveServiceHistory(true);
         break;
 
       default:
@@ -500,16 +497,6 @@ const RenderExpand = ({
             </MenuItemManageButton>
           </>
         ))}
-
-      {isOpenConfirmBox && (
-        <ConfirmBox
-          isOpenConfirmBox={isOpenConfirmBox}
-          setIsOpenConfirmBox={setIsOpenConfirmBox}
-          image={infoConfirmBox.image}
-          title={infoConfirmBox.title}
-          onConfirm={infoConfirmBox.onConfirm}
-        />
-      )}
     </MenuItemWrapper>
   );
 };
@@ -599,12 +586,12 @@ const RenderExpandMobile = ({
   setDataDescribe,
   setActivePushAuto,
   setActiveDescribe,
-  setActiveHistory
+  setActiveHistory,
+  setActiveServiceHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const ref = useRef();
-
-  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
-  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -657,6 +644,10 @@ const RenderExpandMobile = ({
       case keyCode.upBuy:
         setActivePushAuto(true);
         setExpand(false);
+        break;
+
+      case keyCode.service:
+        setActiveServiceHistory(true);
         break;
 
       default:
@@ -718,21 +709,19 @@ const RenderExpandMobile = ({
           <span>Hủy</span>
         </ButtonClose>
       </RenderExpandMobileWrapper>
-
-      {isOpenConfirmBox && (
-        <ConfirmBox
-          isOpenConfirmBox={isOpenConfirmBox}
-          setIsOpenConfirmBox={setIsOpenConfirmBox}
-          image={infoConfirmBox.image}
-          title={infoConfirmBox.title}
-          onConfirm={infoConfirmBox.onConfirm}
-        />
-      )}
     </>
   );
 };
 
-const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
+const ButtonClassifiedExpand = ({
+  item,
+  classified,
+  fetchAfterAction,
+  setActiveServiceHistory,
+  setSelectedClassified,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -740,9 +729,16 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
   } = useAppContext();
   const [expand, setExpand] = useState(false);
 
+  const handleExpand = () => {
+    setExpand(true);
+    if (setSelectedClassified) {
+      setSelectedClassified(classified);
+    }
+  };
+
   return (
     <>
-      <ButtonExpand onClick={() => setExpand(true)}>
+      <ButtonExpand onClick={handleExpand}>
         <img src="/icons/3-dot.svg" alt="" />
 
         {!isMobile && (
@@ -752,6 +748,9 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
             expand={expand}
             classified={classified}
             fetchAfterAction={fetchAfterAction}
+            setActiveServiceHistory={setActiveServiceHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
             width="215px"
           />
         )}
@@ -764,13 +763,23 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
           expand={expand}
           classified={classified}
           fetchAfterAction={fetchAfterAction}
+          setActiveServiceHistory={setActiveServiceHistory}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       )}
     </>
   );
 };
 
-export const renderButtonsPopupClassified = (item, fetchAfterAction) => {
+export const RenderButtonsPopupClassified = ({
+  item,
+  fetchAfterAction,
+  setActiveServiceHistory,
+  setSelectedClassified,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
+}) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.popup);
 
@@ -780,6 +789,10 @@ export const renderButtonsPopupClassified = (item, fetchAfterAction) => {
           item={commands}
           classified={item}
           fetchAfterAction={fetchAfterAction}
+          setActiveServiceHistory={setActiveServiceHistory}
+          setSelectedClassified={setSelectedClassified}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       );
     }
@@ -2597,5 +2610,222 @@ export const ManageListingNotFound = ({ minHeight }) => {
       <img src="/images/manage-listing-not-found.png" alt="" />
       <span>Không tìm thấy kết quả phù hợp</span>
     </ManageListingNotFoundWrapper>
+  );
+};
+
+const ServiceHistoryWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+
+  ${device.down.md`
+    padding: 16px 12px;
+  `}
+`;
+
+const ServiceHistoryHeader = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  background-color: #f4f3f6;
+  border-radius: 8px;
+
+  .title_header {
+    font-family: Arial;
+    font-size: 14px;
+    font-weight: 700;
+    color: #717171;
+    width: 90px;
+  }
+
+  .custom_width {
+    width: 132px;
+  }
+`;
+
+const ServiceHistoryContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+const ServiceHistoryContent = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 0 16px;
+
+  font-family: Arial;
+  font-size: 14px;
+  line-height: 21px;
+
+  .content {
+    width: 90px;
+  }
+
+  .custom_width {
+    width: 132px;
+  }
+`;
+
+const ServiceHistoryMobileWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+const ServiceHistoryContentMobileWrapper = styled(ServiceHistoryMobileWrapper)`
+  gap: 8px;
+  margin: 0 auto;
+`;
+
+const ServiceHistoryContentMobile = styled.div`
+  display: flex;
+  gap: 8px;
+
+  font-family: Arial;
+  font-size: 14px;
+  line-height: 21px;
+
+  .title_content_mobile {
+    min-width: 120px;
+    color: #808089;
+  }
+
+  .content_mobile {
+    width: fit-content;
+    color: #000000;
+  }
+`;
+
+export const PopupServiceHistory = ({ open, setOpen, classified }) => {
+  const RV = [1, 2, 4, 128];
+  const urgent = 8;
+
+  const [data, setData] = useState([]);
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  useEffect(() => {
+    if (classified && classified.id) {
+      getServiceHistory();
+    }
+  }, [classified.id]);
+
+  const getServiceHistory = async () => {
+    const resp = await manageServices.getServiceHistory({ id: classified.id });
+
+    if (resp.success) {
+      setData(resp.data.items);
+    }
+  };
+
+  return (
+    <PopupWrapper>
+      <Popup
+        open={open}
+        onClose={() => setOpen(false)}
+        type={PopupType.center}
+        scrollBody={true}
+        width="556px"
+        height={isMobile ? '331px' : '560px'}
+        headerConfig={{ title: 'Lịch sử dịch vụ', hasClose: true }}
+        body={
+          <ServiceHistoryWrapper>
+            {isMobile ? (
+              <>
+                {data && (
+                  <ServiceHistoryMobileWrapper>
+                    {data.map((item, index) => (
+                      <ServiceHistoryContentWrapper>
+                        <ServiceHistoryContentMobileWrapper>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Mã hóa đơn
+                            </span>
+                            <span className="content_mobile">
+                              {item.invoice_code}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Loại dịch vụ
+                            </span>
+                            <span className="content_mobile">
+                              {RV.includes(Number(item.service_id))
+                                ? 'Tin thường'
+                                : item.service_id == urgent
+                                ? 'Tuyển gấp'
+                                : item.service_name}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Ngày bắt đầu
+                            </span>
+                            <span className="content_mobile">
+                              {item.start_date_display}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Ngày kết thúc
+                            </span>
+                            <span className="content_mobile">
+                              {item.end_date_display}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                        </ServiceHistoryContentMobileWrapper>
+
+                        {index !== data.length - 1 && <LineGrey height="1px" />}
+                      </ServiceHistoryContentWrapper>
+                    ))}
+                  </ServiceHistoryMobileWrapper>
+                )}
+              </>
+            ) : (
+              <>
+                <ServiceHistoryHeader>
+                  <span className="title_header">Mã hóa đơn</span>
+                  <span className="title_header">Loại dịch vụ</span>
+                  <span className="title_header custom_width">
+                    Ngày bắt đầu
+                  </span>
+                  <span className="title_header custom_width">
+                    Ngày kết thúc
+                  </span>
+                </ServiceHistoryHeader>
+                {data &&
+                  data.map((item, index) => (
+                    <ServiceHistoryContentWrapper key={item.id}>
+                      <ServiceHistoryContent>
+                        <span className="content">{item.invoice_code}</span>
+                        <span className="content">
+                          {RV.includes(Number(item.service_id))
+                            ? 'Tin thường'
+                            : item.service_id == urgent
+                            ? 'Tuyển gấp'
+                            : item.service_name}
+                        </span>
+                        <span className="content custom_width">
+                          {item.start_date_display}
+                        </span>
+                        <span className="content custom_width">
+                          {item.end_date_display}
+                        </span>
+                      </ServiceHistoryContent>
+
+                      {index !== data.length - 1 && <LineGrey height="1px" />}
+                    </ServiceHistoryContentWrapper>
+                  ))}
+              </>
+            )}
+          </ServiceHistoryWrapper>
+        }
+      />
+    </PopupWrapper>
   );
 };

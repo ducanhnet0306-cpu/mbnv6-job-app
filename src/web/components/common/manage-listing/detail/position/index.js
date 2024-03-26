@@ -3,6 +3,11 @@ import { device } from '@/styles/break-points';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import ViewBoxClassified from '../viewbox';
+import { convertObjectToParam } from '@/utils/common';
+import { filterServices } from '@/services';
+import { useRouter } from 'next/router';
+import { toast } from 'react-toastify';
+import { Resources } from '@/resources';
 
 const PositionClassifiedTitle = styled.div`
   display: flex;
@@ -153,6 +158,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       common: { isMobile }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -189,11 +195,33 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
     return color;
   };
 
+  const onRedirectToListingClassified = async () => {
+    if (data.filter) {
+      const { job_type, city_id } = data.filter;
+      const params = convertObjectToParam({ job_type, city_id });
+      const resp = await filterServices.getFilterValues(params);
+
+      if (resp.success && resp.data.url) {
+        let url = resp.data.url;
+        const listingParam = {};
+
+        if (data.page > 1) {
+          listingParam.page = data.page;
+        }
+
+        url += `#${convertObjectToParam(listingParam)}`;
+        router.push(url);
+      } else {
+        toast.error(Resources.generalError);
+      }
+    }
+  };
+
   return (
     <>
       <PositionClassifiedTitle>
         <span className="title">Vị trí tin đăng: </span>
-        <span className="link_to_list">
+        <span className="link_to_list" onClick={onRedirectToListingClassified}>
           <span className="title">Xem trên danh sách</span>
           <img src="/icons/quick-view-blue.svg" alt="" />
         </span>

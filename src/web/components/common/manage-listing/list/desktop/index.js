@@ -7,10 +7,12 @@ import {
 import { manageServices } from '@/services/manage-services';
 import Pagination from '@/components/common/pagination';
 import {
+  ConfirmBox,
   ManageListingNotFound,
   PopupDescribe,
   PopupHistory,
   PopupPushAuto,
+  PopupServiceHistory,
   PopupSucceed
 } from '../style';
 
@@ -30,7 +32,13 @@ const ManageListingListPC = ({
   activeHistory,
   setActiveHistory,
   selectedClassified,
-  setSelectedClassified
+  setSelectedClassified,
+  activeServiceHistory,
+  setActiveServiceHistory,
+  isOpenConfirmBox,
+  setIsOpenConfirmBox,
+  infoConfirmBox,
+  setInfoConfirmBox
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
@@ -97,11 +105,12 @@ const ManageListingListPC = ({
             setActiveDescribe={setActiveDescribe}
             setSelectedClassified={setSelectedClassified}
             setDataDescribe={setDataDescribe}
-            isBuySucceed={isBuySucceed}
-            setIsBuySucceed={setIsBuySucceed}
             dataTracking={dataTracking}
             updateDataTracking={updateDataTracking}
             setActiveHistory={setActiveHistory}
+            setActiveServiceHistory={setActiveServiceHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
           />
         ))}
 
@@ -147,6 +156,24 @@ const ManageListingListPC = ({
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={selectedClassified}
+        />
+      )}
+
+      {activeServiceHistory && (
+        <PopupServiceHistory
+          open={activeServiceHistory}
+          setOpen={setActiveServiceHistory}
+          classified={selectedClassified}
+        />
+      )}
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
         />
       )}
     </ManageListingListPCContainer>
