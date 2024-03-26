@@ -215,7 +215,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
               <div className="content">
                 <p className="label">Trang {data.page}</p>
 
-                <p className="pos">(Vị Trí {data.job_index})</p>
+                <p className="pos">(Vị Trí {data.index})</p>
               </div>
               <div className="triangle"></div>
             </PositionNote>
