@@ -53,7 +53,6 @@ const PositionItem = styled.li`
 
 const PositionNote = styled.div`
   position: absolute;
-  z-index: 2;
   color: ${props => props.bgrColor};
   padding: 2px 4px;
   background-color: var(--state-white);
@@ -129,7 +128,24 @@ const MessageWrapper = styled.div`
       line-height: 18px;
     `}
   }
+
+  .message {
+    display: flex;
+    align-items: center;
+  }
 `;
+const listBgr = [
+  '#168D54',
+  '#549C3E',
+  '#88A82C',
+  '#B5B31B',
+  '#E5BE0A',
+  '#FCB707',
+  '#F49C14',
+  '#ED7F22',
+  '#E56230',
+  '#DD453E'
+];
 
 const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
   const {
@@ -138,27 +154,10 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
     }
   } = useAppContext();
 
-  const listBgr = [
-    '#168D54',
-    '#549C3E',
-    '#88A82C',
-    '#B5B31B',
-    '#E5BE0A',
-    '#FCB707',
-    '#F49C14',
-    '#ED7F22',
-    '#E56230',
-    '#DD453E'
-  ];
-
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const posDirect = data.pos
-    ? (isMobile ? 2.7 : 2.9) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
-    : 0;
-  const posMaxDirect = data.min_pos
-    ? (isMobile ? 2.7 : 2.9) * data.min_pos +
-      3 * (Math.floor(data.min_pos / 10) - 1)
+    ? (isMobile ? 2.7 : 4.0) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
     : 0;
 
   //-----------------Effects--------------------
@@ -203,7 +202,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       <PositionWrapper isMargin={data.message ? false : true}>
         {data.message && data.message != '' ? (
           <MessageWrapper>
-            <span>{data.message}</span>
+            <span className="message">{data.message}</span>
             <img src="/images/position-disable.png" alt="" />
           </MessageWrapper>
         ) : (
@@ -215,7 +214,8 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
             <PositionNote pos={posDirect + 3} colorText={isColor}>
               <div className="content">
                 <p className="label">Trang {data.page}</p>
-                {data.index ? <p className="pos">(Vị Trí {data.index})</p> : ''}
+
+                <p className="pos">(Vị Trí {data.job_index})</p>
               </div>
               <div className="triangle"></div>
             </PositionNote>
@@ -224,7 +224,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       </PositionWrapper>
 
       <PositionClassifiedInfoViews>
-        <PushClassified>Đẩy tin lúc: {data.up_latest}</PushClassified>
+        <PushClassified>{item.up_display}</PushClassified>
         <ViewBoxClassified
           dataBox1={item.total_views}
           dataBox2={0}

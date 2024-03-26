@@ -6,16 +6,35 @@ import {
 } from './style';
 import { manageServices } from '@/services/manage-services';
 import Pagination from '@/components/common/pagination';
-import { ManageListingNotFound } from '../style';
+import {
+  ManageListingNotFound,
+  PopupDescribe,
+  PopupHistory,
+  PopupPushAuto,
+  PopupSucceed
+} from '../style';
 
 const ManageListingListPC = ({
   classifieds,
   fetchAfterAction,
   onPageChange,
-  pagination
+  pagination,
+  activePushAuto,
+  setActivePushAuto,
+  activeDescribe,
+  setActiveDescribe,
+  dataDescribe,
+  setDataDescribe,
+  isBuySucceed,
+  setIsBuySucceed,
+  activeHistory,
+  setActiveHistory,
+  selectedClassified,
+  setSelectedClassified
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
+  const [dataTracking, setDataTracking] = useState({});
 
   useEffect(() => {
     if (classifieds.length > 0) {
@@ -44,6 +63,18 @@ const ManageListingListPC = ({
     }
   };
 
+  const updateDataTracking = async id => {
+    setTimeout(async () => {
+      const resp = await manageServices.getClassifiedsTracking({
+        classified_id: [id]
+      });
+
+      if (resp.success) {
+        setDataTracking(resp.data[0]);
+      }
+    }, 5000);
+  };
+
   if (classifieds.length == 0) {
     return <ManageListingNotFound minHeight="559px" />;
   }
@@ -54,12 +85,23 @@ const ManageListingListPC = ({
         classifieds.map(classified => (
           <ManageListingListPCItem
             item={classified}
-            classifiedTracking={classifiedTracking}
+            classifiedTracking={classifiedTracking.find(
+              e => e.classified_id === classified.id
+            )}
             totalApplied={totalApplied.find(
               e => e.classified_id === classified.id
             )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
+            setActivePushAuto={setActivePushAuto}
+            setActiveDescribe={setActiveDescribe}
+            setSelectedClassified={setSelectedClassified}
+            setDataDescribe={setDataDescribe}
+            isBuySucceed={isBuySucceed}
+            setIsBuySucceed={setIsBuySucceed}
+            dataTracking={dataTracking}
+            updateDataTracking={updateDataTracking}
+            setActiveHistory={setActiveHistory}
           />
         ))}
 
@@ -70,6 +112,43 @@ const ManageListingListPC = ({
           isChangeColor={true}
         />
       </PaginationWrapper>
+
+      {activePushAuto && (
+        <PopupPushAuto
+          open={activePushAuto}
+          setOpen={setActivePushAuto}
+          classified={selectedClassified}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
+        />
+      )}
+
+      {activeDescribe && (
+        <PopupDescribe
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          classified={selectedClassified}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={setIsBuySucceed}
+        />
+      )}
+
+      {isBuySucceed && (
+        <PopupSucceed
+          open={isBuySucceed}
+          setOpen={setIsBuySucceed}
+          setActiveHistory={setActiveHistory}
+        />
+      )}
+
+      {activeHistory && (
+        <PopupHistory
+          open={activeHistory}
+          setOpen={setActiveHistory}
+          classified={selectedClassified}
+        />
+      )}
     </ManageListingListPCContainer>
   );
 };

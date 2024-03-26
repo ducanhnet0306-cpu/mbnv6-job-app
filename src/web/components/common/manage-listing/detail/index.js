@@ -6,10 +6,13 @@ import {
   ButtonsActionMobile,
   Info,
   ManageListingDetailApplied,
+  ManageListingDetailCandidates,
   ManageListingDetailContainer,
   ManageListingDetailInfo,
   ManageListingDetailPerformance,
-  ManageListingDetailPosition
+  ManageListingDetailPosition,
+  TabsTitle,
+  TabsWrapper
 } from './style';
 import Meta from '../../seo/meta';
 import { useRouter } from 'next/router';
@@ -17,6 +20,11 @@ import { manageServices } from '@/services/manage-services';
 import queryString from 'query-string';
 import {
   InfoClassified,
+  PopupDescribe,
+  PopupHistory,
+  PopupPushAuto,
+  PopupSucceed,
+  RenderButtonsClassified,
   renderButtonsClassified,
   renderButtonsPopupClassified
 } from '../list/style';
@@ -25,6 +33,10 @@ import { AccountNavigator } from '@/components/account/style';
 import PositionClassified from './position';
 import ViewBoxClassified from './viewbox';
 import StatusCandidate from './status';
+import CandidatesApplied from './candidates-applied';
+import CandidatesSuggestion from './candidates-suggestion';
+import { commonServices, jobServices, jobseekerServices } from '@/services';
+import { toast } from 'react-toastify';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -33,21 +45,33 @@ const status = [
   { id: 4, label: 'Không phù hợp', color: '#B1B3B5', total: 0 }
 ];
 
-const ManageListingDetail = () => {
+const defaultLimitCandidates = 8;
+const defaultLimitCandidatesMobile = 4;
+
+const ManageListingDetail = ({ citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { authorized }
     }
   } = useAppContext();
-  const { id } = queryString.parse(location.hash, {
-    parseNumbers: true
-  });
+  const hash = queryString.parse(location.hash, { parseNumbers: true });
+  const { id } = hash;
 
   const [detail, setDetail] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
   const [statusClassified, setStatusClassified] = useState([]);
+  const [activeTab, setActiveTab] = useState('tab1');
+  const [appliedCandidates, setAppliedCandidates] = useState([]);
+  const [jobConfig, setJobConfig] = useState({});
+  const [suggestionCandidates, setSuggestionCandidates] = useState([]);
+  const [activePushAuto, setActivePushAuto] = useState(false);
+  const [activeDescribe, setActiveDescribe] = useState(false);
+  const [activeHistory, setActiveHistory] = useState(false);
+  const [dataDescribe, setDataDescribe] = useState({});
+  const [isBuySucceed, setIsBuySucceed] = useState(false);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -57,18 +81,82 @@ const ManageListingDetail = () => {
         getDetailClassifiedsTracking(id);
         getTotalApplied(id);
         getStatusClassified(id);
+        getAppliedCandidates(id);
       }
     }
   }, [location.hash]);
 
+  useEffect(() => {
+    if (
+      authorized &&
+      location.hash &&
+      detail &&
+      Object.keys(detail).length > 0
+    ) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      const { classified_id, action, payment_success } = hash;
+
+      // Nạp tiền thành công cần mở lại popup đẩy tin.
+      if (classified_id && action && payment_success === 1) {
+        toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
+
+        openModalUpJob(detail.id, action);
+
+        delete hash.action;
+        delete hash.classified_id;
+        delete hash.payment_success;
+
+        router.replace({
+          pathname: router.pathname,
+          hash: queryString.stringify(hash)
+        });
+      }
+    }
+  }, [authorized, location.hash, detail]);
+
+  useEffect(() => {
+    getSuggestionCandidates();
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (Object.keys(jobConfig).length == 0) {
+      getJobConfig();
+    }
+  }, []);
+
   //------------------Functions---------------------
-  const getDetailClassified = async id => {
-    const resp = await manageServices.getClassifieds({
-      classified_id: id
-    });
+
+  const openModalUpJob = async (classified_id, action) => {
+    if (action === 'push_auto') {
+      setActivePushAuto(true);
+    } else {
+      pushClassified(classified_id);
+    }
+  };
+
+  const pushClassified = async id => {
+    const resp = await manageServices.pushClassified({ id: id });
 
     if (resp.success) {
+      if (resp.data.is_popup) {
+        setDataDescribe(resp.data);
+        setActiveDescribe(true);
+      } else {
+        setActiveDescribe(false);
+      }
+    }
+  };
+
+  const getDetailClassified = async id => {
+    const resp = await manageServices.getClassifieds({
+      classified_id: id,
+      site_id: 3
+    });
+
+    if (resp.success && resp.data?.length > 0) {
       setDetail(resp.data[0]);
+    } else {
+      toast.error('Không tìm thấy tin đăng');
     }
   };
 
@@ -90,11 +178,30 @@ const ManageListingDetail = () => {
     }
   };
 
+  const getAppliedCandidates = async id => {
+    const resp = await jobServices.getAppliedCandidates({
+      classified_id: id,
+      limit: defaultLimitCandidates,
+      site_id: 3
+    });
+
+    if (resp.success) {
+      setAppliedCandidates(resp.data.items);
+    }
+  };
+
   const getStatusClassified = async id => {
     const resp = await manageServices.getStatusByClassifiedId(id);
 
     if (resp.success) {
       setStatusClassified(resp.data);
+    }
+  };
+
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
     }
   };
 
@@ -116,6 +223,34 @@ const ManageListingDetail = () => {
         setClassifiedTracking(resp.data[0]);
       }
     }, 5000);
+  };
+
+  const handleTabs = tab => {
+    if (tab === 'tab1') {
+      setActiveTab('tab1');
+    } else if (tab === 'tab2') {
+      setActiveTab('tab2');
+    }
+  };
+
+  const getSuggestionCandidates = async () => {
+    const limit = !isMobile
+      ? defaultLimitCandidates
+      : defaultLimitCandidatesMobile;
+    const resp = await jobseekerServices.getJobSeekers({
+      city_id: 30,
+      limit: limit,
+      job_types: 15
+    });
+
+    if (resp.success) {
+      setSuggestionCandidates(resp.data.items);
+    }
+  };
+
+  const onReload = () => {
+    getDetailClassified(id);
+    getDetailClassifiedsTracking(id);
   };
 
   return (
@@ -143,11 +278,20 @@ const ManageListingDetail = () => {
 
             {!isMobile && (
               <ButtonsAction>
-                {renderButtonsClassified(
-                  detail,
-                  fetchAfterAction,
-                  updateDataTracking
-                )}
+                <RenderButtonsClassified
+                  item={detail}
+                  fetchAfterAction={fetchAfterAction}
+                  updateDataTracking={updateDataTracking}
+                  activePushAuto={activePushAuto}
+                  setActivePushAuto={setActivePushAuto}
+                  activeDescribe={activeDescribe}
+                  setActiveDescribe={setActiveDescribe}
+                  dataDescribe={dataDescribe}
+                  setDataDescribe={setDataDescribe}
+                  isBuySucceed={isBuySucceed}
+                  setIsBuySucceed={setIsBuySucceed}
+                  setActiveHistory={setActiveHistory}
+                />
                 {renderButtonsPopupClassified(detail, fetchAfterAction)}
               </ButtonsAction>
             )}
@@ -184,16 +328,106 @@ const ManageListingDetail = () => {
             />
           </ManageListingDetailApplied>
         </ManageListingDetailPerformance>
+
+        {/* <ManageListingDetailCandidates>
+          <TabsWrapper>
+            <TabsTitle
+              className={activeTab === 'tab1' && 'active'}
+              onClick={() => handleTabs('tab1')}
+            >
+              <span>Người ứng tuyển</span>
+            </TabsTitle>
+            <TabsTitle
+              className={activeTab === 'tab2' && 'active'}
+              onClick={() => handleTabs('tab2')}
+            >
+              <span>Gợi ý ứng viên</span> <img src="/icons/star.svg" alt="" />
+            </TabsTitle>
+          </TabsWrapper>
+
+          {activeTab === 'tab1' ? (
+            <CandidatesApplied
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              data={appliedCandidates}
+              classifiedId={id}
+            />
+          ) : activeTab === 'tab2' ? (
+            <CandidatesSuggestion
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              data={suggestionCandidates}
+            />
+          ) : (
+            <></>
+          )}
+        </ManageListingDetailCandidates> */}
       </ManageListingDetailContainer>
 
       {isMobile && (
         <ButtonsActionMobile>
-          {renderButtonsClassified(
-            detail,
-            fetchAfterAction,
-            updateDataTracking
-          )}
+          <RenderButtonsClassified
+            item={detail}
+            fetchAfterAction={fetchAfterAction}
+            updateDataTracking={updateDataTracking}
+            activePushAuto={activePushAuto}
+            setActivePushAuto={setActivePushAuto}
+            activeDescribe={activeDescribe}
+            setActiveDescribe={setActiveDescribe}
+            dataDescribe={dataDescribe}
+            setDataDescribe={setDataDescribe}
+            isBuySucceed={isBuySucceed}
+            setIsBuySucceed={setIsBuySucceed}
+            setActiveHistory={setActiveHistory}
+          />
         </ButtonsActionMobile>
+      )}
+
+      {activePushAuto && (
+        <PopupPushAuto
+          open={activePushAuto}
+          setOpen={setActivePushAuto}
+          classified={detail}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={isSuccess => {
+            if (isSuccess) {
+              onReload();
+            }
+            setIsBuySucceed(isSuccess);
+          }}
+        />
+      )}
+
+      {activeDescribe && (
+        <PopupDescribe
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          classified={detail}
+          updateDataTracking={updateDataTracking}
+          setIsBuySucceed={isSuccess => {
+            if (isSuccess) {
+              onReload();
+            }
+            setIsBuySucceed(isSuccess);
+          }}
+        />
+      )}
+
+      {isBuySucceed && (
+        <PopupSucceed
+          open={isBuySucceed}
+          setOpen={setIsBuySucceed}
+          setActiveHistory={setActiveHistory}
+        />
+      )}
+
+      {activeHistory && (
+        <PopupHistory
+          open={activeHistory}
+          setOpen={setActiveHistory}
+          classified={detail}
+        />
       )}
     </>
   );

@@ -6,7 +6,7 @@ import { ManageListingContainer } from './style';
 import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 
 const defaultParams = {
   page: 1,
@@ -14,7 +14,8 @@ const defaultParams = {
   keyword: '',
   service_id: 0,
   service_ids: [],
-  subcategory_id: Constant.catId
+  subcategory_id: Constant.catId,
+  site_id: 3
 };
 
 const defaultLimit = 20;
@@ -63,7 +64,8 @@ const ManageListingClassified = ({ filters }) => {
 
   //-------------Functions----------------------
   const onBack = () => {
-    router.back();
+    // mobile về home employer.
+    router.push(Resources.pages.employer);
   };
 
   const cleanQueryString = obj => {

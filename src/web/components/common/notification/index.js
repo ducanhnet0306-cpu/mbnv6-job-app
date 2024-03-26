@@ -45,7 +45,8 @@ const Notification = ({ setShowMenu }) => {
   const [latestPrivateInboxes, setLatestPrivateInboxes] = useState({});
   const [commonPagination, setCommonPagination] = useState({
     rowPerPage: Limit,
-    totalRows: 0
+    totalRows: 0,
+    page: 1
   });
 
   const [candidatePagination, setCandidatePagination] = useState({

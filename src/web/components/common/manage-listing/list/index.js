@@ -1,7 +1,11 @@
 import { useAppContext } from '@/context';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import ManageListingListMobile from './mobile';
 import ManageListingListPC from './desktop';
+import queryString from 'query-string';
+import { toast } from 'react-toastify';
+import { manageServices } from '@/services/manage-services';
+import { useRouter } from 'next/router';
 
 const ManageListingList = ({
   classifieds,
@@ -11,9 +15,71 @@ const ManageListingList = ({
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { authorized }
     }
   } = useAppContext();
+  const router = useRouter();
+
+  const [activePushAuto, setActivePushAuto] = useState(false);
+  const [activeDescribe, setActiveDescribe] = useState(false);
+  const [dataDescribe, setDataDescribe] = useState({});
+  const [isBuySucceed, setIsBuySucceed] = useState(false);
+  const [activeHistory, setActiveHistory] = useState(false);
+  const [selectedClassified, setSelectedClassified] = useState(null);
+
+  useEffect(() => {
+    if (authorized && location.hash) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      const { classified_id, action, payment_success } = hash;
+
+      // Nạp tiền thành công cần mở lại popup đẩy tin.
+      if (classified_id && action && payment_success === 1) {
+        toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
+
+        openModalUpJob(classified_id, action);
+
+        delete hash.action;
+        delete hash.classified_id;
+        delete hash.payment_success;
+
+        router.replace({
+          pathname: router.pathname,
+          hash: queryString.stringify(hash)
+        });
+      }
+    }
+  }, [authorized, location.hash]);
+
+  const openModalUpJob = async (classified_id, action) => {
+    const resp = await manageServices.getClassifieds({
+      id: classified_id,
+      site_id: 3
+    });
+    if (resp.success && resp.data?.length > 0) {
+      setSelectedClassified(resp.data[0]);
+
+      if (action === 'push_auto') {
+        setActivePushAuto(true);
+      } else {
+        pushClassified(classified_id);
+      }
+    }
+  };
+
+  const pushClassified = async id => {
+    const resp = await manageServices.pushClassified({ id: id });
+
+    if (resp.success) {
+      if (resp.data.is_popup) {
+        setDataDescribe(resp.data);
+        setActiveDescribe(true);
+      } else {
+        setActiveDescribe(false);
+      }
+    }
+  };
+
   return (
     <>
       {isMobile ? (
@@ -22,6 +88,18 @@ const ManageListingList = ({
           fetchAfterAction={fetchAfterAction}
           pagination={pagination}
           onPageChange={onPageChange}
+          activePushAuto={activePushAuto}
+          setActivePushAuto={setActivePushAuto}
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          setDataDescribe={setDataDescribe}
+          isBuySucceed={isBuySucceed}
+          setIsBuySucceed={setIsBuySucceed}
+          activeHistory={activeHistory}
+          setActiveHistory={setActiveHistory}
+          selectedClassified={selectedClassified}
+          setSelectedClassified={setSelectedClassified}
         />
       ) : (
         <ManageListingListPC
@@ -29,6 +107,18 @@ const ManageListingList = ({
           fetchAfterAction={fetchAfterAction}
           pagination={pagination}
           onPageChange={onPageChange}
+          activePushAuto={activePushAuto}
+          setActivePushAuto={setActivePushAuto}
+          activeDescribe={activeDescribe}
+          setActiveDescribe={setActiveDescribe}
+          dataDescribe={dataDescribe}
+          setDataDescribe={setDataDescribe}
+          isBuySucceed={isBuySucceed}
+          setIsBuySucceed={setIsBuySucceed}
+          activeHistory={activeHistory}
+          setActiveHistory={setActiveHistory}
+          selectedClassified={selectedClassified}
+          setSelectedClassified={setSelectedClassified}
         />
       )}
     </>
