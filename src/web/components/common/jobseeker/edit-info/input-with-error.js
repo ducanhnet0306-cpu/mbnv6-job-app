@@ -39,7 +39,7 @@ const ErrorList = styled.div`
 `;
 
 /** InputRender HOC, hiển thị phần lỗi vi phạm. */
-const InputWithError = ({ inputErrors, inputProps }) => {
+const InputWithError = ({ inputErrors, inputProps, jobseeker }) => {
   const hasError = inputErrors?.length > 0;
   if (!hasError) {
     return <InputRender {...inputProps} />;
@@ -51,7 +51,7 @@ const InputWithError = ({ inputErrors, inputProps }) => {
 
   return (
     <ErrorWrapper>
-      <InputRender {...inputProps} hasReviewError />
+      <InputRender {...inputProps} hasReviewError jobseeker={jobseeker} />
       <ErrorList>
         <div className="title">Lỗi vi phạm</div>
         {inputErrors.map((err, index) => (

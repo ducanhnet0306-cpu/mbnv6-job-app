@@ -106,26 +106,24 @@ const UploadAvatar = props => {
     }
   }, [modalCropAvatar]);
 
-  const handleEditImage = (item, e) => {
-    e.stopPropagation();
+  const recordDefinition = () => {
     if (
       jobseeker.process_state === Constant.reviewStatus.rejected ||
       jobseeker.process_state == Constant.reviewStatus.waiting
     ) {
-      const msg =
-        'Vui lòng vào Sửa hồ sơ để cập nhật thông tin khi hồ sơ vi phạm hoặc đang chờ xét duyệt';
-      toast.warn(msg);
-      return;
+      return false;
+    } else {
+      return true;
     }
+  };
+
+  const handleEditImage = (item, e) => {
+    e.stopPropagation();
     handleModalUpload();
   };
 
   const handleModalUpload = () => {
     setModalCropAvatar(!modalCropAvatar);
-  };
-
-  const handleUpload = () => {
-    uploadRef.current?.click();
   };
 
   return (
@@ -148,8 +146,8 @@ const UploadAvatar = props => {
           setFiles={setFiles}
           modalUpload={modalCropAvatar}
           handleModalUpload={handleModalUpload}
-          handleUpload={handleUpload}
           fileUrl={fileUrl}
+          recordDefinition={recordDefinition}
         ></UploadBase>
       </UploadImageWrapper>
     </>

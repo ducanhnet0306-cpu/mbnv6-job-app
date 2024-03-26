@@ -65,7 +65,7 @@ const IconCamera = styled.div`
 `;
 
 export const InputUpload = props => {
-  const { item, setValue, control, watch, initialValue } = props;
+  const { item, setValue, control, watch, initialValue, jobseeker } = props;
 
   const [files, setFiles] = useState([]);
   const [firstRender, setFirstRender] = useState(true);
@@ -99,7 +99,13 @@ export const InputUpload = props => {
 
   return (
     <InputWrapper>
-      <UploadAvatar file={file} setFiles={setFiles} label={item.label} />
+      <UploadAvatar
+        file={file}
+        setFiles={setFiles}
+        label={item.label}
+        fileUrl={value}
+        jobseeker={jobseeker}
+      />
 
       {!watch(item.name) && item.satisfiedRequired && <SatisfiedRequired />}
     </InputWrapper>
@@ -107,7 +113,7 @@ export const InputUpload = props => {
 };
 
 const UploadAvatar = props => {
-  const { label, file, setFiles } = props;
+  const { label, file, setFiles, fileUrl, jobseeker } = props;
 
   const disableBtn = file?.status === Constant.upload.image.status.waiting;
 
@@ -118,10 +124,44 @@ const UploadAvatar = props => {
     setFiles([]);
   };
 
+  const [modalCropImage, setModalCropImage] = useState(false);
+
+  useEffect(() => {
+    if (
+      file &&
+      file.status === Constant.upload.image.status.success &&
+      file.url === ''
+    ) {
+      setFiles([]);
+    }
+  }, [modalCropImage]);
+
+  useEffect(() => {
+    if (!modalCropImage) {
+      if (uploadRef.current) {
+        uploadRef.current.value = '';
+      }
+    }
+  }, [modalCropImage]);
+
+  const recordDefinition = () => {
+    if (
+      jobseeker?.process_state === Constant.reviewStatus.rejected ||
+      jobseeker?.process_state == Constant.reviewStatus.waiting
+    ) {
+      return false;
+    } else {
+      return true;
+    }
+  };
+
   const handleEditImage = (item, e) => {
     e.stopPropagation();
+    handleModalUpload();
+  };
 
-    uploadRef.current?.click();
+  const handleModalUpload = () => {
+    setModalCropImage(!modalCropImage);
   };
 
   return (
@@ -148,8 +188,12 @@ const UploadAvatar = props => {
           wrapperStyle={{ display: file ? 'none' : 'flex' }}
           files={file ? [file] : []}
           setFiles={setFiles}
+          modalUpload={modalCropImage}
+          handleModalUpload={handleModalUpload}
+          fileUrl={fileUrl}
+          recordDefinition={recordDefinition}
         >
-          <IconCamera />
+          <IconCamera onClick={handleModalUpload} />
           <p>Tải ảnh lên</p>
         </UploadBase>
       </UploadImageWrapper>

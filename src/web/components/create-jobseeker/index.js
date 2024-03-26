@@ -42,9 +42,15 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
   const ref = useRef();
 
+  const [modalCropAvatar, setModalCropAvatar] = useState(false);
+
   const onIgnore = () => {
     setValue(uploadInput.name, '');
     onNext();
+  };
+
+  const handleModalUpload = () => {
+    setModalCropAvatar(!modalCropAvatar);
   };
 
   return (
@@ -58,6 +64,8 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
           name={uploadInput.name}
           ref={ref}
           control={control}
+          modalCropAvatar={modalCropAvatar}
+          handleModalUpload={handleModalUpload}
         />
       </Content>
 
@@ -69,10 +77,7 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
             Tiếp tục
           </Button>
         ) : (
-          <Button
-            onClick={() => ref.current?.click()}
-            variant={ButtonVariant.solidBlue}
-          >
+          <Button onClick={handleModalUpload} variant={ButtonVariant.solidBlue}>
             Thêm ảnh đại diện
           </Button>
         )}
