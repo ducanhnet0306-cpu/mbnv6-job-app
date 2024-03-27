@@ -94,7 +94,7 @@ export const ManageListingListPCItem = ({
   }, []);
 
   useEffect(() => {
-    if (data && data.is_updating && !isLoading) {
+    if (data && data.is_updating && !data.is_interval && !isLoading) {
       setTimeout(() => {
         updateDataTracking(item.id);
       }, 5000);
