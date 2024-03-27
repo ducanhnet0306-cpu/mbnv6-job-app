@@ -3,6 +3,7 @@ import styled from 'styled-components';
 
 export const StepWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   margin: 30px 0;
 
   ${device.down.md`
@@ -37,7 +38,6 @@ export const StepContent = styled.div`
   @media (max-width: ${size.lg}px) {
     background-color: #fff;
     padding: 12px;
-    padding-bottom: 80px;
   }
 
   h3.step-title {
@@ -255,5 +255,11 @@ export const ProcessBarWrapper = styled.div`
         background-color: #00846b;
       }
     }
+  }
+`;
+
+export const SeoWrapper = styled.div`
+  @media (max-width: ${size.md}px) {
+    padding-bottom: ${props => (props.isUploadStep ? '125px' : '80px')};
   }
 `;
