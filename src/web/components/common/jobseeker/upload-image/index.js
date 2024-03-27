@@ -118,8 +118,14 @@ const UploadAvatar = props => {
   };
 
   const handleEditImage = (item, e) => {
-    e.stopPropagation();
-    handleModalUpload();
+    if (recordDefinition()) {
+      e.stopPropagation();
+      handleModalUpload();
+    } else {
+      const msg =
+        'Vui lòng vào Sửa hồ sơ để cập nhật thông tin khi hồ sơ vi phạm hoặc đang chờ xét duyệt';
+      toast.warn(msg);
+    }
   };
 
   const handleModalUpload = () => {
@@ -147,7 +153,7 @@ const UploadAvatar = props => {
           modalUpload={modalCropAvatar}
           handleModalUpload={handleModalUpload}
           fileUrl={fileUrl}
-          recordDefinition={recordDefinition}
+          allowClick={recordDefinition}
         ></UploadBase>
       </UploadImageWrapper>
     </>

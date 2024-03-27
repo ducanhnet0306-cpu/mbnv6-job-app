@@ -30,7 +30,7 @@ export const UploadBase = forwardRef((props, ref) => {
       modalUpload,
       handleModalUpload,
       fileUrl,
-      recordDefinition
+      allowClick
     } = props;
     const {
       state: {
@@ -195,12 +195,8 @@ export const UploadBase = forwardRef((props, ref) => {
     };
 
     const handleUpload = () => {
-      if (recordDefinition()) {
+      if (allowClick()) {
         ref.current?.click();
-      } else {
-        const msg =
-          'Vui lòng vào Sửa hồ sơ để cập nhật thông tin khi hồ sơ vi phạm hoặc đang chờ xét duyệt';
-        toast.warn(msg);
       }
     };
 
@@ -297,5 +293,5 @@ UploadBase.defaultProps = {
   files: [],
   setFiles: () => void 0,
   handleModalUpload: () => void 0,
-  recordDefinition: () => true
+  allowClick: () => true
 };
