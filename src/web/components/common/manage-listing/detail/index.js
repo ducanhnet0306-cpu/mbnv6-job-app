@@ -37,6 +37,7 @@ import CandidatesApplied from './candidates-applied';
 import CandidatesSuggestion from './candidates-suggestion';
 import { commonServices, jobServices, jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
+import { Constant } from '@/resources';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -214,6 +215,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
   };
 
   const updateDataTracking = async id => {
+    setClassifiedTracking({
+      ...classifiedTracking,
+      is_updating: true,
+      message: 'Đang cập nhật vị trí tin đăng'
+    });
+
     setTimeout(async () => {
       const resp = await manageServices.getClassifiedsTracking({
         classified_id: [id]
@@ -223,6 +230,40 @@ const ManageListingDetail = ({ citiesConfig }) => {
         setClassifiedTracking(resp.data[0]);
       }
     }, 5000);
+  };
+
+  /** Up now job hiện tại đang bị bất đồng bộ is_updating,
+   * cần check theo data.sort để biết trạng thái update position. */
+  const updateDataTrackingUpNow = id => {
+    setClassifiedTracking({
+      ...classifiedTracking,
+      is_updating: true,
+      message: 'Đang cập nhật vị trí tin đăng',
+      is_interval: true
+    });
+
+    setTimeout(() => {
+      let count = 1;
+      const iid = setInterval(async () => {
+        if (count > Constant.maxGetTracking) {
+          clearInterval(iid);
+        } else {
+          const resp = await manageServices.getClassifiedsTracking({
+            classified_id: [id]
+          });
+
+          if (resp.success && resp.data && resp.data[0]) {
+            const data = resp.data[0];
+
+            if (data.sort !== classifiedTracking.sort) {
+              setClassifiedTracking(data);
+              clearInterval(iid);
+            }
+          }
+          count++;
+        }
+      }, 5000);
+    }, 3000);
   };
 
   const handleTabs = tab => {
@@ -250,7 +291,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   const onReload = () => {
     getDetailClassified(id);
-    getDetailClassifiedsTracking(id);
   };
 
   return (
@@ -404,7 +444,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           setActiveDescribe={setActiveDescribe}
           dataDescribe={dataDescribe}
           classified={detail}
-          updateDataTracking={updateDataTracking}
+          updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={isSuccess => {
             if (isSuccess) {
               onReload();

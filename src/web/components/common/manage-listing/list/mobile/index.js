@@ -13,6 +13,7 @@ import {
   PopupPushAuto,
   PopupSucceed
 } from '../style';
+import { Constant } from '@/resources';
 
 const ManageListingListMobile = ({
   classifieds,
@@ -64,6 +65,12 @@ const ManageListingListMobile = ({
   };
 
   const updateDataTracking = async id => {
+    setDataTracking({
+      is_updating: true,
+      message: 'Đang cập nhật vị trí tin đăng',
+      is_interval: true
+    });
+
     setTimeout(async () => {
       const resp = await manageServices.getClassifiedsTracking({
         classified_id: [id]
@@ -73,6 +80,42 @@ const ManageListingListMobile = ({
         setDataTracking(resp.data[0]);
       }
     }, 5000);
+  };
+
+  /** Up now job hiện tại đang bị bất đồng bộ is_updating,
+   * cần check theo data.sort để biết trạng thái update position. */
+  const updateDataTrackingUpNow = id => {
+    const currentTracking = classifiedTracking.find(
+      i => i.classified_id === id
+    );
+    setDataTracking({
+      is_updating: true,
+      message: 'Đang cập nhật vị trí tin đăng',
+      is_interval: true
+    });
+
+    setTimeout(() => {
+      let count = 1;
+      const iid = setInterval(async () => {
+        if (count > Constant.maxGetTracking) {
+          clearInterval(iid);
+        } else {
+          const resp = await manageServices.getClassifiedsTracking({
+            classified_id: [id]
+          });
+
+          if (resp.success && resp.data && resp.data[0]) {
+            const data = resp.data[0];
+
+            if (data.sort !== currentTracking.sort) {
+              setDataTracking(data);
+              clearInterval(iid);
+            }
+          }
+          count++;
+        }
+      }, 5000);
+    }, 3000);
   };
 
   if (classifieds.length == 0) {
@@ -129,7 +172,7 @@ const ManageListingListMobile = ({
           setActiveDescribe={setActiveDescribe}
           dataDescribe={dataDescribe}
           classified={selectedClassified}
-          updateDataTracking={updateDataTracking}
+          updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
         />
       )}

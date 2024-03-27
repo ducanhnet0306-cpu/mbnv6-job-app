@@ -169,10 +169,11 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
 
   useEffect(() => {
     setColor(getColorByPos(data));
-    if (data.is_updating && !isLoading) {
-      setTimeout(() => {
+    if (data.is_updating && !isLoading && !data.is_interval) {
+      const tid = setTimeout(() => {
         getDetailClassifiedsTracking(item.id);
       }, 10000);
+      return () => clearTimeout(tid);
     }
   }, [data, isLoading]);
 
