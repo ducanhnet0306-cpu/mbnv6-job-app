@@ -5,6 +5,7 @@ import {
   DividerUpload,
   ProcessBarWrapper,
   RequiredTip,
+  SeoWrapper,
   StepButtonWrapper,
   StepContainer,
   StepContent,
@@ -425,6 +426,10 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
               )}
             </StepButtonWrapper>
           )}
+
+          <SeoWrapper isUploadStep={isUpload}>
+            <SEO data={seo} />
+          </SeoWrapper>
         </StepContentWrapper>
 
         {activeOption && (
@@ -489,7 +494,6 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
           />
         )}
       </StepWrapper>
-      <SEO data={seo} />
     </StepContainer>
   );
 };
