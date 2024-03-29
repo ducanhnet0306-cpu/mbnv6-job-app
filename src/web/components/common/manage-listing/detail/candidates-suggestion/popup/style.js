@@ -169,15 +169,6 @@ export const Gender = styled.div`
   .item {
     width: calc(50% - 24px);
   }
-
-  /* ${device.down.lg`
-    flex-direction: column;
-    gap: 12px;
-
-    .item {
-      width: 100%;
-    }
-  `} */
 `;
 
 export const TextDisplayWrapper = styled.div`
@@ -197,10 +188,6 @@ export const TextDisplayWrapper = styled.div`
     font-weight: 400;
     line-height: 21px;
   }
-  /* 
-  ${device.down.lg`
-    border-bottom: solid 1px #ECEDEF;
-  `} */
 `;
 
 export const TagDisplayWrapper = styled.div`

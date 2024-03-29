@@ -24,10 +24,8 @@ import { useAppContext } from '@/context';
 import {
   AvatarBackground,
   CandidateInfo,
-  CandidatesInfoWrapper,
   DateItem,
   ImageWrapper,
-  InfoTop,
   ViewJob
 } from '../../style';
 import { GoodCandidateBadge } from '@/components/dashboard/candidates/views/style';
@@ -35,6 +33,7 @@ import { Badge, FullName } from '@/components/dashboard/candidates/style';
 import { RowItem } from '@/components/jobseeker-box/style';
 import {
   copyToClipboard,
+  formatDate,
   getCandidateLocationDetail,
   getCoverBackgroundColor,
   numberWithDots,
@@ -95,8 +94,6 @@ const SuggestionCandidateInfo = props => {
   const name = detail?.full_name?.trim().split(' ');
   const firstLetter = name && name[name?.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(detail?.user_id);
-
-  const getJobName = id => jobConfig.job_types.find(i => i.id === id)?.name;
 
   const education = id => jobConfig.education.find(i => i.id === id)?.name;
 
