@@ -45,7 +45,7 @@ const status = [
 ];
 
 let statusArray = [...status];
-const statusOptions = statusArray.shift();
+statusArray.shift();
 
 const FlexRow = styled.div`
   display: flex;
@@ -741,7 +741,9 @@ export const CandidatesListPC = ({
   citiesConfig,
   jobConfig,
   self,
-  updateStatus
+  updateStatus,
+  setIsOpenPopup,
+  setCandidateId
 }) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
@@ -766,8 +768,13 @@ export const CandidatesListPC = ({
     setOpen(!isOpenStatusOptions);
   };
 
+  const handleOpenDetail = () => {
+    setCandidateId(item.id);
+    setIsOpenPopup(true);
+  };
+
   return (
-    <CandidatesListWrapper key={item.id}>
+    <CandidatesListWrapper key={item.id} onClick={handleOpenDetail}>
       <CandidatesInfoWrapper>
         <ImageWrapper>
           {item.avatar ? (

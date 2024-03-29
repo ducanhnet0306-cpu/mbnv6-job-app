@@ -62,8 +62,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
     state: {
       common: { isMobile },
       user: { authorized, self }
-    }
+    },
+    dispatch
   } = useAppContext();
+
   const hash = queryString.parse(location.hash, { parseNumbers: true });
   const { id } = hash;
 
@@ -381,6 +383,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
               classifiedId={id}
               self={self}
               isMobile={isMobile}
+              authorized={authorized}
+              dispatch={dispatch}
               fetchAfterChangeStatus={fetchAfterChangeStatus}
             />
           ) : activeTab === 'tab2' ? (
