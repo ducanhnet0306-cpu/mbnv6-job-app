@@ -61,7 +61,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const {
     state: {
       common: { isMobile },
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
   const hash = queryString.parse(location.hash, { parseNumbers: true });
@@ -126,8 +126,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
   }, [authorized, location.hash, detail]);
 
   useEffect(() => {
-    getSuggestionCandidates();
-  }, [isMobile]);
+    if (Object.keys(detail).length > 0) {
+      getSuggestionCandidates(detail);
+    }
+  }, [detail]);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -248,14 +250,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
     }
   };
 
-  const getSuggestionCandidates = async () => {
+  const getSuggestionCandidates = async detail => {
     const limit = !isMobile
       ? defaultLimitCandidates
       : defaultLimitCandidatesMobile;
     const resp = await jobseekerServices.getJobSeekers({
-      city_id: 30,
+      city_id: detail.city_id,
       limit: limit,
-      job_types: 15
+      job_types: detail.job_types[0]
     });
 
     if (resp.success) {
@@ -266,6 +268,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const onReload = () => {
     getDetailClassified(id);
     getDetailClassifiedsTracking(id);
+  };
+
+  const fetchAfterChangeStatus = id => {
+    getAppliedCandidates(id);
   };
 
   return (
@@ -351,7 +357,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           </ManageListingDetailApplied>
         </ManageListingDetailPerformance>
 
-        {/* <ManageListingDetailCandidates>
+        <ManageListingDetailCandidates>
           <TabsWrapper>
             <TabsTitle
               className={activeTab === 'tab1' && 'active'}
@@ -373,17 +379,21 @@ const ManageListingDetail = ({ citiesConfig }) => {
               jobConfig={jobConfig}
               data={appliedCandidates}
               classifiedId={id}
+              self={self}
+              isMobile={isMobile}
+              fetchAfterChangeStatus={fetchAfterChangeStatus}
             />
           ) : activeTab === 'tab2' ? (
             <CandidatesSuggestion
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               data={suggestionCandidates}
+              classified={detail}
             />
           ) : (
             <></>
           )}
-        </ManageListingDetailCandidates> */}
+        </ManageListingDetailCandidates>
       </ManageListingDetailContainer>
 
       {isMobile && (

@@ -2604,13 +2604,8 @@ const ManageListingNotFoundWrapper = styled.div`
 
   span {
     font-family: Arial;
-    font-size: 16px;
-    line-height: 24px;
-
-    ${device.down.md`
-      font-size: 14px;
-      line-height: 21px;
-    `}
+    font-size: 14px;
+    line-height: 21px;
   }
 
   ${device.up.lg`

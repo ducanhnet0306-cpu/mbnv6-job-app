@@ -14,7 +14,8 @@ import { WrapperNotFound } from '../style';
 import { ManageListingNotFound } from '../list/style';
 import { Button, ButtonVariant } from '../../form';
 import { FavoriteWrapper } from '../../favorite-icon/style';
-import { useMemo } from 'react';
+import { Fragment, useMemo, useRef, useState } from 'react';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const status = [
   {
@@ -42,6 +43,9 @@ const status = [
     bgr: '#BF1D28'
   }
 ];
+
+let statusArray = [...status];
+const statusOptions = statusArray.shift();
 
 const FlexRow = styled.div`
   display: flex;
@@ -166,6 +170,10 @@ export const ManageListingDetailCandidates = styled.div`
   padding: 16px 24px;
   border-radius: 4px;
   gap: 16px;
+
+  ${device.down.md`
+    padding: 16px;
+  `}
 `;
 
 export const TabsWrapper = styled.div`
@@ -336,6 +344,7 @@ const CandidateInfo = styled.div`
   justify-content: space-between;
   width: calc(100% - 80px);
   flex: 1;
+  gap: 6px;
 
   ${device.down.lg`
     width: calc(100% - 80px - 8px);
@@ -362,7 +371,7 @@ const JobTypes = styled.div`
   .icon {
     height: 20px;
     width: 16px;
-    background: url('/icons/job-icon.svg') center no-repeat;
+    background: url('/icons/job-icon-grey.svg') center no-repeat;
   }
 
   .title {
@@ -378,6 +387,12 @@ const JobTypes = styled.div`
 
     width: 206px;
     height: ${props => props.height}px;
+
+    ${device.down.md`
+      font-family: Arial;
+      font-size: 13px;
+      line-height: 19.5px;
+    `}
   }
 `;
 
@@ -428,6 +443,37 @@ const StatusCandidates = styled.div`
   ${device.down.lg`
     width: 100%;
   `}
+`;
+
+const StatusListWrapper = styled.div`
+  position: absolute;
+  top: 32px;
+  left: 0;
+  height: auto;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #dadcdf;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+`;
+
+const StatusList = styled.div`
+  padding: 4px 8px;
+
+  font-family: Arial;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+
+  &:last-child {
+    padding-bottom: 8px;
+  }
+
+  &:first-child {
+    padding-top: 8px;
+  }
 `;
 
 const StatusItemWrapper = styled.div`
@@ -532,9 +578,12 @@ const CandidatesSuggestsWrapper = styled.div`
   :nth-of-type(3) {
     width: 200px;
   }
-  :nth-of-type(4) {
-    width: 148px;
-  }
+
+  ${device.up.lg`
+    :nth-of-type(4) {
+      width: 148px;
+    }
+  `}
 
   ${device.down.md`
     flex-direction: column;
@@ -593,7 +642,13 @@ const JobTypesCandidates = ({ item, getJobNames, line, height }) => {
   );
 };
 
-export const CandidatesListMobile = ({ item, citiesConfig, jobConfig }) => {
+export const CandidatesListMobile = ({
+  item,
+  citiesConfig,
+  jobConfig,
+  self,
+  updateStatus
+}) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
@@ -602,6 +657,20 @@ export const CandidatesListMobile = ({ item, citiesConfig, jobConfig }) => {
     job_types.map(id => getJobName(id)).join(', ');
 
   const getJobName = id => jobConfig.job_types.find(i => i.id === id)?.name;
+
+  const ref = useRef();
+
+  const [isOpenStatusOptions, setIsOpenStatusOptions] = useState(false);
+
+  useOnClickOutside(ref, () => {
+    if (isOpenStatusOptions) {
+      setIsOpenStatusOptions(false);
+    }
+  });
+
+  const handleOpenOptions = setOpen => {
+    setOpen(!isOpenStatusOptions);
+  };
 
   return (
     <CandidatesListWrapper key={item.id}>
@@ -641,20 +710,39 @@ export const CandidatesListMobile = ({ item, citiesConfig, jobConfig }) => {
 
       <LineGrey height="1px" />
 
-      <StatusCandidates bgr={status.find(e => e.id === item.status_id).bgr}>
+      <StatusCandidates
+        bgr={status.find(e => e.id === item.status_id)?.bgr}
+        onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
+      >
         <StatusItem item={status.find(e => e.id === item.status_id)} />
 
-        {/* <StatusListWrapper>
-          {status.map(item => (
-            <StatusList></StatusList>
-          ))}
-        </StatusListWrapper> */}
+        {isOpenStatusOptions && (
+          <StatusListWrapper ref={ref}>
+            {statusArray.map((status, index) => (
+              <Fragment key={status.id}>
+                <StatusList
+                  onClick={() => updateStatus(status.id, self.id, item.id)}
+                >
+                  {status.name}
+                </StatusList>
+
+                {index !== statusArray.length && <LineGrey height="1px" />}
+              </Fragment>
+            ))}
+          </StatusListWrapper>
+        )}
       </StatusCandidates>
     </CandidatesListWrapper>
   );
 };
 
-export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
+export const CandidatesListPC = ({
+  item,
+  citiesConfig,
+  jobConfig,
+  self,
+  updateStatus
+}) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
@@ -663,6 +751,20 @@ export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
     job_types.map(id => getJobName(id)).join(', ');
 
   const getJobName = id => jobConfig.job_types.find(i => i.id === id)?.name;
+
+  const ref = useRef();
+
+  const [isOpenStatusOptions, setIsOpenStatusOptions] = useState(false);
+
+  useOnClickOutside(ref, () => {
+    if (isOpenStatusOptions) {
+      setIsOpenStatusOptions(false);
+    }
+  });
+
+  const handleOpenOptions = setOpen => {
+    setOpen(!isOpenStatusOptions);
+  };
 
   return (
     <CandidatesListWrapper key={item.id}>
@@ -717,14 +819,27 @@ export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
         )}
       </ContractWrapper>
 
-      <StatusCandidates bgr={status.find(e => e.id === item.status_id).bgr}>
+      <StatusCandidates
+        bgr={status.find(e => e.id === item.status_id)?.bgr}
+        onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
+      >
         <StatusItem item={status.find(e => e.id === item.status_id)} />
 
-        {/* <StatusListWrapper>
-          {status.map(item => (
-            <StatusList></StatusList>
-          ))}
-        </StatusListWrapper> */}
+        {isOpenStatusOptions && (
+          <StatusListWrapper ref={ref}>
+            {statusArray.map((status, index) => (
+              <Fragment key={status.id}>
+                <StatusList
+                  onClick={() => updateStatus(status.id, self.id, item.id)}
+                >
+                  {status.name}
+                </StatusList>
+
+                {index !== statusArray.length && <LineGrey height="1px" />}
+              </Fragment>
+            ))}
+          </StatusListWrapper>
+        )}
       </StatusCandidates>
     </CandidatesListWrapper>
   );
@@ -787,10 +902,11 @@ export const CandidatesSuggestionItem = ({
               />
             </button>
           </InfoTop>
+
           <Badge item={item} />
 
           <ViewJob>
-            <DateItem>
+            <DateItem isFillIcon={true}>
               <span className="icon"></span>
               <span className="title">{toVnDate(item?.changed_at)}</span>
             </DateItem>
@@ -801,6 +917,7 @@ export const CandidatesSuggestionItem = ({
               </span>
             </RowItem>
           </ViewJob>
+
           {isMobile && (
             <JobTypesCandidates
               item={item}

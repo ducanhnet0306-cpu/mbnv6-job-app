@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CandidatesListMobile,
   CandidatesListPC,
@@ -6,19 +6,23 @@ import {
   TitleCandidatesTabs,
   TitleCandidatesTabsWrapper
 } from '../style';
-import { useAppContext } from '@/context';
 import { CandidatesMoreList } from '../../style';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
+import { jobServices } from '@/services';
+import { toast } from 'react-toastify';
 
-const CandidatesApplied = ({ citiesConfig, jobConfig, data, classifiedId }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
+const CandidatesApplied = ({
+  citiesConfig,
+  jobConfig,
+  data,
+  classifiedId,
+  self,
+  isMobile,
+  fetchAfterChangeStatus
+}) => {
   const router = useRouter();
 
   const clickMore = () => {
@@ -32,6 +36,21 @@ const CandidatesApplied = ({ citiesConfig, jobConfig, data, classifiedId }) => {
       pathname: Resources.pages.appliedCandidates,
       search: queryString.stringify(params)
     });
+  };
+
+  const updateStatus = async (statusId, recruiterId, jobSeekerId) => {
+    const params = {
+      id: jobSeekerId,
+      recruiter_id: recruiterId,
+      status_id: statusId
+    };
+
+    const resp = await jobServices.updateStatus(params);
+
+    if (resp.success) {
+      toast.success('Đã thay đổi trạng thái hồ sơ.');
+      fetchAfterChangeStatus(classifiedId);
+    }
   };
 
   return (
@@ -57,12 +76,16 @@ const CandidatesApplied = ({ citiesConfig, jobConfig, data, classifiedId }) => {
                 item={item}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
+                self={self}
+                updateStatus={updateStatus}
               />
             ) : (
               <CandidatesListPC
                 item={item}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
+                self={self}
+                updateStatus={updateStatus}
               />
             )}
           </>
