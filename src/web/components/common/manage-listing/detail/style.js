@@ -276,7 +276,7 @@ const CandidatesListWrapper = styled.div`
   `}
 `;
 
-const CandidatesInfoWrapper = styled.div`
+export const CandidatesInfoWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: 320px;
@@ -287,7 +287,7 @@ const CandidatesInfoWrapper = styled.div`
   `}
 `;
 
-const ImageWrapper = styled.div`
+export const ImageWrapper = styled.div`
   width: 80px;
   height: 80px;
   position: relative;
@@ -315,7 +315,7 @@ const ImageWrapper = styled.div`
     `}
 `;
 
-const AvatarBackground = styled.div`
+export const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
   width: 100%;
   height: 100%;
@@ -338,7 +338,7 @@ const AvatarBackground = styled.div`
     `}
 `;
 
-const CandidateInfo = styled.div`
+export const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -535,7 +535,7 @@ const LocationItem = styled.div`
   }
 `;
 
-const DateItem = styled.div`
+export const DateItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
@@ -556,7 +556,7 @@ const DateItem = styled.div`
   }
 `;
 
-const ViewJob = styled.div`
+export const ViewJob = styled.div`
   display: flex;
   gap: 32px;
 
@@ -606,7 +606,7 @@ const ContentLevel = styled.div`
   font-size: 14px;
 `;
 
-const InfoTop = styled.div`
+export const InfoTop = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -859,7 +859,8 @@ export const CandidatesSuggestionItem = ({
   index,
   isMobile,
   onHeart,
-  heart
+  heart,
+  setCandidateSelected
 }) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name?.length - 1].charAt(0);
@@ -874,7 +875,11 @@ export const CandidatesSuggestionItem = ({
   const experience = id => jobConfig.experience.find(i => i.id === id)?.name;
 
   return (
-    <CandidatesSuggestsWrapper key={item.id} mobile={isMobile}>
+    <CandidatesSuggestsWrapper
+      key={item.id}
+      mobile={isMobile}
+      onClick={() => setCandidateSelected(item.user_id)}
+    >
       <CandidatesInfoWrapper>
         <ImageWrapper mobile={isMobile}>
           {item.avatar ? (
