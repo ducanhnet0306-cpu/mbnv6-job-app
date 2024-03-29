@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
   CandidatesSuggestionItem,
   CandidatesTabsWrapper,
@@ -13,6 +13,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
+import SuggestionCandidateInfo from './popup';
 
 const defaultValue = {
   changed_at: 0,
@@ -43,6 +44,9 @@ const CandidatesSuggestion = ({
   const router = useRouter();
 
   const [heart, setHeart] = useState({ index: 0, isHeart: false });
+
+  const [modalDetail, setModalDetail] = useState(false);
+  const [candidateSelected, setCandidateSelected] = useState();
 
   const handleSearch = () => {
     const params = {
@@ -77,6 +81,15 @@ const CandidatesSuggestion = ({
     });
   };
 
+  const handleModalDetail = () => {
+    setModalDetail(!modalDetail);
+  };
+
+  const handelSelect = id => {
+    setModalDetail(!modalDetail);
+    setCandidateSelected(id);
+  };
+
   return (
     <CandidatesTabsWrapper>
       <TitleCandidatesTabsWrapper>
@@ -104,9 +117,20 @@ const CandidatesSuggestion = ({
                 jobConfig={jobConfig}
                 onHeart={() => onHeart(index)}
                 heart={heart}
+                setCandidateSelected={handelSelect}
               />
             </Fragment>
           ))}
+
+          {modalDetail && (
+            <SuggestionCandidateInfo
+              open
+              onClose={handleModalDetail}
+              userId={candidateSelected}
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+            />
+          )}
         </>
       ) : (
         <ContentNotFound onClick={handleSearch} isMobile={isMobile} />
