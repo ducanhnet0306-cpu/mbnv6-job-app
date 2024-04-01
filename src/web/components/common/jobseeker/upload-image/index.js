@@ -133,6 +133,12 @@ const UploadAvatar = props => {
     setModalCropAvatar(!modalCropAvatar);
   };
 
+  const onClickUploadWrapper = e => {
+    // Parent component này có onClick để mở form Xem hồ sơ, cần chặn onClick
+    // ở popup crop/upload.
+    e.stopPropagation();
+  };
+
   return (
     <>
       <UploadImageWrapper>
@@ -144,18 +150,20 @@ const UploadAvatar = props => {
           </ImageWrapper>
         )}
 
-        <UploadBase
-          maxFiles={1}
-          ref={uploadRef}
-          wrapper={ImageUploadedBlock}
-          wrapperStyle={{ display: 'none' }}
-          files={file ? [file] : []}
-          setFiles={setFiles}
-          modalUpload={modalCropAvatar}
-          handleModalUpload={handleModalUpload}
-          fileUrl={fileUrl}
-          allowClick={recordDefinition}
-        ></UploadBase>
+        <div onClick={onClickUploadWrapper}>
+          <UploadBase
+            maxFiles={1}
+            ref={uploadRef}
+            wrapper={ImageUploadedBlock}
+            wrapperStyle={{ display: 'none' }}
+            files={file ? [file] : []}
+            setFiles={setFiles}
+            modalUpload={modalCropAvatar}
+            handleModalUpload={handleModalUpload}
+            fileUrl={fileUrl}
+            allowClick={recordDefinition}
+          />
+        </div>
       </UploadImageWrapper>
     </>
   );
