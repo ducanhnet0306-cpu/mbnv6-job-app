@@ -176,10 +176,11 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
 
   useEffect(() => {
     setColor(getColorByPos(data));
-    if (data.is_updating && !isLoading) {
-      setTimeout(() => {
+    if (data.is_updating && !isLoading && !data.is_interval) {
+      const tid = setTimeout(() => {
         getDetailClassifiedsTracking(item.id);
       }, 10000);
+      return () => clearTimeout(tid);
     }
   }, [data, isLoading]);
 
@@ -238,7 +239,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
               <div className="content">
                 <p className="label">Trang {data.page}</p>
 
-                <p className="pos">(Vị Trí {data.job_index})</p>
+                <p className="pos">(Vị Trí {data.index})</p>
               </div>
               <div className="triangle"></div>
             </PositionNote>
