@@ -39,7 +39,8 @@ const ManageListingListPC = ({
   isOpenConfirmBox,
   setIsOpenConfirmBox,
   infoConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  loading
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [totalApplied, setTotalApplied] = useState([]);
@@ -127,7 +128,7 @@ const ManageListingListPC = ({
     }, 3000);
   };
 
-  if (classifieds.length == 0) {
+  if (!loading && classifieds.length == 0) {
     return <ManageListingNotFound minHeight="559px" />;
   }
 

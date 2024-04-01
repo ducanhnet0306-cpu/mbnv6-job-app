@@ -27,6 +27,7 @@ const ManageListingClassified = ({ filters }) => {
   const [filterTabs, setFilterTabs] = useState([]);
   const [params, setParams] = useState(defaultParams);
   const [classifieds, setClassifieds] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState({
     page: 1,
     rowPerPage: defaultLimit,
@@ -113,10 +114,12 @@ const ManageListingClassified = ({ filters }) => {
   };
 
   const getClassifieds = async params => {
+    setLoading(true);
     const resp = await manageServices.getClassifieds(cleanQueryString(params));
 
     if (resp.success) {
       setClassifieds(resp.data);
+      setLoading(false);
     }
   };
 
@@ -165,6 +168,7 @@ const ManageListingClassified = ({ filters }) => {
           fetchAfterAction={fetchAfterAction}
           pagination={pagination}
           onPageChange={onPageChange}
+          loading={loading}
         />
       </ManageListingContainer>
     </>
