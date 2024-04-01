@@ -423,7 +423,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
               classifiedId={id}
               self={self}
               isMobile={isMobile}
-              authorized={authorized}
               dispatch={dispatch}
               fetchAfterChangeStatus={fetchAfterChangeStatus}
             />

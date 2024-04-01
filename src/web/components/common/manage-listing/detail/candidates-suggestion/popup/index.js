@@ -465,9 +465,10 @@ const SuggestionCandidateInfo = props => {
         open={open}
         onClose={onClose}
         scrollBody
-        type={PopupType.subModal}
+        type={isMobile ? PopupType.subModal : PopupType.center}
         closeWhenClickOutside={openBuyView || openConfirmView ? false : true}
         width="552px"
+        height={!isMobile && '640px'}
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
         body={renderBody}
         footer={renderFooter}

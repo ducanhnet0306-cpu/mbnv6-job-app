@@ -279,168 +279,15 @@ const CompanyName = styled.div`
   line-height: 20px;
 `;
 
-const TotalView = styled.div`
-  font-size: 12px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 18px;
-  color: #084ab9;
-`;
-
-const labelLockedCss = css`
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 20px;
-  color: #808089;
-`;
-const labelUnlockedCss = css`
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 21px;
-  color: #000;
-
-  ${device.down.lg`
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
-  `}
-`;
-
-const ContactInput = styled.div`
-  .label {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 4px;
-    align-items: center;
-
-    span.verified {
-      padding: 0 4px;
-      height: 16px;
-      background-color: #078959;
-      border-radius: 4px;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 400;
-      line-height: 15px;
-    }
-
-    ${props => (props.locked ? labelLockedCss : labelUnlockedCss)}
-  }
-
-  .locked {
-    height: 40px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    border: dashed 1px #454749;
-    justify-content: center;
-
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    color: #454749;
-
-    img {
-      width: 16px;
-      height: 16px;
-    }
-  }
-
-  .unlocked {
-    height: 40px;
-
-    .input {
-      flex: none;
-      width: 100%;
-      display: flex;
-      gap: 4px;
-      justify-content: space-between;
-
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 21px;
-      color: #000;
-
-      white-space: nowrap;
-
-      span {
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      img {
-        width: 20px;
-        height: 20px;
-        cursor: pointer;
-      }
-    }
-
-    ${device.down.lg`
-      height: 21px; 
-
-      .input {
-        justify-content: start;
-
-        img {
-          width: 16px;
-          height: 16px;
-        }
-      }
-    `}
-  }
-`;
-
-const InputDivider = styled.div`
-  width: 100%;
-  height: 1px;
-  background-color: #ecedef;
-`;
-
-const Input = ({ locked, verified, label, value, onCopy }) => {
-  if (!locked && !value) return null;
-  return (
-    <ContactInput locked={locked}>
-      <div className="label">
-        <span>{label}</span>
-        {verified && <span className="verified">Đã xác thực</span>}
-      </div>
-
-      {locked ? (
-        <div className="locked">
-          <img alt="" src="/icons/locked.svg" width={20} height={20} />
-          <span>Mua hồ sơ để mở khóa</span>
-        </div>
-      ) : (
-        <div className="unlocked">
-          <div className="input">
-            <span>{value}</span>
-            <img
-              alt=""
-              src="/icons/copy.svg"
-              width={20}
-              height={20}
-              onClick={onCopy}
-            />
-          </div>
-          <InputDivider />
-        </div>
-      )}
-    </ContactInput>
-  );
-};
-
 export const BodyPopupCandidateApplied = ({
   detail,
   self,
   citiesConfig,
   jobConfig,
   updateStatus,
-  statusId,
-  totalView
+  statusId
 }) => {
+  const [activeCopyPhone, setActiveCopyPhone] = useState(false);
   //------------------Effects-------------------------
 
   //------------------Functions-------------------------
@@ -481,9 +328,12 @@ export const BodyPopupCandidateApplied = ({
     return item;
   };
 
-  const onCopy = (value, toastMsg) => {
-    copyToClipboard(value);
-    toast.info(toastMsg);
+  const copyPhoneNumber = phone => {
+    copyToClipboard(phone);
+    setActiveCopyPhone(true);
+    setTimeout(() => {
+      setActiveCopyPhone(false);
+    }, 500);
   };
 
   const name = detail?.jobseeker?.full_name?.trim().split(' ');
@@ -547,27 +397,35 @@ export const BodyPopupCandidateApplied = ({
       <InfoDetailWrapper>
         <TitleStyle>Liên hệ với tôi qua</TitleStyle>
 
-        <Input
-          label="Số điện thoại"
-          value={detail.phone}
-          locked={!detail.is_paid}
-          verified
-          onCopy={() => onCopy(detail.phone, 'Đã sao chép số điện thoại')}
-        />
+        <InfoDetailItemWrapper>
+          <InfoTitleWrapper verified={detail.is_verified}>
+            <span className="title">Số điện thoại</span>
+            <span className="verified">
+              {detail.is_verified ? 'Đã xác thực' : 'Chưa xác thực'}
+            </span>
+          </InfoTitleWrapper>
+          <InfoContent>
+            <span className="content">{detail.jobseeker?.phone}</span>
+            <span
+              className="icon"
+              onClick={() => copyPhoneNumber(detail.jobseeker?.phone)}
+            >
+              {activeCopyPhone && <span className="tips"></span>}
+            </span>
+          </InfoContent>
+          <LineHR />
+        </InfoDetailItemWrapper>
 
-        <Input
-          label="Email"
-          value={detail.email}
-          locked={!detail.is_paid}
-          onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
-        />
-
-        {!detail.is_paid && (
-          <>
-            {totalView > 0 && (
-              <TotalView>* Bạn có {totalView} lượt xem hồ sơ</TotalView>
-            )}
-          </>
+        {detail.jobseeker?.email && (
+          <InfoDetailItemWrapper>
+            <InfoTitleWrapper>
+              <span className="title">Email</span>
+            </InfoTitleWrapper>
+            <InfoContent>
+              <span className="content">{detail.jobseeker?.email}</span>
+            </InfoContent>
+            <LineHR />
+          </InfoDetailItemWrapper>
         )}
       </InfoDetailWrapper>
       <InfoDetailWrapper>

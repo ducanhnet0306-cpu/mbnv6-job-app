@@ -1,4 +1,4 @@
-import { Badge, FullName } from '@/components/dashboard/candidates/style';
+import { Badge } from '@/components/dashboard/candidates/style';
 import { GoodCandidateBadge } from '@/components/dashboard/candidates/views/style';
 import { device } from '@/styles/break-points';
 import {
@@ -54,6 +54,22 @@ const FlexRow = styled.div`
 const FlexColumn = styled.div`
   display: flex;
   flex-direction: column;
+`;
+
+const FullName = styled.div`
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 21px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    z-index: 1;
+  }
 `;
 
 export const ManageListingDetailContainer = styled(FlexColumn)`
@@ -217,6 +233,7 @@ export const CandidatesTabsWrapper = styled.div`
 
   ${device.down.md`
     padding: 0;
+    gap: 16px;
   `}
 `;
 
@@ -259,6 +276,7 @@ export const TitleCandidatesTabs = styled.div`
 `;
 
 const CandidatesListWrapper = styled.div`
+  position: relative;
   width: 100%;
   display: flex;
   gap: 16px;
@@ -339,6 +357,7 @@ export const AvatarBackground = styled.div`
 `;
 
 export const CandidateInfo = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -435,10 +454,11 @@ const StatusCandidates = styled.div`
   padding: 4px 8px;
   border: 1px solid ${props => props.bgr};
   cursor: pointer;
-  width: 100%;
+  width: 142px;
   max-width: 148px;
   border-radius: 8px;
   height: fit-content;
+  z-index: 2;
 
   ${device.down.lg`
     width: 100%;
@@ -456,7 +476,7 @@ const StatusListWrapper = styled.div`
   border: 1px solid #dadcdf;
   display: flex;
   flex-direction: column;
-  z-index: 1;
+  z-index: 3;
 `;
 
 const StatusList = styled.div`
@@ -615,6 +635,10 @@ export const InfoTop = styled.div`
   }
 `;
 
+const StatusWrapper = styled.div`
+  position: relative;
+`;
+
 const RenderDate = ({ item, location, isFillIcon = true }) => {
   return (
     <DateWrapper>
@@ -647,7 +671,9 @@ export const CandidatesListMobile = ({
   citiesConfig,
   jobConfig,
   self,
-  updateStatus
+  updateStatus,
+  setIsOpenPopup,
+  setCandidateId
 }) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
@@ -672,6 +698,11 @@ export const CandidatesListMobile = ({
     setOpen(!isOpenStatusOptions);
   };
 
+  const handleOpenDetail = () => {
+    setCandidateId(item.id);
+    setIsOpenPopup(true);
+  };
+
   return (
     <CandidatesListWrapper key={item.id}>
       <CandidatesInfoWrapper>
@@ -693,7 +724,7 @@ export const CandidatesListMobile = ({
         </ImageWrapper>
 
         <CandidateInfo>
-          <FullName>{item.full_name}</FullName>
+          <FullName onClick={handleOpenDetail}>{item.full_name}</FullName>
           <Badge item={item} />
           <RenderDate
             item={item}
@@ -774,7 +805,7 @@ export const CandidatesListPC = ({
   };
 
   return (
-    <CandidatesListWrapper key={item.id} onClick={handleOpenDetail}>
+    <CandidatesListWrapper key={item.id}>
       <CandidatesInfoWrapper>
         <ImageWrapper>
           {item.avatar ? (
@@ -794,7 +825,7 @@ export const CandidatesListPC = ({
         </ImageWrapper>
 
         <CandidateInfo>
-          <FullName>{item.full_name}</FullName>
+          <FullName onClick={handleOpenDetail}>{item.full_name}</FullName>
           <Badge item={item} />
           <RenderDate
             item={item}
@@ -826,11 +857,13 @@ export const CandidatesListPC = ({
         )}
       </ContractWrapper>
 
-      <StatusCandidates
-        bgr={status.find(e => e.id === item.status_id)?.bgr}
-        onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
-      >
-        <StatusItem item={status.find(e => e.id === item.status_id)} />
+      <StatusWrapper>
+        <StatusCandidates
+          bgr={status.find(e => e.id === item.status_id)?.bgr}
+          onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
+        >
+          <StatusItem item={status.find(e => e.id === item.status_id)} />
+        </StatusCandidates>
 
         {isOpenStatusOptions && (
           <StatusListWrapper ref={ref}>
@@ -847,7 +880,7 @@ export const CandidatesListPC = ({
             ))}
           </StatusListWrapper>
         )}
-      </StatusCandidates>
+      </StatusWrapper>
     </CandidatesListWrapper>
   );
 };

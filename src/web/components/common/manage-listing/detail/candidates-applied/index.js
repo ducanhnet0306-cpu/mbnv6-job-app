@@ -11,12 +11,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
-import {
-  commonServices,
-  jobServices,
-  recruiterServices,
-  userServices
-} from '@/services';
+import { jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import PopupCandidateApplied from './popup';
 import { userAction } from '@/context/actions/user-action';
@@ -28,7 +23,6 @@ const CandidatesApplied = ({
   classifiedId,
   self,
   isMobile,
-  authorized,
   dispatch,
   fetchAfterChangeStatus
 }) => {
@@ -36,15 +30,9 @@ const CandidatesApplied = ({
 
   const [isOpenPopup, setIsOpenPopup] = useState(false);
   const [candidateId, setCandidateId] = useState(0);
-  const [totalView, setTotalView] = useState(0);
   const [statusId, setStatusId] = useState(1);
 
   //----------------------Effects----------------------
-  useEffect(() => {
-    if (authorized) {
-      getTotalView();
-    }
-  }, [authorized]);
 
   //----------------------Functions----------------------
   const clickMore = () => {
@@ -98,28 +86,6 @@ const CandidatesApplied = ({
     }
   };
 
-  const getTotalView = async () => {
-    const resp = await recruiterServices.getAvailableQuantity();
-    if (resp.success) {
-      setTotalView(resp.data.total);
-    }
-  };
-
-  const getAccount = async () => {
-    const resp = await userServices.getAccount();
-    if (resp.success) {
-      dispatch({
-        type: userAction.SET_ACCOUNT,
-        payload: { account: resp.data }
-      });
-    }
-  };
-
-  const onPaymentSuccess = () => {
-    getTotalView();
-    getAccount();
-  };
-
   return (
     <CandidatesTabsWrapper>
       <TitleCandidatesTabsWrapper>
@@ -168,10 +134,7 @@ const CandidatesApplied = ({
           setOpen={setIsOpenPopup}
           id={candidateId}
           citiesConfig={citiesConfig}
-          authorized={authorized}
           isMobile={isMobile}
-          onReload={onPaymentSuccess}
-          totalView={totalView}
           updateRead={updateRead}
           updateStatus={updateStatus}
           jobConfig={jobConfig}
