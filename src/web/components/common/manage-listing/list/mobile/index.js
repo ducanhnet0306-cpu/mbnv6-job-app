@@ -122,7 +122,7 @@ const ManageListingListMobile = ({
           }
           count++;
         }
-      }, 5000);
+      }, Constant.trackingIntervals);
     }, 3000);
   };
 
