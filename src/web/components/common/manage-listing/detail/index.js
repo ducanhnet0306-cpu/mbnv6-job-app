@@ -281,7 +281,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           }
           count++;
         }
-      }, 5000);
+      }, Constant.trackingIntervals);
     }, 3000);
   };
 
