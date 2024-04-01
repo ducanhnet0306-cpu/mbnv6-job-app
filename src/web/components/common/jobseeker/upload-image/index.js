@@ -119,9 +119,9 @@ const UploadAvatar = props => {
 
   const handleEditImage = (item, e) => {
     if (recordDefinition()) {
-      e.stopPropagation();
       handleModalUpload();
     } else {
+      e.stopPropagation();
       const msg =
         'Vui lòng vào Sửa hồ sơ để cập nhật thông tin khi hồ sơ vi phạm hoặc đang chờ xét duyệt';
       toast.warn(msg);
