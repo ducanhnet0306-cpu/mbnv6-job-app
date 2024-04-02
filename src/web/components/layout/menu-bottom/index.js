@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
 import {
   MenuMobileWrapper,
   MenuMobileListWrapper,
   MenuMobileItem
 } from './style';
 import { useAppContext } from 'context';
-import { inboxServices } from '@/services';
 import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { toastUnimplementFeature } from '@/utils/common';
@@ -19,35 +17,10 @@ const MenuBottom = ({ menuConfig, config }) => {
 
   const {
     state: {
-      user: { authorized, authType },
+      user: { authorized, authType, unreadInbox },
       chat: { notification }
     }
   } = useAppContext();
-
-  const [totalNotifyAuthorized, setTotalNotifyAuthorized] = useState(0);
-  const [totalNotifyUnAuthorized, setTotalNotifyUnAuthorized] = useState(0);
-
-  useEffect(() => {
-    if (authorized) {
-      getUnreadInboxesAuthorized();
-    } else {
-      getUnreadInboxesUnAuthorized();
-    }
-  }, [authorized]);
-
-  const getUnreadInboxesAuthorized = async () => {
-    const resp = await inboxServices.getLatestPrivateInboxes();
-    if (resp.success) {
-      setTotalNotifyAuthorized(resp.data.total_unreads);
-    }
-  };
-
-  const getUnreadInboxesUnAuthorized = async () => {
-    const resp = await inboxServices.getLatestPublicInboxes();
-    if (resp.success) {
-      setTotalNotifyUnAuthorized(resp.data.total);
-    }
-  };
 
   const getBadge = item => {
     switch (item.code) {
@@ -55,7 +28,7 @@ const MenuBottom = ({ menuConfig, config }) => {
         return notification;
 
       case Constant.menu.code.notify:
-        return authorized ? totalNotifyAuthorized : totalNotifyUnAuthorized;
+        return unreadInbox;
 
       default:
         return null;
