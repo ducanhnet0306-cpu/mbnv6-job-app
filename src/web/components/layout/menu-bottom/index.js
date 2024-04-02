@@ -5,7 +5,7 @@ import {
   MenuMobileItem
 } from './style';
 import { useAppContext } from 'context';
-import { commonServices, inboxServices, locationServices } from '@/services';
+import { inboxServices } from '@/services';
 import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { toastUnimplementFeature } from '@/utils/common';
@@ -24,20 +24,8 @@ const MenuBottom = ({ menuConfig, config }) => {
     }
   } = useAppContext();
 
-  const [jobConfig, setJobConfig] = useState({});
-  const [citiesConfig, setCitiesConfig] = useState({});
   const [totalNotifyAuthorized, setTotalNotifyAuthorized] = useState(0);
   const [totalNotifyUnAuthorized, setTotalNotifyUnAuthorized] = useState(0);
-
-  useEffect(() => {
-    if (Object.keys(jobConfig).length == 0) {
-      getJobConfig();
-    }
-
-    if (Object.keys(citiesConfig).length == 0) {
-      getCitiesConfig();
-    }
-  }, []);
 
   useEffect(() => {
     if (authorized) {
@@ -58,20 +46,6 @@ const MenuBottom = ({ menuConfig, config }) => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       setTotalNotifyUnAuthorized(resp.data.total);
-    }
-  };
-
-  const getJobConfig = async () => {
-    const resp = await commonServices.getJobConfig();
-    if (resp.success) {
-      setJobConfig(resp.data);
-    }
-  };
-
-  const getCitiesConfig = async () => {
-    const resp = await locationServices.getCities();
-    if (resp.success) {
-      setCitiesConfig(resp.data);
     }
   };
 
