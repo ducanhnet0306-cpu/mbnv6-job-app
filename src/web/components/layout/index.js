@@ -6,7 +6,7 @@ import ChatSupport from './footer/chat-support';
 import { useAppContext, useSocketContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
 import { storage } from '@/browser/storage';
-import { jobseekerServices, userServices } from '@/services';
+import { inboxServices, jobseekerServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
@@ -109,17 +109,44 @@ const Layout = props => {
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
       });
-      const { user_uid, id } = resp.data;
-      socket.emit(Constant.event.join_room, {
-        user_uid: user_uid,
-        user_id: id
-      });
-      getJobSeeker();
+
+      actionsAfterLoginSuccess(resp.data);
     } else {
       if (config.auth) {
         router.push(Resources.mbnPages.login(router.asPath));
+      } else {
+        getUnreadInboxesUnAuthorized();
       }
     }
+  };
+
+  const actionsAfterLoginSuccess = self => {
+    connectChatSocket(self);
+    getJobSeeker();
+    getUnreadInboxesAuthorized();
+  };
+
+  const dispatchUnreadInbox = unread => {
+    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
+  };
+
+  const getUnreadInboxesAuthorized = async () => {
+    const resp = await inboxServices.getLatestPrivateInboxes();
+    if (resp.success) {
+      dispatchUnreadInbox(resp.data.total_unreads);
+    }
+  };
+
+  const getUnreadInboxesUnAuthorized = async () => {
+    const resp = await inboxServices.getLatestPublicInboxes();
+    if (resp.success) {
+      dispatchUnreadInbox(resp.data.total);
+    }
+  };
+
+  const connectChatSocket = self => {
+    const { user_uid, id } = self;
+    socket.emit(Constant.event.join_room, { user_uid, user_id: id });
   };
 
   const getJobSeeker = async () => {

@@ -1,6 +1,6 @@
 import ManageListingDetail from '@/components/common/manage-listing/detail';
 import { Constant } from '@/resources';
-import { commonServices, getApiResp, getCommonConfig } from '@/services';
+import { getCommonConfig } from '@/services';
 import React from 'react';
 
 const ManageListingDetailPage = ({ citiesConfig }) => {

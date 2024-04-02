@@ -5,10 +5,7 @@ import { useRouter } from 'next/router';
 import ChatNotification from '@/components/common/notification/chat';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
-import { useEffect } from 'react';
-import { inboxServices } from '@/services';
 import { DropdownWrapper } from '@/components/common/notify-dropdown/style';
-import { userAction } from '@/context/actions/user-action';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -21,36 +18,9 @@ const HeadNav = () => {
   const {
     state: {
       user: { authorized, unreadInbox }
-    },
-    dispatch
+    }
   } = useAppContext();
   const router = useRouter();
-
-  useEffect(() => {
-    if (authorized) {
-      getUnreadInboxesAuthorized();
-    } else {
-      getUnreadInboxesUnAuthorized();
-    }
-  }, [authorized]);
-
-  const dispatchUnreadInbox = unread => {
-    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
-  };
-
-  const getUnreadInboxesAuthorized = async () => {
-    const resp = await inboxServices.getLatestPrivateInboxes();
-    if (resp.success) {
-      dispatchUnreadInbox(resp.data.total_unreads);
-    }
-  };
-
-  const getUnreadInboxesUnAuthorized = async () => {
-    const resp = await inboxServices.getLatestPublicInboxes();
-    if (resp.success) {
-      dispatchUnreadInbox(resp.data.total);
-    }
-  };
 
   const chatHandler = () => {
     window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));

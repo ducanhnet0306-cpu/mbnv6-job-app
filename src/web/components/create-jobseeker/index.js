@@ -43,9 +43,15 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
   const ref = useRef();
 
+  const [modalCropAvatar, setModalCropAvatar] = useState(false);
+
   const onIgnore = () => {
     setValue(uploadInput.name, '');
     onNext();
+  };
+
+  const handleModalUpload = () => {
+    setModalCropAvatar(!modalCropAvatar);
   };
 
   return (
@@ -59,6 +65,8 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
           name={uploadInput.name}
           ref={ref}
           control={control}
+          modalCropAvatar={modalCropAvatar}
+          handleModalUpload={handleModalUpload}
         />
       </Content>
 
@@ -70,10 +78,7 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
             Tiếp tục
           </Button>
         ) : (
-          <Button
-            onClick={() => ref.current?.click()}
-            variant={ButtonVariant.solidBlue}
-          >
+          <Button onClick={handleModalUpload} variant={ButtonVariant.solidBlue}>
             Thêm ảnh đại diện
           </Button>
         )}
@@ -106,7 +111,8 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self, jobseeker }
+      user: { self, jobseeker },
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -427,9 +433,11 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
             </StepButtonWrapper>
           )}
 
-          <SeoWrapper isUploadStep={isUpload}>
-            <SEO data={seo} />
-          </SeoWrapper>
+          {isMobile && (
+            <SeoWrapper isUploadStep={isUpload}>
+              <SEO data={seo} />
+            </SeoWrapper>
+          )}
         </StepContentWrapper>
 
         {activeOption && (
@@ -494,6 +502,8 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
           />
         )}
       </StepWrapper>
+
+      {!isMobile && <SEO data={seo} />}
     </StepContainer>
   );
 };

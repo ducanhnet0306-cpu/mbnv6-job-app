@@ -12,11 +12,10 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { commonServices, inboxServices, locationServices } from '@/services';
+import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { userAction } from '@/context/actions/user-action';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -102,8 +101,7 @@ const HeadNav = ({ menuConfig, config }) => {
   const {
     state: {
       user: { authorized, self, authType, unreadInbox }
-    },
-    dispatch
+    }
   } = useAppContext();
   const router = useRouter();
 
@@ -121,14 +119,6 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   }, []);
 
-  useEffect(() => {
-    if (authorized) {
-      getUnreadInboxesAuthorized();
-    } else {
-      getUnreadInboxesUnAuthorized();
-    }
-  }, [authorized]);
-
   //** Functions */
   const getJobConfig = async () => {
     const resp = await commonServices.getJobConfig();
@@ -141,24 +131,6 @@ const HeadNav = ({ menuConfig, config }) => {
     const resp = await locationServices.getCities();
     if (resp.success) {
       setCitiesConfig(resp.data);
-    }
-  };
-
-  const dispatchUnreadInbox = unread => {
-    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
-  };
-
-  const getUnreadInboxesAuthorized = async () => {
-    const resp = await inboxServices.getLatestPrivateInboxes();
-    if (resp.success) {
-      dispatchUnreadInbox(resp.data.total_unreads);
-    }
-  };
-
-  const getUnreadInboxesUnAuthorized = async () => {
-    const resp = await inboxServices.getLatestPublicInboxes();
-    if (resp.success) {
-      dispatchUnreadInbox(resp.data.total);
     }
   };
 
