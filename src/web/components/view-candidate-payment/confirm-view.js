@@ -9,6 +9,7 @@ import { Constant } from '@/resources';
 import styled from 'styled-components';
 import Popup, { PopupType } from '../common/popup';
 import { useAppContext } from '@/context';
+import { numberWithDots } from '@/utils/common';
 
 const Content = styled.div`
   position: relative;
@@ -83,7 +84,7 @@ export const ConfirmViewModal = ({
           <div className="close-button">
             <CloseIcon onClick={onClose} />
           </div>
-          <h3>Bạn còn {quantity} lượt xem hồ sơ ứng viên </h3>
+          <h3>Bạn còn {numberWithDots(quantity)} lượt xem hồ sơ ứng viên </h3>
           <img
             alt="Confirm view candidate"
             src="/images/confirm-view-candidate.png"

@@ -11,9 +11,7 @@ const ManageListingFilter = ({
   setParams,
   params,
   pagination,
-  setPagination,
-  keyWord,
-  setKeyWord
+  setPagination
 }) => {
   const {
     state: {
@@ -31,8 +29,6 @@ const ManageListingFilter = ({
           params={params}
           pagination={pagination}
           setPagination={setPagination}
-          keyWord={keyWord}
-          setKeyWord={setKeyWord}
         />
       ) : (
         <ManageListingFilterPC
@@ -42,8 +38,6 @@ const ManageListingFilter = ({
           params={params}
           pagination={pagination}
           setPagination={setPagination}
-          keyWord={keyWord}
-          setKeyWord={setKeyWord}
         />
       )}
     </>

@@ -19,14 +19,15 @@ import { useRouter } from 'next/router';
 import { manageServices } from '@/services/manage-services';
 import queryString from 'query-string';
 import {
+  ConfirmBox,
   InfoClassified,
   PopupDescribe,
   PopupHistory,
   PopupPushAuto,
+  PopupServiceHistory,
   PopupSucceed,
   RenderButtonsClassified,
-  renderButtonsClassified,
-  renderButtonsPopupClassified
+  RenderButtonsPopupClassified
 } from '../list/style';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '@/components/account/style';
@@ -38,6 +39,7 @@ import CandidatesSuggestion from './candidates-suggestion';
 import { commonServices, jobServices, jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 import { Constant } from '@/resources';
+import { Resources } from '@/resources';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -49,14 +51,22 @@ const status = [
 const defaultLimitCandidates = 8;
 const defaultLimitCandidatesMobile = 4;
 
+const defaultConfirmBox = {
+  image: '',
+  title: '',
+  onConfirm: () => {}
+};
+
 const ManageListingDetail = ({ citiesConfig }) => {
   const router = useRouter();
   const {
     state: {
       common: { isMobile },
-      user: { authorized }
-    }
+      user: { authorized, self }
+    },
+    dispatch
   } = useAppContext();
+
   const hash = queryString.parse(location.hash, { parseNumbers: true });
   const { id } = hash;
 
@@ -71,8 +81,11 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [activePushAuto, setActivePushAuto] = useState(false);
   const [activeDescribe, setActiveDescribe] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
+  const [activeServiceHistory, setActiveServiceHistory] = useState(false);
   const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
+  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
+  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -116,8 +129,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
   }, [authorized, location.hash, detail]);
 
   useEffect(() => {
-    getSuggestionCandidates();
-  }, [isMobile]);
+    if (Object.keys(detail).length > 0) {
+      getSuggestionCandidates(detail);
+    }
+  }, [detail]);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -211,7 +226,11 @@ const ManageListingDetail = ({ citiesConfig }) => {
   };
 
   const onBack = () => {
-    router.back();
+    if (history.length === 1) {
+      router.push(Resources.pages.manageListing);
+    } else {
+      router.back();
+    }
   };
 
   const updateDataTracking = async id => {
@@ -262,7 +281,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           }
           count++;
         }
-      }, 5000);
+      }, Constant.trackingIntervals);
     }, 3000);
   };
 
@@ -274,14 +293,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
     }
   };
 
-  const getSuggestionCandidates = async () => {
+  const getSuggestionCandidates = async detail => {
     const limit = !isMobile
       ? defaultLimitCandidates
       : defaultLimitCandidatesMobile;
     const resp = await jobseekerServices.getJobSeekers({
-      city_id: 30,
+      city_id: detail.city_id,
       limit: limit,
-      job_types: 15
+      job_types: detail.job_types[0]
     });
 
     if (resp.success) {
@@ -291,6 +310,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   const onReload = () => {
     getDetailClassified(id);
+  };
+
+  const fetchAfterChangeStatus = id => {
+    getAppliedCandidates(id);
   };
 
   return (
@@ -314,7 +337,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           )}
 
           <Info>
-            <InfoClassified item={detail} />
+            <InfoClassified item={detail} isShowExpired={true} />
 
             {!isMobile && (
               <ButtonsAction>
@@ -328,11 +351,18 @@ const ManageListingDetail = ({ citiesConfig }) => {
                   setActiveDescribe={setActiveDescribe}
                   dataDescribe={dataDescribe}
                   setDataDescribe={setDataDescribe}
-                  isBuySucceed={isBuySucceed}
-                  setIsBuySucceed={setIsBuySucceed}
                   setActiveHistory={setActiveHistory}
+                  setIsOpenConfirmBox={setIsOpenConfirmBox}
+                  setInfoConfirmBox={setInfoConfirmBox}
                 />
-                {renderButtonsPopupClassified(detail, fetchAfterAction)}
+
+                <RenderButtonsPopupClassified
+                  item={detail}
+                  fetchAfterAction={fetchAfterAction}
+                  setActiveServiceHistory={setActiveServiceHistory}
+                  setIsOpenConfirmBox={setIsOpenConfirmBox}
+                  setInfoConfirmBox={setInfoConfirmBox}
+                />
               </ButtonsAction>
             )}
           </Info>
@@ -391,12 +421,17 @@ const ManageListingDetail = ({ citiesConfig }) => {
               jobConfig={jobConfig}
               data={appliedCandidates}
               classifiedId={id}
+              self={self}
+              isMobile={isMobile}
+              dispatch={dispatch}
+              fetchAfterChangeStatus={fetchAfterChangeStatus}
             />
           ) : activeTab === 'tab2' ? (
             <CandidatesSuggestion
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               data={suggestionCandidates}
+              classified={detail}
             />
           ) : (
             <></>
@@ -416,9 +451,9 @@ const ManageListingDetail = ({ citiesConfig }) => {
             setActiveDescribe={setActiveDescribe}
             dataDescribe={dataDescribe}
             setDataDescribe={setDataDescribe}
-            isBuySucceed={isBuySucceed}
-            setIsBuySucceed={setIsBuySucceed}
             setActiveHistory={setActiveHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
           />
         </ButtonsActionMobile>
       )}
@@ -467,6 +502,24 @@ const ManageListingDetail = ({ citiesConfig }) => {
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={detail}
+        />
+      )}
+
+      {activeServiceHistory && (
+        <PopupServiceHistory
+          open={activeServiceHistory}
+          setOpen={setActiveServiceHistory}
+          classified={detail}
+        />
+      )}
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
         />
       )}
     </>

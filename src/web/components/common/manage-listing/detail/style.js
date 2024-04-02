@@ -1,4 +1,4 @@
-import { Badge, FullName } from '@/components/dashboard/candidates/style';
+import { Badge } from '@/components/dashboard/candidates/style';
 import { GoodCandidateBadge } from '@/components/dashboard/candidates/views/style';
 import { device } from '@/styles/break-points';
 import {
@@ -14,7 +14,8 @@ import { WrapperNotFound } from '../style';
 import { ManageListingNotFound } from '../list/style';
 import { Button, ButtonVariant } from '../../form';
 import { FavoriteWrapper } from '../../favorite-icon/style';
-import { useMemo } from 'react';
+import { Fragment, useMemo, useRef, useState } from 'react';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const status = [
   {
@@ -43,6 +44,9 @@ const status = [
   }
 ];
 
+let statusArray = [...status];
+statusArray.shift();
+
 const FlexRow = styled.div`
   display: flex;
 `;
@@ -50,6 +54,22 @@ const FlexRow = styled.div`
 const FlexColumn = styled.div`
   display: flex;
   flex-direction: column;
+`;
+
+const FullName = styled.div`
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 21px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    z-index: 1;
+  }
 `;
 
 export const ManageListingDetailContainer = styled(FlexColumn)`
@@ -166,6 +186,10 @@ export const ManageListingDetailCandidates = styled.div`
   padding: 16px 24px;
   border-radius: 4px;
   gap: 16px;
+
+  ${device.down.md`
+    padding: 16px;
+  `}
 `;
 
 export const TabsWrapper = styled.div`
@@ -209,6 +233,7 @@ export const CandidatesTabsWrapper = styled.div`
 
   ${device.down.md`
     padding: 0;
+    gap: 16px;
   `}
 `;
 
@@ -251,6 +276,7 @@ export const TitleCandidatesTabs = styled.div`
 `;
 
 const CandidatesListWrapper = styled.div`
+  position: relative;
   width: 100%;
   display: flex;
   gap: 16px;
@@ -268,7 +294,7 @@ const CandidatesListWrapper = styled.div`
   `}
 `;
 
-const CandidatesInfoWrapper = styled.div`
+export const CandidatesInfoWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: 320px;
@@ -279,7 +305,7 @@ const CandidatesInfoWrapper = styled.div`
   `}
 `;
 
-const ImageWrapper = styled.div`
+export const ImageWrapper = styled.div`
   width: 80px;
   height: 80px;
   position: relative;
@@ -307,7 +333,7 @@ const ImageWrapper = styled.div`
     `}
 `;
 
-const AvatarBackground = styled.div`
+export const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
   width: 100%;
   height: 100%;
@@ -330,12 +356,14 @@ const AvatarBackground = styled.div`
     `}
 `;
 
-const CandidateInfo = styled.div`
+export const CandidateInfo = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   width: calc(100% - 80px);
   flex: 1;
+  gap: 6px;
 
   ${device.down.lg`
     width: calc(100% - 80px - 8px);
@@ -362,7 +390,7 @@ const JobTypes = styled.div`
   .icon {
     height: 20px;
     width: 16px;
-    background: url('/icons/job-icon.svg') center no-repeat;
+    background: url('/icons/job-icon-grey.svg') center no-repeat;
   }
 
   .title {
@@ -378,6 +406,12 @@ const JobTypes = styled.div`
 
     width: 206px;
     height: ${props => props.height}px;
+
+    ${device.down.md`
+      font-family: Arial;
+      font-size: 13px;
+      line-height: 19.5px;
+    `}
   }
 `;
 
@@ -420,14 +454,46 @@ const StatusCandidates = styled.div`
   padding: 4px 8px;
   border: 1px solid ${props => props.bgr};
   cursor: pointer;
-  width: 100%;
+  width: 142px;
   max-width: 148px;
   border-radius: 8px;
   height: fit-content;
+  z-index: 2;
 
   ${device.down.lg`
     width: 100%;
   `}
+`;
+
+const StatusListWrapper = styled.div`
+  position: absolute;
+  top: 32px;
+  left: 0;
+  height: auto;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #dadcdf;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+`;
+
+const StatusList = styled.div`
+  padding: 4px 8px;
+
+  font-family: Arial;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+
+  &:last-child {
+    padding-bottom: 8px;
+  }
+
+  &:first-child {
+    padding-top: 8px;
+  }
 `;
 
 const StatusItemWrapper = styled.div`
@@ -489,7 +555,7 @@ const LocationItem = styled.div`
   }
 `;
 
-const DateItem = styled.div`
+export const DateItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
@@ -510,7 +576,7 @@ const DateItem = styled.div`
   }
 `;
 
-const ViewJob = styled.div`
+export const ViewJob = styled.div`
   display: flex;
   gap: 32px;
 
@@ -532,9 +598,12 @@ const CandidatesSuggestsWrapper = styled.div`
   :nth-of-type(3) {
     width: 200px;
   }
-  :nth-of-type(4) {
-    width: 148px;
-  }
+
+  ${device.up.lg`
+    :nth-of-type(4) {
+      width: 148px;
+    }
+  `}
 
   ${device.down.md`
     flex-direction: column;
@@ -557,13 +626,17 @@ const ContentLevel = styled.div`
   font-size: 14px;
 `;
 
-const InfoTop = styled.div`
+export const InfoTop = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   button {
     background-color: transparent;
   }
+`;
+
+const StatusWrapper = styled.div`
+  position: relative;
 `;
 
 const RenderDate = ({ item, location, isFillIcon = true }) => {
@@ -593,7 +666,15 @@ const JobTypesCandidates = ({ item, getJobNames, line, height }) => {
   );
 };
 
-export const CandidatesListMobile = ({ item, citiesConfig, jobConfig }) => {
+export const CandidatesListMobile = ({
+  item,
+  citiesConfig,
+  jobConfig,
+  self,
+  updateStatus,
+  setIsOpenPopup,
+  setCandidateId
+}) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
@@ -602,6 +683,25 @@ export const CandidatesListMobile = ({ item, citiesConfig, jobConfig }) => {
     job_types.map(id => getJobName(id)).join(', ');
 
   const getJobName = id => jobConfig.job_types.find(i => i.id === id)?.name;
+
+  const ref = useRef();
+
+  const [isOpenStatusOptions, setIsOpenStatusOptions] = useState(false);
+
+  useOnClickOutside(ref, () => {
+    if (isOpenStatusOptions) {
+      setIsOpenStatusOptions(false);
+    }
+  });
+
+  const handleOpenOptions = setOpen => {
+    setOpen(!isOpenStatusOptions);
+  };
+
+  const handleOpenDetail = () => {
+    setCandidateId(item.id);
+    setIsOpenPopup(true);
+  };
 
   return (
     <CandidatesListWrapper key={item.id}>
@@ -624,7 +724,7 @@ export const CandidatesListMobile = ({ item, citiesConfig, jobConfig }) => {
         </ImageWrapper>
 
         <CandidateInfo>
-          <FullName>{item.full_name}</FullName>
+          <FullName onClick={handleOpenDetail}>{item.full_name}</FullName>
           <Badge item={item} />
           <RenderDate
             item={item}
@@ -641,20 +741,41 @@ export const CandidatesListMobile = ({ item, citiesConfig, jobConfig }) => {
 
       <LineGrey height="1px" />
 
-      <StatusCandidates bgr={status.find(e => e.id === item.status_id).bgr}>
+      <StatusCandidates
+        bgr={status.find(e => e.id === item.status_id)?.bgr}
+        onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
+      >
         <StatusItem item={status.find(e => e.id === item.status_id)} />
 
-        {/* <StatusListWrapper>
-          {status.map(item => (
-            <StatusList></StatusList>
-          ))}
-        </StatusListWrapper> */}
+        {isOpenStatusOptions && (
+          <StatusListWrapper ref={ref}>
+            {statusArray.map((status, index) => (
+              <Fragment key={status.id}>
+                <StatusList
+                  onClick={() => updateStatus(status.id, self.id, item.id)}
+                >
+                  {status.name}
+                </StatusList>
+
+                {index !== statusArray.length && <LineGrey height="1px" />}
+              </Fragment>
+            ))}
+          </StatusListWrapper>
+        )}
       </StatusCandidates>
     </CandidatesListWrapper>
   );
 };
 
-export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
+export const CandidatesListPC = ({
+  item,
+  citiesConfig,
+  jobConfig,
+  self,
+  updateStatus,
+  setIsOpenPopup,
+  setCandidateId
+}) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
@@ -663,6 +784,25 @@ export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
     job_types.map(id => getJobName(id)).join(', ');
 
   const getJobName = id => jobConfig.job_types.find(i => i.id === id)?.name;
+
+  const ref = useRef();
+
+  const [isOpenStatusOptions, setIsOpenStatusOptions] = useState(false);
+
+  useOnClickOutside(ref, () => {
+    if (isOpenStatusOptions) {
+      setIsOpenStatusOptions(false);
+    }
+  });
+
+  const handleOpenOptions = setOpen => {
+    setOpen(!isOpenStatusOptions);
+  };
+
+  const handleOpenDetail = () => {
+    setCandidateId(item.id);
+    setIsOpenPopup(true);
+  };
 
   return (
     <CandidatesListWrapper key={item.id}>
@@ -685,7 +825,7 @@ export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
         </ImageWrapper>
 
         <CandidateInfo>
-          <FullName>{item.full_name}</FullName>
+          <FullName onClick={handleOpenDetail}>{item.full_name}</FullName>
           <Badge item={item} />
           <RenderDate
             item={item}
@@ -717,15 +857,30 @@ export const CandidatesListPC = ({ item, citiesConfig, jobConfig }) => {
         )}
       </ContractWrapper>
 
-      <StatusCandidates bgr={status.find(e => e.id === item.status_id).bgr}>
-        <StatusItem item={status.find(e => e.id === item.status_id)} />
+      <StatusWrapper>
+        <StatusCandidates
+          bgr={status.find(e => e.id === item.status_id)?.bgr}
+          onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
+        >
+          <StatusItem item={status.find(e => e.id === item.status_id)} />
+        </StatusCandidates>
 
-        {/* <StatusListWrapper>
-          {status.map(item => (
-            <StatusList></StatusList>
-          ))}
-        </StatusListWrapper> */}
-      </StatusCandidates>
+        {isOpenStatusOptions && (
+          <StatusListWrapper ref={ref}>
+            {statusArray.map((status, index) => (
+              <Fragment key={status.id}>
+                <StatusList
+                  onClick={() => updateStatus(status.id, self.id, item.id)}
+                >
+                  {status.name}
+                </StatusList>
+
+                {index !== statusArray.length && <LineGrey height="1px" />}
+              </Fragment>
+            ))}
+          </StatusListWrapper>
+        )}
+      </StatusWrapper>
     </CandidatesListWrapper>
   );
 };
@@ -737,7 +892,8 @@ export const CandidatesSuggestionItem = ({
   index,
   isMobile,
   onHeart,
-  heart
+  heart,
+  setCandidateSelected
 }) => {
   const name = item.full_name.trim().split(' ');
   const firstLetter = name[name?.length - 1].charAt(0);
@@ -752,7 +908,11 @@ export const CandidatesSuggestionItem = ({
   const experience = id => jobConfig.experience.find(i => i.id === id)?.name;
 
   return (
-    <CandidatesSuggestsWrapper key={item.id} mobile={isMobile}>
+    <CandidatesSuggestsWrapper
+      key={item.id}
+      mobile={isMobile}
+      onClick={() => setCandidateSelected(item.user_id)}
+    >
       <CandidatesInfoWrapper>
         <ImageWrapper mobile={isMobile}>
           {item.avatar ? (
@@ -787,10 +947,11 @@ export const CandidatesSuggestionItem = ({
               />
             </button>
           </InfoTop>
+
           <Badge item={item} />
 
           <ViewJob>
-            <DateItem>
+            <DateItem isFillIcon={true}>
               <span className="icon"></span>
               <span className="title">{toVnDate(item?.changed_at)}</span>
             </DateItem>
@@ -801,6 +962,7 @@ export const CandidatesSuggestionItem = ({
               </span>
             </RowItem>
           </ViewJob>
+
           {isMobile && (
             <JobTypesCandidates
               item={item}

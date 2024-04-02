@@ -111,7 +111,8 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self, jobseeker }
+      user: { self, jobseeker },
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -432,9 +433,11 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
             </StepButtonWrapper>
           )}
 
-          <SeoWrapper isUploadStep={isUpload}>
-            <SEO data={seo} />
-          </SeoWrapper>
+          {isMobile && (
+            <SeoWrapper isUploadStep={isUpload}>
+              <SEO data={seo} />
+            </SeoWrapper>
+          )}
         </StepContentWrapper>
 
         {activeOption && (
@@ -499,6 +502,8 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
           />
         )}
       </StepWrapper>
+
+      {!isMobile && <SEO data={seo} />}
     </StepContainer>
   );
 };

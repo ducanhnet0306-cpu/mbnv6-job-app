@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
   CandidatesSuggestionItem,
   CandidatesTabsWrapper,
@@ -13,8 +13,29 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
+import SuggestionCandidateInfo from './popup';
 
-const CandidatesSuggestion = ({ citiesConfig, jobConfig, data }) => {
+const defaultValue = {
+  changed_at: 0,
+  education: 0,
+  experience: 0,
+  gender: 0,
+  is_ready: 0,
+  is_satisfied: 0,
+  job_contract_type: 0,
+  job_types: 0,
+  city_id: 0,
+  district_id: 0,
+  offset: 0,
+  limit: 20
+};
+
+const CandidatesSuggestion = ({
+  citiesConfig,
+  jobConfig,
+  data,
+  classified
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -24,8 +45,19 @@ const CandidatesSuggestion = ({ citiesConfig, jobConfig, data }) => {
 
   const [heart, setHeart] = useState({ index: 0, isHeart: false });
 
+  const [modalDetail, setModalDetail] = useState(false);
+  const [candidateSelected, setCandidateSelected] = useState();
+
   const handleSearch = () => {
-    toastUnimplementFeature();
+    const params = {
+      ...defaultValue,
+      city_id: classified.city_id
+    };
+
+    router.push({
+      pathname: Resources.pages.candidates,
+      hash: queryString.stringify(params)
+    });
   };
 
   const onHeart = index => {
@@ -38,12 +70,24 @@ const CandidatesSuggestion = ({ citiesConfig, jobConfig, data }) => {
 
   const clickMore = () => {
     const params = {
-      limit: 20
+      ...defaultValue,
+      city_id: classified.city_id,
+      job_types: classified.job_types[0]
     };
+
     router.push({
       pathname: Resources.pages.candidates,
-      query: queryString.stringify(params)
+      hash: queryString.stringify(params)
     });
+  };
+
+  const handleModalDetail = () => {
+    setModalDetail(!modalDetail);
+  };
+
+  const handelSelect = id => {
+    setModalDetail(!modalDetail);
+    setCandidateSelected(id);
   };
 
   return (
@@ -73,9 +117,20 @@ const CandidatesSuggestion = ({ citiesConfig, jobConfig, data }) => {
                 jobConfig={jobConfig}
                 onHeart={() => onHeart(index)}
                 heart={heart}
+                setCandidateSelected={handelSelect}
               />
             </Fragment>
           ))}
+
+          {modalDetail && (
+            <SuggestionCandidateInfo
+              open
+              onClose={handleModalDetail}
+              userId={candidateSelected}
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+            />
+          )}
         </>
       ) : (
         <ContentNotFound onClick={handleSearch} isMobile={isMobile} />

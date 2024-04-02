@@ -51,7 +51,6 @@ export const WrapperNotFound = styled.div`
 export const CandidatesMoreList = styled.div`
   display: flex;
   width: 100%;
-  margin-top: 15px;
   justify-content: center;
 
   ${({ mobile }) =>

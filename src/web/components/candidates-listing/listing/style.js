@@ -472,7 +472,7 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
       {totalView > 0 ? (
         <div className="available">
           <div>
-            Bạn còn <span>{totalView} lượt </span>xem hồ sơ
+            Bạn còn <span>{numberWithDots(totalView)} lượt </span>xem hồ sơ
           </div>
         </div>
       ) : (
