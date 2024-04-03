@@ -160,6 +160,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -171,6 +172,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 

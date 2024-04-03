@@ -473,6 +473,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             }
             setIsBuySucceed(isSuccess);
           }}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 
@@ -489,6 +490,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             }
             setIsBuySucceed(isSuccess);
           }}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 
