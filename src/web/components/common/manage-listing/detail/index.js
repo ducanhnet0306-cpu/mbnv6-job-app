@@ -72,7 +72,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   const [detail, setDetail] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
-  const [totalApplied, setTotalApplied] = useState([]);
   const [statusClassified, setStatusClassified] = useState([]);
   const [activeTab, setActiveTab] = useState('tab1');
   const [appliedCandidates, setAppliedCandidates] = useState([]);
@@ -86,6 +85,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
+  const [interactPercent, setInteractPercent] = useState(0);
 
   //------------------Effects---------------------
   useEffect(() => {
@@ -93,7 +93,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
       if (id) {
         getDetailClassified(id);
         getDetailClassifiedsTracking(id);
-        getTotalApplied(id);
         getStatusClassified(id);
         getAppliedCandidates(id);
       }
@@ -140,6 +139,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
     }
   }, []);
 
+  useEffect(() => {
+    calcInteractPercent(
+      detail.total_views,
+      detail.total_applies,
+      detail.total_contacts
+    );
+  }, [detail.total_views, detail.total_applies, detail.total_contacts]);
+
   //------------------Functions---------------------
 
   const openModalUpJob = async (classified_id, action) => {
@@ -183,14 +190,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
     if (resp.success) {
       setClassifiedTracking(resp.data[0]);
-    }
-  };
-
-  const getTotalApplied = async id => {
-    const resp = await manageServices.getTotalApplied({ ids: [id] });
-
-    if (resp.success) {
-      setTotalApplied(resp.data);
     }
   };
 
@@ -316,6 +315,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
     getAppliedCandidates(id);
   };
 
+  const calcInteractPercent = (views, applies, contacts) => {
+    if (views > 0) {
+      setInteractPercent(((applies + contacts) / views) * 100);
+    }
+  };
+
   return (
     <>
       <Meta title="Thống kê hiệu quả" />
@@ -381,11 +386,9 @@ const ManageListingDetail = ({ citiesConfig }) => {
             <AppliedActionTitle>Hoạt động tuyển dụng</AppliedActionTitle>
 
             <ViewBoxClassified
-              dataBox1={
-                totalApplied[0]?.apply_total ? totalApplied[0]?.apply_total : 0
-              }
-              dataBox2={0}
-              dataBox3={0}
+              dataBox1={detail.total_applies}
+              dataBox2={detail.total_contacts}
+              dataBox3={Math.floor(interactPercent)}
               titleBox1="Lượt ứng tuyển"
               titleBox2="Lượt liên hệ"
               titleBox3="Tỉ lệ tương tác"

@@ -163,6 +163,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
 
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+  const [classifiedViewPercent, setClassifiedViewPercent] = useState(0);
   const posDirect = data.pos
     ? (isMobile ? 2.7 : 4.0) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
     : 0;
@@ -173,6 +174,10 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       setIsLoading(false);
     }, 1000);
   }, []);
+
+  useEffect(() => {
+    calcViewPercent(item.total_views, item.total_impressions);
+  }, [item.total_views, item.total_impressions]);
 
   useEffect(() => {
     setColor(getColorByPos(data));
@@ -197,19 +202,9 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
     return color;
   };
 
-  const onRedirectToListingClassified = async () => {
-    if (data.filter) {
-      const { job_type, city_id } = data.filter;
-      const params = convertObjectToParam({ job_type, city_id });
-      const resp = await filterServices.getFilterValues(params);
-
-      if (resp.success && resp.data.url) {
-        let url = resp.data.url;
-
-        router.push(url);
-      } else {
-        toast.error(Resources.generalError);
-      }
+  const calcViewPercent = (views, impressions) => {
+    if (impressions > 0) {
+      setClassifiedViewPercent((views / impressions) * 100);
     }
   };
 
@@ -217,10 +212,10 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
     <>
       <PositionClassifiedTitle>
         <span className="title">Vị trí tin đăng: </span>
-        <span className="link_to_list" onClick={onRedirectToListingClassified}>
+        <a className="link_to_list" href={item.url} target="_blank">
           <span className="title">Xem trên danh sách</span>
           <img src="/icons/quick-view-blue.svg" alt="" />
-        </span>
+        </a>
       </PositionClassifiedTitle>
 
       <PositionWrapper isMargin={data.message ? false : true}>
@@ -251,8 +246,8 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
         <PushClassified>{item.up_display}</PushClassified>
         <ViewBoxClassified
           dataBox1={item.total_views}
-          dataBox2={0}
-          dataBox3={0}
+          dataBox2={item.total_impressions}
+          dataBox3={Math.floor(classifiedViewPercent)}
           titleBox1="Lượt xem tin"
           titleBox2="Lượt hiển thị"
           titleBox3="Tỉ lệ xem tin"
