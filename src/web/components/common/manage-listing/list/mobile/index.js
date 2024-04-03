@@ -43,14 +43,13 @@ const ManageListingListMobile = ({
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
-  const [totalApplied, setTotalApplied] = useState([]);
+  const [activeTab, setActiveTab] = useState('waiting_push');
 
   useEffect(() => {
     if (classifieds.length > 0) {
       let list = [];
       classifieds.forEach(item => list.push(item.id));
       getClassifiedsTracking(list);
-      getTotalApplied(list);
     }
   }, [classifieds]);
 
@@ -61,14 +60,6 @@ const ManageListingListMobile = ({
 
     if (resp.success) {
       setClassifiedTracking(resp.data);
-    }
-  };
-
-  const getTotalApplied = async list => {
-    const resp = await manageServices.getTotalApplied({ ids: list });
-
-    if (resp.success) {
-      setTotalApplied(resp.data);
     }
   };
 
@@ -139,9 +130,6 @@ const ManageListingListMobile = ({
             classifiedTracking={classifiedTracking.find(
               e => e.classified_id === classified.id
             )}
-            totalApplied={totalApplied.find(
-              e => e.classified_id === classified.id
-            )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
             setActivePushAuto={setActivePushAuto}
@@ -172,6 +160,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -183,6 +172,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -199,6 +189,8 @@ const ManageListingListMobile = ({
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={selectedClassified}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
         />
       )}
 

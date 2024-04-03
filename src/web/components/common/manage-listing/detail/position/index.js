@@ -212,7 +212,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
     <>
       <PositionClassifiedTitle>
         <span className="title">Vị trí tin đăng: </span>
-        <a className="link_to_list" href={item.url} target="_blank">
+        <a className="link_to_list" href={data.url} target="_blank">
           <span className="title">Xem trên danh sách</span>
           <img src="/icons/quick-view-blue.svg" alt="" />
         </a>

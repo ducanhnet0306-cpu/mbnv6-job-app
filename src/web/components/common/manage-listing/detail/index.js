@@ -86,7 +86,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [interactPercent, setInteractPercent] = useState(0);
-
+  const [activeTabHistory, setActiveTabHistory] = useState('waiting_push');
   //------------------Effects---------------------
   useEffect(() => {
     if (location.hash) {
@@ -473,6 +473,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             }
             setIsBuySucceed(isSuccess);
           }}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 
@@ -489,6 +490,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             }
             setIsBuySucceed(isSuccess);
           }}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 
@@ -505,6 +507,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={detail}
+          activeTab={activeTabHistory}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 
