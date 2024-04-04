@@ -63,7 +63,6 @@ const LineVertical = styled.div`
 export const ManageListingListPCItem = ({
   item,
   classifiedTracking,
-  totalApplied,
   fetchAfterAction,
   setActivePushAuto,
   setActiveDescribe,
@@ -140,7 +139,7 @@ export const ManageListingListPCItem = ({
         <ClassifiedPerformance
           data={data}
           item={item}
-          totalApplied={totalApplied}
+          totalApplied={item.total_applies}
         />
       </InfoClassifiedWrapper>
     </ManageListingListPCItemWrapper>

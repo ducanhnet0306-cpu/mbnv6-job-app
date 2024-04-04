@@ -20,7 +20,7 @@ export const PageContainer = styled.div`
     height: 24px;
     border-radius: 50%;
     background: url('/icons/personal/arrow-button.svg') center no-repeat;
-    z-index: 10;
+    z-index: 1;
     top: 36px;
     right: 8px;
   }

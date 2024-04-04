@@ -40,7 +40,8 @@ const Popup = ({
   width,
   height,
   zIndex,
-  onScrollBody
+  onScrollBody,
+  scrollConfig
 }) => {
   const {
     state: {
@@ -50,12 +51,20 @@ const Popup = ({
 
   const ref = useRef();
 
+  const bodyRef = useRef();
+
   useEffect(() => {
     if (!isSubModal) {
       bodyOverflow(open);
       return () => bodyOverflow(false);
     }
   }, [open]);
+
+  useEffect(() => {
+    if (open && scrollBody && scrollConfig?.scrollable) {
+      scrollIntoMiddle(scrollConfig.offset);
+    }
+  }, [scrollConfig, open]);
 
   useOnClickOutside(ref, () => {
     if (closeWhenClickOutside && open) {
@@ -107,6 +116,13 @@ const Popup = ({
     }
   };
 
+  const scrollIntoMiddle = (offset = 0) => {
+    if (bodyRef.current) {
+      const height = bodyRef.current.firstChild.clientHeight;
+      bodyRef.current.scroll(0, height / 2 - offset);
+    }
+  };
+
   return (
     <>
       <ModalBackDrop
@@ -144,7 +160,11 @@ const Popup = ({
                 )}
               </ModalHeader>
             )}
-            <ModalBody className={getBodyClass()} onScroll={onScrollBody}>
+            <ModalBody
+              ref={bodyRef}
+              className={getBodyClass()}
+              onScroll={onScrollBody}
+            >
               {body}
             </ModalBody>
             {footer && (
@@ -185,7 +205,12 @@ Popup.propTypes = {
    */
   height: PropTypes.string,
   /** Callback scroll body popup. */
-  onScrollBody: PropTypes.func
+  onScrollBody: PropTypes.func,
+  /** Scroll body to middle config. */
+  scrollConfig: PropTypes.shape({
+    scrollable: PropTypes.bool,
+    offset: PropTypes.number
+  })
 };
 
 Popup.defaultProps = {
@@ -196,7 +221,8 @@ Popup.defaultProps = {
   type: PopupType.mobileFull,
   width: '522px',
   height: '',
-  onScrollBody: () => void 0
+  onScrollBody: () => void 0,
+  scrollConfig: { scrollable: false }
 };
 
 export default Popup;

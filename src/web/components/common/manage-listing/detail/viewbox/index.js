@@ -143,7 +143,7 @@ const ViewBoxClassified = ({
             )}
           </div>
         </ButtonTooltip>
-        <span className="content">{dataBox3}</span>
+        <span className="content">{dataBox3}%</span>
       </ViewBox>
     </ViewClassified>
   );
