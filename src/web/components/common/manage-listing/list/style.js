@@ -68,7 +68,7 @@ const InfoClassifiedDetail = styled.div`
   width: 100%;
 `;
 
-const ClassifiedTitle = styled.div`
+const ClassifiedTitle = styled.a`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
@@ -112,7 +112,7 @@ const ClassifiedId = styled.div`
 export const InfoClassified = ({ item, isShowExpired = false }) => {
   return (
     <InfoClassifiedDetail>
-      <ClassifiedTitle onClick={() => window.open(item.url)}>
+      <ClassifiedTitle href={item.url} target="_blank">
         {item.title}
       </ClassifiedTitle>
       <ClassifiedContent>

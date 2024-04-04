@@ -40,21 +40,25 @@ const Label = styled.div`
 `;
 
 const UploadWrapper = styled.div`
-  width: 109px;
-  height: 109px;
-  border: 1px dashed #ffc7ad;
-  border-radius: 8px;
-  cursor: pointer;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: #fff1eb;
+  > div {
+    width: 109px;
+    height: 109px;
+    border: 1px dashed #ffc7ad;
+    border-radius: 8px;
+    cursor: pointer;
 
-  p {
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 16px;
-    color: #ff9362;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff1eb;
+
+    p {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      color: #ff9362;
+    }
   }
 `;
 
@@ -65,7 +69,7 @@ const IconCamera = styled.div`
 `;
 
 export const InputUpload = props => {
-  const { item, setValue, control, watch, initialValue } = props;
+  const { item, setValue, control, watch, initialValue, setUploading } = props;
 
   const [files, setFiles] = useState([]);
   const [firstRender, setFirstRender] = useState(true);
@@ -94,6 +98,16 @@ export const InputUpload = props => {
       }
     } else {
       setFirstRender(false);
+    }
+  }, [file]);
+
+  useEffect(() => {
+    if (setUploading) {
+      if (file?.status === Constant.upload.image.status.waiting) {
+        setUploading(true);
+      } else {
+        setUploading(false);
+      }
     }
   }, [file]);
 
@@ -173,15 +187,17 @@ const UploadAvatar = props => {
           maxFiles={1}
           ref={uploadRef}
           wrapper={UploadWrapper}
-          wrapperStyle={{ display: file ? 'none' : 'flex' }}
+          wrapperStyle={{ display: file ? 'none' : 'block' }}
           files={file ? [file] : []}
           setFiles={setFiles}
           modalUpload={modalCropImage}
           handleModalUpload={handleModalUpload}
           fileUrl={fileUrl}
         >
-          <IconCamera onClick={handleModalUpload} />
-          <p>Tải ảnh lên</p>
+          <div onClick={handleModalUpload}>
+            <IconCamera />
+            <p>Tải ảnh lên</p>
+          </div>
         </UploadBase>
       </UploadImageWrapper>
     </>

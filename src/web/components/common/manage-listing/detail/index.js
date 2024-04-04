@@ -72,7 +72,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   const [detail, setDetail] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
-  const [totalApplied, setTotalApplied] = useState([]);
   const [statusClassified, setStatusClassified] = useState([]);
   const [activeTab, setActiveTab] = useState('tab1');
   const [appliedCandidates, setAppliedCandidates] = useState([]);
@@ -86,14 +85,13 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-
+  const [activeTabHistory, setActiveTabHistory] = useState('waiting_push');
   //------------------Effects---------------------
   useEffect(() => {
     if (location.hash) {
       if (id) {
         getDetailClassified(id);
         getDetailClassifiedsTracking(id);
-        getTotalApplied(id);
         getStatusClassified(id);
         getAppliedCandidates(id);
       }
@@ -183,14 +181,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
     if (resp.success) {
       setClassifiedTracking(resp.data[0]);
-    }
-  };
-
-  const getTotalApplied = async id => {
-    const resp = await manageServices.getTotalApplied({ ids: [id] });
-
-    if (resp.success) {
-      setTotalApplied(resp.data);
     }
   };
 
@@ -381,11 +371,9 @@ const ManageListingDetail = ({ citiesConfig }) => {
             <AppliedActionTitle>Hoạt động tuyển dụng</AppliedActionTitle>
 
             <ViewBoxClassified
-              dataBox1={
-                totalApplied[0]?.apply_total ? totalApplied[0]?.apply_total : 0
-              }
-              dataBox2={0}
-              dataBox3={0}
+              dataBox1={detail.total_applies}
+              dataBox2={detail.total_contacts}
+              dataBox3={detail.interact_ratio}
               titleBox1="Lượt ứng tuyển"
               titleBox2="Lượt liên hệ"
               titleBox3="Tỉ lệ tương tác"
@@ -470,6 +458,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             }
             setIsBuySucceed(isSuccess);
           }}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 
@@ -486,6 +475,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             }
             setIsBuySucceed(isSuccess);
           }}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 
@@ -502,6 +492,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={detail}
+          activeTab={activeTabHistory}
+          setActiveTab={setActiveTabHistory}
         />
       )}
 

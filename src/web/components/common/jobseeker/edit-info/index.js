@@ -70,6 +70,9 @@ export const EditInfoModal = ({
   const [activeNoExperience, setActiveNoExperience] = useState({});
   const [openLocation, setOpenLocation] = useState(false);
 
+  // Upload avatar state.
+  const [uploading, setUploading] = useState(false);
+
   const {
     handleSubmit,
     setValue,
@@ -166,6 +169,10 @@ export const EditInfoModal = ({
    * reviewErrors: { field: [] } hoặc { field: [{ child: [] }]}
    */
   const checkDisableSave = (dirtyFields, reviewErrors) => {
+    if (uploading) {
+      return true;
+    }
+
     let disableSave = false;
 
     if (hasReviewError && reviewErrors) {
@@ -278,7 +285,8 @@ export const EditInfoModal = ({
                           activeNoExperience,
                           citiesConfig,
                           onOpenLocation,
-                          initialValue: jobseeker[item.name]
+                          initialValue: jobseeker[item.name],
+                          setUploading
                         }}
                       />
                     ))}

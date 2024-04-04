@@ -8,7 +8,6 @@ import {
   RenderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
-import { manageServices } from '@/services/manage-services';
 
 export const ManageListingListMobileContainer = styled.div`
   display: flex;
@@ -40,7 +39,6 @@ export const ManageListingListMobileItem = ({
   item,
   classifiedTracking,
   fetchAfterAction,
-  totalApplied,
   setActivePushAuto,
   setActiveDescribe,
   setSelectedClassified,
@@ -88,7 +86,7 @@ export const ManageListingListMobileItem = ({
       <ClassifiedPerformance
         data={data}
         item={item}
-        totalApplied={totalApplied}
+        totalApplied={item.total_applies}
       />
 
       <ButtonsAction>

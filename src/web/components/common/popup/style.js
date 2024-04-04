@@ -56,7 +56,7 @@ export const ModalDialog = styled.div`
   height: calc(100% - 50px);
 
   &.dialog-scrollable {
-    .modal-content {
+    > .modal-content {
       max-height: 100%;
       overflow: hidden;
     }
@@ -85,7 +85,7 @@ export const ModalDialog = styled.div`
       max-width: none;
       height: 100%;
 
-      .modal-content {
+      > .modal-content {
         height: 100%;
         border: 0;
         border-radius: 0;
@@ -103,7 +103,7 @@ export const ModalDialog = styled.div`
       height: calc(100% - 50px);
       max-width: 100%;
 
-      .modal-content {
+      > .modal-content {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }
@@ -114,7 +114,7 @@ export const ModalDialog = styled.div`
       margin: 0;
       max-width: 100vw;
 
-      .modal-content {
+      > .modal-content {
         max-height: 480px;
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
@@ -126,7 +126,7 @@ export const ModalDialog = styled.div`
       margin: 0;
       max-width: 100vw;
 
-      .modal-content {
+      > .modal-content {
         max-height: calc(100% - 186px);
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;

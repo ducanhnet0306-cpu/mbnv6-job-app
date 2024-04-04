@@ -6,6 +6,7 @@ import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import { jobseekerServices } from '@/services';
 import { UploadBase } from '../../upload-base';
+import { bodyOverflow } from '@/utils/common';
 
 export const UploadAvatarJobseeker = props => {
   const { fileUrl, reloadJobseeker, jobseeker } = props;
@@ -103,6 +104,14 @@ const UploadAvatar = props => {
       if (uploadRef.current) {
         uploadRef.current.value = '';
       }
+    }
+  }, [modalCropAvatar]);
+
+  useEffect(() => {
+    if (modalCropAvatar) {
+      bodyOverflow(true);
+
+      return () => bodyOverflow(false);
     }
   }, [modalCropAvatar]);
 
