@@ -247,7 +247,7 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
         <ViewBoxClassified
           dataBox1={item.total_views}
           dataBox2={item.total_impressions}
-          dataBox3={Math.floor(classifiedViewPercent)}
+          dataBox3={item.view_ratio}
           titleBox1="Lượt xem tin"
           titleBox2="Lượt hiển thị"
           titleBox3="Tỉ lệ xem tin"

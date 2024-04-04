@@ -388,7 +388,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             <ViewBoxClassified
               dataBox1={detail.total_applies}
               dataBox2={detail.total_contacts}
-              dataBox3={Math.floor(interactPercent)}
+              dataBox3={detail.interact_ratio}
               titleBox1="Lượt ứng tuyển"
               titleBox2="Lượt liên hệ"
               titleBox3="Tỉ lệ tương tác"
