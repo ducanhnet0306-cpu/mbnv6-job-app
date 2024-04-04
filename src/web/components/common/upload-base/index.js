@@ -30,11 +30,20 @@ export const UploadBase = forwardRef((props, ref) => {
 
     const [cropped, setCropped] = useState(null);
 
+    const [scrollBodyToMiddle, setScrollBodyToMiddle] = useState(false);
+
     useEffect(() => {
       if (!modalUpload) {
         setImageUpload(null);
+        setScrollBodyToMiddle(false);
       }
     }, [modalUpload]);
+
+    useEffect(() => {
+      if (imageUpload && !scrollBodyToMiddle) {
+        setScrollBodyToMiddle(true);
+      }
+    }, [imageUpload, scrollBodyToMiddle]);
 
     const onCrop = () => {
       const cropper = cropperRef.current?.cropper
@@ -225,6 +234,7 @@ export const UploadBase = forwardRef((props, ref) => {
               scrollBody={true}
               body={cropContent}
               footer={cropFooter}
+              scrollConfig={{ scrollable: scrollBodyToMiddle, offset: 210 }}
             />
           </>
         )}
