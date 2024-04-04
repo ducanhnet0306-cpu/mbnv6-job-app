@@ -85,7 +85,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-  const [interactPercent, setInteractPercent] = useState(0);
   const [activeTabHistory, setActiveTabHistory] = useState('waiting_push');
   //------------------Effects---------------------
   useEffect(() => {
@@ -138,14 +137,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
       getJobConfig();
     }
   }, []);
-
-  useEffect(() => {
-    calcInteractPercent(
-      detail.total_views,
-      detail.total_applies,
-      detail.total_contacts
-    );
-  }, [detail.total_views, detail.total_applies, detail.total_contacts]);
 
   //------------------Functions---------------------
 
@@ -313,12 +304,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   const fetchAfterChangeStatus = id => {
     getAppliedCandidates(id);
-  };
-
-  const calcInteractPercent = (views, applies, contacts) => {
-    if (views > 0) {
-      setInteractPercent(((applies + contacts) / views) * 100);
-    }
   };
 
   return (

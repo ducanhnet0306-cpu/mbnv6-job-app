@@ -163,7 +163,6 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
 
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
-  const [classifiedViewPercent, setClassifiedViewPercent] = useState(0);
   const posDirect = data.pos
     ? (isMobile ? 2.7 : 4.0) * data.pos + 3 * (Math.floor(data.pos / 10) - 1)
     : 0;
@@ -174,10 +173,6 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       setIsLoading(false);
     }, 1000);
   }, []);
-
-  useEffect(() => {
-    calcViewPercent(item.total_views, item.total_impressions);
-  }, [item.total_views, item.total_impressions]);
 
   useEffect(() => {
     setColor(getColorByPos(data));
@@ -200,12 +195,6 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
       }
     });
     return color;
-  };
-
-  const calcViewPercent = (views, impressions) => {
-    if (impressions > 0) {
-      setClassifiedViewPercent((views / impressions) * 100);
-    }
   };
 
   return (
