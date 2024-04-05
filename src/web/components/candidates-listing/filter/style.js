@@ -18,7 +18,7 @@ export const CandidatesFilterContainer = styled.div`
 `;
 
 const FilterSubWrapper = styled.div`
-  width: 220px;
+  width: fit-content;
   height: 40px;
   display: flex;
   align-items: center;

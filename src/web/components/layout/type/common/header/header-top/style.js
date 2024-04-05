@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Resources } from 'resources';
 import { size } from 'styles/break-points';
+import { useRouter } from 'next/router';
 
 /* Header Styled */
 export const HeaderTopWrapper = styled.div`
@@ -47,9 +48,15 @@ const LogoWrapper = styled.div`
 `;
 
 export const Logo = ({ config }) => {
+  const reloadPage = () => {
+    if (location.pathname === '/') {
+      window.location.reload();
+    }
+  };
+
   return (
     <LogoWrapper config={config}>
-      <Link href={`${Resources.url.rootUrl}/`}>
+      <Link href={`${Resources.url.rootUrl}/`} onClick={reloadPage}>
         <Image
           src={Resources.icon.logo}
           alt="Việc làm"

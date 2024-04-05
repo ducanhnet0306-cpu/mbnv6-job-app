@@ -140,7 +140,7 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const onSwitch = () => {
     if (authorized) {
-      router.push(Resources.pages.candidates);
+      router.push(Resources.pages.manageListing);
     } else {
       router.push(Resources.pages.promo);
     }
