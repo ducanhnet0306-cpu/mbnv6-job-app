@@ -187,7 +187,9 @@ const CandidatesListing = props => {
 
       if (resp.success) {
         items.push(...resp.data.items);
-        similars.push(...resp.data.similars);
+        if (resp.data.similars) {
+          similars.push(...resp.data.similars);
+        }
         total = resp.data.total;
       }
     }
