@@ -37,6 +37,7 @@ export const ContactContent = styled.div`
     img.avatar {
       width: 100%;
       height: 100%;
+      object-fit: cover;
     }
   }
 

@@ -67,7 +67,7 @@ const Tooltip = styled.div`
   }
 
   ${device.down.md`
-    display: none;
+    bottom: 32px;
   `}
 `;
 
@@ -104,6 +104,7 @@ const JobseekerProfile = ({
   totalApplied
 }) => {
   const [openWarning, setOpenWarning] = useState(false);
+  const [openTooltip, setOpenTooltip] = useState(false);
 
   const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
@@ -148,6 +149,14 @@ const JobseekerProfile = ({
     } else {
       onToggleStatus();
     }
+  };
+
+  const handleClickTooltip = () => {
+    console.log('ninh');
+    setOpenTooltip(true);
+    setTimeout(() => {
+      setOpenTooltip(false);
+    }, 3000);
   };
 
   return (
@@ -200,6 +209,7 @@ const JobseekerProfile = ({
                       width={20}
                       height={20}
                       alt="note"
+                      onClick={handleClickTooltip}
                     />
                     <span>Bạn đang tìm việc?</span>
                   </div>
@@ -209,9 +219,11 @@ const JobseekerProfile = ({
                     onChange={onChangePublish}
                   />
 
-                  <Tooltip>
-                    <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
-                  </Tooltip>
+                  {openTooltip && (
+                    <Tooltip>
+                      <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
+                    </Tooltip>
+                  )}
                 </UpdateStatus>
               )}
             </ProfileInfo>
@@ -261,6 +273,7 @@ const JobseekerProfile = ({
                     width={20}
                     height={20}
                     alt="note"
+                    onClick={handleClickTooltip}
                   />
                   <span>Bạn đang tìm việc?</span>
                 </div>
@@ -270,9 +283,11 @@ const JobseekerProfile = ({
                   onChange={onChangePublish}
                 />
 
-                <Tooltip>
-                  <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
-                </Tooltip>
+                {openTooltip && (
+                  <Tooltip>
+                    <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
+                  </Tooltip>
+                )}
               </UpdateStatus>
             )}
 

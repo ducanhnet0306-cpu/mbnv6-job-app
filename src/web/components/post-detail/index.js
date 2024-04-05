@@ -429,7 +429,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                 </>
               )}
 
-              <ButtonWrapper>
+              {/* <ButtonWrapper>
                 <Button onClick={onLike} mobileSize="medium">
                   <img alt="save" src="/icons/favorite.svg" />
                   <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
@@ -439,7 +439,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <img alt="report" src="/icons/report.svg" />
                   <span>Báo vi phạm</span>
                 </Button>
-              </ButtonWrapper>
+              </ButtonWrapper> */}
             </JobBodyMain>
           </JobBodyWrapper>
         </MainInfo>
