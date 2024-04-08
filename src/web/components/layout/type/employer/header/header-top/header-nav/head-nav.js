@@ -44,10 +44,10 @@ const HeadNav = () => {
                 src="/icons/message.svg"
                 width="20px"
                 height="20px"
-                onClick={chatHandler}
                 alt="chat"
               />
             }
+            onClick={chatHandler}
           />
           <ChatNotification />
         </DropdownWrapper>
