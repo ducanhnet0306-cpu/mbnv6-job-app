@@ -387,7 +387,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           </ManageListingDetailApplied>
         </ManageListingDetailPerformance>
 
-        {/* <ManageListingDetailCandidates>
+        <ManageListingDetailCandidates>
           <TabsWrapper>
             <TabsTitle
               className={activeTab === 'tab1' && 'active'}
@@ -424,7 +424,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           ) : (
             <></>
           )}
-        </ManageListingDetailCandidates> */}
+        </ManageListingDetailCandidates>
       </ManageListingDetailContainer>
 
       {isMobile && (
