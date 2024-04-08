@@ -35,7 +35,7 @@ const slideSettings = {
   lazyLoad: false,
   autoplay: false,
   variableWidth: true,
-  swipe: false,
+  swipe: true,
   responsive: [
     {
       breakpoint: 767,

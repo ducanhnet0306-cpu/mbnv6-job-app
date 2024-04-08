@@ -30,8 +30,9 @@ import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Popup, { PopupType } from '../../popup';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const Tooltip = styled.div`
   position: absolute;
@@ -104,7 +105,8 @@ const JobseekerProfile = ({
   totalApplied
 }) => {
   const [openWarning, setOpenWarning] = useState(false);
-  const [openTooltip, setOpenTooltip] = useState(false);
+  const [openTooltip, setOpenTooltip] = useState(true);
+  const ref = useRef();
 
   const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
@@ -114,6 +116,12 @@ const JobseekerProfile = ({
       common: { isMobile }
     }
   } = useAppContext();
+
+  useOnClickOutside(ref, () => {
+    if (openTooltip) {
+      setOpenTooltip(false);
+    }
+  });
 
   const onToggleStatus = async () => {
     const resp = await jobseekerServices.changeStatus({
@@ -152,11 +160,7 @@ const JobseekerProfile = ({
   };
 
   const handleClickTooltip = () => {
-    console.log('ninh');
-    setOpenTooltip(true);
-    setTimeout(() => {
-      setOpenTooltip(false);
-    }, 3000);
+    setOpenTooltip(!openTooltip);
   };
 
   return (
@@ -220,7 +224,7 @@ const JobseekerProfile = ({
                   />
 
                   {openTooltip && (
-                    <Tooltip>
+                    <Tooltip ref={ref}>
                       <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
                     </Tooltip>
                   )}

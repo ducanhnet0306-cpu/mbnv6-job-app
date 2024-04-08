@@ -243,6 +243,10 @@ export const UpdateStatus = styled.div`
   .flex {
     display: flex;
     gap: 4px;
+
+    > img {
+      cursor: pointer;
+    }
   }
 
   ${device.down.md`

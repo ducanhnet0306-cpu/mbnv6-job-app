@@ -3,9 +3,10 @@ import { useAppContext } from 'context';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import ChatNotification from '@/components/common/notification/chat';
-import { Button, ButtonVariant } from '@/components/common/form';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { DropdownWrapper } from '@/components/common/notify-dropdown/style';
+import { ButtonUnderline } from '@/components/layout/type/common/style';
+import { LineVertical } from '@/components/layout/type/common/header/header-top/header-nav/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -67,20 +68,24 @@ const HeadNav = () => {
       <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
 
       {!authorized && (
-        <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
-          Đăng nhập
-        </Button>
+        <>
+          <LineVertical color="#A3A3A3" />
+
+          <ButtonUnderline
+            content="Đăng nhập"
+            color="#000000"
+            onClick={onLogin}
+          />
+        </>
       )}
 
-      <Button variant={ButtonVariant.solidBlue} onClick={onSwitch}>
-        <span>Tìm việc làm</span>
-        <img
-          src="/icons/menus/switch.svg"
-          width="20px"
-          height="20px"
-          alt="switch"
-        />
-      </Button>
+      <LineVertical color="#A3A3A3" />
+
+      <ButtonUnderline
+        content="Bạn là ứng viên?"
+        color="#084AB9"
+        onClick={onSwitch}
+      />
     </MenuWrapper>
   );
 };

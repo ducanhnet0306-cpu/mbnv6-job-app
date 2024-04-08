@@ -12,3 +12,26 @@ export const LayoutWrapper = styled.div`
         : null}
   }
 `;
+
+const ButtonWrapper = styled.div`
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  color: ${props => props.color};
+  font-family: Arial;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22.5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const ButtonUnderline = ({ content, color, onClick }) => {
+  return (
+    <ButtonWrapper color={color} onClick={onClick}>
+      {content}
+    </ButtonWrapper>
+  );
+};

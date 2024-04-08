@@ -4,7 +4,8 @@ import {
   ButtonWrapper,
   UserMenuItem,
   UserMenuWrapper,
-  DropdownWrapper
+  DropdownWrapper,
+  LineVertical
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -15,7 +16,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { ButtonUnderline } from '../../../style';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -91,9 +92,7 @@ const TopbarUser = ({
   };
 
   return (
-    <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
-      Đăng nhập
-    </Button>
+    <ButtonUnderline content="Đăng nhập" color="#000000" onClick={onLogin} />
   );
 };
 
@@ -178,6 +177,8 @@ const HeadNav = ({ menuConfig, config }) => {
 
       <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
 
+      {!authorized && <LineVertical color="#A3A3A3" />}
+
       <ButtonWrapper>
         <TopbarUser
           authorized={authorized}
@@ -189,19 +190,13 @@ const HeadNav = ({ menuConfig, config }) => {
           authType={authType}
         />
 
-        <Button
-          variant={ButtonVariant.solidGreen}
+        <LineVertical color="#A3A3A3" />
+
+        <ButtonUnderline
+          content="Bạn là nhà tuyển dụng?"
+          color="#084AB9"
           onClick={onSwitch}
-          style={{ flex: 'none', width: 'fit-content' }}
-        >
-          <span>Đăng tin / Tìm ứng viên</span>
-          <img
-            src="/icons/menus/switch.svg"
-            width="20px"
-            height="20px"
-            alt="switch"
-          />
-        </Button>
+        />
       </ButtonWrapper>
     </MenuWrapper>
   );

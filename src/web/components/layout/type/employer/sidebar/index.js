@@ -2,6 +2,7 @@ import {
   AccountName,
   ButtonClassified,
   LineDot,
+  NameWrapper,
   SidebarFlex,
   SidebarWrapper,
   WelcomeContent
@@ -62,9 +63,12 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
         {authorized ? (
           <AccountName>
             <img src={avatar} width={40} height={40} alt="" />
-            <span className="full-name">
-              {data?.full_name ? data?.full_name : data?.phone}
-            </span>
+            <NameWrapper>
+              <span className="name-title">Xin chào,</span>
+              <span className="full-name">
+                {data?.full_name ? data?.full_name : data?.phone}
+              </span>
+            </NameWrapper>
           </AccountName>
         ) : (
           <WelcomeContent>

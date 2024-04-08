@@ -23,6 +23,17 @@ export const AccountName = styled.div`
   img {
     border-radius: 50%;
   }
+`;
+
+export const NameWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  .name-title {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+  }
 
   .full-name {
     font-size: 14px;

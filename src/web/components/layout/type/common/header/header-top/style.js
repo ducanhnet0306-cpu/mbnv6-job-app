@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import Link from 'next/link';
 import Image from 'next/image';
 import { Resources } from 'resources';
 import { size } from 'styles/break-points';
@@ -31,6 +30,7 @@ const LogoWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: start;
+  cursor: pointer;
 
   display: ${props =>
     props.config?.desktop?.header?.showLogo === false ? 'none' : 'flex'};
@@ -48,15 +48,18 @@ const LogoWrapper = styled.div`
 `;
 
 export const Logo = ({ config }) => {
+  const router = useRouter();
+
   const reloadPage = () => {
     if (location.pathname === '/') {
       window.location.reload();
+    } else {
+      router.push(Resources.url.rootUrl);
     }
   };
-
   return (
     <LogoWrapper config={config}>
-      <Link href={`${Resources.url.rootUrl}/`} onClick={reloadPage}>
+      <div onClick={reloadPage}>
         <Image
           src={Resources.icon.logo}
           alt="Việc làm"
@@ -66,7 +69,7 @@ export const Logo = ({ config }) => {
           unoptimized={true}
           priority={true}
         />
-      </Link>
+      </div>
     </LogoWrapper>
   );
 };

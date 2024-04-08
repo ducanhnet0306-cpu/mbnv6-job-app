@@ -54,19 +54,18 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   return (
     <div>
       <LayoutWrapper config={config}>
-        {config.desktop.sidebar && (
-          <SidebarWrapper>
-            <Sidebar
-              data={self}
-              menuConfig={menuConfig}
-              authorized={authorized}
-              account={account}
-            />
-          </SidebarWrapper>
-        )}
-
+        <Header config={config} menuConfig={menuConfig} />
         <LayoutContent>
-          <Header config={config} menuConfig={menuConfig} />
+          {config.desktop.sidebar && (
+            <SidebarWrapper>
+              <Sidebar
+                data={self}
+                menuConfig={menuConfig}
+                authorized={authorized}
+                account={account}
+              />
+            </SidebarWrapper>
+          )}
 
           <MainContent config={config}>
             {config.auth && !authorized ? null : children}

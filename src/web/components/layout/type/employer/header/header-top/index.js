@@ -2,8 +2,15 @@ import { BackIcon, HeaderTopWrapper } from './style';
 import HeadNavBlock from './header-nav';
 import { useRouter } from 'next/router';
 import { EmployerLogo } from '@/components/common/logo';
+import { useAppContext } from '@/context';
+import { Resources } from '@/resources';
 
 const HeaderTop = ({ config, menuConfig }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   const router = useRouter();
 
   const onBack = () => {
@@ -11,6 +18,16 @@ const HeaderTop = ({ config, menuConfig }) => {
       router.push('/');
     } else {
       router.back();
+    }
+  };
+
+  const onRedirectEmployer = () => {
+    if (!isMobile) {
+      if (location.pathname !== Resources.pages.manageListing) {
+        router.push(Resources.pages.manageListing);
+      } else {
+        window.location.reload();
+      }
     }
   };
 
@@ -23,7 +40,7 @@ const HeaderTop = ({ config, menuConfig }) => {
         onClick={onBack}
       />
 
-      <EmployerLogo config={config} />
+      <EmployerLogo config={config} onClick={onRedirectEmployer} />
 
       <span />
 

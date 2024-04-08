@@ -65,7 +65,10 @@ const PromoComponent = () => {
 
               <PromoContent>
                 {promoContentTopData.map(item => (
-                  <PromoContentItem key={item.id}>
+                  <PromoContentItem
+                    key={item.id}
+                    onClick={() => router.push(item.url)}
+                  >
                     <PromoContentItemLogo>
                       <img src={item.icon} alt="" />
                     </PromoContentItemLogo>
