@@ -235,11 +235,10 @@ const PaymentSuccess = styled.div`
 `;
 
 const MoreOption = styled.div`
-  padding: 6px 0;
   > span {
     font-weight: 700;
-    font-size: 14px;
-    line-height: 21px;
+    font-size: 13px;
+    line-height: 19.5px;
   }
 `;
 
