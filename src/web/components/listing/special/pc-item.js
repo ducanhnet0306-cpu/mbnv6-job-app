@@ -577,7 +577,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
         <Company onClick={() => onClick(item)}>
           {item.company_name ? (
             <>
-              {company_image && (
+              {item.company_image && (
                 <img
                   src={item.company_image}
                   alt="Company avatar"
