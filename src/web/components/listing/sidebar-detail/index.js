@@ -37,6 +37,7 @@ import {
 import { Constant } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
+import { trackingContact } from '@/utils/listing';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -146,6 +147,7 @@ export const SidebarDetail = ({
 
   const onCopyPhone = () => {
     pushCallGA();
+    trackingContact(detail.id);
 
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');

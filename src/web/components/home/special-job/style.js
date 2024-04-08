@@ -3,6 +3,8 @@ import { Constant } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import { getCoverBackgroundColor } from '@/utils/common';
 import Link from 'next/link';
+import { useEffect } from 'react';
+import { useInView } from 'react-intersection-observer';
 import { css, styled } from 'styled-components';
 
 export const SpecialJobWrapper = styled.div`
@@ -367,9 +369,27 @@ const DefaultCover = ({ item, jobConfig }) => {
   );
 };
 
-export const SpecialJobItem = ({ item, onTrackingGA, jobConfig }) => {
+export const SpecialJobItem = ({
+  item,
+  onTrackingGA,
+  jobConfig,
+  trackingIds
+}) => {
+  const { ref, inView } = useInView({
+    threshold: 0,
+    fallbackInView: true
+  });
+
+  useEffect(() => {
+    if (inView && !item.tracked) {
+      item.tracked = true;
+      trackingIds.push(item.id);
+    }
+  }, [inView]);
+
   return (
     <JobCardWrapper
+      ref={ref}
       onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
     >
       <SpecialBadge>
