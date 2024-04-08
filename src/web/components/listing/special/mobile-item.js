@@ -208,7 +208,7 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
         <Company>
           {item.company_name ? (
             <>
-              {company_image && (
+              {item.company_image && (
                 <img
                   src={item.company_image}
                   alt="Company avatar"

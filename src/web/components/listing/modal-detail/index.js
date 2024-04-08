@@ -41,6 +41,7 @@ import { SplitLine } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
+import { trackingContact } from '@/utils/listing';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -164,6 +165,7 @@ export const ModalDetail = ({
 
   const onCopyPhone = () => {
     pushCallGA();
+    trackingContact(detail.id);
 
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');

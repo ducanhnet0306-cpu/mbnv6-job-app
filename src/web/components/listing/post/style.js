@@ -2,6 +2,8 @@ import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
+import { useInView } from 'react-intersection-observer';
+import { useEffect } from 'react';
 
 export const ViewMoreWrapper = styled.div`
   align-self: center;
@@ -215,3 +217,19 @@ export const Radio = ({ id, label, value, checked, onCheck }) => (
     {label}
   </RadioWrapper>
 );
+
+export const ImpressionTrackingWrapper = ({ trackingIds, item, children }) => {
+  const { ref, inView } = useInView({
+    threshold: 0,
+    fallbackInView: true
+  });
+
+  useEffect(() => {
+    if (inView && !item.tracked) {
+      item.tracked = true;
+      trackingIds.push(item.id);
+    }
+  }, [inView]);
+
+  return <div ref={ref}>{children}</div>;
+};
