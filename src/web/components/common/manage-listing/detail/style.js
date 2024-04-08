@@ -633,6 +633,9 @@ export const InfoTop = styled.div`
   button {
     background-color: transparent;
   }
+  > button {
+    z-index: 2;
+  }
 `;
 
 const StatusWrapper = styled.div`
