@@ -197,7 +197,7 @@ const ListingBase = props => {
   }, [classifiedList]);
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
-  const hasClassified = classifiedList.total > 0;
+  const hasClassified = classifiedList?.total > 0;
 
   const showTags = hasClassified && currentFilterValues.tags?.length > 0;
 
@@ -358,7 +358,7 @@ const ListingBase = props => {
             <ListingPosting
               classifieds={classifiedList.items}
               similars={classifiedList.similars}
-              total={classifiedList.total}
+              total={classifiedList?.total}
               specials={specialList.items}
               onViewMore={onViewMore}
               getMoreLoading={loading}
