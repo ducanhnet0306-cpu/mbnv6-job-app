@@ -66,13 +66,39 @@ const IconCamera = styled.div`
 `;
 
 export const UploadAvatar = forwardRef((props, ref) => {
-  const { label, name, tip, setValue, control } = props;
+  const {
+    label,
+    name,
+    tip,
+    setValue,
+    control,
+    handleModalUpload,
+    modalCropAvatar
+  } = props;
 
   const [files, setFiles] = useState([]);
 
   const value = useWatch({ name, control }) || '';
 
   const file = files.length > 1 ? files[1] : files[0] || null;
+
+  useEffect(() => {
+    if (!modalCropAvatar) {
+      if (ref.current) {
+        ref.current.value = '';
+      }
+    }
+  }, [modalCropAvatar]);
+
+  useEffect(() => {
+    if (
+      file &&
+      file.status === Constant.upload.image.status.success &&
+      file.url === ''
+    ) {
+      setFiles([]);
+    }
+  }, [modalCropAvatar]);
 
   useEffect(() => {
     if (value && file?.url !== value) {
@@ -95,7 +121,7 @@ export const UploadAvatar = forwardRef((props, ref) => {
 
   const handleEditImage = (item, e) => {
     e.stopPropagation();
-    ref.current?.click();
+    handleModalUpload();
   };
 
   const disableBtn = files.some(
@@ -127,8 +153,11 @@ export const UploadAvatar = forwardRef((props, ref) => {
         wrapperStyle={{ display: files.length > 0 ? 'none' : 'flex' }}
         files={files}
         setFiles={setFiles}
+        modalUpload={modalCropAvatar}
+        handleModalUpload={handleModalUpload}
+        fileUrl={value}
       >
-        <IconCamera />
+        <IconCamera onClick={handleModalUpload} />
       </UploadBase>
     </UploadImageWrapper>
   );

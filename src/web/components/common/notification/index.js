@@ -18,7 +18,7 @@ import { userAction } from '@/context/actions/user-action';
 const TabIds = Constant.notify.tabId;
 const Limit = 10;
 
-const Notification = ({ setShowMenu }) => {
+const Notification = () => {
   const {
     state: {
       user: { authorized }
@@ -189,7 +189,6 @@ const Notification = ({ setShowMenu }) => {
         hiddenModal={hiddenModal}
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
-        setShowMenu={setShowMenu}
         onReload={onReloadCandidate}
         data={candidateInbox}
       />

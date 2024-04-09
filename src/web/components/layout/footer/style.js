@@ -221,7 +221,7 @@ const FooterLogo = () => (
       width={252}
       height={42}
       unoptimized
-      loading="lazy"
+      priority
     />
     <p>Một sản phẩm của Muaban.net</p>
   </FooterLogoWrapper>

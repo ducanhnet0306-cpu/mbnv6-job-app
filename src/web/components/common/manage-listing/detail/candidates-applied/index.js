@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CandidatesListMobile,
   CandidatesListPC,
@@ -6,21 +6,35 @@ import {
   TitleCandidatesTabs,
   TitleCandidatesTabsWrapper
 } from '../style';
-import { useAppContext } from '@/context';
 import { CandidatesMoreList } from '../../style';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
+import { jobServices } from '@/services';
+import { toast } from 'react-toastify';
+import PopupCandidateApplied from './popup';
+import { userAction } from '@/context/actions/user-action';
 
-const CandidatesApplied = ({ citiesConfig, jobConfig, data, classifiedId }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
+const CandidatesApplied = ({
+  citiesConfig,
+  jobConfig,
+  data,
+  classifiedId,
+  self,
+  isMobile,
+  dispatch,
+  fetchAfterChangeStatus
+}) => {
   const router = useRouter();
 
+  const [isOpenPopup, setIsOpenPopup] = useState(false);
+  const [candidateId, setCandidateId] = useState(0);
+  const [statusId, setStatusId] = useState(1);
+
+  //----------------------Effects----------------------
+
+  //----------------------Functions----------------------
   const clickMore = () => {
     const params = {
       classified_id: classifiedId,
@@ -32,6 +46,44 @@ const CandidatesApplied = ({ citiesConfig, jobConfig, data, classifiedId }) => {
       pathname: Resources.pages.appliedCandidates,
       search: queryString.stringify(params)
     });
+  };
+
+  const updateRead = async (recruiterId, jobSeekerId) => {
+    const params = {
+      id: jobSeekerId,
+      recruiter_id: recruiterId
+    };
+
+    const resp = await jobServices.updateRead(params);
+    if (resp.success) {
+      getBadge();
+    }
+  };
+
+  const getBadge = async () => {
+    const resp = await jobServices.getUnread();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_UNREAD,
+        payload: { data: resp.data.total }
+      });
+    }
+  };
+
+  const updateStatus = async (statusId, recruiterId, jobSeekerId) => {
+    const params = {
+      id: jobSeekerId,
+      recruiter_id: recruiterId,
+      status_id: statusId
+    };
+
+    const resp = await jobServices.updateStatus(params);
+
+    if (resp.success) {
+      toast.success('Đã thay đổi trạng thái hồ sơ.');
+      fetchAfterChangeStatus(classifiedId);
+      setStatusId(statusId);
+    }
   };
 
   return (
@@ -57,16 +109,40 @@ const CandidatesApplied = ({ citiesConfig, jobConfig, data, classifiedId }) => {
                 item={item}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
+                self={self}
+                updateStatus={updateStatus}
+                setIsOpenPopup={setIsOpenPopup}
+                setCandidateId={setCandidateId}
               />
             ) : (
               <CandidatesListPC
                 item={item}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
+                self={self}
+                updateStatus={updateStatus}
+                setIsOpenPopup={setIsOpenPopup}
+                setCandidateId={setCandidateId}
               />
             )}
           </>
         ))}
+
+      {isOpenPopup && (
+        <PopupCandidateApplied
+          open={isOpenPopup}
+          setOpen={setIsOpenPopup}
+          id={candidateId}
+          citiesConfig={citiesConfig}
+          isMobile={isMobile}
+          updateRead={updateRead}
+          updateStatus={updateStatus}
+          jobConfig={jobConfig}
+          self={self}
+          statusId={statusId}
+          setStatusId={setStatusId}
+        />
+      )}
 
       {data?.length > 0 && (
         <CandidatesMoreList mobile={isMobile}>

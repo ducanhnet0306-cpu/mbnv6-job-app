@@ -193,5 +193,6 @@ export const Constant = {
     approved: 1001,
     rejected: 1002
   },
-  maxGetTracking: 10
+  maxGetTracking: 10,
+  trackingIntervals: 10 * 1000 // 10s.
 };

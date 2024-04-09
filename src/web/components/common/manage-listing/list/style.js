@@ -28,7 +28,8 @@ const keyCode = {
   upNow: 'up_now',
   hide: 'hide',
   show: 'show',
-  edit: 'edit'
+  edit: 'edit',
+  service: 'service'
 };
 
 const StatusWrapper = styled.div`
@@ -67,7 +68,7 @@ const InfoClassifiedDetail = styled.div`
   width: 100%;
 `;
 
-const ClassifiedTitle = styled.div`
+const ClassifiedTitle = styled.a`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
@@ -76,6 +77,13 @@ const ClassifiedTitle = styled.div`
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+  z-index: 1;
+
+  ${device.up.lg`
+    &:hover {
+      color: var(--default);
+    }
+  `}
 `;
 
 const ClassifiedContent = styled.div`
@@ -101,10 +109,12 @@ const ClassifiedId = styled.div`
   color: #64646d;
 `;
 
-export const InfoClassified = ({ item }) => {
+export const InfoClassified = ({ item, isShowExpired = false }) => {
   return (
     <InfoClassifiedDetail>
-      <ClassifiedTitle>{item.title}</ClassifiedTitle>
+      <ClassifiedTitle href={item.url} target="_blank">
+        {item.title}
+      </ClassifiedTitle>
       <ClassifiedContent>
         <ClassifiedSalaryAndLocation>
           <img src="/icons/salary-icon.svg" alt="salary" />
@@ -116,6 +126,11 @@ export const InfoClassified = ({ item }) => {
         </ClassifiedSalaryAndLocation>
       </ClassifiedContent>
       <ClassifiedId>Mã tin: {item.id}</ClassifiedId>
+      {isShowExpired && item.service_end && (
+        <ClassifiedId>
+          Ngày hết hạn: {formatDate(item.service_end, 'dd/MM/yyyy')}
+        </ClassifiedId>
+      )}
     </InfoClassifiedDetail>
   );
 };
@@ -164,9 +179,9 @@ const ButtonsClassified = ({
   setActiveDescribe,
   setSelectedClassified,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
-  setActiveHistory
+  setActiveHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const {
     state: {
@@ -174,8 +189,6 @@ const ButtonsClassified = ({
     }
   } = useAppContext();
 
-  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
-  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [showPushClassified, setShowPushClassified] = useState(false);
   const [commands, setCommands] = useState(item.childs);
 
@@ -253,6 +266,8 @@ const ButtonsClassified = ({
             setActivePushAuto={setActivePushAuto}
             setActiveDescribe={setActiveDescribe}
             setActiveHistory={setActiveHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
           />
         )}
       </ButtonWrapper>
@@ -270,16 +285,8 @@ const ButtonsClassified = ({
           setActivePushAuto={setActivePushAuto}
           setActiveDescribe={setActiveDescribe}
           setActiveHistory={setActiveHistory}
-        />
-      )}
-
-      {isOpenConfirmBox && (
-        <ConfirmBox
-          isOpenConfirmBox={isOpenConfirmBox}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
-          image={infoConfirmBox.image}
-          title={infoConfirmBox.title}
-          onConfirm={infoConfirmBox.onConfirm}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       )}
     </>
@@ -294,9 +301,9 @@ export const RenderButtonsClassified = ({
   setActiveDescribe,
   setSelectedClassified,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
-  setActiveHistory
+  setActiveHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -314,9 +321,9 @@ export const RenderButtonsClassified = ({
               setActiveDescribe={setActiveDescribe}
               setSelectedClassified={setSelectedClassified}
               setDataDescribe={setDataDescribe}
-              isBuySucceed={isBuySucceed}
-              setIsBuySucceed={setIsBuySucceed}
               setActiveHistory={setActiveHistory}
+              setIsOpenConfirmBox={setIsOpenConfirmBox}
+              setInfoConfirmBox={setInfoConfirmBox}
             />
           ))}
         </>
@@ -387,12 +394,12 @@ const RenderExpand = ({
   setDataDescribe,
   setActivePushAuto,
   setActiveDescribe,
-  setActiveHistory
+  setActiveHistory,
+  setActiveServiceHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const ref = useRef();
-
-  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
-  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -438,6 +445,10 @@ const RenderExpand = ({
 
       case keyCode.upBuy:
         setActivePushAuto(true);
+        break;
+
+      case keyCode.service:
+        setActiveServiceHistory(true);
         break;
 
       default:
@@ -486,16 +497,6 @@ const RenderExpand = ({
             </MenuItemManageButton>
           </>
         ))}
-
-      {isOpenConfirmBox && (
-        <ConfirmBox
-          isOpenConfirmBox={isOpenConfirmBox}
-          setIsOpenConfirmBox={setIsOpenConfirmBox}
-          image={infoConfirmBox.image}
-          title={infoConfirmBox.title}
-          onConfirm={infoConfirmBox.onConfirm}
-        />
-      )}
     </MenuItemWrapper>
   );
 };
@@ -535,18 +536,6 @@ const RenderExpandMobileWrapper = styled.div`
   position: fixed;
   bottom: 28px;
   right: 8px;
-  /* transition: all 1s ease-in;
-
-  animation: fadeIn 1s;
-
-  @keyframes fadeIn {
-    0% {
-      height: 160px;
-    }
-    100% {
-      height: fit-content;
-    }
-  } */
 `;
 
 const MenuItemMobile = styled.div`
@@ -597,12 +586,12 @@ const RenderExpandMobile = ({
   setDataDescribe,
   setActivePushAuto,
   setActiveDescribe,
-  setActiveHistory
+  setActiveHistory,
+  setActiveServiceHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const ref = useRef();
-
-  const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
-  const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -655,6 +644,10 @@ const RenderExpandMobile = ({
       case keyCode.upBuy:
         setActivePushAuto(true);
         setExpand(false);
+        break;
+
+      case keyCode.service:
+        setActiveServiceHistory(true);
         break;
 
       default:
@@ -716,21 +709,19 @@ const RenderExpandMobile = ({
           <span>Hủy</span>
         </ButtonClose>
       </RenderExpandMobileWrapper>
-
-      {isOpenConfirmBox && (
-        <ConfirmBox
-          isOpenConfirmBox={isOpenConfirmBox}
-          setIsOpenConfirmBox={setIsOpenConfirmBox}
-          image={infoConfirmBox.image}
-          title={infoConfirmBox.title}
-          onConfirm={infoConfirmBox.onConfirm}
-        />
-      )}
     </>
   );
 };
 
-const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
+const ButtonClassifiedExpand = ({
+  item,
+  classified,
+  fetchAfterAction,
+  setActiveServiceHistory,
+  setSelectedClassified,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -738,9 +729,16 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
   } = useAppContext();
   const [expand, setExpand] = useState(false);
 
+  const handleExpand = () => {
+    setExpand(true);
+    if (setSelectedClassified) {
+      setSelectedClassified(classified);
+    }
+  };
+
   return (
     <>
-      <ButtonExpand onClick={() => setExpand(true)}>
+      <ButtonExpand onClick={handleExpand}>
         <img src="/icons/3-dot.svg" alt="" />
 
         {!isMobile && (
@@ -750,6 +748,9 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
             expand={expand}
             classified={classified}
             fetchAfterAction={fetchAfterAction}
+            setActiveServiceHistory={setActiveServiceHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
             width="215px"
           />
         )}
@@ -762,13 +763,23 @@ const ButtonClassifiedExpand = ({ item, classified, fetchAfterAction }) => {
           expand={expand}
           classified={classified}
           fetchAfterAction={fetchAfterAction}
+          setActiveServiceHistory={setActiveServiceHistory}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       )}
     </>
   );
 };
 
-export const renderButtonsPopupClassified = (item, fetchAfterAction) => {
+export const RenderButtonsPopupClassified = ({
+  item,
+  fetchAfterAction,
+  setActiveServiceHistory,
+  setSelectedClassified,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
+}) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.popup);
 
@@ -778,6 +789,10 @@ export const renderButtonsPopupClassified = (item, fetchAfterAction) => {
           item={commands}
           classified={item}
           fetchAfterAction={fetchAfterAction}
+          setActiveServiceHistory={setActiveServiceHistory}
+          setSelectedClassified={setSelectedClassified}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
       );
     }
@@ -905,6 +920,14 @@ const BodyPushClassified = styled.div`
     font-size: 14px;
     line-height: 21px;
   }
+
+  .image_push_now {
+    max-width: calc(480px - 32px);
+
+    ${device.down.md`
+      max-width: calc(100vw - 32px);
+    `}
+  }
 `;
 
 export const PopupDescribe = ({
@@ -913,7 +936,8 @@ export const PopupDescribe = ({
   dataDescribe,
   classified,
   updateDataTracking,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setActiveTab
 }) => {
   const {
     state: {
@@ -962,6 +986,7 @@ export const PopupDescribe = ({
       setIsBuySucceed(true);
       setActiveDescribe(false);
       setLoading(false);
+      setActiveTab('pushed');
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
@@ -1015,8 +1040,7 @@ export const PopupDescribe = ({
             <img
               src="/images/push-classified/up-now.gif"
               alt=""
-              width={328}
-              height={292}
+              className="image_push_now"
             />
             <span className="describe">{dataDescribe.description}</span>
             <LineGrey height="1px" />
@@ -1210,25 +1234,30 @@ const BodyHistoryContent = styled.div`
   }
 `;
 
-// const columnsWaitingPush = [
-//   { id: 'index', type: 'index', label: 'STT', align: 'center' },
-//   { id: 'up_time', label: 'Thời gian', align: 'center' },
-//   { id: 'up_date', label: 'Ngày', align: 'center' }
-// ];
+const columnsWaitingPush = [
+  { id: 'index', type: 'index', label: 'STT', align: 'center' },
+  { id: 'up_time', label: 'Thời gian', align: 'center' },
+  { id: 'up_date', label: 'Ngày', align: 'center' }
+];
 
-// const columnsCompletedPush = [
-//   { id: 'up_time', label: 'Thời gian', align: 'center' },
-//   { id: 'up_date', label: 'Ngày', align: 'center' }
-// ];
+const columnsCompletedPush = [
+  { id: 'up_time', label: 'Thời gian', align: 'center' },
+  { id: 'up_date', label: 'Ngày', align: 'center' }
+];
 
-export const PopupHistory = ({ open, setOpen, classified }) => {
+export const PopupHistory = ({
+  open,
+  setOpen,
+  classified,
+  activeTab,
+  setActiveTab
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const [activeTab, setActiveTab] = useState('tab1');
   const [data, setData] = useState({});
 
   //--------------------Effects---------------------
@@ -1238,10 +1267,10 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
 
   //--------------------Functions---------------------
   const handleTabs = tab => {
-    if (tab === 'tab1') {
-      setActiveTab('tab1');
-    } else if (tab === 'tab2') {
-      setActiveTab('tab2');
+    if (tab === 'waiting_push') {
+      setActiveTab('waiting_push');
+    } else if (tab === 'pushed') {
+      setActiveTab('pushed');
     }
   };
 
@@ -1253,10 +1282,15 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
     }
   };
 
+  const onClosePopup = () => {
+    setActiveTab('waiting_push');
+    setOpen(false);
+  };
+
   return (
     <Popup
       open={open}
-      onClose={() => setOpen(false)}
+      onClose={onClosePopup}
       closeWhenClickOutside={false}
       scrollBody={true}
       type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
@@ -1270,60 +1304,58 @@ export const PopupHistory = ({ open, setOpen, classified }) => {
         <BodyHistoryWrapper>
           <BodyHistoryTabs>
             <span
-              className={`header ${activeTab === 'tab1' && 'active'}`}
-              onClick={() => handleTabs('tab1')}
+              className={`header ${activeTab === 'waiting_push' && 'active'}`}
+              onClick={() => handleTabs('waiting_push')}
             >
               Lịch chờ đẩy
             </span>
             <span
-              className={`header ${activeTab === 'tab2' && 'active'}`}
-              onClick={() => handleTabs('tab2')}
+              className={`header ${activeTab === 'pushed' && 'active'}`}
+              onClick={() => handleTabs('pushed')}
             >
               Lịch đã đẩy
             </span>
           </BodyHistoryTabs>
 
           <BodyHistoryContentWrapper>
-            {activeTab === 'tab1' ? (
-              // <>
-              //   {data.waiting?.length > 0 ? (
-              //     <Table rows={data.waiting} columns={columnsWaitingPush} />
-              //   ) : (
-              //     <NotfoundWrapper>
-              //       <img
-              //         src="/images/notfound.png"
-              //         alt=""
-              //         width={165}
-              //         height={165}
-              //       />
-              //       <span className="content_error">Không có lượt đẩy tin</span>
-              //       <span className="notify">
-              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-              //       </span>
-              //     </NotfoundWrapper>
-              //   )}
-              // </>
-              <PushHistory data={data.waiting} />
+            {activeTab === 'waiting_push' ? (
+              <>
+                {data.waiting?.length > 0 ? (
+                  <Table rows={data.waiting} columns={columnsWaitingPush} />
+                ) : (
+                  <NotfoundWrapper>
+                    <img
+                      src="/images/notfound.png"
+                      alt=""
+                      width={165}
+                      height={165}
+                    />
+                    <span className="content_error">Không có lượt đẩy tin</span>
+                    <span className="notify">
+                      * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+                    </span>
+                  </NotfoundWrapper>
+                )}
+              </>
             ) : (
-              <PushHistory data={data.completed} />
-              // <>
-              //   {data.completed?.length > 0 ? (
-              //     <Table rows={data.completed} columns={columnsCompletedPush} />
-              //   ) : (
-              //     <NotfoundWrapper>
-              //       <img
-              //         src="/images/notfound.png"
-              //         alt=""
-              //         width={165}
-              //         height={165}
-              //       />
-              //       <span className="content_error">Không có lượt đẩy tin</span>
-              //       <span className="notify">
-              //         * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-              //       </span>
-              //     </NotfoundWrapper>
-              //   )}
-              // </>
+              <>
+                {data.completed?.length > 0 ? (
+                  <Table rows={data.completed} columns={columnsCompletedPush} />
+                ) : (
+                  <NotfoundWrapper>
+                    <img
+                      src="/images/notfound.png"
+                      alt=""
+                      width={165}
+                      height={165}
+                    />
+                    <span className="content_error">Không có lượt đẩy tin</span>
+                    <span className="notify">
+                      * Lịch sử chỉ ghi nhận 30 ngày gần nhất
+                    </span>
+                  </NotfoundWrapper>
+                )}
+              </>
             )}
           </BodyHistoryContentWrapper>
         </BodyHistoryWrapper>
@@ -1362,40 +1394,6 @@ const LineGrey = styled.div`
   `}
 `;
 
-const PushHistory = ({ data }) => {
-  return (
-    <>
-      {!data || data?.length === 0 ? (
-        <NotfoundWrapper>
-          <img src="/images/notfound.png" alt="" width={165} height={165} />
-          <span className="content_error">Không có lượt đẩy tin</span>
-          <span className="notify">
-            * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-          </span>
-        </NotfoundWrapper>
-      ) : (
-        <>
-          <BodyHistoryContent>
-            <span>Thời gian</span>
-            <span>Ngày</span>
-          </BodyHistoryContent>
-
-          {data &&
-            data.map((item, index) => (
-              <Fragment key={index}>
-                <LineGrey height="1px" width="calc(100% - 44px)" />
-                <BodyHistoryContent>
-                  <span>{item.up_time}</span>
-                  <span>{item.up_date}</span>
-                </BodyHistoryContent>
-              </Fragment>
-            ))}
-        </>
-      )}
-    </>
-  );
-};
-
 const PriceTableWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -1414,7 +1412,8 @@ export const PopupPushAuto = ({
   setOpen,
   classified,
   updateDataTracking,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setActiveTab
 }) => {
   const {
     state: {
@@ -1628,6 +1627,7 @@ export const PopupPushAuto = ({
       setOpen(false);
       setIsBuySucceed(true);
       setLoading(false);
+      setActiveTab('waiting_push');
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
@@ -1857,6 +1857,10 @@ const PushAutoWrapper = styled.div`
   .image_push_auto {
     margin: 0 auto;
     max-width: calc(480px - 32px);
+
+    ${device.down.md`
+      max-width: calc(100vw - 32px);
+    `}
   }
 `;
 
@@ -2139,8 +2143,6 @@ const PushAuto = ({
         src="/images/push-classified/up-auto.gif"
         alt=""
         className="image_push_auto"
-        width={328}
-        height={292}
       />
 
       <TitlePushWrapper>
@@ -2459,7 +2461,6 @@ const ClassifiedPerformanceBox = styled.div`
 `;
 
 const ClassifiedPerformanceDetail = styled.div`
-  position: relative;
   display: flex;
   gap: 4px;
   align-items: center;
@@ -2477,7 +2478,13 @@ const ClassifiedPerformanceDetail = styled.div`
   }
 
   ::after {
-    content: url('/icons/quick-view-black.svg');
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .img {
+    background: url('/icons/quick-view-black.svg') center center no-repeat;
     width: 16px;
     height: 16px;
   }
@@ -2488,8 +2495,8 @@ const ClassifiedPerformanceDetail = styled.div`
       color: #084ab9;
     }
 
-    ::after {
-      content: url('/icons/quick-view-blue.svg');
+    .img {
+      background: url('/icons/quick-view-blue.svg')center center no-repeat;
       width: 16px;
       height: 16px;
     }
@@ -2574,6 +2581,7 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
 
       <ClassifiedPerformanceDetail onClick={handleClick}>
         <span>Xem thống kê chi tiết</span>
+        <span className="img"></span>
       </ClassifiedPerformanceDetail>
     </ClassifiedPerformanceWrapper>
   );
@@ -2596,13 +2604,8 @@ const ManageListingNotFoundWrapper = styled.div`
 
   span {
     font-family: Arial;
-    font-size: 16px;
-    line-height: 24px;
-
-    ${device.down.md`
-      font-size: 14px;
-      line-height: 21px;
-    `}
+    font-size: 14px;
+    line-height: 21px;
   }
 
   ${device.up.lg`
@@ -2616,5 +2619,222 @@ export const ManageListingNotFound = ({ minHeight }) => {
       <img src="/images/manage-listing-not-found.png" alt="" />
       <span>Không tìm thấy kết quả phù hợp</span>
     </ManageListingNotFoundWrapper>
+  );
+};
+
+const ServiceHistoryWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+
+  ${device.down.md`
+    padding: 16px 12px;
+  `}
+`;
+
+const ServiceHistoryHeader = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  background-color: #f4f3f6;
+  border-radius: 8px;
+
+  .title_header {
+    font-family: Arial;
+    font-size: 14px;
+    font-weight: 700;
+    color: #717171;
+    width: 90px;
+  }
+
+  .custom_width {
+    width: 132px;
+  }
+`;
+
+const ServiceHistoryContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+const ServiceHistoryContent = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 0 16px;
+
+  font-family: Arial;
+  font-size: 14px;
+  line-height: 21px;
+
+  .content {
+    width: 90px;
+  }
+
+  .custom_width {
+    width: 132px;
+  }
+`;
+
+const ServiceHistoryMobileWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+const ServiceHistoryContentMobileWrapper = styled(ServiceHistoryMobileWrapper)`
+  gap: 8px;
+  margin: 0 auto;
+`;
+
+const ServiceHistoryContentMobile = styled.div`
+  display: flex;
+  gap: 8px;
+
+  font-family: Arial;
+  font-size: 14px;
+  line-height: 21px;
+
+  .title_content_mobile {
+    min-width: 120px;
+    color: #808089;
+  }
+
+  .content_mobile {
+    width: fit-content;
+    color: #000000;
+  }
+`;
+
+export const PopupServiceHistory = ({ open, setOpen, classified }) => {
+  const RV = [1, 2, 4, 128];
+  const urgent = 8;
+
+  const [data, setData] = useState([]);
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  useEffect(() => {
+    if (classified && classified.id) {
+      getServiceHistory();
+    }
+  }, [classified.id]);
+
+  const getServiceHistory = async () => {
+    const resp = await manageServices.getServiceHistory({ id: classified.id });
+
+    if (resp.success) {
+      setData(resp.data.items);
+    }
+  };
+
+  return (
+    <PopupWrapper>
+      <Popup
+        open={open}
+        onClose={() => setOpen(false)}
+        type={PopupType.center}
+        scrollBody={true}
+        width="556px"
+        height={isMobile ? '331px' : '560px'}
+        headerConfig={{ title: 'Lịch sử dịch vụ', hasClose: true }}
+        body={
+          <ServiceHistoryWrapper>
+            {isMobile ? (
+              <>
+                {data && (
+                  <ServiceHistoryMobileWrapper>
+                    {data.map((item, index) => (
+                      <ServiceHistoryContentWrapper key={item.id}>
+                        <ServiceHistoryContentMobileWrapper>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Mã hóa đơn
+                            </span>
+                            <span className="content_mobile">
+                              {item.invoice_code}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Loại dịch vụ
+                            </span>
+                            <span className="content_mobile">
+                              {RV.includes(Number(item.service_id))
+                                ? 'Tin thường'
+                                : item.service_id == urgent
+                                ? 'Tuyển gấp'
+                                : item.service_name}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Ngày bắt đầu
+                            </span>
+                            <span className="content_mobile">
+                              {item.start_date_display}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                          <ServiceHistoryContentMobile>
+                            <span className="title_content_mobile">
+                              Ngày kết thúc
+                            </span>
+                            <span className="content_mobile">
+                              {item.end_date_display}
+                            </span>
+                          </ServiceHistoryContentMobile>
+                        </ServiceHistoryContentMobileWrapper>
+
+                        {index !== data.length - 1 && <LineGrey height="1px" />}
+                      </ServiceHistoryContentWrapper>
+                    ))}
+                  </ServiceHistoryMobileWrapper>
+                )}
+              </>
+            ) : (
+              <>
+                <ServiceHistoryHeader>
+                  <span className="title_header">Mã hóa đơn</span>
+                  <span className="title_header">Loại dịch vụ</span>
+                  <span className="title_header custom_width">
+                    Ngày bắt đầu
+                  </span>
+                  <span className="title_header custom_width">
+                    Ngày kết thúc
+                  </span>
+                </ServiceHistoryHeader>
+                {data &&
+                  data.map((item, index) => (
+                    <ServiceHistoryContentWrapper key={item.id}>
+                      <ServiceHistoryContent>
+                        <span className="content">{item.invoice_code}</span>
+                        <span className="content">
+                          {RV.includes(Number(item.service_id))
+                            ? 'Tin thường'
+                            : item.service_id == urgent
+                            ? 'Tuyển gấp'
+                            : item.service_name}
+                        </span>
+                        <span className="content custom_width">
+                          {item.start_date_display}
+                        </span>
+                        <span className="content custom_width">
+                          {item.end_date_display}
+                        </span>
+                      </ServiceHistoryContent>
+
+                      {index !== data.length - 1 && <LineGrey height="1px" />}
+                    </ServiceHistoryContentWrapper>
+                  ))}
+              </>
+            )}
+          </ServiceHistoryWrapper>
+        }
+      />
+    </PopupWrapper>
   );
 };

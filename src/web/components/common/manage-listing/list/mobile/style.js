@@ -5,10 +5,9 @@ import {
   ClassifiedStatus,
   InfoClassified,
   RenderButtonsClassified,
-  renderButtonsPopupClassified
+  RenderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
-import { manageServices } from '@/services/manage-services';
 
 export const ManageListingListMobileContainer = styled.div`
   display: flex;
@@ -40,16 +39,16 @@ export const ManageListingListMobileItem = ({
   item,
   classifiedTracking,
   fetchAfterAction,
-  totalApplied,
   setActivePushAuto,
   setActiveDescribe,
   setSelectedClassified,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
   dataTracking,
   updateDataTracking,
-  setActiveHistory
+  setActiveHistory,
+  setActiveServiceHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
@@ -87,7 +86,7 @@ export const ManageListingListMobileItem = ({
       <ClassifiedPerformance
         data={data}
         item={item}
-        totalApplied={totalApplied}
+        totalApplied={item.total_applies}
       />
 
       <ButtonsAction>
@@ -99,11 +98,19 @@ export const ManageListingListMobileItem = ({
           setActiveDescribe={setActiveDescribe}
           setSelectedClassified={setSelectedClassified}
           setDataDescribe={setDataDescribe}
-          isBuySucceed={isBuySucceed}
-          setIsBuySucceed={setIsBuySucceed}
           setActiveHistory={setActiveHistory}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
         />
-        {renderButtonsPopupClassified(item, fetchAfterAction)}
+
+        <RenderButtonsPopupClassified
+          item={item}
+          fetchAfterAction={fetchAfterAction}
+          setActiveServiceHistory={setActiveServiceHistory}
+          setSelectedClassified={setSelectedClassified}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          setInfoConfirmBox={setInfoConfirmBox}
+        />
       </ButtonsAction>
     </ManageListingListMobileItemWrapper>
   );

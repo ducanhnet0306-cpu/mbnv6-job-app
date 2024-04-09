@@ -5,7 +5,7 @@ import {
   ClassifiedStatus,
   InfoClassified,
   RenderButtonsClassified,
-  renderButtonsPopupClassified
+  RenderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
@@ -51,6 +51,7 @@ const InfoClassifiedButtonsWrapper = styled.div`
   gap: 8px;
   align-items: center;
   justify-content: flex-end;
+  z-index: 1;
 `;
 
 const LineVertical = styled.div`
@@ -62,17 +63,17 @@ const LineVertical = styled.div`
 export const ManageListingListPCItem = ({
   item,
   classifiedTracking,
-  totalApplied,
   fetchAfterAction,
   setActivePushAuto,
   setActiveDescribe,
   setSelectedClassified,
   setDataDescribe,
-  isBuySucceed,
-  setIsBuySucceed,
   dataTracking,
   updateDataTracking,
-  setActiveHistory
+  setActiveHistory,
+  setActiveServiceHistory,
+  setIsOpenConfirmBox,
+  setInfoConfirmBox
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -118,11 +119,18 @@ export const ManageListingListPCItem = ({
               setActiveDescribe={setActiveDescribe}
               setSelectedClassified={setSelectedClassified}
               setDataDescribe={setDataDescribe}
-              isBuySucceed={isBuySucceed}
-              setIsBuySucceed={setIsBuySucceed}
               setActiveHistory={setActiveHistory}
+              setIsOpenConfirmBox={setIsOpenConfirmBox}
+              setInfoConfirmBox={setInfoConfirmBox}
             />
-            {renderButtonsPopupClassified(item, fetchAfterAction)}
+            <RenderButtonsPopupClassified
+              item={item}
+              fetchAfterAction={fetchAfterAction}
+              setActiveServiceHistory={setActiveServiceHistory}
+              setSelectedClassified={setSelectedClassified}
+              setIsOpenConfirmBox={setIsOpenConfirmBox}
+              setInfoConfirmBox={setInfoConfirmBox}
+            />
           </InfoClassifiedButtonsWrapper>
         </InfoClassifiedDetailWrapper>
 
@@ -131,7 +139,7 @@ export const ManageListingListPCItem = ({
         <ClassifiedPerformance
           data={data}
           item={item}
-          totalApplied={totalApplied}
+          totalApplied={item.total_applies}
         />
       </InfoClassifiedWrapper>
     </ManageListingListPCItemWrapper>

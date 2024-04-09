@@ -1,9 +1,15 @@
 import { Constant } from '@/resources';
 import { uploadAWSService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
-import loadImage from 'blueimp-load-image';
-import { forwardRef, useCallback, useEffect, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
+import Popup, { PopupType } from '../popup';
+import { Button, ButtonVariant } from '../form';
+import { Cropper } from 'react-cropper';
+import { WrapCropImage, WrapperButton } from './style';
+import 'cropperjs/dist/cropper.css';
+
+const maxSize = 30 * 1024 * 1024; // 30MB.
 
 export const UploadBase = forwardRef((props, ref) => {
   {
@@ -13,12 +19,39 @@ export const UploadBase = forwardRef((props, ref) => {
       wrapper: Wrapper,
       children,
       files,
-      setFiles
+      setFiles,
+      modalUpload,
+      handleModalUpload,
+      allowClick
     } = props;
 
-    const maxSize = 30 * 1024 * 1024; // 30MB.
+    const cropperRef = useRef(null);
+    const [imageUpload, setImageUpload] = useState(null);
 
-    const [updateFor, setUpdateFor] = useState(null);
+    const [cropped, setCropped] = useState(null);
+
+    const [scrollBodyToMiddle, setScrollBodyToMiddle] = useState(false);
+
+    useEffect(() => {
+      if (!modalUpload) {
+        setImageUpload(null);
+        setScrollBodyToMiddle(false);
+      }
+    }, [modalUpload]);
+
+    useEffect(() => {
+      if (imageUpload && !scrollBodyToMiddle) {
+        setScrollBodyToMiddle(true);
+      }
+    }, [imageUpload, scrollBodyToMiddle]);
+
+    const onCrop = () => {
+      const cropper = cropperRef.current?.cropper
+        .getCroppedCanvas({ width: 300, height: 300 })
+        .toDataURL();
+
+      setCropped(cropper);
+    };
 
     const onDrop = useCallback((acceptedFile, rejectFile) => {
       acceptedFile.forEach(file => {
@@ -27,20 +60,7 @@ export const UploadBase = forwardRef((props, ref) => {
           const image = new Image();
           image.src = theFile.target.result;
           image.onload = () => {
-            loadImage(
-              reader.result,
-              function (img) {
-                setFiles(prev => [
-                  ...prev,
-                  {
-                    file: img.toDataURL(),
-                    url: '',
-                    status: Constant.upload.image.status.waiting
-                  }
-                ]);
-              },
-              { maxWidth: 800, maxHeight: 800, canvas: true }
-            );
+            setImageUpload(reader.result);
           };
         };
 
@@ -73,34 +93,8 @@ export const UploadBase = forwardRef((props, ref) => {
       multiple: maxFiles > 1
     });
 
-    useEffect(() => {
-      checkUploadFiles();
-    }, [files]);
-
-    const checkUploadFiles = async () => {
-      clearTimeout(updateFor);
-      setUpdateFor(
-        setTimeout(() => {
-          const hasFileNotUpload = files.some(
-            f => f.status === Constant.upload.image.status.waiting
-          );
-          if (hasFileNotUpload) {
-            const fileTemp = [...files];
-            fileTemp.forEach(async (value, index) => {
-              if (value.status == Constant.upload.image.status.waiting) {
-                const imgBlob = dataURItoBlob(value.file);
-                await uploadAWS(imgBlob, index, fileTemp);
-              }
-            });
-            setFiles(fileTemp);
-          }
-        }, [3000])
-      );
-    };
-
     const uploadAWS = async (fileImage, index, filesUpdate) => {
       if (fileImage) {
-        updateFileStatus(index, Constant.upload.image.status.start);
         const formData = new FormData();
         formData.append('file', fileImage);
         const resp = await uploadAWSService.uploadAvatar(formData);
@@ -129,11 +123,122 @@ export const UploadBase = forwardRef((props, ref) => {
       }
     };
 
+    const closeModal = () => {
+      const uploadedFiles = files.filter(
+        f => f.url || f.status === Constant.upload.image.status.success
+      );
+      setFiles(uploadedFiles);
+      handleModalUpload();
+    };
+
+    const rotateClick = () => {
+      cropperRef.current?.cropper.rotate(90);
+    };
+
+    const handleSaveUpload = async () => {
+      handleModalUpload();
+
+      if (cropped) {
+        const temp = [
+          ...files,
+          {
+            file: cropped,
+            url: '',
+            status: Constant.upload.image.status.waiting
+          }
+        ];
+        setFiles(temp);
+        const imgBlob = dataURItoBlob(cropped);
+        await uploadAWS(imgBlob, temp.length - 1, temp);
+      }
+    };
+
+    const handleUpload = () => {
+      if (allowClick()) {
+        ref.current?.click();
+      }
+    };
+
+    const cropContent = (
+      <>
+        {imageUpload && (
+          <WrapCropImage>
+            <Cropper
+              src={imageUpload}
+              ref={cropperRef}
+              style={{ width: '100%' }}
+              zoomTo={0}
+              initialAspectRatio={1}
+              viewMode={1}
+              background={false}
+              checkOrientation={false}
+              responsive={true}
+              crop={onCrop}
+              autoCropArea={1}
+              center={false}
+              guides={true}
+              cropBoxMovable={false}
+              cropBoxResizable={false}
+              dragMode="move"
+            />
+          </WrapCropImage>
+        )}
+      </>
+    );
+
+    const cropFooter = (
+      <>
+        {imageUpload ? (
+          <WrapperButton>
+            <Button variant={ButtonVariant.outline} onClick={rotateClick}>
+              <img alt="" src="/icons/lineal-primary.svg" />
+              <span>Xoay hình</span>
+            </Button>
+            <Button
+              variant={ButtonVariant.solidBlue}
+              onClick={handleSaveUpload}
+            >
+              <span>Lưu</span>
+            </Button>
+          </WrapperButton>
+        ) : (
+          <Button variant={ButtonVariant.solidBlue} onClick={handleUpload}>
+            <span>Tải ảnh lên</span>
+          </Button>
+        )}
+      </>
+    );
+
     return (
-      <Wrapper style={wrapperStyle} {...getRootProps()}>
-        {children}
-        <input {...getInputProps()} ref={ref} />
-      </Wrapper>
+      <>
+        <Wrapper style={wrapperStyle}>{children}</Wrapper>
+
+        <div {...getRootProps()}>
+          <input {...getInputProps()} ref={ref} />
+        </div>
+
+        {modalUpload && (
+          <>
+            <Popup
+              headerConfig={{
+                title: 'Chọn ảnh đại diện',
+                hasBack: false,
+                onBack: closeModal,
+                hasClose: true
+              }}
+              isSubModal
+              onClose={closeModal}
+              type={PopupType.center}
+              open
+              width={'450px'}
+              scrollBody={true}
+              body={cropContent}
+              footer={cropFooter}
+              scrollConfig={{ scrollable: scrollBodyToMiddle, offset: 210 }}
+            />
+          </>
+        )}
+      </>
     );
   }
 });
@@ -142,5 +247,7 @@ UploadBase.displayName = 'UploadBase';
 
 UploadBase.defaultProps = {
   files: [],
-  setFiles: () => void 0
+  setFiles: () => void 0,
+  handleModalUpload: () => void 0,
+  allowClick: () => true
 };

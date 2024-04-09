@@ -7,10 +7,12 @@ import {
 import { manageServices } from '@/services/manage-services';
 import Pagination from '@/components/common/pagination';
 import {
+  ConfirmBox,
   ManageListingNotFound,
   PopupDescribe,
   PopupHistory,
   PopupPushAuto,
+  PopupServiceHistory,
   PopupSucceed
 } from '../style';
 import { Constant } from '@/resources';
@@ -31,18 +33,24 @@ const ManageListingListPC = ({
   activeHistory,
   setActiveHistory,
   selectedClassified,
-  setSelectedClassified
+  setSelectedClassified,
+  activeServiceHistory,
+  setActiveServiceHistory,
+  isOpenConfirmBox,
+  setIsOpenConfirmBox,
+  infoConfirmBox,
+  setInfoConfirmBox,
+  loading
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
-  const [totalApplied, setTotalApplied] = useState([]);
   const [dataTracking, setDataTracking] = useState({});
+  const [activeTab, setActiveTab] = useState('waiting_push');
 
   useEffect(() => {
     if (classifieds.length > 0) {
       let list = [];
       classifieds.forEach(item => list.push(item.id));
       getClassifiedsTracking(list);
-      getTotalApplied(list);
     }
   }, [classifieds]);
 
@@ -53,14 +61,6 @@ const ManageListingListPC = ({
 
     if (resp.success) {
       setClassifiedTracking(resp.data);
-    }
-  };
-
-  const getTotalApplied = async list => {
-    const resp = await manageServices.getTotalApplied({ ids: list });
-
-    if (resp.success) {
-      setTotalApplied(resp.data);
     }
   };
 
@@ -114,11 +114,11 @@ const ManageListingListPC = ({
           }
           count++;
         }
-      }, 5000);
+      }, Constant.trackingIntervals);
     }, 3000);
   };
 
-  if (classifieds.length == 0) {
+  if (!loading && classifieds.length == 0) {
     return <ManageListingNotFound minHeight="559px" />;
   }
 
@@ -131,20 +131,18 @@ const ManageListingListPC = ({
             classifiedTracking={classifiedTracking.find(
               e => e.classified_id === classified.id
             )}
-            totalApplied={totalApplied.find(
-              e => e.classified_id === classified.id
-            )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
             setActivePushAuto={setActivePushAuto}
             setActiveDescribe={setActiveDescribe}
             setSelectedClassified={setSelectedClassified}
             setDataDescribe={setDataDescribe}
-            isBuySucceed={isBuySucceed}
-            setIsBuySucceed={setIsBuySucceed}
             dataTracking={dataTracking}
             updateDataTracking={updateDataTracking}
             setActiveHistory={setActiveHistory}
+            setActiveServiceHistory={setActiveServiceHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
           />
         ))}
 
@@ -163,6 +161,7 @@ const ManageListingListPC = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -174,6 +173,7 @@ const ManageListingListPC = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -190,6 +190,26 @@ const ManageListingListPC = ({
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={selectedClassified}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+        />
+      )}
+
+      {activeServiceHistory && (
+        <PopupServiceHistory
+          open={activeServiceHistory}
+          setOpen={setActiveServiceHistory}
+          classified={selectedClassified}
+        />
+      )}
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
         />
       )}
     </ManageListingListPCContainer>

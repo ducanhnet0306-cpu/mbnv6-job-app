@@ -6,6 +6,7 @@ import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import { jobseekerServices } from '@/services';
 import { UploadBase } from '../../upload-base';
+import { bodyOverflow } from '@/utils/common';
 
 export const UploadAvatarJobseeker = props => {
   const { fileUrl, reloadJobseeker, jobseeker } = props;
@@ -63,6 +64,7 @@ export const UploadAvatarJobseeker = props => {
         disableBtn={disabled}
         setDisableBtn={setDisabled}
         jobseeker={jobseeker}
+        fileUrl={fileUrl}
       />
     </InputWrapper>
   );
@@ -92,24 +94,58 @@ const ImageWrapper = styled.div`
 `;
 
 const UploadAvatar = props => {
-  const { setFiles, file, jobseeker } = props;
+  const { setFiles, file, jobseeker, fileUrl } = props;
 
   const uploadRef = useRef();
+  const [modalCropAvatar, setModalCropAvatar] = useState(false);
 
-  const handleEditImage = (item, e) => {
-    e.stopPropagation();
+  useEffect(() => {
+    if (!modalCropAvatar) {
+      if (uploadRef.current) {
+        uploadRef.current.value = '';
+      }
+    }
+  }, [modalCropAvatar]);
 
+  useEffect(() => {
+    if (modalCropAvatar) {
+      bodyOverflow(true);
+
+      return () => bodyOverflow(false);
+    }
+  }, [modalCropAvatar]);
+
+  const recordDefinition = () => {
     if (
       jobseeker.process_state === Constant.reviewStatus.rejected ||
       jobseeker.process_state == Constant.reviewStatus.waiting
     ) {
+      return false;
+    } else {
+      return true;
+    }
+  };
+
+  const handleEditImage = (item, e) => {
+    e.stopPropagation();
+
+    if (recordDefinition()) {
+      handleModalUpload();
+    } else {
       const msg =
         'Vui lòng vào Sửa hồ sơ để cập nhật thông tin khi hồ sơ vi phạm hoặc đang chờ xét duyệt';
       toast.warn(msg);
-      return;
     }
+  };
 
-    uploadRef.current?.click();
+  const handleModalUpload = () => {
+    setModalCropAvatar(!modalCropAvatar);
+  };
+
+  const onClickUploadWrapper = e => {
+    // Parent component này có onClick để mở form Xem hồ sơ, cần chặn onClick
+    // ở popup crop/upload.
+    e.stopPropagation();
   };
 
   return (
@@ -123,14 +159,20 @@ const UploadAvatar = props => {
           </ImageWrapper>
         )}
 
-        <UploadBase
-          maxFiles={1}
-          ref={uploadRef}
-          wrapper={ImageUploadedBlock}
-          wrapperStyle={{ display: 'none' }}
-          files={file ? [file] : []}
-          setFiles={setFiles}
-        ></UploadBase>
+        <div onClick={onClickUploadWrapper}>
+          <UploadBase
+            maxFiles={1}
+            ref={uploadRef}
+            wrapper={ImageUploadedBlock}
+            wrapperStyle={{ display: 'none' }}
+            files={file ? [file] : []}
+            setFiles={setFiles}
+            modalUpload={modalCropAvatar}
+            handleModalUpload={handleModalUpload}
+            fileUrl={fileUrl}
+            allowClick={recordDefinition}
+          />
+        </div>
       </UploadImageWrapper>
     </>
   );

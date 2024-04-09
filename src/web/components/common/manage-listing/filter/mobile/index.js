@@ -23,9 +23,7 @@ const ManageListingFilterMobile = ({
   params,
   setParams,
   pagination,
-  setPagination,
-  keyWord,
-  setKeyWord
+  setPagination
 }) => {
   return (
     <ManageListingFilterContainerMobile>
@@ -40,7 +38,7 @@ const ManageListingFilterMobile = ({
           setPagination={setPagination}
         />
 
-        <InputFilter minWidth={164} keyWord={keyWord} setKeyWord={setKeyWord} />
+        <InputFilter minWidth={164} params={params} setParams={setParams} />
       </FilterInputs>
 
       <FilterTabsMobile>

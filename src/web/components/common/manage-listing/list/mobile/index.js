@@ -7,10 +7,12 @@ import {
 } from './style';
 import Pagination from '@/components/common/pagination';
 import {
+  ConfirmBox,
   ManageListingNotFound,
   PopupDescribe,
   PopupHistory,
   PopupPushAuto,
+  PopupServiceHistory,
   PopupSucceed
 } from '../style';
 import { Constant } from '@/resources';
@@ -31,18 +33,23 @@ const ManageListingListMobile = ({
   activeHistory,
   setActiveHistory,
   selectedClassified,
-  setSelectedClassified
+  setSelectedClassified,
+  activeServiceHistory,
+  setActiveServiceHistory,
+  isOpenConfirmBox,
+  setIsOpenConfirmBox,
+  infoConfirmBox,
+  setInfoConfirmBox
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
-  const [totalApplied, setTotalApplied] = useState([]);
+  const [activeTab, setActiveTab] = useState('waiting_push');
 
   useEffect(() => {
     if (classifieds.length > 0) {
       let list = [];
       classifieds.forEach(item => list.push(item.id));
       getClassifiedsTracking(list);
-      getTotalApplied(list);
     }
   }, [classifieds]);
 
@@ -53,14 +60,6 @@ const ManageListingListMobile = ({
 
     if (resp.success) {
       setClassifiedTracking(resp.data);
-    }
-  };
-
-  const getTotalApplied = async list => {
-    const resp = await manageServices.getTotalApplied({ ids: list });
-
-    if (resp.success) {
-      setTotalApplied(resp.data);
     }
   };
 
@@ -114,7 +113,7 @@ const ManageListingListMobile = ({
           }
           count++;
         }
-      }, 5000);
+      }, Constant.trackingIntervals);
     }, 3000);
   };
 
@@ -131,20 +130,18 @@ const ManageListingListMobile = ({
             classifiedTracking={classifiedTracking.find(
               e => e.classified_id === classified.id
             )}
-            totalApplied={totalApplied.find(
-              e => e.classified_id === classified.id
-            )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
             setActivePushAuto={setActivePushAuto}
             setActiveDescribe={setActiveDescribe}
             setSelectedClassified={setSelectedClassified}
             setDataDescribe={setDataDescribe}
-            isBuySucceed={isBuySucceed}
-            setIsBuySucceed={setIsBuySucceed}
             dataTracking={dataTracking}
             updateDataTracking={updateDataTracking}
             setActiveHistory={setActiveHistory}
+            setActiveServiceHistory={setActiveServiceHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
           />
         ))}
 
@@ -163,6 +160,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -174,6 +172,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setActiveTab={setActiveTab}
         />
       )}
 
@@ -190,6 +189,26 @@ const ManageListingListMobile = ({
           open={activeHistory}
           setOpen={setActiveHistory}
           classified={selectedClassified}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+        />
+      )}
+
+      {activeServiceHistory && (
+        <PopupServiceHistory
+          open={activeServiceHistory}
+          setOpen={setActiveServiceHistory}
+          classified={selectedClassified}
+        />
+      )}
+
+      {isOpenConfirmBox && (
+        <ConfirmBox
+          isOpenConfirmBox={isOpenConfirmBox}
+          setIsOpenConfirmBox={setIsOpenConfirmBox}
+          image={infoConfirmBox.image}
+          title={infoConfirmBox.title}
+          onConfirm={infoConfirmBox.onConfirm}
         />
       )}
     </ManageListingListMobileContainer>

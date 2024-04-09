@@ -47,10 +47,6 @@ const getPages = page => {
   return arr;
 };
 
-const convertURLtoID = url => {
-  return url.replace(/[^a-zA-Z0-9]/g, '');
-};
-
 const CandidatesListing = props => {
   const router = useRouter();
   const {
@@ -178,8 +174,9 @@ const CandidatesListing = props => {
   };
 
   const getJobseekersAtPage = async (pages, data) => {
-    let newItems = [];
+    const items = [];
     let total = 0;
+    const similars = [];
 
     for (const page of pages) {
       let resp = await jobseekerServices.getJobSeekers({
@@ -189,12 +186,15 @@ const CandidatesListing = props => {
       });
 
       if (resp.success) {
-        newItems = newItems.concat(resp.data.items);
+        items.push(...resp.data.items);
+        if (resp.data.similars) {
+          similars.push(...resp.data.similars);
+        }
         total = resp.data.total;
       }
     }
 
-    const results = { total, items: newItems };
+    const results = { total, items, similars };
     setJobSeekers(results);
   };
 
