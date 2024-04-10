@@ -357,7 +357,6 @@ export const AvatarBackground = styled.div`
 `;
 
 export const CandidateInfo = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
