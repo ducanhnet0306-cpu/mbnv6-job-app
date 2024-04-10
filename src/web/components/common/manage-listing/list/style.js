@@ -1501,17 +1501,22 @@ export const PopupPushAuto = ({
   const getAvailableUpTimes = (startHour, endHour, upAt) => {
     const times = [];
 
-    for (const hour of upOptions) {
-      if (startHour < hour - 1 && hour < endHour && upAt < hour - 1) {
-        times.push(hour);
+    for (const upOption of upOptions) {
+      if (
+        startHour < upOption.start &&
+        upOption.end < endHour &&
+        upAt < upOption.start
+      ) {
+        const r = getRandomInt(upOption.end + 1, upOption.start + 1);
+        times.push(r);
       }
     }
 
     return times;
   };
 
-  function getRandomInt(max) {
-    return Math.floor(Math.random() * max);
+  function getRandomInt(max, min = 0) {
+    return Math.floor(Math.random() * (max - min) + min);
   }
 
   const generateUpTimePerDay = (upCount, availableTimes) => {
@@ -1552,7 +1557,12 @@ export const PopupPushAuto = ({
         availableTimes = getAvailableUpTimes(upAt, 24, upAt);
       } else {
         // Các ngày còn lại đc phép up tối đa khung giờ.
-        availableTimes = [...upOptions];
+        let t = [];
+        for (const upOption of upOptions) {
+          const r = getRandomInt(upOption.end + 1, upOption.start + 1);
+          t.push(r);
+        }
+        availableTimes = [...t];
       }
 
       upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes));
@@ -1579,7 +1589,7 @@ export const PopupPushAuto = ({
   const getUpOptions = () => {
     if (option) {
       const arr = [];
-      option.up_options?.map(e => arr.push(e.id));
+      option.up_options?.map(e => arr.push(e));
       setUpOptions(arr);
     }
   };
