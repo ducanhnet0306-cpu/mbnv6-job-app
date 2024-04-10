@@ -135,7 +135,7 @@ export const getClassifiedProperties = (src, remove) => {
     'category_id',
     'subcategory_id',
     'district_id',
-    'job_type',
+    'job_types',
     'price',
     'offset'
   ];
