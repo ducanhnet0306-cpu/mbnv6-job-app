@@ -108,16 +108,17 @@ export const ProfileInfo = styled.div`
 export const BadgeWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
-  column-gap: 16px;
-  row-gap: 8px;
+  gap: 16px;
 
   .satisfied-wrapper {
     width: ${props => (!props.hasProgressBar ? 'fit-content' : '100%')};
     max-width: 328px;
+    display: ${props => props.isShowStatus && 'none'};
   }
 
   ${device.down.lg`
     flex-direction: column;
+    gap: 8px;
   `}
 `;
 

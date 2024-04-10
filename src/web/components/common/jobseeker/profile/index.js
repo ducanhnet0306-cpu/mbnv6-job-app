@@ -152,7 +152,10 @@ const JobseekerProfile = ({
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
   const onChangePublish = e => {
-    if (jobseeker.allow_apply === false) {
+    if (
+      jobseeker.process_state === Constant.reviewStatus.waiting ||
+      jobseeker.process_state === Constant.reviewStatus.rejected
+    ) {
       setOpenWarning(true);
     } else {
       onToggleStatus();
@@ -178,7 +181,12 @@ const JobseekerProfile = ({
                 <h3 className="full-name">{jobseeker.full_name}</h3>
                 <BadgeWrapper
                   hasProgressBar={
-                    !jobseeker.is_satisfied && jobseeker.allow_apply
+                    !jobseeker.is_satisfied &&
+                    jobseeker.process_state === Constant.reviewStatus.waiting
+                  }
+                  isShowStatus={
+                    jobseeker.process_state === Constant.reviewStatus.waiting &&
+                    jobseeker.is_satisfied
                   }
                 >
                   <div className="satisfied-wrapper">
