@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const CategoryWrapper = styled.div`
@@ -31,6 +31,13 @@ export const CardCategory = styled.div`
   ${device.down.md`
     width: 100%;
   `}
+  ${({ hover }) =>
+    hover &&
+    css`
+      &:hover {
+        box-shadow: 0px 1px 8px 0px #262de652;
+      }
+    `}
 `;
 
 export const CategoryTitle = styled.h3`

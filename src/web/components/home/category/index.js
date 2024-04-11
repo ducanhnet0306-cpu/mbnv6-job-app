@@ -59,6 +59,7 @@ const Category = () => {
         <CategoryContent>
           <CardCategory
             onClick={() => onClickCard(Resources.pages.manageListing, true)}
+            hover={!isMobile ? 'hover' : null}
           >
             <CardCategoryImage>
               <img src="/images/classified.png" alt="" />
@@ -73,7 +74,10 @@ const Category = () => {
             </CardCategoryContent>
           </CardCategory>
 
-          <CardCategory onClick={() => onClickCard(Resources.pages.candidates)}>
+          <CardCategory
+            onClick={() => onClickCard(Resources.pages.candidates)}
+            hover={!isMobile ? 'hover' : null}
+          >
             <CardCategoryImage>
               <img src="/images/find-jobseeker.png" alt="" />
             </CardCategoryImage>
@@ -89,6 +93,7 @@ const Category = () => {
 
           <CardCategory
             onClick={() => onClickCard(Resources.pages.appliedCandidates, true)}
+            hover={!isMobile ? 'hover' : null}
           >
             <CardCategoryImage>
               <img src="/images/manage-jobseeker.png" alt="" />
