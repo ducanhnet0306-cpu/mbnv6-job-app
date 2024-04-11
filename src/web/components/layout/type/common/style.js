@@ -17,6 +17,7 @@ const ButtonWrapper = styled.div`
   width: fit-content;
   text-decoration: underline;
   text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
   color: ${props => props.color};
   font-family: Arial;
   font-size: 15px;
