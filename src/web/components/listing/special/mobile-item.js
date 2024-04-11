@@ -107,6 +107,7 @@ const Company = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
+  font-family: system-ui;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;

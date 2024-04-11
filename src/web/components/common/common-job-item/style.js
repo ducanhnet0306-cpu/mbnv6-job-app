@@ -112,6 +112,7 @@ export const RecruiterName = styled.div`
   }
 
   span {
+    font-family: system-ui;
     font-size: 12px;
     line-height: 18px;
     color: #212325;

@@ -230,6 +230,7 @@ const JobCompany = styled.div`
   }
 
   span {
+    font-family: system-ui;
     font-size: 12px;
     font-weight: 500;
     line-height: 18px;
