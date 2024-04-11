@@ -335,10 +335,7 @@ const JobseekerProfile = ({
                 className="close-btn"
                 onClick={() => setOpenWarning(false)}
               />
-              <p>
-                Hồ sơ vi phạm sẽ không thể bật trạng thái tìm việc, vui lòng
-                chỉnh sửa hồ sơ
-              </p>
+              <p>Không thể bật trạng thái tìm việc khi hồ sơ chưa được duyệt</p>
               <Button
                 variant={ButtonVariant.solidBlue}
                 onClick={() => {
