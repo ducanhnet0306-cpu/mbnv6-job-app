@@ -31,13 +31,11 @@ export const CardCategory = styled.div`
   ${device.down.md`
     width: 100%;
   `}
-  ${({ hover }) =>
-    hover &&
-    css`
-      &:hover {
+  ${device.up.lg`
+   &:hover {
         box-shadow: 0px 1px 8px 0px #262de652;
       }
-    `}
+  `}
 `;
 
 export const CategoryTitle = styled.h3`
