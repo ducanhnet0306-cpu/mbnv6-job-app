@@ -23,7 +23,6 @@ export const Resources = {
     rootUrl: rootUrl
   },
   pages: {
-    classified: `/rao-vat`,
     candidates: '/candidates',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',

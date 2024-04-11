@@ -192,7 +192,7 @@ Detail.getInitialProps = async ({ res, query }) => {
 
   // Classified detail.
   const classified_id = getClassifiedId(query.id);
-  let redirectUrl = `${Resources.pages.classified}#classified_id=${classified_id}`;
+  let redirectUrl = `${Resources.pages.listing}`;
 
   const resp = await classifiedServices.getDetail({ id: classified_id });
   if (resp.success) {
