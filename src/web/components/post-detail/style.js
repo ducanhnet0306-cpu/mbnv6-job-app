@@ -772,3 +772,24 @@ export const NoteService = styled.div`
     border-radius: 8px;
   `}
 `;
+
+export const NameWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+export const BadgeLoyal = styled.div`
+  width: fit-content;
+  background-color: #46cbe9;
+  padding: 3px 12px;
+  border-radius: 8px;
+
+  .loyal {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #ffffff !important;
+  }
+`;
