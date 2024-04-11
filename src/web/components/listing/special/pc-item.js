@@ -194,9 +194,9 @@ const Company = styled.div`
   gap: 8px;
   align-items: center;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 18px;
-  color: var(--gray70);
+  color: #212325;
   height: 32px;
 
   img {

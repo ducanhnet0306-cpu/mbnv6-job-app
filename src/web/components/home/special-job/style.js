@@ -231,9 +231,9 @@ const JobCompany = styled.div`
 
   span {
     font-size: 12px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 18px;
-    color: #64646d;
+    color: #212325;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;

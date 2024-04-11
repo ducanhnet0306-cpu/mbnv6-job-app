@@ -30,9 +30,9 @@ export const DetailCompany = styled.div`
 
   span.company-name {
     font-size: 12px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 18px;
-    color: var(--gray70);
+    color: #212325;
   }
 `;
 
