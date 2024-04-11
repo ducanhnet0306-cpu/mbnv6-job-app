@@ -38,6 +38,7 @@ import { Constant } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
+import { ParameterIcon } from '../modal-detail/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -292,6 +293,7 @@ export const SidebarDetail = ({
               <ParameterList>
                 {leftParams?.map((item, index) => (
                   <ParameterItem key={index}>
+                    <ParameterIcon position={item.pos} />
                     <span className="label">{item.label}</span>
                     <span className="value">{item.value}</span>
                   </ParameterItem>
@@ -301,6 +303,7 @@ export const SidebarDetail = ({
               <ParameterList>
                 {rightParams?.map((item, index) => (
                   <ParameterItem key={index}>
+                    <ParameterIcon position={item.pos} />
                     <span className="label">{item.label}</span>
                     <span className="value">{item.value}</span>
                   </ParameterItem>
@@ -356,7 +359,7 @@ export const SidebarDetail = ({
             </>
           )}
 
-          <ButtonWrapper>
+          {/* <ButtonWrapper>
             <Button onClick={onLike} mobileSize="medium">
               <img alt="save" src="/icons/favorite.svg" />
               <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
@@ -366,7 +369,7 @@ export const SidebarDetail = ({
               <img alt="report" src="/icons/report.svg" />
               <span>Báo vi phạm</span>
             </Button>
-          </ButtonWrapper>
+          </ButtonWrapper> */}
         </DetailBodyMain>
       </DetailBody>
     </SidebarDetailWrapper>
