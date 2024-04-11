@@ -2560,9 +2560,7 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
         </ClassifiedPerformanceBox>
         <ClassifiedPerformanceBox>
           <span className="title">Lượt ứng tuyển</span>
-          <span className="content">
-            {totalApplied?.apply_total ? totalApplied.apply_total : 0}
-          </span>
+          <span className="content">{totalApplied || 0}</span>
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>
 
