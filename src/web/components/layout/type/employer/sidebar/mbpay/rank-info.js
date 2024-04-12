@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  PayRankItems,
-  PayRankMore,
-  RankPoint,
-  SidebarPay,
-  TypeRankInfo
-} from '../style';
+import { PayRankItems, PayRankMore, SidebarPay, TypeRankInfo } from '../style';
 import { Resources } from '@/resources';
 import { useAppContext } from '@/context';
-import { RankInfo, numberWithDots } from '@/utils/common';
+import { RankInfo } from '@/utils/common';
 
 const MBPayRankInfo = () => {
   const {
@@ -42,12 +36,6 @@ const MBPayRankInfo = () => {
               <img src={currentRank.imgSrc} alt="rank" />
             </div>
           </TypeRankInfo>
-        )}
-
-        {loyalty && (
-          <RankPoint>
-            {numberWithDots(loyalty.points?.points || 0)} điểm
-          </RankPoint>
         )}
       </div>
     </SidebarPay>

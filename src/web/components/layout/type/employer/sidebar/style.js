@@ -222,10 +222,3 @@ export const PayRankMore = styled.div`
     line-height: 18px;
   }
 `;
-
-export const RankPoint = styled.div`
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 20px;
-  color: #000;
-`;

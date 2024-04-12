@@ -1,6 +1,6 @@
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
-import { RankInfo, numberWithDots } from '@/utils/common';
+import { RankInfo } from '@/utils/common';
 import styled from 'styled-components';
 
 export const EmployerWrapper = styled.div`
@@ -337,13 +337,6 @@ const PayRankMore = styled.div`
   }
 `;
 
-const Point = styled.div`
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 20px;
-  color: #000;
-`;
-
 export const EmployerRankInfo = () => {
   const {
     state: {
@@ -370,10 +363,6 @@ export const EmployerRankInfo = () => {
               <img src={currentRank.imgSrc} alt="rank" />
             </div>
           </TypeRankInfo>
-        )}
-
-        {loyalty && (
-          <Point>{numberWithDots(loyalty.points?.points || 0)} điểm</Point>
         )}
 
         <PayRankMore>
