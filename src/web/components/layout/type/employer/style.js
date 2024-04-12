@@ -31,6 +31,10 @@ export const SidebarWrapper = styled.div`
 export const LayoutContent = styled.div`
   width: 100%;
   display: flex;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 export const MainContent = styled.div`
