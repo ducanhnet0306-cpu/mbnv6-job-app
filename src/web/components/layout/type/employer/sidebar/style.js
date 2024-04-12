@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const SidebarWrapper = styled.div`
   ${device.down.lg`
@@ -143,5 +143,87 @@ export const WelcomeContent = styled.div`
     font-weight: 700;
     line-height: 21px;
     color: #000;
+  }
+`;
+
+export const SidebarPay = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: ${props => (props.ismobile ? '0px' : '0 16px')};
+  gap: 8px;
+  .content-rank {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+`;
+
+export const PayRankItems = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  p {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    color: #000000;
+  }
+  ${({ ismobile }) =>
+    ismobile &&
+    css`
+      p {
+        color: #64646d;
+      }
+    `}
+`;
+
+export const TypeRankInfo = styled.div`
+  background: ${props => props.backgroundColor};
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  width: fit-content;
+  height: 24px;
+  img {
+    object-fit: cover;
+    width: auto;
+    height: auto;
+  }
+  .logo-container,
+  .line {
+    position: absolute;
+    height: 100%;
+  }
+  .logo-container {
+    width: 54px;
+    background: #1d1f2d;
+    padding: 4px 9px 6px 4px;
+    clip-path: polygon(0 0, 100% 0%, 82% 100%, 0% 100%);
+  }
+  .line {
+    width: 57px;
+    background-color: ${props => props.backgroundLine};
+    clip-path: polygon(0 0, 100% 0%, 85% 100%, 0% 100%);
+  }
+  .text-image {
+    padding: 0 8px 0 61px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+`;
+
+export const PayRankMore = styled.div`
+  display: flex;
+  align-items: ${props => (props.ismobile ? 'flex-end' : 'flex-start')};
+  span {
+    color: #000000;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: underline;
+    font-weight: 400;
+    line-height: 18px;
   }
 `;

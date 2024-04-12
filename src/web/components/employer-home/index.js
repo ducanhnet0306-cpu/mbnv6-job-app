@@ -26,10 +26,11 @@ import {
   toastUnimplementFeature
 } from '@/utils/common';
 import { Constant, Resources } from '@/resources';
-import { jobServices, userServices } from '@/services';
+import { jobServices, userServices, walletServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { PageLoader, SplitLine } from '../common';
 import { storage } from '@/browser/storage';
+import WrapperSidebarPay from '../layout/type/employer/sidebar/mbpay/rank-info';
 
 const UtilityConfig = {
   candidates: { bgImg: '/images/menus/candidates.png' },
@@ -52,6 +53,7 @@ const EmployerHome = ({ menuConfig }) => {
   } = useAppContext();
 
   const [loading, setLoading] = useState(true);
+  const [loyalty, setLoyalty] = useState({});
 
   useEffect(() => {
     // Nếu có key (login key) cần chờ valid token xong mới check redirect.
@@ -77,6 +79,12 @@ const EmployerHome = ({ menuConfig }) => {
   useEffect(() => {
     if (authorized) {
       getUnreads();
+    }
+  }, [authorized]);
+
+  useEffect(() => {
+    if (authorized) {
+      getLoyalty();
     }
   }, [authorized]);
 
@@ -146,6 +154,13 @@ const EmployerHome = ({ menuConfig }) => {
       }
 
       router.push(item.url);
+    }
+  };
+
+  const getLoyalty = async () => {
+    const resp = await walletServices.getLoyalty();
+    if (resp.success) {
+      setLoyalty(resp.data);
     }
   };
 
@@ -228,7 +243,7 @@ const EmployerHome = ({ menuConfig }) => {
 
   const renderMBPay = () => (
     <MBPayWrapper>
-      <h3 className="title">Ví Pay+</h3>
+      <WrapperSidebarPay loyalty={loyalty} />
       {authorized ? (
         <MBPayContent>
           <MBPayBalance>
