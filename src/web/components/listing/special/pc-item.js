@@ -202,6 +202,7 @@ const Company = styled.div`
 
   img {
     border: solid 1px #ecedef;
+    border-radius: 50%;
   }
 
   span {
