@@ -6,7 +6,7 @@ import {
 } from '../style';
 import styled from 'styled-components';
 import { numberWithDots } from '@/utils/common';
-import WrapperSidebarPay from './rank-info';
+import MBPayRankInfo from './rank-info';
 
 const MBPayContent = styled.div`
   display: flex;
@@ -39,16 +39,10 @@ const LineDash = styled.div`
   border: 1px dashed #dadcdf;
 `;
 
-const MBPayWallet = ({
-  data,
-  account,
-  authorized,
-  onClickMenuItem,
-  loyalty
-}) => {
+const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
   return (
     <SidebarItemsWrapper>
-      <WrapperSidebarPay loyalty={loyalty} />
+      <MBPayRankInfo />
       {authorized && (
         <MBPayContent>
           <MBPayBalance>

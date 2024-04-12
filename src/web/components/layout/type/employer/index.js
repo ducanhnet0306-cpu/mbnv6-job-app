@@ -23,8 +23,6 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
     dispatch
   } = useAppContext();
 
-  const [loyalty, setLoyalty] = useState({});
-
   useEffect(() => {
     dispatch({
       type: userAction.AUTH_TYPE,
@@ -35,11 +33,6 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   useEffect(() => {
     if (authorized) {
       getAccount();
-    }
-  }, [authorized]);
-
-  useEffect(() => {
-    if (authorized) {
       getLoyalty();
     }
   }, [authorized]);
@@ -62,7 +55,10 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   const getLoyalty = async () => {
     const resp = await walletServices.getLoyalty();
     if (resp.success) {
-      setLoyalty(resp.data);
+      dispatch({
+        type: userAction.SET_LOYALTY,
+        payload: { loyalty: resp.data }
+      });
     }
   };
 
@@ -78,7 +74,6 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
                 menuConfig={menuConfig}
                 authorized={authorized}
                 account={account}
-                loyalty={loyalty}
               />
             </SidebarWrapper>
           )}

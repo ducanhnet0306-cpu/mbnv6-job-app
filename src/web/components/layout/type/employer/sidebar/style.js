@@ -150,12 +150,14 @@ export const SidebarPay = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: ${props => (props.ismobile ? '0px' : '0 16px')};
+  padding: 0 16px;
   gap: 8px;
+
   .content-rank {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
   }
 `;
 
@@ -170,13 +172,6 @@ export const PayRankItems = styled.div`
     line-height: 22.5px;
     color: #000000;
   }
-  ${({ ismobile }) =>
-    ismobile &&
-    css`
-      p {
-        color: #64646d;
-      }
-    `}
 `;
 
 export const TypeRankInfo = styled.div`
@@ -217,8 +212,8 @@ export const TypeRankInfo = styled.div`
 
 export const PayRankMore = styled.div`
   display: flex;
-  align-items: ${props => (props.ismobile ? 'flex-end' : 'flex-start')};
-  span {
+
+  a {
     color: #000000;
     cursor: pointer;
     font-size: 12px;
@@ -226,4 +221,11 @@ export const PayRankMore = styled.div`
     font-weight: 400;
     line-height: 18px;
   }
+`;
+
+export const RankPoint = styled.div`
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #000;
 `;
