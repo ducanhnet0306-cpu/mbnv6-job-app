@@ -7,7 +7,8 @@ import {
   formatDate,
   getCandidateLocationDetail,
   getCandidatesLocation,
-  getCoverBackgroundColor
+  getCoverBackgroundColor,
+  readSalary
 } from '@/utils/common';
 import { Fragment, useState } from 'react';
 import styled, { css } from 'styled-components';
