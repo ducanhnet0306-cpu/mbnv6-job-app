@@ -17,7 +17,14 @@ export const Resources = {
     og_image: staticUrl + '/images/mbn-og-image.png',
     defaultAvatar: staticUrl + '/images/default-avatar.png',
     defaultThumb: '/images/category-2.png',
-    defaultCompany: '/icons/default-company.svg'
+    defaultCompany: '/icons/default-company.svg',
+    mbpayLogo: '/images/mbpay/mbpay-logo-text.svg',
+    loyalRankTextNormal: '/images/mbpay/mbpay-normal.svg',
+    loyalRankTextBronze: '/images/mbpay/mbpay-bronze.svg',
+    loyalRankTextSilver: '/images/mbpay/mbpay-silver.svg',
+    loyalRankTextGold: '/images/mbpay/mbpay-gold.svg',
+    loyalRankTextPlatinum: '/images/mbpay/mbpay-platinum.svg',
+    loyalRankTextDiamond: '/images/mbpay/mbpay-diamond.svg'
   },
   url: {
     rootUrl: rootUrl
@@ -50,7 +57,8 @@ export const Resources = {
     addPost: `${MBNUrl}/dang-tin`,
     logout: path =>
       `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`,
-    manageListing: `${MBNUrl}/dashboard/manage-listing`
+    manageListing: `${MBNUrl}/dashboard/manage-listing`,
+    mbpay: `${MBNUrl}/dashboard/mbpay`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

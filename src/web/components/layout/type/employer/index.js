@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   LayoutContent,
   LayoutWrapper,
@@ -11,7 +11,7 @@ import { useAppContext } from '@/context';
 import Sidebar from './sidebar';
 import { Constant } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
-import { userServices } from '@/services';
+import { userServices, walletServices } from '@/services';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
@@ -23,6 +23,8 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
     dispatch
   } = useAppContext();
 
+  const [loyalty, setLoyalty] = useState({});
+
   useEffect(() => {
     dispatch({
       type: userAction.AUTH_TYPE,
@@ -33,6 +35,12 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   useEffect(() => {
     if (authorized) {
       getAccount();
+    }
+  }, [authorized]);
+
+  useEffect(() => {
+    if (authorized) {
+      getLoyalty();
     }
   }, [authorized]);
 
@@ -51,6 +59,13 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
     [config, footer]
   );
 
+  const getLoyalty = async () => {
+    const resp = await walletServices.getLoyalty();
+    if (resp.success) {
+      setLoyalty(resp.data);
+    }
+  };
+
   return (
     <div>
       <LayoutWrapper config={config}>
@@ -63,6 +78,7 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
                 menuConfig={menuConfig}
                 authorized={authorized}
                 account={account}
+                loyalty={loyalty}
               />
             </SidebarWrapper>
           )}

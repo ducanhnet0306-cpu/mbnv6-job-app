@@ -14,7 +14,7 @@ import { Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
 import { useRouter } from 'next/router';
 
-const Sidebar = ({ account, data, authorized, menuConfig }) => {
+const Sidebar = ({ account, data, authorized, menuConfig, loyalty }) => {
   const router = useRouter();
 
   const onClickMenuItem = item => {
@@ -100,6 +100,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
           account={account}
           authorized={authorized}
           onClickMenuItem={onClickMenuItem}
+          loyalty={loyalty}
         />
 
         <Personal
