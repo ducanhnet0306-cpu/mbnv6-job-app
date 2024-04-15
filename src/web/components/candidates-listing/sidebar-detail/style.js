@@ -580,9 +580,24 @@ export const JobStatus = styled.div`
   }
 
   ${device.down.lg`
-  height: 22px;
-  .name {
-    line-height: 18px;
-  }
-`}
+    height: 22px;
+    .name {
+      line-height: 18px;
+    }
+  `}
+`;
+
+export const Loading = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+
+  position: absolute;
+  top: 0;
+  z-index: 10;
+  opacity: 0.3;
+  background-color: #000;
 `;
