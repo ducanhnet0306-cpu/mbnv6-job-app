@@ -1,3 +1,6 @@
+import { useAppContext } from '@/context';
+import { Resources } from '@/resources';
+import { RankInfo } from '@/utils/common';
 import styled from 'styled-components';
 
 export const EmployerWrapper = styled.div`
@@ -256,3 +259,118 @@ export const PersonalMenu = styled.div`
     height: 16px;
   }
 `;
+
+// Rank info. //
+const SidebarPay = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+
+  .content-rank {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+`;
+
+const PayRankItems = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  p {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    color: #64646d;
+  }
+`;
+
+const TypeRankInfo = styled.div`
+  background: ${props => props.backgroundColor};
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  width: fit-content;
+  height: 24px;
+  img {
+    object-fit: cover;
+    width: auto;
+    height: auto;
+  }
+  .logo-container,
+  .line {
+    position: absolute;
+    height: 100%;
+  }
+  .logo-container {
+    width: 54px;
+    background: #1d1f2d;
+    padding: 4px 9px 6px 4px;
+    clip-path: polygon(0 0, 100% 0%, 82% 100%, 0% 100%);
+  }
+  .line {
+    width: 57px;
+    background-color: ${props => props.backgroundLine};
+    clip-path: polygon(0 0, 100% 0%, 85% 100%, 0% 100%);
+  }
+  .text-image {
+    padding: 0 8px 0 61px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+`;
+
+const PayRankMore = styled.div`
+  display: flex;
+
+  a {
+    color: #000000;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: underline;
+    font-weight: 400;
+    line-height: 18px;
+  }
+`;
+
+export const EmployerRankInfo = () => {
+  const {
+    state: {
+      user: { loyalty }
+    }
+  } = useAppContext();
+
+  const currentRank = RankInfo[loyalty?.loyalty_id];
+
+  return (
+    <SidebarPay>
+      <PayRankItems>
+        <p>Ví MBPay</p>
+      </PayRankItems>
+
+      <div className="content-rank">
+        {currentRank && (
+          <TypeRankInfo {...currentRank.style}>
+            <div className="line" />
+            <div className="logo-container">
+              <img src={Resources.images.mbpayLogo} alt="rank-default" />
+            </div>
+            <div className="text-image">
+              <img src={currentRank.imgSrc} alt="rank" />
+            </div>
+          </TypeRankInfo>
+        )}
+
+        <PayRankMore>
+          <a href={Resources.mbnPages.mbpay} target="_blank">
+            Xem chi tiết ví
+          </a>
+        </PayRankMore>
+      </div>
+    </SidebarPay>
+  );
+};

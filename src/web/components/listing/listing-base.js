@@ -28,6 +28,9 @@ import PropTypes from 'prop-types';
 import { Jobseeker } from './jobseeker';
 import { useAppContext } from '@/context';
 import { getSelectJobGA } from '@/utils/ga';
+import { trackingImpression } from '@/utils/listing';
+
+const trackingIds = [];
 
 const propTypes = {
   /** Filter values. */
@@ -135,6 +138,13 @@ const ListingBase = props => {
       page_platform: 'Web',
       page_category: 'Jobs'
     });
+  }, []);
+
+  useEffect(() => {
+    let t = setInterval(() => {
+      trackingImpression(trackingIds);
+    }, 300);
+    return () => clearInterval(t);
   }, []);
 
   useEffect(() => {
@@ -373,6 +383,7 @@ const ListingBase = props => {
               setDetail={setDetail}
               categoryConfig={categoryConfig}
               citiesConfig={citiesConfig}
+              trackingIds={trackingIds}
             />
           </ListingMain>
 

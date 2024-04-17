@@ -53,6 +53,10 @@ export const CandidatesMoreList = styled.div`
   width: 100%;
   justify-content: center;
 
+  ${device.up.lg`
+    margin-top: 16px;
+  `}
+
   ${({ mobile }) =>
     mobile &&
     css`

@@ -44,6 +44,7 @@ export const MenuWrapper = styled.div`
   justify-content: flex-end;
   padding: 0;
   margin: 0;
+  height: 40px;
 
   ${device.down.lg`
     display: none;
@@ -53,7 +54,8 @@ export const MenuWrapper = styled.div`
 
 export const ButtonWrapper = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 16px;
+  height: 100%;
 `;
 
 export const TopbarWrapper = styled.div`
@@ -93,4 +95,10 @@ export const UserMenuItem = styled.div`
       border-radius: 50%;
     }
   }
+`;
+
+export const LineVertical = styled.div`
+  width: 1px;
+  height: 100%;
+  background-color: ${props => props.color};
 `;

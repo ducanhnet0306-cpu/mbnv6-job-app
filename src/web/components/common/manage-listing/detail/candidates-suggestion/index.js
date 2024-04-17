@@ -60,7 +60,8 @@ const CandidatesSuggestion = ({
     });
   };
 
-  const onHeart = index => {
+  const onHeart = (e, index) => {
+    e.stopPropagation();
     // setHeart({
     //   index,
     //   isHeart: !heart.isHeart
@@ -115,7 +116,9 @@ const CandidatesSuggestion = ({
                 index={index}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
-                onHeart={() => onHeart(index)}
+                onHeart={e => {
+                  onHeart(e, index);
+                }}
                 heart={heart}
                 setCandidateSelected={handelSelect}
               />

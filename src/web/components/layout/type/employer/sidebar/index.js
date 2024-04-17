@@ -2,6 +2,7 @@ import {
   AccountName,
   ButtonClassified,
   LineDot,
+  NameWrapper,
   SidebarFlex,
   SidebarWrapper,
   WelcomeContent
@@ -10,7 +11,7 @@ import Utilities from './utilities';
 import MBPayWallet from './mbpay';
 import Personal from './personal';
 import { Resources } from '@/resources';
-import { MBN_VLN_MAPPINGS } from '@/utils/common';
+import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
 import { useRouter } from 'next/router';
 
 const Sidebar = ({ account, data, authorized, menuConfig }) => {
@@ -46,11 +47,12 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
   };
 
   const onAddPosting = () => {
-    if (authorized) {
-      router.push(Resources.mbnPages.addPost);
-    } else {
-      router.push(Resources.mbnPages.login(router.asPath));
-    }
+    // if (authorized) {
+    //   router.push(Resources.mbnPages.addPost);
+    // } else {
+    //   router.push(Resources.mbnPages.login(router.asPath));
+    // }
+    toastUnimplementFeature();
   };
 
   const avatar = data?.image_url || Resources.images.defaultAvatar;
@@ -61,9 +63,12 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
         {authorized ? (
           <AccountName>
             <img src={avatar} width={40} height={40} alt="" />
-            <span className="full-name">
-              {data?.full_name ? data?.full_name : data?.phone}
-            </span>
+            <NameWrapper>
+              <span className="name-title">Xin chào,</span>
+              <span className="full-name">
+                {data?.full_name ? data?.full_name : data?.phone}
+              </span>
+            </NameWrapper>
           </AccountName>
         ) : (
           <WelcomeContent>

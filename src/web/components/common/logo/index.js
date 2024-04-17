@@ -5,6 +5,7 @@ const LogoWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
+  cursor: pointer;
 
   display: ${props =>
     !props.config
@@ -34,8 +35,8 @@ const LogoWrapper = styled.div`
   }
 `;
 
-export const EmployerLogo = ({ config }) => (
-  <LogoWrapper config={config}>
+export const EmployerLogo = ({ config, onClick }) => (
+  <LogoWrapper config={config} onClick={onClick}>
     <img src="/logo/employer.svg" alt="logo-employer" />
     <span className="title">Dành cho nhà tuyển dụng</span>
   </LogoWrapper>

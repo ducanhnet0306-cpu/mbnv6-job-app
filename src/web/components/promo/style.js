@@ -3,6 +3,7 @@ import styled from 'styled-components';
 export const PromoWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  width: 100%;
 `;
 
 export const PromoHeaderLogoWrapper = styled.div`
@@ -104,6 +105,7 @@ export const PromoContentItem = styled.div`
   border: 2px solid #dadcdf;
   background: #fbfbfd;
   max-width: 350px;
+  cursor: pointer;
 `;
 
 export const PromoContentItemLogo = styled.div`

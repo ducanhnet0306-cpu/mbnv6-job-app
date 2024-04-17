@@ -487,7 +487,7 @@ const RenderExpand = ({
     <MenuItemWrapper width={width} ref={ref} expand={expand}>
       {commands &&
         commands.map(b => (
-          <>
+          <Fragment key={b.code}>
             <MenuItemManageButton
               onClick={() => handleClickButton(b)}
               key={b.code}
@@ -495,7 +495,7 @@ const RenderExpand = ({
               <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
               <span className="title">{b.label}</span>
             </MenuItemManageButton>
-          </>
+          </Fragment>
         ))}
     </MenuItemWrapper>
   );
@@ -1081,23 +1081,13 @@ export const PopupDescribe = ({
   );
 };
 
-const BodySucceedWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 10px 24px 32px 24px;
-`;
-
-const BodySucceedHeaderWrapper = styled.div`
-  display: flex;
-  justify-content: flex-end;
-`;
-
 const BodySucceedContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
   align-items: center;
   justify-content: center;
+  padding: 0 32px;
 `;
 
 const BodySucceedContent = styled.div`
@@ -1130,36 +1120,22 @@ export const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
       <Popup
         open={open}
         closeWhenClickOutside={false}
+        onClose={() => setOpen(false)}
         type={PopupType.center}
         width="360px"
-        height="313px"
+        height="309px"
+        headerConfig={{ hasClose: true }}
         body={
-          <BodySucceedWrapper>
-            <BodySucceedHeaderWrapper>
-              <img
-                src="/icons/x-button.svg"
-                alt=""
-                onClick={() => setOpen(false)}
-                width={20}
-                height={20}
-              />
-            </BodySucceedHeaderWrapper>
+          <BodySucceedContentWrapper>
+            <BodySucceedContent>
+              <img src="/images/payment-success.png" alt="" />
+              <span className="title">Mua đẩy tin thành công</span>
+            </BodySucceedContent>
 
-            <BodySucceedContentWrapper>
-              <BodySucceedContent>
-                <img src="/images/payment-success.png" alt="" />
-                <span className="title">Mua đẩy tin thành công</span>
-              </BodySucceedContent>
-
-              <Button
-                variant={ButtonVariant.solidBlue}
-                style={{ width: '240px' }}
-                onClick={handleClick}
-              >
-                <span>Xem lịch đẩy tin</span>
-              </Button>
-            </BodySucceedContentWrapper>
-          </BodySucceedWrapper>
+            <Button variant={ButtonVariant.solidBlue} onClick={handleClick}>
+              <span>Xem lịch đẩy tin</span>
+            </Button>
+          </BodySucceedContentWrapper>
         }
       />
     </PopupWrapper>
@@ -1226,6 +1202,7 @@ const BodyHistoryContent = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: ${props => props.isPadding && '0 12px'};
 
   span {
     font-family: Arial;
@@ -1501,17 +1478,22 @@ export const PopupPushAuto = ({
   const getAvailableUpTimes = (startHour, endHour, upAt) => {
     const times = [];
 
-    for (const hour of upOptions) {
-      if (startHour < hour - 1 && hour < endHour && upAt < hour - 1) {
-        times.push(hour);
+    for (const upOption of upOptions) {
+      if (
+        startHour < upOption.start &&
+        upOption.end < endHour &&
+        upAt < upOption.start
+      ) {
+        const r = getRandomInt(upOption.end + 1, upOption.start + 1);
+        times.push(r);
       }
     }
 
     return times;
   };
 
-  function getRandomInt(max) {
-    return Math.floor(Math.random() * max);
+  function getRandomInt(max, min = 0) {
+    return Math.floor(Math.random() * (max - min) + min);
   }
 
   const generateUpTimePerDay = (upCount, availableTimes) => {
@@ -1552,7 +1534,12 @@ export const PopupPushAuto = ({
         availableTimes = getAvailableUpTimes(upAt, 24, upAt);
       } else {
         // Các ngày còn lại đc phép up tối đa khung giờ.
-        availableTimes = [...upOptions];
+        let t = [];
+        for (const upOption of upOptions) {
+          const r = getRandomInt(upOption.end + 1, upOption.start + 1);
+          t.push(r);
+        }
+        availableTimes = [...t];
       }
 
       upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes));
@@ -1579,7 +1566,7 @@ export const PopupPushAuto = ({
   const getUpOptions = () => {
     if (option) {
       const arr = [];
-      option.up_options?.map(e => arr.push(e.id));
+      option.up_options?.map(e => arr.push(e));
       setUpOptions(arr);
     }
   };
@@ -1669,7 +1656,7 @@ export const PopupPushAuto = ({
       onClick={buyPushAuto}
       disabled={totalAmount === 0 || loading}
     >
-      <span>Thanh toán {totalAmount > 0 && `${toCommas(totalAmount)} Đ`}</span>
+      <span>Thanh toán {totalAmount > 0 && `${toCommas(totalAmount)}Đ`}</span>
     </Button>
   );
 
@@ -1714,7 +1701,7 @@ export const PopupPushAuto = ({
           closeWhenClickOutside={false}
           type={isMobile ? PopupType.mobileFull : PopupType.center}
           width="480px"
-          height={!isMobile && '540px'}
+          height={!isMobile && '680px'}
           headerConfig={{ title: 'Đẩy tin tự động', hasClose: true }}
           footer={renderFooter()}
           body={
@@ -1770,7 +1757,7 @@ export const PopupPushAuto = ({
             isSubModal={true}
             type={isMobile ? PopupType.mobileFull : PopupType.center}
             width="480px"
-            height={!isMobile && '540px'}
+            height={!isMobile && '680px'}
             headerConfig={{ title: 'Giảm giá đẩy tin', hasClose: true }}
             body={
               <PriceTableWrapper>
@@ -2050,11 +2037,11 @@ const Tooltip = styled.div`
 const TitlePushWrapper = styled.div`
   background-color: #f4f3f6;
   width: 100%;
-  padding: 0 16px;
+  padding: 12px;
   border-radius: 16px;
 
   ul {
-    padding: 12px 20px;
+    padding: 0 0 0 20px;
   }
 
   .underline {
@@ -2371,7 +2358,7 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
             </span>
           </BodyHistoryContent>
           <BodyHistoryExpectedContent>
-            <BodyHistoryContent>
+            <BodyHistoryContent isPadding={true}>
               <span>Thời gian</span>
               <span>Ngày</span>
             </BodyHistoryContent>
@@ -2382,8 +2369,8 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
                   <Fragment key={item}>
                     {upTime.length > 0 && (
                       <>
-                        <LineGrey height="1px" width="calc(100% - 44px)" />
-                        <BodyHistoryContent>
+                        <LineGrey height="1px" />
+                        <BodyHistoryContent isPadding={true}>
                           <span>
                             {getNumber(item - 1)}:{getNumber(getRandomInt(59))}
                           </span>
@@ -2573,9 +2560,7 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
         </ClassifiedPerformanceBox>
         <ClassifiedPerformanceBox>
           <span className="title">Lượt ứng tuyển</span>
-          <span className="content">
-            {totalApplied?.apply_total ? totalApplied.apply_total : 0}
-          </span>
+          <span className="content">{totalApplied || 0}</span>
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>
 

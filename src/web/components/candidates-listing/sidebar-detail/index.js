@@ -7,6 +7,7 @@ import {
   DetailWrapper,
   GoodCandidateBadge,
   JobStatus,
+  Loading,
   LockInput,
   MainInfo
 } from './style';
@@ -41,6 +42,8 @@ const SidebarDetail = ({
   const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [unlocking, setUnlocking] = useState(false);
 
   useEffect(() => {
     if (user_id) {
@@ -49,12 +52,16 @@ const SidebarDetail = ({
   }, [user_id]);
 
   const getDetail = async id => {
+    setLoading(true);
+
     const resp = await jobseekerServices.getDetail({ id });
     if (resp.success) {
       setDetail(resp.data);
     } else {
       toast.error(resp.error.message);
     }
+
+    setLoading(false);
   };
 
   const trackingUnlockCandidate = () => {
@@ -86,6 +93,8 @@ const SidebarDetail = ({
   };
 
   const unlockCandidate = async () => {
+    setUnlocking(true);
+
     const resp = await recruiterServices.unlockCandidate({
       jobseeker_id: detail.user_id
     });
@@ -97,6 +106,8 @@ const SidebarDetail = ({
     } else {
       toast.error(resp.error.message);
     }
+
+    setUnlocking(false);
   };
 
   const trackingViewCandidate = () => {
@@ -150,7 +161,11 @@ const SidebarDetail = ({
           </Button>
         </>
       ) : (
-        <Button variant={ButtonVariant.solidBlue} onClick={onUnlockCandidate}>
+        <Button
+          variant={ButtonVariant.solidBlue}
+          onClick={onUnlockCandidate}
+          disabled={loading || unlocking}
+        >
           <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
           <span>Mở khóa hồ sơ</span>
         </Button>
@@ -172,6 +187,12 @@ const SidebarDetail = ({
   return (
     <>
       <DetailWrapper>
+        {loading && (
+          <Loading>
+            <div className="block-spinner" />
+          </Loading>
+        )}
+
         <ContactBlock>
           <ContactContent>
             <div className="avatar">

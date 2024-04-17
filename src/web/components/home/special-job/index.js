@@ -18,7 +18,13 @@ import { useAppContext } from '@/context';
 const limitMobile = 4;
 const limitPC = 6;
 
-const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
+const SpecialJob = ({
+  data,
+  title,
+  categoryConfig,
+  jobConfig,
+  trackingIds
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -100,6 +106,7 @@ const SpecialJob = ({ data, title, categoryConfig, jobConfig }) => {
                       item={item}
                       onTrackingGA={onTrackingGA}
                       jobConfig={jobConfig}
+                      trackingIds={trackingIds}
                     />
                   ))}
                 </SpecialJobList>

@@ -15,7 +15,8 @@ export const userInitialState = {
   unread: 0,
   authType: Constant.authType.jobseeker,
   account: null,
-  unreadInbox: 0
+  unreadInbox: 0,
+  loyalty: null
 };
 
 function userReducer(state = userInitialState, action) {
@@ -104,6 +105,9 @@ function userReducer(state = userInitialState, action) {
 
     case userAction.SET_UNREAD_INBOX:
       return { ...state, unreadInbox: payload.unread };
+
+    case userAction.SET_LOYALTY:
+      return { ...state, loyalty: payload.loyalty };
 
     default:
       return state;

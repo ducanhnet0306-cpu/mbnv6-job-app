@@ -112,13 +112,15 @@ export const RecruiterName = styled.div`
   }
 
   span {
+    font-family: system-ui;
     font-size: 12px;
     line-height: 18px;
-    color: #64646d;
+    color: #212325;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
     width: 100%;
+    font-weight: 500;
   }
 
   ${device.down.lg`

@@ -6,6 +6,7 @@ const mobileCss = css`
 `;
 export const LayoutWrapper = styled.div`
   display: flex;
+  flex-direction: column;
 
   @media (max-width: ${size.lg}px) {
     ${props =>
@@ -20,6 +21,7 @@ export const SidebarWrapper = styled.div`
   padding: 16px 0;
   width: 232px;
   flex: none;
+  margin-top: 24px;
 
   ${device.down.lg`
     display: none;
@@ -29,7 +31,10 @@ export const SidebarWrapper = styled.div`
 export const LayoutContent = styled.div`
   width: 100%;
   display: flex;
-  flex-direction: column;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 export const MainContent = styled.div`
@@ -40,6 +45,7 @@ export const MainContent = styled.div`
     props.config.desktop.fullWidth &&
     css`
       max-width: 100%;
+      width: 100%;
       margin: 0;
     `}
 
