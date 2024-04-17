@@ -34,7 +34,8 @@ export const Constant = {
     agent_reset_password: 'agent_reset_password',
     hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes',
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
-    logoutMessage: 'logoutMessage'
+    logoutMessage: 'logoutMessage',
+    mbn_cid: 'mbn_cid'
   },
   pagination: {
     dots: '...',

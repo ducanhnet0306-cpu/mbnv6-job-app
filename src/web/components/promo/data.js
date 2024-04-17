@@ -1,24 +1,29 @@
+import { Resources } from '@/resources';
+
 export const promoContentTopData = [
   {
     id: 1,
     title: 'Đăng tin & quản lý tin đăng',
     subTitle:
       'Đăng tin để tiếp cận hơn 3 triệu ứng viên tiềm năng. Xem và thống kê hiệu quả trực quan',
-    icon: '/icons/promo/promo-top-content-1.svg'
+    icon: '/icons/promo/promo-top-content-1.svg',
+    url: Resources.pages.manageListing
   },
   {
     id: 2,
     title: 'Tìm kiếm ứng viên',
     subTitle:
       'Chủ động tìm kiếm ứng viên từ kho hồ sơ với 50.000+ hồ sơ chất lượng cao',
-    icon: '/icons/promo/promo-top-content-2.svg'
+    icon: '/icons/promo/promo-top-content-2.svg',
+    url: Resources.pages.candidates
   },
   {
     id: 3,
     title: 'Quản lý ứng viên',
     subTitle:
       'Xem lại hồ sơ ứng viên đã mua/ứng tuyển. Đặt trạng thái để phân loại hồ sơ',
-    icon: '/icons/promo/promo-top-content-3.svg'
+    icon: '/icons/promo/promo-top-content-3.svg',
+    url: Resources.pages.appliedCandidates
   }
 ];
 

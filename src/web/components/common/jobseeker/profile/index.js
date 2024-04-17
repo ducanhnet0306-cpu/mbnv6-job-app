@@ -30,8 +30,9 @@ import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Popup, { PopupType } from '../../popup';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const Tooltip = styled.div`
   position: absolute;
@@ -67,7 +68,7 @@ const Tooltip = styled.div`
   }
 
   ${device.down.md`
-    display: none;
+    bottom: 32px;
   `}
 `;
 
@@ -104,6 +105,8 @@ const JobseekerProfile = ({
   totalApplied
 }) => {
   const [openWarning, setOpenWarning] = useState(false);
+  const [openTooltip, setOpenTooltip] = useState(true);
+  const ref = useRef();
 
   const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
@@ -113,6 +116,12 @@ const JobseekerProfile = ({
       common: { isMobile }
     }
   } = useAppContext();
+
+  useOnClickOutside(ref, () => {
+    if (openTooltip) {
+      setOpenTooltip(false);
+    }
+  });
 
   const onToggleStatus = async () => {
     const resp = await jobseekerServices.changeStatus({
@@ -143,11 +152,18 @@ const JobseekerProfile = ({
   const missingFieldCount = getMissingFields(jobseeker.missing_fields);
 
   const onChangePublish = e => {
-    if (jobseeker.allow_apply === false) {
+    if (
+      jobseeker.process_state === Constant.reviewStatus.waiting ||
+      jobseeker.process_state === Constant.reviewStatus.rejected
+    ) {
       setOpenWarning(true);
     } else {
       onToggleStatus();
     }
+  };
+
+  const handleClickTooltip = () => {
+    setOpenTooltip(!openTooltip);
   };
 
   return (
@@ -165,7 +181,12 @@ const JobseekerProfile = ({
                 <h3 className="full-name">{jobseeker.full_name}</h3>
                 <BadgeWrapper
                   hasProgressBar={
-                    !jobseeker.is_satisfied && jobseeker.allow_apply
+                    !jobseeker.is_satisfied &&
+                    jobseeker.process_state === Constant.reviewStatus.waiting
+                  }
+                  isShowStatus={
+                    jobseeker.process_state === Constant.reviewStatus.waiting &&
+                    jobseeker.is_satisfied
                   }
                 >
                   <div className="satisfied-wrapper">
@@ -200,6 +221,7 @@ const JobseekerProfile = ({
                       width={20}
                       height={20}
                       alt="note"
+                      onClick={handleClickTooltip}
                     />
                     <span>Bạn đang tìm việc?</span>
                   </div>
@@ -209,9 +231,11 @@ const JobseekerProfile = ({
                     onChange={onChangePublish}
                   />
 
-                  <Tooltip>
-                    <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
-                  </Tooltip>
+                  {openTooltip && (
+                    <Tooltip ref={ref}>
+                      <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
+                    </Tooltip>
+                  )}
                 </UpdateStatus>
               )}
             </ProfileInfo>
@@ -261,6 +285,7 @@ const JobseekerProfile = ({
                     width={20}
                     height={20}
                     alt="note"
+                    onClick={handleClickTooltip}
                   />
                   <span>Bạn đang tìm việc?</span>
                 </div>
@@ -270,9 +295,11 @@ const JobseekerProfile = ({
                   onChange={onChangePublish}
                 />
 
-                <Tooltip>
-                  <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
-                </Tooltip>
+                {openTooltip && (
+                  <Tooltip>
+                    <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
+                  </Tooltip>
+                )}
               </UpdateStatus>
             )}
 
@@ -308,10 +335,7 @@ const JobseekerProfile = ({
                 className="close-btn"
                 onClick={() => setOpenWarning(false)}
               />
-              <p>
-                Hồ sơ vi phạm sẽ không thể bật trạng thái tìm việc, vui lòng
-                chỉnh sửa hồ sơ
-              </p>
+              <p>Không thể bật trạng thái tìm việc khi hồ sơ chưa được duyệt</p>
               <Button
                 variant={ButtonVariant.solidBlue}
                 onClick={() => {

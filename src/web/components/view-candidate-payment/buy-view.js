@@ -36,6 +36,9 @@ const ModalContent = styled.div`
 
       padding-bottom: 4px;
       border-bottom: solid 1px #ecedef;
+      span {
+        font-weight: 700;
+      }
     }
 
     .content {
@@ -228,6 +231,14 @@ const PaymentSuccess = styled.div`
     span {
       font-weight: 700;
     }
+  }
+`;
+
+const MoreOption = styled.div`
+  > span {
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 19.5px;
   }
 `;
 
@@ -489,6 +500,10 @@ export const BuyViewModal = ({
             />
           ))}
         </ViewList>
+
+        <MoreOption>
+          <span>Hoặc chọn số lượt mua khác:</span>
+        </MoreOption>
 
         <InputWrapper>
           <div>

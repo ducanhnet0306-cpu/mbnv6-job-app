@@ -63,6 +63,27 @@ const ViewProfile = ({
     benefits = jobseeker.benefit_ids.map(b => getJobConfigValue('benefits', b));
   }
 
+  const experience = getJobConfigValue('experience', jobseeker.experience);
+
+  const hasContact = !!(jobseeker.phone || jobseeker.email);
+  const hasInfo = !!(
+    gender ||
+    jobseeker.age > 0 ||
+    jobseeker.education > 0 ||
+    locations?.length > 0 ||
+    jobTypes.length > 0
+  );
+  const hasBenefit = !!(
+    jobseeker.contract_type > 0 ||
+    jobseeker.salary > 0 ||
+    benefits.length > 0
+  );
+  const hasExperience = !!(
+    experience ||
+    (jobseeker.has_experience && jobseeker.experiences?.length > 0) ||
+    jobseeker.skills
+  );
+
   return (
     <>
       <ViewProfileContent>
@@ -87,154 +108,179 @@ const ViewProfile = ({
           </ProfileInfo>
         </Profile>
 
-        <BlockWrapper>
-          <div className="title">Liên hệ với tôi qua</div>
-          <Description>
-            <span className="label verify">Số điện thoại</span>
-            <span className="value">
-              {jobseeker.phone}
-              <CopyIcon onClick={onCopy} />
-            </span>
-          </Description>
+        {hasContact && (
+          <BlockWrapper>
+            <div className="title">Liên hệ với tôi qua</div>
 
-          {jobseeker.email && (
-            <Description>
-              <span className="label">Email</span>
-              <span className="value">{jobseeker.email}</span>
-            </Description>
-          )}
-        </BlockWrapper>
-
-        <BlockWrapper>
-          <div className="title">Thông tin cá nhân của tôi</div>
-          {gender && (
-            <Description>
-              <span className="label">Giới tính</span>
-              <span className="value">{gender}</span>
-            </Description>
-          )}
-
-          <Description>
-            <span className="label">Độ tuổi</span>
-            <span className="value">{jobseeker.age} tuổi</span>
-          </Description>
-
-          <Description>
-            <span className="label">Trình độ học vấn</span>
-            <span className="value">
-              {getJobConfigValue('education', jobseeker.education)}
-            </span>
-          </Description>
-
-          {locations?.length > 0 && (
-            <Description>
-              <span className="label">Khu vực muốn làm việc</span>
-              <span className="value tags">
-                {locations.map(l => (
-                  <span key={l} className="tag-item">
-                    {l}
+            {jobseeker.phone && (
+              <>
+                <Description>
+                  <span className="label verify">Số điện thoại</span>
+                  <span className="value">
+                    {jobseeker.phone}
+                    <CopyIcon onClick={onCopy} />
                   </span>
-                ))}
-              </span>
-            </Description>
-          )}
+                </Description>
+              </>
+            )}
 
-          <Description>
-            <span className="label">Ngành nghề ứng tuyển</span>
-            <span className="value tags">
-              {jobTypes.map(j => (
-                <span key={j} className="tag-item">
-                  {j}
+            {jobseeker.email && (
+              <Description>
+                <span className="label">Email</span>
+                <span className="value">{jobseeker.email}</span>
+              </Description>
+            )}
+          </BlockWrapper>
+        )}
+
+        {hasInfo && (
+          <BlockWrapper>
+            <div className="title">Thông tin cá nhân của tôi</div>
+
+            {gender && (
+              <Description>
+                <span className="label">Giới tính</span>
+                <span className="value">{gender}</span>
+              </Description>
+            )}
+
+            {jobseeker.age > 0 && (
+              <Description>
+                <span className="label">Độ tuổi</span>
+                <span className="value">{jobseeker.age} tuổi</span>
+              </Description>
+            )}
+
+            {jobseeker.education > 0 && (
+              <Description>
+                <span className="label">Trình độ học vấn</span>
+                <span className="value">
+                  {getJobConfigValue('education', jobseeker.education)}
                 </span>
-              ))}
-            </span>
-          </Description>
-        </BlockWrapper>
+              </Description>
+            )}
 
-        <BlockWrapper>
-          <div className="title">Mong muốn về công việc của tôi</div>
-          {contract_type && (
-            <Description>
-              <span className="label">Loại hình công việc</span>
-              <span className="value tags">
-                <span className="tag-item">{contract_type}</span>
-              </span>
-            </Description>
-          )}
+            {locations?.length > 0 && (
+              <Description>
+                <span className="label">Khu vực muốn làm việc</span>
+                <span className="value tags">
+                  {locations.map(l => (
+                    <span key={l} className="tag-item">
+                      {l}
+                    </span>
+                  ))}
+                </span>
+              </Description>
+            )}
 
-          {jobseeker.salary > 0 && (
-            <Description>
-              <span className="label">Mức lương mong muốn</span>
-              <span className="value">{readSalary(jobseeker.salary)}</span>
-            </Description>
-          )}
+            {jobTypes.length > 0 && (
+              <Description>
+                <span className="label">Ngành nghề ứng tuyển</span>
+                <span className="value tags">
+                  {jobTypes.map(j => (
+                    <span key={j} className="tag-item">
+                      {j}
+                    </span>
+                  ))}
+                </span>
+              </Description>
+            )}
+          </BlockWrapper>
+        )}
 
-          {benefits.length > 0 && (
-            <Description>
-              <span className="label">Quyền lợi mong muốn</span>
-              <span className="value">{benefits.join(', ')}</span>
-            </Description>
-          )}
-        </BlockWrapper>
+        {hasBenefit && (
+          <BlockWrapper>
+            <div className="title">Mong muốn về công việc của tôi</div>
 
-        <BlockWrapper>
-          <div className="title">Kinh nghiệm làm việc của tôi</div>
-          <Description>
-            <span className="label">Tổng số năm kinh nghiệm</span>
-            <span className="value">
-              {getJobConfigValue('experience', jobseeker.experience)}
-            </span>
-          </Description>
+            {jobseeker.contract_type > 0 && (
+              <Description>
+                <span className="label">Loại hình công việc</span>
+                <span className="value tags">
+                  <span className="tag-item">{contract_type}</span>
+                </span>
+              </Description>
+            )}
 
-          {jobseeker.has_experience && (
-            <>
-              {jobseeker.experiences?.map((item, index) => (
-                <Fragment key={index}>
-                  {item.company_name && (
-                    <OldCompany>
-                      <span className="value">
-                        {index + 1}. {item.company_name}
-                      </span>
-                    </OldCompany>
-                  )}
+            {jobseeker.salary > 0 && (
+              <Description>
+                <span className="label">Mức lương mong muốn</span>
+                <span className="value">{readSalary(jobseeker.salary)}</span>
+              </Description>
+            )}
 
-                  {(item.start_date || item.end_date) && (
-                    <Description>
-                      <span className="label">Thời gian làm việc</span>
-                      <span className="value">
-                        {formatDate(item.start_date, 'MM/yyyy')} -{' '}
-                        {formatDate(item.end_date, 'MM/yyyy')}
-                      </span>
-                    </Description>
-                  )}
+            {benefits.length > 0 && (
+              <Description>
+                <span className="label">Quyền lợi mong muốn</span>
+                <span className="value">{benefits.join(', ')}</span>
+              </Description>
+            )}
+          </BlockWrapper>
+        )}
 
-                  {item.position && (
-                    <Description>
-                      <span className="label">Chức vụ</span>
-                      <span className="value">
-                        {getJobConfigValue('jobseeker_position', item.position)}
-                      </span>
-                    </Description>
-                  )}
+        {hasExperience && (
+          <BlockWrapper>
+            <div className="title">Kinh nghiệm làm việc của tôi</div>
 
-                  {item.description && (
-                    <Description>
-                      <span className="label">Công việc phụ trách chính</span>
-                      <span className="value">{item.description}</span>
-                    </Description>
-                  )}
-                </Fragment>
-              ))}
-            </>
-          )}
+            {experience && (
+              <Description>
+                <span className="label">Tổng số năm kinh nghiệm</span>
+                <span className="value">{experience}</span>
+              </Description>
+            )}
 
-          {jobseeker.skills && (
-            <Description>
-              <span className="label">Mô tả năng lực</span>
-              <span className="value">{jobseeker.skills}</span>
-            </Description>
-          )}
-        </BlockWrapper>
+            {jobseeker.has_experience && (
+              <>
+                {jobseeker.experiences?.map((item, index) => (
+                  <Fragment key={index}>
+                    {item.company_name && (
+                      <OldCompany>
+                        <span className="value">
+                          {index + 1}. {item.company_name}
+                        </span>
+                      </OldCompany>
+                    )}
+
+                    {(item.start_date || item.end_date) && (
+                      <Description>
+                        <span className="label">Thời gian làm việc</span>
+                        <span className="value">
+                          {formatDate(item.start_date, 'MM/yyyy')} -{' '}
+                          {formatDate(item.end_date, 'MM/yyyy')}
+                        </span>
+                      </Description>
+                    )}
+
+                    {item.position && (
+                      <Description>
+                        <span className="label">Chức vụ</span>
+                        <span className="value">
+                          {getJobConfigValue(
+                            'jobseeker_position',
+                            item.position
+                          )}
+                        </span>
+                      </Description>
+                    )}
+
+                    {item.description && (
+                      <Description>
+                        <span className="label">Công việc phụ trách chính</span>
+                        <span className="value">{item.description}</span>
+                      </Description>
+                    )}
+                  </Fragment>
+                ))}
+              </>
+            )}
+
+            {jobseeker.skills && (
+              <Description>
+                <span className="label">Mô tả năng lực</span>
+                <span className="value">{jobseeker.skills}</span>
+              </Description>
+            )}
+          </BlockWrapper>
+        )}
       </ViewProfileContent>
     </>
   );

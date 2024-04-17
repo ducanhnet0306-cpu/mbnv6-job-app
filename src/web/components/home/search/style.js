@@ -50,6 +50,7 @@ export const FilterWrapper = styled.div`
   background: #ffffffcc;
   padding: 16px;
   border-radius: 8px;
+  max-width: 752px;
 
   ${device.down.md`
     padding: 0;
@@ -102,6 +103,7 @@ export const SearchButton = styled.button`
   background-color: var(--default);
   border-radius: 8px;
   max-width: 340px;
+  white-space: nowrap;
 
   font-weight: 700;
   font-size: 15px;
@@ -517,7 +519,6 @@ export const PopularWrapper = styled.div`
   .slick-track {
     display: flex;
     gap: 12px;
-    margin-left: -12px;
 
     ${device.down.md`
       margin-left: 2px;

@@ -2,11 +2,11 @@ import React from 'react';
 import {
   SidebarItemWrapper,
   SidebarItemsContent,
-  SidebarItemsTitle,
   SidebarItemsWrapper
 } from '../style';
 import styled from 'styled-components';
 import { numberWithDots } from '@/utils/common';
+import MBPayRankInfo from './rank-info';
 
 const MBPayContent = styled.div`
   display: flex;
@@ -42,8 +42,7 @@ const LineDash = styled.div`
 const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
   return (
     <SidebarItemsWrapper>
-      <SidebarItemsTitle>Ví MBPay+</SidebarItemsTitle>
-
+      <MBPayRankInfo />
       {authorized && (
         <MBPayContent>
           <MBPayBalance>

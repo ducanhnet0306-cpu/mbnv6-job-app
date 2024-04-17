@@ -1,4 +1,9 @@
-import { JobCompanyWrapper, PostSidebarWrapper } from './style';
+import {
+  BadgeLoyal,
+  JobCompanyWrapper,
+  NameWrapper,
+  PostSidebarWrapper
+} from './style';
 import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
 
@@ -19,8 +24,14 @@ const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
                   src={detail.business.image}
                 />
               )}
-
-              <span>{detail.business.name}</span>
+              <NameWrapper>
+                <span>{detail.business.name}</span>
+                {userInfo.loyalty_id > 1 && (
+                  <BadgeLoyal>
+                    <span className="loyal">Khách hàng thân thiết</span>
+                  </BadgeLoyal>
+                )}
+              </NameWrapper>
             </div>
           </>
         ) : (
@@ -28,7 +39,15 @@ const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
             <h4>Thông tin người đăng</h4>
             <div className="creator">
               <img className="avatar" alt="avatar" src={userAvatar} />
-              <span>{userInfo.full_name}</span>
+
+              <NameWrapper>
+                <span>{userInfo.full_name}</span>
+                {userInfo.loyalty_id > 1 && (
+                  <BadgeLoyal>
+                    <span className="loyal">Khách hàng thân thiết</span>
+                  </BadgeLoyal>
+                )}
+              </NameWrapper>
             </div>
           </>
         )}

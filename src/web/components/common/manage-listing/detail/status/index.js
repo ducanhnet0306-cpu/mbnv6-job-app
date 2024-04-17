@@ -60,7 +60,7 @@ const StatusCandidate = ({ status, statusClassified }) => {
       <StatusCandidateTitle>Trạng thái hồ sơ</StatusCandidateTitle>
 
       {status.map(item => (
-        <StatusCandidateItem key={item.key}>
+        <StatusCandidateItem key={item.id}>
           <StatusLeft>
             <StatusCircle color={item.color} />
             <StatusLabel color={item.color}>{item.label}</StatusLabel>

@@ -38,7 +38,7 @@ const PopupCandidateApplied = ({
       trackingViewCandidate(result);
 
       if (!result.is_read) {
-        updateRead(id, self.id);
+        updateRead(id, candidateId);
       }
       setDetail(result);
       setStatusId(result.status_id);

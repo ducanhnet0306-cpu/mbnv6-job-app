@@ -357,7 +357,6 @@ export const AvatarBackground = styled.div`
 `;
 
 export const CandidateInfo = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -585,6 +584,7 @@ export const ViewJob = styled.div`
   }
 `;
 const CandidatesSuggestsWrapper = styled.div`
+  position: relative;
   width: 100%;
   display: flex;
   gap: 16px;
@@ -632,6 +632,9 @@ export const InfoTop = styled.div`
   justify-content: space-between;
   button {
     background-color: transparent;
+  }
+  > button {
+    z-index: 2;
   }
 `;
 
@@ -934,7 +937,7 @@ export const CandidatesSuggestionItem = ({
         <CandidateInfo mobile={isMobile}>
           <InfoTop>
             <FullName>{item.full_name}</FullName>
-            <button onClick={onHeart}>
+            {/* <button onClick={onHeart}>
               <img
                 src={
                   index === heart.index && heart?.isHeart
@@ -945,7 +948,7 @@ export const CandidatesSuggestionItem = ({
                 height="16px"
                 alt="favorite"
               />
-            </button>
+            </button> */}
           </InfoTop>
 
           <Badge item={item} />

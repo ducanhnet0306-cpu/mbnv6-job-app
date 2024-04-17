@@ -130,14 +130,20 @@ const ReviewStatus = ({ icon, bgrColor, title, color }) => (
 
 export const ProfileStatus = ({ jobseeker }) => {
   if (jobseeker.process_state === Constant.reviewStatus.waiting) {
-    return (
-      <ReviewStatus
-        icon="/icons/jobseeker-waiting-review.svg"
-        bgrColor="#FFD400"
-        title="Đang chờ xét duyệt"
-        color="#000000"
-      />
-    );
+    if (!jobseeker.is_satisfied) {
+      return (
+        <WarningAddField>
+          <div className="text">
+            <span className="icon" />
+            <span className="name">Hồ sơ tốt:</span>
+            <span>Cần {jobseeker.missing_fields} mục</span>
+          </div>
+          <Progressbar percentage={jobseeker.complete_percentage} />
+        </WarningAddField>
+      );
+    } else {
+      return <></>;
+    }
   }
 
   if (jobseeker.process_state === Constant.reviewStatus.rejected) {

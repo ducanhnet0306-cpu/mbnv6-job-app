@@ -20,6 +20,7 @@ export const MenuWrapper = styled.div`
   justify-content: flex-end;
   padding: 0;
   margin: 0;
+  height: 40px;
 
   > button {
     flex: none;

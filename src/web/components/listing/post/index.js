@@ -8,12 +8,13 @@ import {
   ViewMoreWrapper,
   JobListingContainer,
   JobListing,
-  SilimarList
+  SilimarList,
+  ImpressionTrackingWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
 import { bodyOverflow, numberWithDots } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
-import { SortItems } from '@/utils/listing';
+import { SortItems, trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
@@ -27,7 +28,7 @@ import { JobItemPC } from '../job-item/pc-item';
 import { JobItemMobile } from '../job-item/mobile-item';
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 
-const Similar = ({ similars = [], onClickJob, detail }) => {
+const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
     state: {
       common: { isMobile }
@@ -42,25 +43,29 @@ const Similar = ({ similars = [], onClickJob, detail }) => {
       <h2 className="panel-title">Tin đăng tương tự</h2>
 
       <SilimarList>
-        {isMobile
-          ? similars?.map(item => (
+        {similars?.map(item => (
+          <ImpressionTrackingWrapper
+            key={item.id}
+            item={item}
+            trackingIds={trackingIds}
+          >
+            {isMobile ? (
               <JobItemMobile
-                key={item.id}
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
               />
-            ))
-          : similars?.map(item => (
+            ) : (
               <JobItemPC
-                key={item.id}
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
                 isActive={item.id === detail?.id}
                 showDetail={!!detail}
               />
-            ))}
+            )}
+          </ImpressionTrackingWrapper>
+        ))}
       </SilimarList>
     </SimilarWrapper>
   );
@@ -81,7 +86,8 @@ const ListingPosting = ({
   setDetail,
   detail,
   categoryConfig,
-  citiesConfig
+  citiesConfig,
+  trackingIds
 }) => {
   const {
     state: {
@@ -133,7 +139,7 @@ const ListingPosting = ({
   const onClickSpecial = item => {
     if (item.id !== detail?.id || !isDetailSpecial) {
       onTrackingGA(item, Constant.ga.post_list_name.special);
-      getDetail(item.id);
+      showDetail(item.id);
       setIsDetailSpecial(true);
 
       // Không áp dụng cuộn đối với tin nổi bật.
@@ -144,17 +150,18 @@ const ListingPosting = ({
   const onClickJob = (item, post_listing) => {
     if (item.id !== detail?.id || isDetailSpecial) {
       onTrackingGA(item, post_listing);
-      getDetail(item.id);
+      showDetail(item.id);
       setIsDetailSpecial(false);
     }
   };
 
-  const getDetail = async id => {
+  const showDetail = async id => {
     setLoadingDetail(true);
 
     const resp = await classifiedServices.getDetail({ id });
     if (resp.success) {
       setDetail(resp.data);
+      trackingView(id);
     } else {
       toast.error(resp.error.message);
       setDetail(null);
@@ -217,6 +224,7 @@ const ListingPosting = ({
   const onClickChat = () => {
     pushChatGA();
     openChat();
+    trackingContact(detail.id);
   };
 
   const openChat = () => {
@@ -258,23 +266,26 @@ const ListingPosting = ({
           activeItem={detail}
           categoryConfig={categoryConfig}
           isSpecial={isDetailSpecial}
+          trackingIds={trackingIds}
         />
 
         {classifieds.length > 0 && (
           <JobListWrapper>
-            {isMobile
-              ? classifieds?.map(item => (
+            {classifieds?.map(item => (
+              <ImpressionTrackingWrapper
+                key={item.id}
+                item={item}
+                trackingIds={trackingIds}
+              >
+                {isMobile ? (
                   <JobItemMobile
-                    key={item.id}
                     item={item}
                     isUrgent={item.is_urgent}
                     onClick={onClickJob}
                     post_listing={Constant.ga.post_list_name.listing}
                   />
-                ))
-              : classifieds?.map(item => (
+                ) : (
                   <JobItemPC
-                    key={item.id}
                     item={item}
                     isUrgent={item.is_urgent}
                     onClick={onClickJob}
@@ -282,7 +293,9 @@ const ListingPosting = ({
                     isActive={item.id === detail?.id && !isDetailSpecial}
                     showDetail={!!detail}
                   />
-                ))}
+                )}
+              </ImpressionTrackingWrapper>
+            ))}
 
             {nextTotal > 0 && (
               <ViewMoreWrapper>
@@ -306,7 +319,12 @@ const ListingPosting = ({
           <SplitLine heightDesktop={32} heightMobile={24} />
         )}
 
-        <Similar similars={similars} onClickJob={onClickJob} detail={detail} />
+        <Similar
+          similars={similars}
+          onClickJob={onClickJob}
+          detail={detail}
+          trackingIds={trackingIds}
+        />
       </JobListing>
 
       {!isMobile && detail && (

@@ -71,7 +71,8 @@ Candidate.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: true
+      showSearch: true,
+      showLogo: true
     },
     sidebar: true,
     footer: true,

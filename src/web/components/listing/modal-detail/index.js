@@ -41,6 +41,8 @@ import { SplitLine } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
+import { trackingContact } from '@/utils/listing';
+import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -164,6 +166,7 @@ export const ModalDetail = ({
 
   const onCopyPhone = () => {
     pushCallGA();
+    trackingContact(detail.id);
 
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
@@ -354,7 +357,7 @@ export const ModalDetail = ({
             </>
           )}
 
-          <ButtonWrapper>
+          {/* <ButtonWrapper>
             <Button onClick={onLike} mobileSize="medium">
               <img alt="save" src="/icons/favorite.svg" />
               <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
@@ -364,7 +367,7 @@ export const ModalDetail = ({
               <img alt="report" src="/icons/report.svg" />
               <span>Báo vi phạm</span>
             </Button>
-          </ButtonWrapper>
+          </ButtonWrapper> */}
         </DetailBodyMain>
       </DetailBody>
       <Divider />
@@ -376,7 +379,14 @@ export const ModalDetail = ({
               {detail.business.image && (
                 <img alt="" src={detail.business.image} />
               )}
-              <span>{detail.business.name}</span>
+              <NameWrapper>
+                <span>{detail.business.name}</span>
+                {userInfo.loyalty_id > 1 && (
+                  <BadgeLoyal>
+                    <span className="loyal">Khách hàng thân thiết</span>
+                  </BadgeLoyal>
+                )}
+              </NameWrapper>
             </div>
           </>
         ) : (
@@ -384,7 +394,14 @@ export const ModalDetail = ({
             <h4>Thông tin người đăng</h4>
             <div className="info">
               <img alt="" src={avatar} />
-              <span>{userInfo.full_name}</span>
+              <NameWrapper>
+                <span>{userInfo.full_name}</span>
+                {userInfo.loyalty_id > 1 && (
+                  <BadgeLoyal>
+                    <span className="loyal">Khách hàng thân thiết</span>
+                  </BadgeLoyal>
+                )}
+              </NameWrapper>
             </div>
           </>
         )}

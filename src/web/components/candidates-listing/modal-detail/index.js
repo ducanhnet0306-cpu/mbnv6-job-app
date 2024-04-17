@@ -4,6 +4,7 @@ import {
   CallButton,
   CandidateContent,
   LeftColumn,
+  Loading,
   RightColumn
 } from './style';
 import { jobseekerServices, recruiterServices } from '@/services';
@@ -41,6 +42,8 @@ const ModalDetail = ({
   const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [unlocking, setUnlocking] = useState(false);
 
   useEffect(() => {
     if (user_id) {
@@ -49,12 +52,16 @@ const ModalDetail = ({
   }, [user_id]);
 
   const getDetail = async id => {
+    setLoading(true);
+
     const resp = await jobseekerServices.getDetail({ id });
     if (resp.success) {
       setDetail(resp.data);
     } else {
       toast.error(resp.error.message);
     }
+
+    setLoading(false);
   };
 
   const trackingUnlockCandidate = () => {
@@ -86,6 +93,8 @@ const ModalDetail = ({
   };
 
   const unlockCandidate = async () => {
+    setUnlocking(true);
+
     const resp = await recruiterServices.unlockCandidate({
       jobseeker_id: detail.user_id
     });
@@ -97,6 +106,8 @@ const ModalDetail = ({
     } else {
       toast.error(resp.error.message);
     }
+
+    setUnlocking(false);
   };
 
   const trackingViewCandidate = () => {
@@ -155,7 +166,11 @@ const ModalDetail = ({
           )}
         </ButtonWrapper>
       ) : (
-        <Button variant={ButtonVariant.solidBlue} onClick={onUnlockCandidate}>
+        <Button
+          variant={ButtonVariant.solidBlue}
+          onClick={onUnlockCandidate}
+          disabled={loading || unlocking}
+        >
           <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
           <span>Mở khóa hồ sơ</span>
         </Button>
@@ -174,19 +189,27 @@ const ModalDetail = ({
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
         footer={renderFooter()}
         body={
-          <CandidateContent>
-            <LeftColumn
-              detail={detail}
-              totalView={totalView}
-              bgColor={getCoverBackgroundColor(detail.user_id)}
-            />
+          <>
+            {loading ? (
+              <Loading>
+                <div className="block-spinner" />
+              </Loading>
+            ) : (
+              <CandidateContent>
+                <LeftColumn
+                  detail={detail}
+                  totalView={totalView}
+                  bgColor={getCoverBackgroundColor(detail.user_id)}
+                />
 
-            <RightColumn
-              detail={detail}
-              citiesConfig={citiesConfig}
-              jobConfig={jobConfig}
-            />
-          </CandidateContent>
+                <RightColumn
+                  detail={detail}
+                  citiesConfig={citiesConfig}
+                  jobConfig={jobConfig}
+                />
+              </CandidateContent>
+            )}
+          </>
         }
       />
 
