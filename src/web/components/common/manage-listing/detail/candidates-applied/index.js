@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
   CandidatesListMobile,
   CandidatesListPC,
@@ -103,7 +103,7 @@ const CandidatesApplied = ({
 
       {data &&
         data.map(item => (
-          <>
+          <Fragment key={item.id}>
             {isMobile ? (
               <CandidatesListMobile
                 item={item}
@@ -125,7 +125,7 @@ const CandidatesApplied = ({
                 setCandidateId={setCandidateId}
               />
             )}
-          </>
+          </Fragment>
         ))}
 
       {isOpenPopup && (

@@ -487,7 +487,7 @@ const RenderExpand = ({
     <MenuItemWrapper width={width} ref={ref} expand={expand}>
       {commands &&
         commands.map(b => (
-          <>
+          <Fragment key={b.code}>
             <MenuItemManageButton
               onClick={() => handleClickButton(b)}
               key={b.code}
@@ -495,7 +495,7 @@ const RenderExpand = ({
               <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
               <span className="title">{b.label}</span>
             </MenuItemManageButton>
-          </>
+          </Fragment>
         ))}
     </MenuItemWrapper>
   );
