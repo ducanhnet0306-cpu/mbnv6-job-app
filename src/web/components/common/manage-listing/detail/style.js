@@ -584,6 +584,7 @@ export const ViewJob = styled.div`
   }
 `;
 const CandidatesSuggestsWrapper = styled.div`
+  position: relative;
   width: 100%;
   display: flex;
   gap: 16px;
@@ -936,7 +937,7 @@ export const CandidatesSuggestionItem = ({
         <CandidateInfo mobile={isMobile}>
           <InfoTop>
             <FullName>{item.full_name}</FullName>
-            <button onClick={onHeart}>
+            {/* <button onClick={onHeart}>
               <img
                 src={
                   index === heart.index && heart?.isHeart
@@ -947,7 +948,7 @@ export const CandidatesSuggestionItem = ({
                 height="16px"
                 alt="favorite"
               />
-            </button>
+            </button> */}
           </InfoTop>
 
           <Badge item={item} />
