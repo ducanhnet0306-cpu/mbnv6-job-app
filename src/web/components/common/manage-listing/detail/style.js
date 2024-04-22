@@ -47,11 +47,11 @@ const status = [
 let statusArray = [...status];
 statusArray.shift();
 
-const FlexRow = styled.div`
+export const FlexRow = styled.div`
   display: flex;
 `;
 
-const FlexColumn = styled.div`
+export const FlexColumn = styled.div`
   display: flex;
   flex-direction: column;
 `;
@@ -112,10 +112,7 @@ export const ButtonBack = styled(FlexRow)`
 
 export const Info = styled(FlexRow)`
   gap: 16px;
-
-  ${device.down.md`
-    flex-direction: column;
-  `}
+  flex-direction: column;
 `;
 
 export const ButtonsAction = styled(FlexRow)`
@@ -995,15 +992,17 @@ export const CandidatesSuggestionItem = ({
   );
 };
 
-export const ContentNotFound = ({ onClick, isMobile }) => {
+export const ContentNotFound = ({ onClick, isMobile, isShowButton = true }) => {
   return (
     <>
       <WrapperNotFound isMobile={isMobile}>
         <ManageListingNotFound />
 
-        <Button variant={ButtonVariant.outline} onClick={onClick}>
-          <span>Tìm kiếm hồ sơ phù hợp</span>
-        </Button>
+        {isShowButton && (
+          <Button variant={ButtonVariant.outline} onClick={onClick}>
+            <span>Tìm kiếm hồ sơ phù hợp</span>
+          </Button>
+        )}
       </WrapperNotFound>
     </>
   );

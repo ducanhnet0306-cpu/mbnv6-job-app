@@ -296,7 +296,7 @@ const JobseekerProfile = ({
                 />
 
                 {openTooltip && (
-                  <Tooltip>
+                  <Tooltip ref={ref}>
                     <span>Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc</span>
                   </Tooltip>
                 )}

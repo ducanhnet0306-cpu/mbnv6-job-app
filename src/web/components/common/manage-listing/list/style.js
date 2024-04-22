@@ -68,7 +68,7 @@ const InfoClassifiedDetail = styled.div`
   width: 100%;
 `;
 
-const ClassifiedTitle = styled.a`
+export const ClassifiedTitle = styled.a`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
@@ -115,6 +115,32 @@ export const InfoClassified = ({ item, isShowExpired = false }) => {
       <ClassifiedTitle href={item.url} target="_blank">
         {item.title}
       </ClassifiedTitle>
+      <ClassifiedContent>
+        <ClassifiedSalaryAndLocation>
+          <img src="/icons/salary-icon.svg" alt="salary" />
+          <span>{item.price_display ? item.price_display : 'Thỏa thuận'}</span>
+        </ClassifiedSalaryAndLocation>
+        <ClassifiedSalaryAndLocation>
+          <img src="/icons/location-icon-fill.svg" alt="location" />
+          <span>{item.location}</span>
+        </ClassifiedSalaryAndLocation>
+      </ClassifiedContent>
+      <ClassifiedId>Mã tin: {item.id}</ClassifiedId>
+      {isShowExpired && item.service_end && (
+        <ClassifiedId>
+          Ngày hết hạn: {formatDate(item.service_end, 'dd/MM/yyyy')}
+        </ClassifiedId>
+      )}
+    </InfoClassifiedDetail>
+  );
+};
+
+export const InfoClassifiedDetailListing = ({
+  item,
+  isShowExpired = false
+}) => {
+  return (
+    <InfoClassifiedDetail>
       <ClassifiedContent>
         <ClassifiedSalaryAndLocation>
           <img src="/icons/salary-icon.svg" alt="salary" />
