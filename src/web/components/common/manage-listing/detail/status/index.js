@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import React from 'react';
 import styled from 'styled-components';
 
@@ -52,6 +53,11 @@ const StatusProcess = styled.div`
   width: ${props => props.width}px;
   height: 8px;
   background: ${props => props.color};
+  max-width: 325px;
+
+  ${device.down.md`
+    max-width: 125px;
+  `}
 `;
 
 const StatusCandidate = ({ status, statusClassified }) => {
