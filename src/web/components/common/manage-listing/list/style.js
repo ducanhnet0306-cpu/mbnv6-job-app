@@ -68,7 +68,7 @@ const InfoClassifiedDetail = styled.div`
   width: 100%;
 `;
 
-const ClassifiedTitle = styled.a`
+export const ClassifiedTitle = styled.a`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
@@ -115,6 +115,32 @@ export const InfoClassified = ({ item, isShowExpired = false }) => {
       <ClassifiedTitle href={item.url} target="_blank">
         {item.title}
       </ClassifiedTitle>
+      <ClassifiedContent>
+        <ClassifiedSalaryAndLocation>
+          <img src="/icons/salary-icon.svg" alt="salary" />
+          <span>{item.price_display ? item.price_display : 'Thỏa thuận'}</span>
+        </ClassifiedSalaryAndLocation>
+        <ClassifiedSalaryAndLocation>
+          <img src="/icons/location-icon-fill.svg" alt="location" />
+          <span>{item.location}</span>
+        </ClassifiedSalaryAndLocation>
+      </ClassifiedContent>
+      <ClassifiedId>Mã tin: {item.id}</ClassifiedId>
+      {isShowExpired && item.service_end && (
+        <ClassifiedId>
+          Ngày hết hạn: {formatDate(item.service_end, 'dd/MM/yyyy')}
+        </ClassifiedId>
+      )}
+    </InfoClassifiedDetail>
+  );
+};
+
+export const InfoClassifiedDetailListing = ({
+  item,
+  isShowExpired = false
+}) => {
+  return (
+    <InfoClassifiedDetail>
       <ClassifiedContent>
         <ClassifiedSalaryAndLocation>
           <img src="/icons/salary-icon.svg" alt="salary" />
@@ -930,6 +956,17 @@ const BodyPushClassified = styled.div`
   }
 `;
 
+const BodySucceedWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+const BodySucceedHeaderWrapper = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 12px 0 0;
+`;
+
 export const PopupDescribe = ({
   activeDescribe,
   setActiveDescribe,
@@ -1084,7 +1121,7 @@ export const PopupDescribe = ({
 const BodySucceedContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 24px;
   align-items: center;
   justify-content: center;
   padding: 0 32px;
@@ -1124,18 +1161,29 @@ export const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
         type={PopupType.center}
         width="360px"
         height="309px"
-        headerConfig={{ hasClose: true }}
         body={
-          <BodySucceedContentWrapper>
-            <BodySucceedContent>
-              <img src="/images/payment-success.png" alt="" />
-              <span className="title">Mua đẩy tin thành công</span>
-            </BodySucceedContent>
+          <BodySucceedWrapper>
+            <BodySucceedHeaderWrapper>
+              <img
+                src="/icons/x-button.svg"
+                alt=""
+                onClick={() => setOpen(false)}
+                width={24}
+                height={24}
+              />
+            </BodySucceedHeaderWrapper>
 
-            <Button variant={ButtonVariant.solidBlue} onClick={handleClick}>
-              <span>Xem lịch đẩy tin</span>
-            </Button>
-          </BodySucceedContentWrapper>
+            <BodySucceedContentWrapper>
+              <BodySucceedContent>
+                <img src="/images/payment-success.png" alt="" />
+                <span className="title">Mua đẩy tin thành công</span>
+              </BodySucceedContent>
+
+              <Button variant={ButtonVariant.solidBlue} onClick={handleClick}>
+                <span>Xem lịch đẩy tin</span>
+              </Button>
+            </BodySucceedContentWrapper>
+          </BodySucceedWrapper>
         }
       />
     </PopupWrapper>
