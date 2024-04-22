@@ -42,7 +42,7 @@ export const NameWrapper = styled.div`
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
-    width: fit-content;
+    width: 152px;
   }
 `;
 
