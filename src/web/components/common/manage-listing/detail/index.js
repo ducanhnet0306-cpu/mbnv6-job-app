@@ -428,6 +428,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               jobConfig={jobConfig}
               data={suggestionCandidates}
               classified={detail}
+              authorized={authorized}
             />
           ) : (
             <></>

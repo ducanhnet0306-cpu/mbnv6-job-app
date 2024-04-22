@@ -174,6 +174,7 @@ export const ButtonsActionMobile = styled.div`
   padding: 12px 16px 24px 16px;
   border-top: 1px solid #ebebf0;
   width: 100vw;
+  z-index: 3;
 `;
 
 export const ManageListingDetailCandidates = styled.div`
@@ -757,7 +758,7 @@ export const CandidatesListMobile = ({
                   {status.name}
                 </StatusList>
 
-                {index !== statusArray.length && <LineGrey height="1px" />}
+                {index !== statusArray.length - 1 && <LineGrey height="1px" />}
               </Fragment>
             ))}
           </StatusListWrapper>
@@ -875,7 +876,7 @@ export const CandidatesListPC = ({
                   {status.name}
                 </StatusList>
 
-                {index !== statusArray.length && <LineGrey height="1px" />}
+                {index !== statusArray.length - 1 && <LineGrey height="1px" />}
               </Fragment>
             ))}
           </StatusListWrapper>
