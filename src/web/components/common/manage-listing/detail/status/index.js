@@ -56,7 +56,7 @@ const StatusProcess = styled.div`
   max-width: 325px;
 
   ${device.down.md`
-    max-width: 125px;
+    max-width: 180px;
   `}
 `;
 
