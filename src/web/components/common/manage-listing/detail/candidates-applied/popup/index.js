@@ -4,6 +4,7 @@ import { jobServices } from '@/services';
 import React, { useEffect, useState } from 'react';
 import { getCandidateGA } from '@/utils/ga';
 import { BodyPopupCandidateApplied, ButtonWrapper, CallButton } from './style';
+import { Resources } from '@/resources';
 
 const PopupCandidateApplied = ({
   open,
