@@ -45,22 +45,30 @@ import { Constant, Resources } from '@/resources';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { storage } from '@/browser/storage';
+import { useRouter } from 'next/router';
 
 const SuggestionCandidateInfo = props => {
-  const { onClose, open, userId, jobConfig, citiesConfig } = props;
+  const {
+    onClose,
+    userId,
+    jobConfig,
+    citiesConfig,
+    authorized,
+    onReload,
+    totalView
+  } = props;
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
   const {
     state: {
-      common: { isMobile },
-      user: { authorized }
+      common: { isMobile }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [detail, setDetail] = useState();
-  const [totalView, setTotalView] = useState();
   const [openConfirmView, setOpenConfirmView] = useState(false);
   const [openBuyView, setOpenBuyView] = useState(false);
 
@@ -69,12 +77,6 @@ const SuggestionCandidateInfo = props => {
       getDetail(userId);
     }
   }, [userId]);
-
-  useEffect(() => {
-    if (authorized) {
-      getTotalView();
-    }
-  }, [authorized]);
 
   const getDetail = async id => {
     const resp = await jobseekerServices.getDetail({ id });
@@ -85,12 +87,6 @@ const SuggestionCandidateInfo = props => {
     }
   };
 
-  const getTotalView = async () => {
-    const resp = await recruiterServices.getAvailableQuantity();
-    if (resp.success) {
-      setTotalView(resp.data.total);
-    }
-  };
   const name = detail?.full_name?.trim().split(' ');
   const firstLetter = name && name[name?.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(detail?.user_id);
@@ -182,21 +178,6 @@ const SuggestionCandidateInfo = props => {
       event: 'view_candidate',
       ...getCandidateGA(detail, citiesConfig)
     });
-  };
-
-  const onReload = () => {
-    getTotalView();
-    getAccount();
-  };
-
-  const getAccount = async () => {
-    const resp = await userServices.getAccount();
-    if (resp.success) {
-      dispatch({
-        type: userAction.SET_ACCOUNT,
-        payload: { account: resp.data }
-      });
-    }
   };
 
   const Input = ({ locked, verified, label, value, onCopy }) => {
@@ -462,7 +443,7 @@ const SuggestionCandidateInfo = props => {
   return (
     <>
       <Popup
-        open={open}
+        open
         onClose={onClose}
         scrollBody
         type={isMobile ? PopupType.subModal : PopupType.center}

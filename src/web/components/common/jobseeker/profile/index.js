@@ -30,7 +30,7 @@ import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 
@@ -122,6 +122,12 @@ const JobseekerProfile = ({
       setOpenTooltip(false);
     }
   });
+
+  useEffect(() => {
+    if (jobseeker && !jobseeker.publish) {
+      setOpenTooltip(false);
+    }
+  }, [jobseeker.publish]);
 
   const onToggleStatus = async () => {
     const resp = await jobseekerServices.changeStatus({
