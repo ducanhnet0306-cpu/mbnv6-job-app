@@ -1,8 +1,8 @@
 import { useAppContext } from '@/context';
 import { SpecialWrapper } from './style';
-import { Fragment } from 'react';
 import { ShrinkSpecialJobItem, SpecialJobItemPC } from './pc-item';
 import { SpecialJobItemMobile } from './mobile-item';
+import { ImpressionTrackingWrapper } from '../post/style';
 
 const SpecialJob = ({
   specials,
@@ -12,7 +12,8 @@ const SpecialJob = ({
   showDetail,
   activeItem,
   categoryConfig,
-  isSpecial
+  isSpecial,
+  trackingIds
 }) => {
   const {
     state: {
@@ -27,7 +28,11 @@ const SpecialJob = ({
           <SpecialWrapper>
             <>
               {specials.map(item => (
-                <Fragment key={item.id}>
+                <ImpressionTrackingWrapper
+                  key={item.id}
+                  item={item}
+                  trackingIds={trackingIds}
+                >
                   {isMobile ? (
                     <SpecialJobItemMobile
                       item={{ ...item }}
@@ -51,7 +56,7 @@ const SpecialJob = ({
                       onClick={onClick}
                     />
                   )}
-                </Fragment>
+                </ImpressionTrackingWrapper>
               ))}
             </>
           </SpecialWrapper>

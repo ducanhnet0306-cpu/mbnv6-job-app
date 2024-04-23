@@ -4,6 +4,7 @@ import {
   ButtonBack,
   ButtonsAction,
   ButtonsActionMobile,
+  FlexRow,
   Info,
   ManageListingDetailApplied,
   ManageListingDetailCandidates,
@@ -19,8 +20,9 @@ import { useRouter } from 'next/router';
 import { manageServices } from '@/services/manage-services';
 import queryString from 'query-string';
 import {
+  ClassifiedTitle,
   ConfirmBox,
-  InfoClassified,
+  InfoClassifiedDetailListing,
   PopupDescribe,
   PopupHistory,
   PopupPushAuto,
@@ -327,34 +329,40 @@ const ManageListingDetail = ({ citiesConfig }) => {
           )}
 
           <Info>
-            <InfoClassified item={detail} isShowExpired={true} />
+            <ClassifiedTitle href={detail.url} target="_blank">
+              {detail.title}
+            </ClassifiedTitle>
 
-            {!isMobile && (
-              <ButtonsAction>
-                <RenderButtonsClassified
-                  item={detail}
-                  fetchAfterAction={fetchAfterAction}
-                  updateDataTracking={updateDataTracking}
-                  activePushAuto={activePushAuto}
-                  setActivePushAuto={setActivePushAuto}
-                  activeDescribe={activeDescribe}
-                  setActiveDescribe={setActiveDescribe}
-                  dataDescribe={dataDescribe}
-                  setDataDescribe={setDataDescribe}
-                  setActiveHistory={setActiveHistory}
-                  setIsOpenConfirmBox={setIsOpenConfirmBox}
-                  setInfoConfirmBox={setInfoConfirmBox}
-                />
+            <FlexRow>
+              <InfoClassifiedDetailListing item={detail} isShowExpired={true} />
 
-                <RenderButtonsPopupClassified
-                  item={detail}
-                  fetchAfterAction={fetchAfterAction}
-                  setActiveServiceHistory={setActiveServiceHistory}
-                  setIsOpenConfirmBox={setIsOpenConfirmBox}
-                  setInfoConfirmBox={setInfoConfirmBox}
-                />
-              </ButtonsAction>
-            )}
+              {!isMobile && (
+                <ButtonsAction>
+                  <RenderButtonsClassified
+                    item={detail}
+                    fetchAfterAction={fetchAfterAction}
+                    updateDataTracking={updateDataTracking}
+                    activePushAuto={activePushAuto}
+                    setActivePushAuto={setActivePushAuto}
+                    activeDescribe={activeDescribe}
+                    setActiveDescribe={setActiveDescribe}
+                    dataDescribe={dataDescribe}
+                    setDataDescribe={setDataDescribe}
+                    setActiveHistory={setActiveHistory}
+                    setIsOpenConfirmBox={setIsOpenConfirmBox}
+                    setInfoConfirmBox={setInfoConfirmBox}
+                  />
+
+                  <RenderButtonsPopupClassified
+                    item={detail}
+                    fetchAfterAction={fetchAfterAction}
+                    setActiveServiceHistory={setActiveServiceHistory}
+                    setIsOpenConfirmBox={setIsOpenConfirmBox}
+                    setInfoConfirmBox={setInfoConfirmBox}
+                  />
+                </ButtonsAction>
+              )}
+            </FlexRow>
           </Info>
         </ManageListingDetailInfo>
 
@@ -387,7 +395,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           </ManageListingDetailApplied>
         </ManageListingDetailPerformance>
 
-        {/* <ManageListingDetailCandidates>
+        <ManageListingDetailCandidates>
           <TabsWrapper>
             <TabsTitle
               className={activeTab === 'tab1' && 'active'}
@@ -420,11 +428,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
               jobConfig={jobConfig}
               data={suggestionCandidates}
               classified={detail}
+              authorized={authorized}
             />
           ) : (
             <></>
           )}
-        </ManageListingDetailCandidates> */}
+        </ManageListingDetailCandidates>
       </ManageListingDetailContainer>
 
       {isMobile && (

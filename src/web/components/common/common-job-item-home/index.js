@@ -16,9 +16,28 @@ import {
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { serviceMapping } from '@/utils/common';
+import { useInView } from 'react-intersection-observer';
+import { useEffect } from 'react';
 
-const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
+const CommonJobItemHome = ({
+  item,
+  onTrackingGA,
+  post_listing,
+  trackingIds
+}) => {
   const isUrgent = serviceMapping(item.service_id).isUrgent;
+
+  const { ref, inView } = useInView({
+    threshold: 0,
+    fallbackInView: true
+  });
+
+  useEffect(() => {
+    if (inView && !item.tracked) {
+      item.tracked = true;
+      trackingIds?.push(item.id);
+    }
+  }, [inView]);
 
   const RenderExtend = ({ item, className }) => (
     <JobItemExtra className={className}>
@@ -43,6 +62,7 @@ const CommonJobItemHome = ({ item, onTrackingGA, post_listing }) => {
       className="job-item"
       onClick={() => onTrackingGA(item, post_listing)}
       isUrgent={isUrgent}
+      ref={ref}
     >
       <DesktopWrapper>
         {isUrgent && (

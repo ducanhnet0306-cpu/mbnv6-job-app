@@ -37,9 +37,9 @@ export const ListingTitleWrapper = styled.div`
     padding: 0 8px;
   `}
 
-  h2 {
+  h1 {
     font-size: 18px;
-    line-height: 27px;
+    line-height: 40px;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;

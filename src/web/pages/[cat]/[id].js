@@ -9,6 +9,7 @@ import { classifiedServices, getCommonConfig } from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
+import { trackingView } from '@/utils/listing';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -34,7 +35,8 @@ const Detail = props => {
 
   useEffect(() => {
     viewJobGA(detail);
-    classifiedServices.addTracking({ id: detail.id });
+
+    trackingView(detail.id);
   }, [detail]);
 
   const viewJobGA = item => {
@@ -190,7 +192,7 @@ Detail.getInitialProps = async ({ res, query }) => {
 
   // Classified detail.
   const classified_id = getClassifiedId(query.id);
-  let redirectUrl = `${Resources.pages.classified}#classified_id=${classified_id}`;
+  let redirectUrl = `${Resources.pages.listing}`;
 
   const resp = await classifiedServices.getDetail({ id: classified_id });
   if (resp.success) {

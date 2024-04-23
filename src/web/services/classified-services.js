@@ -1,5 +1,5 @@
 import query from 'query-string';
-import { privateApi, publicApi } from './api';
+import { method, privateApi, publicApi } from './api';
 import { getCache } from './cache';
 
 export const classifiedServices = {
@@ -38,5 +38,10 @@ export const classifiedServices = {
   getApplied: p =>
     privateApi(`/job/v1/classifieds/applied-listing?${query.stringify(p)}`),
   getProfile: p => publicApi(`/listing/v1/users/${p.id}/profile`),
-  addTracking: p => privateApi(`/listing/v1/classifieds/${p.id}/tracking`)
+  addTrackingView: p =>
+    privateApi(`/listing/v1/classifieds/tracking-view`, method.post, p),
+  addTrackingImpression: p =>
+    privateApi(`/listing/v1/classifieds/tracking-impression`, method.post, p),
+  addTrackingContact: p =>
+    privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p)
 };

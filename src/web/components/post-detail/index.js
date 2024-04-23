@@ -44,6 +44,7 @@ import JobApply from '../job-apply';
 import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
+import { trackingContact } from '@/utils/listing';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -231,6 +232,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
   const onClickChat = () => {
     pushChatGA();
+    trackingContact(detail.id);
     openChat();
   };
 
@@ -244,6 +246,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
   const onCopyPhone = () => {
     pushCallGA();
+    trackingContact(detail.id);
 
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
@@ -429,7 +432,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                 </>
               )}
 
-              <ButtonWrapper>
+              {/* <ButtonWrapper>
                 <Button onClick={onLike} mobileSize="medium">
                   <img alt="save" src="/icons/favorite.svg" />
                   <span>{liked ? 'Đã lưu tin' : 'Lưu tin'}</span>
@@ -439,7 +442,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
                   <img alt="report" src="/icons/report.svg" />
                   <span>Báo vi phạm</span>
                 </Button>
-              </ButtonWrapper>
+              </ButtonWrapper> */}
             </JobBodyMain>
           </JobBodyWrapper>
         </MainInfo>

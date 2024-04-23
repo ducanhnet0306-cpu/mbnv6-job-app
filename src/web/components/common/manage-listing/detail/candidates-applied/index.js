@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
   CandidatesListMobile,
   CandidatesListPC,
   CandidatesTabsWrapper,
+  ContentNotFound,
   TitleCandidatesTabs,
   TitleCandidatesTabsWrapper
 } from '../style';
@@ -101,9 +102,9 @@ const CandidatesApplied = ({
         <TitleCandidatesTabs className="status">Trạng thái</TitleCandidatesTabs>
       </TitleCandidatesTabsWrapper>
 
-      {data &&
+      {data?.length > 0 ? (
         data.map(item => (
-          <>
+          <Fragment key={item.id}>
             {isMobile ? (
               <CandidatesListMobile
                 item={item}
@@ -125,8 +126,11 @@ const CandidatesApplied = ({
                 setCandidateId={setCandidateId}
               />
             )}
-          </>
-        ))}
+          </Fragment>
+        ))
+      ) : (
+        <ContentNotFound isShowButton={false} isMobile={isMobile} />
+      )}
 
       {isOpenPopup && (
         <PopupCandidateApplied

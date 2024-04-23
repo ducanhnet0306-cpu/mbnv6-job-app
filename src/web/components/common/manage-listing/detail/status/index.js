@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import React from 'react';
 import styled from 'styled-components';
 
@@ -52,6 +53,11 @@ const StatusProcess = styled.div`
   width: ${props => props.width}px;
   height: 8px;
   background: ${props => props.color};
+  max-width: 325px;
+
+  ${device.down.md`
+    max-width: 180px;
+  `}
 `;
 
 const StatusCandidate = ({ status, statusClassified }) => {
@@ -60,7 +66,7 @@ const StatusCandidate = ({ status, statusClassified }) => {
       <StatusCandidateTitle>Trạng thái hồ sơ</StatusCandidateTitle>
 
       {status.map(item => (
-        <StatusCandidateItem key={item.key}>
+        <StatusCandidateItem key={item.id}>
           <StatusLeft>
             <StatusCircle color={item.color} />
             <StatusLabel color={item.color}>{item.label}</StatusLabel>

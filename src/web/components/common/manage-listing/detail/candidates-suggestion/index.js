@@ -14,6 +14,9 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
 import SuggestionCandidateInfo from './popup';
+import ModalDetail from '@/components/candidates-listing/modal-detail';
+import { recruiterServices, userServices } from '@/services';
+import { userAction } from '@/context/actions/user-action';
 
 const defaultValue = {
   changed_at: 0,
@@ -34,12 +37,14 @@ const CandidatesSuggestion = ({
   citiesConfig,
   jobConfig,
   data,
-  classified
+  classified,
+  authorized
 }) => {
   const {
     state: {
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
   const router = useRouter();
 
@@ -47,6 +52,35 @@ const CandidatesSuggestion = ({
 
   const [modalDetail, setModalDetail] = useState(false);
   const [candidateSelected, setCandidateSelected] = useState();
+  const [totalView, setTotalView] = useState();
+
+  useEffect(() => {
+    if (authorized) {
+      getTotalView();
+    }
+  }, [authorized]);
+
+  const getTotalView = async () => {
+    const resp = await recruiterServices.getAvailableQuantity();
+    if (resp.success) {
+      setTotalView(resp.data.total);
+    }
+  };
+
+  const onReload = () => {
+    getTotalView();
+    getAccount();
+  };
+
+  const getAccount = async () => {
+    const resp = await userServices.getAccount();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_ACCOUNT,
+        payload: { account: resp.data }
+      });
+    }
+  };
 
   const handleSearch = () => {
     const params = {
@@ -60,7 +94,8 @@ const CandidatesSuggestion = ({
     });
   };
 
-  const onHeart = index => {
+  const onHeart = (e, index) => {
+    e.stopPropagation();
     // setHeart({
     //   index,
     //   isHeart: !heart.isHeart
@@ -115,7 +150,9 @@ const CandidatesSuggestion = ({
                 index={index}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
-                onHeart={() => onHeart(index)}
+                onHeart={e => {
+                  onHeart(e, index);
+                }}
                 heart={heart}
                 setCandidateSelected={handelSelect}
               />
@@ -124,11 +161,13 @@ const CandidatesSuggestion = ({
 
           {modalDetail && (
             <SuggestionCandidateInfo
-              open
-              onClose={handleModalDetail}
-              userId={candidateSelected}
-              jobConfig={jobConfig}
               citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+              authorized={authorized}
+              onClose={handleModalDetail}
+              totalView={totalView}
+              user_id={candidateSelected}
+              onReload={onReload}
             />
           )}
         </>

@@ -47,11 +47,11 @@ const status = [
 let statusArray = [...status];
 statusArray.shift();
 
-const FlexRow = styled.div`
+export const FlexRow = styled.div`
   display: flex;
 `;
 
-const FlexColumn = styled.div`
+export const FlexColumn = styled.div`
   display: flex;
   flex-direction: column;
 `;
@@ -68,7 +68,6 @@ const FullName = styled.div`
     position: absolute;
     content: '';
     inset: 0;
-    z-index: 1;
   }
 `;
 
@@ -112,10 +111,7 @@ export const ButtonBack = styled(FlexRow)`
 
 export const Info = styled(FlexRow)`
   gap: 16px;
-
-  ${device.down.md`
-    flex-direction: column;
-  `}
+  flex-direction: column;
 `;
 
 export const ButtonsAction = styled(FlexRow)`
@@ -177,6 +173,7 @@ export const ButtonsActionMobile = styled.div`
   padding: 12px 16px 24px 16px;
   border-top: 1px solid #ebebf0;
   width: 100vw;
+  /* z-index: 3; */
 `;
 
 export const ManageListingDetailCandidates = styled.div`
@@ -357,7 +354,6 @@ export const AvatarBackground = styled.div`
 `;
 
 export const CandidateInfo = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -458,7 +454,7 @@ const StatusCandidates = styled.div`
   max-width: 148px;
   border-radius: 8px;
   height: fit-content;
-  z-index: 2;
+  /* z-index: 2; */
 
   ${device.down.lg`
     width: 100%;
@@ -585,6 +581,7 @@ export const ViewJob = styled.div`
   }
 `;
 const CandidatesSuggestsWrapper = styled.div`
+  position: relative;
   width: 100%;
   display: flex;
   gap: 16px;
@@ -632,6 +629,9 @@ export const InfoTop = styled.div`
   justify-content: space-between;
   button {
     background-color: transparent;
+  }
+  > button {
+    z-index: 2;
   }
 `;
 
@@ -757,7 +757,7 @@ export const CandidatesListMobile = ({
                   {status.name}
                 </StatusList>
 
-                {index !== statusArray.length && <LineGrey height="1px" />}
+                {index !== statusArray.length - 1 && <LineGrey height="1px" />}
               </Fragment>
             ))}
           </StatusListWrapper>
@@ -875,7 +875,7 @@ export const CandidatesListPC = ({
                   {status.name}
                 </StatusList>
 
-                {index !== statusArray.length && <LineGrey height="1px" />}
+                {index !== statusArray.length - 1 && <LineGrey height="1px" />}
               </Fragment>
             ))}
           </StatusListWrapper>
@@ -934,7 +934,7 @@ export const CandidatesSuggestionItem = ({
         <CandidateInfo mobile={isMobile}>
           <InfoTop>
             <FullName>{item.full_name}</FullName>
-            <button onClick={onHeart}>
+            {/* <button onClick={onHeart}>
               <img
                 src={
                   index === heart.index && heart?.isHeart
@@ -945,7 +945,7 @@ export const CandidatesSuggestionItem = ({
                 height="16px"
                 alt="favorite"
               />
-            </button>
+            </button> */}
           </InfoTop>
 
           <Badge item={item} />
@@ -992,15 +992,17 @@ export const CandidatesSuggestionItem = ({
   );
 };
 
-export const ContentNotFound = ({ onClick, isMobile }) => {
+export const ContentNotFound = ({ onClick, isMobile, isShowButton = true }) => {
   return (
     <>
       <WrapperNotFound isMobile={isMobile}>
         <ManageListingNotFound />
 
-        <Button variant={ButtonVariant.outline} onClick={onClick}>
-          <span>Tìm kiếm hồ sơ phù hợp</span>
-        </Button>
+        {isShowButton && (
+          <Button variant={ButtonVariant.outline} onClick={onClick}>
+            <span>Tìm kiếm hồ sơ phù hợp</span>
+          </Button>
+        )}
       </WrapperNotFound>
     </>
   );

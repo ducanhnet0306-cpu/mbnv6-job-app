@@ -351,10 +351,11 @@ export const DetailCompany = styled.div`
   }
 
   span.company-name {
+    font-family: system-ui;
     font-size: 12px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 18px;
-    color: var(--gray70);
+    color: #212325;
   }
 
   ${device.up.lg`
@@ -771,4 +772,25 @@ export const NoteService = styled.div`
   ${device.down.md`
     border-radius: 8px;
   `}
+`;
+
+export const NameWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+export const BadgeLoyal = styled.div`
+  width: fit-content;
+  background-color: #46cbe9;
+  padding: 3px 12px;
+  border-radius: 8px;
+
+  .loyal {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #ffffff !important;
+  }
 `;
