@@ -260,3 +260,27 @@ export const CompanyName = styled.div`
   font-weight: 700;
   line-height: 20px;
 `;
+
+export const Loading = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: absolute;
+  top: 0;
+  z-index: 10;
+`;
+
+export const CandidateContent = styled.div`
+  display: flex;
+  gap: 24px;
+  flex-direction: column;
+
+  ${device.down.lg`
+    background-color: #fff;
+    padding: 16px 12px;
+    height: calc(100vh - 200px);
+  `}
+`;

@@ -68,7 +68,6 @@ const FullName = styled.div`
     position: absolute;
     content: '';
     inset: 0;
-    z-index: 1;
   }
 `;
 
@@ -174,7 +173,7 @@ export const ButtonsActionMobile = styled.div`
   padding: 12px 16px 24px 16px;
   border-top: 1px solid #ebebf0;
   width: 100vw;
-  z-index: 3;
+  /* z-index: 3; */
 `;
 
 export const ManageListingDetailCandidates = styled.div`
@@ -455,7 +454,7 @@ const StatusCandidates = styled.div`
   max-width: 148px;
   border-radius: 8px;
   height: fit-content;
-  z-index: 2;
+  /* z-index: 2; */
 
   ${device.down.lg`
     width: 100%;
