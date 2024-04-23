@@ -160,17 +160,7 @@ const CandidatesSuggestion = ({
           ))}
 
           {modalDetail && (
-            // <SuggestionCandidateInfo
-            //   citiesConfig={citiesConfig}
-            //   jobConfig={jobConfig}
-            //   authorized={authorized}
-            //   onClose={handleModalDetail}
-            //   totalView={totalView}
-            //   user_id={candidateSelected}
-            //   onReload={onReload}
-            // />
-
-            <ModalDetail
+            <SuggestionCandidateInfo
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               authorized={authorized}
