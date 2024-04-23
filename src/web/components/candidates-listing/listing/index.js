@@ -87,9 +87,10 @@ const CandidateListing = ({
                       key={item.user_id}
                       item={item}
                       citiesConfig={citiesConfig}
-                      jobTypes={jobFilterConfig?.job_types}
+                      jobConfig={jobFilterConfig}
                       openDetail={onToggleOpenDetail}
                       selected={item.user_id === selectedUserId}
+                      isMobile={isMobile}
                     />
                   ))}
                 </CandidateList>

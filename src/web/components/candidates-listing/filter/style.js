@@ -18,7 +18,7 @@ export const CandidatesFilterContainer = styled.div`
 `;
 
 const FilterSubWrapper = styled.div`
-  width: fit-content;
+  width: 204px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -34,7 +34,7 @@ const FilterSubWrapper = styled.div`
 
   ${device.up.lg`
     justify-content: space-between;
-    border: 1px solid #ecedef;
+    border: 1px solid #b1b3b5;
   `}
 `;
 
@@ -57,15 +57,15 @@ const FilterSubContent = styled.div`
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      width: 80px;
+      width: 120px;
     `}
   }
 `;
 
 const Icon = styled.div`
   background: url(${props => props.icon}) center center no-repeat;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 `;
 
 const ArrowDown = styled.div`
@@ -75,14 +75,13 @@ const ArrowDown = styled.div`
 `;
 
 export const FilterSub = props => {
-  const { handleCLick, value, title, defaultValue, icon } = props;
+  const { handleCLick, value, defaultValue, icon } = props;
 
   return (
     <>
       <FilterSubWrapper onClick={handleCLick}>
         <FilterSubContent>
           <Icon icon={icon} />
-          <span className="title">{title}</span>
           <span className="content">{value ? value : defaultValue}</span>
         </FilterSubContent>
 
@@ -150,37 +149,38 @@ const FilterMainWrapper = styled.div`
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid #000000;
+  border: 1px solid #b1b3b5;
   border-radius: 8px;
   background: var(--state-white);
   cursor: pointer;
   height: 40px;
-  width: 88px;
+  width: fit-content;
+  padding: 0 8px;
 
   span {
     font-size: 14px;
     line-height: 20px;
   }
 
-  ${props =>
+  /* ${props =>
     props.count &&
     `
     background: #EDF8FC;
     color: #0C7699;
     border: 1px solid #A1D6E7;
-  `}
+  `} */
 
   ${device.down.md`
-    width: 64px;
     height: 32px;
   `}
 `;
 
 const FilterIcon = styled.div`
-  background: ${props =>
+  /* background: ${props =>
     props.count
       ? `url('/icons/filter-icon-blue.svg') center center no-repeat`
-      : `url('/icons/filter-icon.svg') center center no-repeat`};
+      : `url('/icons/filter-icon.svg') center center no-repeat`}; */
+  background: url('/icons/filter-icon-fill-grey.svg') center center no-repeat;
   width: 20px;
   height: 20px;
   padding: 10px;
@@ -196,7 +196,7 @@ export const FilterMainCandidate = props => {
     <>
       <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
         <FilterIcon count={count ? true : false}></FilterIcon>
-        {common.isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
+        {common.isMobile ? <span>Lọc</span> : <span>Lọc ứng viên</span>}
         {count == 0 ? null : <CountRecordStyle>{count}</CountRecordStyle>}
       </FilterMainWrapper>
     </>
@@ -236,6 +236,7 @@ export const FilterTitleWrapper = styled.div`
   align-items: center;
 
   .title {
+    font-family: Arial;
     font-size: 20px;
     font-weight: 700;
     line-height: 30px;

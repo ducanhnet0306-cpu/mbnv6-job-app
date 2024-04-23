@@ -146,6 +146,7 @@ export const CandidateList = styled.div`
 
 const CandidateCardWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 8px;
   width: 400px;
   padding: 12px;
@@ -249,7 +250,11 @@ const FavoriteIconWrapper = styled.div`
 
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
-  gap: 32px;
+  gap: 8px;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 const Item = styled.div`
@@ -277,7 +282,7 @@ const JobName = styled.div`
   .icon {
     min-width: 16px;
     height: 16px;
-    background: url('/icons/potential-candidate-job.svg') center no-repeat;
+    background: url(${props => props.icon}) center no-repeat;
   }
 
   .title {
@@ -382,25 +387,36 @@ const AvatarBackground = styled.div`
   }
 `;
 
-const UpdatedAndView = ({ updated, view }) => (
+const UpdatedAndView = ({ updated, citiesConfig, locations, isMobile }) => (
   <LocationAndUpdatedWrapper>
     <Item>
-      <img alt="updated" src="/icons/eye-fill.svg" />
-      <span>{numberWithDots(view || 0)} lượt xem</span>
+      <span>Khu vực: </span>
+      <span>{locations.length > 0 && citiesConfig[locations[0]].name}</span>
     </Item>
+
+    {!isMobile && <div>.</div>}
 
     {updated && (
       <Item>
-        <img alt="updated" src="/icons/potential-candidate-time.svg" />
+        <span>Thời gian cập nhật: </span>
         <span>{toVnDate(updated)}</span>
       </Item>
     )}
   </LocationAndUpdatedWrapper>
 );
 
-export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
-  const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
+export const CandidateItem = ({
+  item,
+  jobConfig,
+  openDetail,
+  selected,
+  citiesConfig,
+  isMobile
+}) => {
+  const getJobName = id => jobConfig.job_types?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
+  const getExperiences = id =>
+    jobConfig.experience?.find(ele => ele.id == id)?.name;
   const candidateStatus = getCandidateStatus(item.is_ready);
 
   const name = item.full_name.trim().split(' ');
@@ -453,14 +469,24 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
             </JobStatus>
           )}
 
-          <UpdatedAndView updated={item.changed_at} view={item.view} />
-
-          <JobName>
+          <JobName icon="/icons/job-icon.svg">
             <span className="icon" />
             <span className="title">{jobsName}</span>
           </JobName>
+
+          <JobName icon="/icons/clock-fill-black.svg">
+            <span className="icon" />
+            <span className="title">{getExperiences(item.experience)}</span>
+          </JobName>
         </Content>
       </DesktopWrapper>
+
+      <UpdatedAndView
+        updated={item.changed_at}
+        citiesConfig={citiesConfig}
+        locations={item.locations}
+        isMobile={isMobile}
+      />
     </CandidateCardWrapper>
   );
 };

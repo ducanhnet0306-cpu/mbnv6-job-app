@@ -23,17 +23,17 @@ export const candidatesFilter = [
     },
     is_pin: true
   },
-  {
-    id: 3,
-    label: 'Thời gian cập nhật hồ sơ',
-    input_type: 'option_api',
-    name: 'changed_at',
-    dataSources: {
-      from: Constant.dataSources.job_config,
-      name: 'changed_at'
-    },
-    is_pin: true
-  },
+  // {
+  //   id: 3,
+  //   label: 'Thời gian cập nhật hồ sơ',
+  //   input_type: 'option_api',
+  //   name: 'changed_at',
+  //   dataSources: {
+  //     from: Constant.dataSources.job_config,
+  //     name: 'changed_at'
+  //   },
+  //   is_pin: true
+  // },
   {
     id: 4,
     label: 'Trình độ học vấn',

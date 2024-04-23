@@ -20,7 +20,8 @@ import { CandidatesSubFilter } from './modals/sub-modal';
 import { bodyOverflow } from '@/utils/common';
 import { CandidateTotalView } from '../listing/style';
 
-const fieldRender = ['job_types'];
+const fieldRenderJobTypes = ['job_types'];
+const fieldRenderExperience = ['experience'];
 
 const settings = {
   dots: false,
@@ -73,7 +74,7 @@ const CandidatesFilter = props => {
     }
   } = useAppContext();
 
-  const { job_types } = params;
+  const { job_types, experience } = params;
 
   const [currentItem, setCurrentItem] = useState();
   const [itemLocation, setItemLocation] = useState();
@@ -132,24 +133,40 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        title="Địa điểm:"
-        icon="/icons/location-icon.svg"
+        icon="/icons/location-icon-fill-grey.svg"
       />
     );
   });
 
   const filterJobItem = candidatesFilter.map(ele => {
     const jobTypeName = jobConfig[ele.name]?.find(v => v.id == job_types)?.name;
-    if (fieldRender.includes(ele.name)) {
+    if (fieldRenderJobTypes.includes(ele.name)) {
       return (
         <FilterSub
           key={ele.id}
           item={ele}
           handleCLick={() => openSubModal(ele)}
           value={jobTypeName}
-          title="Ngành nghề:"
-          defaultValue="Tất cả"
-          icon="/icons/job-icon-grey.svg"
+          defaultValue="Tất cả ngành nghề"
+          icon="/icons/job-icon-grey-2.svg"
+        />
+      );
+    }
+  });
+
+  const filterExperienceItem = candidatesFilter.map(ele => {
+    const experienceName = jobConfig[ele.name]?.find(
+      v => v.id == experience
+    )?.name;
+    if (fieldRenderExperience.includes(ele.name)) {
+      return (
+        <FilterSub
+          key={ele.id}
+          item={ele}
+          handleCLick={() => openSubModal(ele)}
+          value={experienceName}
+          defaultValue="Tất cả kinh nghiệm"
+          icon="/icons/clock-fill-grey-2.svg"
         />
       );
     }
@@ -203,7 +220,7 @@ const CandidatesFilter = props => {
       <CandidatesFilterContainer>
         {!isMobile && (
           <FilterTitleWrapper>
-            <span className="title">Tìm kiếm ứng viên</span>
+            <span className="title">Tìm kiếm ứng viên phù hợp</span>
 
             <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
           </FilterTitleWrapper>
@@ -214,11 +231,12 @@ const CandidatesFilter = props => {
             <FilterMainCandidate handleClick={openModal} count={getCount()} />
             {filterLocationItem}
             {!isMobile && filterJobItem}
+            {filterExperienceItem}
           </FilterLeft>
 
-          <FilterRight>
+          {/* <FilterRight>
             <Slider {...settings}>{selectedFilter}</Slider>
-          </FilterRight>
+          </FilterRight> */}
         </FilterWrapper>
       </CandidatesFilterContainer>
 

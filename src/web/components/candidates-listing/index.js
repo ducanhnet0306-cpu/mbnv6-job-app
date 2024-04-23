@@ -116,6 +116,16 @@ const CandidatesListing = props => {
     }
   }, [authorized]);
 
+  useEffect(() => {
+    if (jobSeekers && jobSeekers.items.length > 0) {
+      setSelectedUserId(jobSeekers.items[0].user_id);
+    } else {
+      if (jobSeekers.similars.length > 0) {
+        setSelectedUserId(jobSeekers.similars[0].user_id);
+      }
+    }
+  }, [jobSeekers]);
+
   const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
