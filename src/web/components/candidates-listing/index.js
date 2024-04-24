@@ -51,6 +51,7 @@ const CandidatesListing = props => {
   const router = useRouter();
   const {
     state: {
+      common: { isMobile },
       user: { authorized }
     },
     dispatch
@@ -117,14 +118,16 @@ const CandidatesListing = props => {
   }, [authorized]);
 
   useEffect(() => {
-    if (jobSeekers && jobSeekers.items.length > 0) {
-      setSelectedUserId(jobSeekers.items[0].user_id);
-    } else {
-      if (jobSeekers.similars.length > 0) {
-        setSelectedUserId(jobSeekers.similars[0].user_id);
+    if (!isMobile) {
+      if (jobSeekers && jobSeekers.items.length > 0) {
+        setSelectedUserId(jobSeekers.items[0].user_id);
+      } else {
+        if (jobSeekers?.similars?.length > 0) {
+          setSelectedUserId(jobSeekers.similars[0].user_id);
+        }
       }
     }
-  }, [jobSeekers]);
+  }, [jobSeekers, isMobile]);
 
   const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);

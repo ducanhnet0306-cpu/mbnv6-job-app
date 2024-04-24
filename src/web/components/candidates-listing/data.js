@@ -63,25 +63,31 @@ export const candidatesFilter = [
       from: Constant.dataSources.job_config,
       name: 'gender'
     }
-  },
-  {
-    id: 7,
-    label: 'Trạng thái ứng viên',
-    input_type: 'option_api',
-    name: 'is_ready',
-    dataSources: {
-      from: Constant.dataSources.job_config,
-      name: 'is_ready'
-    }
-  },
-  {
-    id: 8,
-    label: 'Trạng thái hồ sơ',
-    input_type: 'option_api',
-    name: 'is_satisfied',
-    dataSources: {
-      from: Constant.dataSources.job_config,
-      name: 'is_satisfied'
-    }
   }
+  // {
+  //   id: 7,
+  //   label: 'Trạng thái ứng viên',
+  //   input_type: 'option_api',
+  //   name: 'is_ready',
+  //   dataSources: {
+  //     from: Constant.dataSources.job_config,
+  //     name: 'is_ready'
+  //   }
+  // },
+  // {
+  //   id: 8,
+  //   label: 'Trạng thái hồ sơ',
+  //   input_type: 'option_api',
+  //   name: 'is_satisfied',
+  //   dataSources: {
+  //     from: Constant.dataSources.job_config,
+  //     name: 'is_satisfied'
+  //   }
+  // }
+];
+
+export const sortData = [
+  { id: 0, label: 'Tất cả' },
+  { id: 1, label: 'Hồ sơ tốt' },
+  { id: 2, label: 'Mới nhất' }
 ];

@@ -10,7 +10,7 @@ export const FilterWrapper = styled.div`
   width: 100%;
 
   ${device.up.lg`
-    gap: 32px;
+    gap: 16px;
   `}
 
   ${props =>

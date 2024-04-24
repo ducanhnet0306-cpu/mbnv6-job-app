@@ -387,7 +387,7 @@ const AvatarBackground = styled.div`
   }
 `;
 
-const UpdatedAndView = ({ updated, citiesConfig, locations, isMobile }) => (
+const UpdatedAndLocation = ({ updated, citiesConfig, locations, isMobile }) => (
   <LocationAndUpdatedWrapper>
     <Item>
       <span>Khu vực: </span>
@@ -481,7 +481,7 @@ export const CandidateItem = ({
         </Content>
       </DesktopWrapper>
 
-      <UpdatedAndView
+      <UpdatedAndLocation
         updated={item.changed_at}
         citiesConfig={citiesConfig}
         locations={item.locations}

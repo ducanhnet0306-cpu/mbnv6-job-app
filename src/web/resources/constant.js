@@ -195,5 +195,10 @@ export const Constant = {
     rejected: 1002
   },
   maxGetTracking: 10,
-  trackingIntervals: 10 * 1000 // 10s.
+  trackingIntervals: 10 * 1000, // 10s.
+  typeInputPopup: {
+    tick: 'tick',
+    radio: 'radio',
+    checkbox: 'checkbox'
+  }
 };

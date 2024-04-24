@@ -19,6 +19,7 @@ import queryString from 'query-string';
 import { CandidatesSubFilter } from './modals/sub-modal';
 import { bodyOverflow } from '@/utils/common';
 import { CandidateTotalView } from '../listing/style';
+import { SortFilterCandidate } from '../style';
 
 const fieldRenderJobTypes = ['job_types'];
 const fieldRenderExperience = ['experience'];
@@ -82,6 +83,8 @@ const CandidatesFilter = props => {
   const [activeSubModal, setActiveSubModal] = useState(false);
   const [activeLocation, setActiveLocation] = useState(false);
   const [valueInputLocation, setValueInputLocation] = useState('');
+  const [typeInput, setTypeInput] = useState('tick');
+  const [optionAll, setOptionAll] = useState('Tất cả');
 
   //** Effects */
   useEffect(() => {
@@ -109,9 +112,16 @@ const CandidatesFilter = props => {
     setActiveLocation(true);
   };
 
-  const openSubModal = item => {
+  const openSubModal = (item, type, labelAll) => {
     setCurrentItem(item);
     setActiveSubModal(true);
+    if (type) {
+      setTypeInput(type);
+    }
+
+    if (labelAll) {
+      setOptionAll(labelAll);
+    }
   };
 
   const onDeleteSelected = item => {
@@ -145,7 +155,7 @@ const CandidatesFilter = props => {
         <FilterSub
           key={ele.id}
           item={ele}
-          handleCLick={() => openSubModal(ele)}
+          handleCLick={() => openSubModal(ele, 'tick', 'Tất cả')}
           value={jobTypeName}
           defaultValue="Tất cả ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
@@ -163,7 +173,7 @@ const CandidatesFilter = props => {
         <FilterSub
           key={ele.id}
           item={ele}
-          handleCLick={() => openSubModal(ele)}
+          handleCLick={() => openSubModal(ele, 'radio', 'Tất cả kinh nghiệm')}
           value={experienceName}
           defaultValue="Tất cả kinh nghiệm"
           icon="/icons/clock-fill-grey-2.svg"
@@ -231,12 +241,14 @@ const CandidatesFilter = props => {
             <FilterMainCandidate handleClick={openModal} count={getCount()} />
             {filterLocationItem}
             {!isMobile && filterJobItem}
-            {filterExperienceItem}
+            {!isMobile && filterExperienceItem}
           </FilterLeft>
 
-          {/* <FilterRight>
-            <Slider {...settings}>{selectedFilter}</Slider>
-          </FilterRight> */}
+          {!isMobile && (
+            <FilterRight>
+              <SortFilterCandidate flexDirection="row" />
+            </FilterRight>
+          )}
         </FilterWrapper>
       </CandidatesFilterContainer>
 
@@ -284,7 +296,8 @@ const CandidatesFilter = props => {
           params={params}
           setParams={setParams}
           isMain={true}
-          reset={reset}
+          titleAll={optionAll}
+          typeInput={typeInput}
         />
       )}
     </>

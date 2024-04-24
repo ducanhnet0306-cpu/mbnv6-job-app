@@ -5,6 +5,8 @@ import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
 import React, { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { RadioItemWrapper } from './style';
+import { Constant } from '@/resources';
 
 export const SubModalBackdrop = styled.div`
   position: fixed;
@@ -155,22 +157,22 @@ const ButtonSearch = styled.button`
   cursor: pointer;
 `;
 
-export const CandidatesSubFilter = props => {
-  const {
-    active,
-    setActive,
-    itemActive,
-    jobConfig,
-    setValue,
-    clearErrors,
-    getValues,
-    reset,
-    params,
-    setParams,
-    // Cờ xác định filter được mở ở selectedFilter hay không
-    isMain = false
-  } = props;
-
+export const CandidatesSubFilter = ({
+  active,
+  setActive,
+  itemActive,
+  jobConfig,
+  setValue,
+  clearErrors,
+  getValues,
+  reset,
+  params,
+  setParams,
+  // Cờ xác định filter được mở ở selectedFilter hay không
+  isMain = false,
+  titleAll = 'Tất cả',
+  typeInput = 'tick'
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -254,6 +256,97 @@ export const CandidatesSubFilter = props => {
     }
   };
 
+  const RenderTypeClick = () => {
+    return (
+      <OptionsContent>
+        {hasSearch && (
+          <InputWrapper>
+            <ButtonSearch type="button" />
+            <Input placeholder={`Tìm ${itemActive.label}`} onChange={search} />
+          </InputWrapper>
+        )}
+
+        <OptionsWrapper>
+          {hasSearch && !valueInput && (
+            <>
+              <li className={!formValue && 'active'} onClick={onClickAll}>
+                {titleAll}
+              </li>
+              <LineHR />
+            </>
+          )}
+          {listFind.map((item, index) => (
+            <Fragment key={index}>
+              <li
+                className={isActive(item) ? 'active' : ''}
+                onClick={() => onSelect(item)}
+              >
+                {item.name}
+              </li>
+
+              <LineHR />
+            </Fragment>
+          ))}
+        </OptionsWrapper>
+      </OptionsContent>
+    );
+  };
+
+  const RenderTypeRadio = () => {
+    return (
+      <OptionsContent>
+        {hasSearch && (
+          <InputWrapper>
+            <ButtonSearch type="button" />
+            <Input placeholder={`Tìm ${itemActive.label}`} onChange={search} />
+          </InputWrapper>
+        )}
+
+        <OptionsWrapper>
+          {!valueInput && (
+            <>
+              <RadioItemWrapper onClick={onClickAll}>
+                {!formValue ? (
+                  <img src="/icons/radio-check.svg" alt="" />
+                ) : (
+                  <img src="/icons/radio-uncheck.svg" alt="" />
+                )}
+                <span className="content-all">{titleAll}</span>
+              </RadioItemWrapper>
+              <LineHR />
+            </>
+          )}
+          {listFind.map((item, index) => (
+            <Fragment key={index}>
+              <RadioItemWrapper onClick={() => onSelect(item)}>
+                {isActive(item) ? (
+                  <img src="/icons/radio-check.svg" alt="" />
+                ) : (
+                  <img src="/icons/radio-uncheck.svg" alt="" />
+                )}
+                <span className="content-all">{item.name}</span>
+              </RadioItemWrapper>
+              <LineHR />
+            </Fragment>
+          ))}
+        </OptionsWrapper>
+      </OptionsContent>
+    );
+  };
+
+  const onRenderTypeInput = type => {
+    switch (type) {
+      case Constant.typeInputPopup.tick:
+        return <RenderTypeClick />;
+
+      case Constant.typeInputPopup.radio:
+        return <RenderTypeRadio />;
+
+      default:
+        return;
+    }
+  };
+
   return (
     <>
       <Popup
@@ -275,42 +368,7 @@ export const CandidatesSubFilter = props => {
         }
         height={isMobile ? (itemActive.is_pin ? '480px' : '100%') : '663px'}
         isSubModal
-        body={
-          <OptionsContent>
-            {hasSearch && (
-              <InputWrapper>
-                <ButtonSearch type="button" />
-                <Input
-                  placeholder={`Tìm ${itemActive.label}`}
-                  onChange={search}
-                />
-              </InputWrapper>
-            )}
-
-            <OptionsWrapper>
-              {hasSearch && !valueInput && (
-                <>
-                  <li className={!formValue && 'active'} onClick={onClickAll}>
-                    Tất cả
-                  </li>
-                  <LineHR />
-                </>
-              )}
-              {listFind.map((item, index) => (
-                <Fragment key={index}>
-                  <li
-                    className={isActive(item) ? 'active' : ''}
-                    onClick={() => onSelect(item)}
-                  >
-                    {item.name}
-                  </li>
-
-                  <LineHR />
-                </Fragment>
-              ))}
-            </OptionsWrapper>
-          </OptionsContent>
-        }
+        body={onRenderTypeInput(typeInput)}
       />
     </>
   );
