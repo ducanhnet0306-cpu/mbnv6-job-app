@@ -39,7 +39,8 @@ const ManageListingListMobile = ({
   isOpenConfirmBox,
   setIsOpenConfirmBox,
   infoConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  categoryConfig
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -142,6 +143,7 @@ const ManageListingListMobile = ({
             setActiveServiceHistory={setActiveServiceHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
+            categoryConfig={categoryConfig}
           />
         ))}
 

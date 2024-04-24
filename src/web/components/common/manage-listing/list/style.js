@@ -1,5 +1,6 @@
 import { Resources } from '@/resources';
 import {
+  RankInfo,
   bodyOverflow,
   formatDate,
   toCommas,
@@ -207,11 +208,13 @@ const ButtonsClassified = ({
   setDataDescribe,
   setActiveHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  categoryConfig
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self, loyalty }
     }
   } = useAppContext();
 
@@ -268,6 +271,25 @@ const ButtonsClassified = ({
     }
   };
 
+  const trackingUpJob = item => {
+    const catConfig = categoryConfig || {};
+
+    dataLayer.push(
+      dataLayer.push({
+        event: 'push_posting',
+        button_name: item.label,
+        post_id: classified.id,
+        post_category: catConfig[classified.category_id]?.name || '',
+        post_category2: catConfig[classified.subcategory_id]?.name || '',
+        post_category3: classified.job_types
+          ? catConfig[classified.job_types[0]]?.name || ''
+          : '',
+        userId: self.id,
+        userType: RankInfo[loyalty?.loyalty_id]?.title || ''
+      })
+    );
+  };
+
   return (
     <>
       <ButtonWrapper code={item.code} onClick={() => handleClickButton(item)}>
@@ -294,6 +316,7 @@ const ButtonsClassified = ({
             setActiveHistory={setActiveHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
+            trackingUpJob={trackingUpJob}
           />
         )}
       </ButtonWrapper>
@@ -313,6 +336,7 @@ const ButtonsClassified = ({
           setActiveHistory={setActiveHistory}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
+          trackingUpJob={trackingUpJob}
         />
       )}
     </>
@@ -329,7 +353,8 @@ export const RenderButtonsClassified = ({
   setDataDescribe,
   setActiveHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  categoryConfig
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -350,6 +375,7 @@ export const RenderButtonsClassified = ({
               setActiveHistory={setActiveHistory}
               setIsOpenConfirmBox={setIsOpenConfirmBox}
               setInfoConfirmBox={setInfoConfirmBox}
+              categoryConfig={categoryConfig}
             />
           ))}
         </>
@@ -423,7 +449,8 @@ const RenderExpand = ({
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  trackingUpJob
 }) => {
   const ref = useRef();
 
@@ -461,17 +488,25 @@ const RenderExpand = ({
         break;
 
       case keyCode.upFree:
-      case keyCode.upNow:
+      case keyCode.upNow: {
         pushClassified();
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.upHistory:
         setActiveHistory(true);
         break;
 
-      case keyCode.upBuy:
+      case keyCode.upBuy: {
         setActivePushAuto(true);
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.service:
         setActiveServiceHistory(true);
@@ -615,7 +650,8 @@ const RenderExpandMobile = ({
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  trackingUpJob
 }) => {
   const ref = useRef();
 
@@ -658,19 +694,29 @@ const RenderExpandMobile = ({
         break;
 
       case keyCode.upFree:
-      case keyCode.upNow:
+      case keyCode.upNow: {
         pushClassified();
+
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.upHistory:
         setActiveHistory(true);
         setExpand(false);
         break;
 
-      case keyCode.upBuy:
+      case keyCode.upBuy: {
         setActivePushAuto(true);
         setExpand(false);
+
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.service:
         setActiveServiceHistory(true);
