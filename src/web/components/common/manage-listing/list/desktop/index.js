@@ -164,6 +164,7 @@ const ManageListingListPC = ({
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
           setActiveTab={setActiveTab}
+          categoryConfig={categoryConfig}
         />
       )}
 
@@ -176,6 +177,7 @@ const ManageListingListPC = ({
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
           setActiveTab={setActiveTab}
+          categoryConfig={categoryConfig}
         />
       )}
 

@@ -1,8 +1,10 @@
 import { Resources } from '@/resources';
 import {
   RankInfo,
+  VLNServices,
   bodyOverflow,
   formatDate,
+  getServiceName,
   toCommas,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -1020,11 +1022,13 @@ export const PopupDescribe = ({
   classified,
   updateDataTracking,
   setIsBuySucceed,
-  setActiveTab
+  setActiveTab,
+  categoryConfig
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self, loyalty }
     },
     dispatch
   } = useAppContext();
@@ -1032,6 +1036,39 @@ export const PopupDescribe = ({
 
   const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  const trackingPurchasePush = invoice => {
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'purchase',
+      ecommerce: {
+        transaction_id: invoice.code,
+        value: invoice.amount,
+        currency: 'VND',
+        coupon: '',
+        service_type: Constant.upService.name, // Cannot null or not set, need to use this value to differentiate orders
+        current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
+        userId: self.id,
+        userType: RankInfo[loyalty?.loyalty_id]?.title || '',
+        discount: invoice.discount_amount,
+        number_of_push_posting: 1,
+        number_of_day_push_posting: 1,
+        items: [
+          {
+            item_id: Constant.upService.id,
+            item_name: Constant.upService.name,
+            item_category: categoryConfig[classified.category_id]?.name,
+            item_category2: categoryConfig[classified.subcategory_id]?.name,
+            item_variant: null,
+            discount: invoice.discount_amount,
+            item_list_id: null,
+            item_list_name: null,
+            price: invoice.amount
+          }
+        ]
+      }
+    });
+  };
 
   const pushNow = async () => {
     setLoading(true);
@@ -1049,6 +1086,8 @@ export const PopupDescribe = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
+      trackingPurchasePush(resp.data);
+
       const self = await userServices.getSelf();
       if (self.success) {
         dispatch({
@@ -1484,11 +1523,13 @@ export const PopupPushAuto = ({
   classified,
   updateDataTracking,
   setIsBuySucceed,
-  setActiveTab
+  setActiveTab,
+  categoryConfig
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self, loyalty }
     },
     dispatch
   } = useAppContext();
@@ -1665,6 +1706,39 @@ export const PopupPushAuto = ({
     }
   };
 
+  const trackingPurchasePush = (invoice, upQuantities, upDays) => {
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'purchase',
+      ecommerce: {
+        transaction_id: invoice.code,
+        value: invoice.amount,
+        currency: 'VND',
+        coupon: '',
+        service_type: Constant.upService.name, // Cannot null or not set, need to use this value to differentiate orders
+        current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
+        userId: self.id,
+        userType: RankInfo[loyalty?.loyalty_id]?.title || '',
+        discount: invoice.discount_amount,
+        number_of_push_posting: upQuantities,
+        number_of_day_push_posting: upDays,
+        items: [
+          {
+            item_id: Constant.upService.id,
+            item_name: Constant.upService.name,
+            item_category: categoryConfig[classified.category_id]?.name,
+            item_category2: categoryConfig[classified.subcategory_id]?.name,
+            item_variant: null,
+            discount: invoice.discount_amount,
+            item_list_id: null,
+            item_list_name: null,
+            price: invoice.amount
+          }
+        ]
+      }
+    });
+  };
+
   const buyPushAuto = async () => {
     setLoading(true);
     const service = option.service_prices.find(
@@ -1688,6 +1762,8 @@ export const PopupPushAuto = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
+      trackingPurchasePush(resp.data, resp.data.quantity, countDays);
+
       const self = await userServices.getSelf();
       if (self.success) {
         dispatch({

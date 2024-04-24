@@ -1,5 +1,5 @@
 import { FavoriteClassifiedIcon } from '@/components/common';
-import { serviceMapping } from '@/utils/common';
+import { displayServiceMapping } from '@/utils/common';
 import styled from 'styled-components';
 
 const JobItemWrapper = styled.div`
@@ -130,7 +130,7 @@ const JobCompany = styled.div`
 `;
 
 export const JobItemMobile = ({ item, post_listing, onClick }) => {
-  const isUrgent = serviceMapping(item.service_id).isUrgent;
+  const isUrgent = displayServiceMapping(item.service_id).isUrgent;
   return (
     <JobItemWrapper id={item.id} isUrgent={isUrgent}>
       <JobItemContent>
