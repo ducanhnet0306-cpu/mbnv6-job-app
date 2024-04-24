@@ -4,11 +4,17 @@ import { device } from 'styles/break-points';
 export const ContentClassifiedEmpty = styled.div`
   display: flex;
   gap: 16px;
+  justify-content: center;
   align-items: center;
   padding: 16px;
   margin-bottom: 8px;
   border-radius: 4px;
   background-color: var(--state-white);
+
+  img {
+    width: 180px;
+    height: 180px;
+  }
 
   ${device.down.lg`
     padding: 8px 16px;

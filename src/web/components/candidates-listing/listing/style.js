@@ -8,6 +8,8 @@ import {
 } from '@/utils/common';
 import styled from 'styled-components';
 
+const notExperience = 601;
+
 export const ListingTitleWrapper = styled.div`
   margin-bottom: 16px;
   display: flex;
@@ -476,7 +478,11 @@ export const CandidateItem = ({
 
           <JobName icon="/icons/clock-fill-black.svg">
             <span className="icon" />
-            <span className="title">{getExperiences(item.experience)}</span>
+            <span className="title">
+              {item.experience !== notExperience
+                ? `${getExperiences(item.experience)} kinh nghiệm`
+                : getExperiences(item.experience)}
+            </span>
           </JobName>
         </Content>
       </DesktopWrapper>

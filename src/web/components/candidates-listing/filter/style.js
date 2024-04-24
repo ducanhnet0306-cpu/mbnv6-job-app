@@ -27,15 +27,16 @@ const FilterSubWrapper = styled.div`
   border-radius: 8px;
   padding: 16px 8px;
   cursor: pointer;
+  border: 1px solid #b1b3b5;
 
   ${device.down.md`
-    width: max-content;
+    width: 130px;
     height: 32px;
+    padding: 4px;
   `}
 
   ${device.up.lg`
     justify-content: space-between;
-    border: 1px solid #b1b3b5;
   `}
 `;
 
@@ -54,13 +55,18 @@ const FilterSubContent = styled.div`
   .content {
     font-size: 14px;
     line-height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 65px;
     ${device.up.lg`
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
       width: 120px;
     `}
   }
+
+  ${device.down.md`
+    gap: 4px;
+  `}
 `;
 
 const Icon = styled.div`

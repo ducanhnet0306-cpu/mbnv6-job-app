@@ -41,10 +41,15 @@ const SortWrapper = styled.div`
   display: flex;
   flex-direction: ${props => props.flexDirection};
   gap: 16px;
+
+  ${device.down.md`
+    gap: 8px;
+  `}
 `;
 
 const SortItem = styled.div`
   display: flex;
+  align-items: center;
   gap: 4px;
   font-size: 14px;
   line-height: 21px;
@@ -55,16 +60,21 @@ const SortItem = styled.div`
   .sort-title {
     font-weight: 700;
   }
+
+  ${device.down.md`
+    font-size: 12px;
+    line-height: 18px;
+  `}
 `;
 
 export const SortFilterCandidate = ({ flexDirection }) => {
-  const [selectedOption, setSelectedOption] = useState({});
+  const [selectedOption, setSelectedOption] = useState([801]);
 
   const handleClickOption = item => {
-    setSelectedOption(item);
+    setSelectedOption(item.id);
 
-    if (selectedOption.id === item.id) {
-      setSelectedOption({});
+    if (selectedOption === item.id) {
+      setSelectedOption(-1);
     }
   };
 
@@ -78,13 +88,11 @@ export const SortFilterCandidate = ({ flexDirection }) => {
         <SortItem
           key={item.id}
           onClick={() => handleClickOption(item)}
-          isPointEvent={
-            selectedOption.id !== item.id && selectedOption.id === 0
-          }
+          isPointEvent={selectedOption !== item.id && selectedOption === 800}
         >
-          {selectedOption.id === item.id ? (
+          {selectedOption === item.id ? (
             <img src="/icons/checkbox-icon-active.svg" alt="" />
-          ) : selectedOption.id === 0 ? (
+          ) : selectedOption === 800 ? (
             <img src="/icons/checkbox-icon-active-disable.svg" alt="" />
           ) : (
             <img src="/icons/checkbox-icon.svg" alt="" />

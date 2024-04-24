@@ -240,15 +240,13 @@ const CandidatesFilter = props => {
           <FilterLeft>
             <FilterMainCandidate handleClick={openModal} count={getCount()} />
             {filterLocationItem}
-            {!isMobile && filterJobItem}
+            {filterJobItem}
             {!isMobile && filterExperienceItem}
           </FilterLeft>
 
-          {!isMobile && (
-            <FilterRight>
-              <SortFilterCandidate flexDirection="row" />
-            </FilterRight>
-          )}
+          <FilterRight>
+            <SortFilterCandidate flexDirection="row" />
+          </FilterRight>
         </FilterWrapper>
       </CandidatesFilterContainer>
 
