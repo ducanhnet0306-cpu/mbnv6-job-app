@@ -36,8 +36,11 @@ const defaultValue = {
   city_id: 0,
   district_id: 0,
   offset: 0,
+  sort_types: [801],
   limit: 20
 };
+
+const sortAll = 800;
 
 const getPages = page => {
   let arr = [];
@@ -94,7 +97,8 @@ const CandidatesListing = props => {
 
       setSelectedUserId(data?.user_id || null);
 
-      setParams(data);
+      setParams({ ...data, sort_types: [801] });
+
       const pages = getPages(hashPage);
       getJobseekersAtPage(pages, data);
     } else {
@@ -130,6 +134,7 @@ const CandidatesListing = props => {
   }, [jobSeekers, isMobile]);
 
   const getJobSeekers = async (data, fetchWhenMount = false) => {
+    console.log('data: ', data);
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
@@ -250,8 +255,21 @@ const CandidatesListing = props => {
 
   const filter = data => {
     const { user_id, ...params } = data;
-    setParams({ ...params, offset: 0 });
-    getJobSeekers({ ...params, offset: 0, page: 1 });
+    let getParams = { ...params };
+
+    if (
+      params.sort_types?.length >= 2 &&
+      !params.sort_types.includes(sortAll)
+    ) {
+      getParams = { ...params, sort_types: [sortAll] };
+    }
+
+    if (typeof params.sort_types == 'number') {
+      getParams = { ...params, sort_types: [params.sort_types] };
+    }
+
+    setParams({ ...getParams, offset: 0 });
+    getJobSeekers({ ...getParams, offset: 0, page: 1 });
     setCurrentPage(1);
     setSelectedUserId(null);
   };
@@ -296,6 +314,7 @@ const CandidatesListing = props => {
             filterConfig={filterConfig}
             onBuyView={onBuyView}
             totalView={totalView}
+            sortAll={sortAll}
           />
 
           <ListingContent>

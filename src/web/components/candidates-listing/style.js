@@ -67,15 +67,28 @@ const SortItem = styled.div`
   `}
 `;
 
-export const SortFilterCandidate = ({ flexDirection }) => {
-  const [selectedOption, setSelectedOption] = useState([801]);
+export const SortFilterCandidate = ({
+  flexDirection,
+  params,
+  setParams,
+  sortAll
+}) => {
+  const { sort_types } = params;
+  console.log('sort_types: ', sort_types);
 
   const handleClickOption = item => {
-    setSelectedOption(item.id);
-
-    if (selectedOption === item.id) {
-      setSelectedOption(-1);
+    let newValues = [];
+    if (sort_types.includes(item.id)) {
+      newValues = sort_types.filter(i => i !== item.id);
+    } else {
+      newValues = [...sort_types, item.id];
     }
+
+    setParams({ ...params, sort_types: newValues });
+  };
+
+  const isActive = item => {
+    return sort_types?.includes(item.id);
   };
 
   return (
@@ -88,12 +101,12 @@ export const SortFilterCandidate = ({ flexDirection }) => {
         <SortItem
           key={item.id}
           onClick={() => handleClickOption(item)}
-          isPointEvent={selectedOption !== item.id && selectedOption === 800}
+          isPointEvent={sort_types?.includes(sortAll) && item.id !== sortAll}
         >
-          {selectedOption === item.id ? (
-            <img src="/icons/checkbox-icon-active.svg" alt="" />
-          ) : selectedOption === 800 ? (
+          {sort_types?.includes(sortAll) && item.id !== sortAll ? (
             <img src="/icons/checkbox-icon-active-disable.svg" alt="" />
+          ) : isActive(item) ? (
+            <img src="/icons/checkbox-icon-active.svg" alt="" />
           ) : (
             <img src="/icons/checkbox-icon.svg" alt="" />
           )}

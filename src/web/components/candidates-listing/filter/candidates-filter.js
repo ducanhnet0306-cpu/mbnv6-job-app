@@ -53,7 +53,8 @@ const CandidatesFilter = props => {
     citiesConfig,
     filterConfig,
     onBuyView,
-    totalView
+    totalView,
+    sortAll
   } = props;
 
   const {
@@ -245,7 +246,12 @@ const CandidatesFilter = props => {
           </FilterLeft>
 
           <FilterRight>
-            <SortFilterCandidate flexDirection="row" />
+            <SortFilterCandidate
+              flexDirection="row"
+              params={params}
+              setParams={setParams}
+              sortAll={sortAll}
+            />
           </FilterRight>
         </FilterWrapper>
       </CandidatesFilterContainer>
@@ -264,6 +270,7 @@ const CandidatesFilter = props => {
           control={control}
           reset={reset}
           clearErrors={clearErrors}
+          sortAll={sortAll}
         />
       )}
 

@@ -220,7 +220,7 @@ const CandidateNameWrapper = styled.div`
     line-height: 23px;
     color: #000;
 
-    width: 220px;
+    width: 100%;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
@@ -453,7 +453,7 @@ export const CandidateItem = ({
         <Content>
           <CandidateNameWrapper>
             <span className="full-name" onClick={() => openDetail(item)}>
-              {item.full_name}
+              {item.full_name} {item.age && `(${item.age})`}
             </span>
 
             <FavoriteIconWrapper>
