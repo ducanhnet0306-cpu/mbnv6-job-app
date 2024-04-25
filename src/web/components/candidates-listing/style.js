@@ -74,7 +74,6 @@ export const SortFilterCandidate = ({
   sortAll
 }) => {
   const { sort_types } = params;
-  console.log('sort_types: ', sort_types);
 
   const handleClickOption = item => {
     let newValues = [];

@@ -577,7 +577,7 @@ export const BuyViewModal = ({
         onClose={() => setOpenOtherPayment(false)}
         scrollBody={false}
         type={PopupType.center}
-        isSubModal
+        isSubModal={true}
         width="344px"
         body={
           <OtherPaymentModal

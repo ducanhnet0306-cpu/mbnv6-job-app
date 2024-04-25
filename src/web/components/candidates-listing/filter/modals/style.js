@@ -167,11 +167,8 @@ export const ModalLocationFilter = props => {
     setIsOpenDistrictsModal
   } = props;
 
-  console.log('params', params);
-
   //** Functions */
   const onSubmit = data => {
-    console.log('data: ', data);
     setParams({ ...params, ...data });
     if (inputCity && inputDistrict) {
       setValueInputLocation(inputDistrict);

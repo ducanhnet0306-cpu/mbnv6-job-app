@@ -134,7 +134,6 @@ const CandidatesListing = props => {
   }, [jobSeekers, isMobile]);
 
   const getJobSeekers = async (data, fetchWhenMount = false) => {
-    console.log('data: ', data);
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);

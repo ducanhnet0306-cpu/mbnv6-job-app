@@ -28,6 +28,7 @@ import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { FavoriteCandidateIcon } from '@/components/common';
 import { getCandidateGA } from '@/utils/ga';
+import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 
 const SidebarDetail = ({
   user_id,
@@ -44,6 +45,7 @@ const SidebarDetail = ({
   const [openConfirmView, setOpenConfirmView] = useState(false);
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
+  const [isNotEnoughView, setIsNotEnoughView] = useState(false);
 
   useEffect(() => {
     if (user_id) {
@@ -85,7 +87,7 @@ const SidebarDetail = ({
           setOpenConfirmView(true);
         }
       } else {
-        setOpenBuyView(true);
+        setIsNotEnoughView(true);
       }
     } else {
       router.push(Resources.mbnPages.login(router.asPath));
@@ -127,6 +129,11 @@ const SidebarDetail = ({
       event: 'click_chat_candidate',
       ...getCandidateGA(detail, citiesConfig)
     });
+  };
+
+  const handleOpenNotEnoughView = () => {
+    setIsNotEnoughView(false);
+    setOpenBuyView(true);
   };
 
   const openChat = () => {
@@ -277,6 +284,15 @@ const SidebarDetail = ({
           onConfirm={unlockCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
+        />
+      )}
+
+      {isNotEnoughView && (
+        <NotEnoughView
+          open={isNotEnoughView}
+          onClose={() => setIsNotEnoughView(false)}
+          isSubModal={true}
+          handleOpenNotEnoughView={handleOpenNotEnoughView}
         />
       )}
     </>
