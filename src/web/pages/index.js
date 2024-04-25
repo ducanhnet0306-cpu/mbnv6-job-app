@@ -94,6 +94,10 @@ const Home = props => {
 
       {banners?.length > 0 && <Banner items={banners} />}
 
+      <SplitLine heightMobile={16} heightDesktop={32} />
+
+      <Category />
+
       <SpecialJob
         title="Việc làm nổi bật"
         data={specialJobs}
@@ -101,10 +105,6 @@ const Home = props => {
         jobConfig={jobConfig}
         trackingIds={trackingIds}
       />
-
-      <SplitLine heightMobile={16} heightDesktop={32} />
-
-      <Category />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
