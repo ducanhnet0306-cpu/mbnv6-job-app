@@ -73,7 +73,8 @@ export const ManageListingListPCItem = ({
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  categoryConfig
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -122,6 +123,7 @@ export const ManageListingListPCItem = ({
               setActiveHistory={setActiveHistory}
               setIsOpenConfirmBox={setIsOpenConfirmBox}
               setInfoConfirmBox={setInfoConfirmBox}
+              categoryConfig={categoryConfig}
             />
             <RenderButtonsPopupClassified
               item={item}

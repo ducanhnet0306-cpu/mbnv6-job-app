@@ -195,5 +195,6 @@ export const Constant = {
     rejected: 1002
   },
   maxGetTracking: 10,
-  trackingIntervals: 10 * 1000 // 10s.
+  trackingIntervals: 10 * 1000, // 10s.
+  upService: { id: 7002, name: 'Đẩy tin Vieclamnet' }
 };
