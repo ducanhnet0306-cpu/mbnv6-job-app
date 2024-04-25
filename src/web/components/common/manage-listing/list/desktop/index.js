@@ -40,7 +40,8 @@ const ManageListingListPC = ({
   setIsOpenConfirmBox,
   infoConfirmBox,
   setInfoConfirmBox,
-  loading
+  loading,
+  categoryConfig
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [dataTracking, setDataTracking] = useState({});
@@ -143,6 +144,7 @@ const ManageListingListPC = ({
             setActiveServiceHistory={setActiveServiceHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
+            categoryConfig={categoryConfig}
           />
         ))}
 
@@ -162,6 +164,7 @@ const ManageListingListPC = ({
           updateDataTracking={updateDataTracking}
           setIsBuySucceed={setIsBuySucceed}
           setActiveTab={setActiveTab}
+          categoryConfig={categoryConfig}
         />
       )}
 
@@ -174,6 +177,7 @@ const ManageListingListPC = ({
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
           setActiveTab={setActiveTab}
+          categoryConfig={categoryConfig}
         />
       )}
 

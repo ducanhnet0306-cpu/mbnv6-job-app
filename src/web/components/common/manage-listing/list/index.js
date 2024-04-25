@@ -18,7 +18,8 @@ const ManageListingList = ({
   fetchAfterAction,
   onPageChange,
   pagination,
-  loading
+  loading,
+  categoryConfig
 }) => {
   const {
     state: {
@@ -117,6 +118,7 @@ const ManageListingList = ({
           infoConfirmBox={infoConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
+          categoryConfig={categoryConfig}
         />
       ) : (
         <ManageListingListPC
@@ -143,6 +145,7 @@ const ManageListingList = ({
           infoConfirmBox={infoConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
+          categoryConfig={categoryConfig}
         />
       )}
     </>

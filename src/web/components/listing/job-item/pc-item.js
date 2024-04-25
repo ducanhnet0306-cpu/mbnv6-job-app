@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { FavoriteClassifiedIcon } from '@/components/common';
 import styled from 'styled-components';
-import { serviceMapping } from '@/utils/common';
+import { displayServiceMapping } from '@/utils/common';
 
 const JobItemWrapper = styled.div`
   position: relative;
@@ -240,7 +240,7 @@ export const JobItemPC = ({
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
-  const isUrgent = serviceMapping(item.service_id).isUrgent;
+  const isUrgent = displayServiceMapping(item.service_id).isUrgent;
 
   const getWrapperClasses = () => {
     const classNames = [];

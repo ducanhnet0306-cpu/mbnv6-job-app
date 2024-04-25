@@ -200,5 +200,6 @@ export const Constant = {
     tick: 'tick',
     radio: 'radio',
     checkbox: 'checkbox'
-  }
+  },
+  upService: { id: 7002, name: 'Đẩy tin Vieclamnet' }
 };
