@@ -48,7 +48,8 @@ export const ManageListingListMobileItem = ({
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  categoryConfig
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
@@ -101,6 +102,7 @@ export const ManageListingListMobileItem = ({
           setActiveHistory={setActiveHistory}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
+          categoryConfig={categoryConfig}
         />
 
         <RenderButtonsPopupClassified
