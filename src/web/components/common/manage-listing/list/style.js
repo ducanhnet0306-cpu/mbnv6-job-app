@@ -1038,6 +1038,11 @@ export const PopupDescribe = ({
   const [loading, setLoading] = useState(false);
 
   const trackingPurchasePush = invoice => {
+    const discount = `${
+      (invoice.discount_amount / (invoice.amount + invoice.discount_amount)) *
+      100
+    }%`;
+
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'purchase',
@@ -1050,7 +1055,7 @@ export const PopupDescribe = ({
         current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
         userId: self.id,
         userType: RankInfo[loyalty?.loyalty_id]?.title || '',
-        discount: invoice.discount_amount,
+        discount,
         number_of_push_posting: 1,
         number_of_day_push_posting: 1,
         items: [
@@ -1060,7 +1065,7 @@ export const PopupDescribe = ({
             item_category: categoryConfig[classified.category_id]?.name,
             item_category2: categoryConfig[classified.subcategory_id]?.name,
             item_variant: null,
-            discount: invoice.discount_amount,
+            discount,
             item_list_id: null,
             item_list_name: null,
             price: invoice.amount
@@ -1706,7 +1711,14 @@ export const PopupPushAuto = ({
     }
   };
 
-  const trackingPurchasePush = (invoice, upQuantities, upDays) => {
+  const trackingPurchasePush = (
+    invoice,
+    upQuantities,
+    upDays,
+    servicePrice
+  ) => {
+    const discount = `${servicePrice.discount}%`;
+
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'purchase',
@@ -1719,7 +1731,7 @@ export const PopupPushAuto = ({
         current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
         userId: self.id,
         userType: RankInfo[loyalty?.loyalty_id]?.title || '',
-        discount: invoice.discount_amount,
+        discount,
         number_of_push_posting: upQuantities,
         number_of_day_push_posting: upDays,
         items: [
@@ -1729,7 +1741,7 @@ export const PopupPushAuto = ({
             item_category: categoryConfig[classified.category_id]?.name,
             item_category2: categoryConfig[classified.subcategory_id]?.name,
             item_variant: null,
-            discount: invoice.discount_amount,
+            discount,
             item_list_id: null,
             item_list_name: null,
             price: invoice.amount
@@ -1762,7 +1774,7 @@ export const PopupPushAuto = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
-      trackingPurchasePush(resp.data, resp.data.quantity, countDays);
+      trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
 
       const self = await userServices.getSelf();
       if (self.success) {
