@@ -3,6 +3,20 @@ import { getBirthYears } from '@/utils/common';
 
 export const applyJobConfig = [
   {
+    id: 103,
+    label: 'Ảnh đại diện hồ sơ',
+    block: 'image',
+    items: [
+      {
+        id: 1,
+        label: '',
+        input_type: 'upload_apply',
+        is_required: false,
+        name: 'avatar'
+      }
+    ]
+  },
+  {
     id: 100,
     label: 'Một vài thông tin về bạn?',
     block: 'information',

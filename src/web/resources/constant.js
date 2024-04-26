@@ -108,7 +108,8 @@ export const Constant = {
     number: 'number',
     date_range: 'date_range',
     validate: 'validate',
-    upload: 'upload'
+    upload: 'upload',
+    upload_apply: 'upload_apply'
   },
   input_name: {
     birth_year: 'birth_year',
