@@ -185,7 +185,7 @@ export const Constant = {
       background: '#078959'
     },
     16: {
-      label: 'Nổi bật',
+      label: 'Top Ads',
       background: '#BF1D28'
     }
   },

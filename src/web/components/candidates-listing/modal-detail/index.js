@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ButtonWrapper,
   CallButton,
@@ -22,6 +22,7 @@ import {
   getCoverBackgroundColor,
   toastUnimplementFeature
 } from '@/utils/common';
+import { Buttons } from '@/components/listing/modal-detail/style';
 
 const ModalDetail = ({
   user_id,
@@ -44,6 +45,9 @@ const ModalDetail = ({
   const [openConfirmView, setOpenConfirmView] = useState(false);
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
+  const [scrollOver, setScrollOver] = useState(false);
+
+  const pinnedRef = useRef();
 
   useEffect(() => {
     if (user_id) {
@@ -145,6 +149,28 @@ const ModalDetail = ({
     );
   };
 
+  const renderButton = () => (
+    <Buttons isFixed={scrollOver}>
+      <Button
+        variant={ButtonVariant.solidBlue}
+        onClick={onUnlockCandidate}
+        disabled={loading || unlocking}
+      >
+        <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+        <span>Mở khóa thông tin liên hệ</span>
+      </Button>
+    </Buttons>
+  );
+
+  const onScroll = event => {
+    const pinnedOffset = pinnedRef.current?.offsetTop;
+    if (event.target.scrollTop > pinnedOffset) {
+      setScrollOver(true);
+    } else {
+      setScrollOver(false);
+    }
+  };
+
   const renderFooter = () => (
     <>
       {detail.is_paid ? (
@@ -166,14 +192,7 @@ const ModalDetail = ({
           )}
         </ButtonWrapper>
       ) : (
-        <Button
-          variant={ButtonVariant.solidBlue}
-          onClick={onUnlockCandidate}
-          disabled={loading || unlocking}
-        >
-          <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
-          <span>Mở khóa hồ sơ</span>
-        </Button>
+        <>{renderButton()}</>
       )}
     </>
   );
@@ -187,7 +206,8 @@ const ModalDetail = ({
         type={PopupType.subModal}
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
-        footer={renderFooter()}
+        footer={detail.is_paid && renderFooter()}
+        onScrollBody={onScroll}
         body={
           <>
             {loading ? (
@@ -200,6 +220,9 @@ const ModalDetail = ({
                   detail={detail}
                   totalView={totalView}
                   bgColor={getCoverBackgroundColor(detail.user_id)}
+                  citiesConfig={citiesConfig}
+                  renderButton={renderButton}
+                  pinnedRef={pinnedRef}
                 />
 
                 <RightColumn

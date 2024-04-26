@@ -389,11 +389,18 @@ const AvatarBackground = styled.div`
   }
 `;
 
-const UpdatedAndLocation = ({ updated, citiesConfig, locations, isMobile }) => (
+export const UpdatedAndLocation = ({
+  updated,
+  citiesConfig,
+  locations,
+  isMobile
+}) => (
   <LocationAndUpdatedWrapper>
     <Item>
       <span>Khu vực: </span>
-      <span>{locations.length > 0 && citiesConfig[locations[0]].name}</span>
+      <span>
+        {locations && locations.length > 0 && citiesConfig[locations[0]].name}
+      </span>
     </Item>
 
     {!isMobile && <div>.</div>}
