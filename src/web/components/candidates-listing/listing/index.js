@@ -124,6 +124,7 @@ const CandidateListing = ({
               totalView={totalView}
               user_id={selectedUserId}
               onReload={onPaymentSuccess}
+              isMobile={isMobile}
             />
           )}
 

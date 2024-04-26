@@ -44,7 +44,8 @@ export const ModalFilter = props => {
     clearErrors,
     reset,
     setActiveOption,
-    setItemActive
+    setItemActive,
+    sortAll
   } = props;
 
   //** Effects */
@@ -109,7 +110,12 @@ export const ModalFilter = props => {
           <Stack>
             {listAll}
 
-            <SortFilterCandidate flexDirection="column" />
+            {/* <SortFilterCandidate
+              flexDirection="column"
+              sortAll={sortAll}
+              params={params}
+              setParams={setParams}
+            /> */}
           </Stack>
         </form>
       </ModalInputWrapper>

@@ -220,7 +220,7 @@ const CandidateNameWrapper = styled.div`
     line-height: 23px;
     color: #000;
 
-    width: 220px;
+    width: 100%;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
@@ -389,11 +389,18 @@ const AvatarBackground = styled.div`
   }
 `;
 
-const UpdatedAndLocation = ({ updated, citiesConfig, locations, isMobile }) => (
+export const UpdatedAndLocation = ({
+  updated,
+  citiesConfig,
+  locations,
+  isMobile
+}) => (
   <LocationAndUpdatedWrapper>
     <Item>
       <span>Khu vực: </span>
-      <span>{locations.length > 0 && citiesConfig[locations[0]].name}</span>
+      <span>
+        {locations && locations.length > 0 && citiesConfig[locations[0]].name}
+      </span>
     </Item>
 
     {!isMobile && <div>.</div>}
@@ -453,7 +460,7 @@ export const CandidateItem = ({
         <Content>
           <CandidateNameWrapper>
             <span className="full-name" onClick={() => openDetail(item)}>
-              {item.full_name}
+              {item.full_name} {item.age && `(${item.age})`}
             </span>
 
             <FavoriteIconWrapper>

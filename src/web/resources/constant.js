@@ -187,7 +187,7 @@ export const Constant = {
       background: '#078959'
     },
     16: {
-      label: 'Nổi bật',
+      label: 'Top Ads',
       background: '#BF1D28'
     }
   },
@@ -202,5 +202,6 @@ export const Constant = {
     tick: 'tick',
     radio: 'radio',
     checkbox: 'checkbox'
-  }
+  },
+  upService: { id: 7002, name: 'Đẩy tin Vieclamnet' }
 };

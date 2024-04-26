@@ -83,3 +83,10 @@ export const CandidatesMoreList = styled.div`
       `}
   }
 `;
+
+export const Banner = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+`;

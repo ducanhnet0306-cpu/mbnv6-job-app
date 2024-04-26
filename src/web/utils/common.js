@@ -433,13 +433,32 @@ const SERVICES = {
   8: { label: 'Tuyển gấp', isUrgent: true }, // VIPS.
   16: { label: 'Tuyển gấp', isUrgent: true } // Special: Mua Special tặng VIPS.
 };
-export const serviceMapping = service_id => SERVICES[service_id] || {};
+export const displayServiceMapping = service_id => SERVICES[service_id] || {};
 
 export const VLNServices = [
   { id: 128, name: 'Tin thường' },
   { id: 16, name: 'Tin nổi bật' },
   { id: 8, name: 'Tin tuyển gấp' }
 ];
+
+export const getServiceName = id => {
+  switch (id) {
+    case 1: // VIP3.
+    case 2: // VIP2.
+    case 4: // VIP1.
+    case 128: // Tin thường.
+      return 'Tin thường';
+
+    case 8:
+      return 'Tuyển gấp';
+
+    case 16:
+      return 'Nổi bật';
+
+    default:
+      return '';
+  }
+};
 
 export const RankInfo = {
   1: {

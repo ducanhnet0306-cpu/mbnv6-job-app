@@ -137,6 +137,7 @@ const SpecialBadge = styled.div`
     font-weight: 700;
     line-height: 14px;
     color: #fff;
+    white-space: nowrap;
   }
 `;
 
@@ -354,7 +355,7 @@ export const ShrinkSpecialJobItem = ({
 
       <SpecialBadge>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
-        <span>Nổi bật</span>
+        <span>Top Ads</span>
       </SpecialBadge>
 
       <div>
@@ -560,7 +561,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
     <ItemWrapper className={getWrapperClasses()}>
       <SpecialBadge>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
-        <span>Nổi bật</span>
+        <span>Top Ads</span>
       </SpecialBadge>
 
       <CoverContainer>

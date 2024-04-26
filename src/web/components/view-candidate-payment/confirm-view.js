@@ -13,8 +13,12 @@ import { numberWithDots } from '@/utils/common';
 
 const Content = styled.div`
   position: relative;
-  padding: 32px 16px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
 
   .close-button {
     position: absolute;
@@ -22,14 +26,13 @@ const Content = styled.div`
     right: 16px;
   }
 
-  h3 {
-    font-size: 15px;
+  .bold-text {
     font-weight: 700;
-    line-height: 23px;
   }
 
-  img {
-    margin-bottom: 24px;
+  h3 {
+    font-size: 15px;
+    line-height: 23px;
   }
 `;
 
@@ -42,12 +45,26 @@ const CloseIcon = styled.button`
 const CheckboxWrapper = styled.div`
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-bottom: 35px;
 
   label {
     font-size: 14px;
     font-weight: 400;
   }
+`;
+
+const TitleViewTotal = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const ButtonOpenInfoWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
 `;
 
 export const ConfirmViewModal = ({
@@ -78,21 +95,35 @@ export const ConfirmViewModal = ({
       onClose={onClose}
       type={PopupType.center}
       isSubModal
-      width={isMobile ? '344px' : '400px'}
+      width={isMobile ? '344px' : '500px'}
+      headerConfig={{ title: 'Mở khóa liên hệ', hasClose: true }}
       body={
         <Content>
-          <div className="close-button">
-            <CloseIcon onClick={onClose} />
-          </div>
-          <h3>Bạn còn {numberWithDots(quantity)} lượt xem hồ sơ ứng viên </h3>
           <img
             alt="Confirm view candidate"
-            src="/images/confirm-view-candidate.png"
+            src="/images/paid-invoice-success.png"
           />
 
-          <Button variant={ButtonVariant.solidBlue} onClick={onClickConfirm}>
-            Mua hồ sơ
-          </Button>
+          <TitleViewTotal>
+            <h3>
+              Bạn đang có{' '}
+              <span className="bold-text">
+                {numberWithDots(quantity)} lượt xem hồ sơ
+              </span>
+            </h3>
+
+            <ButtonOpenInfoWrapper>
+              <h3>Bạn có muốn dùng 1 lượt xem để mở khoá liên hệ hồ sơ này?</h3>
+
+              <Button
+                variant={ButtonVariant.solidBlue}
+                onClick={onClickConfirm}
+                style={{ width: '252px' }}
+              >
+                Mở khóa liên hệ
+              </Button>
+            </ButtonOpenInfoWrapper>
+          </TitleViewTotal>
 
           <CheckboxWrapper>
             <CheckBoxBig

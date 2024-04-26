@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { AccountNavigator } from '@/components/account/style';
 import ManageListingFilter from './filter';
-import { ManageListingContainer } from './style';
+import { Banner, ManageListingContainer } from './style';
 import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
 import { Constant, Resources } from '@/resources';
+import { bannerServices, categoryServices } from '@/services';
 
 const defaultParams = {
   page: 1,
@@ -33,8 +34,15 @@ const ManageListingClassified = ({ filters }) => {
     rowPerPage: defaultLimit,
     totalRows: 0
   });
+  const [categoryConfig, setCategoryConfig] = useState(null);
+  const [banners, setBanners] = useState({});
 
   //-------------Effects----------------------
+  useEffect(() => {
+    getCategoryConfig();
+    getBanners();
+  }, []);
+
   useEffect(() => {
     if (params.keyword) {
       const debouncing = setTimeout(() => {
@@ -74,6 +82,13 @@ const ManageListingClassified = ({ filters }) => {
   const onBack = () => {
     // mobile về home employer.
     router.push(Resources.pages.employer);
+  };
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
+    }
   };
 
   const cleanQueryString = obj => {
@@ -143,6 +158,14 @@ const ManageListingClassified = ({ filters }) => {
     window.scroll(0, 0);
   };
 
+  const getBanners = async () => {
+    const resp = await bannerServices.getBannerManageListing();
+
+    if (resp.success) {
+      setBanners(resp.data);
+    }
+  };
+
   return (
     <>
       <Meta title="Quản lý tin" />
@@ -153,6 +176,10 @@ const ManageListingClassified = ({ filters }) => {
         btnRight={() => {}}
         onPrev={onBack}
       />
+
+      <Banner>
+        <img src={banners[0]?.media_url} alt="" width={730} height={90} />
+      </Banner>
 
       <ManageListingContainer>
         <ManageListingFilter
@@ -169,6 +196,7 @@ const ManageListingClassified = ({ filters }) => {
           pagination={pagination}
           onPageChange={onPageChange}
           loading={loading}
+          categoryConfig={categoryConfig}
         />
       </ManageListingContainer>
     </>
