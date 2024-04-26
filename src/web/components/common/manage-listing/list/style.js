@@ -1,7 +1,10 @@
 import { Resources } from '@/resources';
 import {
+  RankInfo,
+  VLNServices,
   bodyOverflow,
   formatDate,
+  getServiceName,
   toCommas,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -207,11 +210,13 @@ const ButtonsClassified = ({
   setDataDescribe,
   setActiveHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  categoryConfig
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self, loyalty }
     }
   } = useAppContext();
 
@@ -268,6 +273,25 @@ const ButtonsClassified = ({
     }
   };
 
+  const trackingUpJob = item => {
+    const catConfig = categoryConfig || {};
+
+    dataLayer.push(
+      dataLayer.push({
+        event: 'push_posting',
+        button_name: item.label,
+        post_id: classified.id,
+        post_category: catConfig[classified.category_id]?.name || '',
+        post_category2: catConfig[classified.subcategory_id]?.name || '',
+        post_category3: classified.job_types
+          ? catConfig[classified.job_types[0]]?.name || ''
+          : '',
+        userId: self.id,
+        userType: RankInfo[loyalty?.loyalty_id]?.title || ''
+      })
+    );
+  };
+
   return (
     <>
       <ButtonWrapper code={item.code} onClick={() => handleClickButton(item)}>
@@ -294,6 +318,7 @@ const ButtonsClassified = ({
             setActiveHistory={setActiveHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
+            trackingUpJob={trackingUpJob}
           />
         )}
       </ButtonWrapper>
@@ -313,6 +338,7 @@ const ButtonsClassified = ({
           setActiveHistory={setActiveHistory}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
+          trackingUpJob={trackingUpJob}
         />
       )}
     </>
@@ -329,7 +355,8 @@ export const RenderButtonsClassified = ({
   setDataDescribe,
   setActiveHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  categoryConfig
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -350,6 +377,7 @@ export const RenderButtonsClassified = ({
               setActiveHistory={setActiveHistory}
               setIsOpenConfirmBox={setIsOpenConfirmBox}
               setInfoConfirmBox={setInfoConfirmBox}
+              categoryConfig={categoryConfig}
             />
           ))}
         </>
@@ -423,7 +451,8 @@ const RenderExpand = ({
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  trackingUpJob
 }) => {
   const ref = useRef();
 
@@ -461,17 +490,25 @@ const RenderExpand = ({
         break;
 
       case keyCode.upFree:
-      case keyCode.upNow:
+      case keyCode.upNow: {
         pushClassified();
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.upHistory:
         setActiveHistory(true);
         break;
 
-      case keyCode.upBuy:
+      case keyCode.upBuy: {
         setActivePushAuto(true);
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.service:
         setActiveServiceHistory(true);
@@ -615,7 +652,8 @@ const RenderExpandMobile = ({
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  trackingUpJob
 }) => {
   const ref = useRef();
 
@@ -658,19 +696,29 @@ const RenderExpandMobile = ({
         break;
 
       case keyCode.upFree:
-      case keyCode.upNow:
+      case keyCode.upNow: {
         pushClassified();
+
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.upHistory:
         setActiveHistory(true);
         setExpand(false);
         break;
 
-      case keyCode.upBuy:
+      case keyCode.upBuy: {
         setActivePushAuto(true);
         setExpand(false);
+
+        if (trackingUpJob) {
+          trackingUpJob(item);
+        }
         break;
+      }
 
       case keyCode.service:
         setActiveServiceHistory(true);
@@ -974,11 +1022,13 @@ export const PopupDescribe = ({
   classified,
   updateDataTracking,
   setIsBuySucceed,
-  setActiveTab
+  setActiveTab,
+  categoryConfig
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self, loyalty }
     },
     dispatch
   } = useAppContext();
@@ -986,6 +1036,44 @@ export const PopupDescribe = ({
 
   const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  const trackingPurchasePush = invoice => {
+    const discount = `${
+      (invoice.discount_amount / (invoice.amount + invoice.discount_amount)) *
+      100
+    }%`;
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'purchase',
+      ecommerce: {
+        transaction_id: invoice.code,
+        value: invoice.amount,
+        currency: 'VND',
+        coupon: '',
+        service_type: Constant.upService.name, // Cannot null or not set, need to use this value to differentiate orders
+        current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
+        userId: self.id,
+        userType: RankInfo[loyalty?.loyalty_id]?.title || '',
+        discount,
+        number_of_push_posting: 1,
+        number_of_day_push_posting: 1,
+        items: [
+          {
+            item_id: Constant.upService.id,
+            item_name: Constant.upService.name,
+            item_category: categoryConfig[classified.category_id]?.name,
+            item_category2: categoryConfig[classified.subcategory_id]?.name,
+            item_variant: null,
+            discount,
+            item_list_id: null,
+            item_list_name: null,
+            price: invoice.amount
+          }
+        ]
+      }
+    });
+  };
 
   const pushNow = async () => {
     setLoading(true);
@@ -1003,6 +1091,8 @@ export const PopupDescribe = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
+      trackingPurchasePush(resp.data);
+
       const self = await userServices.getSelf();
       if (self.success) {
         dispatch({
@@ -1438,11 +1528,13 @@ export const PopupPushAuto = ({
   classified,
   updateDataTracking,
   setIsBuySucceed,
-  setActiveTab
+  setActiveTab,
+  categoryConfig
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self, loyalty }
     },
     dispatch
   } = useAppContext();
@@ -1619,6 +1711,46 @@ export const PopupPushAuto = ({
     }
   };
 
+  const trackingPurchasePush = (
+    invoice,
+    upQuantities,
+    upDays,
+    servicePrice
+  ) => {
+    const discount = `${servicePrice.discount}%`;
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'purchase',
+      ecommerce: {
+        transaction_id: invoice.code,
+        value: invoice.amount,
+        currency: 'VND',
+        coupon: '',
+        service_type: Constant.upService.name, // Cannot null or not set, need to use this value to differentiate orders
+        current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
+        userId: self.id,
+        userType: RankInfo[loyalty?.loyalty_id]?.title || '',
+        discount,
+        number_of_push_posting: upQuantities,
+        number_of_day_push_posting: upDays,
+        items: [
+          {
+            item_id: Constant.upService.id,
+            item_name: Constant.upService.name,
+            item_category: categoryConfig[classified.category_id]?.name,
+            item_category2: categoryConfig[classified.subcategory_id]?.name,
+            item_variant: null,
+            discount,
+            item_list_id: null,
+            item_list_name: null,
+            price: invoice.amount
+          }
+        ]
+      }
+    });
+  };
+
   const buyPushAuto = async () => {
     setLoading(true);
     const service = option.service_prices.find(
@@ -1642,6 +1774,8 @@ export const PopupPushAuto = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
+      trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
+
       const self = await userServices.getSelf();
       if (self.success) {
         dispatch({

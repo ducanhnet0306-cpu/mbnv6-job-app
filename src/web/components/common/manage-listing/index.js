@@ -7,6 +7,7 @@ import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
 import { Constant, Resources } from '@/resources';
+import { categoryServices } from '@/services';
 
 const defaultParams = {
   page: 1,
@@ -33,8 +34,13 @@ const ManageListingClassified = ({ filters }) => {
     rowPerPage: defaultLimit,
     totalRows: 0
   });
+  const [categoryConfig, setCategoryConfig] = useState(null);
 
   //-------------Effects----------------------
+  useEffect(() => {
+    getCategoryConfig();
+  }, []);
+
   useEffect(() => {
     if (params.keyword) {
       const debouncing = setTimeout(() => {
@@ -74,6 +80,13 @@ const ManageListingClassified = ({ filters }) => {
   const onBack = () => {
     // mobile về home employer.
     router.push(Resources.pages.employer);
+  };
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
+    }
   };
 
   const cleanQueryString = obj => {
@@ -169,6 +182,7 @@ const ManageListingClassified = ({ filters }) => {
           pagination={pagination}
           onPageChange={onPageChange}
           loading={loading}
+          categoryConfig={categoryConfig}
         />
       </ManageListingContainer>
     </>

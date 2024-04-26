@@ -38,7 +38,12 @@ import ViewBoxClassified from './viewbox';
 import StatusCandidate from './status';
 import CandidatesApplied from './candidates-applied';
 import CandidatesSuggestion from './candidates-suggestion';
-import { commonServices, jobServices, jobseekerServices } from '@/services';
+import {
+  categoryServices,
+  commonServices,
+  jobServices,
+  jobseekerServices
+} from '@/services';
 import { toast } from 'react-toastify';
 import { Constant } from '@/resources';
 import { Resources } from '@/resources';
@@ -88,6 +93,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [activeTabHistory, setActiveTabHistory] = useState('waiting_push');
+
+  const [categoryConfig, setCategoryConfig] = useState(null);
   //------------------Effects---------------------
   useEffect(() => {
     if (location.hash) {
@@ -138,6 +145,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
+  }, []);
+
+  useEffect(() => {
+    getCategoryConfig();
   }, []);
 
   //------------------Functions---------------------
@@ -210,6 +221,13 @@ const ManageListingDetail = ({ citiesConfig }) => {
     const resp = await commonServices.getJobConfig();
     if (resp.success) {
       setJobConfig(resp.data);
+    }
+  };
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
     }
   };
 
@@ -351,6 +369,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
                     setActiveHistory={setActiveHistory}
                     setIsOpenConfirmBox={setIsOpenConfirmBox}
                     setInfoConfirmBox={setInfoConfirmBox}
+                    categoryConfig={categoryConfig}
                   />
 
                   <RenderButtonsPopupClassified
@@ -468,6 +487,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             setIsBuySucceed(isSuccess);
           }}
           setActiveTab={setActiveTabHistory}
+          categoryConfig={categoryConfig}
         />
       )}
 
@@ -485,6 +505,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             setIsBuySucceed(isSuccess);
           }}
           setActiveTab={setActiveTabHistory}
+          categoryConfig={categoryConfig}
         />
       )}
 
