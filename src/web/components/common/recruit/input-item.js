@@ -68,6 +68,20 @@ export const InputItem = ({
     }
   }, [activeNoExperience]);
 
+  /* set default value for field - is_ready */
+  useEffect(() => {
+    if (item.name === Constant.dataSources.is_ready) {
+      if (
+        formValue === item.options[0].value ||
+        formValue === item.options[1].value
+      ) {
+        return;
+      } else {
+        setValue(Constant.dataSources.is_ready, item.options[0].value);
+      }
+    }
+  }, []);
+
   const handleClick = selectedItem => {
     const formValue = selectedItem.hasOwnProperty('value')
       ? selectedItem.value
