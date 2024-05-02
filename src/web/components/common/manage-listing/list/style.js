@@ -1039,10 +1039,7 @@ export const PopupDescribe = ({
   const [loading, setLoading] = useState(false);
 
   const trackingPurchasePush = invoice => {
-    const discount = `${
-      (invoice.discount_amount / (invoice.amount + invoice.discount_amount)) *
-      100
-    }%`;
+    const discount = `${dataDescribe.discount}%`;
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
