@@ -70,14 +70,14 @@ export const InputItem = ({
 
   /* set default value for field - is_ready */
   useEffect(() => {
-    if (item.name === Constant.dataSources.is_ready) {
+    if (isFieldReady(item.name)) {
       if (
         formValue === item.options[0].value ||
         formValue === item.options[1].value
       ) {
         return;
       } else {
-        setValue(Constant.dataSources.is_ready, item.options[0].value);
+        setValue(item.name, item.options[0].value);
       }
     }
   }, []);
@@ -88,7 +88,9 @@ export const InputItem = ({
       : selectedItem.id;
 
     if (getIsActive(selectedItem)) {
-      setValue(item.name, '');
+      if (!isFieldReady(item.name)) {
+        setValue(item.name, '');
+      }
     } else {
       setValue(item.name, formValue, {
         shouldValidate: true
@@ -112,6 +114,10 @@ export const InputItem = ({
     }
 
     return validation;
+  };
+
+  const isFieldReady = field => {
+    return Constant.dataSources.is_ready === field;
   };
 
   return (

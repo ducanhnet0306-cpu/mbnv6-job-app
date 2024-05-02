@@ -25,14 +25,14 @@ export const BlockDetail = styled.div`
     font-size: 14px;
     font-weight: 700;
     line-height: 150%;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
 `;
 
 const Stack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 `;
 
 const MessageWrapper = styled.div`
@@ -46,6 +46,11 @@ const MessageWrapper = styled.div`
     font-weight: 700;
   }
 `;
+
+const WrapperStack = styled(Stack)`
+  gap: 24px;
+`;
+
 const MessageAddPhoneSuccess = () => {
   return (
     <MessageWrapper>
@@ -86,7 +91,8 @@ const JobApplyInfo = props => {
     register,
     control,
     watch,
-    formState: { errors }
+    formState: { errors },
+    setFocus
   } = useForm({
     mode: 'onBlur',
     defaultValues: { job_types: detail.job_types }
@@ -148,6 +154,57 @@ const JobApplyInfo = props => {
     }
   };
 
+  const getScrollWithErrors = () => {
+    const errorsValues = Object.values(errors);
+
+    if (errorsValues?.length > 0) {
+      const formElement = document.getElementsByTagName('form');
+      /* get element had scroll bar */
+      const scrollElementCurrent = formElement[0]?.parentNode.parentElement;
+      /* get list input of form */
+      const listElement = formElement[0]?.querySelectorAll('input');
+
+      const listInputWithError = [];
+      listElement.forEach(element => {
+        if (element.name) {
+          const elementFirstOfElements = errorsValues?.find(
+            item => item.ref?.name === element.name
+          );
+          if (elementFirstOfElements) {
+            listInputWithError.push(element);
+          }
+        }
+      });
+
+      const firstErrorItem = listInputWithError[0].name;
+      setScrollWithFieldName(firstErrorItem, scrollElementCurrent);
+    }
+  };
+
+  /**
+   *
+   * @param {*} field field error current
+   * @param {*} scrollElement element had scroll bar
+   */
+  const setScrollWithFieldName = (field, scrollElement) => {
+    const scrollElementRect = scrollElement?.getBoundingClientRect();
+    const firstErrorInput = document.querySelector(`[name="${field}"]`);
+    if (firstErrorInput) {
+      const rect = firstErrorInput.parentElement.getBoundingClientRect();
+      const scrollToPosition =
+        rect.top -
+        scrollElementRect.top +
+        scrollElement.scrollTop -
+        rect.height;
+      scrollElement.scroll(0, scrollToPosition);
+    }
+  };
+
+  const handleSubmitForm = async e => {
+    await handleSubmit(onApplyJob)(e);
+    getScrollWithErrors();
+  };
+
   return (
     <>
       <Popup
@@ -159,11 +216,11 @@ const JobApplyInfo = props => {
         body={
           <ModalInputWrapper>
             <form
-              onSubmit={handleSubmit(onApplyJob)}
+              onSubmit={e => handleSubmitForm(e)}
               autoComplete="off"
               id={ApplyFormId}
             >
-              <Stack>
+              <WrapperStack>
                 {applyJobConfig.map(ele => (
                   <BlockDetail key={ele.id}>
                     <h3 className="label">{ele.label}</h3>
@@ -188,7 +245,7 @@ const JobApplyInfo = props => {
                     </Stack>
                   </BlockDetail>
                 ))}
-              </Stack>
+              </WrapperStack>
             </form>
           </ModalInputWrapper>
         }
@@ -199,7 +256,7 @@ const JobApplyInfo = props => {
             variant={ButtonVariant.solidGreen}
             spinner={loading}
           >
-            Ứng tuyển
+            Tạo hồ sơ và ứng tuyển
           </Button>
         }
       />

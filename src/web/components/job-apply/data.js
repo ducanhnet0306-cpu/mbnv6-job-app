@@ -10,7 +10,7 @@ export const applyJobConfig = [
       {
         id: 1,
         label: '',
-        input_type: 'upload_apply',
+        input_type: 'upload_avatar',
         is_required: false,
         name: 'avatar'
       }
@@ -90,11 +90,11 @@ export const applyJobConfig = [
       },
       {
         id: 8,
-        label: 'Kinh nghiệm',
+        label: 'Số năm kinh nghiệm',
         input_type: 'item',
         is_required: true,
         name: 'experience',
-        message: 'kinh nghiệm',
+        message: 'số năm kinh nghiệm',
         dataSources: {
           from: Constant.dataSources.job_config,
           name: 'experience'
