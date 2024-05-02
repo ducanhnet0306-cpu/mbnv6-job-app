@@ -217,7 +217,6 @@ const ManageListingClassified = ({ filters }) => {
               );
             })}
           </Slider>
-          {/* <img src={banners[0]?.media_url} alt="" width={730} height={90} /> */}
         </Banner>
       </BannerWrapper>
 
