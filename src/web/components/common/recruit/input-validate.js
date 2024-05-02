@@ -113,7 +113,7 @@ export const InputValidate = props => {
   }, [self, authorized, valueForm]);
 
   return (
-    <>
+    <div>
       <ValidateWrapper
         onClick={() => openValidate(item)}
         disabled={isDisable}
@@ -149,6 +149,6 @@ export const InputValidate = props => {
       </ValidateWrapper>
 
       {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
-    </>
+    </div>
   );
 };
