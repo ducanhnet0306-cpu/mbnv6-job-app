@@ -17,11 +17,11 @@ const CloseIcon = styled.button`
 `;
 
 const ModalContent = styled.div`
-  margin: 16px 0;
+  margin: 16px 0 0 0;
   padding: 0 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
   overflow-y: auto;
 
   .title {
@@ -247,7 +247,9 @@ export const BuyViewModal = ({
   backButtonTitle,
   successCallback,
   totalView,
-  isSubModal
+  isSubModal,
+  quantity = 5,
+  setQuantity
 }) => {
   const {
     state: {
@@ -261,7 +263,6 @@ export const BuyViewModal = ({
   // displayServices là danh sách service có khuyến mãi.
   const [displayServices, setDisplayServices] = useState([]);
   const [minQuantity, setMinQuantity] = useState(1);
-  const [quantity, setQuantity] = useState(1);
   const [result, setResult] = useState({ totalPrice: 0, price: 0 });
   const [error, setError] = useState('');
   const [openOtherPayment, setOpenOtherPayment] = useState(false);
@@ -380,7 +381,6 @@ export const BuyViewModal = ({
       const minService = resp.data[0];
       if (minService) {
         setMinQuantity(minService.quantity_from);
-        setQuantity(minService.quantity_from);
       }
       setServices(resp.data);
       setDisplayServices(resp.data.filter(s => s.discount > 0));
@@ -483,12 +483,15 @@ export const BuyViewModal = ({
     <>
       <ModalContent>
         <div className="title">
-          <p className="content">Cần có lượt xem để mở khóa hồ sơ.</p>
+          <p className="content">Mở khoá hồ sơ sẽ cần có lượt xem.</p>
           <p className="desc">
-            Hồ sơ đã mua sẽ hiển thị 30 ngày trong mục{' '}
-            <span>Quản lý ứng viên</span> của bạn
+            Hồ sơ đã mua sẽ hiển thị trong <span>Quản lý ứng viên</span> 30 ngày
           </p>
         </div>
+
+        <MoreOption>
+          <span>Chọn mua lượt xem nhanh</span>
+        </MoreOption>
 
         <ViewList>
           {displayServices?.map(service => (
@@ -556,7 +559,7 @@ export const BuyViewModal = ({
         type={PopupType.pinBottomCustom}
         headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
-        height="519px"
+        height="508px"
         isSubModal={isSubModal}
         body={paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
         footer={
@@ -566,7 +569,8 @@ export const BuyViewModal = ({
               onClick={onClickPayment}
               disabled={loading}
             >
-              Thanh toán
+              Thanh toán{' '}
+              {result.totalPrice > 0 && `${numberWithDots(result.totalPrice)}đ`}
             </Button>
           )
         }

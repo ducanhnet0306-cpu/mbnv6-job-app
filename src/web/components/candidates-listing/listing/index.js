@@ -37,7 +37,9 @@ const CandidateListing = ({
   setOpenBuyView,
   selectedUserId,
   onToggleOpenDetail,
-  onPaymentSuccess
+  onPaymentSuccess,
+  quantity,
+  setQuantity
 }) => {
   loadFavoriteCandidates();
 
@@ -75,13 +77,6 @@ const CandidateListing = ({
             {!isEmpty && (
               <>
                 <CandidateList>
-                  {isMobile && (
-                    <CandidateTotalView
-                      onBuyView={onBuyView}
-                      totalView={totalView}
-                    />
-                  )}
-
                   {items?.map(item => (
                     <CandidateItem
                       key={item.user_id}
@@ -142,6 +137,8 @@ const CandidateListing = ({
           backButtonTitle="Quay lại danh sách"
           successCallback={onPaymentSuccess}
           totalView={totalView}
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 

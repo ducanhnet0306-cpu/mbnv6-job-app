@@ -38,6 +38,7 @@ const SuggestionCandidateInfo = ({
   const [openConfirmView, setOpenConfirmView] = useState(false);
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
+  const [quantity, setQuantity] = useState(5);
 
   useEffect(() => {
     if (user_id) {
@@ -216,6 +217,8 @@ const SuggestionCandidateInfo = ({
           successCallback={onReload}
           totalView={totalView}
           isSubModal
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 

@@ -396,6 +396,7 @@ const MenuItemWrapper = styled.div`
   box-shadow: 0px 1px 8px 0px #00000014;
   background: #ffffff;
   width: ${props => props.width};
+  z-index: 2;
 `;
 
 const MenuItemManageButton = styled.div`

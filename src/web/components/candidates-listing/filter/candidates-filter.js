@@ -52,8 +52,7 @@ const CandidatesFilter = props => {
     params,
     citiesConfig,
     filterConfig,
-    onBuyView,
-    totalView,
+
     sortAll
   } = props;
 
@@ -232,8 +231,6 @@ const CandidatesFilter = props => {
         {!isMobile && (
           <FilterTitleWrapper>
             <span className="title">Tìm kiếm ứng viên phù hợp</span>
-
-            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
           </FilterTitleWrapper>
         )}
 

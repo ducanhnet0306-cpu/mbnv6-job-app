@@ -23,6 +23,7 @@ import {
   toastUnimplementFeature
 } from '@/utils/common';
 import { Buttons } from '@/components/listing/modal-detail/style';
+import { set } from 'date-fns';
 
 const ModalDetail = ({
   user_id,
@@ -46,6 +47,7 @@ const ModalDetail = ({
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
   const [scrollOver, setScrollOver] = useState(false);
+  const [quantity, setQuantity] = useState(5);
 
   const pinnedRef = useRef();
 
@@ -243,6 +245,8 @@ const ModalDetail = ({
           successCallback={onReload}
           totalView={totalView}
           isSubModal
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 
