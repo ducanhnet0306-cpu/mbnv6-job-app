@@ -1,13 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { AccountNavigator } from '@/components/account/style';
 import ManageListingFilter from './filter';
-import { Banner, ManageListingContainer } from './style';
+import {
+  Banner,
+  BannerCoverWrapper,
+  BannerWrapper,
+  ManageListingContainer
+} from './style';
 import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
 import { Constant, Resources } from '@/resources';
 import { bannerServices, categoryServices } from '@/services';
+import Slider from 'react-slick';
+import Link from 'next/link';
+import SlickStyle from '@/styles/slick';
 
 const defaultParams = {
   page: 1,
@@ -22,6 +30,17 @@ const defaultParams = {
 
 const defaultLimit = 20;
 
+const settings = {
+  dots: true,
+  infinite: false,
+  speed: 500,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  variableWidth: true,
+  arrows: false,
+  swipe: true
+};
+
 const ManageListingClassified = ({ filters }) => {
   const router = useRouter();
 
@@ -35,7 +54,7 @@ const ManageListingClassified = ({ filters }) => {
     totalRows: 0
   });
   const [categoryConfig, setCategoryConfig] = useState(null);
-  const [banners, setBanners] = useState({});
+  const [banners, setBanners] = useState([]);
 
   //-------------Effects----------------------
   useEffect(() => {
@@ -170,6 +189,8 @@ const ManageListingClassified = ({ filters }) => {
     <>
       <Meta title="Quản lý tin" />
 
+      <SlickStyle />
+
       <AccountNavigator
         title="Quản lý tin"
         btnLeft={true}
@@ -177,9 +198,28 @@ const ManageListingClassified = ({ filters }) => {
         onPrev={onBack}
       />
 
-      <Banner>
-        <img src={banners[0]?.media_url} alt="" width={730} height={90} />
-      </Banner>
+      <BannerWrapper>
+        <Banner>
+          <Slider {...settings}>
+            {banners.map((item, index) => {
+              if (!item || typeof item.url == 'undefined')
+                return <Fragment key={index}></Fragment>;
+
+              return (
+                <BannerCoverWrapper>
+                  <a
+                    href={item.url}
+                    target={item.target_blank ? '_blank' : '_self'}
+                  >
+                    <img src={item.media_url} alt={item.title} />
+                  </a>
+                </BannerCoverWrapper>
+              );
+            })}
+          </Slider>
+          {/* <img src={banners[0]?.media_url} alt="" width={730} height={90} /> */}
+        </Banner>
+      </BannerWrapper>
 
       <ManageListingContainer>
         <ManageListingFilter

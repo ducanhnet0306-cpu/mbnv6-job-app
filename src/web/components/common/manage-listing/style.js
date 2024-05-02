@@ -85,8 +85,33 @@ export const CandidatesMoreList = styled.div`
 `;
 
 export const Banner = styled.div`
+  width: 730px;
+  overflow: hidden;
+
+  .slick-track {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+`;
+
+export const BannerCoverWrapper = styled.div`
+  width: 100%;
+  height: 100%;
+  > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  img {
+    width: 730px;
+    height: 90px;
+    border-radius: 4px;
+  }
+`;
+
+export const BannerWrapper = styled.div`
   display: flex;
   justify-content: center;
-  align-items: center;
-  margin-bottom: 16px;
 `;
