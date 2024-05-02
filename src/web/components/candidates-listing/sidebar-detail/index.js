@@ -48,6 +48,7 @@ const SidebarDetail = ({
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
   const [isNotEnoughView, setIsNotEnoughView] = useState(false);
+  const [quantity, setQuantity] = useState(5);
 
   useEffect(() => {
     if (user_id) {
@@ -299,6 +300,8 @@ const SidebarDetail = ({
           backButtonTitle="Quay lại hồ sơ"
           successCallback={onReload}
           totalView={totalView}
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 

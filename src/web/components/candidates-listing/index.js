@@ -6,6 +6,7 @@ import { Constant, Resources } from '@/resources';
 import {
   getApiResp,
   invoiceServices,
+  jobServices,
   jobseekerServices,
   recruiterServices,
   userServices
@@ -15,14 +16,18 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import {
+  CandidateTotalViewWrapper,
   CandidatesContent,
   CandidatesContentWrapper,
   ListingContent,
-  ListingMain
+  ListingMain,
+  OptionsBuyView,
+  OptionsItem
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
+import { CandidateTotalView } from './listing/style';
 
 const defaultValue = {
   changed_at: 0,
@@ -41,6 +46,8 @@ const defaultValue = {
 };
 
 const sortAll = 800;
+
+const defaultQuantity = 5;
 
 const getPages = page => {
   let arr = [];
@@ -72,6 +79,9 @@ const CandidatesListing = props => {
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+  // displayServices là danh sách service có khuyến mãi.
+  const [displayServices, setDisplayServices] = useState([]);
+  const [quantity, setQuantity] = useState(1);
 
   // Location hash for paging.
   const hashPath = getHash(router.asPath);
@@ -95,12 +105,18 @@ const CandidatesListing = props => {
         delete data.invoice_id;
       }
 
-      setSelectedUserId(data?.user_id || null);
+      let p = { ...data, sort_types: [801] };
 
-      setParams({ ...data, sort_types: [801] });
+      if (!data.district_id) {
+        p = { ...p, district_id: 0 };
+      }
+
+      setSelectedUserId(p?.user_id || null);
+
+      setParams({ ...p });
 
       const pages = getPages(hashPage);
-      getJobseekersAtPage(pages, data);
+      getJobseekersAtPage(pages, p);
     } else {
       getJobSeekers(params, true);
     }
@@ -133,6 +149,12 @@ const CandidatesListing = props => {
     }
   }, [jobSeekers, isMobile]);
 
+  useEffect(() => {
+    if (authorized) {
+      getJobServices();
+    }
+  }, [authorized]);
+
   const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
@@ -157,6 +179,19 @@ const CandidatesListing = props => {
         null,
         { shallow: true }
       );
+    }
+  };
+
+  const getJobServices = async () => {
+    const resp = await jobServices.getJobServices();
+    if (resp.success) {
+      // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
+      // cần điều chỉnh chỗ này.
+      const minService = resp.data[0];
+      if (minService) {
+        setQuantity(minService.quantity_from);
+      }
+      setDisplayServices(resp.data.filter(s => s.discount > 0));
     }
   };
 
@@ -211,6 +246,15 @@ const CandidatesListing = props => {
       }
     }
 
+    router.push(
+      {
+        pathname: Resources.pages.candidates,
+        hash: queryString.stringify(data)
+      },
+      null,
+      { shallow: true }
+    );
+
     const results = { total, items, similars };
     setJobSeekers(results);
   };
@@ -247,6 +291,16 @@ const CandidatesListing = props => {
   const onBuyView = () => {
     if (authorized) {
       setOpenBuyView(true);
+      setQuantity(defaultQuantity);
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
+  };
+
+  const onBuyViewOption = item => {
+    if (authorized) {
+      setOpenBuyView(true);
+      setQuantity(item.quantity_from);
     } else {
       router.push(Resources.mbnPages.login(router.asPath));
     }
@@ -311,10 +365,23 @@ const CandidatesListing = props => {
             params={params}
             citiesConfig={citiesConfig}
             filterConfig={filterConfig}
-            onBuyView={onBuyView}
-            totalView={totalView}
             sortAll={sortAll}
           />
+
+          <CandidateTotalViewWrapper>
+            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+            <OptionsBuyView>
+              {displayServices.map(item => (
+                <OptionsItem
+                  key={item.id}
+                  onClick={() => onBuyViewOption(item)}
+                >
+                  <span className="content-view">{`+${item.quantity_from} lượt xem`}</span>
+                  <span className="badge-discount">{`-${item.discount}%`}</span>
+                </OptionsItem>
+              ))}
+            </OptionsBuyView>
+          </CandidateTotalViewWrapper>
 
           <ListingContent>
             <ListingMain>
@@ -336,6 +403,9 @@ const CandidatesListing = props => {
                 selectedUserId={selectedUserId}
                 onToggleOpenDetail={onToggleOpenDetail}
                 onPaymentSuccess={onPaymentSuccess}
+                quantity={quantity}
+                setQuantity={setQuantity}
+                params={params}
               />
             </ListingMain>
           </ListingContent>

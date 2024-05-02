@@ -1,4 +1,5 @@
 import { FavoriteCandidateIcon } from '@/components/common';
+import { useAppContext } from '@/context';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateStatus,
@@ -61,13 +62,16 @@ export const StyledCandidateListing = styled.div`
 export const SimilarTitle = styled.div`
   font-size: 18px;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 21px;
   color: #000;
   margin-bottom: 16px;
+  margin-top: 36px;
 
   ${device.down.lg`
-    padding: 8px 12px 0 12px;
+    padding: 0 12px 16px 12px;
     margin-bottom: 0;
+    font-size: 14px;
+    margin-top: 24px;
   `}
 `;
 
@@ -97,16 +101,13 @@ const TotalView = styled.div`
     color: #d93843;
     cursor: pointer;
     text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
   }
 
   .available {
     display: flex;
     gap: 8px;
-    color: #084ab9;
-
-    span {
-      font-weight: 700;
-    }
   }
 
   .need-buy {
@@ -117,13 +118,15 @@ const TotalView = styled.div`
       font-size: 14px;
       font-weight: 400;
       line-height: 21px;
-      color: var(--default);
     }
   }
 
-  ${device.down.md`
-    margin-top: 16px;
-  `}
+  .title-view {
+    font-family: Arial;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
 `;
 
 export const TitleCandidate = styled.div`
@@ -505,18 +508,28 @@ export const CandidateItem = ({
 };
 
 export const CandidateTotalView = ({ onBuyView, totalView }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   return (
     <TotalView>
-      <img src="/icons/view-icon.svg" height={20} width={20} alt="" />
+      <span className="title-view">Lượt xem hồ sơ: </span>
       {totalView > 0 ? (
         <div className="available">
           <div>
-            Bạn còn <span>{numberWithDots(totalView)} lượt </span>xem hồ sơ
+            <span>{numberWithDots(totalView)} lượt </span>
           </div>
         </div>
       ) : (
         <div className="need-buy">
-          <span className="title">Hết lượt xem hồ sơ</span>
+          {isMobile ? (
+            <span className="title">Chưa có lượt xem nào</span>
+          ) : (
+            <span className="title">Bạn hiện chưa có lượt xem nào</span>
+          )}
         </div>
       )}
 
