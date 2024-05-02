@@ -70,15 +70,9 @@ export const InputItem = ({
 
   /* set default value for field - is_ready */
   useEffect(() => {
-    if (isFieldReady(item.name)) {
-      if (
-        formValue === item.options[0].value ||
-        formValue === item.options[1].value
-      ) {
-        return;
-      } else {
-        setValue(item.name, item.options[0].value);
-      }
+    const { defaultValue } = item;
+    if (Object.hasOwn(item, 'defaultValue')) {
+      setValue(item.name, defaultValue);
     }
   }, []);
 
