@@ -71,9 +71,8 @@ const PriceItemWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   padding: 8px 16px 8px 8px;
-  border: solid 1px #dadcdf;
+  border: 1px solid #b1b3b5;
   border-radius: 4px;
-  box-shadow: 0px 1px 4px 0px #00000033;
   cursor: pointer;
 
   ${props => props.active && priceItemActiveCss}
@@ -145,7 +144,7 @@ const InputWrapper = styled.div`
     gap: 16px;
 
     input {
-      width: 40px;
+      width: 64px;
       height: 31px;
       padding: 4px 8px;
       border: solid 1px #dadcdf;

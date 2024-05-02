@@ -1,6 +1,6 @@
 import Popup, { PopupType } from '@/components/common/popup';
 import { jobseekerServices, recruiterServices } from '@/services';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { ButtonWrapper, CallButton, CandidateContent, Loading } from './style';
 import { useAppContext } from '@/context';
@@ -16,6 +16,7 @@ import {
   LeftColumn,
   RightColumn
 } from '@/components/candidates-listing/modal-detail/style';
+import { Buttons } from '@/components/listing/modal-detail/style';
 
 const SuggestionCandidateInfo = ({
   user_id,
@@ -39,6 +40,9 @@ const SuggestionCandidateInfo = ({
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
   const [quantity, setQuantity] = useState(5);
+  const [scrollOver, setScrollOver] = useState(false);
+
+  const pinnedRef = useRef();
 
   useEffect(() => {
     if (user_id) {
@@ -140,6 +144,28 @@ const SuggestionCandidateInfo = ({
     );
   };
 
+  const onScroll = event => {
+    const pinnedOffset = pinnedRef.current?.offsetTop;
+    if (event.target.scrollTop > pinnedOffset) {
+      setScrollOver(true);
+    } else {
+      setScrollOver(false);
+    }
+  };
+
+  const renderButton = () => (
+    <Buttons>
+      <Button
+        variant={ButtonVariant.solidBlue}
+        onClick={onUnlockCandidate}
+        disabled={loading || unlocking}
+      >
+        <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+        <span>Mở khóa thông tin liên hệ</span>
+      </Button>
+    </Buttons>
+  );
+
   const renderFooter = () => (
     <>
       {detail.is_paid ? (
@@ -161,14 +187,7 @@ const SuggestionCandidateInfo = ({
           )}
         </ButtonWrapper>
       ) : (
-        <Button
-          variant={ButtonVariant.solidBlue}
-          onClick={onUnlockCandidate}
-          disabled={loading || unlocking}
-        >
-          <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
-          <span>Mở khóa hồ sơ</span>
-        </Button>
+        <>{renderButton()}</>
       )}
     </>
   );
@@ -180,11 +199,12 @@ const SuggestionCandidateInfo = ({
         onClose={onClose}
         scrollBody
         type={isMobile ? PopupType.subModal : PopupType.center}
-        closeWhenClickOutside={openBuyView || openConfirmView ? false : true}
+        closeWhenClickOutside={false}
         width="552px"
         height={!isMobile && '640px'}
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
-        footer={renderFooter()}
+        onScrollBody={onScroll}
+        footer={detail.is_paid && renderFooter()}
         body={
           <>
             {loading ? (
@@ -197,6 +217,9 @@ const SuggestionCandidateInfo = ({
                   detail={detail}
                   totalView={totalView}
                   bgColor={getCoverBackgroundColor(detail.user_id)}
+                  citiesConfig={citiesConfig}
+                  renderButton={renderButton}
+                  pinnedRef={pinnedRef}
                 />
 
                 <RightColumn

@@ -521,7 +521,8 @@ export const LeftColumn = ({
             </>
           ) : (
             <>
-              {renderButton()} <div ref={pinnedRef}></div>
+              {renderButton && renderButton()}{' '}
+              <div ref={pinnedRef && pinnedRef}></div>
             </>
           )}
 
