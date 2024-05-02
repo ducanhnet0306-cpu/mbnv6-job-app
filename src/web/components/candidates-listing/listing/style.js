@@ -62,13 +62,16 @@ export const StyledCandidateListing = styled.div`
 export const SimilarTitle = styled.div`
   font-size: 18px;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 21px;
   color: #000;
   margin-bottom: 16px;
+  margin-top: 36px;
 
   ${device.down.lg`
-    padding: 8px 12px 0 12px;
+    padding: 0 12px 16px 12px;
     margin-bottom: 0;
+    font-size: 14px;
+    margin-top: 24px;
   `}
 `;
 

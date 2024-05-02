@@ -105,12 +105,18 @@ const CandidatesListing = props => {
         delete data.invoice_id;
       }
 
-      setSelectedUserId(data?.user_id || null);
+      let p = { ...data, sort_types: [801] };
 
-      setParams({ ...data, sort_types: [801] });
+      if (!data.district_id) {
+        p = { ...p, district_id: 0 };
+      }
+
+      setSelectedUserId(p?.user_id || null);
+
+      setParams({ ...p });
 
       const pages = getPages(hashPage);
-      getJobseekersAtPage(pages, data);
+      getJobseekersAtPage(pages, p);
     } else {
       getJobSeekers(params, true);
     }
@@ -239,6 +245,15 @@ const CandidatesListing = props => {
         total = resp.data.total;
       }
     }
+
+    router.push(
+      {
+        pathname: Resources.pages.candidates,
+        hash: queryString.stringify(data)
+      },
+      null,
+      { shallow: true }
+    );
 
     const results = { total, items, similars };
     setJobSeekers(results);
@@ -390,6 +405,7 @@ const CandidatesListing = props => {
                 onPaymentSuccess={onPaymentSuccess}
                 quantity={quantity}
                 setQuantity={setQuantity}
+                params={params}
               />
             </ListingMain>
           </ListingContent>
