@@ -15,8 +15,6 @@ const UploadImageWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-
   ${device.down.lg`
     width: 100%
   `}
@@ -49,12 +47,9 @@ const Label = styled.div`
   line-height: 21px;
 `;
 
-const UploadWrapper = styled.div`
-  > div {
-  }
-`;
+const UploadWrapper = styled.div``;
 
-const InputUploadApply = props => {
+const InputUploadAvatar = props => {
   const { item, setValue, control, watch, initialValue, setUploading } = props;
 
   const [files, setFiles] = useState([]);
@@ -83,6 +78,9 @@ const InputUploadApply = props => {
         });
       }
     } else {
+      setValue(item.name, '', {
+        shouldDirty: true
+      });
       setFirstRender(false);
     }
   }, [file]);
@@ -190,4 +188,4 @@ const UploadAvatar = props => {
   );
 };
 
-export { InputUploadApply };
+export { InputUploadAvatar };

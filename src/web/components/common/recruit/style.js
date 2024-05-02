@@ -492,6 +492,12 @@ const RemoveButtonApply = styled.span`
   }
 `;
 
+const ProgressBarWrapperApply = styled.div`
+  width: 80%;
+  border-radius: 3px;
+  background-color: var(--state-base);
+`;
+
 export const UploadImage = forwardRef((props, ref) => {
   {
     const { onDrop, maxFiles, maxSize, sizeMin, title, hidden } = props;
@@ -598,9 +604,9 @@ export const ImageUploadedApply = ({
           !data.url
         ) {
           return (
-            <ProgressBarWrapper>
+            <ProgressBarWrapperApply>
               <ProgressBar />
-            </ProgressBarWrapper>
+            </ProgressBarWrapperApply>
           );
         } else {
           return (
