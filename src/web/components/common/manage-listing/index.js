@@ -206,7 +206,7 @@ const ManageListingClassified = ({ filters }) => {
                 return <Fragment key={index}></Fragment>;
 
               return (
-                <BannerCoverWrapper>
+                <BannerCoverWrapper key={item.id || index}>
                   <a
                     href={item.url}
                     target={item.target_blank ? '_blank' : '_self'}
