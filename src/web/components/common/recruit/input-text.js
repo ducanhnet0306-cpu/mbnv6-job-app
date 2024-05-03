@@ -32,8 +32,7 @@ const defaultProps = {
 };
 
 const InputText = props => {
-  const { item, errors, onKeyDown, showRequired, control, watch, register } =
-    props;
+  const { item, errors, onKeyDown, showRequired, control, watch } = props;
 
   const [focused, setFocused] = useState(false);
 
@@ -74,7 +73,6 @@ const InputText = props => {
               </InputPlaceholder>
               <Input
                 {...field}
-                {...register(item.name)}
                 onBlur={() => setFocused(false)}
                 onFocus={() => setFocused(true)}
                 maxLength={item.max_length}

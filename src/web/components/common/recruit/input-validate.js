@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { validationsPostings } from '@/utils/validation';
 import { ErrorSpan } from './style';
 import { useAppContext } from '@/context';
@@ -32,6 +32,7 @@ const InputWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  position: relative;
 
   .btn-add {
     width: 24px;
@@ -45,6 +46,15 @@ const InputWrapper = styled.div`
 
   .required {
     color: #c8152b;
+  }
+
+  > input.hidden-input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
   }
 `;
 
@@ -137,7 +147,9 @@ export const InputValidate = props => {
             {...register(item.name, {
               ...validationsPostings(item, valueForm)
             })}
-            type="hidden"
+            aria-hidden="true"
+            tabIndex={-1}
+            className="hidden-input"
           />
 
           {!showLabel && (

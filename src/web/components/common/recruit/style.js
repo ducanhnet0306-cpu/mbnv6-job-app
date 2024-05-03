@@ -21,10 +21,20 @@ export const StyledInput = styled.div`
   position: relative;
   background: #fff;
   transition: all 0.2s;
+  position: relative;
 
   &[aria-invalid='true'] {
     border: 1px solid var(--state-negative);
     opacity: 1 !important;
+  }
+
+  > input.hidden-input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
   }
 
   &.disable {
@@ -147,6 +157,16 @@ export const InputItemWrapper = styled.div`
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  position: relative;
+
+  > input.hidden-input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+  }
 `;
 
 const InputItemDetailWrapper = styled.div`

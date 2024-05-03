@@ -63,7 +63,9 @@ export const OptionApi = props => {
               {...register(item.name, {
                 ...validationsPostings(item, value)
               })}
-              type="hidden"
+              aria-hidden="true"
+              tabIndex={-1}
+              className="hidden-input"
             />
           </StyledInput>
 

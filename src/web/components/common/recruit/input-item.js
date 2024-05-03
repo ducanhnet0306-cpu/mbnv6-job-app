@@ -133,12 +133,18 @@ export const InputItem = ({
             isMobile={isMobile}
           />
         ))}
+
+        <input
+          {...register(item.name, getValidation())}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="hidden-input"
+        />
       </InputItemWrapper>
+
       {errors?.[item.name] && (
         <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
       )}
-
-      <input {...register(item.name, getValidation())} type="hidden" />
     </div>
   );
 };
