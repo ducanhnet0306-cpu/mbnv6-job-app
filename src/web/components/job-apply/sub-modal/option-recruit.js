@@ -5,7 +5,7 @@ import { Tooltip } from '@/components/common/recruit/style';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 export const SubModalBackdrop = styled.div`
@@ -353,11 +353,10 @@ export const ModalOptionRecruit = props => {
 
               <OptionsWrapper isOverMaxOption={isOverMaxOption}>
                 {listFind.map((item, index) => (
-                  <>
+                  <Fragment key={index}>
                     {itemActive.multiple ? (
                       <>
                         <ListItemWrapper
-                          key={index}
                           onClick={() => onSelect(item)}
                           className={isActive(item) ? 'activated' : 'disabled'}
                           isOverMaxOption={isOverMaxOption}
@@ -388,7 +387,7 @@ export const ModalOptionRecruit = props => {
                         </li>
                       </>
                     )}
-                  </>
+                  </Fragment>
                 ))}
               </OptionsWrapper>
             </OptionsContent>

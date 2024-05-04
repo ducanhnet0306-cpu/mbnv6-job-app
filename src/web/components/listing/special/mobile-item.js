@@ -190,7 +190,7 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
   return (
     <ItemWrapper>
       <SpecialBadge>
-        <span>Nổi bật</span>
+        <span>Top Ads</span>
         <img src="/icons/special-job.svg" width={18} height={18} alt="" />
       </SpecialBadge>
 

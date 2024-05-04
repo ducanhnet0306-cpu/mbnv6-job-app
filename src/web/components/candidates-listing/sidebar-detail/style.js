@@ -1,9 +1,5 @@
 import { device } from '@/styles/break-points';
-import {
-  formatDate,
-  getCandidateLocationDetail,
-  readSalary
-} from '@/utils/common';
+import { formatDate, readSalary } from '@/utils/common';
 import { Fragment } from 'react';
 import styled from 'styled-components';
 
@@ -45,11 +41,11 @@ export const ContactContent = styled.div`
     width: calc(100% - 100px - 16px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
 
     .full-name {
       display: flex;
-      justify-content: space-between;
+      gap: 8px;
       align-items: center;
 
       a {
@@ -72,6 +68,17 @@ export const ContactContent = styled.div`
         font-weight: 400;
         line-height: 20px;
         color: var(--gray70);
+      }
+
+      span.verified {
+        padding: 0 4px;
+        height: 16px;
+        background-color: #078959;
+        border-radius: 4px;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 15px;
       }
     }
 
@@ -152,15 +159,9 @@ const ContactInput = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #454749;
-
-    img {
-      width: 16px;
-      height: 16px;
-    }
   }
 
   .unlocked {
-    height: 40px;
     display: flex;
     align-items: center;
 
@@ -174,10 +175,11 @@ const ContactInput = styled.div`
       font-size: 14px;
       font-weight: 400;
       line-height: 21px;
-      color: #000;
-
-      border-bottom: solid 1px var(--gray30);
+      color: #084ab9;
+      text-decoration: underline;
+      text-underline-offset: 3px;
       white-space: nowrap;
+      cursor: pointer;
 
       span {
         overflow: hidden;
@@ -193,31 +195,25 @@ const ContactInput = styled.div`
   }
 `;
 
-export const LockInput = ({ locked, verified, label, value, onCopy }) => {
+export const LockInput = ({ locked, verified, label, value, onCopy, icon }) => {
   if (!locked && !value) return null;
   return (
     <ContactInput locked={locked}>
-      <div className="label">
+      {/* <div className="label">
         <span>{label}</span>
         {verified && <span className="verified">Đã xác thực</span>}
-      </div>
+      </div> */}
 
       {locked ? (
         <div className="locked">
-          <img alt="" src="/icons/locked.svg" width={20} height={20} />
+          <img alt="" src="/icons/locked.svg" width={24} height={24} />
           <span>Mua hồ sơ để mở khóa</span>
         </div>
       ) : (
         <div className="unlocked">
-          <div className="input">
+          <div className="input" onClick={onCopy}>
+            <img src={icon} alt="" width={24} height={24} />
             <span>{value}</span>
-            <img
-              alt=""
-              src="/icons/copy.svg"
-              width={20}
-              height={20}
-              onClick={onCopy}
-            />
           </div>
         </div>
       )}
@@ -246,7 +242,7 @@ const MainInfoWrapper = styled.div`
   padding: 16px 12px 24px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   max-height: 564px;
 `;
 
@@ -256,9 +252,9 @@ const MainInfoBlock = styled.div`
   gap: 8px;
 
   h3.title {
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
-    line-height: 23px;
+    line-height: 27px;
     color: #000;
   }
 `;
@@ -266,7 +262,7 @@ const MainInfoBlock = styled.div`
 const Divider = styled.div`
   width: 100%;
   height: 1px;
-  background-color: #ecedef;
+  background-color: #b1b3b5;
   flex: none;
 `;
 
@@ -286,10 +282,10 @@ const TextDisplayWrapper = styled.div`
   .label {
     margin-bottom: 4px;
 
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000000;
   }
 
   .value {
@@ -298,9 +294,9 @@ const TextDisplayWrapper = styled.div`
     line-height: 21px;
   }
 
-  ${device.down.lg`
+  /* ${device.down.lg`
     border-bottom: solid 1px #ECEDEF;
-  `}
+  `} */
 `;
 
 const TextDisplay = ({ label, value }) => (
@@ -316,16 +312,15 @@ const TagDisplayWrapper = styled.div`
   .label {
     margin-bottom: 4px;
 
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000000;
   }
 
   .value {
     display: flex;
     flex-flow: row wrap;
-    gap: 8px;
 
     font-size: 14px;
     font-weight: 400;
@@ -333,19 +328,13 @@ const TagDisplayWrapper = styled.div`
   }
 `;
 
-const TagItem = styled.div`
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: #dcf4fd;
-`;
+const TagItem = styled.div``;
 
 const TagDisplay = ({ label, values }) => (
   <TagDisplayWrapper>
     <div className="label">{label}</div>
     <div className="value">
-      {values?.map(v => (
-        <Fragment key={v}>{v && <TagItem>{v}</TagItem>}</Fragment>
-      ))}
+      <TagItem>{values}</TagItem>
     </div>
   </TagDisplayWrapper>
 );
@@ -361,7 +350,8 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
   const jobTypes =
-    detail.job_types?.map(i => getJobConfigValue('job_types', i)) || [];
+    detail.job_types?.map(i => getJobConfigValue('job_types', i)).join(', ') ||
+    [];
 
   const gender = getJobConfigValue('gender', detail.gender);
   const education = getJobConfigValue('education', detail.education);
@@ -370,6 +360,25 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
     'job_contract_type',
     detail.contract_type
   );
+
+  const getCandidateLocationDetail = (locations = [], citiesConfig) => {
+    let newArray = [...locations];
+    let values = [];
+    if (locations?.length > 1) {
+      const city = citiesConfig[locations[0]];
+      if (city?.parent == 0) {
+        newArray.shift();
+      }
+
+      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
+      values = newValues;
+    } else {
+      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
+      values = newValues;
+    }
+
+    return values;
+  };
 
   let benefits = [];
   if (Array.isArray(detail.benefit_ids)) {
@@ -394,8 +403,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
   return (
     <MainInfoWrapper className="mb-scroll-y">
       <MainInfoBlock>
-        <h3 className="title">Thông tin cá nhân</h3>
-        <Divider />
+        <h3 className="title">Thông tin cá nhân của tôi</h3>
 
         <Gender>
           <div className="item">
@@ -423,9 +431,9 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
 
       {showBenefit && (
         <>
+          <Divider />
           <MainInfoBlock>
             <h3 className="title">Mong muốn về công việc của tôi</h3>
-            <Divider />
 
             {constract_type && (
               <TextDisplay label="Loại hình công việc" value={constract_type} />
@@ -450,9 +458,9 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
 
       {showExperience && (
         <>
+          <Divider />
           <MainInfoBlock>
             <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
-            <Divider />
 
             {experience && (
               <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />

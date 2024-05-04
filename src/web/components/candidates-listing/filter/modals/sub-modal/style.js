@@ -243,3 +243,14 @@ export const ModalDistricts = props => {
     </>
   );
 };
+
+export const RadioItemWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+
+  .content-all {
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;

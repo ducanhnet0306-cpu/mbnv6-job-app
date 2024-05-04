@@ -3,6 +3,20 @@ import { getBirthYears } from '@/utils/common';
 
 export const applyJobConfig = [
   {
+    id: 103,
+    label: 'Ảnh đại diện hồ sơ',
+    block: 'image',
+    items: [
+      {
+        id: 1,
+        label: '',
+        input_type: 'upload_avatar',
+        is_required: false,
+        name: 'avatar'
+      }
+    ]
+  },
+  {
     id: 100,
     label: 'Một vài thông tin về bạn?',
     block: 'information',
@@ -43,6 +57,7 @@ export const applyJobConfig = [
         is_required: true,
         name: 'is_ready',
         message: 'tình trạng hiện tại',
+        defaultValue: true,
         options: [
           {
             id: 1,
@@ -76,11 +91,11 @@ export const applyJobConfig = [
       },
       {
         id: 8,
-        label: 'Kinh nghiệm',
+        label: 'Số năm kinh nghiệm',
         input_type: 'item',
         is_required: true,
         name: 'experience',
-        message: 'kinh nghiệm',
+        message: 'số năm kinh nghiệm',
         dataSources: {
           from: Constant.dataSources.job_config,
           name: 'experience'

@@ -11,3 +11,4 @@ export * from './input-phone';
 export * from './input-email';
 export * from './input-date-range';
 export * from './input-upload';
+export * from './input-upload-avatar';

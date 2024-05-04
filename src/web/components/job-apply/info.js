@@ -25,14 +25,14 @@ export const BlockDetail = styled.div`
     font-size: 14px;
     font-weight: 700;
     line-height: 150%;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
 `;
 
 const Stack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 `;
 
 const MessageWrapper = styled.div`
@@ -46,6 +46,11 @@ const MessageWrapper = styled.div`
     font-weight: 700;
   }
 `;
+
+const WrapperStack = styled(Stack)`
+  gap: 24px;
+`;
+
 const MessageAddPhoneSuccess = () => {
   return (
     <MessageWrapper>
@@ -163,7 +168,7 @@ const JobApplyInfo = props => {
               autoComplete="off"
               id={ApplyFormId}
             >
-              <Stack>
+              <WrapperStack>
                 {applyJobConfig.map(ele => (
                   <BlockDetail key={ele.id}>
                     <h3 className="label">{ele.label}</h3>
@@ -188,7 +193,7 @@ const JobApplyInfo = props => {
                     </Stack>
                   </BlockDetail>
                 ))}
-              </Stack>
+              </WrapperStack>
             </form>
           </ModalInputWrapper>
         }
@@ -199,7 +204,7 @@ const JobApplyInfo = props => {
             variant={ButtonVariant.solidGreen}
             spinner={loading}
           >
-            Ứng tuyển
+            Tạo hồ sơ và ứng tuyển
           </Button>
         }
       />

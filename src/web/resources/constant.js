@@ -108,7 +108,8 @@ export const Constant = {
     number: 'number',
     date_range: 'date_range',
     validate: 'validate',
-    upload: 'upload'
+    upload: 'upload',
+    upload_avatar: 'upload_avatar'
   },
   input_name: {
     birth_year: 'birth_year',
@@ -134,7 +135,8 @@ export const Constant = {
   candidates: 'candidates',
   /** Data options cho input. */
   dataSources: {
-    job_config: 'job_config'
+    job_config: 'job_config',
+    is_ready: 'is_ready'
   },
   notify: {
     code: {
@@ -185,7 +187,7 @@ export const Constant = {
       background: '#078959'
     },
     16: {
-      label: 'Nổi bật',
+      label: 'Top Ads',
       background: '#BF1D28'
     }
   },
@@ -196,5 +198,10 @@ export const Constant = {
   },
   maxGetTracking: 10,
   trackingIntervals: 10 * 1000, // 10s.
+  typeInputPopup: {
+    tick: 'tick',
+    radio: 'radio',
+    checkbox: 'checkbox'
+  },
   upService: { id: 7002, name: 'Đẩy tin Vieclamnet' }
 };

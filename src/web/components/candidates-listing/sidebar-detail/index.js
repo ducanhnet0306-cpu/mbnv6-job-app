@@ -28,6 +28,8 @@ import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { FavoriteCandidateIcon } from '@/components/common';
 import { getCandidateGA } from '@/utils/ga';
+import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
+import { UpdatedAndLocation } from '../listing/style';
 
 const SidebarDetail = ({
   user_id,
@@ -35,7 +37,8 @@ const SidebarDetail = ({
   jobConfig,
   authorized,
   onReload,
-  totalView
+  totalView,
+  isMobile
 }) => {
   const router = useRouter();
 
@@ -44,6 +47,8 @@ const SidebarDetail = ({
   const [openConfirmView, setOpenConfirmView] = useState(false);
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
+  const [isNotEnoughView, setIsNotEnoughView] = useState(false);
+  const [quantity, setQuantity] = useState(5);
 
   useEffect(() => {
     if (user_id) {
@@ -85,7 +90,7 @@ const SidebarDetail = ({
           setOpenConfirmView(true);
         }
       } else {
-        setOpenBuyView(true);
+        setIsNotEnoughView(true);
       }
     } else {
       router.push(Resources.mbnPages.login(router.asPath));
@@ -129,6 +134,11 @@ const SidebarDetail = ({
     });
   };
 
+  const handleOpenNotEnoughView = () => {
+    setIsNotEnoughView(false);
+    setOpenBuyView(true);
+  };
+
   const openChat = () => {
     window.open(
       Resources.pages.chat({
@@ -148,7 +158,7 @@ const SidebarDetail = ({
 
   const renderButton = () => (
     <>
-      {detail.is_paid ? (
+      {/* {detail.is_paid ? (
         <>
           <Button variant={ButtonVariant.solidBlue} onClick={onChat}>
             <img
@@ -167,9 +177,9 @@ const SidebarDetail = ({
           disabled={loading || unlocking}
         >
           <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
-          <span>Mở khóa hồ sơ</span>
+          <span>Mở khóa thông tin liên hệ</span>
         </Button>
-      )}
+      )} */}
 
       {/* <button className="favorite">
         <FavoriteCandidateIcon
@@ -179,6 +189,15 @@ const SidebarDetail = ({
           id={detail.user_id}
         />
       </button> */}
+
+      <Button
+        variant={ButtonVariant.solidBlue}
+        onClick={onUnlockCandidate}
+        disabled={loading || unlocking}
+      >
+        <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+        <span>Mở khóa thông tin liên hệ</span>
+      </Button>
     </>
   );
 
@@ -222,37 +241,50 @@ const SidebarDetail = ({
                   {detail.full_name}
                 </Link>
 
-                <JobStatus
-                  icon={candidateStatus.icon}
-                  color={candidateStatus.color}
-                >
-                  <span className="icon" />
-                  <span className="name">{candidateStatus.name}</span>
-                </JobStatus>
+                <span className="verified">Đã xác thực</span>
               </div>
 
-              <div className="input">
-                <LockInput
-                  label="Số điện thoại"
-                  value={detail.phone}
-                  locked={!detail.is_paid}
-                  verified
-                  onCopy={() =>
-                    onCopy(detail.phone, 'Đã sao chép số điện thoại')
-                  }
-                />
+              <JobStatus
+                icon={candidateStatus.icon}
+                color={candidateStatus.color}
+              >
+                <span className="icon" />
+                <span className="name">{candidateStatus.name}</span>
+              </JobStatus>
 
-                <LockInput
-                  label="Email"
-                  value={detail.email}
-                  locked={!detail.is_paid}
-                  onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
-                />
-              </div>
+              <UpdatedAndLocation
+                updated={detail?.changed_at}
+                citiesConfig={citiesConfig}
+                locations={detail?.locations}
+                isMobile={isMobile}
+              />
+
+              {detail.is_paid ? (
+                <div className="input">
+                  <LockInput
+                    label="Số điện thoại"
+                    value={detail.phone}
+                    locked={!detail.is_paid}
+                    verified
+                    onCopy={() =>
+                      onCopy(detail.phone, 'Đã sao chép số điện thoại')
+                    }
+                    icon="/icons/phone-black.svg"
+                  />
+
+                  <LockInput
+                    label="Email"
+                    value={detail.email}
+                    locked={!detail.is_paid}
+                    onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
+                    icon="/icons/email-black.svg"
+                  />
+                </div>
+              ) : (
+                <ContactButton>{renderButton()}</ContactButton>
+              )}
             </div>
           </ContactContent>
-
-          <ContactButton>{renderButton()}</ContactButton>
         </ContactBlock>
 
         <MainInfo
@@ -268,6 +300,8 @@ const SidebarDetail = ({
           backButtonTitle="Quay lại hồ sơ"
           successCallback={onReload}
           totalView={totalView}
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 
@@ -277,6 +311,15 @@ const SidebarDetail = ({
           onConfirm={unlockCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
+        />
+      )}
+
+      {isNotEnoughView && (
+        <NotEnoughView
+          open={isNotEnoughView}
+          onClose={() => setIsNotEnoughView(false)}
+          isSubModal={true}
+          handleOpenNotEnoughView={handleOpenNotEnoughView}
         />
       )}
     </>
