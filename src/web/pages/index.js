@@ -92,8 +92,6 @@ const Home = props => {
 
       <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
-      {banners?.length > 0 && <Banner items={banners} />}
-
       <SplitLine heightMobile={16} heightDesktop={32} />
 
       <Category />
@@ -105,6 +103,8 @@ const Home = props => {
         jobConfig={jobConfig}
         trackingIds={trackingIds}
       />
+
+      {banners?.length > 0 && <Banner items={banners} />}
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
