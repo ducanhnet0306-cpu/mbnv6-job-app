@@ -24,6 +24,7 @@ import {
 } from '@/utils/common';
 import { Buttons } from '@/components/listing/modal-detail/style';
 import { set } from 'date-fns';
+import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 
 const ModalDetail = ({
   user_id,
@@ -47,6 +48,7 @@ const ModalDetail = ({
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
   const [scrollOver, setScrollOver] = useState(false);
+  const [isNotEnoughView, setIsNotEnoughView] = useState(false);
   const [quantity, setQuantity] = useState(5);
 
   const pinnedRef = useRef();
@@ -91,7 +93,7 @@ const ModalDetail = ({
           setOpenConfirmView(true);
         }
       } else {
-        setOpenBuyView(true);
+        setIsNotEnoughView(true);
       }
     } else {
       router.push(Resources.mbnPages.login(router.asPath));
@@ -149,6 +151,11 @@ const ModalDetail = ({
         classified_id: 0
       })
     );
+  };
+
+  const handleOpenNotEnoughView = () => {
+    setIsNotEnoughView(false);
+    setOpenBuyView(true);
   };
 
   const renderButton = () => (
@@ -256,6 +263,15 @@ const ModalDetail = ({
           onConfirm={unlockCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
+        />
+      )}
+
+      {isNotEnoughView && (
+        <NotEnoughView
+          open={isNotEnoughView}
+          onClose={() => setIsNotEnoughView(false)}
+          isSubModal={true}
+          handleOpenNotEnoughView={handleOpenNotEnoughView}
         />
       )}
     </>
