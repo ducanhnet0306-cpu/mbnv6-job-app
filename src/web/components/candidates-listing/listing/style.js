@@ -236,6 +236,14 @@ const CandidateNameWrapper = styled.div`
     }
   }
 
+  span.age {
+    color: #000;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 19.5px;
+  }
+
   @media (max-width: ${size.lg}px) {
     span.full-name {
       font-size: 14px;
@@ -463,7 +471,8 @@ export const CandidateItem = ({
         <Content>
           <CandidateNameWrapper>
             <span className="full-name" onClick={() => openDetail(item)}>
-              {item.full_name} {item.age && `(${item.age})`}
+              {item.full_name}{' '}
+              {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
             </span>
 
             <FavoriteIconWrapper>
