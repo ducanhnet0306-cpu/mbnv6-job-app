@@ -17,6 +17,7 @@ import { InputValidate } from './input-validate';
 import { InputUpload } from './input-upload';
 import { Constant } from '@/resources';
 import InputWithError from '../jobseeker/edit-info/input-with-error';
+import { InputUploadAvatar } from './input-upload-avatar';
 
 export const LabelGroup = styled.div`
   display: flex;
@@ -195,7 +196,8 @@ export const InputRender = props => {
           [Constant.input_type.number]: <InputNumber {...props} />,
           [Constant.input_type.date_range]: <InputDate {...props} />,
           [Constant.input_type.validate]: <InputValidate {...props} />,
-          [Constant.input_type.upload]: <InputUpload {...props} />
+          [Constant.input_type.upload]: <InputUpload {...props} />,
+          [Constant.input_type.upload_avatar]: <InputUploadAvatar {...props} />
         }[item.input_type]
       }
     </>

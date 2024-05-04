@@ -68,13 +68,23 @@ export const InputItem = ({
     }
   }, [activeNoExperience]);
 
+  /* set default value for field - is_ready */
+  useEffect(() => {
+    const { defaultValue } = item;
+    if (Object.hasOwn(item, 'defaultValue')) {
+      setValue(item.name, defaultValue);
+    }
+  }, []);
+
   const handleClick = selectedItem => {
     const formValue = selectedItem.hasOwnProperty('value')
       ? selectedItem.value
       : selectedItem.id;
 
     if (getIsActive(selectedItem)) {
-      setValue(item.name, '');
+      if (!isFieldReady(item.name)) {
+        setValue(item.name, '');
+      }
     } else {
       setValue(item.name, formValue, {
         shouldValidate: true
@@ -100,6 +110,10 @@ export const InputItem = ({
     return validation;
   };
 
+  const isFieldReady = field => {
+    return Constant.dataSources.is_ready === field;
+  };
+
   return (
     <div>
       <Title>
@@ -119,12 +133,18 @@ export const InputItem = ({
             isMobile={isMobile}
           />
         ))}
+
+        <input
+          {...register(item.name, getValidation())}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="hidden-input"
+        />
       </InputItemWrapper>
+
       {errors?.[item.name] && (
         <ErrorSpan>{errors?.[item.name].message}</ErrorSpan>
       )}
-
-      <input {...register(item.name, getValidation())} type="hidden" />
     </div>
   );
 };

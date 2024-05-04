@@ -48,7 +48,7 @@ const ModalCandidatesFilter = props => {
         type={isMobile ? PopupType.mobileFull : PopupType.center}
         closeWhenClickOutside={activeOption ? false : true}
         height={!isMobile && '663px'}
-        headerConfig={{ title: isMobile ? 'Lọc nâng cao' : 'Bộ lọc' }}
+        headerConfig={{ title: 'Lọc ứng viên' }}
         footer={renderFooter()}
         body={
           <ModalFilter

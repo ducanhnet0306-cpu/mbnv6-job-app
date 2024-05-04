@@ -124,6 +124,7 @@ export const createJobseekerConfig = [
           is_required: true,
           name: 'is_ready',
           message: 'tình trạng hiện tại',
+          defaultValue: true,
           options: [
             {
               id: 1,

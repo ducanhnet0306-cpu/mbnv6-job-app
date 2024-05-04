@@ -1,13 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { AccountNavigator } from '@/components/account/style';
 import ManageListingFilter from './filter';
-import { ManageListingContainer } from './style';
+import {
+  Banner,
+  BannerCoverWrapper,
+  BannerWrapper,
+  ManageListingContainer
+} from './style';
 import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
 import { Constant, Resources } from '@/resources';
-import { categoryServices } from '@/services';
+import { bannerServices, categoryServices } from '@/services';
+import Slider from 'react-slick';
+import Link from 'next/link';
+import SlickStyle from '@/styles/slick';
 
 const defaultParams = {
   page: 1,
@@ -22,6 +30,17 @@ const defaultParams = {
 
 const defaultLimit = 20;
 
+const settings = {
+  dots: true,
+  infinite: false,
+  speed: 500,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  variableWidth: true,
+  arrows: false,
+  swipe: true
+};
+
 const ManageListingClassified = ({ filters }) => {
   const router = useRouter();
 
@@ -35,10 +54,12 @@ const ManageListingClassified = ({ filters }) => {
     totalRows: 0
   });
   const [categoryConfig, setCategoryConfig] = useState(null);
+  const [banners, setBanners] = useState([]);
 
   //-------------Effects----------------------
   useEffect(() => {
     getCategoryConfig();
+    getBanners();
   }, []);
 
   useEffect(() => {
@@ -156,9 +177,19 @@ const ManageListingClassified = ({ filters }) => {
     window.scroll(0, 0);
   };
 
+  const getBanners = async () => {
+    const resp = await bannerServices.getBannerManageListing();
+
+    if (resp.success) {
+      setBanners(resp.data);
+    }
+  };
+
   return (
     <>
       <Meta title="Quản lý tin" />
+
+      <SlickStyle />
 
       <AccountNavigator
         title="Quản lý tin"
@@ -166,6 +197,28 @@ const ManageListingClassified = ({ filters }) => {
         btnRight={() => {}}
         onPrev={onBack}
       />
+
+      <BannerWrapper>
+        <Banner>
+          <Slider {...settings}>
+            {banners.map((item, index) => {
+              if (!item || typeof item.url == 'undefined')
+                return <Fragment key={index}></Fragment>;
+
+              return (
+                <BannerCoverWrapper key={item.id || index}>
+                  <a
+                    href={item.url}
+                    target={item.target_blank ? '_blank' : '_self'}
+                  >
+                    <img src={item.media_url} alt={item.title} />
+                  </a>
+                </BannerCoverWrapper>
+              );
+            })}
+          </Slider>
+        </Banner>
+      </BannerWrapper>
 
       <ManageListingContainer>
         <ManageListingFilter

@@ -275,7 +275,7 @@ export const Loading = styled.div`
 
 export const CandidateContent = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 16px;
   flex-direction: column;
 
   ${device.down.lg`

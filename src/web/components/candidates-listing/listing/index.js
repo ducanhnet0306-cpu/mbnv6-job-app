@@ -37,7 +37,10 @@ const CandidateListing = ({
   setOpenBuyView,
   selectedUserId,
   onToggleOpenDetail,
-  onPaymentSuccess
+  onPaymentSuccess,
+  quantity,
+  setQuantity,
+  params
 }) => {
   loadFavoriteCandidates();
 
@@ -65,31 +68,28 @@ const CandidateListing = ({
     <div>
       {isEmpty && <ClassifiedNote status="empty" />}
 
-      <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
-        {isEmpty && similar?.length > 0 && (
-          <SimilarTitle>Hồ sơ tương tự</SimilarTitle>
-        )}
+      {isEmpty && similar?.length > 0 && (
+        <SimilarTitle>
+          Gợi ý ứng viên có cùng ngành nghề tại{' '}
+          {citiesConfig[params.city_id].name}
+        </SimilarTitle>
+      )}
 
+      <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         <StyledCandidateListing>
           <CandidateListWrapper>
             {!isEmpty && (
               <>
                 <CandidateList>
-                  {isMobile && (
-                    <CandidateTotalView
-                      onBuyView={onBuyView}
-                      totalView={totalView}
-                    />
-                  )}
-
                   {items?.map(item => (
                     <CandidateItem
                       key={item.user_id}
                       item={item}
                       citiesConfig={citiesConfig}
-                      jobTypes={jobFilterConfig?.job_types}
+                      jobConfig={jobFilterConfig}
                       openDetail={onToggleOpenDetail}
                       selected={item.user_id === selectedUserId}
+                      isMobile={isMobile}
                     />
                   ))}
                 </CandidateList>
@@ -123,6 +123,7 @@ const CandidateListing = ({
               totalView={totalView}
               user_id={selectedUserId}
               onReload={onPaymentSuccess}
+              isMobile={isMobile}
             />
           )}
 
@@ -140,6 +141,8 @@ const CandidateListing = ({
           backButtonTitle="Quay lại danh sách"
           successCallback={onPaymentSuccess}
           totalView={totalView}
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 

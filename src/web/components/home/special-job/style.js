@@ -150,7 +150,7 @@ const SpecialBadge = styled.span`
     font-weight: 700;
     line-height: 14px;
     color: #fff;
-    margin-left: 12px;
+    margin-left: 8px;
   }
 `;
 
@@ -394,7 +394,7 @@ export const SpecialJobItem = ({
       onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
     >
       <SpecialBadge>
-        <span>Nổi bật</span>
+        <span>Top Ads</span>
         <img src="/icons/special-job.svg" width={16} height={16} alt="" />
       </SpecialBadge>
 

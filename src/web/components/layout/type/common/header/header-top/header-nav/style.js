@@ -102,3 +102,39 @@ export const LineVertical = styled.div`
   height: 100%;
   background-color: ${props => props.color};
 `;
+
+export const WrapperTooltip = styled.div`
+  display: flex;
+  position: relative;
+`;
+
+export const Tooltip = styled.div`
+  background: #454749;
+  padding: 6px;
+  border-radius: 4px;
+  position: absolute;
+  bottom: -45px;
+  right: 3px;
+  width: 177px;
+  z-index: 1;
+  line-height: 13.8px;
+  text-align: center;
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    color: #ffffff;
+    font-weight: 400;
+  }
+
+  &::before {
+    content: ' ';
+    width: 6px;
+    height: 8px;
+    background-color: var(--cement-darker);
+    border: solid transparent;
+    position: absolute;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    right: 30px;
+    top: -11px;
+  }
+`;

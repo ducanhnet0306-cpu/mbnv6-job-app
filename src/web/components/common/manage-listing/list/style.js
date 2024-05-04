@@ -396,6 +396,7 @@ const MenuItemWrapper = styled.div`
   box-shadow: 0px 1px 8px 0px #00000014;
   background: #ffffff;
   width: ${props => props.width};
+  z-index: 2;
 `;
 
 const MenuItemManageButton = styled.div`
@@ -1038,10 +1039,7 @@ export const PopupDescribe = ({
   const [loading, setLoading] = useState(false);
 
   const trackingPurchasePush = invoice => {
-    const discount = `${
-      (invoice.discount_amount / (invoice.amount + invoice.discount_amount)) *
-      100
-    }%`;
+    const discount = `${dataDescribe.discount}%`;
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({

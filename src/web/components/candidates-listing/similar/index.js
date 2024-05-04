@@ -61,7 +61,7 @@ const CandidateSimilar = ({
                   key={item.user_id}
                   item={item}
                   citiesConfig={citiesConfig}
-                  jobTypes={jobConfig?.job_types}
+                  jobConfig={jobConfig}
                   openDetail={openDetail}
                   selected={selectedUserId === item.user_id}
                 />
