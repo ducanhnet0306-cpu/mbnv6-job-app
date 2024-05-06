@@ -15,7 +15,8 @@ const ModalCandidateLocation = props => {
     params,
     citiesConfig,
     setValueInputLocation,
-    setValue
+    setValue,
+    watch
   } = props;
 
   const router = useRouter();
@@ -55,32 +56,38 @@ const ModalCandidateLocation = props => {
       if (params.city_id == 0) {
         setInputDistrict('');
         setInputCity('');
+      } else if (params.district_id.length > 0) {
+        const valuesDistrict =
+          params.district_id.map(v => citiesConfig[v]?.name) || [];
+        setInputDistrict(valuesDistrict.join(', '));
       }
-      // else if (params.district_id == citiesConfig[params.district_id].id) {
-      //   setInputDistrict(citiesConfig[params.district_id]?.name);
-      // }
 
-      if (params.city_id && params.district_id == 0) {
+      if (params.city_id && params.district_id.length === 0) {
         setInputDistrict('');
       }
     }
   }, [params.city_id, params.district_id, isActive]);
 
   useEffect(() => {
-    const { city_id, district_id } = queryString.parse(location.hash, {
+    let { city_id, district_id } = queryString.parse(location.hash, {
       parseNumbers: true
     });
+
+    if (district_id === 0) {
+      district_id = [];
+    }
 
     if (city_id == 0) {
       setValueInputLocation('');
       setValue('city_id', 0);
       setValue('district_id', '');
-    } else if (city_id && district_id == 0) {
+    } else if (city_id && district_id.length === 0) {
       setValueInputLocation(citiesConfig[city_id]?.name);
       setValue('city_id', city_id);
       setValue('district_id', '');
     } else {
-      setValueInputLocation(citiesConfig[district_id]?.name);
+      const valuesDistrict = district_id.map(v => citiesConfig[v]?.name) || [];
+      setValueInputLocation(valuesDistrict.join(', '));
       setValue('city_id', city_id);
       setValue('district_id', district_id);
     }
@@ -107,12 +114,21 @@ const ModalCandidateLocation = props => {
     </>
   );
 
+  const handleSubmitDistrict = () => {
+    if (Array.isArray(watch('district_id'))) {
+      const values = watch('district_id').map(v => citiesConfig[v]?.name) || [];
+      setInputDistrict(values.join(', '));
+    } else {
+      setInputDistrict('');
+    }
+
+    setIsOpenDistrictsModal(false);
+  };
+
   const renderFooterDistrict = () => (
     <>
       <BtnReset onClick={onResetDistrict}>Đặt lại</BtnReset>
-      <BtnSubmit onClick={() => setIsOpenDistrictsModal(false)}>
-        Áp dụng
-      </BtnSubmit>
+      <BtnSubmit onClick={handleSubmitDistrict}>Áp dụng</BtnSubmit>
     </>
   );
   return (

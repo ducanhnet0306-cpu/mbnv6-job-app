@@ -72,6 +72,10 @@ const ImageWrapper = styled.div`
   cursor: pointer;
   height: 40px;
   min-height: 40px;
+
+  &.disabled {
+    pointer-events: ${props => (props.isAll ? 'none' : 'all')};
+  }
 `;
 
 const ImageTickBlue = styled.div`
@@ -233,12 +237,6 @@ export const ModalDistricts = props => {
   const handleClick = item => {
     let newValues = [...formValue];
 
-    if (item.id == 0) {
-      setValueDistrict('');
-    } else {
-      setValueDistrict(item.name);
-    }
-
     if (newValues.includes(item.id)) {
       newValues = newValues.filter(i => i !== item.id);
     } else {
@@ -250,7 +248,7 @@ export const ModalDistricts = props => {
 
   const onClickAll = () => {
     setIsAll(!isAll);
-    setValue('district_id', [0]);
+    setValue('district_id', 0);
   };
 
   const getIsActiveDistrict = id => {
@@ -271,7 +269,7 @@ export const ModalDistricts = props => {
 
         {isShowAll && (
           <>
-            <ImageWrapper onClick={onClickAll}>
+            <ImageWrapper onClick={onClickAll} className={!isAll && 'disabled'}>
               <IconActive isActive={isAll} />
               <Content>Tất cả Quận/Huyện</Content>
             </ImageWrapper>
@@ -282,7 +280,13 @@ export const ModalDistricts = props => {
 
         {listing?.map(item => (
           <Fragment key={item.id}>
-            <ImageWrapper onClick={() => handleClick(item)}>
+            <ImageWrapper
+              onClick={() => handleClick(item)}
+              className={
+                getIsActiveDistrict(item.id) ? 'activated' : 'disabled'
+              }
+              isAll={isAll}
+            >
               <IconActive
                 isActive={getIsActiveDistrict(item.id)}
                 isAll={isAll}
