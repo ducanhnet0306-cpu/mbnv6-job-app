@@ -16,6 +16,7 @@ import { bannerServices, categoryServices } from '@/services';
 import Slider from 'react-slick';
 import Link from 'next/link';
 import SlickStyle from '@/styles/slick';
+import { useAppContext } from '@/context';
 
 const defaultParams = {
   page: 1,
@@ -32,17 +33,24 @@ const defaultLimit = 20;
 
 const settings = {
   dots: true,
-  infinite: false,
+  infinite: true,
   speed: 500,
   slidesToShow: 1,
   slidesToScroll: 1,
   variableWidth: true,
   arrows: false,
-  swipe: true
+  swipe: true,
+  autoplay: true,
+  autoplaySpeed: 5000
 };
 
 const ManageListingClassified = ({ filters }) => {
   const router = useRouter();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [filterTabs, setFilterTabs] = useState([]);
   const [params, setParams] = useState(defaultParams);
@@ -198,27 +206,29 @@ const ManageListingClassified = ({ filters }) => {
         onPrev={onBack}
       />
 
-      <BannerWrapper>
-        <Banner>
-          <Slider {...settings}>
-            {banners.map((item, index) => {
-              if (!item || typeof item.url == 'undefined')
-                return <Fragment key={index}></Fragment>;
+      {!isMobile && (
+        <BannerWrapper>
+          <Banner>
+            <Slider {...settings}>
+              {banners.map((item, index) => {
+                if (!item || typeof item.url == 'undefined')
+                  return <Fragment key={index}></Fragment>;
 
-              return (
-                <BannerCoverWrapper key={item.id || index}>
-                  <a
-                    href={item.url}
-                    target={item.target_blank ? '_blank' : '_self'}
-                  >
-                    <img src={item.media_url} alt={item.title} />
-                  </a>
-                </BannerCoverWrapper>
-              );
-            })}
-          </Slider>
-        </Banner>
-      </BannerWrapper>
+                return (
+                  <BannerCoverWrapper key={item.id || index}>
+                    <a
+                      href={item.url}
+                      target={item.target_blank ? '_blank' : '_self'}
+                    >
+                      <img src={item.media_url} alt={item.title} />
+                    </a>
+                  </BannerCoverWrapper>
+                );
+              })}
+            </Slider>
+          </Banner>
+        </BannerWrapper>
+      )}
 
       <ManageListingContainer>
         <ManageListingFilter

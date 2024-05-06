@@ -516,7 +516,12 @@ export const BuyViewModal = ({
                 onClick={() => onQuantityChange(quantity - 1)}
               />
 
-              <input type="text" value={quantity} onChange={onInputChange} />
+              <input
+                type="text"
+                value={quantity}
+                onChange={onInputChange}
+                maxLength={4}
+              />
 
               <IncreaseButton
                 type="button"
