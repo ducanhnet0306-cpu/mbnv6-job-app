@@ -564,7 +564,7 @@ export const BuyViewModal = ({
         headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
         height={!paymentSuccess && '508px'}
-        isSubModal={isSubModal}
+        isSubModal={true}
         body={paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
         footer={
           !paymentSuccess && (

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ButtonWrapper,
+  Buttons,
   CallButton,
   CandidateContent,
   LeftColumn,
@@ -22,8 +23,6 @@ import {
   getCoverBackgroundColor,
   toastUnimplementFeature
 } from '@/utils/common';
-import { Buttons } from '@/components/listing/modal-detail/style';
-import { set } from 'date-fns';
 import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 
 const ModalDetail = ({
@@ -251,7 +250,7 @@ const ModalDetail = ({
           backButtonTitle="Quay lại hồ sơ"
           successCallback={onReload}
           totalView={totalView}
-          isSubModal
+          isSubModal={true}
           quantity={quantity}
           setQuantity={setQuantity}
         />

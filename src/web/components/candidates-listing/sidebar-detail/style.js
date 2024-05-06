@@ -411,7 +411,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
           </div>
 
           <div className="item">
-            <TextDisplay label="Độ tuổi" value={detail.age} />
+            <TextDisplay label="Độ tuổi" value={`${detail.age} tuổi`} />
           </div>
         </Gender>
 
