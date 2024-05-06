@@ -153,7 +153,7 @@ const CandidateCardWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 450px;
+  width: 451px;
   padding: 12px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
