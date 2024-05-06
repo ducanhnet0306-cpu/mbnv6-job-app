@@ -46,15 +46,8 @@ const settings = {
 };
 
 const CandidatesFilter = props => {
-  const {
-    setParams,
-    jobConfig,
-    params,
-    citiesConfig,
-    filterConfig,
-
-    sortAll
-  } = props;
+  const { setParams, jobConfig, params, citiesConfig, filterConfig, sortAll } =
+    props;
 
   const {
     handleSubmit,
@@ -284,6 +277,7 @@ const CandidatesFilter = props => {
         register={register}
         reset={reset}
         watch={watch}
+        control={control}
       />
 
       {activeSubModal && (

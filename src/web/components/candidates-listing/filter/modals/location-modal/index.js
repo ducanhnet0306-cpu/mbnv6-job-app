@@ -55,9 +55,10 @@ const ModalCandidateLocation = props => {
       if (params.city_id == 0) {
         setInputDistrict('');
         setInputCity('');
-      } else if (params.district_id == citiesConfig[params.district_id].id) {
-        setInputDistrict(citiesConfig[params.district_id]?.name);
       }
+      // else if (params.district_id == citiesConfig[params.district_id].id) {
+      //   setInputDistrict(citiesConfig[params.district_id]?.name);
+      // }
 
       if (params.city_id && params.district_id == 0) {
         setInputDistrict('');
@@ -92,10 +93,24 @@ const ModalCandidateLocation = props => {
     reset({ ...params, city_id: 0, district_id: 0 });
   };
 
+  const onResetDistrict = () => {
+    setInputDistrict('');
+    reset({ ...params, district_id: 0 });
+  };
+
   const renderFooter = () => (
     <>
       <BtnReset onClick={onReset}>Đặt lại</BtnReset>
       <BtnSubmit type="submit" form="candidate-location-form">
+        Áp dụng
+      </BtnSubmit>
+    </>
+  );
+
+  const renderFooterDistrict = () => (
+    <>
+      <BtnReset onClick={onResetDistrict}>Đặt lại</BtnReset>
+      <BtnSubmit onClick={() => setIsOpenDistrictsModal(false)}>
         Áp dụng
       </BtnSubmit>
     </>
@@ -152,6 +167,7 @@ const ModalCandidateLocation = props => {
         type={isMobile ? PopupType.subModal : PopupType.center}
         height={isMobile ? '100%' : '663px'}
         headerConfig={{ title: 'Quận huyện' }}
+        footer={renderFooterDistrict()}
         isSubModal
         body={
           <ModalDistricts

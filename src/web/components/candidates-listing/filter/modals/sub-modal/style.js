@@ -2,6 +2,7 @@ import { LineHR } from '@/components/common';
 import { removeAccents } from '@/utils/common';
 import queryString from 'query-string';
 import { Fragment, useEffect, useState } from 'react';
+import { useWatch } from 'react-hook-form';
 import styled from 'styled-components';
 
 const ModalContent = styled.div`
@@ -66,7 +67,7 @@ const Content = styled.div`
 
 const ImageWrapper = styled.div`
   display: flex;
-  justify-content: space-between;
+  gap: 8px;
   padding: 12px 16px;
   cursor: pointer;
   height: 40px;
@@ -80,6 +81,18 @@ const ImageTickBlue = styled.div`
     width: 20px;
     height: 20px;
   }
+`;
+
+const IconActive = styled.div`
+  width: 20px;
+  height: 20px;
+  background: ${props =>
+      props.isAll
+        ? ` url('/icons/checkbox-icon-active-disable.svg')`
+        : props.isActive
+        ? `url('/icons/checkbox-icon-active.svg')`
+        : `url('/icons/checkbox-icon.svg')`}
+    center no-repeat;
 `;
 
 export const ModalCities = props => {
@@ -121,7 +134,7 @@ export const ModalCities = props => {
       setValueCity(item.name);
     }
 
-    const districts = [{ id: 0, name: 'Tất cả quận/ huyện' }];
+    const districts = [];
     const districtIds = citiesConfig[item.id]?.childs || [];
     districtIds.forEach(districtId => {
       districts.push(citiesConfig[districtId]);
@@ -170,10 +183,15 @@ export const ModalDistricts = props => {
     setValue,
     params,
     watch,
-    citiesConfig
+    citiesConfig,
+    control
   } = props;
 
   const [listing, setListing] = useState(districts);
+  const [isShowAll, setIsShowAll] = useState(true);
+  const [isAll, setIsAll] = useState(false);
+
+  const formValue = useWatch({ name: 'district_id', control }) || [];
 
   useEffect(() => {
     if (districts) {
@@ -186,7 +204,7 @@ export const ModalDistricts = props => {
       parseNumbers: true
     });
     if (city_id) {
-      const districts = [{ id: 0, name: 'Tất cả quận/ huyện' }];
+      const districts = [];
       const districtIds = citiesConfig[city_id]?.childs || [];
       districtIds.forEach(districtId => {
         districts.push(citiesConfig[districtId]);
@@ -197,23 +215,50 @@ export const ModalDistricts = props => {
   }, []);
 
   const search = e => {
+    if (e.target.value) {
+      setIsShowAll(false);
+    } else {
+      setIsShowAll(true);
+    }
+
     const keyword = removeAccents(e.target.value);
-    let listing = districts.filter(ele => {
+    let newListing = listing.filter(ele => {
       const name = removeAccents(ele.name);
       return name.includes(keyword);
     });
 
-    setListing(listing);
+    setListing(newListing);
   };
 
   const handleClick = item => {
+    let newValues = [...formValue];
+
     if (item.id == 0) {
       setValueDistrict('');
     } else {
       setValueDistrict(item.name);
     }
-    setValue('district_id', item.id);
-    setActive(false);
+
+    if (newValues.includes(item.id)) {
+      newValues = newValues.filter(i => i !== item.id);
+    } else {
+      newValues = [...newValues, item.id];
+    }
+
+    setValue('district_id', newValues);
+  };
+
+  const onClickAll = () => {
+    setIsAll(!isAll);
+    setValue('district_id', [0]);
+  };
+
+  const getIsActiveDistrict = id => {
+    if (watch('district_id').length > 0) {
+      return watch('district_id').includes(id);
+    } else {
+      return false;
+    }
   };
 
   return (
@@ -221,19 +266,29 @@ export const ModalDistricts = props => {
       <ModalContent>
         <InputWrapper>
           <ButtonSearch type="button" />
-          <Input placeholder={`Tìm quận huyện`} onChange={search} />
+          <Input placeholder={`Nhập để tìm quận huyện`} onChange={search} />
         </InputWrapper>
+
+        {isShowAll && (
+          <>
+            <ImageWrapper onClick={onClickAll}>
+              <IconActive isActive={isAll} />
+              <Content>Tất cả Quận/Huyện</Content>
+            </ImageWrapper>
+
+            <LineHR />
+          </>
+        )}
 
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={watch('district_id') == item.id && 'active'}>
-                {item.name}
-              </Content>
-
-              <ImageTickBlue
-                className={watch('district_id') == item.id && 'active'}
+              <IconActive
+                isActive={getIsActiveDistrict(item.id)}
+                isAll={isAll}
               />
+
+              <Content>{item.name}</Content>
             </ImageWrapper>
 
             <LineHR />
