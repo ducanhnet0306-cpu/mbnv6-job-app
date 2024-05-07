@@ -18,7 +18,7 @@ const Utilities = ({ data, onClickMenuItem }) => {
           <SidebarItemWrapper
             key={item.id}
             onClick={() => onClickMenuItem(item)}
-            isActive={item.url === router.pathname}
+            isActive={router.pathname.startsWith(item.url)}
           >
             <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>
