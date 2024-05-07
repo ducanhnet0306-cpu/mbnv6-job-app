@@ -544,7 +544,7 @@ const RightColumnWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-bottom: 16px;
+  padding-bottom: 88px;
 `;
 
 const RightColumnContentWrapper = styled.div`
@@ -873,4 +873,39 @@ export const Loading = styled.div`
   position: absolute;
   top: 0;
   z-index: 10;
+`;
+
+export const Buttons = styled.div`
+  position: static;
+  display: flex;
+  gap: 16px;
+
+  ${props =>
+    props.isFixed &&
+    css`
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      padding: 8px 12px 28px;
+      box-shadow: 0px 1px 4px 0px #00000033;
+      margin: 0;
+      background-color: #fff;
+      width: 100%;
+      z-index: 100;
+    `}
+
+  .default {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--gray30);
+    display: flex;
+
+    > img {
+      margin: auto;
+      width: 24px;
+      height: 24px;
+    }
+  }
 `;

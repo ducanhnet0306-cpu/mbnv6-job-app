@@ -153,7 +153,7 @@ const CandidateCardWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 400px;
+  width: 451px;
   padding: 12px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -276,16 +276,10 @@ const Item = styled.div`
   gap: 4px;
 
   span {
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 12px;
+    line-height: 18px;
     color: #717171;
   }
-
-  ${device.down.lg`
-    span {
-      line-height: 18px;
-    }
-  `}
 `;
 
 const JobName = styled.div`

@@ -25,8 +25,8 @@ const Content = styled.div`
   }
 
   h3 {
-    font-size: 15px;
-    line-height: 23px;
+    font-size: 14px;
+    line-height: 21px;
   }
 `;
 
