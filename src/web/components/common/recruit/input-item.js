@@ -139,6 +139,7 @@ export const InputItem = ({
           aria-hidden="true"
           tabIndex={-1}
           className="hidden-input"
+          readOnly
         />
       </InputItemWrapper>
 

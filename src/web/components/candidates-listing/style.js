@@ -123,7 +123,6 @@ export const CandidateTotalViewWrapper = styled.div`
   ${device.down.md`
     flex-direction: column;
     padding: 16px 8px;
-    align-items: center;
   `}
 `;
 
