@@ -13,7 +13,6 @@ const CandidateListingSimilarWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   background-color: #fff;
-  width: 420px;
 
   ${device.down.lg`
     padding: 0;
