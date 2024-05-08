@@ -223,12 +223,6 @@ export const CandidatesSubFilter = ({
     }
   }, [itemActive, jobFilterConfig]);
 
-  useEffect(() => {
-    if (formValue === 0) {
-      formValue = [];
-    }
-  }, [formValue]);
-
   //** Functions */
   const onCloseModal = () => {
     setActive(false);
@@ -283,6 +277,9 @@ export const CandidatesSubFilter = ({
 
   const isActive = option => {
     if (itemActive.multiple) {
+      if (formValue == 0) {
+        formValue = [];
+      }
       return formValue?.includes(option.id);
     } else {
       return option.id === formValue;
