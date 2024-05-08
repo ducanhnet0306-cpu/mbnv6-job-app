@@ -85,7 +85,7 @@ const ModalCandidateLocation = props => {
       setValueInputLocation(citiesConfig[city_id]?.name);
       setValue('city_id', city_id);
       setValue('district_id', '');
-    } else {
+    } else if (city_id && district_id) {
       const valuesDistrict = district_id.map(v => citiesConfig[v]?.name) || [];
       setValueInputLocation(valuesDistrict.join(', '));
       setValue('city_id', city_id);

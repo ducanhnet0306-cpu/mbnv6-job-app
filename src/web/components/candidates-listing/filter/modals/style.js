@@ -33,7 +33,7 @@ const Stack = styled.div`
 export const ModalFilter = props => {
   const {
     setIsActive,
-    jobConfig,
+    jobFilterConfig,
     setParams,
     params,
     handleSubmit,
@@ -75,7 +75,7 @@ export const ModalFilter = props => {
             setValue={setValue}
             getValues={getValues}
             register={register}
-            jobConfig={jobConfig}
+            jobConfig={jobFilterConfig}
             control={control}
             openOptions={openOptions}
           />
@@ -91,7 +91,7 @@ export const ModalFilter = props => {
             setValue={setValue}
             register={register}
             getValues={getValues}
-            jobConfig={jobConfig}
+            jobConfig={jobFilterConfig}
             control={control}
           />
         </Fragment>

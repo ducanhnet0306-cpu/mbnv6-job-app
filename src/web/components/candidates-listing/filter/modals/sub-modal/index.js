@@ -2,11 +2,17 @@ import { LineHR } from '@/components/common';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
-import { removeAccents } from '@/utils/common';
+import { groupBy, removeAccents } from '@/utils/common';
 import React, { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { RadioItemWrapper } from './style';
+import {
+  CheckboxItemAllWrapper,
+  CheckboxItemWrapper,
+  IconActive,
+  RadioItemWrapper
+} from './style';
 import { Constant } from '@/resources';
+import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
 
 export const SubModalBackdrop = styled.div`
   position: fixed;
@@ -81,7 +87,6 @@ const OptionsContent = styled.div`
 const OptionsWrapper = styled.ul`
   list-style: none;
   overflow-y: auto;
-  padding-right: 8px;
 
   li {
     width: 100%;
@@ -161,7 +166,7 @@ export const CandidatesSubFilter = ({
   active,
   setActive,
   itemActive,
-  jobConfig,
+  jobFilterConfig,
   setValue,
   clearErrors,
   getValues,
@@ -171,7 +176,8 @@ export const CandidatesSubFilter = ({
   // Cờ xác định filter được mở ở selectedFilter hay không
   isMain = false,
   titleAll = 'Tất cả',
-  typeInput = 'tick'
+  typeInput = 'tick',
+  jobConfig
 }) => {
   const {
     state: {
@@ -182,24 +188,46 @@ export const CandidatesSubFilter = ({
   let formValue = getValues(itemActive.name);
 
   const [options, setOptions] = useState([]);
+  const [optionsJobType, setOptionsJobType] = useState({});
   const [listFind, setListFind] = useState([]);
   const [hasSearch, setHasSearch] = useState(false);
   const [valueInput, setValueInput] = useState();
+  const [isAllJobType, setIsAllJobType] = useState(false);
 
   //** Effects */
   useEffect(() => {
     // Case input modal chỉnh sửa hồ sơ.
     if (itemActive.input_type === 'option_api') {
       if (itemActive.dataSources) {
-        if (itemActive.dataSources.from === 'job_config') {
-          const options = jobConfig[itemActive.dataSources.name] || [];
+        if (
+          itemActive.dataSources.from === 'job_config' &&
+          itemActive.dataSources.name !== 'job_types'
+        ) {
+          const options = jobFilterConfig[itemActive.dataSources.name] || [];
           setOptions([...options]);
           setListFind([...options]);
           setHasSearch(options.length > 10);
+        } else {
+          const options = jobFilterConfig[itemActive.dataSources.name] || [];
+          const optionsGroupBy = {};
+
+          jobConfig.job_type_groups.forEach(item => {
+            optionsGroupBy[item.name] = options.filter(
+              o => o.code === item.code
+            );
+          });
+
+          setOptionsJobType(optionsGroupBy);
         }
       }
     }
-  }, [itemActive, jobConfig]);
+  }, [itemActive, jobFilterConfig]);
+
+  useEffect(() => {
+    if (formValue === 0) {
+      formValue = [];
+    }
+  }, [formValue]);
 
   //** Functions */
   const onCloseModal = () => {
@@ -246,6 +274,11 @@ export const CandidatesSubFilter = ({
       setParams({ ...params, [itemActive.name]: 0 });
     }
     setActive(false);
+  };
+
+  const onClickJobTypeAll = () => {
+    setIsAllJobType(!isAllJobType);
+    setValue(itemActive.name, 0);
   };
 
   const isActive = option => {
@@ -334,6 +367,38 @@ export const CandidatesSubFilter = ({
     );
   };
 
+  const RenderTypeCheckbox = () => {
+    return (
+      <OptionsWrapper>
+        <CheckboxItemWrapper onClick={onClickJobTypeAll}>
+          <IconActive isActive={isAllJobType} />
+          <span className="content-all">{titleAll}</span>
+        </CheckboxItemWrapper>
+        <LineHR />
+
+        {Object.entries(optionsJobType).map(([key, value]) => (
+          <Fragment key={key}>
+            <CheckboxItemAllWrapper>
+              <IconActive isAll={isAllJobType} />
+              <span className="content-job-all">{key}</span>
+            </CheckboxItemAllWrapper>
+
+            {value.map(item => (
+              <Fragment key={item.id}>
+                <CheckboxItemWrapper>
+                  <IconActive isActive={isActive(item)} isAll={isAllJobType} />
+                  <span className="content-all">{item.name}</span>
+                </CheckboxItemWrapper>
+
+                <LineHR />
+              </Fragment>
+            ))}
+          </Fragment>
+        ))}
+      </OptionsWrapper>
+    );
+  };
+
   const onRenderTypeInput = type => {
     switch (type) {
       case Constant.typeInputPopup.tick:
@@ -342,10 +407,20 @@ export const CandidatesSubFilter = ({
       case Constant.typeInputPopup.radio:
         return <RenderTypeRadio />;
 
+      case Constant.typeInputPopup.checkbox:
+        return <RenderTypeCheckbox />;
+
       default:
         return;
     }
   };
+
+  const renderFooter = () => (
+    <>
+      <BtnReset>Đặt lại</BtnReset>
+      <BtnSubmit>Áp dụng</BtnSubmit>
+    </>
+  );
 
   return (
     <>
@@ -368,6 +443,7 @@ export const CandidatesSubFilter = ({
         }
         height={isMobile ? (itemActive.is_pin ? '480px' : '100%') : '663px'}
         isSubModal
+        footer={itemActive.isShowFooter && renderFooter()}
         body={onRenderTypeInput(typeInput)}
       />
     </>

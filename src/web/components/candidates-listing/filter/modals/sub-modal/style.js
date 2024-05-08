@@ -87,7 +87,7 @@ const ImageTickBlue = styled.div`
   }
 `;
 
-const IconActive = styled.div`
+export const IconActive = styled.div`
   width: 20px;
   height: 20px;
   background: ${props =>
@@ -310,6 +310,32 @@ export const RadioItemWrapper = styled.div`
 
   .content-all {
     font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
+export const CheckboxItemWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  cursor: pointer;
+
+  .content-all {
+    font-size: 14px;
+    line-height: 21px;
+  }
+`;
+
+export const CheckboxItemAllWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background-color: #ecedef;
+  cursor: pointer;
+
+  .content-job-all {
+    font-size: 14px;
+    font-weight: 700;
     line-height: 21px;
   }
 `;

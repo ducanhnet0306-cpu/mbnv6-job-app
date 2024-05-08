@@ -46,8 +46,15 @@ const settings = {
 };
 
 const CandidatesFilter = props => {
-  const { setParams, jobConfig, params, citiesConfig, filterConfig, sortAll } =
-    props;
+  const {
+    setParams,
+    jobFilterConfig,
+    params,
+    citiesConfig,
+    filterConfig,
+    sortAll,
+    jobConfig
+  } = props;
 
   const {
     handleSubmit,
@@ -142,13 +149,15 @@ const CandidatesFilter = props => {
   });
 
   const filterJobItem = candidatesFilter.map(ele => {
-    const jobTypeName = jobConfig[ele.name]?.find(v => v.id == job_types)?.name;
+    const jobTypeName = jobFilterConfig[ele.name]?.find(
+      v => v.id == job_types
+    )?.name;
     if (fieldRenderJobTypes.includes(ele.name)) {
       return (
         <FilterSub
           key={ele.id}
           item={ele}
-          handleCLick={() => openSubModal(ele, 'tick', 'Tất cả')}
+          handleCLick={() => openSubModal(ele, 'checkbox', 'Tất cả ngành nghề')}
           value={jobTypeName}
           defaultValue="Tất cả ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
@@ -158,7 +167,7 @@ const CandidatesFilter = props => {
   });
 
   const filterExperienceItem = candidatesFilter.map(ele => {
-    const experienceName = jobConfig[ele.name]?.find(
+    const experienceName = jobFilterConfig[ele.name]?.find(
       v => v.id == experience
     )?.name;
     if (fieldRenderExperience.includes(ele.name)) {
@@ -176,7 +185,7 @@ const CandidatesFilter = props => {
   });
 
   const selectedFilter = Object.entries(params).map(([key, value]) => {
-    const find = jobConfig[key]?.find(ele => ele.id == value);
+    const find = jobFilterConfig[key]?.find(ele => ele.id == value);
 
     const getData = candidatesFilter.find(ele => ele.name == key);
 
@@ -208,7 +217,7 @@ const CandidatesFilter = props => {
   const getCount = () => {
     let count = 0;
     Object.entries(params).forEach(([key, value]) => {
-      const find = jobConfig[key]?.find(ele => ele.id == value);
+      const find = jobFilterConfig[key]?.find(ele => ele.id == value);
 
       if (find) {
         count++;
@@ -252,7 +261,7 @@ const CandidatesFilter = props => {
           setIsActive={setActive}
           params={params}
           setParams={setParams}
-          jobConfig={jobConfig}
+          jobFilterConfig={jobFilterConfig}
           handleSubmit={handleSubmit}
           setValue={setValue}
           getValues={getValues}
@@ -261,6 +270,7 @@ const CandidatesFilter = props => {
           reset={reset}
           clearErrors={clearErrors}
           sortAll={sortAll}
+          jobConfig={jobConfig}
         />
       )}
 
@@ -284,7 +294,7 @@ const CandidatesFilter = props => {
         <CandidatesSubFilter
           active={activeSubModal}
           setActive={setActiveSubModal}
-          jobConfig={jobConfig}
+          jobFilterConfig={jobFilterConfig}
           setValue={setValue}
           getValues={getValues}
           itemActive={currentItem}
@@ -294,6 +304,7 @@ const CandidatesFilter = props => {
           isMain={true}
           titleAll={optionAll}
           typeInput={typeInput}
+          jobConfig={jobConfig}
         />
       )}
     </>

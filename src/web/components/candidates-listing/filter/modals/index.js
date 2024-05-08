@@ -39,6 +39,7 @@ const ModalCandidatesFilter = props => {
       </BtnSubmit>
     </>
   );
+
   return (
     <>
       <Popup
@@ -64,6 +65,7 @@ const ModalCandidatesFilter = props => {
           {...props}
           itemActive={itemActive}
           setActive={setActiveOption}
+          typeInput={itemActive.typeInput}
         />
       )}
     </>
