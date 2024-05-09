@@ -13,7 +13,6 @@ const CandidateListingSimilarWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   background-color: #fff;
-  width: 420px;
 
   ${device.down.lg`
     padding: 0;
@@ -61,7 +60,7 @@ const CandidateSimilar = ({
                   key={item.user_id}
                   item={item}
                   citiesConfig={citiesConfig}
-                  jobTypes={jobConfig?.job_types}
+                  jobConfig={jobConfig}
                   openDetail={openDetail}
                   selected={selectedUserId === item.user_id}
                 />

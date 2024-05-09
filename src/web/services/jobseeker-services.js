@@ -11,7 +11,8 @@ export const jobseekerServices = {
     privateApi(`/job/v1/jobseekers/${p.user_id}/status`, method.put, p),
   getJobSeekers: p => {
     const url = `/job/v1/jobseekers?${queryString.stringify(p)}`;
-    return getCache(url, () => privateApi(url));
+    // return getCache(url, () => privateApi(url));
+    return privateApi(url);
   },
   getDetail: p => privateApi(`/job/v1/jobseekers/${p.id}/detail`),
   getPotentialCandidates: () => {

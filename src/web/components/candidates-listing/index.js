@@ -6,6 +6,7 @@ import { Constant, Resources } from '@/resources';
 import {
   getApiResp,
   invoiceServices,
+  jobServices,
   jobseekerServices,
   recruiterServices,
   userServices
@@ -15,14 +16,19 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import {
+  CandidateTotalViewWrapper,
   CandidatesContent,
   CandidatesContentWrapper,
   ListingContent,
-  ListingMain
+  ListingMain,
+  OptionsBuyView,
+  OptionsItem
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
+import { CandidateTotalView } from './listing/style';
+import { AccountNavigator } from '../account/style';
 
 const defaultValue = {
   changed_at: 0,
@@ -36,8 +42,13 @@ const defaultValue = {
   city_id: 0,
   district_id: 0,
   offset: 0,
+  sort_types: [801],
   limit: 20
 };
+
+const sortAll = 800;
+
+const defaultQuantity = 5;
 
 const getPages = page => {
   let arr = [];
@@ -51,6 +62,7 @@ const CandidatesListing = props => {
   const router = useRouter();
   const {
     state: {
+      common: { isMobile },
       user: { authorized }
     },
     dispatch
@@ -68,6 +80,9 @@ const CandidatesListing = props => {
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+  // displayServices là danh sách service có khuyến mãi.
+  const [displayServices, setDisplayServices] = useState([]);
+  const [quantity, setQuantity] = useState(1);
 
   // Location hash for paging.
   const hashPath = getHash(router.asPath);
@@ -91,11 +106,18 @@ const CandidatesListing = props => {
         delete data.invoice_id;
       }
 
-      setSelectedUserId(data?.user_id || null);
+      let p = { ...data, sort_types: [801] };
 
-      setParams(data);
+      if (!data.district_id) {
+        p = { ...p, district_id: 0 };
+      }
+
+      setSelectedUserId(p?.user_id || null);
+
+      setParams({ ...p });
+
       const pages = getPages(hashPage);
-      getJobseekersAtPage(pages, data);
+      getJobseekersAtPage(pages, p);
     } else {
       getJobSeekers(params, true);
     }
@@ -113,6 +135,24 @@ const CandidatesListing = props => {
   useEffect(() => {
     if (authorized) {
       getTotalView();
+    }
+  }, [authorized]);
+
+  useEffect(() => {
+    if (!isMobile) {
+      if (jobSeekers && jobSeekers.items.length > 0) {
+        setSelectedUserId(jobSeekers.items[0].user_id);
+      } else {
+        if (jobSeekers?.similars?.length > 0) {
+          setSelectedUserId(jobSeekers.similars[0].user_id);
+        }
+      }
+    }
+  }, [jobSeekers, isMobile]);
+
+  useEffect(() => {
+    if (authorized) {
+      getJobServices();
     }
   }, [authorized]);
 
@@ -140,6 +180,19 @@ const CandidatesListing = props => {
         null,
         { shallow: true }
       );
+    }
+  };
+
+  const getJobServices = async () => {
+    const resp = await jobServices.getJobServices();
+    if (resp.success) {
+      // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
+      // cần điều chỉnh chỗ này.
+      const minService = resp.data[0];
+      if (minService) {
+        setQuantity(minService.quantity_from);
+      }
+      setDisplayServices(resp.data.filter(s => s.discount > 0));
     }
   };
 
@@ -194,6 +247,15 @@ const CandidatesListing = props => {
       }
     }
 
+    router.push(
+      {
+        pathname: Resources.pages.candidates,
+        hash: queryString.stringify(data)
+      },
+      null,
+      { shallow: true }
+    );
+
     const results = { total, items, similars };
     setJobSeekers(results);
   };
@@ -230,6 +292,16 @@ const CandidatesListing = props => {
   const onBuyView = () => {
     if (authorized) {
       setOpenBuyView(true);
+      setQuantity(defaultQuantity);
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
+  };
+
+  const onBuyViewOption = item => {
+    if (authorized) {
+      setOpenBuyView(true);
+      setQuantity(item.quantity_from);
     } else {
       router.push(Resources.mbnPages.login(router.asPath));
     }
@@ -237,8 +309,21 @@ const CandidatesListing = props => {
 
   const filter = data => {
     const { user_id, ...params } = data;
-    setParams({ ...params, offset: 0 });
-    getJobSeekers({ ...params, offset: 0, page: 1 });
+    let getParams = { ...params };
+
+    if (
+      params.sort_types?.length >= 2 &&
+      !params.sort_types.includes(sortAll)
+    ) {
+      getParams = { ...params, sort_types: [sortAll] };
+    }
+
+    if (typeof params.sort_types == 'number') {
+      getParams = { ...params, sort_types: [params.sort_types] };
+    }
+
+    setParams({ ...getParams, offset: 0 });
+    getJobSeekers({ ...getParams, offset: 0, page: 1 });
     setCurrentPage(1);
     setSelectedUserId(null);
   };
@@ -267,11 +352,23 @@ const CandidatesListing = props => {
     }
   };
 
+  const onBack = () => {
+    // mobile về home employer.
+    router.push(Resources.pages.employer);
+  };
+
   return (
     <>
       <Meta title="Hồ sơ ứng viên" />
 
       <SlickStyle />
+
+      <AccountNavigator
+        title="Tìm kiếm ứng viên"
+        btnLeft={true}
+        btnRight={() => {}}
+        onPrev={onBack}
+      />
 
       <CandidatesContentWrapper>
         <CandidatesContent>
@@ -281,9 +378,23 @@ const CandidatesListing = props => {
             params={params}
             citiesConfig={citiesConfig}
             filterConfig={filterConfig}
-            onBuyView={onBuyView}
-            totalView={totalView}
+            sortAll={sortAll}
           />
+
+          <CandidateTotalViewWrapper>
+            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
+            <OptionsBuyView>
+              {displayServices.map(item => (
+                <OptionsItem
+                  key={item.id}
+                  onClick={() => onBuyViewOption(item)}
+                >
+                  <span className="content-view">{`+${item.quantity_from} lượt xem`}</span>
+                  <span className="badge-discount">{`-${item.discount}%`}</span>
+                </OptionsItem>
+              ))}
+            </OptionsBuyView>
+          </CandidateTotalViewWrapper>
 
           <ListingContent>
             <ListingMain>
@@ -305,6 +416,9 @@ const CandidatesListing = props => {
                 selectedUserId={selectedUserId}
                 onToggleOpenDetail={onToggleOpenDetail}
                 onPaymentSuccess={onPaymentSuccess}
+                quantity={quantity}
+                setQuantity={setQuantity}
+                params={params}
               />
             </ListingMain>
           </ListingContent>

@@ -36,6 +36,7 @@ const CandidateDetail = ({
   const [openConfirmView, setOpenConfirmView] = useState(false);
   const [availableQuantity, setAvailableQuantity] = useState(0);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
+  const [quantity, setQuantity] = useState(5);
 
   useEffect(() => {
     const hash = queryString.parse(location.hash, { parseNumbers: true });
@@ -151,6 +152,8 @@ const CandidateDetail = ({
           backButtonTitle="Quay lại hồ sơ"
           totalView={availableQuantity}
           successCallback={getAvailableQuantity}
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 

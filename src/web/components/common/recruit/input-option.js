@@ -34,8 +34,13 @@ export const InputOption = ({
         />
 
         <input
-          {...register(item.name, { ...validationsPostings(item, formValue) })}
-          type="hidden"
+          {...register(item.name, {
+            ...validationsPostings(item, formValue)
+          })}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="hidden-input"
+          readOnly
         />
       </StyledInput>
 

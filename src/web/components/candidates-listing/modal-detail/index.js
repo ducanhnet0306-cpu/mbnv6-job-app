@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ButtonWrapper,
+  Buttons,
   CallButton,
   CandidateContent,
   LeftColumn,
@@ -22,6 +23,7 @@ import {
   getCoverBackgroundColor,
   toastUnimplementFeature
 } from '@/utils/common';
+import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 
 const ModalDetail = ({
   user_id,
@@ -44,6 +46,11 @@ const ModalDetail = ({
   const [openConfirmView, setOpenConfirmView] = useState(false);
   const [loading, setLoading] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
+  const [scrollOver, setScrollOver] = useState(false);
+  const [isNotEnoughView, setIsNotEnoughView] = useState(false);
+  const [quantity, setQuantity] = useState(5);
+
+  const pinnedRef = useRef();
 
   useEffect(() => {
     if (user_id) {
@@ -85,7 +92,7 @@ const ModalDetail = ({
           setOpenConfirmView(true);
         }
       } else {
-        setOpenBuyView(true);
+        setIsNotEnoughView(true);
       }
     } else {
       router.push(Resources.mbnPages.login(router.asPath));
@@ -145,6 +152,33 @@ const ModalDetail = ({
     );
   };
 
+  const handleOpenNotEnoughView = () => {
+    setIsNotEnoughView(false);
+    setOpenBuyView(true);
+  };
+
+  const renderButton = () => (
+    <Buttons isFixed={scrollOver}>
+      <Button
+        variant={ButtonVariant.solidBlue}
+        onClick={onUnlockCandidate}
+        disabled={loading || unlocking}
+      >
+        <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
+        <span>Mở khóa thông tin liên hệ</span>
+      </Button>
+    </Buttons>
+  );
+
+  const onScroll = event => {
+    const pinnedOffset = pinnedRef.current?.offsetTop;
+    if (event.target.scrollTop > pinnedOffset) {
+      setScrollOver(true);
+    } else {
+      setScrollOver(false);
+    }
+  };
+
   const renderFooter = () => (
     <>
       {detail.is_paid ? (
@@ -166,14 +200,7 @@ const ModalDetail = ({
           )}
         </ButtonWrapper>
       ) : (
-        <Button
-          variant={ButtonVariant.solidBlue}
-          onClick={onUnlockCandidate}
-          disabled={loading || unlocking}
-        >
-          <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
-          <span>Mở khóa hồ sơ</span>
-        </Button>
+        <>{renderButton()}</>
       )}
     </>
   );
@@ -187,7 +214,8 @@ const ModalDetail = ({
         type={PopupType.subModal}
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
-        footer={renderFooter()}
+        footer={detail.is_paid && renderFooter()}
+        onScrollBody={onScroll}
         body={
           <>
             {loading ? (
@@ -200,6 +228,9 @@ const ModalDetail = ({
                   detail={detail}
                   totalView={totalView}
                   bgColor={getCoverBackgroundColor(detail.user_id)}
+                  citiesConfig={citiesConfig}
+                  renderButton={renderButton}
+                  pinnedRef={pinnedRef}
                 />
 
                 <RightColumn
@@ -219,7 +250,9 @@ const ModalDetail = ({
           backButtonTitle="Quay lại hồ sơ"
           successCallback={onReload}
           totalView={totalView}
-          isSubModal
+          isSubModal={true}
+          quantity={quantity}
+          setQuantity={setQuantity}
         />
       )}
 
@@ -229,6 +262,15 @@ const ModalDetail = ({
           onConfirm={unlockCandidate}
           onClose={() => setOpenConfirmView(false)}
           openConfirmView={openConfirmView}
+        />
+      )}
+
+      {isNotEnoughView && (
+        <NotEnoughView
+          open={isNotEnoughView}
+          onClose={() => setIsNotEnoughView(false)}
+          isSubModal={true}
+          handleOpenNotEnoughView={handleOpenNotEnoughView}
         />
       )}
     </>

@@ -1,4 +1,5 @@
 import { FavoriteCandidateIcon } from '@/components/common';
+import { useAppContext } from '@/context';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateStatus,
@@ -7,6 +8,8 @@ import {
   toVnDate
 } from '@/utils/common';
 import styled from 'styled-components';
+
+const notExperience = 601;
 
 export const ListingTitleWrapper = styled.div`
   margin-bottom: 16px;
@@ -59,13 +62,16 @@ export const StyledCandidateListing = styled.div`
 export const SimilarTitle = styled.div`
   font-size: 18px;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 21px;
   color: #000;
   margin-bottom: 16px;
+  margin-top: 36px;
 
   ${device.down.lg`
-    padding: 8px 12px 0 12px;
+    padding: 0 12px 16px 12px;
     margin-bottom: 0;
+    font-size: 14px;
+    margin-top: 24px;
   `}
 `;
 
@@ -95,16 +101,13 @@ const TotalView = styled.div`
     color: #d93843;
     cursor: pointer;
     text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
   }
 
   .available {
     display: flex;
     gap: 8px;
-    color: #084ab9;
-
-    span {
-      font-weight: 700;
-    }
   }
 
   .need-buy {
@@ -115,13 +118,15 @@ const TotalView = styled.div`
       font-size: 14px;
       font-weight: 400;
       line-height: 21px;
-      color: var(--default);
     }
   }
 
-  ${device.down.md`
-    margin-top: 16px;
-  `}
+  .title-view {
+    font-family: Arial;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
 `;
 
 export const TitleCandidate = styled.div`
@@ -146,8 +151,9 @@ export const CandidateList = styled.div`
 
 const CandidateCardWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  width: 400px;
+  width: 451px;
   padding: 12px;
   border: solid 1px #dadcdf;
   border-radius: 4px;
@@ -217,7 +223,7 @@ const CandidateNameWrapper = styled.div`
     line-height: 23px;
     color: #000;
 
-    width: 220px;
+    width: 100%;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
@@ -228,6 +234,14 @@ const CandidateNameWrapper = styled.div`
       inset: -1px; // border 1.
       z-index: 1;
     }
+  }
+
+  span.age {
+    color: #000;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 19.5px;
   }
 
   @media (max-width: ${size.lg}px) {
@@ -249,7 +263,11 @@ const FavoriteIconWrapper = styled.div`
 
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
-  gap: 32px;
+  gap: 8px;
+
+  ${device.down.md`
+    flex-direction: column;
+  `}
 `;
 
 const Item = styled.div`
@@ -258,16 +276,10 @@ const Item = styled.div`
   gap: 4px;
 
   span {
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 12px;
+    line-height: 18px;
     color: #717171;
   }
-
-  ${device.down.lg`
-    span {
-      line-height: 18px;
-    }
-  `}
 `;
 
 const JobName = styled.div`
@@ -277,7 +289,7 @@ const JobName = styled.div`
   .icon {
     min-width: 16px;
     height: 16px;
-    background: url('/icons/potential-candidate-job.svg') center no-repeat;
+    background: url(${props => props.icon}) center no-repeat;
   }
 
   .title {
@@ -382,25 +394,43 @@ const AvatarBackground = styled.div`
   }
 `;
 
-const UpdatedAndView = ({ updated, view }) => (
+export const UpdatedAndLocation = ({
+  updated,
+  citiesConfig,
+  locations,
+  isMobile
+}) => (
   <LocationAndUpdatedWrapper>
     <Item>
-      <img alt="updated" src="/icons/eye-fill.svg" />
-      <span>{numberWithDots(view || 0)} lượt xem</span>
+      <span>Khu vực: </span>
+      <span>
+        {locations && locations.length > 0 && citiesConfig[locations[0]].name}
+      </span>
     </Item>
+
+    {!isMobile && <div>.</div>}
 
     {updated && (
       <Item>
-        <img alt="updated" src="/icons/potential-candidate-time.svg" />
+        <span>Thời gian cập nhật: </span>
         <span>{toVnDate(updated)}</span>
       </Item>
     )}
   </LocationAndUpdatedWrapper>
 );
 
-export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
-  const getJobName = id => jobTypes?.find(ele => ele.id == id)?.name;
+export const CandidateItem = ({
+  item,
+  jobConfig,
+  openDetail,
+  selected,
+  citiesConfig,
+  isMobile
+}) => {
+  const getJobName = id => jobConfig.job_types?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
+  const getExperiences = id =>
+    jobConfig.experience?.find(ele => ele.id == id)?.name;
   const candidateStatus = getCandidateStatus(item.is_ready);
 
   const name = item.full_name.trim().split(' ');
@@ -435,7 +465,8 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
         <Content>
           <CandidateNameWrapper>
             <span className="full-name" onClick={() => openDetail(item)}>
-              {item.full_name}
+              {item.full_name}{' '}
+              {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
             </span>
 
             <FavoriteIconWrapper>
@@ -453,31 +484,55 @@ export const CandidateItem = ({ item, jobTypes, openDetail, selected }) => {
             </JobStatus>
           )}
 
-          <UpdatedAndView updated={item.changed_at} view={item.view} />
-
-          <JobName>
+          <JobName icon="/icons/job-icon.svg">
             <span className="icon" />
             <span className="title">{jobsName}</span>
           </JobName>
+
+          <JobName icon="/icons/clock-fill-black.svg">
+            <span className="icon" />
+            <span className="title">
+              {item.experience !== notExperience
+                ? `${getExperiences(item.experience)} kinh nghiệm`
+                : getExperiences(item.experience)}
+            </span>
+          </JobName>
         </Content>
       </DesktopWrapper>
+
+      <UpdatedAndLocation
+        updated={item.changed_at}
+        citiesConfig={citiesConfig}
+        locations={item.locations}
+        isMobile={isMobile}
+      />
     </CandidateCardWrapper>
   );
 };
 
 export const CandidateTotalView = ({ onBuyView, totalView }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   return (
     <TotalView>
-      <img src="/icons/view-icon.svg" height={20} width={20} alt="" />
+      <span className="title-view">Lượt xem hồ sơ: </span>
       {totalView > 0 ? (
         <div className="available">
           <div>
-            Bạn còn <span>{numberWithDots(totalView)} lượt </span>xem hồ sơ
+            <span>{numberWithDots(totalView)} lượt </span>
           </div>
         </div>
       ) : (
         <div className="need-buy">
-          <span className="title">Hết lượt xem hồ sơ</span>
+          {isMobile ? (
+            <span className="title">Chưa có lượt xem nào</span>
+          ) : (
+            <span className="title">Bạn hiện chưa có lượt xem nào</span>
+          )}
         </div>
       )}
 

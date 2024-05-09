@@ -6,10 +6,11 @@ import { useAppContext } from '@/context';
 
 export const FilterWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   width: 100%;
 
   ${device.up.lg`
-    gap: 32px;
+    gap: 16px;
   `}
 
   ${props =>
@@ -155,17 +156,17 @@ export const FilterContainer = styled.div`
   `};
 `;
 
-export const CountRecordStyle = styled.span`
+export const CountRecordStyle = styled.div`
   position: absolute;
   right: -8px;
   top: -8px;
-  width: 16px;
+  width: 20px;
   height: 16px;
-  background: red;
+  background: #bf1d28;
   color: var(--state-white);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 18px;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 15px;
   border-radius: 50%;
   display: flex;
   align-items: center;

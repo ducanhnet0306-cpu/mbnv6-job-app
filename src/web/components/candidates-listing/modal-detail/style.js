@@ -3,7 +3,6 @@ import { Resources } from '@/resources';
 import {
   copyToClipboard,
   formatDate,
-  getCandidateLocationDetail,
   getCandidateStatus,
   numberWithDots,
   readSalary,
@@ -14,7 +13,7 @@ import { toast } from 'react-toastify';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
 import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
-import { Cover } from '../listing/style';
+import { Cover, UpdatedAndLocation } from '../listing/style';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -26,7 +25,7 @@ export const CandidateDetailWrapper = styled.div`
 
 export const CandidateContent = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 16px;
   flex-direction: column;
 
   ${device.down.lg`
@@ -98,6 +97,17 @@ const ProfileDetail = styled.div`
     font-size: 15px;
     line-height: 21px;
     font-weight: 700;
+
+    span.verified {
+      padding: 4px;
+      height: 16px;
+      background-color: #078959;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 15px;
+    }
   }
 `;
 
@@ -295,29 +305,27 @@ const ContactInput = styled.div`
     font-weight: 400;
     line-height: 21px;
     color: #454749;
-
-    img {
-      width: 16px;
-      height: 16px;
-    }
   }
 
   .unlocked {
-    height: 40px;
+    display: flex;
+    align-items: center;
 
     .input {
       flex: none;
       width: 100%;
       display: flex;
       gap: 4px;
-      justify-content: space-between;
+      padding: 2px 0;
 
       font-size: 14px;
       font-weight: 400;
       line-height: 21px;
-      color: #000;
-
+      color: #084ab9;
+      text-decoration: underline;
+      text-underline-offset: 3px;
       white-space: nowrap;
+      cursor: pointer;
 
       span {
         overflow: hidden;
@@ -330,19 +338,6 @@ const ContactInput = styled.div`
         cursor: pointer;
       }
     }
-
-    ${device.down.lg`
-      height: 21px; 
-
-      .input {
-        justify-content: start;
-
-        img {
-          width: 16px;
-          height: 16px;
-        }
-      }
-    `}
   }
 `;
 
@@ -400,40 +395,42 @@ const AvatarBackground = styled.div`
   }
 `;
 
-const Input = ({ locked, verified, label, value, onCopy }) => {
+const Input = ({ locked, verified, label, value, onCopy, icon }) => {
   if (!locked && !value) return null;
   return (
     <ContactInput locked={locked}>
-      <div className="label">
+      {/* <div className="label">
         <span>{label}</span>
         {verified && <span className="verified">Đã xác thực</span>}
-      </div>
+      </div> */}
 
       {locked ? (
         <div className="locked">
-          <img alt="" src="/icons/locked.svg" width={20} height={20} />
+          <img alt="" src="/icons/locked.svg" width={24} height={24} />
           <span>Mua hồ sơ để mở khóa</span>
         </div>
       ) : (
         <div className="unlocked">
-          <div className="input">
-            <span>{value}</span>
-            <img
-              alt=""
-              src="/icons/copy.svg"
-              width={20}
-              height={20}
-              onClick={onCopy}
-            />
+          <div className="unlocked">
+            <div className="input" onClick={onCopy}>
+              <img src={icon} alt="" width={24} height={24} />
+              <span>{value}</span>
+            </div>
           </div>
-          <InputDivider />
         </div>
       )}
     </ContactInput>
   );
 };
 
-export const LeftColumn = ({ detail, totalView, bgColor }) => {
+export const LeftColumn = ({
+  detail,
+  totalView,
+  bgColor,
+  citiesConfig,
+  renderButton,
+  pinnedRef
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -473,7 +470,9 @@ export const LeftColumn = ({ detail, totalView, bgColor }) => {
           </Cover>
 
           <ProfileDetail>
-            <h3 className="full-name">{detail.full_name}</h3>
+            <h3 className="full-name">
+              {detail.full_name} <span className="verified">Đã xác thực</span>
+            </h3>
 
             {detail.is_ready && (
               <BadgeWrapper>
@@ -487,18 +486,12 @@ export const LeftColumn = ({ detail, totalView, bgColor }) => {
               </BadgeWrapper>
             )}
 
-            <DateWrapper>
-              <DateItem className="updated">
-                <span className="icon" />
-                <span className="title">{toVnDate(detail.updated)}</span>
-              </DateItem>
-              <DateItem className="view">
-                <span className="icon" />
-                <span className="title">
-                  {numberWithDots(detail.view || 0)} lượt xem
-                </span>
-              </DateItem>
-            </DateWrapper>
+            <UpdatedAndLocation
+              updated={detail.changed_at}
+              citiesConfig={citiesConfig}
+              locations={detail.locations}
+              isMobile={isMobile}
+            />
           </ProfileDetail>
         </ProfileContent>
       </ProfileWrapper>
@@ -507,20 +500,31 @@ export const LeftColumn = ({ detail, totalView, bgColor }) => {
         <ContactContent>
           <h3 className="contact-title">Liên hệ với tôi qua</h3>
 
-          <Input
-            label="Số điện thoại"
-            value={detail.phone}
-            locked={!detail.is_paid}
-            verified
-            onCopy={() => onCopy(detail.phone, 'Đã sao chép số điện thoại')}
-          />
+          {detail.is_paid ? (
+            <>
+              <Input
+                label="Số điện thoại"
+                value={detail.phone}
+                locked={!detail.is_paid}
+                verified
+                onCopy={() => onCopy(detail.phone, 'Đã sao chép số điện thoại')}
+                icon="/icons/phone-black.svg"
+              />
 
-          <Input
-            label="Email"
-            value={detail.email}
-            locked={!detail.is_paid}
-            onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
-          />
+              <Input
+                label="Email"
+                value={detail.email}
+                locked={!detail.is_paid}
+                onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
+                icon="/icons/email-black.svg"
+              />
+            </>
+          ) : (
+            <>
+              {renderButton && renderButton()}{' '}
+              <div ref={pinnedRef && pinnedRef}></div>
+            </>
+          )}
 
           {!detail.is_paid && (
             <>
@@ -539,8 +543,8 @@ const RightColumnWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 16px;
+  gap: 16px;
+  padding-bottom: 88px;
 `;
 
 const RightColumnContentWrapper = styled.div`
@@ -584,10 +588,6 @@ const Divider = styled.div`
   width: 100%;
   height: 1px;
   background-color: #ecedef;
-
-  ${device.down.lg`
-    display: none;
-  `}
 `;
 
 const Gender = styled.div`
@@ -600,12 +600,7 @@ const Gender = styled.div`
   }
 
   ${device.down.lg`
-    flex-direction: column;
     gap: 12px;
-
-    .item {
-      width: 100%;
-    }
   `}
 `;
 
@@ -615,10 +610,10 @@ const TextDisplayWrapper = styled.div`
   .label {
     margin-bottom: 4px;
 
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000000;
   }
 
   .value {
@@ -627,9 +622,9 @@ const TextDisplayWrapper = styled.div`
     line-height: 21px;
   }
 
-  ${device.down.lg`
+  /* ${device.down.lg`
     border-bottom: solid 1px #ECEDEF;
-  `}
+  `} */
 `;
 
 const TagDisplayWrapper = styled.div`
@@ -638,10 +633,10 @@ const TagDisplayWrapper = styled.div`
   .label {
     margin-bottom: 4px;
 
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000000;
   }
 
   .value {
@@ -655,11 +650,7 @@ const TagDisplayWrapper = styled.div`
   }
 `;
 
-const TagItem = styled.div`
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: #dcf4fd;
-`;
+const TagItem = styled.div``;
 
 const TextDisplay = ({ label, value }) => (
   <TextDisplayWrapper>
@@ -672,9 +663,7 @@ const TagDisplay = ({ label, values }) => (
   <TagDisplayWrapper>
     <div className="label">{label}</div>
     <div className="value">
-      {values?.map(v => (
-        <Fragment key={v}>{v && <TagItem>{v}</TagItem>}</Fragment>
-      ))}
+      <TagItem>{values}</TagItem>
     </div>
   </TagDisplayWrapper>
 );
@@ -690,7 +679,8 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
   const jobTypes =
-    detail.job_types?.map(i => getJobConfigValue('job_types', i)) || [];
+    detail.job_types?.map(i => getJobConfigValue('job_types', i)).join(', ') ||
+    [];
 
   const gender = getJobConfigValue('gender', detail.gender);
   const education = getJobConfigValue('education', detail.education);
@@ -699,6 +689,25 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     'job_contract_type',
     detail.contract_type
   );
+
+  const getCandidateLocationDetail = (locations = [], citiesConfig) => {
+    let newArray = [...locations];
+    let values = [];
+    if (locations?.length > 1) {
+      const city = citiesConfig[locations[0]];
+      if (city?.parent == 0) {
+        newArray.shift();
+      }
+
+      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
+      values = newValues;
+    } else {
+      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
+      values = newValues;
+    }
+
+    return values;
+  };
 
   let benefits = [];
   if (Array.isArray(detail.benefit_ids)) {
@@ -722,10 +731,9 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
   return (
     <RightColumnWrapper>
+      <Divider />
       <RightColumnContentWrapper>
         <span className="title">Thông tin cá nhân</span>
-
-        <Divider />
 
         <RightColumnContent>
           <Gender>
@@ -757,91 +765,99 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
       </RightColumnContentWrapper>
 
       {showBenefit && (
-        <RightColumnContentWrapper>
-          <span className="title">Mong muốn về công việc của tôi</span>
-
+        <>
           <Divider />
+          <RightColumnContentWrapper>
+            <span className="title">Mong muốn về công việc của tôi</span>
 
-          <RightColumnContent>
-            {constract_type && (
-              <TextDisplay label="Loại hình công việc" value={constract_type} />
-            )}
+            <RightColumnContent>
+              {constract_type && (
+                <TextDisplay
+                  label="Loại hình công việc"
+                  value={constract_type}
+                />
+              )}
 
-            {detail.salary > 0 && (
-              <TextDisplay
-                label="Mức lương mong muốn"
-                value={readSalary(detail.salary)}
-              />
-            )}
+              {detail.salary > 0 && (
+                <TextDisplay
+                  label="Mức lương mong muốn"
+                  value={readSalary(detail.salary)}
+                />
+              )}
 
-            {benefits.length > 0 && (
-              <TextDisplay
-                label="Quyền lợi mong muốn"
-                value={benefits.join(', ')}
-              />
-            )}
-          </RightColumnContent>
-        </RightColumnContentWrapper>
+              {benefits.length > 0 && (
+                <TextDisplay
+                  label="Quyền lợi mong muốn"
+                  value={benefits.join(', ')}
+                />
+              )}
+            </RightColumnContent>
+          </RightColumnContentWrapper>
+        </>
       )}
 
       {showExperience && (
-        <RightColumnContentWrapper>
-          <span className="title">Kinh nghiệm làm việc của tôi</span>
-
+        <>
           <Divider />
+          <RightColumnContentWrapper>
+            <span className="title">Kinh nghiệm làm việc của tôi</span>
 
-          <RightColumnContent>
-            {experience && (
-              <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />
-            )}
+            <RightColumnContent>
+              {experience && (
+                <TextDisplay
+                  label="Tổng số năm kinh nghiệm"
+                  value={experience}
+                />
+              )}
 
-            {detail.skills && (
-              <TextDisplay label="Mô tả năng lực" value={detail.skills} />
-            )}
+              {detail.skills && (
+                <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+              )}
 
-            {detail.has_experience && (
-              <>
-                {detail.experiences &&
-                  detail.experiences.map((item, index) => (
-                    <Fragment key={index}>
-                      {item.company_name && (
-                        <CompanyName>
-                          {index + 1}. {item.company_name}
-                        </CompanyName>
-                      )}
+              {detail.has_experience && (
+                <>
+                  {detail.experiences &&
+                    detail.experiences.map((item, index) => (
+                      <Fragment key={index}>
+                        {item.company_name && (
+                          <CompanyName>
+                            {index + 1}. {item.company_name}
+                          </CompanyName>
+                        )}
 
-                      {(item.start_date || item.end_date) && (
-                        <TextDisplay
-                          label="Thời gian làm việc"
-                          value={`${formatDate(
-                            item.start_date,
-                            'MM/yyyy'
-                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
-                        />
-                      )}
+                        {(item.start_date || item.end_date) && (
+                          <TextDisplay
+                            label="Thời gian làm việc"
+                            value={`${formatDate(
+                              item.start_date,
+                              'MM/yyyy'
+                            )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
+                          />
+                        )}
 
-                      {item.position && (
-                        <TextDisplay
-                          label="Chức vụ"
-                          value={getJobConfigValue(
-                            'jobseeker_position',
-                            item.position
-                          )}
-                        />
-                      )}
+                        {item.position && (
+                          <TextDisplay
+                            label="Chức vụ"
+                            value={getJobConfigValue(
+                              'jobseeker_position',
+                              item.position
+                            )}
+                          />
+                        )}
 
-                      {item.description && (
-                        <TextDisplay
-                          label="Công việc phụ trách chính"
-                          value={item.description}
-                        />
-                      )}
-                    </Fragment>
-                  ))}
-              </>
-            )}
-          </RightColumnContent>
-        </RightColumnContentWrapper>
+                        {item.description && (
+                          <TextDisplay
+                            label="Công việc phụ trách chính"
+                            value={item.description}
+                          />
+                        )}
+                      </Fragment>
+                    ))}
+                </>
+              )}
+            </RightColumnContent>
+          </RightColumnContentWrapper>
+        </>
       )}
     </RightColumnWrapper>
   );
@@ -857,4 +873,39 @@ export const Loading = styled.div`
   position: absolute;
   top: 0;
   z-index: 10;
+`;
+
+export const Buttons = styled.div`
+  position: static;
+  display: flex;
+  gap: 16px;
+
+  ${props =>
+    props.isFixed &&
+    css`
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      padding: 8px 12px 28px;
+      box-shadow: 0px 1px 4px 0px #00000033;
+      margin: 0;
+      background-color: #fff;
+      width: 100%;
+      z-index: 100;
+    `}
+
+  .default {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--gray30);
+    display: flex;
+
+    > img {
+      margin: auto;
+      width: 24px;
+      height: 24px;
+    }
+  }
 `;

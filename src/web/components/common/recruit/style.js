@@ -3,7 +3,7 @@ import { device } from '@/styles/break-points';
 import React, { forwardRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
-import { keyframes, styled } from 'styled-components';
+import { css, keyframes, styled } from 'styled-components';
 
 export const InputWrapper = styled.div`
   display: flex;
@@ -21,10 +21,20 @@ export const StyledInput = styled.div`
   position: relative;
   background: #fff;
   transition: all 0.2s;
+  position: relative;
 
   &[aria-invalid='true'] {
     border: 1px solid var(--state-negative);
     opacity: 1 !important;
+  }
+
+  > input.hidden-input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
   }
 
   &.disable {
@@ -147,6 +157,16 @@ export const InputItemWrapper = styled.div`
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  position: relative;
+
+  > input.hidden-input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+  }
 `;
 
 const InputItemDetailWrapper = styled.div`
@@ -398,6 +418,106 @@ const ProgressBar = styled.div`
   animation: ${fillBar} 3s infinite;
 `;
 
+const BaseContentApply = styled.div`
+  width: 175px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #dddde3;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  .title {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #212325;
+  }
+  .icon {
+    width: 20px;
+    height: 20px;
+    background: url('/icons/personal/plus-upload.svg') no-repeat center;
+  }
+`;
+
+const ImageUploadedBlockApply = styled.div`
+  width: ${props => (props?.url ? 'auto' : '72px')};
+  height: 72px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: ${props => (props?.url ? 'row' : 'column')};
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: ${props =>
+    props.status == Constant.upload.image.status.error
+      ? 'rgba(237, 111, 103, 0.2)'
+      : 'var(--lightest)'};
+
+  ${props =>
+    props.status == Constant.upload.image.status.success
+      ? 'border: none;'
+      : `border: 1px solid var(${
+          props.status == Constant.upload.image.status.error
+            ? '--state-negative'
+            : '--light'
+        });`}
+
+  p {
+    color: var(--state-negative);
+  }
+
+  ${({ url }) =>
+    url &&
+    css`
+      border-radius: 0px;
+      background-color: transparent;
+      img {
+        width: 72px;
+        height: 72px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+    `}
+
+  .image-content {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: row;
+    gap: 16px;
+  }
+`;
+
+const RemoveButtonApply = styled.span`
+  position: absolute;
+  cursor: pointer;
+  top: 6px;
+  right: 6px;
+  left: 47px;
+  background-color: var(--state-white);
+  border-radius: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  img {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+const ProgressBarWrapperApply = styled.div`
+  width: 80%;
+  border-radius: 3px;
+  background-color: var(--state-base);
+`;
+
 export const UploadImage = forwardRef((props, ref) => {
   {
     const { onDrop, maxFiles, maxSize, sizeMin, title, hidden } = props;
@@ -464,5 +584,66 @@ export const ImageUploaded = ({ data, editImage, removeImage, disableBtn }) => {
         }
       })()}
     </ImageUploadedBlock>
+  );
+};
+
+export const ContentUpload = ({ onClick, title }) => {
+  return (
+    <BaseContentApply onClick={onClick}>
+      <span className="icon"></span>
+      <p className="title">{title}</p>
+    </BaseContentApply>
+  );
+};
+
+export const ImageUploadedApply = ({
+  data,
+  editImage,
+  disableBtn,
+  removeImage
+}) => {
+  const status = data.id ? Constant.upload.image.status.success : data.status;
+
+  return (
+    <ImageUploadedBlockApply status={status} url={data?.url ? 'url' : ''}>
+      {!disableBtn && (
+        <RemoveButtonApply onClick={removeImage}>
+          <img alt="" src="/icons/x-button.svg" />
+        </RemoveButtonApply>
+      )}
+      {(() => {
+        if (status == Constant.upload.image.status.error) {
+          return (
+            <>
+              <IconError />
+              <p>Lỗi tải ảnh</p>
+            </>
+          );
+        } else if (
+          status == Constant.upload.image.status.waiting ||
+          !data.url
+        ) {
+          return (
+            <ProgressBarWrapperApply>
+              <ProgressBar />
+            </ProgressBarWrapperApply>
+          );
+        } else {
+          return (
+            <>
+              {data.url && (
+                <div className="image-content">
+                  <img src={data.url} alt="" className="image-ondrag" />
+                  <ContentUpload
+                    onClick={e => editImage(data, e)}
+                    title="Tải lên ảnh khác"
+                  />
+                </div>
+              )}
+            </>
+          );
+        }
+      })()}
+    </ImageUploadedBlockApply>
   );
 };

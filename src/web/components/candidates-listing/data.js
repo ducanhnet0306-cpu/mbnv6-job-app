@@ -23,17 +23,17 @@ export const candidatesFilter = [
     },
     is_pin: true
   },
-  {
-    id: 3,
-    label: 'Thời gian cập nhật hồ sơ',
-    input_type: 'option_api',
-    name: 'changed_at',
-    dataSources: {
-      from: Constant.dataSources.job_config,
-      name: 'changed_at'
-    },
-    is_pin: true
-  },
+  // {
+  //   id: 3,
+  //   label: 'Thời gian cập nhật hồ sơ',
+  //   input_type: 'option_api',
+  //   name: 'changed_at',
+  //   dataSources: {
+  //     from: Constant.dataSources.job_config,
+  //     name: 'changed_at'
+  //   },
+  //   is_pin: true
+  // },
   {
     id: 4,
     label: 'Trình độ học vấn',
@@ -63,25 +63,31 @@ export const candidatesFilter = [
       from: Constant.dataSources.job_config,
       name: 'gender'
     }
-  },
-  {
-    id: 7,
-    label: 'Trạng thái ứng viên',
-    input_type: 'option_api',
-    name: 'is_ready',
-    dataSources: {
-      from: Constant.dataSources.job_config,
-      name: 'is_ready'
-    }
-  },
-  {
-    id: 8,
-    label: 'Trạng thái hồ sơ',
-    input_type: 'option_api',
-    name: 'is_satisfied',
-    dataSources: {
-      from: Constant.dataSources.job_config,
-      name: 'is_satisfied'
-    }
   }
+  // {
+  //   id: 7,
+  //   label: 'Trạng thái ứng viên',
+  //   input_type: 'option_api',
+  //   name: 'is_ready',
+  //   dataSources: {
+  //     from: Constant.dataSources.job_config,
+  //     name: 'is_ready'
+  //   }
+  // },
+  // {
+  //   id: 8,
+  //   label: 'Trạng thái hồ sơ',
+  //   input_type: 'option_api',
+  //   name: 'is_satisfied',
+  //   dataSources: {
+  //     from: Constant.dataSources.job_config,
+  //     name: 'is_satisfied'
+  //   }
+  // }
+];
+
+export const sortData = [
+  { id: 800, label: 'Tất cả' },
+  { id: 801, label: 'Hồ sơ tốt' },
+  { id: 802, label: 'Mới nhất' }
 ];

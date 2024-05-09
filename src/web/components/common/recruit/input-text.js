@@ -78,6 +78,7 @@ const InputText = props => {
                 maxLength={item.max_length}
                 disabled={getDisabled(field.value)}
                 onKeyDown={onKeyDown}
+                name={item.name}
               />
             </StyledInput>
 

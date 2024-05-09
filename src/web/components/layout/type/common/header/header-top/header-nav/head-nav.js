@@ -5,7 +5,9 @@ import {
   UserMenuItem,
   UserMenuWrapper,
   DropdownWrapper,
-  LineVertical
+  LineVertical,
+  Tooltip,
+  WrapperTooltip
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -107,6 +109,9 @@ const HeadNav = ({ menuConfig, config }) => {
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
 
+  const refTooltip = useRef();
+  const [openTooltip, setOpenTooltip] = useState(true);
+
   //** Effects */
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -116,6 +121,13 @@ const HeadNav = ({ menuConfig, config }) => {
     if (Object.keys(citiesConfig).length == 0) {
       getCitiesConfig();
     }
+  }, []);
+
+  useEffect(() => {
+    const clearOffTooltip = setTimeout(() => {
+      offTooltip();
+    }, 30000);
+    return () => clearTimeout(clearOffTooltip);
   }, []);
 
   //** Functions */
@@ -142,6 +154,16 @@ const HeadNav = ({ menuConfig, config }) => {
       router.push(Resources.pages.manageListing);
     } else {
       router.push(Resources.pages.promo);
+    }
+  };
+
+  useOnClickOutside(refTooltip, () => {
+    offTooltip();
+  });
+
+  const offTooltip = () => {
+    if (openTooltip) {
+      setOpenTooltip(false);
     }
   };
 
@@ -192,11 +214,20 @@ const HeadNav = ({ menuConfig, config }) => {
 
         <LineVertical color="#A3A3A3" />
 
-        <ButtonUnderline
-          content="Bạn là nhà tuyển dụng?"
-          color="#084AB9"
-          onClick={onSwitch}
-        />
+        <WrapperTooltip>
+          <ButtonUnderline
+            content="Bạn là nhà tuyển dụng?"
+            color="#084AB9"
+            onClick={onSwitch}
+          />
+          {openTooltip && (
+            <Tooltip ref={refTooltip}>
+              <span>
+                Truy cập để đăng tin, quản lý tin và tìm kiếm ứng viên
+              </span>
+            </Tooltip>
+          )}
+        </WrapperTooltip>
       </ButtonWrapper>
     </MenuWrapper>
   );
