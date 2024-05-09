@@ -19,6 +19,7 @@ export const CandidatesFilterContainer = styled.div`
 `;
 
 const FilterSubWrapper = styled.div`
+  position: relative;
   width: 204px;
   height: 40px;
   display: flex;
@@ -81,8 +82,26 @@ const ArrowDown = styled.div`
   height: 20px;
 `;
 
+const Count = styled.div`
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #bf1d28;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5px 6.5px;
+  border-radius: 8px;
+
+  font-family: Inter;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #ffffff;
+`;
+
 export const FilterSub = props => {
-  const { handleCLick, value, defaultValue, icon } = props;
+  const { handleCLick, value, defaultValue, icon, count = 0 } = props;
 
   return (
     <>
@@ -93,6 +112,7 @@ export const FilterSub = props => {
         </FilterSubContent>
 
         <ArrowDown />
+        {count > 0 && <Count>{count}</Count>}
       </FilterSubWrapper>
     </>
   );

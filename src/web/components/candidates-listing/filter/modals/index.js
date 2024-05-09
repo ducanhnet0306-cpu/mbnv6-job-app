@@ -13,7 +13,8 @@ const defaultValue = {
   is_ready: 0,
   is_satisfied: 0,
   job_contract_type: 0,
-  job_types: 0
+  job_types: [],
+  job_types_group: []
 };
 
 const ModalCandidatesFilter = props => {

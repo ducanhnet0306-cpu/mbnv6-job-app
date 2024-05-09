@@ -77,6 +77,10 @@ const ModalCandidateLocation = props => {
       district_id = [];
     }
 
+    if (!Array.isArray(district_id)) {
+      district_id = [district_id];
+    }
+
     if (city_id == 0) {
       setValueInputLocation('');
       setValue('city_id', 0);

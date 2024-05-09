@@ -91,7 +91,7 @@ export const IconActive = styled.div`
   width: 20px;
   height: 20px;
   background: ${props =>
-      props.isAll
+      props.isAll || props.isAllGroup
         ? ` url('/icons/checkbox-icon-active-disable.svg')`
         : props.isActive
         ? `url('/icons/checkbox-icon-active.svg')`
@@ -195,7 +195,7 @@ export const ModalDistricts = props => {
   const [isShowAll, setIsShowAll] = useState(true);
   const [isAll, setIsAll] = useState(false);
 
-  const formValue = useWatch({ name: 'district_id', control }) || [];
+  let formValue = useWatch({ name: 'district_id', control }) || [];
 
   useEffect(() => {
     if (districts) {
@@ -235,6 +235,9 @@ export const ModalDistricts = props => {
   };
 
   const handleClick = item => {
+    if (!Array.isArray(formValue)) {
+      formValue = [formValue];
+    }
     let newValues = [...formValue];
 
     if (newValues.includes(item.id)) {
@@ -252,11 +255,11 @@ export const ModalDistricts = props => {
   };
 
   const getIsActiveDistrict = id => {
-    if (watch('district_id').length > 0) {
-      return watch('district_id').includes(id);
-    } else {
-      return false;
+    if (!Array.isArray(formValue)) {
+      formValue = [formValue];
     }
+
+    return formValue.includes(id);
   };
 
   return (
@@ -324,6 +327,9 @@ export const CheckboxItemWrapper = styled.div`
     font-size: 14px;
     line-height: 21px;
   }
+
+  pointer-events: ${props =>
+    props.isAll ? 'none' : props.isAllGroup ? 'none' : ''};
 `;
 
 export const CheckboxItemAllWrapper = styled.div`
@@ -338,4 +344,6 @@ export const CheckboxItemAllWrapper = styled.div`
     font-weight: 700;
     line-height: 21px;
   }
+
+  pointer-events: ${props => props.isAll && 'none'};
 `;

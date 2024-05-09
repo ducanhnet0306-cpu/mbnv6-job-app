@@ -75,7 +75,7 @@ const CandidatesFilter = props => {
     }
   } = useAppContext();
 
-  const { job_types, experience } = params;
+  const { experience } = params;
 
   const [currentItem, setCurrentItem] = useState();
   const [itemLocation, setItemLocation] = useState();
@@ -144,23 +144,29 @@ const CandidatesFilter = props => {
         value={valueInputLocation}
         defaultValue="Toàn quốc"
         icon="/icons/location-icon-fill-grey.svg"
+        count={Array.isArray(params.district_id) && params.district_id.length}
       />
     );
   });
 
   const filterJobItem = candidatesFilter.map(ele => {
-    const jobTypeName = jobFilterConfig[ele.name]?.find(
-      v => v.id == job_types
-    )?.name;
+    let jobTypeName = [];
+    if (params.job_types && Array.isArray(params.job_types)) {
+      jobTypeName = params?.job_types?.map(
+        i => jobConfig[ele.name].find(e => e.id == i)?.name
+      );
+    }
+
     if (fieldRenderJobTypes.includes(ele.name)) {
       return (
         <FilterSub
           key={ele.id}
           item={ele}
           handleCLick={() => openSubModal(ele, 'checkbox', 'Tất cả ngành nghề')}
-          value={jobTypeName}
+          value={jobTypeName.join(', ')}
           defaultValue="Tất cả ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
+          count={Array.isArray(params.job_types) && params.job_types.length}
         />
       );
     }
@@ -216,10 +222,18 @@ const CandidatesFilter = props => {
 
   const getCount = () => {
     let count = 0;
-    Object.entries(params).forEach(([key, value]) => {
+    let newParams = { ...params };
+
+    delete newParams.job_types_group;
+
+    Object.entries(newParams).forEach(([key, value]) => {
       const find = jobFilterConfig[key]?.find(ele => ele.id == value);
 
-      if (find) {
+      if (Array.isArray(value) && value.length > 0 && key != 'district_id') {
+        count++;
+      }
+
+      if (find && key != 'job_types') {
         count++;
       }
     });
@@ -305,6 +319,8 @@ const CandidatesFilter = props => {
           titleAll={optionAll}
           typeInput={typeInput}
           jobConfig={jobConfig}
+          control={control}
+          reset={reset}
         />
       )}
     </>
