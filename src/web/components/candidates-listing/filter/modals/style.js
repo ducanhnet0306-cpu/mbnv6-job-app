@@ -7,7 +7,6 @@ import { Fragment, useEffect } from 'react';
 import { InputSelect } from '@/components/common/form';
 import { InputItem } from '@/components/common/recruit';
 import { InputRender } from '@/components/common/recruit/input-render';
-import { SortFilterCandidate } from '../../style';
 
 const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];
 const fieldRenderItem = [
@@ -107,16 +106,7 @@ export const ModalFilter = props => {
           autoComplete="off"
           id="candidate-form"
         >
-          <Stack>
-            {listAll}
-
-            {/* <SortFilterCandidate
-              flexDirection="column"
-              sortAll={sortAll}
-              params={params}
-              setParams={setParams}
-            /> */}
-          </Stack>
+          <Stack>{listAll}</Stack>
         </form>
       </ModalInputWrapper>
     </>

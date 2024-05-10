@@ -229,7 +229,12 @@ const CandidatesFilter = props => {
     Object.entries(newParams).forEach(([key, value]) => {
       const find = jobFilterConfig[key]?.find(ele => ele.id == value);
 
-      if (Array.isArray(value) && value.length > 0 && key != 'district_id') {
+      if (
+        Array.isArray(value) &&
+        value.length > 0 &&
+        key != 'district_id' &&
+        key != 'sort_types'
+      ) {
         count++;
       }
 
@@ -264,6 +269,9 @@ const CandidatesFilter = props => {
               params={params}
               setParams={setParams}
               sortAll={sortAll}
+              isMain={true}
+              setValue={setValue}
+              control={control}
             />
           </FilterRight>
         </FilterWrapper>
