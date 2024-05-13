@@ -1601,6 +1601,8 @@ export const PopupPushAuto = ({
         return sort;
       });
 
+      console.log('sortUptimes', sortUptimes);
+
       setUpQuantity(upQuantity);
       setTotalPush(countDays * quantity);
       setUpTimes(sortUptimes);
@@ -1616,7 +1618,7 @@ export const PopupPushAuto = ({
     const resp = await manageServices.getHistoryPush({ id: classified.id });
 
     if (resp.success) {
-      setDataHistory(resp.data.completed);
+      setDataHistory(resp.data.waiting);
     }
   };
 
@@ -1656,15 +1658,15 @@ export const PopupPushAuto = ({
     return Math.floor(Math.random() * (max - min) + min);
   }
 
-  const generateUpTimePerDay = (upCount, availableTimes) => {
+  const generateUpTimePerDay = (upCount, availableTimes, isFirstDay) => {
     let times = [];
     if (upCount >= availableTimes.length) {
       times = [...availableTimes];
     } else {
       const temp = [...availableTimes];
       for (let count = 0; count < upCount && temp.length > 0; count++) {
-        const randomIndex = getRandomInt(temp.length, 1);
-        if (count == 0) {
+        const randomIndex = getRandomInt(temp.length);
+        if (isFirstDay) {
           times.push(temp[0]);
         } else {
           times.push(temp[randomIndex]);
@@ -1708,9 +1710,7 @@ export const PopupPushAuto = ({
         availableTimes = [...t];
       }
 
-      console.log('availableTimes: ', availableTimes);
-
-      upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes));
+      upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes, isFirstDay));
       day.setDate(day.getDate() + 1);
       dayCount++;
     }
