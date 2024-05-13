@@ -45,6 +45,7 @@ export const CandidateCover = styled.div`
     position: absolute;
     left: 12px;
     top: -28px;
+    object-fit: cover;
   }
 `;
 
