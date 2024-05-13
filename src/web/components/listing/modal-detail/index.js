@@ -26,6 +26,7 @@ import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
   copyToClipboard,
+  dateServiceEndExpired,
   formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -187,6 +188,14 @@ export const ModalDetail = ({
 
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
+  const handleWithServiceEnd = nextFunction => {
+    if (dateServiceEndExpired(detail.service_end)) {
+      toast.warning(Constant.notify.service_end);
+    } else {
+      nextFunction();
+    }
+  };
+
   const renderDetail = () => (
     <>
       <CloseButton type="button" onClick={onClose}>
@@ -239,20 +248,34 @@ export const ModalDetail = ({
         <Buttons isFixed={scrollOver}>
           <Button
             variant={ButtonVariant.solidGreen}
-            onClick={onApply}
+            onClick={() => handleWithServiceEnd(onApply)}
             disabled={loadingApply}
           >
             Ứng tuyển ngay
           </Button>
 
           {!detail.is_anonymous && allowChat && (
-            <button className="default" onClick={onChat} type="button">
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onChat)}
+              type="button"
+            >
               <img alt="Chat" src="/icons/chat.svg" />
             </button>
           )}
 
-          <a href={`tel:${userInfo.phone}`}>
-            <button className="default" onClick={onCopyPhone} type="button">
+          <a
+            href={
+              dateServiceEndExpired(detail.service_end)
+                ? 'javascript:;'
+                : `tel:${userInfo.phone}`
+            }
+          >
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onCopyPhone)}
+              type="button"
+            >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>

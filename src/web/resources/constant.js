@@ -149,7 +149,8 @@ export const Constant = {
     tabId: {
       common: 'common',
       candidate: 'candidate'
-    }
+    },
+    service_end: 'Tin đăng đã hết hạn, không thể ứng tuyển/liên hệ'
   },
   jobServiceId: 7001,
   /** Site id `vieclam.net`. */
