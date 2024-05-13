@@ -1554,6 +1554,7 @@ export const PopupPushAuto = ({
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
   const [openPriceTable, setOpenPriceTable] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [dataHistory, setDataHistory] = useState([]);
 
   //----------------Effects-------------------
   useEffect(() => {
@@ -1606,7 +1607,19 @@ export const PopupPushAuto = ({
     }
   }, [countDays, quantity, option.service_end, upOptions]);
 
+  useEffect(() => {
+    getHistoryData();
+  }, []);
+
   //----------------Functions-------------------
+  const getHistoryData = async () => {
+    const resp = await manageServices.getHistoryPush({ id: classified.id });
+
+    if (resp.success) {
+      setDataHistory(resp.data.completed);
+    }
+  };
+
   const onMinus = () => {
     setCountDays(prev => prev - 1);
   };
@@ -1634,6 +1647,7 @@ export const PopupPushAuto = ({
         times.push(r);
       }
     }
+    console.log('times can push in day: ', times);
 
     return times;
   };
@@ -1649,11 +1663,17 @@ export const PopupPushAuto = ({
     } else {
       const temp = [...availableTimes];
       for (let count = 0; count < upCount && temp.length > 0; count++) {
-        const randomIndex = getRandomInt(temp.length);
-        times.push(temp[randomIndex]);
-        temp.splice(randomIndex, 1);
+        const randomIndex = getRandomInt(temp.length, 1);
+        if (count == 0) {
+          times.push(temp[0]);
+        } else {
+          times.push(temp[randomIndex]);
+
+          temp.splice(randomIndex, 1);
+        }
       }
     }
+    console.log('times push: ', times);
 
     return times;
   };
@@ -1687,6 +1707,8 @@ export const PopupPushAuto = ({
         }
         availableTimes = [...t];
       }
+
+      console.log('availableTimes: ', availableTimes);
 
       upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes));
       day.setDate(day.getDate() + 1);
@@ -1878,6 +1900,8 @@ export const PopupPushAuto = ({
       render: item => <span>{toCommas(item.final_amount)}/lượt</span>
     }
   ];
+
+  console.log('dataHistory: ', dataHistory);
 
   if (option.max_up_days > 0) {
     return (
