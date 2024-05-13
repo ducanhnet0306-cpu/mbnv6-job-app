@@ -1537,9 +1537,11 @@ export const PopupPushAuto = ({
     dispatch
   } = useAppContext();
   const router = useRouter();
+  // Muốn điều chỉnh số lượng mặc định thì điều chỉnh defaulQuantity
+  const defaultQuantity = 3;
 
   const [countDays, setCountDays] = useState(1);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(defaultQuantity);
   const [option, setOption] = useState({});
   const [upOptions, setUpOptions] = useState([]);
   const [upQuantity, setUpQuantity] = useState(0);
@@ -1559,6 +1561,12 @@ export const PopupPushAuto = ({
       getOptions(classified.id);
     }
   }, [classified]);
+
+  useEffect(() => {
+    if (option && option.max_up_days) {
+      setCountDays(option.max_up_days);
+    }
+  }, [option, option.max_up_days]);
 
   useEffect(() => {
     getUpOptions();
