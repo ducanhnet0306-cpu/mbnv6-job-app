@@ -986,8 +986,6 @@ const BodyPushClassified = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  align-items: center;
-  justify-content: center;
 
   .describe,
   .amount {
@@ -1169,19 +1167,56 @@ export const PopupDescribe = ({
             />
             <span className="describe">{dataDescribe.description}</span>
             <LineGrey height="1px" />
-            <AmountItemWrapper>
-              <AMountItem>
-                <span className="amount-total-title">Phí đẩy tin</span>
-                <Discount>
-                  <span className="amount discount">
-                    {toCommas(dataDescribe.amount)} đ
+
+            <AmountWrapper>
+              <TitlePush>Chi tiết thanh toán</TitlePush>
+              <AmountItemWrapper>
+                <AMountItem>
+                  <span className="amount">Tổng số lượt đẩy</span>
+                  <span className="amount">{dataDescribe.quantity} lượt</span>
+                  {/* <Discount>
+                    <span className="amount discount">
+                      {toCommas(dataDescribe.amount)} đ
+                    </span>
+                    <span className="amount-total">
+                      {toCommas(dataDescribe.final_amount)} đ
+                    </span>
+                  </Discount> */}
+                </AMountItem>
+
+                <AMountItem>
+                  <span className="amount">Đơn giá</span>
+                  <Discount>
+                    <span className="amount">
+                      {toCommas(dataDescribe.amount)} đ
+                    </span>
+                  </Discount>
+                </AMountItem>
+
+                <AMountItem>
+                  <DiscountPercentWrapper>
+                    <span className="amount">Khuyến mãi hiện tại</span>
+                    {dataDescribe.discount > 0 && (
+                      <span className="percent">-{dataDescribe.discount}%</span>
+                    )}
+                  </DiscountPercentWrapper>
+
+                  <span className="amount">
+                    {dataDescribe.final_amount > 0 &&
+                      `-${toCommas(
+                        dataDescribe.amount - dataDescribe.final_amount
+                      )} đ`}
                   </span>
+                </AMountItem>
+
+                <AMountItem>
+                  <span className="amount-total-title">Thành tiền</span>
                   <span className="amount-total">
                     {toCommas(dataDescribe.final_amount)} đ
                   </span>
-                </Discount>
-              </AMountItem>
-            </AmountItemWrapper>
+                </AMountItem>
+              </AmountItemWrapper>
+            </AmountWrapper>
           </BodyPushClassified>
         }
       />
@@ -1601,8 +1636,6 @@ export const PopupPushAuto = ({
         return sort;
       });
 
-      console.log('sortUptimes', sortUptimes);
-
       setUpQuantity(upQuantity);
       setTotalPush(countDays * quantity);
       setUpTimes(sortUptimes);
@@ -1636,6 +1669,29 @@ export const PopupPushAuto = ({
     return d.getTime();
   };
 
+  const dataTest = [
+    {
+      up_time: '14:04',
+      up_date: '14/05/2024',
+      up_at: 'Tue May 14 2024 10:10:27 GMT+0700'
+    },
+    {
+      up_time: '14:04',
+      up_date: '14/05/2024',
+      up_at: 'Tue May 14 2024 14:10:27 GMT+0700'
+    },
+    {
+      up_time: '14:04',
+      up_date: '16/05/2024',
+      up_at: 'Wed May 15 2024 10:14:40 GMT+0700'
+    },
+    {
+      up_time: '14:04',
+      up_date: '16/05/2024',
+      up_at: 'Thu May 16 2024 21:10:00 GMT+0700'
+    }
+  ];
+
   const getAvailableUpTimes = (startHour, endHour, upAt) => {
     const times = [];
 
@@ -1649,7 +1705,6 @@ export const PopupPushAuto = ({
         times.push(r);
       }
     }
-    console.log('times can push in day: ', times);
 
     return times;
   };
@@ -1658,30 +1713,82 @@ export const PopupPushAuto = ({
     return Math.floor(Math.random() * (max - min) + min);
   }
 
-  const generateUpTimePerDay = (upCount, availableTimes, isFirstDay) => {
+  const getUpOption = hour =>
+    upOptions.find(u => u.start < hour && hour <= u.end);
+
+  const generateUpTimePerDay = (
+    upCount,
+    availableTimes,
+    isFirstDay,
+    upTimesPerDayByHistory
+  ) => {
     let times = [];
+    let timesWaitPush = [];
     if (upCount >= availableTimes.length) {
       times = [...availableTimes];
     } else {
       const temp = [...availableTimes];
-      for (let count = 0; count < upCount && temp.length > 0; count++) {
-        const randomIndex = getRandomInt(temp.length);
-        if (isFirstDay) {
-          times.push(temp[0]);
-        } else {
-          times.push(temp[randomIndex]);
+      upTimesPerDayByHistory.forEach(u => timesWaitPush.push(u.up_time_at));
 
-          temp.splice(randomIndex, 1);
+      // Lấy ra khung giờ còn trống từ Lịch chờ đẩy so với Khung giờ có thể đẩy trong ngày.
+      const finalAvailabelTimes = temp.filter(t => {
+        const tUpOption = getUpOption(t);
+        return timesWaitPush.some(t2 => getUpOption(t2)?.id !== tUpOption?.id);
+      });
+
+      for (let count = 0; count < upCount && temp.length > 0; count++) {
+        const randomIndex = isFirstDay
+          ? getRandomInt(temp.length, 1)
+          : getRandomInt(temp.length);
+
+        // Check tổng lượt đẩy trong ngày so với khung giờ có thể đẩy trong ngày
+        if (timesWaitPush.length + upCount > temp.length) {
+          // Check sẽ lấy khung giờ trống gần nhất trong ngày khi mua dịch vụ và random các khung giờ còn lại
+          if (isFirstDay && count == 0) {
+            times.push(temp[0]);
+          } else {
+            times.push(temp[randomIndex]);
+
+            temp.splice(randomIndex, 1);
+          }
+        } else {
+          if (finalAvailabelTimes.length > 0) {
+            // Check sẽ lấy khung giờ trống gần nhất trong ngày và random các khung giờ còn lại
+            if (count == 0) {
+              times.push(finalAvailabelTimes[0]);
+            } else {
+              times.push(
+                finalAvailabelTimes[getRandomInt(finalAvailabelTimes.length, 1)]
+              );
+            }
+          } else {
+            times.push(temp[randomIndex]);
+
+            temp.splice(randomIndex, 1);
+          }
         }
       }
     }
-    console.log('times push: ', times);
 
     return times;
   };
 
+  const getUpTimesPerDayByHistory = day => {
+    let upTimesPerDay = [];
+
+    dataTest.forEach(item => {
+      if (new Date(item.up_at).getDate() == new Date(day).getDate()) {
+        let newItem = { ...item, up_time_at: new Date(item.up_at).getHours() };
+        upTimesPerDay.push(newItem);
+      }
+    });
+
+    return upTimesPerDay;
+  };
+
   const generateUpTimes = (upsPerDay, upDays, serviceEnd) => {
     const upTimes = [];
+    let upTimesPerDayByHistory = [];
     const upAt = new Date().getHours();
     const endDate = new Date(serviceEnd);
 
@@ -1709,8 +1816,15 @@ export const PopupPushAuto = ({
         }
         availableTimes = [...t];
       }
-
-      upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes, isFirstDay));
+      upTimesPerDayByHistory = getUpTimesPerDayByHistory(day);
+      upTimes.push(
+        generateUpTimePerDay(
+          upsPerDay,
+          availableTimes,
+          isFirstDay,
+          upTimesPerDayByHistory
+        )
+      );
       day.setDate(day.getDate() + 1);
       dayCount++;
     }
@@ -1860,6 +1974,10 @@ export const PopupPushAuto = ({
     router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
   };
 
+  const getNextDate = day => {
+    return new Date().getTime() + parseInt(day) * 24 * 60 * 60 * 1000;
+  };
+
   const renderFooter = () => (
     <Button
       variant={ButtonVariant.solidBlue}
@@ -1901,8 +2019,6 @@ export const PopupPushAuto = ({
     }
   ];
 
-  console.log('dataHistory: ', dataHistory);
-
   if (option.max_up_days > 0) {
     return (
       <>
@@ -1931,6 +2047,9 @@ export const PopupPushAuto = ({
               discountPercent={discountPercent}
               setOpenPushHistoryExpected={setOpenPushHistoryExpected}
               setOpenPriceTable={setOpenPriceTable}
+              getUpOption={getUpOption}
+              upTimes={upTimes}
+              getNextDate={getNextDate}
             />
           }
         />
@@ -1958,6 +2077,8 @@ export const PopupPushAuto = ({
             setOpen={setOpenPushHistoryExpected}
             upTimes={upTimes}
             getRandomInt={getRandomInt}
+            getUpOption={getUpOption}
+            getNextDate={getNextDate}
           />
         )}
 
@@ -2288,6 +2409,27 @@ const TitlePush = styled.div`
   line-height: 24px;
 `;
 
+const PushClassifiedWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-left: 12px;
+
+  li {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    text-align: left;
+    color: #64646d;
+  }
+`;
+
+const PushInfoWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+`;
+
 const PushAuto = ({
   option,
   onMinus,
@@ -2301,7 +2443,10 @@ const PushAuto = ({
   discountPrice,
   discountPercent,
   setOpenPushHistoryExpected,
-  setOpenPriceTable
+  setOpenPriceTable,
+  getUpOption,
+  upTimes,
+  getNextDate
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
 
@@ -2436,34 +2581,81 @@ const PushAuto = ({
         </CalculateDayWrapper>
       </TurnPushWrapperRow>
 
-      <TurnPushWrapperRow>
-        <div>
-          {quantity > 0 && (
-            <TotalUpWrapper>
-              <span>
-                Tổng số lượt đẩy: <b>{upQuantity} lượt</b>
-              </span>
-            </TotalUpWrapper>
+      <PushInfoWrapper>
+        <TurnPushWrapperRow>
+          <div>
+            {upQuantity > 0 && (
+              <TotalUpWrapper>
+                <span>
+                  Tổng số lượt đẩy: <b>{upQuantity} lượt</b>
+                </span>
+              </TotalUpWrapper>
+            )}
+          </div>
+
+          <ShowPushClassified onClick={handleOpenPushHistoryExpected}>
+            <span
+              className={`show-title ${
+                countDays > 0 && quantity > 0 && 'active'
+              }`}
+            >
+              Xem lịch đẩy tin của bạn
+            </span>
+          </ShowPushClassified>
+        </TurnPushWrapperRow>
+
+        <PushClassifiedWrapper>
+          {upTimes.length > 0 && (
+            <>
+              {upTimes.length > 1 ? (
+                <>
+                  <li>
+                    Lần đẩy tin đầu tiên vào{' '}
+                    {`${getUpOption(upTimes[0][0]).start}h - ${
+                      getUpOption(upTimes[0][0]).end
+                    }h`}{' '}
+                    ngày {formatDate(getNextDate(0), 'dd/MM/yyyy')}
+                  </li>
+
+                  <li>
+                    Lần đẩy tin cuối cùng vào{' '}
+                    {`${
+                      getUpOption(
+                        upTimes[upTimes.length - 1][
+                          upTimes[upTimes.length - 1].length - 1
+                        ]
+                      ).start
+                    }h - ${
+                      getUpOption(
+                        upTimes[upTimes.length - 1][
+                          upTimes[upTimes.length - 1].length - 1
+                        ]
+                      ).end
+                    }h`}{' '}
+                    ngày{' '}
+                    {formatDate(getNextDate(upTimes.length - 1), 'dd/MM/yyyy')}
+                  </li>
+                </>
+              ) : (
+                <li>
+                  Lần đẩy tin tiếp theo vào{' '}
+                  {`${getUpOption(upTimes[0][0]).start}h - ${
+                    getUpOption(upTimes[0][0]).end
+                  }h`}{' '}
+                  ngày {formatDate(getNextDate(0), 'dd/MM/yyyy')}
+                </li>
+              )}
+            </>
           )}
-        </div>
+        </PushClassifiedWrapper>
 
-        <ShowPushClassified onClick={handleOpenPushHistoryExpected}>
-          <span
-            className={`show-title ${
-              countDays > 0 && quantity > 0 && 'active'
-            }`}
-          >
-            Xem lịch đẩy tin của bạn
-          </span>
-        </ShowPushClassified>
-      </TurnPushWrapperRow>
-
-      {upQuantity < totalPush && (
-        <Notify>
-          *Số lượt đẩy tin tự động giảm do thời điểm mua dịch vụ nằm sau các
-          khung giờ đẩy mặc định của hệ thống.
-        </Notify>
-      )}
+        {upQuantity < totalPush && (
+          <Notify>
+            *Số lượt đẩy tin tự động giảm do thời điểm mua dịch vụ nằm sau các
+            khung giờ đẩy mặc định của hệ thống.
+          </Notify>
+        )}
+      </PushInfoWrapper>
 
       <LineGrey height="1px" />
 
@@ -2528,24 +2720,18 @@ const BodyHistoryExpectedContent = styled.div`
   padding: 0 12px;
 `;
 
-const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
+const PushHistoryExpected = ({
+  open,
+  setOpen,
+  upTimes,
+  getUpOption,
+  getNextDate
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-
-  const getNumber = number => {
-    if (number < 10) {
-      return '0' + number;
-    } else {
-      return number;
-    }
-  };
-
-  const getNextDate = day => {
-    return new Date().getTime() + parseInt(day) * 24 * 60 * 60 * 1000;
-  };
 
   return (
     <Popup
@@ -2583,9 +2769,9 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
                       <>
                         <LineGrey height="1px" />
                         <BodyHistoryContent isPadding={true}>
-                          <span>
-                            {getNumber(item - 1)}:{getNumber(getRandomInt(59))}
-                          </span>
+                          <span>{`${getUpOption(item).start}h - ${
+                            getUpOption(item).end
+                          }h`}</span>
                           <span>
                             {formatDate(getNextDate(index), 'dd/MM/yyyy')}
                           </span>
