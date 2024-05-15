@@ -148,10 +148,8 @@ export const SidebarDetail = ({
   };
 
   const onCopyPhone = () => {
-    console.log('onCopyPhone >>');
     pushCallGA();
     trackingContact(detail.id);
-
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };

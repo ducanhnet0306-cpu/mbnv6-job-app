@@ -149,8 +149,7 @@ export const Constant = {
     tabId: {
       common: 'common',
       candidate: 'candidate'
-    },
-    service_end: 'Tin đăng đã hết hạn, không thể ứng tuyển/liên hệ'
+    }
   },
   jobServiceId: 7001,
   /** Site id `vieclam.net`. */
@@ -204,5 +203,8 @@ export const Constant = {
     radio: 'radio',
     checkbox: 'checkbox'
   },
-  upService: { id: 7002, name: 'Đẩy tin Vieclamnet' }
+  upService: { id: 7002, name: 'Đẩy tin Vieclamnet' },
+  post_detail: {
+    service_end: 'Tin đăng đã hết hạn, không thể ứng tuyển/liên hệ'
+  }
 };
