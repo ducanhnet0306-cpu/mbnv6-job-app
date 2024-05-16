@@ -1,8 +1,7 @@
-import { LineHR } from '@/components/common';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
-import { groupBy, removeAccents } from '@/utils/common';
+import { removeAccents } from '@/utils/common';
 import React, { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import {
@@ -12,8 +11,12 @@ import {
   RadioItemWrapper
 } from './style';
 import { Constant } from '@/resources';
-import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
+import RenderTypeClick from '../../types/click';
+import RenderTypeRadio from '../../types/radio';
 import { useWatch } from 'react-hook-form';
+import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
+import { OptionsWrapper } from '../../types/style';
+import { LineHR } from '@/components/common';
 
 export const SubModalBackdrop = styled.div`
   position: fixed;
@@ -79,90 +82,6 @@ export const SubModalContent = styled.div`
   `}
 `;
 
-const OptionsContent = styled.div`
-  background-color: var(--state-white);
-  border-radius: 0 0 16px 16px;
-  margin-bottom: 30px;
-`;
-
-const OptionsWrapper = styled.ul`
-  list-style: none;
-  overflow-y: auto;
-
-  li {
-    width: 100%;
-    padding: 16px;
-    color: var(--cement-darkest);
-    font-size: 14px;
-    cursor: pointer;
-    line-height: 21px;
-    &:last-child {
-      border-bottom: none;
-    }
-    position: relative;
-    &.active {
-      color: #084ab9;
-      &:before {
-        content: url('/icons/tick-blue.svg');
-        right: 0;
-        position: absolute;
-      }
-    }
-  }
-
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: #dadcdf;
-    border-left: 2px solid white;
-    border-right: 2px solid white;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #b1b3b5;
-    border-radius: 8px;
-    background-clip: padding-box;
-  }
-`;
-
-const InputWrapper = styled.div`
-  position: relative;
-  width: 100%;
-  padding: 16px;
-`;
-
-const Input = styled.input.attrs(props => ({
-  type: 'text',
-  placeholder: props.placeholder
-}))`
-  width: 100%;
-  height: 48px;
-  outline: none;
-  padding-left: 50px;
-  background-color: #f7f7f7;
-  border: 1px solid var(--cement-light);
-  border-radius: 8px;
-  font-size: 14px;
-  color: var(--cement-dark);
-  font-weight: normal;
-  transition: all 0.1s;
-  padding-right: 30px;
-  margin-bottom: 10px;
-  line-height: 21px;
-`;
-
-const ButtonSearch = styled.button`
-  background: url('/icons/search-icon.svg') no-repeat;
-  width: 30px;
-  height: 30px;
-  position: absolute;
-  top: 29px;
-  left: 36px;
-  cursor: pointer;
-`;
-
 export const CandidatesSubFilter = ({
   active,
   setActive,
@@ -197,10 +116,8 @@ export const CandidatesSubFilter = ({
   const [optionsJobType, setOptionsJobType] = useState({});
   const [listFind, setListFind] = useState([]);
   const [hasSearch, setHasSearch] = useState(false);
-  const [valueInput, setValueInput] = useState();
+  const [valueInput, setValueInput] = useState('');
   const [isAllJobType, setIsAllJobType] = useState(false);
-  const [selectedGroupId, setSelectedGroupId] = useState(null);
-  const [childOfGroup, setChildOfGroup] = useState([]);
 
   //** Effects */
   useEffect(() => {
@@ -312,6 +229,9 @@ export const CandidatesSubFilter = ({
   const onClickJobTypeAll = () => {
     setIsAllJobType(!isAllJobType);
     setValue(itemActive.name, 0);
+    if (isAllJobType) {
+      setValue('job_types_group', []);
+    }
   };
 
   const onClickJobTypeAllGroup = id => {
@@ -371,84 +291,6 @@ export const CandidatesSubFilter = ({
     return formJobTypeGroups?.includes(id);
   };
 
-  const RenderTypeClick = () => {
-    return (
-      <OptionsContent>
-        {hasSearch && (
-          <InputWrapper>
-            <ButtonSearch type="button" />
-            <Input placeholder={`Tìm ${itemActive.label}`} onChange={search} />
-          </InputWrapper>
-        )}
-
-        <OptionsWrapper>
-          {hasSearch && !valueInput && (
-            <>
-              <li className={!formValue && 'active'} onClick={onClickAll}>
-                {titleAll}
-              </li>
-              <LineHR />
-            </>
-          )}
-          {listFind.map((item, index) => (
-            <Fragment key={index}>
-              <li
-                className={isActive(item) ? 'active' : ''}
-                onClick={() => onSelect(item)}
-              >
-                {item.name}
-              </li>
-
-              <LineHR />
-            </Fragment>
-          ))}
-        </OptionsWrapper>
-      </OptionsContent>
-    );
-  };
-
-  const RenderTypeRadio = () => {
-    return (
-      <OptionsContent>
-        {hasSearch && (
-          <InputWrapper>
-            <ButtonSearch type="button" />
-            <Input placeholder={`Tìm ${itemActive.label}`} onChange={search} />
-          </InputWrapper>
-        )}
-
-        <OptionsWrapper>
-          {!valueInput && (
-            <>
-              <RadioItemWrapper onClick={onClickAll}>
-                {!formValue ? (
-                  <img src="/icons/radio-check.svg" alt="" />
-                ) : (
-                  <img src="/icons/radio-uncheck.svg" alt="" />
-                )}
-                <span className="content-all">{titleAll}</span>
-              </RadioItemWrapper>
-              <LineHR />
-            </>
-          )}
-          {listFind.map((item, index) => (
-            <Fragment key={index}>
-              <RadioItemWrapper onClick={() => onSelect(item)}>
-                {isActive(item) ? (
-                  <img src="/icons/radio-check.svg" alt="" />
-                ) : (
-                  <img src="/icons/radio-uncheck.svg" alt="" />
-                )}
-                <span className="content-all">{item.name}</span>
-              </RadioItemWrapper>
-              <LineHR />
-            </Fragment>
-          ))}
-        </OptionsWrapper>
-      </OptionsContent>
-    );
-  };
-
   const RenderTypeCheckbox = () => {
     return (
       <OptionsWrapper>
@@ -497,10 +339,33 @@ export const CandidatesSubFilter = ({
   const onRenderTypeInput = type => {
     switch (type) {
       case Constant.typeInputPopup.tick:
-        return <RenderTypeClick />;
+        return (
+          <RenderTypeClick
+            onClickAll={onClickAll}
+            isActive={isActive}
+            formValue={formValue}
+            onSelect={onSelect}
+            titleAll={titleAll}
+            search={search}
+            hasSearch={hasSearch}
+            listFind={listFind}
+            valueInput={valueInput}
+            itemActive={itemActive}
+          />
+        );
 
       case Constant.typeInputPopup.radio:
-        return <RenderTypeRadio />;
+        return (
+          <RenderTypeRadio
+            onClickAll={onClickAll}
+            isActive={isActive}
+            formValue={formValue}
+            onSelect={onSelect}
+            titleAll={titleAll}
+            listFind={listFind}
+            valueInput={valueInput}
+          />
+        );
 
       case Constant.typeInputPopup.checkbox:
         return <RenderTypeCheckbox />;

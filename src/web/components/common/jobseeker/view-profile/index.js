@@ -228,6 +228,13 @@ const ViewProfile = ({
               </Description>
             )}
 
+            {jobseeker.skills && (
+              <Description>
+                <span className="label">Mô tả năng lực</span>
+                <span className="value">{jobseeker.skills}</span>
+              </Description>
+            )}
+
             {jobseeker.has_experience && (
               <>
                 {jobseeker.experiences?.map((item, index) => (
@@ -271,13 +278,6 @@ const ViewProfile = ({
                   </Fragment>
                 ))}
               </>
-            )}
-
-            {jobseeker.skills && (
-              <Description>
-                <span className="label">Mô tả năng lực</span>
-                <span className="value">{jobseeker.skills}</span>
-              </Description>
             )}
           </BlockWrapper>
         )}

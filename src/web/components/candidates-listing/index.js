@@ -28,6 +28,7 @@ import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
 import { CandidateTotalView } from './listing/style';
+import { AccountNavigator } from '../account/style';
 
 const defaultValue = {
   changed_at: 0,
@@ -355,11 +356,23 @@ const CandidatesListing = props => {
     }
   };
 
+  const onBack = () => {
+    // mobile về home employer.
+    router.push(Resources.pages.employer);
+  };
+
   return (
     <>
       <Meta title="Hồ sơ ứng viên" />
 
       <SlickStyle />
+
+      <AccountNavigator
+        title="Tìm kiếm ứng viên"
+        btnLeft={true}
+        btnRight={() => {}}
+        onPrev={onBack}
+      />
 
       <CandidatesContentWrapper>
         <CandidatesContent>

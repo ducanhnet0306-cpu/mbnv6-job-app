@@ -40,6 +40,7 @@ export const InputOption = ({
           aria-hidden="true"
           tabIndex={-1}
           className="hidden-input"
+          readOnly
         />
       </StyledInput>
 

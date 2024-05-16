@@ -249,7 +249,7 @@ const MainInfoWrapper = styled.div`
 const MainInfoBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 
   h3.title {
     font-size: 18px;
@@ -411,7 +411,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
           </div>
 
           <div className="item">
-            <TextDisplay label="Độ tuổi" value={detail.age} />
+            <TextDisplay label="Độ tuổi" value={`${detail.age} tuổi`} />
           </div>
         </Gender>
 

@@ -516,7 +516,12 @@ export const BuyViewModal = ({
                 onClick={() => onQuantityChange(quantity - 1)}
               />
 
-              <input type="text" value={quantity} onChange={onInputChange} />
+              <input
+                type="text"
+                value={quantity}
+                onChange={onInputChange}
+                maxLength={4}
+              />
 
               <IncreaseButton
                 type="button"
@@ -559,7 +564,7 @@ export const BuyViewModal = ({
         headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
         height={!paymentSuccess && '508px'}
-        isSubModal={isSubModal}
+        isSubModal={true}
         body={paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
         footer={
           !paymentSuccess && (
