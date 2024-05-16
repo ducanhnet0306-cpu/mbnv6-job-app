@@ -1597,6 +1597,7 @@ export const PopupPushAuto = ({
   useEffect(() => {
     if (classified) {
       getOptions(classified.id);
+      getHistoryData();
     }
   }, [classified]);
 
@@ -1644,15 +1645,11 @@ export const PopupPushAuto = ({
     }
   }, [countDays, quantity, option.service_end, upOptions]);
 
-  useEffect(() => {
-    getHistoryData();
-  }, []);
-
   //----------------Functions-------------------
   const getHistoryData = async () => {
     const resp = await manageServices.getHistoryPush({ id: classified.id });
 
-    if (resp.success) {
+    if (resp.success && resp.data?.waiting) {
       setDataHistory(resp.data.waiting);
     }
   };

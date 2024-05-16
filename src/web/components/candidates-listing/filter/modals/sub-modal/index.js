@@ -2,21 +2,14 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import {
-  CheckboxItemAllWrapper,
-  CheckboxItemWrapper,
-  IconActive,
-  RadioItemWrapper
-} from './style';
 import { Constant } from '@/resources';
 import RenderTypeClick from '../../types/click';
 import RenderTypeRadio from '../../types/radio';
 import { useWatch } from 'react-hook-form';
 import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
-import { OptionsWrapper } from '../../types/style';
-import { LineHR } from '@/components/common';
+import RenderTypeCheckbox from '../../types/checkbox';
 
 export const SubModalBackdrop = styled.div`
   position: fixed;
@@ -229,9 +222,7 @@ export const CandidatesSubFilter = ({
   const onClickJobTypeAll = () => {
     setIsAllJobType(!isAllJobType);
     setValue(itemActive.name, 0);
-    if (isAllJobType) {
-      setValue('job_types_group', []);
-    }
+    setValue('job_types_group', []);
   };
 
   const onClickJobTypeAllGroup = id => {
@@ -291,51 +282,6 @@ export const CandidatesSubFilter = ({
     return formJobTypeGroups?.includes(id);
   };
 
-  const RenderTypeCheckbox = () => {
-    return (
-      <OptionsWrapper>
-        <CheckboxItemWrapper onClick={onClickJobTypeAll}>
-          <IconActive isActive={isAllJobType} />
-          <span className="content-all">{titleAll}</span>
-        </CheckboxItemWrapper>
-        <LineHR />
-
-        {Object.entries(optionsJobType).map(([key, value]) => (
-          <Fragment key={key}>
-            <CheckboxItemAllWrapper
-              onClick={() => onClickJobTypeAllGroup(+key)}
-              isAll={isAllJobType}
-            >
-              <IconActive isAll={isAllJobType} isActive={isActiveGroup(+key)} />
-              <span className="content-job-all">
-                {jobConfig.job_type_groups.find(e => e.id == key).name}
-              </span>
-            </CheckboxItemAllWrapper>
-
-            {value.map(item => (
-              <Fragment key={item.id}>
-                <CheckboxItemWrapper
-                  onClick={() => onClickJobType(item, +key)}
-                  isAll={isAllJobType}
-                  isAllGroup={isActiveGroup(+key) && isActive(item)}
-                >
-                  <IconActive
-                    isActive={isActive(item)}
-                    isAll={isAllJobType}
-                    isAllGroup={isActiveGroup(+key) && isActive(item)}
-                  />
-                  <span className="content-all">{item.name}</span>
-                </CheckboxItemWrapper>
-
-                <LineHR />
-              </Fragment>
-            ))}
-          </Fragment>
-        ))}
-      </OptionsWrapper>
-    );
-  };
-
   const onRenderTypeInput = type => {
     switch (type) {
       case Constant.typeInputPopup.tick:
@@ -368,7 +314,19 @@ export const CandidatesSubFilter = ({
         );
 
       case Constant.typeInputPopup.checkbox:
-        return <RenderTypeCheckbox />;
+        return (
+          <RenderTypeCheckbox
+            onClickJobTypeAll={onClickJobTypeAll}
+            isAllJobType={isAllJobType}
+            isActive={isActive}
+            isActiveGroup={isActiveGroup}
+            titleAll={titleAll}
+            optionsJobType={optionsJobType}
+            onClickJobTypeAllGroup={onClickJobTypeAllGroup}
+            jobConfig={jobConfig}
+            onClickJobType={onClickJobType}
+          />
+        );
 
       default:
         return;
@@ -377,6 +335,10 @@ export const CandidatesSubFilter = ({
 
   const onReset = () => {
     reset({ ...params, job_types: [], job_types_group: [] });
+
+    if (isAllJobType) {
+      setIsAllJobType(false);
+    }
   };
 
   const onSubmit = () => {
