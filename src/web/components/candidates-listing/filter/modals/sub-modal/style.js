@@ -310,6 +310,7 @@ export const RadioItemWrapper = styled.div`
   display: flex;
   gap: 16px;
   padding: 16px;
+  cursor: pointer;
 
   .content-all {
     font-size: 14px;

@@ -1894,51 +1894,62 @@ export const PopupPushAuto = ({
   };
 
   const buyPushAuto = async () => {
-    setLoading(true);
-    const service = option.service_prices.find(
-      i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
+    const upTimesAfterCalc = generateUpTimes(
+      quantity,
+      countDays,
+      option.service_end
     );
-    if (!service) {
-      console.error('Không tìm thấy bảng giá');
-      return;
-    }
 
-    let params = {
-      up_days: countDays,
-      job_up_times: upTimes,
-      service_id: option.service_id,
-      quantity: upQuantity,
-      amount: service.amount,
-      classified_id: classified.id,
-      description: classified.title
-    };
-
-    const resp = await manageServices.buyService(params);
-
-    if (resp.success) {
-      trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
-
-      const self = await userServices.getSelf();
-      if (self.success) {
-        dispatch({
-          type: userAction.LOGIN,
-          payload: { self: self.data }
-        });
+    if (upTimes[0].length === upTimesAfterCalc[0].length) {
+      setLoading(true);
+      const service = option.service_prices.find(
+        i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
+      );
+      if (!service) {
+        console.error('Không tìm thấy bảng giá');
+        return;
       }
 
-      const account = await userServices.getAccount();
-      if (account.success) {
-        dispatch({
-          type: userAction.SET_ACCOUNT,
-          payload: { account: account.data }
-        });
-      }
+      let params = {
+        up_days: countDays,
+        job_up_times: upTimes,
+        service_id: option.service_id,
+        quantity: upQuantity,
+        amount: service.amount,
+        classified_id: classified.id,
+        description: classified.title
+      };
 
-      updateDataTracking(classified.id);
-      setOpen(false);
-      setIsBuySucceed(true);
-      setLoading(false);
-      setActiveTab('waiting_push');
+      const resp = await manageServices.buyService(params);
+
+      if (resp.success) {
+        trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
+
+        const self = await userServices.getSelf();
+        if (self.success) {
+          dispatch({
+            type: userAction.LOGIN,
+            payload: { self: self.data }
+          });
+        }
+
+        const account = await userServices.getAccount();
+        if (account.success) {
+          dispatch({
+            type: userAction.SET_ACCOUNT,
+            payload: { account: account.data }
+          });
+        }
+
+        updateDataTracking(classified.id);
+        setOpen(false);
+        setIsBuySucceed(true);
+        setLoading(false);
+        setActiveTab('waiting_push');
+      } else {
+        toast.warning('Đã quá thời gian thanh toán');
+        setOpen(false);
+      }
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setIsNotEnoughMoney(true);
