@@ -987,7 +987,6 @@ const BodyPushClassified = styled.div`
   gap: 16px;
   padding: 16px;
 
-  .describe,
   .amount {
     font-family: Arial;
     font-size: 14px;
@@ -1156,7 +1155,7 @@ export const PopupDescribe = ({
         type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
         height={!isMobile ? '540px' : '100%'}
         width="480px"
-        headerConfig={{ hasClose: true }}
+        headerConfig={{ title: 'Đẩy tin ngay', hasClose: true }}
         footer={renderFooter()}
         body={
           <BodyPushClassified>
@@ -1165,7 +1164,10 @@ export const PopupDescribe = ({
               alt=""
               className="image_push_now"
             />
-            <span className="describe">{dataDescribe.description}</span>
+            <div
+              dangerouslySetInnerHTML={{ __html: dataDescribe.description }}
+            />
+
             <LineGrey height="1px" />
 
             <AmountWrapper>
