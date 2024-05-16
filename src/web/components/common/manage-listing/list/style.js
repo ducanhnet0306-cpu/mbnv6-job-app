@@ -1696,7 +1696,7 @@ export const PopupPushAuto = ({
   }
 
   const getUpOption = hour =>
-    upOptions.find(u => u.start < hour && hour <= u.end);
+    upOptions.find(u => u.start <= hour && hour <= u.end);
 
   /**
    * Tạo danh sách lịch đẩy theo ngày.
@@ -1730,36 +1730,28 @@ export const PopupPushAuto = ({
         );
       });
 
-      for (let count = 0; count < upCount && temp.length > 0; count++) {
-        const randomIndex = getRandomInt(temp.length);
+      let finalAvailableTimes = [];
 
+      for (let count = 0; count < upCount && temp.length > 0; count++) {
         // Check tổng lượt đẩy trong ngày (lịch chờ đẩy + số lượt đẩy đã chọn) so với số khung giờ có thể đẩy trong ngày.
         // tổng > số khung giờ: có khung giờ đẩy nhiều lần.
         const sumUpCount = upHourHistories.length + upCount;
+
         if (sumUpCount > availableTimes.length) {
+          finalAvailableTimes = temp;
+        } else {
+          finalAvailableTimes = availableTimesRemoveHistory;
+        }
+
+        if (finalAvailableTimes.length > 0) {
+          const randomIndex = getRandomInt(finalAvailableTimes.length);
           // Check sẽ lấy khung giờ trống gần nhất trong lượt đầu tiên. khi mua dịch vụ và random các khung giờ còn lại
           if (hasFirstUp && count == 0) {
-            times.push(temp[0]);
-            temp.splice(0, 1);
+            times.push(finalAvailableTimes[0]);
+            finalAvailableTimes.splice(0, 1);
           } else {
-            times.push(temp[randomIndex]);
-            temp.splice(randomIndex, 1);
-          }
-        } else {
-          // tổng <= số khung giờ: fill vào khung giờ trống.
-          if (availableTimesRemoveHistory.length > 0) {
-            // Check sẽ lấy khung giờ trống gần nhất trong ngày và random các khung giờ còn lại
-            if (count == 0) {
-              times.push(availableTimesRemoveHistory[0]);
-              availableTimesRemoveHistory.splice(0, 1);
-            } else {
-              const randomIndex2 = getRandomInt(
-                availableTimesRemoveHistory.length,
-                0
-              );
-              times.push(availableTimesRemoveHistory[randomIndex2]);
-              availableTimesRemoveHistory.splice(randomIndex2, 1);
-            }
+            times.push(finalAvailableTimes[randomIndex]);
+            finalAvailableTimes.splice(randomIndex, 1);
           }
         }
       }
@@ -2792,8 +2784,8 @@ const PushHistoryExpected = ({
                       <>
                         <LineGrey height="1px" />
                         <BodyHistoryContent isPadding={true}>
-                          <span>{`${getUpOption(item).start}h - ${
-                            getUpOption(item).end
+                          <span>{`${getUpOption(item)?.start}h - ${
+                            getUpOption(item)?.end
                           }h`}</span>
                           <span>
                             {formatDate(getNextDate(index), 'dd/MM/yyyy')}
