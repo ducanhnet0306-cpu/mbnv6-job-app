@@ -1671,29 +1671,9 @@ export const PopupPushAuto = ({
     return d.getTime();
   };
 
-  const dataTest = [
-    {
-      up_time: '14:04',
-      up_date: '14/05/2024',
-      up_at: 'Tue May 14 2024 10:10:27 GMT+0700'
-    },
-    {
-      up_time: '14:04',
-      up_date: '14/05/2024',
-      up_at: 'Tue May 14 2024 14:10:27 GMT+0700'
-    },
-    {
-      up_time: '14:04',
-      up_date: '16/05/2024',
-      up_at: 'Wed May 15 2024 10:14:40 GMT+0700'
-    },
-    {
-      up_time: '14:04',
-      up_date: '16/05/2024',
-      up_at: 'Thu May 16 2024 21:10:00 GMT+0700'
-    }
-  ];
-
+  /**
+   * Lấy danh sách giờ ngẫu nhiên trong các khung giờ hợp lệ.
+   */
   const getAvailableUpTimes = (startHour, endHour, upAt) => {
     const times = [];
 
@@ -1718,55 +1698,68 @@ export const PopupPushAuto = ({
   const getUpOption = hour =>
     upOptions.find(u => u.start < hour && hour <= u.end);
 
+  /**
+   * Tạo danh sách lịch đẩy theo ngày.
+   * @param {*} upCount Số lượt đẩy/ngày.
+   * @param {*} availableTimes Khung giờ trống trong ngày. Ngày đầu now->24h, ngày hết hạn 0->end_hour, ngày còn lại full lịch.
+   * @param {*} hasFirstUp Lượt đẩy đầu tiên trong toàn bộ lịch đẩy (có thể không phải ngày đầu tiên).
+   * @param {*} histories Lịch chờ đẩy trong ngày.
+   * @returns
+   */
   const generateUpTimePerDay = (
     upCount,
     availableTimes,
-    isFirstDay,
-    upTimesPerDayByHistory
+    hasFirstUp,
+    histories
   ) => {
     let times = [];
-    let timesWaitPush = [];
     if (upCount >= availableTimes.length) {
       times = [...availableTimes];
     } else {
       const temp = [...availableTimes];
-      upTimesPerDayByHistory.forEach(u => timesWaitPush.push(u.up_time_at));
+      const upHourHistories = histories.map(u => u.up_hour);
 
-      // Lấy ra khung giờ còn trống từ Lịch chờ đẩy so với Khung giờ có thể đẩy trong ngày.
-      const finalAvailabelTimes = temp.filter(t => {
-        const tUpOption = getUpOption(t);
-        return timesWaitPush.some(t2 => getUpOption(t2)?.id !== tUpOption?.id);
+      // Lấy ra khung giờ còn trống không trùng lịch chờ đẩy.
+      const availableTimesRemoveHistory = temp.filter(availableTime => {
+        const availableTimeUpOption = getUpOption(availableTime);
+        return (
+          upHourHistories.length === 0 ||
+          upHourHistories.some(
+            t2 => getUpOption(t2)?.id !== availableTimeUpOption?.id
+          )
+        );
       });
 
       for (let count = 0; count < upCount && temp.length > 0; count++) {
-        const randomIndex = isFirstDay
-          ? getRandomInt(temp.length, 1)
-          : getRandomInt(temp.length);
+        const randomIndex = getRandomInt(temp.length);
 
-        // Check tổng lượt đẩy trong ngày so với khung giờ có thể đẩy trong ngày
-        if (timesWaitPush.length + upCount > temp.length) {
-          // Check sẽ lấy khung giờ trống gần nhất trong ngày khi mua dịch vụ và random các khung giờ còn lại
-          if (isFirstDay && count == 0) {
+        // Check tổng lượt đẩy trong ngày (lịch chờ đẩy + số lượt đẩy đã chọn) so với số khung giờ có thể đẩy trong ngày.
+        // tổng > số khung giờ: có khung giờ đẩy nhiều lần.
+        const sumUpCount = upHourHistories.length + upCount;
+        if (sumUpCount > availableTimes.length) {
+          // Check sẽ lấy khung giờ trống gần nhất trong lượt đầu tiên. khi mua dịch vụ và random các khung giờ còn lại
+          if (hasFirstUp && count == 0) {
             times.push(temp[0]);
+            temp.splice(0, 1);
           } else {
             times.push(temp[randomIndex]);
-
             temp.splice(randomIndex, 1);
           }
         } else {
-          if (finalAvailabelTimes.length > 0) {
+          // tổng <= số khung giờ: fill vào khung giờ trống.
+          if (availableTimesRemoveHistory.length > 0) {
             // Check sẽ lấy khung giờ trống gần nhất trong ngày và random các khung giờ còn lại
             if (count == 0) {
-              times.push(finalAvailabelTimes[0]);
+              times.push(availableTimesRemoveHistory[0]);
+              availableTimesRemoveHistory.splice(0, 1);
             } else {
-              times.push(
-                finalAvailabelTimes[getRandomInt(finalAvailabelTimes.length, 1)]
+              const randomIndex2 = getRandomInt(
+                availableTimesRemoveHistory.length,
+                0
               );
+              times.push(availableTimesRemoveHistory[randomIndex2]);
+              availableTimesRemoveHistory.splice(randomIndex2, 1);
             }
-          } else {
-            times.push(temp[randomIndex]);
-
-            temp.splice(randomIndex, 1);
           }
         }
       }
@@ -1776,16 +1769,14 @@ export const PopupPushAuto = ({
   };
 
   const getUpTimesPerDayByHistory = day => {
-    let upTimesPerDay = [];
+    const upAtHistorys = dataHistory.filter(
+      item => new Date(item.up_at).getDate() == new Date(day).getDate()
+    );
 
-    dataTest.forEach(item => {
-      if (new Date(item.up_at).getDate() == new Date(day).getDate()) {
-        let newItem = { ...item, up_time_at: new Date(item.up_at).getHours() };
-        upTimesPerDay.push(newItem);
-      }
-    });
-
-    return upTimesPerDay;
+    return upAtHistorys.map(item => ({
+      ...item,
+      up_hour: new Date(item.up_at).getHours()
+    }));
   };
 
   const generateUpTimes = (upsPerDay, upDays, serviceEnd) => {
@@ -1799,15 +1790,20 @@ export const PopupPushAuto = ({
     let day = new Date();
     const now = new Date();
     let dayCount = 1;
+
+    let hasFirstUp = false;
+
     while (
       getBeginOfDay(day) <= getBeginOfDay(serviceEnd) &&
       dayCount <= upDays
     ) {
       const isFirstDay = getBeginOfDay(now) === getBeginOfDay(day);
       const isEndOfService = getBeginOfDay(day) === getBeginOfDay(serviceEnd);
+      // Ngày hết hạn dịch vụ cho phép up đến giờ hết hạn.
       if (isEndOfService) {
         availableTimes = getAvailableUpTimes(0, endDate.getHours(), 0);
       } else if (isFirstDay) {
+        // Ngày đầu tiên cho phép up từ now -> cuối ngày.
         availableTimes = getAvailableUpTimes(upAt, 24, upAt);
       } else {
         // Các ngày còn lại đc phép up tối đa khung giờ.
@@ -1818,15 +1814,30 @@ export const PopupPushAuto = ({
         }
         availableTimes = [...t];
       }
-      upTimesPerDayByHistory = getUpTimesPerDayByHistory(day);
-      upTimes.push(
-        generateUpTimePerDay(
-          upsPerDay,
-          availableTimes,
-          isFirstDay,
-          upTimesPerDayByHistory
-        )
-      );
+
+      if (isFirstDay) {
+        hasFirstUp = availableTimes.length > 0;
+      } else if (dayCount === 2 && !hasFirstUp) {
+        hasFirstUp = true;
+      } else {
+        hasFirstUp = false;
+      }
+
+      if (availableTimes.length > 0) {
+        upTimesPerDayByHistory = getUpTimesPerDayByHistory(day);
+        upTimes.push(
+          generateUpTimePerDay(
+            upsPerDay,
+            availableTimes,
+            hasFirstUp,
+            upTimesPerDayByHistory
+          )
+        );
+      } else if (isFirstDay) {
+        // Không có lịch đẩy.
+        upTimes.push(null);
+      }
+
       day.setDate(day.getDate() + 1);
       dayCount++;
     }
@@ -1902,60 +1913,59 @@ export const PopupPushAuto = ({
       option.service_end
     );
 
-    if (upTimes[0].length === upTimesAfterCalc[0].length) {
-      setLoading(true);
-      const service = option.service_prices.find(
-        i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
-      );
-      if (!service) {
-        console.error('Không tìm thấy bảng giá');
-        return;
+    if (upTimes[0].length !== upTimesAfterCalc[0].length) {
+      toast.warning('Đã quá thời gian thanh toán');
+      setOpen(false);
+      return;
+    }
+
+    setLoading(true);
+    const service = option.service_prices.find(
+      i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
+    );
+    if (!service) {
+      console.error('Không tìm thấy bảng giá');
+      return;
+    }
+
+    let params = {
+      up_days: countDays,
+      job_up_times: upTimes,
+      service_id: option.service_id,
+      quantity: upQuantity,
+      amount: service.amount,
+      classified_id: classified.id,
+      description: classified.title
+    };
+
+    const resp = await manageServices.buyService(params);
+
+    if (resp.success) {
+      trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
+
+      const self = await userServices.getSelf();
+      if (self.success) {
+        dispatch({
+          type: userAction.LOGIN,
+          payload: { self: self.data }
+        });
       }
 
-      let params = {
-        up_days: countDays,
-        job_up_times: upTimes,
-        service_id: option.service_id,
-        quantity: upQuantity,
-        amount: service.amount,
-        classified_id: classified.id,
-        description: classified.title
-      };
-
-      const resp = await manageServices.buyService(params);
-
-      if (resp.success) {
-        trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
-
-        const self = await userServices.getSelf();
-        if (self.success) {
-          dispatch({
-            type: userAction.LOGIN,
-            payload: { self: self.data }
-          });
-        }
-
-        const account = await userServices.getAccount();
-        if (account.success) {
-          dispatch({
-            type: userAction.SET_ACCOUNT,
-            payload: { account: account.data }
-          });
-        }
-
-        updateDataTracking(classified.id);
-        setOpen(false);
-        setIsBuySucceed(true);
-        setLoading(false);
-        setActiveTab('waiting_push');
-      } else {
-        toast.warning('Đã quá thời gian thanh toán');
-        setOpen(false);
+      const account = await userServices.getAccount();
+      if (account.success) {
+        dispatch({
+          type: userAction.SET_ACCOUNT,
+          payload: { account: account.data }
+        });
       }
-    } else {
-      if (resp.error.code == 'account_balance_is_not_enough') {
-        setIsNotEnoughMoney(true);
-      }
+
+      updateDataTracking(classified.id);
+      setOpen(false);
+      setIsBuySucceed(true);
+      setLoading(false);
+      setActiveTab('waiting_push');
+    } else if (resp.error.code == 'account_balance_is_not_enough') {
+      setIsNotEnoughMoney(true);
     }
   };
 
@@ -2624,8 +2634,8 @@ const PushAuto = ({
                 <>
                   <li>
                     Lần đẩy tin đầu tiên vào{' '}
-                    {`${getUpOption(upTimes[0][0]).start}h - ${
-                      getUpOption(upTimes[0][0]).end
+                    {`${getUpOption(upTimes[0][0])?.start}h - ${
+                      getUpOption(upTimes[0][0])?.end
                     }h`}{' '}
                     ngày {formatDate(getNextDate(0), 'dd/MM/yyyy')}
                   </li>
@@ -2637,13 +2647,13 @@ const PushAuto = ({
                         upTimes[upTimes.length - 1][
                           upTimes[upTimes.length - 1].length - 1
                         ]
-                      ).start
+                      )?.start
                     }h - ${
                       getUpOption(
                         upTimes[upTimes.length - 1][
                           upTimes[upTimes.length - 1].length - 1
                         ]
-                      ).end
+                      )?.end
                     }h`}{' '}
                     ngày{' '}
                     {formatDate(getNextDate(upTimes.length - 1), 'dd/MM/yyyy')}
@@ -2652,8 +2662,8 @@ const PushAuto = ({
               ) : (
                 <li>
                   Lần đẩy tin tiếp theo vào{' '}
-                  {`${getUpOption(upTimes[0][0]).start}h - ${
-                    getUpOption(upTimes[0][0]).end
+                  {`${getUpOption(upTimes[0][0])?.start}h - ${
+                    getUpOption(upTimes[0][0])?.end
                   }h`}{' '}
                   ngày {formatDate(getNextDate(0), 'dd/MM/yyyy')}
                 </li>
