@@ -255,7 +255,7 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
 
   const handleWithServiceEnd = nextFunction => {
     if (dateServiceEndExpired(detail.service_end)) {
-      toast.warning(Constant.notify.service_end);
+      toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
     }
