@@ -986,10 +986,7 @@ const BodyPushClassified = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  align-items: center;
-  justify-content: center;
 
-  .describe,
   .amount {
     font-family: Arial;
     font-size: 14px;
@@ -1158,7 +1155,7 @@ export const PopupDescribe = ({
         type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
         height={!isMobile ? '540px' : '100%'}
         width="480px"
-        headerConfig={{ hasClose: true }}
+        headerConfig={{ title: 'Đẩy tin ngay', hasClose: true }}
         footer={renderFooter()}
         body={
           <BodyPushClassified>
@@ -1167,21 +1164,61 @@ export const PopupDescribe = ({
               alt=""
               className="image_push_now"
             />
-            <span className="describe">{dataDescribe.description}</span>
+            <div
+              dangerouslySetInnerHTML={{ __html: dataDescribe.description }}
+            />
+
             <LineGrey height="1px" />
-            <AmountItemWrapper>
-              <AMountItem>
-                <span className="amount-total-title">Phí đẩy tin</span>
-                <Discount>
-                  <span className="amount discount">
-                    {toCommas(dataDescribe.amount)} đ
+
+            <AmountWrapper>
+              <TitlePush>Chi tiết thanh toán</TitlePush>
+              <AmountItemWrapper>
+                <AMountItem>
+                  <span className="amount">Tổng số lượt đẩy</span>
+                  <span className="amount">{dataDescribe.quantity} lượt</span>
+                  {/* <Discount>
+                    <span className="amount discount">
+                      {toCommas(dataDescribe.amount)} đ
+                    </span>
+                    <span className="amount-total">
+                      {toCommas(dataDescribe.final_amount)} đ
+                    </span>
+                  </Discount> */}
+                </AMountItem>
+
+                <AMountItem>
+                  <span className="amount">Đơn giá</span>
+                  <Discount>
+                    <span className="amount">
+                      {toCommas(dataDescribe.amount)} đ
+                    </span>
+                  </Discount>
+                </AMountItem>
+
+                <AMountItem>
+                  <DiscountPercentWrapper>
+                    <span className="amount">Khuyến mãi hiện tại</span>
+                    {dataDescribe.discount > 0 && (
+                      <span className="percent">-{dataDescribe.discount}%</span>
+                    )}
+                  </DiscountPercentWrapper>
+
+                  <span className="amount">
+                    {dataDescribe.final_amount > 0 &&
+                      `-${toCommas(
+                        dataDescribe.amount - dataDescribe.final_amount
+                      )} đ`}
                   </span>
+                </AMountItem>
+
+                <AMountItem>
+                  <span className="amount-total-title">Thành tiền</span>
                   <span className="amount-total">
                     {toCommas(dataDescribe.final_amount)} đ
                   </span>
-                </Discount>
-              </AMountItem>
-            </AmountItemWrapper>
+                </AMountItem>
+              </AmountItemWrapper>
+            </AmountWrapper>
           </BodyPushClassified>
         }
       />
@@ -1537,9 +1574,11 @@ export const PopupPushAuto = ({
     dispatch
   } = useAppContext();
   const router = useRouter();
+  // Muốn điều chỉnh số lượng mặc định thì điều chỉnh defaulQuantity
+  const defaultQuantity = 3;
 
   const [countDays, setCountDays] = useState(1);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(defaultQuantity);
   const [option, setOption] = useState({});
   const [upOptions, setUpOptions] = useState([]);
   const [upQuantity, setUpQuantity] = useState(0);
@@ -1552,13 +1591,21 @@ export const PopupPushAuto = ({
   const [openPushHistoryExpected, setOpenPushHistoryExpected] = useState(false);
   const [openPriceTable, setOpenPriceTable] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [dataHistory, setDataHistory] = useState([]);
 
   //----------------Effects-------------------
   useEffect(() => {
     if (classified) {
       getOptions(classified.id);
+      getHistoryData();
     }
   }, [classified]);
+
+  useEffect(() => {
+    if (option && option.max_up_days) {
+      setCountDays(option.max_up_days);
+    }
+  }, [option, option.max_up_days]);
 
   useEffect(() => {
     getUpOptions();
@@ -1599,6 +1646,14 @@ export const PopupPushAuto = ({
   }, [countDays, quantity, option.service_end, upOptions]);
 
   //----------------Functions-------------------
+  const getHistoryData = async () => {
+    const resp = await manageServices.getHistoryPush({ id: classified.id });
+
+    if (resp.success && resp.data?.waiting) {
+      setDataHistory(resp.data.waiting);
+    }
+  };
+
   const onMinus = () => {
     setCountDays(prev => prev - 1);
   };
@@ -1613,6 +1668,9 @@ export const PopupPushAuto = ({
     return d.getTime();
   };
 
+  /**
+   * Lấy danh sách giờ ngẫu nhiên trong các khung giờ hợp lệ.
+   */
   const getAvailableUpTimes = (startHour, endHour, upAt) => {
     const times = [];
 
@@ -1634,24 +1692,85 @@ export const PopupPushAuto = ({
     return Math.floor(Math.random() * (max - min) + min);
   }
 
-  const generateUpTimePerDay = (upCount, availableTimes) => {
+  const getUpOption = hour =>
+    upOptions.find(u => u.start <= hour && hour <= u.end);
+
+  /**
+   * Tạo danh sách lịch đẩy theo ngày.
+   * @param {*} upCount Số lượt đẩy/ngày.
+   * @param {*} availableTimes Khung giờ trống trong ngày. Ngày đầu now->24h, ngày hết hạn 0->end_hour, ngày còn lại full lịch.
+   * @param {*} hasFirstUp Lượt đẩy đầu tiên trong toàn bộ lịch đẩy (có thể không phải ngày đầu tiên).
+   * @param {*} histories Lịch chờ đẩy trong ngày.
+   * @returns
+   */
+  const generateUpTimePerDay = (
+    upCount,
+    availableTimes,
+    hasFirstUp,
+    histories
+  ) => {
     let times = [];
     if (upCount >= availableTimes.length) {
       times = [...availableTimes];
     } else {
       const temp = [...availableTimes];
+      const upHourHistories = histories.map(u => u.up_hour);
+
+      // Lấy ra khung giờ còn trống không trùng lịch chờ đẩy.
+      const availableTimesRemoveHistory = temp.filter(availableTime => {
+        const availableTimeUpOption = getUpOption(availableTime);
+        return (
+          upHourHistories.length === 0 ||
+          upHourHistories.some(
+            t2 => getUpOption(t2)?.id !== availableTimeUpOption?.id
+          )
+        );
+      });
+
+      let finalAvailableTimes = [];
+
       for (let count = 0; count < upCount && temp.length > 0; count++) {
-        const randomIndex = getRandomInt(temp.length);
-        times.push(temp[randomIndex]);
-        temp.splice(randomIndex, 1);
+        // Check tổng lượt đẩy trong ngày (lịch chờ đẩy + số lượt đẩy đã chọn) so với số khung giờ có thể đẩy trong ngày.
+        // tổng > số khung giờ: có khung giờ đẩy nhiều lần.
+        const sumUpCount = upHourHistories.length + upCount;
+
+        if (sumUpCount > availableTimes.length) {
+          finalAvailableTimes = temp;
+        } else {
+          finalAvailableTimes = availableTimesRemoveHistory;
+        }
+
+        if (finalAvailableTimes.length > 0) {
+          const randomIndex = getRandomInt(finalAvailableTimes.length);
+          // Check sẽ lấy khung giờ trống gần nhất trong lượt đầu tiên. khi mua dịch vụ và random các khung giờ còn lại
+          if (hasFirstUp && count == 0) {
+            times.push(finalAvailableTimes[0]);
+            finalAvailableTimes.splice(0, 1);
+          } else {
+            times.push(finalAvailableTimes[randomIndex]);
+            finalAvailableTimes.splice(randomIndex, 1);
+          }
+        }
       }
     }
 
     return times;
   };
 
+  const getUpTimesPerDayByHistory = day => {
+    const upAtHistorys = dataHistory.filter(
+      item => new Date(item.up_at).getDate() == new Date(day).getDate()
+    );
+
+    return upAtHistorys.map(item => ({
+      ...item,
+      up_hour: new Date(item.up_at).getHours()
+    }));
+  };
+
   const generateUpTimes = (upsPerDay, upDays, serviceEnd) => {
     const upTimes = [];
+    let upTimesPerDayByHistory = [];
     const upAt = new Date().getHours();
     const endDate = new Date(serviceEnd);
 
@@ -1660,15 +1779,20 @@ export const PopupPushAuto = ({
     let day = new Date();
     const now = new Date();
     let dayCount = 1;
+
+    let hasFirstUp = false;
+
     while (
       getBeginOfDay(day) <= getBeginOfDay(serviceEnd) &&
       dayCount <= upDays
     ) {
       const isFirstDay = getBeginOfDay(now) === getBeginOfDay(day);
       const isEndOfService = getBeginOfDay(day) === getBeginOfDay(serviceEnd);
+      // Ngày hết hạn dịch vụ cho phép up đến giờ hết hạn.
       if (isEndOfService) {
         availableTimes = getAvailableUpTimes(0, endDate.getHours(), 0);
       } else if (isFirstDay) {
+        // Ngày đầu tiên cho phép up từ now -> cuối ngày.
         availableTimes = getAvailableUpTimes(upAt, 24, upAt);
       } else {
         // Các ngày còn lại đc phép up tối đa khung giờ.
@@ -1680,7 +1804,29 @@ export const PopupPushAuto = ({
         availableTimes = [...t];
       }
 
-      upTimes.push(generateUpTimePerDay(upsPerDay, availableTimes));
+      if (isFirstDay) {
+        hasFirstUp = availableTimes.length > 0;
+      } else if (dayCount === 2 && !hasFirstUp) {
+        hasFirstUp = true;
+      } else {
+        hasFirstUp = false;
+      }
+
+      if (availableTimes.length > 0) {
+        upTimesPerDayByHistory = getUpTimesPerDayByHistory(day);
+        upTimes.push(
+          generateUpTimePerDay(
+            upsPerDay,
+            availableTimes,
+            hasFirstUp,
+            upTimesPerDayByHistory
+          )
+        );
+      } else if (isFirstDay) {
+        // Không có lịch đẩy.
+        upTimes.push(null);
+      }
+
       day.setDate(day.getDate() + 1);
       dayCount++;
     }
@@ -1750,6 +1896,18 @@ export const PopupPushAuto = ({
   };
 
   const buyPushAuto = async () => {
+    const upTimesAfterCalc = generateUpTimes(
+      quantity,
+      countDays,
+      option.service_end
+    );
+
+    if (upTimes[0].length !== upTimesAfterCalc[0].length) {
+      toast.warning('Đã quá thời gian thanh toán');
+      setOpen(false);
+      return;
+    }
+
     setLoading(true);
     const service = option.service_prices.find(
       i => i.quantity_from <= upQuantity && upQuantity <= i.quantity_to
@@ -1795,10 +1953,8 @@ export const PopupPushAuto = ({
       setIsBuySucceed(true);
       setLoading(false);
       setActiveTab('waiting_push');
-    } else {
-      if (resp.error.code == 'account_balance_is_not_enough') {
-        setIsNotEnoughMoney(true);
-      }
+    } else if (resp.error.code == 'account_balance_is_not_enough') {
+      setIsNotEnoughMoney(true);
     }
   };
 
@@ -1828,6 +1984,10 @@ export const PopupPushAuto = ({
     }#${queryString.stringify(hash)}`;
 
     router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
+  };
+
+  const getNextDate = day => {
+    return new Date().getTime() + parseInt(day) * 24 * 60 * 60 * 1000;
   };
 
   const renderFooter = () => (
@@ -1899,6 +2059,9 @@ export const PopupPushAuto = ({
               discountPercent={discountPercent}
               setOpenPushHistoryExpected={setOpenPushHistoryExpected}
               setOpenPriceTable={setOpenPriceTable}
+              getUpOption={getUpOption}
+              upTimes={upTimes}
+              getNextDate={getNextDate}
             />
           }
         />
@@ -1926,6 +2089,8 @@ export const PopupPushAuto = ({
             setOpen={setOpenPushHistoryExpected}
             upTimes={upTimes}
             getRandomInt={getRandomInt}
+            getUpOption={getUpOption}
+            getNextDate={getNextDate}
           />
         )}
 
@@ -2256,6 +2421,27 @@ const TitlePush = styled.div`
   line-height: 24px;
 `;
 
+const PushClassifiedWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-left: 12px;
+
+  li {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    text-align: left;
+    color: #64646d;
+  }
+`;
+
+const PushInfoWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+`;
+
 const PushAuto = ({
   option,
   onMinus,
@@ -2269,7 +2455,10 @@ const PushAuto = ({
   discountPrice,
   discountPercent,
   setOpenPushHistoryExpected,
-  setOpenPriceTable
+  setOpenPriceTable,
+  getUpOption,
+  upTimes,
+  getNextDate
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
 
@@ -2404,34 +2593,81 @@ const PushAuto = ({
         </CalculateDayWrapper>
       </TurnPushWrapperRow>
 
-      <TurnPushWrapperRow>
-        <div>
-          {quantity > 0 && (
-            <TotalUpWrapper>
-              <span>
-                Tổng số lượt đẩy: <b>{upQuantity} lượt</b>
-              </span>
-            </TotalUpWrapper>
+      <PushInfoWrapper>
+        <TurnPushWrapperRow>
+          <div>
+            {upQuantity > 0 && (
+              <TotalUpWrapper>
+                <span>
+                  Tổng số lượt đẩy: <b>{upQuantity} lượt</b>
+                </span>
+              </TotalUpWrapper>
+            )}
+          </div>
+
+          <ShowPushClassified onClick={handleOpenPushHistoryExpected}>
+            <span
+              className={`show-title ${
+                countDays > 0 && quantity > 0 && 'active'
+              }`}
+            >
+              Xem lịch đẩy tin của bạn
+            </span>
+          </ShowPushClassified>
+        </TurnPushWrapperRow>
+
+        <PushClassifiedWrapper>
+          {upTimes.length > 0 && (
+            <>
+              {upTimes.length > 1 ? (
+                <>
+                  <li>
+                    Lần đẩy tin đầu tiên vào{' '}
+                    {`${getUpOption(upTimes[0][0])?.start}h - ${
+                      getUpOption(upTimes[0][0])?.end
+                    }h`}{' '}
+                    ngày {formatDate(getNextDate(0), 'dd/MM/yyyy')}
+                  </li>
+
+                  <li>
+                    Lần đẩy tin cuối cùng vào{' '}
+                    {`${
+                      getUpOption(
+                        upTimes[upTimes.length - 1][
+                          upTimes[upTimes.length - 1].length - 1
+                        ]
+                      )?.start
+                    }h - ${
+                      getUpOption(
+                        upTimes[upTimes.length - 1][
+                          upTimes[upTimes.length - 1].length - 1
+                        ]
+                      )?.end
+                    }h`}{' '}
+                    ngày{' '}
+                    {formatDate(getNextDate(upTimes.length - 1), 'dd/MM/yyyy')}
+                  </li>
+                </>
+              ) : (
+                <li>
+                  Lần đẩy tin tiếp theo vào{' '}
+                  {`${getUpOption(upTimes[0][0])?.start}h - ${
+                    getUpOption(upTimes[0][0])?.end
+                  }h`}{' '}
+                  ngày {formatDate(getNextDate(0), 'dd/MM/yyyy')}
+                </li>
+              )}
+            </>
           )}
-        </div>
+        </PushClassifiedWrapper>
 
-        <ShowPushClassified onClick={handleOpenPushHistoryExpected}>
-          <span
-            className={`show-title ${
-              countDays > 0 && quantity > 0 && 'active'
-            }`}
-          >
-            Xem lịch đẩy tin của bạn
-          </span>
-        </ShowPushClassified>
-      </TurnPushWrapperRow>
-
-      {upQuantity < totalPush && (
-        <Notify>
-          *Số lượt đẩy tin tự động giảm do thời điểm mua dịch vụ nằm sau các
-          khung giờ đẩy mặc định của hệ thống.
-        </Notify>
-      )}
+        {upQuantity < totalPush && (
+          <Notify>
+            *Số lượt đẩy tin tự động giảm do thời điểm mua dịch vụ nằm sau các
+            khung giờ đẩy mặc định của hệ thống.
+          </Notify>
+        )}
+      </PushInfoWrapper>
 
       <LineGrey height="1px" />
 
@@ -2496,24 +2732,18 @@ const BodyHistoryExpectedContent = styled.div`
   padding: 0 12px;
 `;
 
-const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
+const PushHistoryExpected = ({
+  open,
+  setOpen,
+  upTimes,
+  getUpOption,
+  getNextDate
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-
-  const getNumber = number => {
-    if (number < 10) {
-      return '0' + number;
-    } else {
-      return number;
-    }
-  };
-
-  const getNextDate = day => {
-    return new Date().getTime() + parseInt(day) * 24 * 60 * 60 * 1000;
-  };
 
   return (
     <Popup
@@ -2551,9 +2781,9 @@ const PushHistoryExpected = ({ open, setOpen, upTimes, getRandomInt }) => {
                       <>
                         <LineGrey height="1px" />
                         <BodyHistoryContent isPadding={true}>
-                          <span>
-                            {getNumber(item - 1)}:{getNumber(getRandomInt(59))}
-                          </span>
+                          <span>{`${getUpOption(item)?.start}h - ${
+                            getUpOption(item)?.end
+                          }h`}</span>
                           <span>
                             {formatDate(getNextDate(index), 'dd/MM/yyyy')}
                           </span>

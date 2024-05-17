@@ -160,10 +160,10 @@ export const CountRecordStyle = styled.div`
   position: absolute;
   right: -8px;
   top: -8px;
-  width: 20px;
-  height: 16px;
+  padding: 0.5px 6.5px;
   background: #bf1d28;
   color: var(--state-white);
+  font-family: Inter;
   font-weight: 700;
   font-size: 10px;
   line-height: 15px;

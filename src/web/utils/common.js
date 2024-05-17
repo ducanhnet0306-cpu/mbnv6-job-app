@@ -525,4 +525,17 @@ export const dateServiceEndExpired = service_end => {
   const now = new Date();
   const dateServiceEnd = new Date(service_end);
   return dateServiceEnd < now;
+}
+
+export const groupBy = (items, key) => {
+  const result = {};
+  items?.forEach(item => {
+    const selector = item[key];
+    if (selector in result) {
+      result[selector].push(item);
+    } else {
+      result[selector] = [item];
+    }
+  });
+  return result;
 };

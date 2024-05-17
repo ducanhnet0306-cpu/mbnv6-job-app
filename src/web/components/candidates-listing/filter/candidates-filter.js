@@ -48,12 +48,12 @@ const settings = {
 const CandidatesFilter = props => {
   const {
     setParams,
-    jobConfig,
+    jobFilterConfig,
     params,
     citiesConfig,
     filterConfig,
-
-    sortAll
+    sortAll,
+    jobConfig
   } = props;
 
   const {
@@ -75,7 +75,7 @@ const CandidatesFilter = props => {
     }
   } = useAppContext();
 
-  const { job_types, experience } = params;
+  const { experience } = params;
 
   const [currentItem, setCurrentItem] = useState();
   const [itemLocation, setItemLocation] = useState();
@@ -144,28 +144,36 @@ const CandidatesFilter = props => {
         value={valueInputLocation}
         defaultValue="Toàn quốc"
         icon="/icons/location-icon-fill-grey.svg"
+        count={Array.isArray(params.district_id) && params.district_id.length}
       />
     );
   });
 
   const filterJobItem = candidatesFilter.map(ele => {
-    const jobTypeName = jobConfig[ele.name]?.find(v => v.id == job_types)?.name;
+    let jobTypeName = [];
+    if (params.job_types && Array.isArray(params.job_types)) {
+      jobTypeName = params?.job_types?.map(
+        i => jobConfig[ele.name].find(e => e.id == i)?.name
+      );
+    }
+
     if (fieldRenderJobTypes.includes(ele.name)) {
       return (
         <FilterSub
           key={ele.id}
           item={ele}
-          handleCLick={() => openSubModal(ele, 'tick', 'Tất cả')}
-          value={jobTypeName}
+          handleCLick={() => openSubModal(ele, 'checkbox', 'Tất cả ngành nghề')}
+          value={jobTypeName.join(', ')}
           defaultValue="Tất cả ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
+          count={Array.isArray(params.job_types) && params.job_types.length}
         />
       );
     }
   });
 
   const filterExperienceItem = candidatesFilter.map(ele => {
-    const experienceName = jobConfig[ele.name]?.find(
+    const experienceName = jobFilterConfig[ele.name]?.find(
       v => v.id == experience
     )?.name;
     if (fieldRenderExperience.includes(ele.name)) {
@@ -183,7 +191,7 @@ const CandidatesFilter = props => {
   });
 
   const selectedFilter = Object.entries(params).map(([key, value]) => {
-    const find = jobConfig[key]?.find(ele => ele.id == value);
+    const find = jobFilterConfig[key]?.find(ele => ele.id == value);
 
     const getData = candidatesFilter.find(ele => ele.name == key);
 
@@ -214,10 +222,23 @@ const CandidatesFilter = props => {
 
   const getCount = () => {
     let count = 0;
-    Object.entries(params).forEach(([key, value]) => {
-      const find = jobConfig[key]?.find(ele => ele.id == value);
+    let newParams = { ...params };
 
-      if (find) {
+    delete newParams.job_types_group;
+
+    Object.entries(newParams).forEach(([key, value]) => {
+      const find = jobFilterConfig[key]?.find(ele => ele.id == value);
+
+      if (
+        Array.isArray(value) &&
+        value.length > 0 &&
+        key != 'district_id' &&
+        key != 'sort_types'
+      ) {
+        count++;
+      }
+
+      if (find && key != 'job_types') {
         count++;
       }
     });
@@ -248,6 +269,9 @@ const CandidatesFilter = props => {
               params={params}
               setParams={setParams}
               sortAll={sortAll}
+              isMain={true}
+              setValue={setValue}
+              control={control}
             />
           </FilterRight>
         </FilterWrapper>
@@ -259,7 +283,7 @@ const CandidatesFilter = props => {
           setIsActive={setActive}
           params={params}
           setParams={setParams}
-          jobConfig={jobConfig}
+          jobFilterConfig={jobFilterConfig}
           handleSubmit={handleSubmit}
           setValue={setValue}
           getValues={getValues}
@@ -268,6 +292,7 @@ const CandidatesFilter = props => {
           reset={reset}
           clearErrors={clearErrors}
           sortAll={sortAll}
+          jobConfig={jobConfig}
         />
       )}
 
@@ -284,13 +309,14 @@ const CandidatesFilter = props => {
         register={register}
         reset={reset}
         watch={watch}
+        control={control}
       />
 
       {activeSubModal && (
         <CandidatesSubFilter
           active={activeSubModal}
           setActive={setActiveSubModal}
-          jobConfig={jobConfig}
+          jobFilterConfig={jobFilterConfig}
           setValue={setValue}
           getValues={getValues}
           itemActive={currentItem}
@@ -300,6 +326,9 @@ const CandidatesFilter = props => {
           isMain={true}
           titleAll={optionAll}
           typeInput={typeInput}
+          jobConfig={jobConfig}
+          control={control}
+          reset={reset}
         />
       )}
     </>
