@@ -23,6 +23,7 @@ import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
 import {
   copyToClipboard,
+  dateServiceEndExpired,
   formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -149,7 +150,6 @@ export const SidebarDetail = ({
   const onCopyPhone = () => {
     pushCallGA();
     trackingContact(detail.id);
-
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };
@@ -165,6 +165,14 @@ export const SidebarDetail = ({
 
   const onReport = () => {
     toastUnimplementFeature();
+  };
+
+  const handleWithServiceEnd = nextFunction => {
+    if (dateServiceEndExpired(detail.service_end)) {
+      toast.warning(Constant.notify.service_end);
+    } else {
+      nextFunction();
+    }
   };
 
   if (loadingDetail) {
@@ -232,20 +240,34 @@ export const SidebarDetail = ({
         <Buttons>
           <Button
             variant={ButtonVariant.solidGreen}
-            onClick={onApply}
+            onClick={() => handleWithServiceEnd(onApply)}
             disabled={loadingApply}
           >
             Ứng tuyển ngay
           </Button>
 
           {!detail.is_anonymous && allowChat && (
-            <button className="default" onClick={onChat} type="button">
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onChat)}
+              type="button"
+            >
               <img alt="Chat" src="/icons/chat.svg" />
             </button>
           )}
 
-          <a href={`tel:${userInfo.phone}`}>
-            <button className="default" onClick={onCopyPhone} type="button">
+          <a
+            href={
+              dateServiceEndExpired(detail.service_end)
+                ? 'javascript:;'
+                : `tel:${userInfo.phone}`
+            }
+          >
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onCopyPhone)}
+              type="button"
+            >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>

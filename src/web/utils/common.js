@@ -517,6 +517,16 @@ export const RankInfo = {
   }
 };
 
+/**
+ *
+ * @returns true - detail.service_end < now
+ */
+export const dateServiceEndExpired = service_end => {
+  const now = new Date();
+  const dateServiceEnd = new Date(service_end);
+  return dateServiceEnd < now;
+}
+
 export const groupBy = (items, key) => {
   const result = {};
   items?.forEach(item => {
