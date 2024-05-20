@@ -44,7 +44,7 @@ const CandidatesApplied = ({
       limit: 20
     };
     router.push({
-      pathname: Resources.pages.appliedCandidates,
+      pathname: Resources.pages.manageCandidates,
       search: queryString.stringify(params)
     });
   };

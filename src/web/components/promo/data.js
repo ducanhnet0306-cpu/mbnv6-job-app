@@ -23,7 +23,7 @@ export const promoContentTopData = [
     subTitle:
       'Xem lại hồ sơ ứng viên đã mua/ứng tuyển. Đặt trạng thái để phân loại hồ sơ',
     icon: '/icons/promo/promo-top-content-3.svg',
-    url: Resources.pages.appliedCandidates
+    url: Resources.pages.manageCandidates
   }
 ];
 

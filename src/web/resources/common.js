@@ -35,7 +35,7 @@ export const Resources = {
     recruiters: '/recruiters',
     listing: '/tim-viec-lam',
     createJobseeker: '/create-jobseeker',
-    appliedCandidates: '/dashboard/candidates',
+    manageCandidates: '/dashboard/candidates',
     personal: '/dashboard/personal',
     notify: '/account/notification',
     chat: p => `/chatroom/join/${p?.user_id || 0}-${p?.classified_id || 0}`,

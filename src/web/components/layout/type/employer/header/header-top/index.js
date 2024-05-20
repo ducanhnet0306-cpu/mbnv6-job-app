@@ -15,7 +15,7 @@ const HeaderTop = ({ config, menuConfig }) => {
 
   const onBack = () => {
     if (history.length === 1) {
-      router.push('/');
+      router.push(Resources.pages.employer);
     } else {
       router.back();
     }

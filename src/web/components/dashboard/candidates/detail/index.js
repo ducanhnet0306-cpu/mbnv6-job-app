@@ -39,6 +39,7 @@ import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { LineHR } from '@/components/common';
 import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
+import { Resources } from '@/resources';
 
 const status = [
   {
@@ -200,7 +201,11 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   const onBack = () => {
-    router.back();
+    if (history.length === 1) {
+      router.push(Resources.pages.manageCandidates);
+    } else {
+      router.back();
+    }
   };
 
   const name = candidateDetail?.jobseeker?.full_name?.trim().split(' ');
