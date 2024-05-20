@@ -156,7 +156,7 @@ const Candidates = ({ citiesConfig }) => {
     if (fetchWhenMount) {
       router.replace(
         {
-          pathname: Resources.pages.appliedCandidates,
+          pathname: Resources.pages.manageCandidates,
           query: queryString.stringify(convertParams)
         },
         null,
@@ -165,7 +165,7 @@ const Candidates = ({ citiesConfig }) => {
     } else {
       router.push(
         {
-          pathname: Resources.pages.appliedCandidates,
+          pathname: Resources.pages.manageCandidates,
           query: queryString.stringify(convertParams)
         },
         null,
@@ -204,7 +204,11 @@ const Candidates = ({ citiesConfig }) => {
   };
 
   const onBack = () => {
-    router.back();
+    if (history.length === 1) {
+      router.push(Resources.pages.employer);
+    } else {
+      router.back();
+    }
   };
 
   const filter = data => {
