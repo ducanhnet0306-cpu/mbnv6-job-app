@@ -29,12 +29,24 @@ const BackIcon = styled.button`
   height: 24px;
 `;
 
-const MobileHeader = ({ title }) => {
+const MobileHeader = ({ title, onBack }) => {
   const router = useRouter();
+
+  const onClickBack = () => {
+    if (onBack) {
+      onBack();
+    } else {
+      if (history.length === 1) {
+        router.push('/');
+      } else {
+        router.back();
+      }
+    }
+  };
 
   return (
     <Header>
-      <BackIcon onClick={() => router.back()} />
+      <BackIcon onClick={onClickBack} />
       <h3>{title}</h3>
       <span />
     </Header>

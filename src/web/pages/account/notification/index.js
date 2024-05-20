@@ -1,4 +1,4 @@
-import { Constant } from 'resources';
+import { Constant, Resources } from 'resources';
 import { getCommonConfig } from '@/services';
 import Notification from '@/components/common/notification';
 import styled from 'styled-components';
@@ -47,6 +47,15 @@ const NotificationPage = () => {
       common: { isMobile }
     }
   } = useAppContext();
+
+  const onBack = () => {
+    if (history.length === 1) {
+      router.push('/');
+    } else {
+      router.back();
+    }
+  };
+
   return (
     <>
       <Meta title="Thông báo" />
@@ -55,7 +64,7 @@ const NotificationPage = () => {
           {isMobile ? (
             <img
               className="icon"
-              onClick={() => router.back()}
+              onClick={onBack}
               src="/icons/chevron-left.svg"
               alt=""
             />
