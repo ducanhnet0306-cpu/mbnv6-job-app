@@ -201,7 +201,11 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   const onBack = () => {
-    router.push(Resources.pages.manageCandidates);
+    if (history.length === 1) {
+      router.push(Resources.pages.manageCandidates);
+    } else {
+      router.back();
+    }
   };
 
   const name = candidateDetail?.jobseeker?.full_name?.trim().split(' ');
