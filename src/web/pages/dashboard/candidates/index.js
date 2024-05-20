@@ -204,11 +204,7 @@ const Candidates = ({ citiesConfig }) => {
   };
 
   const onBack = () => {
-    if (history.length === 1) {
-      router.push(Resources.pages.employer);
-    } else {
-      router.back();
-    }
+    router.push(Resources.pages.employer);
   };
 
   const filter = data => {
