@@ -114,6 +114,10 @@ const CandidateDetail = ({
     });
   };
 
+  const onBack = () => {
+    router.push(Resources.pages.candidates);
+  };
+
   return (
     <CandidateDetailContainer>
       {!isMobile && (
@@ -128,7 +132,7 @@ const CandidateDetail = ({
       )}
 
       <CandidateDetailWrapper>
-        <MobileHeader title="Hồ sơ ứng viên" />
+        <MobileHeader title="Hồ sơ ứng viên" onBack={onBack} />
 
         <CandidateContent>
           <LeftColumn

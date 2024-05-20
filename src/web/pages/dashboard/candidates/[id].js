@@ -4,7 +4,7 @@ import Meta from '@/components/common/seo/meta';
 import CandidateDetailContent from '@/components/dashboard/candidates/detail';
 import { ModalPassword } from '@/components/dashboard/candidates/modal/modal-password';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
@@ -45,7 +45,11 @@ const Candidates = ({ citiesConfig, menuConfig, config }) => {
   };
 
   const onBack = () => {
-    router.back();
+    if (history.length === 1) {
+      router.push(Resources.pages.manageCandidates);
+    } else {
+      router.back();
+    }
   };
 
   const onCompleteResetPassword = () => {
