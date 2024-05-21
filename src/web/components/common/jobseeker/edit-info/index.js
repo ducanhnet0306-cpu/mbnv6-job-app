@@ -90,8 +90,8 @@ export const EditInfoModal = ({
 
   const hasReviewError =
     jobseeker?.process_state === Constant.reviewStatus.rejected &&
-    jobseeker?.error_message &&
-    Object.keys(jobseeker.error_message).length > 0;
+    jobseeker?.error_message_display &&
+    Object.keys(jobseeker.error_message_display).length > 0;
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
@@ -217,7 +217,10 @@ export const EditInfoModal = ({
   };
 
   const renderFooter = () => {
-    let disableSave = checkDisableSave(dirtyFields, jobseeker.error_message);
+    let disableSave = checkDisableSave(
+      dirtyFields,
+      jobseeker.error_message_display
+    );
 
     return (
       <Button
@@ -234,7 +237,7 @@ export const EditInfoModal = ({
 
   const getReviewErrors = name => {
     if (hasReviewError) {
-      return jobseeker.error_message[name];
+      return jobseeker.error_message_display[name];
     }
     return null;
   };
