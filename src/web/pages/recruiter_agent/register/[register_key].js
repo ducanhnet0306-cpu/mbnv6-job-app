@@ -30,7 +30,7 @@ const RecruiterAgentRegister = () => {
         dataResetPassword
       );
     }
-    window.location.replace(Resources.pages.appliedCandidates);
+    window.location.replace(Resources.pages.manageCandidates);
   };
 
   const getRegisterKey = async () => {

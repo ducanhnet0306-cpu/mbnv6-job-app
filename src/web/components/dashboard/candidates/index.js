@@ -48,7 +48,7 @@ const CandidatesContent = ({
   const router = useRouter();
 
   const rootDetail = id => {
-    router.push(`${Resources.pages.appliedCandidates}/${id}`);
+    router.push(`${Resources.pages.manageCandidates}/${id}`);
   };
 
   const getJobNames = (job_types = []) =>

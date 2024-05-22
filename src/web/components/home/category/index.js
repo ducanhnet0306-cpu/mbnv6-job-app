@@ -88,7 +88,7 @@ const Category = () => {
           </CardCategory>
 
           <CardCategory
-            onClick={() => onClickCard(Resources.pages.appliedCandidates, true)}
+            onClick={() => onClickCard(Resources.pages.manageCandidates, true)}
           >
             <CardCategoryImage>
               <img src="/images/manage-jobseeker.png" alt="" />
