@@ -23,9 +23,7 @@ import {
   ClassifiedTitle,
   ConfirmBox,
   InfoClassifiedDetailListing,
-  PopupDescribe,
   PopupHistory,
-  PopupPushAuto,
   PopupServiceHistory,
   PopupSucceed,
   RenderButtonsClassified,
@@ -47,6 +45,7 @@ import {
 import { toast } from 'react-toastify';
 import { Constant } from '@/resources';
 import { Resources } from '@/resources';
+import { PopupDescribe, PopupPushAuto } from '../push-popup';
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },

@@ -9,13 +9,12 @@ import Pagination from '@/components/common/pagination';
 import {
   ConfirmBox,
   ManageListingNotFound,
-  PopupDescribe,
   PopupHistory,
-  PopupPushAuto,
   PopupServiceHistory,
   PopupSucceed
 } from '../style';
 import { Constant } from '@/resources';
+import { PopupDescribe, PopupPushAuto } from '../../push-popup';
 
 const ManageListingListPC = ({
   classifieds,
