@@ -10,7 +10,10 @@ export const candidatesFilter = [
       from: Constant.dataSources.job_config,
       name: 'job_types'
     },
-    is_pin: false
+    is_pin: false,
+    multiple: true,
+    isShowFooter: true,
+    typeInput: 'checkbox'
   },
   {
     id: 2,
@@ -21,7 +24,8 @@ export const candidatesFilter = [
       from: Constant.dataSources.job_config,
       name: 'job_contract_type'
     },
-    is_pin: true
+    is_pin: true,
+    isShowFooter: false
   },
   // {
   //   id: 3,

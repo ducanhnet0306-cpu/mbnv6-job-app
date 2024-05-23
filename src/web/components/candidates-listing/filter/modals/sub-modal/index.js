@@ -7,6 +7,9 @@ import styled from 'styled-components';
 import { Constant } from '@/resources';
 import RenderTypeClick from '../../types/click';
 import RenderTypeRadio from '../../types/radio';
+import { useWatch } from 'react-hook-form';
+import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
+import RenderTypeCheckbox from '../../types/checkbox';
 
 export const SubModalBackdrop = styled.div`
   position: fixed;
@@ -76,7 +79,7 @@ export const CandidatesSubFilter = ({
   active,
   setActive,
   itemActive,
-  jobConfig,
+  jobFilterConfig,
   setValue,
   clearErrors,
   getValues,
@@ -86,7 +89,9 @@ export const CandidatesSubFilter = ({
   // Cờ xác định filter được mở ở selectedFilter hay không
   isMain = false,
   titleAll = 'Tất cả',
-  typeInput = 'tick'
+  typeInput = 'tick',
+  jobConfig,
+  control
 }) => {
   const {
     state: {
@@ -94,27 +99,45 @@ export const CandidatesSubFilter = ({
     }
   } = useAppContext();
 
-  let formValue = getValues(itemActive.name);
+  let formValue = useWatch({ name: itemActive.name, control: control });
+  let formJobTypeGroups = useWatch({
+    name: 'job_types_group',
+    control: control
+  });
 
   const [options, setOptions] = useState([]);
+  const [optionsJobType, setOptionsJobType] = useState({});
   const [listFind, setListFind] = useState([]);
   const [hasSearch, setHasSearch] = useState(false);
   const [valueInput, setValueInput] = useState('');
+  const [isAllJobType, setIsAllJobType] = useState(false);
 
   //** Effects */
   useEffect(() => {
     // Case input modal chỉnh sửa hồ sơ.
     if (itemActive.input_type === 'option_api') {
       if (itemActive.dataSources) {
-        if (itemActive.dataSources.from === 'job_config') {
-          const options = jobConfig[itemActive.dataSources.name] || [];
+        if (
+          itemActive.dataSources.from === 'job_config' &&
+          itemActive.dataSources.name !== 'job_types'
+        ) {
+          const options = jobFilterConfig[itemActive.dataSources.name] || [];
           setOptions([...options]);
           setListFind([...options]);
           setHasSearch(options.length > 10);
+        } else {
+          const options = jobFilterConfig[itemActive.dataSources.name] || [];
+          const optionsGroupBy = {};
+
+          jobConfig.job_type_groups.forEach(item => {
+            optionsGroupBy[item.id] = options.filter(o => o.code === item.code);
+          });
+
+          setOptionsJobType(optionsGroupBy);
         }
       }
     }
-  }, [itemActive, jobConfig]);
+  }, [itemActive, jobFilterConfig]);
 
   //** Functions */
   const onCloseModal = () => {
@@ -155,6 +178,39 @@ export const CandidatesSubFilter = ({
     setActive(false);
   };
 
+  const onClickJobType = (option, idGroup) => {
+    // TODO: Multiple values.
+    if (itemActive.multiple) {
+      if (!Array.isArray(formValue)) {
+        formValue = [formValue];
+      }
+
+      let newValues = [];
+      if (formValue.includes(option.id)) {
+        newValues = formValue.filter(i => i !== option.id);
+      } else {
+        newValues = [...formValue, option.id];
+      }
+      setValue(itemActive.name, newValues);
+
+      // Case chọn hết tất của child từ sẽ tự động active parent
+      let idAllGroup = [...formJobTypeGroups];
+      let selectedItemInGroup = [];
+      let selectedItem = [...newValues];
+
+      optionsJobType[idGroup].map(i => selectedItemInGroup.push(i.id));
+
+      const set = new Set(selectedItemInGroup);
+
+      const c = selectedItem.filter(i => set.has(i));
+      if (c.length === selectedItemInGroup.length) {
+        idAllGroup = [...idAllGroup, idGroup];
+        setValue('job_types_group', idAllGroup);
+      }
+    }
+    clearErrors(itemActive.name);
+  };
+
   const onClickAll = () => {
     setValue(itemActive.name, 0);
     if (isMain) {
@@ -163,12 +219,67 @@ export const CandidatesSubFilter = ({
     setActive(false);
   };
 
+  const onClickJobTypeAll = () => {
+    setIsAllJobType(!isAllJobType);
+    setValue(itemActive.name, 0);
+    setValue('job_types_group', []);
+  };
+
+  const onClickJobTypeAllGroup = id => {
+    if (!Array.isArray(formJobTypeGroups)) {
+      formJobTypeGroups = [formJobTypeGroups];
+    }
+
+    let newValues = [];
+    if (formJobTypeGroups.includes(id)) {
+      newValues = formJobTypeGroups.filter(i => i !== id);
+    } else {
+      newValues = [...formJobTypeGroups, id];
+    }
+
+    setValue('job_types_group', newValues);
+
+    let childIdsArr = [];
+
+    if (newValues.length > 0) {
+      newValues.forEach(n =>
+        Object.entries(optionsJobType).map(([key, value]) => {
+          if (n == key) {
+            value.forEach(item => childIdsArr.push(item.id));
+          }
+        })
+      );
+    }
+
+    setValue(itemActive.name, childIdsArr);
+  };
+
   const isActive = option => {
     if (itemActive.multiple) {
+      if (formValue == 0) {
+        formValue = [];
+      }
+
+      if (!Array.isArray(formValue)) {
+        formValue = [formValue];
+      }
+
       return formValue?.includes(option.id);
     } else {
       return option.id === formValue;
     }
+  };
+
+  const isActiveGroup = id => {
+    if (formJobTypeGroups == 0) {
+      formJobTypeGroups = [];
+    }
+
+    if (!Array.isArray(formJobTypeGroups)) {
+      formJobTypeGroups = [formJobTypeGroups];
+    }
+
+    return formJobTypeGroups?.includes(id);
   };
 
   const onRenderTypeInput = type => {
@@ -202,10 +313,55 @@ export const CandidatesSubFilter = ({
           />
         );
 
+      case Constant.typeInputPopup.checkbox:
+        return (
+          <RenderTypeCheckbox
+            onClickJobTypeAll={onClickJobTypeAll}
+            isAllJobType={isAllJobType}
+            isActive={isActive}
+            isActiveGroup={isActiveGroup}
+            titleAll={titleAll}
+            optionsJobType={optionsJobType}
+            onClickJobTypeAllGroup={onClickJobTypeAllGroup}
+            jobConfig={jobConfig}
+            onClickJobType={onClickJobType}
+          />
+        );
+
       default:
         return;
     }
   };
+
+  const onReset = () => {
+    reset({ ...params, job_types: [], job_types_group: [] });
+
+    if (isAllJobType) {
+      setIsAllJobType(false);
+    }
+  };
+
+  const onSubmit = () => {
+    if (itemActive.multiple) {
+      setValue(itemActive.name, formValue);
+      if (isMain) {
+        setParams({
+          ...params,
+          [itemActive.name]: formValue,
+          job_types_group: formJobTypeGroups
+        });
+      }
+
+      setActive(false);
+    }
+  };
+
+  const renderFooter = () => (
+    <>
+      <BtnReset onClick={onReset}>Đặt lại</BtnReset>
+      <BtnSubmit onClick={onSubmit}>Áp dụng</BtnSubmit>
+    </>
+  );
 
   return (
     <>
@@ -228,6 +384,7 @@ export const CandidatesSubFilter = ({
         }
         height={isMobile ? (itemActive.is_pin ? '480px' : '100%') : '663px'}
         isSubModal
+        footer={itemActive.isShowFooter && renderFooter()}
         body={onRenderTypeInput(typeInput)}
       />
     </>

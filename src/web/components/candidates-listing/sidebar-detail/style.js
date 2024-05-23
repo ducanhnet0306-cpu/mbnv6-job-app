@@ -1,6 +1,6 @@
 import { device } from '@/styles/break-points';
 import { formatDate, readSalary } from '@/utils/common';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
 export const DetailWrapper = styled.div`
@@ -346,6 +346,14 @@ const CompanyName = styled.div`
 `;
 
 export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
+  const infoRef = useRef(null);
+
+  useEffect(() => {
+    if (detail.user_id > 0 && infoRef.current) {
+      infoRef.current.scrollTop = 0;
+    }
+  }, [detail]);
+
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
@@ -401,7 +409,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
       (detail.old_company || old_position || detail.old_job_description));
 
   return (
-    <MainInfoWrapper className="mb-scroll-y">
+    <MainInfoWrapper className="mb-scroll-y" ref={infoRef}>
       <MainInfoBlock>
         <h3 className="title">Thông tin cá nhân của tôi</h3>
 

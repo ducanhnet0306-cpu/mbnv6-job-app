@@ -13,7 +13,8 @@ const defaultValue = {
   is_ready: 0,
   is_satisfied: 0,
   job_contract_type: 0,
-  job_types: 0
+  job_types: [],
+  job_types_group: []
 };
 
 const ModalCandidatesFilter = props => {
@@ -39,6 +40,7 @@ const ModalCandidatesFilter = props => {
       </BtnSubmit>
     </>
   );
+
   return (
     <>
       <Popup
@@ -64,6 +66,7 @@ const ModalCandidatesFilter = props => {
           {...props}
           itemActive={itemActive}
           setActive={setActiveOption}
+          typeInput={itemActive.typeInput}
         />
       )}
     </>
