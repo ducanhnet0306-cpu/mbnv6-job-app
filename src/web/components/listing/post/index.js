@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
@@ -12,7 +12,11 @@ import {
   ImpressionTrackingWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
-import { bodyOverflow, numberWithDots } from '@/utils/common';
+import {
+  bodyOverflow,
+  isShowTooltipApply,
+  numberWithDots
+} from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { SortItems, trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
@@ -27,6 +31,7 @@ import SpecialJob from '../special';
 import { JobItemPC } from '../job-item/pc-item';
 import { JobItemMobile } from '../job-item/mobile-item';
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
@@ -103,6 +108,8 @@ const ListingPosting = ({
   const [firstOpenDetail, setFirstOpenDetail] = useState(false);
   const [isDetailSpecial, setIsDetailSpecial] = useState(false);
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
+  const refTooltip = useRef(null);
+  const [openTooltip, setOpenTooltip] = useState(true);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -144,6 +151,13 @@ const ListingPosting = ({
 
       // Không áp dụng cuộn đối với tin nổi bật.
       setFirstOpenDetail(false);
+    } else {
+      // chọn lại item show tooltip
+      if (item.id === detail?.id) {
+        setOpenTooltip(
+          isShowTooltipApply(detail.service_end, detail.subcategory_id)
+        );
+      }
     }
   };
 
@@ -152,6 +166,13 @@ const ListingPosting = ({
       onTrackingGA(item, post_listing);
       showDetail(item.id);
       setIsDetailSpecial(false);
+    } else {
+      // chọn lại item show tooltip
+      if (item.id === detail?.id) {
+        setOpenTooltip(
+          isShowTooltipApply(detail.service_end, detail.subcategory_id)
+        );
+      }
     }
   };
 
@@ -162,6 +183,9 @@ const ListingPosting = ({
     if (resp.success) {
       setDetail(resp.data);
       trackingView(id);
+      setOpenTooltip(
+        isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
+      );
     } else {
       toast.error(resp.error.message);
       setDetail(null);
@@ -237,6 +261,10 @@ const ListingPosting = ({
   };
 
   const nextTotal = total - classifieds.length;
+
+  useOnClickOutside(refTooltip, () => {
+    setOpenTooltip(false);
+  });
 
   return (
     <JobListingContainer>
@@ -336,6 +364,8 @@ const ListingPosting = ({
           onChat={onClickChat}
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
+          refTooltip={refTooltip}
+          openTooltip={openTooltip}
         />
       )}
 
@@ -350,6 +380,8 @@ const ListingPosting = ({
           loadingApply={loadingApply}
           openApply={openApply}
           openWarningInvalidInfo={openWarnInvalidProfile}
+          refTooltip={refTooltip}
+          openTooltip={openTooltip}
         />
       )}
 

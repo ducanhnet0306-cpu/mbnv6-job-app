@@ -46,6 +46,7 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
+import { TooltipApply, WrapperTooltipApply } from '../listing/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -56,7 +57,14 @@ const notRenderParams = [
   'Tên công ty'
 ];
 
-const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
+const PostDetail = ({
+  detail,
+  similars,
+  categoryConfig,
+  citiesConfig,
+  refTooltip,
+  openTooltip
+}) => {
   const {
     state: {
       user: { authorized, favoriteClassifieds, jobseeker }
@@ -310,13 +318,24 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
             </JobHeaderInfo>
 
             <Buttons isFixed={scrollOver}>
-              <Button
-                variant={ButtonVariant.solidGreen}
-                onClick={() => handleWithServiceEnd(onApply)}
-                disabled={loadingApply}
-              >
-                Ứng tuyển ngay
-              </Button>
+              <WrapperTooltipApply>
+                <Button
+                  variant={ButtonVariant.solidGreen}
+                  onClick={() => handleWithServiceEnd(onApply)}
+                  disabled={loadingApply}
+                >
+                  Ứng tuyển ngay
+                </Button>
+
+                {openTooltip && (
+                  <TooltipApply
+                    ref={refTooltip}
+                    positionBottom={!scrollOver ?? true}
+                  >
+                    <span>🌟 Tạo hồ sơ thông mình với AI</span>
+                  </TooltipApply>
+                )}
+              </WrapperTooltipApply>
 
               {!detail.is_anonymous && allowChat && (
                 <button

@@ -40,6 +40,7 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
+import { TooltipApply, WrapperTooltipApply } from '../style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -57,7 +58,9 @@ export const SidebarDetail = ({
   onApply,
   onChat,
   categoryConfig,
-  loadingApply
+  loadingApply,
+  refTooltip,
+  openTooltip
 }) => {
   const {
     state: {
@@ -238,13 +241,20 @@ export const SidebarDetail = ({
         </TimeAndLocation>
 
         <Buttons>
-          <Button
-            variant={ButtonVariant.solidGreen}
-            onClick={() => handleWithServiceEnd(onApply)}
-            disabled={loadingApply}
-          >
-            Ứng tuyển ngay
-          </Button>
+          <WrapperTooltipApply>
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={() => handleWithServiceEnd(onApply)}
+              disabled={loadingApply}
+            >
+              Ứng tuyển ngay
+            </Button>
+            {openTooltip && (
+              <TooltipApply ref={refTooltip}>
+                <span>🌟 Tạo hồ sơ thông mình với AI</span>
+              </TooltipApply>
+            )}
+          </WrapperTooltipApply>
 
           {!detail.is_anonymous && allowChat && (
             <button

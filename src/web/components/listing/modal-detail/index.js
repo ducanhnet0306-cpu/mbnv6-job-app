@@ -44,6 +44,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
 import { trackingContact } from '@/utils/listing';
 import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
+import { TooltipApply, WrapperTooltipApply } from '../style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -63,7 +64,9 @@ export const ModalDetail = ({
   categoryConfig,
   loadingApply,
   openApply,
-  openWarningInvalidInfo
+  openWarningInvalidInfo,
+  refTooltip,
+  openTooltip
 }) => {
   const {
     state: {
@@ -246,13 +249,23 @@ export const ModalDetail = ({
         </DetailOverview>
 
         <Buttons isFixed={scrollOver}>
-          <Button
-            variant={ButtonVariant.solidGreen}
-            onClick={() => handleWithServiceEnd(onApply)}
-            disabled={loadingApply}
-          >
-            Ứng tuyển ngay
-          </Button>
+          <WrapperTooltipApply positionBottom>
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={() => handleWithServiceEnd(onApply)}
+              disabled={loadingApply}
+            >
+              Ứng tuyển ngay
+            </Button>
+            {openTooltip && (
+              <TooltipApply
+                ref={refTooltip}
+                positionBottom={!scrollOver ?? true}
+              >
+                <span>🌟 Tạo hồ sơ thông mình với AI</span>
+              </TooltipApply>
+            )}
+          </WrapperTooltipApply>
 
           {!detail.is_anonymous && allowChat && (
             <button

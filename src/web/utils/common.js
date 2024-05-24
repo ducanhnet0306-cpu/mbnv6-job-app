@@ -525,7 +525,7 @@ export const dateServiceEndExpired = service_end => {
   const now = new Date();
   const dateServiceEnd = new Date(service_end);
   return dateServiceEnd < now;
-}
+};
 
 export const groupBy = (items, key) => {
   const result = {};
@@ -539,3 +539,12 @@ export const groupBy = (items, key) => {
   });
   return result;
 };
+
+/**
+ *
+ * @param {*} service_end
+ * @param {*} subcategory_id
+ * @returns true - show tooltip
+ */
+export const isShowTooltipApply = (serviceEnd, subcategoryId) =>
+  !dateServiceEndExpired(serviceEnd) && subcategoryId === Constant.catId;
