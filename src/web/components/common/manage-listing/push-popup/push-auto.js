@@ -1021,7 +1021,7 @@ const PushAuto = ({
         <PushClassifiedWrapper>
           {upTimes.length > 0 && (
             <>
-              {upTimes.length > 1 ? (
+              {upTimes.length > 1 || quantity > 1 ? (
                 <>
                   <li>
                     Lần đẩy tin đầu tiên vào{' '}
