@@ -113,7 +113,6 @@ export const CandidatesSubFilter = ({
   const [hasSearch, setHasSearch] = useState(false);
   const [valueInput, setValueInput] = useState('');
   const [isAllJobType, setIsAllJobType] = useState(false);
-  const [jobTypes, setJobTypes] = useState([]);
 
   //** Effects */
   useEffect(() => {
@@ -218,7 +217,6 @@ export const CandidatesSubFilter = ({
         newValues = [...formValue, option.id];
       }
       setValue(itemActive.name, newValues);
-      setJobTypes(newValues);
 
       // Case chọn hết tất của child từ sẽ tự động active parent
       let idAllGroup = [...formJobTypeGroups];
@@ -266,21 +264,21 @@ export const CandidatesSubFilter = ({
       newValues = [...formJobTypeGroups, id];
     }
 
-    let childIdsArr = [];
+    let childIdsArr = [...formValue];
 
     setValue('job_types_group', newValues);
 
     if (newValues.length > 0) {
       newValues.forEach(n =>
-        Object.entries(optionsJobType).map(([key, value]) => {
-          if (n == key) {
-            value.forEach(item => childIdsArr.push(item.id));
+        optionsJobType[n]?.forEach(item => {
+          if (!childIdsArr.includes(item.id)) {
+            childIdsArr.push(item.id);
           }
         })
       );
     }
 
-    setValue(itemActive.name, [...jobTypes, ...childIdsArr]);
+    setValue(itemActive.name, childIdsArr);
   };
 
   const isActive = option => {
