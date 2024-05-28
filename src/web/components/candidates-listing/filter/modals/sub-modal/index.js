@@ -91,7 +91,9 @@ export const CandidatesSubFilter = ({
   titleAll = 'Tất cả',
   typeInput = 'tick',
   jobConfig,
-  control
+  control,
+  isAll,
+  setIsAll
 }) => {
   const {
     state: {
@@ -138,6 +140,13 @@ export const CandidatesSubFilter = ({
       }
     }
   }, [itemActive, jobFilterConfig]);
+
+  //If isAll = true, active option 'Tất cả' of job types filter
+  useEffect(() => {
+    if (active && isAll) {
+      setIsAllJobType(true);
+    }
+  }, [active, isAll]);
 
   //** Functions */
   const onCloseModal = () => {
@@ -221,6 +230,7 @@ export const CandidatesSubFilter = ({
 
   const onClickJobTypeAll = () => {
     setIsAllJobType(!isAllJobType);
+    setIsAll(!isAllJobType);
     setValue(itemActive.name, 0);
     setValue('job_types_group', []);
   };
@@ -237,21 +247,29 @@ export const CandidatesSubFilter = ({
       newValues = [...formJobTypeGroups, id];
     }
 
-    setValue('job_types_group', newValues);
-
     let childIdsArr = [];
 
-    if (newValues.length > 0) {
-      newValues.forEach(n =>
-        Object.entries(optionsJobType).map(([key, value]) => {
-          if (n == key) {
-            value.forEach(item => childIdsArr.push(item.id));
-          }
-        })
-      );
-    }
+    if (newValues.length === Object.keys(optionsJobType).length) {
+      setValue('job_types_group', []);
 
-    setValue(itemActive.name, childIdsArr);
+      setIsAllJobType(true);
+      setIsAll(true);
+      setValue(itemActive.name, 0);
+    } else {
+      setValue('job_types_group', newValues);
+
+      if (newValues.length > 0) {
+        newValues.forEach(n =>
+          Object.entries(optionsJobType).map(([key, value]) => {
+            if (n == key) {
+              value.forEach(item => childIdsArr.push(item.id));
+            }
+          })
+        );
+      }
+
+      setValue(itemActive.name, childIdsArr);
+    }
   };
 
   const isActive = option => {
@@ -281,6 +299,8 @@ export const CandidatesSubFilter = ({
 
     return formJobTypeGroups?.includes(id);
   };
+
+  console.log('optionsJobType: ', optionsJobType);
 
   const onRenderTypeInput = type => {
     switch (type) {

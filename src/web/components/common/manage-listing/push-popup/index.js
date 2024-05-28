@@ -31,6 +31,7 @@ const CloseButton = styled.div`
   position: absolute;
   top: 8px;
   right: 8px;
+  cursor: pointer;
 `;
 
 export const NotEnoughMoney = ({ onClose, handleOtherPayment }) => {
