@@ -4,7 +4,13 @@ import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
 import { Fragment, useEffect, useState } from 'react';
 import { NotEnoughMoney } from '.';
-import { RankInfo, formatDate, getServiceName, toCommas } from '@/utils/common';
+import {
+  RankInfo,
+  formatDate,
+  getServiceName,
+  numberOnly,
+  toCommas
+} from '@/utils/common';
 import { Button, ButtonVariant } from '../../form';
 import { LineGrey } from '../../jobseeker/style';
 import styled from 'styled-components';
@@ -120,11 +126,11 @@ const PopupPushAuto = ({
   };
 
   const onMinus = () => {
-    setCountDays(prev => prev - 1);
+    setCountDays(prev => +prev - 1);
   };
 
   const onPlus = () => {
-    setCountDays(prev => prev + 1);
+    setCountDays(prev => +prev + 1);
   };
 
   const getBeginOfDay = date => {
@@ -420,6 +426,7 @@ const PopupPushAuto = ({
       setActiveTab('waiting_push');
     } else if (resp.error.code == 'account_balance_is_not_enough') {
       setIsNotEnoughMoney(true);
+      setLoading(false);
     }
   };
 
@@ -459,7 +466,7 @@ const PopupPushAuto = ({
     <Button
       variant={ButtonVariant.solidBlue}
       onClick={buyPushAuto}
-      disabled={totalAmount === 0 || loading}
+      disabled={loading}
     >
       <span>Thanh toán {totalAmount > 0 && `${toCommas(totalAmount)}Đ`}</span>
     </Button>
@@ -515,6 +522,7 @@ const PopupPushAuto = ({
               onMinus={onMinus}
               onPlus={onPlus}
               countDays={countDays}
+              setCountDays={setCountDays}
               quantity={upsPerDay}
               setQuantity={setUpsPerDay}
               upQuantity={totalUpQuantity}
@@ -681,7 +689,7 @@ const CalculateDayWrapper = styled.div`
   }
 `;
 
-const NumberWrapper = styled.div`
+const NumberWrapper = styled.input`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -689,6 +697,7 @@ const NumberWrapper = styled.div`
   height: 32px;
   border: 1px solid #dadcdf;
   border-radius: 4px;
+  text-align: center;
 
   font-family: Arial;
   font-size: 15px;
@@ -849,6 +858,7 @@ const PushAuto = ({
   onMinus,
   onPlus,
   countDays,
+  setCountDays,
   quantity,
   setQuantity,
   upQuantity,
@@ -873,6 +883,12 @@ const PushAuto = ({
     return () => clearTimeout(timeout);
   }, [showTooltip]);
 
+  useEffect(() => {
+    if (countDays > option.max_up_days) {
+      setCountDays(option.max_up_days);
+    }
+  }, [countDays]);
+
   const onSelected = item => {
     setQuantity(item);
 
@@ -893,6 +909,10 @@ const PushAuto = ({
 
   const handleOpenPriceTable = () => {
     setOpenPriceTable(true);
+  };
+
+  const handleChangeDays = e => {
+    setCountDays(numberOnly(e.target.value));
   };
 
   return (
@@ -965,9 +985,13 @@ const PushAuto = ({
             />
           )}
 
-          <NumberWrapper>{countDays}</NumberWrapper>
+          <NumberWrapper
+            value={countDays}
+            onChange={handleChangeDays}
+            maxLength={3}
+          />
 
-          {countDays === option.max_up_days ? (
+          {countDays >= option.max_up_days ? (
             <TooltipWrapper onClick={onShowTooltip}>
               <img
                 src="/icons/plus-disable.png"
@@ -1021,7 +1045,7 @@ const PushAuto = ({
         <PushClassifiedWrapper>
           {upTimes.length > 0 && (
             <>
-              {upTimes.length > 1 ? (
+              {upTimes.length > 1 || quantity > 1 ? (
                 <>
                   <li>
                     Lần đẩy tin đầu tiên vào{' '}

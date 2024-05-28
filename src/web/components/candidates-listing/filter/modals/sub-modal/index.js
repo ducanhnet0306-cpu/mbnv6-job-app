@@ -91,7 +91,9 @@ export const CandidatesSubFilter = ({
   titleAll = 'Tất cả',
   typeInput = 'tick',
   jobConfig,
-  control
+  control,
+  isAll,
+  setIsAll
 }) => {
   const {
     state: {
@@ -111,6 +113,7 @@ export const CandidatesSubFilter = ({
   const [hasSearch, setHasSearch] = useState(false);
   const [valueInput, setValueInput] = useState('');
   const [isAllJobType, setIsAllJobType] = useState(false);
+  const [jobTypes, setJobTypes] = useState([]);
 
   //** Effects */
   useEffect(() => {
@@ -130,7 +133,9 @@ export const CandidatesSubFilter = ({
           const optionsGroupBy = {};
 
           jobConfig.job_type_groups.forEach(item => {
-            optionsGroupBy[item.id] = options.filter(o => o.code === item.code);
+            optionsGroupBy[+item.id] = options.filter(
+              o => o.code === item.code
+            );
           });
 
           setOptionsJobType(optionsGroupBy);
@@ -138,6 +143,25 @@ export const CandidatesSubFilter = ({
       }
     }
   }, [itemActive, jobFilterConfig]);
+
+  //If isAll = true, active option 'Tất cả' of job types filter
+  useEffect(() => {
+    if (active && isAll) {
+      setIsAllJobType(true);
+    }
+  }, [active, isAll]);
+
+  useEffect(() => {
+    if (formJobTypeGroups && Object.keys(optionsJobType).length > 0) {
+      if (formJobTypeGroups.length === Object.keys(optionsJobType).length) {
+        setValue('job_types_group', []);
+
+        setIsAllJobType(true);
+        setIsAll(true);
+        setValue(itemActive.name, 0);
+      }
+    }
+  }, [formJobTypeGroups, optionsJobType]);
 
   //** Functions */
   const onCloseModal = () => {
@@ -181,6 +205,8 @@ export const CandidatesSubFilter = ({
   const onClickJobType = (option, idGroup) => {
     // TODO: Multiple values.
     if (itemActive.multiple) {
+      setIsAll(false);
+
       if (!Array.isArray(formValue)) {
         formValue = [formValue];
       }
@@ -192,6 +218,7 @@ export const CandidatesSubFilter = ({
         newValues = [...formValue, option.id];
       }
       setValue(itemActive.name, newValues);
+      setJobTypes(newValues);
 
       // Case chọn hết tất của child từ sẽ tự động active parent
       let idAllGroup = [...formJobTypeGroups];
@@ -203,6 +230,7 @@ export const CandidatesSubFilter = ({
       const set = new Set(selectedItemInGroup);
 
       const c = selectedItem.filter(i => set.has(i));
+
       if (c.length === selectedItemInGroup.length) {
         idAllGroup = [...idAllGroup, idGroup];
         setValue('job_types_group', idAllGroup);
@@ -221,6 +249,7 @@ export const CandidatesSubFilter = ({
 
   const onClickJobTypeAll = () => {
     setIsAllJobType(!isAllJobType);
+    setIsAll(!isAllJobType);
     setValue(itemActive.name, 0);
     setValue('job_types_group', []);
   };
@@ -237,9 +266,9 @@ export const CandidatesSubFilter = ({
       newValues = [...formJobTypeGroups, id];
     }
 
-    setValue('job_types_group', newValues);
-
     let childIdsArr = [];
+
+    setValue('job_types_group', newValues);
 
     if (newValues.length > 0) {
       newValues.forEach(n =>
@@ -251,7 +280,7 @@ export const CandidatesSubFilter = ({
       );
     }
 
-    setValue(itemActive.name, childIdsArr);
+    setValue(itemActive.name, [...jobTypes, ...childIdsArr]);
   };
 
   const isActive = option => {
