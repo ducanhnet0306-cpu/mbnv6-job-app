@@ -65,6 +65,7 @@ const ModalCandidatesFilter = props => {
         <CandidatesSubFilter
           {...props}
           itemActive={itemActive}
+          active={activeOption}
           setActive={setActiveOption}
           typeInput={itemActive.typeInput}
         />

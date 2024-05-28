@@ -222,11 +222,13 @@ export const ModalDistricts = props => {
     if (e.target.value) {
       setIsShowAll(false);
     } else {
+      setListing(districts);
       setIsShowAll(true);
+      return;
     }
 
     const keyword = removeAccents(e.target.value);
-    let newListing = listing.filter(ele => {
+    let newListing = districts.filter(ele => {
       const name = removeAccents(ele.name);
       return name.includes(keyword);
     });
