@@ -148,6 +148,18 @@ export const CandidatesSubFilter = ({
     }
   }, [active, isAll]);
 
+  useEffect(() => {
+    if (formJobTypeGroups) {
+      if (formJobTypeGroups.length === Object.keys(optionsJobType).length) {
+        setValue('job_types_group', []);
+
+        setIsAllJobType(true);
+        setIsAll(true);
+        setValue(itemActive.name, 0);
+      }
+    }
+  }, [formJobTypeGroups]);
+
   //** Functions */
   const onCloseModal = () => {
     setActive(false);
@@ -249,27 +261,19 @@ export const CandidatesSubFilter = ({
 
     let childIdsArr = [];
 
-    if (newValues.length === Object.keys(optionsJobType).length) {
-      setValue('job_types_group', []);
+    setValue('job_types_group', newValues);
 
-      setIsAllJobType(true);
-      setIsAll(true);
-      setValue(itemActive.name, 0);
-    } else {
-      setValue('job_types_group', newValues);
-
-      if (newValues.length > 0) {
-        newValues.forEach(n =>
-          Object.entries(optionsJobType).map(([key, value]) => {
-            if (n == key) {
-              value.forEach(item => childIdsArr.push(item.id));
-            }
-          })
-        );
-      }
-
-      setValue(itemActive.name, childIdsArr);
+    if (newValues.length > 0) {
+      newValues.forEach(n =>
+        Object.entries(optionsJobType).map(([key, value]) => {
+          if (n == key) {
+            value.forEach(item => childIdsArr.push(item.id));
+          }
+        })
+      );
     }
+
+    setValue(itemActive.name, childIdsArr);
   };
 
   const isActive = option => {
@@ -299,8 +303,6 @@ export const CandidatesSubFilter = ({
 
     return formJobTypeGroups?.includes(id);
   };
-
-  console.log('optionsJobType: ', optionsJobType);
 
   const onRenderTypeInput = type => {
     switch (type) {
