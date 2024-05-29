@@ -113,6 +113,10 @@ export const CandidatesSubFilter = ({
   const [hasSearch, setHasSearch] = useState(false);
   const [valueInput, setValueInput] = useState('');
   const [isAllJobType, setIsAllJobType] = useState(false);
+  // State này để lưu giá trị tạm thời của từng job type
+  // khi ấn btn 'Áp dụng' mới lưu vào useForm
+  let [jobTypes, setJobTypes] = useState(formValue);
+  let [jobTypeGroup, setJobTypeGroup] = useState(formJobTypeGroups);
 
   //** Effects */
   useEffect(() => {
@@ -150,17 +154,17 @@ export const CandidatesSubFilter = ({
     }
   }, [active, isAll]);
 
+  //If choose all group -> active 'Tất cả' of job types filter
   useEffect(() => {
-    if (formJobTypeGroups && Object.keys(optionsJobType).length > 0) {
-      if (formJobTypeGroups.length === Object.keys(optionsJobType).length) {
-        setValue('job_types_group', []);
-
+    if (jobTypeGroup && Object.keys(optionsJobType).length > 0) {
+      if (jobTypeGroup.length === Object.keys(optionsJobType).length) {
         setIsAllJobType(true);
         setIsAll(true);
-        setValue(itemActive.name, 0);
+        setJobTypes([]);
+        setJobTypeGroup([]);
       }
     }
-  }, [formJobTypeGroups, optionsJobType]);
+  }, [jobTypeGroup, optionsJobType]);
 
   //** Functions */
   const onCloseModal = () => {
@@ -206,17 +210,17 @@ export const CandidatesSubFilter = ({
     if (itemActive.multiple) {
       setIsAll(false);
 
-      if (!Array.isArray(formValue)) {
-        formValue = [formValue];
+      if (!Array.isArray(jobTypes)) {
+        jobTypes = [jobTypes];
       }
 
       let newValues = [];
-      if (formValue.includes(option.id)) {
-        newValues = formValue.filter(i => i !== option.id);
+      if (jobTypes.includes(option.id)) {
+        newValues = jobTypes.filter(i => i !== option.id);
       } else {
-        newValues = [...formValue, option.id];
+        newValues = [...jobTypes, option.id];
       }
-      setValue(itemActive.name, newValues);
+      setJobTypes(newValues);
 
       // Case chọn hết tất của child từ sẽ tự động active parent
       let idAllGroup = [...formJobTypeGroups];
@@ -231,7 +235,7 @@ export const CandidatesSubFilter = ({
 
       if (c.length === selectedItemInGroup.length) {
         idAllGroup = [...idAllGroup, idGroup];
-        setValue('job_types_group', idAllGroup);
+        setJobTypeGroup(idAllGroup);
       }
     }
     clearErrors(itemActive.name);
@@ -247,26 +251,25 @@ export const CandidatesSubFilter = ({
 
   const onClickJobTypeAll = () => {
     setIsAllJobType(!isAllJobType);
-    setIsAll(!isAllJobType);
-    setValue(itemActive.name, 0);
-    setValue('job_types_group', []);
+    setJobTypes(0);
+    setJobTypeGroup([]);
   };
 
   const onClickJobTypeAllGroup = id => {
-    if (!Array.isArray(formJobTypeGroups)) {
-      formJobTypeGroups = [formJobTypeGroups];
+    if (!Array.isArray(jobTypeGroup)) {
+      jobTypeGroup = [jobTypeGroup];
     }
 
     let newValues = [];
-    if (formJobTypeGroups.includes(id)) {
-      newValues = formJobTypeGroups.filter(i => i !== id);
+    if (jobTypeGroup.includes(id)) {
+      newValues = jobTypeGroup.filter(i => i !== id);
     } else {
-      newValues = [...formJobTypeGroups, id];
+      newValues = [...jobTypeGroup, id];
     }
 
-    let childIdsArr = [...formValue];
+    setJobTypeGroup(newValues);
 
-    setValue('job_types_group', newValues);
+    let childIdsArr = [...jobTypes];
 
     if (newValues.length > 0) {
       newValues.forEach(n =>
@@ -278,7 +281,16 @@ export const CandidatesSubFilter = ({
       );
     }
 
-    setValue(itemActive.name, childIdsArr);
+    // Khi uncheck parent -> uncheck tất cả child của parent
+    if (!newValues.includes(id)) {
+      optionsJobType[id]?.forEach(item => {
+        if (childIdsArr.includes(item.id)) {
+          childIdsArr = childIdsArr.filter(c => c != item.id);
+        }
+      });
+    }
+
+    setJobTypes(childIdsArr);
   };
 
   const isActive = option => {
@@ -297,16 +309,28 @@ export const CandidatesSubFilter = ({
     }
   };
 
+  const isActiveMulti = option => {
+    if (jobTypes == 0) {
+      jobTypes = [];
+    }
+
+    if (!Array.isArray(jobTypes)) {
+      jobTypes = [jobTypes];
+    }
+
+    return jobTypes?.includes(option.id);
+  };
+
   const isActiveGroup = id => {
-    if (formJobTypeGroups == 0) {
-      formJobTypeGroups = [];
+    if (jobTypeGroup == 0) {
+      jobTypeGroup = [];
     }
 
-    if (!Array.isArray(formJobTypeGroups)) {
-      formJobTypeGroups = [formJobTypeGroups];
+    if (!Array.isArray(jobTypeGroup)) {
+      jobTypeGroup = [jobTypeGroup];
     }
 
-    return formJobTypeGroups?.includes(id);
+    return jobTypeGroup?.includes(id);
   };
 
   const onRenderTypeInput = type => {
@@ -345,7 +369,7 @@ export const CandidatesSubFilter = ({
           <RenderTypeCheckbox
             onClickJobTypeAll={onClickJobTypeAll}
             isAllJobType={isAllJobType}
-            isActive={isActive}
+            isActive={isActiveMulti}
             isActiveGroup={isActiveGroup}
             titleAll={titleAll}
             optionsJobType={optionsJobType}
@@ -361,7 +385,9 @@ export const CandidatesSubFilter = ({
   };
 
   const onReset = () => {
-    reset({ ...params, job_types: [], job_types_group: [] });
+    // reset({ ...params, job_types: [], job_types_group: [] });
+    setJobTypes([]);
+    setJobTypeGroup([]);
 
     if (isAllJobType) {
       setIsAllJobType(false);
@@ -370,12 +396,20 @@ export const CandidatesSubFilter = ({
 
   const onSubmit = () => {
     if (itemActive.multiple) {
-      setValue(itemActive.name, formValue);
+      setValue(itemActive.name, jobTypes);
+      setValue('job_types_group', jobTypeGroup);
+      setIsAll(!isAllJobType);
+      if (isAllJobType) {
+        setIsAll(isAllJobType);
+      } else {
+        setIsAll(false);
+      }
+
       if (isMain) {
         setParams({
           ...params,
-          [itemActive.name]: formValue,
-          job_types_group: formJobTypeGroups
+          [itemActive.name]: jobTypes,
+          job_types_group: jobTypeGroup
         });
       }
 
