@@ -299,21 +299,23 @@ const CandidatesFilter = props => {
         />
       )}
 
-      <ModalCandidateLocation
-        isActive={activeLocation}
-        setIsActive={setActiveLocation}
-        params={params}
-        setParams={setParams}
-        citiesConfig={citiesConfig}
-        item={itemLocation}
-        setValueInputLocation={setValueInputLocation}
-        handleSubmit={handleSubmit}
-        setValue={setValue}
-        register={register}
-        reset={reset}
-        watch={watch}
-        control={control}
-      />
+      {activeLocation && (
+        <ModalCandidateLocation
+          isActive={activeLocation}
+          setIsActive={setActiveLocation}
+          params={params}
+          setParams={setParams}
+          citiesConfig={citiesConfig}
+          item={itemLocation}
+          setValueInputLocation={setValueInputLocation}
+          handleSubmit={handleSubmit}
+          setValue={setValue}
+          register={register}
+          reset={reset}
+          watch={watch}
+          control={control}
+        />
+      )}
 
       {activeSubModal && (
         <CandidatesSubFilter

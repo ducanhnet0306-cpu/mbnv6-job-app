@@ -31,7 +31,7 @@ const ModalCandidateLocation = props => {
   const [isOpenCitiesModal, setIsOpenCitiesModal] = useState();
   const [isOpenDistrictsModal, setIsOpenDistrictsModal] = useState();
   const [cities, setCities] = useState();
-  const [districts, setDistricts] = useState();
+  const [districts, setDistricts] = useState([]);
 
   let city = [];
 
@@ -49,6 +49,10 @@ const ModalCandidateLocation = props => {
 
   useEffect(() => {
     if (isActive) {
+      if (!Array.isArray(params.district_id)) {
+        params.district_id = [params.district_id];
+      }
+
       if (params.city_id == citiesConfig[params.city_id].id) {
         setInputCity(citiesConfig[params.city_id]?.name);
       }
@@ -62,7 +66,7 @@ const ModalCandidateLocation = props => {
         setInputDistrict(valuesDistrict.join(', '));
       }
 
-      if (params.city_id && params.district_id.length === 0) {
+      if (params.district_id.length === 0 || params.district_id === 0) {
         setInputDistrict('');
       }
     }
@@ -73,7 +77,7 @@ const ModalCandidateLocation = props => {
       parseNumbers: true
     });
 
-    if (district_id === 0) {
+    if (district_id === 0 || district_id === undefined) {
       district_id = [];
     }
 
@@ -84,12 +88,12 @@ const ModalCandidateLocation = props => {
     if (city_id == 0) {
       setValueInputLocation('');
       setValue('city_id', 0);
-      setValue('district_id', '');
+      setValue('district_id', []);
     } else if (city_id && district_id.length === 0) {
       setValueInputLocation(citiesConfig[city_id]?.name);
       setValue('city_id', city_id);
-      setValue('district_id', '');
-    } else if (city_id && district_id) {
+      setValue('district_id', []);
+    } else if (city_id && district_id.length > 0) {
       const valuesDistrict = district_id.map(v => citiesConfig[v]?.name) || [];
       setValueInputLocation(valuesDistrict.join(', '));
       setValue('city_id', city_id);
@@ -101,12 +105,7 @@ const ModalCandidateLocation = props => {
   const onReset = () => {
     setInputCity('');
     setInputDistrict('');
-    reset({ ...params, city_id: 0, district_id: 0 });
-  };
-
-  const onResetDistrict = () => {
-    setInputDistrict('');
-    reset({ ...params, district_id: 0 });
+    reset({ ...params, city_id: 0, district_id: [] });
   };
 
   const renderFooter = () => (
@@ -118,23 +117,6 @@ const ModalCandidateLocation = props => {
     </>
   );
 
-  const handleSubmitDistrict = () => {
-    if (Array.isArray(watch('district_id'))) {
-      const values = watch('district_id').map(v => citiesConfig[v]?.name) || [];
-      setInputDistrict(values.join(', '));
-    } else {
-      setInputDistrict('');
-    }
-
-    setIsOpenDistrictsModal(false);
-  };
-
-  const renderFooterDistrict = () => (
-    <>
-      <BtnReset onClick={onResetDistrict}>Đặt lại</BtnReset>
-      <BtnSubmit onClick={handleSubmitDistrict}>Áp dụng</BtnSubmit>
-    </>
-  );
   return (
     <>
       <Popup
@@ -180,26 +162,17 @@ const ModalCandidateLocation = props => {
         }
       />
 
-      <Popup
-        open={isOpenDistrictsModal}
-        scrollBody
-        onClose={() => setIsOpenDistrictsModal(false)}
-        type={isMobile ? PopupType.subModal : PopupType.center}
-        height={isMobile ? '100%' : '663px'}
-        headerConfig={{ title: 'Quận huyện' }}
-        footer={renderFooterDistrict()}
-        isSubModal
-        body={
-          <ModalDistricts
-            {...props}
-            isActive={isOpenDistrictsModal}
-            setActive={setIsOpenDistrictsModal}
-            setValueDistrict={setInputDistrict}
-            districts={districts}
-            citiesConfig={citiesConfig}
-          />
-        }
-      />
+      {isOpenDistrictsModal && (
+        <ModalDistricts
+          {...props}
+          isActive={isOpenDistrictsModal}
+          setActive={setIsOpenDistrictsModal}
+          setValueDistrict={setInputDistrict}
+          districts={districts}
+          citiesConfig={citiesConfig}
+          isMobile={isMobile}
+        />
+      )}
     </>
   );
 };

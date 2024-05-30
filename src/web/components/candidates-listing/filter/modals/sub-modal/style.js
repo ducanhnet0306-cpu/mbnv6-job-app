@@ -1,4 +1,6 @@
-import { LineHR } from '@/components/common';
+import { LineHR, PopupType } from '@/components/common';
+import Popup from '@/components/common/popup';
+import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
 import { removeAccents } from '@/utils/common';
 import queryString from 'query-string';
 import { Fragment, useEffect, useState } from 'react';
@@ -114,6 +116,7 @@ export const ModalCities = props => {
   } = props;
 
   const [listing, setListing] = useState(cities);
+  const [cityActive, setCityActive] = useState(params.city_id);
 
   useEffect(() => {
     if (cities) {
@@ -138,15 +141,16 @@ export const ModalCities = props => {
       setValueCity(item.name);
     }
 
-    const districts = [];
+    const districtsFollowCity = [];
     const districtIds = citiesConfig[item.id]?.childs || [];
     districtIds.forEach(districtId => {
-      districts.push(citiesConfig[districtId]);
+      districtsFollowCity.push(citiesConfig[districtId]);
     });
-    setDistricts(districts);
+    setDistricts(districtsFollowCity);
     setValueDistrict('');
     setValue('city_id', item.id);
-    setValue('district_id', 0);
+    setCityActive(item.id);
+    setValue('district_id', []);
     setActive(false);
   };
 
@@ -161,13 +165,11 @@ export const ModalCities = props => {
         {listing?.map(item => (
           <Fragment key={item.id}>
             <ImageWrapper onClick={() => handleClick(item)}>
-              <Content className={watch('city_id') == item.id && 'active'}>
+              <Content className={cityActive == item.id && 'active'}>
                 {item.name}
               </Content>
 
-              <ImageTickBlue
-                className={watch('city_id') == item.id && 'active'}
-              />
+              <ImageTickBlue className={cityActive == item.id && 'active'} />
             </ImageWrapper>
 
             <LineHR />
@@ -188,14 +190,17 @@ export const ModalDistricts = props => {
     params,
     watch,
     citiesConfig,
-    control
+    control,
+    isMobile,
+    reset
   } = props;
+
+  let formValue = useWatch({ name: 'district_id', control }) || [];
 
   const [listing, setListing] = useState(districts);
   const [isShowAll, setIsShowAll] = useState(true);
   const [isAll, setIsAll] = useState(false);
-
-  let formValue = useWatch({ name: 'district_id', control }) || [];
+  let [districtIds, setDistrictIds] = useState(formValue);
 
   useEffect(() => {
     if (districts) {
@@ -207,7 +212,7 @@ export const ModalDistricts = props => {
     const { city_id } = queryString.parse(location.hash, {
       parseNumbers: true
     });
-    if (city_id) {
+    if (city_id == watch('city_id')) {
       const districts = [];
       const districtIds = citiesConfig[city_id]?.childs || [];
       districtIds.forEach(districtId => {
@@ -237,10 +242,10 @@ export const ModalDistricts = props => {
   };
 
   const handleClick = item => {
-    if (!Array.isArray(formValue)) {
-      formValue = [formValue];
+    if (!Array.isArray(districtIds)) {
+      districtIds = [districtIds];
     }
-    let newValues = [...formValue];
+    let newValues = [...districtIds];
 
     if (newValues.includes(item.id)) {
       newValues = newValues.filter(i => i !== item.id);
@@ -248,63 +253,104 @@ export const ModalDistricts = props => {
       newValues = [...newValues, item.id];
     }
 
-    setValue('district_id', newValues);
+    setDistrictIds(newValues);
   };
 
   const onClickAll = () => {
     setIsAll(!isAll);
-    setValue('district_id', 0);
+    setDistrictIds([]);
   };
 
   const getIsActiveDistrict = id => {
-    if (!Array.isArray(formValue)) {
-      formValue = [formValue];
+    if (!Array.isArray(districtIds)) {
+      districtIds = [districtIds];
     }
 
-    return formValue.includes(id);
+    return districtIds.includes(id);
   };
 
-  return (
+  const onResetDistrict = () => {
+    setValueDistrict('');
+    setDistrictIds([]);
+
+    if (isAll) {
+      setIsAll(false);
+    }
+  };
+
+  const handleSubmitDistrict = () => {
+    if (Array.isArray(districtIds)) {
+      const values = districtIds.map(v => citiesConfig[v]?.name) || [];
+      setValueDistrict(values.join(', '));
+    } else {
+      setValueDistrict('');
+    }
+
+    setValue('district_id', districtIds);
+    setActive(false);
+  };
+
+  const renderFooterDistrict = () => (
     <>
-      <ModalContent>
-        <InputWrapper>
-          <ButtonSearch type="button" />
-          <Input placeholder={`Nhập để tìm quận huyện`} onChange={search} />
-        </InputWrapper>
-
-        {isShowAll && (
-          <>
-            <ImageWrapper onClick={onClickAll} className={!isAll && 'disabled'}>
-              <IconActive isActive={isAll} />
-              <Content>Tất cả Quận/Huyện</Content>
-            </ImageWrapper>
-
-            <LineHR />
-          </>
-        )}
-
-        {listing?.map(item => (
-          <Fragment key={item.id}>
-            <ImageWrapper
-              onClick={() => handleClick(item)}
-              className={
-                getIsActiveDistrict(item.id) ? 'activated' : 'disabled'
-              }
-              isAll={isAll}
-            >
-              <IconActive
-                isActive={getIsActiveDistrict(item.id)}
-                isAll={isAll}
-              />
-
-              <Content>{item.name}</Content>
-            </ImageWrapper>
-
-            <LineHR />
-          </Fragment>
-        ))}
-      </ModalContent>
+      <BtnReset onClick={onResetDistrict}>Đặt lại</BtnReset>
+      <BtnSubmit onClick={handleSubmitDistrict}>Áp dụng</BtnSubmit>
     </>
+  );
+
+  return (
+    <Popup
+      open={isActive}
+      scrollBody
+      onClose={() => setActive(false)}
+      type={isMobile ? PopupType.subModal : PopupType.center}
+      height={isMobile ? '100%' : '663px'}
+      headerConfig={{ title: 'Quận huyện' }}
+      footer={renderFooterDistrict()}
+      isSubModal
+      body={
+        <ModalContent>
+          <InputWrapper>
+            <ButtonSearch type="button" />
+            <Input placeholder={`Nhập để tìm quận huyện`} onChange={search} />
+          </InputWrapper>
+
+          {isShowAll && (
+            <>
+              <ImageWrapper
+                onClick={onClickAll}
+                className={!isAll && 'disabled'}
+              >
+                <IconActive isActive={isAll} />
+                <Content>Tất cả Quận/Huyện</Content>
+              </ImageWrapper>
+
+              <LineHR />
+            </>
+          )}
+
+          {listing?.map(item => (
+            <Fragment key={item.id}>
+              <ImageWrapper
+                onClick={() => handleClick(item)}
+                className={
+                  getIsActiveDistrict(item.id) ? 'activated' : 'disabled'
+                }
+                isAll={isAll}
+              >
+                <IconActive
+                  isActive={getIsActiveDistrict(item.id)}
+                  isAll={isAll}
+                />
+
+                <Content>{item.name}</Content>
+              </ImageWrapper>
+
+              <LineHR />
+            </Fragment>
+          ))}
+        </ModalContent>
+      }
+    />
   );
 };
 

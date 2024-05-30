@@ -223,7 +223,7 @@ export const CandidatesSubFilter = ({
       setJobTypes(newValues);
 
       // Case chọn hết tất của child từ sẽ tự động active parent
-      let idAllGroup = [...formJobTypeGroups];
+      let idAllGroup = [...jobTypeGroup];
       let selectedItemInGroup = [];
       let selectedItem = [...newValues];
 
@@ -385,7 +385,6 @@ export const CandidatesSubFilter = ({
   };
 
   const onReset = () => {
-    // reset({ ...params, job_types: [], job_types_group: [] });
     setJobTypes([]);
     setJobTypeGroup([]);
 
