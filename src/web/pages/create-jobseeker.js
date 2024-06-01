@@ -1,6 +1,6 @@
 import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
-import CreateJobseekerStep from '@/components/create-jobseeker';
+import CreateJobseekerStepAI from '@/components/create-jobseeker/create-ai';
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,
@@ -59,7 +59,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
           <PageLoader />
         </Container>
       ) : (
-        <CreateJobseekerStep
+        <CreateJobseekerStepAI
           jobConfig={jobConfig}
           citiesConfig={citiesConfig}
           seo={seo}

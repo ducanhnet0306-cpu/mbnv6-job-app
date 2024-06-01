@@ -14,6 +14,8 @@ import { toast } from 'react-toastify';
 import { bodyOverflow } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
 import WarningInvalidInfoModal from '../post-detail/warning-invalid-info-modal';
+import { JobApplyInfoAI } from './info-ai';
+import { Constant } from '@/resources';
 
 const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const {
@@ -33,6 +35,9 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const [jobseeker, setJobseeker] = useState(null);
   const [loading, setLoading] = useState(false);
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
+  const [jobseekerStatus, setJobseekerStatus] = useState(
+    Constant.status_cv.new
+  );
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -85,10 +90,13 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       classified_id: detail.id
     });
     if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+      console.log('jobseekerStatus >>>', jobseekerStatus);
       // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
-      if (jobseeker) {
+      // Bổ sung thêm file check hiện form sau khi xác thực số điện thoại
+      if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
         setOpenApplyExistInfo(true);
         setOpenApply(false);
+        setJobseekerStatus(Constant.status_cv.old);
       } else {
         setOpenApply(true);
       }
@@ -191,16 +199,20 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   return (
     <>
       {openApply && (
-        <JobApplyInfo
+        <JobApplyInfoAI
           onClose={() => setActive(false)}
           successCallback={successCallback}
           detail={detail}
           jobConfig={jobConfig}
           setDataAddPassword={setDataPassword}
-          self={self}
           dispatch={dispatch}
           filterConfig={filterConfig}
           pushApplySuccessGA={pushApplySuccessGA}
+          citiesConfig={citiesConfig}
+          setJobseekerStatus={setJobseekerStatus}
+          onApplyExistInfo={data => {
+            onApplyJob(data);
+          }}
         />
       )}
 
