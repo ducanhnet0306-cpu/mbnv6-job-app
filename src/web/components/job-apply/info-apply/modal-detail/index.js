@@ -1,22 +1,18 @@
-import { useRef, useState } from 'react';
 import {
   ButtonWrapper,
   CandidateContent,
   LeftColumn,
-  Loading,
   RightColumn
 } from './style';
 import { Constant } from '@/resources';
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
-import { getCoverBackgroundColor } from '@/utils/common';
 
 const ModalDetailAI = ({
   detail,
   citiesConfig,
   jobConfig,
   onClose,
-  totalView,
   values,
   statusCV,
   setValue,
@@ -26,27 +22,16 @@ const ModalDetailAI = ({
   errors,
   onApplyExistInfo,
   onApplyJobWithData,
-  dataAI
+  dataAI,
+  onCreateExistJobseeker
 }) => {
-  const [scrollOver, setScrollOver] = useState(false);
-
-  const pinnedRef = useRef();
-
-  const onScroll = event => {
-    const pinnedOffset = pinnedRef.current?.offsetTop;
-    if (event.target.scrollTop > pinnedOffset) {
-      setScrollOver(true);
-    } else {
-      setScrollOver(false);
-    }
-  };
-
   const renderFooter = () => (
     <>
       <ButtonWrapper>
         <Button variant={ButtonVariant.outline} onClick={onClose}>
           <span>
-            {Constant.status_cv.old === statusCV
+            {Constant.status_cv.old === statusCV ||
+            Constant.status_cv.old_for_create == statusCV
               ? ' Vẫn tạo CV mới'
               : 'Làm lại CV khác'}
           </span>
@@ -56,10 +41,17 @@ const ModalDetailAI = ({
           <Button variant={ButtonVariant.solidGreen} onClick={onApplyExistInfo}>
             Ứng tuyển CV cũ
           </Button>
+        ) : Constant.status_cv.old_for_create == statusCV ? (
+          <Button
+            variant={ButtonVariant.solidGreen}
+            onClick={onCreateExistJobseeker}
+          >
+            <span>Gửi hồ sơ cũ</span>
+          </Button>
         ) : (
           <Button
             variant={ButtonVariant.solidGreen}
-            onClick={() => onApplyJobWithData(values)}
+            onClick={onApplyJobWithData}
           >
             <img src="/icons/apply.svg" alt="apply" />
             <span>Ứng tuyển ngay</span>
@@ -88,14 +80,7 @@ const ModalDetailAI = ({
         body={
           <>
             <CandidateContent>
-              <LeftColumn
-                detail={values}
-                totalView={totalView}
-                bgColor={getCoverBackgroundColor(detail.user_id)}
-                citiesConfig={citiesConfig}
-                pinnedRef={pinnedRef}
-                post={detail}
-              />
+              <LeftColumn detail={values} citiesConfig={citiesConfig} />
 
               <RightColumn
                 detail={values}

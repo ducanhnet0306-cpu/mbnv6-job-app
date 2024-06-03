@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
 import { useForm } from 'react-hook-form';
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
@@ -19,54 +18,15 @@ import { VerifiedOTPModal } from './sub-modal/verified-otp';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useAppContext } from '@/context';
-
-const ModalInputWrapper = styled.div`
-  padding: 24px 16px;
-  position: relative;
-`;
-
-export const BlockDetail = styled.div`
-  .label {
-    color: #000;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 150%;
-    margin-bottom: 16px;
-  }
-`;
-
-const Stack = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-`;
-
-const MessageWrapper = styled.div`
-  p {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #ffffff;
-  }
-  span {
-    font-weight: 700;
-  }
-`;
-
-const WrapperStack = styled(Stack)`
-  gap: 24px;
-`;
-const WrapperItem = styled(Stack)`
-  gap: 16px;
-  .content-item {
-    > h3 {
-      span {
-        color: red;
-        margin-left: 2px;
-      }
-    }
-  }
-`;
+import {
+  BlockDetail,
+  MessageWrapper,
+  ModalInputWrapper,
+  Stack,
+  WrapperItem,
+  WrapperStack
+} from './style';
+import { userAction } from '@/context/actions/user-action';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -104,15 +64,21 @@ const JobApplyInfoAI = props => {
   const [openDetail, setOpenDetail] = useState(false);
   const [dataModalDetail, setDataModalDetail] = useState({});
   const [statusCV, setStatusCV] = useState('');
+
   const [isCandidate, setIsCandidate] = useState(false);
   const [captcha, setCaptcha] = useState('');
   const [triggerCaptcha, setTriggerCaptcha] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
   const [disableButton, setDisableButton] = useState(false);
+
   const [dataAI, setDataAI] = useState('');
+
+  const [verified, setVerified] = useState(false);
+  const [jobseeker, setJobseeker] = useState(null);
+
   const {
     state: {
-      user: { self, authorized, jobseeker }
+      user: { self, authorized }
     }
   } = useAppContext();
 
@@ -154,31 +120,24 @@ const JobApplyInfoAI = props => {
     if (isAuthorized()) {
       setLoading(true);
 
-      // const res = await aIServices.getProfileSuggestions(data);
-      // if (res.success) {
-      //   let values = { ...data };
-      //   let about = res.data;
-      //   setValue('about', about);
-      //   values = { ...values, about };
-      //   setDataModalDetail(values);
-      //   setStatusCV(Constant.status_cv.new);
+      const res = await aIServices.getProfileSuggestions(data);
 
-      //   setOpenDetail(true);
-      // } else {
-      //   toast.error(res.error.message);
-      // }
+      setTimeout(() => {
+        if (res.success) {
+          let values = { ...data };
+          let about = res.data;
+          setValue('about', about);
+          values = { ...values, about };
+          setDataAI(about);
+          setDataModalDetail(values);
+          setStatusCV(Constant.status_cv.new);
 
-      let values = { ...data };
-      let about = 'Mô tả âI';
-      setValue('about', about);
-      values = { ...values, about };
-      setDataAI(about);
-      setDataModalDetail(values);
-      setStatusCV(Constant.status_cv.new);
-
-      setOpenDetail(true);
-
-      setLoading(false);
+          setOpenDetail(true);
+        } else {
+          toast.error(res.error.message);
+        }
+        setLoading(false);
+      }, 3000);
     }
   };
 
@@ -195,18 +154,25 @@ const JobApplyInfoAI = props => {
     }
   };
 
-  const onCloseDetail = () => setOpenDetail(false);
+  const onCloseDetail = () => {
+    setOpenDetail(false);
+    setStatusCV(Constant.status_cv.new);
+  };
 
   const aboutItem = applyJobConfigAI.find(i => i.id === 104)?.items[0];
 
   const isAuthorized = () => {
-    if (!authorized) {
-      setError('phone', {
-        type: 'custom',
-        message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
-      });
+    if (statusCV === Constant.status_cv.old) {
+      return true;
+    } else {
+      if (!authorized) {
+        setError('phone', {
+          type: 'custom',
+          message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
+        });
+      }
+      return authorized;
     }
-    return authorized;
   };
 
   const onApplyJobWithData = async data => {
@@ -247,18 +213,8 @@ const JobApplyInfoAI = props => {
      * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
      */
     if (resp.success) {
-      if (self) {
-        // Chưa có sđt (oauth) + input.phone chưa tồn tại -> thêm sđt.
-        if (!self.phone && !resp.data) {
-          sendOtp(phone, resp.data);
-          setIsCandidate(resp.data);
-        } else {
-          getSelf();
-        }
-      } else {
-        sendOtp(phone, resp.data);
-        setIsCandidate(resp.data);
-      }
+      sendOtp(phone, resp.data);
+      setIsCandidate(resp.data);
     }
     setDisableButton(false);
   };
@@ -278,13 +234,6 @@ const JobApplyInfoAI = props => {
       toast.error(resp.error.message);
     }
     setDisableButton(false);
-  };
-
-  const getSelf = async () => {
-    const resp = await userServices.getSelf();
-    if (resp.success) {
-      dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
-    }
   };
 
   return (
@@ -336,6 +285,9 @@ const JobApplyInfoAI = props => {
                                 setError={setError}
                                 onCheckPhone={onCheckPhone}
                                 disableButton={disableButton}
+                                verified={verified}
+                                setVerified={setVerified}
+                                jobseeker={jobseeker}
                               />
                             ))}
                           </Stack>
@@ -410,6 +362,9 @@ const JobApplyInfoAI = props => {
           setTriggerCaptcha={setTriggerCaptcha}
           captcha={captcha}
           setJobseekerStatus={setJobseekerStatus}
+          setOpenOTP={setOpenOTP}
+          setVerified={setVerified}
+          setJobseeker={setJobseeker}
         />
       )}
 
@@ -426,9 +381,11 @@ const JobApplyInfoAI = props => {
           item={aboutItem}
           errors={errors}
           control={control}
-          onApplyExistInfo={onApplyExistInfo}
+          onApplyExistInfo={() => {
+            setOpenDetail(false), onApplyExistInfo(jobseeker);
+          }}
           onApplyJobWithData={() => {
-            setOpenDetail(false), onApplyJobWithData;
+            setOpenDetail(false), onApplyJobWithData(getValues());
           }}
           dataAI={dataAI}
         />

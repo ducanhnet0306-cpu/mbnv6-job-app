@@ -13,6 +13,7 @@ import { commonValidations } from '@/utils/validation';
 import { Controller } from 'react-hook-form';
 import { Constant } from '@/resources';
 import { getErrorsInputGroup } from '@/utils/common';
+import { device } from '@/styles/break-points';
 
 const TextAreaWrapper = styled(StyledInput)`
   textarea {
@@ -47,12 +48,19 @@ const WrapDescription = styled.div`
   >ul {
     padding-left: 20px;
   }
+
+  ${device.down.md`
+     font-size: 12px;
+  `}
 `;
 const DescriptionNote = styled.ul`
   font-weight: 400;
   font-size: 14px;
   line-height: 21px;
   transition: all 0s;
+  ${device.down.md`
+     font-size: 12px;
+  `}
 `;
 
 export const InputArea = props => {

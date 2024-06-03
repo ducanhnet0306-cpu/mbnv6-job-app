@@ -212,6 +212,8 @@ export const Constant = {
   },
   status_cv: {
     new: 'new_cv',
-    old: 'old_cv'
+    old: 'old_cv',
+    // for create-jobseeker
+    old_for_create: 'old_for_create'
   }
 };

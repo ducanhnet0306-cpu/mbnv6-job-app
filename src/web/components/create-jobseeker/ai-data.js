@@ -66,7 +66,7 @@ export const createJobseekerConfig = [
     input: {
       label: 'Bạn đang tìm công việc như thế nào?',
       block: 'benefits',
-      tip: 'Mô tả nhu cầu giúp nhà tuyển dụng phù hợp kết nối với bạn nhanh chóng. Đảm bảo quyền lời của mình',
+      tip: 'Mô tả nhu cầu giúp nhà tuyển dụng phù hợp kết nối với bạn nhanh chóng. Đảm bảo quyền lợi của mình',
       items: [
         {
           id: 1,
@@ -116,6 +116,7 @@ export const createJobseekerConfig = [
           id: 5,
           specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
           label: 'Các quyền lợi mong muốn',
+          message: 'các quyền lợi mong muốn',
           input_type: 'option_api',
           is_required: true,
           name: 'benefit_ids',
@@ -176,19 +177,6 @@ export const createJobseekerConfig = [
           ],
           direction: 'vertical'
         },
-        // {
-        //   id: 8,
-        //   label: 'Tổng số năm kinh nghiệm',
-        //   input_type: 'experience',
-        //   is_required: true,
-        //   name: 'experience',
-        //   message: 'kinh nghiệm',
-        //   dataSources: {
-        //     from: Constant.dataSources.job_config,
-        //     name: 'experience'
-        //   },
-        //   depend_on: { field: 'has_experience' }
-        // },
         {
           id: 10,
           specialLabel: 'Mô tả ngắn gọn',
@@ -245,18 +233,6 @@ export const createJobseekerConfig = [
                 is_required: true
               }
             },
-            // {
-            //   id: 22,
-            //   label: 'Chức vụ(nếu có)',
-            //   input_type: 'option_api',
-            //   is_required: false,
-            //   name: 'position',
-            //   dataSources: {
-            //     from: Constant.dataSources.job_config,
-            //     name: 'jobseeker_position'
-            //   },
-            //   message: 'loại hình công việc'
-            // },
             {
               id: 23,
               specialLabel: 'Mô tả kinh nghệm làm việc',

@@ -16,20 +16,12 @@ const WrapperDescription = styled.div`
     position: relative;
     left: 50px;
   }
-  .content {
-    display: flex;
-    flex-direction: column;
-
-    align-items: flex-start;
-    height: 100%;
-    gap: 2px;
-  }
 `;
 
 const ContentDescription = styled.div`
   color: #000000;
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 40px auto;
 
   .logo {
     height: 40px;
@@ -38,11 +30,10 @@ const ContentDescription = styled.div`
     background-repeat: no-repeat;
   }
   .description {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 10px auto;
     position: relative;
     .left {
-      width: 10px;
       height: 10px;
       position: relative;
       background-image: url('/icons/ai-left-description.svg');
@@ -63,15 +54,13 @@ const DescriptionAI = ({ description }) => {
   return (
     <WrapperDescription>
       <span>Trợ lý AI</span>
-      <div className="content">
-        <ContentDescription>
-          <span className="logo"></span>
-          <div className="description">
-            <span className="left"></span>
-            <p>{description}</p>
-          </div>
-        </ContentDescription>
-      </div>
+      <ContentDescription>
+        <span className="logo"></span>
+        <div className="description">
+          <span className="left"></span>
+          <p>{description}</p>
+        </div>
+      </ContentDescription>
     </WrapperDescription>
   );
 };

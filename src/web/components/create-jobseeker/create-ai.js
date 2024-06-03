@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Content,
   DividerUpload,
@@ -20,18 +20,20 @@ import { LocationModal } from '../common/recruit';
 import { Constant, Resources } from '@/resources';
 import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
 import { Button, ButtonVariant } from '../common/form';
-import {
-  AddEmailModal,
-  AddPhoneModal
-} from '../job-apply/sub-modal/validate-candidate';
+
 import { useAppContext } from '@/context';
 import { useForm } from 'react-hook-form';
-import { aIServices, jobseekerServices } from '@/services';
+import {
+  aIServices,
+  jobseekerServices,
+  otpServices,
+  userServices
+} from '@/services';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { storage } from '@/browser/storage';
-import { ConfirmEditInfoModal } from './modal/confirm-edit-info';
+
 import { CloseIcon, ModalHeader } from '../job-apply/style';
 import { BackIcon } from '../common/popup/style';
 import styled from 'styled-components';
@@ -43,6 +45,9 @@ import { DescriptionAI } from '../job-apply/info-apply/description-ai';
 import LoadingApplyAI from '../job-apply/loading';
 
 import ExperienceAI from './step-ai';
+import { VerifiedOTPModal } from '../job-apply/sub-modal/verified-otp';
+import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ModalDetailAI from '../job-apply/info-apply/modal-detail';
 
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
@@ -123,7 +128,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self, jobseeker },
+      user: { self, authorized },
       common: { isMobile }
     },
     dispatch
@@ -145,13 +150,11 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const [step, setStep] = useState(0);
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
-  const [openAddPhone, setOpenAddPhone] = useState(false);
-  const [openAddEmail, setOpenAddEmail] = useState(false);
+
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   // const [hiddenFields, setHiddenFields] = useState({});
   const [addSuccess, setAddSuccess] = useState(false);
   const { counter, resetCounter } = useCountdown(3);
-  const [openConfirmEditInfo, setOpenConfirmEditInfo] = useState(false);
 
   const [openLocation, setOpenLocation] = useState(false);
 
@@ -162,13 +165,26 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   // check error Step AI - edit
   const [allowNext, setAllowNext] = useState(true);
 
-  const has_experience = watch('has_experience');
+  /**
+   * Nếu chưa đăng nhập:
+   * - Sđt tồn tại -> is_candidate = true.
+   * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
+   */
+  const [isCandidate, setIsCandidate] = useState(false);
+  // for verify  OTP
+  const [captcha, setCaptcha] = useState('');
+  const [triggerCaptcha, setTriggerCaptcha] = useState(false);
+  const [openOTP, setOpenOTP] = useState(false);
+  const [disableButton, setDisableButton] = useState(false);
 
-  useEffect(() => {
-    if (jobseeker) {
-      setOpenConfirmEditInfo(true);
-    }
-  }, [jobseeker]);
+  const [statusCV, setStatusCV] = useState('');
+
+  const [openDetail, setOpenDetail] = useState(false);
+  const [dataModalDetail, setDataModalDetail] = useState({});
+  const [verified, setVerified] = useState(false);
+  const [jobseeker, setJobseeker] = useState(null);
+
+  const has_experience = watch('has_experience');
 
   const openOptions = item => {
     setItemActive(item);
@@ -180,52 +196,46 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     setOpenLocation(true);
   };
 
-  const openValidate = item => {
-    setItemActive(item);
-    if (item.name === 'phone') {
-      setOpenAddPhone(true);
-    } else if (item.name === 'email') {
-      setOpenAddEmail(true);
-    }
-  };
-
   const onSubmit = async values => {
-    let data = values;
+    if (isAuthorized()) {
+      let data = values;
 
-    if (has_experience) {
-      data = {
-        ...data,
-        skills: ''
-      };
-    } else {
-      data = {
-        ...data,
-        experiences: []
-      };
-    }
-
-    const isAdd = !!jobseeker;
-    let resp = null;
-    if (isAdd) {
-      const body = { ...jobseeker, ...data };
-      resp = await jobseekerServices.edit(body);
-    } else {
-      resp = await jobseekerServices.add(data);
-    }
-
-    if (resp.success) {
-      dataLayer.push({
-        event: 'create_profile_success'
-      });
-
-      setAddSuccess(true);
-      resetCounter(3);
-
-      if (isAdd) {
-        toast.success('Cập nhật hồ hơ thành công');
+      if (has_experience) {
+        data = {
+          ...data,
+          skills: ''
+        };
+      } else {
+        data = {
+          ...data,
+          experiences: []
+        };
       }
-    } else {
-      toast.error(resp.error.message);
+
+      const isAdd = !!jobseeker;
+      let resp = null;
+      if (isAdd) {
+        const body = { ...jobseeker, ...data };
+
+        resp = await jobseekerServices.edit(body);
+      } else {
+        resp = await jobseekerServices.add(data);
+      }
+
+      if (resp.success) {
+        dataLayer.push({
+          event: 'create_profile_success'
+        });
+
+        setAddSuccess(true);
+        resetCounter(3);
+
+        if (isAdd) {
+          toast.success('Cập nhật hồ hơ thành công');
+        }
+      } else {
+        toast.error(resp.error.message);
+      }
     }
   };
 
@@ -259,14 +269,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     storage.setCache(Constant.storageKey.data_reset_password, data);
   };
 
-  const onApplyNewInfo = () => {
-    setOpenConfirmEditInfo(false);
-  };
-
-  const onKeepOldInfo = () => {
-    redirectJobseeker();
-  };
-
   const redirectJobseeker = () => {
     location.replace(Resources.pages.jobseeker);
   };
@@ -279,6 +281,20 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     condition
       ? setStepAction(STEP_ACTION.create_ai)
       : setStepAction(STEP_ACTION.create_form);
+
+  const isAuthorized = () => {
+    if (statusCV === Constant.status_cv.old_for_create) {
+      return true;
+    } else {
+      if (!authorized || !self?.phone) {
+        setError('phone', {
+          type: 'custom',
+          message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
+        });
+      }
+      return authorized;
+    }
+  };
 
   if (addSuccess) {
     return (
@@ -377,16 +393,17 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
       const res = await aIServices.getProfileSuggestions(values);
 
-      if (res.success) {
-        const resData = res.data;
-        setShowInfoStepAI(true);
-        setDataStepAI(resData);
-        setStepAction(STEP_ACTION.create_form);
-      } else {
-        toast.error(res.error.message);
-      }
-
-      setLoadingAI(false);
+      setTimeout(() => {
+        if (res.success) {
+          const resData = res.data;
+          setShowInfoStepAI(true);
+          setDataStepAI(resData);
+          setStepAction(STEP_ACTION.create_form);
+        } else {
+          toast.error(res.error.message);
+        }
+        setLoadingAI(false);
+      }, 3000);
     }
   };
 
@@ -430,6 +447,61 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     setShowInfoStepAI(false);
     setAllowNext(true);
     clearErrors();
+  };
+
+  const onCheckPhone = e => {
+    e.preventDefault();
+    const phone = getValues('phone');
+    checkPhoneExist(phone);
+  };
+
+  const checkPhoneExist = async phone => {
+    dataLayer.push({
+      event: 'verified_phone_number'
+    });
+    setDisableButton(true);
+    const resp = await userServices.checkPhoneExist({ phone });
+    /**
+     * Nếu chưa đăng nhập:
+     * - Sđt tồn tại -> is_candidate = true.
+     * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
+     */
+    if (resp.success) {
+      sendOtp(phone, resp.data);
+      setIsCandidate(resp.data);
+    }
+    setDisableButton(false);
+  };
+
+  const sendOtp = async (phone, is_candidate) => {
+    const resp = await otpServices.send({
+      captcha,
+      phone,
+      is_register: true,
+      is_candidate
+    });
+    if (resp.success) {
+      setTriggerCaptcha(true);
+      setOpenOTP(true);
+      resetCounter(60);
+    } else {
+      toast.error(resp.error.message);
+    }
+    setDisableButton(false);
+  };
+
+  // Modal detail jobseeker
+  const onOpenDetail = async () => {
+    if (jobseeker) {
+      setDataModalDetail(jobseeker);
+      setStatusCV(Constant.status_cv.old_for_create);
+      setOpenDetail(true);
+    }
+  };
+
+  const onCloseDetail = () => {
+    setStatusCV(Constant.status_cv.new);
+    setOpenDetail(false);
   };
 
   return (
@@ -492,7 +564,10 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                     </WrapperDescription>
 
                     <form
-                      onSubmit={handleSubmit(onSubmit)}
+                      onSubmit={data => {
+                        setStatusCV(Constant.status_cv.new);
+                        handleSubmit(onSubmit)(data);
+                      }}
                       autoComplete="off"
                       id={formId}
                     >
@@ -526,10 +601,15 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                                 control={control}
                                 setError={setError}
                                 jobConfig={jobConfig}
-                                openValidate={openValidate}
                                 citiesConfig={citiesConfig}
                                 onOpenLocation={onOpenLocation}
                                 watch={watch}
+                                onCheckPhone={onCheckPhone}
+                                disableButton={disableButton}
+                                onOpenDetail={onOpenDetail}
+                                verified={verified}
+                                setVerified={setVerified}
+                                jobseeker={jobseeker}
                               />
                             ))}
                           </Stack>
@@ -615,10 +695,10 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
           />
         )}
 
-        {openAddPhone && (
-          <AddPhoneModal
-            active={openAddPhone}
-            setActive={setOpenAddPhone}
+        {openOTP && (
+          <VerifiedOTPModal
+            active={openOTP}
+            setActive={setOpenOTP}
             jobConfig={jobConfig}
             item={itemActive}
             setValueForm={setValue}
@@ -627,29 +707,42 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
             self={self}
             dispatch={dispatch}
             successToast="Thêm số điện thoại thành công"
+            isCandidate={isCandidate}
+            phone={getValues('phone')}
+            counter={counter}
+            resetCounter={resetCounter}
+            setTriggerCaptcha={setTriggerCaptcha}
+            captcha={captcha}
+            setOpenOTP={setOpenOTP}
+            setVerified={setVerified}
+            setJobseeker={setJobseeker}
           />
         )}
 
-        {openAddEmail && (
-          <AddEmailModal
-            active={openAddEmail}
-            setActive={setOpenAddEmail}
+        {openDetail && (
+          <ModalDetailAI
+            citiesConfig={citiesConfig}
             jobConfig={jobConfig}
-            item={itemActive}
-            setValueForm={setValue}
-            clearErrorsForm={clearErrors}
-            valueForm={getValues('email')}
+            onClose={onCloseDetail}
+            values={dataModalDetail}
+            statusCV={statusCV}
+            setValue={setValue}
+            getValues={getValues}
+            errors={errors}
+            control={control}
+            onCreateExistJobseeker={() => {
+              onCloseDetail();
+              onSubmit(getValues());
+            }}
           />
         )}
 
-        {openConfirmEditInfo && (
-          <ConfirmEditInfoModal
-            jobseeker={jobseeker}
-            onClose={() => setOpenConfirmEditInfo(false)}
-            onApplyNewInfo={onApplyNewInfo}
-            onKeepOldInfo={onKeepOldInfo}
-          />
-        )}
+        <ReCaptcha
+          onResolved={token => setCaptcha(token)}
+          executeOnLoad
+          triggerCaptcha={triggerCaptcha}
+          setTriggerCaptcha={setTriggerCaptcha}
+        />
       </StepWrapper>
 
       {!isMobile && <SEO data={seo} />}

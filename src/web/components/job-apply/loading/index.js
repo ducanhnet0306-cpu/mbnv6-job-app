@@ -1,27 +1,6 @@
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
 
-const scaleAnimation = keyframes`
-  0%, 49.9% {
-    transform: scale(1);
-  }
-  50%, 100% {
-    transform: scale(-1);
-  }
-`;
-
-const shadowAnimation = keyframes`
-  100% {
-    box-shadow: 52px 0;
-  }
-`;
-
-const rotateAnimation = keyframes`
-  100% {
-    transform: translateX(13px) rotate(-180deg) translateX(13px);
-  }
-`;
-
 const Container = styled.div`
   display: flex;
   flex-direction: column;
@@ -33,13 +12,27 @@ const Container = styled.div`
   span {
     font-size: 18px;
   }
+  .logo {
+    position: relative;
+    top: 25px;
+    left: 18px;
+    z-index: 1;
+  }
 `;
 
+const ContentLoading = styled.span`
+  width: 154px;
+  position: relative;
+  height: 84px;
+  background-size: cover;
+  left: -5px;
+  background-image: url('/images/ai-loading-dots.gif');
+`;
 const LoadingApplyAI = () => {
   return (
     <Container>
-      <img alt="" src="/icons/ai-apply-loading.svg" width={200} height={200} />
-      {/* <img alt="" src="" width={154} height={60} /> */}
+      <img alt="" src="/images/ai-apply-loading.png" className="logo" />
+      <ContentLoading />
       <span>MBN-AI đang tạo nội dung</span>
     </Container>
   );

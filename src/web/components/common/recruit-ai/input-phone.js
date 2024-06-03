@@ -95,19 +95,21 @@ const InputPhone = props => {
     watch,
     setValue,
     onOpenDetail,
-    setError,
     onCheckPhone,
-    disableButton
+    disableButton,
+    verified,
+    setVerified,
+    jobseeker
   } = props;
 
   const {
     state: {
-      user: { self, authorized, jobseeker }
+      user: { self }
     }
   } = useAppContext();
 
   const [focused, setFocused] = useState(false);
-  const [verified, setVerified] = useState(false);
+
   const [showCV, setShowCV] = useState(false);
 
   const valueForm = useWatch({ name: item.name, control });
@@ -119,10 +121,10 @@ const InputPhone = props => {
       setValue(item.name, numberOnly(self.phone));
       setVerified(true);
     }
-    if (jobseeker) {
+    if (jobseeker && verified) {
       setShowCV(true);
     }
-  }, [self, valueForm, jobseeker]);
+  }, [self, valueForm, jobseeker, verified]);
 
   const getDisabled = value => {
     let disabled = false;

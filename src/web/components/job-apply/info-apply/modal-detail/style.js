@@ -11,9 +11,7 @@ import {
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { useAppContext } from '@/context';
 import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
-import { UpdatedAndLocation } from '@/components/candidates-listing/listing/style';
 import { Controller } from 'react-hook-form';
 
 export const CandidateDetailWrapper = styled.div`
@@ -343,24 +341,7 @@ export const CallButton = styled.button`
   }
 `;
 
-const AvatarBackground = styled.div`
-  background-color: ${props => props.bgColor};
-  width: 100%;
-  height: 100%;
-  border-radius: 4px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  span {
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 42px;
-    color: #ffffff;
-  }
-`;
-
-const Input = ({ locked, verified, label, value, onCopy, icon }) => {
+const Input = ({ locked, value, onCopy, icon }) => {
   if (!locked && !value) return null;
   return (
     <ContactInput locked={locked}>
@@ -376,18 +357,8 @@ const Input = ({ locked, verified, label, value, onCopy, icon }) => {
   );
 };
 
-export const LeftColumn = ({ detail, totalView, bgColor, post }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
-  const candidateStatus = getCandidateStatus(detail.is_ready);
-
-  const name = post?.full_name?.trim().split(' ');
-  //Lấy chữ cuối của Tên (name.length - 1)
-  const firstLetter = name?.[name.length - 1].charAt(0);
+export const LeftColumn = ({ detail, statusCV }) => {
+  const candidateStatus = getCandidateStatus(detail?.is_ready);
 
   const onCopy = (value, toastMsg) => {
     copyToClipboard(value);
@@ -405,7 +376,7 @@ export const LeftColumn = ({ detail, totalView, bgColor, post }) => {
               alt="avatar"
             />
 
-            {detail.is_satisfied && (
+            {detail?.is_satisfied && (
               <GoodCandidateBadge>
                 <img src="/icons/good-candidate.svg" alt="" />
                 <span className="name">Hồ sơ tốt</span>
@@ -414,9 +385,9 @@ export const LeftColumn = ({ detail, totalView, bgColor, post }) => {
           </Cover>
 
           <ProfileDetail>
-            <h3 className="full-name">{detail.full_name}</h3>
+            <h3 className="full-name">{detail?.full_name}</h3>
 
-            {detail.is_ready && (
+            {detail?.is_ready && (
               <BadgeWrapper>
                 <JobStatus
                   icon={candidateStatus.icon}
@@ -443,28 +414,22 @@ export const LeftColumn = ({ detail, totalView, bgColor, post }) => {
       <ContactWrapper>
         <ContactContent>
           <h3 className="contact-title">Liên hệ với tôi qua</h3>
-
-          <Input
-            label="Số điện thoại"
-            value={detail.phone}
-            verified
-            onCopy={() => onCopy(detail.phone, 'Đã sao chép số điện thoại')}
-            icon="/icons/phone-black.svg"
-          />
-
-          <Input
-            label="Email"
-            value={detail.email}
-            onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
-            icon="/icons/email-black.svg"
-          />
-
-          {!detail.is_paid && (
-            <>
-              {totalView > 0 && (
-                <TotalView>* Bạn có {totalView} lượt xem hồ sơ</TotalView>
-              )}
-            </>
+          {detail?.phone && (
+            <Input
+              label="Số điện thoại"
+              value={detail.phone}
+              verified
+              onCopy={() => onCopy(detail.phone, 'Đã sao chép số điện thoại')}
+              icon="/icons/phone-black.svg"
+            />
+          )}
+          {detail?.email && (
+            <Input
+              label="Email"
+              value={detail.email}
+              onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
+              icon="/icons/email-black.svg"
+            />
           )}
         </ContactContent>
       </ContactWrapper>
@@ -581,330 +546,7 @@ const TagDisplayWrapper = styled.div`
     line-height: 21px;
   }
 `;
-
-const TagItem = styled.div``;
-
-const TextDisplay = ({ label, value }) => (
-  <TextDisplayWrapper>
-    <div className="label">{label}</div>
-    <div className="value">{value}</div>
-  </TextDisplayWrapper>
-);
-
-const TagDisplay = ({ label, values }) => (
-  <TagDisplayWrapper>
-    <div className="label">{label}</div>
-    <div className="value">
-      <TagItem>{values}</TagItem>
-    </div>
-  </TagDisplayWrapper>
-);
-
-const CompanyName = styled.div`
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 20px;
-`;
-
-export const RightColumn = ({
-  detail,
-  jobConfig,
-  post,
-  setValue,
-  getValues,
-  item,
-  control,
-  errors,
-  statusCV,
-  dataAI
-}) => {
-  const getJobConfigValue = (name, value) =>
-    jobConfig[name]?.find(i => i.id === value)?.name || '';
-  const valueField = getValues('about');
-
-  const [focused, setFocused] = useState(false);
-  const refAbout = useRef(null);
-
-  const onFocus = () => setFocused(true);
-  const onBlur = () => {
-    if (valueField === '') {
-      setValue('about', dataAI);
-    }
-    setFocused(false);
-  };
-
-  useEffect(() => {
-    if (focused) {
-      refAbout?.current?.focus();
-      const length = refAbout.current.value.length;
-      refAbout.current.setSelectionRange(length, length);
-      refAbout.current.scrollTop = refAbout.current.scrollHeight;
-    }
-  }, [refAbout, focused]);
-
-  const jobTypes =
-    detail.job_types?.map(i => getJobConfigValue('job_types', i)).join(', ') ||
-    [];
-
-  const gender = getJobConfigValue('gender', detail.gender);
-  const education = getJobConfigValue('education', detail.education);
-
-  const constract_type = getJobConfigValue(
-    'job_contract_type',
-    detail.contract_type
-  );
-
-  let benefits = [];
-  if (Array.isArray(detail.benefit_ids)) {
-    benefits = detail.benefit_ids.map(b => getJobConfigValue('benefits', b));
-  }
-
-  const showBenefit =
-    constract_type || detail.salary > 0 || benefits.length > 0;
-
-  const experience = getJobConfigValue('experience', detail.experience);
-  const old_position = getJobConfigValue(
-    'jobseeker_position',
-    detail.old_position
-  );
-
-  const showExperience =
-    experience ||
-    detail.skills ||
-    (detail.has_experience &&
-      (detail.old_company || old_position || detail.old_job_description));
-
-  return (
-    <RightColumnWrapper>
-      <Divider />
-      <RightColumnContentWrapper>
-        <span className="title">Thông tin cá nhân</span>
-
-        <RightColumnContent>
-          <Gender>
-            <div className="item">
-              <TextDisplay label="Giới tính" value={gender} />
-            </div>
-
-            <div className="item">
-              <TextDisplay
-                label="Độ tuổi"
-                value={detail.age || CalculateAge(detail.birth_year)}
-              />
-            </div>
-          </Gender>
-
-          {education && (
-            <TextDisplay label="Trình độ học vấn" value={education} />
-          )}
-
-          <TagDisplay label="Khu vực muốn làm việc" values={post.location} />
-
-          {jobTypes && (
-            <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
-          )}
-        </RightColumnContent>
-      </RightColumnContentWrapper>
-
-      {showBenefit && (
-        <>
-          <Divider />
-          <RightColumnContentWrapper>
-            <span className="title">Mong muốn về công việc của tôi</span>
-
-            <RightColumnContent>
-              {constract_type && (
-                <TextDisplay
-                  label="Loại hình công việc"
-                  value={constract_type}
-                />
-              )}
-
-              {detail.salary > 0 && (
-                <TextDisplay
-                  label="Mức lương mong muốn"
-                  value={readSalary(detail.salary)}
-                />
-              )}
-
-              {benefits.length > 0 && (
-                <TextDisplay
-                  label="Quyền lợi mong muốn"
-                  value={benefits.join(', ')}
-                />
-              )}
-            </RightColumnContent>
-          </RightColumnContentWrapper>
-        </>
-      )}
-
-      {showExperience && (
-        <>
-          <Divider />
-          <RightColumnContentWrapper>
-            <span className="title">Kinh nghiệm làm việc của tôi</span>
-
-            <RightColumnContent>
-              {experience && (
-                <TextDisplay
-                  label="Tổng số năm kinh nghiệm"
-                  value={experience}
-                />
-              )}
-
-              {detail.skills && (
-                <TextDisplay label="Mô tả năng lực" value={detail.skills} />
-              )}
-
-              {detail.has_experience && (
-                <>
-                  {detail.experiences &&
-                    detail.experiences.map((item, index) => (
-                      <Fragment key={index}>
-                        {item.company_name && (
-                          <CompanyName>
-                            {index + 1}. {item.company_name}
-                          </CompanyName>
-                        )}
-
-                        {(item.start_date || item.end_date) && (
-                          <TextDisplay
-                            label="Thời gian làm việc"
-                            value={`${formatDate(
-                              item.start_date,
-                              'MM/yyyy'
-                            )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
-                          />
-                        )}
-
-                        {item.position && (
-                          <TextDisplay
-                            label="Chức vụ"
-                            value={getJobConfigValue(
-                              'jobseeker_position',
-                              item.position
-                            )}
-                          />
-                        )}
-
-                        {item.description && (
-                          <TextDisplay
-                            label="Công việc phụ trách chính"
-                            value={item.description}
-                          />
-                        )}
-                      </Fragment>
-                    ))}
-                </>
-              )}
-              {statusCV === Constant.status_cv.new &&
-                detail.about &&
-                dataAI && (
-                  <>
-                    <LabelContent>
-                      <div className="content-label">
-                        <span className="label-about">Mô tả bản thân</span>
-                        {!focused && (
-                          <span className="button-about" onClick={onFocus}>
-                            Sửa nội dung
-                          </span>
-                        )}
-                      </div>
-
-                      {!focused && (
-                        <span className="value-about">{valueField}</span>
-                      )}
-                    </LabelContent>
-                  </>
-                )}
-
-              {focused && detail.about && dataAI && (
-                <InputWrapper>
-                  {!focused && <TextDisplay label="" value={valueField} />}
-                  <Controller
-                    name={item.name}
-                    control={control}
-                    render={({ field }) => (
-                      <TextAreaWrapper isArea={true} focused={focused}>
-                        {focused && (
-                          <InputTextSub
-                            error={!!errors[item.name]}
-                            focused={focused}
-                          >
-                            {field.value.length}/{item.max_length}
-                          </InputTextSub>
-                        )}
-
-                        <textarea
-                          {...field}
-                          className="mb-scroll-y"
-                          maxLength={item.max_length}
-                          ref={refAbout}
-                          onBlur={onBlur}
-                          aria-invalid={!!errors[item.name]}
-                          rows={4}
-                        />
-                      </TextAreaWrapper>
-                    )}
-                  />
-                </InputWrapper>
-              )}
-            </RightColumnContent>
-          </RightColumnContentWrapper>
-        </>
-      )}
-    </RightColumnWrapper>
-  );
-};
-
-export const Loading = styled.div`
-  height: 100%;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  position: absolute;
-  top: 0;
-  z-index: 10;
-`;
-
-export const Buttons = styled.div`
-  position: static;
-  display: flex;
-  gap: 16px;
-
-  ${props =>
-    props.isFixed &&
-    css`
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      padding: 8px 12px 28px;
-      box-shadow: 0px 1px 4px 0px #00000033;
-      margin: 0;
-      background-color: #fff;
-      width: 100%;
-      z-index: 100;
-    `}
-
-  .default {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: var(--gray30);
-    display: flex;
-
-    > img {
-      margin: auto;
-      width: 24px;
-      height: 24px;
-    }
-  }
-`;
-
-export const Cover = styled.div`
+const Cover = styled.div`
   flex: none;
   width: 100px;
   height: 100px;
@@ -1056,17 +698,308 @@ const InputTextSub = styled.span`
   ${props => (props.error ? 'color: #C8152B;' : '')}
 `;
 
-const DescriptionNote = styled.ul`
-  position: absolute;
-  top: 24px;
-  left: 40px;
-  font-weight: 400;
-  font-size: 14px;
+const TextDisplay = ({ label, value }) => (
+  <TextDisplayWrapper>
+    <div className="label">{label}</div>
+    <div className="value">{value}</div>
+  </TextDisplayWrapper>
+);
+
+const TagDisplay = ({ label, values }) => (
+  <TagDisplayWrapper>
+    <div className="label">{label}</div>
+    <div className="value">{values}</div>
+  </TagDisplayWrapper>
+);
+
+const CompanyName = styled.div`
+  font-size: 13px;
+  font-weight: 700;
   line-height: 20px;
-  color: #b1b3b5;
-  /* margin-top: 16px; */
-  transition: all 0s;
-  pointer-events: none;
-  ${props => (props.focused ? 'display: none;' : '')}
-  ${props => (props.isHidden ? 'display: none;' : '')}
 `;
+
+export const RightColumn = ({
+  detail,
+  jobConfig,
+  post,
+  setValue,
+  getValues,
+  item,
+  control,
+  errors,
+  statusCV,
+  dataAI
+}) => {
+  const getJobConfigValue = (name, value) =>
+    jobConfig[name]?.find(i => i.id === value)?.name || '';
+  const valueField = getValues('about');
+
+  const [focused, setFocused] = useState(false);
+  const refAbout = useRef(null);
+
+  const onFocus = () => setFocused(true);
+  const onBlur = () => {
+    if (valueField === '') {
+      setValue('about', dataAI);
+    }
+    setFocused(false);
+  };
+
+  useEffect(() => {
+    if (focused) {
+      refAbout?.current?.focus();
+      const length = refAbout.current.value.length;
+      refAbout.current.setSelectionRange(length, length);
+      refAbout.current.scrollTop = refAbout.current.scrollHeight;
+    }
+  }, [refAbout, focused]);
+
+  const jobTypes =
+    detail?.job_types?.map(i => getJobConfigValue('job_types', i)).join(', ') ||
+    [];
+
+  const gender = getJobConfigValue('gender', detail.gender);
+  const education = getJobConfigValue('education', detail.education);
+
+  const constract_type = getJobConfigValue(
+    'job_contract_type',
+    detail.contract_type
+  );
+
+  let benefits = [];
+  if (Array.isArray(detail.benefit_ids)) {
+    benefits = detail.benefit_ids.map(b => getJobConfigValue('benefits', b));
+  }
+
+  const showBenefit =
+    constract_type || detail.salary > 0 || benefits.length > 0;
+
+  const experience = getJobConfigValue('experience', detail.experience);
+  const old_position = getJobConfigValue(
+    'jobseeker_position',
+    detail.old_position
+  );
+
+  const showExperience =
+    experience ||
+    detail.skills ||
+    (detail.has_experience &&
+      (detail.old_company || old_position || detail.old_job_description));
+
+  const getCandidateLocationDetail = (locations = [], citiesConfig) => {
+    let newArray = [...locations];
+    let values = [];
+    if (locations?.length > 1) {
+      const city = citiesConfig[locations[0]];
+      if (city?.parent == 0) {
+        newArray.shift();
+      }
+
+      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
+      values = newValues;
+    } else {
+      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
+      values = newValues;
+    }
+
+    return values;
+  };
+  return (
+    <RightColumnWrapper>
+      <Divider />
+      <RightColumnContentWrapper>
+        <span className="title">Thông tin cá nhân</span>
+
+        <RightColumnContent>
+          <Gender>
+            <div className="item">
+              <TextDisplay label="Giới tính" value={gender} />
+            </div>
+
+            <div className="item">
+              <TextDisplay
+                label="Độ tuổi"
+                value={detail.age || CalculateAge(detail.birth_year)}
+              />
+            </div>
+          </Gender>
+
+          {education && (
+            <TextDisplay label="Trình độ học vấn" value={education} />
+          )}
+
+          {statusCV === Constant.status_cv.new ? (
+            <TagDisplay label="Khu vực muốn làm việc" values={post.location} />
+          ) : (
+            <>
+              {detail.locations?.length > 0 ?? (
+                <TagDisplay
+                  label="Khu vực muốn làm việc"
+                  values={getCandidateLocationDetail(
+                    detail.locations,
+                    citiesConfig
+                  )}
+                />
+              )}
+            </>
+          )}
+
+          {jobTypes && (
+            <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
+          )}
+        </RightColumnContent>
+      </RightColumnContentWrapper>
+
+      {showBenefit && (
+        <>
+          <Divider />
+          <RightColumnContentWrapper>
+            <span className="title">Mong muốn về công việc của tôi</span>
+
+            <RightColumnContent>
+              {constract_type && (
+                <TextDisplay
+                  label="Loại hình công việc"
+                  value={constract_type}
+                />
+              )}
+
+              {detail.salary > 0 && (
+                <TextDisplay
+                  label="Mức lương mong muốn"
+                  value={readSalary(detail.salary)}
+                />
+              )}
+
+              {benefits.length > 0 && (
+                <TextDisplay
+                  label="Quyền lợi mong muốn"
+                  value={benefits.join(', ')}
+                />
+              )}
+            </RightColumnContent>
+          </RightColumnContentWrapper>
+        </>
+      )}
+
+      {showExperience && (
+        <>
+          <Divider />
+          <RightColumnContentWrapper>
+            <span className="title">Kinh nghiệm làm việc của tôi</span>
+
+            <RightColumnContent>
+              {experience && (
+                <TextDisplay
+                  label="Tổng số năm kinh nghiệm"
+                  value={experience}
+                />
+              )}
+
+              {detail.skills && (
+                <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+              )}
+
+              {detail.has_experience && (
+                <>
+                  {detail.experiences &&
+                    detail.experiences.map((item, index) => (
+                      <Fragment key={index}>
+                        {item.company_name && (
+                          <CompanyName>
+                            {index + 1}. {item.company_name}
+                          </CompanyName>
+                        )}
+
+                        {(item.start_date || item.end_date) && (
+                          <TextDisplay
+                            label="Thời gian làm việc"
+                            value={`${formatDate(
+                              item.start_date,
+                              'MM/yyyy'
+                            )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
+                          />
+                        )}
+
+                        {item.position && (
+                          <TextDisplay
+                            label="Chức vụ"
+                            value={getJobConfigValue(
+                              'jobseeker_position',
+                              item.position
+                            )}
+                          />
+                        )}
+
+                        {item.description && (
+                          <TextDisplay
+                            label="Công việc phụ trách chính"
+                            value={item.description}
+                          />
+                        )}
+                      </Fragment>
+                    ))}
+                </>
+              )}
+
+              {/*data for create new jobseeker  */}
+              {statusCV === Constant.status_cv.new &&
+                detail.about &&
+                dataAI && (
+                  <>
+                    {focused ? (
+                      <>
+                        <InputWrapper>
+                          {!focused && (
+                            <TextDisplay label="" value={valueField} />
+                          )}
+                          <Controller
+                            name={item.name}
+                            control={control}
+                            render={({ field }) => (
+                              <TextAreaWrapper isArea={true} focused={focused}>
+                                <InputTextSub
+                                  error={!!errors[item.name]}
+                                  focused={focused}
+                                >
+                                  {field.value.length}/{item.max_length}
+                                </InputTextSub>
+                                <textarea
+                                  {...field}
+                                  className="mb-scroll-y"
+                                  maxLength={item.max_length}
+                                  ref={refAbout}
+                                  onBlur={onBlur}
+                                  aria-invalid={!!errors[item.name]}
+                                  rows={4}
+                                />
+                              </TextAreaWrapper>
+                            )}
+                          />
+                        </InputWrapper>
+                      </>
+                    ) : (
+                      <LabelContent>
+                        <div className="content-label">
+                          <span className="label-about">Mô tả bản thân</span>
+                          {!focused && (
+                            <span className="button-about" onClick={onFocus}>
+                              Sửa nội dung
+                            </span>
+                          )}
+                        </div>
+
+                        {!focused && (
+                          <span className="value-about">{valueField}</span>
+                        )}
+                      </LabelContent>
+                    )}
+                  </>
+                )}
+            </RightColumnContent>
+          </RightColumnContentWrapper>
+        </>
+      )}
+    </RightColumnWrapper>
+  );
+};

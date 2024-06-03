@@ -1,5 +1,5 @@
 import { commonValidations } from '@/utils/validation';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import styled from 'styled-components';
 
@@ -144,17 +144,13 @@ const ViewDataAI = ({
   setAllowNext
 }) => {
   const [focused, setFocused] = useState(false);
-  const refAbout = useRef(null);
+
   const experiences = getValuesForm('experiences');
 
   const {
-    register,
-    handleSubmit,
     control,
     getValues,
-    setValue,
     trigger,
-
     formState: { errors }
   } = useForm({
     mode: 'onBlur',
@@ -198,7 +194,6 @@ const ViewDataAI = ({
       </h3>
       {editInfo ? (
         <InputWrapper>
-          {/* {!focused && <TextDisplay label="" value={valueAbout} />} */}
           <Controller
             name={fieldAI.name}
             control={control}
@@ -206,20 +201,14 @@ const ViewDataAI = ({
             rules={commonValidations(fieldAI)}
             render={({ field }) => (
               <TextAreaWrapper isArea={true} focused={focused}>
-                {focused && (
-                  <InputTextSub
-                    error={!!errors[fieldAI.name]}
-                    focused={focused}
-                  >
-                    {field.value.length}/{fieldAI.max_length}
-                  </InputTextSub>
-                )}
+                <InputTextSub error={!!errors[fieldAI.name]} focused={focused}>
+                  {field.value.length}/{fieldAI.max_length}
+                </InputTextSub>
 
                 <textarea
                   {...field}
                   className="mb-scroll-y"
                   maxLength={fieldAI.max_length}
-                  ref={refAbout}
                   onBlur={onBlur}
                   onFocus={onFocus}
                   aria-invalid={!!errors[fieldAI.name]}

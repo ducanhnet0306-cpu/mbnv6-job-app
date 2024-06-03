@@ -153,7 +153,10 @@ const RenderPhone = ({
   resetCounter,
   setTriggerCaptcha,
   captcha,
-  setJobseekerStatus
+  setJobseekerStatus,
+  setOpenOTP,
+  setVerified,
+  setJobseeker
 }) => {
   const {
     register,
@@ -194,12 +197,6 @@ const RenderPhone = ({
     }
   };
 
-  const getJobSeekerHasSelf = useCallback(() => {
-    if (self) {
-      getJobSeeker();
-    }
-  }, [self]);
-
   const reSendOTP = async () => {
     const res = await otpServices.send({
       captcha,
@@ -225,16 +222,18 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      setVerified(true);
       setTriggerCaptcha(true);
       if (self && !self.phone) {
-        addPhone(data, resp.data.otp_verify);
+        await getJobSeekerByPhone(data, resp.data.otp_verify);
       } else {
-        setJobseekerStatus(Constant.status_cv.old);
         registerUserByPhone(data, resp.data.otp_verify);
       }
     } else {
+      setVerified(false);
       setError('otp', { type: 'custom', message: resp.error.message });
     }
+    setOpenOTP(false);
     setDisableButton(false);
   };
 
@@ -288,6 +287,16 @@ const RenderPhone = ({
       moveBack();
     } else {
       toast.error(resp.error.message);
+    }
+  };
+
+  const getJobSeekerByPhone = async (data, otp_verify) => {
+    const resp = await jobseekerServices.getJobseekerByPhone(phone);
+    if (resp.success && resp.data) {
+      setJobseekerStatus(Constant.status_cv.old);
+      setJobseeker(resp.data);
+    } else {
+      addPhone(data, otp_verify);
     }
   };
 

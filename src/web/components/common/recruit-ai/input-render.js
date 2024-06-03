@@ -71,7 +71,7 @@ const WrapperGroup = styled.div`
 const LineContent = styled.span`
   cursor: pointer;
   position: absolute;
-  bottom: ${props => (props.bottom ? '10px' : '-20px')};
+  bottom: ${props => (props.bottom ? '12px' : '-20px')};
   cursor: pointer;
   > span {
     font-size: 12px;
