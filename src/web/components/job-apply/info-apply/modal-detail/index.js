@@ -76,7 +76,6 @@ const ModalDetailAI = ({
               : 'Xem lại hồ sơ'
         }}
         footer={renderFooter()}
-        onScrollBody={onScroll}
         body={
           <>
             <CandidateContent>
