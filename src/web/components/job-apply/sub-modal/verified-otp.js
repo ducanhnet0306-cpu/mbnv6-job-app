@@ -235,11 +235,11 @@ const RenderPhone = ({
           registerUserByPhone(data, resp.data.otp_verify);
         }
       }
+      setOpenOTP(false);
     } else {
       setVerified(false);
       setError('otp', { type: 'custom', message: resp.error.message });
     }
-    setOpenOTP(false);
     setDisableButton(false);
   };
 
