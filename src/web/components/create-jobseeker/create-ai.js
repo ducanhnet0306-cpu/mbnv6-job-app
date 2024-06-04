@@ -184,6 +184,8 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const [verified, setVerified] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
 
+  const [phoneExisted, setPhoneExisted] = useState(false);
+
   const has_experience = watch('has_experience');
 
   const openOptions = item => {
@@ -283,17 +285,13 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
       : setStepAction(STEP_ACTION.create_form);
 
   const isAuthorized = () => {
-    if (statusCV === Constant.status_cv.old_for_create) {
-      return true;
-    } else {
-      if (!authorized || !self?.phone) {
-        setError('phone', {
-          type: 'custom',
-          message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
-        });
-      }
-      return authorized;
+    if (!verified) {
+      setError('phone', {
+        type: 'custom',
+        message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
+      });
     }
+    return verified;
   };
 
   if (addSuccess) {
@@ -467,6 +465,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
      * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
      */
     if (resp.success) {
+      setPhoneExisted(resp.success);
       sendOtp(phone, resp.data);
       setIsCandidate(resp.data);
     }
@@ -716,6 +715,8 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
             setOpenOTP={setOpenOTP}
             setVerified={setVerified}
             setJobseeker={setJobseeker}
+            setJobseekerStatus={setStatusCV}
+            phoneExisted={phoneExisted}
           />
         )}
 

@@ -76,6 +76,8 @@ const JobApplyInfoAI = props => {
   const [verified, setVerified] = useState(false);
   const [jobseeker, setJobseeker] = useState(null);
 
+  const [phoneExisted, setPhoneExisted] = useState(false);
+
   const {
     state: {
       user: { self, authorized }
@@ -162,17 +164,13 @@ const JobApplyInfoAI = props => {
   const aboutItem = applyJobConfigAI.find(i => i.id === 104)?.items[0];
 
   const isAuthorized = () => {
-    if (statusCV === Constant.status_cv.old) {
-      return true;
-    } else {
-      if (!authorized) {
-        setError('phone', {
-          type: 'custom',
-          message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
-        });
-      }
-      return authorized;
+    if (!verified) {
+      setError('phone', {
+        type: 'custom',
+        message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
+      });
     }
+    return verified;
   };
 
   const onApplyJobWithData = async data => {
@@ -213,6 +211,7 @@ const JobApplyInfoAI = props => {
      * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
      */
     if (resp.success) {
+      setPhoneExisted(resp.success);
       sendOtp(phone, resp.data);
       setIsCandidate(resp.data);
     }
@@ -365,6 +364,7 @@ const JobApplyInfoAI = props => {
           setOpenOTP={setOpenOTP}
           setVerified={setVerified}
           setJobseeker={setJobseeker}
+          phoneExisted={phoneExisted}
         />
       )}
 

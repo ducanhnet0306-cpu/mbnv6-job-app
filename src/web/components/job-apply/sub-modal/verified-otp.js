@@ -156,7 +156,8 @@ const RenderPhone = ({
   setJobseekerStatus,
   setOpenOTP,
   setVerified,
-  setJobseeker
+  setJobseeker,
+  phoneExisted
 }) => {
   const {
     register,
@@ -173,9 +174,6 @@ const RenderPhone = ({
     getSelf();
     getJobSeeker();
   };
-  useEffect(() => {
-    console.log('    disableButton >>>', disableButton);
-  }, [disableButton]);
 
   const getSelf = async () => {
     const resp = await userServices.getSelf();
@@ -225,9 +223,17 @@ const RenderPhone = ({
       setVerified(true);
       setTriggerCaptcha(true);
       if (self && !self.phone) {
-        await getJobSeekerByPhone(data, resp.data.otp_verify);
+        if (phoneExisted) {
+          getJobSeekerByPhone(phone);
+        } else {
+          addPhone(data, resp.data.otp_verify);
+        }
       } else {
-        registerUserByPhone(data, resp.data.otp_verify);
+        if (phoneExisted) {
+          getJobSeekerByPhone(phone);
+        } else {
+          registerUserByPhone(data, resp.data.otp_verify);
+        }
       }
     } else {
       setVerified(false);
@@ -290,13 +296,13 @@ const RenderPhone = ({
     }
   };
 
-  const getJobSeekerByPhone = async (data, otp_verify) => {
+  const getJobSeekerByPhone = async phone => {
     const resp = await jobseekerServices.getJobseekerByPhone(phone);
     if (resp.success && resp.data) {
       setJobseekerStatus(Constant.status_cv.old);
       setJobseeker(resp.data);
     } else {
-      addPhone(data, otp_verify);
+      setJobseekerStatus(Constant.status_cv.new);
     }
   };
 
