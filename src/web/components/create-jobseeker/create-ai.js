@@ -415,9 +415,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
       endDates.push(end_date.getFullYear());
     });
     experience_number = Math.max(...endDates) - Math.min(...startDates);
-    if (experience_number === 0) {
-      experience_number = 1;
-    }
     return { experience_number };
   };
 
@@ -428,15 +425,16 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     if (experience >= 1 && experience <= 2) {
       return list[1];
     }
-    if (experience >= 3 && experience <= 5) {
+    if (experience > 2 && experience <= 3) {
       return list[2];
     }
-    if (experience >= 5 && experience <= 10) {
+    if (experience > 3 && experience <= 5) {
       return list[3];
     }
-    if (experience > 10) {
+    if (experience > 5 && experience <= 10) {
       return list[4];
     }
+    return list[5];
   };
 
   const reOnApplyJobAI = () => {
