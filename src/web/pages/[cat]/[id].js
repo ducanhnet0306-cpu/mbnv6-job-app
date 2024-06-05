@@ -153,11 +153,14 @@ const Detail = props => {
         similars={props.similar.items}
         categoryConfig={props.categoryConfig}
         citiesConfig={props.citiesConfig}
+        contentWarning={contentWarning}
       />
 
       <SplitLine heightDesktop={16} heightMobile={18} />
 
-      <Warning item={contentWarning} isDetail={true} />
+      <div className="mobile-only">
+        <Warning item={contentWarning} isDetail={true} />
+      </div>
 
       <SplitLine heightDesktop={32} heightMobile={18} />
     </>

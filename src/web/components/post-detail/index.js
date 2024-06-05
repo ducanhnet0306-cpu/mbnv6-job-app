@@ -46,6 +46,7 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
+import Warning from '../warning';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -56,7 +57,13 @@ const notRenderParams = [
   'Tên công ty'
 ];
 
-const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
+const PostDetail = ({
+  detail,
+  similars,
+  categoryConfig,
+  citiesConfig,
+  contentWarning
+}) => {
   const {
     state: {
       user: { authorized, favoriteClassifieds, jobseeker }
@@ -468,6 +475,12 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
               </ButtonWrapper> */}
             </JobBodyMain>
           </JobBodyWrapper>
+
+          <SplitLine heightDesktop={16} heightMobile={0} />
+
+          <div className="pc-only">
+            <Warning item={contentWarning} />
+          </div>
         </MainInfo>
 
         <PostSidebar
