@@ -159,7 +159,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       ...data,
       classified_id: detail.id,
       recruiter_id: detail.user_id,
-      user_id: self.id
+      user_id: self.id ?? data.user_id
     };
 
     const resp = await jobServices.jobApply(applyParams);

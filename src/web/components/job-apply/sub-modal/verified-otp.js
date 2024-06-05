@@ -297,7 +297,7 @@ const RenderPhone = ({
   };
 
   const getJobSeekerByPhone = async phone => {
-    const resp = await jobseekerServices.getJobseekerByPhone(phone);
+    const resp = await jobseekerServices.getJobseekerByPhone({ phone });
     if (resp.success && resp.data) {
       setJobseekerStatus(Constant.status_cv.old);
       setJobseeker(resp.data);

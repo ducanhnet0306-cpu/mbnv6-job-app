@@ -21,5 +21,6 @@ export const jobseekerServices = {
   },
   uploadAvatar: p =>
     privateApi(`/job/v1/jobseekers/upload-avatar`, method.put, p),
-  getJobseekerByPhone: p => publicApi(`/job/v1/jobseekers/by-phone?phone=${p}`)
+  getJobseekerByPhone: p =>
+    publicApi(`/job/v1/jobseekers/by-phone?${queryString.stringify(p)}`)
 };
