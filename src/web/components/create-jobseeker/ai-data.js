@@ -133,7 +133,7 @@ export const createJobseekerConfig = [
           input_type: 'radio',
           is_required: true,
           name: 'is_ready',
-          message: 'tình trạng hiện tại',
+          message: 'trạng thái ',
           defaultValue: true,
           options: [
             {

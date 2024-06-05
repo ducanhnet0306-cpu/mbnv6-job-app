@@ -111,6 +111,7 @@ const ExperienceAI = props => {
 
   const [editInfo, setEditInfo] = useState(false);
   const [itemCurrent, setItemCurrent] = useState([]);
+  const valuesHasExperiences = hasExperience && getValues('experiences');
 
   useEffect(() => {
     if (item?.length > 0) {
@@ -123,6 +124,19 @@ const ExperienceAI = props => {
       setItemCurrent(itemAll);
     }
   }, []);
+
+  useEffect(() => {
+    if (hasExperience) {
+      const newValues = valuesHasExperiences.map(item => {
+        let description = item.description;
+        description = dataStepAI;
+        return { ...item, description };
+      });
+      setValue('experiences', newValues);
+    } else {
+      setValue('skills', dataStepAI);
+    }
+  }, [hasExperience]);
 
   const filedValue = hasExperience
     ? getValues('experiences')
