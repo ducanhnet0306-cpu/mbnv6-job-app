@@ -25,6 +25,7 @@ import {
   copyToClipboard,
   dateServiceEndExpired,
   formatDate,
+  getContentWarning,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
@@ -40,6 +41,7 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
+import Warning from '@/components/warning';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -70,6 +72,7 @@ export const SidebarDetail = ({
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
   const [liked, setLiked] = useState(false);
+  const contentWarning = getContentWarning(detail);
 
   useEffect(() => {
     if (detail) {
@@ -393,6 +396,7 @@ export const SidebarDetail = ({
             </Button>
           </ButtonWrapper> */}
         </DetailBodyMain>
+        <Warning item={contentWarning} />
       </DetailBody>
     </SidebarDetailWrapper>
   );

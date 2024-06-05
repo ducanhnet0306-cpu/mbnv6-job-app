@@ -19,7 +19,8 @@ import {
   CreatorWrapper,
   NoteService,
   DetailBodyMain,
-  ParameterIcon
+  ParameterIcon,
+  WarningContainer
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -28,6 +29,7 @@ import {
   copyToClipboard,
   dateServiceEndExpired,
   formatDate,
+  getContentWarning,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
@@ -44,6 +46,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
 import { trackingContact } from '@/utils/listing';
 import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
+import Warning from '@/components/warning';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -76,6 +79,7 @@ export const ModalDetail = ({
   const [params, setParams] = useState([]);
   const [liked, setLiked] = useState(false);
   const [scrollOver, setScrollOver] = useState(false);
+  const contentWarning = getContentWarning(detail);
 
   const pinnedRef = useRef();
 
@@ -394,7 +398,7 @@ export const ModalDetail = ({
         </DetailBodyMain>
       </DetailBody>
       <Divider />
-      <CreatorWrapper isButtonFixed={scrollOver}>
+      <CreatorWrapper>
         {detail.business ? (
           <>
             <h4>Thông tin doanh nghiệp</h4>
@@ -429,6 +433,10 @@ export const ModalDetail = ({
           </>
         )}
       </CreatorWrapper>
+
+      <WarningContainer isButtonFixed={scrollOver}>
+        <Warning item={contentWarning} />
+      </WarningContainer>
     </>
   );
 

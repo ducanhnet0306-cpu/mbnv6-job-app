@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Constant, Resources } from 'resources';
 import Meta from 'components/common/seo/meta';
-import { copyJSON, getClassifiedProperties } from 'utils/common';
+import {
+  copyJSON,
+  getClassifiedProperties,
+  getContentWarning
+} from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
 import { useRouter } from 'next/router';
@@ -10,12 +14,14 @@ import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
+import Warning from '@/components/warning';
 
 const Detail = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
 
   const [detail, setDetail] = useState(props.detail ?? {});
+  const contentWarning = getContentWarning(detail);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -148,6 +154,10 @@ const Detail = props => {
         categoryConfig={props.categoryConfig}
         citiesConfig={props.citiesConfig}
       />
+
+      <SplitLine heightDesktop={16} heightMobile={18} />
+
+      <Warning item={contentWarning} isDetail={true} />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
     </>

@@ -525,7 +525,7 @@ export const dateServiceEndExpired = service_end => {
   const now = new Date();
   const dateServiceEnd = new Date(service_end);
   return dateServiceEnd < now;
-}
+};
 
 export const groupBy = (items, key) => {
   const result = {};
@@ -537,5 +537,20 @@ export const groupBy = (items, key) => {
       result[selector] = [item];
     }
   });
+  return result;
+};
+
+export const getContentWarning = item => {
+  let result = {};
+  if (item) {
+    result = {
+      title: `<p>Bạn đang xem nội dung của tin đăng <b>${item.title}</b> - Mã tin ${item.id}</p>`,
+      content:
+        '<p>Vieclam.net hiện đang cố gắng cung cấp các tin đăng xác thực để giúp nhà tuyển dụng và ứng viên dễ dàng và nhanh chóng hơn. Tuy nhiên, chúng tôi không cam kết và không chịu trách nhiệm về tính chính xác của bất kỳ thông tin nào được đề cập trong mỗi tin đăng.</p>',
+      info: '<p>Do đó, nếu phát hiện thông tin tuyển dụng không chính xác hoặc thông tin gây hiểu lầm, vui lòng liên hệ với chúng tôi qua hotline <u style="color:blue; text-decoration:underline">0283 300 1234</u> hoặc email <u style="color:blue; text-decoration:underline">trogiup@muaban.net</u> để được hỗ trợ kịp thời.</p>',
+      image: '/icons/shield.svg'
+    };
+  }
+
   return result;
 };
