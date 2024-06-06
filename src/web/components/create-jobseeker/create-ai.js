@@ -382,7 +382,8 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
       } else {
         values = {
           ...values,
-          experiences: []
+          experiences: [],
+          experience
         };
       }
 

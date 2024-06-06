@@ -1,5 +1,6 @@
-import { method, publicApi } from './api';
+import { method, privateApi } from './api';
 
 export const aIServices = {
-  getProfileSuggestions: p => publicApi(`/tracking/v1/chat-gpt`, method.post, p)
+  getProfileSuggestions: p =>
+    privateApi(`/tracking/v1/chat-gpt`, method.post, p)
 };
