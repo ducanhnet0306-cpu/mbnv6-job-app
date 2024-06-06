@@ -10,7 +10,6 @@ import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
-import PostDetailWarning from '@/components/post-detail-warning';
 
 const Detail = props => {
   loadFavoriteClassifieds();

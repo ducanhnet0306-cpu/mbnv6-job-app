@@ -42,7 +42,6 @@ import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
 import PostDetailWarning from '@/components/post-detail-warning';
-import { SplitLine } from '@/components/common';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
