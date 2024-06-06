@@ -310,7 +310,7 @@ const RenderPhone = ({
           <div className="notice">
             <p className="sent-info">
               Mã OTP gồm 6 số được gửi đến{' '}
-              <span className="phone">{getValues(item.name)}</span>
+              <span className="phone">{phone}</span>
             </p>
 
             <OTPcountdown>
