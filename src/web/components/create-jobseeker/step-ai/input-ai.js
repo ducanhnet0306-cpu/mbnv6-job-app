@@ -141,7 +141,9 @@ const ViewDataAI = ({
   getValuesForm,
   setValuesForm,
   hasExperience,
-  setAllowNext
+  setAllowNext,
+  setDataStepAI,
+  setEditInfo
 }) => {
   const [focused, setFocused] = useState(false);
 
@@ -165,6 +167,7 @@ const ViewDataAI = ({
   const onBlur = async () => {
     setFocused(false);
     setAllowNext(false);
+    setEditInfo(false);
     const isValid = await trigger('ai_data');
     if (isValid) {
       setAllowNext(true);
@@ -174,6 +177,7 @@ const ViewDataAI = ({
 
   const setNewValuesForm = () => {
     const newValueAI = getValues('ai_data');
+    setDataStepAI(newValueAI);
     if (hasExperience) {
       const newValues = experiences.map(item => {
         let description = item.description;

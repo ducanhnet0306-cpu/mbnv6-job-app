@@ -547,6 +547,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                     watch={watch}
                     reOnApplyJobAI={reOnApplyJobAI}
                     setAllowNext={setAllowNext}
+                    setDataStepAI={setDataStepAI}
                   />
                 ) : (
                   <>
