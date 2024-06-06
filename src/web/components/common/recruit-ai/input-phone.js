@@ -98,13 +98,12 @@ const InputPhone = props => {
     onCheckPhone,
     disableButton,
     verified,
-    setVerified,
-    jobseeker
+    setVerified
   } = props;
 
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
 

@@ -26,7 +26,6 @@ import {
   WrapperItem,
   WrapperStack
 } from './style';
-import { userAction } from '@/context/actions/user-action';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -52,7 +51,9 @@ const JobApplyInfoAI = props => {
     pushApplySuccessGA,
     citiesConfig,
     setJobseekerStatus,
-    onApplyExistInfo
+    jobseekerStatus,
+    onApplyExistInfo,
+    jobseeker
   } = props;
 
   const [itemActive, setItemActive] = useState({ name: '' });
@@ -63,7 +64,6 @@ const JobApplyInfoAI = props => {
   const [loading, setLoading] = useState(false);
   const [openDetail, setOpenDetail] = useState(false);
   const [dataModalDetail, setDataModalDetail] = useState({});
-  const [statusCV, setStatusCV] = useState('');
 
   const [isCandidate, setIsCandidate] = useState(false);
   const [captcha, setCaptcha] = useState('');
@@ -74,13 +74,10 @@ const JobApplyInfoAI = props => {
   const [dataAI, setDataAI] = useState('');
 
   const [verified, setVerified] = useState(false);
-  const [jobseeker, setJobseeker] = useState(null);
-
-  const [phoneExisted, setPhoneExisted] = useState(false);
 
   const {
     state: {
-      user: { self, authorized }
+      user: { self }
     }
   } = useAppContext();
 
@@ -127,12 +124,12 @@ const JobApplyInfoAI = props => {
       setTimeout(() => {
         if (res.success) {
           let values = { ...data };
-          let about = res.data;
+          let about = res.data.cv;
           setValue('about', about);
           values = { ...values, about };
           setDataAI(about);
           setDataModalDetail(values);
-          setStatusCV(Constant.status_cv.new);
+          setJobseekerStatus(Constant.status_cv.new);
 
           setOpenDetail(true);
         } else {
@@ -151,14 +148,14 @@ const JobApplyInfoAI = props => {
   const onOpenDetail = async () => {
     if (jobseeker) {
       setDataModalDetail(jobseeker);
-      setStatusCV(Constant.status_cv.old);
+      setJobseekerStatus(Constant.status_cv.old);
       setOpenDetail(true);
     }
   };
 
   const onCloseDetail = () => {
     setOpenDetail(false);
-    setStatusCV(Constant.status_cv.new);
+    setJobseekerStatus(Constant.status_cv.new);
   };
 
   const aboutItem = applyJobConfigAI.find(i => i.id === 104)?.items[0];
@@ -211,7 +208,6 @@ const JobApplyInfoAI = props => {
      * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
      */
     if (resp.success) {
-      setPhoneExisted(resp.success);
       sendOtp(phone, resp.data);
       setIsCandidate(resp.data);
     }
@@ -286,7 +282,6 @@ const JobApplyInfoAI = props => {
                                 disableButton={disableButton}
                                 verified={verified}
                                 setVerified={setVerified}
-                                jobseeker={jobseeker}
                               />
                             ))}
                           </Stack>
@@ -363,8 +358,6 @@ const JobApplyInfoAI = props => {
           setJobseekerStatus={setJobseekerStatus}
           setOpenOTP={setOpenOTP}
           setVerified={setVerified}
-          setJobseeker={setJobseeker}
-          phoneExisted={phoneExisted}
         />
       )}
 
@@ -375,7 +368,7 @@ const JobApplyInfoAI = props => {
           onClose={onCloseDetail}
           values={dataModalDetail}
           detail={detail}
-          statusCV={statusCV}
+          statusCV={jobseekerStatus}
           setValue={setValue}
           getValues={getValues}
           item={aboutItem}

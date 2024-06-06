@@ -20,7 +20,5 @@ export const jobseekerServices = {
     return getCache(url, () => publicApi(url));
   },
   uploadAvatar: p =>
-    privateApi(`/job/v1/jobseekers/upload-avatar`, method.put, p),
-  getJobseekerByPhone: p =>
-    publicApi(`/job/v1/jobseekers/by-phone?${queryString.stringify(p)}`)
+    privateApi(`/job/v1/jobseekers/upload-avatar`, method.put, p)
 };

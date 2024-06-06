@@ -128,7 +128,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self, authorized },
+      user: { self, jobseeker },
       common: { isMobile }
     },
     dispatch
@@ -177,14 +177,11 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const [openOTP, setOpenOTP] = useState(false);
   const [disableButton, setDisableButton] = useState(false);
 
-  const [statusCV, setStatusCV] = useState('');
+  const [statusCV, setStatusCV] = useState(Constant.status_cv.new);
 
   const [openDetail, setOpenDetail] = useState(false);
   const [dataModalDetail, setDataModalDetail] = useState({});
   const [verified, setVerified] = useState(false);
-  const [jobseeker, setJobseeker] = useState(null);
-
-  const [phoneExisted, setPhoneExisted] = useState(false);
 
   const has_experience = watch('has_experience');
 
@@ -393,9 +390,10 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
       setTimeout(() => {
         if (res.success) {
-          const resData = res.data;
+          const resData = res.data.cv;
           setShowInfoStepAI(true);
           setDataStepAI(resData);
+          setStatusCV(Constant.status_cv.new);
           setStepAction(STEP_ACTION.create_form);
         } else {
           toast.error(res.error.message);
@@ -463,7 +461,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
      * - Sđt chưa tồn tại -> is_candidate = false -> đăng kí mới.
      */
     if (resp.success) {
-      setPhoneExisted(resp.success);
       sendOtp(phone, resp.data);
       setIsCandidate(resp.data);
     }
@@ -606,7 +603,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                                 onOpenDetail={onOpenDetail}
                                 verified={verified}
                                 setVerified={setVerified}
-                                jobseeker={jobseeker}
                               />
                             ))}
                           </Stack>
@@ -712,9 +708,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
             captcha={captcha}
             setOpenOTP={setOpenOTP}
             setVerified={setVerified}
-            setJobseeker={setJobseeker}
             setJobseekerStatus={setStatusCV}
-            phoneExisted={phoneExisted}
           />
         )}
 

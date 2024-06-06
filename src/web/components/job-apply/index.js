@@ -208,9 +208,11 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
           pushApplySuccessGA={pushApplySuccessGA}
           citiesConfig={citiesConfig}
           setJobseekerStatus={setJobseekerStatus}
+          jobseekerStatus={jobseekerStatus}
           onApplyExistInfo={data => {
             onApplyJob(data);
           }}
+          jobseeker={jobseeker}
         />
       )}
 
