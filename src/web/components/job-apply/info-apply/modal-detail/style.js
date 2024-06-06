@@ -941,64 +941,58 @@ export const RightColumn = ({
                     ))}
                 </>
               )}
-
-              {/*data for create new jobseeker  */}
-              {statusCV === Constant.status_cv.new &&
-                detail.about &&
-                dataAI && (
-                  <>
-                    {focused ? (
-                      <>
-                        <InputWrapper>
-                          {!focused && (
-                            <TextDisplay label="" value={valueField} />
-                          )}
-                          <Controller
-                            name={item.name}
-                            control={control}
-                            render={({ field }) => (
-                              <TextAreaWrapper isArea={true} focused={focused}>
-                                <InputTextSub
-                                  error={!!errors[item.name]}
-                                  focused={focused}
-                                >
-                                  {field.value.length}/{item.max_length}
-                                </InputTextSub>
-                                <textarea
-                                  {...field}
-                                  className="mb-scroll-y"
-                                  maxLength={item.max_length}
-                                  ref={refAbout}
-                                  onBlur={onBlur}
-                                  aria-invalid={!!errors[item.name]}
-                                  rows={4}
-                                />
-                              </TextAreaWrapper>
-                            )}
-                          />
-                        </InputWrapper>
-                      </>
-                    ) : (
-                      <LabelContent>
-                        <div className="content-label">
-                          <span className="label-about">Mô tả bản thân</span>
-                          {!focused && (
-                            <span className="button-about" onClick={onFocus}>
-                              Sửa nội dung
-                            </span>
-                          )}
-                        </div>
-
-                        {!focused && (
-                          <span className="value-about">{valueField}</span>
-                        )}
-                      </LabelContent>
-                    )}
-                  </>
-                )}
             </RightColumnContent>
           </RightColumnContentWrapper>
         </>
+      )}
+
+      {/*data for create new jobseeker  */}
+      {statusCV === Constant.status_cv.new && detail.about && dataAI && (
+        <RightColumnContentWrapper>
+          {focused ? (
+            <>
+              <InputWrapper>
+                {!focused && <TextDisplay label="" value={valueField} />}
+                <Controller
+                  name={item.name}
+                  control={control}
+                  render={({ field }) => (
+                    <TextAreaWrapper isArea={true} focused={focused}>
+                      <InputTextSub
+                        error={!!errors[item.name]}
+                        focused={focused}
+                      >
+                        {field.value.length}/{item.max_length}
+                      </InputTextSub>
+                      <textarea
+                        {...field}
+                        className="mb-scroll-y"
+                        maxLength={item.max_length}
+                        ref={refAbout}
+                        onBlur={onBlur}
+                        aria-invalid={!!errors[item.name]}
+                        rows={4}
+                      />
+                    </TextAreaWrapper>
+                  )}
+                />
+              </InputWrapper>
+            </>
+          ) : (
+            <LabelContent>
+              <div className="content-label">
+                <span className="label-about">Mô tả bản thân</span>
+                {!focused && (
+                  <span className="button-about" onClick={onFocus}>
+                    Sửa nội dung
+                  </span>
+                )}
+              </div>
+
+              {!focused && <span className="value-about">{valueField}</span>}
+            </LabelContent>
+          )}
+        </RightColumnContentWrapper>
       )}
     </RightColumnWrapper>
   );
