@@ -29,7 +29,6 @@ import {
   copyToClipboard,
   dateServiceEndExpired,
   formatDate,
-  getContentWarning,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
@@ -46,7 +45,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
 import { trackingContact } from '@/utils/listing';
 import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
-import Warning from '@/components/warning';
+import PostDetailWarning from '@/components/post-detail-warning';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -79,7 +78,6 @@ export const ModalDetail = ({
   const [params, setParams] = useState([]);
   const [liked, setLiked] = useState(false);
   const [scrollOver, setScrollOver] = useState(false);
-  const contentWarning = getContentWarning(detail);
 
   const pinnedRef = useRef();
 
@@ -434,9 +432,11 @@ export const ModalDetail = ({
         )}
       </CreatorWrapper>
 
-      <WarningContainer isButtonFixed={scrollOver}>
-        <Warning item={contentWarning} />
-      </WarningContainer>
+      {detail.seo_meta?.footer && (
+        <WarningContainer isButtonFixed={scrollOver}>
+          <PostDetailWarning data={detail.seo_meta.footer} />
+        </WarningContainer>
+      )}
     </>
   );
 

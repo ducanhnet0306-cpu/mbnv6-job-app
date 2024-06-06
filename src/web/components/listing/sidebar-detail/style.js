@@ -377,3 +377,7 @@ export const ButtonWrapper = styled.div`
   gap: 8px;
   margin-top: 8px;
 `;
+
+export const WarningWrapper = styled.div`
+  margin-top: 16px;
+`;

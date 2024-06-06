@@ -425,5 +425,6 @@ export const CreatorWrapper = styled.div`
 `;
 
 export const WarningContainer = styled.div`
+  margin: 16px 10px;
   padding-bottom: ${props => (props.isButtonFixed ? '88px' : '12px')};
 `;
