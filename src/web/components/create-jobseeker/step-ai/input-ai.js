@@ -167,10 +167,11 @@ const ViewDataAI = ({
   const onBlur = async () => {
     setFocused(false);
     setAllowNext(false);
-    setEditInfo(false);
+
     const isValid = await trigger('ai_data');
     if (isValid) {
       setAllowNext(true);
+      setEditInfo(false);
       setNewValuesForm();
     }
   };
