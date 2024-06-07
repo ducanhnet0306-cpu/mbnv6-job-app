@@ -397,8 +397,6 @@ export const CreatorWrapper = styled.div`
   gap: 10px;
   flex-direction: column;
 
-  padding-bottom: ${props => (props.isButtonFixed ? '88px' : '12px')};
-
   > h4 {
     font-size: 16px;
     font-weight: 700;
@@ -424,4 +422,9 @@ export const CreatorWrapper = styled.div`
       line-height: 21px;
     }
   }
+`;
+
+export const WarningContainer = styled.div`
+  margin: 16px 10px;
+  padding-bottom: ${props => (props.isButtonFixed ? '88px' : '12px')};
 `;

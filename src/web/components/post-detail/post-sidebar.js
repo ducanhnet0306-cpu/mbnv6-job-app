@@ -1,11 +1,13 @@
 import {
   BadgeLoyal,
   JobCompanyWrapper,
+  MobileWarningWrapper,
   NameWrapper,
   PostSidebarWrapper
 } from './style';
 import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
+import PostDetailWarning from '../post-detail-warning';
 
 const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
@@ -50,6 +52,12 @@ const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
               </NameWrapper>
             </div>
           </>
+        )}
+
+        {detail.seo_meta?.footer && (
+          <MobileWarningWrapper className="mobile-only">
+            <PostDetailWarning data={detail.seo_meta.footer} />
+          </MobileWarningWrapper>
         )}
       </JobCompanyWrapper>
 
