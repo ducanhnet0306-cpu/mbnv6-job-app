@@ -19,7 +19,8 @@ import {
   CreatorWrapper,
   NoteService,
   DetailBodyMain,
-  ParameterIcon
+  ParameterIcon,
+  WarningContainer
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -44,6 +45,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
 import { trackingContact } from '@/utils/listing';
 import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
+import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
@@ -407,7 +409,7 @@ export const ModalDetail = ({
         </DetailBodyMain>
       </DetailBody>
       <Divider />
-      <CreatorWrapper isButtonFixed={scrollOver}>
+      <CreatorWrapper>
         {detail.business ? (
           <>
             <h4>Thông tin doanh nghiệp</h4>
@@ -442,6 +444,12 @@ export const ModalDetail = ({
           </>
         )}
       </CreatorWrapper>
+
+      {detail.seo_meta?.footer && (
+        <WarningContainer isButtonFixed={scrollOver}>
+          <PostDetailWarning data={detail.seo_meta.footer} />
+        </WarningContainer>
+      )}
     </>
   );
 

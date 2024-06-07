@@ -46,6 +46,7 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
+import PostDetailWarning from '../post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../listing/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
@@ -487,6 +488,14 @@ const PostDetail = ({
               </ButtonWrapper> */}
             </JobBodyMain>
           </JobBodyWrapper>
+
+          <SplitLine heightDesktop={16} heightMobile={0} />
+
+          {detail.seo_meta?.footer && (
+            <div className="pc-only">
+              <PostDetailWarning data={detail.seo_meta.footer} />
+            </div>
+          )}
         </MainInfo>
 
         <PostSidebar

@@ -85,6 +85,7 @@ const CandidatesFilter = props => {
   const [valueInputLocation, setValueInputLocation] = useState('');
   const [typeInput, setTypeInput] = useState('tick');
   const [optionAll, setOptionAll] = useState('Tất cả');
+  const [isAll, setIsAll] = useState(false);
 
   //** Effects */
   useEffect(() => {
@@ -293,24 +294,28 @@ const CandidatesFilter = props => {
           clearErrors={clearErrors}
           sortAll={sortAll}
           jobConfig={jobConfig}
+          isAll={isAll}
+          setIsAll={setIsAll}
         />
       )}
 
-      <ModalCandidateLocation
-        isActive={activeLocation}
-        setIsActive={setActiveLocation}
-        params={params}
-        setParams={setParams}
-        citiesConfig={citiesConfig}
-        item={itemLocation}
-        setValueInputLocation={setValueInputLocation}
-        handleSubmit={handleSubmit}
-        setValue={setValue}
-        register={register}
-        reset={reset}
-        watch={watch}
-        control={control}
-      />
+      {activeLocation && (
+        <ModalCandidateLocation
+          isActive={activeLocation}
+          setIsActive={setActiveLocation}
+          params={params}
+          setParams={setParams}
+          citiesConfig={citiesConfig}
+          item={itemLocation}
+          setValueInputLocation={setValueInputLocation}
+          handleSubmit={handleSubmit}
+          setValue={setValue}
+          register={register}
+          reset={reset}
+          watch={watch}
+          control={control}
+        />
+      )}
 
       {activeSubModal && (
         <CandidatesSubFilter
@@ -329,6 +334,8 @@ const CandidatesFilter = props => {
           jobConfig={jobConfig}
           control={control}
           reset={reset}
+          isAll={isAll}
+          setIsAll={setIsAll}
         />
       )}
     </>

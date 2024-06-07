@@ -17,7 +17,8 @@ import {
   ParameterList,
   ParameterListWrapper,
   SidebarDetailWrapper,
-  TimeAndLocation
+  TimeAndLocation,
+  WarningWrapper
 } from './style';
 import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -40,6 +41,7 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
+import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
@@ -403,6 +405,12 @@ export const SidebarDetail = ({
             </Button>
           </ButtonWrapper> */}
         </DetailBodyMain>
+
+        {detail.seo_meta?.footer && (
+          <WarningWrapper>
+            <PostDetailWarning data={detail.seo_meta.footer} />
+          </WarningWrapper>
+        )}
       </DetailBody>
     </SidebarDetailWrapper>
   );
