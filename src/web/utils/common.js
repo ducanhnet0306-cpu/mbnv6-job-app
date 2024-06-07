@@ -525,7 +525,7 @@ export const dateServiceEndExpired = service_end => {
   const now = new Date();
   const dateServiceEnd = new Date(service_end);
   return dateServiceEnd < now;
-}
+};
 
 export const groupBy = (items, key) => {
   const result = {};
