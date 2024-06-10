@@ -20,7 +20,7 @@ import {
   TimeAndLocation,
   WarningWrapper
 } from './style';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
 import {
   copyToClipboard,
@@ -72,6 +72,8 @@ export const SidebarDetail = ({
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
   const [liked, setLiked] = useState(false);
+
+  const headerRef = useRef(null);
 
   useEffect(() => {
     if (detail) {
@@ -187,9 +189,13 @@ export const SidebarDetail = ({
     );
   }
 
+  const bodyMaxHeight = `calc(100vh - 20px - ${
+    headerRef.current?.clientHeight || 0
+  }px)`;
+
   return (
     <SidebarDetailWrapper>
-      <DetailHeader>
+      <DetailHeader ref={headerRef}>
         <DetailCompany>
           {detail.business ? (
             <>
@@ -280,7 +286,7 @@ export const SidebarDetail = ({
         </Buttons>
       </DetailHeader>
 
-      <DetailBody className="mb-scroll-y">
+      <DetailBody className="mb-scroll-y" maxHeight={bodyMaxHeight}>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
         {detail.message && (
           <NoteService>
