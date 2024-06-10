@@ -328,7 +328,7 @@ const PostDetail = ({
                   Ứng tuyển ngay
                 </Button>
 
-                {openTooltip && (
+                {openTooltip && !jobseeker && (
                   <TooltipApply
                     ref={refTooltip}
                     positionBottom={!scrollOver ?? true}

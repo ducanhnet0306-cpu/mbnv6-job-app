@@ -72,7 +72,7 @@ export const ModalDetail = ({
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds }
+      user: { authorized, favoriteClassifieds, jobseeker }
     },
     dispatch
   } = useAppContext();
@@ -259,7 +259,7 @@ export const ModalDetail = ({
             >
               Ứng tuyển ngay
             </Button>
-            {openTooltip && (
+            {openTooltip && !jobseeker && (
               <TooltipApply
                 ref={refTooltip}
                 positionBottom={!scrollOver ?? true}

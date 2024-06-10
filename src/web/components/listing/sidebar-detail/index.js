@@ -66,7 +66,7 @@ export const SidebarDetail = ({
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds }
+      user: { authorized, favoriteClassifieds, jobseeker }
     },
     dispatch
   } = useAppContext();
@@ -251,7 +251,7 @@ export const SidebarDetail = ({
             >
               Ứng tuyển ngay
             </Button>
-            {openTooltip && (
+            {openTooltip && !jobseeker && (
               <TooltipApply ref={refTooltip}>
                 <span>🌟 Tạo hồ sơ thông mình với AI</span>
               </TooltipApply>
