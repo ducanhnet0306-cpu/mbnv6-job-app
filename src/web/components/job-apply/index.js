@@ -15,6 +15,9 @@ import { userAction } from '@/context/actions/user-action';
 import WarningInvalidInfoModal from '../post-detail/warning-invalid-info-modal';
 import { JobApplyInfoAI } from './info-ai';
 import { Constant } from '@/resources';
+import { JobApplyInfo } from './info';
+
+const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const {
@@ -91,12 +94,21 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
       // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
       // Bổ sung thêm file check hiện form sau khi xác thực số điện thoại
-      if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
-        setOpenApplyExistInfo(true);
-        setOpenApply(false);
-        setJobseekerStatus(Constant.status_cv.old);
+      if (allowAI) {
+        if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
+          setOpenApplyExistInfo(true);
+          setOpenApply(false);
+          setJobseekerStatus(Constant.status_cv.old);
+        } else {
+          setOpenApply(true);
+        }
       } else {
-        setOpenApply(true);
+        if (jobseeker) {
+          setOpenApplyExistInfo(true);
+          setOpenApply(false);
+        } else {
+          setOpenApply(true);
+        }
       }
     } else {
       const msg =
@@ -159,7 +171,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       ...data,
       classified_id: detail.id,
       recruiter_id: detail.user_id,
-      user_id: self.id ?? data.user_id
+      user_id: self.id
     };
 
     const resp = await jobServices.jobApply(applyParams);
@@ -197,23 +209,39 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   return (
     <>
       {openApply && (
-        <JobApplyInfoAI
-          onClose={() => setActive(false)}
-          successCallback={successCallback}
-          detail={detail}
-          jobConfig={jobConfig}
-          setDataAddPassword={setDataPassword}
-          dispatch={dispatch}
-          filterConfig={filterConfig}
-          pushApplySuccessGA={pushApplySuccessGA}
-          citiesConfig={citiesConfig}
-          setJobseekerStatus={setJobseekerStatus}
-          jobseekerStatus={jobseekerStatus}
-          onApplyExistInfo={data => {
-            onApplyJob(data);
-          }}
-          jobseeker={jobseeker}
-        />
+        <>
+          {allowAI ? (
+            <JobApplyInfoAI
+              onClose={() => setActive(false)}
+              successCallback={successCallback}
+              detail={detail}
+              jobConfig={jobConfig}
+              setDataAddPassword={setDataPassword}
+              dispatch={dispatch}
+              filterConfig={filterConfig}
+              pushApplySuccessGA={pushApplySuccessGA}
+              citiesConfig={citiesConfig}
+              setJobseekerStatus={setJobseekerStatus}
+              jobseekerStatus={jobseekerStatus}
+              onApplyExistInfo={data => {
+                onApplyJob(data);
+              }}
+              jobseeker={jobseeker}
+            />
+          ) : (
+            <JobApplyInfo
+              onClose={() => setActive(false)}
+              successCallback={successCallback}
+              detail={detail}
+              jobConfig={jobConfig}
+              setDataAddPassword={setDataPassword}
+              self={self}
+              dispatch={dispatch}
+              filterConfig={filterConfig}
+              pushApplySuccessGA={pushApplySuccessGA}
+            />
+          )}
+        </>
       )}
 
       {openApplyExistInfo && (

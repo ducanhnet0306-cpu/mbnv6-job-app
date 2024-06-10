@@ -1,5 +1,6 @@
 import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
+import CreateJobseekerStep from '@/components/create-jobseeker';
 import CreateJobseekerStepAI from '@/components/create-jobseeker/create-ai';
 import { Constant, Resources } from '@/resources';
 import {
@@ -11,6 +12,7 @@ import {
 } from '@/services';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const CreateJobseeker = ({ citiesConfig, seo }) => {
   const router = useRouter();
@@ -59,11 +61,21 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
           <PageLoader />
         </Container>
       ) : (
-        <CreateJobseekerStepAI
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-          seo={seo}
-        />
+        <>
+          {allowAI ? (
+            <CreateJobseekerStepAI
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+              seo={seo}
+            />
+          ) : (
+            <CreateJobseekerStep
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+              seo={seo}
+            />
+          )}
+        </>
       )}
     </>
   );

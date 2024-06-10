@@ -33,6 +33,8 @@ import { JobItemMobile } from '../job-item/mobile-item';
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 
+const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
+
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
     state: {
@@ -153,7 +155,7 @@ const ListingPosting = ({
       setFirstOpenDetail(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id) {
+      if (item.id === detail?.id && allowAI) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
@@ -168,7 +170,7 @@ const ListingPosting = ({
       setIsDetailSpecial(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id) {
+      if (item.id === detail?.id && allowAI) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
@@ -184,7 +186,8 @@ const ListingPosting = ({
       setDetail(resp.data);
       trackingView(id);
       setOpenTooltip(
-        isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
+        isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id) &&
+          allowAI
       );
     } else {
       toast.error(resp.error.message);
