@@ -133,7 +133,7 @@ export const DetailBody = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 24px 16px;
-  max-height: calc(100dvh - 156px - 20px);
+  max-height: ${props => props.maxHeight};
 `;
 
 export const DetailBodyMain = styled.div`
