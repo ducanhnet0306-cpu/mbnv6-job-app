@@ -235,8 +235,8 @@ export const createJobseekerConfig = [
             },
             {
               id: 23,
-              specialLabel: 'Mô tả kinh nghệm làm việc',
-              message: 'mô tả kinh nghệm làm việc',
+              specialLabel: 'Mô tả kinh nghiệm làm việc',
+              message: 'mô tả kinh nghiệm làm việc',
               input_type: 'textarea',
               is_required: true,
               name: 'description',
