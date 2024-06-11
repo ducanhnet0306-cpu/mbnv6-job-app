@@ -539,3 +539,35 @@ export const groupBy = (items, key) => {
   });
   return result;
 };
+
+/**
+ *
+ * @param {*} service_end
+ * @param {*} subcategory_id
+ * @returns true - show tooltip
+ */
+export const isShowTooltipApply = (serviceEnd, subcategoryId) =>
+  !dateServiceEndExpired(serviceEnd) && subcategoryId === Constant.catId;
+
+export const CalculateAge = birthYear => {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  return currentYear - birthYear;
+};
+
+/**
+ *
+ * @param {*} errorsObject
+ * @param {*} itemValues array group item?.name (field_item.index.field_name)
+ * @returns
+ */
+export const getErrorsInputGroup = (errorsObject, itemValues) => {
+  const itemError = itemValues.reduce(
+    (object, valueCurrent) =>
+      object && object[valueCurrent] !== 'undefined'
+        ? object[valueCurrent]
+        : undefined,
+    errorsObject
+  );
+  return itemError;
+};

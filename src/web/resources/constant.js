@@ -89,7 +89,8 @@ export const Constant = {
     data: {
       int: 'int',
       decima: 'decimal'
-    }
+    },
+    full_name: 'full_name'
   },
   input_type: {
     select: 'select',
@@ -109,7 +110,8 @@ export const Constant = {
     date_range: 'date_range',
     validate: 'validate',
     upload: 'upload',
-    upload_avatar: 'upload_avatar'
+    upload_avatar: 'upload_avatar',
+    text_validate: 'text_validate'
   },
   input_name: {
     birth_year: 'birth_year',
@@ -136,7 +138,8 @@ export const Constant = {
   /** Data options cho input. */
   dataSources: {
     job_config: 'job_config',
-    is_ready: 'is_ready'
+    is_ready: 'is_ready',
+    has_experience: 'has_experience'
   },
   notify: {
     code: {
@@ -206,5 +209,11 @@ export const Constant = {
   upService: { id: 7002, name: 'Đẩy tin Vieclamnet' },
   post_detail: {
     service_end: 'Tin đăng đã hết hạn, không thể ứng tuyển/liên hệ'
+  },
+  status_cv: {
+    new: 'new_cv',
+    old: 'old_cv',
+    // for create-jobseeker
+    old_for_create: 'old_for_create'
   }
 };

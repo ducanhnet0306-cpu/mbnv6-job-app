@@ -1,5 +1,6 @@
 import { device, size } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+import { StyledInput } from '../common/recruit-ai/style';
 
 export const StepWrapper = styled.div`
   display: flex;
@@ -9,6 +10,7 @@ export const StepWrapper = styled.div`
   ${device.down.md`
     margin: 0;
     height: 100vh;
+    background-color: var(--state-white);
   `}
 `;
 
@@ -29,7 +31,7 @@ export const StepContentWrapper = styled.div`
 `;
 
 export const StepContent = styled.div`
-  padding: 12px 16px;
+  padding: 12px 16px 24px 12px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -95,6 +97,10 @@ export const Content = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #212325;
+  }
+  > span.info {
+    font-size: 12px;
+    font-weight: 400;
   }
 `;
 
@@ -231,6 +237,7 @@ export const SuccessWrapper = styled.div`
 `;
 
 export const ProcessBarWrapper = styled.div`
+  width: 100%;
   .step-name {
     font-size: 14px;
     font-weight: 700;
@@ -256,10 +263,77 @@ export const ProcessBarWrapper = styled.div`
       }
     }
   }
+  .tooltip {
+    position: relative;
+  }
 `;
 
 export const SeoWrapper = styled.div`
   @media (max-width: ${size.md}px) {
     padding-bottom: ${props => (props.isUploadStep ? '125px' : '80px')};
   }
+`;
+
+export const WrapperTooltip = styled.div`
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const TooltipApply = styled.div`
+  background: #454749;
+  padding: 4px;
+  border-radius: 4px;
+  padding: 6px;
+  position: relative;
+  top: -10px;
+  min-width: 80px;
+  max-width: 80px;
+  line-height: 13.8px;
+  text-align: center;
+  display: flex;
+  flex-wrap: nowrap;
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    color: #ffffff;
+    font-weight: 400;
+  }
+
+  &::before {
+    z-index: 1;
+    content: ' ';
+    width: 9px;
+    height: 9px;
+    background-color: var(--cement-darker);
+    border: solid transparent;
+    position: absolute;
+    clip-path: polygon(50% 85%, 100% 0, 0 0);
+    bottom: -12px;
+    left: 40%;
+    ${props =>
+      props.positionBottom &&
+      css`
+        top: -11px;
+        bottom: 0px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      `}
+  }
+`;
+
+export const WrapperDescription = styled.div`
+  width: 75%;
+  ${device.down.md`
+    width: 100%;
+  `}
+`;
+
+export const LoadingContent = styled.div`
+  height: 677px;
+
+  ${device.down.lg`
+    height: calc(100vh - 45px);
+  `}
 `;

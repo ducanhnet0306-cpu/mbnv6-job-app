@@ -1,5 +1,5 @@
 import { filterServices } from '@/services';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const ListingContent = styled.div`
@@ -55,3 +55,60 @@ export const getResultFilter = async (qs, setResultFilter) => {
     setResultFilter(result);
   }
 };
+
+export const WrapperTooltipApply = styled.div`
+  position: relative;
+  .bottom {
+  }
+`;
+
+export const TooltipApply = styled.div`
+  background: #454749;
+  padding: 4px;
+  border-radius: 4px;
+  padding: 6px;
+  position: absolute;
+  min-width: 190px;
+  height: 26px;
+  left: 0px;
+  top: -35px;
+  width: 177px;
+  z-index: 1;
+  line-height: 13.8px;
+  text-align: center;
+  ${props =>
+    props.positionBottom &&
+    css`
+      top: 50px;
+    `}
+  .bottom {
+    top: 0px;
+    bottom: -38px;
+  }
+
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    color: #ffffff;
+    font-weight: 400;
+  }
+
+  &::before {
+    content: ' ';
+    width: 9px;
+    height: 9px;
+    background-color: var(--cement-darker);
+    border: solid transparent;
+    position: absolute;
+    clip-path: polygon(50% 85%, 100% 0, 0 0);
+    bottom: -12px;
+    left: 18px;
+    ${props =>
+      props.positionBottom &&
+      css`
+        top: -11px;
+        bottom: 0px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      `}
+  }
+`;

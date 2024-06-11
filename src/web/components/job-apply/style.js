@@ -58,3 +58,51 @@ export const CloseIcon = styled.button`
   width: 24px;
   height: 24px;
 `;
+
+export const ModalInputWrapper = styled.div`
+  padding: 24px 16px;
+  position: relative;
+`;
+
+export const BlockDetail = styled.div`
+  .label {
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 150%;
+    margin-bottom: 16px;
+  }
+`;
+
+export const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+export const MessageWrapper = styled.div`
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #ffffff;
+  }
+  span {
+    font-weight: 700;
+  }
+`;
+
+export const WrapperStack = styled(Stack)`
+  gap: 24px;
+`;
+export const WrapperItem = styled(Stack)`
+  gap: 16px;
+  .content-item {
+    > h3 {
+      span {
+        color: red;
+        margin-left: 2px;
+      }
+    }
+  }
+`;

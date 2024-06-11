@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Constant, Resources } from 'resources';
 import Meta from 'components/common/seo/meta';
-import { copyJSON, getClassifiedProperties } from 'utils/common';
+import {
+  copyJSON,
+  getClassifiedProperties,
+  isShowTooltipApply
+} from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
 import { useRouter } from 'next/router';
@@ -10,12 +14,17 @@ import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
+
+const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const Detail = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
 
   const [detail, setDetail] = useState(props.detail ?? {});
+  const refTooltip = useRef(null);
+  const [openTooltip, setOpenTooltip] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -37,6 +46,14 @@ const Detail = props => {
     viewJobGA(detail);
 
     trackingView(detail.id);
+  }, [detail]);
+
+  useEffect(() => {
+    if (detail && allowAI) {
+      setOpenTooltip(
+        isShowTooltipApply(detail.service_end, detail.subcategory_id)
+      );
+    }
   }, [detail]);
 
   const viewJobGA = item => {
@@ -67,6 +84,10 @@ const Detail = props => {
       preloads.push({ desktop: firstImg, mobile: firstImg });
     });
   }
+
+  useOnClickOutside(refTooltip, () => {
+    setOpenTooltip(false);
+  });
 
   return (
     <>
@@ -147,6 +168,8 @@ const Detail = props => {
         similars={props.similar.items}
         categoryConfig={props.categoryConfig}
         citiesConfig={props.citiesConfig}
+        refTooltip={refTooltip}
+        openTooltip={openTooltip}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />

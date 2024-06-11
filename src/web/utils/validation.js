@@ -27,7 +27,8 @@ export const validationsPostings = (item, value) => {
       }
     } else {
       validation.required = `Vui lòng ${
-        item.input_type == Constant.posting.list
+        item.input_type == Constant.posting.list ||
+        Constant.input_type.option === item.input_type
           ? 'chọn'
           : item.input_type == Constant.posting.phone
           ? 'nhập'
@@ -81,7 +82,9 @@ export const commonValidations = item => {
     validation.required = `Vui lòng ${
       item.input_type == Constant.posting.list
         ? 'chọn'
-        : item.input_type == Constant.posting.phone
+        : item.input_type == Constant.posting.phone ||
+          item.input_type == Constant.input_type.text ||
+          Constant.input_type.text_validate === item.input_type
         ? 'nhập'
         : 'thêm'
     } ${item.message || item.label}`;
@@ -144,4 +147,9 @@ export const validationsEmail = () => ({
 export const validationsPassword = () => ({
   required: 'Vui lòng nhập mật khẩu',
   validate: value => value.length >= 6 || 'Mật khẩu phải chứa ít nhất 6 ký tự'
+});
+
+export const validationsFullName = () => ({
+  required: 'Vui lòng nhập họ và tên',
+  validate: value => /^\D*$/.test(value) || 'Chỉ cho phép nhập chữ'
 });
