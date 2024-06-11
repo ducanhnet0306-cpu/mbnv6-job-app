@@ -1575,10 +1575,28 @@ const ServiceHistoryContentMobile = styled.div`
   }
 `;
 
-export const PopupServiceHistory = ({ open, setOpen, classified }) => {
-  const RV = [1, 2, 4, 128];
-  const urgent = 8;
+const NormalServices = [1, 2, 4, 128];
+const UrgentService = 8;
+const TopAdsService = 16;
 
+const mapServiceName = serviceItem => {
+  const serviceId = +serviceItem.service_id;
+  if (NormalServices.includes(serviceId)) {
+    return 'Tin thường';
+  }
+
+  if (serviceId === UrgentService) {
+    return 'Tuyển gấp';
+  }
+
+  if (serviceId === TopAdsService) {
+    return 'Tin TopAds';
+  }
+
+  return serviceItem.service_name;
+};
+
+export const PopupServiceHistory = ({ open, setOpen, classified }) => {
   const [data, setData] = useState([]);
   const {
     state: {
@@ -1632,11 +1650,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                               Loại dịch vụ
                             </span>
                             <span className="content_mobile">
-                              {RV.includes(Number(item.service_id))
-                                ? 'Tin thường'
-                                : item.service_id == urgent
-                                ? 'Tuyển gấp'
-                                : item.service_name}
+                              {mapServiceName(item)}
                             </span>
                           </ServiceHistoryContentMobile>
                           <ServiceHistoryContentMobile>
@@ -1680,13 +1694,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                     <ServiceHistoryContentWrapper key={item.id}>
                       <ServiceHistoryContent>
                         <span className="content">{item.invoice_code}</span>
-                        <span className="content">
-                          {RV.includes(Number(item.service_id))
-                            ? 'Tin thường'
-                            : item.service_id == urgent
-                            ? 'Tuyển gấp'
-                            : item.service_name}
-                        </span>
+                        <span className="content">{mapServiceName(item)}</span>
                         <span className="content custom_width">
                           {item.start_date_display}
                         </span>
