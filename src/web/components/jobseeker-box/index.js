@@ -9,6 +9,7 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
+const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 export const JobseekerBox = ({
   authorized,
@@ -22,11 +23,23 @@ export const JobseekerBox = ({
   const router = useRouter();
 
   const onClickCard = () => {
-    const redirect =
-      authorized && jobseeker
-        ? Resources.pages.jobseeker
-        : Resources.pages.createJobseeker;
-    router.push(redirect);
+    if (allowAI) {
+      if (authorized) {
+        const redirect =
+          authorized && jobseeker
+            ? Resources.pages.jobseeker
+            : Resources.pages.createJobseeker;
+        router.push(redirect);
+      } else {
+        router.push(Resources.mbnPages.login(Resources.pages.createJobseeker));
+      }
+    } else {
+      const redirect =
+        authorized && jobseeker
+          ? Resources.pages.jobseeker
+          : Resources.pages.createJobseeker;
+      router.push(redirect);
+    }
   };
 
   const jobTypes =
