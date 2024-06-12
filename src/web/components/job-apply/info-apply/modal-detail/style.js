@@ -341,6 +341,13 @@ export const CallButton = styled.button`
   }
 `;
 
+export const ButtonWrapperCustom = styled.div`
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  gap: 16px;
+`;
+
 const Input = ({ locked, value, onCopy, icon }) => {
   if (!locked && !value) return null;
   return (
@@ -732,7 +739,7 @@ export const RightColumn = ({
 }) => {
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
-  const valueField = getValues('about');
+  const valueField = getValues('about') ?? '';
 
   const [focused, setFocused] = useState(false);
   const refAbout = useRef(null);
@@ -758,33 +765,33 @@ export const RightColumn = ({
     detail?.job_types?.map(i => getJobConfigValue('job_types', i)).join(', ') ||
     [];
 
-  const gender = getJobConfigValue('gender', detail.gender);
-  const education = getJobConfigValue('education', detail.education);
+  const gender = getJobConfigValue('gender', detail?.gender);
+  const education = getJobConfigValue('education', detail?.education);
 
   const constract_type = getJobConfigValue(
     'job_contract_type',
-    detail.contract_type
+    detail?.contract_type
   );
 
   let benefits = [];
-  if (Array.isArray(detail.benefit_ids)) {
-    benefits = detail.benefit_ids.map(b => getJobConfigValue('benefits', b));
+  if (Array.isArray(detail?.benefit_ids)) {
+    benefits = detail?.benefit_ids.map(b => getJobConfigValue('benefits', b));
   }
 
   const showBenefit =
-    constract_type || detail.salary > 0 || benefits.length > 0;
+    constract_type || detail?.salary > 0 || benefits.length > 0;
 
-  const experience = getJobConfigValue('experience', detail.experience);
+  const experience = getJobConfigValue('experience', detail?.experience);
   const old_position = getJobConfigValue(
     'jobseeker_position',
-    detail.old_position
+    detail?.old_position
   );
 
   const showExperience =
     experience ||
-    detail.skills ||
-    (detail.has_experience &&
-      (detail.old_company || old_position || detail.old_job_description));
+    detail?.skills ||
+    (detail?.has_experience &&
+      (detail?.old_company || old_position || detail?.old_job_description));
 
   const getCandidateLocationDetail = (locations = [], citiesConfig) => {
     let newArray = [...locations];
@@ -819,7 +826,7 @@ export const RightColumn = ({
             <div className="item">
               <TextDisplay
                 label="Độ tuổi"
-                value={detail.age || CalculateAge(detail.birth_year)}
+                value={detail?.age || CalculateAge(detail?.birth_year)}
               />
             </div>
           </Gender>
@@ -832,7 +839,7 @@ export const RightColumn = ({
             <TagDisplay label="Khu vực muốn làm việc" values={post.location} />
           ) : (
             <>
-              {detail.locations?.length > 0 ?? (
+              {detail?.locations?.length > 0 ?? (
                 <TagDisplay
                   label="Khu vực muốn làm việc"
                   values={getCandidateLocationDetail(

@@ -10,9 +10,17 @@ import {
   CreateJobseekerHomeWrapper
 } from './style';
 import { dataContentCreateJobseekerHome } from './data';
+import { useAppContext } from '@/context';
+
+const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const CreateJobseekerHome = () => {
   const router = useRouter();
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
 
   const pushClickCreateProfileGA = () => {
     dataLayer.push({
@@ -21,8 +29,17 @@ const CreateJobseekerHome = () => {
   };
 
   const onClickCreateJobseeker = () => {
-    pushClickCreateProfileGA();
-    router.push(Resources.pages.createJobseeker);
+    if (allowAI) {
+      pushClickCreateProfileGA();
+      if (authorized) {
+        router.push(Resources.pages.createJobseeker);
+      } else {
+        router.push(Resources.mbnPages.login(Resources.pages.createJobseeker));
+      }
+    } else {
+      pushClickCreateProfileGA();
+      router.push(Resources.pages.createJobseeker);
+    }
   };
 
   return (

@@ -32,7 +32,7 @@ export const createJobseekerConfig = [
         },
         {
           id: 3,
-          label: '',
+          label: 'Giới tính',
           input_type: 'radio',
           is_required: true,
           name: 'gender',
@@ -212,8 +212,7 @@ export const createJobseekerConfig = [
               is_required: true,
               name: 'company_name',
               max_length: '150',
-              is_max_length: true,
-              custom_width: '70%'
+              is_max_length: true
             },
             {
               id: 24,

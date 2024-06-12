@@ -98,7 +98,8 @@ const InputPhone = props => {
     onCheckPhone,
     disableButton,
     verified,
-    setVerified
+    setVerified,
+    hasJobseeker
   } = props;
 
   const {
@@ -203,14 +204,21 @@ const InputPhone = props => {
               <ErrorSpan>{errors[item.name].message}</ErrorSpan>
             )}
 
-            {showCV && (
-              <AboutPhoneNumber>
-                <p>
-                  Số điện thoại này đã có hồ sơ trước đó bạn có thể xem lại hồ
-                  sơ cũ <ViewDetail onClick={onOpenDetail}>tại đây</ViewDetail>
-                </p>
-                <p>Hoặc có thể bỏ qua để tiếp tục tạo hồ sơ mới</p>
-              </AboutPhoneNumber>
+            {hasJobseeker ? (
+              <></>
+            ) : (
+              <>
+                {showCV && (
+                  <AboutPhoneNumber>
+                    <p>
+                      Số điện thoại này đã có hồ sơ trước đó bạn có thể xem lại
+                      hồ sơ cũ{' '}
+                      <ViewDetail onClick={onOpenDetail}>tại đây</ViewDetail>
+                    </p>
+                    <p>Hoặc có thể bỏ qua để tiếp tục tạo hồ sơ mới</p>
+                  </AboutPhoneNumber>
+                )}
+              </>
             )}
           </InputWrapper>
         )}

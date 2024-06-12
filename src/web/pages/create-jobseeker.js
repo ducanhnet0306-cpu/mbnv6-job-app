@@ -2,6 +2,7 @@ import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
 import CreateJobseekerStepAI from '@/components/create-jobseeker/create-ai';
+
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,
@@ -10,6 +11,7 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
+
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
@@ -46,7 +48,11 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
-      router.replace(Resources.pages.jobseeker);
+      if (allowAI) {
+        setCheckingJobseeker(false);
+      } else {
+        router.replace(Resources.pages.jobseeker);
+      }
     } else {
       setCheckingJobseeker(false);
     }

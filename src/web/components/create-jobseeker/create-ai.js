@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Content,
   DividerUpload,
@@ -48,6 +48,7 @@ import ExperienceAI from './step-ai';
 import { VerifiedOTPModal } from '../job-apply/sub-modal/verified-otp';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
 import ModalDetailAI from '../job-apply/info-apply/modal-detail';
+import { ModalConfirmInfo } from '../job-apply/sub-modal/modal-confirm-info';
 
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
@@ -182,8 +183,16 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const [openDetail, setOpenDetail] = useState(false);
   const [dataModalDetail, setDataModalDetail] = useState({});
   const [verified, setVerified] = useState(false);
+  // popup has jobseeker
+  const [openExitInfo, setOpenExitInfo] = useState(false);
 
   const has_experience = watch('has_experience');
+
+  useEffect(() => {
+    if (!!jobseeker) {
+      setOpenExitInfo(true);
+    }
+  }, [jobseeker]);
 
   const openOptions = item => {
     setItemActive(item);
@@ -503,6 +512,12 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     setOpenDetail(false);
   };
 
+  const redirectToJobseeker = () => {
+    router.push(Resources.pages.jobseeker);
+  };
+
+  const closeModalInfo = () => setOpenExitInfo(false);
+
   return (
     <StepContainer>
       <StepWrapper>
@@ -609,6 +624,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                                 onOpenDetail={onOpenDetail}
                                 verified={verified}
                                 setVerified={setVerified}
+                                hasJobseeker={!!jobseeker}
                               />
                             ))}
                           </Stack>
@@ -733,6 +749,19 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
               onCloseDetail();
               onSubmit(getValues());
             }}
+          />
+        )}
+
+        {openExitInfo && (
+          <ModalConfirmInfo
+            openExitInfo={openExitInfo}
+            onClose={closeModalInfo}
+            onContinuousCreate={closeModalInfo}
+            jobseeker={jobseeker}
+            citiesConfig={citiesConfig}
+            jobConfig={jobConfig}
+            onRedirectToJobseeker={redirectToJobseeker}
+            getValues={getValues}
           />
         )}
 

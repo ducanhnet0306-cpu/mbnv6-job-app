@@ -1,5 +1,6 @@
 import {
   ButtonWrapper,
+  ButtonWrapperCustom,
   CandidateContent,
   LeftColumn,
   RightColumn
@@ -23,41 +24,61 @@ const ModalDetailAI = ({
   onApplyExistInfo,
   onApplyJobWithData,
   dataAI,
-  onCreateExistJobseeker
+  onCreateExistJobseeker,
+  customFooter,
+  onRedirectToJobseeker
 }) => {
   const renderFooter = () => (
     <>
-      <ButtonWrapper>
-        <Button variant={ButtonVariant.outline} onClick={onClose}>
-          <span>
-            {Constant.status_cv.old === statusCV ||
-            Constant.status_cv.old_for_create == statusCV
-              ? ' Vẫn tạo CV mới'
-              : 'Làm lại CV khác'}
-          </span>
-        </Button>
+      {customFooter ? (
+        <ButtonWrapperCustom>
+          <Button
+            variant={ButtonVariant.outline}
+            onClick={onRedirectToJobseeker}
+          >
+            Đến quản lý hồ sơ
+          </Button>
 
-        {Constant.status_cv.old === statusCV ? (
-          <Button variant={ButtonVariant.solidGreen} onClick={onApplyExistInfo}>
-            Ứng tuyển CV cũ
+          <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
+            Tạo hồ sơ mới
           </Button>
-        ) : Constant.status_cv.old_for_create == statusCV ? (
-          <Button
-            variant={ButtonVariant.solidGreen}
-            onClick={onCreateExistJobseeker}
-          >
-            <span>Gửi hồ sơ cũ</span>
+        </ButtonWrapperCustom>
+      ) : (
+        <ButtonWrapper>
+          <Button variant={ButtonVariant.outline} onClick={onClose}>
+            <span>
+              {Constant.status_cv.old === statusCV ||
+              Constant.status_cv.old_for_create == statusCV
+                ? ' Vẫn tạo CV mới'
+                : 'Làm lại CV khác'}
+            </span>
           </Button>
-        ) : (
-          <Button
-            variant={ButtonVariant.solidGreen}
-            onClick={onApplyJobWithData}
-          >
-            <img src="/icons/apply.svg" alt="apply" />
-            <span>Ứng tuyển ngay</span>
-          </Button>
-        )}
-      </ButtonWrapper>
+
+          {Constant.status_cv.old === statusCV ? (
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={onApplyExistInfo}
+            >
+              Ứng tuyển CV cũ
+            </Button>
+          ) : Constant.status_cv.old_for_create == statusCV ? (
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={onCreateExistJobseeker}
+            >
+              <span>Gửi hồ sơ cũ</span>
+            </Button>
+          ) : (
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={onApplyJobWithData}
+            >
+              <img src="/icons/apply.svg" alt="apply" />
+              <span>Ứng tuyển ngay</span>
+            </Button>
+          )}
+        </ButtonWrapper>
+      )}
     </>
   );
 
@@ -71,10 +92,11 @@ const ModalDetailAI = ({
         closeWhenClickOutside={false}
         isSubModal
         headerConfig={{
-          title:
-            statusCV === Constant.status_cv.old
-              ? 'Chi tiết hồ sơ'
-              : 'Xem lại hồ sơ'
+          title: customFooter
+            ? 'Chi tiết hồ sơ'
+            : statusCV === Constant.status_cv.old
+            ? 'Chi tiết hồ sơ'
+            : 'Xem lại hồ sơ'
         }}
         footer={renderFooter()}
         body={
