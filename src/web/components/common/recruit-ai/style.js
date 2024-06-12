@@ -129,6 +129,9 @@ export const InputPlaceholder = styled.div`
     font-weight: 400;
     line-height: 15px;
   }
+  .required {
+    color: #bf1d28;
+  }
 `;
 
 export const Input = styled.input`

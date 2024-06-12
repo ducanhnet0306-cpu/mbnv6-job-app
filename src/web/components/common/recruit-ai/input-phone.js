@@ -138,9 +138,13 @@ const InputPhone = props => {
     return regex.test(phone);
   };
 
+  const onChangePhone = value => {
+    setValue(item.name, numberOnly(value));
+  };
+
   return (
     <div>
-      {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
+      {item.specialLabel && <SpecialLabel>{item.specialLabel} </SpecialLabel>}
 
       <Controller
         control={control}
@@ -163,6 +167,10 @@ const InputPhone = props => {
                   : showPlaceholder(field.value)
                   ? item.placeholder || item.label
                   : item.label}
+
+                {item.is_required && !verified && (
+                  <span className="required">*</span>
+                )}
                 {showRequired}
               </InputPlaceholder>
               <Input
@@ -173,6 +181,7 @@ const InputPhone = props => {
                 disabled={getDisabled(field.value)}
                 onKeyDown={onKeyDown}
                 name={item.name}
+                onChange={e => onChangePhone(e.target.value)}
               />
               {verified ? (
                 <Verified verified>Đã xác thực</Verified>

@@ -333,7 +333,7 @@ const PostDetail = ({
                     ref={refTooltip}
                     positionBottom={!scrollOver ?? true}
                   >
-                    <span>🌟 Tạo hồ sơ thông mình với AI</span>
+                    <span>🌟 Tạo hồ sơ thông minh với AI</span>
                   </TooltipApply>
                 )}
               </WrapperTooltipApply>

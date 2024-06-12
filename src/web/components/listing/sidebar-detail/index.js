@@ -259,7 +259,7 @@ export const SidebarDetail = ({
             </Button>
             {openTooltip && !jobseeker && (
               <TooltipApply ref={refTooltip}>
-                <span>🌟 Tạo hồ sơ thông mình với AI</span>
+                <span>🌟 Tạo hồ sơ thông minh với AI</span>
               </TooltipApply>
             )}
           </WrapperTooltipApply>

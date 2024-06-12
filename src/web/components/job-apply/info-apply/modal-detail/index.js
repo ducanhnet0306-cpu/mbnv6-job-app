@@ -69,6 +69,7 @@ const ModalDetailAI = ({
         scrollBody
         type={PopupType.subModal}
         closeWhenClickOutside={false}
+        isSubModal
         headerConfig={{
           title:
             statusCV === Constant.status_cv.old
