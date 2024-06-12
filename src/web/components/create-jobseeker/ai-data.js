@@ -107,10 +107,11 @@ export const createJobseekerConfig = [
         {
           id: 4,
           specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
-          label: 'Nhập mức lương kỳ vọng',
+          label: 'Lương kỳ vọng',
           input_type: 'number',
-          is_required: false,
-          name: 'salary'
+          is_required: true,
+          name: 'salary',
+          message: 'lương kỳ vọng'
         },
         {
           id: 5,

@@ -19,7 +19,7 @@ export const applyJobConfigAI = [
   },
   {
     id: 100,
-    label: 'Một vài thông tin về bạn?',
+    label: 'Một vài thông tin về bạn',
     block: 'information',
     items: [
       {
