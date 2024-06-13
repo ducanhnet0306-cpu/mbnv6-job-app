@@ -59,7 +59,7 @@ const EmployerHome = ({ menuConfig }) => {
     if (!key) {
       checkRedirect();
     }
-  }, []);
+  }, [key]);
 
   useEffect(() => {
     // Valid token xong sẽ check redirect.

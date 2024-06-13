@@ -95,11 +95,13 @@ const Layout = props => {
       await validToken();
 
       toast.success('Đã đăng nhập thành công');
-
-      const url = new URL(decodeURIComponent(window.location.href));
-      url.searchParams.delete('key');
-      router.replace(url.toString());
+    } else {
+      toast.error('Đăng nhập không thành công');
     }
+
+    const url = new URL(decodeURIComponent(window.location.href));
+    url.searchParams.delete('key');
+    router.replace(url.toString());
   };
 
   const validToken = async () => {
