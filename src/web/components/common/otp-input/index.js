@@ -55,6 +55,16 @@ const OTPInput = ({ error, value, onChange, register }) => {
     onChange(pastedValue);
   };
 
+  const handleBackspace = (e, currentId, previousId) => {
+    if (e.key === 'Backspace' && inputValues[currentId] === '') {
+      if (previousId) {
+        e.preventDefault();
+        document.getElementById(previousId).focus();
+        onValueChange('', previousId);
+      }
+    }
+  };
+
   return (
     <div>
       <OTPContainer id="OTPInputGroup" data-autosubmit="true">
@@ -68,6 +78,7 @@ const OTPInput = ({ error, value, onChange, register }) => {
           handleSubmit={handleSubmit}
           onPaste={onPaste}
           nextId="input2"
+          onKeyDown={e => handleBackspace(e, 'input1', null)}
         />
         <Input
           id="input2"
@@ -77,6 +88,7 @@ const OTPInput = ({ error, value, onChange, register }) => {
           handleSubmit={handleSubmit}
           onPaste={onPaste}
           nextId="input3"
+          onKeyDown={e => handleBackspace(e, 'input2', 'input1')}
         />
         <Input
           id="input3"
@@ -86,6 +98,7 @@ const OTPInput = ({ error, value, onChange, register }) => {
           handleSubmit={handleSubmit}
           onPaste={onPaste}
           nextId="input4"
+          onKeyDown={e => handleBackspace(e, 'input3', 'input2')}
         />
         <Input
           id="input4"
@@ -95,6 +108,7 @@ const OTPInput = ({ error, value, onChange, register }) => {
           handleSubmit={handleSubmit}
           onPaste={onPaste}
           nextId="input5"
+          onKeyDown={e => handleBackspace(e, 'input4', 'input3')}
         />
         <Input
           id="input5"
@@ -104,6 +118,7 @@ const OTPInput = ({ error, value, onChange, register }) => {
           handleSubmit={handleSubmit}
           onPaste={onPaste}
           nextId="input6"
+          onKeyDown={e => handleBackspace(e, 'input5', 'input4')}
         />
         <Input
           id="input6"
@@ -112,6 +127,7 @@ const OTPInput = ({ error, value, onChange, register }) => {
           previousId="input5"
           handleSubmit={handleSubmit}
           onPaste={onPaste}
+          onKeyDown={e => handleBackspace(e, 'input6', 'input5')}
         />
       </OTPContainer>
 
@@ -128,7 +144,8 @@ const Input = ({
   onValueChange,
   handleSubmit,
   placeholder = '-',
-  onPaste
+  onPaste,
+  onKeyDown
 }) => {
   const onChange = e => {
     const value = e.target.value;
@@ -171,6 +188,7 @@ const Input = ({
       placeholder={placeholder}
       onFocus={e => e.target.select()}
       onPaste={onValuePaste}
+      onKeyDown={onKeyDown}
     />
   );
 };
