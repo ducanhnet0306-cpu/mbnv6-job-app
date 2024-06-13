@@ -60,7 +60,6 @@ const OTPInput = ({ error, value, onChange, register }) => {
       if (previousId) {
         e.preventDefault();
         document.getElementById(previousId).focus();
-        onValueChange('', previousId);
       }
     }
   };
