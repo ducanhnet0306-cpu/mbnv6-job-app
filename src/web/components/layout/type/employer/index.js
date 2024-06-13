@@ -12,6 +12,7 @@ import Sidebar from './sidebar';
 import { Constant } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
 import { userServices, walletServices } from '@/services';
+import { storage } from '@/browser/storage';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
@@ -28,6 +29,13 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
       type: userAction.AUTH_TYPE,
       payload: { authType: Constant.authType.employer }
     });
+  }, []);
+
+  useEffect(() => {
+    storage.setCache(
+      Constant.storageKey.layout,
+      Constant.layout.style.employer
+    );
   }, []);
 
   useEffect(() => {

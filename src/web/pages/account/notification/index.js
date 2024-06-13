@@ -85,7 +85,7 @@ const NotificationPage = () => {
 
 NotificationPage.config = {
   auth: false,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.dynamic,
   footer: true,
   desktop: {
     header: {

@@ -5,6 +5,7 @@ import Header from './header';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
 import { Constant } from '@/resources';
+import { storage } from '@/browser/storage';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
@@ -27,6 +28,10 @@ const CommonLayout = ({
       type: userAction.AUTH_TYPE,
       payload: { authType: Constant.authType.jobseeker }
     });
+  }, []);
+
+  useEffect(() => {
+    storage.setCache(Constant.storageKey.layout, Constant.layout.style.common);
   }, []);
 
   const memoizedFooter = useMemo(
