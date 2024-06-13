@@ -116,8 +116,8 @@ export const createJobseekerConfig = [
         {
           id: 5,
           specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
-          label: 'Các quyền lợi mong muốn',
-          message: 'các quyền lợi mong muốn',
+          label: 'Quyền lợi mong muốn',
+          message: 'quyền lợi mong muốn',
           input_type: 'option_api',
           is_required: true,
           name: 'benefit_ids',
