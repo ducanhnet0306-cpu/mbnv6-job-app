@@ -309,7 +309,7 @@ const JobApplyInfoAI = props => {
                 width={20}
                 height={20}
               />
-              <span> Tạo hồ sơ và ứng tuyển</span>
+              <span> Tạo hồ sơ với AI </span>
             </Button>
           )
         }
