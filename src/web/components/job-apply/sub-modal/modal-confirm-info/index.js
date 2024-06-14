@@ -130,7 +130,6 @@ export const ModalConfirmInfo = ({
   citiesConfig = {},
   jobConfig,
   onContinuousCreate,
-
   getValues
 }) => {
   const {
@@ -145,14 +144,6 @@ export const ModalConfirmInfo = ({
 
   const avatar = jobseeker?.avatar || Resources.images.defaultAvatar;
   const candidateStatus = getCandidateStatus(jobseeker?.is_ready, true);
-
-  const missing_fields = jobseeker?.missing_fields;
-
-  let missingFieldCount = null;
-  if (missing_fields) {
-    missingFieldCount =
-      missing_fields >= 10 ? '' + missing_fields : '0' + missing_fields;
-  }
 
   const jobTypes =
     jobseeker?.job_types.map(

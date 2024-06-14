@@ -4,6 +4,7 @@ import Meta from 'components/common/seo/meta';
 import {
   copyJSON,
   getClassifiedProperties,
+  isSandbox,
   isShowTooltipApply
 } from 'utils/common';
 import SlickStyle from 'styles/slick';
@@ -15,7 +16,6 @@ import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const Detail = props => {
   loadFavoriteClassifieds();

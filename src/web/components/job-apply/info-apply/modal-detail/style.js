@@ -768,7 +768,7 @@ export const RightColumn = ({
   const gender = getJobConfigValue('gender', detail?.gender);
   const education = getJobConfigValue('education', detail?.education);
 
-  const constract_type = getJobConfigValue(
+  const contractType = getJobConfigValue(
     'job_contract_type',
     detail?.contract_type
   );
@@ -778,11 +778,10 @@ export const RightColumn = ({
     benefits = detail?.benefit_ids.map(b => getJobConfigValue('benefits', b));
   }
 
-  const showBenefit =
-    constract_type || detail?.salary > 0 || benefits.length > 0;
+  const showBenefit = contractType || detail?.salary > 0 || benefits.length > 0;
 
   const experience = getJobConfigValue('experience', detail?.experience);
-  const old_position = getJobConfigValue(
+  const oldPosition = getJobConfigValue(
     'jobseeker_position',
     detail?.old_position
   );
@@ -791,7 +790,7 @@ export const RightColumn = ({
     experience ||
     detail?.skills ||
     (detail?.has_experience &&
-      (detail?.old_company || old_position || detail?.old_job_description));
+      (detail?.old_company || oldPosition || detail?.old_job_description));
 
   const getCandidateLocationDetail = (locations = [], citiesConfig) => {
     let newArray = [...locations];
@@ -864,11 +863,8 @@ export const RightColumn = ({
             <span className="title">Mong muốn về công việc của tôi</span>
 
             <RightColumnContent>
-              {constract_type && (
-                <TextDisplay
-                  label="Loại hình công việc"
-                  value={constract_type}
-                />
+              {contractType && (
+                <TextDisplay label="Loại hình công việc" value={contractType} />
               )}
 
               {detail.salary > 0 && (

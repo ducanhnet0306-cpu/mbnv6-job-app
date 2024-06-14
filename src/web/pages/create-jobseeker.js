@@ -1,3 +1,4 @@
+import { storage } from '@/browser/storage';
 import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
@@ -21,6 +22,13 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
 
   const [jobConfig, setJobConfig] = useState({});
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
+
+  useEffect(() => {
+    const token = storage.getCache(Constant.storageKey.token);
+    if (!token) {
+      router.push(Resources.url.rootUrl);
+    }
+  }, []);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {

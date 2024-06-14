@@ -189,13 +189,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const has_experience = watch('has_experience');
 
   useEffect(() => {
-    const token = storage.getCache(Constant.storageKey.token);
-    if (!token) {
-      router.push(process.env.NEXT_PUBLIC_ROOT);
-    }
-  }, []);
-
-  useEffect(() => {
     if (!!jobseeker) {
       setOpenExitInfo(true);
     }
