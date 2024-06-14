@@ -244,8 +244,8 @@ const RenderPhone = ({
       if (successToast) {
         toast.success(successToast);
       }
-      setValueForm(item.name, phone);
-      clearErrorsForm(item.name);
+      setValueForm('phone', phone);
+      clearErrorsForm('phone');
       await getSelf();
       moveBack();
     } else {
@@ -269,7 +269,7 @@ const RenderPhone = ({
       }
       setJobseekerStatus(Constant.status_cv.old);
       setTriggerCaptcha(true);
-      setValueForm(item.name, phone);
+      setValueForm('phone', phone);
       onLoginSuccess(resp.data.access_token);
       // User chưa tồn tại, cần tạo mới mật khẩu.
       if (!resp.data.is_exists_candidate) {

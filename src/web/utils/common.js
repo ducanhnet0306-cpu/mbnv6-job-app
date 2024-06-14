@@ -571,3 +571,5 @@ export const getErrorsInputGroup = (errorsObject, itemValues) => {
   );
   return itemError;
 };
+
+export const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';

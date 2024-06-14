@@ -32,7 +32,7 @@ export const createJobseekerConfig = [
         },
         {
           id: 3,
-          label: '',
+          label: 'Giới tính',
           input_type: 'radio',
           is_required: true,
           name: 'gender',
@@ -107,16 +107,17 @@ export const createJobseekerConfig = [
         {
           id: 4,
           specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',
-          label: 'Nhập mức lương kỳ vọng',
+          label: 'Lương kỳ vọng',
           input_type: 'number',
-          is_required: false,
-          name: 'salary'
+          is_required: true,
+          name: 'salary',
+          message: 'lương kỳ vọng'
         },
         {
           id: 5,
           specialLabel: 'Bạn mong muốn nhận được quyền lợi?',
-          label: 'Các quyền lợi mong muốn',
-          message: 'các quyền lợi mong muốn',
+          label: 'Quyền lợi mong muốn',
+          message: 'quyền lợi mong muốn',
           input_type: 'option_api',
           is_required: true,
           name: 'benefit_ids',
@@ -212,8 +213,7 @@ export const createJobseekerConfig = [
               is_required: true,
               name: 'company_name',
               max_length: '150',
-              is_max_length: true,
-              custom_width: '70%'
+              is_max_length: true
             },
             {
               id: 24,

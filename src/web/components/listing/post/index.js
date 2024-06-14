@@ -14,6 +14,7 @@ import {
 import { SplitLine } from '@/components/common';
 import {
   bodyOverflow,
+  isSandbox,
   isShowTooltipApply,
   numberWithDots
 } from '@/utils/common';
@@ -32,8 +33,6 @@ import { JobItemPC } from '../job-item/pc-item';
 import { JobItemMobile } from '../job-item/mobile-item';
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-
-const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
@@ -155,7 +154,7 @@ const ListingPosting = ({
       setFirstOpenDetail(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id && allowAI) {
+      if (item.id === detail?.id && isSandbox) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
@@ -170,7 +169,7 @@ const ListingPosting = ({
       setIsDetailSpecial(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id && allowAI) {
+      if (item.id === detail?.id && isSandbox) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
@@ -187,7 +186,7 @@ const ListingPosting = ({
       trackingView(id);
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id) &&
-          allowAI
+          isSandbox
       );
     } else {
       toast.error(resp.error.message);
