@@ -1,4 +1,8 @@
-import { getCandidatesLocation, numberWithDots } from '@/utils/common';
+import {
+  getCandidatesLocation,
+  isSandbox,
+  numberWithDots
+} from '@/utils/common';
 import {
   CardTitle,
   Content,
@@ -9,7 +13,6 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
-const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 export const JobseekerBox = ({
   authorized,
@@ -23,7 +26,7 @@ export const JobseekerBox = ({
   const router = useRouter();
 
   const onClickCard = () => {
-    if (allowAI) {
+    if (isSandbox) {
       if (authorized) {
         const redirect =
           authorized && jobseeker

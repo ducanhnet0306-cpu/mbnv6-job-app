@@ -11,10 +11,10 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
+import { isSandbox } from '@/utils/common';
 
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const CreateJobseeker = ({ citiesConfig, seo }) => {
   const router = useRouter();
@@ -48,7 +48,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
-      if (allowAI) {
+      if (isSandbox) {
         setCheckingJobseeker(false);
       } else {
         router.replace(Resources.pages.jobseeker);
@@ -68,7 +68,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
         </Container>
       ) : (
         <>
-          {allowAI ? (
+          {isSandbox ? (
             <CreateJobseekerStepAI
               jobConfig={jobConfig}
               citiesConfig={citiesConfig}

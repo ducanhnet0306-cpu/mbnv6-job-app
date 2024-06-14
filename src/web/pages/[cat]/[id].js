@@ -15,8 +15,7 @@ import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-
-const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
+const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -49,7 +48,7 @@ const Detail = props => {
   }, [detail]);
 
   useEffect(() => {
-    if (detail && allowAI) {
+    if (detail && isSandbox) {
       setOpenTooltip(
         isShowTooltipApply(detail.service_end, detail.subcategory_id)
       );

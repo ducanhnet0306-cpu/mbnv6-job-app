@@ -11,8 +11,7 @@ import {
 } from './style';
 import { dataContentCreateJobseekerHome } from './data';
 import { useAppContext } from '@/context';
-
-const allowAI = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
+import { isSandbox } from '@/utils/common';
 
 const CreateJobseekerHome = () => {
   const router = useRouter();
@@ -29,7 +28,7 @@ const CreateJobseekerHome = () => {
   };
 
   const onClickCreateJobseeker = () => {
-    if (allowAI) {
+    if (isSandbox) {
       pushClickCreateProfileGA();
       if (authorized) {
         router.push(Resources.pages.createJobseeker);
