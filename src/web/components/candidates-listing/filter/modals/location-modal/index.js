@@ -15,7 +15,8 @@ const ModalCandidateLocation = props => {
     params,
     citiesConfig,
     setValueInputLocation,
-    setValue
+    setValue,
+    watch
   } = props;
 
   const router = useRouter();
@@ -30,7 +31,7 @@ const ModalCandidateLocation = props => {
   const [isOpenCitiesModal, setIsOpenCitiesModal] = useState();
   const [isOpenDistrictsModal, setIsOpenDistrictsModal] = useState();
   const [cities, setCities] = useState();
-  const [districts, setDistricts] = useState();
+  const [districts, setDistricts] = useState([]);
 
   let city = [];
 
@@ -48,6 +49,10 @@ const ModalCandidateLocation = props => {
 
   useEffect(() => {
     if (isActive) {
+      if (!Array.isArray(params.district_id)) {
+        params.district_id = [params.district_id];
+      }
+
       if (params.city_id == citiesConfig[params.city_id].id) {
         setInputCity(citiesConfig[params.city_id]?.name);
       }
@@ -55,31 +60,42 @@ const ModalCandidateLocation = props => {
       if (params.city_id == 0) {
         setInputDistrict('');
         setInputCity('');
-      } else if (params.district_id == citiesConfig[params.district_id].id) {
-        setInputDistrict(citiesConfig[params.district_id]?.name);
+      } else if (params.district_id.length > 0) {
+        const valuesDistrict =
+          params.district_id.map(v => citiesConfig[v]?.name) || [];
+        setInputDistrict(valuesDistrict.join(', '));
       }
 
-      if (params.city_id && params.district_id == 0) {
+      if (params.district_id.length === 0 || params.district_id === 0) {
         setInputDistrict('');
       }
     }
   }, [params.city_id, params.district_id, isActive]);
 
   useEffect(() => {
-    const { city_id, district_id } = queryString.parse(location.hash, {
+    let { city_id, district_id } = queryString.parse(location.hash, {
       parseNumbers: true
     });
+
+    if (district_id === 0 || district_id === undefined) {
+      district_id = [];
+    }
+
+    if (!Array.isArray(district_id)) {
+      district_id = [district_id];
+    }
 
     if (city_id == 0) {
       setValueInputLocation('');
       setValue('city_id', 0);
-      setValue('district_id', 0);
-    } else if (city_id && district_id == 0) {
+      setValue('district_id', []);
+    } else if (city_id && district_id.length === 0) {
       setValueInputLocation(citiesConfig[city_id]?.name);
       setValue('city_id', city_id);
-      setValue('district_id', 0);
-    } else {
-      setValueInputLocation(citiesConfig[district_id]?.name);
+      setValue('district_id', []);
+    } else if (city_id && district_id.length > 0) {
+      const valuesDistrict = district_id.map(v => citiesConfig[v]?.name) || [];
+      setValueInputLocation(valuesDistrict.join(', '));
       setValue('city_id', city_id);
       setValue('district_id', district_id);
     }
@@ -89,7 +105,7 @@ const ModalCandidateLocation = props => {
   const onReset = () => {
     setInputCity('');
     setInputDistrict('');
-    reset({ ...params, city_id: 0, district_id: 0 });
+    reset({ ...params, city_id: 0, district_id: [] });
   };
 
   const renderFooter = () => (
@@ -100,6 +116,7 @@ const ModalCandidateLocation = props => {
       </BtnSubmit>
     </>
   );
+
   return (
     <>
       <Popup
@@ -145,25 +162,17 @@ const ModalCandidateLocation = props => {
         }
       />
 
-      <Popup
-        open={isOpenDistrictsModal}
-        scrollBody
-        onClose={() => setIsOpenDistrictsModal(false)}
-        type={isMobile ? PopupType.subModal : PopupType.center}
-        height={isMobile ? '100%' : '663px'}
-        headerConfig={{ title: 'Quận huyện' }}
-        isSubModal
-        body={
-          <ModalDistricts
-            {...props}
-            isActive={isOpenDistrictsModal}
-            setActive={setIsOpenDistrictsModal}
-            setValueDistrict={setInputDistrict}
-            districts={districts}
-            citiesConfig={citiesConfig}
-          />
-        }
-      />
+      {isOpenDistrictsModal && (
+        <ModalDistricts
+          {...props}
+          isActive={isOpenDistrictsModal}
+          setActive={setIsOpenDistrictsModal}
+          setValueDistrict={setInputDistrict}
+          districts={districts}
+          citiesConfig={citiesConfig}
+          isMobile={isMobile}
+        />
+      )}
     </>
   );
 };

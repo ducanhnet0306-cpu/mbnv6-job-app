@@ -3,8 +3,7 @@ import SEOKeyword from './keyword';
 import { SplitLine } from 'components/common';
 import SEOFAQ from './faq';
 
-const SEO = props => {
-  const { data } = props;
+const SEO = ({ data }) => {
   if (!data) return <></>;
   const hasLink = data.links && data.links.length > 0;
   const hasFooter = data.footer && data.footer.length > 200;

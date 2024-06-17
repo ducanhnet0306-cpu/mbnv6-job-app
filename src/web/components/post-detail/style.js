@@ -794,3 +794,8 @@ export const BadgeLoyal = styled.div`
     color: #ffffff !important;
   }
 `;
+
+export const MobileWarningWrapper = styled.div`
+  margin-top: 6px;
+  background-color: #fff;
+`;

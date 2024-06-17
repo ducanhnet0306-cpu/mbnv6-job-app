@@ -40,7 +40,7 @@ const defaultValue = {
   job_contract_type: 0,
   job_types: 0,
   city_id: 0,
-  district_id: 0,
+  district_id: [],
   offset: 0,
   sort_types: [801],
   limit: 20
@@ -107,6 +107,10 @@ const CandidatesListing = props => {
       }
 
       let p = { ...data, sort_types: [801] };
+
+      if (!data.job_types) {
+        p = { ...p, job_types: 0 };
+      }
 
       if (!data.district_id) {
         p = { ...p, district_id: 0 };
@@ -373,7 +377,8 @@ const CandidatesListing = props => {
       <CandidatesContentWrapper>
         <CandidatesContent>
           <CandidatesFilter
-            jobConfig={jobFilterConfig}
+            jobFilterConfig={jobFilterConfig}
+            jobConfig={jobConfig}
             setParams={filter}
             params={params}
             citiesConfig={citiesConfig}

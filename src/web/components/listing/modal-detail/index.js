@@ -19,13 +19,15 @@ import {
   CreatorWrapper,
   NoteService,
   DetailBodyMain,
-  ParameterIcon
+  ParameterIcon,
+  WarningContainer
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
   copyToClipboard,
+  dateServiceEndExpired,
   formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -43,6 +45,8 @@ import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
 import { trackingContact } from '@/utils/listing';
 import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
+import PostDetailWarning from '@/components/post-detail-warning';
+import { TooltipApply, WrapperTooltipApply } from '../style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -62,11 +66,13 @@ export const ModalDetail = ({
   categoryConfig,
   loadingApply,
   openApply,
-  openWarningInvalidInfo
+  openWarningInvalidInfo,
+  refTooltip,
+  openTooltip
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds }
+      user: { authorized, favoriteClassifieds, jobseeker }
     },
     dispatch
   } = useAppContext();
@@ -187,6 +193,14 @@ export const ModalDetail = ({
 
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
+  const handleWithServiceEnd = nextFunction => {
+    if (dateServiceEndExpired(detail.service_end)) {
+      toast.warning(Constant.post_detail.service_end);
+    } else {
+      nextFunction();
+    }
+  };
+
   const renderDetail = () => (
     <>
       <CloseButton type="button" onClick={onClose}>
@@ -237,22 +251,46 @@ export const ModalDetail = ({
         </DetailOverview>
 
         <Buttons isFixed={scrollOver}>
-          <Button
-            variant={ButtonVariant.solidGreen}
-            onClick={onApply}
-            disabled={loadingApply}
-          >
-            Ứng tuyển ngay
-          </Button>
+          <WrapperTooltipApply positionBottom>
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={() => handleWithServiceEnd(onApply)}
+              disabled={loadingApply}
+            >
+              Ứng tuyển ngay
+            </Button>
+            {openTooltip && !jobseeker && (
+              <TooltipApply
+                ref={refTooltip}
+                positionBottom={!scrollOver ?? true}
+              >
+                <span>🌟 Tạo hồ sơ thông minh với AI</span>
+              </TooltipApply>
+            )}
+          </WrapperTooltipApply>
 
           {!detail.is_anonymous && allowChat && (
-            <button className="default" onClick={onChat} type="button">
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onChat)}
+              type="button"
+            >
               <img alt="Chat" src="/icons/chat.svg" />
             </button>
           )}
 
-          <a href={`tel:${userInfo.phone}`}>
-            <button className="default" onClick={onCopyPhone} type="button">
+          <a
+            href={
+              dateServiceEndExpired(detail.service_end)
+                ? 'javascript:;'
+                : `tel:${userInfo.phone}`
+            }
+          >
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onCopyPhone)}
+              type="button"
+            >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>
@@ -371,7 +409,7 @@ export const ModalDetail = ({
         </DetailBodyMain>
       </DetailBody>
       <Divider />
-      <CreatorWrapper isButtonFixed={scrollOver}>
+      <CreatorWrapper>
         {detail.business ? (
           <>
             <h4>Thông tin doanh nghiệp</h4>
@@ -406,6 +444,12 @@ export const ModalDetail = ({
           </>
         )}
       </CreatorWrapper>
+
+      {detail.seo_meta?.footer && (
+        <WarningContainer isButtonFixed={scrollOver}>
+          <PostDetailWarning data={detail.seo_meta.footer} />
+        </WarningContainer>
+      )}
     </>
   );
 

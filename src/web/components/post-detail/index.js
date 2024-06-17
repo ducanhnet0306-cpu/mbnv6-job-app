@@ -28,6 +28,7 @@ import {
 } from './style';
 import {
   copyToClipboard,
+  dateServiceEndExpired,
   formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -45,6 +46,8 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
+import PostDetailWarning from '../post-detail-warning';
+import { TooltipApply, WrapperTooltipApply } from '../listing/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -55,7 +58,14 @@ const notRenderParams = [
   'Tên công ty'
 ];
 
-const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
+const PostDetail = ({
+  detail,
+  similars,
+  categoryConfig,
+  citiesConfig,
+  refTooltip,
+  openTooltip
+}) => {
   const {
     state: {
       user: { authorized, favoriteClassifieds, jobseeker }
@@ -252,6 +262,14 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
     toast.success('Đã sao chép số điện thoại');
   };
 
+  const handleWithServiceEnd = nextFunction => {
+    if (dateServiceEndExpired(detail.service_end)) {
+      toast.warning(Constant.post_detail.service_end);
+    } else {
+      nextFunction();
+    }
+  };
+
   return (
     <Container>
       <PostInfoWrapper>
@@ -301,22 +319,47 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
             </JobHeaderInfo>
 
             <Buttons isFixed={scrollOver}>
-              <Button
-                variant={ButtonVariant.solidGreen}
-                onClick={onApply}
-                disabled={loadingApply}
-              >
-                Ứng tuyển ngay
-              </Button>
+              <WrapperTooltipApply>
+                <Button
+                  variant={ButtonVariant.solidGreen}
+                  onClick={() => handleWithServiceEnd(onApply)}
+                  disabled={loadingApply}
+                >
+                  Ứng tuyển ngay
+                </Button>
+
+                {openTooltip && !jobseeker && (
+                  <TooltipApply
+                    ref={refTooltip}
+                    positionBottom={!scrollOver ?? true}
+                  >
+                    <span>🌟 Tạo hồ sơ thông minh với AI</span>
+                  </TooltipApply>
+                )}
+              </WrapperTooltipApply>
 
               {!detail.is_anonymous && allowChat && (
-                <button className="default" onClick={onClickChat} type="button">
+                <button
+                  className="default"
+                  onClick={() => handleWithServiceEnd(onClickChat)}
+                  type="button"
+                >
                   <img alt="Chat" src="/icons/chat.svg" />
                 </button>
               )}
 
-              <a href={`tel:${userInfo.phone}`}>
-                <button className="default" onClick={onCopyPhone} type="button">
+              <a
+                href={
+                  dateServiceEndExpired(detail.service_end)
+                    ? 'javascript:;'
+                    : `tel:${userInfo.phone}`
+                }
+              >
+                <button
+                  className="default"
+                  onClick={() => handleWithServiceEnd(onCopyPhone)}
+                  type="button"
+                >
                   <img alt="Call" src="/icons/phone.svg" />
                 </button>
               </a>
@@ -445,6 +488,14 @@ const PostDetail = ({ detail, similars, categoryConfig, citiesConfig }) => {
               </ButtonWrapper> */}
             </JobBodyMain>
           </JobBodyWrapper>
+
+          <SplitLine heightDesktop={16} heightMobile={0} />
+
+          {detail.seo_meta?.footer && (
+            <div className="pc-only">
+              <PostDetailWarning data={detail.seo_meta.footer} />
+            </div>
+          )}
         </MainInfo>
 
         <PostSidebar

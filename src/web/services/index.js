@@ -19,3 +19,5 @@ export * from './media-services';
 export * from './inbox-services';
 export * from './invoice-services';
 export * from './wallet-services';
+export * from './manage-services';
+export * from './ai-services';

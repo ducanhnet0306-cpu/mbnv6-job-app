@@ -4,16 +4,18 @@ import {
   jobServices,
   jobseekerServices
 } from '@/services';
-import { JobApplyInfo } from './info';
 import { useEffect, useState } from 'react';
 import { AddPasswordModal } from './sub-modal/add-password';
 import { useAppContext } from '@/context';
 import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info';
 import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
-import { bodyOverflow } from '@/utils/common';
+import { bodyOverflow, isSandbox } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
 import WarningInvalidInfoModal from '../post-detail/warning-invalid-info-modal';
+import { JobApplyInfoAI } from './info-ai';
+import { Constant } from '@/resources';
+import { JobApplyInfo } from './info';
 
 const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const {
@@ -33,6 +35,9 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const [jobseeker, setJobseeker] = useState(null);
   const [loading, setLoading] = useState(false);
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
+  const [jobseekerStatus, setJobseekerStatus] = useState(
+    Constant.status_cv.new
+  );
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -86,11 +91,22 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     });
     if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
       // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
-      if (jobseeker) {
-        setOpenApplyExistInfo(true);
-        setOpenApply(false);
+      // Bổ sung thêm file check hiện form sau khi xác thực số điện thoại
+      if (isSandbox) {
+        if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
+          setOpenApplyExistInfo(true);
+          setOpenApply(false);
+          setJobseekerStatus(Constant.status_cv.old);
+        } else {
+          setOpenApply(true);
+        }
       } else {
-        setOpenApply(true);
+        if (jobseeker) {
+          setOpenApplyExistInfo(true);
+          setOpenApply(false);
+        } else {
+          setOpenApply(true);
+        }
       }
     } else {
       const msg =
@@ -191,17 +207,39 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   return (
     <>
       {openApply && (
-        <JobApplyInfo
-          onClose={() => setActive(false)}
-          successCallback={successCallback}
-          detail={detail}
-          jobConfig={jobConfig}
-          setDataAddPassword={setDataPassword}
-          self={self}
-          dispatch={dispatch}
-          filterConfig={filterConfig}
-          pushApplySuccessGA={pushApplySuccessGA}
-        />
+        <>
+          {isSandbox ? (
+            <JobApplyInfoAI
+              onClose={() => setActive(false)}
+              successCallback={successCallback}
+              detail={detail}
+              jobConfig={jobConfig}
+              setDataAddPassword={setDataPassword}
+              dispatch={dispatch}
+              filterConfig={filterConfig}
+              pushApplySuccessGA={pushApplySuccessGA}
+              citiesConfig={citiesConfig}
+              setJobseekerStatus={setJobseekerStatus}
+              jobseekerStatus={jobseekerStatus}
+              onApplyExistInfo={data => {
+                onApplyJob(data);
+              }}
+              jobseeker={jobseeker}
+            />
+          ) : (
+            <JobApplyInfo
+              onClose={() => setActive(false)}
+              successCallback={successCallback}
+              detail={detail}
+              jobConfig={jobConfig}
+              setDataAddPassword={setDataPassword}
+              self={self}
+              dispatch={dispatch}
+              filterConfig={filterConfig}
+              pushApplySuccessGA={pushApplySuccessGA}
+            />
+          )}
+        </>
       )}
 
       {openApplyExistInfo && (

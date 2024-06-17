@@ -17,12 +17,14 @@ import {
   ParameterList,
   ParameterListWrapper,
   SidebarDetailWrapper,
-  TimeAndLocation
+  TimeAndLocation,
+  WarningWrapper
 } from './style';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
 import {
   copyToClipboard,
+  dateServiceEndExpired,
   formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -39,6 +41,8 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
+import PostDetailWarning from '@/components/post-detail-warning';
+import { TooltipApply, WrapperTooltipApply } from '../style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -56,11 +60,13 @@ export const SidebarDetail = ({
   onApply,
   onChat,
   categoryConfig,
-  loadingApply
+  loadingApply,
+  refTooltip,
+  openTooltip
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds }
+      user: { authorized, favoriteClassifieds, jobseeker }
     },
     dispatch
   } = useAppContext();
@@ -69,6 +75,8 @@ export const SidebarDetail = ({
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
   const [liked, setLiked] = useState(false);
+
+  const headerRef = useRef(null);
 
   useEffect(() => {
     if (detail) {
@@ -149,7 +157,6 @@ export const SidebarDetail = ({
   const onCopyPhone = () => {
     pushCallGA();
     trackingContact(detail.id);
-
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };
@@ -167,6 +174,14 @@ export const SidebarDetail = ({
     toastUnimplementFeature();
   };
 
+  const handleWithServiceEnd = nextFunction => {
+    if (dateServiceEndExpired(detail.service_end)) {
+      toast.warning(Constant.post_detail.service_end);
+    } else {
+      nextFunction();
+    }
+  };
+
   if (loadingDetail) {
     return (
       <SidebarDetailWrapper>
@@ -177,9 +192,13 @@ export const SidebarDetail = ({
     );
   }
 
+  const bodyMaxHeight = `calc(100vh - 20px - ${
+    headerRef.current?.clientHeight || 0
+  }px)`;
+
   return (
     <SidebarDetailWrapper>
-      <DetailHeader>
+      <DetailHeader ref={headerRef}>
         <DetailCompany>
           {detail.business ? (
             <>
@@ -230,22 +249,43 @@ export const SidebarDetail = ({
         </TimeAndLocation>
 
         <Buttons>
-          <Button
-            variant={ButtonVariant.solidGreen}
-            onClick={onApply}
-            disabled={loadingApply}
-          >
-            Ứng tuyển ngay
-          </Button>
+          <WrapperTooltipApply>
+            <Button
+              variant={ButtonVariant.solidGreen}
+              onClick={() => handleWithServiceEnd(onApply)}
+              disabled={loadingApply}
+            >
+              Ứng tuyển ngay
+            </Button>
+            {openTooltip && !jobseeker && (
+              <TooltipApply ref={refTooltip}>
+                <span>🌟 Tạo hồ sơ thông minh với AI</span>
+              </TooltipApply>
+            )}
+          </WrapperTooltipApply>
 
           {!detail.is_anonymous && allowChat && (
-            <button className="default" onClick={onChat} type="button">
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onChat)}
+              type="button"
+            >
               <img alt="Chat" src="/icons/chat.svg" />
             </button>
           )}
 
-          <a href={`tel:${userInfo.phone}`}>
-            <button className="default" onClick={onCopyPhone} type="button">
+          <a
+            href={
+              dateServiceEndExpired(detail.service_end)
+                ? 'javascript:;'
+                : `tel:${userInfo.phone}`
+            }
+          >
+            <button
+              className="default"
+              onClick={() => handleWithServiceEnd(onCopyPhone)}
+              type="button"
+            >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
           </a>
@@ -256,7 +296,7 @@ export const SidebarDetail = ({
         </Buttons>
       </DetailHeader>
 
-      <DetailBody className="mb-scroll-y">
+      <DetailBody className="mb-scroll-y" maxHeight={bodyMaxHeight}>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
         {detail.message && (
           <NoteService>
@@ -371,6 +411,12 @@ export const SidebarDetail = ({
             </Button>
           </ButtonWrapper> */}
         </DetailBodyMain>
+
+        {detail.seo_meta?.footer && (
+          <WarningWrapper>
+            <PostDetailWarning data={detail.seo_meta.footer} />
+          </WarningWrapper>
+        )}
       </DetailBody>
     </SidebarDetailWrapper>
   );

@@ -1,0 +1,123 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ErrorSpan,
+  Input,
+  InputPlaceholder,
+  StyledInput,
+  SpecialLabel,
+  InputWrapper,
+  SatisfiedRequired
+} from './style';
+import { commonValidations, validationsFullName } from '@/utils/validation';
+import PropTypes from 'prop-types';
+import { Controller } from 'react-hook-form';
+import { Constant } from '@/resources';
+import { getErrorsInputGroup } from '@/utils/common';
+
+const propTypes = {
+  item: PropTypes.object,
+  /** `react-hook-form` errors. */
+  errors: PropTypes.object,
+  maxLength: PropTypes.number,
+  disabled: PropTypes.bool,
+  onKeyDown: PropTypes.func,
+  /** Case không muốn hiển thị `*` cho trường required.
+   * @default true
+   */
+  showRequired: PropTypes.bool
+};
+
+const defaultProps = {
+  item: { label: '', name: 'input' },
+  errors: {},
+  showRequired: true
+};
+
+const InputText = props => {
+  const { item, errors, onKeyDown, showRequired, control, watch, index } =
+    props;
+
+  const [focused, setFocused] = useState(false);
+
+  const showPlaceholder = value => value !== '' || focused;
+  const itemWithGroup = item?.name?.split('.');
+
+  const getDisabled = value => {
+    let disabled = false;
+    if (item.disabledWhenHasValue && value) {
+      disabled = true;
+    }
+    return disabled;
+  };
+
+  const getRules = () =>
+    item.name === Constant.posting.full_name
+      ? validationsFullName()
+      : commonValidations(item);
+
+  const RenderErrorGroup = () => {
+    const fieldError = getErrorsInputGroup(errors, itemWithGroup);
+    return <ErrorSpan>{fieldError?.message}</ErrorSpan>;
+  };
+
+  return (
+    <div>
+      {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
+
+      <Controller
+        control={control}
+        name={item.name}
+        defaultValue=""
+        rules={getRules()}
+        render={({ field }) => (
+          <InputWrapper width={item?.custom_width ?? ''}>
+            <StyledInput
+              focused={focused}
+              aria-invalid={!!errors[item.name]}
+              id={item.name}
+            >
+              <InputPlaceholder
+                isShow={showPlaceholder(field.value)}
+                focused={focused}
+              >
+                {showPlaceholder(field.value)
+                  ? item.placeholder || item.label
+                  : item.label}
+                {showRequired && item.is_required && <span>*</span>}
+              </InputPlaceholder>
+              <Input
+                {...field}
+                onBlur={() => setFocused(false)}
+                onFocus={() => setFocused(true)}
+                maxLength={item.max_length}
+                disabled={getDisabled(field.value)}
+                onKeyDown={onKeyDown}
+                name={item.name}
+              />
+            </StyledInput>
+
+            {!watch(item.name) && item.satisfiedRequired && (
+              <SatisfiedRequired />
+            )}
+
+            {itemWithGroup?.length > 0 ? (
+              <RenderErrorGroup />
+            ) : (
+              <>
+                {errors[item.name] && (
+                  <ErrorSpan>{errors[item.name].message}</ErrorSpan>
+                )}
+              </>
+            )}
+          </InputWrapper>
+        )}
+      />
+    </div>
+  );
+};
+
+InputText.propTypes = propTypes;
+InputText.defaultProps = defaultProps;
+
+export default InputText;
+export { InputText };

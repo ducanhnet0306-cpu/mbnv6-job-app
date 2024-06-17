@@ -1,6 +1,9 @@
+import { storage } from '@/browser/storage';
 import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
+import CreateJobseekerStepAI from '@/components/create-jobseeker/create-ai';
+
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,
@@ -9,6 +12,8 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
+import { isSandbox } from '@/utils/common';
+
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
@@ -17,6 +22,15 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
 
   const [jobConfig, setJobConfig] = useState({});
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
+
+  useEffect(() => {
+    if (isSandbox) {
+      const token = storage.getCache(Constant.storageKey.token);
+      if (!token) {
+        router.push(Resources.url.rootUrl);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -44,7 +58,11 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
-      router.replace(Resources.pages.jobseeker);
+      if (isSandbox) {
+        setCheckingJobseeker(false);
+      } else {
+        router.replace(Resources.pages.jobseeker);
+      }
     } else {
       setCheckingJobseeker(false);
     }
@@ -59,11 +77,21 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
           <PageLoader />
         </Container>
       ) : (
-        <CreateJobseekerStep
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-          seo={seo}
-        />
+        <>
+          {isSandbox ? (
+            <CreateJobseekerStepAI
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+              seo={seo}
+            />
+          ) : (
+            <CreateJobseekerStep
+              jobConfig={jobConfig}
+              citiesConfig={citiesConfig}
+              seo={seo}
+            />
+          )}
+        </>
       )}
     </>
   );

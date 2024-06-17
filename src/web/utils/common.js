@@ -437,7 +437,7 @@ export const displayServiceMapping = service_id => SERVICES[service_id] || {};
 
 export const VLNServices = [
   { id: 128, name: 'Tin thường' },
-  { id: 16, name: 'Tin nổi bật' },
+  { id: 16, name: 'Tin TopAds' },
   { id: 8, name: 'Tin tuyển gấp' }
 ];
 
@@ -516,3 +516,60 @@ export const RankInfo = {
     imgSrc: Resources.images.loyalRankTextDiamond
   }
 };
+
+/**
+ *
+ * @returns true - detail.service_end < now
+ */
+export const dateServiceEndExpired = service_end => {
+  const now = new Date();
+  const dateServiceEnd = new Date(service_end);
+  return dateServiceEnd < now;
+};
+
+export const groupBy = (items, key) => {
+  const result = {};
+  items?.forEach(item => {
+    const selector = item[key];
+    if (selector in result) {
+      result[selector].push(item);
+    } else {
+      result[selector] = [item];
+    }
+  });
+  return result;
+};
+
+/**
+ *
+ * @param {*} service_end
+ * @param {*} subcategory_id
+ * @returns true - show tooltip
+ */
+export const isShowTooltipApply = (serviceEnd, subcategoryId) =>
+  !dateServiceEndExpired(serviceEnd) && subcategoryId === Constant.catId;
+
+export const CalculateAge = birthYear => {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  return currentYear - birthYear;
+};
+
+/**
+ *
+ * @param {*} errorsObject
+ * @param {*} itemValues array group item?.name (field_item.index.field_name)
+ * @returns
+ */
+export const getErrorsInputGroup = (errorsObject, itemValues) => {
+  const itemError = itemValues.reduce(
+    (object, valueCurrent) =>
+      object && object[valueCurrent] !== 'undefined'
+        ? object[valueCurrent]
+        : undefined,
+    errorsObject
+  );
+  return itemError;
+};
+
+export const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
