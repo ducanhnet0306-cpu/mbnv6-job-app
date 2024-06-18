@@ -32,7 +32,7 @@ export const LayoutContent = styled.div`
   width: 100%;
   display: flex;
 
-  ${device.down.md`
+  ${device.down.lg`
     flex-direction: column;
   `}
 `;

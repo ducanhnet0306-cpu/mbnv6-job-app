@@ -105,7 +105,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
   //** Functions */
   const getDetailRecruiter = async id => {
-    const resp = await jobServices.getAppliedDetail(id);
+    const resp = await jobServices.getAppliedDetail({ id });
     if (resp.success) {
       const result = resp.data;
       trackingViewCandidate(result);
@@ -115,6 +115,8 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       }
       setCandidateDetail(result);
       setStatusId(result.status_id);
+    } else {
+      toast.error(resp.error?.message);
     }
   };
 

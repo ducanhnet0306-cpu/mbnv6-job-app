@@ -1,4 +1,4 @@
-import { inboxServices } from '@/services';
+import { inboxServices, jobServices } from '@/services';
 import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
@@ -89,6 +89,7 @@ const NotifyItemMain = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  flex: 1;
 `;
 
 const NotifyIconWrapper = styled.div`
@@ -153,7 +154,7 @@ const NotifyItem = ({
 }) => {
   const router = useRouter();
 
-  const handleMarkRead = async inbox => {
+  const onClickNotiItem = async inbox => {
     if (item.is_read_only) {
       if (item.action === Constant.notify.action.openNewTab) {
         window.open(inbox.target_url);
@@ -163,22 +164,48 @@ const NotifyItem = ({
     } else {
       const resp = await inboxServices.markInboxAsRead(inbox.id);
       if (resp.success) {
-        onItemActionFired(inbox);
+        onReload();
 
-        setTimeout(() => {
-          if (setShowMenu) {
-            setShowMenu(false);
-          }
-        }, 500);
+        const callback = () => {
+          if (setShowMenu) setShowMenu(false);
+        };
+
+        onItemActionFired(inbox, callback);
       }
     }
   };
 
-  const onItemActionFired = item => {
+  const onItemActionFired = async (item, callback) => {
+    if (item.code === Constant.notify.code.candidate_apply) {
+      if (await checkCandViewCandidate(item)) {
+        router.push(item.target_url);
+        callback();
+      }
+
+      return;
+    }
+
     if (item.action === Constant.notify.action.popup) {
     } else {
       router.push(item.target_url ?? '#');
     }
+    callback();
+  };
+
+  const checkCandViewCandidate = async item => {
+    const splitted = item.target_url.split('/');
+    const candidateId = Number.parseInt(splitted[splitted.length - 1] || 0);
+    if (candidateId > 0) {
+      const resp = await jobServices.getAppliedDetail({ id: candidateId });
+      if (resp.success) {
+        return true;
+      } else {
+        toast.error(resp.error.message);
+        return false;
+      }
+    }
+
+    return false;
   };
 
   const removeInboxes = async id => {
@@ -206,7 +233,7 @@ const NotifyItem = ({
   return (
     <NotifyItemWrapper read={item.is_read}>
       <div className="flex-middle">
-        <NotifyItemMain onClick={() => handleMarkRead(item)}>
+        <NotifyItemMain onClick={() => onClickNotiItem(item)}>
           <NotifyIconWrapper>
             <NotifyIcon>
               <img src={icon} alt="" />

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   LayoutContent,
   LayoutWrapper,
@@ -28,6 +28,13 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
       type: userAction.AUTH_TYPE,
       payload: { authType: Constant.authType.employer }
     });
+  }, []);
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      Constant.storageKey.layout,
+      Constant.layout.style.employer
+    );
   }, []);
 
   useEffect(() => {

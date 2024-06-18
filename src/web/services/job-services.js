@@ -12,7 +12,7 @@ export const jobServices = {
     privateApi(
       `/job/v1/candidates/recruiter-apply?${queryString.stringify(p)}`
     ),
-  getAppliedDetail: p => privateApi(`/job/v1/candidates/${p}`),
+  getAppliedDetail: p => privateApi(`/job/v1/candidates/${p.id}`),
   updateStatus: p =>
     privateApi(`/job/v1/candidates/${p.id}/status`, method.put, p),
   updateRead: p => privateApi(`/job/v1/candidates/${p.id}/read`, method.put, p),
