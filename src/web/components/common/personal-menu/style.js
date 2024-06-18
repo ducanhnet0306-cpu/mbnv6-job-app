@@ -279,7 +279,7 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
       return;
     }
 
-    if (item.is_auth && item.is_anonymous === false && !authorized) {
+    if (item.is_anonymous === false && !authorized) {
       router.push(Resources.mbnPages.login(router.asPath));
     } else {
       if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
@@ -299,6 +299,10 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
       router.push(item.url);
     }
   };
+
+  if (menu.is_auth && !authorized) {
+    return null;
+  }
 
   if (menu.auth_type && menu.auth_type !== authType) {
     return null;
