@@ -172,7 +172,9 @@ const Layout = props => {
         return <EmployerLayout {...props} />;
 
       case Constant.layout.style.dynamic:
-        const currentLayout = storage.getCache(Constant.storageKey.layout);
+        const currentLayout = sessionStorage.getItem(
+          Constant.storageKey.layout
+        );
         const LayoutType =
           currentLayout === Constant.layout.style.employer
             ? EmployerLayout

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   LayoutContent,
   LayoutWrapper,
@@ -12,7 +12,6 @@ import Sidebar from './sidebar';
 import { Constant } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
 import { userServices, walletServices } from '@/services';
-import { storage } from '@/browser/storage';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
@@ -32,7 +31,7 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   }, []);
 
   useEffect(() => {
-    storage.setCache(
+    sessionStorage.setItem(
       Constant.storageKey.layout,
       Constant.layout.style.employer
     );
