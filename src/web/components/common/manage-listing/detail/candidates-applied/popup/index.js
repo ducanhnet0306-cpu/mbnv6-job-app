@@ -32,7 +32,7 @@ const PopupCandidateApplied = ({
   //-----------------Functions---------------------
   const getCandidateApplied = async candidateId => {
     setLoading(true);
-    const resp = await jobServices.getAppliedDetail(candidateId);
+    const resp = await jobServices.getAppliedDetail({ id: candidateId });
 
     if (resp.success) {
       const result = resp.data;
@@ -44,6 +44,8 @@ const PopupCandidateApplied = ({
       setDetail(result);
       setStatusId(result.status_id);
       setLoading(false);
+    } else {
+      toast.error(resp.error?.message);
     }
   };
 

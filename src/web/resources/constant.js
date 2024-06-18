@@ -146,7 +146,7 @@ export const Constant = {
   },
   notify: {
     code: {
-      candidate: 'ung-vien-ung-tuyen'
+      candidate_apply: 'ung-vien-ung-tuyen'
     },
     action: {
       popup: 'popup',
