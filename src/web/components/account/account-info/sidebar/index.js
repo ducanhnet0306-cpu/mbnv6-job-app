@@ -31,7 +31,6 @@ const AccountInfoSidebar = ({
             jobConfig={jobConfig}
             self={data}
           />
-
           <AccountInfoDetailMenuWrapper>
             <PersonalMenu
               authorized={authorized}
@@ -39,9 +38,9 @@ const AccountInfoSidebar = ({
               self={data}
               config={config}
               authType={authType}
+              isSidebar={true}
             />
           </AccountInfoDetailMenuWrapper>
-
           {data?.manage_by > 0 && (
             <AccountManageWrapper>
               <img alt="" src="/images/nvcs.png" width={44} height={44} />

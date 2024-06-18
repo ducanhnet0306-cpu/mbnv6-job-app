@@ -14,7 +14,8 @@ export const Constant = {
       notify: 'notify',
       manageListing: 'manage_listing',
       chat: 'chat',
-      manageCandidate: 'manage_candidates'
+      manageCandidate: 'manage_candidates',
+      employer: 'employer'
     },
     action: {
       link: 'link',

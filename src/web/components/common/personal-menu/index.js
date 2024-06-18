@@ -11,6 +11,7 @@ import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
+import MenuItemCustom from '../menu-item-custom';
 
 export const JobseekerCard = ({
   authorized,
@@ -89,26 +90,41 @@ export const JobseekerCard = ({
         </>
       )}
 
-      <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
+      {/* <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
         <span>Đăng tin / Tìm ứng viên</span>
         <img alt="switch" src="/icons/menus/switch.svg" />
-      </Button>
+      </Button> */}
     </JobseekerWrapper>
   );
 };
 
-const PersonalMenu = ({ authorized, menuConfig, config, authType }) => {
+const PersonalMenu = ({
+  authorized,
+  menuConfig,
+  config,
+  authType,
+  isSidebar
+}) => {
+  console.log('menuConfig: ', menuConfig);
+
   return (
     <div>
-      {menuConfig.personal_jobseeker?.map(item => (
-        <JobseekerMenuItem
-          key={item.id}
-          menu={item}
-          authorized={authorized}
-          config={config}
-          authType={authType}
-        />
-      ))}
+      <MenuItemCustom
+        data={menuConfig.utilities_jobseeker}
+        title="Tiện ích"
+        suffixIcon="/icons/arrow-right.svg"
+        authorized={authorized}
+        authType={authType}
+      />
+
+      <MenuItemCustom
+        data={menuConfig.personal_jobseeker}
+        title="Cá nhân"
+        suffixIcon="/icons/arrow-right.svg"
+        authorized={authorized}
+        authType={authType}
+        config={config}
+      />
     </div>
   );
 };

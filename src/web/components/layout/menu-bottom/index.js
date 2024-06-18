@@ -46,6 +46,8 @@ const MenuBottom = ({ menuConfig, config }) => {
     } else {
       if (item.action === Constant.menu.action.chat) {
         window.open(Resources.pages.chat(), '_blank');
+      } else if (item.code === Constant.menu.code.employer) {
+        window.open(item.url, '_blank');
       } else {
         router.push(item.url);
       }
