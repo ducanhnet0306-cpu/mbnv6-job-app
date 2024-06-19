@@ -24,15 +24,6 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
 
   useEffect(() => {
-    if (isSandbox) {
-      const token = storage.getCache(Constant.storageKey.token);
-      if (!token) {
-        router.push(Resources.url.rootUrl);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
       getJobConfig();
     }
@@ -98,7 +89,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
 };
 
 CreateJobseeker.config = {
-  auth: false,
+  auth: isSandbox ? true : false,
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {
