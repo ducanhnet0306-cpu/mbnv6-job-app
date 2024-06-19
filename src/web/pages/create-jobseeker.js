@@ -32,7 +32,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
     if (isSandbox && !token) {
       router.push(Resources.url.rootUrl);
     }
-  }, []);
+  }, [token]);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
