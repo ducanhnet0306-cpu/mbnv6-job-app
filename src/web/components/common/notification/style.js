@@ -177,7 +177,7 @@ const NotifyItem = ({
 
   const onItemActionFired = async (item, callback) => {
     if (item.code === Constant.notify.code.candidate_apply) {
-      if (await checkCandViewCandidate(item)) {
+      if (await checkCanViewCandidate(item)) {
         router.push(item.target_url);
         callback();
       }
@@ -192,7 +192,7 @@ const NotifyItem = ({
     callback();
   };
 
-  const checkCandViewCandidate = async item => {
+  const checkCanViewCandidate = async item => {
     const splitted = item.target_url.split('/');
     const candidateId = Number.parseInt(splitted[splitted.length - 1] || 0);
     if (candidateId > 0) {
