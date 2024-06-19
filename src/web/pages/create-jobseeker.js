@@ -12,23 +12,25 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import { isSandbox } from '@/utils/common';
+import { isBrowser, isSandbox } from '@/utils/common';
 
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 const CreateJobseeker = ({ citiesConfig, seo }) => {
   const router = useRouter();
+  let token = null;
 
   const [jobConfig, setJobConfig] = useState({});
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
 
+  if (isBrowser) {
+    token = storage.getCache(Constant.storageKey.token);
+  }
+
   useEffect(() => {
-    if (isSandbox) {
-      const token = storage.getCache(Constant.storageKey.token);
-      if (!token) {
-        router.push(Resources.url.rootUrl);
-      }
+    if (isSandbox && !token) {
+      router.push(Resources.url.rootUrl);
     }
   }, []);
 
