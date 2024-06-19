@@ -2,9 +2,7 @@ export const Constant = {
   layout: {
     style: {
       common: 'common',
-      employer: 'employer',
-      /** dynamic là layout render theo layout của page trước đó. */
-      dynamic: 'dynamic'
+      employer: 'employer'
     },
     width: {
       lg: 992
@@ -38,8 +36,7 @@ export const Constant = {
     hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes',
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
     logoutMessage: 'logoutMessage',
-    mbn_cid: 'mbn_cid',
-    layout: 'layout'
+    mbn_cid: 'mbn_cid'
   },
   pagination: {
     dots: '...',

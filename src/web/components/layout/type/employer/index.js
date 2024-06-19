@@ -31,13 +31,6 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   }, []);
 
   useEffect(() => {
-    sessionStorage.setItem(
-      Constant.storageKey.layout,
-      Constant.layout.style.employer
-    );
-  }, []);
-
-  useEffect(() => {
     if (authorized) {
       getAccount();
       getLoyalty();
