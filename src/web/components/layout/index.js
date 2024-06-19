@@ -12,7 +12,6 @@ import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import CommonLayout from './type/common';
 import EmployerLayout from './type/employer';
-import { isBrowser } from '@/utils/common';
 
 const Toast = dynamic(() => import('components/common/toast.js'), {
   ssr: false
@@ -171,16 +170,6 @@ const Layout = props => {
 
       case Constant.layout.style.employer:
         return <EmployerLayout {...props} />;
-
-      case Constant.layout.style.dynamic:
-        const currentLayout = isBrowser
-          ? sessionStorage.getItem(Constant.storageKey.layout)
-          : Constant.layout.style.common;
-        const LayoutType =
-          currentLayout === Constant.layout.style.employer
-            ? EmployerLayout
-            : CommonLayout;
-        return <LayoutType {...props} />;
 
       default:
         return <>{props.children}</>;

@@ -29,13 +29,6 @@ const CommonLayout = ({
     });
   }, []);
 
-  useEffect(() => {
-    sessionStorage.setItem(
-      Constant.storageKey.layout,
-      Constant.layout.style.common
-    );
-  }, []);
-
   const memoizedFooter = useMemo(
     () => <Footer config={config} data={footer} />,
     [config, footer]
