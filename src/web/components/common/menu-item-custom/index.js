@@ -1,6 +1,5 @@
 import React from 'react';
 import { MenuItem, MenuItemTitle, MenuItemWrapper } from './style';
-import { Resources } from '@/resources';
 
 const MenuItemCustom = ({
   data,
@@ -8,11 +7,14 @@ const MenuItemCustom = ({
   suffixIcon,
   isOpenNewTab = false,
   authorized,
-  authType
+  authType,
+  isSidebar = false
 }) => {
   return (
     <MenuItemWrapper>
-      <MenuItemTitle>{title}</MenuItemTitle>
+      {authorized && (
+        <MenuItemTitle isSidebar={isSidebar}>{title}</MenuItemTitle>
+      )}
 
       {data.map(item => (
         <MenuItem
@@ -22,6 +24,7 @@ const MenuItemCustom = ({
           isOpenNewTab={isOpenNewTab}
           authorized={authorized}
           authType={authType}
+          isSidebar={isSidebar}
         />
       ))}
     </MenuItemWrapper>

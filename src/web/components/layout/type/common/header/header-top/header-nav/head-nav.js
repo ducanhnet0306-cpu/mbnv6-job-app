@@ -100,6 +100,7 @@ const TopbarUser = ({
                 authorized={authorized}
                 jobConfig={jobConfig}
                 citiesConfig={citiesConfig}
+                isMenu={true}
               />
 
               <PersonalMenu
@@ -139,7 +140,7 @@ const TopbarUser = ({
   };
 
   return (
-    <Button variant={ButtonVariant.outline} onClick={onLogin}>
+    <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
       Đăng nhập
     </Button>
   );

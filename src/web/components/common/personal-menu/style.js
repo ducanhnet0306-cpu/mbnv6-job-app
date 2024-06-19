@@ -22,10 +22,13 @@ export const JobseekerWrapper = styled.div`
   padding: 16px;
 
   ${props =>
-    props.auth &&
-    css`
-      padding: 8px 16px;
-    `}
+    props.auth
+      ? css`
+          padding: 8px 16px;
+        `
+      : css`
+          box-shadow: 0px 4px 4px 0px #00000014;
+        `}
 `;
 
 export const JobseekerContent = styled.div`

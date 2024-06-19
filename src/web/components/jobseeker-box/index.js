@@ -21,7 +21,8 @@ export const JobseekerBox = ({
   citiesConfig = {},
   unauthorizedContent,
   noneJobseekerContent,
-  contentStyle
+  contentStyle,
+  isMenu
 }) => {
   const router = useRouter();
 
@@ -53,7 +54,9 @@ export const JobseekerBox = ({
   const renderHasJobseeker = () => (
     <>
       <CardTitle>
-        <div className="title">Hồ sơ của tôi</div>
+        <div className="title">
+          {isMenu ? `${jobseeker.full_name}` : 'Hồ sơ của tôi'}
+        </div>
         <span className="view-button" />
       </CardTitle>
 

@@ -3,7 +3,16 @@ import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
 import { useRouter } from 'next/navigation';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+
+const sideBarCss = css`
+  height: 40px;
+  background-color: #ecedef;
+  padding: 12px 16px !important;
+  color: #717171;
+  display: flex;
+  align-items: center;
+`;
 
 export const MenuItemWrapper = styled.div`
   display: flex;
@@ -15,13 +24,16 @@ export const MenuItemTitle = styled.div`
   font-weight: 700;
   line-height: 21px;
   padding: 12px 16px 0 16px;
+
+  ${props => props.isSidebar && sideBarCss}
 `;
 
 const MenuItemContentWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
+  padding: ${props => (!props.isSidebar ? '12px 0' : '12px 16px')};
+  margin: ${props => !props.isSidebar && '0 16px'};
   border-bottom: solid 1px #ecedef;
   cursor: pointer;
 
@@ -56,7 +68,8 @@ export const MenuItem = ({
   isOpenNewTab,
   authorized,
   authType,
-  config
+  config,
+  isSidebar
 }) => {
   const router = useRouter();
 
@@ -110,6 +123,11 @@ export const MenuItem = ({
         return;
       }
 
+      if (item.code === 'sign_out') {
+        onLogout();
+        return;
+      }
+
       if (item.code !== 'chat') {
         if (isOpenNewTab) {
           window.open(item.url, '_blank');
@@ -131,7 +149,11 @@ export const MenuItem = ({
   }
 
   return (
-    <MenuItemContentWrapper key={item.id} onClick={() => onClickMenuItem(item)}>
+    <MenuItemContentWrapper
+      isSidebar={isSidebar}
+      key={item.id}
+      onClick={() => onClickMenuItem(item)}
+    >
       <ContentLeft>
         {prefixIcon && <img src={prefixIcon} alt="" />}
         <span className="content">{item.name}</span>

@@ -72,3 +72,35 @@ export const PersonalAvatarDefault = styled(PersonalAvatar)`
     transform: translate(-50%, -50%);
   }
 `;
+
+export const ShowTitle = styled.div`
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  padding: 0 16px;
+`;
+
+export const TitleBottom = styled.div`
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%);
+  white-space: nowrap;
+
+  span {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+
+  .title {
+    color: #808089;
+  }
+
+  .link {
+    color: #0671ca;
+    cursor: pointer;
+  }
+`;
