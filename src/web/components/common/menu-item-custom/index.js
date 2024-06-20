@@ -18,6 +18,7 @@ const MenuItemCustom = ({
 
       {data.map(item => (
         <MenuItem
+          key={item.id}
           item={item}
           suffixIcon={suffixIcon}
           prefixIcon={item.icon_url}
