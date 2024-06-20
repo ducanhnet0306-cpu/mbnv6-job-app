@@ -213,6 +213,7 @@ export const Notification = ({ showMenu, setShowMenu }) => {
             setItemRemove={setItemRemove}
             onReload={getPrivateInboxes}
             data={commonInbox}
+            setShowMenu={setShowMenu}
           />
 
           <TabContent
