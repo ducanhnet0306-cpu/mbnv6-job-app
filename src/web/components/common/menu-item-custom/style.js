@@ -2,7 +2,7 @@ import { storage } from '@/browser/storage';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
 const sideBarCss = css`
