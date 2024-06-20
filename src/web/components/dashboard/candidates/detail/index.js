@@ -105,7 +105,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
 
   //** Functions */
   const getDetailRecruiter = async id => {
-    const resp = await jobServices.getAppliedDetail({ id });
+    const resp = await jobServices.getCandidateDetail({ id });
     if (resp.success) {
       const result = resp.data;
       trackingViewCandidate(result);

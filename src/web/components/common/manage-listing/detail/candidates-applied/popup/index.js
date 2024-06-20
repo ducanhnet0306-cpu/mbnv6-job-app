@@ -32,7 +32,7 @@ const PopupCandidateApplied = ({
   //-----------------Functions---------------------
   const getCandidateApplied = async candidateId => {
     setLoading(true);
-    const resp = await jobServices.getAppliedDetail({ id: candidateId });
+    const resp = await jobServices.getCandidateDetail({ id: candidateId });
 
     if (resp.success) {
       const result = resp.data;

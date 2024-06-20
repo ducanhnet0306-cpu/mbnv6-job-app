@@ -196,7 +196,7 @@ const NotifyItem = ({
     const splitted = item.target_url.split('/');
     const candidateId = Number.parseInt(splitted[splitted.length - 1] || 0);
     if (candidateId > 0) {
-      const resp = await jobServices.getAppliedDetail({ id: candidateId });
+      const resp = await jobServices.getCandidateDetail({ id: candidateId });
       if (resp.success) {
         return true;
       } else {
