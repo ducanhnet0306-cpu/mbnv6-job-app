@@ -112,7 +112,7 @@ const TopbarUser = ({
               />
             </div>
           ) : (
-            <>
+            <div className="scroll">
               <MenuItemCustom
                 data={menuConfig.utilities_employer}
                 title="Tiện ích tuyển dụng"
@@ -128,7 +128,7 @@ const TopbarUser = ({
                 authType={authType}
                 isOpenNewTab={true}
               />
-            </>
+            </div>
           )}
         </UserMenuWrapper>
       </DropdownWrapper>

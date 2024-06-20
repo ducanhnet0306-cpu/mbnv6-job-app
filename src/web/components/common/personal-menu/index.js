@@ -79,10 +79,14 @@ export const JobseekerCard = ({
 
       {authorized && (
         <>
-          <JobseekerUserInfo>
-            <Avatar src={avatar} alt="avatar" />
-            <span className="full-name">{self?.full_name || self?.phone}</span>
-          </JobseekerUserInfo>
+          {!isMenu && (
+            <JobseekerUserInfo>
+              <Avatar src={avatar} alt="avatar" />
+              <span className="full-name">
+                {self?.full_name || self?.phone}
+              </span>
+            </JobseekerUserInfo>
+          )}
 
           <JobseekerBox
             self={self}
