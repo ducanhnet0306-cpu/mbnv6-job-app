@@ -218,6 +218,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      clearErrorsForm('phone');
       setVerified(true);
       setTriggerCaptcha(true);
       if (self && !self.phone) {
@@ -245,7 +246,7 @@ const RenderPhone = ({
         toast.success(successToast);
       }
       setValueForm('phone', phone);
-      clearErrorsForm('phone');
+
       await getSelf();
       moveBack();
     } else {
