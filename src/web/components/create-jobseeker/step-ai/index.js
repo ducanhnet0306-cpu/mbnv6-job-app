@@ -107,7 +107,8 @@ const ExperienceAI = props => {
     errors,
     reOnApplyJobAI,
     setAllowNext,
-    setDataStepAI
+    setDataStepAI,
+    trigger
   } = props;
 
   const [editInfo, setEditInfo] = useState(false);
@@ -209,6 +210,7 @@ const ExperienceAI = props => {
           jobConfig={jobConfig}
           watch={watch}
           disableAdd={true}
+          trigger={trigger}
         />
       )}
 
@@ -222,6 +224,7 @@ const ExperienceAI = props => {
         setAllowNext={setAllowNext}
         setDataStepAI={setDataStepAI}
         setEditInfo={setEditInfo}
+        triggerForm={trigger}
       />
 
       <StackEnd>

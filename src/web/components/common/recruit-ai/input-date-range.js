@@ -86,7 +86,9 @@ export const InputDate = ({
   register,
   item,
   setValue,
-  setError
+  setError,
+  clearErrors,
+  trigger
 }) => {
   const { start_date, end_date, name } = item;
 
@@ -100,15 +102,29 @@ export const InputDate = ({
 
   useEffect(() => {
     if (startDate && isValid(new Date(startDate))) {
+      clearErrors(start_date.name);
       setStartDateDisplay(formatDate(startDate, 'MM/yyyy'));
+    } else {
+      if (startDate) {
+        trigger(start_date.name);
+      }
     }
   }, [startDate]);
 
   useEffect(() => {
     if (endDate && isValid(new Date(endDate))) {
+      clearErrors(end_date.name);
       setEndDateDisplay(formatDate(endDate, 'MM/yyyy'));
+    } else {
+      if (endDate) {
+        trigger(end_date.name);
+      }
     }
   }, [endDate]);
+
+  useEffect(() => {
+    if (startDateDisplay) trigger(name);
+  }, [startDate, endDate]);
 
   const getRangeValidation = () => {
     const validation = {};

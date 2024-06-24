@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Content,
-  DividerUpload,
   LoadingContent,
   ProcessBarWrapper,
   SeoWrapper,
@@ -9,14 +8,13 @@ import {
   StepContainer,
   StepContent,
   StepContentWrapper,
-  StepUploadButtonWrapper,
   StepWrapper,
   SuccessWrapper,
   TooltipApply,
   WrapperDescription,
   WrapperTooltip
 } from './style';
-import { LocationModal } from '../common/recruit';
+
 import { Constant, Resources } from '@/resources';
 import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
 import { Button, ButtonVariant } from '../common/form';
@@ -37,7 +35,6 @@ import { storage } from '@/browser/storage';
 import { CloseIcon, ModalHeader } from '../job-apply/style';
 import { BackIcon } from '../common/popup/style';
 import styled from 'styled-components';
-import { UploadAvatar } from './upload-avatar';
 import SEO from '../common/seo';
 import { InputRender } from '../common/recruit-ai/input-render';
 import { createJobseekerConfig } from './ai-data';
@@ -47,62 +44,9 @@ import LoadingApplyAI from '../job-apply/loading';
 import ExperienceAI from './step-ai';
 import { VerifiedOTPModal } from '../job-apply/sub-modal/verified-otp';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import ModalDetailAI from '../job-apply/info-apply/modal-detail';
 import { ModalConfirmInfo } from '../job-apply/sub-modal/modal-confirm-info';
-
-const UploadStep = ({ watch, setValue, input, onNext, control }) => {
-  const uploadInput = input.items[0];
-  const avatar = watch(uploadInput.name, '');
-
-  const ref = useRef();
-
-  const [modalCropAvatar, setModalCropAvatar] = useState(false);
-
-  const onIgnore = () => {
-    setValue(uploadInput.name, '');
-    onNext();
-  };
-
-  const handleModalUpload = () => {
-    setModalCropAvatar(!modalCropAvatar);
-  };
-
-  return (
-    <>
-      <Content>
-        <h3 className="label">{input.label}</h3>
-        <p className="tip-upload">{input.tip}</p>
-
-        <UploadAvatar
-          setValue={setValue}
-          name={uploadInput.name}
-          ref={ref}
-          control={control}
-          modalCropAvatar={modalCropAvatar}
-          handleModalUpload={handleModalUpload}
-        />
-      </Content>
-
-      <DividerUpload />
-
-      <StepUploadButtonWrapper>
-        {avatar ? (
-          <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
-            Tiếp tục
-          </Button>
-        ) : (
-          <Button onClick={handleModalUpload} variant={ButtonVariant.solidBlue}>
-            Thêm ảnh đại diện
-          </Button>
-        )}
-
-        <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
-          Bỏ qua, tôi sẽ làm sau
-        </Button>
-      </StepUploadButtonWrapper>
-    </>
-  );
-};
+import UploadStep from './step/upload';
+import { LocationModal } from '../common/recruit-ai';
 
 const Stack = styled.div`
   display: flex;
@@ -111,6 +55,7 @@ const Stack = styled.div`
 `;
 
 const formId = 'create-jobseeker';
+
 const STEP = {
   INFORMATION: 0,
   JOB: 1,
@@ -146,7 +91,10 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     watch,
     setError,
     formState: { errors }
-  } = useForm({ mode: 'onBlur', defaultValues: { experience: 601 } });
+  } = useForm({
+    mode: 'onBlur',
+    defaultValues: { experience: 601 }
+  });
 
   const [step, setStep] = useState(0);
   const [itemActive, setItemActive] = useState({ name: '' });
@@ -178,10 +126,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const [openOTP, setOpenOTP] = useState(false);
   const [disableButton, setDisableButton] = useState(false);
 
-  const [statusCV, setStatusCV] = useState(Constant.status_cv.new);
-
-  const [openDetail, setOpenDetail] = useState(false);
-  const [dataModalDetail, setDataModalDetail] = useState({});
   const [verified, setVerified] = useState(false);
   // popup has jobseeker
   const [openExitInfo, setOpenExitInfo] = useState(false);
@@ -251,6 +195,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   const onNext = () => {
     if (allowNext) {
       if (step < createJobseekerConfig.length - 1) {
+        clearErrors();
         setStep(step + 1);
         let stepAI = step === 1 ? true : false;
         if (!showInfoStepAI) {
@@ -261,6 +206,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   };
 
   const onBack = () => {
+    clearErrors();
     setStepAction(STEP_ACTION.create_form);
     if (step > STEP.INFORMATION) {
       setStep(step - 1);
@@ -401,13 +347,11 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
       setValue('experience', experience);
 
       const res = await aIServices.getProfileSuggestions(values);
-
       setTimeout(() => {
         if (res.success) {
           const resData = res.data.cv;
           setShowInfoStepAI(true);
           setDataStepAI(resData);
-          setStatusCV(Constant.status_cv.new);
           setStepAction(STEP_ACTION.create_form);
         } else {
           toast.error(res.error.message);
@@ -498,25 +442,37 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
     setDisableButton(false);
   };
 
-  // Modal detail jobseeker
-  const onOpenDetail = async () => {
-    if (jobseeker) {
-      setDataModalDetail(jobseeker);
-      setStatusCV(Constant.status_cv.old_for_create);
-      setOpenDetail(true);
-    }
-  };
-
-  const onCloseDetail = () => {
-    setStatusCV(Constant.status_cv.new);
-    setOpenDetail(false);
-  };
-
   const redirectToJobseeker = () => {
     router.push(Resources.pages.jobseeker);
   };
 
   const closeModalInfo = () => setOpenExitInfo(false);
+
+  const RenderButtonStep = useMemo(() => {
+    return (
+      <>
+        {stepAction === STEP_ACTION.create_ai && step === 2 ? (
+          <Button
+            type="submit"
+            onClick={onApplyJobAI}
+            variant={ButtonVariant.solidGreen}
+          >
+            <img
+              alt=""
+              src="/icons/ai-apply-button.svg"
+              width={20}
+              height={20}
+            />
+            <span> AI soạn thảo</span>
+          </Button>
+        ) : (
+          <Button onClick={onValidateAndNext} variant={ButtonVariant.solidBlue}>
+            Tiếp tục
+          </Button>
+        )}
+      </>
+    );
+  }, [stepAction, onValidateAndNext, onApplyJobAI]);
 
   return (
     <StepContainer>
@@ -567,6 +523,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                     reOnApplyJobAI={reOnApplyJobAI}
                     setAllowNext={setAllowNext}
                     setDataStepAI={setDataStepAI}
+                    trigger={trigger}
                   />
                 ) : (
                   <>
@@ -580,7 +537,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
                     <form
                       onSubmit={data => {
-                        setStatusCV(Constant.status_cv.new);
                         handleSubmit(onSubmit)(data);
                       }}
                       autoComplete="off"
@@ -621,10 +577,10 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                                 watch={watch}
                                 onCheckPhone={onCheckPhone}
                                 disableButton={disableButton}
-                                onOpenDetail={onOpenDetail}
                                 verified={verified}
                                 setVerified={setVerified}
                                 hasJobseeker={!!jobseeker}
+                                trigger={trigger}
                               />
                             ))}
                           </Stack>
@@ -634,35 +590,10 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                   </>
                 )}
               </StepContent>
+
               {!isUpload && (
                 <StepButtonWrapper>
-                  {showNext && (
-                    <>
-                      {stepAction === STEP_ACTION.create_ai && step === 2 ? (
-                        <Button
-                          type="submit"
-                          onClick={onApplyJobAI}
-                          variant={ButtonVariant.solidGreen}
-                        >
-                          <img
-                            alt=""
-                            src="/icons/ai-apply-button.svg"
-                            width={20}
-                            height={20}
-                          />
-                          <span> AI soạn thảo</span>
-                        </Button>
-                      ) : (
-                        <Button
-                          onClick={onValidateAndNext}
-                          variant={ButtonVariant.solidBlue}
-                        >
-                          Tiếp tục
-                        </Button>
-                      )}
-                    </>
-                  )}
-
+                  {showNext && <>{RenderButtonStep}</>}
                   {showSubmit && (
                     <Button
                       type="submit"
@@ -707,6 +638,8 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
             getValues={getValues}
             onClose={() => setOpenLocation(false)}
             isActive={openLocation}
+            clearErrors={clearErrors}
+            trigger={trigger}
           />
         )}
 
@@ -730,25 +663,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
             captcha={captcha}
             setOpenOTP={setOpenOTP}
             setVerified={setVerified}
-            setJobseekerStatus={setStatusCV}
-          />
-        )}
-
-        {openDetail && (
-          <ModalDetailAI
-            citiesConfig={citiesConfig}
-            jobConfig={jobConfig}
-            onClose={onCloseDetail}
-            values={dataModalDetail}
-            statusCV={statusCV}
-            setValue={setValue}
-            getValues={getValues}
-            errors={errors}
-            control={control}
-            onCreateExistJobseeker={() => {
-              onCloseDetail();
-              onSubmit(getValues());
-            }}
           />
         )}
 

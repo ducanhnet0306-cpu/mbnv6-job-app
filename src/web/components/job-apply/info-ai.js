@@ -90,7 +90,8 @@ const JobApplyInfoAI = props => {
     control,
     watch,
     formState: { errors },
-    setError
+    setError,
+    trigger
   } = useForm({
     mode: 'onBlur',
     defaultValues: { job_types: detail.job_types }
@@ -282,6 +283,7 @@ const JobApplyInfoAI = props => {
                                 disableButton={disableButton}
                                 verified={verified}
                                 setVerified={setVerified}
+                                trigger={trigger}
                               />
                             ))}
                           </Stack>
@@ -358,6 +360,7 @@ const JobApplyInfoAI = props => {
           setJobseekerStatus={setJobseekerStatus}
           setOpenOTP={setOpenOTP}
           setVerified={setVerified}
+          hasOldCV={true}
         />
       )}
 
