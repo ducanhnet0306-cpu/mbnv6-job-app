@@ -21,7 +21,7 @@ import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button, ButtonVariant } from '@/components/common/form';
-import MenuItemCustom from '@/components/common/menu-item-custom';
+import GroupMenu from '@/components/common/group-menu';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -113,7 +113,7 @@ const TopbarUser = ({
             </div>
           ) : (
             <div className="scroll">
-              <MenuItemCustom
+              <GroupMenu
                 data={menuConfig.utilities_employer}
                 title="Tiện ích tuyển dụng"
                 authorized={authorized}
@@ -121,7 +121,7 @@ const TopbarUser = ({
                 isOpenNewTab={true}
               />
 
-              <MenuItemCustom
+              <GroupMenu
                 data={menuConfig.wallet_utilities}
                 title="Tiện ích ví"
                 authorized={authorized}

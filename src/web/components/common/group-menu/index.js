@@ -1,7 +1,7 @@
 import React from 'react';
-import { MenuItem, MenuItemTitle, MenuItemWrapper } from './style';
+import { MenuItem, MenuItemTitle, GroupMenuWrapper } from './style';
 
-const MenuItemCustom = ({
+const GroupMenu = ({
   data,
   title,
   suffixIcon,
@@ -11,7 +11,7 @@ const MenuItemCustom = ({
   isSidebar = false
 }) => {
   return (
-    <MenuItemWrapper>
+    <GroupMenuWrapper>
       {authorized && (
         <MenuItemTitle isSidebar={isSidebar}>{title}</MenuItemTitle>
       )}
@@ -28,8 +28,8 @@ const MenuItemCustom = ({
           isSidebar={isSidebar}
         />
       ))}
-    </MenuItemWrapper>
+    </GroupMenuWrapper>
   );
 };
 
-export default MenuItemCustom;
+export default GroupMenu;

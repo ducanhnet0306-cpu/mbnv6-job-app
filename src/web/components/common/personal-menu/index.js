@@ -11,7 +11,7 @@ import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
-import MenuItemCustom from '../menu-item-custom';
+import GroupMenu from '../group-menu';
 
 export const JobseekerCard = ({
   authorized,
@@ -126,7 +126,7 @@ const PersonalMenu = ({
 }) => {
   return (
     <div>
-      <MenuItemCustom
+      <GroupMenu
         data={menuConfig.utilities_jobseeker}
         title="Tiện ích"
         suffixIcon="/icons/arrow-right.svg"
@@ -135,7 +135,7 @@ const PersonalMenu = ({
         isSidebar={isSidebar}
       />
 
-      <MenuItemCustom
+      <GroupMenu
         data={menuConfig.personal_jobseeker}
         title="Cá nhân"
         suffixIcon="/icons/arrow-right.svg"

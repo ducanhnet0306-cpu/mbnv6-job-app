@@ -1,7 +1,7 @@
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { TabItem, TabWrapper } from '../header/header-top/header-nav/style';
 import { useState } from 'react';
-import MenuItemCustom from '@/components/common/menu-item-custom';
+import GroupMenu from '@/components/common/group-menu';
 import { ShowTitle, TitleBottom } from './style';
 import { useRouter } from 'next/navigation';
 import { Resources } from '@/resources';
@@ -71,7 +71,7 @@ const PersonalMobile = ({
         </div>
       ) : (
         <>
-          <MenuItemCustom
+          <GroupMenu
             data={menuConfig.utilities_employer}
             title="Tiện ích tuyển dụng"
             authorized={authorized}
@@ -79,7 +79,7 @@ const PersonalMobile = ({
             isOpenNewTab={true}
           />
 
-          <MenuItemCustom
+          <GroupMenu
             data={menuConfig.wallet_utilities}
             title="Tiện ích ví"
             authorized={authorized}

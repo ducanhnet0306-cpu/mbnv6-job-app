@@ -14,7 +14,7 @@ const sideBarCss = css`
   align-items: center;
 `;
 
-export const MenuItemWrapper = styled.div`
+export const GroupMenuWrapper = styled.div`
   display: flex;
   flex-direction: column;
 `;
