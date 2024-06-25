@@ -123,7 +123,11 @@ export const InputDate = ({
   }, [endDate]);
 
   useEffect(() => {
-    if (startDateDisplay) trigger(name);
+    if (startDateDisplay && startDate && endDate) {
+      trigger(name);
+    } else {
+      clearErrors(name);
+    }
   }, [startDate, endDate]);
 
   const getRangeValidation = () => {
