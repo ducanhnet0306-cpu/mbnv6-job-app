@@ -448,32 +448,6 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
   const closeModalInfo = () => setOpenExitInfo(false);
 
-  const RenderButtonStep = useMemo(() => {
-    return (
-      <>
-        {stepAction === STEP_ACTION.create_ai && step === 2 ? (
-          <Button
-            type="submit"
-            onClick={onApplyJobAI}
-            variant={ButtonVariant.solidGreen}
-          >
-            <img
-              alt=""
-              src="/icons/ai-apply-button.svg"
-              width={20}
-              height={20}
-            />
-            <span> AI soạn thảo</span>
-          </Button>
-        ) : (
-          <Button onClick={onValidateAndNext} variant={ButtonVariant.solidBlue}>
-            Tiếp tục
-          </Button>
-        )}
-      </>
-    );
-  }, [stepAction, onValidateAndNext, onApplyJobAI]);
-
   return (
     <StepContainer>
       <StepWrapper>
@@ -593,7 +567,32 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
               {!isUpload && (
                 <StepButtonWrapper>
-                  {showNext && <>{RenderButtonStep}</>}
+                  {showNext && (
+                    <>
+                      {stepAction === STEP_ACTION.create_ai && step === 2 ? (
+                        <Button
+                          type="submit"
+                          onClick={onApplyJobAI}
+                          variant={ButtonVariant.solidGreen}
+                        >
+                          <img
+                            alt=""
+                            src="/icons/ai-apply-button.svg"
+                            width={20}
+                            height={20}
+                          />
+                          <span> AI soạn thảo</span>
+                        </Button>
+                      ) : (
+                        <Button
+                          onClick={onValidateAndNext}
+                          variant={ButtonVariant.solidBlue}
+                        >
+                          Tiếp tục
+                        </Button>
+                      )}
+                    </>
+                  )}
                   {showSubmit && (
                     <Button
                       type="submit"
