@@ -91,7 +91,7 @@ const InputRadio = ({
     } else {
       setOptionsData(options);
     }
-  }, [jobConfig]);
+  }, [jobConfig, dataSources, item.options, options]);
 
   /* set default value  */
   useEffect(() => {
@@ -99,7 +99,7 @@ const InputRadio = ({
     if (Object.hasOwn(item, 'defaultValue')) {
       setValue(item.name, defaultValue);
     }
-  }, []);
+  }, [item, setValue]);
 
   const onChange = (field, option) => {
     if (option.hasOwnProperty('value')) {

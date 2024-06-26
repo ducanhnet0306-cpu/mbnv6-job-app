@@ -126,7 +126,7 @@ const InputPhone = props => {
     if (jobseeker && verified) {
       setShowCV(true);
     }
-  }, [self, valueForm, jobseeker, verified]);
+  }, [self, valueForm, jobseeker, verified, item.name, setValue, setVerified]);
 
   const getDisabled = value => {
     let disabled = false;

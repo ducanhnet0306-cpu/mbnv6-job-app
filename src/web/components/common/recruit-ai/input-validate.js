@@ -120,7 +120,7 @@ export const InputValidate = props => {
     if (item.name === Constant.input_type.email && !!valueForm) {
       setShowLabel(true);
     }
-  }, [self, authorized, valueForm]);
+  }, [self, authorized, valueForm, item.name, setValue]);
 
   return (
     <div>

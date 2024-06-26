@@ -234,7 +234,7 @@ export const LocationModal = ({
         setOpenDistrict(true);
       }
     }
-  }, [isActive]);
+  }, [isActive, citiesConfig, formValue]);
 
   // TODO: Hiện tại data chưa đúng. Sau này data đúng thì logic chỉ còn là
   // if (city) {
@@ -278,7 +278,7 @@ export const LocationModal = ({
         MAX_ITEMS = 3;
       }
     }
-  }, [formValue]);
+  }, [formValue, citiesConfig]);
 
   useEffect(() => {
     if (selectedCity) {
@@ -295,7 +295,7 @@ export const LocationModal = ({
         setListFindDistricts(district);
       }
     }
-  }, [selectedCity]);
+  }, [selectedCity, citiesConfig, formValue]);
 
   useEffect(() => {
     if (!openDistrict || !isOverMaxOption) {

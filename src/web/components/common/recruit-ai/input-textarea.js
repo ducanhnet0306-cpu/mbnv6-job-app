@@ -89,7 +89,7 @@ export const InputArea = props => {
         }
       }
     }
-  }, [item, getValues('has_experience')]);
+  }, [item, getValues('has_experience'), getValues]);
 
   const [focused, setFocused] = useState(false);
 
