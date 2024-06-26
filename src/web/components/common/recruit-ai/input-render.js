@@ -106,7 +106,7 @@ export const InputGroup = props => {
     if (fields.length === 0) {
       append(firstValue);
     }
-  }, [append, fields.length]);
+  }, []);
 
   const checkRenderCondition = () => {
     let isRender = false;

@@ -36,13 +36,7 @@ export const OptionApi = props => {
         setValue(value?.name || '');
       }
     }
-  }, [
-    formValue,
-    item.dataSources?.from,
-    item.dataSources.name,
-    item.multiple,
-    jobConfig
-  ]);
+  }, [formValue]);
 
   return (
     <div>

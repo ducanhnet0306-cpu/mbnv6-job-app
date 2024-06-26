@@ -45,14 +45,7 @@ export const InputItem = ({
     } else {
       setOptions(options);
     }
-  }, [
-    hiddenFields,
-    jobConfig,
-    item.dataSources,
-    item.name,
-    setValue,
-    item.options
-  ]);
+  }, [hiddenFields, jobConfig]);
 
   useEffect(() => {
     if (activeNoExperience && activeNoExperience.experience) {
@@ -73,7 +66,7 @@ export const InputItem = ({
         setDisable(false);
       }
     }
-  }, [activeNoExperience, clearErrors, formValue, item.name, setValue]);
+  }, [activeNoExperience]);
 
   /* set default value for field - is_ready */
   useEffect(() => {
@@ -81,7 +74,7 @@ export const InputItem = ({
     if (Object.hasOwn(item, 'defaultValue')) {
       setValue(item.name, defaultValue);
     }
-  }, [item, setValue]);
+  }, []);
 
   const handleClick = selectedItem => {
     const formValue = selectedItem.hasOwnProperty('value')

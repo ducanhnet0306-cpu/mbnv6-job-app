@@ -64,7 +64,7 @@ const InputUploadAvatar = props => {
     if (value && file?.url !== value) {
       setFiles([{ url: value, status: Constant.upload.image.status.success }]);
     }
-  }, [value, file?.url]);
+  }, [value]);
 
   useEffect(() => {
     if (!firstRender) {
@@ -83,7 +83,7 @@ const InputUploadAvatar = props => {
       });
       setFirstRender(false);
     }
-  }, [file, firstRender, initialValue, item.name, setValue]);
+  }, [file]);
 
   useEffect(() => {
     if (setUploading) {
@@ -93,7 +93,7 @@ const InputUploadAvatar = props => {
         setUploading(false);
       }
     }
-  }, [file, setUploading]);
+  }, [file]);
 
   return (
     <InputWrapper>
@@ -131,7 +131,7 @@ const UploadAvatar = props => {
     ) {
       setFiles([]);
     }
-  }, [modalCropImage, file, setFiles]);
+  }, [modalCropImage]);
 
   useEffect(() => {
     if (!modalCropImage) {
