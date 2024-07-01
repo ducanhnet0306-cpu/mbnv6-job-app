@@ -170,6 +170,7 @@ const JobApplyInfoAI = props => {
 
   const isAuthorized = () => {
     if (!verified) {
+      getHeightForm();
       setError('phone', {
         type: 'custom',
         message: 'Bạn cần xác thực số điện thoại để tạo hồ sơ'
@@ -237,6 +238,12 @@ const JobApplyInfoAI = props => {
       toast.error(resp.error.message);
     }
     setDisableButton(false);
+  };
+
+  const getHeightForm = () => {
+    const scrollElement = document.getElementById(ApplyFormId);
+    const modalContainerElement = scrollElement.parentElement;
+    modalContainerElement.scrollIntoView({ behavior: 'smooth', block: 'end' });
   };
 
   return (
