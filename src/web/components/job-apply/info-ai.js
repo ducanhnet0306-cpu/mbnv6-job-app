@@ -75,6 +75,8 @@ const JobApplyInfoAI = props => {
 
   const [verified, setVerified] = useState(false);
 
+  const [aboutValue, setAboutValue] = useState('');
+
   const {
     state: {
       user: { self }
@@ -120,6 +122,7 @@ const JobApplyInfoAI = props => {
     if (isAuthorized()) {
       setLoading(true);
 
+      setAboutValue(data.about);
       const res = await aIServices.getProfileSuggestions(data);
 
       setTimeout(() => {
@@ -155,6 +158,10 @@ const JobApplyInfoAI = props => {
   };
 
   const onCloseDetail = () => {
+    if (Constant.status_cv.old !== jobseekerStatus) {
+      setValue('about', aboutValue);
+      setAboutValue('');
+    }
     setOpenDetail(false);
     setJobseekerStatus(Constant.status_cv.new);
   };
