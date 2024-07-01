@@ -10,7 +10,7 @@ import { useAppContext } from '@/context';
 import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info';
 import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
-import { bodyOverflow, isSandbox } from '@/utils/common';
+import { bodyOverflow, isApply, isSandbox } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
 import WarningInvalidInfoModal from '../post-detail/warning-invalid-info-modal';
 import { JobApplyInfoAI } from './info-ai';
@@ -92,7 +92,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
       // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
       // Bổ sung thêm file check hiện form sau khi xác thực số điện thoại
-      if (isSandbox) {
+      if (isSandbox && isApply) {
         if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
           setOpenApplyExistInfo(true);
           setOpenApply(false);
@@ -208,7 +208,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     <>
       {openApply && (
         <>
-          {isSandbox ? (
+          {isSandbox && isApply ? (
             <JobApplyInfoAI
               onClose={() => setActive(false)}
               successCallback={successCallback}

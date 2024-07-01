@@ -1,5 +1,6 @@
 import {
   getCandidatesLocation,
+  isApply,
   isSandbox,
   numberWithDots
 } from '@/utils/common';
@@ -26,7 +27,7 @@ export const JobseekerBox = ({
   const router = useRouter();
 
   const onClickCard = () => {
-    if (isSandbox) {
+    if (isSandbox && !isApply) {
       if (authorized) {
         const redirect =
           authorized && jobseeker

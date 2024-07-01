@@ -14,6 +14,7 @@ import {
 import { SplitLine } from '@/components/common';
 import {
   bodyOverflow,
+  isApply,
   isSandbox,
   isShowTooltipApply,
   numberWithDots
@@ -154,7 +155,7 @@ const ListingPosting = ({
       setFirstOpenDetail(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id && isSandbox) {
+      if (item.id === detail?.id && isSandbox && isApply) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
@@ -169,7 +170,7 @@ const ListingPosting = ({
       setIsDetailSpecial(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id && isSandbox) {
+      if (item.id === detail?.id && isSandbox && isApply) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
