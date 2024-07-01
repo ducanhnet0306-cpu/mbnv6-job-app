@@ -573,5 +573,3 @@ export const getErrorsInputGroup = (errorsObject, itemValues) => {
 };
 
 export const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
-
-export const isApply = process.env.NEXT_PUBLIC_IS_APPLY === 'true';

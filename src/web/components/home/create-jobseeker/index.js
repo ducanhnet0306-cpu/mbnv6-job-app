@@ -11,7 +11,7 @@ import {
 } from './style';
 import { dataContentCreateJobseekerHome } from './data';
 import { useAppContext } from '@/context';
-import { isApply, isSandbox } from '@/utils/common';
+import { isSandbox } from '@/utils/common';
 
 const CreateJobseekerHome = () => {
   const router = useRouter();
@@ -28,7 +28,7 @@ const CreateJobseekerHome = () => {
   };
 
   const onClickCreateJobseeker = () => {
-    if (isSandbox && !isApply) {
+    if (isSandbox) {
       pushClickCreateProfileGA();
       if (authorized) {
         router.push(Resources.pages.createJobseeker);
