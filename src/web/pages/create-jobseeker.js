@@ -12,7 +12,6 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import { isSandbox } from '@/utils/common';
 
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -49,11 +48,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
-      if (isSandbox) {
-        setCheckingJobseeker(false);
-      } else {
-        router.replace(Resources.pages.jobseeker);
-      }
+      router.replace(Resources.pages.jobseeker);
     } else {
       setCheckingJobseeker(false);
     }
@@ -69,19 +64,11 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
         </Container>
       ) : (
         <>
-          {isSandbox ? (
-            <CreateJobseekerStepAI
-              jobConfig={jobConfig}
-              citiesConfig={citiesConfig}
-              seo={seo}
-            />
-          ) : (
-            <CreateJobseekerStep
-              jobConfig={jobConfig}
-              citiesConfig={citiesConfig}
-              seo={seo}
-            />
-          )}
+          <CreateJobseekerStep
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            seo={seo}
+          />
         </>
       )}
     </>
@@ -89,7 +76,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
 };
 
 CreateJobseeker.config = {
-  auth: isSandbox ? true : false,
+  auth: false,
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {
