@@ -64,7 +64,17 @@ const DescriptionNote = styled.ul`
 `;
 
 export const InputArea = props => {
-  const { item, errors, control, watch, hasReviewError, getValues } = props;
+  const {
+    item,
+    errors,
+    control,
+    watch,
+    hasReviewError,
+    getValues,
+    clearErrors,
+    trigger,
+    setValue
+  } = props;
   const [showField, setShowField] = useState(true);
   const itemWithGroup = item?.name?.split('.');
 
@@ -89,6 +99,12 @@ export const InputArea = props => {
   const RenderErrorGroup = () => {
     const fieldError = getErrorsInputGroup(errors, itemWithGroup);
     return <ErrorSpan>{fieldError?.message}</ErrorSpan>;
+  };
+
+  const onChange = e => {
+    setValue(item.name, e.target.value);
+    clearErrors(item.name);
+    trigger(item.name);
   };
 
   return (
@@ -152,6 +168,7 @@ export const InputArea = props => {
                     onBlur={onBlur}
                     aria-invalid={!!errors[item.name]}
                     rows={4}
+                    onChange={e => onChange(e)}
                   />
                 </TextAreaWrapper>
 

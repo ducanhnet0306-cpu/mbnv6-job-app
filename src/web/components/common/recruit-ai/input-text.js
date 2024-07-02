@@ -34,8 +34,17 @@ const defaultProps = {
 };
 
 const InputText = props => {
-  const { item, errors, onKeyDown, showRequired, control, watch, index } =
-    props;
+  const {
+    item,
+    errors,
+    onKeyDown,
+    showRequired,
+    control,
+    watch,
+    setValue,
+    clearErrors,
+    trigger
+  } = props;
 
   const [focused, setFocused] = useState(false);
 
@@ -58,6 +67,12 @@ const InputText = props => {
   const RenderErrorGroup = () => {
     const fieldError = getErrorsInputGroup(errors, itemWithGroup);
     return <ErrorSpan>{fieldError?.message}</ErrorSpan>;
+  };
+
+  const onChange = e => {
+    setValue(item.name, e.target.value);
+    clearErrors(item.name);
+    trigger(item.name);
   };
 
   return (
@@ -93,6 +108,7 @@ const InputText = props => {
                 disabled={getDisabled(field.value)}
                 onKeyDown={onKeyDown}
                 name={item.name}
+                onChange={e => onChange(e)}
               />
             </StyledInput>
 
