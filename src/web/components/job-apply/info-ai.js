@@ -180,7 +180,7 @@ const JobApplyInfoAI = props => {
   };
 
   const onApplyJobWithData = async data => {
-    let applyParams = { ...data, skills: data.about };
+    let applyParams = { ...data, skills: data.about, about: aboutValue };
 
     applyParams.classified_id = detail.id;
     applyParams.recruiter_id = detail.user_id;
