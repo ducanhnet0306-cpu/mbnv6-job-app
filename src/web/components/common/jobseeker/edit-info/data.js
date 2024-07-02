@@ -174,7 +174,7 @@ export const editInfoConfig = [
         label: 'Mô tả thêm',
         input_type: 'textarea',
         is_required: false,
-        name: 'about',
+        name: 'skills',
         max_length: 2000,
         is_max_length: true,
         satisfiedRequired: true
