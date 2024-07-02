@@ -281,7 +281,7 @@ const RenderPhone = ({
         setDataAddPassword({
           id: resp.data.id,
           otp: data.otp,
-          phone: data.phone,
+          phone,
           otp_verify
         });
       }
