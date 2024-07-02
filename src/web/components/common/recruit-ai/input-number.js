@@ -26,7 +26,7 @@ const defaultProps = {
   showRequired: true
 };
 
-const InputNumber = ({ item, errors, control }) => {
+const InputNumber = ({ item, errors, control, clearErrors, trigger }) => {
   const [focused, setFocused] = useState(false);
 
   const showPlaceholder = value => value !== '' || focused;
@@ -62,7 +62,11 @@ const InputNumber = ({ item, errors, control }) => {
                 displayType="input"
                 type="tel"
                 allowNegative={false}
-                onValueChange={(v, s) => onChange(v.value)}
+                onValueChange={(v, s) => {
+                  onChange(v.value);
+                  clearErrors(item.name);
+                  trigger(item.name);
+                }}
                 value={value}
                 getInputRef={ref}
                 valueIsNumericString={false}

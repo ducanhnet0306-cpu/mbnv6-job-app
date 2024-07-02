@@ -180,7 +180,8 @@ export const InputGroup = props => {
                   jobConfig: props.jobConfig,
                   control: props.control,
                   watch: props.watch,
-                  hiddenFields: props.hiddenFields
+                  hiddenFields: props.hiddenFields,
+                  trigger: props.trigger
                 }}
               />
             ))}

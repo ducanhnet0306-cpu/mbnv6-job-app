@@ -143,7 +143,8 @@ const ViewDataAI = ({
   hasExperience,
   setAllowNext,
   setDataStepAI,
-  setEditInfo
+  setEditInfo,
+  triggerForm
 }) => {
   const [focused, setFocused] = useState(false);
 
@@ -169,7 +170,8 @@ const ViewDataAI = ({
     setAllowNext(false);
 
     const isValid = await trigger('ai_data');
-    if (isValid) {
+    const isValidForm = await triggerForm();
+    if (isValid && isValidForm) {
       setAllowNext(true);
       setEditInfo(false);
       setNewValuesForm();

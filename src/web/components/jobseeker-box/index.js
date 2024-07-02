@@ -1,8 +1,4 @@
-import {
-  getCandidatesLocation,
-  isSandbox,
-  numberWithDots
-} from '@/utils/common';
+import { getCandidatesLocation, numberWithDots } from '@/utils/common';
 import {
   CardTitle,
   Content,
@@ -26,23 +22,11 @@ export const JobseekerBox = ({
   const router = useRouter();
 
   const onClickCard = () => {
-    if (isSandbox) {
-      if (authorized) {
-        const redirect =
-          authorized && jobseeker
-            ? Resources.pages.jobseeker
-            : Resources.pages.createJobseeker;
-        router.push(redirect);
-      } else {
-        router.push(Resources.mbnPages.login(Resources.pages.createJobseeker));
-      }
-    } else {
-      const redirect =
-        authorized && jobseeker
-          ? Resources.pages.jobseeker
-          : Resources.pages.createJobseeker;
-      router.push(redirect);
-    }
+    const redirect =
+      authorized && jobseeker
+        ? Resources.pages.jobseeker
+        : Resources.pages.createJobseeker;
+    router.push(redirect);
   };
 
   const jobTypes =

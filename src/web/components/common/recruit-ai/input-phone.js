@@ -99,7 +99,9 @@ const InputPhone = props => {
     disableButton,
     verified,
     setVerified,
-    hasJobseeker
+    hasJobseeker,
+    clearErrors,
+    trigger
   } = props;
 
   const {
@@ -141,6 +143,8 @@ const InputPhone = props => {
 
   const onChangePhone = value => {
     setValue(item.name, numberOnly(value));
+    clearErrors(item.name);
+    trigger(item.name);
   };
 
   return (
