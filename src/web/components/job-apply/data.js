@@ -317,7 +317,7 @@ export const editExistInfoConfig = [
         label: 'Mô tả thêm',
         input_type: 'textarea',
         is_required: false,
-        name: 'skills',
+        name: 'about',
         max_length: 2000,
         is_max_length: true
       }

@@ -592,7 +592,7 @@ const LabelContent = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-
+  padding-bottom: 12px;
   .content-label {
     display: flex;
     flex-direction: row;
@@ -600,7 +600,7 @@ const LabelContent = styled.div`
     align-items: center;
     .label-about {
       margin-bottom: 4px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 21px;
       color: #000000;
@@ -954,6 +954,7 @@ export const RightColumn = ({
         <RightColumnContentWrapper>
           {focused ? (
             <>
+              <span className="title">Mô tả bản thân</span>
               <InputWrapper>
                 {!focused && <TextDisplay label="" value={valueField} />}
                 <Controller
