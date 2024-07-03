@@ -14,7 +14,6 @@ import {
 import { SplitLine } from '@/components/common';
 import {
   bodyOverflow,
-  isSandbox,
   isShowTooltipApply,
   numberWithDots
 } from '@/utils/common';
@@ -154,7 +153,7 @@ const ListingPosting = ({
       setFirstOpenDetail(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id && isSandbox) {
+      if (item.id === detail?.id) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
@@ -169,7 +168,7 @@ const ListingPosting = ({
       setIsDetailSpecial(false);
     } else {
       // chọn lại item show tooltip
-      if (item.id === detail?.id && isSandbox) {
+      if (item.id === detail?.id) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
@@ -185,8 +184,7 @@ const ListingPosting = ({
       setDetail(resp.data);
       trackingView(id);
       setOpenTooltip(
-        isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id) &&
-          isSandbox
+        isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
       );
     } else {
       toast.error(resp.error.message);
