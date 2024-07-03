@@ -129,6 +129,8 @@ const OptionsWrapper = styled.ul`
   ${device.up.lg`
     height: calc(556px - 63px);
   `}
+
+  padding: 0px 12px;
 `;
 
 const InputWrapper = styled.div`
