@@ -230,7 +230,8 @@ export const ModalOptionRecruit = props => {
     clearErrors,
     getValues,
     control,
-    maxOption = 0
+    maxOption = 0,
+    getInfoWithAI
   } = props;
   const {
     state: {
@@ -306,6 +307,9 @@ export const ModalOptionRecruit = props => {
     } else {
       setValue(itemActive.name, option.id);
       setActive(false);
+    }
+    if (itemActive?.auto_ai) {
+      getInfoWithAI();
     }
     clearErrors(itemActive.name);
   };

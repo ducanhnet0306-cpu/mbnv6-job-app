@@ -8,32 +8,34 @@ const Container = styled.div`
   align-items: center;
   height: 100%;
   width: 100%;
-
-  span {
+  gap: 4px;
+  > span {
     font-size: 18px;
+    font-weight: 400;
   }
   .logo {
     position: relative;
-    top: 25px;
-    left: 18px;
+    top: 3px;
+
     z-index: 1;
   }
 `;
 
 const ContentLoading = styled.span`
-  width: 154px;
+  width: 60px;
   position: relative;
-  height: 84px;
-  background-size: cover;
-  left: -5px;
-  background-image: url('/images/ai-loading-dots.gif');
+  height: 24px;
+  background-size: contain;
+  top: 6px;
+  left: -10px;
+  background-image: url('/images/ai-loading.gif');
 `;
 const LoadingApplyAI = () => {
   return (
     <Container>
-      <img alt="" src="/images/ai-apply-loading.png" className="logo" />
+      <img alt="" src="/images/ai-apply-loading.svg" className="logo" />
       <ContentLoading />
-      <span>MBN-AI đang tạo nội dung</span>
+      <span>Trợ lý đang tạo nội dung</span>
     </Container>
   );
 };
