@@ -110,50 +110,66 @@ const ContentAI = ({ loading, contentAI, applyDataAI }) => {
   const [expand, setExpand] = useState(false);
   const handleExpand = () => setExpand(!expand);
   return (
-    <WrapperDescription>
-      <div className="top">
-        <ContentDescription>
-          <span className="logo"></span>
-          <h3>Trợ lý AI gợi ý</h3>
-          <span className="logo-ideal"></span>
-        </ContentDescription>
-        {contentAI && (
-          <span className="edit-info" onClick={() => applyDataAI(contentAI)}>
-            Dùng nội dung này
-          </span>
-        )}
-      </div>
-      {contentAI ? (
-        <>
-          {contentAI && (
-            <WrapperContent expand={expand ? 'expand' : ''}>
-              <span className="content">
-                <img alt="" src="/images/ai-quote-left.svg" className="quote" />
-                {contentAI}
+    <>
+      {(loading || contentAI) && (
+        <WrapperDescription>
+          <div className="top">
+            <ContentDescription>
+              <span className="logo"></span>
+              <h3>Trợ lý AI gợi ý</h3>
+              <span className="logo-ideal"></span>
+            </ContentDescription>
+            {contentAI && (
+              <span
+                className="edit-info"
+                onClick={() => applyDataAI(contentAI)}
+              >
+                Dùng nội dung này
               </span>
-            </WrapperContent>
+            )}
+          </div>
+
+          {loading ? (
+            <LoadingApplyAI />
+          ) : (
+            <>
+              {contentAI && (
+                <>
+                  <WrapperContent expand={expand ? 'expand' : ''}>
+                    <span className="content">
+                      <img
+                        alt=""
+                        src="/images/ai-quote-left.svg"
+                        className="quote"
+                      />
+                      {contentAI}
+                    </span>
+                  </WrapperContent>
+
+                  <Expand expand={expand ? 'expand' : ''}>
+                    <span className="wrapper" onClick={handleExpand}>
+                      <span className="title">
+                        {expand ? 'Thu gọn' : 'Mở rộng'}
+                      </span>
+
+                      <img
+                        alt=""
+                        src={
+                          expand
+                            ? '/images/ai-expand-up.svg'
+                            : '/images/ai-expand-down.svg'
+                        }
+                        className="expand-logo"
+                      />
+                    </span>
+                  </Expand>
+                </>
+              )}
+            </>
           )}
-
-          <Expand expand={expand ? 'expand' : ''}>
-            <span className="wrapper" onClick={handleExpand}>
-              <span className="title">{expand ? 'Thu gọn' : 'Mở rộng'}</span>
-
-              <img
-                alt=""
-                src={
-                  expand
-                    ? '/images/ai-expand-up.svg'
-                    : '/images/ai-expand-down.svg'
-                }
-                className="expand-logo"
-              />
-            </span>
-          </Expand>
-        </>
-      ) : (
-        <LoadingApplyAI />
+        </WrapperDescription>
       )}
-    </WrapperDescription>
+    </>
   );
 };
 
