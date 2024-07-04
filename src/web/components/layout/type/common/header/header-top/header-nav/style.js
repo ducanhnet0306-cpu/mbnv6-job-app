@@ -126,7 +126,7 @@ export const Tooltip = styled.div`
   bottom: -52px;
   right: 12px;
   width: 177px;
-  z-index: 1;
+  z-index: 5;
   line-height: 13.8px;
   text-align: center;
   span {
