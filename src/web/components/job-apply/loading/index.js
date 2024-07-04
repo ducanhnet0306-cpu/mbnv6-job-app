@@ -25,7 +25,7 @@ const ContentLoading = styled.span`
   width: 60px;
   position: relative;
   height: 24px;
-  background-size: contain;
+  background-size: cover;
   top: 6px;
   left: -10px;
   background-image: url('/images/ai-loading.gif');

@@ -250,27 +250,30 @@ const JobApplyInfoAI = props => {
 
   const getInfoWithAI = async values => {
     if (isAuthorized()) {
-      setLoading(true);
-      setDataAI('');
-      const { job_types, experience, education, skills } = values;
-      const data = {
-        job_types,
-        experience,
-        education
-      };
+      const { job_types, experience, education } = values;
+      if (!!experience && !!education) {
+        setLoading(true);
+        setDataAI('');
 
-      const res = await aIServices.getProfileSuggestions(data);
+        const data = {
+          job_types,
+          experience,
+          education
+        };
 
-      setTimeout(() => {
-        if (res.success) {
-          let about = res.data.cv;
-          setDataAI(about);
-          setJobseekerStatus(Constant.status_cv.new);
-        } else {
-          toast.error(res.error.message);
-        }
-        setLoading(false);
-      }, 3000);
+        const res = await aIServices.getProfileSuggestions(data);
+
+        setTimeout(() => {
+          if (res.success) {
+            let about = res.data.cv;
+            setDataAI(about);
+            setJobseekerStatus(Constant.status_cv.new);
+          } else {
+            toast.error(res.error.message);
+          }
+          setLoading(false);
+        }, 3000);
+      }
     }
   };
 
