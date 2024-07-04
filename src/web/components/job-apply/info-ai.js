@@ -83,8 +83,6 @@ const JobApplyInfoAI = props => {
 
   const [verified, setVerified] = useState(false);
 
-  const [aboutValue, setAboutValue] = useState('');
-
   const [step, setStep] = useState(STEP.AUTH);
 
   const {
@@ -259,7 +257,7 @@ const JobApplyInfoAI = props => {
         experience,
         education
       };
-      setAboutValue(skills);
+
       const res = await aIServices.getProfileSuggestions(data);
 
       setTimeout(() => {
