@@ -251,6 +251,7 @@ const JobApplyInfoAI = props => {
   const getInfoWithAI = async values => {
     if (isAuthorized()) {
       setLoading(true);
+      setDataAI('');
       const { job_types, experience, education, skills } = values;
       const data = {
         job_types,
@@ -266,7 +267,6 @@ const JobApplyInfoAI = props => {
           setDataAI(about);
           setJobseekerStatus(Constant.status_cv.new);
         } else {
-          setDataAI('');
           toast.error(res.error.message);
         }
         setLoading(false);
