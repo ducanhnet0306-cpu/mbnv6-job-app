@@ -117,15 +117,13 @@ const ContentAI = ({ loading, contentAI, applyDataAI }) => {
           <h3>Trợ lý AI gợi ý</h3>
           <span className="logo-ideal"></span>
         </ContentDescription>
-        {!loading && (
+        {contentAI && (
           <span className="edit-info" onClick={() => applyDataAI(contentAI)}>
             Dùng nội dung này
           </span>
         )}
       </div>
-      {loading ? (
-        <LoadingApplyAI />
-      ) : (
+      {contentAI ? (
         <>
           {contentAI && (
             <WrapperContent expand={expand ? 'expand' : ''}>
@@ -152,6 +150,8 @@ const ContentAI = ({ loading, contentAI, applyDataAI }) => {
             </span>
           </Expand>
         </>
+      ) : (
+        <LoadingApplyAI />
       )}
     </WrapperDescription>
   );

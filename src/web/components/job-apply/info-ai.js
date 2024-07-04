@@ -345,7 +345,7 @@ const JobApplyInfoAI = props => {
                     ))}
 
                     {/* ai description */}
-                    {STEP.INFO === step && dataAI && (
+                    {STEP.INFO === step && (
                       <ContentAI
                         loading={loading}
                         contentAI={dataAI}
