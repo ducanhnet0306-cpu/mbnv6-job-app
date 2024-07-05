@@ -76,7 +76,7 @@ const WrapperContent = styled.span`
     height: 20px;
   }
   .content {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     text-align: justify;
     white-space: break-spaces;
