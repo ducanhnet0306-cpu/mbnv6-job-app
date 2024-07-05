@@ -524,8 +524,13 @@ const TextDisplayWrapper = styled.div`
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
-    overflow-wrap: break-word;
-    white-space: break-spaces;
+    ${isSkills =>
+      isSkills &&
+      css`
+        overflow-wrap: break-word;
+        white-space: break-spaces;
+        padding-bottom: 12px;
+      `}
   }
 
   /* ${device.down.lg`
@@ -707,8 +712,8 @@ const InputTextSub = styled.span`
   ${props => (props.error ? 'color: #C8152B;' : '')}
 `;
 
-const TextDisplay = ({ label, value }) => (
-  <TextDisplayWrapper>
+const TextDisplay = ({ label, value, isSkills }) => (
+  <TextDisplayWrapper isSkills={isSkills ? 'isSkills' : ''}>
     <div className="label">{label}</div>
     <div className="value">{value}</div>
   </TextDisplayWrapper>
@@ -863,7 +868,11 @@ export const RightColumn = ({ detail, jobConfig }) => {
               )}
 
               {detail.skills && (
-                <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+                <TextDisplay
+                  label="Mô tả năng lực"
+                  value={detail.skills}
+                  isSkills={true}
+                />
               )}
 
               {detail.has_experience && (
