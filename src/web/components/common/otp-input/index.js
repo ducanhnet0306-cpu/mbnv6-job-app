@@ -35,24 +35,26 @@ const OTPInput = ({ error, value, onChange, register }) => {
       .join('');
 
   const onValueChange = (inputId, value) => {
-    setInputValues(prevInputValues => {
-      const newValues = { ...prevInputValues, [inputId]: value };
-      onChange(getOtp(newValues));
-      return newValues;
-    });
+    if (isValidInput(value) || value == '') {
+      setInputValues(prevInputValues => {
+        const newValues = { ...prevInputValues, [inputId]: value };
+        onChange(getOtp(newValues));
+        return newValues;
+      });
+    }
   };
 
   const handleSubmit = () => {};
 
   const onPaste = pastedValue => {
-    const values = {};
-    let index = 0;
-    for (const [key, value] of Object.entries(inputValues)) {
-      values[key] = pastedValue.at(index++);
+    let values = {};
+
+    for (let index = 0; index < pastedValue.length; index++) {
+      values[`input${index + 1}`] = pastedValue[index];
     }
 
     setInputValues(values);
-    onChange(pastedValue);
+    onChange(getOtp(pastedValue));
   };
 
   const handleBackspace = (e, currentId, previousId) => {
@@ -62,6 +64,11 @@ const OTPInput = ({ error, value, onChange, register }) => {
         document.getElementById(previousId).focus();
       }
     }
+  };
+
+  const isValidInput = number => {
+    const re = /^[0-9]$/;
+    return re.test(number);
   };
 
   return (
@@ -168,9 +175,10 @@ const Input = ({
   };
 
   const onValuePaste = e => {
-    const value = e.clipboardData.getData('Text');
+    const value = e.clipboardData.getData('Text').trim();
     if (value.length === OTPLength && numberOnly(value)) {
-      onPaste(value);
+      const otpArray = value.split('').map(char => char);
+      onPaste(otpArray);
     } else {
       e.preventDefault();
     }
@@ -180,7 +188,9 @@ const Input = ({
     <StyledOTPInput
       id={id}
       name={id}
-      type="text"
+      type="number"
+      inputmode="numeric"
+      pattern="[0-9]*"
       value={value}
       maxLength="1"
       onChange={onChange}

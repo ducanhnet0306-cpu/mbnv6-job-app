@@ -1,5 +1,5 @@
 import React from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 
 const Container = styled.div`
   display: flex;
@@ -8,32 +8,33 @@ const Container = styled.div`
   align-items: center;
   height: 100%;
   width: 100%;
-
-  span {
+  gap: 8px;
+  > span {
     font-size: 18px;
+    font-weight: 400;
   }
   .logo {
     position: relative;
-    top: 25px;
-    left: 18px;
+    top: 3px;
     z-index: 1;
   }
 `;
 
 const ContentLoading = styled.span`
-  width: 154px;
+  width: 60px;
   position: relative;
-  height: 84px;
+  height: 24px;
   background-size: cover;
-  left: -5px;
-  background-image: url('/images/ai-loading-dots.gif');
+  left: -10px;
+  background-image: url('/images/ai-loading.gif');
 `;
+
 const LoadingApplyAI = () => {
   return (
     <Container>
-      <img alt="" src="/images/ai-apply-loading.png" className="logo" />
+      <img alt="" src="/images/ai-apply-loading.svg" className="logo" />
       <ContentLoading />
-      <span>MBN-AI đang tạo nội dung</span>
+      <span>Trợ lý đang tạo nội dung</span>
     </Container>
   );
 };

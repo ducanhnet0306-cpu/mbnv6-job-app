@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const ModalHeader = styled.div`
   display: flex;
@@ -105,4 +105,61 @@ export const WrapperItem = styled(Stack)`
       }
     }
   }
+`;
+
+export const DescriptionInput = styled.span`
+  font-size: 14px;
+  font-weight: 400;
+  color: #212325;
+`;
+
+export const StepContent = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 19px;
+`;
+
+export const StepItem = styled.span`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: ${props => (props.active ? '#084ab9' : '#DADCDF')};
+  padding: 0px 4px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    width: 15px;
+    right: 18px;
+    height: 2px;
+    background-color: #dadcdf;
+  }
+  ${({ first }) =>
+    first &&
+    css`
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: 2;
+        width: 0px;
+        height: 0px;
+      }
+    `}
+`;
+
+export const WrapperButton = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 `;

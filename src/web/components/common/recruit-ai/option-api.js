@@ -15,7 +15,15 @@ import { Constant } from '@/resources';
 const experienceId = 601;
 
 export const OptionApi = props => {
-  const { item, openOptions, errors, register, getValues, jobConfig } = props;
+  const {
+    item,
+    openOptions,
+    errors,
+    register,
+    getValues,
+    jobConfig,
+    disabledItem
+  } = props;
 
   // Value input render.
   const [value, setValue] = useState('');
@@ -38,6 +46,9 @@ export const OptionApi = props => {
     }
   }, [formValue]);
 
+  const disableField =
+    disabledItem?.disable && disabledItem?.names?.includes(item.name);
+
   return (
     <div>
       {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
@@ -45,12 +56,12 @@ export const OptionApi = props => {
         <InputWrapper>
           <StyledInput
             error={!!errors?.[item.name]}
-            className={item.disabled ? 'disable' : ''}
+            className={disableField || item.disabled ? 'disable' : ''}
           >
             <InputPlaceholder
               isShow={value != ''}
               error={!!errors?.[item.name]}
-              isDisable={item.disabled}
+              isDisable={disableField || item.disabled}
             >
               {item.label}
               {item.is_required} {item?.show_required && <span>*</span>}
@@ -60,7 +71,7 @@ export const OptionApi = props => {
               value={value}
               handleClick={() => openOptions(item)}
               arrowDown
-              isDisable={item.disabled}
+              isDisable={disableField || item.disabled}
             />
 
             <input
