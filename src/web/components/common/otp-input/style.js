@@ -4,6 +4,14 @@ export const OTPContainer = styled.div`
   display: flex;
   gap: 16px;
   justify-content: center;
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    /* margin: 0; */
+  }
 `;
 
 export const StyledOTPInput = styled.input`

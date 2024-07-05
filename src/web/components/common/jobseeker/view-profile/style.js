@@ -195,6 +195,10 @@ export const Description = styled.div`
       border-radius: 4px;
       background-color: #edf8fc;
     }
+    &.skills {
+      white-space: break-spaces;
+      text-align: justify;
+    }
   }
 `;
 

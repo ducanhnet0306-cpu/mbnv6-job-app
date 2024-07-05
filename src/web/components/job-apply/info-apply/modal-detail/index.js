@@ -23,7 +23,6 @@ const ModalDetailAI = ({
   errors,
   onApplyExistInfo,
   onApplyJobWithData,
-  dataAI,
   onCreateExistJobseeker,
   customFooter,
   onRedirectToJobseeker
@@ -114,8 +113,6 @@ const ModalDetailAI = ({
                 item={item}
                 control={control}
                 errors={errors}
-                statusCV={statusCV}
-                dataAI={dataAI}
               />
             </CandidateContent>
           </>
