@@ -118,7 +118,7 @@ export const StepContent = styled.div`
   justify-content: center;
   align-items: center;
   flex-direction: row;
-  gap: 19px;
+  gap: 36px;
 `;
 
 export const StepItem = styled.span`
@@ -139,8 +139,8 @@ export const StepItem = styled.span`
     content: '';
     position: absolute;
     z-index: 2;
-    width: 15px;
-    right: 26px;
+    width: 30px;
+    right: 27px;
     height: 2px;
     background-color: #dadcdf;
   }

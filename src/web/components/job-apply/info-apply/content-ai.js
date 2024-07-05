@@ -157,19 +157,25 @@ const ContentAI = ({ loading, contentAI, applyDataAI }) => {
 
                   <Expand expand={expand ? 'expand' : ''}>
                     <span className="wrapper" onClick={handleExpand}>
-                      <span className="title">
-                        {expand ? 'Thu gọn' : 'Mở rộng'}
-                      </span>
-
-                      <img
-                        alt=""
-                        src={
-                          expand
-                            ? '/images/ai-expand-up.svg'
-                            : '/images/ai-expand-down.svg'
-                        }
-                        className="expand-logo"
-                      />
+                      {expand ? (
+                        <>
+                          <span className="title">Thu gọn</span>
+                          <img
+                            alt=""
+                            src={'/images/ai-expand-down.svg'}
+                            className="expand-logo"
+                          />
+                        </>
+                      ) : (
+                        <>
+                          <span className="title">Mở rộng</span>
+                          <img
+                            alt=""
+                            src={'/images/ai-expand-up.svg'}
+                            className="expand-logo"
+                          />
+                        </>
+                      )}
                     </span>
                   </Expand>
                 </>

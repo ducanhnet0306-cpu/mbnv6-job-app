@@ -32,10 +32,7 @@ import { stepApplyJobConfigAI } from './info-apply/data-ai';
 const MessageAddPhoneSuccess = () => {
   return (
     <MessageWrapper>
-      <p>Thêm số điện thoại thành công</p>
-      <p>
-        <span>{`"Ứng tuyển"`} </span>để gửi hồ sơ tới nhà tuyển dụng
-      </p>
+      <p>Xác thực số điện thoại thành công</p>
     </MessageWrapper>
   );
 };
@@ -86,7 +83,7 @@ const JobApplyInfoAI = props => {
 
   const [dataAI, setDataAI] = useState('');
   const [verified, setVerified] = useState(false);
-  const [step, setStep] = useState(STEP.AUTH);
+  const [step, setStep] = useState(!!jobseeker ? STEP.INFO : STEP.AUTH);
   const [disabledItem, setDisabledItem] = useState({
     names: [],
     disable: false
