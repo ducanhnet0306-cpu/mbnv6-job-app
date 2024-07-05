@@ -48,13 +48,11 @@ const OTPInput = ({ error, value, onChange, register }) => {
 
   const onPaste = pastedValue => {
     let values = {};
-
     for (let index = 0; index < pastedValue.length; index++) {
       values[`input${index + 1}`] = pastedValue[index];
     }
-
     setInputValues(values);
-    onChange(getOtp(pastedValue));
+    onChange(getOtp(values));
   };
 
   const handleBackspace = (e, currentId, previousId) => {

@@ -124,6 +124,12 @@ const JobApplyInfoAI = props => {
     }
   }, []);
 
+  useEffect(() => {
+    if (!!self?.phone) {
+      setVerified(true);
+    }
+  }, []);
+
   const getUid = async () => {
     const resp = await userServices.getUID();
     if (resp.success) {
