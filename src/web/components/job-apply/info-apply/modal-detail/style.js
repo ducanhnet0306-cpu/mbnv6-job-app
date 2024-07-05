@@ -524,18 +524,12 @@ const TextDisplayWrapper = styled.div`
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
-    ${isSkills =>
-      isSkills &&
-      css`
-        text-align: justify;
-        white-space: break-spaces;
-        padding-bottom: 12px;
-      `}
+    &.skills {
+      text-align: justify;
+      white-space: break-spaces;
+      padding-bottom: 12px;
+    }
   }
-
-  /* ${device.down.lg`
-    border-bottom: solid 1px #ECEDEF;
-  `} */
 `;
 
 const TagDisplayWrapper = styled.div`
@@ -712,10 +706,10 @@ const InputTextSub = styled.span`
   ${props => (props.error ? 'color: #C8152B;' : '')}
 `;
 
-const TextDisplay = ({ label, value, isSkills }) => (
-  <TextDisplayWrapper isSkills={isSkills ? 'isSkills' : ''}>
+const TextDisplay = ({ label, value, isSkills = false }) => (
+  <TextDisplayWrapper>
     <div className="label">{label}</div>
-    <div className="value">{value}</div>
+    <div className={`value ${isSkills ? 'skills' : ''} `}>{value}</div>
   </TextDisplayWrapper>
 );
 
