@@ -527,7 +527,7 @@ const TextDisplayWrapper = styled.div`
     ${isSkills =>
       isSkills &&
       css`
-        overflow-wrap: break-word;
+        text-align: justify;
         white-space: break-spaces;
         padding-bottom: 12px;
       `}

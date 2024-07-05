@@ -78,7 +78,7 @@ const WrapperContent = styled.span`
   .content {
     font-size: 12px;
     font-weight: 400;
-    overflow-wrap: break-word;
+    text-align: justify;
     white-space: break-spaces;
     display: block;
     text-overflow: '';

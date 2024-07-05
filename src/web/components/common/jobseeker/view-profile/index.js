@@ -231,7 +231,7 @@ const ViewProfile = ({
             {jobseeker.skills && (
               <Description>
                 <span className="label">Mô tả năng lực</span>
-                <span className="value">{jobseeker.skills}</span>
+                <span className={`value skills`}>{jobseeker.skills}</span>
               </Description>
             )}
 
