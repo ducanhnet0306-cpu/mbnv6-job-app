@@ -47,14 +47,13 @@ const OTPInput = ({ error, value, onChange, register }) => {
   const handleSubmit = () => {};
 
   const onPaste = pastedValue => {
-    let values = {};
-
-    for (let index = 0; index < pastedValue.length; index++) {
-      values[`input${index + 1}`] = pastedValue[index];
+    const values = {};
+    let index = 0;
+    for (const [key, value] of Object.entries(inputValues)) {
+      values[key] = pastedValue.at(index++);
     }
-
     setInputValues(values);
-    onChange(getOtp(pastedValue));
+    onChange(pastedValue);
   };
 
   const handleBackspace = (e, currentId, previousId) => {
@@ -175,10 +174,9 @@ const Input = ({
   };
 
   const onValuePaste = e => {
-    const value = e.clipboardData.getData('Text').trim();
+    const value = e.clipboardData.getData('Text');
     if (value.length === OTPLength && numberOnly(value)) {
-      const otpArray = value.split('').map(char => char);
-      onPaste(otpArray);
+      onPaste(value);
     } else {
       e.preventDefault();
     }

@@ -118,7 +118,7 @@ export const StepContent = styled.div`
   justify-content: center;
   align-items: center;
   flex-direction: row;
-  gap: 19px;
+  gap: 36px;
 `;
 
 export const StepItem = styled.span`
@@ -130,8 +130,8 @@ export const StepItem = styled.span`
   color: #ffffff;
   font-size: 11px;
   font-weight: 500;
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   position: relative;
   cursor: pointer;
@@ -139,8 +139,8 @@ export const StepItem = styled.span`
     content: '';
     position: absolute;
     z-index: 2;
-    width: 15px;
-    right: 18px;
+    width: 30px;
+    right: 27px;
     height: 2px;
     background-color: #dadcdf;
   }
