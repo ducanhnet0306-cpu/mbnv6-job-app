@@ -162,7 +162,7 @@ const ContentAI = ({ loading, contentAI, applyDataAI }) => {
                           <span className="title">Thu gọn</span>
                           <img
                             alt=""
-                            src={'/images/ai-expand-down.svg'}
+                            src={'/images/ai-expand-up.svg'}
                             className="expand-logo"
                           />
                         </>
@@ -171,7 +171,7 @@ const ContentAI = ({ loading, contentAI, applyDataAI }) => {
                           <span className="title">Mở rộng</span>
                           <img
                             alt=""
-                            src={'/images/ai-expand-up.svg'}
+                            src={'/images/ai-expand-down.svg'}
                             className="expand-logo"
                           />
                         </>
