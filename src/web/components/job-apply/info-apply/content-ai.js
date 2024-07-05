@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled, { css } from 'styled-components';
 import LoadingApplyAI from '../loading';
 
 const WrapperDescription = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
   height: auto;
   align-items: flex-start;
   width: 100%;
@@ -20,13 +19,14 @@ const WrapperDescription = styled.div`
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 8px;
   }
 
   .edit-info {
     text-decoration: underline;
     cursor: pointer;
     color: #084ab9;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
   }
 
@@ -76,12 +76,14 @@ const WrapperContent = styled.span`
     height: 20px;
   }
   .content {
+    font-size: 12px;
+    font-weight: 400;
     overflow-wrap: break-word;
     white-space: break-spaces;
     display: block;
     text-overflow: '';
     overflow: ${props => (props.expand ? 'initial' : 'hidden')};
-    max-height: ${props => (props.expand ? 'auto' : '7em')};
+    max-height: ${props => (props.expand ? 'auto' : '120px')};
     .quote {
       padding-right: 3px;
     }
@@ -109,6 +111,13 @@ const Expand = styled.div`
 const ContentAI = ({ loading, contentAI, applyDataAI }) => {
   const [expand, setExpand] = useState(false);
   const handleExpand = () => setExpand(!expand);
+
+  useEffect(() => {
+    if (loading) {
+      setExpand(false);
+    }
+  }, [loading]);
+
   return (
     <>
       {(loading || contentAI) && (

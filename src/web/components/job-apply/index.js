@@ -198,6 +198,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const onOpenCreateNewInfo = () => {
     setOpenApply(true);
     setOpenApplyExistInfo(false);
+    bodyOverflow(false);
   };
 
   return (

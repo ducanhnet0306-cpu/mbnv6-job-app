@@ -47,6 +47,11 @@ const STEP = {
   INFO: 2
 };
 
+const FIELD_USE_AI = {
+  experience: 'experience',
+  education: 'education'
+};
+
 const JobApplyInfoAI = props => {
   const {
     onClose,
@@ -80,10 +85,12 @@ const JobApplyInfoAI = props => {
   const [disableButton, setDisableButton] = useState(false);
 
   const [dataAI, setDataAI] = useState('');
-
   const [verified, setVerified] = useState(false);
-
   const [step, setStep] = useState(STEP.AUTH);
+  const [disabledItem, setDisabledItem] = useState({
+    names: [],
+    disable: false
+  });
 
   const {
     state: {
@@ -131,18 +138,18 @@ const JobApplyInfoAI = props => {
   };
 
   const onApplyJobAI = async data => {
-    if (isAuthorized()) {
-      if (step === STEP.AUTH) {
-        setStep(STEP.INFO);
-      } else {
-        onApplyJobWithData(data);
-      }
+    if (!isAuthorized()) return;
+    if (step === STEP.AUTH) {
+      setStep(STEP.INFO);
+    } else {
+      onApplyJobWithData(data);
     }
   };
 
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
+    handleDisableItem(item.name);
   };
 
   const onOpenDetail = async () => {
@@ -170,15 +177,13 @@ const JobApplyInfoAI = props => {
   };
 
   const onApplyJobWithData = async data => {
-    let applyParams = { ...data };
-
-    applyParams.classified_id = detail.id;
-    applyParams.recruiter_id = detail.user_id;
-    if (self) {
-      applyParams.user_id = self.id;
-    } else {
-      applyParams.user_uid = uid;
-    }
+    const applyParams = {
+      ...data,
+      classified_id: detail.id,
+      recruiter_id: detail.user_id,
+      user_id: self ? self.id : undefined,
+      user_uid: self ? undefined : uid
+    };
 
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
@@ -232,15 +237,9 @@ const JobApplyInfoAI = props => {
   };
 
   const setStepCount = id => {
-    if (step !== id) {
-      if (step === STEP.AUTH) {
-        if (isAuthorized()) {
-          setStep(id);
-          return;
-        }
-      } else {
-        setStep(id);
-      }
+    const shouldSetStep = step !== id && (step !== STEP.AUTH || isAuthorized());
+    if (shouldSetStep) {
+      setStep(id);
     }
   };
 
@@ -249,30 +248,53 @@ const JobApplyInfoAI = props => {
   };
 
   const getInfoWithAI = async values => {
-    if (isAuthorized()) {
-      const { job_types, experience, education } = values;
-      if (!!experience && !!education) {
-        setLoading(true);
-        setDataAI('');
+    const { job_types, experience, education } = values;
+    if (isAuthorized() && !!experience && !!education) {
+      setLoading(true);
+      setDataAI('');
 
-        const data = {
-          job_types,
-          experience,
-          education
-        };
+      const data = {
+        job_types,
+        experience,
+        education
+      };
 
-        const res = await aIServices.getProfileSuggestions(data);
+      const res = await aIServices.getProfileSuggestions(data);
+      scrollToBottom();
 
-        setTimeout(() => {
-          if (res.success) {
-            let about = res.data.cv;
-            setDataAI(about);
-            setJobseekerStatus(Constant.status_cv.new);
-          } else {
-            toast.error(res.error.message);
-          }
-          setLoading(false);
-        }, 3000);
+      setTimeout(() => {
+        if (res.success) {
+          let about = res.data.cv;
+          setDataAI(about);
+          setJobseekerStatus(Constant.status_cv.new);
+        } else {
+          toast.error(res.error.message);
+        }
+        setLoading(false);
+      }, 3000);
+    }
+  };
+
+  const handleDisableItem = name => {
+    if (!FIELD_USE_AI[name]) return;
+    const names = disabledItem?.names || [];
+    if (!names?.includes(name)) {
+      setDisabledItem({
+        ...disabledItem,
+        names: [...names, name]
+      });
+    }
+  };
+
+  const scrollToBottom = () => {
+    const scrollElement = document.getElementById(ApplyFormId);
+    if (scrollElement) {
+      const modalContainerElement = scrollElement.parentElement;
+      if (modalContainerElement) {
+        modalContainerElement.scrollIntoView({
+          behavior: 'instant',
+          block: 'end'
+        });
       }
     }
   };
@@ -342,6 +364,10 @@ const JobApplyInfoAI = props => {
                               verified={verified}
                               setVerified={setVerified}
                               trigger={trigger}
+                              disabledItem={{
+                                ...disabledItem,
+                                disable: loading
+                              }}
                             />
                           ))}
                         </Stack>
@@ -376,7 +402,6 @@ const JobApplyInfoAI = props => {
               disabled={loading}
             >
               <span>
-                {' '}
                 {step === STEP.AUTH
                   ? 'Tiếp tục'
                   : 'Tạo hồ sơ và ứng tuyển ngay'}

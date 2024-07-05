@@ -306,10 +306,10 @@ export const ModalOptionRecruit = props => {
       }
     } else {
       setValue(itemActive.name, option.id);
+      if (itemActive?.auto_ai && formValue !== option.id) {
+        getInfoWithAI();
+      }
       setActive(false);
-    }
-    if (itemActive?.auto_ai) {
-      getInfoWithAI();
     }
     clearErrors(itemActive.name);
   };
