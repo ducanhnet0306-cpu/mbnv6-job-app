@@ -125,6 +125,20 @@ const EditBadge = styled.span`
   justify-content: center;
 `;
 
+const WrapperBottom = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  .edit-info {
+    text-decoration: underline;
+    cursor: pointer;
+    color: #084ab9;
+    font-size: 12px;
+    font-weight: 400;
+  }
+`;
+
 export const ConfirmApplyExistInfoModal = ({
   onClose,
   onApplyJob,
@@ -132,7 +146,8 @@ export const ConfirmApplyExistInfoModal = ({
   jobseeker,
   openApplyExistInfo,
   citiesConfig = {},
-  jobConfig
+  jobConfig,
+  onOpenCreateNewInfo
 }) => {
   const {
     state: {
@@ -168,10 +183,9 @@ export const ConfirmApplyExistInfoModal = ({
         type={PopupType.center}
         width={isMobile ? '344px' : '400px'}
         closeWhenClickOutside={false}
-        headerConfig={{ title: 'Xác nhận hồ sơ' }}
+        headerConfig={{ title: 'Ứng tuyển tin đăng' }}
         body={
           <ContentWrapper>
-            <p>Bạn có muốn ứng tuyển bằng hồ sơ đã tạo sẵn.</p>
             <CandidateWrapper>
               <TopColumn>
                 <img className="avatar" alt="avatar" src={avatar} />
@@ -201,29 +215,37 @@ export const ConfirmApplyExistInfoModal = ({
                 <span>{jobTypes.join(', ')}</span>
               </BottomItem>
 
-              <BottomInfo>
-                <BottomItem>
-                  <img
-                    alt="date"
-                    src="/icons/location-icon-fill.svg"
-                    width={16}
-                    height={16}
-                  />
-                  <span>
-                    {getCandidatesLocation(jobseeker?.locations, citiesConfig)}
-                  </span>
-                </BottomItem>
+              <WrapperBottom>
+                <BottomInfo>
+                  <BottomItem>
+                    <img
+                      alt="date"
+                      src="/icons/location-icon-fill.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>
+                      {getCandidatesLocation(
+                        jobseeker?.locations,
+                        citiesConfig
+                      )}
+                    </span>
+                  </BottomItem>
 
-                <BottomItem>
-                  <img
-                    alt="view"
-                    src="/icons/eye-fill.svg"
-                    width={16}
-                    height={16}
-                  />
-                  <span>{numberWithDots(jobseeker?.view || 0)} lượt xem</span>
-                </BottomItem>
-              </BottomInfo>
+                  <BottomItem>
+                    <img
+                      alt="view"
+                      src="/icons/eye-fill.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>{numberWithDots(jobseeker?.view || 0)} lượt xem</span>
+                  </BottomItem>
+                </BottomInfo>
+                <span className="edit-info" onClick={onOpenEditInfo}>
+                  Chỉnh sửa hồ sơ
+                </span>
+              </WrapperBottom>
             </CandidateWrapper>
           </ContentWrapper>
         }
@@ -233,13 +255,16 @@ export const ConfirmApplyExistInfoModal = ({
               variant={ButtonVariant.solidGreen}
               onClick={onApplyExistInfo}
             >
-              <img src="/icons/apply.svg" alt="apply" />
+              {/* <img src="/icons/apply.svg" alt="apply" /> */}
               Ứng tuyển bằng hồ sơ
             </Button>
 
-            <Button variant={ButtonVariant.ghost} onClick={onOpenEditInfo}>
-              <span>Chỉnh sửa hồ sơ</span>
-              {missingFieldCount && <EditBadge>{missingFieldCount}</EditBadge>}
+            <Button
+              variant={ButtonVariant.outline}
+              onClick={onOpenCreateNewInfo}
+            >
+              <span>Tạo hồ sơ mới</span>
+              {/* {missingFieldCount && <EditBadge>{missingFieldCount}</EditBadge>} */}
             </Button>
           </ModalFooter>
         }

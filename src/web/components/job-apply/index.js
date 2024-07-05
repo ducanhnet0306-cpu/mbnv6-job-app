@@ -195,6 +195,11 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     dataLayer.push(item);
   };
 
+  const onOpenCreateNewInfo = () => {
+    setOpenApply(true);
+    setOpenApplyExistInfo(false);
+  };
+
   return (
     <>
       {openApply && (
@@ -243,6 +248,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
           openApplyExistInfo={openApplyExistInfo}
           citiesConfig={citiesConfig}
           jobConfig={jobConfig}
+          onOpenCreateNewInfo={onOpenCreateNewInfo}
         />
       )}
 
