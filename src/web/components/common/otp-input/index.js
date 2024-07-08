@@ -186,7 +186,7 @@ const Input = ({
     <StyledOTPInput
       id={id}
       name={id}
-      type="number"
+      type="text"
       inputmode="numeric"
       pattern="[0-9]*"
       value={value}
