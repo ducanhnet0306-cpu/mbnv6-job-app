@@ -12,7 +12,6 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import { isSandbox } from '@/utils/common';
 
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -22,15 +21,6 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
 
   const [jobConfig, setJobConfig] = useState({});
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
-
-  useEffect(() => {
-    if (isSandbox) {
-      const token = storage.getCache(Constant.storageKey.token);
-      if (!token) {
-        router.push(Resources.url.rootUrl);
-      }
-    }
-  }, []);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {
@@ -58,11 +48,7 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
-      if (isSandbox) {
-        setCheckingJobseeker(false);
-      } else {
-        router.replace(Resources.pages.jobseeker);
-      }
+      router.replace(Resources.pages.jobseeker);
     } else {
       setCheckingJobseeker(false);
     }
@@ -78,19 +64,11 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
         </Container>
       ) : (
         <>
-          {isSandbox ? (
-            <CreateJobseekerStepAI
-              jobConfig={jobConfig}
-              citiesConfig={citiesConfig}
-              seo={seo}
-            />
-          ) : (
-            <CreateJobseekerStep
-              jobConfig={jobConfig}
-              citiesConfig={citiesConfig}
-              seo={seo}
-            />
-          )}
+          <CreateJobseekerStep
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            seo={seo}
+          />
         </>
       )}
     </>

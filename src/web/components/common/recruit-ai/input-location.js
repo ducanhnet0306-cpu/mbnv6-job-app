@@ -108,7 +108,9 @@ export const InputLocation = ({
   control,
   register,
   citiesConfig,
-  onOpenLocation
+  onOpenLocation,
+  clearErrors,
+  trigger
 }) => {
   const formValue = useWatch({ name: item.name, control }) || [];
 
@@ -168,7 +170,9 @@ export const LocationModal = ({
   control,
   setValue,
   isActive,
-  isSubModal
+  isSubModal,
+  clearErrors,
+  trigger
 }) => {
   const [cities, setCities] = useState([]);
   const [openDistrict, setOpenDistrict] = useState(false);
@@ -336,6 +340,8 @@ export const LocationModal = ({
     }
 
     setOpenDistrict(true);
+    clearErrors(item.name);
+    trigger(item.name);
   };
 
   const onSelectDistrict = district => {

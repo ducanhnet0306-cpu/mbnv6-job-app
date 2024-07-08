@@ -10,6 +10,7 @@ import { CloseIcon, ModalHeader } from '../style';
 import { storage } from '@/browser/storage';
 import { userAction } from '@/context/actions/user-action';
 import OTPInput from '@/components/common/otp-input';
+import PropTypes from 'prop-types';
 
 const SubModalWrapper = styled.div`
   position: fixed;
@@ -155,7 +156,8 @@ const RenderPhone = ({
   captcha,
   setJobseekerStatus,
   setOpenOTP,
-  setVerified
+  setVerified,
+  hasOldCV
 }) => {
   const {
     register,
@@ -218,6 +220,7 @@ const RenderPhone = ({
     });
 
     if (resp.success) {
+      clearErrorsForm('phone');
       setVerified(true);
       setTriggerCaptcha(true);
       if (self && !self.phone) {
@@ -245,7 +248,7 @@ const RenderPhone = ({
         toast.success(successToast);
       }
       setValueForm('phone', phone);
-      clearErrorsForm('phone');
+
       await getSelf();
       moveBack();
     } else {
@@ -267,7 +270,9 @@ const RenderPhone = ({
       if (successToast) {
         toast.success(successToast);
       }
-      setJobseekerStatus(Constant.status_cv.old);
+      if (hasOldCV) {
+        setJobseekerStatus(Constant.status_cv.old);
+      }
       setTriggerCaptcha(true);
       setValueForm('phone', phone);
       onLoginSuccess(resp.data.access_token);
@@ -276,7 +281,7 @@ const RenderPhone = ({
         setDataAddPassword({
           id: resp.data.id,
           otp: data.otp,
-          phone: data.phone,
+          phone,
           otp_verify
         });
       }
@@ -354,4 +359,12 @@ export const VerifiedOTPModal = props => {
       </SubModalWrapper>
     </>
   );
+};
+
+VerifiedOTPModal.prototype = {
+  hasOldCV: PropTypes.bool
+};
+
+VerifiedOTPModal.defaultProps = {
+  hasOldCV: false
 };

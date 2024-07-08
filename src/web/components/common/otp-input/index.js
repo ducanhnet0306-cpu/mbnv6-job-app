@@ -35,11 +35,13 @@ const OTPInput = ({ error, value, onChange, register }) => {
       .join('');
 
   const onValueChange = (inputId, value) => {
-    setInputValues(prevInputValues => {
-      const newValues = { ...prevInputValues, [inputId]: value };
-      onChange(getOtp(newValues));
-      return newValues;
-    });
+    if (isValidInput(value) || value == '') {
+      setInputValues(prevInputValues => {
+        const newValues = { ...prevInputValues, [inputId]: value };
+        onChange(getOtp(newValues));
+        return newValues;
+      });
+    }
   };
 
   const handleSubmit = () => {};
@@ -50,7 +52,6 @@ const OTPInput = ({ error, value, onChange, register }) => {
     for (const [key, value] of Object.entries(inputValues)) {
       values[key] = pastedValue.at(index++);
     }
-
     setInputValues(values);
     onChange(pastedValue);
   };
@@ -62,6 +63,11 @@ const OTPInput = ({ error, value, onChange, register }) => {
         document.getElementById(previousId).focus();
       }
     }
+  };
+
+  const isValidInput = number => {
+    const re = /^[0-9]$/;
+    return re.test(number);
   };
 
   return (
@@ -181,6 +187,8 @@ const Input = ({
       id={id}
       name={id}
       type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
       value={value}
       maxLength="1"
       onChange={onChange}

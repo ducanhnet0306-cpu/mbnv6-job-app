@@ -9,36 +9,46 @@ import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import Popup, { PopupType } from '../common/popup';
 import { Button, ButtonVariant } from '../common/form';
-import { applyJobConfigAI } from './info-apply/data-ai';
-import { DescriptionAI } from './info-apply/description-ai';
 import { InputRender } from '../common/recruit-ai/input-render';
 import ModalDetailAI from './info-apply/modal-detail';
-import LoadingApplyAI from './loading';
 import { VerifiedOTPModal } from './sub-modal/verified-otp';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useAppContext } from '@/context';
 import {
   BlockDetail,
+  DescriptionInput,
   MessageWrapper,
   ModalInputWrapper,
   Stack,
-  WrapperItem,
-  WrapperStack
+  StepContent,
+  StepItem,
+  WrapperButton,
+  WrapperItem
 } from './style';
+import { ContentAI } from './info-apply/content-ai';
+import { stepApplyJobConfigAI } from './info-apply/data-ai';
 
 const MessageAddPhoneSuccess = () => {
   return (
     <MessageWrapper>
-      <p>Thêm số điện thoại thành công</p>
-      <p>
-        <span>{`"Ứng tuyển"`} </span>để gửi hồ sơ tới nhà tuyển dụng
-      </p>
+      <p>Xác thực số điện thoại thành công</p>
     </MessageWrapper>
   );
 };
 
 const ApplyFormId = 'apply-job';
+
+const STEP = {
+  AUTH: 1,
+  INFO: 2
+};
+
+const FIELD_USE_AI = {
+  experience: 'experience',
+  education: 'education'
+};
+
 const JobApplyInfoAI = props => {
   const {
     onClose,
@@ -72,8 +82,12 @@ const JobApplyInfoAI = props => {
   const [disableButton, setDisableButton] = useState(false);
 
   const [dataAI, setDataAI] = useState('');
-
   const [verified, setVerified] = useState(false);
+  const [step, setStep] = useState(!!jobseeker ? STEP.INFO : STEP.AUTH);
+  const [disabledItem, setDisabledItem] = useState({
+    names: [],
+    disable: false
+  });
 
   const {
     state: {
@@ -90,11 +104,16 @@ const JobApplyInfoAI = props => {
     control,
     watch,
     formState: { errors },
-    setError
+    setError,
+    trigger
   } = useForm({
     mode: 'onBlur',
     defaultValues: { job_types: detail.job_types }
   });
+
+  const countStep = [];
+  stepApplyJobConfigAI.map(item => countStep.push({ id: item.id }));
+  const inputList = stepApplyJobConfigAI[step - 1].input;
 
   useEffect(() => {
     const uid = storage.getCache(Constant.storageKey.uid);
@@ -102,6 +121,12 @@ const JobApplyInfoAI = props => {
       setUID(uid);
     } else {
       getUid();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!!self?.phone) {
+      setVerified(true);
     }
   }, []);
 
@@ -116,33 +141,18 @@ const JobApplyInfoAI = props => {
   };
 
   const onApplyJobAI = async data => {
-    if (isAuthorized()) {
-      setLoading(true);
-
-      const res = await aIServices.getProfileSuggestions(data);
-
-      setTimeout(() => {
-        if (res.success) {
-          let values = { ...data };
-          let about = res.data.cv;
-          setValue('about', about);
-          values = { ...values, about };
-          setDataAI(about);
-          setDataModalDetail(values);
-          setJobseekerStatus(Constant.status_cv.new);
-
-          setOpenDetail(true);
-        } else {
-          toast.error(res.error.message);
-        }
-        setLoading(false);
-      }, 3000);
+    if (!isAuthorized()) return;
+    if (step === STEP.AUTH) {
+      setStep(STEP.INFO);
+    } else {
+      onApplyJobWithData(data);
     }
   };
 
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
+    handleDisableItem(item.name);
   };
 
   const onOpenDetail = async () => {
@@ -156,9 +166,8 @@ const JobApplyInfoAI = props => {
   const onCloseDetail = () => {
     setOpenDetail(false);
     setJobseekerStatus(Constant.status_cv.new);
+    setStep(STEP.INFO);
   };
-
-  const aboutItem = applyJobConfigAI.find(i => i.id === 104)?.items[0];
 
   const isAuthorized = () => {
     if (!verified) {
@@ -171,15 +180,17 @@ const JobApplyInfoAI = props => {
   };
 
   const onApplyJobWithData = async data => {
-    let applyParams = { ...data };
-    applyParams.classified_id = detail.id;
-    applyParams.recruiter_id = detail.user_id;
-    if (self) {
-      applyParams.user_id = self.id;
-    } else {
-      applyParams.user_uid = uid;
-    }
-
+    const phone = self?.phone ?? getValues('phone');
+    const email = getValues('email') ?? '';
+    const applyParams = {
+      ...data,
+      classified_id: detail.id,
+      recruiter_id: detail.user_id,
+      user_id: self ? self.id : undefined,
+      user_uid: self ? undefined : uid,
+      phone,
+      email
+    };
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
       pushApplySuccessGA(data);
@@ -231,6 +242,69 @@ const JobApplyInfoAI = props => {
     setDisableButton(false);
   };
 
+  const setStepCount = id => {
+    const shouldSetStep = step !== id && (step !== STEP.AUTH || isAuthorized());
+    if (shouldSetStep) {
+      setStep(id);
+    }
+  };
+
+  const applyDataAI = value => {
+    setValue('skills', value);
+  };
+
+  const getInfoWithAI = async values => {
+    const { job_types, experience, education } = values;
+    if (isAuthorized() && !!experience && !!education) {
+      setLoading(true);
+      setDataAI('');
+
+      const data = {
+        job_types,
+        experience,
+        education
+      };
+
+      const res = await aIServices.getProfileSuggestions(data);
+      scrollToBottom();
+
+      setTimeout(() => {
+        if (res.success) {
+          let about = res.data.cv;
+          setDataAI(about);
+          setJobseekerStatus(Constant.status_cv.new);
+        } else {
+          toast.error(res.error.message);
+        }
+        setLoading(false);
+      }, 3000);
+    }
+  };
+
+  const handleDisableItem = name => {
+    if (!FIELD_USE_AI[name]) return;
+    const names = disabledItem?.names || [];
+    if (!names?.includes(name)) {
+      setDisabledItem({
+        ...disabledItem,
+        names: [...names, name]
+      });
+    }
+  };
+
+  const scrollToBottom = () => {
+    const scrollElement = document.getElementById(ApplyFormId);
+    if (scrollElement) {
+      const modalContainerElement = scrollElement.parentElement;
+      if (modalContainerElement) {
+        modalContainerElement.scrollIntoView({
+          behavior: 'instant',
+          block: 'end'
+        });
+      }
+    }
+  };
+
   return (
     <>
       <Popup
@@ -238,80 +312,108 @@ const JobApplyInfoAI = props => {
         onClose={() => setIsQuit(true)}
         type={PopupType.mobileFull}
         closeWhenClickOutside={false}
-        headerConfig={{ title: 'Ứng tuyển' }}
+        headerConfig={{ title: 'Tạo hồ sơ và ứng tuyển' }}
         body={
-          loading ? (
-            <LoadingApplyAI />
-          ) : (
-            <ModalInputWrapper>
-              <form
-                onSubmit={handleSubmit(onApplyJobAI)}
-                autoComplete="off"
-                id={ApplyFormId}
-              >
-                <WrapperStack>
-                  {applyJobConfigAI.map(ele => (
-                    <BlockDetail key={ele.id}>
-                      <WrapperItem>
-                        {ele.description_ai && (
-                          <DescriptionAI description={ele.description_ai} />
-                        )}
-                        <div className="content-item">
-                          <h3 className="label">
-                            {ele.label}
-                            {ele.is_required && <span>*</span>}
-                          </h3>
-                          <Stack>
-                            {ele.items.map(item => (
-                              <InputRender
-                                key={item.id}
-                                item={item}
-                                errors={errors}
-                                setValue={setValue}
-                                getValues={getValues}
-                                clearErrors={clearErrors}
-                                register={register}
-                                openOptions={openOptions}
-                                jobConfig={jobConfig}
-                                detail={detail}
-                                control={control}
-                                watch={watch}
-                                onOpenDetail={onOpenDetail}
-                                setError={setError}
-                                onCheckPhone={onCheckPhone}
-                                disableButton={disableButton}
-                                verified={verified}
-                                setVerified={setVerified}
-                              />
-                            ))}
-                          </Stack>
-                        </div>
-                      </WrapperItem>
-                    </BlockDetail>
-                  ))}
-                </WrapperStack>
-              </form>
-            </ModalInputWrapper>
-          )
+          <ModalInputWrapper>
+            <form
+              onSubmit={handleSubmit(onApplyJobAI)}
+              autoComplete="off"
+              id={ApplyFormId}
+            >
+              {inputList && (
+                <BlockDetail>
+                  <WrapperItem>
+                    <StepContent>
+                      {countStep.map((count, countInx) => (
+                        <StepItem
+                          key={countInx}
+                          active={count.id === step ? 'active' : ''}
+                          first={count.id === STEP.AUTH}
+                          onClick={() => setStepCount(count.id)}
+                        >
+                          {countInx + 1}
+                        </StepItem>
+                      ))}
+                    </StepContent>
+
+                    {inputList?.description && (
+                      <DescriptionInput>
+                        {inputList?.description}
+                      </DescriptionInput>
+                    )}
+
+                    {inputList.items.map((ele, index) => (
+                      <div className="content-item" key={ele.id || index}>
+                        <h3 className="label">
+                          {ele.label}
+                          {ele.is_required && <span>*</span>}
+                        </h3>
+                        <Stack>
+                          {ele.items.map(item => (
+                            <InputRender
+                              key={item.id}
+                              item={item}
+                              errors={errors}
+                              setValue={setValue}
+                              getValues={getValues}
+                              clearErrors={clearErrors}
+                              register={register}
+                              openOptions={openOptions}
+                              jobConfig={jobConfig}
+                              detail={detail}
+                              control={control}
+                              watch={watch}
+                              onOpenDetail={onOpenDetail}
+                              setError={setError}
+                              onCheckPhone={onCheckPhone}
+                              disableButton={disableButton}
+                              verified={verified}
+                              setVerified={setVerified}
+                              trigger={trigger}
+                              disabledItem={{
+                                ...disabledItem,
+                                disable: loading
+                              }}
+                            />
+                          ))}
+                        </Stack>
+                      </div>
+                    ))}
+
+                    {/* ai description */}
+                    {STEP.INFO === step && (
+                      <ContentAI
+                        loading={loading}
+                        contentAI={dataAI}
+                        applyDataAI={applyDataAI}
+                      />
+                    )}
+                  </WrapperItem>
+                </BlockDetail>
+              )}
+            </form>
+          </ModalInputWrapper>
         }
         footer={
-          loading ? (
-            ''
-          ) : (
+          <WrapperButton>
             <Button
               type="submit"
               form={ApplyFormId}
-              variant={ButtonVariant.solidGreen}
+              style={{ width: '480px' }}
+              variant={
+                step === STEP.AUTH
+                  ? ButtonVariant.solidBlue
+                  : ButtonVariant.solidGreen
+              }
+              disabled={loading}
             >
-              <img
-                alt=""
-                src="/icons/ai-apply-button.svg"
-                width={20}
-                height={20}
-              />
-              <span> Tạo hồ sơ với AI </span>
+              <span>
+                {step === STEP.AUTH
+                  ? 'Tiếp tục'
+                  : 'Tạo hồ sơ và ứng tuyển ngay'}
+              </span>
             </Button>
-          )
+          </WrapperButton>
         }
       />
 
@@ -326,6 +428,7 @@ const JobApplyInfoAI = props => {
           itemActive={itemActive}
           maxOption={itemActive.maxOptions}
           filterConfig={filterConfig}
+          getInfoWithAI={() => getInfoWithAI(getValues())}
         />
       )}
 
@@ -358,6 +461,7 @@ const JobApplyInfoAI = props => {
           setJobseekerStatus={setJobseekerStatus}
           setOpenOTP={setOpenOTP}
           setVerified={setVerified}
+          hasOldCV={true}
         />
       )}
 
@@ -371,7 +475,6 @@ const JobApplyInfoAI = props => {
           statusCV={jobseekerStatus}
           setValue={setValue}
           getValues={getValues}
-          item={aboutItem}
           errors={errors}
           control={control}
           onApplyExistInfo={() => {

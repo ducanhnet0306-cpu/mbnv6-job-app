@@ -129,6 +129,8 @@ const OptionsWrapper = styled.ul`
   ${device.up.lg`
     height: calc(556px - 63px);
   `}
+
+  padding: 0px 12px;
 `;
 
 const InputWrapper = styled.div`
@@ -228,7 +230,8 @@ export const ModalOptionRecruit = props => {
     clearErrors,
     getValues,
     control,
-    maxOption = 0
+    maxOption = 0,
+    getInfoWithAI
   } = props;
   const {
     state: {
@@ -303,6 +306,9 @@ export const ModalOptionRecruit = props => {
       }
     } else {
       setValue(itemActive.name, option.id);
+      if (itemActive?.auto_ai && formValue !== option.id) {
+        getInfoWithAI();
+      }
       setActive(false);
     }
     clearErrors(itemActive.name);

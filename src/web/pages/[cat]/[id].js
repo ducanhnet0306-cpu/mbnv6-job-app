@@ -4,7 +4,6 @@ import Meta from 'components/common/seo/meta';
 import {
   copyJSON,
   getClassifiedProperties,
-  isSandbox,
   isShowTooltipApply
 } from 'utils/common';
 import SlickStyle from 'styles/slick';
@@ -48,7 +47,7 @@ const Detail = props => {
   }, [detail]);
 
   useEffect(() => {
-    if (detail && isSandbox) {
+    if (detail) {
       setOpenTooltip(
         isShowTooltipApply(detail.service_end, detail.subcategory_id)
       );

@@ -364,7 +364,7 @@ const Input = ({ locked, value, onCopy, icon }) => {
   );
 };
 
-export const LeftColumn = ({ detail, statusCV }) => {
+export const LeftColumn = ({ detail }) => {
   const candidateStatus = getCandidateStatus(detail?.is_ready);
 
   const onCopy = (value, toastMsg) => {
@@ -524,11 +524,12 @@ const TextDisplayWrapper = styled.div`
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
+    &.skills {
+      text-align: justify;
+      white-space: break-spaces;
+      padding-bottom: 12px;
+    }
   }
-
-  /* ${device.down.lg`
-    border-bottom: solid 1px #ECEDEF;
-  `} */
 `;
 
 const TagDisplayWrapper = styled.div`
@@ -592,7 +593,7 @@ const LabelContent = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-
+  padding-bottom: 12px;
   .content-label {
     display: flex;
     flex-direction: row;
@@ -600,7 +601,7 @@ const LabelContent = styled.div`
     align-items: center;
     .label-about {
       margin-bottom: 4px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 21px;
       color: #000000;
@@ -705,10 +706,10 @@ const InputTextSub = styled.span`
   ${props => (props.error ? 'color: #C8152B;' : '')}
 `;
 
-const TextDisplay = ({ label, value }) => (
+const TextDisplay = ({ label, value, isSkills = false }) => (
   <TextDisplayWrapper>
     <div className="label">{label}</div>
-    <div className="value">{value}</div>
+    <div className={`value ${isSkills ? 'skills' : ''} `}>{value}</div>
   </TextDisplayWrapper>
 );
 
@@ -725,41 +726,9 @@ const CompanyName = styled.div`
   line-height: 20px;
 `;
 
-export const RightColumn = ({
-  detail,
-  jobConfig,
-  post,
-  setValue,
-  getValues,
-  item,
-  control,
-  errors,
-  statusCV,
-  dataAI
-}) => {
+export const RightColumn = ({ detail, jobConfig }) => {
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
-  const valueField = getValues('about') ?? '';
-
-  const [focused, setFocused] = useState(false);
-  const refAbout = useRef(null);
-
-  const onFocus = () => setFocused(true);
-  const onBlur = () => {
-    if (valueField === '') {
-      setValue('about', dataAI);
-    }
-    setFocused(false);
-  };
-
-  useEffect(() => {
-    if (focused) {
-      refAbout?.current?.focus();
-      const length = refAbout.current.value.length;
-      refAbout.current.setSelectionRange(length, length);
-      refAbout.current.scrollTop = refAbout.current.scrollHeight;
-    }
-  }, [refAbout, focused]);
 
   const jobTypes =
     detail?.job_types?.map(i => getJobConfigValue('job_types', i)).join(', ') ||
@@ -834,22 +803,15 @@ export const RightColumn = ({
             <TextDisplay label="Trình độ học vấn" value={education} />
           )}
 
-          {statusCV === Constant.status_cv.new ? (
-            <TagDisplay label="Khu vực muốn làm việc" values={post.location} />
-          ) : (
-            <>
-              {detail?.locations?.length > 0 ?? (
-                <TagDisplay
-                  label="Khu vực muốn làm việc"
-                  values={getCandidateLocationDetail(
-                    detail.locations,
-                    citiesConfig
-                  )}
-                />
+          {detail?.locations?.length > 0 ?? (
+            <TagDisplay
+              label="Khu vực muốn làm việc"
+              values={getCandidateLocationDetail(
+                detail.locations,
+                citiesConfig
               )}
-            </>
+            />
           )}
-
           {jobTypes && (
             <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
           )}
@@ -900,7 +862,11 @@ export const RightColumn = ({
               )}
 
               {detail.skills && (
-                <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+                <TextDisplay
+                  label="Mô tả năng lực"
+                  value={detail.skills}
+                  isSkills={true}
+                />
               )}
 
               {detail.has_experience && (
@@ -947,55 +913,6 @@ export const RightColumn = ({
             </RightColumnContent>
           </RightColumnContentWrapper>
         </>
-      )}
-
-      {/*data for create new jobseeker  */}
-      {statusCV === Constant.status_cv.new && detail.about && dataAI && (
-        <RightColumnContentWrapper>
-          {focused ? (
-            <>
-              <InputWrapper>
-                {!focused && <TextDisplay label="" value={valueField} />}
-                <Controller
-                  name={item.name}
-                  control={control}
-                  render={({ field }) => (
-                    <TextAreaWrapper isArea={true} focused={focused}>
-                      <InputTextSub
-                        error={!!errors[item.name]}
-                        focused={focused}
-                      >
-                        {field.value.length}/{item.max_length}
-                      </InputTextSub>
-                      <textarea
-                        {...field}
-                        className="mb-scroll-y"
-                        maxLength={item.max_length}
-                        ref={refAbout}
-                        onBlur={onBlur}
-                        aria-invalid={!!errors[item.name]}
-                        rows={4}
-                      />
-                    </TextAreaWrapper>
-                  )}
-                />
-              </InputWrapper>
-            </>
-          ) : (
-            <LabelContent>
-              <div className="content-label">
-                <span className="label-about">Mô tả bản thân</span>
-                {!focused && (
-                  <span className="button-about" onClick={onFocus}>
-                    Sửa nội dung
-                  </span>
-                )}
-              </div>
-
-              {!focused && <span className="value-about">{valueField}</span>}
-            </LabelContent>
-          )}
-        </RightColumnContentWrapper>
       )}
     </RightColumnWrapper>
   );
