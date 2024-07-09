@@ -22,10 +22,13 @@ export const JobseekerWrapper = styled.div`
   padding: 16px;
 
   ${props =>
-    props.auth &&
-    css`
-      padding: 8px 16px;
-    `}
+    props.auth
+      ? css`
+          padding: 8px 16px;
+        `
+      : css`
+          box-shadow: 0px 4px 4px 0px #00000014;
+        `}
 `;
 
 export const JobseekerContent = styled.div`
@@ -279,7 +282,7 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
       return;
     }
 
-    if (item.is_auth && item.is_anonymous === false && !authorized) {
+    if (item.is_anonymous === false && !authorized) {
       router.push(Resources.mbnPages.login(router.asPath));
     } else {
       if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
@@ -299,6 +302,10 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
       router.push(item.url);
     }
   };
+
+  if (menu.is_auth && !authorized) {
+    return null;
+  }
 
   if (menu.auth_type && menu.auth_type !== authType) {
     return null;

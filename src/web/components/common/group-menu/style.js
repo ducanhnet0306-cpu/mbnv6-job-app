@@ -1,0 +1,169 @@
+import { storage } from '@/browser/storage';
+import { Constant, Resources } from '@/resources';
+import { userServices } from '@/services';
+import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
+import { useRouter } from 'next/router';
+import styled, { css } from 'styled-components';
+
+const sideBarCss = css`
+  height: 40px;
+  background-color: #ecedef;
+  padding: 12px 16px !important;
+  color: #717171;
+  display: flex;
+  align-items: center;
+`;
+
+export const GroupMenuWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const MenuItemTitle = styled.div`
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  padding: 12px 16px 0 16px;
+
+  ${props => props.isSidebar && sideBarCss}
+`;
+
+const MenuItemContentWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: ${props => (!props.isSidebar ? '12px 0' : '12px 16px')};
+  margin: ${props => !props.isSidebar && '0 16px'};
+  border-bottom: solid 1px #ecedef;
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: none;
+  }
+`;
+
+const ContentLeft = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  > span {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+`;
+
+const ContentRight = styled.div`
+  display: flex;
+`;
+
+const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
+const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
+
+export const MenuItem = ({
+  item,
+  prefixIcon,
+  suffixIcon,
+  isOpenNewTab,
+  authorized,
+  authType,
+  config,
+  isSidebar
+}) => {
+  const router = useRouter();
+
+  const onLogout = async () => {
+    await userServices.logout();
+    storage.removeCache(Constant.storageKey.token);
+
+    // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
+    // config.auth = true --> về home,
+    // config.auth != true --> về trang hiện tại.
+    const returnPath = config?.auth ? '' : router.asPath;
+    router.push(Resources.mbnPages.logout(returnPath));
+  };
+
+  const chatHandler = () => {
+    if (allowChat) {
+      window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+    } else {
+      toastUnimplementFeature();
+    }
+  };
+
+  const onClickMenuItem = item => {
+    if (UNIMPLEMENT_MENUS.includes(item.code)) {
+      toastUnimplementFeature();
+      return;
+    }
+
+    if (item.is_anonymous === false && !authorized) {
+      router.push(Resources.mbnPages.login(router.asPath));
+    } else {
+      if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
+        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
+        if (typeof mbnUrl === 'function') {
+          const url = mbnUrl({
+            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
+          });
+          if (isOpenNewTab) {
+            window.open(url, '_blank');
+          } else {
+            router.push(url);
+          }
+        } else {
+          if (isOpenNewTab) {
+            window.open(mbnUrl, '_blank');
+          } else {
+            router.push(mbnUrl);
+          }
+        }
+
+        return;
+      }
+
+      if (item.code === 'sign_out') {
+        onLogout();
+        return;
+      }
+
+      if (item.code !== 'chat') {
+        if (isOpenNewTab) {
+          window.open(item.url, '_blank');
+        } else {
+          router.push(item.url);
+        }
+      } else {
+        chatHandler();
+      }
+    }
+  };
+
+  if (item.is_auth && !authorized) {
+    return null;
+  }
+
+  if (item.auth_type && item.auth_type !== authType) {
+    return null;
+  }
+
+  return (
+    <MenuItemContentWrapper
+      isSidebar={isSidebar}
+      key={item.id}
+      onClick={() => onClickMenuItem(item)}
+    >
+      <ContentLeft>
+        {prefixIcon && <img src={prefixIcon} alt="" />}
+        <span className="content">{item.name}</span>
+      </ContentLeft>
+
+      {suffixIcon && item.code !== 'sign_out' && (
+        <ContentRight>
+          <img src={suffixIcon} alt="" />
+        </ContentRight>
+      )}
+    </MenuItemContentWrapper>
+  );
+};

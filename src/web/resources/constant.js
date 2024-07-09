@@ -1,8 +1,8 @@
 export const Constant = {
   layout: {
     style: {
-      common: 1,
-      employer: 2
+      common: 'common',
+      employer: 'employer'
     },
     width: {
       lg: 992
@@ -14,7 +14,8 @@ export const Constant = {
       notify: 'notify',
       manageListing: 'manage_listing',
       chat: 'chat',
-      manageCandidate: 'manage_candidates'
+      manageCandidate: 'manage_candidates',
+      employer: 'employer'
     },
     action: {
       link: 'link',
@@ -143,7 +144,7 @@ export const Constant = {
   },
   notify: {
     code: {
-      candidate: 'ung-vien-ung-tuyen'
+      candidate_apply: 'ung-vien-ung-tuyen'
     },
     action: {
       popup: 'popup',

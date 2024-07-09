@@ -59,7 +59,7 @@ const EmployerHome = ({ menuConfig }) => {
     if (!key) {
       checkRedirect();
     }
-  }, []);
+  }, [key]);
 
   useEffect(() => {
     // Valid token xong sẽ check redirect.
@@ -124,7 +124,7 @@ const EmployerHome = ({ menuConfig }) => {
   const onClickMenuItem = item => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
 
-    if (item.is_auth && item.is_anonymous === false && !authorized) {
+    if (item.is_anonymous === false && !authorized) {
       // Nếu là page của MBN thì cần returnUrl là page hiện tại (/employer).
       if (isMBNPage) {
         router.push(Resources.mbnPages.login(router.asPath));
@@ -192,7 +192,7 @@ const EmployerHome = ({ menuConfig }) => {
 
   const renderUtilities = () => (
     <UtilityWrapper>
-      {menuConfig.utilities.map(menu => (
+      {menuConfig.utilities_employer?.map(menu => (
         <UltilityItem
           key={menu.id}
           bgImg={UtilityConfig[menu.code]?.bgImg}
