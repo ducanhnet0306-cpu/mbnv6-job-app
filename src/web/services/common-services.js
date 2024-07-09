@@ -7,7 +7,7 @@ export const commonServices = {
     return getCache(url, () => publicApi(url));
   },
   getMenuConfig: () => {
-    const url = '/job/v1/common/menu-config';
+    const url = '/listing/v1/common/config?site_id=3';
     return getCache(url, () => publicApi(url));
   },
   getJobConfig: () => {

@@ -41,11 +41,13 @@ const MenuBottom = ({ menuConfig, config }) => {
       return;
     }
 
-    if (item.is_auth && item.is_anonymous === false && !authorized) {
+    if (item.is_anonymous === false && !authorized) {
       router.push(Resources.mbnPages.login(item.url));
     } else {
       if (item.action === Constant.menu.action.chat) {
         window.open(Resources.pages.chat(), '_blank');
+      } else if (item.code === Constant.menu.code.employer) {
+        window.open(item.url, '_blank');
       } else {
         router.push(item.url);
       }

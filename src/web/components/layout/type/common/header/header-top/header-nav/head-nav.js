@@ -7,7 +7,9 @@ import {
   DropdownWrapper,
   LineVertical,
   Tooltip,
-  WrapperTooltip
+  WrapperTooltip,
+  TabWrapper,
+  TabItem
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -18,7 +20,8 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
-import { ButtonUnderline } from '../../../style';
+import { Button, ButtonVariant } from '@/components/common/form';
+import GroupMenu from '@/components/common/group-menu';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -38,6 +41,7 @@ const TopbarUser = ({
 }) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
+  const [tab, setTab] = useState('tab1');
 
   const ref = useRef(null);
 
@@ -50,6 +54,10 @@ const TopbarUser = ({
       setShowMenu(false);
     }
   });
+
+  const onSwitchTab = tab => {
+    setTab(tab);
+  };
 
   if (authorized) {
     const avatar = self.image_url || Resources.images.defaultAvatar;
@@ -68,22 +76,60 @@ const TopbarUser = ({
         </UserMenuItem>
 
         <UserMenuWrapper ref={ref} show={showMenu}>
-          <div className="scroll">
-            <JobseekerCard
-              self={self}
-              authorized={authorized}
-              jobConfig={jobConfig}
-              citiesConfig={citiesConfig}
-            />
+          <TabWrapper>
+            <TabItem
+              tabIndex="0"
+              onClick={() => onSwitchTab('tab1')}
+              className={tab === 'tab1' && 'active'}
+            >
+              Ứng viên
+            </TabItem>
+            <TabItem
+              tabIndex="0"
+              onClick={() => onSwitchTab('tab2')}
+              className={tab === 'tab2' && 'active'}
+            >
+              Nhà tuyển dụng
+            </TabItem>
+          </TabWrapper>
 
-            <PersonalMenu
-              self={self}
-              authorized={authorized}
-              menuConfig={menuConfig}
-              config={config}
-              authType={authType}
-            />
-          </div>
+          {tab === 'tab1' ? (
+            <div className="scroll">
+              <JobseekerCard
+                self={self}
+                authorized={authorized}
+                jobConfig={jobConfig}
+                citiesConfig={citiesConfig}
+                isMenu={true}
+              />
+
+              <PersonalMenu
+                self={self}
+                authorized={authorized}
+                menuConfig={menuConfig}
+                config={config}
+                authType={authType}
+              />
+            </div>
+          ) : (
+            <div className="scroll">
+              <GroupMenu
+                data={menuConfig.utilities_employer}
+                title="Tiện ích tuyển dụng"
+                authorized={authorized}
+                authType={authType}
+                isOpenNewTab={true}
+              />
+
+              <GroupMenu
+                data={menuConfig.wallet_utilities}
+                title="Tiện ích ví"
+                authorized={authorized}
+                authType={authType}
+                isOpenNewTab={true}
+              />
+            </div>
+          )}
         </UserMenuWrapper>
       </DropdownWrapper>
     );
@@ -94,7 +140,9 @@ const TopbarUser = ({
   };
 
   return (
-    <ButtonUnderline content="Đăng nhập" color="#000000" onClick={onLogin} />
+    <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
+      Đăng nhập
+    </Button>
   );
 };
 
@@ -151,7 +199,7 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const onSwitch = () => {
     if (authorized) {
-      router.push(Resources.pages.manageListing);
+      window.open(Resources.pages.manageListing);
     } else {
       router.push(Resources.pages.promo);
     }
@@ -212,14 +260,14 @@ const HeadNav = ({ menuConfig, config }) => {
           authType={authType}
         />
 
-        <LineVertical color="#A3A3A3" />
-
         <WrapperTooltip>
-          <ButtonUnderline
-            content="Bạn là nhà tuyển dụng?"
-            color="#084AB9"
+          <Button
+            className="btn-switch"
+            variant={ButtonVariant.solidBlue}
             onClick={onSwitch}
-          />
+          >
+            <span>Đến quản lý tin</span>
+          </Button>
           {openTooltip && (
             <Tooltip ref={refTooltip}>
               <span>

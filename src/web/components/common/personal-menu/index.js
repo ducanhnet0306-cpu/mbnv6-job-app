@@ -11,12 +11,14 @@ import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
+import GroupMenu from '../group-menu';
 
 export const JobseekerCard = ({
   authorized,
   self,
   jobConfig,
-  citiesConfig
+  citiesConfig,
+  isMenu = false
 }) => {
   const router = useRouter();
 
@@ -52,22 +54,39 @@ export const JobseekerCard = ({
   return (
     <JobseekerWrapper auth={authorized}>
       {!authorized && (
-        <Button
-          variant={ButtonVariant.outlineGray}
-          onClick={() => {
-            router.push(Resources.mbnPages.login(router.asPath));
-          }}
-        >
-          <span>Đăng nhập</span>
-        </Button>
+        <>
+          <Button
+            variant={ButtonVariant.solidBlue}
+            onClick={() => {
+              router.push(Resources.mbnPages.login(router.asPath));
+            }}
+          >
+            <span>Đăng nhập</span>
+          </Button>
+
+          <Button
+            variant={ButtonVariant.outlineGray}
+            onClick={() => {
+              router.push(
+                Resources.mbnPages.login(Resources.pages.createJobseeker)
+              );
+            }}
+          >
+            <span>Tạo hồ sơ</span>
+          </Button>
+        </>
       )}
 
       {authorized && (
         <>
-          <JobseekerUserInfo>
-            <Avatar src={avatar} alt="avatar" />
-            <span className="full-name">{self?.full_name || self?.phone}</span>
-          </JobseekerUserInfo>
+          {!isMenu && (
+            <JobseekerUserInfo>
+              <Avatar src={avatar} alt="avatar" />
+              <span className="full-name">
+                {self?.full_name || self?.phone}
+              </span>
+            </JobseekerUserInfo>
+          )}
 
           <JobseekerBox
             self={self}
@@ -76,6 +95,7 @@ export const JobseekerCard = ({
             citiesConfig={citiesConfig}
             authorized={authorized}
             contentStyle={authorized ? null : { borderRadius: 0 }}
+            isMenu={isMenu}
             noneJobseekerContent={
               <>
                 <CardTitle>
@@ -89,26 +109,41 @@ export const JobseekerCard = ({
         </>
       )}
 
-      <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
+      {/* <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
         <span>Đăng tin / Tìm ứng viên</span>
         <img alt="switch" src="/icons/menus/switch.svg" />
-      </Button>
+      </Button> */}
     </JobseekerWrapper>
   );
 };
 
-const PersonalMenu = ({ authorized, menuConfig, config, authType }) => {
+const PersonalMenu = ({
+  authorized,
+  menuConfig,
+  config,
+  authType,
+  isSidebar
+}) => {
   return (
     <div>
-      {menuConfig.personal_jobseeker?.map(item => (
-        <JobseekerMenuItem
-          key={item.id}
-          menu={item}
-          authorized={authorized}
-          config={config}
-          authType={authType}
-        />
-      ))}
+      <GroupMenu
+        data={menuConfig.utilities_jobseeker}
+        title="Tiện ích"
+        suffixIcon="/icons/arrow-right.svg"
+        authorized={authorized}
+        authType={authType}
+        isSidebar={isSidebar}
+      />
+
+      <GroupMenu
+        data={menuConfig.personal_jobseeker}
+        title="Cá nhân"
+        suffixIcon="/icons/arrow-right.svg"
+        authorized={authorized}
+        authType={authType}
+        config={config}
+        isSidebar={isSidebar}
+      />
     </div>
   );
 };
