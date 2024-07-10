@@ -126,12 +126,20 @@ const Notification = () => {
 
   const onReloadCommon = () => {
     getLatestPrivateInboxes();
-    getCommonInboxes(commonQueries);
+    if (commonInbox.items?.length - 1 < 1 && commonPagination.page > 1) {
+      onCommonPageChange(commonPagination.page - 1);
+    } else {
+      getCommonInboxes(commonQueries);
+    }
   };
 
   const onReloadCandidate = () => {
     getLatestPrivateInboxes();
-    getCandidateInboxes(candidateQueries);
+    if (candidateInbox.items.length - 1 < 1 && candidatePagination.page > 1) {
+      onCandidatePageChange(candidatePagination.page - 1);
+    } else {
+      getCandidateInboxes(candidateQueries);
+    }
   };
 
   const onCandidatePageChange = newPage => {
