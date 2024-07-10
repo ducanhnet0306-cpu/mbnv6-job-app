@@ -171,7 +171,7 @@ const Notification = () => {
     getCandidateInboxes({ ...newQueries });
 
     // Khi onPageChange sẽ lưu lại 'page' và 'tab' hiện tại
-    router.push(
+    router.replace(
       {
         pathname: pathname,
         hash: queryString.stringify({ page: newPage, tab: TabIds.candidate })
@@ -179,6 +179,7 @@ const Notification = () => {
       null,
       { shallow: true }
     );
+    window.scrollTo(0, 0);
   };
 
   const onCommonPageChange = newPage => {
@@ -188,7 +189,7 @@ const Notification = () => {
     getCommonInboxes({ ...newQueries });
 
     // Khi onPageChange sẽ lưu lại 'page' và 'tab' hiện tại
-    router.push(
+    router.replace(
       {
         pathname: pathname,
         hash: queryString.stringify({ page: newPage, tab: TabIds.common })
@@ -196,6 +197,7 @@ const Notification = () => {
       null,
       { shallow: true }
     );
+    window.scrollTo(0, 0);
   };
 
   const onSelectTab = tabId => {

@@ -37,9 +37,7 @@ const HamburgerMenu = ({ config, menuConfig }) => {
   }, [router.pathname]);
 
   useEffect(() => {
-    if (badgeCount < 1) {
-      setBadgeCount(+unreadInbox + +notification);
-    }
+    setBadgeCount(+unreadInbox + +notification);
   }, [badgeCount, unreadInbox, notification]);
 
   const getJobConfig = async () => {

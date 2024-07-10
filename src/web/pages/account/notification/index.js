@@ -48,11 +48,7 @@ const NotificationPage = () => {
   } = useAppContext();
 
   const onBack = () => {
-    if (history.length === 1) {
-      router.push('/');
-    } else {
-      router.back();
-    }
+    router.push('/');
   };
 
   return (
