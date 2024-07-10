@@ -126,6 +126,7 @@ const Notification = () => {
 
   const onReloadCommon = () => {
     getLatestPrivateInboxes();
+    // Check nếu là item cuối cùng và số trang > 1 thì sẽ back lại trang trước đó
     if (commonInbox.items?.length - 1 < 1 && commonPagination.page > 1) {
       onCommonPageChange(commonPagination.page - 1);
     } else {
@@ -135,6 +136,7 @@ const Notification = () => {
 
   const onReloadCandidate = () => {
     getLatestPrivateInboxes();
+    // Check nếu là item cuối cùng và số trang > 1 thì sẽ back lại trang trước đó
     if (candidateInbox.items.length - 1 < 1 && candidatePagination.page > 1) {
       onCandidatePageChange(candidatePagination.page - 1);
     } else {
