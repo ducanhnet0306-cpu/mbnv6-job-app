@@ -19,9 +19,8 @@ const PageContainter = styled.div`
   background: #ffffff;
 
   ${device.down.md`
-    margin: 0px;
+    margin: 0;
     height: 100vh;
-    overflow: auto;
   `}
 `;
 
