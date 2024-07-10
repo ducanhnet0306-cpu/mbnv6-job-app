@@ -171,7 +171,7 @@ const Notification = () => {
     getCandidateInboxes({ ...newQueries });
 
     // Khi onPageChange sẽ lưu lại 'page' và 'tab' hiện tại
-    router.replace(
+    router.push(
       {
         pathname: pathname,
         hash: queryString.stringify({ page: newPage, tab: TabIds.candidate })
@@ -189,7 +189,7 @@ const Notification = () => {
     getCommonInboxes({ ...newQueries });
 
     // Khi onPageChange sẽ lưu lại 'page' và 'tab' hiện tại
-    router.replace(
+    router.push(
       {
         pathname: pathname,
         hash: queryString.stringify({ page: newPage, tab: TabIds.common })
