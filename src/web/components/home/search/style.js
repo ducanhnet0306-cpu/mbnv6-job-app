@@ -259,6 +259,7 @@ export const Location = props => {
   const [openDistrict, setOpenDistrict] = useState(false);
   const [cityName, setCityName] = useState('');
   const [districtName, setDistrictName] = useState('');
+  const [clickOutSide, setClickOutSide] = useState(false);
 
   const ref = createRef(null);
 
@@ -335,15 +336,19 @@ export const Location = props => {
   };
 
   useOnClickOutside(ref, () => {
-    if (checkDropdown) {
-      setCheckDropdown(false);
+    if (clickOutSide && checkDropdown) {
+      setCheckDropdown(!checkDropdown);
       setExpand(null);
     }
   });
 
   return (
     <>
-      <InputLocationWrapper onClick={handleFocus}>
+      <InputLocationWrapper
+        onClick={handleFocus}
+        onMouseLeave={() => setClickOutSide(true)}
+        onMouseEnter={() => setClickOutSide(false)}
+      >
         <img
           src="/icons/search-location-blue.svg"
           width={20}

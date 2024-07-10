@@ -82,7 +82,7 @@ const NotiNum = styled.div`
   font-weight: 700;
 
   padding: 0px 4px;
-  background-color: #d93843;
+  background-color: #bf1d28;
   border-radius: 8px;
 `;
 
