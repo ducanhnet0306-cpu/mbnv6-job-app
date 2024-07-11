@@ -408,8 +408,4 @@ export const PaginationWrapper = styled.div`
   padding: 16px 0 24px;
   display: flex;
   justify-content: center;
-
-  ${device.down.md`
-    padding: 16px 0 85px;
-  `}
 `;
