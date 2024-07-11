@@ -19,9 +19,8 @@ const PageContainter = styled.div`
   background: #ffffff;
 
   ${device.down.md`
-    margin: 0px;
+    margin: 0;
     height: 100vh;
-    overflow: auto;
   `}
 `;
 
@@ -49,11 +48,7 @@ const NotificationPage = () => {
   } = useAppContext();
 
   const onBack = () => {
-    if (history.length === 1) {
-      router.push('/');
-    } else {
-      router.back();
-    }
+    router.push('/');
   };
 
   return (

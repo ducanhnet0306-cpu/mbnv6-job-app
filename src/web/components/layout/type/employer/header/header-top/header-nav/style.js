@@ -31,4 +31,15 @@ export const MenuWrapper = styled.div`
     display: none;
     flex: 0;
   `};
+
+  .btn-switch {
+    width: 160px;
+    height: 40px;
+
+    span {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 22.5px;
+    }
+  }
 `;

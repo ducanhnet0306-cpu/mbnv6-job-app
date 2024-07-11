@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const UserMenuWrapper = styled.div`
@@ -11,13 +11,12 @@ export const UserMenuWrapper = styled.div`
   background-color: #fff;
   box-shadow: 0px 1px 4px 0px #00000033;
   width: 300px;
-  height: 500px;
   border-radius: 16px;
   overflow: hidden;
 
   > .scroll {
     overflow-y: auto;
-    height: 100%;
+    height: calc(500px - 52px);
 
     &::-webkit-scrollbar {
       width: 5px;
@@ -106,6 +105,17 @@ export const LineVertical = styled.div`
 export const WrapperTooltip = styled.div`
   display: flex;
   position: relative;
+
+  .btn-switch {
+    width: 160px;
+    height: 40px;
+
+    span {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 22.5px;
+    }
+  }
 `;
 
 export const Tooltip = styled.div`
@@ -113,10 +123,10 @@ export const Tooltip = styled.div`
   padding: 6px;
   border-radius: 4px;
   position: absolute;
-  bottom: -45px;
-  right: 3px;
+  bottom: -52px;
+  right: 12px;
   width: 177px;
-  z-index: 1;
+  z-index: 5;
   line-height: 13.8px;
   text-align: center;
   span {
@@ -137,4 +147,42 @@ export const Tooltip = styled.div`
     right: 30px;
     top: -11px;
   }
+`;
+
+export const TabWrapper = styled.div`
+  display: flex;
+  width: 100%;
+
+  @keyframes beat {
+    0% {
+      color: #b1b3b5;
+      border-bottom: 1px solid #b1b3b5;
+    }
+    100% {
+      color: #084ab9;
+      border-bottom: 1px solid #084ab9;
+    }
+  }
+
+  .active {
+    border-bottom: 1px solid #084ab9;
+    color: #084ab9;
+  }
+
+  .active:focus {
+    animation: beat 0.25s ease-in-out;
+  }
+`;
+
+export const TabItem = styled.div`
+  width: 50%;
+  text-align: center;
+  padding: 16px 8px;
+  border-bottom: 1px solid #b1b3b5;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 19.5px;
+  color: #b1b3b5;
+  cursor: pointer;
+  transition: all ease-in 0.25;
 `;

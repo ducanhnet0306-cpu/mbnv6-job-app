@@ -72,13 +72,16 @@ export const InputGroup = props => {
 
   useEffect(() => {
     if (fields.length === 0) {
-      append({
-        company_name: '',
-        position: '',
-        start_date: '',
-        end_date: '',
-        description: ''
-      });
+      append(
+        {
+          company_name: '',
+          position: '',
+          start_date: '',
+          end_date: '',
+          description: ''
+        },
+        { shouldFocus: false }
+      );
     }
   }, []);
 

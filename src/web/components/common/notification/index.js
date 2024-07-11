@@ -14,6 +14,7 @@ import ModalRemoveNotify from './modal-remove';
 import { useRouter } from 'next/router';
 import Pagination from '../pagination';
 import { userAction } from '@/context/actions/user-action';
+import queryString from 'query-string';
 
 const TabIds = Constant.notify.tabId;
 const Limit = 10;
@@ -27,6 +28,7 @@ const Notification = () => {
   } = useAppContext();
 
   const router = useRouter();
+  const pathname = router.pathname;
 
   const [activeTab, setActiveTab] = useState(TabIds.common);
   const [commonInbox, setCommonInbox] = useState({ items: [], total: 0 });
@@ -64,6 +66,24 @@ const Notification = () => {
     }
 
     getHiddenModalStorage();
+  }, []);
+
+  // Khi click notification sẽ redirect qua trang khác =>
+  // Khi back lại sẽ quay lại đúng thời điểm trước đó
+  useEffect(() => {
+    const hash = queryString.parse(location.hash, {
+      parseNumbers: true
+    });
+
+    if (hash.tab === TabIds.common) {
+      setActiveTab(hash.tab);
+      setCommonPagination(prev => ({ ...prev, page: hash.page || 1 }));
+    }
+
+    if (hash.tab === TabIds.candidate) {
+      setActiveTab(hash.tab);
+      setCandidatePagination(prev => ({ ...prev, page: hash.page || 1 }));
+    }
   }, []);
 
   useEffect(() => {
@@ -126,12 +146,22 @@ const Notification = () => {
 
   const onReloadCommon = () => {
     getLatestPrivateInboxes();
-    getCommonInboxes(commonQueries);
+    // Check nếu là item cuối cùng và số trang > 1 thì sẽ back lại trang trước đó
+    if (commonInbox.items?.length - 1 < 1 && commonPagination.page > 1) {
+      onCommonPageChange(commonPagination.page - 1);
+    } else {
+      getCommonInboxes(commonQueries);
+    }
   };
 
   const onReloadCandidate = () => {
     getLatestPrivateInboxes();
-    getCandidateInboxes(candidateQueries);
+    // Check nếu là item cuối cùng và số trang > 1 thì sẽ back lại trang trước đó
+    if (candidateInbox.items.length - 1 < 1 && candidatePagination.page > 1) {
+      onCandidatePageChange(candidatePagination.page - 1);
+    } else {
+      getCandidateInboxes(candidateQueries);
+    }
   };
 
   const onCandidatePageChange = newPage => {
@@ -139,6 +169,17 @@ const Notification = () => {
     setCandidateQueries(newQueries);
     setCandidatePagination({ ...candidatePagination, page: newPage });
     getCandidateInboxes({ ...newQueries });
+
+    // Khi onPageChange sẽ lưu lại 'page' và 'tab' hiện tại
+    router.push(
+      {
+        pathname: pathname,
+        hash: queryString.stringify({ page: newPage, tab: TabIds.candidate })
+      },
+      null,
+      { shallow: true }
+    );
+    window.scrollTo(0, 0);
   };
 
   const onCommonPageChange = newPage => {
@@ -146,9 +187,32 @@ const Notification = () => {
     setCommonQueries(newQueries);
     setCommonPagination({ ...commonPagination, page: newPage });
     getCommonInboxes({ ...newQueries });
+
+    // Khi onPageChange sẽ lưu lại 'page' và 'tab' hiện tại
+    router.push(
+      {
+        pathname: pathname,
+        hash: queryString.stringify({ page: newPage, tab: TabIds.common })
+      },
+      null,
+      { shallow: true }
+    );
+    window.scrollTo(0, 0);
   };
 
-  const onSelectTab = tabId => setActiveTab(tabId);
+  const onSelectTab = tabId => {
+    setActiveTab(tabId);
+
+    // Khi onChangeTab sẽ lưu lại 'tab' hiện tại
+    router.push(
+      {
+        pathname: pathname,
+        hash: queryString.stringify({ tab: tabId })
+      },
+      null,
+      { shallow: true }
+    );
+  };
 
   return (
     <NotifyContainer>

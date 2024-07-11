@@ -1,23 +1,27 @@
 import { Drawer } from '@/components/common';
 import { useEffect, useState } from 'react';
-import { HamburgerMenuWrapper } from './style';
+import { HamburgerMenuWrapper, NotiNum } from './style';
 import { useAppContext } from '@/context';
 import { commonServices, locationServices } from '@/services';
 import { useRouter } from 'next/router';
 import PersonalMobile from '../../../personal-mobile';
+
+const maxBadge = 99;
 
 const HamburgerMenu = ({ config, menuConfig }) => {
   const router = useRouter();
 
   const {
     state: {
-      user: { authorized, self, authType }
+      user: { authorized, self, authType, unreadInbox },
+      chat: { notification }
     }
   } = useAppContext();
 
   const [showMenu, setShowMenu] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
+  const [badgeCount, setBadgeCount] = useState(+unreadInbox + +notification);
 
   useEffect(() => {
     if (showMenu && Object.keys(jobConfig).length === 0) {
@@ -31,6 +35,10 @@ const HamburgerMenu = ({ config, menuConfig }) => {
   useEffect(() => {
     setShowMenu(false);
   }, [router.pathname]);
+
+  useEffect(() => {
+    setBadgeCount(+unreadInbox + +notification);
+  }, [badgeCount, unreadInbox, notification]);
 
   const getJobConfig = async () => {
     const resp = await commonServices.getJobConfig();
@@ -53,6 +61,9 @@ const HamburgerMenu = ({ config, menuConfig }) => {
   return (
     <>
       <HamburgerMenuWrapper config={config} onClick={() => setShowMenu(true)}>
+        {badgeCount > 0 && (
+          <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
+        )}
         <img alt="Menu" src="/icons/hamburger.svg" />
       </HamburgerMenuWrapper>
 

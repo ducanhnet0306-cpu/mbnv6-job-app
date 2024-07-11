@@ -20,7 +20,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const onClickMenuItem = item => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
 
-    if (item.is_auth && item.is_anonymous === false && !authorized) {
+    if (item.is_anonymous === false && !authorized) {
       // Nếu là page của MBN thì cần returnUrl là page hiện tại.
       if (isMBNPage) {
         router.push(Resources.mbnPages.login(router.asPath));
@@ -53,6 +53,14 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
     //   router.push(Resources.mbnPages.login(router.asPath));
     // }
     toastUnimplementFeature();
+  };
+
+  const getMenuData = menus => {
+    if (!authorized) {
+      return menus?.filter(item => !item.is_auth);
+    }
+
+    return menus;
   };
 
   const avatar = data?.image_url || Resources.images.defaultAvatar;
@@ -91,19 +99,20 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
         <LineDot />
 
         <Utilities
-          data={menuConfig?.utilities}
+          data={getMenuData(menuConfig?.utilities_employer)}
           onClickMenuItem={onClickMenuItem}
+          authorized={authorized}
         />
 
         <MBPayWallet
-          data={menuConfig?.mbpay_wallet}
+          data={getMenuData(menuConfig?.mbpay_wallet)}
           account={account}
           authorized={authorized}
           onClickMenuItem={onClickMenuItem}
         />
 
         <Personal
-          data={menuConfig?.personal_employer}
+          data={getMenuData(menuConfig?.personal_employer)}
           onClickMenuItem={onClickMenuItem}
           authorized={authorized}
         />
