@@ -179,6 +179,7 @@ const Notification = () => {
       null,
       { shallow: true }
     );
+    window.scrollTo(0, 0);
   };
 
   const onCommonPageChange = newPage => {
@@ -196,6 +197,7 @@ const Notification = () => {
       null,
       { shallow: true }
     );
+    window.scrollTo(0, 0);
   };
 
   const onSelectTab = tabId => {
