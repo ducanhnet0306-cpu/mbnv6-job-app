@@ -26,7 +26,6 @@ import { userAction } from '@/context/actions/user-action';
 import { storage } from '@/browser/storage';
 
 export const ResetPasswordModal = ({ onClose, data, dispatch }) => {
-  const [captchaPassword, setCaptchaPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const refCaptcha = useRef();
