@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
@@ -76,8 +76,6 @@ const JobApplyInfoAI = props => {
   const [dataModalDetail, setDataModalDetail] = useState({});
 
   const [isCandidate, setIsCandidate] = useState(false);
-  const [captcha, setCaptcha] = useState('');
-  const [triggerCaptcha, setTriggerCaptcha] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
   const [disableButton, setDisableButton] = useState(false);
 
@@ -94,6 +92,8 @@ const JobApplyInfoAI = props => {
       user: { self }
     }
   } = useAppContext();
+
+  const refCaptcha = useRef();
 
   const {
     handleSubmit,
@@ -226,6 +226,7 @@ const JobApplyInfoAI = props => {
   };
 
   const sendOtp = async (phone, is_candidate) => {
+    const captcha = await refCaptcha.current.execute();
     const resp = await otpServices.send({
       captcha,
       phone,
@@ -233,7 +234,6 @@ const JobApplyInfoAI = props => {
       is_candidate
     });
     if (resp.success) {
-      setTriggerCaptcha(true);
       setOpenOTP(true);
       resetCounter(60);
     } else {
@@ -456,8 +456,6 @@ const JobApplyInfoAI = props => {
           phone={getValues('phone')}
           counter={counter}
           resetCounter={resetCounter}
-          setTriggerCaptcha={setTriggerCaptcha}
-          captcha={captcha}
           setJobseekerStatus={setJobseekerStatus}
           setOpenOTP={setOpenOTP}
           setVerified={setVerified}
@@ -487,12 +485,7 @@ const JobApplyInfoAI = props => {
         />
       )}
 
-      <ReCaptcha
-        onResolved={token => setCaptcha(token)}
-        executeOnLoad
-        triggerCaptcha={triggerCaptcha}
-        setTriggerCaptcha={setTriggerCaptcha}
-      />
+      <ReCaptcha ref={refCaptcha} />
     </>
   );
 };
