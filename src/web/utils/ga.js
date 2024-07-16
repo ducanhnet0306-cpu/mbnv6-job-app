@@ -9,7 +9,8 @@ export const getSelectJobGA = (item, config = {}) => {
     company_id: item.user_id || null,
     company_name: item.company_name || null,
     salary: item.price_display,
-    location: item.location
+    location: item.location,
+    job_types: config[item.job_types[0]]?.name
   };
 };
 
