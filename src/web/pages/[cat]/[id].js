@@ -64,7 +64,8 @@ const Detail = props => {
       company_id: item.business?.user_id || null,
       company_name: item.business?.name || null,
       salary: item.price_display,
-      location: item.location
+      location: item.location,
+      job_types: categoryConfig[item.job_types[0]]?.name
     };
     dataLayer.push(data);
   };
