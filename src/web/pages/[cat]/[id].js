@@ -15,6 +15,7 @@ import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { getViewJobGA } from '@/utils/ga';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -54,19 +55,8 @@ const Detail = props => {
     }
   }, [detail]);
 
-  const viewJobGA = item => {
-    const categoryConfig = props.categoryConfig;
-    const data = {
-      event: 'view_job',
-      post_id: item.id,
-      post_category: categoryConfig[item.category_id]?.name,
-      post_category2: categoryConfig[item.subcategory_id]?.name,
-      company_id: item.business?.user_id || null,
-      company_name: item.business?.name || null,
-      salary: item.price_display,
-      location: item.location,
-      job_types: categoryConfig[item.job_types[0]]?.name
-    };
+  const viewJobGA = detail => {
+    const data = getViewJobGA(detail, props.categoryConfig);
     dataLayer.push(data);
   };
 
