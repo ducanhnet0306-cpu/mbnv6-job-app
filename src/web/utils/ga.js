@@ -44,5 +44,6 @@ export const getDetailListingGA = (detail, categoryConfig) => ({
   company_id: detail.business?.user_id || null,
   company_name: detail.business?.name || null,
   salary: detail.price_display,
-  location: detail.location
+  location: detail.location,
+  job_types: categoryConfig[detail.job_types[0]]?.name
 });
