@@ -191,7 +191,8 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       salary: detail.price_display,
       location: detail.location,
       experience: getJobConfigValue('experience', data.experience),
-      study: getJobConfigValue('education', data.education)
+      study: getJobConfigValue('education', data.education),
+      job_types: categoryConfig[detail.job_types[0]]?.name
     };
     dataLayer.push(item);
   };
