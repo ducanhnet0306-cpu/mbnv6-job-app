@@ -258,7 +258,7 @@ const RenderPhone = ({
   };
 
   const registerUserByPhone = async (data, otp_verify) => {
-    const captcha = refCaptcha.current.execute();
+    const captcha = await refCaptcha.current.execute();
     const resp = await userServices.register({
       captcha,
       phone,
