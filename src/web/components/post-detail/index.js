@@ -202,8 +202,6 @@ const PostDetail = ({
   };
 
   const onApply = async () => {
-    pushApplyGA();
-
     if (!authorized) {
       setOpenApply(true);
       return;
@@ -241,7 +239,6 @@ const PostDetail = ({
   };
 
   const onClickChat = () => {
-    pushChatGA();
     trackingContact(detail.id);
     openChat();
   };
@@ -255,7 +252,6 @@ const PostDetail = ({
   };
 
   const onCopyPhone = () => {
-    pushCallGA();
     trackingContact(detail.id);
 
     copyToClipboard(userInfo.phone);
@@ -322,7 +318,10 @@ const PostDetail = ({
               <WrapperTooltipApply>
                 <Button
                   variant={ButtonVariant.solidGreen}
-                  onClick={() => handleWithServiceEnd(onApply)}
+                  onClick={() => {
+                    pushApplyGA();
+                    handleWithServiceEnd(onApply);
+                  }}
                   disabled={loadingApply}
                 >
                   Ứng tuyển ngay
@@ -341,7 +340,10 @@ const PostDetail = ({
               {!detail.is_anonymous && allowChat && (
                 <button
                   className="default"
-                  onClick={() => handleWithServiceEnd(onClickChat)}
+                  onClick={() => {
+                    pushChatGA();
+                    handleWithServiceEnd(onClickChat);
+                  }}
                   type="button"
                 >
                   <img alt="Chat" src="/icons/chat.svg" />
@@ -357,7 +359,10 @@ const PostDetail = ({
               >
                 <button
                   className="default"
-                  onClick={() => handleWithServiceEnd(onCopyPhone)}
+                  onClick={() => {
+                    pushCallGA();
+                    handleWithServiceEnd(onCopyPhone);
+                  }}
                   type="button"
                 >
                   <img alt="Call" src="/icons/phone.svg" />

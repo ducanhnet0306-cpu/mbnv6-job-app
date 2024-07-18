@@ -62,7 +62,9 @@ export const ModalDetail = ({
   loadingDetail,
   onClose,
   onApply,
+  pushApplyGA,
   onChat,
+  pushChatGA,
   categoryConfig,
   loadingApply,
   openApply,
@@ -171,7 +173,6 @@ export const ModalDetail = ({
   };
 
   const onCopyPhone = () => {
-    pushCallGA();
     trackingContact(detail.id);
 
     copyToClipboard(userInfo.phone);
@@ -254,7 +255,10 @@ export const ModalDetail = ({
           <WrapperTooltipApply positionBottom>
             <Button
               variant={ButtonVariant.solidGreen}
-              onClick={() => handleWithServiceEnd(onApply)}
+              onClick={() => {
+                pushApplyGA();
+                handleWithServiceEnd(onApply);
+              }}
               disabled={loadingApply}
             >
               Ứng tuyển ngay
@@ -272,7 +276,10 @@ export const ModalDetail = ({
           {!detail.is_anonymous && allowChat && (
             <button
               className="default"
-              onClick={() => handleWithServiceEnd(onChat)}
+              onClick={() => {
+                pushChatGA();
+                handleWithServiceEnd(onChat);
+              }}
               type="button"
             >
               <img alt="Chat" src="/icons/chat.svg" />
@@ -288,7 +295,10 @@ export const ModalDetail = ({
           >
             <button
               className="default"
-              onClick={() => handleWithServiceEnd(onCopyPhone)}
+              onClick={() => {
+                pushCallGA();
+                handleWithServiceEnd(onCopyPhone);
+              }}
               type="button"
             >
               <img alt="Call" src="/icons/phone.svg" />

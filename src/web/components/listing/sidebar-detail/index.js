@@ -58,7 +58,9 @@ export const SidebarDetail = ({
   loadingDetail,
   onClose,
   onApply,
+  pushApplyGA,
   onChat,
+  pushChatGA,
   categoryConfig,
   loadingApply,
   refTooltip,
@@ -155,7 +157,6 @@ export const SidebarDetail = ({
   };
 
   const onCopyPhone = () => {
-    pushCallGA();
     trackingContact(detail.id);
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
@@ -252,7 +253,10 @@ export const SidebarDetail = ({
           <WrapperTooltipApply>
             <Button
               variant={ButtonVariant.solidGreen}
-              onClick={() => handleWithServiceEnd(onApply)}
+              onClick={() => {
+                pushApplyGA();
+                handleWithServiceEnd(onApply);
+              }}
               disabled={loadingApply}
             >
               Ứng tuyển ngay
@@ -267,7 +271,10 @@ export const SidebarDetail = ({
           {!detail.is_anonymous && allowChat && (
             <button
               className="default"
-              onClick={() => handleWithServiceEnd(onChat)}
+              onClick={() => {
+                pushChatGA();
+                handleWithServiceEnd(onChat);
+              }}
               type="button"
             >
               <img alt="Chat" src="/icons/chat.svg" />
@@ -283,7 +290,10 @@ export const SidebarDetail = ({
           >
             <button
               className="default"
-              onClick={() => handleWithServiceEnd(onCopyPhone)}
+              onClick={() => {
+                pushCallGA();
+                handleWithServiceEnd(onCopyPhone);
+              }}
               type="button"
             >
               <img alt="Call" src="/icons/phone.svg" />

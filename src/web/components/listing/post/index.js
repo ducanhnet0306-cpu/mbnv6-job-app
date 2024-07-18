@@ -213,8 +213,6 @@ const ListingPosting = ({
   };
 
   const onApply = async () => {
-    pushApplyGA();
-
     if (!authorized) {
       setOpenApply(true);
       return;
@@ -252,7 +250,6 @@ const ListingPosting = ({
   };
 
   const onClickChat = () => {
-    pushChatGA();
     openChat();
     trackingContact(detail.id);
   };
@@ -367,7 +364,9 @@ const ListingPosting = ({
           loadingDetail={loadingDetail}
           onClose={onCloseDetail}
           onApply={onApply}
+          pushApplyGA={pushApplyGA}
           onChat={onClickChat}
+          pushChatGA={pushChatGA}
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
           refTooltip={refTooltip}
@@ -381,7 +380,9 @@ const ListingPosting = ({
           loadingDetail={loadingDetail}
           onClose={onCloseDetail}
           onApply={onApply}
+          pushApplyGA={pushApplyGA}
           onChat={onClickChat}
+          pushChatGA={pushChatGA}
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
           openApply={openApply}
