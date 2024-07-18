@@ -132,6 +132,8 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
   const has_experience = watch('has_experience');
 
+  const refCaptcha = useRef();
+
   useEffect(() => {
     if (!!jobseeker) {
       setOpenExitInfo(true);
@@ -426,6 +428,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
   };
 
   const sendOtp = async (phone, is_candidate) => {
+    const captcha = await refCaptcha.current.execute();
     const resp = await otpServices.send({
       captcha,
       phone,
@@ -678,12 +681,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
           />
         )}
 
-        <ReCaptcha
-          onResolved={token => setCaptcha(token)}
-          executeOnLoad
-          triggerCaptcha={triggerCaptcha}
-          setTriggerCaptcha={setTriggerCaptcha}
-        />
+        <ReCaptcha ref={refCaptcha} />
       </StepWrapper>
 
       {!isMobile && <SEO data={seo} />}
