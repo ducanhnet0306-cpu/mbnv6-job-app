@@ -14,8 +14,8 @@ import { bodyOverflow } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
 import WarningInvalidInfoModal from '../post-detail/warning-invalid-info-modal';
 import { JobApplyInfoAI } from './info-ai';
+import { getDetailListingGA } from '@/utils/ga';
 import { Constant } from '@/resources';
-import { JobApplyInfo } from './info';
 
 const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   const {
@@ -25,7 +25,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     dispatch
   } = useAppContext();
 
-  const [openApply, setOpenApply] = useState(false);
+  const [openNewForm, setOpenNewForm] = useState(false);
   const [jobConfig, setJobConfig] = useState({});
   const [filterConfig, setFilterConfig] = useState({});
   const [openAddPassword, setOpenAddPassword] = useState(false);
@@ -50,25 +50,17 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   }, []);
 
   useEffect(() => {
-    if (openApply && categoryConfig) {
-      dataLayer.push({
-        event: 'form_view',
-        post_id: detail.id,
-        post_category: categoryConfig[detail.category_id]?.name || null,
-        post_category2: categoryConfig[detail.subcategory_id]?.name || null,
-        company_id: detail.business?.user_id || null,
-        company_name: detail.business?.name || null,
-        salary: detail.price_display,
-        location: detail.location
-      });
+    if (categoryConfig) {
+      const data = getDetailListingGA(detail, categoryConfig);
+      dataLayer.push({ event: 'form_view', ...data });
     }
-  }, [openApply, categoryConfig]);
+  }, [categoryConfig]);
 
   useEffect(() => {
     if (self) {
       checkCanApply();
     } else {
-      setOpenApply(true);
+      setOpenNewForm(true);
     }
   }, [self]);
 
@@ -78,7 +70,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     // Kiểm tra tài khoản được phép ứng tuyển khi hồ sơ vi phạm/chờ duyệt.
     if (jobseeker?.allow_apply === false) {
       setOpenWarnInvalidProfile(true);
-      setOpenApply(false);
+      setOpenNewForm(false);
     } else {
       await checkApplied(jobseeker);
     }
@@ -94,10 +86,10 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       // Bổ sung thêm file check hiện form sau khi xác thực số điện thoại
       if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
         setOpenApplyExistInfo(true);
-        setOpenApply(false);
+        setOpenNewForm(false);
         setJobseekerStatus(Constant.status_cv.old);
       } else {
-        setOpenApply(true);
+        setOpenNewForm(true);
       }
     } else {
       const msg =
@@ -122,7 +114,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
     await reloadJobseeker();
 
     if (dataPassword) {
-      setOpenApply(false);
+      setOpenNewForm(false);
       setOpenAddPassword(true);
     } else {
       setActive(false);
@@ -190,20 +182,21 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       salary: detail.price_display,
       location: detail.location,
       experience: getJobConfigValue('experience', data.experience),
-      study: getJobConfigValue('education', data.education)
+      study: getJobConfigValue('education', data.education),
+      job_types: categoryConfig[detail.job_types[0]]?.name
     };
     dataLayer.push(item);
   };
 
   const onOpenCreateNewInfo = () => {
-    setOpenApply(true);
+    setOpenNewForm(true);
     setOpenApplyExistInfo(false);
     bodyOverflow(false);
   };
 
   return (
     <>
-      {openApply && (
+      {openNewForm && (
         <>
           <JobApplyInfoAI
             onClose={() => setActive(false)}
