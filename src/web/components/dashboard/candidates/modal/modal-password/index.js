@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
@@ -62,12 +62,12 @@ export const ModalPassword = ({ onClose }) => {
   } = useAppContext();
 
   const [loading, setLoading] = useState(true);
-  const [captcha, setCaptcha] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [step, setStep] = useState(STEPS.password);
   const { counter, resetCounter } = useCountdown(0);
   const [disableButton, setDisableButton] = useState(false);
-  const [triggerCaptcha, setTriggerCaptcha] = useState(false);
+
+  const refCaptcha = useRef();
 
   const {
     register,
@@ -101,15 +101,15 @@ export const ModalPassword = ({ onClose }) => {
 
   const onSubmitHandlerOTP = async data => {
     setDisableButton(true);
+    const captcha = refCaptcha.current.execute();
 
     const resp = await otpServices.verify({
-      captcha: captcha,
+      captcha,
       phone: self.phone,
       otp: data.otp
     });
     data;
     if (resp.success) {
-      setTriggerCaptcha(true);
       resetPassword(data, resp.data.otp_verify);
     } else {
       setDisableButton(false);
@@ -119,12 +119,12 @@ export const ModalPassword = ({ onClose }) => {
   };
 
   const sendOtp = async () => {
+    const captcha = await refCaptcha.current.execute();
     const res = await otpServices.send({
-      captcha: captcha,
+      captcha,
       phone: self.phone
     });
     if (res.success) {
-      setTriggerCaptcha(true);
       setStep(STEPS.otp);
       resetCounter(60);
     } else {
@@ -134,12 +134,12 @@ export const ModalPassword = ({ onClose }) => {
   };
 
   const reSendOTP = async () => {
+    const captcha = await refCaptcha.current.execute();
     const res = await otpServices.send({
-      captcha: captcha,
+      captcha,
       phone: self.phone
     });
     if (res.success) {
-      setTriggerCaptcha(true);
       resetCounter(60);
     } else {
       toast.error(res.error.message);
@@ -314,12 +314,7 @@ export const ModalPassword = ({ onClose }) => {
             )}
           </ButtonWapper>
 
-          <ReCaptcha
-            onResolved={token => setCaptcha(token)}
-            executeOnLoad
-            triggerCaptcha={triggerCaptcha}
-            setTriggerCaptcha={setTriggerCaptcha}
-          />
+          <ReCaptcha ref={refCaptcha} />
         </form>
       </RegisterPasswordContent>
     </SubModalContent>
