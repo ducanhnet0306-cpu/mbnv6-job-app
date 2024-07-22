@@ -25,7 +25,7 @@ import { SidebarDetail } from '../sidebar-detail';
 import { classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
-import { getDetailListingGA } from '@/utils/ga';
+import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
 import SpecialJob from '../special';
 import { JobItemPC } from '../job-item/pc-item';
@@ -176,6 +176,11 @@ const ListingPosting = ({
     }
   };
 
+  const viewJobGA = detail => {
+    const data = getViewJobGA(detail, categoryConfig);
+    dataLayer.push(data);
+  };
+
   const showDetail = async id => {
     setLoadingDetail(true);
 
@@ -183,6 +188,7 @@ const ListingPosting = ({
     if (resp.success) {
       setDetail(resp.data);
       trackingView(id);
+      viewJobGA(resp.data);
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
       );
@@ -207,8 +213,6 @@ const ListingPosting = ({
   };
 
   const onApply = async () => {
-    pushApplyGA();
-
     if (!authorized) {
       setOpenApply(true);
       return;
@@ -246,7 +250,6 @@ const ListingPosting = ({
   };
 
   const onClickChat = () => {
-    pushChatGA();
     openChat();
     trackingContact(detail.id);
   };
@@ -361,7 +364,9 @@ const ListingPosting = ({
           loadingDetail={loadingDetail}
           onClose={onCloseDetail}
           onApply={onApply}
+          pushApplyGA={pushApplyGA}
           onChat={onClickChat}
+          pushChatGA={pushChatGA}
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
           refTooltip={refTooltip}
@@ -375,7 +380,9 @@ const ListingPosting = ({
           loadingDetail={loadingDetail}
           onClose={onCloseDetail}
           onApply={onApply}
+          pushApplyGA={pushApplyGA}
           onChat={onClickChat}
+          pushChatGA={pushChatGA}
           categoryConfig={categoryConfig}
           loadingApply={loadingApply}
           openApply={openApply}

@@ -6,10 +6,13 @@ export const getSelectJobGA = (item, config = {}) => {
     post_id: item.id,
     post_category: config[item.category_id]?.name || null,
     post_category2: config[item.subcategory_id]?.name || null,
-    company_id: item.user_id || null,
+    // company_name chỉ có giá trị khi doanh nghiệp đã được duyệt, cờ is_company = true khi đăng tin với
+    // vai trò doanh nghiệp (lúc này doanh nghiệp có thể chưa đc duyệt nên company_name k có giá trị).
+    company_id: item.company_name ? item.user_id : null,
     company_name: item.company_name || null,
     salary: item.price_display,
-    location: item.location
+    location: item.location,
+    job_types: config[item.job_types[0]]?.name
   };
 };
 
@@ -43,5 +46,18 @@ export const getDetailListingGA = (detail, categoryConfig) => ({
   company_id: detail.business?.user_id || null,
   company_name: detail.business?.name || null,
   salary: detail.price_display,
-  location: detail.location
+  location: detail.location,
+  job_types: categoryConfig[detail.job_types[0]]?.name
+});
+
+export const getViewJobGA = (detail, categoryConfig) => ({
+  event: 'view_job',
+  post_id: detail.id,
+  post_category: categoryConfig[detail.category_id]?.name,
+  post_category2: categoryConfig[detail.subcategory_id]?.name,
+  company_id: detail.business?.user_id || null,
+  company_name: detail.business?.name || null,
+  salary: detail.price_display,
+  location: detail.location,
+  job_types: categoryConfig[detail.job_types[0]]?.name
 });

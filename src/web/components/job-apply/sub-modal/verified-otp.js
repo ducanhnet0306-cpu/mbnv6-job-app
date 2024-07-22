@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Constant } from 'resources';
 import { device } from 'styles/break-points';
@@ -11,6 +11,7 @@ import { storage } from '@/browser/storage';
 import { userAction } from '@/context/actions/user-action';
 import OTPInput from '@/components/common/otp-input';
 import PropTypes from 'prop-types';
+import ReCaptcha from 'components/common/captcha/google-recaptcha';
 
 const SubModalWrapper = styled.div`
   position: fixed;
@@ -152,8 +153,6 @@ const RenderPhone = ({
   isCandidate,
   counter,
   resetCounter,
-  setTriggerCaptcha,
-  captcha,
   setJobseekerStatus,
   setOpenOTP,
   setVerified,
@@ -168,6 +167,8 @@ const RenderPhone = ({
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
   const [disableButton, setDisableButton] = useState(false);
+
+  const refCaptcha = useRef();
 
   const onLoginSuccess = token => {
     storage.setCache(Constant.storageKey.token, token);
@@ -196,6 +197,7 @@ const RenderPhone = ({
   };
 
   const reSendOTP = async () => {
+    const captcha = await refCaptcha.current.execute();
     const res = await otpServices.send({
       captcha,
       phone,
@@ -203,7 +205,6 @@ const RenderPhone = ({
       is_candidate: isCandidate
     });
     if (res.success) {
-      setTriggerCaptcha(true);
       resetCounter(60);
     } else {
       toast.error(res.error.message);
@@ -213,6 +214,7 @@ const RenderPhone = ({
 
   const onVerifyOTP = async data => {
     setDisableButton(true);
+    const captcha = await refCaptcha.current.execute();
     const resp = await otpServices.verify({
       captcha,
       phone,
@@ -222,7 +224,6 @@ const RenderPhone = ({
     if (resp.success) {
       clearErrorsForm('phone');
       setVerified(true);
-      setTriggerCaptcha(true);
       if (self && !self.phone) {
         addPhone(data, resp.data.otp_verify);
       } else {
@@ -257,6 +258,7 @@ const RenderPhone = ({
   };
 
   const registerUserByPhone = async (data, otp_verify) => {
+    const captcha = await refCaptcha.current.execute();
     const resp = await userServices.register({
       captcha,
       phone,
@@ -273,7 +275,6 @@ const RenderPhone = ({
       if (hasOldCV) {
         setJobseekerStatus(Constant.status_cv.old);
       }
-      setTriggerCaptcha(true);
       setValueForm('phone', phone);
       onLoginSuccess(resp.data.access_token);
       // User chưa tồn tại, cần tạo mới mật khẩu.
@@ -337,6 +338,8 @@ const RenderPhone = ({
           >
             Xác thực
           </Button>
+
+          <ReCaptcha ref={refCaptcha} />
         </form>
       </ValidateContent>
     </SubModalContent>

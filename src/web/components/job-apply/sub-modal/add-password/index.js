@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
@@ -25,8 +25,9 @@ export const AddPasswordModal = ({ setActive, data, dispatch }) => {
     }
   } = useAppContext();
 
-  const [captchaPassword, setCaptchaPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
+  const refCaptcha = useRef();
 
   const {
     register,
@@ -47,6 +48,7 @@ export const AddPasswordModal = ({ setActive, data, dispatch }) => {
   };
 
   const onSubmit = async data => {
+    const captcha = await refCaptcha.current.execute();
     const resetPassResp = await userServices.resetPassword({ ...data });
 
     if (resetPassResp.success) {
@@ -54,7 +56,7 @@ export const AddPasswordModal = ({ setActive, data, dispatch }) => {
       const loginResp = await userServices.login({
         phone: data.phone,
         password: data.password,
-        captcha: captchaPassword
+        captcha
       });
       if (loginResp.data.access_token) {
         toast.success(loginResp.data.message);
@@ -118,10 +120,7 @@ export const AddPasswordModal = ({ setActive, data, dispatch }) => {
               </p>
             </div>
 
-            <ReCaptcha
-              onResolved={token => setCaptchaPassword(token)}
-              executeOnLoad={true}
-            />
+            <ReCaptcha ref={refCaptcha} />
           </form>
         </RegisterPasswordContent>
       }
