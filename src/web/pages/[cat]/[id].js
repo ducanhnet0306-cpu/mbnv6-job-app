@@ -78,6 +78,60 @@ const Detail = props => {
     setOpenTooltip(false);
   });
 
+  const jobPostingSchema = {
+    '@context': 'http://schema.org',
+    '@type': 'JobPosting',
+    title: detail.title,
+    description: detail.body,
+    datePosted: detail.publish_at,
+    validThrough: detail.job_submission_expired,
+    applicantLocationRequirements: {
+      '@type': 'Country',
+      name: 'Viet Nam'
+    },
+    employmentType: detail.job_contract_type_name,
+    hiringOrganization: {
+      '@type': 'Organization',
+      name: detail.job_company_name
+      // "sameAs" : "https://muaban.net/",
+      // "logo" : "https://muaban.net/images/logo.png"
+    },
+    baseSalary: {
+      '@type': 'MonetaryAmount',
+      currency: 'VND',
+      value: {
+        '@type': 'QuantitativeValue',
+        minValue: detail.job_min_salary,
+        maxValue: detail.job_max_salary,
+        value: detail.price,
+        unitText: detail.job_salary_type_name
+      }
+    },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: detail.address,
+        addressLocality: detail.location,
+        addressRegion: detail.address_region,
+        postalCode: detail.postal_code,
+        addressCountry: 'VN'
+      }
+    },
+    educationRequirements: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: detail.job_education_name
+    },
+    experienceInPlaceOfEducation: true
+  };
+
+  if (detail.job_has_experience) {
+    jobPostingSchema.experienceRequirements = {
+      '@type': 'OccupationalExperienceRequirements',
+      monthsOfExperience: detail.job_experience_name
+    };
+  }
+
   return (
     <>
       <Meta
@@ -94,56 +148,7 @@ const Detail = props => {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'http://schema.org',
-              '@type': 'JobPosting',
-              title: detail.title,
-              description: detail.body,
-              datePosted: detail.publish_at,
-              validThrough: detail.job_submission_expired,
-              applicantLocationRequirements: {
-                '@type': 'Country',
-                name: 'Viet Nam'
-              },
-              employmentType: detail.job_contract_type_name,
-              hiringOrganization: {
-                '@type': 'Organization',
-                name: detail.business?.name
-                // "sameAs" : "https://muaban.net/",
-                // "logo" : "https://muaban.net/images/logo.png"
-              },
-              baseSalary: {
-                '@type': 'MonetaryAmount',
-                currency: 'VND',
-                value: {
-                  '@type': 'QuantitativeValue',
-                  minValue: detail.job_min_salary,
-                  maxValue: detail.job_max_salary,
-                  value: detail.price,
-                  unitText: detail.job_salary_type_name
-                }
-              },
-              jobLocation: {
-                '@type': 'Place',
-                address: {
-                  '@type': 'PostalAddress',
-                  streetAddress: detail.address,
-                  addressLocality: detail.location,
-                  addressRegion: detail.address_region,
-                  postalCode: detail.postal_code,
-                  addressCountry: 'VN'
-                }
-              },
-              educationRequirements: {
-                '@type': 'EducationalOccupationalCredential',
-                credentialCategory: detail.job_education_name
-              },
-              experienceRequirements: {
-                '@type': 'OccupationalExperienceRequirements',
-                monthsOfExperience: detail.job_experience_name
-              },
-              experienceInPlaceOfEducation: true
-            })
+            __html: JSON.stringify(jobPostingSchema)
           }}
         />
       )}
