@@ -299,7 +299,7 @@ const EmptyDescription = styled.div`
   height: 74px;
   margin-bottom: 10px;
 
-  h2 {
+  .empty {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
@@ -337,7 +337,7 @@ const NeedAuthorized = ({ description }) => {
         <img alt="noti" src="/images/inbox/empty.png" />
         <EmptyDescription>
           <div>
-            <h2>Chưa có thông báo mới.</h2>
+            <div className="empty">Chưa có thông báo mới.</div>
             <p>{description}</p>
           </div>
         </EmptyDescription>
@@ -355,7 +355,7 @@ const Emtpy = () => (
       <img alt="noti" src="/images/inbox/empty.png" />
       <EmptyDescription>
         <div>
-          <h2>Chưa có thông báo mới</h2>
+          <div className="empty">Chưa có thông báo mới</div>
         </div>
       </EmptyDescription>
     </EmptyContent>
