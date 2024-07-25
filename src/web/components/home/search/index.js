@@ -149,7 +149,85 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   return (
     <div>
       <HomeSearchWrapper cover={cover} coverMobile={cover}>
-        <HomeSearchContent className="pc-only">
+        {!isMobile && (
+          <HomeSearchContent>
+            <TitleHome>
+              <h1 className="sub-title">
+                Việc tìm đúng người <br />
+                <span className="title">Người tìm đúng việc</span>
+              </h1>
+            </TitleHome>
+            <FilterWrapper>
+              <ComboInput>
+                <InputWrapper>
+                  <img
+                    src="/icons/search-blue.svg"
+                    width={20}
+                    height={20}
+                    alt="search-icon"
+                  />
+                  <Input
+                    placeholder="Nhập tên công việc, công ty..."
+                    value={input}
+                    onChange={e => handleChangeInput(e)}
+                    onFocus={onFocusInput}
+                    onBlur={onBlur}
+                  />
+
+                  {check && (
+                    <>
+                      <SearchDetail
+                        setValueInput={setInput}
+                        historyListSearch={history}
+                        keyListSearch={listKeyword}
+                        popularSearch={popularSearch}
+                        setCheck={setCheck}
+                        isHaveInput={isHaveInput}
+                        isListing={false}
+                        selectFindingItem={handleSearch}
+                        setActive={() => {}}
+                      />
+                    </>
+                  )}
+                </InputWrapper>
+
+                <InputWrapper>
+                  <Location
+                    citiesConfig={citiesConfig}
+                    setCityId={setCityId}
+                    setDistrictId={setDistrictId}
+                  />
+                </InputWrapper>
+
+                <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
+              </ComboInput>
+
+              <Popular>
+                <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
+
+                {popularItem.length > 0 && (
+                  <PopularWrapper>
+                    <Slider {...slideSettings}>
+                      {popularItem.map((item, index) => (
+                        <ItemPopularWrapper
+                          key={index}
+                          onClick={() => router.push(item.url)}
+                        >
+                          <img src="/icons/dash-icon.svg" alt="" />
+                          <ItemPopular>{item.name}</ItemPopular>
+                        </ItemPopularWrapper>
+                      ))}
+                    </Slider>
+                  </PopularWrapper>
+                )}
+              </Popular>
+            </FilterWrapper>
+          </HomeSearchContent>
+        )}
+      </HomeSearchWrapper>
+
+      {isMobile && (
+        <HomeSearchContent>
           <TitleHome>
             <h1 className="sub-title">
               Việc tìm đúng người <br />
@@ -222,79 +300,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
             </Popular>
           </FilterWrapper>
         </HomeSearchContent>
-      </HomeSearchWrapper>
-
-      <HomeSearchContent className="mobile-only">
-        <TitleHome>
-          <h1 className="sub-title">Việc tìm đúng người</h1>
-          <h1 className="title">Người tìm đúng việc</h1>
-        </TitleHome>
-        <FilterWrapper>
-          <ComboInput>
-            <InputWrapper>
-              <img
-                src="/icons/search-blue.svg"
-                width={20}
-                height={20}
-                alt="search-icon"
-              />
-              <Input
-                placeholder="Nhập tên công việc, công ty..."
-                value={input}
-                onChange={e => handleChangeInput(e)}
-                onFocus={onFocusInput}
-                onBlur={onBlur}
-              />
-
-              {check && (
-                <>
-                  <SearchDetail
-                    setValueInput={setInput}
-                    historyListSearch={history}
-                    keyListSearch={listKeyword}
-                    popularSearch={popularSearch}
-                    setCheck={setCheck}
-                    isHaveInput={isHaveInput}
-                    isListing={false}
-                    selectFindingItem={handleSearch}
-                    setActive={() => {}}
-                  />
-                </>
-              )}
-            </InputWrapper>
-
-            <InputWrapper>
-              <Location
-                citiesConfig={citiesConfig}
-                setCityId={setCityId}
-                setDistrictId={setDistrictId}
-              />
-            </InputWrapper>
-
-            <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
-          </ComboInput>
-
-          <Popular>
-            <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
-
-            {popularItem.length > 0 && (
-              <PopularWrapper>
-                <Slider {...slideSettings}>
-                  {popularItem.map((item, index) => (
-                    <ItemPopularWrapper
-                      key={index}
-                      onClick={() => router.push(item.url)}
-                    >
-                      <img src="/icons/dash-icon.svg" alt="" />
-                      <ItemPopular>{item.name}</ItemPopular>
-                    </ItemPopularWrapper>
-                  ))}
-                </Slider>
-              </PopularWrapper>
-            )}
-          </Popular>
-        </FilterWrapper>
-      </HomeSearchContent>
+      )}
     </div>
   );
 };
