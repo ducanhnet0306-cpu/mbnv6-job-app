@@ -22,7 +22,7 @@ const TitleWrapper = styled.div`
   height: 57px;
   padding: 16px;
   border-bottom: 1px solid var(--cement-lighter);
-  h6 {
+  .label {
     font-size: 18px;
     color: var(--cement-darkest);
     font-weight: bold;
@@ -52,7 +52,7 @@ export const ModalHeader = props => {
     <>
       <TitleWrapper>
         <div>{!isAll && <BackButton onClick={onClose} />}</div>
-        {label ? <h6>{label}</h6> : <Logo />}
+        {label ? <div className="label">{label}</div> : <Logo />}
 
         <div>{isAll && <CloseButton onClick={onClose} />}</div>
       </TitleWrapper>
