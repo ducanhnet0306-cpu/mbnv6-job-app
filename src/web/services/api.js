@@ -21,6 +21,7 @@ const messages = {
   badRequest: 'Dữ liệu yêu cầu không hợp lệ'
 };
 
+const generalError = { code: 'error', message: messages.general };
 const callApi = async (path, method, headers, body, isUpload = false) => {
   const url = path.startsWith('https') ? path : `${API_ROOT}${path}`;
   try {
@@ -30,10 +31,12 @@ const callApi = async (path, method, headers, body, isUpload = false) => {
     const resp = await fetch(url, { method, headers, body });
 
     const status = resp.status;
-    let data = await resp.json();
+
+    const responseText = await resp.text();
+    const data = responseText.length > 0 ? JSON.parse(responseText) : null;
 
     let success = false;
-    let error = { code: 'error', message: messages.general };
+    let error = generalError;
 
     if (resp.ok) {
       success = true;
