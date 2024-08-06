@@ -5,7 +5,6 @@ import {
   HomeSearchWrapper,
   FilterWrapper,
   Input,
-  Location,
   SearchButton,
   Sologan,
   InputWrapper,
@@ -21,6 +20,7 @@ import { useAppContext } from '@/context';
 import { getPopularSearchs } from './data';
 import Slider from 'react-slick';
 import SearchDetail from '@/components/layout/type/common/header/header-top/header-search/search-detail';
+import { Location } from './location';
 
 const limit = 5;
 const limitForPopularPC = 10;
@@ -57,22 +57,14 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   } = useAppContext();
 
   const [input, setInput] = useState('');
-  const [isHaveInput, setIsHaveInput] = useState(false);
-  const [check, setCheck] = useState(false);
+  const [focusSearchText, setFocusSearchText] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
-  const [cityId, setCityId] = useState(0);
-  const [districtId, setDistrictId] = useState(0);
+  const [location, setLocation] = useState({ city_id: 0, district_id: 0 });
   const [popularSearch, setPopularSearch] = useState([]);
   const [popularItem, setPopularItem] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   //** Effect */
-  useEffect(() => {
-    if (input) {
-      setIsHaveInput(true);
-    } else {
-      setIsHaveInput(false);
-    }
-  }, [input]);
 
   useEffect(() => {
     const debouncing = setTimeout(() => {
@@ -99,12 +91,12 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
   //** Function */
   const onFocusInput = () => {
-    setCheck(true);
+    setFocusSearchText(true);
   };
 
   const onBlur = () => {
     setTimeout(() => {
-      setCheck(false);
+      setFocusSearchText(false);
     }, 200);
   };
 
@@ -130,10 +122,11 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
     if (item.url && item.url != '') {
       router.push(item.url);
     } else {
+      setLoading(true);
       const res = await filterServices.getFilterValues({
         q: input,
-        city_id: cityId,
-        district_id: districtId
+        city_id: location.city_id,
+        district_id: location.district_id
       });
       if (res.success) {
         let url = res.data.url;
@@ -143,6 +136,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
         router.push(url);
       }
+      setLoading(false);
     }
   };
 
@@ -174,15 +168,15 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                     onBlur={onBlur}
                   />
 
-                  {check && (
+                  {focusSearchText && (
                     <>
                       <SearchDetail
                         setValueInput={setInput}
                         historyListSearch={history}
                         keyListSearch={listKeyword}
                         popularSearch={popularSearch}
-                        setCheck={setCheck}
-                        isHaveInput={isHaveInput}
+                        setCheck={setFocusSearchText}
+                        isHaveInput={input.length > 0}
                         isListing={false}
                         selectFindingItem={handleSearch}
                         setActive={() => {}}
@@ -191,15 +185,15 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                   )}
                 </InputWrapper>
 
-                <InputWrapper>
-                  <Location
-                    citiesConfig={citiesConfig}
-                    setCityId={setCityId}
-                    setDistrictId={setDistrictId}
-                  />
-                </InputWrapper>
+                <Location
+                  citiesConfig={citiesConfig}
+                  value={location}
+                  setValue={setLocation}
+                />
 
-                <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
+                <SearchButton onClick={handleSearch} disabled={loading}>
+                  Tìm ngay
+                </SearchButton>
               </ComboInput>
 
               <Popular>
@@ -251,15 +245,15 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                   onBlur={onBlur}
                 />
 
-                {check && (
+                {focusSearchText && (
                   <>
                     <SearchDetail
                       setValueInput={setInput}
                       historyListSearch={history}
                       keyListSearch={listKeyword}
                       popularSearch={popularSearch}
-                      setCheck={setCheck}
-                      isHaveInput={isHaveInput}
+                      setCheck={setFocusSearchText}
+                      isHaveInput={input.length > 0}
                       isListing={false}
                       selectFindingItem={handleSearch}
                       setActive={() => {}}
@@ -268,15 +262,15 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                 )}
               </InputWrapper>
 
-              <InputWrapper>
-                <Location
-                  citiesConfig={citiesConfig}
-                  setCityId={setCityId}
-                  setDistrictId={setDistrictId}
-                />
-              </InputWrapper>
+              <Location
+                citiesConfig={citiesConfig}
+                value={location}
+                setValue={setLocation}
+              />
 
-              <SearchButton onClick={handleSearch}>Tìm ngay</SearchButton>
+              <SearchButton onClick={handleSearch} disabled={loading}>
+                Tìm ngay
+              </SearchButton>
             </ComboInput>
 
             <Popular>
