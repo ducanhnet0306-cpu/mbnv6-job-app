@@ -174,8 +174,7 @@ export const Location = ({ citiesConfig, value, setValue }) => {
         const relativeTop =
           scrollElementRect.top - containerRect.top + container.scrollTop;
 
-        container.scrollTop =
-          relativeTop - containerRect.height / 2 + scrollElementRect.height / 2;
+        container.scrollTop = relativeTop;
       }
     }
   };
