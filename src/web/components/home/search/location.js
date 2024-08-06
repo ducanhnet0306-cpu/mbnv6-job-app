@@ -151,14 +151,12 @@ export const Location = ({ citiesConfig, value, setValue }) => {
   }, [citiesConfig]);
 
   useEffect(() => {
-    if (openLocation && openDistrict) {
-      scrollToElement(DISTRICT_PREFIX + value.district_id, districtRef);
-    }
-  }, [openLocation, openDistrict]);
-
-  useEffect(() => {
-    if (openLocation && !openDistrict) {
-      scrollToElement(CITY_PREFIX + value.city_id, cityRef);
+    if (openLocation) {
+      if (openDistrict) {
+        scrollToElement(DISTRICT_PREFIX + value.district_id, districtRef);
+      } else {
+        scrollToElement(CITY_PREFIX + value.city_id, cityRef);
+      }
     }
   }, [openLocation, openDistrict]);
 
