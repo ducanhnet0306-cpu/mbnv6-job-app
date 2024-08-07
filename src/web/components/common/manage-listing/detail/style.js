@@ -744,11 +744,12 @@ export const CandidatesListMobile = ({
       <StatusCandidates
         bgr={status.find(e => e.id === item.status_id)?.bgr}
         onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
+        ref={ref}
       >
         <StatusItem item={status.find(e => e.id === item.status_id)} />
 
         {isOpenStatusOptions && (
-          <StatusListWrapper ref={ref}>
+          <StatusListWrapper>
             {statusArray.map((status, index) => (
               <Fragment key={status.id}>
                 <StatusList
@@ -857,7 +858,7 @@ export const CandidatesListPC = ({
         )}
       </ContractWrapper>
 
-      <StatusWrapper>
+      <StatusWrapper ref={ref}>
         <StatusCandidates
           bgr={status.find(e => e.id === item.status_id)?.bgr}
           onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
@@ -866,7 +867,7 @@ export const CandidatesListPC = ({
         </StatusCandidates>
 
         {isOpenStatusOptions && (
-          <StatusListWrapper ref={ref}>
+          <StatusListWrapper>
             {statusArray.map((status, index) => (
               <Fragment key={status.id}>
                 <StatusList
