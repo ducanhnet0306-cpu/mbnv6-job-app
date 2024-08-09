@@ -66,7 +66,7 @@ export const CreateJobseekerHomeList = styled.div`
 
     ${device.down.md`
       font-size: 13px;
-      line-height: 19.5px
+      line-height: 19.5px;
       width: max-content;
     `}
   }

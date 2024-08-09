@@ -17,6 +17,7 @@ import { device } from '@/styles/break-points';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { Button, ButtonVariant } from '../../form';
 import Table from '../../table';
+import queryString from 'query-string';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -214,6 +215,8 @@ const ButtonsClassified = ({
     }
   } = useAppContext();
 
+  const router = useRouter();
+
   const [showPushClassified, setShowPushClassified] = useState(false);
   const [commands, setCommands] = useState(item.childs);
 
@@ -245,6 +248,11 @@ const ButtonsClassified = ({
       if (setSelectedClassified) {
         setSelectedClassified(classified);
       }
+    } else if (item.code === 'buy') {
+      router.push({
+        pathname: '/purchase-service',
+        hash: queryString.stringify(classified)
+      });
     } else {
       toastUnimplementFeature();
     }

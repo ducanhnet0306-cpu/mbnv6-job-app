@@ -67,12 +67,7 @@ const TopbarUser = ({
           <span className="avatar">
             <img src={avatar} alt="avatar" />
           </span>
-          <img
-            src="/icons/chevron-down.svg"
-            width="20px"
-            height="20px"
-            alt=""
-          />
+          <img src="/icons/chevron-down.svg" width={20} height={20} alt="" />
         </UserMenuItem>
 
         <UserMenuWrapper show={showMenu}>

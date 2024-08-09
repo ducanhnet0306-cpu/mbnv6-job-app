@@ -1,0 +1,63 @@
+import React, { memo } from 'react';
+import {
+  CartWrapper,
+  PurchaseCart,
+  PurchasePayment,
+  PurchasePaymentContent,
+  PurchasePaymentContentWrapper,
+  PurchasePaymentWrapper,
+  TotalPrice
+} from '../style';
+import Image from 'next/image';
+import { Button, ButtonVariant } from '@/components/common/form';
+import { useAppContext } from '@/context';
+
+const PaymentService = ({ onPayment, onClickCart, cart }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+  return (
+    <PurchasePaymentWrapper>
+      <PurchasePaymentContentWrapper>
+        <PurchasePaymentContent>
+          <PurchaseCart onClick={onClickCart}>
+            <CartWrapper>
+              <Image
+                src="/icons/cart-purchase.svg"
+                width={24}
+                height={24}
+                alt=""
+              />
+              <p>{cart.length} sản phẩm</p>
+            </CartWrapper>
+            <Image
+              src="/icons/chevron-down.svg"
+              width={24}
+              height={24}
+              alt=""
+            />
+          </PurchaseCart>
+
+          <PurchasePayment>
+            <TotalPrice>
+              <span>Tổng thanh toán</span>
+              <p>0đ</p>
+            </TotalPrice>
+            <Button
+              style={{ width: isMobile ? 'fit-content' : '160px' }}
+              disabled={cart.length === 0}
+              variant={ButtonVariant.solidGreen}
+              onClick={onPayment}
+            >
+              Thanh toán
+            </Button>
+          </PurchasePayment>
+        </PurchasePaymentContent>
+      </PurchasePaymentContentWrapper>
+    </PurchasePaymentWrapper>
+  );
+};
+
+export default memo(PaymentService);

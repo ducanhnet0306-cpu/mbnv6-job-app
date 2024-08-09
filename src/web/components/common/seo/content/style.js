@@ -119,8 +119,8 @@ export const ButtonMoreWrapper = ({ more, setMore }) => {
           className={more ? '' : 'icon-close'}
           src={'/icons/chevron-down.svg'}
           alt=""
-          width={'12px'}
-          height={'12px'}
+          width={12}
+          height={12}
         />
       </ButtonBlock>
     </ButtonContentWrapper>

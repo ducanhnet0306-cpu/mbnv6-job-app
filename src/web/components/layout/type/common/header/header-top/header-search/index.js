@@ -126,8 +126,8 @@ const HeaderSearch = ({ config, filterValues }) => {
           <img
             src="/icons/search.svg"
             className="search-icon"
-            width="24px"
-            height="24px"
+            width={24}
+            height={24}
             alt="search"
           />
           <input
