@@ -8,7 +8,7 @@ import { AccountNavigator } from '../account/style';
 import queryString from 'query-string';
 import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
-import { AddonService } from './service-detail';
+import { AddonService, CandidateService } from './service-detail';
 
 const BuyService = () => {
   const router = useRouter();
@@ -48,6 +48,8 @@ const BuyService = () => {
 
   const onClickCart = () => {};
 
+  const onShowDetail = type => {};
+
   return (
     <>
       <Meta title="Mua dịch vụ" />
@@ -67,7 +69,7 @@ const BuyService = () => {
           </PurchaseTitle>
         )}
 
-        <ServiceList classified={classified} />
+        <ServiceList classified={classified} onShowDetail={onShowDetail} />
       </PurchaseServiceContainer>
 
       {self?.id === 1015 && (
@@ -76,6 +78,14 @@ const BuyService = () => {
 
       {showDetailService && detailService?.type === 'adons' && (
         <AddonService
+          onClose={() => setShowDetailService(false)}
+          // service={detailService}
+          onAddToCart={onAddToCart}
+        />
+      )}
+
+      {showDetailService && detailService?.type === 'candidate' && (
+        <CandidateService
           onClose={() => setShowDetailService(false)}
           // service={detailService}
           onAddToCart={onAddToCart}

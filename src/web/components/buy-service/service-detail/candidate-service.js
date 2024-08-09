@@ -1,3 +1,3 @@
-export const CandidateService = ({}) => {
-  return <></>;
+export const CandidateService = ({ onAddToCart, onClose }) => {
+  return <>Ninh</>;
 };

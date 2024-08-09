@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const PurchaseDisplayWrapper = styled.div`
@@ -5,6 +6,10 @@ export const PurchaseDisplayWrapper = styled.div`
   flex-direction: column;
   gap: 32px;
   margin-bottom: 32px;
+
+  ${device.down.md`
+      margin-bottom: 8px;
+  `}
 `;
 
 export const ShowDisplay = styled.div`
@@ -15,6 +20,10 @@ export const ShowDisplay = styled.div`
   border-radius: 4px;
   background: #ffffff;
   box-shadow: 0px 1px 8px 0px rgba(0, 0, 0, 0.12);
+
+  ${device.down.md`
+        box-shadow: 0;
+  `}
 `;
 
 export const CheckboxWrapper = styled.div`
@@ -27,6 +36,11 @@ export const CheckboxWrapper = styled.div`
     font-size: 18px;
     font-weight: 700;
     line-height: 27px;
+
+    ${device.down.md`
+      font-size: 14px;
+      line-height: 21px;
+    `}
   }
 `;
 
@@ -39,6 +53,11 @@ export const DisplayInfo = styled.div`
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
   }
 `;
 
@@ -63,7 +82,17 @@ export const Options = styled.div`
   > span {
     font-size: 14px;
     line-height: 21px;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
   }
+
+  ${device.down.md`
+    width: 108px;
+    height: 32px;
+  `}
 `;
 
 export const OptionsDisplayWrapper = styled.div`
@@ -77,6 +106,11 @@ export const OptionsDisplayWrapper = styled.div`
   background: #fff;
   box-shadow: 0px 1px 8px 0px rgba(0, 0, 0, 0.08);
   width: 220px;
+  z-index: 10;
+
+  ${device.down.md`
+    top: 34px;
+  `}
 `;
 
 export const DisplayItem = styled.div`
@@ -141,6 +175,11 @@ export const UnitPriceWrapper = styled.div`
   > span {
     font-size: 14px;
     line-height: 21px;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
   }
 `;
 
@@ -154,6 +193,22 @@ export const UnitPrice = styled.div`
     color: #084ab9;
     font-size: 12px;
     font-weight: 700;
+    line-height: 18px;
+  }
+
+  ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
+`;
+
+export const InfoDisplay = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  > p {
+    font-size: 12px;
     line-height: 18px;
   }
 `;

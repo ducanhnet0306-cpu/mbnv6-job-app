@@ -3,6 +3,7 @@ import {
   CheckboxWrapper,
   DisplayInfo,
   DisplayItem,
+  InfoDisplay,
   Options,
   OptionsDisplayWrapper,
   OptionsWrapper,
@@ -13,6 +14,8 @@ import {
 } from './style';
 import Image from 'next/image';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { numberWithDots } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 const DisplayService = ({
   item,
@@ -27,6 +30,11 @@ const DisplayService = ({
   optionsDisplay
 }) => {
   const ref = useRef();
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [openOptionsDays, setOpenOptionsDays] = useState(false);
 
@@ -98,16 +106,28 @@ const DisplayService = ({
               )}
             </Options>
 
-            <UnitPriceWrapper>
-              <span>Đơn giá:</span>
-              <UnitPrice>
-                1000/<span>ngày</span>
-              </UnitPrice>
-            </UnitPriceWrapper>
+            {!isMobile && (
+              <UnitPriceWrapper>
+                <span>Đơn giá:</span>
+                <UnitPrice>
+                  {numberWithDots(1000)}/<span>ngày</span>
+                </UnitPrice>
+              </UnitPriceWrapper>
+            )}
           </OptionsWrapper>
-          <p>
-            Số ngày hiển thị còn lại: <b>7 ngày</b>
-          </p>
+          <InfoDisplay>
+            <p>
+              Số ngày hiển thị còn lại: <b>7 ngày</b>
+            </p>
+            {isMobile && (
+              <UnitPriceWrapper>
+                <span>Đơn giá:</span>
+                <UnitPrice>
+                  {numberWithDots(1000)}/<span>ngày</span>
+                </UnitPrice>
+              </UnitPriceWrapper>
+            )}
+          </InfoDisplay>
         </DisplayInfo>
       </ShowDisplay>
     </PurchaseDisplayWrapper>

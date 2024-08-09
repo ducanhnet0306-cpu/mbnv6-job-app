@@ -250,7 +250,7 @@ const ButtonsClassified = ({
       }
     } else if (item.code === 'buy') {
       router.push({
-        pathname: '/purchase-service',
+        pathname: '/mua-dich-vu',
         hash: queryString.stringify(classified)
       });
     } else {

@@ -6,10 +6,13 @@ export const PurchaseServiceContainer = styled.div`
   margin: 0 auto;
   position: relative;
   padding: 0;
-  margin-top: 48px;
+  margin-top: 0;
+  margin-bottom: 160px;
 
   ${device.up.lg`
     max-width: 798px;
+    margin-top: 48px;
+      margin-bottom: 120px;
   `};
 `;
 

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import DisplayService from './display-service';
+import ServiceItem from './common-service';
+import { ServiceWrapper } from './style';
 
 const optionsDisplayTest = [
   {
@@ -17,7 +19,38 @@ const optionsDisplayTest = [
   { id: 6, name: '90 ngày', discount: 30 }
 ];
 
-const ServiceList = ({ classified }) => {
+const dataServiceTest = {
+  addOn: [
+    {
+      id: 1,
+      title: 'Tin TopAds',
+      desc: 'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
+      price: 100000,
+      discountPrice: 70000,
+      img: '/images/mua-dich-vu/topads.png'
+    },
+    {
+      id: 2,
+      title: 'Tin Tuyển gấp',
+      desc: 'Tin đăng có màu xanh nổi bật và nhãn Tuyển gấp',
+      price: 100000,
+      discountPrice: 70000,
+      img: '/images/mua-dich-vu/tuyen-gap.png'
+    }
+  ],
+  candidate: [
+    {
+      id: 3,
+      title: 'Lượt mở khóa hồ sơ',
+      desc: 'Mở khóa thông tin liên hệ hồ sơ ứng viên',
+      price: 100000,
+      discountPrice: 20000,
+      img: '/images/mua-dich-vu/candidate.png'
+    }
+  ]
+};
+
+const ServiceList = ({ classified, onShowDetail }) => {
   const [isCheck, setIsCheck] = useState(false);
   const [isHaveCheck, setIsHaveCheck] = useState(false);
   const [valueDisplay, setValueDisplay] = useState(optionsDisplayTest[1]);
@@ -46,6 +79,21 @@ const ServiceList = ({ classified }) => {
       />
 
       {/* Các loại dịch vụ khác (addon, candidate, ...). */}
+      <ServiceWrapper>
+        <ServiceItem
+          title="Gia tăng hiệu quả"
+          items={dataServiceTest.addOn}
+          type="add-on"
+          onShowDetail={onShowDetail}
+        />
+
+        <ServiceItem
+          title="Hồ sơ ứng viên"
+          items={dataServiceTest.candidate}
+          type="candidate"
+          onShowDetail={onShowDetail}
+        />
+      </ServiceWrapper>
     </>
   );
 };
