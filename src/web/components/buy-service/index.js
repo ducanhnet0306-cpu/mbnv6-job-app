@@ -8,18 +8,21 @@ import { AccountNavigator } from '../account/style';
 import queryString from 'query-string';
 import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
+import { AddonService } from './service-detail';
 
 const BuyService = () => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     }
   } = useAppContext();
 
   const [classified, setClassified] = useState({});
-
   const [cart, setCart] = useState([]);
+  const [showDetailService, setShowDetailService] = useState(false);
+  const [detailService, setDetailService] = useState(null);
 
   //---------------Effects-----------------
   useEffect(() => {
@@ -34,8 +37,11 @@ const BuyService = () => {
 
   //---------------Functions-----------------
   const onBack = () => {
-    // mobile về home employer.
-    router.push(Resources.pages.employer);
+    router.push(Resources.pages.manageListing);
+  };
+
+  const onAddToCart = service => {
+    console.log('onAddToCart service', service);
   };
 
   const onPayment = () => {};
@@ -63,6 +69,18 @@ const BuyService = () => {
 
         <ServiceList classified={classified} />
       </PurchaseServiceContainer>
+
+      {self?.id === 1015 && (
+        <button onClick={() => setShowDetailService(true)}>click me</button>
+      )}
+
+      {showDetailService && (
+        <AddonService
+          onClose={() => setShowDetailService(false)}
+          // service={detailService}
+          onAddToCart={onAddToCart}
+        />
+      )}
 
       <CheckoutCard
         onPayment={onPayment}

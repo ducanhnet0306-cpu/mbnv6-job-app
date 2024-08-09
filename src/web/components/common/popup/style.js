@@ -66,12 +66,8 @@ export const ModalDialog = styled.div`
     align-items: center;
   }
 
-  &.dialog-pin-bottom {
-    align-items: center;
-    max-width: 400px;
-  }
-
-  &.dialog-pin-bottom-custom {
+  &.dialog-pin-bottom,
+  &.dialog-pin-bottom-70-percent {
     align-items: center;
     max-width: 400px;
   }
@@ -115,13 +111,15 @@ export const ModalDialog = styled.div`
       max-width: 100vw;
 
       > .modal-content {
-        max-height: 480px;
+        height: 100%;
+        max-height: ${props =>
+          props.marginTop ? `calc(100% - ${props.marginTop})` : '480px'};
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }
     }
 
-    &.dialog-pin-bottom-custom {
+    &.dialog-pin-bottom-70-percent {
       align-items: end;
       margin: 0;
       max-width: 100vw;

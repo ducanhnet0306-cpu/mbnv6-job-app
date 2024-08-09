@@ -560,7 +560,7 @@ export const BuyViewModal = ({
         open
         onClose={onClose}
         scrollBody={false}
-        type={PopupType.pinBottomCustom}
+        type={PopupType.pinBottom70Percent}
         headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
         height={!paymentSuccess && '508px'}

@@ -216,5 +216,9 @@ export const Constant = {
     old: 'old_cv',
     // for create-jobseeker
     old_for_create: 'old_for_create'
+  },
+  addonType: {
+    topads: 7003,
+    urgent: 7004
   }
 };

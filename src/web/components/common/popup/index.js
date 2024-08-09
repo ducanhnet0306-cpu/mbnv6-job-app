@@ -21,7 +21,7 @@ export const PopupType = {
   pinBottom: 'pin_bottom',
   center: 'center',
   subModal: 'sub_modal',
-  pinBottomCustom: 'pin_bottom_custom'
+  pinBottom70Percent: 'pin_bottom_70_percent'
 };
 
 /**
@@ -41,7 +41,8 @@ const Popup = ({
   height,
   zIndex,
   onScrollBody,
-  scrollConfig
+  scrollConfig,
+  pinMarginTop
 }) => {
   const {
     state: {
@@ -95,8 +96,8 @@ const Popup = ({
         className += ' dialog-pin-bottom';
         break;
 
-      case PopupType.pinBottomCustom:
-        className += ' dialog-pin-bottom-custom';
+      case PopupType.pinBottom70Percent:
+        className += ' dialog-pin-bottom-70-percent';
         break;
     }
 
@@ -143,6 +144,7 @@ const Popup = ({
           className={getDialogClass()}
           height={height}
           width={width}
+          marginTop={type === PopupType.pinBottom ? pinMarginTop : null}
         >
           <ModalContent className="modal-content" height={height}>
             {headerConfig && (
@@ -210,7 +212,10 @@ Popup.propTypes = {
   scrollConfig: PropTypes.shape({
     scrollable: PropTypes.bool,
     offset: PropTypes.number
-  })
+  }),
+  /** Giá trị margin-top của popup content khi popup là `pin_bottom`.
+   * Chỉ hoạt động khi `type === pin_bottom`. Ví dụ: `100px` */
+  pinMarginTop: PropTypes.string
 };
 
 Popup.defaultProps = {
