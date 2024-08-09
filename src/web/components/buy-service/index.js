@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { PurchaseServiceContainer, PurchaseTitle } from './style';
 import Meta from '../common/seo/meta';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
 import queryString from 'query-string';
@@ -74,7 +74,7 @@ const BuyService = () => {
         <button onClick={() => setShowDetailService(true)}>click me</button>
       )}
 
-      {showDetailService && (
+      {showDetailService && detailService?.type === 'adons' && (
         <AddonService
           onClose={() => setShowDetailService(false)}
           // service={detailService}
