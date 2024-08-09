@@ -1,13 +1,13 @@
-import PurchaseServiceComponent from '@/components/purchase-service';
+import BuyService from '@/components/buy-service';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 import React from 'react';
 
-const PurchaseService = () => {
-  return <PurchaseServiceComponent />;
+const BuyServicePage = () => {
+  return <BuyService />;
 };
 
-PurchaseService.config = {
+BuyServicePage.config = {
   auth: true,
   layout: Constant.layout.style.employer,
   footer: false,
@@ -35,7 +35,7 @@ PurchaseService.config = {
   isBgr: true
 };
 
-PurchaseService.getInitialProps = async () => {
+BuyServicePage.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
 
   return {
@@ -43,4 +43,4 @@ PurchaseService.getInitialProps = async () => {
   };
 };
 
-export default PurchaseService;
+export default BuyServicePage;

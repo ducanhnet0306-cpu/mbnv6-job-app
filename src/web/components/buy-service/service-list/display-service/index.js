@@ -8,13 +8,13 @@ import {
   OptionsWrapper,
   PurchaseDisplayWrapper,
   ShowDisplay,
+  UnitPrice,
   UnitPriceWrapper
 } from './style';
 import Image from 'next/image';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { UnitPrice } from '../style';
 
-const PurchaseDisplay = ({
+const DisplayService = ({
   item,
   isCheck,
   isHaveCheck,
@@ -114,4 +114,4 @@ const PurchaseDisplay = ({
   );
 };
 
-export default memo(PurchaseDisplay);
+export default memo(DisplayService);

@@ -5,27 +5,11 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
-import PaymentService from './payment';
-import PurchaseDisplay from './purchase-display';
 import queryString from 'query-string';
+import ServiceList from './service-list';
+import CheckoutCard from './checkout-card';
 
-const optionsDisplayTest = [
-  {
-    id: 1,
-    name: 'Tin miễn phí (30 ngày)',
-    discount: 0,
-    max_limit: 1,
-    used: 0,
-    is_free: true
-  },
-  { id: 2, name: '10 ngày', discount: 30 },
-  { id: 3, name: '15 ngày', discount: 30 },
-  { id: 4, name: '30 ngày', discount: 30 },
-  { id: 5, name: '60 ngày', discount: 30 },
-  { id: 6, name: '90 ngày', discount: 30 }
-];
-
-const PurchaseServiceComponent = () => {
+const BuyService = () => {
   const router = useRouter();
   const {
     state: {
@@ -34,10 +18,8 @@ const PurchaseServiceComponent = () => {
   } = useAppContext();
 
   const [classified, setClassified] = useState({});
-  const [isCheck, setIsCheck] = useState(false);
-  const [isHaveCheck, setIsHaveCheck] = useState(false);
+
   const [cart, setCart] = useState([]);
-  const [valueDisplay, setValueDisplay] = useState(optionsDisplayTest[1]);
 
   //---------------Effects-----------------
   useEffect(() => {
@@ -49,6 +31,7 @@ const PurchaseServiceComponent = () => {
       setClassified(classifiedFromHash);
     }
   }, [location.hash]);
+
   //---------------Functions-----------------
   const onBack = () => {
     // mobile về home employer.
@@ -59,13 +42,6 @@ const PurchaseServiceComponent = () => {
 
   const onClickCart = () => {};
 
-  const onChangeOption = item => {};
-
-  const onAddToCart = type => {};
-
-  const onChangeCheck = () => {
-    setIsCheck(!isCheck);
-  };
   return (
     <>
       <Meta title="Mua dịch vụ" />
@@ -85,22 +61,10 @@ const PurchaseServiceComponent = () => {
           </PurchaseTitle>
         )}
 
-        {/** Chọn mua dịch vụ hiển thị */}
-        <PurchaseDisplay
-          onChangeOption={onChangeOption}
-          onAddToCart={onAddToCart}
-          onChangeCheck={onChangeCheck}
-          classified={classified}
-          isCheck={isCheck}
-          isHaveCheck={isHaveCheck}
-          valueDisplay={valueDisplay}
-          setValueDisplay={setValueDisplay}
-          optionsDisplay={optionsDisplayTest}
-        />
+        <ServiceList classified={classified} />
       </PurchaseServiceContainer>
 
-      {/** Thanh toán dịch vụ */}
-      <PaymentService
+      <CheckoutCard
         onPayment={onPayment}
         onClickCart={onClickCart}
         cart={cart}
@@ -109,4 +73,4 @@ const PurchaseServiceComponent = () => {
   );
 };
 
-export default PurchaseServiceComponent;
+export default BuyService;

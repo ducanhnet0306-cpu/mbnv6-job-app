@@ -7,12 +7,12 @@ import {
   PurchasePaymentContentWrapper,
   PurchasePaymentWrapper,
   TotalPrice
-} from '../style';
+} from './style';
 import Image from 'next/image';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useAppContext } from '@/context';
 
-const PaymentService = ({ onPayment, onClickCart, cart }) => {
+const CheckoutCard = ({ onPayment, onClickCart, cart }) => {
   const {
     state: {
       common: { isMobile }
@@ -60,4 +60,4 @@ const PaymentService = ({ onPayment, onClickCart, cart }) => {
   );
 };
 
-export default memo(PaymentService);
+export default memo(CheckoutCard);

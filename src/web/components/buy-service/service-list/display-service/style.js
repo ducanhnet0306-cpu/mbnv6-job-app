@@ -143,3 +143,17 @@ export const UnitPriceWrapper = styled.div`
     line-height: 21px;
   }
 `;
+
+export const UnitPrice = styled.div`
+  color: #084ab9;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+
+  > span {
+    color: #084ab9;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+`;
