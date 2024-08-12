@@ -241,6 +241,23 @@ const SolidDarkerButton = styled(StyledButton)`
   color: #fff;
 `;
 
+const OutlineDarkerButton = styled(StyledButton)`
+  background-color: var(--state-white);
+  color: #02296a;
+  border: solid 1px #02296a;
+  &:hover {
+    background-color: var(--cement-lightest);
+  }
+  &:disabled {
+    background-color: var(--cement-lighter) !important;
+    border: none;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
+`;
+
 export const ButtonVariant = {
   default: 'default',
   outline: 'outline',
@@ -252,7 +269,8 @@ export const ButtonVariant = {
   outlineGray: 'outlineGray',
   rounded: 'rounded',
   blueRounded: 'blueRounded',
-  solidDarker: 'solidDarker'
+  solidDarker: 'solidDarker',
+  outlineDarker: 'outlineDarker'
 };
 
 const Buttons = {
@@ -266,7 +284,8 @@ const Buttons = {
   [ButtonVariant.outlineGray]: OutlineGrayButton,
   [ButtonVariant.rounded]: RoundedButton,
   [ButtonVariant.blueRounded]: BlueRoundedButton,
-  [ButtonVariant.solidDarker]: SolidDarkerButton
+  [ButtonVariant.solidDarker]: SolidDarkerButton,
+  [ButtonVariant.outlineDarker]: OutlineDarkerButton
 };
 
 export const Button = props => {

@@ -84,14 +84,14 @@ const ServiceList = ({ classified, onShowDetail }) => {
           title="Gia tăng hiệu quả"
           items={dataServiceTest.addOn}
           type="add-on"
-          onShowDetail={onShowDetail}
+          onShowDetail={() => onShowDetail('addons')}
         />
 
         <ServiceItem
           title="Hồ sơ ứng viên"
           items={dataServiceTest.candidate}
           type="candidate"
-          onShowDetail={onShowDetail}
+          onShowDetail={() => onShowDetail('candidate')}
         />
       </ServiceWrapper>
     </>

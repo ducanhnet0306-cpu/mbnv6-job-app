@@ -118,7 +118,7 @@ const PriceItemWrapper = styled.div`
   }
 `;
 
-const PriceItem = ({ item, active, onSelect }) => (
+export const PriceItem = ({ item, active, onSelect }) => (
   <PriceItemWrapper
     active={active}
     onClick={() => onSelect(item.quantity_from)}

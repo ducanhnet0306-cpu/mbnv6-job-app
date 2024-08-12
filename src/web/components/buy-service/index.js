@@ -9,6 +9,8 @@ import queryString from 'query-string';
 import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
 import { AddonService, CandidateService } from './service-detail';
+import PaymentSuccess from './payment-success';
+import ExitPage from './exit-page';
 
 const BuyService = () => {
   const router = useRouter();
@@ -48,7 +50,14 @@ const BuyService = () => {
 
   const onClickCart = () => {};
 
-  const onShowDetail = type => {};
+  const onShowDetail = type => {
+    setShowDetailService(true);
+    setDetailService({ ...detailService, type: type });
+  };
+
+  // if (true) {
+  //   return <PaymentSuccess invoice_id={600000} />;
+  // }
 
   return (
     <>
@@ -87,7 +96,6 @@ const BuyService = () => {
       {showDetailService && detailService?.type === 'candidate' && (
         <CandidateService
           onClose={() => setShowDetailService(false)}
-          // service={detailService}
           onAddToCart={onAddToCart}
         />
       )}

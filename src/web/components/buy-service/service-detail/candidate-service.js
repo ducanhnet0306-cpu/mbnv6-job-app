@@ -1,3 +1,230 @@
+import { Button, ButtonVariant, InputError } from '@/components/common/form';
+import Popup, { PopupType } from '@/components/common/popup';
+import { useAppContext } from '@/context';
+import { useEffect, useState } from 'react';
+import {
+  Banner,
+  DecreaseButton,
+  IncreaseButton,
+  InputWrapper,
+  MoreOption,
+  PriceItemWrapper,
+  PriceListWrapper,
+  ServiceDescription,
+  ServiceWrapper
+} from './style';
+import Image from 'next/image';
+import { jobServices } from '@/services';
+import { numberOnly, numberWithDots } from '@/utils/common';
+
 export const CandidateService = ({ onAddToCart, onClose }) => {
-  return <>Ninh</>;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+  const [selectedItem, setSelectedItem] = useState();
+  // displayServices là danh sách service có khuyến mãi.
+  const [displayServices, setDisplayServices] = useState([]);
+  const [minQuantity, setMinQuantity] = useState(1);
+  const [services, setServices] = useState([]);
+  const [result, setResult] = useState({ totalPrice: 0, price: 0 });
+  const [quantity, setQuantity] = useState(5);
+  const [error, setError] = useState('');
+
+  //------------------------Effects------------------------
+  useEffect(() => {
+    getJobServices();
+  }, []);
+
+  useEffect(() => {
+    if (services.length > 0) {
+      calculatePrice(quantity);
+    }
+  }, [services, quantity]);
+
+  useEffect(() => {
+    if (displayServices) {
+      setSelectedItem(displayServices[0]);
+    }
+  }, [displayServices]);
+
+  //------------------------Functions----------------------
+  const getJobServices = async () => {
+    const resp = await jobServices.getJobServices();
+    if (resp.success) {
+      // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
+      // cần điều chỉnh chỗ này.
+      const minService = resp.data[0];
+      if (minService) {
+        setMinQuantity(minService.quantity_from);
+      }
+      setServices(resp.data);
+      setDisplayServices(resp.data.filter(s => s.discount > 0));
+    }
+  };
+
+  const onQuantityChange = (quantity, item) => {
+    if (quantity >= minQuantity) {
+      setError('');
+    }
+
+    setQuantity(quantity);
+    setSelectedItem({ ...item });
+  };
+
+  const calculatePrice = quantity => {
+    const service = services.find(
+      service =>
+        service.quantity_from <= quantity && quantity <= service.quantity_to
+    );
+    if (service) {
+      const totalPrice = quantity * service.final_amount;
+      setResult({ totalPrice, price: service.final_amount });
+    } else {
+      setResult({ totalPrice: 0, price: 0 });
+    }
+  };
+
+  const validQuantity = () => {
+    if (quantity < minQuantity) {
+      setError(`Lượt mua phải lớn hơn hoặc bằng ${minQuantity}`);
+      return false;
+    }
+
+    setError('');
+    return true;
+  };
+
+  const onClickValid = item => {
+    if (validQuantity()) {
+      onAddToCart(item);
+    }
+  };
+
+  const getServiceActive = service => service.quantity_from === +quantity;
+
+  const onInputChange = e => onQuantityChange(+numberOnly(e.target.value));
+
+  const PriceItem = ({ item, active, onSelect }) => (
+    <PriceItemWrapper
+      active={active}
+      onClick={() => onSelect(item.quantity_from, item)}
+    >
+      <div className="detail">
+        <div className="quantity">{`${item.quantity_from} Lượt`}</div>
+        <div className="discount-price">{`${numberWithDots(
+          item.final_amount
+        )} đ/Lượt`}</div>
+        <div className="price">{`${numberWithDots(item.amount)} đ/lượt`}</div>
+      </div>
+      <div className="discount">
+        {item.discount > 0 && `- ${item.discount}%`}
+      </div>
+    </PriceItemWrapper>
+  );
+
+  const footer = (
+    <Button
+      type="submit"
+      variant={ButtonVariant.solidDarker}
+      onClick={() => onClickValid(selectedItem)}
+    >
+      Thêm vào giỏ hàng
+    </Button>
+  );
+
+  const body = (
+    <ServiceWrapper>
+      <Banner>
+        <img
+          src={
+            isMobile
+              ? '/images/buy-service/service-detail-candidate-mobile.png'
+              : '/images/buy-service/service-detail-candidate.png'
+          }
+          alt=""
+        />
+      </Banner>
+
+      <ServiceDescription>
+        <p>Mở khóa hồ sơ cần có lượt xem</p>
+        <p>
+          Hồ sơ đã mua sẽ hiển thị trong <b>Quản lý ứng viên</b> 30 ngày
+        </p>
+      </ServiceDescription>
+
+      <PriceListWrapper>
+        <div className="price-list">
+          {displayServices.map(service => (
+            <PriceItem
+              key={service.id}
+              item={service}
+              active={getServiceActive(service)}
+              onSelect={onQuantityChange}
+            />
+          ))}
+        </div>
+      </PriceListWrapper>
+
+      <MoreOption>
+        <span>Hoặc chọn số lượt mua khác:</span>
+      </MoreOption>
+
+      <InputWrapper>
+        <div>
+          <div className="input">
+            <DecreaseButton
+              type="button"
+              disabled={quantity <= minQuantity}
+              onClick={() => onQuantityChange(quantity - 1)}
+            />
+
+            <input
+              type="text"
+              value={quantity}
+              onChange={onInputChange}
+              maxLength={4}
+            />
+
+            <IncreaseButton
+              type="button"
+              onClick={() => onQuantityChange(quantity + 1)}
+            />
+          </div>
+
+          {error && <InputError>{error}</InputError>}
+        </div>
+
+        <div className="result">
+          <span className="total">
+            Giá: {numberWithDots(result.totalPrice)} VNĐ
+          </span>
+          <span className="price">{`( Đơn giá: ${numberWithDots(
+            result.price
+          )}VNĐ/ lượt )`}</span>
+        </div>
+      </InputWrapper>
+    </ServiceWrapper>
+  );
+
+  return (
+    <Popup
+      open
+      scrollBody
+      width="480px"
+      onClose={onClose}
+      type={isMobile ? PopupType.pinBottom : PopupType.center}
+      pinMarginTop="50px"
+      closeWhenClickOutside={false}
+      headerConfig={{ title: 'Chọn chi tiết' }}
+      footer={footer}
+      body={body}
+    />
+  );
+};
+
+CandidateService.defaultProps = {
+  onAddToCart: () => void 0,
+  onClose: () => void 0
 };

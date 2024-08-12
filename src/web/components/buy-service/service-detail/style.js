@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const ServiceWrapper = styled.div`
   padding: 24px 16px;
@@ -13,6 +13,7 @@ export const ServiceWrapper = styled.div`
 `;
 
 export const Banner = styled.div`
+  position: relative;
   display: flex;
   justify-content: center;
 
@@ -45,6 +46,11 @@ export const ServiceDescription = styled.div`
     line-height: 21px;
     text-align: left;
     color: var(--gray60);
+  }
+
+  > p {
+    font-size: 14px;
+    line-height: 21px;
   }
 `;
 
@@ -123,5 +129,138 @@ export const PriceItem = styled.div`
     font-weight: 400;
     line-height: 18px;
     color: #000;
+  }
+`;
+
+export const MoreOption = styled.div`
+  > span {
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+`;
+
+export const InputWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+
+  .input {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    input {
+      width: 64px;
+      height: 31px;
+      padding: 4px 8px;
+      border: solid 1px #dadcdf;
+      border-radius: 4px;
+
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 23px;
+      text-align: center;
+    }
+  }
+
+  .result {
+    display: flex;
+    flex-direction: column;
+
+    .total {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22px;
+      color: #000;
+    }
+
+    .price {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 15px;
+    }
+  }
+`;
+
+const StyledButton = styled.button`
+  width: 28px;
+  height: 28px;
+  border-radius: 40px;
+  border: solid 1px var(--default);
+  background-color: #dcf4fd;
+
+  &:disabled {
+    border-color: #b4cffe;
+    cursor: not-allowed;
+  }
+`;
+
+export const DecreaseButton = styled(StyledButton)`
+  background: url('/icons/minus.svg') center no-repeat;
+
+  &:disabled {
+    background: url('/icons/minus-disabled.svg') center no-repeat;
+  }
+`;
+
+export const IncreaseButton = styled(StyledButton)`
+  background: url('/icons/plus.svg') center no-repeat;
+`;
+
+const priceItemActiveCss = css`
+  background-color: #dcf4fd;
+  border-color: var(--default);
+`;
+
+export const PriceItemWrapper = styled.div`
+  width: calc(50% - 4px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid #b1b3b5;
+  border-radius: 4px;
+  cursor: pointer;
+
+  ${props => props.active && priceItemActiveCss}
+
+  .detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .quantity {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+      color: var(--default);
+    }
+
+    .discount-price {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+      color: #222222;
+    }
+
+    .price {
+      font-size: 10px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 12px;
+      color: #000000;
+      text-decoration: line-through;
+    }
+  }
+
+  .discount {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: #bf1d28;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 12px;
+    color: #fff;
   }
 `;
