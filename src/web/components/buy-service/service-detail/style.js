@@ -78,7 +78,7 @@ export const PriceItem = styled.div`
   padding: 8px 12px;
   border-radius: 4px;
   border: solid 1px #dadcdf;
-  width: 144px;
+  width: calc(100% / 3 - 6px);
 
   &.active {
     border-color: #0b74e5;

@@ -1,11 +1,8 @@
-import React, { memo, useRef, useState } from 'react';
+import React, { memo, useState } from 'react';
 import {
   CheckboxWrapper,
   DisplayInfo,
-  DisplayItem,
   InfoDisplay,
-  Options,
-  OptionsDisplayWrapper,
   OptionsWrapper,
   PurchaseDisplayWrapper,
   ShowDisplay,
@@ -13,9 +10,9 @@ import {
   UnitPriceWrapper
 } from './style';
 import Image from 'next/image';
-import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
+import DisplayDropdown from '../../common/display-dropdown';
 
 const DisplayService = ({
   item,
@@ -29,26 +26,16 @@ const DisplayService = ({
   setValueDisplay,
   optionsDisplay
 }) => {
-  const ref = useRef();
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const [openOptionsDays, setOpenOptionsDays] = useState(false);
-
-  useOnClickOutside(ref, () => {
-    if (openOptionsDays) setOpenOptionsDays(false);
-  });
-
-  const onOpenOptions = () => {
-    setOpenOptionsDays(!openOptionsDays);
-  };
-
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
   };
+
   return (
     <PurchaseDisplayWrapper>
       <ShowDisplay>
@@ -81,30 +68,12 @@ const DisplayService = ({
         <DisplayInfo>
           <p>Số ngày hiển thị:</p>
           <OptionsWrapper>
-            <Options ref={ref} onClick={onOpenOptions}>
-              <span>{valueDisplay.name}</span>
-              <Image
-                src="/icons/chevron-down.svg"
-                width={16}
-                height={16}
-                alt=""
-              />
-
-              {openOptionsDays && (
-                <OptionsDisplayWrapper>
-                  {optionsDisplay.map(option => (
-                    <DisplayItem onClick={() => onChangeOptionsDisplay(option)}>
-                      <span className="display_name">{option.name}</span>
-                      {option.is_free ? (
-                        <span className="used">0/{option.max_limit}</span>
-                      ) : (
-                        <span className="discount">-{option.discount}%</span>
-                      )}
-                    </DisplayItem>
-                  ))}
-                </OptionsDisplayWrapper>
-              )}
-            </Options>
+            <DisplayDropdown
+              onChange={onChangeOptionsDisplay}
+              value={valueDisplay}
+              options={optionsDisplay}
+              style={{ width: '220px', height: '40px' }}
+            />
 
             {!isMobile && (
               <UnitPriceWrapper>

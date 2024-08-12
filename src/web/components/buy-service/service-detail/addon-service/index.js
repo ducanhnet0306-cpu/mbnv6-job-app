@@ -6,11 +6,46 @@ import {
   PriceListWrapper,
   ServiceDescription,
   ServiceWrapper
-} from './style';
+} from '../style';
 import { useState } from 'react';
 import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
+import { BuyDisplayPopup } from './buy-display-popup';
 
-const AddonService = ({ service, onAddToCart, onClose }) => {
+const getRemainingDays = (classified, service_id) => {
+  let days = 0;
+  switch (service_id) {
+    case Constant.addonType.topads:
+      days = classified.remaining_topads_days;
+      break;
+
+    case Constant.addonType.urgent:
+      days = classified.remaining_urgent_days;
+      break;
+  }
+
+  return days;
+};
+
+const optionsDisplayTest = [
+  {
+    id: 1,
+    name: 'Tin miễn phí (30 ngày)',
+    discount: 0,
+    quantity: 30,
+    max_limit: 1,
+    used: 1,
+    is_free: true
+  },
+  { id: 2, quantity: 10, name: '10 ngày' },
+  { id: 3, quantity: 15, name: '15 ngày', discount: 30 },
+  { id: 4, quantity: 30, name: '30 ngày', discount: 30 },
+  { id: 5, quantity: 60, name: '60 ngày', discount: 30 },
+  { id: 6, quantity: 90, name: '90 ngày', discount: 30 }
+];
+
+/** AddonService: hiển thị chung cho dịch vụ addon (TopAds, Tuyển gấp), phân biệt theo service.id. */
+const AddonService = ({ classified, service, onAddToCart, onClose }) => {
   const {
     state: {
       common: { isMobile }
@@ -18,14 +53,25 @@ const AddonService = ({ service, onAddToCart, onClose }) => {
   } = useAppContext();
 
   const [selectedPrice, setSelectedPrice] = useState(service?.prices[0]);
+  const [openBuyDisplay, setOpenBuyDisplay] = useState(false);
+
+  const remainingDisplayDays = getRemainingDays(classified, service.id);
 
   const onSelectPrice = price => setSelectedPrice(price);
+
+  const onPreSave = () => {
+    if (selectedPrice.quantity > remainingDisplayDays) {
+      setOpenBuyDisplay(true);
+    } else {
+      onAddToCart(selectedPrice);
+    }
+  };
 
   const footer = (
     <Button
       type="submit"
       variant={ButtonVariant.solidDarker}
-      onClick={() => onAddToCart(selectedPrice)}
+      onClick={onPreSave}
       disabled={!selectedPrice}
     >
       Thêm vào giỏ hàng
@@ -72,18 +118,29 @@ const AddonService = ({ service, onAddToCart, onClose }) => {
   );
 
   return (
-    <Popup
-      open
-      scrollBody
-      width="480px"
-      onClose={onClose}
-      type={isMobile ? PopupType.pinBottom : PopupType.center}
-      pinMarginTop="94px"
-      closeWhenClickOutside={false}
-      headerConfig={{ title: 'Chọn chi tiết' }}
-      footer={footer}
-      body={body}
-    />
+    <>
+      <Popup
+        open
+        scrollBody
+        width="480px"
+        onClose={onClose}
+        type={isMobile ? PopupType.pinBottom : PopupType.center}
+        pinMarginTop="94px"
+        closeWhenClickOutside={!openBuyDisplay}
+        headerConfig={{ title: 'Chọn chi tiết' }}
+        footer={footer}
+        body={body}
+      />
+
+      {openBuyDisplay && (
+        <BuyDisplayPopup
+          onClose={() => setOpenBuyDisplay(false)}
+          remainingDisplayDays={remainingDisplayDays}
+          selectedPrice={selectedPrice}
+          displayOptions={optionsDisplayTest}
+        />
+      )}
+    </>
   );
 };
 

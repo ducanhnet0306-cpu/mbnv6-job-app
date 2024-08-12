@@ -11,6 +11,8 @@ import CheckoutCard from './checkout-card';
 import { AddonService, CandidateService } from './service-detail';
 import PaymentSuccess from './payment-success';
 import ExitPage from './exit-page';
+import { classifiedServices } from '@/services';
+import { toast } from 'react-toastify';
 
 const BuyService = () => {
   const router = useRouter();
@@ -29,15 +31,32 @@ const BuyService = () => {
   //---------------Effects-----------------
   useEffect(() => {
     if (location.hash) {
-      const classifiedFromHash = queryString.parse(location.hash, {
+      const hash = queryString.parse(location.hash, {
         parseNumbers: true
       });
 
-      setClassified(classifiedFromHash);
+      getClassified(hash.id);
     }
   }, [location.hash]);
 
   //---------------Functions-----------------
+  const getClassified = async id => {
+    if (id > 0) {
+      const resp = await classifiedServices.getDetail({ id });
+      if (resp.success) {
+        //setClassified(resp.data || {});
+        setClassified({
+          id: 123,
+          title: 'Test title',
+          remaining_topads_days: 5,
+          remaining_urgent_days: 7
+        });
+      } else {
+        toast.error(resp.error?.message);
+      }
+    }
+  };
+
   const onBack = () => {
     router.push(Resources.pages.manageListing);
   };
@@ -70,6 +89,17 @@ const BuyService = () => {
         onPrev={onBack}
       />
 
+      {self?.id === 1015 && (
+        <button
+          onClick={() => {
+            setShowDetailService(true);
+            setDetailService({ type: 'adons' });
+          }}
+        >
+          click me
+        </button>
+      )}
+
       <PurchaseServiceContainer>
         {!isMobile && (
           <PurchaseTitle>
@@ -81,14 +111,11 @@ const BuyService = () => {
         <ServiceList classified={classified} onShowDetail={onShowDetail} />
       </PurchaseServiceContainer>
 
-      {self?.id === 1015 && (
-        <button onClick={() => setShowDetailService(true)}>click me</button>
-      )}
-
       {showDetailService && detailService?.type === 'adons' && (
         <AddonService
           onClose={() => setShowDetailService(false)}
           // service={detailService}
+          classified={classified}
           onAddToCart={onAddToCart}
         />
       )}
