@@ -217,8 +217,10 @@ export const Constant = {
     // for create-jobseeker
     old_for_create: 'old_for_create'
   },
-  addonType: {
-    topads: 7003,
-    urgent: 7004
+  serviceIds: {
+    buyCandidate: 7001,
+    display: 7003,
+    topads: 7004,
+    urgent: 7005
   }
 };

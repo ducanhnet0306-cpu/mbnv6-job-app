@@ -43,5 +43,7 @@ export const classifiedServices = {
   addTrackingImpression: p =>
     privateApi(`/listing/v1/classifieds/tracking-impression`, method.post, p),
   addTrackingContact: p =>
-    privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p)
+    privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p),
+  getServiceSetting: p =>
+    privateApi('/listing/v1/classifieds/job-service-setting', method.get)
 };

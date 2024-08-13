@@ -12,15 +12,22 @@ import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { BuyDisplayPopup } from './buy-display-popup';
 
-const getRemainingDays = (classified, service_id) => {
+const getRemainingDays = (cart, classified, service_id) => {
   let days = 0;
+  const displayService = cart.find(
+    item => item.service_id === Constant.serviceIds.display
+  );
+  if (displayService) {
+    days += displayService.quantity;
+  }
+
   switch (service_id) {
-    case Constant.addonType.topads:
-      days = classified.remaining_topads_days;
+    case Constant.serviceIds.topads:
+      days += classified.remaining_topads_days;
       break;
 
-    case Constant.addonType.urgent:
-      days = classified.remaining_urgent_days;
+    case Constant.serviceIds.urgent:
+      days += classified.remaining_urgent_days;
       break;
   }
 
@@ -45,7 +52,14 @@ const optionsDisplayTest = [
 ];
 
 /** AddonService: hiển thị chung cho dịch vụ addon (TopAds, Tuyển gấp), phân biệt theo service.id. */
-const AddonService = ({ classified, service, onAddToCart, onClose }) => {
+const AddonService = ({
+  cart,
+  classified,
+  service,
+  onAddToCart,
+  onClose,
+  serviceSetting
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -55,7 +69,8 @@ const AddonService = ({ classified, service, onAddToCart, onClose }) => {
   const [selectedPrice, setSelectedPrice] = useState(service?.prices[0]);
   const [openBuyDisplay, setOpenBuyDisplay] = useState(false);
 
-  const remainingDisplayDays = getRemainingDays(classified, service.id);
+  const remainingDisplayDays = getRemainingDays(cart, classified, service.id);
+  console.log('remainingDisplayDays :>> ', remainingDisplayDays);
 
   const onSelectPrice = price => setSelectedPrice(price);
 
@@ -63,7 +78,8 @@ const AddonService = ({ classified, service, onAddToCart, onClose }) => {
     if (selectedPrice.quantity > remainingDisplayDays) {
       setOpenBuyDisplay(true);
     } else {
-      onAddToCart(selectedPrice);
+      onAddToCart({ ...selectedPrice, service_id: service.id });
+      onClose();
     }
   };
 
@@ -137,7 +153,8 @@ const AddonService = ({ classified, service, onAddToCart, onClose }) => {
           onClose={() => setOpenBuyDisplay(false)}
           remainingDisplayDays={remainingDisplayDays}
           selectedPrice={selectedPrice}
-          displayOptions={optionsDisplayTest}
+          displayOptions={serviceSetting.display.options}
+          onAddToCart={onAddToCart}
         />
       )}
     </>
@@ -145,23 +162,10 @@ const AddonService = ({ classified, service, onAddToCart, onClose }) => {
 };
 
 AddonService.defaultProps = {
-  service: {
-    id: 7003,
-    name: 'Tin TopAds',
-    description:
-      'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
-    image: '/images/buy-service/service-detail-topads.png',
-    mobile_image: '/images/buy-service/service-detail-topads-mobile.png',
-    prices: [
-      { quantity: 3, description: '270.000đ', discount: 0 },
-      { quantity: 7, description: '300.000đ', discount: 60 },
-      { quantity: 15, description: '400.000đ', discount: 70 },
-      { quantity: 30, description: '500.000đ', discount: 70 },
-      { quantity: 90, description: '600.000đ', discount: 80 }
-    ]
-  },
+  service: {},
   onAddToCart: () => void 0,
-  onClose: () => void 0
+  onClose: () => void 0,
+  cart: {}
 };
 
 export { AddonService };

@@ -12,7 +12,7 @@ import {
 import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
 
-const ServiceItem = ({ items, type, onShowDetail, title }) => {
+const ServiceItem = ({ items, onShowDetail, title }) => {
   const {
     state: {
       common: { isMobile }
@@ -23,29 +23,29 @@ const ServiceItem = ({ items, type, onShowDetail, title }) => {
     <ServiceItemWrapper>
       <span className="title">{title}</span>
 
-      {items.map(item => (
+      {items?.map(item => (
         <ServiceItemContent key={item.id}>
           <div className="image">
-            <Image src={item.img} alt="" fill />
+            <Image src={item.image} alt="" fill />
           </div>
 
           <ServiceItemInfo>
             <div className="info">
-              <span className="info-title">{item.title}</span>
-              <span className="info-content">{item.desc}</span>
+              <span className="info-title">{item.name}</span>
+              <span className="info-content">{item.description}</span>
             </div>
 
             <ServiceItemAction>
               <PriceWrapper>
                 <UnitPrice>
-                  {numberWithDots(item.discountPrice)}/<span>ngày</span>
+                  {numberWithDots(item.price.amount)}/<span>ngày</span>
                 </UnitPrice>
-                <span>{numberWithDots(item.price)}/ngày</span>
+                <span>{numberWithDots(item.price.final_amount)}/ngày</span>
               </PriceWrapper>
 
               <Button
                 variant={ButtonVariant.outline}
-                onClick={() => onShowDetail(type)}
+                onClick={() => onShowDetail(item)}
                 style={{
                   width: '120px',
                   padding: '8px 12px',

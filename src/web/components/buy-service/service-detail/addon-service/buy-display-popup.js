@@ -2,7 +2,8 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import styled from 'styled-components';
 import DisplayDropdown from '../../common/display-dropdown';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
+import { Constant } from '@/resources';
 
 const ContentWrapper = styled.div`
   padding: 16px 12px;
@@ -56,16 +57,30 @@ export const BuyDisplayPopup = ({
   remainingDisplayDays,
   onClose,
   selectedPrice,
-  displayOptions
+  displayOptions,
+  onAddToCart
 }) => {
-  const minValue = remainingDisplayDays + (selectedPrice?.quantity || 0);
+  const minQuantity = Math.abs(
+    remainingDisplayDays - (selectedPrice?.quantity || 0)
+  );
+  console.log('minQuantity :>> ', minQuantity);
   const [selectedOption, setSelectedOption] = useState(
     displayOptions?.find(item =>
       item.is_free
-        ? item.used < item.max_limit && item.quantity >= minValue
-        : item.quantity >= minValue
+        ? item.used < item.max_limit && item.quantity >= minQuantity
+        : item.quantity >= minQuantity
     )
   );
+
+  const onUpdateCart = () => {
+    if (selectedOption) {
+      onAddToCart({
+        ...selectedOption,
+        service_id: Constant.serviceIds.display
+      });
+      onClose();
+    }
+  };
 
   const displayPopupBody = (
     <ContentWrapper>
@@ -86,14 +101,18 @@ export const BuyDisplayPopup = ({
             options={displayOptions}
             onChange={setSelectedOption}
             value={selectedOption}
-            minValue={remainingDisplayDays + (selectedPrice?.quantity || 0)}
+            minValue={minQuantity}
           />
         </div>
       </DropdownWrapper>
 
       <DisplayButtons>
-        <Button variant={ButtonVariant.outlineDarker}>Bỏ qua</Button>
-        <Button variant={ButtonVariant.solidDarker}>Cập nhật giỏ hàng</Button>
+        <Button variant={ButtonVariant.outlineDarker} onClick={onClose}>
+          Bỏ qua
+        </Button>
+        <Button variant={ButtonVariant.solidDarker} onClick={onUpdateCart}>
+          Cập nhật giỏ hàng
+        </Button>
       </DisplayButtons>
     </ContentWrapper>
   );
@@ -105,7 +124,7 @@ export const BuyDisplayPopup = ({
       onClose={onClose}
       type={PopupType.center}
       isSubModal
-      closeWhenClickOutside
+      closeWhenClickOutside={false}
       headerConfig={{ title: 'Không đủ ngày hiển thị' }}
       body={displayPopupBody}
       scrollBody={false}
