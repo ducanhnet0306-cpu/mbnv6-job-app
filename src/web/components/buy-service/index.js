@@ -91,6 +91,19 @@ const BuyService = () => {
     setCart(newCart);
   };
 
+  // Xóa item khỏi cart
+  const onRemoveFromCart = service => {
+    const newCart = [...cart];
+    const existedIndex = cart.findIndex(
+      item => item.service_id === service.service_id
+    );
+
+    if (existedIndex >= 0) {
+      newCart.splice(existedIndex, 1);
+    }
+    setCart(newCart);
+  };
+
   const onOpenPayment = () => {
     setOpenDetailPayment(true);
   };
@@ -137,6 +150,7 @@ const BuyService = () => {
           classified={classified}
           onShowDetail={onShowDetail}
           onAddToCart={onAddToCart}
+          onRemoveFromCart={onRemoveFromCart}
           serviceSettings={serviceSettings}
         />
       </PurchaseServiceContainer>

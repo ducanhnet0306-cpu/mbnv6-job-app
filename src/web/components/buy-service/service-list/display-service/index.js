@@ -18,6 +18,7 @@ const DisplayService = ({
   item,
   classified,
   onAddToCart,
+  onRemoveFromCart,
   config,
   serviceSettings
 }) => {
@@ -30,15 +31,7 @@ const DisplayService = ({
   const [valueDisplay, setValueDisplay] = useState(
     config?.prices.find(item => item.id === config?.defaultValue)
   );
-  const [selectedPrice, setSelectedPrice] = useState(config?.prices[1]);
-
-  // Case Required thì tự động add vào giỏ hàng
-  useEffect(() => {
-    if (config?.required) {
-      onAddToCart({ ...selectedPrice, service_id: config?.id });
-    }
-  }, [config?.required]);
-
+  //--------------------------Effects--------------------------
   useEffect(() => {
     // Set default value.
     if (serviceSettings && !valueDisplay) {
@@ -48,9 +41,24 @@ const DisplayService = ({
     }
   }, [serviceSettings]);
 
+  // Case Required thì tự động add vào giỏ hàng
+  useEffect(() => {
+    if (config?.required) {
+      onAddToCart({ ...valueDisplay, service_id: config?.id });
+    }
+  }, [config?.required]);
+
+  useEffect(() => {
+    if (isCheck) {
+      onAddToCart({ ...valueDisplay, service_id: config?.id });
+    } else {
+      onRemoveFromCart({ service_id: config?.id });
+    }
+  }, [isCheck]);
+
+  //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
-    setSelectedPrice(item);
 
     // Khi đã chọn tick mua dịch vụ hiển thị hoặc required
     // sẽ khi đè vào giỏ hàng

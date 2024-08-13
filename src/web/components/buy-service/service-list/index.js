@@ -7,7 +7,8 @@ const ServiceList = ({
   classified,
   onShowDetail,
   serviceSettings,
-  onAddToCart
+  onAddToCart,
+  onRemoveFromCart
 }) => {
   const displayService = serviceSettings.display;
 
@@ -16,6 +17,7 @@ const ServiceList = ({
       {/* Dịch vụ hiển thị. */}
       <DisplayService
         onAddToCart={onAddToCart}
+        onRemoveFromCart={onRemoveFromCart}
         classified={classified}
         config={displayService}
         serviceSettings={serviceSettings}
