@@ -18,6 +18,7 @@ const ServiceList = ({
         onAddToCart={onAddToCart}
         classified={classified}
         config={displayService}
+        serviceSetting={serviceSetting}
       />
 
       {/* Các loại dịch vụ khác (addon, candidate, ...). */}

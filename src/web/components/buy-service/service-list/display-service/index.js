@@ -14,26 +14,39 @@ import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
 import DisplayDropdown from '../../common/display-dropdown';
 
-const DisplayService = ({ item, classified, onAddToCart, config }) => {
+const DisplayService = ({
+  item,
+  classified,
+  onAddToCart,
+  config,
+  serviceSetting
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-  const { prices, required, defaultValue, id } = config;
-
   const [isCheck, setIsCheck] = useState(false);
   const [valueDisplay, setValueDisplay] = useState(
-    prices.find(item => item.id === defaultValue)
+    config?.prices.find(item => item.id === config?.defaultValue)
   );
-  const [selectedPrice, setSelectedPrice] = useState(prices[1]);
+  const [selectedPrice, setSelectedPrice] = useState(config?.prices[1]);
 
   // Case Required thì tự động add vào giỏ hàng
   useEffect(() => {
-    if (required) {
-      onAddToCart({ ...selectedPrice, service_id: id });
+    if (config?.required) {
+      onAddToCart({ ...selectedPrice, service_id: config?.id });
     }
-  }, [required]);
+  }, [config?.required]);
+
+  useEffect(() => {
+    // Set default value.
+    if (serviceSetting && !valueDisplay) {
+      setValueDisplay(
+        config?.prices?.find(item => item.id === config?.price.id)
+      );
+    }
+  }, [serviceSetting]);
 
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
@@ -41,8 +54,8 @@ const DisplayService = ({ item, classified, onAddToCart, config }) => {
 
     // Khi đã chọn tick mua dịch vụ hiển thị hoặc required
     // sẽ khi đè vào giỏ hàng
-    if (isCheck || required) {
-      onAddToCart({ ...item, service_id: id });
+    if (isCheck || config?.required) {
+      onAddToCart({ ...item, service_id: config?.id });
     }
   };
 
@@ -54,7 +67,7 @@ const DisplayService = ({ item, classified, onAddToCart, config }) => {
     <PurchaseDisplayWrapper>
       <ShowDisplay>
         <CheckboxWrapper onClick={onChangeCheck}>
-          {required ? (
+          {config?.required ? (
             <Image
               src="/icons/checkbox-icon-active-disable.svg"
               width={20}
@@ -85,7 +98,7 @@ const DisplayService = ({ item, classified, onAddToCart, config }) => {
             <DisplayDropdown
               onChange={onChangeOptionsDisplay}
               value={valueDisplay}
-              options={prices}
+              options={config?.prices}
               style={{ width: '220px', height: '40px' }}
             />
 
