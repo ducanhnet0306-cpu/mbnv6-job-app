@@ -12,7 +12,7 @@ import Image from 'next/image';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useAppContext } from '@/context';
 
-const CheckoutCard = ({ onPayment, onClickCart, cart }) => {
+const CheckoutCard = ({ onOpenPayment, onClickCart, cart, coupon }) => {
   const {
     state: {
       common: { isMobile }
@@ -47,9 +47,9 @@ const CheckoutCard = ({ onPayment, onClickCart, cart }) => {
             </TotalPrice>
             <Button
               style={{ width: isMobile ? 'fit-content' : '160px' }}
-              disabled={cart.length === 0}
+              // disabled={cart.length === 0}
               variant={ButtonVariant.solidGreen}
-              onClick={onPayment}
+              onClick={onOpenPayment}
             >
               Thanh toán
             </Button>

@@ -10,9 +10,10 @@ import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
 import { AddonService, CandidateService } from './service-detail';
 import PaymentSuccess from './payment-success';
-import ExitPage from './exit-page';
+import Payment from './payment';
 import { classifiedServices } from '@/services';
 import { toast } from 'react-toastify';
+import PopupCoupon from './common/popup-coupon';
 
 const BuyService = () => {
   const router = useRouter();
@@ -27,6 +28,9 @@ const BuyService = () => {
   const [cart, setCart] = useState([]);
   const [showDetailService, setShowDetailService] = useState(false);
   const [detailService, setDetailService] = useState(null);
+  const [openDetailPayment, setOpenDetailPayment] = useState(false);
+  const [openPopupCoupon, setOpenPopupCoupon] = useState(false);
+  const [coupon, setCoupon] = useState(null);
 
   //---------------Effects-----------------
   useEffect(() => {
@@ -65,6 +69,10 @@ const BuyService = () => {
     console.log('onAddToCart service', service);
   };
 
+  const onOpenPayment = () => {
+    setOpenDetailPayment(true);
+  };
+
   const onPayment = () => {};
 
   const onClickCart = () => {};
@@ -72,6 +80,10 @@ const BuyService = () => {
   const onShowDetail = type => {
     setShowDetailService(true);
     setDetailService({ ...detailService, type: type });
+  };
+
+  const onChangeCoupon = item => {
+    setCoupon(item);
   };
 
   // if (true) {
@@ -111,7 +123,7 @@ const BuyService = () => {
         <ServiceList classified={classified} onShowDetail={onShowDetail} />
       </PurchaseServiceContainer>
 
-      {showDetailService && detailService?.type === 'adons' && (
+      {showDetailService && detailService?.type === 'addons' && (
         <AddonService
           onClose={() => setShowDetailService(false)}
           // service={detailService}
@@ -128,10 +140,27 @@ const BuyService = () => {
       )}
 
       <CheckoutCard
-        onPayment={onPayment}
+        onOpenPayment={onOpenPayment}
         onClickCart={onClickCart}
         cart={cart}
+        coupon={coupon}
       />
+
+      {openDetailPayment && (
+        <Payment
+          // cartItems={cart}
+          onPayment={onPayment}
+          onClose={() => setOpenDetailPayment(false)}
+          onOpenPopupCoupon={() => setOpenPopupCoupon(true)}
+        />
+      )}
+
+      {openPopupCoupon && (
+        <PopupCoupon
+          onChange={onChangeCoupon}
+          onClose={() => setOpenPopupCoupon(false)}
+        />
+      )}
     </>
   );
 };
