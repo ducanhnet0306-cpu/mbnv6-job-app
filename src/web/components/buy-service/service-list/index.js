@@ -1,15 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DisplayService from './display-service';
 import ServiceItem from './common-service';
 import { ServiceWrapper } from './style';
 
 const ServiceList = ({ classified, onShowDetail, serviceSetting }) => {
-  const displayService = serviceSetting.display;
+  const displayService = serviceSetting.display || {};
 
   const [isCheck, setIsCheck] = useState(false);
-  const [valueDisplay, setValueDisplay] = useState(
-    displayService.prices.find(item => item.id === displayService.defaultValue)
-  );
+  const [valueDisplay, setValueDisplay] = useState(null);
+
+  useEffect(() => {
+    // Set default value.
+    if (serviceSetting && !valueDisplay) {
+      setValueDisplay(
+        displayService.prices?.find(item => item.id === displayService.price.id)
+      );
+    }
+  }, [serviceSetting]);
 
   const onChangeOption = item => {};
 
@@ -28,7 +35,7 @@ const ServiceList = ({ classified, onShowDetail, serviceSetting }) => {
         onChangeCheck={onChangeCheck}
         classified={classified}
         isCheck={isCheck}
-        isHaveCheck={displayService.required}
+        isHaveCheck={classified.required_buy_display}
         valueDisplay={valueDisplay}
         setValueDisplay={setValueDisplay}
         optionsDisplay={displayService.prices}
