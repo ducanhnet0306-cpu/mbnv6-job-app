@@ -3,7 +3,7 @@ import { method, privateApi, publicApi } from './api';
 import { getCache } from './cache';
 import { Constant } from '@/resources';
 
-const serviceSetting = {
+const serviceSettings = {
   display: {
     id: Constant.serviceIds.display,
     name: 'Hiển thị tin',
@@ -67,8 +67,7 @@ const serviceSetting = {
       name: 'Tin TopAds',
       description:
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
-      image: '/images/buy-service/service-detail-topads.png',
-      mobile_image: '/images/buy-service/service-detail-topads-mobile.png',
+      image: '/images/buy-service/topads.png',
       price: {
         quantity: 7,
         description: '300.000đ',
@@ -119,8 +118,7 @@ const serviceSetting = {
       name: 'Tin Tuyển gấp',
       description:
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
-      image: '/images/buy-service/service-detail-topads.png',
-      mobile_image: '/images/buy-service/service-detail-topads-mobile.png',
+      image: '/images/buy-service/urgent.png',
       price: {
         quantity: 7,
         description: '300.000đ',
@@ -172,8 +170,7 @@ const serviceSetting = {
       id: Constant.serviceIds.buyCandidate,
       name: 'Lượt xem hồ sơ',
       description: 'Mở khoá thông tin liên hệ hồ sơ ứng viên',
-      image: '/images/mua-dich-vu/candidate.png',
-      mobile_image: '/images/mua-dich-vu/candidate-mobile.png',
+      image: '/images/buy-service/candidate.png',
       price: {
         id: 124,
         service_id: 7001,
@@ -276,6 +273,6 @@ export const classifiedServices = {
     privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p),
   getServiceSetting: p =>
     //privateApi('/listing/v1/classifieds/job-service-setting', method.get),
-    new Promise(r => r({ success: true, data: serviceSetting })),
+    new Promise(r => r({ success: true, data: serviceSettings })),
   getBuyService: p => new Promise(r => r({ success: true, data: buyService }))
 };

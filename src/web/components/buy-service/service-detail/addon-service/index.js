@@ -41,7 +41,7 @@ const AddonService = ({
   service,
   onAddToCart,
   onClose,
-  serviceSetting
+  serviceSettings
 }) => {
   const {
     state: {
@@ -80,10 +80,7 @@ const AddonService = ({
   const body = (
     <ServiceWrapper>
       <Banner>
-        <img
-          src={isMobile ? service.mobile_image : service.image}
-          alt={service.name}
-        />
+        <img src={service.image} alt={service.name} />
       </Banner>
 
       <ServiceDescription>
@@ -136,7 +133,7 @@ const AddonService = ({
           onClose={() => setOpenBuyDisplay(false)}
           remainingDisplayDays={remainingDisplayDays}
           selectedPrice={selectedPrice}
-          displayOptions={serviceSetting.display.options}
+          displayOptions={serviceSettings.display.prices}
           onAddToCart={onAddToCart}
         />
       )}

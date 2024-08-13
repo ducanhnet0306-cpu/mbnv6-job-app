@@ -250,8 +250,8 @@ const ButtonsClassified = ({
       }
     } else if (item.code === 'buy') {
       router.push({
-        pathname: '/mua-dich-vu',
-        hash: queryString.stringify(classified)
+        pathname: Resources.pages.buyService,
+        hash: queryString.stringify({ id: classified.id })
       });
     } else {
       toastUnimplementFeature();

@@ -36,7 +36,9 @@ const BuyService = () => {
   const [openPopupCoupon, setOpenPopupCoupon] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState({});
   const [showCart, setShowCart] = useState(false);
-  const [serviceSetting, setServiceSetting] = useState({});
+  const [serviceSettings, setServiceSettings] = useState({});
+  // Tất cả loại dịch vụ.
+  const [services, setServices] = useState([]);
 
   //---------------Effects-----------------
   useEffect(() => {
@@ -65,7 +67,9 @@ const BuyService = () => {
   const getServiceSetting = async () => {
     const resp = await classifiedServices.getServiceSetting();
     if (resp.success && resp.data) {
-      setServiceSetting({ ...resp.data });
+      setServiceSettings({ ...resp.data });
+      const { display, addons, candidates } = resp.data;
+      setServices([display, ...addons, candidates]);
     }
   };
 
@@ -132,8 +136,8 @@ const BuyService = () => {
         <ServiceList
           classified={classified}
           onShowDetail={onShowDetail}
-          serviceSetting={serviceSetting}
           onAddToCart={onAddToCart}
+          serviceSettings={serviceSettings}
         />
       </PurchaseServiceContainer>
 
@@ -144,32 +148,18 @@ const BuyService = () => {
           classified={classified}
           onAddToCart={onAddToCart}
           cart={cart}
-          serviceSetting={serviceSetting}
+          serviceSettings={serviceSettings}
         />
       )}
-      {/* 
-      {showDetailService &&
-        (detailService.id === Constant.serviceIds.topads ||
-          detailService.id === Constant.serviceIds.urgent) && (
-          <AddonService
-            onClose={() => setShowDetailService(false)}
-            service={detailService}
-            classified={classified}
-            onAddToCart={onAddToCart}
-            cart={cart}
-            serviceSetting={serviceSetting}
-          />
-        )}
 
-      {showDetailService &&
-        detailService?.id === Constant.serviceIds.candidate && (
-          <CandidateService
-            onClose={() => setShowDetailService(false)}
-            onAddToCart={onAddToCart}
-          />
-        )} */}
-
-      {showCart && <Cart cart={cart} onClose={() => setShowCart(false)} />}
+      {showCart && (
+        <Cart
+          cart={cart}
+          onClose={() => setShowCart(false)}
+          serviceSettings={serviceSettings}
+          services={services}
+        />
+      )}
 
       <CheckoutCard
         onOpenPayment={onOpenPayment}

@@ -41,7 +41,8 @@ export const Resources = {
     chat: p => `/chatroom/join/${p?.user_id || 0}-${p?.classified_id || 0}`,
     employer: '/employer',
     manageListing: '/dashboard/manage-listing',
-    promo: '/promo'
+    promo: '/promo',
+    buyService: '/mua-dich-vu'
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,

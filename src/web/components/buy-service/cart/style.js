@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 import DisplayDropdown from '../common/display-dropdown';
+import { toVND } from '@/utils/common';
+import { Constant } from '@/resources';
 
 export const CartWrapper = styled.div`
   display: flex;
@@ -59,11 +61,21 @@ const ServiceCover = styled.img`
   height: 88px;
 `;
 
+const RemoveIcon = styled.button.attrs({ type: 'button' })`
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background: url('/icons/buy-service/close-icon.svg');
+`;
+
 const ServiceContent = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1;
 
   > .title {
     font-size: 14px;
@@ -71,19 +83,91 @@ const ServiceContent = styled.div`
     line-height: 21px;
     color: #000;
   }
+
+  > .price {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    > .final-price {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 22.5px;
+      color: #000;
+    }
+
+    > .original-price {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 12px;
+      color: #808089;
+      text-decoration: line-through;
+    }
+  }
+`;
+
+const ServiceDropdown = styled.div`
+  border-radius: 4px;
+  border: solid 1px #dadcdf;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
 `;
 
 const DisplayServiceTitle = styled.div`
   width: 138px;
 `;
 
-export const DisplayServiceItem = ({ service }) => {
+export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
   return (
     <ServiceItemWrapper>
       <DisplayServiceTitle>Hiển thị tin</DisplayServiceTitle>
       <ServiceContent>
-        <div>
-          <DisplayDropdown />
+        <RemoveIcon onClick={onRemove} />
+
+        <DisplayDropdown
+          style={{ width: '71px', height: '24px' }}
+          options={serviceSetting.prices}
+          value={price}
+        />
+
+        <div className="price">
+          <span className="final-price">
+            {toVND(price.final_amount * price.quantity)}
+          </span>
+          <span className="original-price">
+            {toVND(price.amount * price.quantity)}
+          </span>
+        </div>
+      </ServiceContent>
+    </ServiceItemWrapper>
+  );
+};
+
+/** addons, candidate. */
+export const OtherService = ({ price, services, onRemove, onUpdate }) => {
+  const service = services.find(item => item.id === price.service_id);
+
+  return (
+    <ServiceItemWrapper>
+      <ServiceCover src={service.image} alt={service.name} />
+
+      <ServiceContent>
+        <RemoveIcon onClick={onRemove} />
+
+        <ServiceDropdown onClick={() => onUpdate(price)}>
+          <span>{price.quantity} ngày</span>
+          <img alt="arrow-down" src="/icons/chevron-down.svg" />
+        </ServiceDropdown>
+
+        <div className="price">
+          <span className="final-price">
+            {toVND(price.final_amount * price.quantity)}
+          </span>
+          <span className="original-price">
+            {toVND(price.amount * price.quantity)}
+          </span>
         </div>
       </ServiceContent>
     </ServiceItemWrapper>

@@ -137,14 +137,7 @@ export const CandidateService = ({ onAddToCart, onClose }) => {
   const body = (
     <ServiceWrapper>
       <Banner>
-        <img
-          src={
-            isMobile
-              ? '/images/buy-service/service-detail-candidate-mobile.png'
-              : '/images/buy-service/service-detail-candidate.png'
-          }
-          alt=""
-        />
+        <img src="/images/buy-service/candidate.png" alt="candidate" />
       </Banner>
 
       <ServiceDescription>

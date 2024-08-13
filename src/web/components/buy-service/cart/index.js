@@ -3,23 +3,31 @@ import { useAppContext } from '@/context';
 import {
   CartWrapper,
   DisplayServiceItem,
+  Divider,
   EmptyCart,
+  OtherService,
   ServiceWrapper
 } from './style';
 import { Constant } from '@/resources';
 
-const Cart = ({ cart, onClose, services }) => {
+const Cart = ({
+  cart,
+  onClose,
+  serviceSettings,
+  services,
+  onOpenServiceDetail
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const displayService = cart.find(
+  const displayPrice = cart.find(
     item => item.service_id === Constant.serviceIds.display
   );
-  const otherServices = cart.filter(
-    item => item.serviceI_id !== Constant.serviceIds.display
+  const otherPrices = cart.filter(
+    item => item.service_id !== Constant.serviceIds.display
   );
 
   const emptyCart = (
@@ -35,7 +43,23 @@ const Cart = ({ cart, onClose, services }) => {
 
   const serviceList = (
     <ServiceWrapper>
-      {displayService && <DisplayServiceItem service={displayService} />}
+      {displayPrice && (
+        <DisplayServiceItem
+          price={displayPrice}
+          serviceSetting={serviceSettings.display}
+        />
+      )}
+
+      {displayPrice && otherPrices.length > 0 && <Divider />}
+
+      {otherPrices.map(price => (
+        <OtherService
+          key={price.id}
+          price={price}
+          services={services}
+          onUpdate={onOpenServiceDetail}
+        />
+      ))}
     </ServiceWrapper>
   );
 

@@ -96,6 +96,8 @@ export const numberWithDots = x => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 
+export const toVND = number => `${numberWithDots(number)}đ`;
+
 export const getListingCover = (item, categoryConfig = {}) => {
   let imgSrc;
   let position = null;

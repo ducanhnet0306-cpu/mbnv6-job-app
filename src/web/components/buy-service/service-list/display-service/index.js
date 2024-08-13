@@ -19,7 +19,7 @@ const DisplayService = ({
   classified,
   onAddToCart,
   config,
-  serviceSetting
+  serviceSettings
 }) => {
   const {
     state: {
@@ -41,12 +41,12 @@ const DisplayService = ({
 
   useEffect(() => {
     // Set default value.
-    if (serviceSetting && !valueDisplay) {
+    if (serviceSettings && !valueDisplay) {
       setValueDisplay(
         config?.prices?.find(item => item.id === config?.price.id)
       );
     }
-  }, [serviceSetting]);
+  }, [serviceSettings]);
 
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);

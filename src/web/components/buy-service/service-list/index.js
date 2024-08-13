@@ -6,10 +6,10 @@ import { ServiceWrapper } from './style';
 const ServiceList = ({
   classified,
   onShowDetail,
-  serviceSetting,
+  serviceSettings,
   onAddToCart
 }) => {
-  const displayService = serviceSetting.display;
+  const displayService = serviceSettings.display;
 
   return (
     <>
@@ -18,20 +18,20 @@ const ServiceList = ({
         onAddToCart={onAddToCart}
         classified={classified}
         config={displayService}
-        serviceSetting={serviceSetting}
+        serviceSettings={serviceSettings}
       />
 
       {/* Các loại dịch vụ khác (addon, candidate, ...). */}
       <ServiceWrapper>
         <ServiceItem
           title="Gia tăng hiệu quả"
-          items={serviceSetting.addons}
+          items={serviceSettings.addons}
           onShowDetail={onShowDetail}
         />
 
         <ServiceItem
           title="Hồ sơ ứng viên"
-          items={serviceSetting.candidates}
+          items={serviceSettings.candidates}
           onShowDetail={onShowDetail}
         />
       </ServiceWrapper>
