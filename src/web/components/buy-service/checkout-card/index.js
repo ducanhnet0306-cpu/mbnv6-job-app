@@ -12,7 +12,7 @@ import Image from 'next/image';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useAppContext } from '@/context';
 
-const CheckoutCard = ({ onOpenPayment, onClickCart, cart, coupon }) => {
+const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
   const {
     state: {
       common: { isMobile }
@@ -58,6 +58,12 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart, coupon }) => {
       </PurchasePaymentContentWrapper>
     </PurchasePaymentWrapper>
   );
+};
+
+CheckoutCard.defaultProps = {
+  cart: [],
+  onClickCart: () => void 0,
+  onOpenPayment: () => void 0
 };
 
 export default memo(CheckoutCard);

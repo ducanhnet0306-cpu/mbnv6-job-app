@@ -1,4 +1,4 @@
-import React, { memo, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import {
   CheckboxWrapper,
   DisplayInfo,
@@ -14,33 +14,47 @@ import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
 import DisplayDropdown from '../../common/display-dropdown';
 
-const DisplayService = ({
-  item,
-  isCheck,
-  isHaveCheck,
-  classified,
-  onChangeOption,
-  onAddToCart,
-  onChangeCheck,
-  valueDisplay,
-  setValueDisplay,
-  optionsDisplay
-}) => {
+const DisplayService = ({ item, classified, onAddToCart, config }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+  const { prices, required, defaultValue, id } = config;
+
+  const [isCheck, setIsCheck] = useState(false);
+  const [valueDisplay, setValueDisplay] = useState(
+    prices.find(item => item.id === defaultValue)
+  );
+  const [selectedPrice, setSelectedPrice] = useState(prices[1]);
+
+  // Case Required thì tự động add vào giỏ hàng
+  useEffect(() => {
+    if (required) {
+      onAddToCart({ ...selectedPrice, service_id: id });
+    }
+  }, [required]);
 
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
+    setSelectedPrice(item);
+
+    // Khi đã chọn tick mua dịch vụ hiển thị hoặc required
+    // sẽ khi đè vào giỏ hàng
+    if (isCheck || required) {
+      onAddToCart({ ...item, service_id: id });
+    }
+  };
+
+  const onChangeCheck = () => {
+    setIsCheck(!isCheck);
   };
 
   return (
     <PurchaseDisplayWrapper>
       <ShowDisplay>
         <CheckboxWrapper onClick={onChangeCheck}>
-          {isHaveCheck ? (
+          {required ? (
             <Image
               src="/icons/checkbox-icon-active-disable.svg"
               width={20}
@@ -71,7 +85,7 @@ const DisplayService = ({
             <DisplayDropdown
               onChange={onChangeOptionsDisplay}
               value={valueDisplay}
-              options={optionsDisplay}
+              options={prices}
               style={{ width: '220px', height: '40px' }}
             />
 

@@ -34,23 +34,6 @@ const getRemainingDays = (cart, classified, service_id) => {
   return days;
 };
 
-const optionsDisplayTest = [
-  {
-    id: 1,
-    name: 'Tin miễn phí (30 ngày)',
-    discount: 0,
-    quantity: 30,
-    max_limit: 1,
-    used: 1,
-    is_free: true
-  },
-  { id: 2, quantity: 10, name: '10 ngày' },
-  { id: 3, quantity: 15, name: '15 ngày', discount: 30 },
-  { id: 4, quantity: 30, name: '30 ngày', discount: 30 },
-  { id: 5, quantity: 60, name: '60 ngày', discount: 30 },
-  { id: 6, quantity: 90, name: '90 ngày', discount: 30 }
-];
-
 /** AddonService: hiển thị chung cho dịch vụ addon (TopAds, Tuyển gấp), phân biệt theo service.id. */
 const AddonService = ({
   cart,

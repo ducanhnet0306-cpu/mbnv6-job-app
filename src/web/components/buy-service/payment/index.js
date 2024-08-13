@@ -7,6 +7,7 @@ import {
   CartPaymentWrapper,
   CouponIcon,
   CouponTitle,
+  CouponWrapper,
   PaymentDetailWrapper,
   PaymentWrapper,
   SelectCoupon,
@@ -17,7 +18,13 @@ import { LineGrey } from '@/components/common/jobseeker/style';
 import Image from 'next/image';
 import { numberWithDots } from '@/utils/common';
 
-const Payment = ({ onPayment, cartItems, onClose, onOpenPopupCoupon }) => {
+const Payment = ({
+  onPayment,
+  cartItems,
+  onClose,
+  onOpenPopupCoupon,
+  selectedCoupon
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -60,13 +67,20 @@ const Payment = ({ onPayment, cartItems, onClose, onOpenPopupCoupon }) => {
         </CouponTitle>
 
         {/** Xử lý thêm trường hợp đã chọn coupon */}
-        <SelectCoupon onClick={onOpenPopupCoupon}>
-          <span className="circle"></span>
-          <span className="title">Chọn mã khuyễn mãi</span>
-          <ArrowLeft>
-            <Image src="/icons/chevron-right-grey.svg" fill alt="" />
-          </ArrowLeft>
-        </SelectCoupon>
+        {Object.keys(selectedCoupon).length > 0 ? (
+          <CouponWrapper onClick={onOpenPopupCoupon}>
+            <Image src="/icons/voucher.svg" fill alt="" />
+            <span className="coupon">{selectedCoupon.code}</span>
+          </CouponWrapper>
+        ) : (
+          <SelectCoupon onClick={onOpenPopupCoupon}>
+            <span className="circle"></span>
+            <span className="title">Chọn mã khuyễn mãi</span>
+            <ArrowLeft>
+              <Image src="/icons/chevron-right-grey.svg" fill alt="" />
+            </ArrowLeft>
+          </SelectCoupon>
+        )}
       </SelectCouponWrapper>
       <LineGrey height="8px" />
 
@@ -119,6 +133,7 @@ Payment.defaultProps = {
     { id: 1, name: 'Tin TopAds', quantity: '7 ngày', price: 180000 },
     { id: 2, name: 'Tin Tuyển gấp', quantity: '7 ngày', price: 200000 }
   ],
+  selectedCoupon: {},
   onPayment: () => void 0,
   onClose: () => void 0,
   onOpenPopupCoupon: () => void 0

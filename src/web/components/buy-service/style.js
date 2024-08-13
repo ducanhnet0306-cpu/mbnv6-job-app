@@ -236,3 +236,20 @@ export const PaymentDetailWrapper = styled.div`
     }
   }
 `;
+
+export const CouponWrapper = styled.div`
+  position: relative;
+  width: 80px;
+  height: 22px;
+  cursor: pointer;
+
+  .coupon {
+    position: absolute;
+    top: 3px;
+    left: 19px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #084ab9;
+  }
+`;

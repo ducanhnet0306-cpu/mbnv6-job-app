@@ -213,6 +213,7 @@ export const CandidateService = ({ onAddToCart, onClose }) => {
       open
       scrollBody
       width="480px"
+      height={!isMobile && '640px'}
       onClose={onClose}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="50px"

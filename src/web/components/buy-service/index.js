@@ -210,7 +210,7 @@ const BuyService = () => {
   const [detailService, setDetailService] = useState(null);
   const [openDetailPayment, setOpenDetailPayment] = useState(false);
   const [openPopupCoupon, setOpenPopupCoupon] = useState(false);
-  const [coupon, setCoupon] = useState(null);
+  const [selectedCoupon, setSelectedCoupon] = useState({});
   const [showCart, setShowCart] = useState(false);
   const [serviceSetting, setServiceSetting] = useState({
     ...serviceSettingTest
@@ -283,7 +283,7 @@ const BuyService = () => {
   };
 
   const onChangeCoupon = item => {
-    setCoupon(item);
+    setSelectedCoupon(item);
   };
 
   // if (true) {
@@ -317,6 +317,7 @@ const BuyService = () => {
           classified={classified}
           onShowDetail={onShowDetail}
           serviceSetting={serviceSetting}
+          onAddToCart={onAddToCart}
         />
       </PurchaseServiceContainer>
 
@@ -358,7 +359,6 @@ const BuyService = () => {
         onOpenPayment={onOpenPayment}
         onClickCart={onClickCart}
         cart={cart}
-        coupon={coupon}
       />
 
       {openDetailPayment && (
@@ -367,6 +367,7 @@ const BuyService = () => {
           onPayment={onPayment}
           onClose={() => setOpenDetailPayment(false)}
           onOpenPopupCoupon={() => setOpenPopupCoupon(true)}
+          selectedCoupon={selectedCoupon}
         />
       )}
 
@@ -374,6 +375,7 @@ const BuyService = () => {
         <PopupCoupon
           onChange={onChangeCoupon}
           onClose={() => setOpenPopupCoupon(false)}
+          selectedCoupon={selectedCoupon}
         />
       )}
     </>

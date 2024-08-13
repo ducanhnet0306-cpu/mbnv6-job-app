@@ -2,7 +2,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import styled from 'styled-components';
 
 const CouponWrapper = styled.div`
@@ -73,36 +73,40 @@ const CouponContent = styled.div`
   }
 `;
 
-const PopupCoupon = ({ onChange, coupons, onClose }) => {
+const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-  const [selectedCoupon, setSelectedCoupon] = useState(null);
+  const [coupon, setCoupon] = useState(selectedCoupon);
 
   const onApplyCoupon = item => {
     if (item) {
       onChange(item);
+    } else {
+      onChange({});
     }
+
+    onClose();
   };
 
   const onSelectCoupon = item => {
-    if (selectedCoupon?.id === item.id) {
-      setSelectedCoupon(null);
+    if (coupon?.id === item.id) {
+      setCoupon(null);
     } else {
       if (!item.is_disabled) {
-        setSelectedCoupon(item);
+        setCoupon(item);
       }
     }
   };
 
-  const getActivated = item => item.id === selectedCoupon?.id;
+  const getActivated = item => item.id === coupon?.id;
 
   const footer = (
     <Button
       variant={ButtonVariant.solidDarker}
-      onClick={() => onApplyCoupon(selectedCoupon)}
+      onClick={() => onApplyCoupon(coupon)}
     >
       Áp dụng
     </Button>
@@ -198,8 +202,9 @@ PopupCoupon.defaultProps = {
       is_disabled: true
     }
   ],
+  selectedCoupon: {},
   onChange: () => void 0,
   onClose: () => void 0
 };
 
-export default PopupCoupon;
+export default memo(PopupCoupon);
