@@ -47,7 +47,7 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
             </TotalPrice>
             <Button
               style={{ width: isMobile ? 'fit-content' : '160px' }}
-              // disabled={cart.length === 0}
+              disabled={cart.length === 0}
               variant={ButtonVariant.solidGreen}
               onClick={onOpenPayment}
             >
