@@ -23,11 +23,11 @@ const getRemainingDays = (cart, classified, service_id) => {
 
   switch (service_id) {
     case Constant.serviceIds.topads:
-      days += classified.remaining_topads_days;
+      days += classified.topads_days;
       break;
 
     case Constant.serviceIds.urgent:
-      days += classified.remaining_urgent_days;
+      days += classified.urgent_days;
       break;
   }
 
