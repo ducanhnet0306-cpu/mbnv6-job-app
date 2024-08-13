@@ -107,13 +107,38 @@ const ServiceContent = styled.div`
 `;
 
 const ServiceDropdown = styled.div`
+  width: 81px;
   border-radius: 4px;
   border: solid 1px #dadcdf;
   display: flex;
   gap: 5px;
   align-items: center;
   cursor: pointer;
+  padding: 0 2px 0 6px;
+
+  > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #212325;
+  }
+
+  > img {
+    width: 16px;
+    height: 16px;
+  }
 `;
+
+const CustomDropdown = ({ value }) => (
+  <ServiceDropdown>
+    <span>{value}</span>
+    <img alt="arrow-down" src="/icons/16/arrow-down.svg" />
+  </ServiceDropdown>
+);
 
 const DisplayServiceTitle = styled.div`
   width: 138px;
@@ -127,9 +152,9 @@ export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
         <RemoveIcon onClick={onRemove} />
 
         <DisplayDropdown
-          style={{ width: '71px', height: '24px' }}
           options={serviceSetting.prices}
           value={price}
+          customDropdown={<CustomDropdown value={`${price.quantity} ngày`} />}
         />
 
         <div className="price">
@@ -149,6 +174,10 @@ export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
 export const OtherService = ({ price, services, onRemove, onUpdate }) => {
   const service = services.find(item => item.id === price.service_id);
 
+  if (!service) {
+    return null;
+  }
+
   return (
     <ServiceItemWrapper>
       <ServiceCover src={service.image} alt={service.name} />
@@ -156,10 +185,9 @@ export const OtherService = ({ price, services, onRemove, onUpdate }) => {
       <ServiceContent>
         <RemoveIcon onClick={onRemove} />
 
-        <ServiceDropdown onClick={() => onUpdate(price)}>
-          <span>{price.quantity} ngày</span>
-          <img alt="arrow-down" src="/icons/chevron-down.svg" />
-        </ServiceDropdown>
+        <div className="title">{service.name}</div>
+
+        <CustomDropdown value={`${price.quantity} ngày`} onClick={onUpdate} />
 
         <div className="price">
           <span className="final-price">

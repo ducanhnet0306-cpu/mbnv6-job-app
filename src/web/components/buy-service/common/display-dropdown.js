@@ -6,33 +6,36 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const Dropdown = styled.div`
   position: relative;
-
-  > .dropdown-value {
-    cursor: pointer;
-    height: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    span.value {
-      font-size: 14px;
-      line-height: 21px;
-
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-
-      ${device.down.md`
-      font-size: 12px;
-      line-height: 18px;
-    `}
-    }
-  }
-
   height: 100%;
+
+  > .wrapper {
+    height: 100%;
+  }
+`;
+
+const DefaultDropdown = styled.div`
   padding: 0 6px;
   border-radius: 4px;
   border: 1px solid #dadcdf;
+  height: 100%;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  span.value {
+    font-size: 14px;
+    line-height: 21px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
+  }
 `;
 
 const DropdownContent = styled.div`
@@ -133,7 +136,14 @@ const Option = styled.div`
     `}
 `;
 
-const DisplayDropdown = ({ style, onChange, value, options, minValue }) => {
+const DisplayDropdown = ({
+  style,
+  onChange,
+  value,
+  options,
+  minValue,
+  customDropdown
+}) => {
   const [open, setOpen] = useState(false);
 
   const ref = useRef(null);
@@ -149,9 +159,20 @@ const DisplayDropdown = ({ style, onChange, value, options, minValue }) => {
 
   return (
     <Dropdown ref={ref} style={style}>
-      <div className="dropdown-value" onClick={() => setOpen(!open)}>
-        <span className="value">{value?.name}</span>
-        <Image src="/icons/chevron-down.svg" width={16} height={16} alt="" />
+      <div className="wrapper" onClick={() => setOpen(!open)}>
+        {customDropdown ? (
+          customDropdown
+        ) : (
+          <DefaultDropdown className="dropdown-value">
+            <span className="value">{value?.name}</span>
+            <Image
+              src="/icons/16/arrow-down.svg"
+              width={16}
+              height={16}
+              alt=""
+            />
+          </DefaultDropdown>
+        )}
       </div>
 
       {open && (
