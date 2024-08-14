@@ -30,7 +30,7 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
                 height={24}
                 alt=""
               />
-              <p>{cart.length} sản phẩm</p>
+              <p>{cart.items.length} sản phẩm</p>
             </CartWrapper>
             <Image
               src="/icons/chevron-down.svg"
@@ -47,7 +47,7 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
             </TotalPrice>
             <Button
               style={{ width: isMobile ? 'fit-content' : '160px' }}
-              disabled={cart.length === 0}
+              disabled={cart.items.length === 0}
               variant={ButtonVariant.solidGreen}
               onClick={onOpenPayment}
             >
@@ -61,7 +61,7 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
 };
 
 CheckoutCard.defaultProps = {
-  cart: [],
+  cart: { items: [] },
   onClickCart: () => void 0,
   onOpenPayment: () => void 0
 };

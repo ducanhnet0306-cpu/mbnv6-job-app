@@ -12,7 +12,7 @@ import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
 import { Constant, Resources } from '@/resources';
-import { bannerServices, categoryServices } from '@/services';
+import { couponServices, categoryServices } from '@/services';
 import Slider from 'react-slick';
 import Link from 'next/link';
 import SlickStyle from '@/styles/slick';
@@ -186,7 +186,7 @@ const ManageListingClassified = ({ filters }) => {
   };
 
   const getBanners = async () => {
-    const resp = await bannerServices.getBannerManageListing();
+    const resp = await couponServices.getBannerManageListing();
 
     if (resp.success) {
       setBanners(resp.data);

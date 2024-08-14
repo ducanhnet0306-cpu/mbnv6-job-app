@@ -2,7 +2,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import Image from 'next/image';
-import React, { memo, useState } from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
 
 const CouponWrapper = styled.div`
@@ -81,13 +81,8 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   } = useAppContext();
   const [coupon, setCoupon] = useState(selectedCoupon);
 
-  const onApplyCoupon = item => {
-    if (item) {
-      onChange(item);
-    } else {
-      onChange({});
-    }
-
+  const onApplyCoupon = () => {
+    onChange(coupon);
     onClose();
   };
 
@@ -104,10 +99,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   const getActivated = item => item.id === coupon?.id;
 
   const footer = (
-    <Button
-      variant={ButtonVariant.solidDarker}
-      onClick={() => onApplyCoupon(coupon)}
-    >
+    <Button variant={ButtonVariant.solidDarker} onClick={() => onApplyCoupon()}>
       Áp dụng
     </Button>
   );
@@ -116,6 +108,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
     <CouponWrapper>
       {coupons.map(coupon => (
         <CouponItem
+          key={coupon.id}
           className={`${coupon.is_disabled ? 'disabled' : ''} ${
             getActivated(coupon) ? 'activated' : ''
           } `}
@@ -132,12 +125,12 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
               )}
             </RadioIcon>
             <span className="code">{coupon.code}</span>
-            <span className="sub-desc">{coupon.sub_desc}</span>
+            <span className="sub-desc">{coupon.amount_display}</span>
           </CouponTitle>
           <CouponContent>
             <ul>
-              {coupon.desc.map(desc => (
-                <li>{desc}</li>
+              {coupon.descriptions?.map(desc => (
+                <li key={desc}>{desc}</li>
               ))}
             </ul>
           </CouponContent>
@@ -155,7 +148,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
       width="400px"
       height={!isMobile && '540px'}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
-      closeWhenClickOutside={false}
+      closeWhenClickOutside
       pinMarginTop="248px"
       headerConfig={{ title: 'Mã khuyến mãi' }}
       footer={footer}
@@ -165,46 +158,10 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
 };
 
 PopupCoupon.defaultProps = {
-  coupons: [
-    {
-      id: 1,
-      code: '2N06T1',
-      desc: ['Áp dụng cho hóa đơn trên 200k', 'Sử dụng đến 31/12/2023'],
-      sub_desc: 'Giảm 59k',
-      is_disabled: false
-    },
-    {
-      id: 2,
-      code: '2N06T2',
-      desc: ['Áp dụng cho dịch vụ Vip1, Vip2', 'Sử dụng đến 31/12/2023'],
-      sub_desc: 'Giảm 59k',
-      is_disabled: true
-    },
-    {
-      id: 3,
-      code: '2N06T2',
-      desc: ['Áp dụng cho dịch vụ Vip1, Vip2', 'Sử dụng đến 31/12/2023'],
-      sub_desc: 'Giảm 59k',
-      is_disabled: true
-    },
-    {
-      id: 4,
-      code: '2N06T2',
-      desc: ['Áp dụng cho dịch vụ Vip1, Vip2', 'Sử dụng đến 31/12/2023'],
-      sub_desc: 'Giảm 59k',
-      is_disabled: true
-    },
-    {
-      id: 5,
-      code: '2N06T2',
-      desc: ['Áp dụng cho dịch vụ Vip1, Vip2', 'Sử dụng đến 31/12/2023'],
-      sub_desc: 'Giảm 59k',
-      is_disabled: true
-    }
-  ],
+  coupons: [],
   selectedCoupon: {},
   onChange: () => void 0,
   onClose: () => void 0
 };
 
-export default memo(PopupCoupon);
+export default PopupCoupon;

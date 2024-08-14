@@ -2,19 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { PurchaseServiceContainer, PurchaseTitle } from './style';
 import Meta from '../common/seo/meta';
 import { useRouter } from 'next/router';
-import { Constant, Resources } from '@/resources';
+import { Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
 import queryString from 'query-string';
 import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
-import ServiceDetail, {
-  AddonService,
-  CandidateService
-} from './service-detail';
+import ServiceDetail from './service-detail';
 import PaymentSuccess from './payment-success';
 import Payment from './payment';
-import { classifiedServices } from '@/services';
+import { classifiedServices, couponServices } from '@/services';
 import { toast } from 'react-toastify';
 import PopupCoupon from './common/popup-coupon';
 import Cart from './cart';
@@ -29,16 +26,21 @@ const BuyService = () => {
   } = useAppContext();
 
   const [classified, setClassified] = useState({});
-  const [cart, setCart] = useState([]);
-  const [showDetailService, setShowDetailService] = useState(false);
+  const [cart, setCart] = useState({
+    total: 0,
+    discount: 0,
+    coupon: null,
+    items: []
+  });
+  const [openDetailService, setOpenDetailService] = useState(false);
   const [detailService, setDetailService] = useState(null);
-  const [openDetailPayment, setOpenDetailPayment] = useState(false);
-  const [openPopupCoupon, setOpenPopupCoupon] = useState(false);
-  const [selectedCoupon, setSelectedCoupon] = useState({});
-  const [showCart, setShowCart] = useState(false);
+  const [openPayment, setOpenPayment] = useState(false);
+  const [openCoupon, setOpenCoupon] = useState(false);
+  const [openCart, setOpenCart] = useState(false);
   const [serviceSettings, setServiceSettings] = useState({});
   // Tất cả loại dịch vụ.
   const [services, setServices] = useState([]);
+  const [coupons, setCoupons] = useState([]);
 
   //---------------Effects-----------------
   useEffect(() => {
@@ -50,6 +52,7 @@ const BuyService = () => {
       if (hash.id > 0) {
         getClassified(hash.id);
         getServiceSetting();
+        getCoupons();
       }
     }
   }, [location.hash]);
@@ -69,7 +72,14 @@ const BuyService = () => {
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
       const { display, addons, candidates } = resp.data;
-      setServices([display, ...addons, candidates]);
+      setServices([display, ...addons, ...candidates]);
+    }
+  };
+
+  const getCoupons = async () => {
+    const resp = await couponServices.getMyCoupons({});
+    if (resp.success) {
+      setCoupons(resp.data || []);
     }
   };
 
@@ -79,54 +89,76 @@ const BuyService = () => {
 
   const onAddToCart = service => {
     console.log('onAddToCart service', service);
-    const newCart = [...cart];
-    const existedIndex = cart.findIndex(
+    const items = [...cart.items];
+    const existedIndex = items.findIndex(
       item => item.service_id === service.service_id
     );
     if (existedIndex >= 0) {
-      newCart[existedIndex] = service;
+      items[existedIndex] = service;
     } else {
-      newCart.push(service);
+      items.push(service);
     }
+    // Xóa mã thưởng khi update service.
+    const coupon = null;
+    const price = calculatePrice(items, coupon);
+    const newCart = { ...cart, coupon, items, ...price };
     setCart(newCart);
+  };
+
+  const calculatePrice = (items, coupon) => {
+    let total = 0;
+    let discount = 0;
+
+    items.forEach(item => {
+      total += item.quantity * item.final_amount;
+      discount = total - item.quantity * item.amount;
+    });
+
+    // coupon.
+    // TODO: rule tính toán coupon.
+    if (coupon) {
+      total -= coupon.amount;
+      discount += coupon.amount;
+    }
+
+    return { total, discount };
   };
 
   // Xóa item khỏi cart
   const onRemoveFromCart = service => {
-    const newCart = [...cart];
-    const existedIndex = cart.findIndex(
-      item => item.service_id === service.service_id
+    const items = cart.items.filter(
+      item => item.service_id !== service.service_id
     );
-
-    if (existedIndex >= 0) {
-      newCart.splice(existedIndex, 1);
-    }
-    setCart(newCart);
+    setCart({ ...cart, items });
   };
 
   const onOpenPayment = () => {
-    setOpenDetailPayment(true);
+    setOpenPayment(true);
   };
-  console.log('cart :>> ', cart);
 
   const onPayment = () => {};
 
   const onClickCart = () => {
-    setShowCart(true);
+    setOpenCart(true);
   };
 
-  const onChangeCoupon = item => {
-    setSelectedCoupon(item);
+  const onChangeCoupon = coupon => {
+    console.log('onChangeCoupon coupon :>> ', coupon);
+    const price = calculatePrice(cart.items, coupon);
+    setCart({ ...cart, ...price, coupon });
   };
 
-  // if (true) {
-  //   return <PaymentSuccess invoice_id={600000} />;
-  // }
-  const onShowDetail = service => {
-    console.log('service :>> ', service);
-    setShowDetailService(true);
+  const onShowDetail = service_id => {
+    console.log('onShowDetail service_id :>> ', service_id);
+    setOpenDetailService(true);
+    const service = services.find(s => s.id === service_id);
+    console.log('onShowDetail service :>> ', service);
     setDetailService(service);
   };
+
+  console.log('cart :>> ', cart);
+
+  const hasCoupon = coupons?.some(c => !c.is_disabled);
 
   return (
     <>
@@ -155,23 +187,32 @@ const BuyService = () => {
         />
       </PurchaseServiceContainer>
 
-      {showDetailService && (
+      {openDetailService && (
         <ServiceDetail
-          onClose={() => setShowDetailService(false)}
+          onClose={() => setOpenDetailService(false)}
           service={detailService}
           classified={classified}
           onAddToCart={onAddToCart}
           cart={cart}
           serviceSettings={serviceSettings}
+          isSubModal={openCart}
+          hasCoupon={hasCoupon}
         />
       )}
 
-      {showCart && (
+      {openCart && (
         <Cart
           cart={cart}
-          onClose={() => setShowCart(false)}
+          onClose={() => setOpenCart(false)}
           serviceSettings={serviceSettings}
           services={services}
+          onOpenCoupon={() => setOpenCoupon(true)}
+          onOpenServiceDetail={onShowDetail}
+          closeWhenClickOutside={
+            !openCoupon && !openDetailService && !openPayment
+          }
+          onOpenPayment={onOpenPayment}
+          coupons={coupons}
         />
       )}
 
@@ -181,21 +222,23 @@ const BuyService = () => {
         cart={cart}
       />
 
-      {openDetailPayment && (
+      {openPayment && (
         <Payment
-          // cartItems={cart}
+          cart={cart}
           onPayment={onPayment}
-          onClose={() => setOpenDetailPayment(false)}
-          onOpenPopupCoupon={() => setOpenPopupCoupon(true)}
-          selectedCoupon={selectedCoupon}
+          onClose={() => setOpenPayment(false)}
+          onOpenPopupCoupon={() => setOpenCoupon(true)}
+          closeWhenClickOutside={!openCoupon}
+          hasCoupon={hasCoupon}
+          services={services}
         />
       )}
 
-      {openPopupCoupon && (
+      {openCoupon && (
         <PopupCoupon
           onChange={onChangeCoupon}
-          onClose={() => setOpenPopupCoupon(false)}
-          selectedCoupon={selectedCoupon}
+          onClose={() => setOpenCoupon(false)}
+          selectedCoupon={cart.coupon}
         />
       )}
     </>

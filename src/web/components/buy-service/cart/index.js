@@ -9,13 +9,19 @@ import {
   ServiceWrapper
 } from './style';
 import { Constant } from '@/resources';
+import { Fragment } from 'react';
+import { CheckoutRegion } from './checkout-region';
 
 const Cart = ({
   cart,
   onClose,
   serviceSettings,
   services,
-  onOpenServiceDetail
+  onOpenServiceDetail,
+  onOpenCoupon,
+  closeWhenClickOutside,
+  onOpenPayment,
+  hasCoupon
 }) => {
   const {
     state: {
@@ -23,10 +29,10 @@ const Cart = ({
     }
   } = useAppContext();
 
-  const displayPrice = cart.find(
+  const displayPrice = cart.items.find(
     item => item.service_id === Constant.serviceIds.display
   );
-  const otherPrices = cart.filter(
+  const otherPrices = cart.items.filter(
     item => item.service_id !== Constant.serviceIds.display
   );
 
@@ -52,35 +58,48 @@ const Cart = ({
 
       {displayPrice && otherPrices.length > 0 && <Divider />}
 
-      {otherPrices.map(price => (
-        <OtherService
-          key={price.id}
-          price={price}
-          services={services}
-          onUpdate={onOpenServiceDetail}
-        />
+      {otherPrices.map((price, index) => (
+        <Fragment key={price.service_id}>
+          <OtherService
+            price={price}
+            services={services}
+            onOpenServiceDetail={onOpenServiceDetail}
+          />
+
+          {index < otherPrices.length - 1 && <Divider />}
+        </Fragment>
       ))}
     </ServiceWrapper>
   );
 
   const body = (
-    <CartWrapper>{cart.length === 0 ? emptyCart : serviceList}</CartWrapper>
+    <CartWrapper>
+      {cart.items.length === 0 ? emptyCart : serviceList}
+
+      <CheckoutRegion
+        hasCoupon={hasCoupon}
+        cart={cart}
+        onOpenCoupon={onOpenCoupon}
+        onOpenPayment={() => {
+          onOpenPayment();
+          onClose();
+        }}
+      />
+    </CartWrapper>
   );
 
   return (
-    <>
-      <Popup
-        open
-        scrollBody
-        width="480px"
-        height="640px"
-        onClose={onClose}
-        type={isMobile ? PopupType.mobileFull : PopupType.center}
-        closeWhenClickOutside
-        headerConfig={{ title: 'Giỏ hàng' }}
-        body={body}
-      />
-    </>
+    <Popup
+      open
+      scrollBody
+      width="480px"
+      height="640px"
+      onClose={onClose}
+      type={isMobile ? PopupType.mobileFull : PopupType.center}
+      closeWhenClickOutside={closeWhenClickOutside}
+      headerConfig={{ title: 'Giỏ hàng' }}
+      body={body}
+    />
   );
 };
 

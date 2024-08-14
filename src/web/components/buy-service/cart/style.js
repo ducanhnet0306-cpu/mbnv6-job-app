@@ -1,7 +1,6 @@
 import styled from 'styled-components';
 import DisplayDropdown from '../common/display-dropdown';
 import { toVND } from '@/utils/common';
-import { Constant } from '@/resources';
 
 export const CartWrapper = styled.div`
   display: flex;
@@ -133,8 +132,8 @@ const ServiceDropdown = styled.div`
   }
 `;
 
-const CustomDropdown = ({ value }) => (
-  <ServiceDropdown>
+const CustomDropdown = ({ value, onClick }) => (
+  <ServiceDropdown onClick={onClick}>
     <span>{value}</span>
     <img alt="arrow-down" src="/icons/16/arrow-down.svg" />
   </ServiceDropdown>
@@ -171,7 +170,12 @@ export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
 };
 
 /** addons, candidate. */
-export const OtherService = ({ price, services, onRemove, onUpdate }) => {
+export const OtherService = ({
+  price,
+  services,
+  onRemove,
+  onOpenServiceDetail
+}) => {
   const service = services.find(item => item.id === price.service_id);
 
   if (!service) {
@@ -187,7 +191,10 @@ export const OtherService = ({ price, services, onRemove, onUpdate }) => {
 
         <div className="title">{service.name}</div>
 
-        <CustomDropdown value={`${price.quantity} ngày`} onClick={onUpdate} />
+        <CustomDropdown
+          value={`${price.quantity} ngày`}
+          onClick={() => onOpenServiceDetail(price.service_id)}
+        />
 
         <div className="price">
           <span className="final-price">

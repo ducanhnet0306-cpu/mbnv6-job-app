@@ -14,7 +14,7 @@ import { BuyDisplayPopup } from './buy-display-popup';
 
 const getRemainingDays = (cart, classified, service_id) => {
   let days = 0;
-  const displayService = cart.find(
+  const displayService = cart.items.find(
     item => item.service_id === Constant.serviceIds.display
   );
   if (displayService) {
@@ -41,7 +41,8 @@ const AddonService = ({
   service,
   onAddToCart,
   onClose,
-  serviceSettings
+  serviceSettings,
+  isSubModal
 }) => {
   const {
     state: {
@@ -123,6 +124,7 @@ const AddonService = ({
         type={isMobile ? PopupType.pinBottom : PopupType.center}
         pinMarginTop="94px"
         closeWhenClickOutside={!openBuyDisplay}
+        isSubModal={isSubModal}
         headerConfig={{ title: 'Chọn chi tiết' }}
         footer={footer}
         body={body}
@@ -145,7 +147,7 @@ AddonService.defaultProps = {
   service: {},
   onAddToCart: () => void 0,
   onClose: () => void 0,
-  cart: {}
+  cart: { items: [] }
 };
 
 export { AddonService };

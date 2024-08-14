@@ -51,6 +51,7 @@ const StyledButton = styled.button`
   width: 100%;
   border: 1px solid var(--cement-light);
   box-sizing: border-box;
+  white-space: nowrap;
 
   ${props => {
     switch (props.desktopSize) {
@@ -184,9 +185,9 @@ const SolidGreenButton = styled(StyledButton)`
 
   &:disabled {
     border: none;
-    background-color: #48b977;
+    color: #00000026;
+    background-color: #0000001f;
     cursor: not-allowed;
-    opacity: 0.5;
   }
 `;
 

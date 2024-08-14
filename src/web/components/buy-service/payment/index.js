@@ -1,29 +1,25 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
-import { Fragment, memo } from 'react';
-import {
-  ArrowLeft,
-  CartPaymentWrapper,
-  CouponIcon,
-  CouponTitle,
-  CouponWrapper,
-  PaymentDetailWrapper,
-  PaymentWrapper,
-  SelectCoupon,
-  SelectCouponWrapper
-} from '../style';
+import { Fragment } from 'react';
 import { LineHR } from '@/components/common';
 import { LineGrey } from '@/components/common/jobseeker/style';
-import Image from 'next/image';
-import { numberWithDots } from '@/utils/common';
+import { toVND } from '@/utils/common';
+import { SelectCoupon } from '../common/select-coupon';
+import {
+  CartPaymentWrapper,
+  PaymentDetailWrapper,
+  PaymentWrapper
+} from './style';
 
 const Payment = ({
   onPayment,
-  cartItems,
   onClose,
-  onOpenPopupCoupon,
-  selectedCoupon
+  onOpenCoupon,
+  cart,
+  closeWhenClickOutside,
+  hasCoupon,
+  services
 }) => {
   const {
     state: {
@@ -37,6 +33,8 @@ const Payment = ({
     </Button>
   );
 
+  const getService = service_id => services.find(s => s.id === service_id);
+
   const body = (
     <PaymentWrapper>
       <CartPaymentWrapper>
@@ -45,68 +43,55 @@ const Payment = ({
           <span>Số lượng</span>
           <span>Thành tiền</span>
         </div>
-        {cartItems.map(cart => (
-          <Fragment key={cart.id}>
+        {cart.items?.map(item => (
+          <Fragment key={item.id}>
             <LineHR />
             <div className="content">
-              <span>{cart.name}</span>
-              <span>{cart.quantity}</span>
-              <span>{numberWithDots(cart.price)}đ</span>
+              <span>{getService(item.service_id)?.name}</span>
+              <span>{item.quantity}</span>
+              <span>{toVND(item.quantity * item.final_amount)}</span>
             </div>
           </Fragment>
         ))}
       </CartPaymentWrapper>
 
       <LineGrey height="8px" />
-      <SelectCouponWrapper>
-        <CouponTitle>
-          <CouponIcon>
-            <Image src="/icons/coupon.svg" fill alt="" />
-          </CouponIcon>
-          <span>Mã giảm giá</span>
-        </CouponTitle>
 
-        {/** Xử lý thêm trường hợp đã chọn coupon */}
-        {Object.keys(selectedCoupon).length > 0 ? (
-          <CouponWrapper onClick={onOpenPopupCoupon}>
-            <Image src="/icons/voucher.svg" fill alt="" />
-            <span className="coupon">{selectedCoupon.code}</span>
-          </CouponWrapper>
-        ) : (
-          <SelectCoupon onClick={onOpenPopupCoupon}>
-            <span className="circle"></span>
-            <span className="title">Chọn mã khuyễn mãi</span>
-            <ArrowLeft>
-              <Image src="/icons/chevron-right-grey.svg" fill alt="" />
-            </ArrowLeft>
-          </SelectCoupon>
-        )}
-      </SelectCouponWrapper>
+      <SelectCoupon
+        coupon={cart.coupon}
+        hasCoupon={hasCoupon}
+        onOpenCoupon={onOpenCoupon}
+      />
+
       <LineGrey height="8px" />
 
       <PaymentDetailWrapper>
         <span>Chi tiết thanh toán</span>
         <div className="content">
           <span>Tổng tiền dịch vụ</span>
-          <span>{numberWithDots(240000)}đ</span>
+          <span>{toVND(cart.total)}</span>
         </div>
         <div className="content">
           <span>Khuyến mãi</span>
-          <span>-{numberWithDots(20000)}đ</span>
+          {cart.coupon?.amount ? (
+            <span>-{toVND(cart.coupon?.amount)}</span>
+          ) : (
+            <span>0</span>
+          )}
         </div>
         <div className="content">
           <span>Chiết khấu</span>
-          <span>-{numberWithDots(20000)}đ</span>
+          <span>-{toVND(20000)}</span>
         </div>
         <div className="content">
           <span>Mã giảm giá</span>
-          <span>-{numberWithDots(20000)}đ</span>
+          <span>-{toVND(20000)}</span>
         </div>
         <LineHR />
 
         <div className="total">
           <span>Tổng thanh toán</span>
-          <span>{numberWithDots(200000)}đ</span>
+          <span>{toVND(200000)}</span>
         </div>
       </PaymentDetailWrapper>
     </PaymentWrapper>
@@ -117,7 +102,7 @@ const Payment = ({
       open
       scrollBody
       onClose={onClose}
-      closeWhenClickOutside={false}
+      closeWhenClickOutside={closeWhenClickOutside}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       width="480px"
       height={!isMobile && '640px'}
@@ -129,14 +114,10 @@ const Payment = ({
 };
 
 Payment.defaultProps = {
-  cartItems: [
-    { id: 1, name: 'Tin TopAds', quantity: '7 ngày', price: 180000 },
-    { id: 2, name: 'Tin Tuyển gấp', quantity: '7 ngày', price: 200000 }
-  ],
-  selectedCoupon: {},
+  cart: { items: [] },
   onPayment: () => void 0,
   onClose: () => void 0,
-  onOpenPopupCoupon: () => void 0
+  onOpenCoupon: () => void 0
 };
 
-export default memo(Payment);
+export default Payment;

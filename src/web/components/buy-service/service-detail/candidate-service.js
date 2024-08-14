@@ -13,16 +13,21 @@ import {
   ServiceDescription,
   ServiceWrapper
 } from './style';
-import Image from 'next/image';
-import { jobServices } from '@/services';
 import { numberOnly, numberWithDots } from '@/utils/common';
 
-export const CandidateService = ({ onAddToCart, onClose }) => {
+export const CandidateService = ({
+  cart,
+  onAddToCart,
+  onClose,
+  service,
+  isSubModal
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+
   const [selectedItem, setSelectedItem] = useState();
   // displayServices là danh sách service có khuyến mãi.
   const [displayServices, setDisplayServices] = useState([]);
@@ -34,8 +39,11 @@ export const CandidateService = ({ onAddToCart, onClose }) => {
 
   //------------------------Effects------------------------
   useEffect(() => {
-    getJobServices();
-  }, []);
+    if (service && Object.keys(service).length > 0) {
+      const prices = service.prices || [];
+      getJobServices(prices);
+    }
+  }, [service]);
 
   useEffect(() => {
     if (services.length > 0) {
@@ -50,18 +58,15 @@ export const CandidateService = ({ onAddToCart, onClose }) => {
   }, [displayServices]);
 
   //------------------------Functions----------------------
-  const getJobServices = async () => {
-    const resp = await jobServices.getJobServices();
-    if (resp.success) {
-      // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
-      // cần điều chỉnh chỗ này.
-      const minService = resp.data[0];
-      if (minService) {
-        setMinQuantity(minService.quantity_from);
-      }
-      setServices(resp.data);
-      setDisplayServices(resp.data.filter(s => s.discount > 0));
+  const getJobServices = prices => {
+    // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
+    // cần điều chỉnh chỗ này.
+    const minService = prices[0];
+    if (minService) {
+      setMinQuantity(minService.quantity_from);
     }
+    setServices(prices);
+    setDisplayServices(prices.filter(s => s.discount > 0));
   };
 
   const onQuantityChange = (quantity, item) => {
@@ -98,7 +103,12 @@ export const CandidateService = ({ onAddToCart, onClose }) => {
 
   const onClickValid = item => {
     if (validQuantity()) {
-      onAddToCart(item);
+      onAddToCart({
+        ...item,
+        quantity,
+        service_id: service.id
+      });
+      onClose();
     }
   };
 
@@ -210,7 +220,8 @@ export const CandidateService = ({ onAddToCart, onClose }) => {
       onClose={onClose}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="50px"
-      closeWhenClickOutside={false}
+      closeWhenClickOutside
+      isSubModal={isSubModal}
       headerConfig={{ title: 'Chọn chi tiết' }}
       footer={footer}
       body={body}
