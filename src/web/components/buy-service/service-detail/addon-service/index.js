@@ -21,15 +21,8 @@ const getRemainingDays = (cart, classified, service_id) => {
     days += displayService.quantity;
   }
 
-  switch (service_id) {
-    case Constant.serviceIds.topads:
-      days += classified.topads_days;
-      break;
-
-    case Constant.serviceIds.urgent:
-      days += classified.urgent_days;
-      break;
-  }
+  days +=
+    classified.datas.find(item => item.service_id === service_id)?.days || 0;
 
   return days;
 };

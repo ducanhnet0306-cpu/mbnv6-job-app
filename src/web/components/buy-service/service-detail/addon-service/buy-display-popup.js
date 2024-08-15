@@ -1,9 +1,9 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button, ButtonVariant, RadioGroup } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import styled from 'styled-components';
-import DisplayDropdown from '../../common/display-dropdown';
 import { useState } from 'react';
 import { Constant } from '@/resources';
+import { toVND } from '@/utils/common';
 
 const ContentWrapper = styled.div`
   padding: 16px 12px;
@@ -15,36 +15,8 @@ const ContentWrapper = styled.div`
 const Description = styled.div`
   font-weight: 400;
   line-height: 21px;
+  font-size: 14px;
   color: #000;
-`;
-
-const DropdownWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  > .content {
-    .label {
-      font-weight: 700;
-      line-height: 21px;
-      color: #000;
-    }
-
-    .remaining-days {
-      font-size: 12px;
-      line-height: 18px;
-      color: #000;
-
-      > .bold {
-        font-weight: 700;
-      }
-    }
-  }
-
-  > .dropdown {
-    width: 107px;
-    height: 40px;
-  }
 `;
 
 const DisplayButtons = styled.div`
@@ -53,6 +25,59 @@ const DisplayButtons = styled.div`
   gap: 16px;
 `;
 
+const FreeBadge = styled.div`
+  display: flex;
+  width: 32px;
+  height: 16px;
+  padding: 0px 4px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background: ${props => (props.disabled ? '#dadcdf' : '#2c2d2f')};
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+`;
+
+const keyOfValue = 'id';
+const DisplayRadio = ({ setSelectedOption, selectedOption, options }) => {
+  const mappedOptions = options?.map(option => {
+    const disabled = option.is_free ? option.used >= option.max_limit : false;
+    const extra = option.is_free ? (
+      <FreeBadge disabled={disabled}>
+        {option.used}/{option.max_limit}
+      </FreeBadge>
+    ) : null;
+    const name = option.is_free
+      ? `${option.name} - ${option.quantity} ngày`
+      : `${option.quantity} ngày/ ${toVND(
+          option.final_amount * option.quantity
+        )}`;
+
+    return {
+      id: option.id,
+      name,
+      disabled,
+      extra
+    };
+  });
+
+  const onChange = id => {
+    setSelectedOption(options.find(item => item[keyOfValue] === id));
+  };
+
+  return (
+    <RadioGroup
+      keyOfValue={keyOfValue}
+      onChange={onChange}
+      value={selectedOption ? selectedOption[keyOfValue] : null}
+      options={mappedOptions}
+      label="Bạn cần mua thêm gói ngày hiển thị tin"
+    />
+  );
+};
+
 export const BuyDisplayPopup = ({
   remainingDisplayDays,
   onClose,
@@ -60,15 +85,10 @@ export const BuyDisplayPopup = ({
   displayOptions,
   onAddToCart
 }) => {
-  const minQuantity = Math.abs(
-    remainingDisplayDays - (selectedPrice?.quantity || 0)
-  );
-  console.log('minQuantity :>> ', minQuantity);
   const [selectedOption, setSelectedOption] = useState(
+    // Lấy item đầu tiên k bị disabled.
     displayOptions?.find(item =>
-      item.is_free
-        ? item.used < item.max_limit && item.quantity >= minQuantity
-        : item.quantity >= minQuantity
+      item.is_free ? item.used < item.max_limit : true
     )
   );
 
@@ -85,26 +105,14 @@ export const BuyDisplayPopup = ({
   const displayPopupBody = (
     <ContentWrapper>
       <Description>
-        Bạn cần mua thêm ngày hiển thị để có thể thêm gói dịch vụ add-on này.
+        Số ngày hiển thị đang có không đủ để mua thêm dịch vụ này
       </Description>
-      <DropdownWrapper>
-        <div className="content">
-          <div className="label">Hiển thị tin</div>
-          <div className="remaining-days">
-            Số ngày hiển thị đang có:{' '}
-            <span className="bold">{remainingDisplayDays} ngày</span>
-          </div>
-        </div>
 
-        <div className="dropdown">
-          <DisplayDropdown
-            options={displayOptions}
-            onChange={setSelectedOption}
-            value={selectedOption}
-            minValue={minQuantity}
-          />
-        </div>
-      </DropdownWrapper>
+      <DisplayRadio
+        setSelectedOption={setSelectedOption}
+        selectedOption={selectedOption}
+        options={displayOptions}
+      />
 
       <DisplayButtons>
         <Button variant={ButtonVariant.outlineDarker} onClick={onClose}>
@@ -124,8 +132,8 @@ export const BuyDisplayPopup = ({
       onClose={onClose}
       type={PopupType.center}
       isSubModal
-      closeWhenClickOutside={false}
-      headerConfig={{ title: 'Không đủ ngày hiển thị' }}
+      closeWhenClickOutside
+      headerConfig={{ title: 'Ngày hiển thị không đủ' }}
       body={displayPopupBody}
       scrollBody={false}
     />

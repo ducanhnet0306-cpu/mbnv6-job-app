@@ -41,7 +41,6 @@ const DefaultDropdown = styled.div`
 const DropdownContent = styled.div`
   position: absolute;
   min-height: 40px;
-  top: 44px;
   right: 0;
   display: flex;
   flex-direction: column;

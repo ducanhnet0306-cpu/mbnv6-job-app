@@ -106,12 +106,12 @@ const ServiceContent = styled.div`
 `;
 
 const ServiceDropdown = styled.div`
-  width: 81px;
   border-radius: 4px;
   border: solid 1px #dadcdf;
   display: flex;
   gap: 5px;
   align-items: center;
+  justify-content: space-between;
   cursor: pointer;
   padding: 0 2px 0 6px;
 
@@ -151,6 +151,7 @@ export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
         <RemoveIcon onClick={onRemove} />
 
         <DisplayDropdown
+          style={{ width: '98px', height: '24px' }}
           options={serviceSetting.prices}
           value={price}
           customDropdown={<CustomDropdown value={`${price.quantity} ngày`} />}

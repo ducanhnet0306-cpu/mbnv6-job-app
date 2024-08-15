@@ -191,10 +191,12 @@ const serviceSettings = {
 const buyService = {
   id: 123,
   title: 'Test tin đăng mua dịch vụ', // thông tin tin đăng.
-  service_days: 7, // now -> service_end.
-  topads_days: 3, // topads end -> service_end.
-  urgent_days: 7, // tuyển gấp end -> service_end.
-  required_buy_display: true // yêu cầu mua thêm hiển thị tin case service_days < 3.
+  datas: [
+    { service_id: Constant.serviceIds.display, days: 7 },
+    { service_id: Constant.serviceIds.topads, days: 3 },
+    { service_id: Constant.serviceIds.urgent, days: 7 }
+  ],
+  is_expired: false
 };
 
 export const classifiedServices = {
