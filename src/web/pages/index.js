@@ -4,7 +4,7 @@ import HomeSearch from '@/components/home/search';
 import Category from 'components/home/category';
 import { Constant } from 'resources';
 import {
-  couponServices,
+  bannerServices,
   classifiedServices,
   commonServices,
   filterServices,
@@ -177,7 +177,7 @@ Home.getInitialProps = async () => {
     category_id: 2,
     subcategory_id: 3
   });
-  const bannerTask = getApiResp(couponServices.getBanners, {
+  const bannerTask = getApiResp(bannerServices.getBanners, {
     code: 'job-home'
   });
   const specialJobTask = getApiResp(classifiedServices.getSpecials, {

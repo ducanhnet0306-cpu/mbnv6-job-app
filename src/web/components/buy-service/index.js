@@ -129,7 +129,12 @@ const BuyService = () => {
     const items = cart.items.filter(
       item => item.service_id !== service.service_id
     );
-    setCart({ ...cart, items });
+
+    // Xóa mã thưởng khi update service.
+    const coupon = null;
+    const price = calculatePrice(items, coupon);
+    const newCart = { ...cart, coupon, items, ...price };
+    setCart(newCart);
   };
 
   const onOpenPayment = () => {
