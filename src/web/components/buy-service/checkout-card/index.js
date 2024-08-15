@@ -24,12 +24,22 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
         <PurchasePaymentContent>
           <PurchaseCart onClick={onClickCart}>
             <CartWrapper>
-              <Image
-                src="/icons/cart-purchase.svg"
-                width={24}
-                height={24}
-                alt=""
-              />
+              {cart.items.length > 0 ? (
+                <Image
+                  src="/icons/cart-purchase.gif"
+                  width={24}
+                  height={24}
+                  alt=""
+                />
+              ) : (
+                <Image
+                  src="/icons/cart-purchase.svg"
+                  width={24}
+                  height={24}
+                  alt=""
+                />
+              )}
+
               <p>{cart.items.length} sản phẩm</p>
             </CartWrapper>
             <Image

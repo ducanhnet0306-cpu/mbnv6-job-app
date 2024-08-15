@@ -15,7 +15,7 @@ import {
 const Payment = ({
   onPayment,
   onClose,
-  onOpenCoupon,
+  onOpenPopupCoupon,
   cart,
   closeWhenClickOutside,
   hasCoupon,
@@ -35,6 +35,8 @@ const Payment = ({
 
   const getService = service_id => services.find(s => s.id === service_id);
 
+  console.log('cart', cart);
+
   const body = (
     <PaymentWrapper>
       <CartPaymentWrapper>
@@ -48,7 +50,7 @@ const Payment = ({
             <LineHR />
             <div className="content">
               <span>{getService(item.service_id)?.name}</span>
-              <span>{item.quantity}</span>
+              <span>{item.quantity} ngày</span>
               <span>{toVND(item.quantity * item.final_amount)}</span>
             </div>
           </Fragment>
@@ -60,7 +62,7 @@ const Payment = ({
       <SelectCoupon
         coupon={cart.coupon}
         hasCoupon={hasCoupon}
-        onOpenCoupon={onOpenCoupon}
+        onOpenCoupon={onOpenPopupCoupon}
       />
 
       <LineGrey height="8px" />

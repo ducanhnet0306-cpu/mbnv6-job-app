@@ -17,8 +17,13 @@ export const CartPaymentWrapper = styled.div`
       line-height: 21px;
     }
 
-    :first-child {
+    :first-child,
+    :last-child {
       width: 100px;
+    }
+
+    :last-child {
+      text-align: right;
     }
 
     > span:nth-child(even) {
@@ -34,12 +39,17 @@ export const CartPaymentWrapper = styled.div`
       line-height: 21px;
     }
 
-    :first-child {
+    :first-child,
+    :last-child {
       width: 100px;
     }
 
+    :last-child {
+      text-align: right;
+    }
+
     > span:nth-child(even) {
-      width: 100px;
+      width: 80px;
     }
   }
 `;

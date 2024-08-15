@@ -92,9 +92,9 @@ const DisplayItems = ({ onChange, options, value }) => {
             <DisplayItem
               key={option.id}
               onClick={() => {
-                if (!option.disabled) onChange(option);
+                if (!option.is_disabled) onChange(option);
               }}
-              disabled={option.disabled}
+              disabled={option.is_disabled}
               active={option.id === value?.id}
             >
               <div className="title">

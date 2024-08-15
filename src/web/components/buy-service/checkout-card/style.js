@@ -1,11 +1,12 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const PurchasePaymentWrapper = styled.div`
   position: fixed;
   bottom: 0;
   background-color: #ffffff;
   width: 100%;
+  box-shadow: 0px 1px 4px 0px #00000029;
 `;
 
 export const PurchasePaymentContentWrapper = styled.div`

@@ -38,7 +38,7 @@ const DisplayService = ({
 
     return {
       ...price,
-      disabled
+      is_disabled: disabled
     };
   });
 
@@ -61,10 +61,11 @@ const DisplayService = ({
 
   useEffect(() => {
     if (isCheck) {
-      const newItems = mapOptions.filter(item => !item.is_disable);
+      const newItems = mapOptions.filter(item => !item.is_disabled);
+      console.log('newItems: ', newItems);
       setValueDisplay(newItems[0]);
 
-      onAddToCart({ ...valueDisplay, service_id: config?.id });
+      onAddToCart({ ...newItems[0], service_id: config?.id });
     } else {
       setValueDisplay(null);
       onRemoveFromCart({ service_id: config?.id });

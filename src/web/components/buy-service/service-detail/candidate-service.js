@@ -14,6 +14,7 @@ import {
   ServiceWrapper
 } from './style';
 import { numberOnly, numberWithDots } from '@/utils/common';
+import { LineHR } from '@/components/common';
 
 export const CandidateService = ({
   cart,
@@ -156,6 +157,8 @@ export const CandidateService = ({
           Hồ sơ đã mua sẽ hiển thị trong <b>Quản lý ứng viên</b> 30 ngày
         </p>
       </ServiceDescription>
+
+      <LineHR />
 
       <PriceListWrapper>
         <div className="price-list">
