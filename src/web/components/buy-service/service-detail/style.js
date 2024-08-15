@@ -68,11 +68,8 @@ export const PriceListWrapper = styled.div`
 
   > .price-list {
     display: flex;
+    flex-flow: row wrap;
     gap: 8px;
-
-    ${device.down.md`
-      flex-flow: row wrap;
-    `}
   }
 `;
 
