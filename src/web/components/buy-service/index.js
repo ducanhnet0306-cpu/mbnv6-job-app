@@ -110,8 +110,10 @@ const BuyService = () => {
     let discount = 0;
 
     items.forEach(item => {
-      total += item.quantity * item.final_amount;
-      discount = total - item.quantity * item.amount;
+      if (!item.is_free) {
+        total += item.quantity * item.final_amount;
+        discount = total - item.quantity * item.amount;
+      }
     });
 
     // coupon.
@@ -209,6 +211,7 @@ const BuyService = () => {
       {openCart && (
         <Cart
           cart={cart}
+          onAddToCart={onAddToCart}
           onClose={() => setOpenCart(false)}
           serviceSettings={serviceSettings}
           services={services}

@@ -78,13 +78,7 @@ const DisplayRadio = ({ setSelectedOption, selectedOption, options }) => {
   );
 };
 
-export const BuyDisplayPopup = ({
-  remainingDisplayDays,
-  onClose,
-  selectedPrice,
-  displayOptions,
-  onAddToCart
-}) => {
+export const BuyDisplayPopup = ({ onClose, displayOptions, onAddToCart }) => {
   const [selectedOption, setSelectedOption] = useState(
     // Lấy item đầu tiên k bị disabled.
     displayOptions?.find(item =>

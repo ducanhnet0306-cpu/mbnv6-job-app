@@ -16,16 +16,16 @@ const serviceSettings = {
         discount: 0,
         quantity: 60,
         max_limit: 1,
-        used: 1,
+        used: 0,
         is_free: true
       },
       {
         id: 5,
         quantity: 60,
         name: '60 ngày',
-        amount: 1000,
-        discount: 30,
-        final_amount: 20000
+        amount: 500,
+        discount: 0,
+        final_amount: 500
       }
     ]
   },

@@ -14,6 +14,8 @@ import { CheckoutRegion } from './checkout-region';
 
 const Cart = ({
   cart,
+  onAddToCart,
+  onRemoveFromCart,
   onClose,
   serviceSettings,
   services,
@@ -54,6 +56,7 @@ const Cart = ({
         <DisplayServiceItem
           price={displayPrice}
           serviceSetting={serviceSettings.display}
+          onChange={onAddToCart}
           onRemove={onRemoveFromCart}
         />
       )}

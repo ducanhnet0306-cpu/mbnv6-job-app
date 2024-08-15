@@ -23,6 +23,7 @@ const OptionWrapper = styled.div`
   line-height: 21px;
   color: #212325;
   cursor: pointer;
+  width: fit-content;
 
   ${props =>
     props.disabled &&
@@ -40,6 +41,7 @@ const StyledRadio = styled.input.attrs({ type: 'radio' })`
   border-color: ${props => (props.checked ? 'var(--default)' : '#dadcdf')};
   display: grid;
   place-content: center;
+  cursor: pointer;
 
   &:checked:before {
     content: '';
@@ -56,14 +58,18 @@ const RadioGroup = ({ label, value, keyOfValue, onChange, options }) => {
       <Label>{label}</Label>
 
       {options?.map(option => (
-        <OptionWrapper disabled={option.disabled} key={option[keyOfValue]}>
+        <OptionWrapper
+          disabled={option.disabled}
+          key={option[keyOfValue]}
+          onClick={() => {
+            if (!option.disabled) {
+              onChange(option[keyOfValue]);
+            }
+          }}
+        >
           <StyledRadio
             type="radio"
-            onChange={() => {
-              if (!option.disabled) {
-                onChange(option[keyOfValue]);
-              }
-            }}
+            readOnly
             checked={option[keyOfValue] === value}
             disabled={option.disabled}
           />

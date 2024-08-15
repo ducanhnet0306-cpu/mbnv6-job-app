@@ -115,6 +115,7 @@ const ServiceDropdown = styled.div`
   cursor: pointer;
   padding: 0 2px 0 6px;
   width: 98px;
+  height: 28px;
 
   > span {
     overflow: hidden;
@@ -133,18 +134,16 @@ const ServiceDropdown = styled.div`
   }
 `;
 
-const CustomDropdown = ({ value, onClick }) => (
-  <ServiceDropdown onClick={onClick}>
-    <span>{value}</span>
-    <img alt="arrow-down" src="/icons/16/arrow-down.svg" />
-  </ServiceDropdown>
-);
-
 const DisplayServiceTitle = styled.div`
   width: 138px;
 `;
 
-export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
+export const DisplayServiceItem = ({
+  price,
+  serviceSetting,
+  onRemove,
+  onChange
+}) => {
   return (
     <ServiceItemWrapper>
       <DisplayServiceTitle>Hiển thị tin</DisplayServiceTitle>
@@ -152,19 +151,23 @@ export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
         <RemoveIcon onClick={() => onRemove(price)} />
 
         <DisplayDropdown
-          style={{ width: '98px', height: '24px' }}
+          style={{ width: '98px', height: '28px' }}
           options={serviceSetting.prices}
           value={price}
-          customDropdown={<CustomDropdown value={`${price.quantity} ngày`} />}
+          onChange={onChange}
         />
 
         <div className="price">
           <span className="final-price">
-            {toVND(price.final_amount * price.quantity)}
+            {price.is_free
+              ? toVND(0)
+              : toVND(price.final_amount * price.quantity)}{' '}
           </span>
-          <span className="original-price">
-            {toVND(price.amount * price.quantity)}
-          </span>
+          {price.discount > 0 && (
+            <span className="original-price">
+              {toVND(price.amount * price.quantity)}
+            </span>
+          )}
         </div>
       </ServiceContent>
     </ServiceItemWrapper>
@@ -193,10 +196,10 @@ export const OtherService = ({
 
         <div className="title">{service.name}</div>
 
-        <CustomDropdown
-          value={`${price.quantity} ngày`}
-          onClick={() => onOpenServiceDetail(price.service_id)}
-        />
+        <ServiceDropdown onClick={() => onOpenServiceDetail(price.service_id)}>
+          <span>{price.quantity} ngày</span>
+          <img alt="arrow-down" src="/icons/16/arrow-down.svg" />
+        </ServiceDropdown>
 
         <div className="price">
           <span className="final-price">

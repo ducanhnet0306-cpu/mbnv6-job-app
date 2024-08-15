@@ -126,8 +126,6 @@ const AddonService = ({
       {openBuyDisplay && (
         <BuyDisplayPopup
           onClose={() => setOpenBuyDisplay(false)}
-          remainingDisplayDays={remainingDisplayDays}
-          selectedPrice={selectedPrice}
           displayOptions={serviceSettings.display.prices}
           onAddToCart={onAddToCart}
         />

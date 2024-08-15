@@ -3,6 +3,8 @@ import styled, { css } from 'styled-components';
 import { device } from '@/styles/break-points';
 import Image from 'next/image';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { toVND } from '@/utils/common';
+import { Constant } from '@/resources';
 
 const Dropdown = styled.div`
   position: relative;
@@ -40,8 +42,9 @@ const DefaultDropdown = styled.div`
 
 const DropdownContent = styled.div`
   position: absolute;
+  margin-top: 4px;
   min-height: 40px;
-  right: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -49,7 +52,7 @@ const DropdownContent = styled.div`
   border-radius: 4px;
   background: #fff;
   box-shadow: 0px 1px 8px 0px rgba(0, 0, 0, 0.08);
-  width: 220px;
+  width: 184px;
   z-index: 10;
 
   ${device.down.md`
@@ -69,7 +72,8 @@ const Option = styled.div`
     background-color: #ecf6fe;
   }
 
-  .display_name {
+  .display-name,
+  .amount {
     font-size: 14px;
     line-height: 21px;
   }
@@ -90,22 +94,6 @@ const Option = styled.div`
     line-height: 16px;
   }
 
-  .discount-badge {
-    display: flex;
-    width: 32px;
-    height: 16px;
-    padding: 0px 4px;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    border-radius: 10px;
-    background: #d93843;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 16px;
-  }
-
   ${props =>
     props.disabled &&
     css`
@@ -118,7 +106,6 @@ const Option = styled.div`
         cursor: not-allowed;
       }
 
-      .discount-badge,
       .free-badge {
         background-color: #dadcdf;
       }
@@ -135,14 +122,7 @@ const Option = styled.div`
     `}
 `;
 
-const DisplayDropdown = ({
-  style,
-  onChange,
-  value,
-  options,
-  minValue,
-  customDropdown
-}) => {
+const DisplayDropdown = ({ style, onChange, value, options, minValue = 0 }) => {
   const [open, setOpen] = useState(false);
 
   const ref = useRef(null);
@@ -152,26 +132,17 @@ const DisplayDropdown = ({
   });
 
   const onSelect = item => {
-    onChange(item);
+    onChange({ ...item, service_id: Constant.serviceIds.display });
     setOpen(false);
   };
 
   return (
     <Dropdown ref={ref} style={style}>
       <div className="wrapper" onClick={() => setOpen(!open)}>
-        {customDropdown ? (
-          customDropdown
-        ) : (
-          <DefaultDropdown className="dropdown-value">
-            <span className="value">{value?.name}</span>
-            <Image
-              src="/icons/16/arrow-down.svg"
-              width={16}
-              height={16}
-              alt=""
-            />
-          </DefaultDropdown>
-        )}
+        <DefaultDropdown className="dropdown-value">
+          <span className="value">{value?.name}</span>
+          <Image src="/icons/16/arrow-down.svg" width={16} height={16} alt="" />
+        </DefaultDropdown>
       </div>
 
       {open && (
@@ -189,19 +160,15 @@ const DisplayDropdown = ({
                 disabled={disabled}
                 active={option.id === value?.id}
               >
-                <span className="display_name">{option.name}</span>
+                <span className="display-name">{option.name}</span>
                 {option.is_free ? (
                   <span className="free-badge">
                     {option.used}/{option.max_limit}
                   </span>
                 ) : (
-                  <>
-                    {option.discount > 0 && (
-                      <span className="discount-badge">
-                        -{option.discount}%
-                      </span>
-                    )}
-                  </>
+                  <span className="amount">
+                    {toVND(option.final_amount * option.quantity)}
+                  </span>
                 )}
               </Option>
             );
