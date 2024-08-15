@@ -114,6 +114,7 @@ const ServiceDropdown = styled.div`
   justify-content: space-between;
   cursor: pointer;
   padding: 0 2px 0 6px;
+  width: 98px;
 
   > span {
     overflow: hidden;
@@ -148,7 +149,7 @@ export const DisplayServiceItem = ({ price, serviceSetting, onRemove }) => {
     <ServiceItemWrapper>
       <DisplayServiceTitle>Hiển thị tin</DisplayServiceTitle>
       <ServiceContent>
-        <RemoveIcon onClick={onRemove} />
+        <RemoveIcon onClick={() => onRemove(price)} />
 
         <DisplayDropdown
           style={{ width: '98px', height: '24px' }}
@@ -188,7 +189,7 @@ export const OtherService = ({
       <ServiceCover src={service.image} alt={service.name} />
 
       <ServiceContent>
-        <RemoveIcon onClick={onRemove} />
+        <RemoveIcon onClick={() => onRemove(price)} />
 
         <div className="title">{service.name}</div>
 

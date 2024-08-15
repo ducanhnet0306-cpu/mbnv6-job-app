@@ -21,7 +21,8 @@ const Cart = ({
   onOpenCoupon,
   closeWhenClickOutside,
   onOpenPayment,
-  hasCoupon
+  hasCoupon,
+  onRemoveFromCart
 }) => {
   const {
     state: {
@@ -53,6 +54,7 @@ const Cart = ({
         <DisplayServiceItem
           price={displayPrice}
           serviceSetting={serviceSettings.display}
+          onRemove={onRemoveFromCart}
         />
       )}
 
@@ -64,6 +66,7 @@ const Cart = ({
             price={price}
             services={services}
             onOpenServiceDetail={onOpenServiceDetail}
+            onRemove={onRemoveFromCart}
           />
 
           {index < otherPrices.length - 1 && <Divider />}

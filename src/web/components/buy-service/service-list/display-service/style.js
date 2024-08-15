@@ -31,6 +31,7 @@ export const CheckboxWrapper = styled.div`
   gap: 8px;
   align-items: center;
   cursor: pointer;
+  width: fit-content;
 
   > p {
     font-size: 18px;

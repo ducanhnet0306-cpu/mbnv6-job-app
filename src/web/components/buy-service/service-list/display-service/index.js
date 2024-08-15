@@ -19,7 +19,8 @@ const DisplayService = ({
   onAddToCart,
   onRemoveFromCart,
   config,
-  serviceSettings
+  serviceSettings,
+  cart
 }) => {
   const {
     state: {
@@ -71,6 +72,13 @@ const DisplayService = ({
       onRemoveFromCart({ service_id: config?.id });
     }
   }, [isCheck]);
+
+  // Nếu xóa hết item trong cart thì sẽ uncheck "Mua dịch vụ"
+  useEffect(() => {
+    if (cart.items.length === 0) {
+      setIsCheck(false);
+    }
+  }, [cart]);
 
   //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {

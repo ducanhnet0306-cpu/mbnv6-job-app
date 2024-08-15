@@ -8,7 +8,8 @@ const ServiceList = ({
   onShowDetail,
   serviceSettings,
   onAddToCart,
-  onRemoveFromCart
+  onRemoveFromCart,
+  cart
 }) => {
   const displayService = serviceSettings.display;
 
@@ -21,6 +22,7 @@ const ServiceList = ({
         classified={classified}
         config={displayService}
         serviceSettings={serviceSettings}
+        cart={cart}
       />
 
       {/* Các loại dịch vụ khác (addon, candidate, ...). */}

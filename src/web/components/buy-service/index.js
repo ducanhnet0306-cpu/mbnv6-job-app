@@ -189,6 +189,7 @@ const BuyService = () => {
           onAddToCart={onAddToCart}
           onRemoveFromCart={onRemoveFromCart}
           serviceSettings={serviceSettings}
+          cart={cart}
         />
       </PurchaseServiceContainer>
 
@@ -218,6 +219,7 @@ const BuyService = () => {
           }
           onOpenPayment={onOpenPayment}
           coupons={coupons}
+          onRemoveFromCart={onRemoveFromCart}
         />
       )}
 
@@ -244,6 +246,7 @@ const BuyService = () => {
           onChange={onChangeCoupon}
           onClose={() => setOpenCoupon(false)}
           selectedCoupon={cart.coupon}
+          coupons={coupons}
         />
       )}
     </>
