@@ -22,7 +22,7 @@ export const ShowDisplay = styled.div`
   box-shadow: 0px 1px 8px 0px rgba(0, 0, 0, 0.12);
 
   ${device.down.md`
-        box-shadow: 0;
+      box-shadow: none;
   `}
 `;
 

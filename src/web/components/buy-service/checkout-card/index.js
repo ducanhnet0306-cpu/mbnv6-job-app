@@ -11,6 +11,7 @@ import {
 import Image from 'next/image';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useAppContext } from '@/context';
+import { toVND } from '@/utils/common';
 
 const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
   const {
@@ -53,7 +54,7 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
           <PurchasePayment>
             <TotalPrice>
               <span>Tổng thanh toán</span>
-              <p>0đ</p>
+              <p>{toVND(cart.total)}</p>
             </TotalPrice>
             <Button
               style={{ width: isMobile ? 'fit-content' : '160px' }}

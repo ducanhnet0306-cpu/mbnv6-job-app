@@ -105,7 +105,7 @@ const Payment = ({
       scrollBody
       onClose={onClose}
       closeWhenClickOutside={closeWhenClickOutside}
-      type={isMobile ? PopupType.pinBottom : PopupType.center}
+      type={isMobile ? PopupType.mobileFull : PopupType.center}
       width="480px"
       height={!isMobile && '640px'}
       headerConfig={{ title: 'Thanh toán' }}

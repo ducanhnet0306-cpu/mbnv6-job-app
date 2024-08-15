@@ -93,7 +93,7 @@ const Cart = ({
       open
       scrollBody
       width="480px"
-      height="640px"
+      height={!isMobile && '640px'}
       onClose={onClose}
       type={isMobile ? PopupType.mobileFull : PopupType.center}
       closeWhenClickOutside={closeWhenClickOutside}

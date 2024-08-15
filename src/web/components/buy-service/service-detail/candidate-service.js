@@ -9,12 +9,35 @@ import {
   InputWrapper,
   MoreOption,
   PriceItemWrapper,
-  PriceListWrapper,
   ServiceDescription,
   ServiceWrapper
 } from './style';
 import { numberOnly, numberWithDots } from '@/utils/common';
 import { LineHR } from '@/components/common';
+import styled from 'styled-components';
+import { device } from '@/styles/break-points';
+
+const PriceListWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  > .label {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    color: #000;
+  }
+
+  > .price-list {
+    display: flex;
+    gap: 8px;
+
+    ${device.down.md`
+      flex-flow: row wrap;
+    `}
+  }
+`;
 
 export const CandidateService = ({
   cart,

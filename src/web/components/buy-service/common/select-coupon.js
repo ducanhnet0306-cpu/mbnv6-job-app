@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 const CouponWrapper = styled.div`
-  padding: 8px 16px;
+  padding: 16px;
   display: flex;
   justify-content: space-between;
 `;
