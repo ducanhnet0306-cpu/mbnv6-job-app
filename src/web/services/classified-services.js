@@ -7,41 +7,19 @@ const serviceSettings = {
   display: {
     id: Constant.serviceIds.display,
     name: 'Hiển thị tin',
-    price: { id: 2, quantity: 10, name: '10 ngày' },
+    price: { id: 2, quantity: 60, name: '60 ngày' },
     amount: 1000,
     prices: [
       {
         id: 1,
-        name: 'Tin miễn phí (30 ngày)',
+        name: 'Miễn phí',
         discount: 0,
-        quantity: 30,
+        quantity: 60,
         max_limit: 1,
         used: 1,
-        is_free: true
-      },
-      {
-        id: 2,
-        quantity: 10,
-        name: '10 ngày',
-        amount: 1000,
-        discount: 0,
-        final_amount: 1000
-      },
-      {
-        id: 3,
-        quantity: 15,
-        name: '15 ngày',
-        amount: 1000,
-        discount: 10,
-        final_amount: 900
-      },
-      {
-        id: 4,
-        quantity: 30,
-        name: '30 ngày',
-        amount: 1000,
-        discount: 20,
-        final_amount: 800
+        is_free: true,
+        desc: 'Hiển thị 60 ngày',
+        is_disable: true
       },
       {
         id: 5,
@@ -49,15 +27,8 @@ const serviceSettings = {
         name: '60 ngày',
         amount: 1000,
         discount: 30,
-        final_amount: 700
-      },
-      {
-        id: 6,
-        quantity: 90,
-        name: '90 ngày',
-        amount: 1000,
-        discount: 50,
-        final_amount: 500
+        final_amount: 20000,
+        is_disable: false
       }
     ]
   },

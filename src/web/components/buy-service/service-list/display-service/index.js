@@ -5,14 +5,13 @@ import {
   InfoDisplay,
   OptionsWrapper,
   PurchaseDisplayWrapper,
-  ShowDisplay,
-  UnitPrice,
-  UnitPriceWrapper
+  ShowDisplay
 } from './style';
 import Image from 'next/image';
 import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
 import DisplayDropdown from '../../common/display-dropdown';
+import DisplayItems from '../../common/display-items';
 
 const DisplayService = ({
   item,
@@ -31,6 +30,18 @@ const DisplayService = ({
   const [valueDisplay, setValueDisplay] = useState(
     config?.prices.find(item => item.id === config?.defaultValue)
   );
+
+  // Thêm cờ is_disabled vào list prices
+  const mapOptions = config?.prices?.map(price => {
+    const disabled =
+      price.is_free && price.used >= price.max_limit ? true : false;
+
+    return {
+      ...price,
+      disabled
+    };
+  });
+
   //--------------------------Effects--------------------------
   useEffect(() => {
     // Set default value.
@@ -50,8 +61,12 @@ const DisplayService = ({
 
   useEffect(() => {
     if (isCheck) {
+      const newItems = mapOptions.filter(item => !item.is_disable);
+      setValueDisplay(newItems[0]);
+
       onAddToCart({ ...valueDisplay, service_id: config?.id });
     } else {
+      setValueDisplay(null);
       onRemoveFromCart({ service_id: config?.id });
     }
   }, [isCheck]);
@@ -59,6 +74,7 @@ const DisplayService = ({
   //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
+    setIsCheck(true);
 
     // Khi đã chọn tick mua dịch vụ hiển thị hoặc required
     // sẽ khi đè vào giỏ hàng
@@ -97,40 +113,21 @@ const DisplayService = ({
               alt=""
             />
           )}
-
           <p>Chọn mua dịch vụ hiển thị</p>
         </CheckboxWrapper>
         <DisplayInfo>
           <p>Số ngày hiển thị:</p>
           <OptionsWrapper>
-            <DisplayDropdown
+            <DisplayItems
               onChange={onChangeOptionsDisplay}
+              options={mapOptions}
               value={valueDisplay}
-              options={config?.prices}
-              style={{ width: '220px', height: '40px' }}
             />
-
-            {!isMobile && (
-              <UnitPriceWrapper>
-                <span>Đơn giá:</span>
-                <UnitPrice>
-                  {numberWithDots(1000)}/<span>ngày</span>
-                </UnitPrice>
-              </UnitPriceWrapper>
-            )}
           </OptionsWrapper>
           <InfoDisplay>
             <p>
               Số ngày hiển thị còn lại: <b>7 ngày</b>
             </p>
-            {isMobile && (
-              <UnitPriceWrapper>
-                <span>Đơn giá:</span>
-                <UnitPrice>
-                  {numberWithDots(1000)}/<span>ngày</span>
-                </UnitPrice>
-              </UnitPriceWrapper>
-            )}
           </InfoDisplay>
         </DisplayInfo>
       </ShowDisplay>
