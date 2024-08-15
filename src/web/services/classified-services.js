@@ -17,9 +17,7 @@ const serviceSettings = {
         quantity: 60,
         max_limit: 1,
         used: 1,
-        is_free: true,
-        desc: 'Hiển thị 60 ngày',
-        is_disable: true
+        is_free: true
       },
       {
         id: 5,
@@ -27,8 +25,7 @@ const serviceSettings = {
         name: '60 ngày',
         amount: 1000,
         discount: 30,
-        final_amount: 20000,
-        is_disable: false
+        final_amount: 20000
       }
     ]
   },
