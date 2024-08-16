@@ -24,7 +24,7 @@ const ServiceItem = ({ items, onShowDetail, title }) => {
       <span className="title">{title}</span>
 
       {items?.map(item => (
-        <ServiceItemContent key={item.id}>
+        <ServiceItemContent key={item.service_id}>
           <div className="image">
             <Image src={item.image} alt="" fill />
           </div>
