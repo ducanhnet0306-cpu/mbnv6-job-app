@@ -10,6 +10,15 @@ const serviceSettings = {
       name: 'Hiển thị tin',
       price: { id: 2, quantity: 60, name: '60 ngày' },
       amount: 1000,
+      price: {
+        id: 1,
+        description: 'Miễn phí',
+        discount: 0,
+        quantity: 60,
+        max_limit: 1,
+        used: 0,
+        is_free: true
+      },
       prices: [
         {
           id: 1,
