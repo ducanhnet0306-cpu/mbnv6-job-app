@@ -23,8 +23,7 @@ const Cart = ({
   onOpenCoupon,
   closeWhenClickOutside,
   onOpenPayment,
-  hasCoupon,
-  onRemoveFromCart
+  hasCoupon
 }) => {
   const {
     state: {
