@@ -33,9 +33,8 @@ const Payment = ({
     </Button>
   );
 
-  const getService = service_id => services.find(s => s.id === service_id);
-
-  console.log('cart', cart);
+  const getService = service_id =>
+    services.find(s => s.service_id === service_id);
 
   const body = (
     <PaymentWrapper>
@@ -51,7 +50,11 @@ const Payment = ({
             <div className="content">
               <span>{getService(item.service_id)?.name}</span>
               <span>{item.quantity} ngày</span>
-              <span>{toVND(item.quantity * item.final_amount)}</span>
+              <span>
+                {item.is_free
+                  ? 'Miễn phí'
+                  : toVND(item.amount - item.discount_amount)}
+              </span>
             </div>
           </Fragment>
         ))}

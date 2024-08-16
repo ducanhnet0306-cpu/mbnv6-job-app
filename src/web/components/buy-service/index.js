@@ -114,7 +114,7 @@ const BuyService = () => {
 
     items.forEach(item => {
       if (!item.is_free) {
-        total += item.quantity * item.final_amount;
+        total += item.amount - item.discount_amount;
         discount = total - item.quantity * item.amount;
       }
     });

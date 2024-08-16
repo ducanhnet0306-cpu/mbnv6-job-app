@@ -136,9 +136,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
             fill
           />
         </div>
-        <p>
-          Chọn thêm các dịch vụ phù hợp với tin đăng để đạt hiệu quả tuyển dụng.
-        </p>
+        <p>Bạn chưa có mã giảm giá nào</p>
       </div>
     </EmptyCoupon>
   );

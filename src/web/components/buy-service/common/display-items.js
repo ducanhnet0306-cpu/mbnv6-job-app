@@ -98,18 +98,22 @@ const DisplayItems = ({ onChange, options, value }) => {
               active={option.id === value?.id}
             >
               <div className="title">
-                <span>{option.name}</span>
-                {option.is_free && (
-                  <span className="free-badge">
-                    {option.used}/{option.max_limit}
-                  </span>
+                {option.is_free ? (
+                  <>
+                    <span>{option.description}</span>
+                    <span className="free-badge">
+                      {option.used}/{option.max_limit}
+                    </span>
+                  </>
+                ) : (
+                  <span>{option.quantity} ngày</span>
                 )}
               </div>
 
               <div className="info">
                 {option.is_free
                   ? `Hiển thị ${option.quantity} ngày`
-                  : `Giá: ${numberWithDots(option.final_amount)}đ`}
+                  : `Giá: ${option.description}`}
               </div>
             </DisplayItem>
           );

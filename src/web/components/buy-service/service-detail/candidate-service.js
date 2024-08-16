@@ -53,12 +53,10 @@ export const CandidateService = ({
   } = useAppContext();
 
   const [selectedItem, setSelectedItem] = useState();
-  // displayServices là danh sách service có khuyến mãi.
-  const [displayServices, setDisplayServices] = useState([]);
   const [minQuantity, setMinQuantity] = useState(1);
   const [services, setServices] = useState([]);
   const [result, setResult] = useState({ totalPrice: 0, price: 0 });
-  const [quantity, setQuantity] = useState(5);
+  const [quantity, setQuantity] = useState(service?.price?.quantity);
   const [error, setError] = useState('');
 
   //------------------------Effects------------------------
@@ -75,12 +73,6 @@ export const CandidateService = ({
     }
   }, [services, quantity]);
 
-  useEffect(() => {
-    if (displayServices) {
-      setSelectedItem(displayServices[0]);
-    }
-  }, [displayServices]);
-
   //------------------------Functions----------------------
   const getJobServices = prices => {
     // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
@@ -90,7 +82,6 @@ export const CandidateService = ({
       setMinQuantity(minService.quantity_from);
     }
     setServices(prices);
-    setDisplayServices(prices.filter(s => s.discount > 0));
   };
 
   const onQuantityChange = (quantity, item) => {
@@ -107,9 +98,12 @@ export const CandidateService = ({
       service =>
         service.quantity_from <= quantity && quantity <= service.quantity_to
     );
+
     if (service) {
-      const totalPrice = quantity * service.final_amount;
-      setResult({ totalPrice, price: service.final_amount });
+      const final_amount =
+        service.amount - (service.amount * service.discount) / 100;
+      const totalPrice = quantity * final_amount;
+      setResult({ totalPrice, price: final_amount });
     } else {
       setResult({ totalPrice: 0, price: 0 });
     }
@@ -136,19 +130,19 @@ export const CandidateService = ({
     }
   };
 
-  const getServiceActive = service => service.quantity_from === +quantity;
+  const getServiceActive = service => service.quantity === +quantity;
 
   const onInputChange = e => onQuantityChange(+numberOnly(e.target.value));
 
-  const PriceItem = ({ item, active, onSelect }) => (
+  const PriceItem = ({ item, active, onSelect, final_amount }) => (
     <PriceItemWrapper
       active={active}
-      onClick={() => onSelect(item.quantity_from, item)}
+      onClick={() => onSelect(item.quantity, item)}
     >
       <div className="detail">
-        <div className="quantity">{`${item.quantity_from} Lượt`}</div>
+        <div className="quantity">{`${item.quantity} Lượt`}</div>
         <div className="discount-price">{`${numberWithDots(
-          item.final_amount
+          final_amount
         )} đ/Lượt`}</div>
         <div className="price">{`${numberWithDots(item.amount)} đ/lượt`}</div>
       </div>
@@ -171,7 +165,7 @@ export const CandidateService = ({
   const body = (
     <ServiceWrapper>
       <Banner>
-        <img src="/images/buy-service/candidate.png" alt="candidate" />
+        <img src={service.image} alt="candidate" />
       </Banner>
 
       <ServiceDescription>
@@ -185,12 +179,15 @@ export const CandidateService = ({
 
       <PriceListWrapper>
         <div className="price-list">
-          {displayServices.map(service => (
+          {service.show_prices.map(service => (
             <PriceItem
               key={service.service_id}
               item={service}
               active={getServiceActive(service)}
               onSelect={onQuantityChange}
+              final_amount={
+                service.amount - (service.amount * service.discount) / 100
+              }
             />
           ))}
         </div>

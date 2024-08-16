@@ -53,25 +53,16 @@ const DisplayService = ({
     }
   }, [serviceSettings]);
 
-  // Case Required thì tự động add vào giỏ hàng
   useEffect(() => {
     if (config?.required) {
-      onAddToCart({ ...valueDisplay, service_id: config?.id });
-    }
-  }, [config?.required]);
-
-  useEffect(() => {
-    if (isCheck) {
       const newItems = mapOptions.filter(item => !item.is_disabled);
-      console.log('newItems: ', newItems);
       setValueDisplay(newItems[0]);
-
-      onAddToCart({ ...newItems[0], service_id: config?.id });
+      onAddToCart({ ...newItems[0], service_id: config?.service_id });
     } else {
       setValueDisplay(null);
-      onRemoveFromCart({ service_id: config?.id });
+      onRemoveFromCart({ service_id: config?.service_id });
     }
-  }, [isCheck]);
+  }, [config?.required]);
 
   // Nếu xóa hết item trong cart thì sẽ uncheck "Mua dịch vụ"
   useEffect(() => {
@@ -82,18 +73,27 @@ const DisplayService = ({
 
   //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {
+    console.log('item: ', item);
     setValueDisplay(item);
-    setIsCheck(true);
-
-    // Khi đã chọn tick mua dịch vụ hiển thị hoặc required
-    // sẽ khi đè vào giỏ hàng
-    if (isCheck || config?.required) {
-      onAddToCart({ ...item, service_id: config?.id });
+    if (!config?.required) {
+      setIsCheck(true);
     }
+
+    onAddToCart({ ...item, service_id: config?.service_id });
   };
 
   const onChangeCheck = () => {
-    setIsCheck(!isCheck);
+    const currentCheck = !isCheck;
+    if (currentCheck) {
+      setIsCheck(true);
+      const newItems = mapOptions.filter(item => !item.is_disabled);
+      setValueDisplay(newItems[0]);
+      onAddToCart({ ...newItems[0], service_id: config?.service_id });
+    } else {
+      setIsCheck(false);
+      setValueDisplay(null);
+      onRemoveFromCart({ service_id: config?.service_id });
+    }
   };
 
   return (
