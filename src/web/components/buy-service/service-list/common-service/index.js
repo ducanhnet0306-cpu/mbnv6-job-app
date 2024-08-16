@@ -19,8 +19,6 @@ const ServiceItem = ({ items, onShowDetail, title }) => {
     }
   } = useAppContext();
 
-  console.log('items', items);
-
   return (
     <ServiceItemWrapper>
       <span className="title">{title}</span>
@@ -39,10 +37,10 @@ const ServiceItem = ({ items, onShowDetail, title }) => {
 
             <ServiceItemAction>
               <PriceWrapper>
-                <UnitPrice>
-                  {numberWithDots(item.price.amount)}/<span>ngày</span>
-                </UnitPrice>
-                <span>{numberWithDots(item.price.final_amount)}/ngày</span>
+                <UnitPrice>{item.final_amount}</UnitPrice>
+                {item.final_amount !== item.amount && (
+                  <span>{item.amount}</span>
+                )}
               </PriceWrapper>
 
               <Button

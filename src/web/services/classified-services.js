@@ -8,6 +8,7 @@ const serviceSettings = {
     {
       service_id: Constant.serviceIds.display,
       name: 'Hiển thị tin',
+      amount: '500/ngày',
       price: {
         id: 1,
         description: 'Miễn phí',
@@ -45,6 +46,8 @@ const serviceSettings = {
       description:
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
       image: '/images/buy-service/topads.png',
+      amount: '20.000/ngày',
+      final_amount: '12.000/ngày',
       price: {
         id: 1,
         quantity: 3,
@@ -94,6 +97,8 @@ const serviceSettings = {
       description:
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
       image: '/images/buy-service/urgent.png',
+      amount: '20.000/ngày',
+      final_amount: '12.000/ngày',
       price: {
         id: 1,
         quantity: 3,
@@ -144,6 +149,8 @@ const serviceSettings = {
       name: 'Lượt xem hồ sơ',
       description: 'Mở khoá thông tin liên hệ hồ sơ ứng viên',
       image: '/images/buy-service/candidate.png',
+      amount: '20.000/lượt',
+      final_amount: '20.000/lượt',
       price: {
         id: 1,
         quantity: 5,

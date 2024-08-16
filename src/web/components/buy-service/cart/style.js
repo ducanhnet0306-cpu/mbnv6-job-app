@@ -6,6 +6,8 @@ export const CartWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+
+  margin-bottom: 150px;
 `;
 
 export const EmptyCart = styled.div`
@@ -161,12 +163,10 @@ export const DisplayServiceItem = ({
           <span className="final-price">
             {price.is_free
               ? toVND(0)
-              : toVND(price.final_amount * price.quantity)}{' '}
+              : toVND(price.amount - price.discount_amount)}
           </span>
           {price.discount > 0 && (
-            <span className="original-price">
-              {toVND(price.amount * price.quantity)}
-            </span>
+            <span className="original-price">{toVND(price.amount)}</span>
           )}
         </div>
       </ServiceContent>
@@ -181,7 +181,7 @@ export const OtherService = ({
   onRemove,
   onOpenServiceDetail
 }) => {
-  const service = services.find(item => item.id === price.service_id);
+  const service = services.find(item => item.service_id === price.service_id);
 
   if (!service) {
     return null;
@@ -203,11 +203,9 @@ export const OtherService = ({
 
         <div className="price">
           <span className="final-price">
-            {toVND(price.final_amount * price.quantity)}
+            {toVND(price.amount - price.discount_amount)}
           </span>
-          <span className="original-price">
-            {toVND(price.amount * price.quantity)}
-          </span>
+          <span className="original-price">{toVND(price.amount)}</span>
         </div>
       </ServiceContent>
     </ServiceItemWrapper>

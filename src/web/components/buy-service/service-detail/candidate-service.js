@@ -40,6 +40,30 @@ const PriceListWrapper = styled.div`
   }
 `;
 
+const PriceItem = ({ item, active, onSelect }) => {
+  const pricePerUnit = item.amount / item.quantity;
+  const priceDiscountPerUnit =
+    pricePerUnit - (pricePerUnit * item.discount) / 100;
+
+  return (
+    <PriceItemWrapper
+      active={active}
+      onClick={() => onSelect(item.quantity, item)}
+    >
+      <div className="detail">
+        <div className="quantity">{`${item.quantity} Lượt`}</div>
+        <div className="discount-price">{`${numberWithDots(
+          priceDiscountPerUnit
+        )} đ/Lượt`}</div>
+        <div className="price">{`${numberWithDots(pricePerUnit)} đ/lượt`}</div>
+      </div>
+      <div className="discount">
+        {item.discount > 0 && `- ${item.discount}%`}
+      </div>
+    </PriceItemWrapper>
+  );
+};
+
 export const CandidateService = ({
   cart,
   onAddToCart,
@@ -53,69 +77,67 @@ export const CandidateService = ({
     }
   } = useAppContext();
 
-  const [selectedItem, setSelectedItem] = useState();
   const [minQuantity, setMinQuantity] = useState(1);
-  const [services, setServices] = useState([]);
-  const [result, setResult] = useState({ totalPrice: 0, price: 0 });
-  const [quantity, setQuantity] = useState(
-    cart.items?.find(
-      item => item.service_id === Constant.serviceIds.buyCandidate
-    )?.quantity || service?.price?.quantity
-  );
+  const [result, setResult] = useState({
+    amount: 0,
+    discount_amount: 0,
+    amount_per_unit: 0,
+    quantity: 0
+  });
   const [error, setError] = useState('');
 
-  //------------------------Effects------------------------
   useEffect(() => {
-    if (service && Object.keys(service).length > 0) {
-      const prices = service.prices || [];
-      getJobServices(prices);
-    }
-  }, [service]);
+    const minQuantity = service.prices[0]?.quantity_from || 1;
 
-  useEffect(() => {
-    if (services.length > 0) {
-      calculatePrice(quantity);
-    }
-  }, [services, quantity]);
+    const defaultQuantity =
+      cart.items?.find(
+        item => item.service_id === Constant.serviceIds.buyCandidate
+      )?.quantity ||
+      service?.price?.quantity ||
+      minQuantity;
 
-  //------------------------Functions----------------------
-  const getJobServices = prices => {
-    // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
-    // cần điều chỉnh chỗ này.
-    const minService = prices[0];
-    if (minService) {
-      setMinQuantity(minService.quantity_from);
-    }
-    setServices(prices);
-  };
+    setMinQuantity(minQuantity);
+    calculatePrice(defaultQuantity);
+  }, []);
 
-  const onQuantityChange = (quantity, item) => {
+  const onQuantityChange = quantity => {
     if (quantity >= minQuantity) {
       setError('');
     }
 
-    setQuantity(quantity);
-    setSelectedItem({ ...item });
+    calculatePrice(quantity);
   };
 
-  const calculatePrice = quantity => {
-    const service = services.find(
-      service =>
-        service.quantity_from <= quantity && quantity <= service.quantity_to
+  const getPrice = quantity =>
+    service.prices.find(
+      s => s.quantity_from <= quantity && quantity <= s.quantity_to
     );
 
-    if (service) {
-      const final_amount =
-        service.amount - (service.amount * service.discount) / 100;
-      const totalPrice = quantity * final_amount;
-      setResult({ totalPrice, price: final_amount });
+  const calculatePrice = quantity => {
+    const price = getPrice(quantity);
+    if (price) {
+      const amount = quantity * price.amount;
+      const discountAmount = (price.discount * amount) / 100;
+      const amountPerUnit =
+        price.amount - (price.amount * price.discount) / 100;
+      setResult({
+        amount,
+        discount_amount: discountAmount,
+        amount_per_unit: amountPerUnit,
+        quantity
+      });
     } else {
-      setResult({ totalPrice: 0, price: 0 });
+      setResult({
+        amount: 0,
+        discount_amount: 0,
+        amount_per_unit: 0,
+        quantity
+      });
     }
   };
 
   const validQuantity = () => {
-    if (quantity < minQuantity) {
+    if (result.quantity < minQuantity) {
       setError(`Lượt mua phải lớn hơn hoặc bằng ${minQuantity}`);
       return false;
     }
@@ -124,51 +146,30 @@ export const CandidateService = ({
     return true;
   };
 
-  const onClickValid = item => {
+  const onPreCheckAddToCart = () => {
     if (validQuantity()) {
+      // Price là giá trên từng item, result là giá cuối cùng.
+      const price = getPrice(result.quantity);
       onAddToCart({
-        ...item,
-        quantity,
+        ...price,
+        ...result,
         service_id: service.service_id
       });
       onClose();
     }
   };
 
-  const getServiceActive = service => service.quantity === +quantity;
+  console.log('result :>> ', result);
+
+  const getServiceActive = service => service.quantity === result.quantity;
 
   const onInputChange = e => onQuantityChange(+numberOnly(e.target.value));
-
-  const PriceItem = ({ item, active, onSelect }) => {
-    const pricePerUnit = item.amount / item.quantity;
-    const priceDiscountPerUnit =
-      pricePerUnit - (pricePerUnit * item.discount) / 100;
-    return (
-      <PriceItemWrapper
-        active={active}
-        onClick={() => onSelect(item.quantity, item)}
-      >
-        <div className="detail">
-          <div className="quantity">{`${item.quantity} Lượt`}</div>
-          <div className="discount-price">{`${numberWithDots(
-            priceDiscountPerUnit
-          )} đ/Lượt`}</div>
-          <div className="price">{`${numberWithDots(
-            pricePerUnit
-          )} đ/lượt`}</div>
-        </div>
-        <div className="discount">
-          {item.discount > 0 && `- ${item.discount}%`}
-        </div>
-      </PriceItemWrapper>
-    );
-  };
 
   const footer = (
     <Button
       type="submit"
       variant={ButtonVariant.solidDarker}
-      onClick={() => onClickValid(selectedItem)}
+      onClick={onPreCheckAddToCart}
     >
       Thêm vào giỏ hàng
     </Button>
@@ -191,11 +192,11 @@ export const CandidateService = ({
 
       <PriceListWrapper>
         <div className="price-list">
-          {service.show_prices.map(service => (
+          {service.show_prices.map(price => (
             <PriceItem
-              key={service.service_id}
-              item={service}
-              active={getServiceActive(service)}
+              key={price.id}
+              item={price}
+              active={getServiceActive(price)}
               onSelect={onQuantityChange}
             />
           ))}
@@ -211,20 +212,20 @@ export const CandidateService = ({
           <div className="input">
             <DecreaseButton
               type="button"
-              disabled={quantity <= minQuantity}
-              onClick={() => onQuantityChange(quantity - 1)}
+              disabled={result.quantity <= minQuantity}
+              onClick={() => onQuantityChange(result.quantity - 1)}
             />
 
             <input
               type="text"
-              value={quantity}
+              value={result.quantity}
               onChange={onInputChange}
               maxLength={4}
             />
 
             <IncreaseButton
               type="button"
-              onClick={() => onQuantityChange(quantity + 1)}
+              onClick={() => onQuantityChange(result.quantity + 1)}
             />
           </div>
 
@@ -233,10 +234,10 @@ export const CandidateService = ({
 
         <div className="result">
           <span className="total">
-            Giá: {numberWithDots(result.totalPrice)} VNĐ
+            Giá: {numberWithDots(result.amount - result.discount_amount)} VNĐ
           </span>
           <span className="price">{`( Đơn giá: ${numberWithDots(
-            result.price
+            result.amount_per_unit
           )}VNĐ/ lượt )`}</span>
         </div>
       </InputWrapper>
