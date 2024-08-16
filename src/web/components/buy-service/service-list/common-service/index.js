@@ -13,6 +13,7 @@ import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
 
 const ServiceItem = ({ items, onShowDetail, title }) => {
+  console.log('items: ', items);
   const {
     state: {
       common: { isMobile }

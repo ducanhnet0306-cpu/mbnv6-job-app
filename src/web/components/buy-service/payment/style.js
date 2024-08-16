@@ -42,6 +42,7 @@ export const CartPaymentWrapper = styled.div`
     :first-child,
     :last-child {
       width: 100px;
+      white-space: nowrap;
     }
 
     :last-child {

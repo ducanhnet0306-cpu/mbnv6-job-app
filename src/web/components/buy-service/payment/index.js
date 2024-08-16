@@ -11,6 +11,7 @@ import {
   PaymentDetailWrapper,
   PaymentWrapper
 } from './style';
+import { Constant } from '@/resources';
 
 const Payment = ({
   onPayment,
@@ -49,7 +50,12 @@ const Payment = ({
             <LineHR />
             <div className="content">
               <span>{getService(item.service_id)?.name}</span>
-              <span>{item.quantity} ngày</span>
+              <span>
+                {item.quantity}{' '}
+                {item.service_id === Constant.serviceIds.buyCandidate
+                  ? 'lượt'
+                  : 'ngày'}
+              </span>
               <span>
                 {item.is_free
                   ? 'Miễn phí'
