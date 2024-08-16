@@ -8,9 +8,7 @@ import {
   ShowDisplay
 } from './style';
 import Image from 'next/image';
-import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
-import DisplayDropdown from '../../common/display-dropdown';
 import DisplayItems from '../../common/display-items';
 
 const DisplayService = ({
@@ -83,16 +81,15 @@ const DisplayService = ({
   };
 
   const onChangeCheck = () => {
-    const currentCheck = !isCheck;
-    if (currentCheck) {
+    if (isCheck) {
+      setIsCheck(false);
+      setValueDisplay(null);
+      onRemoveFromCart({ service_id: config?.service_id });
+    } else {
       setIsCheck(true);
       const newItems = mapOptions.filter(item => !item.is_disabled);
       setValueDisplay(newItems[0]);
       onAddToCart({ ...newItems[0], service_id: config?.service_id });
-    } else {
-      setIsCheck(false);
-      setValueDisplay(null);
-      onRemoveFromCart({ service_id: config?.service_id });
     }
   };
 

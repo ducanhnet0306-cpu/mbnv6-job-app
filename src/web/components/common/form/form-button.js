@@ -240,6 +240,14 @@ const BlueRoundedButton = styled(RoundedButton)`
 const SolidDarkerButton = styled(StyledButton)`
   background-color: #02296a;
   color: #fff;
+  &:disabled {
+    background-color: var(--cement-lighter) !important;
+    border: none;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
 `;
 
 const OutlineDarkerButton = styled(StyledButton)`

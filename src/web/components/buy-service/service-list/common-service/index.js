@@ -19,6 +19,8 @@ const ServiceItem = ({ items, onShowDetail, title }) => {
     }
   } = useAppContext();
 
+  console.log('items', items);
+
   return (
     <ServiceItemWrapper>
       <span className="title">{title}</span>

@@ -142,7 +142,11 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   );
 
   const footer = (
-    <Button variant={ButtonVariant.solidDarker} onClick={() => onApplyCoupon()}>
+    <Button
+      variant={ButtonVariant.solidDarker}
+      onClick={() => onApplyCoupon()}
+      disabled={coupons.length === 0}
+    >
       Áp dụng
     </Button>
   );

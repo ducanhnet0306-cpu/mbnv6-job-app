@@ -16,6 +16,7 @@ import { numberOnly, numberWithDots } from '@/utils/common';
 import { LineHR } from '@/components/common';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
+import { Constant } from '@/resources';
 
 const PriceListWrapper = styled.div`
   display: flex;
@@ -56,7 +57,11 @@ export const CandidateService = ({
   const [minQuantity, setMinQuantity] = useState(1);
   const [services, setServices] = useState([]);
   const [result, setResult] = useState({ totalPrice: 0, price: 0 });
-  const [quantity, setQuantity] = useState(service?.price?.quantity);
+  const [quantity, setQuantity] = useState(
+    cart.items?.find(
+      item => item.service_id === Constant.serviceIds.buyCandidate
+    )?.quantity || service?.price?.quantity
+  );
   const [error, setError] = useState('');
 
   //------------------------Effects------------------------
@@ -134,23 +139,30 @@ export const CandidateService = ({
 
   const onInputChange = e => onQuantityChange(+numberOnly(e.target.value));
 
-  const PriceItem = ({ item, active, onSelect, final_amount }) => (
-    <PriceItemWrapper
-      active={active}
-      onClick={() => onSelect(item.quantity, item)}
-    >
-      <div className="detail">
-        <div className="quantity">{`${item.quantity} Lượt`}</div>
-        <div className="discount-price">{`${numberWithDots(
-          final_amount
-        )} đ/Lượt`}</div>
-        <div className="price">{`${numberWithDots(item.amount)} đ/lượt`}</div>
-      </div>
-      <div className="discount">
-        {item.discount > 0 && `- ${item.discount}%`}
-      </div>
-    </PriceItemWrapper>
-  );
+  const PriceItem = ({ item, active, onSelect }) => {
+    const pricePerUnit = item.amount / item.quantity;
+    const priceDiscountPerUnit =
+      pricePerUnit - (pricePerUnit * item.discount) / 100;
+    return (
+      <PriceItemWrapper
+        active={active}
+        onClick={() => onSelect(item.quantity, item)}
+      >
+        <div className="detail">
+          <div className="quantity">{`${item.quantity} Lượt`}</div>
+          <div className="discount-price">{`${numberWithDots(
+            priceDiscountPerUnit
+          )} đ/Lượt`}</div>
+          <div className="price">{`${numberWithDots(
+            pricePerUnit
+          )} đ/lượt`}</div>
+        </div>
+        <div className="discount">
+          {item.discount > 0 && `- ${item.discount}%`}
+        </div>
+      </PriceItemWrapper>
+    );
+  };
 
   const footer = (
     <Button
@@ -185,9 +197,6 @@ export const CandidateService = ({
               item={service}
               active={getServiceActive(service)}
               onSelect={onQuantityChange}
-              final_amount={
-                service.amount - (service.amount * service.discount) / 100
-              }
             />
           ))}
         </div>

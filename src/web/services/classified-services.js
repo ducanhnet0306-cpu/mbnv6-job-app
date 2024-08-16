@@ -173,7 +173,7 @@ const serviceSettings = {
           id: 3,
           quantity: 30,
           description: '510.000đ',
-          amount: 300000,
+          amount: 600000,
           discount: 15,
           discount_amount: 90000
         }
