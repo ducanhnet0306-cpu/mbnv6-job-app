@@ -223,6 +223,7 @@ const BuyService = () => {
           onOpenPayment={onOpenPayment}
           coupons={coupons}
           onRemoveFromCart={onRemoveFromCart}
+          hasCoupon={hasCoupon}
         />
       )}
 

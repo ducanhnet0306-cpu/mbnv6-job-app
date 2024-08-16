@@ -73,6 +73,34 @@ const CouponContent = styled.div`
   }
 `;
 
+const EmptyCoupon = styled.div`
+  padding: 26px 18px;
+  display: flex;
+  justify-content: center;
+
+  > .content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 312px;
+
+    .image {
+      position: relative;
+      width: 207px;
+      height: 207px;
+    }
+
+    > p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+      text-align: center;
+      color: #000;
+    }
+  }
+`;
+
 const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   const {
     state: {
@@ -98,6 +126,23 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
 
   const getActivated = item => item.id === coupon?.id;
 
+  const emptyCoupon = (
+    <EmptyCoupon>
+      <div className="content">
+        <div className="image">
+          <Image
+            src="/images/buy-service/empty-coupon.png"
+            alt="empty coupon"
+            fill
+          />
+        </div>
+        <p>
+          Chọn thêm các dịch vụ phù hợp với tin đăng để đạt hiệu quả tuyển dụng.
+        </p>
+      </div>
+    </EmptyCoupon>
+  );
+
   const footer = (
     <Button variant={ButtonVariant.solidDarker} onClick={() => onApplyCoupon()}>
       Áp dụng
@@ -105,38 +150,44 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   );
 
   const body = (
-    <CouponWrapper>
-      {coupons.map(coupon => (
-        <CouponItem
-          key={coupon.id}
-          className={`${coupon.is_disabled ? 'disabled' : ''} ${
-            getActivated(coupon) ? 'activated' : ''
-          } `}
-          onClick={() => onSelectCoupon(coupon)}
-        >
-          <CouponTitle>
-            <RadioIcon>
-              {coupon.is_disabled ? (
-                <Image src="/icons/radio-disable.svg" fill alt="" />
-              ) : getActivated(coupon) ? (
-                <Image src="/icons/radio-tick-check.svg" fill alt="" />
-              ) : (
-                <Image src="/icons/radio-uncheck.svg" fill alt="" />
-              )}
-            </RadioIcon>
-            <span className="code">{coupon.code}</span>
-            <span className="sub-desc">{coupon.amount_display}</span>
-          </CouponTitle>
-          <CouponContent>
-            <ul>
-              {coupon.descriptions?.map(desc => (
-                <li key={desc}>{desc}</li>
-              ))}
-            </ul>
-          </CouponContent>
-        </CouponItem>
-      ))}
-    </CouponWrapper>
+    <>
+      {coupons.length > 0 ? (
+        <CouponWrapper>
+          {coupons.map(coupon => (
+            <CouponItem
+              key={coupon.id}
+              className={`${coupon.is_disabled ? 'disabled' : ''} ${
+                getActivated(coupon) ? 'activated' : ''
+              } `}
+              onClick={() => onSelectCoupon(coupon)}
+            >
+              <CouponTitle>
+                <RadioIcon>
+                  {coupon.is_disabled ? (
+                    <Image src="/icons/radio-disable.svg" fill alt="" />
+                  ) : getActivated(coupon) ? (
+                    <Image src="/icons/radio-tick-check.svg" fill alt="" />
+                  ) : (
+                    <Image src="/icons/radio-uncheck.svg" fill alt="" />
+                  )}
+                </RadioIcon>
+                <span className="code">{coupon.code}</span>
+                <span className="sub-desc">{coupon.amount_display}</span>
+              </CouponTitle>
+              <CouponContent>
+                <ul>
+                  {coupon.descriptions?.map(desc => (
+                    <li key={desc}>{desc}</li>
+                  ))}
+                </ul>
+              </CouponContent>
+            </CouponItem>
+          ))}
+        </CouponWrapper>
+      ) : (
+        emptyCoupon
+      )}
+    </>
   );
 
   return (

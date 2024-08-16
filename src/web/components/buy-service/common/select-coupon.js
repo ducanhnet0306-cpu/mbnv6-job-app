@@ -48,7 +48,7 @@ const HasCoupon = styled.div`
 
   > .code {
     height: 22px;
-    padding: 0 4px;
+    padding: 1px 4px;
 
     font-size: 12px;
     font-weight: 700;
