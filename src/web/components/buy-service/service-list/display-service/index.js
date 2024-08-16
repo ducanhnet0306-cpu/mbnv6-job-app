@@ -10,6 +10,7 @@ import {
 import Image from 'next/image';
 import { useAppContext } from '@/context';
 import DisplayItems from '../../common/display-items';
+import { Constant } from '@/resources';
 
 const DisplayService = ({
   item,
@@ -27,7 +28,7 @@ const DisplayService = ({
   } = useAppContext();
   const [isCheck, setIsCheck] = useState(false);
   const [valueDisplay, setValueDisplay] = useState(
-    config?.prices.find(item => item.id === config?.defaultValue)
+    config?.prices.find(item => item.id === config?.price.id)
   );
 
   // Thêm cờ is_disabled vào list prices
@@ -53,9 +54,8 @@ const DisplayService = ({
 
   useEffect(() => {
     if (config?.required) {
-      const newItems = mapOptions.filter(item => !item.is_disabled);
-      setValueDisplay(newItems[0]);
-      onAddToCart({ ...newItems[0], service_id: config?.service_id });
+      setValueDisplay(config?.price);
+      onAddToCart({ ...config?.price, service_id: config?.service_id });
     } else {
       setValueDisplay(null);
       onRemoveFromCart({ service_id: config?.service_id });
@@ -63,15 +63,23 @@ const DisplayService = ({
   }, [config?.required]);
 
   // Nếu xóa hết item trong cart thì sẽ uncheck "Mua dịch vụ"
+  // Nếu có item "Hiển thị" trong cart thì sẽ check dịch vụ tương ứng
   useEffect(() => {
     if (cart.items.length === 0) {
       setIsCheck(false);
+    } else {
+      const newItem = cart?.items.find(
+        item => item.service_id === Constant.serviceIds.display
+      );
+      if (newItem) {
+        setIsCheck(true);
+        setValueDisplay(newItem);
+      }
     }
   }, [cart]);
 
   //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {
-    console.log('item: ', item);
     setValueDisplay(item);
     if (!config?.required) {
       setIsCheck(true);
@@ -87,9 +95,8 @@ const DisplayService = ({
       onRemoveFromCart({ service_id: config?.service_id });
     } else {
       setIsCheck(true);
-      const newItems = mapOptions.filter(item => !item.is_disabled);
-      setValueDisplay(newItems[0]);
-      onAddToCart({ ...newItems[0], service_id: config?.service_id });
+      setValueDisplay(config?.price);
+      onAddToCart({ ...config?.price, service_id: config?.service_id });
     }
   };
 
