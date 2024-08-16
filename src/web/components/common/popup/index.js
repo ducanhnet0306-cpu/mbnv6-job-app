@@ -36,6 +36,7 @@ const Popup = ({
   isSubModal,
   body,
   footer,
+  footerStyle,
   type,
   width,
   height,
@@ -67,11 +68,11 @@ const Popup = ({
     }
   }, [scrollConfig, open]);
 
-  useOnClickOutside(ref, () => {
-    if (closeWhenClickOutside && open) {
-      onClose();
-    }
-  });
+  // useOnClickOutside(ref, () => {
+  //   if (closeWhenClickOutside && open) {
+  //     onClose();
+  //   }
+  // });
 
   const getBackdropClass = () => (open ? 'open' : '');
   const getWrapperClass = () => (open ? 'open' : '');
@@ -125,57 +126,53 @@ const Popup = ({
   };
 
   return (
-    <>
+    <ModalWrapper zIndex={zIndex} isSubModal={isSubModal} open={open}>
       <ModalBackDrop
         className={getBackdropClass()}
-        isSubModal={isSubModal}
-        zIndex={zIndex}
+        onClick={() => {
+          console.log('click backdrop', isSubModal);
+          onClose();
+        }}
       />
 
-      <ModalWrapper
-        isSubModal={isSubModal}
-        className={getWrapperClass()}
-        role="dialog"
-        aria-modal="true"
-        zIndex={zIndex}
+      <ModalDialog
+        ref={ref}
+        className={getDialogClass()}
+        height={height}
+        width={width}
+        marginTop={type === PopupType.pinBottom ? pinMarginTop : null}
       >
-        <ModalDialog
-          ref={ref}
-          className={getDialogClass()}
-          height={height}
-          width={width}
-          marginTop={type === PopupType.pinBottom ? pinMarginTop : null}
-        >
-          <ModalContent className="modal-content" height={height}>
-            {headerConfig && (
-              <ModalHeader>
-                {headerConfig.hasBack ? (
-                  <BackIcon onClick={onBack} />
-                ) : (
-                  <TransparentIcon />
-                )}
-                <h2 className="modal-title">{headerConfig.title}</h2>
-                {headerConfig.hasClose === false ? (
-                  <TransparentIcon />
-                ) : (
-                  <CloseIcon onClick={onClose} />
-                )}
-              </ModalHeader>
-            )}
-            <ModalBody
-              ref={bodyRef}
-              className={getBodyClass()}
-              onScroll={onScrollBody}
-            >
-              {body}
-            </ModalBody>
-            {footer && (
-              <ModalFooter className="modal-footer">{footer}</ModalFooter>
-            )}
-          </ModalContent>
-        </ModalDialog>
-      </ModalWrapper>
-    </>
+        <ModalContent className="modal-content" height={height}>
+          {headerConfig && (
+            <ModalHeader>
+              {headerConfig.hasBack ? (
+                <BackIcon onClick={onBack} />
+              ) : (
+                <TransparentIcon />
+              )}
+              <h2 className="modal-title">{headerConfig.title}</h2>
+              {headerConfig.hasClose === false ? (
+                <TransparentIcon />
+              ) : (
+                <CloseIcon onClick={onClose} />
+              )}
+            </ModalHeader>
+          )}
+          <ModalBody
+            ref={bodyRef}
+            className={getBodyClass()}
+            onScroll={onScrollBody}
+          >
+            {body}
+          </ModalBody>
+          {footer && (
+            <ModalFooter style={footerStyle} className="modal-footer">
+              {footer}
+            </ModalFooter>
+          )}
+        </ModalContent>
+      </ModalDialog>
+    </ModalWrapper>
   );
 };
 
@@ -215,7 +212,9 @@ Popup.propTypes = {
   }),
   /** Giá trị margin-top của popup content khi popup là `pin_bottom`.
    * Chỉ hoạt động khi `type === pin_bottom`. Ví dụ: `100px` */
-  pinMarginTop: PropTypes.string
+  pinMarginTop: PropTypes.string,
+  /** footerStyle. */
+  footerStyle: PropTypes.object
 };
 
 Popup.defaultProps = {
@@ -227,7 +226,8 @@ Popup.defaultProps = {
   width: '522px',
   height: '',
   onScrollBody: () => void 0,
-  scrollConfig: { scrollable: false }
+  scrollConfig: { scrollable: false },
+  footerStyle: null
 };
 
 export default Popup;

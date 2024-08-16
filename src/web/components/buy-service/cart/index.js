@@ -80,16 +80,6 @@ const Cart = ({
   const body = (
     <CartWrapper>
       {cart.items.length === 0 ? emptyCart : serviceList}
-
-      <CheckoutRegion
-        hasCoupon={hasCoupon}
-        cart={cart}
-        onOpenCoupon={onOpenCoupon}
-        onOpenPayment={() => {
-          onOpenPayment();
-          onClose();
-        }}
-      />
     </CartWrapper>
   );
 
@@ -101,9 +91,21 @@ const Cart = ({
       height={!isMobile && '640px'}
       onClose={onClose}
       type={isMobile ? PopupType.mobileFull : PopupType.center}
-      closeWhenClickOutside={closeWhenClickOutside}
+      closeWhenClickOutside
       headerConfig={{ title: 'Giỏ hàng' }}
       body={body}
+      footerStyle={{ borderTop: 'none', padding: '0' }}
+      footer={
+        <CheckoutRegion
+          hasCoupon={hasCoupon}
+          cart={cart}
+          onOpenCoupon={onOpenCoupon}
+          onOpenPayment={() => {
+            onOpenPayment();
+            onClose();
+          }}
+        />
+      }
     />
   );
 };

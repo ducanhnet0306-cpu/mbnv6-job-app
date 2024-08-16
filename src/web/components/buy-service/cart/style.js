@@ -6,8 +6,6 @@ export const CartWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-
-  margin-bottom: 150px;
 `;
 
 export const EmptyCart = styled.div`

@@ -6,9 +6,6 @@ import { SelectCoupon } from '../common/select-coupon';
 
 const CheckoutWrapper = styled.div`
   box-shadow: 0px 1px 8px 0px #0000001f;
-  position: absolute;
-  bottom: 0;
-  left: 0;
   width: 100%;
 `;
 
