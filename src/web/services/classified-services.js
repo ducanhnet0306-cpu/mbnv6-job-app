@@ -8,8 +8,6 @@ const serviceSettings = {
     {
       service_id: Constant.serviceIds.display,
       name: 'Hiển thị tin',
-      price: { id: 2, quantity: 60, name: '60 ngày' },
-      amount: 1000,
       price: {
         id: 1,
         description: 'Miễn phí',
@@ -33,7 +31,7 @@ const serviceSettings = {
           id: 5,
           quantity: 60,
           description: '20.000đ',
-          amount: 500,
+          amount: 30000,
           discount: 0,
           discount_amount: 10000
         }
@@ -52,7 +50,7 @@ const serviceSettings = {
         quantity: 3,
         description: '60.000đ',
         discount: 0,
-        amount: 20000,
+        amount: 60000,
         discount_amount: 0
       },
       prices: [
@@ -61,7 +59,7 @@ const serviceSettings = {
           quantity: 3,
           description: '60.000đ',
           discount: 0,
-          amount: 20000,
+          amount: 60000,
           discount_amount: 0
         },
         {
@@ -69,24 +67,24 @@ const serviceSettings = {
           quantity: 7,
           description: '126.000đ',
           discount: 10,
-          amount: 20000,
-          discount_amount: 0
+          amount: 140000,
+          discount_amount: 14000
         },
         {
           id: 3,
           quantity: 15,
           description: '240.000đ',
           discount: 20,
-          amount: 20000,
-          discount_amount: 0
+          amount: 300000,
+          discount_amount: 60000
         },
         {
           id: 4,
           quantity: 30,
           description: '300.000đ',
           discount: 50,
-          amount: 20000,
-          discount_amount: 0
+          amount: 600000,
+          discount_amount: 300000
         }
       ]
     },
@@ -101,7 +99,7 @@ const serviceSettings = {
         quantity: 3,
         description: '60.000đ',
         discount: 0,
-        amount: 20000,
+        amount: 60000,
         discount_amount: 0
       },
       prices: [
@@ -110,7 +108,7 @@ const serviceSettings = {
           quantity: 3,
           description: '60.000đ',
           discount: 0,
-          amount: 20000,
+          amount: 60000,
           discount_amount: 0
         },
         {
@@ -118,24 +116,24 @@ const serviceSettings = {
           quantity: 7,
           description: '126.000đ',
           discount: 10,
-          amount: 20000,
-          discount_amount: 0
+          amount: 140000,
+          discount_amount: 14000
         },
         {
           id: 3,
           quantity: 15,
           description: '240.000đ',
           discount: 20,
-          amount: 20000,
-          discount_amount: 0
+          amount: 300000,
+          discount_amount: 60000
         },
         {
           id: 4,
           quantity: 30,
           description: '300.000đ',
           discount: 50,
-          amount: 20000,
-          discount_amount: 0
+          amount: 600000,
+          discount_amount: 300000
         }
       ]
     }
@@ -150,7 +148,7 @@ const serviceSettings = {
         id: 1,
         quantity: 5,
         description: '95.000đ',
-        amount: 20000,
+        amount: 100000,
         discount: 5,
         discount_amount: 5000
       },
@@ -159,7 +157,7 @@ const serviceSettings = {
           id: 1,
           quantity: 5,
           description: '95.000đ',
-          amount: 20000,
+          amount: 100000,
           discount: 5,
           discount_amount: 5000
         },
@@ -167,7 +165,7 @@ const serviceSettings = {
           id: 2,
           quantity: 10,
           description: '180.000đ',
-          amount: 20000,
+          amount: 200000,
           discount: 10,
           discount_amount: 20000
         },
@@ -175,7 +173,7 @@ const serviceSettings = {
           id: 3,
           quantity: 30,
           description: '510.000đ',
-          amount: 20000,
+          amount: 300000,
           discount: 15,
           discount_amount: 90000
         }

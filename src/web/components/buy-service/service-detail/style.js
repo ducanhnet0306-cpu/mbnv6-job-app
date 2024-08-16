@@ -86,7 +86,6 @@ export const PriceItem = styled.div`
   }
 
   ${device.down.md`
-    width: 106px;
     padding: 6px 8px;
   `}
 

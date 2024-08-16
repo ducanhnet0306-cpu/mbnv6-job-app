@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { useState } from 'react';
 import { Constant } from '@/resources';
 import { toVND } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 const ContentWrapper = styled.div`
   padding: 16px 12px;
@@ -50,9 +51,9 @@ const DisplayRadio = ({ setSelectedOption, selectedOption, options }) => {
       </FreeBadge>
     ) : null;
     const name = option.is_free
-      ? `${option.name} - ${option.quantity} ngày`
+      ? `${option.description} - ${option.quantity} ngày`
       : `${option.quantity} ngày/ ${toVND(
-          option.final_amount * option.quantity
+          option.amount - option.discount_amount
         )}`;
 
     return {
@@ -79,6 +80,12 @@ const DisplayRadio = ({ setSelectedOption, selectedOption, options }) => {
 };
 
 export const BuyDisplayPopup = ({ onClose, displayOptions, onAddToCart }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [selectedOption, setSelectedOption] = useState(
     // Lấy item đầu tiên k bị disabled.
     displayOptions?.find(item =>
@@ -122,7 +129,7 @@ export const BuyDisplayPopup = ({ onClose, displayOptions, onAddToCart }) => {
   return (
     <Popup
       open
-      width="400px"
+      width={isMobile ? '336px' : '400px'}
       onClose={onClose}
       type={PopupType.center}
       isSubModal
