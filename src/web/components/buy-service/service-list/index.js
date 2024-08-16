@@ -11,7 +11,7 @@ const ServiceList = ({
   onRemoveFromCart,
   cart
 }) => {
-  const displayService = serviceSettings.display;
+  const displayService = serviceSettings.displays[0];
 
   return (
     <>

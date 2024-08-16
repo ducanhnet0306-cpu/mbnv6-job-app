@@ -130,7 +130,7 @@ export const CandidateService = ({
       onAddToCart({
         ...item,
         quantity,
-        service_id: service.id
+        service_id: service.service_id
       });
       onClose();
     }
@@ -187,7 +187,7 @@ export const CandidateService = ({
         <div className="price-list">
           {displayServices.map(service => (
             <PriceItem
-              key={service.id}
+              key={service.service_id}
               item={service}
               active={getServiceActive(service)}
               onSelect={onQuantityChange}

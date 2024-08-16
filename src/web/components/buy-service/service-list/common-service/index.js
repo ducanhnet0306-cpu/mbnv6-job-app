@@ -45,7 +45,7 @@ const ServiceItem = ({ items, onShowDetail, title }) => {
 
               <Button
                 variant={ButtonVariant.outline}
-                onClick={() => onShowDetail(item.id)}
+                onClick={() => onShowDetail(item.service_id)}
                 style={{
                   width: '120px',
                   padding: '8px 12px',

@@ -27,7 +27,7 @@ const getRemainingDays = (cart, classified, service_id) => {
   return days;
 };
 
-/** AddonService: hiển thị chung cho dịch vụ addon (TopAds, Tuyển gấp), phân biệt theo service.id. */
+/** AddonService: hiển thị chung cho dịch vụ addon (TopAds, Tuyển gấp), phân biệt theo service.service_id. */
 const AddonService = ({
   cart,
   classified,
@@ -46,7 +46,11 @@ const AddonService = ({
   const [selectedPrice, setSelectedPrice] = useState(service?.prices[0]);
   const [openBuyDisplay, setOpenBuyDisplay] = useState(false);
 
-  const remainingDisplayDays = getRemainingDays(cart, classified, service.id);
+  const remainingDisplayDays = getRemainingDays(
+    cart,
+    classified,
+    service.service_id
+  );
   console.log('remainingDisplayDays :>> ', remainingDisplayDays);
 
   const onSelectPrice = price => setSelectedPrice(price);
@@ -55,7 +59,7 @@ const AddonService = ({
     if (selectedPrice.quantity > remainingDisplayDays) {
       setOpenBuyDisplay(true);
     } else {
-      onAddToCart({ ...selectedPrice, service_id: service.id });
+      onAddToCart({ ...selectedPrice, service_id: service.service_id });
       onClose();
     }
   };

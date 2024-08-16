@@ -4,159 +4,180 @@ import { getCache } from './cache';
 import { Constant } from '@/resources';
 
 const serviceSettings = {
-  display: {
-    id: Constant.serviceIds.display,
-    name: 'Hiển thị tin',
-    price: { id: 2, quantity: 60, name: '60 ngày' },
-    amount: 1000,
-    prices: [
-      {
-        id: 1,
-        name: 'Miễn phí',
-        discount: 0,
-        quantity: 60,
-        max_limit: 1,
-        used: 0,
-        is_free: true
-      },
-      {
-        id: 5,
-        quantity: 60,
-        name: '60 ngày',
-        amount: 500,
-        discount: 0,
-        final_amount: 500
-      }
-    ]
-  },
+  displays: [
+    {
+      service_id: Constant.serviceIds.display,
+      name: 'Hiển thị tin',
+      price: { id: 2, quantity: 60, name: '60 ngày' },
+      amount: 1000,
+      prices: [
+        {
+          id: 1,
+          description: 'Miễn phí',
+          discount: 0,
+          quantity: 60,
+          max_limit: 1,
+          used: 0,
+          is_free: true
+        },
+        {
+          id: 5,
+          quantity: 60,
+          description: '20.000đ',
+          amount: 500,
+          discount: 0,
+          discount_amount: 10000
+        }
+      ]
+    }
+  ],
   addons: [
     {
-      id: Constant.serviceIds.topads,
+      service_id: Constant.serviceIds.topads,
       name: 'Tin TopAds',
       description:
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
       image: '/images/buy-service/topads.png',
       price: {
-        quantity: 7,
-        description: '300.000đ',
-        discount: 60,
-        amount: 12000,
-        final_amount: 12000
+        id: 1,
+        quantity: 3,
+        description: '60.000đ',
+        discount: 0,
+        amount: 20000,
+        discount_amount: 0
       },
       prices: [
         {
+          id: 1,
           quantity: 3,
-          description: '270.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '60.000đ',
+          discount: 0,
+          amount: 20000,
+          discount_amount: 0
         },
         {
+          id: 2,
           quantity: 7,
-          description: '300.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '126.000đ',
+          discount: 10,
+          amount: 20000,
+          discount_amount: 0
         },
         {
+          id: 3,
           quantity: 15,
-          description: '400.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '240.000đ',
+          discount: 20,
+          amount: 20000,
+          discount_amount: 0
         },
         {
+          id: 4,
           quantity: 30,
-          description: '500.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
-        },
-        {
-          quantity: 90,
-          description: '600.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '300.000đ',
+          discount: 50,
+          amount: 20000,
+          discount_amount: 0
         }
       ]
     },
     {
-      id: Constant.serviceIds.urgent,
+      service_id: Constant.serviceIds.urgent,
       name: 'Tin Tuyển gấp',
       description:
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
       image: '/images/buy-service/urgent.png',
       price: {
-        quantity: 7,
-        description: '300.000đ',
-        discount: 60,
-        amount: 12000,
-        final_amount: 12000
+        id: 1,
+        quantity: 3,
+        description: '60.000đ',
+        discount: 0,
+        amount: 20000,
+        discount_amount: 0
       },
       prices: [
         {
+          id: 1,
           quantity: 3,
-          description: '270.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '60.000đ',
+          discount: 0,
+          amount: 20000,
+          discount_amount: 0
         },
         {
+          id: 2,
           quantity: 7,
-          description: '300.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '126.000đ',
+          discount: 10,
+          amount: 20000,
+          discount_amount: 0
         },
         {
+          id: 3,
           quantity: 15,
-          description: '400.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '240.000đ',
+          discount: 20,
+          amount: 20000,
+          discount_amount: 0
         },
         {
+          id: 4,
           quantity: 30,
-          description: '500.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
-        },
-        {
-          quantity: 90,
-          description: '600.000đ',
-          discount: 60,
-          amount: 12000,
-          final_amount: 12000
+          description: '300.000đ',
+          discount: 50,
+          amount: 20000,
+          discount_amount: 0
         }
       ]
     }
   ],
   candidates: [
     {
-      id: Constant.serviceIds.buyCandidate,
+      service_id: Constant.serviceIds.buyCandidate,
       name: 'Lượt xem hồ sơ',
       description: 'Mở khoá thông tin liên hệ hồ sơ ứng viên',
       image: '/images/buy-service/candidate.png',
       price: {
-        id: 124,
-        service_id: 7001,
-        amount: 20000.0,
-        discount: 0,
-        discount_fixed: 0.0,
-        quantity_from: 1,
-        quantity_to: 4,
-        unit_price: 20000.0,
-        final_amount: 20000.0
+        id: 1,
+        quantity: 5,
+        description: '95.000đ',
+        amount: 20000,
+        discount: 5,
+        discount_amount: 5000
       },
+      show_prices: [
+        {
+          id: 1,
+          quantity: 5,
+          description: '95.000đ',
+          amount: 20000,
+          discount: 5,
+          discount_amount: 5000
+        },
+        {
+          id: 2,
+          quantity: 10,
+          description: '180.000đ',
+          amount: 20000,
+          discount: 10,
+          discount_amount: 20000
+        },
+        {
+          id: 3,
+          quantity: 30,
+          description: '510.000đ',
+          amount: 20000,
+          discount: 15,
+          discount_amount: 90000
+        }
+      ],
       prices: [
         {
           id: 124,
-          amount: 20000.0,
+          amount: 20000,
           quantity_from: 1,
           quantity_to: 4,
-          final_amount: 20000.0
+          discount: 0
         },
         {
           id: 78,
@@ -164,24 +185,21 @@ const serviceSettings = {
           amount: 20000.0,
           discount: 5,
           quantity_from: 5,
-          quantity_to: 9,
-          final_amount: 19000.0
+          quantity_to: 9
         },
         {
           id: 79,
           amount: 20000.0,
           discount: 10,
           quantity_from: 10,
-          quantity_to: 29,
-          final_amount: 18000.0
+          quantity_to: 29
         },
         {
           id: 80,
           amount: 20000.0,
           discount: 15,
           quantity_from: 30,
-          quantity_to: 9999,
-          final_amount: 17000.0
+          quantity_to: 9999
         }
       ]
     }

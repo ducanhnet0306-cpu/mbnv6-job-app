@@ -9,13 +9,13 @@ const ServiceDetail = props => {
   const { service } = props;
 
   if (
-    service.id === Constant.serviceIds.topads ||
-    service.id === Constant.serviceIds.urgent
+    service.service_id === Constant.serviceIds.topads ||
+    service.service_id === Constant.serviceIds.urgent
   ) {
     return <AddonService {...props} />;
   }
 
-  if (service.id === Constant.serviceIds.buyCandidate) {
+  if (service.service_id === Constant.serviceIds.buyCandidate) {
     return <CandidateService {...props} />;
   }
 };

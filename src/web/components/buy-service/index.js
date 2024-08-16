@@ -37,10 +37,12 @@ const BuyService = () => {
   const [openPayment, setOpenPayment] = useState(false);
   const [openCoupon, setOpenCoupon] = useState(false);
   const [openCart, setOpenCart] = useState(false);
-  const [serviceSettings, setServiceSettings] = useState({});
+  const [serviceSettings, setServiceSettings] = useState(null);
   // Tất cả loại dịch vụ.
   const [services, setServices] = useState([]);
   const [coupons, setCoupons] = useState([]);
+
+  const [loadingConfig, setLoadingConfig] = useState(true);
 
   //---------------Effects-----------------
   useEffect(() => {
@@ -71,9 +73,10 @@ const BuyService = () => {
     const resp = await classifiedServices.getServiceSetting();
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
-      const { display, addons, candidates } = resp.data;
-      setServices([display, ...addons, ...candidates]);
+      const { displays, addons, candidates } = resp.data;
+      setServices([...displays, ...addons, ...candidates]);
     }
+    setLoadingConfig(false);
   };
 
   const getCoupons = async () => {
@@ -158,7 +161,7 @@ const BuyService = () => {
   const onShowDetail = service_id => {
     console.log('onShowDetail service_id :>> ', service_id);
     setOpenDetailService(true);
-    const service = services.find(s => s.id === service_id);
+    const service = services.find(s => s.service_id === service_id);
     console.log('onShowDetail service :>> ', service);
     setDetailService(service);
   };
@@ -166,6 +169,10 @@ const BuyService = () => {
   console.log('cart :>> ', cart);
 
   const hasCoupon = coupons?.some(c => !c.is_disabled);
+
+  if (loadingConfig) {
+    return null;
+  }
 
   return (
     <>
