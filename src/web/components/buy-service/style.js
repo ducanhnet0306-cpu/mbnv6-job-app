@@ -116,3 +116,15 @@ export const CouponWrapper = styled.div`
     color: #084ab9;
   }
 `;
+
+export const LoadingWrapper = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: absolute;
+  top: 0;
+  z-index: 10;
+`;

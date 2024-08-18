@@ -22,3 +22,4 @@ export * from './wallet-services';
 export * from './manage-services';
 export * from './ai-services';
 export * from './coupon-services';
+export * from './service-services';

@@ -21,7 +21,6 @@ const Cart = ({
   services,
   onOpenServiceDetail,
   onOpenCoupon,
-  closeWhenClickOutside,
   onOpenPayment,
   hasCoupon
 }) => {
@@ -88,7 +87,7 @@ const Cart = ({
       open
       scrollBody
       width="480px"
-      height={!isMobile && '640px'}
+      height={!isMobile ? '640px' : null}
       onClose={onClose}
       type={isMobile ? PopupType.mobileFull : PopupType.center}
       closeWhenClickOutside

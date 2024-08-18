@@ -1,4 +1,3 @@
-import React, { memo } from 'react';
 import {
   CartWrapper,
   PurchaseCart,
@@ -13,12 +12,13 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { useAppContext } from '@/context';
 import { toVND } from '@/utils/common';
 
-const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
+const CheckoutCard = ({ onOpenPayment, onClickCart, cart, loading }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+
   return (
     <PurchasePaymentWrapper>
       <PurchasePaymentContentWrapper>
@@ -61,6 +61,7 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart }) => {
               disabled={cart.items.length === 0}
               variant={ButtonVariant.solidGreen}
               onClick={onOpenPayment}
+              spinner={loading}
             >
               Thanh toán
             </Button>
@@ -77,4 +78,4 @@ CheckoutCard.defaultProps = {
   onOpenPayment: () => void 0
 };
 
-export default memo(CheckoutCard);
+export default CheckoutCard;

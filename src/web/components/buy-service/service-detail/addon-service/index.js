@@ -7,7 +7,7 @@ import {
   ServiceDescription,
   ServiceWrapper
 } from '../style';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { BuyDisplayPopup } from './buy-display-popup';
@@ -43,7 +43,7 @@ const AddonService = ({
     }
   } = useAppContext();
 
-  const [selectedPrice, setSelectedPrice] = useState(service?.prices[0]);
+  const [selectedPrice, setSelectedPrice] = useState(null);
   const [openBuyDisplay, setOpenBuyDisplay] = useState(false);
 
   const remainingDisplayDays = getRemainingDays(
@@ -52,6 +52,16 @@ const AddonService = ({
     service.service_id
   );
   console.log('remainingDisplayDays :>> ', remainingDisplayDays);
+
+  useEffect(() => {
+    if (service.price) {
+      // Price được chọn từ cart hoặc từ config.
+      const selectedItem =
+        cart.items.find(item => item.service_id === service.service_id) ||
+        service.price;
+      setSelectedPrice(selectedItem);
+    }
+  }, [service]);
 
   const onSelectPrice = price => setSelectedPrice(price);
 
@@ -120,7 +130,7 @@ const AddonService = ({
         onClose={onClose}
         type={isMobile ? PopupType.pinBottom : PopupType.center}
         pinMarginTop="94px"
-        closeWhenClickOutside={!openBuyDisplay}
+        closeWhenClickOutside
         isSubModal={isSubModal}
         headerConfig={{ title: 'Chọn chi tiết' }}
         footer={footer}

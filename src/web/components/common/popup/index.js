@@ -1,4 +1,3 @@
-import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { bodyOverflow } from '@/utils/common';
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
@@ -68,14 +67,7 @@ const Popup = ({
     }
   }, [scrollConfig, open]);
 
-  // useOnClickOutside(ref, () => {
-  //   if (closeWhenClickOutside && open) {
-  //     onClose();
-  //   }
-  // });
-
   const getBackdropClass = () => (open ? 'open' : '');
-  const getWrapperClass = () => (open ? 'open' : '');
   const getDialogClass = () => {
     let className = '';
     if (scrollBody) className += ' dialog-scrollable';
@@ -130,8 +122,9 @@ const Popup = ({
       <ModalBackDrop
         className={getBackdropClass()}
         onClick={() => {
-          console.log('click backdrop', isSubModal);
-          onClose();
+          if (closeWhenClickOutside) {
+            onClose();
+          }
         }}
       />
 

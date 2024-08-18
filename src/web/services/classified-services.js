@@ -228,7 +228,7 @@ const buyService = {
     { service_id: Constant.serviceIds.topads, days: 3 },
     { service_id: Constant.serviceIds.urgent, days: 7 }
   ],
-  is_expired: false
+  is_expired: true
 };
 
 export const classifiedServices = {

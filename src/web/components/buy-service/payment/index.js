@@ -18,9 +18,9 @@ const Payment = ({
   onClose,
   onOpenPopupCoupon,
   cart,
-  closeWhenClickOutside,
   hasCoupon,
-  services
+  services,
+  loading
 }) => {
   const {
     state: {
@@ -29,7 +29,11 @@ const Payment = ({
   } = useAppContext();
 
   const footer = (
-    <Button variant={ButtonVariant.solidGreen} onClick={onPayment}>
+    <Button
+      variant={ButtonVariant.solidGreen}
+      onClick={onPayment}
+      spinner={loading}
+    >
       Thanh toán ngay
     </Button>
   );
@@ -113,7 +117,7 @@ const Payment = ({
       open
       scrollBody
       onClose={onClose}
-      closeWhenClickOutside={closeWhenClickOutside}
+      closeWhenClickOutside
       type={isMobile ? PopupType.mobileFull : PopupType.center}
       width="480px"
       height={!isMobile && '640px'}

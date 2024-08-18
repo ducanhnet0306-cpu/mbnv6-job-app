@@ -11,10 +11,23 @@ import CheckoutCard from './checkout-card';
 import ServiceDetail from './service-detail';
 import PaymentSuccess from './payment-success';
 import Payment from './payment';
-import { classifiedServices, couponServices } from '@/services';
+import {
+  classifiedServices,
+  couponServices,
+  invoiceServices,
+  serviceServices
+} from '@/services';
 import { toast } from 'react-toastify';
 import PopupCoupon from './common/popup-coupon';
 import Cart from './cart';
+import ConfirmExitPopup from './confirm-exit-popup';
+
+const defaultCart = {
+  total: 0,
+  discount: 0,
+  coupon: null,
+  items: []
+};
 
 const BuyService = () => {
   const router = useRouter();
@@ -26,23 +39,31 @@ const BuyService = () => {
   } = useAppContext();
 
   const [classified, setClassified] = useState({});
-  const [cart, setCart] = useState({
-    total: 0,
-    discount: 0,
-    coupon: null,
-    items: []
-  });
+  const [cart, setCart] = useState(defaultCart);
   const [openDetailService, setOpenDetailService] = useState(false);
   const [detailService, setDetailService] = useState(null);
+
   const [openPayment, setOpenPayment] = useState(false);
+
   const [openCoupon, setOpenCoupon] = useState(false);
+
   const [openCart, setOpenCart] = useState(false);
+
   const [serviceSettings, setServiceSettings] = useState(null);
   // Tất cả loại dịch vụ.
   const [services, setServices] = useState([]);
+
   const [coupons, setCoupons] = useState([]);
 
   const [loadingConfig, setLoadingConfig] = useState(true);
+
+  const [allowChangeUrl, setAllowChangeUrl] = useState(true);
+  const [url, setUrl] = useState('');
+  const [openWarningPopup, setOpenWarningPopup] = useState(false);
+
+  const [buySuccess, setBuySuccess] = useState(false);
+  const [invoiceId, setInvoiceId] = useState(0);
+  const [loadingPayment, setLoadingPayment] = useState(false);
 
   //---------------Effects-----------------
   useEffect(() => {
@@ -59,7 +80,47 @@ const BuyService = () => {
     }
   }, [location.hash]);
 
+  useEffect(() => {
+    if (!allowChangeUrl) {
+      router.events.on('routeChangeStart', onRouterChange);
+      window.addEventListener('beforeunload', preventUserCloseTab);
+
+      return () => {
+        router.events.off('routeChangeStart', onRouterChange);
+        window.removeEventListener('beforeunload', preventUserCloseTab);
+      };
+    }
+  }, [allowChangeUrl]);
+
+  useEffect(() => {
+    // Xác nhận thoát trang.
+    if (allowChangeUrl && url) {
+      router.push(url);
+    }
+  }, [allowChangeUrl, url]);
+
+  useEffect(() => {
+    setAllowChangeUrl(cart.items.length === 0);
+  }, [cart.items.length]);
+
   //---------------Functions-----------------
+  const onRouterChange = url => {
+    if (!allowChangeUrl) {
+      router.events.on('routeChangeError');
+      setOpenWarningPopup(true);
+      setUrl(url);
+      throw 'cancelled route change';
+    }
+  };
+
+  const preventUserCloseTab = event => {
+    if (!allowChangeUrl) {
+      event.preventDefault();
+      event.returnValue = '';
+      return null;
+    }
+  };
+
   const getClassified = async id => {
     const resp = await classifiedServices.getBuyService({ id });
     if (resp.success) {
@@ -146,7 +207,25 @@ const BuyService = () => {
     setOpenPayment(true);
   };
 
-  const onPayment = () => {};
+  const onPayment = async () => {
+    setLoadingPayment(true);
+
+    console.log('cart when payment :>> ', cart);
+    const body = cart;
+
+    const resp = await serviceServices.buyService(body);
+    if (resp.success) {
+      if (resp.data?.is_paid) {
+        setBuySuccess(true);
+        setInvoiceId(resp.data.id);
+        setCart(defaultCart);
+      }
+    } else {
+      toast.error(resp.error.message);
+    }
+
+    setLoadingPayment(false);
+  };
 
   const onClickCart = () => {
     setOpenCart(true);
@@ -162,8 +241,11 @@ const BuyService = () => {
     console.log('onShowDetail service_id :>> ', service_id);
     setOpenDetailService(true);
     const service = services.find(s => s.service_id === service_id);
-    console.log('onShowDetail service :>> ', service);
     setDetailService(service);
+  };
+
+  const onConfirmExit = () => {
+    setAllowChangeUrl(true);
   };
 
   console.log('cart :>> ', cart);
@@ -174,9 +256,10 @@ const BuyService = () => {
     return null;
   }
 
-  return (
+  const renderBuySuccess = () => <PaymentSuccess invoice_id={invoiceId} />;
+
+  const renderBuyService = () => (
     <>
-      <Meta title="Mua dịch vụ" />
       <AccountNavigator
         title="Mua dịch vụ"
         btnLeft={true}
@@ -224,9 +307,6 @@ const BuyService = () => {
           services={services}
           onOpenCoupon={() => setOpenCoupon(true)}
           onOpenServiceDetail={onShowDetail}
-          closeWhenClickOutside={
-            !openCoupon && !openDetailService && !openPayment
-          }
           onOpenPayment={onOpenPayment}
           coupons={coupons}
           onRemoveFromCart={onRemoveFromCart}
@@ -238,6 +318,7 @@ const BuyService = () => {
         onOpenPayment={onOpenPayment}
         onClickCart={onClickCart}
         cart={cart}
+        loading={loadingPayment}
       />
 
       {openPayment && (
@@ -246,9 +327,9 @@ const BuyService = () => {
           onPayment={onPayment}
           onClose={() => setOpenPayment(false)}
           onOpenPopupCoupon={() => setOpenCoupon(true)}
-          closeWhenClickOutside={!openCoupon}
           hasCoupon={hasCoupon}
           services={services}
+          loading={loadingPayment}
         />
       )}
 
@@ -260,6 +341,21 @@ const BuyService = () => {
           coupons={coupons}
         />
       )}
+
+      {openWarningPopup && (
+        <ConfirmExitPopup
+          onClose={() => setOpenWarningPopup(false)}
+          onConfirmExit={onConfirmExit}
+        />
+      )}
+    </>
+  );
+
+  return (
+    <>
+      <Meta title="Mua dịch vụ" />
+
+      {buySuccess && invoiceId > 0 ? renderBuySuccess() : renderBuyService()}
     </>
   );
 };
