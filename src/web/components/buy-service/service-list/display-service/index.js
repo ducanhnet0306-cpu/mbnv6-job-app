@@ -142,6 +142,17 @@ const DisplayService = ({
               Số ngày hiển thị còn lại: <b>7 ngày</b>
             </p>
           </InfoDisplay>
+
+          {classified?.is_expired && (
+            <span className="show-required">
+              <p>
+                <i>
+                  *Bạn cần mua thêm ngày hiển thị để có thể mua thêm các dịch vụ
+                  add-on khác
+                </i>
+              </p>
+            </span>
+          )}
         </DisplayInfo>
       </ShowDisplay>
     </PurchaseDisplayWrapper>

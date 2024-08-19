@@ -23,6 +23,7 @@ export const ShowDisplay = styled.div`
 
   ${device.down.md`
       box-shadow: none;
+      gap: 12px;
   `}
 `;
 
@@ -52,13 +53,19 @@ export const DisplayInfo = styled.div`
 
   > p {
     font-size: 14px;
-    font-weight: 400;
     line-height: 21px;
 
     ${device.down.md`
       font-size: 12px;
       line-height: 18px;
     `}
+  }
+
+  .show-required {
+    > p {
+      font-size: 12px;
+      line-height: 18px;
+    }
   }
 `;
 

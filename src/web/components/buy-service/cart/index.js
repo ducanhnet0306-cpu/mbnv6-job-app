@@ -9,7 +9,7 @@ import {
   ServiceWrapper
 } from './style';
 import { Constant } from '@/resources';
-import { Fragment } from 'react';
+import { Fragment, memo } from 'react';
 import { CheckoutRegion } from './checkout-region';
 
 const Cart = ({
@@ -22,7 +22,8 @@ const Cart = ({
   onOpenServiceDetail,
   onOpenCoupon,
   onOpenPayment,
-  hasCoupon
+  hasCoupon,
+  classified
 }) => {
   const {
     state: {
@@ -56,6 +57,7 @@ const Cart = ({
           serviceSetting={serviceSettings.displays?.[0]}
           onChange={onAddToCart}
           onRemove={onRemoveFromCart}
+          classified={classified}
         />
       )}
 
@@ -109,4 +111,4 @@ const Cart = ({
   );
 };
 
-export default Cart;
+export default memo(Cart);

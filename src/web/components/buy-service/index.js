@@ -311,6 +311,7 @@ const BuyService = () => {
           coupons={coupons}
           onRemoveFromCart={onRemoveFromCart}
           hasCoupon={hasCoupon}
+          classified={classified}
         />
       )}
 

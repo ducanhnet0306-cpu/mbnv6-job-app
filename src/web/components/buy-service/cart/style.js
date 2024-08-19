@@ -142,13 +142,16 @@ export const DisplayServiceItem = ({
   price,
   serviceSetting,
   onRemove,
-  onChange
+  onChange,
+  classified
 }) => {
   return (
     <ServiceItemWrapper>
       <DisplayServiceTitle>Hiển thị tin</DisplayServiceTitle>
       <ServiceContent>
-        <RemoveIcon onClick={() => onRemove(price)} />
+        {!classified.is_expired && (
+          <RemoveIcon onClick={() => onRemove(price)} />
+        )}
 
         <DisplayDropdown
           style={{ width: '98px', height: '28px' }}
