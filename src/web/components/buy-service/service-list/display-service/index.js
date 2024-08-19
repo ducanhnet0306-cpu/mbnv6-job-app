@@ -89,14 +89,16 @@ const DisplayService = ({
   };
 
   const onChangeCheck = () => {
-    if (isCheck) {
-      setIsCheck(false);
-      setValueDisplay(null);
-      onRemoveFromCart({ service_id: config?.service_id });
-    } else {
-      setIsCheck(true);
-      setValueDisplay(config?.price);
-      onAddToCart({ ...config?.price, service_id: config?.service_id });
+    if (!classified?.is_expired) {
+      if (isCheck) {
+        setIsCheck(false);
+        setValueDisplay(null);
+        onRemoveFromCart({ service_id: config?.service_id });
+      } else {
+        setIsCheck(true);
+        setValueDisplay(config?.price);
+        onAddToCart({ ...config?.price, service_id: config?.service_id });
+      }
     }
   };
 
