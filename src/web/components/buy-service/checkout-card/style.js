@@ -50,10 +50,15 @@ export const CartWrapper = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
+  position: relative;
 
   > p {
     font-size: 15px;
     line-height: 22.5px;
+  }
+
+  .cart-icon {
+    transform: scaleX(-1);
   }
 `;
 

@@ -31,12 +31,13 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart, loading }) => {
                   width={24}
                   height={24}
                   alt=""
+                  className="cart-icon"
                 />
               ) : (
                 <Image
                   src="/icons/cart-purchase.svg"
-                  width={24}
-                  height={24}
+                  width={22}
+                  height={22}
                   alt=""
                 />
               )}
