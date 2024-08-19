@@ -53,14 +53,14 @@ const DisplayService = ({
   }, [serviceSettings]);
 
   useEffect(() => {
-    if (config?.required) {
+    if (classified?.is_expired) {
       setValueDisplay(config?.price);
       onAddToCart({ ...config?.price, service_id: config?.service_id });
     } else {
       setValueDisplay(null);
       onRemoveFromCart({ service_id: config?.service_id });
     }
-  }, [config?.required]);
+  }, [classified?.is_expired]);
 
   // Nếu xóa hết item trong cart thì sẽ uncheck "Mua dịch vụ"
   // Nếu có item "Hiển thị" trong cart thì sẽ check dịch vụ tương ứng
@@ -81,7 +81,7 @@ const DisplayService = ({
   //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
-    if (!config?.required) {
+    if (!classified?.is_expired) {
       setIsCheck(true);
     }
 
@@ -104,7 +104,7 @@ const DisplayService = ({
     <PurchaseDisplayWrapper>
       <ShowDisplay>
         <CheckboxWrapper onClick={onChangeCheck}>
-          {config?.required ? (
+          {classified?.is_expired ? (
             <Image
               src="/icons/checkbox-icon-active-disable.svg"
               width={20}
