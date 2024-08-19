@@ -1,6 +1,7 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 const Content = styled.div`
@@ -15,6 +16,11 @@ const WarningText = styled.p`
   font-size: 14px;
   line-height: 21px;
   color: #000;
+  text-align: center;
+
+  ${device.down.md`
+    text-align: left;
+  `}
 `;
 
 const ButtonWrapper = styled.div`

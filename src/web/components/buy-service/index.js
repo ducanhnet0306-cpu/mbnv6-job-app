@@ -131,7 +131,7 @@ const BuyService = () => {
   };
 
   const getServiceSetting = async () => {
-    const resp = await classifiedServices.getServiceSetting();
+    const resp = await serviceServices.getServiceSetting();
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
       const { displays, addons, candidates } = resp.data;

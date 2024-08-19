@@ -22,7 +22,8 @@ const getRemainingDays = (cart, classified, service_id) => {
   }
 
   days +=
-    classified.datas.find(item => item.service_id === service_id)?.days || 0;
+    classified.datas.find(item => item.service_id === service_id)?.quantity ||
+    0;
 
   return days;
 };
