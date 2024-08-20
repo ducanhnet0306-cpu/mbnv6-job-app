@@ -21,6 +21,7 @@ import { toast } from 'react-toastify';
 import PopupCoupon from './common/popup-coupon';
 import Cart from './cart';
 import ConfirmExitPopup from './confirm-exit-popup';
+import ExpiredServicePopup from './expired-service-popup';
 
 const defaultCart = {
   // Giá gốc chưa khuyến mãi.
@@ -51,6 +52,9 @@ const BuyService = () => {
 
   const [cart, setCart] = useState(defaultCart);
   const [openCart, setOpenCart] = useState(false);
+
+  const [openExpiredService, setOpenExpiredService] = useState(false);
+  const [expiredServiceIds, setExpiredServiceIds] = useState([]);
 
   const [openDetailService, setOpenDetailService] = useState(false);
   const [detailService, setDetailService] = useState(null);
@@ -251,9 +255,18 @@ const BuyService = () => {
       }
     } else {
       toast.error(resp.error.message);
+
+      processBuyServiceError(resp.error);
     }
 
     setLoadingPayment(false);
+  };
+
+  const processBuyServiceError = error => {
+    // Xử lí case hết hạn dịch vụ.
+    const { expired_service_ids = [] } = error;
+    setExpiredServiceIds(expired_service_ids);
+    setOpenExpiredService(expired_service_ids.length > 0);
   };
 
   const onClickCart = () => {
@@ -277,6 +290,12 @@ const BuyService = () => {
     // Sau khi xác nhận thoát set 2 cờ sau để hoạt động đúng.
     setNeedConfirmChangeUrl(false);
     setAllowChangeUrl(true);
+  };
+
+  const onReSelectQuantity = () => {
+    setOpenExpiredService(false);
+    setOpenPayment(false);
+    setOpenCart(true);
   };
 
   console.log('cart :>> ', cart);
@@ -343,6 +362,7 @@ const BuyService = () => {
           onRemoveFromCart={onRemoveFromCart}
           hasCoupon={hasCoupon}
           classified={classified}
+          expiredServiceIds={expiredServiceIds}
         />
       )}
 
@@ -378,6 +398,13 @@ const BuyService = () => {
         <ConfirmExitPopup
           onClose={() => setOpenWarningChangeUrl(false)}
           onConfirmExit={onConfirmExit}
+        />
+      )}
+
+      {openExpiredService && (
+        <ExpiredServicePopup
+          onClose={() => setOpenExpiredService(false)}
+          onReSelectQuantity={onReSelectQuantity}
         />
       )}
     </>

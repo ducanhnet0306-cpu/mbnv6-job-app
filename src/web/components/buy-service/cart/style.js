@@ -1,6 +1,7 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import DisplayDropdown from '../common/display-dropdown';
 import { toVND } from '@/utils/common';
+import { device } from '@/styles/break-points';
 
 export const CartWrapper = styled.div`
   display: flex;
@@ -117,6 +118,10 @@ const ServiceDropdown = styled.div`
   width: 98px;
   height: 28px;
 
+  ${device.down.md`
+    height: 24px;
+  `}
+
   > span {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -132,6 +137,17 @@ const ServiceDropdown = styled.div`
     width: 16px;
     height: 16px;
   }
+
+  ${props =>
+    props.needReSelectQuantity &&
+    css`
+      width: fit-content;
+      border-color: #078959;
+
+      > span {
+        color: #078959;
+      }
+    `}
 `;
 
 const DisplayServiceTitle = styled.div`
@@ -180,13 +196,19 @@ export const OtherService = ({
   price,
   services,
   onRemove,
-  onOpenServiceDetail
+  onOpenServiceDetail,
+  expiredServiceIds
 }) => {
   const service = services.find(item => item.service_id === price.service_id);
 
   if (!service) {
     return null;
   }
+
+  const needReSelectQuantity = expiredServiceIds?.includes(service.service_id);
+  const arrowIcon = needReSelectQuantity
+    ? '/icons/16/arrow-down-green.svg'
+    : '/icons/16/arrow-down.svg';
 
   return (
     <ServiceItemWrapper>
@@ -197,17 +219,26 @@ export const OtherService = ({
 
         <div className="title">{service.name}</div>
 
-        <ServiceDropdown onClick={() => onOpenServiceDetail(price.service_id)}>
-          <span>{price.quantity} ngày</span>
-          <img alt="arrow-down" src="/icons/16/arrow-down.svg" />
+        <ServiceDropdown
+          onClick={() => onOpenServiceDetail(price.service_id)}
+          needReSelectQuantity={needReSelectQuantity}
+        >
+          {needReSelectQuantity ? (
+            <span>Chọn lại số ngày</span>
+          ) : (
+            <span>{price.quantity} ngày</span>
+          )}
+          <img alt="arrow-down" src={arrowIcon} />
         </ServiceDropdown>
 
-        <div className="price">
-          <span className="final-price">
-            {toVND(price.amount - price.discount_amount)}
-          </span>
-          <span className="original-price">{toVND(price.amount)}</span>
-        </div>
+        {!needReSelectQuantity && (
+          <div className="price">
+            <span className="final-price">
+              {toVND(price.amount - price.discount_amount)}
+            </span>
+            <span className="original-price">{toVND(price.amount)}</span>
+          </div>
+        )}
       </ServiceContent>
     </ServiceItemWrapper>
   );

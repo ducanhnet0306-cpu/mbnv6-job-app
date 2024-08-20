@@ -218,9 +218,16 @@ const serviceSettings = {
   ]
 };
 
+const buyService = {
+  expired_service_ids: [7004],
+  message: 'có dịch vụ hết hạn'
+};
+
 export const serviceServices = {
   getServiceSetting: p =>
     //privateApi(`/listing/v1/jobservices/settings/${p.category_id}`, method.get),
     new Promise(r => r({ success: true, data: serviceSettings })),
-  buyService: p => privateApi(`/listing/v1/services/buy-job`, method.post, p)
+  buyService:
+    //p => privateApi(`/listing/v1/services/buy-job`, method.post, p)
+    () => new Promise(r => r({ success: false, error: buyService }))
 };

@@ -52,7 +52,7 @@ const Payment = ({
           <span>Thành tiền</span>
         </div>
         {cart.items?.map(item => (
-          <Fragment key={item.id}>
+          <Fragment key={item.service_id}>
             <LineHR />
             <div className="content">
               <span>{getService(item.service_id)?.name}</span>

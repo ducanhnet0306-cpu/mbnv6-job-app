@@ -23,7 +23,8 @@ const Cart = ({
   onOpenCoupon,
   onOpenPayment,
   hasCoupon,
-  classified
+  classified,
+  expiredServiceIds
 }) => {
   const {
     state: {
@@ -70,6 +71,7 @@ const Cart = ({
             services={services}
             onOpenServiceDetail={onOpenServiceDetail}
             onRemove={onRemoveFromCart}
+            expiredServiceIds={expiredServiceIds}
           />
 
           {index < otherPrices.length - 1 && <Divider />}
