@@ -84,6 +84,8 @@ const DisplayItem = styled.div`
 `;
 
 const DisplayItems = ({ onChange, options, value }) => {
+  const allowClick = option => !option.is_disabled && option.id !== value?.id;
+
   return (
     <DisplayItemsWrapper>
       {options &&
@@ -92,7 +94,7 @@ const DisplayItems = ({ onChange, options, value }) => {
             <DisplayItem
               key={option.id}
               onClick={() => {
-                if (!option.is_disabled) onChange(option);
+                if (allowClick(option)) onChange(option);
               }}
               disabled={option.is_disabled}
               active={option.id === value?.id}

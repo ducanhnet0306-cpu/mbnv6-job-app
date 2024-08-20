@@ -132,7 +132,9 @@ const DisplayDropdown = ({ style, onChange, value, options, minValue = 0 }) => {
   });
 
   const onSelect = item => {
-    onChange({ ...item, service_id: Constant.serviceIds.display });
+    if (item.id !== value?.id) {
+      onChange({ ...item, service_id: Constant.serviceIds.display });
+    }
     setOpen(false);
   };
 
