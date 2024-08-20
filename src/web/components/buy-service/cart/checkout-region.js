@@ -22,18 +22,32 @@ const PaymentInfo = styled.div`
     color: #000;
   }
 
-  .total-amount {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 30px;
-    color: #000;
-  }
+  .amount {
+    display: flex;
+    gap: 4px;
+    align-items: baseline;
 
-  > button {
-    width: 113px;
-    font-size: 15px;
-    line-height: 23px;
-    font-weight: 700;
+    .total-amount {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 30px;
+      color: #000;
+    }
+
+    .origin-amount {
+      text-decoration: line-through;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+      color: #808089;
+    }
+
+    > button {
+      width: 113px;
+      font-size: 15px;
+      line-height: 23px;
+      font-weight: 700;
+    }
   }
 `;
 
@@ -56,6 +70,7 @@ export const CheckoutRegion = ({
   };
 
   const { coupon } = cart;
+  const amountWithoutCoupon = cart.total + cart.coupon_discount;
 
   return (
     <CheckoutWrapper>
@@ -70,9 +85,15 @@ export const CheckoutRegion = ({
       <PaymentInfo>
         <div>
           <div className="title">Tổng thanh toán</div>
-          <div className="total-amount">{toVND(cart.total)}</div>
+          <div className="amount">
+            <div className="total-amount">{toVND(cart.total)}</div>
+            {amountWithoutCoupon > 0 && amountWithoutCoupon !== cart.total && (
+              <div className="origin-amount">{toVND(amountWithoutCoupon)}</div>
+            )}
+          </div>
         </div>
         <Button
+          style={{ width: '113px' }}
           variant={ButtonVariant.solidGreen}
           disabled={cart.items.length === 0}
           onClick={onCheckOpenPayment}

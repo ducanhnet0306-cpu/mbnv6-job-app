@@ -17,9 +17,9 @@ const coupons = [
     descriptions: ['Áp dụng cho tin đăng mới', 'Mỗi chuyên mục áp dụng 1 lần']
   },
   {
-    amount: 8.0,
-    amount_display: '8%',
-    code: 'MB08',
+    amount: 10,
+    amount_display: '10%',
+    code: 'MB10',
     description: '',
     expired_at: '2024-08-18T23:59:59.999+07:00',
     expired_display: '18/08/2024',
@@ -43,16 +43,16 @@ const coupons = [
     is_free: false
   },
   {
-    amount: 18.0,
-    amount_display: '18%',
-    code: 'MB18',
+    amount: 20000,
+    amount_display: '20.000đ',
+    code: '20.000',
     description: '',
     expired_at: '2024-08-18T23:59:59.999+07:00',
     expired_display: '18/08/2024',
     id: 326,
-    is_percent: true,
+    is_percent: false,
     limit_max_amount: 999999999,
-    is_disabled: true,
+    is_disabled: false,
     is_free: false
   }
 ];
