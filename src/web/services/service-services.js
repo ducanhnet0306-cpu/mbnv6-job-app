@@ -45,7 +45,7 @@ const serviceSettings = {
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
       image: '/images/buy-service/topads.png',
       amount: '20.000/ngày',
-      final_amount: '12.000/ngày',
+      display_amount: '12.000/ngày',
       price: {
         id: 1,
         quantity: 3,
@@ -96,7 +96,7 @@ const serviceSettings = {
         'Tin đăng có hình ảnh, vị trí hiển thị độc quyền kèm theo nhãn TopAds',
       image: '/images/buy-service/urgent.png',
       amount: '20.000/ngày',
-      final_amount: '12.000/ngày',
+      display_amount: '12.000/ngày',
       price: {
         id: 1,
         quantity: 3,

@@ -9,17 +9,8 @@ import {
   ServiceItemInfo,
   ServiceItemWrapper
 } from './style';
-import { numberWithDots } from '@/utils/common';
-import { useAppContext } from '@/context';
 
 const ServiceItem = ({ items, onShowDetail, title }) => {
-  console.log('items: ', items);
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
   return (
     <ServiceItemWrapper>
       <span className="title">{title}</span>
@@ -38,10 +29,8 @@ const ServiceItem = ({ items, onShowDetail, title }) => {
 
             <ServiceItemAction>
               <PriceWrapper>
-                <UnitPrice>{item.final_amount}</UnitPrice>
-                {item.final_amount !== item.amount && (
-                  <span>{item.amount}</span>
-                )}
+                <UnitPrice>{item.amount}</UnitPrice>
+                {item.display_amount && <span>{item.display_amount}</span>}
               </PriceWrapper>
 
               <Button

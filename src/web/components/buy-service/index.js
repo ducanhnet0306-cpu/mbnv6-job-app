@@ -29,43 +29,43 @@ const defaultCart = {
   items: []
 };
 
+const UrlWhiteList = ['deposit#invoice_id'];
+
 const BuyService = () => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile },
-      user: { self }
+      common: { isMobile }
     }
   } = useAppContext();
 
   const [classified, setClassified] = useState({});
+
   const [cart, setCart] = useState(defaultCart);
+  const [openCart, setOpenCart] = useState(false);
+
   const [openDetailService, setOpenDetailService] = useState(false);
   const [detailService, setDetailService] = useState(null);
 
-  const [openPayment, setOpenPayment] = useState(false);
-
   const [openCoupon, setOpenCoupon] = useState(false);
+  const [coupons, setCoupons] = useState([]);
 
-  const [openCart, setOpenCart] = useState(false);
-
+  const [loadingConfig, setLoadingConfig] = useState(true);
   const [serviceSettings, setServiceSettings] = useState(null);
   // Tất cả loại dịch vụ.
   const [services, setServices] = useState([]);
 
-  const [coupons, setCoupons] = useState([]);
-
-  const [loadingConfig, setLoadingConfig] = useState(true);
-
-  const [allowChangeUrl, setAllowChangeUrl] = useState(true);
-  const [url, setUrl] = useState('');
-  const [openWarningPopup, setOpenWarningPopup] = useState(false);
+  const [allowChangeUrl, setAllowChangeUrl] = useState(false);
+  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(false);
+  const [urlToChange, setUrlToChange] = useState('');
+  const [openWarningChangeUrl, setOpenWarningChangeUrl] = useState(false);
 
   const [buySuccess, setBuySuccess] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
+
+  const [openPayment, setOpenPayment] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
 
-  //---------------Effects-----------------
   useEffect(() => {
     if (location.hash) {
       const hash = queryString.parse(location.hash, {
@@ -81,7 +81,11 @@ const BuyService = () => {
   }, [location.hash]);
 
   useEffect(() => {
-    if (!allowChangeUrl) {
+    setNeedConfirmChangeUrl(cart.items.length > 0);
+  }, [cart.items.length]);
+
+  useEffect(() => {
+    if (needConfirmChangeUrl) {
       router.events.on('routeChangeStart', onRouterChange);
       window.addEventListener('beforeunload', preventUserCloseTab);
 
@@ -90,35 +94,30 @@ const BuyService = () => {
         window.removeEventListener('beforeunload', preventUserCloseTab);
       };
     }
-  }, [allowChangeUrl]);
+  }, [needConfirmChangeUrl]);
 
   useEffect(() => {
     // Xác nhận thoát trang.
-    if (allowChangeUrl && url) {
-      router.push(url);
+    if (allowChangeUrl && urlToChange) {
+      router.push(urlToChange);
     }
-  }, [allowChangeUrl, url]);
+  }, [allowChangeUrl, urlToChange]);
 
-  useEffect(() => {
-    setAllowChangeUrl(cart.items.length === 0);
-  }, [cart.items.length]);
+  const validateUrl = url => UrlWhiteList.some(u => u.indexOf(url) >= 0);
 
-  //---------------Functions-----------------
   const onRouterChange = url => {
-    if (!allowChangeUrl) {
+    if (!validateUrl(url)) {
       router.events.on('routeChangeError');
-      setOpenWarningPopup(true);
-      setUrl(url);
+      setOpenWarningChangeUrl(true);
+      setUrlToChange(url);
       throw 'cancelled route change';
     }
   };
 
   const preventUserCloseTab = event => {
-    if (!allowChangeUrl) {
-      event.preventDefault();
-      event.returnValue = '';
-      return null;
-    }
+    event.preventDefault();
+    event.returnValue = '';
+    return null;
   };
 
   const getClassified = async id => {
@@ -245,6 +244,8 @@ const BuyService = () => {
   };
 
   const onConfirmExit = () => {
+    // Sau khi xác nhận thoát set 2 cờ sau để hoạt động đúng.
+    setNeedConfirmChangeUrl(false);
     setAllowChangeUrl(true);
   };
 
@@ -343,9 +344,9 @@ const BuyService = () => {
         />
       )}
 
-      {openWarningPopup && (
+      {openWarningChangeUrl && (
         <ConfirmExitPopup
-          onClose={() => setOpenWarningPopup(false)}
+          onClose={() => setOpenWarningChangeUrl(false)}
           onConfirmExit={onConfirmExit}
         />
       )}
