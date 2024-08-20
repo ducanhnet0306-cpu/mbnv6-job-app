@@ -67,6 +67,7 @@ const DisplayService = ({
   useEffect(() => {
     if (cart.items.length === 0) {
       setIsCheck(false);
+      setValueDisplay(null);
     } else {
       const newItem = cart?.items.find(
         item => item.service_id === Constant.serviceIds.display
