@@ -199,7 +199,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
       onClose={onClose}
       isSubModal={true}
       width="400px"
-      height={!isMobile && '540px'}
+      height={!isMobile ? '540px' : null}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       closeWhenClickOutside
       pinMarginTop="248px"
