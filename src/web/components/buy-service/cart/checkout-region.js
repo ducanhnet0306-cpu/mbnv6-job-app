@@ -70,7 +70,7 @@ export const CheckoutRegion = ({
   };
 
   const { coupon } = cart;
-  const amountWithoutCoupon = cart.total + cart.coupon_discount;
+  const amountWithoutCoupon = cart.total + cart.coupon_amount;
 
   return (
     <CheckoutWrapper>

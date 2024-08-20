@@ -23,12 +23,14 @@ import Cart from './cart';
 import ConfirmExitPopup from './confirm-exit-popup';
 
 const defaultCart = {
+  // Giá gốc chưa khuyến mãi.
+  amount: 0,
+  // Tổng giảm giá bao gồm coupon, chiết khấu lượt mua.
+  discount_amount: 0,
+  // Giảm giá từ coupon.
+  coupon_amount: 0,
   // Tổng tiền cần thanh toán sau giảm giá bao gồm coupon, chiết khấu lượt mua.
   total: 0,
-  // Tổng giảm giá bao gồm coupon, chiết khấu lượt mua.
-  discount: 0,
-  // Giảm giá từ coupon.
-  coupon_discount: 0,
   // Coupon đã chọn.
   coupon: null,
   // Danh sách dịch vụ.
@@ -175,31 +177,33 @@ const BuyService = () => {
   };
 
   const calculatePrice = (items, coupon) => {
+    let amount = 0;
+    let discount_amount = 0;
+    let coupon_amount = 0;
     let total = 0;
-    let discount = 0;
-    let coupon_discount = 0;
 
     items.forEach(item => {
       if (!item.is_free) {
+        amount += item.amount;
+        discount_amount += item.discount_amount;
         total += item.amount - item.discount_amount;
-        discount += item.discount_amount;
       }
     });
 
     if (coupon) {
-      coupon_discount = geCouponDiscount(total, coupon);
-      total -= coupon_discount;
-      discount += coupon_discount;
+      coupon_amount = geCouponAmount(total, coupon);
+      total -= coupon_amount;
+      discount_amount += coupon_amount;
     }
 
     if (total < 0) {
       total = 0;
     }
 
-    return { total, discount, coupon_discount };
+    return { amount, total, discount_amount, coupon_amount };
   };
 
-  const geCouponDiscount = (total, coupon) => {
+  const geCouponAmount = (total, coupon) => {
     if (!coupon || total <= 0) {
       return 0;
     }

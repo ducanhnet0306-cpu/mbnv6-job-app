@@ -41,6 +41,8 @@ const Payment = ({
   const getService = service_id =>
     services.find(s => s.service_id === service_id);
 
+  const discountWithoutCoupon = cart.discount_amount - cart.coupon_amount;
+
   const body = (
     <PaymentWrapper>
       <CartPaymentWrapper>
@@ -84,29 +86,27 @@ const Payment = ({
         <span>Chi tiết thanh toán</span>
         <div className="content">
           <span>Tổng tiền dịch vụ</span>
-          <span>{toVND(cart.total)}</span>
-        </div>
-        <div className="content">
-          <span>Khuyến mãi</span>
-          {cart.coupon?.amount ? (
-            <span>-{toVND(cart.coupon?.amount)}</span>
-          ) : (
-            <span>0</span>
-          )}
+          <span>{toVND(cart.amount)}</span>
         </div>
         <div className="content">
           <span>Chiết khấu</span>
-          <span>-{toVND(20000)}</span>
+          <span>
+            {discountWithoutCoupon > 0 && '-'}
+            {toVND(discountWithoutCoupon)}
+          </span>
         </div>
         <div className="content">
           <span>Mã giảm giá</span>
-          <span>-{toVND(20000)}</span>
+          <span>
+            {cart.coupon_amount > 0 && '-'}
+            {toVND(cart.coupon_amount)}
+          </span>
         </div>
         <LineHR />
 
         <div className="total">
           <span>Tổng thanh toán</span>
-          <span>{toVND(200000)}</span>
+          <span>{toVND(cart.total)}</span>
         </div>
       </PaymentDetailWrapper>
     </PaymentWrapper>
