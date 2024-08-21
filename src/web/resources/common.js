@@ -59,7 +59,8 @@ export const Resources = {
     logout: path =>
       `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`,
     manageListing: `${MBNUrl}/dashboard/manage-listing`,
-    mbpay: `${MBNUrl}/dashboard/mbpay`
+    mbpay: `${MBNUrl}/dashboard/mbpay`,
+    buyServiceJob: `${MBNUrl}/mua-dich-vu-viec-lam`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

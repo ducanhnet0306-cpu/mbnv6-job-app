@@ -8,6 +8,8 @@ import {
   RenderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
+import { Constant, Resources } from '@/resources';
+import Image from 'next/image';
 
 export const ManageListingListMobileContainer = styled.div`
   display: flex;
@@ -33,6 +35,30 @@ const ButtonsAction = styled.div`
   gap: 8px;
   align-items: center;
   justify-content: flex-end;
+
+  .button-wrapper {
+    display: flex;
+    gap: 8px;
+  }
+`;
+
+const ClassifiedFromMBNWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+
+  span,
+  a {
+    font-family: Arial;
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--default);
+  }
 `;
 
 export const ManageListingListMobileItem = ({
@@ -91,28 +117,52 @@ export const ManageListingListMobileItem = ({
       />
 
       <ButtonsAction>
-        <RenderButtonsClassified
-          item={item}
-          fetchAfterAction={fetchAfterAction}
-          updateDataTracking={updateDataTracking}
-          setActivePushAuto={setActivePushAuto}
-          setActiveDescribe={setActiveDescribe}
-          setSelectedClassified={setSelectedClassified}
-          setDataDescribe={setDataDescribe}
-          setActiveHistory={setActiveHistory}
-          setIsOpenConfirmBox={setIsOpenConfirmBox}
-          setInfoConfirmBox={setInfoConfirmBox}
-          categoryConfig={categoryConfig}
-        />
+        {item.source_id === Constant.sourceId.mbn ? (
+          <ClassifiedFromMBNWrapper>
+            <span>
+              Tin từ{' '}
+              <Image
+                src="/images/logo-mbn.png"
+                width={80}
+                height={12}
+                alt="logo MBN"
+              />
+            </span>
+            <a
+              href={`${Resources.mbnPages.buyServiceJob}#classified_id=${item.id}`}
+              target="_blank"
+            >
+              Gia hạn tin
+            </a>
+          </ClassifiedFromMBNWrapper>
+        ) : (
+          <div></div>
+        )}
 
-        <RenderButtonsPopupClassified
-          item={item}
-          fetchAfterAction={fetchAfterAction}
-          setActiveServiceHistory={setActiveServiceHistory}
-          setSelectedClassified={setSelectedClassified}
-          setIsOpenConfirmBox={setIsOpenConfirmBox}
-          setInfoConfirmBox={setInfoConfirmBox}
-        />
+        <div className="button-wrapper">
+          <RenderButtonsClassified
+            item={item}
+            fetchAfterAction={fetchAfterAction}
+            updateDataTracking={updateDataTracking}
+            setActivePushAuto={setActivePushAuto}
+            setActiveDescribe={setActiveDescribe}
+            setSelectedClassified={setSelectedClassified}
+            setDataDescribe={setDataDescribe}
+            setActiveHistory={setActiveHistory}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
+            categoryConfig={categoryConfig}
+          />
+
+          <RenderButtonsPopupClassified
+            item={item}
+            fetchAfterAction={fetchAfterAction}
+            setActiveServiceHistory={setActiveServiceHistory}
+            setSelectedClassified={setSelectedClassified}
+            setIsOpenConfirmBox={setIsOpenConfirmBox}
+            setInfoConfirmBox={setInfoConfirmBox}
+          />
+        </div>
       </ButtonsAction>
     </ManageListingListMobileItemWrapper>
   );

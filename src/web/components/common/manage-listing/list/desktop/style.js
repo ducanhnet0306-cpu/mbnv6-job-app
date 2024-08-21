@@ -10,6 +10,8 @@ import {
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
 import { manageServices } from '@/services/manage-services';
+import { Constant, Resources } from '@/resources';
+import Image from 'next/image';
 
 export const ManageListingListPCContainer = styled.div`
   display: flex;
@@ -49,9 +51,33 @@ const InfoClassifiedDetailWrapper = styled.div`
 const InfoClassifiedButtonsWrapper = styled.div`
   display: flex;
   gap: 8px;
-  align-items: center;
-  justify-content: flex-end;
+  align-items: flex-end;
+  justify-content: space-between;
   z-index: 1;
+
+  .button-wrapper {
+    display: flex;
+    gap: 8px;
+  }
+`;
+
+const ClassifiedFromMBNWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  span,
+  a {
+    font-family: Arial;
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--default);
+  }
 `;
 
 const LineVertical = styled.div`
@@ -112,27 +138,51 @@ export const ManageListingListPCItem = ({
           <InfoClassified item={item} />
 
           <InfoClassifiedButtonsWrapper>
-            <RenderButtonsClassified
-              item={item}
-              fetchAfterAction={fetchAfterAction}
-              updateDataTracking={updateDataTracking}
-              setActivePushAuto={setActivePushAuto}
-              setActiveDescribe={setActiveDescribe}
-              setSelectedClassified={setSelectedClassified}
-              setDataDescribe={setDataDescribe}
-              setActiveHistory={setActiveHistory}
-              setIsOpenConfirmBox={setIsOpenConfirmBox}
-              setInfoConfirmBox={setInfoConfirmBox}
-              categoryConfig={categoryConfig}
-            />
-            <RenderButtonsPopupClassified
-              item={item}
-              fetchAfterAction={fetchAfterAction}
-              setActiveServiceHistory={setActiveServiceHistory}
-              setSelectedClassified={setSelectedClassified}
-              setIsOpenConfirmBox={setIsOpenConfirmBox}
-              setInfoConfirmBox={setInfoConfirmBox}
-            />
+            {item.source_id === Constant.sourceId.mbn ? (
+              <ClassifiedFromMBNWrapper>
+                <span>
+                  Tin từ{' '}
+                  <Image
+                    src="/images/logo-mbn.png"
+                    width={80}
+                    height={12}
+                    alt="logo MBN"
+                  />
+                </span>
+                <a
+                  href={`${Resources.mbnPages.buyServiceJob}#classified_id=${item.id}`}
+                  target="_blank"
+                >
+                  Gia hạn tin
+                </a>
+              </ClassifiedFromMBNWrapper>
+            ) : (
+              <div></div>
+            )}
+
+            <div className="button-wrapper">
+              <RenderButtonsClassified
+                item={item}
+                fetchAfterAction={fetchAfterAction}
+                updateDataTracking={updateDataTracking}
+                setActivePushAuto={setActivePushAuto}
+                setActiveDescribe={setActiveDescribe}
+                setSelectedClassified={setSelectedClassified}
+                setDataDescribe={setDataDescribe}
+                setActiveHistory={setActiveHistory}
+                setIsOpenConfirmBox={setIsOpenConfirmBox}
+                setInfoConfirmBox={setInfoConfirmBox}
+                categoryConfig={categoryConfig}
+              />
+              <RenderButtonsPopupClassified
+                item={item}
+                fetchAfterAction={fetchAfterAction}
+                setActiveServiceHistory={setActiveServiceHistory}
+                setSelectedClassified={setSelectedClassified}
+                setIsOpenConfirmBox={setIsOpenConfirmBox}
+                setInfoConfirmBox={setInfoConfirmBox}
+              />
+            </div>
           </InfoClassifiedButtonsWrapper>
         </InfoClassifiedDetailWrapper>
 

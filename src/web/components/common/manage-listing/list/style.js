@@ -18,6 +18,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { Button, ButtonVariant } from '../../form';
 import Table from '../../table';
 import queryString from 'query-string';
+import Image from 'next/image';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -408,6 +409,7 @@ const MenuItemManageButton = styled.div`
   padding: 10px 16px;
   transition: all 0.25s ease-in;
   white-space: nowrap;
+  align-items: center;
 
   .title {
     font-size: 14px;
@@ -467,11 +469,11 @@ const RenderExpand = ({
 
   const handleClickButton = item => {
     switch (item.code) {
-      case keyCode.edit:
+      case Constant.manage_listing.keyCode.edit:
         window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
         break;
 
-      case keyCode.hide:
+      case Constant.manage_listing.keyCode.hide:
         setIsOpenConfirmBox(true);
         setInfoConfirmBox({
           image: '/images/alert.png',
@@ -492,8 +494,8 @@ const RenderExpand = ({
         });
         break;
 
-      case keyCode.upFree:
-      case keyCode.upNow: {
+      case Constant.manage_listing.keyCode.upFree:
+      case Constant.manage_listing.keyCode.upNow: {
         pushClassified();
         if (trackingUpJob) {
           trackingUpJob(item);
@@ -501,11 +503,11 @@ const RenderExpand = ({
         break;
       }
 
-      case keyCode.upHistory:
+      case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
         break;
 
-      case keyCode.upBuy: {
+      case Constant.manage_listing.keyCode.upBuy: {
         setActivePushAuto(true);
         if (trackingUpJob) {
           trackingUpJob(item);
@@ -513,8 +515,18 @@ const RenderExpand = ({
         break;
       }
 
-      case keyCode.service:
+      case Constant.manage_listing.keyCode.service:
         setActiveServiceHistory(true);
+        break;
+
+      case Constant.manage_listing.keyCode.extend:
+        window.open(
+          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
+        );
+        break;
+
+      case Constant.manage_listing.keyCode.manage:
+        window.open(`${Resources.mbnPages.manageListing}`);
         break;
 
       default:
@@ -560,6 +572,15 @@ const RenderExpand = ({
             >
               <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
               <span className="title">{b.label}</span>
+              {b.code === Constant.manage_listing.keyCode.manage &&
+                classified.source_id === Constant.sourceId.mbn && (
+                  <Image
+                    src="/images/logo-mbn.png"
+                    width={80}
+                    height={11}
+                    alt={b.code}
+                  />
+                )}
             </MenuItemManageButton>
           </Fragment>
         ))}
@@ -673,11 +694,11 @@ const RenderExpandMobile = ({
 
   const handleClickButton = item => {
     switch (item.code) {
-      case keyCode.edit:
+      case Constant.manage_listing.keyCode.edit:
         window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
         break;
 
-      case keyCode.hide:
+      case Constant.manage_listing.keyCode.hide:
         setIsOpenConfirmBox(true);
         setInfoConfirmBox({
           image: '/images/alert.png',
@@ -698,8 +719,8 @@ const RenderExpandMobile = ({
         });
         break;
 
-      case keyCode.upFree:
-      case keyCode.upNow: {
+      case Constant.manage_listing.keyCode.upFree:
+      case Constant.manage_listing.keyCode.upNow: {
         pushClassified();
 
         if (trackingUpJob) {
@@ -708,12 +729,12 @@ const RenderExpandMobile = ({
         break;
       }
 
-      case keyCode.upHistory:
+      case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
         setExpand(false);
         break;
 
-      case keyCode.upBuy: {
+      case Constant.manage_listing.keyCode.upBuy: {
         setActivePushAuto(true);
         setExpand(false);
 
@@ -723,8 +744,18 @@ const RenderExpandMobile = ({
         break;
       }
 
-      case keyCode.service:
+      case Constant.manage_listing.keyCode.service:
         setActiveServiceHistory(true);
+        break;
+
+      case Constant.manage_listing.keyCode.extend:
+        window.open(
+          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
+        );
+        break;
+
+      case Constant.manage_listing.keyCode.manage:
+        window.open(`${Resources.mbnPages.manageListing}`);
         break;
 
       default:
@@ -777,6 +808,15 @@ const RenderExpandMobile = ({
             >
               <img src={`/icons/icon-${item.code}.svg`} alt={item.code} />
               <span>{item.label}</span>
+              {item.code === Constant.manage_listing.keyCode.manage &&
+                classified.source_id === Constant.sourceId.mbn && (
+                  <Image
+                    src="/images/logo-mbn.png"
+                    width={80}
+                    height={11}
+                    alt={item.code}
+                  />
+                )}
             </MenuItemMobile>
           ))}
         </ButtonsAction>
@@ -807,7 +847,7 @@ const ButtonClassifiedExpand = ({
   const [expand, setExpand] = useState(false);
 
   const handleExpand = () => {
-    setExpand(true);
+    setExpand(!expand);
     if (setSelectedClassified) {
       setSelectedClassified(classified);
     }

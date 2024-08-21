@@ -222,5 +222,23 @@ export const Constant = {
     display: 7003,
     topads: 7004,
     urgent: 7005
+  },
+  sourceId: {
+    mbn: 1,
+    vln: 3
+  },
+  manage_listing: {
+    keyCode: {
+      upFree: 'up_free_now',
+      upBuy: 'up_buy',
+      upHistory: 'up_history',
+      upNow: 'up_now',
+      hide: 'hide',
+      show: 'show',
+      edit: 'edit',
+      service: 'service',
+      extend: 'extend',
+      manage: 'manage'
+    }
   }
 };
