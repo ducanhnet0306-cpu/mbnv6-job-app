@@ -1,4 +1,3 @@
-import { memo, useState } from 'react';
 import DisplayService from './display-service';
 import ServiceItem from './common-service';
 import { ServiceWrapper } from './style';
@@ -55,4 +54,4 @@ const ServiceList = ({
   );
 };
 
-export default memo(ServiceList);
+export default ServiceList;

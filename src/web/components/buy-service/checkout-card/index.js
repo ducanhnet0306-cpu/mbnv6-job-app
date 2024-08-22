@@ -12,7 +12,13 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { useAppContext } from '@/context';
 import { toVND } from '@/utils/common';
 
-const CheckoutCard = ({ onOpenPayment, onClickCart, cart, loading }) => {
+const CheckoutCard = ({
+  onOpenPayment,
+  onClickCart,
+  cart,
+  loading,
+  disabledPayment
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -59,7 +65,7 @@ const CheckoutCard = ({ onOpenPayment, onClickCart, cart, loading }) => {
             </TotalPrice>
             <Button
               style={{ width: isMobile ? 'fit-content' : '160px' }}
-              disabled={cart.items.length === 0}
+              disabled={disabledPayment}
               variant={ButtonVariant.solidGreen}
               onClick={onOpenPayment}
               spinner={loading}

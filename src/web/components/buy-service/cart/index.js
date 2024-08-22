@@ -24,7 +24,8 @@ const Cart = ({
   onOpenPayment,
   hasCoupon,
   classified,
-  expiredServiceIds
+  expiredServiceIds,
+  disabledPayment
 }) => {
   const {
     state: {
@@ -107,6 +108,7 @@ const Cart = ({
             onOpenPayment();
             onClose();
           }}
+          disabledPayment={disabledPayment}
         />
       }
     />

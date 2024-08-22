@@ -170,6 +170,7 @@ const BuyService = () => {
 
   const onAddToCart = service => {
     console.log('onAddToCart service', service);
+    // Update cart items.
     const items = [...cart.items];
     const existedIndex = items.findIndex(
       item => item.service_id === service.service_id
@@ -179,11 +180,25 @@ const BuyService = () => {
     } else {
       items.push(service);
     }
+
+    onCartChanged(items, service);
+  };
+
+  const onCartChanged = (newItems, service) => {
     // Xóa mã thưởng khi update service.
     const coupon = null;
-    const price = calculatePrice(items, coupon);
-    const newCart = { ...cart, coupon, items, ...price };
+
+    // Tính lại thông tin giá, KM, ...
+    const price = calculatePrice(newItems, coupon);
+    const newCart = { ...cart, coupon, items: newItems, ...price };
     setCart(newCart);
+
+    // Update trường hợp có dịch vụ hết hạn (api resp).
+    const newExpiredServiceIds = expiredServiceIds.filter(
+      service_id => service_id !== service.service_id
+    );
+    setExpiredServiceIds(newExpiredServiceIds);
+    setOpenExpiredService(newExpiredServiceIds.length > 0);
   };
 
   const calculatePrice = (items, coupon) => {
@@ -229,17 +244,13 @@ const BuyService = () => {
     return Math.round(discount);
   };
 
-  // Xóa item khỏi cart
   const onRemoveFromCart = service => {
+    // Xóa item khỏi cart.
     const items = cart.items.filter(
       item => item.service_id !== service.service_id
     );
 
-    // Xóa mã thưởng khi update service.
-    const coupon = null;
-    const price = calculatePrice(items, coupon);
-    const newCart = { ...cart, coupon, items, ...price };
-    setCart(newCart);
+    onCartChanged(items, service);
   };
 
   const onOpenPayment = () => {
@@ -264,7 +275,7 @@ const BuyService = () => {
       classified_id: classified.id,
       service_id: Constant.serviceIds.display,
       has_free: serviceDisplay?.is_free ? serviceDisplay?.is_free : false,
-      has_display: isCheck,
+      has_display: !!serviceDisplay,
       coupon_code: cart?.coupon?.code,
       service_add_on: serviceAddOn,
       quantity: 0
@@ -276,21 +287,34 @@ const BuyService = () => {
         setBuySuccess(true);
         setInvoiceId(resp.data.id);
         setCart(defaultCart);
+      } else {
+        await processBuyServiceError(resp.data);
       }
     } else {
-      toast.error(resp.error.message);
-
-      processBuyServiceError(resp.error);
+      toast.error(resp.error?.message);
     }
 
     setLoadingPayment(false);
   };
 
-  const processBuyServiceError = error => {
+  const processBuyServiceError = async error => {
     // Xử lí case hết hạn dịch vụ.
-    const { expired_service_ids = [] } = error;
-    setExpiredServiceIds(expired_service_ids);
-    setOpenExpiredService(expired_service_ids.length > 0);
+    const { expired_service_ids = [], error_message } = error;
+
+    if (error_message) {
+      toast.error(error_message);
+    }
+
+    // Có dịch vụ hết hạn.
+    if (expired_service_ids.length > 0) {
+      setExpiredServiceIds(expired_service_ids);
+      setOpenExpiredService(expired_service_ids.length > 0);
+      await getClassified(classified.id);
+    } else {
+      // Không đủ tiền thanh toán.
+      const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
+      window.location.href = Resources.mbnPages.deposit({ returnUrl });
+    }
   };
 
   const onClickCart = () => {
@@ -329,6 +353,9 @@ const BuyService = () => {
   if (loadingConfig) {
     return null;
   }
+
+  const disabledPayment =
+    cart.items.length === 0 || expiredServiceIds.length > 0;
 
   const renderBuySuccess = () => <PaymentSuccess invoice_id={invoiceId} />;
 
@@ -389,6 +416,7 @@ const BuyService = () => {
           hasCoupon={hasCoupon}
           classified={classified}
           expiredServiceIds={expiredServiceIds}
+          disabledPayment={disabledPayment}
         />
       )}
 
@@ -397,6 +425,7 @@ const BuyService = () => {
         onClickCart={onClickCart}
         cart={cart}
         loading={loadingPayment}
+        disabledPayment={disabledPayment}
       />
 
       {openPayment && (

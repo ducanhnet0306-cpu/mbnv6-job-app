@@ -55,7 +55,8 @@ export const CheckoutRegion = ({
   cart,
   hasCoupon,
   onOpenCoupon,
-  onOpenPayment
+  onOpenPayment,
+  disabledPayment
 }) => {
   const onCheckOpenCoupon = () => {
     if (cart.items.length > 0 && onOpenCoupon) {
@@ -95,7 +96,7 @@ export const CheckoutRegion = ({
         <Button
           style={{ width: '113px' }}
           variant={ButtonVariant.solidGreen}
-          disabled={cart.items.length === 0}
+          disabled={disabledPayment}
           onClick={onCheckOpenPayment}
         >
           Thanh toán
