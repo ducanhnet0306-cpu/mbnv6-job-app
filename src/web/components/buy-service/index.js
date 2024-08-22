@@ -48,7 +48,6 @@ const BuyService = () => {
       user: { self }
     }
   } = useAppContext();
-  console.log('self: ', self);
 
   const [classified, setClassified] = useState({});
 
@@ -90,7 +89,7 @@ const BuyService = () => {
 
       if (hash.id > 0) {
         getClassified(hash.id);
-        getServiceSetting();
+        getServiceSetting(hash.category_id);
         getCoupons();
       }
     }
@@ -145,8 +144,11 @@ const BuyService = () => {
     }
   };
 
-  const getServiceSetting = async () => {
-    const resp = await serviceServices.getServiceSetting();
+  const getServiceSetting = async categoryId => {
+    const resp = await serviceServices.getServiceSetting({
+      id: self.user_type_id,
+      category_id: categoryId
+    });
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
       const { displays, addons, candidates } = resp.data;

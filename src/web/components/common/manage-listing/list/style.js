@@ -252,7 +252,10 @@ const ButtonsClassified = ({
     } else if (item.code === 'buy') {
       router.push({
         pathname: Resources.pages.buyService,
-        hash: queryString.stringify({ id: classified.id })
+        hash: queryString.stringify({
+          id: classified.id,
+          category_id: classified.category_id
+        })
       });
     } else {
       toastUnimplementFeature();
