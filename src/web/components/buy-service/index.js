@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { PurchaseServiceContainer, PurchaseTitle } from './style';
 import Meta from '../common/seo/meta';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
 import queryString from 'query-string';
@@ -44,9 +44,11 @@ const BuyService = () => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     }
   } = useAppContext();
+  console.log('self: ', self);
 
   const [classified, setClassified] = useState({});
 
@@ -77,6 +79,8 @@ const BuyService = () => {
 
   const [openPayment, setOpenPayment] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
+
+  const [isCheck, setIsCheck] = useState(false);
 
   useEffect(() => {
     if (location.hash) {
@@ -244,7 +248,25 @@ const BuyService = () => {
     setLoadingPayment(true);
 
     console.log('cart when payment :>> ', cart);
-    const body = cart;
+    //Lấy dịch vụ 'Hiển thị tin'
+    const serviceDisplay = cart.items?.find(
+      i => i.service_id === Constant.serviceIds.display
+    );
+
+    //Lấy dịch vụ 'Add on'
+    const serviceAddOn = cart.items?.filter(
+      i => i.service_id !== Constant.serviceIds.display
+    );
+
+    const body = {
+      classified_id: classified.id,
+      service_id: Constant.serviceIds.display,
+      has_free: serviceDisplay?.is_free ? serviceDisplay?.is_free : false,
+      has_display: isCheck,
+      coupon_code: cart?.coupon?.code,
+      service_add_on: serviceAddOn,
+      quantity: 0
+    };
 
     const resp = await serviceServices.buyService(body);
     if (resp.success) {
@@ -332,6 +354,8 @@ const BuyService = () => {
           onRemoveFromCart={onRemoveFromCart}
           serviceSettings={serviceSettings}
           cart={cart}
+          isCheckDisplay={isCheck}
+          setIsCheckDisplay={setIsCheck}
         />
       </PurchaseServiceContainer>
 

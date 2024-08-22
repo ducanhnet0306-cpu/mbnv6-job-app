@@ -19,14 +19,15 @@ const DisplayService = ({
   onRemoveFromCart,
   config,
   serviceSettings,
-  cart
+  cart,
+  isCheckDisplay,
+  setIsCheckDisplay
 }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-  const [isCheck, setIsCheck] = useState(false);
   const [valueDisplay, setValueDisplay] = useState(
     config?.prices.find(item => item.id === config?.price.id)
   );
@@ -66,14 +67,14 @@ const DisplayService = ({
   // Nếu có item "Hiển thị" trong cart thì sẽ check dịch vụ tương ứng
   useEffect(() => {
     if (cart.items.length === 0) {
-      setIsCheck(false);
+      setIsCheckDisplay(false);
       setValueDisplay(null);
     } else {
       const newItem = cart?.items.find(
         item => item.service_id === Constant.serviceIds.display
       );
       if (newItem) {
-        setIsCheck(true);
+        setIsCheckDisplay(true);
         setValueDisplay(newItem);
       }
     }
@@ -83,7 +84,7 @@ const DisplayService = ({
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
     if (!classified?.is_expired) {
-      setIsCheck(true);
+      setIsCheckDisplay(true);
     }
 
     onAddToCart({ ...item, service_id: config?.service_id });
@@ -91,12 +92,12 @@ const DisplayService = ({
 
   const onChangeCheck = () => {
     if (!classified?.is_expired) {
-      if (isCheck) {
-        setIsCheck(false);
+      if (isCheckDisplay) {
+        setIsCheckDisplay(false);
         setValueDisplay(null);
         onRemoveFromCart({ service_id: config?.service_id });
       } else {
-        setIsCheck(true);
+        setIsCheckDisplay(true);
         setValueDisplay(config?.price);
         onAddToCart({ ...config?.price, service_id: config?.service_id });
       }
@@ -114,7 +115,7 @@ const DisplayService = ({
               height={20}
               alt=""
             />
-          ) : isCheck ? (
+          ) : isCheckDisplay ? (
             <Image
               src="/icons/checkbox-icon-active.svg"
               width={20}
