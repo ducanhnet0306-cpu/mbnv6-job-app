@@ -7,13 +7,27 @@ import {
   ServiceItemAction,
   ServiceItemContent,
   ServiceItemInfo,
+  ServiceItemTitle,
   ServiceItemWrapper
 } from './style';
 
-const ServiceItem = ({ items, onShowDetail, title }) => {
+const ServiceItem = ({
+  items,
+  onShowDetail,
+  title,
+  subTitle,
+  showRedirect
+}) => {
   return (
     <ServiceItemWrapper>
-      <span className="title">{title}</span>
+      <ServiceItemTitle>
+        <span className="title">{title}</span>
+        {subTitle && (
+          <span className="sub-title">
+            {subTitle} {showRedirect && showRedirect}
+          </span>
+        )}
+      </ServiceItemTitle>
 
       {items?.map(item => (
         <ServiceItemContent key={item.service_id}>

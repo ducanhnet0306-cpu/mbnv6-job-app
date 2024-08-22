@@ -17,6 +17,31 @@ export const ServiceItemWrapper = styled.div`
   `}
 `;
 
+export const ServiceItemTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .title {
+    font-family: Arial;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 27px;
+  }
+
+  .sub-title {
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 21px;
+
+    > a {
+      color: var(--default);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+`;
+
 export const ServiceItemContent = styled.div`
   display: flex;
   gap: 16px;

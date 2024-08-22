@@ -13,6 +13,12 @@ const ServiceList = ({
 }) => {
   const displayService = serviceSettings.displays[0];
 
+  const redirect = (
+    <a href="/candidates" target="_blank">
+      Xem thêm
+    </a>
+  );
+
   return (
     <>
       {/* Dịch vụ hiển thị. */}
@@ -34,9 +40,11 @@ const ServiceList = ({
         />
 
         <ServiceItem
-          title="Hồ sơ ứng viên"
+          title="Tìm thêm hồ sơ khác"
+          subTitle="Hơn 100.000+ hồ sơ Vieclam.net đang sẵn sàng để bạn liên hệ."
           items={serviceSettings.candidates}
           onShowDetail={onShowDetail}
+          showRedirect={redirect}
         />
       </ServiceWrapper>
     </>
