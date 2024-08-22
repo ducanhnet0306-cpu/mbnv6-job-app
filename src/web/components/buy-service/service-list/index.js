@@ -8,9 +8,7 @@ const ServiceList = ({
   serviceSettings,
   onAddToCart,
   onRemoveFromCart,
-  cart,
-  isCheckDisplay,
-  setIsCheckDisplay
+  cart
 }) => {
   const displayService = serviceSettings.displays[0];
 
@@ -30,8 +28,6 @@ const ServiceList = ({
         config={displayService}
         serviceSettings={serviceSettings}
         cart={cart}
-        isCheckDisplay={isCheckDisplay}
-        setIsCheckDisplay={setIsCheckDisplay}
       />
 
       {/* Các loại dịch vụ khác (addon, candidate, ...). */}

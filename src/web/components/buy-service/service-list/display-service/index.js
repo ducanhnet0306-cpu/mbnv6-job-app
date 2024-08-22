@@ -19,15 +19,15 @@ const DisplayService = ({
   onRemoveFromCart,
   config,
   serviceSettings,
-  cart,
-  isCheckDisplay,
-  setIsCheckDisplay
+  cart
 }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+  const [isCheckDisplay, setIsCheckDisplay] = useState(false);
+
   const [valueDisplay, setValueDisplay] = useState(
     config?.prices.find(item => item.id === config?.price.id)
   );

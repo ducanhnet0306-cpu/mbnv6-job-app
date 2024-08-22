@@ -79,8 +79,6 @@ const BuyService = () => {
   const [openPayment, setOpenPayment] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
 
-  const [isCheck, setIsCheck] = useState(false);
-
   useEffect(() => {
     if (location.hash) {
       const hash = queryString.parse(location.hash, {
@@ -383,8 +381,6 @@ const BuyService = () => {
           onRemoveFromCart={onRemoveFromCart}
           serviceSettings={serviceSettings}
           cart={cart}
-          isCheckDisplay={isCheck}
-          setIsCheckDisplay={setIsCheck}
         />
       </PurchaseServiceContainer>
 
