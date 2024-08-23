@@ -34,11 +34,12 @@ const ButtonsAction = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: ${props => (props.isBetween ? 'space-between' : 'flex-end')};
 
   .button-wrapper {
     display: flex;
     gap: 8px;
+    min-width: ${props => !props.isBetween && '304px'};
   }
 `;
 
@@ -116,7 +117,7 @@ export const ManageListingListMobileItem = ({
         totalApplied={item.total_applies}
       />
 
-      <ButtonsAction>
+      <ButtonsAction isBetween={item.source_id === Constant.sourceId.mbn}>
         {item.source_id === Constant.sourceId.mbn ? (
           <ClassifiedFromMBNWrapper>
             <span>
