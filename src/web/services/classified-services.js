@@ -11,7 +11,10 @@ const buyService = {
     { service_id: Constant.serviceIds.topads, quantity: 3 },
     { service_id: Constant.serviceIds.urgent, quantity: 7 }
   ],
-  is_expired: false
+  is_expired: false,
+  is_staff: true,
+  user_id: 1015,
+  mac: 'abc'
 };
 
 export const classifiedServices = {

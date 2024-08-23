@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { PurchaseServiceContainer, PurchaseTitle } from './style';
+import {
+  LoadingWrapper,
+  PurchaseServiceContainer,
+  PurchaseTitle
+} from './style';
 import Meta from '../common/seo/meta';
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
@@ -254,29 +258,41 @@ const BuyService = () => {
     setOpenPayment(true);
   };
 
-  const onPayment = async () => {
-    setLoadingPayment(true);
-
-    console.log('cart when payment :>> ', cart);
-    //Lấy dịch vụ 'Hiển thị tin'
+  const preparePaymentBody = () => {
+    //Lấy dịch vụ 'Hiển thị tin'.
     const serviceDisplay = cart.items?.find(
       i => i.service_id === Constant.serviceIds.display
     );
 
-    //Lấy dịch vụ 'Add on'
-    const serviceAddOn = cart.items?.filter(
-      i => i.service_id !== Constant.serviceIds.display
-    );
+    //Lấy dịch vụ 'Add on'.
+    const serviceAddOns = cart.items
+      ?.filter(i => i.service_id !== Constant.serviceIds.display)
+      ?.map(item => {
+        const { service_id, quantity } = item;
+        return { service_id, quantity };
+      });
 
     const body = {
       classified_id: classified.id,
       service_id: Constant.serviceIds.display,
-      has_free: serviceDisplay?.is_free ? serviceDisplay?.is_free : false,
+      has_free: serviceDisplay?.is_free === true,
       has_display: !!serviceDisplay,
       coupon_code: cart?.coupon?.code,
-      service_add_on: serviceAddOn,
-      quantity: 0
+      service_add_on: serviceAddOns
     };
+
+    // Mua dịch vụ hộ.
+    if (classified.is_staff) {
+      body.user = { user_id: classified.user_id, mac: classified.mac };
+    }
+
+    return body;
+  };
+
+  const onPayment = async () => {
+    setLoadingPayment(true);
+
+    const body = preparePaymentBody();
 
     const resp = await serviceServices.buyService(body);
     if (resp.success) {
@@ -350,20 +366,22 @@ const BuyService = () => {
 
   const hasCoupon = coupons?.some(c => !c.is_disabled);
 
-  if (loadingConfig) {
-    return null;
-  }
-
   const disabledPayment =
     cart.items.length === 0 || expiredServiceIds.length > 0;
 
-  const renderBuySuccess = () => <PaymentSuccess invoice_id={invoiceId} />;
+  const renderLoadingConfig = () => (
+    <LoadingWrapper>
+      <div className="block-spinner" />
+    </LoadingWrapper>
+  );
+
+  const renderPaymentSuccess = () => <PaymentSuccess invoice_id={invoiceId} />;
 
   const renderBuyService = () => (
     <>
       <AccountNavigator
         title="Mua dịch vụ"
-        btnLeft={true}
+        btnLeft
         btnRight={() => {}}
         onPrev={onBack}
       />
@@ -463,11 +481,21 @@ const BuyService = () => {
     </>
   );
 
+  const renderContent = () => {
+    if (loadingConfig) {
+      return renderLoadingConfig();
+    }
+
+    return buySuccess && invoiceId > 0
+      ? renderPaymentSuccess()
+      : renderBuyService();
+  };
+
   return (
     <>
       <Meta title="Mua dịch vụ" />
 
-      {buySuccess && invoiceId > 0 ? renderBuySuccess() : renderBuyService()}
+      {renderContent()}
     </>
   );
 };
