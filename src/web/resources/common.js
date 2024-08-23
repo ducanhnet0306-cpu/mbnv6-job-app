@@ -41,7 +41,9 @@ export const Resources = {
     chat: p => `/chatroom/join/${p?.user_id || 0}-${p?.classified_id || 0}`,
     employer: '/employer',
     manageListing: '/dashboard/manage-listing',
-    promo: '/promo'
+    promo: '/promo',
+    buyJobService: rootUrl + '/mua-dich-vu-viec-lam',
+    buyService: rootUrl + '/mua-dich-vu'
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
@@ -63,5 +65,10 @@ export const Resources = {
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,
     ZALO_OAID: process.env.NEXT_PUBLIC_ZALO_OAID
+  },
+  auth: {
+    login: 'Đăng nhập',
+    authorize: 'Bạn cần đăng nhập!',
+    forbidden: 'Bạn không thể thực hiện thao tác này!'
   }
 };

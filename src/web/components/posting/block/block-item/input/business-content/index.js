@@ -1,0 +1,394 @@
+import { useForm } from 'react-hook-form';
+import { useCallback, useEffect, useImperativeHandle, useState } from 'react';
+import { toast } from 'react-toastify';
+
+import { Constant } from 'resources';
+import { validationsBusiness } from 'utils/validation';
+import {
+  ButtonRemove,
+  ButtonWrapper,
+  ContentWrapper,
+  ModalWrapper,
+  UploadImageButton,
+  UploadWrapper
+} from './style';
+
+import { dataURItoBlob } from 'utils/common';
+
+import { resizeLogoBusiness } from 'utils/logo-resize';
+import UploadImage from '../upload-image';
+import styled from 'styled-components';
+import { device } from 'styles/break-points';
+import { InforBusinessSpecial } from '../shortlist-special';
+import { mediaServices, uploadAWSService, userServices } from '@/services';
+import { useAppContext } from '@/context';
+import { postingServices } from '@/services/posting-service';
+import { userAction } from '@/context/actions/user-action';
+
+const ContainerInput = styled.span`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+const InputWrapper = styled.div`
+  width: 100%;
+  position: relative;
+  &[aria-invalid='true'] {
+    border: 1px solid var(--state-negative);
+    opacity: 1 !important;
+  }
+
+  height: ${props => (props.isArea ? '140px' : '46px')};
+  border: 1px solid #dadcdf;
+  border-radius: 4px;
+
+  transition: all 0.2s;
+  ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
+  ${props => (props.error ? 'border-color: #C8152B; ' : '')}
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+  }
+  .text-disable {
+    padding: 13px 9px 13px 13px;
+    display: block;
+    min-width: 0px;
+    width: 100%;
+    height: 100%;
+    border: 0px;
+    background-color: transparent;
+    padding-right: 40px;
+    text-overflow: ellipsis;
+    color: #b1b3b5;
+    font-size: 14px;
+  }
+
+  > input.hidden-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+  }
+`;
+const InputPlaceholder = styled.span`
+  position: absolute;
+  ${props =>
+    props.isShow
+      ? `
+      left: 0;
+      top: 0;
+      padding: 0 10px;
+      background: #fff;
+      font-size: 12px;
+      color: #B1B3B5;
+
+  `
+      : `
+    left: 0;
+    top: 24px;
+    font-size: 14px;
+  `}
+  ${props => (props.focused ? 'color: #52ABF4;' : '')}
+  ${props => (props.error ? 'color: #C8152B;' : '')}
+  transform: translate(14px, -12px);
+  transform-origin: left top;
+  transition:
+    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.2s;
+  span {
+    color: #c8152b;
+  }
+  &.disable {
+    color: rgba(0, 0, 0, 0.15);
+    span {
+      color: rgba(0, 0, 0, 0.15);
+    }
+  }
+`;
+
+const Input = styled.input`
+  padding: 13px 9px 13px 13px;
+  display: block;
+  min-width: 0px;
+  width: 100%;
+  height: 100%;
+  border: 0px;
+  border-radius: 4px;
+  background-color: #fff;
+  padding-right: 40px;
+  text-overflow: ellipsis;
+  cursor: text;
+
+  ${device.down.lg`
+    font-size: 14px;
+  `}
+`;
+
+const ErrorSpan = styled.span`
+  font-size: 12px;
+  color: var(--state-negative);
+`;
+
+const IconWrapper = styled.button`
+  position: absolute;
+  right: 0;
+  top: 0;
+  ${props => (props.isDisable ? 'pointer-events: none; opacity: 0.15;' : '')}
+  border: 0;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  span {
+    pointer-events: none;
+    font-size: 15px;
+  }
+`;
+
+const fieldName = {
+  name: 'name'
+};
+
+const maxSize = 31457280; // 30MB
+
+const BusinessContent = props => {
+  const { item, labelFiled, setActiveBusiness, refFormBusiness } = props;
+  const {
+    state: {
+      user: { self }
+    },
+    dispatch
+  } = useAppContext();
+
+  const [imageSrc, setImageSrc] = useState(
+    self.has_business ? self.business.image : ''
+  );
+  const [disableBtn, setDisableBtn] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [allowSubmit, setAllowSubmit] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    trigger,
+    formState: { errors }
+  } = useForm({ mode: 'onChange' });
+
+  const onSubmit = async data => {
+    const params = {
+      name: data.name,
+      image: imageSrc
+    };
+    const res = await postingServices.postBusiness(params);
+    if (res.success) {
+      const resp = await userServices.getSelf();
+      if (resp.success) {
+        dispatch({
+          type: userAction.LOGIN,
+          payload: { self: { ...resp.data } }
+        });
+        setAllowSubmit(true);
+      }
+    } else {
+      toast.error(res.error.message);
+      setAllowSubmit(false);
+    }
+  };
+
+  useEffect(() => {
+    if (self.has_business) {
+      setValue(fieldName.name, self.business?.name);
+      setAllowSubmit(true);
+    } else {
+      setAllowSubmit(false);
+    }
+  }, [self]);
+
+  useImperativeHandle(
+    refFormBusiness,
+    () => ({
+      // handel submit form nếu user chưa có Thông tin doanh nghiệp
+      onSubmitBusiness: () => {
+        return !self.has_business && handleSubmit(onSubmit)();
+      },
+      isSubmitBusiness: () => allowSubmit,
+      isValid: async () => {
+        return !self.has_business && (await isValidName());
+      }
+    }),
+    [refFormBusiness, handleSubmit, onSubmit, allowSubmit, imageSrc]
+  );
+
+  const onChangeText = value => {
+    setValue(fieldName.name, value, { shouldValidate: true });
+  };
+
+  const onDrop = useCallback((acceptedFile, rejectFile) => {
+    acceptedFile.forEach((file, index) => {
+      const reader = new FileReader();
+      reader.onload = theFile => {
+        const image = new Image();
+        image.src = theFile.target.result;
+        image.onload = () => {
+          resizeLogoBusiness(image, index, uploadAWS);
+          setDisableBtn(true);
+        };
+      };
+      reader.readAsDataURL(file);
+    });
+
+    if (rejectFile.length > 0) {
+      let listFileLarge = rejectFile.filter(
+        item => item.errors[0].code == 'file-too-large'
+      );
+      listFileLarge.forEach(element => {
+        toast.error(`Ảnh ${element.file.name} đã vượt quá 30MB.`);
+      });
+
+      let isManyFile = rejectFile.some(
+        item => item.errors[0].code == 'too-many-files'
+      );
+      if (isManyFile) {
+        toast.error('Chỉ được upload một ảnh');
+      }
+    }
+  }, []);
+
+  const uploadAWS = async fileImage => {
+    const imgBlob = dataURItoBlob(fileImage.file);
+    if (imgBlob) {
+      const formData = new FormData();
+      formData.append('file', imgBlob);
+      const res = await uploadAWSService.uploadImg(formData);
+      if (res.success) {
+        await uploadMedias(res.data);
+      } else {
+        toast.error(res.error.message);
+      }
+    }
+  };
+
+  const uploadMedias = async data => {
+    const resp = await mediaServices.postMedia({
+      ...data,
+      refer_type_id: 1,
+      media_type: 1
+    });
+    if (resp.success) {
+      setImageSrc(resp.data.url);
+      setDisableBtn(false);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const onRemoveData = () => {
+    setValue(fieldName.name, '', { shouldValidate: true });
+  };
+
+  const isValidName = async () => {
+    const valid = await trigger(fieldName.name);
+    return valid;
+  };
+
+  return (
+    <ModalWrapper>
+      {self.has_business ? (
+        <InforBusinessSpecial
+          callback={() => setActiveBusiness(true)}
+          self={self}
+          maxWidth={true}
+        />
+      ) : (
+        <ContentWrapper>
+          <UploadWrapper>
+            <form
+              onSubmit={values => handleSubmit(onSubmit)(values)}
+              ref={refFormBusiness}
+            >
+              <ContainerInput>
+                <InputWrapper
+                  focused={focused}
+                  aria-invalid={!!errors[fieldName.name]}
+                  id={fieldName.name}
+                >
+                  <InputPlaceholder
+                    isShow={watch(fieldName.name) != '' || focused}
+                    focused={focused}
+                    error={!!errors[fieldName.name]}
+                  >
+                    {labelFiled.label}&nbsp;
+                    {item.is_required && <span>*</span>}
+                  </InputPlaceholder>
+                  <Input
+                    value={watch(fieldName.name)}
+                    {...register(fieldName.name, {
+                      ...validationsBusiness,
+                      onChange: e => onChangeText(e.target.value)
+                    })}
+                    onBlur={() => setFocused(false)}
+                    onFocus={() => setFocused(true)}
+                    aria-invalid={!!errors[fieldName.name]}
+                  />
+                  {watch(fieldName.name) !== '' && (
+                    <IconWrapper onClick={onRemoveData}>
+                      <span className="icon-close"></span>
+                    </IconWrapper>
+                  )}
+                </InputWrapper>
+
+                {errors[fieldName.name] && (
+                  <ErrorSpan>{errors[fieldName.name].message}</ErrorSpan>
+                )}
+              </ContainerInput>
+              <div className="form-content">
+                <div className="form-wrapper">
+                  <label>Logo công ty</label>
+                  {imageSrc == '' ? (
+                    <UploadImage
+                      maxFile={1}
+                      maxSize={maxSize}
+                      onDrop={onDrop}
+                      disableBtn={disableBtn}
+                    />
+                  ) : (
+                    <>
+                      <div className="logo-wrapper">
+                        <img src={imageSrc} alt="" />
+                        <ButtonRemove
+                          type="button"
+                          onClick={() => setImageSrc('')}
+                        />
+                        <UploadImageButton
+                          maxFile={1}
+                          maxSize={maxSize}
+                          onDrop={onDrop}
+                          disableBtn={disableBtn}
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            </form>
+          </UploadWrapper>
+        </ContentWrapper>
+      )}
+    </ModalWrapper>
+  );
+};
+
+export default BusinessContent;

@@ -43,5 +43,12 @@ export const classifiedServices = {
   addTrackingImpression: p =>
     privateApi(`/listing/v1/classifieds/tracking-impression`, method.post, p),
   addTrackingContact: p =>
-    privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p)
+    privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p),
+  putClassified: p => privateApi(`/listing/v1/classifieds/${p.id}`, method.put),
+  postClassified: (p, user_id) =>
+    privateApi(
+      `/listing/v1/classifieds` +
+        (user_id ? `?user_id=${user_id}` : '', method.post),
+      p
+    )
 };
