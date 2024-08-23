@@ -34,6 +34,9 @@ export const WrapperItem = styled.div`
         > div {
           border-radius: 8px 8px 0px 0px;
         }
+        ${device.down.lg`
+       margin-bottom: 50px;
+  `}
       }
     }
   }

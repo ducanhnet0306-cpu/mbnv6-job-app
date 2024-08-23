@@ -35,7 +35,7 @@ const NoteWrapper = styled.div`
 const TextAreaWrapper = styled(InputWrapper)`
   height: 160px;
   textarea {
-    padding: 13px 9px 13px 13px;
+    padding: 25px 9px 13px 13px;
     display: block;
     min-width: 0px;
     width: 100%;
@@ -44,6 +44,7 @@ const TextAreaWrapper = styled(InputWrapper)`
     background: transparent;
     resize: none;
     font-family: Arial;
+    line-height: 21px;
   }
 `;
 
@@ -66,11 +67,10 @@ const DescriptionNote = styled.div`
   color: #b1b3b5;
   transition: all 0s;
   pointer-events: none;
-  ${props => (props.focused ? 'display: none;' : '')}
-  ${props => (props.isHidden ? 'display: none;' : '')}
+  ${props => (props.focused ? 'display: none;' : '')};
+  ${props => (props.isHidden ? 'display: none;' : '')};
   white-space: break-spaces;
   text-align: justify;
-
   > ul {
     position: relative;
     font-size: 14px;
@@ -134,7 +134,7 @@ export const InputTextArea = props => {
           )}
         </InputPlaceholder>
 
-        {item?.suggest && (
+        {item?.suggest && !descriptionValue && (
           <DescriptionNote
             focused={focused}
             isHidden={descriptionValue != ''}

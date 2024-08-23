@@ -2,9 +2,10 @@ import { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
 import Cropper from 'react-cropper';
 import { Resources } from 'resources';
-import { Button } from 'components/common/form';
+import { Button, ButtonVariant } from 'components/common/form';
 import { toast } from 'react-toastify';
 import 'cropperjs/dist/cropper.css';
+import { mediaServices } from '@/services';
 
 /* Modal Content */
 const ModalContentWrapper = styled.div`
@@ -14,13 +15,18 @@ const ModalContentWrapper = styled.div`
   justify-content: center;
   align-items: center;
   padding: 12px 10px;
+  height: 100%;
+`;
+const Content = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 10px;
   background-color: var(--cement-darkest);
   border-radius: 8px;
-  button {
-    margin-top: 20px;
-    padding: 10px 30px;
-    cursor: pointer;
-  }
+  height: 100%;
 `;
 
 const CropperWrapper = styled.div`
@@ -28,6 +34,7 @@ const CropperWrapper = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
+
   .cropper-view-box {
     display: none;
   }
@@ -40,19 +47,8 @@ const GroupBtnAction = styled.div`
   width: 100%;
   display: flex;
   justify-content: center;
-  button {
-    border-radius: 10px;
-    padding: 8px 0px;
-    span {
-      font-weight: 400;
-    }
-  }
-  button:first-child {
-    margin-right: 10px;
-    span {
-      color: var(--rug-default);
-    }
-  }
+  gap: 12px;
+  padding: 12px 0px;
 `;
 
 export const ModalContent = props => {
@@ -111,7 +107,7 @@ export const ModalContent = props => {
           ...files.slice(objIndex + 1)
         ];
         setFiles(updatedProjects);
-        toast.success(resp.error.message);
+        toast.success(resp.data.message);
         setIsActive(false);
       } else {
         toast.error(resp.error.message);
@@ -124,48 +120,54 @@ export const ModalContent = props => {
   return (
     <ModalContentWrapper>
       {/* <CropperStyle /> */}
-      <CropperWrapper>
-        <Cropper
-          ref={cropperRef}
-          style={{ height: '380px', width: '100%' }}
-          zoomTo={0}
-          initialAspectRatio={1}
-          src={imageEdit.url}
-          viewMode={1}
-          background={false}
-          responsive={true}
-          checkOrientation={false}
-          autoCropArea={1}
-          onInitialized={instance => {
-            setCropper(instance);
-          }}
-          guides={false}
-          center={false}
-          cropBoxMovable={false}
-          cropBoxResizable={false}
-          zoomOnWheel={false}
-          mouseWheelZoom={false}
-          allowMouseWheelZoom={false}
-          dragMode="none"
-        />
-        <GroupBtnAction>
-          <Button type="button" colorStyle="outline" onClick={rotateClick}>
-            <img
-              src={`${Resources.icon.staticUrl}/images/icon/24/rotate/lineal-primary.svg`}
-              alt=""
-            />
-            <span>Xoay hình</span>
-          </Button>
-          <Button
-            type="button"
-            colorStyle="primary"
-            onClick={handleSave}
-            spinner={spinner}
-          >
-            <span>Lưu</span>
-          </Button>
-        </GroupBtnAction>
-      </CropperWrapper>
+      <Content>
+        <CropperWrapper>
+          <Cropper
+            ref={cropperRef}
+            style={{ height: '380px', width: '100%' }}
+            zoomTo={0}
+            initialAspectRatio={1}
+            src={imageEdit.url}
+            viewMode={1}
+            background={false}
+            responsive={true}
+            checkOrientation={false}
+            autoCropArea={1}
+            onInitialized={instance => {
+              setCropper(instance);
+            }}
+            guides={false}
+            center={false}
+            cropBoxMovable={false}
+            cropBoxResizable={false}
+            zoomOnWheel={false}
+            mouseWheelZoom={false}
+            allowMouseWheelZoom={false}
+            dragMode="none"
+          />
+          <GroupBtnAction>
+            <Button
+              type="button"
+              variant={ButtonVariant.outline}
+              onClick={rotateClick}
+            >
+              <img
+                src={`${Resources.icon.staticUrl}/icons/lineal-primary.svg`}
+                alt=""
+              />
+              <span>Xoay hình</span>
+            </Button>
+            <Button
+              type="button"
+              variant={ButtonVariant.solidBlue}
+              onClick={handleSave}
+              spinner={spinner}
+            >
+              <span>Lưu</span>
+            </Button>
+          </GroupBtnAction>
+        </CropperWrapper>
+      </Content>
     </ModalContentWrapper>
   );
 };

@@ -2,7 +2,6 @@ import Meta from '@/components/common/seo/meta';
 import PostingLayout from '@/components/posting';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
-import { postingServices } from '@/services/posting-service';
 
 const Posting = props => {
   return (

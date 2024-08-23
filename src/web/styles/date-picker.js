@@ -756,7 +756,7 @@ input {
   border: 1px solid var(--cement-default);
   cursor: pointer;
   width: 100%;
-  height: 46px;
+  height: 51px;
 }
 
 `;

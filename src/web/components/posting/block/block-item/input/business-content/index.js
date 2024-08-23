@@ -192,6 +192,7 @@ const BusinessContent = props => {
       name: data.name,
       image: imageSrc
     };
+
     const res = await postingServices.postBusiness(params);
     if (res.success) {
       const resp = await userServices.getSelf();
@@ -209,12 +210,20 @@ const BusinessContent = props => {
   };
 
   useEffect(() => {
-    if (self.has_business) {
+    if (self?.has_business) {
       setValue(fieldName.name, self.business?.name);
       setAllowSubmit(true);
     } else {
       setAllowSubmit(false);
     }
+  }, [self]);
+
+  useEffect(() => {
+    console.log(' allowSubmit >>', allowSubmit);
+  }, [allowSubmit]);
+
+  useEffect(() => {
+    console.log('self >>>', self);
   }, [self]);
 
   useImperativeHandle(

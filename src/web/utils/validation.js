@@ -172,3 +172,11 @@ export const validationsPostingsBlock = (item, value) => {
   }
   return true;
 };
+
+export const validationsBusiness = {
+  required: 'Vui lòng nhập tên doanh nghiệp',
+  maxLength: {
+    value: 100,
+    message: 'Tên doanh nghiệp phải ít hơn 100 ký tự.'
+  }
+};

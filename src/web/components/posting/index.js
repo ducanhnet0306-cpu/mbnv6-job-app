@@ -5,7 +5,7 @@ import { useAppContext } from '@/context';
 import { getHash } from '@/utils/common';
 import { storage } from '@/browser/storage';
 import { Constant, Resources } from '@/resources';
-import { userServices } from '@/services';
+import { classifiedServices, userServices } from '@/services';
 import { toast } from 'react-toastify';
 import { postingServices } from '@/services/posting-service';
 import BlockPosting from './block';
@@ -46,7 +46,7 @@ const PostingLayout = props => {
   const [user, setUser] = useState(null);
   const [userInfo, setUserInfo] = useState({});
   const [continuePosting, setContinuePosting] = useState(
-    recordStorage ? true : false
+    recordStorage?.record?.job_business_type ? true : false
   );
   const [record, setRecord] = useState({});
   const [type, setType] = useState(DISPLAY_TYPE.default);
@@ -56,7 +56,9 @@ const PostingLayout = props => {
 
   // get list input
   useEffect(() => {
-    getListingConfig();
+    if (!recordStorage) {
+      getListingConfig();
+    }
   }, []);
 
   useEffect(() => {
@@ -92,7 +94,7 @@ const PostingLayout = props => {
       }
       setRecord(recordTemp);
     }
-  }, [user, userInfo]);
+  }, [user, userInfo, authorized]);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -150,27 +152,22 @@ const PostingLayout = props => {
       });
     }
   };
+
   const editClassifiedFunc = async () => {
     setIsEdit(true);
-    const res = await classifiedApi.getEdit({ id: parseInt(hashPath.id) });
+    const res = await classifiedServices.getEdit({ id: parseInt(hashPath.id) });
+
     if (res.success) {
-      let result = res.response;
+      let result = res.data;
       if (result[Constant.posting.images]) {
         result[Constant.posting.images].forEach(item => {
           item['status'] = Constant.upload.image.status.success;
         });
       }
       setRecord(result);
-      let resp = await PostingApi.getConfig({ id: result.flow_id });
-      if (resp.success) {
-        let result = resp.response;
-        setConfig(result);
-      } else {
-        toast.error(resp.response.message);
-      }
       setType(DISPLAY_TYPE.posting);
     } else {
-      toast.error(res.response.message);
+      toast.error(res.error.message);
       router.push(Resources.pages.manageListing);
     }
     setIsLoading(false);
@@ -190,40 +187,6 @@ const PostingLayout = props => {
     if (resp && resp.success) {
       setUserInfo({ ...resp.response });
     }
-  };
-
-  /* Posting */
-
-  const getConfigByFlowID = async (id, recordDefault) => {
-    // let listSave = ['category_id', 'subcategory_id'];
-    // setIsLoading(true);
-    // const resp = await postingServices.getJobPostings();
-    // if (resp.success) {
-    //   let result = resp.data;
-    //   setConfig(result);
-    //   let recordTemp = {};
-    //   recordTemp.flow_id = id;
-    //   recordTemp[Constant.posting.anonymous] =
-    //     record[Constant.posting.anonymous];
-    //   recordTemp[Constant.posting.name] = record[Constant.posting.name];
-    //   recordTemp[Constant.posting.phone] = record[Constant.posting.phone];
-    //   listSave.forEach(element => {
-    //     recordTemp[element] = record[element];
-    //   });
-    //   recordTemp.job_business_type = Constant.job_business_type.business.code;
-    // if (id === Constant.subcategory_id.find_job) {
-    //   // Doanh mục là việc tìm người: mặc định là chọn doanh nghiệp
-    //   recordTemp.job_business_type = Constant.job_business_type.business.code;
-    // }
-    // if (recordTemp.is_anonymous) {
-    //   recordTemp.job_business_type = Constant.job_business_type.personal.code;
-    // } else {
-    //   recordTemp.job_business_type = Constant.job_business_type.business.code;
-    // }
-    //   setRecord({ ...recordTemp, ...recordDefault });
-    // }
-    // setIsLoading(false);
-    // console.groupEnd();
   };
 
   const getListingConfig = async () => {
@@ -309,7 +272,6 @@ const PostingLayout = props => {
                       setRecord={setRecord}
                       config={config}
                       setConfig={setConfig}
-                      getConfigByFlowID={getConfigByFlowID}
                       cities={cities}
                       isEdit={isEdit}
                       categoryConfig={categoryConfig}

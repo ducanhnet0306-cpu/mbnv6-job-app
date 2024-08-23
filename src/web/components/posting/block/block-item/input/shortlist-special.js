@@ -340,17 +340,6 @@ const StatusDefault = {
   }
 };
 
-const optionBusiness = [
-  {
-    id: 797,
-    name: 'Cá nhân'
-  },
-  {
-    id: 796,
-    name: 'Doanh nghiệp'
-  }
-];
-
 export const InputShortListSpecial = props => {
   const { item, record, setRecord, setActiveBusiness, refFormBusiness } = props;
 
@@ -365,7 +354,8 @@ export const InputShortListSpecial = props => {
 
   useEffect(() => {
     if (item?.options?.length > 0) {
-      setOptions(optionBusiness);
+      const listOptions = item.options.reverse();
+      setOptions(listOptions);
     }
   }, [item]);
 

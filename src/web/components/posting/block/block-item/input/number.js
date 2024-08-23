@@ -11,7 +11,10 @@ import { validationsPostings } from 'utils/validation';
 import { Constant } from 'resources';
 import { convertNumberToLetter } from 'utils/common';
 import styled from 'styled-components';
-import { NumberFormatBase } from 'react-number-format';
+import NumberFormat, {
+  NumberFormatBase,
+  NumericFormat
+} from 'react-number-format';
 
 const PriceWord = styled.p`
   font-size: 12px;
@@ -39,6 +42,11 @@ export const InputNumber = props => {
       delete recordTemp[item.name];
       setRecord(recordTemp);
     }
+    console.log(
+      'convertNumberToLetter(inputValue) >>',
+      convertNumberToLetter(inputValue)
+    );
+
     setPriceWord(convertNumberToLetter(inputValue));
   }, [inputValue]);
 
@@ -84,7 +92,7 @@ export const InputNumber = props => {
             item.suffix ?? ''
           )}
         </MeasureContent>
-        <NumberFormatBase
+        <NumericFormat
           className="input-number"
           thousandSeparator="."
           decimalSeparator=","

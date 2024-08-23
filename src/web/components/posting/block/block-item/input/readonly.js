@@ -8,7 +8,7 @@ import { validationsPostings } from 'utils/validation';
 import { useAppContext } from '@/context';
 
 const Input = styled.input`
-  padding: 13px 9px 13px 13px;
+  padding: 25px 9px 13px 13px;
   display: block;
   min-width: 0px;
   width: 100%;
@@ -28,7 +28,7 @@ const Input = styled.input`
 const InputWrapper = styled.div`
   width: calc(100% - 4px);
   margin-bottom: 24px;
-  height: 46px;
+  height: 51px;
   border: 1px solid #dadcdf;
   border-radius: 8px;
   position: relative;
@@ -39,8 +39,8 @@ const InputWrapper = styled.div`
 
 const InputPlaceholder = styled.span`
   position: absolute;
-  left: 0;
-  top: 0;
+  left: -10px;
+  top: 12px;
   padding: 0 10px;
   background: #fff;
   font-size: 12px;
@@ -53,7 +53,7 @@ const InputPlaceholder = styled.span`
   span {
     color: #c8152b;
   }
-  background: linear-gradient(to bottom, var(--state-white), #f4f3f6);
+  background: #f4f3f6;
   color: #b1b3b5;
 `;
 

@@ -23,6 +23,7 @@ import {
 } from './styled';
 import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
+import { getCategoryList } from '@/utils/ga';
 
 const BlockPosting = props => {
   const {
@@ -30,7 +31,7 @@ const BlockPosting = props => {
     setRecord,
     config,
     setConfig,
-    getConfigByFlowID,
+
     cities,
     isEdit,
     categoryConfig,
@@ -174,7 +175,6 @@ const BlockPosting = props => {
    */
   const isCheckBusiness = useCallback(() => {
     return (
-      record?.flow_id === Constant.subcategory_id.find_job &&
       record?.job_business_type === Constant.job_business_type.business.code
     );
   }, [record]);
@@ -206,15 +206,16 @@ const BlockPosting = props => {
       if (isEdit) {
         let res = await classifiedServices.putClassified(recordTemp);
         if (res.success) {
-          toast.success(res.response.message);
+          toast.success(res.data.message);
           router.push(Resources.pages.manageListing);
         } else {
           setIsLoading(false);
           toast.error(res.error.message);
         }
       } else {
-        let user_id = user.is_staff ? user.id : 0;
-        let res = await classifiedServices.putClassified(recordTemp, user_id);
+        let user_id = user.id ?? 0;
+
+        let res = await classifiedServices.postClassified(recordTemp, user_id);
         if (res.success) {
           let result = res.data;
           storage.removeCache(Constant.posting_classified.key);
@@ -278,7 +279,6 @@ const BlockPosting = props => {
                         setRecord={setRecord}
                         user={user}
                         userInfo={userInfo}
-                        getConfigByFlowID={getConfigByFlowID}
                         setValue={setValue}
                         clearErrors={clearErrors}
                         categoryConfig={categoryConfig}

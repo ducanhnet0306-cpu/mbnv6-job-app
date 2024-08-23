@@ -75,8 +75,8 @@ export const ButtonRemove = styled.div`
 export const IconError = styled.div`
   width: 20px;
   height: 20px;
-  background: url(${Resources.icon.staticUrl}/images/icon/20/error/fill.svg)
-    no-repeat center;
+  background: url(${Resources.icon.staticUrl}/icons/error-icon.svg) no-repeat
+    center;
 `;
 
 export const ProgressBarWrapper = styled.div`
@@ -110,8 +110,8 @@ export const ButtonEdit = styled(ButtonRemove)`
     content: '';
     width: 14px;
     height: 14px;
-    background: url(${Resources.icon.staticUrl}/images/icon/16/edit/lineal.svg)
-      no-repeat center;
+    background: url(${Resources.icon.staticUrl}/icons/edit-icon.svg) no-repeat
+      center;
     background-size: 14px;
     position: absolute;
     right: 8px;
@@ -125,8 +125,8 @@ export const ButtonMove = styled(ButtonRemove)`
     content: '';
     width: 16px;
     height: 16px;
-    background: url(${Resources.icon.staticUrl}/images/icon/16/move.png)
-      no-repeat center;
+    background: url(${Resources.icon.staticUrl}/images/move.png) no-repeat
+      center;
     background-size: 24px;
     position: absolute;
     right: 7px;

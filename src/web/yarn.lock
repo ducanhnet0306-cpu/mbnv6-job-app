@@ -3717,10 +3717,10 @@
     "react-lifecycles-compat" "^3.0.0"
     "warning" "^4.0.3"
 
-"react-number-format@^5.3.0":
-  "integrity" "sha512-qpYcQLauIeEhCZUZY9jXZnnroOtdy3jYaS1zQ3M1Sr6r/KMOBEIGNIb7eKT19g2N1wbYgFgvDzs19hw5TrB8XQ=="
-  "resolved" "https://registry.npmjs.org/react-number-format/-/react-number-format-5.3.1.tgz"
-  "version" "5.3.1"
+"react-number-format@^5.4.0":
+  "integrity" "sha512-NWdICrqLhI7rAS8yUeLVd6Wr4cN7UjJ9IBTS0f/a9i7UB4x4Ti70kGnksBtZ7o4Z7YRbvCMMR/jQmkoOBa/4fg=="
+  "resolved" "https://registry.npmjs.org/react-number-format/-/react-number-format-5.4.0.tgz"
+  "version" "5.4.0"
   dependencies:
     "prop-types" "^15.7.2"
 

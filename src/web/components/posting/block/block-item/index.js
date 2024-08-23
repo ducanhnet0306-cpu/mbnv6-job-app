@@ -29,7 +29,6 @@ const BlockItem = props => {
     setRecord,
     user,
     userInfo,
-    getConfigByFlowID,
     config,
     setConfig,
     setValue,
@@ -61,13 +60,6 @@ const BlockItem = props => {
   const [blockFinish, setBLockFinish] = useState(false);
   const [uploadFor, setUploadFor] = useState(null);
   const haveDataConfig = Object.keys(config).length > 0;
-
-  useEffect(() => {
-    console.log('config >>', config);
-  }, [config]);
-  useEffect(() => {
-    console.log('haveDataConfig >>', haveDataConfig);
-  }, [haveDataConfig]);
 
   useEffect(() => {
     if (errorItem != '') {
@@ -211,10 +203,6 @@ const BlockItem = props => {
       }
     }
   };
-
-  useEffect(() => {
-    console.log('blockData >>', blockData);
-  }, [blockData]);
 
   // if (item.auto_next) return null;
 

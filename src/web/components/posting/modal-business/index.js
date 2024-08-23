@@ -52,6 +52,11 @@ const ModalBusiness = props => {
   const [step, setStep] = useState(
     record.job_business_type ? steps.upload : steps.picking
   );
+
+  useEffect(() => {
+    console.log('self >>>', self);
+  }, [self]);
+
   const [imageSrc, setImageSrc] = useState(
     self.has_business ? self.business.image : ''
   );

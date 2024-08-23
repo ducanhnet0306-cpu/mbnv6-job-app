@@ -3,7 +3,7 @@ import { device } from 'styles/break-points';
 
 export const TextValue = styled.span`
   position: absolute;
-  top: 50%;
+  top: 61%;
   left: 13px;
   font-weight: 400;
   font-size: 14px;
@@ -28,7 +28,7 @@ export const InputWrapper = styled.div`
   ${props =>
     props.isCurrency ? 'margin-bottom: 40px;' : 'margin-bottom: 24px;'}
   cursor: pointer;
-  height: ${props => (props.isArea ? '140px' : '46px')};
+  height: ${props => (props.isArea ? '140px' : '51px')};
   border: 1px solid #dadcdf;
   border-radius: 8px;
   position: relative;
@@ -41,7 +41,7 @@ export const InputWrapper = styled.div`
   ${props =>
     props.error ? 'border-color: #C8152B; margin-bottom: 20px !important;' : ''}
   .input-number {
-    padding: 13px 9px 13px 13px;
+    padding: 25px 9px 13px 13px;
     display: block;
     min-width: 0px;
     width: 100%;
@@ -55,6 +55,7 @@ export const InputWrapper = styled.div`
   }
   &.disable {
     cursor: not-allowed;
+    background-color: #ecedef;
     border: 1px solid rgba(0, 0, 0, 0.05);
   }
   input:-webkit-autofill,
@@ -87,8 +88,7 @@ export const InputPlaceholder = styled.span`
     props.isShow
       ? `
       left: 0;
-      top: 0;
-      padding: 0 10px;
+      top: 12px;
       background: #fff;
       font-size: 12px;
       color: #B1B3B5;
@@ -115,6 +115,7 @@ export const InputPlaceholder = styled.span`
     color: #c8152b;
   }
   &.disable {
+    background-color: #ecedef;
     color: rgba(0, 0, 0, 0.15);
     span {
       color: rgba(0, 0, 0, 0.15);
@@ -145,7 +146,7 @@ export const InputTextSub = styled.span`
 `;
 
 export const Input = styled.input`
-  padding: 13px 9px 13px 13px;
+  padding: 25px 9px 13px 13px;
   display: block;
   min-width: 0px;
   width: 100%;
@@ -162,7 +163,7 @@ export const Input = styled.input`
 `;
 
 export const InputSelectWrapper = styled.div`
-  padding: 13px 0 13px 13px;
+  padding: 25px 0 13px 13px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -221,7 +222,7 @@ export const MeasureContent = styled.div`
   position: absolute;
   ${props => (props.isDisable ? 'pointer-events: none;' : '')}
   right: ${props => (props.isRight ? '0' : '13px')};
-  top: 50%;
+  top: 48%;
   transform: translateY(-50%);
   font-size: 12px;
   color: #454749;
@@ -235,6 +236,12 @@ export const DescriptionField = styled.div`
   width: 100%;
 `;
 
+const WrapperIconList = styled.div`
+  display: flex;
+  position: relative;
+  top: -5px;
+`;
+
 export const InputSelect = ({
   value,
   handler,
@@ -246,24 +253,26 @@ export const InputSelect = ({
     <InputSelectWrapper onClick={handler} isDisable={isDisable}>
       <span className="value">{value}</span>
 
-      {value == '' ? (
-        <IconWrapper
-          type="button"
-          isDisable={isDisable}
-          className={isError ? 'error' : ''}
-        >
-          <span className="icon-arrow-right"></span>
-        </IconWrapper>
-      ) : (
-        <IconWrapper
-          type="button"
-          onClick={clearData}
-          isDisable={isDisable}
-          isError={isError ? 'error' : ''}
-        >
-          <span className="icon-close"></span>
-        </IconWrapper>
-      )}
+      <WrapperIconList>
+        {value == '' ? (
+          <IconWrapper
+            type="button"
+            isDisable={isDisable}
+            className={isError ? 'error' : ''}
+          >
+            <span className="icon-arrow-right"></span>
+          </IconWrapper>
+        ) : (
+          <IconWrapper
+            type="button"
+            onClick={clearData}
+            isDisable={isDisable}
+            isError={isError ? 'error' : ''}
+          >
+            <span className="icon-close"></span>
+          </IconWrapper>
+        )}
+      </WrapperIconList>
     </InputSelectWrapper>
   );
 };

@@ -61,3 +61,17 @@ export const getViewJobGA = (detail, categoryConfig) => ({
   location: detail.location,
   job_types: categoryConfig[detail.job_types[0]]?.name
 });
+
+export const getCategoryList = (config, id) => {
+  let catid = id;
+  let list = [];
+  if (!config || !config[catid]) return list;
+  list.unshift(config[catid].name);
+
+  while (config[catid].parent) {
+    catid = config[catid].parent;
+    list.unshift(config[catid].name);
+  }
+
+  return list;
+};

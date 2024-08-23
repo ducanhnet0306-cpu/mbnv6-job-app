@@ -5,6 +5,7 @@ import { device } from 'styles/break-points';
 import { storage } from 'browser/storage';
 import { toast } from 'react-toastify';
 import { postingServices } from '@/services/posting-service';
+import { Button, ButtonVariant } from '@/components/common/form';
 
 const ModalBackdrop = styled.div`
   position: fixed;
@@ -76,9 +77,10 @@ const ButtonCloseWrapper = styled.button`
 const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  align-items: center;
   h2 {
-    font-weight: 400;
-    font-size: 16px;
+    font-weight: 700;
+    font-size: 15px;
     line-height: 24px;
     color: #454749;
     text-align: center;
@@ -88,6 +90,11 @@ const ContentWrapper = styled.div`
     width: 160px;
     height: 160px;
     margin: 0 auto;
+  }
+  p {
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 24px;
   }
 `;
 const ButtonSubmit = styled.button`
@@ -109,6 +116,13 @@ const ButtonCancel = styled.button`
   width: 100%;
   color: #0671ca;
 `;
+
+const WrapperButton = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+`;
 const ModalContinue = props => {
   const { setIsLoading, setContinuePosting, setRecord, setConfig, setType } =
     props;
@@ -120,27 +134,26 @@ const ModalContinue = props => {
   const onRestore = async () => {
     let data = storage.getCache(Constant.posting_classified.key);
     setRecord(data.record);
-    // const resp = await PostingApi.getConfig({ id: data.record.flow_id });
 
-    const resp = await postingServices.getJobPostings();
-
-    if (resp.success) {
-      let result = resp.data;
-
-      setConfig(result);
-
-      setContinuePosting(false);
-    } else {
-      toast.error(resp.error.message);
-    }
+    getListConfig();
+    setContinuePosting(false);
     setType(1);
   };
 
-  const onCountinue = () => {
+  const onCountinue = async () => {
     storage.removeCache(Constant.posting_classified.key);
+    getListConfig();
     setContinuePosting(false);
+
+    setType(1);
   };
 
+  const getListConfig = async () => {
+    const resp = await postingServices.getJobPostings();
+    if (resp.success && resp.data) {
+      setConfig(resp.data);
+    }
+  };
   return (
     <>
       <ModalBackdrop />
@@ -150,11 +163,25 @@ const ModalContinue = props => {
             <ContentWrapper>
               <ButtonCloseWrapper onClick={() => setContinuePosting(false)} />
               <img src={'/images/post/posting-continue.png'} alt="" />
-              <h2>
-                Bạn có tin đăng đang thực hiện, khôi phục lại nội dung tin đăng
-              </h2>
-              <ButtonSubmit onClick={onRestore}>Khôi phục</ButtonSubmit>
-              <ButtonCancel onClick={onCountinue}>Đăng tin mới</ButtonCancel>
+              <p>Bạn có tin đăng đang thưc hiện</p>
+              <h2>Khôi phục lại nội dung tin đăng</h2>
+
+              <WrapperButton>
+                <Button
+                  variant={ButtonVariant.solidBlue}
+                  type="submit"
+                  onClick={onRestore}
+                >
+                  Khôi phục
+                </Button>
+                <Button
+                  variant={ButtonVariant.outline}
+                  type="submit"
+                  onClick={onCountinue}
+                >
+                  Đăng tin mới
+                </Button>
+              </WrapperButton>
             </ContentWrapper>
           </ModalContent>
         </ModalDialog>
