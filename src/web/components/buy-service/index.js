@@ -196,7 +196,6 @@ const BuyService = () => {
       service_id => service_id !== service.service_id
     );
     setExpiredServiceIds(newExpiredServiceIds);
-    setOpenExpiredService(newExpiredServiceIds.length > 0);
   };
 
   const calculatePrice = (items, coupon) => {
@@ -311,7 +310,10 @@ const BuyService = () => {
     } else {
       // Không đủ tiền thanh toán.
       const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
-      window.location.href = Resources.mbnPages.deposit({ returnUrl });
+      window.location.href = Resources.mbnPages.deposit({
+        returnUrl,
+        is_manage_VLN: true
+      });
     }
   };
 
