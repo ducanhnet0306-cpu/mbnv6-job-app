@@ -6,20 +6,38 @@ export const CustomerWrapper = styled.div`
   margin: 0 auto;
   width: 668px;
   background-color: var(--state-white);
+
   h4 {
-    font-size: 24px;
-    color: var(--default);
+    margin-top: 4px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 42px;
+    color: #000;
   }
+
   p {
-    font-size: 16px;
-    color: var(--cement-darkest);
-    margin-bottom: 24px;
-    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 22.5px;
+    color: #000000;
   }
+
   form {
-    width: 492px;
-    margin: 0 auto;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    > button {
+      width: 200px;
+      align-self: flex-end;
+
+      > img {
+        padding: 2px;
+      }
+    }
   }
+
   ${device.down.lg`
     width: 100%;
     padding: 20px;
@@ -53,6 +71,7 @@ export const SubmitButton = styled.button.attrs(props => ({
   padding: 13px;
   cursor: pointer;
 `;
+
 export const ErrorSpan = styled.span`
   font-size: 12px;
   color: var(--state-negative);
