@@ -43,7 +43,10 @@ export const Resources = {
     manageListing: '/dashboard/manage-listing',
     promo: '/promo',
     buyJobService: rootUrl + '/mua-dich-vu-viec-lam',
-    buyService: rootUrl + '/mua-dich-vu'
+    buyService: rootUrl + '/mua-dich-vu',
+    addPhone: '/dashboard/profile/phones/add',
+    postingFlow: '/dang-tin',
+    contact: ''
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
