@@ -189,10 +189,6 @@ const ButtonWrapper = styled.div`
         ? '#02296A'
         : '#000000'};
   }
-
-  ${device.down.md`
-    width: 100%;
-  `}
 `;
 
 const ButtonsClassified = ({
@@ -601,10 +597,6 @@ const ButtonExpand = styled.div`
   cursor: pointer;
   background-color: #ecedef;
   border-radius: 8px;
-
-  ${device.down.md`
-    width: 30%;
-  `}
 `;
 
 const RenderExpandMobileBackDrop = styled.div`

@@ -40,6 +40,7 @@ const ButtonsAction = styled.div`
     display: flex;
     gap: 8px;
     min-width: ${props => !props.isBetween && '304px'};
+    justify-content: flex-end;
   }
 `;
 
