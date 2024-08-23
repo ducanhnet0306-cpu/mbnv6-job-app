@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   LoadingWrapper,
   PurchaseServiceContainer,
@@ -18,7 +18,6 @@ import Payment from './payment';
 import {
   classifiedServices,
   couponServices,
-  invoiceServices,
   serviceServices
 } from '@/services';
 import { toast } from 'react-toastify';
@@ -114,7 +113,7 @@ const BuyService = () => {
   }, [needConfirmChangeUrl]);
 
   useEffect(() => {
-    // Xác nhận thoát trang.
+    // User xác nhận thoát trang.
     if (allowChangeUrl && urlToChange) {
       router.push(urlToChange);
     }
@@ -246,7 +245,6 @@ const BuyService = () => {
   };
 
   const onRemoveFromCart = service => {
-    // Xóa item khỏi cart.
     const items = cart.items.filter(
       item => item.service_id !== service.service_id
     );
