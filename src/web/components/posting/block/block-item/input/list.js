@@ -143,7 +143,6 @@ export const ListInput = props => {
         aria-invalid={!!errors[item.name]}
         id={item.name}
         widthItem={item.width}
-        fullWidth={record?.flow_id === Constant.subcategory_id.find_job}
       >
         <InputPlaceholder
           isShow={label != ''}
@@ -155,7 +154,9 @@ export const ListInput = props => {
         </InputPlaceholder>
         <Input
           {...register(item.name, validationsPostings(item))}
-          type="hidden"
+          tabIndex={-1}
+          className="hidden-input"
+          aria-invalid={!!errors[item.name]}
         />
         <InputSelect
           value={label}

@@ -38,9 +38,9 @@ const InputWrapper = styled.div`
     opacity: 1 !important;
   }
 
-  height: ${props => (props.isArea ? '140px' : '46px')};
+  height: 51px;
   border: 1px solid #dadcdf;
-  border-radius: 4px;
+  border-radius: 3px;
 
   transition: all 0.2s;
   ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
@@ -53,7 +53,7 @@ const InputWrapper = styled.div`
     transition: background-color 5000s ease-in-out 0s;
   }
   .text-disable {
-    padding: 13px 9px 13px 13px;
+    padding: 25px 9px 13px 13px;
     display: block;
     min-width: 0px;
     width: 100%;
@@ -78,8 +78,8 @@ const InputPlaceholder = styled.span`
   ${props =>
     props.isShow
       ? `
-      left: 0;
-      top: 0;
+      left: -11px;
+    top: 12px;
       padding: 0 10px;
       background: #fff;
       font-size: 12px;
@@ -88,7 +88,7 @@ const InputPlaceholder = styled.span`
   `
       : `
     left: 0;
-    top: 24px;
+    top: 26px;
     font-size: 14px;
   `}
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
@@ -115,7 +115,7 @@ const InputPlaceholder = styled.span`
 `;
 
 const Input = styled.input`
-  padding: 13px 9px 13px 13px;
+  padding: 25px 9px 13px 13px;
   display: block;
   min-width: 0px;
   width: 100%;
@@ -163,7 +163,15 @@ const fieldName = {
 const maxSize = 31457280; // 30MB
 
 const BusinessContent = props => {
-  const { item, labelFiled, setActiveBusiness, refFormBusiness } = props;
+  const {
+    item,
+    labelFiled,
+    setActiveBusiness,
+    refFormBusiness,
+    actionSaveLocalStore,
+    record,
+    setRecord
+  } = props;
   const {
     state: {
       user: { self }
@@ -184,8 +192,27 @@ const BusinessContent = props => {
     setValue,
     watch,
     trigger,
-    formState: { errors }
+    formState: { errors, isDirty }
   } = useForm({ mode: 'onChange' });
+
+  useEffect(() => {
+    if (self?.has_business) {
+      setValue(fieldName.name, self.business?.name);
+      setAllowSubmit(true);
+    } else {
+      setAllowSubmit(false);
+    }
+  }, [self]);
+
+  //lưu ở local store
+  useEffect(() => {
+    if (!!record[Constant.posting.business_name] && !self.has_business) {
+      setValue(fieldName.name, record[Constant.posting.business_name]);
+    }
+    if (!!record[Constant.posting.business_image] && !self.has_business) {
+      setImageSrc(record[Constant.posting.business_image]);
+    }
+  }, []);
 
   const onSubmit = async data => {
     const params = {
@@ -209,23 +236,6 @@ const BusinessContent = props => {
     }
   };
 
-  useEffect(() => {
-    if (self?.has_business) {
-      setValue(fieldName.name, self.business?.name);
-      setAllowSubmit(true);
-    } else {
-      setAllowSubmit(false);
-    }
-  }, [self]);
-
-  useEffect(() => {
-    console.log(' allowSubmit >>', allowSubmit);
-  }, [allowSubmit]);
-
-  useEffect(() => {
-    console.log('self >>>', self);
-  }, [self]);
-
   useImperativeHandle(
     refFormBusiness,
     () => ({
@@ -236,6 +246,9 @@ const BusinessContent = props => {
       isSubmitBusiness: () => allowSubmit,
       isValid: async () => {
         return !self.has_business && (await isValidName());
+      },
+      onSubmitBusinessError: () => {
+        return !self.has_business && handleSubmit(onError)();
       }
     }),
     [refFormBusiness, handleSubmit, onSubmit, allowSubmit, imageSrc]
@@ -243,6 +256,12 @@ const BusinessContent = props => {
 
   const onChangeText = value => {
     setValue(fieldName.name, value, { shouldValidate: true });
+    let temp = { ...record };
+    temp[Constant.posting.business_name] = value;
+    setRecord(temp);
+    if (actionSaveLocalStore) {
+      actionSaveLocalStore();
+    }
   };
 
   const onDrop = useCallback((acceptedFile, rejectFile) => {
@@ -297,7 +316,13 @@ const BusinessContent = props => {
       media_type: 1
     });
     if (resp.success) {
+      let temp = { ...record };
+      temp[Constant.posting.business_image] = resp.data.url;
+      setRecord(temp);
       setImageSrc(resp.data.url);
+      if (actionSaveLocalStore) {
+        actionSaveLocalStore();
+      }
       setDisableBtn(false);
     } else {
       toast.error(resp.error.message);
@@ -313,6 +338,25 @@ const BusinessContent = props => {
     return valid;
   };
 
+  const onError = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handelRemoveImage = () => {
+    setImageSrc('');
+    let temp = { ...record };
+    if (
+      !!temp[Constant.posting.business_image] ||
+      temp[Constant.posting.business_image] === ''
+    ) {
+      delete temp[Constant.posting.business_image];
+    }
+    setRecord(temp);
+    if (actionSaveLocalStore) {
+      actionSaveLocalStore();
+    }
+  };
+
   return (
     <ModalWrapper>
       {self.has_business ? (
@@ -325,7 +369,7 @@ const BusinessContent = props => {
         <ContentWrapper>
           <UploadWrapper>
             <form
-              onSubmit={values => handleSubmit(onSubmit)(values)}
+              onSubmit={values => handleSubmit(onSubmit, onError)(values)}
               ref={refFormBusiness}
             >
               <ContainerInput>
@@ -379,7 +423,7 @@ const BusinessContent = props => {
                         <img src={imageSrc} alt="" />
                         <ButtonRemove
                           type="button"
-                          onClick={() => setImageSrc('')}
+                          onClick={handelRemoveImage}
                         />
                         <UploadImageButton
                           maxFile={1}

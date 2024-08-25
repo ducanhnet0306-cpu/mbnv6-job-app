@@ -117,7 +117,6 @@ export const InputDate = props => {
         aria-invalid={!!errors[item.name]}
         id={item.name}
         widthItem={item.width}
-        fullWidth={record?.flow_id === Constant.subcategory_id.find_job}
       >
         <InputPlaceholder
           isShow={displayDate != ''}

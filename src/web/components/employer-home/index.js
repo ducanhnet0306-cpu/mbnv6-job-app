@@ -21,11 +21,7 @@ import {
 } from './style';
 import { EmployerLogo } from '../common/logo';
 import { Button, ButtonVariant } from '../common/form';
-import {
-  MBN_VLN_MAPPINGS,
-  numberWithDots,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { MBN_VLN_MAPPINGS, numberWithDots } from '@/utils/common';
 import { Constant, Resources } from '@/resources';
 import { jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
@@ -113,12 +109,11 @@ const EmployerHome = ({ menuConfig }) => {
   };
 
   const onAddPosting = () => {
-    // if (authorized) {
-    //   router.push(Resources.mbnPages.addPost);
-    // } else {
-    //   router.push(Resources.mbnPages.login(router.asPath));
-    // }
-    toastUnimplementFeature();
+    if (authorized) {
+      router.push(Resources.pages.postingFlow);
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
   };
 
   const onClickMenuItem = item => {

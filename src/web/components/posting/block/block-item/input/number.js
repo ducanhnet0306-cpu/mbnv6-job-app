@@ -42,11 +42,6 @@ export const InputNumber = props => {
       delete recordTemp[item.name];
       setRecord(recordTemp);
     }
-    console.log(
-      'convertNumberToLetter(inputValue) >>',
-      convertNumberToLetter(inputValue)
-    );
-
     setPriceWord(convertNumberToLetter(inputValue));
   }, [inputValue]);
 
@@ -72,7 +67,6 @@ export const InputNumber = props => {
         aria-invalid={!!errors[item.name]}
         id={item.name}
         widthItem={item.width}
-        fullWidth={record?.flow_id === Constant.subcategory_id.find_job}
       >
         <InputPlaceholder
           isShow={String(inputValue) != '' || focused}

@@ -9,6 +9,7 @@ import {
   InputTextSub,
   InputWrapper
 } from './style';
+import { device } from '@/styles/break-points';
 
 const NoteWrapper = styled.div`
   border-radius: 8px;
@@ -34,17 +35,19 @@ const NoteWrapper = styled.div`
 
 const TextAreaWrapper = styled(InputWrapper)`
   height: 160px;
+  border-radius: 3px;
   textarea {
-    padding: 25px 9px 13px 13px;
+    padding: 0px 9px 13px 13px;
     display: block;
     min-width: 0px;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 25px);
     border: 0px;
     background: transparent;
     resize: none;
     font-family: Arial;
     line-height: 21px;
+    margin-top: 25px;
   }
 `;
 
@@ -63,7 +66,7 @@ const DescriptionNote = styled.div`
   left: 13px;
   font-weight: 400;
   font-size: 14px;
-  line-height: 8px;
+  line-height: 5px;
   color: #b1b3b5;
   transition: all 0s;
   pointer-events: none;
@@ -71,12 +74,18 @@ const DescriptionNote = styled.div`
   ${props => (props.isHidden ? 'display: none;' : '')};
   white-space: break-spaces;
   text-align: justify;
+  span {
+    line-height: 17px;
+  }
   > ul {
     position: relative;
     font-size: 14px;
     font-weight: 400;
     left: 25px;
     line-height: 11px;
+    ${device.down.lg`
+  line-height: 10px;
+    `}
   }
 `;
 

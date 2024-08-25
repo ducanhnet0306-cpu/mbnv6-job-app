@@ -10,5 +10,4 @@ export * from './multicheckbox';
 export * from './checkbox';
 export * from './date';
 export * from './spin';
-export * from './shortlist';
 export * from './shortlist-special';

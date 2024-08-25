@@ -1,21 +1,29 @@
 import React, { useEffect, useState } from 'react';
-import { PageContainer, TitlePost } from './styled';
+import {
+  ChoiceItem,
+  IconArrow,
+  InputRadio,
+  PageContainer,
+  PostingChoice,
+  PostingChoiceWrapper,
+  TitlePost
+} from './styled';
 import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
 import { getHash } from '@/utils/common';
 import { storage } from '@/browser/storage';
 import { Constant, Resources } from '@/resources';
-import { classifiedServices, userServices } from '@/services';
+import { categoryServices, classifiedServices, userServices } from '@/services';
 import { toast } from 'react-toastify';
 import { postingServices } from '@/services/posting-service';
 import BlockPosting from './block';
-
 import { PageLoader } from '../common';
 import ModalContinue from './modal-continue';
 import UpdateName from './customer/update-name';
 import { AccountNavigator } from '../account/style';
 import ModalBusiness from './modal-business';
 import { userAction } from '@/context/actions/user-action';
+import CustomerInfor from './customer';
 
 const DISPLAY_TYPE = {
   default: 0,
@@ -37,38 +45,26 @@ const PostingLayout = props => {
 
   const hashPath = getHash(router.asPath);
   const recordStorage = storage.getCache(Constant.posting_classified.key);
-  const categoryConfig = {};
-  /* Editing */
 
   const [isEdit, setIsEdit] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  // flow user là đại lý
   const [isAgent, setIsAgent] = useState(false);
   const [user, setUser] = useState(null);
   const [userInfo, setUserInfo] = useState({});
   const [continuePosting, setContinuePosting] = useState(
-    recordStorage?.record?.job_business_type ? true : false
+    recordStorage ? true : false
   );
   const [record, setRecord] = useState({});
   const [type, setType] = useState(DISPLAY_TYPE.default);
   const [config, setConfig] = useState({});
   const [timerSave, setTimterSave] = useState(null);
   const [activeBusiness, setActiveBusiness] = useState(false);
-
-  // get list input
-  useEffect(() => {
-    if (!recordStorage) {
-      getListingConfig();
-    }
-  }, []);
+  const [saveLocalStore, setSaveLocalStore] = useState(false);
+  const [categoryConfig, setCategoryConfig] = useState({});
 
   useEffect(() => {
-    if (!!self?.id) {
-      getUserLoginInfo(self.id);
-    }
-  }, [self]);
-
-  useEffect(() => {
-    if (!isEdit && record.flow_id) {
+    if (!isEdit && record && saveLocalStore) {
       clearTimeout(timerSave);
       setTimterSave(
         setTimeout(() => {
@@ -80,21 +76,10 @@ const PostingLayout = props => {
     }
   }, [record]);
 
-  // for group job_contact
   useEffect(() => {
-    if (!record[Constant.posting.anonymous]) {
-      let recordTemp = { ...record };
-      if (user !== null && user.full_name !== undefined) {
-        recordTemp[Constant.posting.name] = user.full_name ?? user.phone;
-      }
-      if (userInfo !== null && userInfo.default_phone != undefined) {
-        if (record.phone === undefined || record.phone === '') {
-          recordTemp[Constant.posting.phone] = userInfo.default_phone ?? '';
-        }
-      }
-      setRecord(recordTemp);
-    }
-  }, [user, userInfo, authorized]);
+    getListingConfig();
+    getCategoryConfig();
+  }, []);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -103,6 +88,7 @@ const PostingLayout = props => {
       pageType: hashPath.id ? 'edit_post' : 'Post',
       pagePlatform: 'Web'
     });
+    // lấy thông tin Tin đăng
     if (hashPath.id) {
       editClassifiedFunc();
     }
@@ -112,6 +98,12 @@ const PostingLayout = props => {
       getLoginInfo(hashPath.user_id);
     }
   }, []);
+
+  useEffect(() => {
+    if (!!self?.id) {
+      getLoginInfo(self.id);
+    }
+  }, [self]);
 
   useEffect(() => {
     if (!hashPath.user_id) {
@@ -134,16 +126,55 @@ const PostingLayout = props => {
   useEffect(() => {
     if (user && Object.keys(user).length > 0 && !hashPath.id) {
       setIsLoading(false);
-      setIsAgent(user.is_agent);
+      // flow user là đại lý
+      // setIsAgent(self.is_agent);
       if (!user.full_name || !user.phone) {
+        // flow cập nhật thông tin user
         changeType(false, DISPLAY_TYPE.name);
-      } else if (!user.is_agent) {
+      } else {
+        // Nếu flow user là Đại lý cần kiểm tra: !user.is_agent
         changeType(false, DISPLAY_TYPE.posting);
       }
     }
   }, [user]);
 
-  const getUserLoginInfo = async () => {
+  // for group job_contact
+  useEffect(() => {
+    if (!record[Constant.posting.anonymous]) {
+      let recordTemp = { ...record };
+      if (user !== null && user.full_name !== undefined) {
+        recordTemp[Constant.posting.name] = user.full_name ?? user.phone;
+      }
+      if (userInfo !== null && userInfo.default_phone != undefined) {
+        if (record.phone === undefined || record.phone === '') {
+          recordTemp[Constant.posting.phone] = userInfo.default_phone ?? '';
+        }
+      }
+      setRecord(recordTemp);
+    }
+  }, [user, userInfo]);
+
+  const onBack = () => {
+    router.push('/');
+  };
+
+  const getListingConfig = async () => {
+    setIsLoading(true);
+    const resp = await postingServices.getJobPostings();
+    if (resp.success && resp.data) {
+      setConfig(resp.data);
+      //  default business type là Doanh nghiệp
+      setRecord(prevState => ({
+        ...prevState,
+        [Constant.posting.job_business_type]:
+          Constant.job_business_type.business.code,
+        [Constant.posting.anonymous]: false
+      }));
+    }
+    setIsLoading(false);
+  };
+
+  const getLoginInfo = async () => {
     let resp = await userServices.getLoginInfo(self.id);
     if (resp && resp.success) {
       dispatch({
@@ -155,8 +186,8 @@ const PostingLayout = props => {
 
   const editClassifiedFunc = async () => {
     setIsEdit(true);
+    setIsLoading(true);
     const res = await classifiedServices.getEdit({ id: parseInt(hashPath.id) });
-
     if (res.success) {
       let result = res.data;
       if (result[Constant.posting.images]) {
@@ -173,55 +204,6 @@ const PostingLayout = props => {
     setIsLoading(false);
   };
 
-  const getUser = async id => {
-    let resp = await userApi.getUser(id);
-    if (resp && resp.success) {
-      setUser({ ...resp.response, is_staff: true });
-    } else {
-      setIsLoading(false);
-    }
-  };
-
-  const getLoginInfo = async id => {
-    let resp = await userApi.getLoginInfo(id);
-    if (resp && resp.success) {
-      setUserInfo({ ...resp.response });
-    }
-  };
-
-  const getListingConfig = async () => {
-    const resp = await postingServices.getJobPostings();
-    if (resp.success && resp.data) {
-      setConfig(resp.data);
-      initRecord();
-    }
-  };
-
-  const initRecord = () => {
-    let listSave = ['category_id', 'subcategory_id'];
-
-    const defaultType = {
-      // Viêc làm
-      category_id: Constant.subcategory_id.category_id,
-      // Việc tìm người
-      subcategory_id: Constant.subcategory_id.subcategory_id
-    };
-
-    const id = Constant.subcategory_id.find_job;
-    let recordTemp = {};
-    recordTemp.flow_id = id;
-    recordTemp[Constant.posting.anonymous] = false;
-    recordTemp[Constant.posting.name] = record[Constant.posting.name];
-    recordTemp[Constant.posting.phone] = record[Constant.posting.phone];
-    listSave.forEach(element => {
-      recordTemp[element] = defaultType[element];
-    });
-
-    recordTemp.job_business_type = Constant.job_business_type.business.code;
-
-    setRecord({ ...recordTemp });
-  };
-
   const changeType = (bool, id) => {
     let temp = { ...record };
     temp[Constant.posting.anonymous] = bool;
@@ -229,11 +211,23 @@ const PostingLayout = props => {
     setType(id);
   };
 
-  const onBack = () => {
-    router.push('/');
+  const getUser = async id => {
+    let resp = await userServices.getUser(id);
+    if (resp && resp.success) {
+      setUser({ ...resp.data, is_staff: true });
+    } else {
+      setIsLoading(false);
+    }
   };
 
-  if (config?.groups?.length <= 0) return;
+  const actionSaveLocalStore = () => !saveLocalStore && setSaveLocalStore(true);
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
+    }
+  };
 
   return (
     <>
@@ -243,68 +237,102 @@ const PostingLayout = props => {
         btnRight={false}
         onPrev={onBack}
       />
-
-      <PageContainer>
-        {!isMobile && (
-          <TitlePost>
-            <h3> Đăng tin tuyển dụng</h3>
-          </TitlePost>
-        )}
-
-        {isLoading && <PageLoader />}
-        <>
-          {continuePosting && !isEdit ? (
-            <ModalContinue
-              setIsLoading={setIsLoading}
-              setRecord={setRecord}
-              setType={setType}
-              setContinuePosting={setContinuePosting}
-              setConfig={setConfig}
-              setActiveBusiness={setActiveBusiness}
-            />
-          ) : (
-            <>
-              {
-                {
-                  [DISPLAY_TYPE.posting]: (
-                    <BlockPosting
-                      record={record}
-                      setRecord={setRecord}
-                      config={config}
-                      setConfig={setConfig}
-                      cities={cities}
-                      isEdit={isEdit}
-                      categoryConfig={categoryConfig}
-                      user={user}
-                      userInfo={userInfo}
-                      setActiveBusiness={setActiveBusiness}
-                    />
-                  ),
-
-                  [DISPLAY_TYPE.name]: (
-                    <UpdateName
-                      record={record}
-                      setRecord={setRecord}
-                      setType={setType}
-                      self={user}
-                      user={user}
-                    />
-                  )
-                }[type]
-              }
-            </>
+      {isLoading && <PageLoader />}
+      {Object.keys(config).length > 0 && (
+        <PageContainer>
+          {!isMobile && (
+            <TitlePost>
+              <h3> Đăng tin tuyển dụng</h3>
+            </TitlePost>
           )}
-        </>
-        {activeBusiness && (
-          <ModalBusiness
-            active={activeBusiness}
-            setActive={setActiveBusiness}
-            record={record}
-            setRecord={setRecord}
-            setConfig={setConfig}
-          />
-        )}
-      </PageContainer>
+          <>
+            {continuePosting && !isEdit ? (
+              <ModalContinue
+                setIsLoading={setIsLoading}
+                setRecord={setRecord}
+                setType={setType}
+                setContinuePosting={setContinuePosting}
+                setConfig={setConfig}
+                setActiveBusiness={setActiveBusiness}
+              />
+            ) : (
+              <>
+                {/* flow user là đại lý */}
+                {/* {!isEdit && isAgent && type == DISPLAY_TYPE.default ? (
+                  <PostingChoiceWrapper>
+                    <h4>Chọn hình thức đăng tin</h4>
+                    <PostingChoice>
+                      <ChoiceItem
+                        onClick={() => changeType(false, DISPLAY_TYPE.posting)}
+                      >
+                        <div>
+                          <InputRadio type="radio" />
+                          <p>Đăng tin cho tôi</p>
+                          <IconArrow />
+                        </div>
+                      </ChoiceItem>
+                      <ChoiceItem
+                        onClick={() => changeType(true, DISPLAY_TYPE.customer)}
+                      >
+                        <div>
+                          <InputRadio type="radio" />
+                          <p>Đăng tin cho khách</p>
+                          <IconArrow />
+                        </div>
+                      </ChoiceItem>
+                    </PostingChoice>
+                  </PostingChoiceWrapper>
+                ) : null} */}
+                {
+                  {
+                    [DISPLAY_TYPE.posting]: (
+                      <BlockPosting
+                        record={record}
+                        setRecord={setRecord}
+                        config={config}
+                        cities={cities}
+                        isEdit={isEdit}
+                        categoryConfig={categoryConfig}
+                        user={user}
+                        userInfo={userInfo}
+                        setActiveBusiness={setActiveBusiness}
+                        actionSaveLocalStore={actionSaveLocalStore}
+                      />
+                    ),
+
+                    // [DISPLAY_TYPE.customer]: (
+                    //   <CustomerInfor
+                    //     record={record}
+                    //     setRecord={setRecord}
+                    //     setType={setType}
+                    //   />
+                    // ),
+                    [DISPLAY_TYPE.name]: (
+                      <UpdateName
+                        record={record}
+                        setRecord={setRecord}
+                        setType={setType}
+                        self={user}
+                        user={user}
+                      />
+                    )
+                  }[type]
+                }
+              </>
+            )}
+          </>
+          {activeBusiness && (
+            <ModalBusiness
+              active={activeBusiness}
+              setActive={setActiveBusiness}
+              record={record}
+              setRecord={setRecord}
+              setConfig={setConfig}
+              actionSaveLocalStore={actionSaveLocalStore}
+            />
+          )}
+        </PageContainer>
+      )}
     </>
   );
 };

@@ -13,14 +13,7 @@ import React, {
   useState
 } from 'react';
 import { useForm } from 'react-hook-form';
-import {
-  BlockFooter,
-  BlockTitle,
-  BlockWrapper,
-  ButtonPreview,
-  ButtonSubmit,
-  WrapperItem
-} from './styled';
+import { BlockFooter, BlockWrapper, WrapperItem } from './styled';
 import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
@@ -30,14 +23,13 @@ const BlockPosting = props => {
     record,
     setRecord,
     config,
-    setConfig,
-
     cities,
     isEdit,
     categoryConfig,
     user,
     userInfo,
-    setActiveBusiness
+    setActiveBusiness,
+    actionSaveLocalStore
   } = props;
 
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
@@ -46,7 +38,7 @@ const BlockPosting = props => {
   const [finalFiles, setFinalFiles] = useState([]);
   const [active, setActive] = useState(false);
   const [errorItem, setErrorItem] = useState('');
-  const [configError, setConfigError] = useState(false);
+
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
 
@@ -63,7 +55,7 @@ const BlockPosting = props => {
     setValue,
     clearErrors,
     reset,
-    formState: { errors }
+    formState: { errors, isDirty }
   } = useForm({ mode: 'onBlur' });
 
   useEffect(() => {
@@ -89,8 +81,13 @@ const BlockPosting = props => {
   }, [finalFiles]);
 
   useEffect(() => {
+    if (isDirty && actionSaveLocalStore) {
+      actionSaveLocalStore();
+    }
+  }, [isDirty]);
+
+  useEffect(() => {
     if (haveDataConfig) {
-      setConfigError(false);
       let filterData = [];
       config.groups.forEach(item => {
         item.fields.forEach(id => {
@@ -101,7 +98,7 @@ const BlockPosting = props => {
     } else {
       setFiles([]);
     }
-  }, [haveDataConfig, configError]);
+  }, [haveDataConfig]);
 
   useEffect(() => {
     if (
@@ -137,8 +134,7 @@ const BlockPosting = props => {
     if (isCheckBusiness() && refFormBusiness.current) {
       const validBusiness = await refFormBusiness.current.isValid();
       if (!validBusiness) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
+        refFormBusiness.current.onSubmitBusinessError();
       }
     }
     let mediaItem = Object.keys(config.items).find(
@@ -156,12 +152,8 @@ const BlockPosting = props => {
     }
   };
 
-  const checkConfig = () => {
+  const checkConfig = async () => {
     setSubmitType('submit');
-    if (!haveDataConfig) {
-      setConfigError(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   };
 
   const onPress = () => {
@@ -189,7 +181,20 @@ const BlockPosting = props => {
   };
 
   const submitWithData = async () => {
-    let recordTemp = { ...record, source_id: Constant.source_id };
+    let recordTemp = {
+      ...record,
+      source_id: Constant.source_id,
+      flow_id: Constant.posting_categories.find_job,
+      category_id: Constant.posting_categories.category_id,
+      subcategory_id: Constant.posting_categories.subcategory_id
+    };
+    // xóa thông tin Doanh nghiệp
+    if (!!recordTemp[Constant.posting.business_name]) {
+      delete recordTemp[Constant.posting.business_name];
+    }
+    if (!!recordTemp[Constant.posting.business_image]) {
+      delete recordTemp[Constant.posting.business_image];
+    }
 
     let mediaItem = Object.keys(config.items).find(
       ele => config.items[ele].name == Constant.posting.images
@@ -221,12 +226,13 @@ const BlockPosting = props => {
           storage.removeCache(Constant.posting_classified.key);
           let list_category = getCategoryList(
             categoryConfig,
-            record.property_type ?? record.subcategory_id
+            recordTemp.subcategory_id
           );
+
           window.dataLayer = window.dataLayer || [];
           dataLayer.push({
             event: 'post',
-            post_name: record[Constant.posting.title],
+            post_name: recordTemp[Constant.posting.title],
             post_id: result.id,
             post_category: list_category[0],
             post_category2: list_category[1] ?? '',
@@ -235,10 +241,7 @@ const BlockPosting = props => {
             userType: Constant.ga.user_type[user.user_type_id]
           });
 
-          const buyServiceUrl =
-            recordTemp.subcategory_id === Constant.jobId
-              ? Resources.pages.buyJobService
-              : Resources.pages.buyService;
+          const buyServiceUrl = Resources.pages.buyJobService;
           const url = `${buyServiceUrl}#classified_id=${result.id}`;
           router.push(url);
         } else {
@@ -270,11 +273,9 @@ const BlockPosting = props => {
                     <Fragment key={item.id}>
                       <BlockItem
                         config={config}
-                        setConfig={setConfig}
                         item={item}
                         key={item.id}
                         cities={cities}
-                        collapse={item.code == 'category'}
                         record={record}
                         setRecord={setRecord}
                         user={user}
@@ -293,9 +294,10 @@ const BlockPosting = props => {
                         setErrorItem={setErrorItem}
                         dataListAPI={dataListAPI}
                         setDataListAPI={setDataListAPI}
-                        configError={configError}
                         setActiveBusiness={setActiveBusiness}
                         refFormBusiness={refFormBusiness}
+                        actionSaveLocalStore={actionSaveLocalStore}
+                        setIsLoading={setIsLoading}
                       />
                     </Fragment>
                   );

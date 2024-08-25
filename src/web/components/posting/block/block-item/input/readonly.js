@@ -1,11 +1,8 @@
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
-
 import { Constant } from 'resources';
 import { Label } from 'components/common/form';
 import { device } from 'styles/break-points';
-import { validationsPostings } from 'utils/validation';
-import { useAppContext } from '@/context';
 
 const Input = styled.input`
   padding: 25px 9px 13px 13px;
@@ -30,7 +27,7 @@ const InputWrapper = styled.div`
   margin-bottom: 24px;
   height: 51px;
   border: 1px solid #dadcdf;
-  border-radius: 8px;
+  border-radius: 3px;
   position: relative;
   transition: all 0.2s;
   cursor: not-allowed;
@@ -123,16 +120,6 @@ const InputRadioWrapper = styled.div`
 export const InputReadOnly = props => {
   const { item, register, record, setRecord, userInfo, isEdit } = props;
   const [listPhone, setListPhone] = useState([]);
-  const {
-    state: {
-      common: { isMobile },
-      user: { self }
-    }
-  } = useAppContext();
-
-  useEffect(() => {
-    console.log('userInfo >>', userInfo);
-  }, []);
 
   useEffect(() => {
     if (!record[Constant.posting.anonymous]) {
@@ -157,10 +144,6 @@ export const InputReadOnly = props => {
       setListPhone(list);
     }
   }, []);
-
-  useEffect(() => {
-    console.log('record >>', record);
-  }, [record]);
 
   if (item.name == Constant.posting.name) {
     return (

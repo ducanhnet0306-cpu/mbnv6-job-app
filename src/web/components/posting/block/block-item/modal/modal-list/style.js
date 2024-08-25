@@ -3,33 +3,10 @@ import styled from 'styled-components';
 import { Constant, Resources } from 'resources';
 import { device } from 'styles/break-points';
 import { removeAccents } from 'utils/common';
-import { ModalLoader } from 'components/common';
-import { toast } from 'react-toastify';
 
+import { toast } from 'react-toastify';
 import { locationServices } from '@/services';
 import ModalConfirmStreet from '../modal-confirm-street';
-
-const TitleWrapper = styled.div`
-  color: var(--rug-darkest);
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--cement-lighter);
-  a {
-    cursor: pointer;
-    color: var(--default);
-  }
-`;
-
-const IconWrapper = styled.button`
-  background: url(${Resources.icon.staticUrl}/images/icon/24/close/lineal.svg)
-    center center no-repeat;
-  border: 0;
-  cursor: pointer;
-  width: 24px;
-  height: 24px;
-`;
 
 const ContentItem = styled.div`
   width: 100%;
@@ -53,7 +30,7 @@ const ContentItem = styled.div`
   }
   &.active {
     &:before {
-      content url('${Resources.icon.staticUrl}/images/icon/16/check/linear.svg');
+      content: url('${Resources.icon.staticUrl}/icons/tick-blue.svg');
       transform: scale(1);
     }
   }
@@ -205,6 +182,18 @@ const ButtonAddWrapper = styled.span`
   `}
 `;
 
+export const Loading = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: absolute;
+  top: 0;
+  z-index: 10;
+`;
+
 export const ModalContent = props => {
   const {
     options,
@@ -242,7 +231,7 @@ export const ModalContent = props => {
       item.dependents.forEach(id => {
         for (let key in temp) {
           if (key == config.items[id].name) {
-            setValue(key, '');
+            setValue(key, '', { shouldValidate: true });
             delete temp[key];
           }
         }
@@ -250,16 +239,16 @@ export const ModalContent = props => {
     } else if (item.name == Constant.filters.field.project) {
       temp[wardField] = value[wardField];
       temp[streetField] = value[streetField];
-      setValue(wardField, value[wardField]);
-      setValue(streetField, value[streetField]);
+      setValue(wardField, value[wardField], { shouldValidate: true });
+      setValue(streetField, value[streetField], { shouldValidate: true });
       clearErrors(wardField);
       clearErrors(streetField);
     }
 
     if (item.data_type == dataType) {
-      setValue(item.name, [value.id]);
+      setValue(item.name, [value.id], { shouldValidate: true });
     } else {
-      setValue(item.name, value.id);
+      setValue(item.name, value.id, { shouldValidate: true });
     }
     setRecord(temp);
     clearErrors(item.name);
@@ -290,7 +279,7 @@ export const ModalContent = props => {
       let recordTemp = { ...record };
       recordTemp[item.name] = result.id;
       setRecord(recordTemp);
-      setValue(item.name, result.id);
+      setValue(item.name, result.id, { shouldValidate: true });
       /* Data api */
       let tempData = { ...dataListAPI };
       tempData[item.ds.code].push({ id: result.id, name: streetName });
@@ -313,7 +302,6 @@ export const ModalContent = props => {
   }
   return (
     <ModalWrapper>
-      {modalLoading && <ModalLoader />}
       {options.length == 0 ? (
         <>
           {!modalLoading && (
@@ -349,13 +337,15 @@ export const ModalContent = props => {
         </>
       ) : (
         <>
-          <InputWrapper>
-            <Input
-              placeholder={'Nhập để tìm ' + item.label}
-              onChange={search}
-            />
-            <ButtonSearch type="button" />
-          </InputWrapper>
+          {item?.options?.length >= 11 && (
+            <InputWrapper>
+              <Input
+                placeholder={'Nhập để tìm ' + item.label}
+                onChange={search}
+              />
+              <ButtonSearch type="button" />
+            </InputWrapper>
+          )}
           {item.name == Constant.filters.field.street && (
             <TitleStreet>
               {listFind.length == 0

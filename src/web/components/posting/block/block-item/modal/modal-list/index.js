@@ -1,4 +1,4 @@
-import { ModalContent } from './style';
+import { Loading, ModalContent } from './style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { bodyOverflow } from '@/utils/common';
@@ -44,20 +44,28 @@ const ModalList = props => {
         isSubModal
         width="480px"
         body={
-          <ModalContent
-            options={options}
-            setActive={setActive}
-            record={record}
-            setRecord={setRecord}
-            item={item}
-            setValue={setValue}
-            config={config}
-            modalLoading={modalLoading}
-            clearErrors={clearErrors}
-            setModalLoading={setModalLoading}
-            dataListAPI={dataListAPI}
-            setDataListAPI={setDataListAPI}
-          />
+          <>
+            {modalLoading ? (
+              <Loading>
+                <div className="block-spinner" />
+              </Loading>
+            ) : (
+              <ModalContent
+                options={options}
+                setActive={setActive}
+                record={record}
+                setRecord={setRecord}
+                item={item}
+                setValue={setValue}
+                config={config}
+                modalLoading={modalLoading}
+                clearErrors={clearErrors}
+                setModalLoading={setModalLoading}
+                dataListAPI={dataListAPI}
+                setDataListAPI={setDataListAPI}
+              />
+            )}
+          </>
         }
       />
     </>

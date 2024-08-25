@@ -8,8 +8,8 @@ import { useAppContext } from '@/context';
 
 const InputPlaceholder = styled.span`
   position: absolute;
-  left: 0;
-  top: 0;
+  left: -11px;
+  top: 12px;
   padding: 0 10px;
   background: #fff;
   font-size: 12px;
@@ -34,7 +34,7 @@ const InputPlaceholder = styled.span`
     }
   }
   &.disabled {
-    background: linear-gradient(to bottom, var(--state-white), #f4f3f6);
+    background: #f4f3f6;
   }
 `;
 
@@ -47,13 +47,13 @@ const InputWrapper = styled.div`
   }
   margin-bottom: 24px;
   cursor: pointer;
-  height: 46px;
+  height: 51px;
   border: 1px solid #dadcdf;
-  border-radius: 8px;
+  border-radius: 3px;
   position: relative;
   transition: all 0.2s;
   .input-number {
-    padding: 13px 9px 13px 13px;
+    padding: 25px 9px 13px 13px;
     display: block;
     min-width: 0px;
     width: 100%;
@@ -79,7 +79,7 @@ const InputWrapper = styled.div`
 `;
 
 const InputSelectWrapper = styled.div`
-  padding: 13px 0 13px 13px;
+  padding: 25px 0 13px 13px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -105,42 +105,6 @@ const InputSelectWrapper = styled.div`
     color: #078959;
     font-size: 12px;
     margin-left: 16px;
-  }
-`;
-
-const SelectOption = styled.div`
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 0;
-  width: 100%;
-  border-radius: 8px;
-  background-color: var(--state-white);
-  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.2);
-  z-index: 1000;
-  border: 1px solid #ecedef;
-  button {
-    text-align: left;
-    background-color: var(--state-white);
-    width: 100%;
-    display: block;
-    padding: 8px 16px;
-    color: var(--dark-darkest);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 20px;
-    &:hover {
-      background-color: var(--rug-lightest);
-    }
-    &:first-child {
-      border-top-left-radius: 8px;
-      border-top-right-radius: 8px;
-      border-bottom: 1px solid #ecedef;
-    }
-    &:last-child {
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
-    }
   }
 `;
 
@@ -341,7 +305,14 @@ const StatusDefault = {
 };
 
 export const InputShortListSpecial = props => {
-  const { item, record, setRecord, setActiveBusiness, refFormBusiness } = props;
+  const {
+    item,
+    record,
+    setRecord,
+    setActiveBusiness,
+    refFormBusiness,
+    actionSaveLocalStore
+  } = props;
 
   const {
     state: {
@@ -367,6 +338,9 @@ export const InputShortListSpecial = props => {
       let temp = { ...record };
       temp.job_business_type = code;
       setRecord(temp);
+    }
+    if (actionSaveLocalStore) {
+      actionSaveLocalStore();
     }
   };
 
@@ -425,6 +399,8 @@ export const InputShortListSpecial = props => {
           labelFiled={labelFiled}
           setActiveBusiness={setActiveBusiness}
           refFormBusiness={refFormBusiness}
+          actionSaveLocalStore={actionSaveLocalStore}
+          setRecord={setRecord}
         />
       )}
     </ShortListWrapper>

@@ -9,6 +9,8 @@ import {
   ButtonWrapper,
   ContentWrapper,
   IconWrapper,
+  InputPlaceholder,
+  InputWrapper,
   LabelError,
   ModalBackdrop,
   ModalContent,
@@ -27,6 +29,8 @@ import { mediaServices, uploadAWSService, userServices } from '@/services';
 import { postingServices } from '@/services/posting-service';
 import { userAction } from '@/context/actions/user-action';
 import { useAppContext } from '@/context';
+import { Button, ButtonVariant } from '@/components/common/form';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const steps = {
   picking: 1,
@@ -40,7 +44,14 @@ const fieldName = {
 const maxSize = 31457280; // 30MB
 
 const ModalBusiness = props => {
-  const { active, setActive, record, setRecord, setConfig } = props;
+  const {
+    active,
+    setActive,
+    record,
+    setRecord,
+    setConfig,
+    actionSaveLocalStore
+  } = props;
   const {
     state: {
       common: { isMobile },
@@ -53,19 +64,17 @@ const ModalBusiness = props => {
     record.job_business_type ? steps.upload : steps.picking
   );
 
-  useEffect(() => {
-    console.log('self >>>', self);
-  }, [self]);
-
   const [imageSrc, setImageSrc] = useState(
     self.has_business ? self.business.image : ''
   );
   const [disableBtn, setDisableBtn] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const {
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors }
   } = useForm({ mode: 'onChange' });
 
@@ -154,27 +163,6 @@ const ModalBusiness = props => {
     setActive(false);
   };
 
-  const handleBack = () => {
-    if (step == steps.upload) {
-      setStep(steps.picking);
-    }
-  };
-
-  const pickJobBusiness = id => {
-    changeRecord(Constant.job_business_type[`${id}`].code);
-    if (id == 'business' && !self.has_business) {
-      setStep(steps.upload);
-    } else {
-      setActive(false);
-    }
-  };
-
-  const changeRecord = id => {
-    let temp = { ...record };
-    temp.job_business_type = id;
-    setRecord(temp);
-  };
-
   const onSubmit = async data => {
     const res = await postingServices.postBusiness({
       name: data.name,
@@ -188,8 +176,11 @@ const ModalBusiness = props => {
           type: userAction.LOGIN,
           payload: { self: { ...resp.data } }
         });
-        changeRecord(Constant.job_business_type.business.code);
+
         setActive(false);
+        if (actionSaveLocalStore) {
+          actionSaveLocalStore();
+        }
       }
     } else {
       toast.error(res.error.message);
@@ -198,112 +189,85 @@ const ModalBusiness = props => {
 
   return (
     <>
-      <ModalBackdrop />
-      <ModalWrapper>
-        <ModalDialog>
-          <ModalContent>
-            <ModalHeader>
-              <IconWrapper type="button" smaller={true} onClick={handleBack}>
-                {step == steps.upload && (
-                  <span className="icon-arrow-left"></span>
-                )}
-              </IconWrapper>
-              <p>Xác thực thông tin</p>
-              <IconWrapper type="button" smaller={true} onClick={handleClose}>
-                <span className="icon-close"></span>
-              </IconWrapper>
-            </ModalHeader>
+      <Popup
+        open={active}
+        onClose={handleClose}
+        width="480px"
+        height={isMobile ? '656px' : '680px'}
+        type={isMobile ? PopupType.pinBottomCustom : PopupType.subModal}
+        headerConfig={{ title: 'Xác thực thông tin' }}
+        footer={
+          <Button type="submit" variant={ButtonVariant.solidBlue}>
+            {self.has_business ? 'Cập nhật' : 'Xác nhận'}
+          </Button>
+        }
+        onScrollBody={false}
+        body={
+          <ModalWrapper>
             <ContentWrapper>
-              {step == steps.picking ? (
-                <PickingWrapper>
-                  <h5>Bạn đăng tin với tư cách gì:</h5>
-                  <div
-                    className="picking-item"
-                    onClick={() => pickJobBusiness('business')}
-                  >
-                    <div className="image-wrapper">
-                      <img
-                        src={`${Resources.images.staticUrl}/images/detail/business.svg`}
-                        alt=""
+              <UploadWrapper>
+                <form onSubmit={handleSubmit(onSubmit)}>
+                  <div className="form-content">
+                    <InputWrapper
+                      focused={focused}
+                      aria-invalid={!!errors[fieldName.name]}
+                      id={fieldName.name}
+                    >
+                      <InputPlaceholder
+                        isShow={watch(fieldName.name) != '' || focused}
+                        focused={focused}
+                        error={!!errors[fieldName.name]}
+                      >
+                        Tên doanh nghiệp
+                        <span>*</span>
+                      </InputPlaceholder>
+                      <input
+                        type="text"
+                        {...register(fieldName.name, validationsBusiness)}
+                        onBlur={() => setFocused(false)}
+                        onFocus={() => setFocused(true)}
+                        aria-invalid={!!errors[fieldName.name]}
                       />
-                    </div>
-                    <p>Doanh nghiệp/ Hộ kinh doanh</p>
-                  </div>
-                  <div
-                    className="picking-item"
-                    onClick={() => pickJobBusiness('personal')}
-                  >
-                    <div className="image-wrapper">
-                      <img
-                        src={`${Resources.images.staticUrl}/images/detail/personal.svg`}
-                        alt=""
-                      />
-                    </div>
-                    <p>Cá Nhân</p>
-                  </div>
-                </PickingWrapper>
-              ) : (
-                <UploadWrapper>
-                  <form onSubmit={handleSubmit(onSubmit)}>
-                    <div className="form-content">
-                      <div className="form-wrapper">
-                        <label>
-                          Tên doanh nghiệp <span className="danger">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          aria-invalid={!!errors.name}
-                          {...register(fieldName.name, validationsBusiness)}
+                    </InputWrapper>
+
+                    {errors[fieldName.name] && (
+                      <LabelError floatLeft={true}>
+                        {errors[fieldName.name].message}
+                      </LabelError>
+                    )}
+
+                    <div className="form-wrapper">
+                      <label>Logo công ty</label>
+                      {imageSrc == '' ? (
+                        <UploadImage
+                          maxFile={1}
+                          maxSize={maxSize}
+                          onDrop={onDrop}
+                          disableBtn={disableBtn}
                         />
-                        {errors[fieldName.name] && (
-                          <LabelError floatLeft={true}>
-                            {errors[fieldName.name].message}
-                          </LabelError>
-                        )}
-                      </div>
-                      <div className="form-wrapper">
-                        <label>Logo công ty</label>
-                        {imageSrc == '' ? (
-                          <UploadImage
+                      ) : (
+                        <div className="logo-wrapper">
+                          <img src={imageSrc} alt="" />
+                          <ButtonRemove
+                            type="button"
+                            onClick={() => setImageSrc('')}
+                          />
+                          <UploadImageButton
                             maxFile={1}
                             maxSize={maxSize}
                             onDrop={onDrop}
                             disableBtn={disableBtn}
                           />
-                        ) : (
-                          <div className="logo-wrapper">
-                            <img src={imageSrc} alt="" />
-                            <ButtonRemove
-                              type="button"
-                              onClick={() => setImageSrc('')}
-                            />
-                            <UploadImageButton
-                              maxFile={1}
-                              maxSize={maxSize}
-                              onDrop={onDrop}
-                              disableBtn={disableBtn}
-                            />
-                          </div>
-                        )}
-                      </div>
-                      <p className="notice">
-                        *Lưu ý: Thông tin doanh nghiệp sẽ gắn với tài khoản. Cần
-                        liên hệ với nhân viên chăm sóc nếu muốn thay đổi thông
-                        tin này
-                      </p>
+                        </div>
+                      )}
                     </div>
-                    <ButtonWrapper>
-                      <button type="submit">
-                        {self.has_business ? 'Cập nhật' : 'Xác nhận'}
-                      </button>
-                    </ButtonWrapper>
-                  </form>
-                </UploadWrapper>
-              )}
+                  </div>
+                </form>
+              </UploadWrapper>
             </ContentWrapper>
-          </ModalContent>
-        </ModalDialog>
-      </ModalWrapper>
+          </ModalWrapper>
+        }
+      />
     </>
   );
 };

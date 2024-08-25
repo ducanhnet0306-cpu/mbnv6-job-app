@@ -294,6 +294,42 @@ export const ButtonWrapper = styled.div`
     bottom: 0;
   `}
 `;
+export const InputWrapper = styled.div`
+  width: 100%;
+  position: relative;
+  &[aria-invalid='true'] {
+    border: 1px solid var(--state-negative);
+    opacity: 1 !important;
+  }
+
+  height: ${props => (props.isArea ? '140px' : '46px')};
+  border: 1px solid #dadcdf;
+  border-radius: 4px;
+
+  transition: all 0.2s;
+  ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
+  ${props => (props.error ? 'border-color: #C8152B; ' : '')}
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+  }
+  .text-disable {
+    padding: 13px 9px 13px 13px;
+    display: block;
+    min-width: 0px;
+    width: 100%;
+    height: 100%;
+    border: 0px;
+    background-color: transparent;
+    padding-right: 40px;
+    text-overflow: ellipsis;
+    color: #b1b3b5;
+    font-size: 14px;
+  }
+`;
 
 export const UploadImageButton = props => {
   const { maxSize, onDrop, disableBtn, maxFile } = props;

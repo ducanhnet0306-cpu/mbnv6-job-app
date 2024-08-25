@@ -60,7 +60,6 @@ export const InputText = props => {
         className={isEdit ? (item.is_editable ? '' : 'disable') : ''}
         id={item.name}
         widthItem={item.width}
-        fullWidth={record?.flow_id === Constant.subcategory_id.find_job}
       >
         <InputPlaceholder
           isShow={inputValue != '' || focused}

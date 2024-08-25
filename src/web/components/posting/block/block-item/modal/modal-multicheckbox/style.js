@@ -63,7 +63,7 @@ const EmptyWrapper = styled.div`
 
 /* Input Search */
 export const InputWrapper = styled.div`
-  margin-top: 20px;
+  padding: 24px 16px;
   position: relative;
   width: 100%;
 `;
@@ -72,28 +72,26 @@ export const Input = styled.input.attrs(props => ({
   placeholder: props.placeholder
 }))`
   width: 100%;
-  height: 48px;
+  height: 40px;
   outline: none;
-  padding-left: 24px;
-  background-color: var(--state-white);
+  padding-left: 50px;
+  background-color: #f7f7f7;
   border: 1px solid var(--cement-light);
-  border-radius: 24px;
-  font-size: 16px;
+  border-radius: 8px;
+  font-size: 14px;
   color: var(--cement-dark);
   font-weight: normal;
-  box-shadow: 0px 0px 0px 4px var(--cement-lightest);
   transition: all 0.1s;
-  padding-right: 50px;
-  cursor: text;
+  padding-right: 30px;
+  line-height: 21px;
 `;
 export const ButtonSearch = styled.button`
-  background: url(${Resources.icon.staticUrl}/images/icon/20/search/grey.svg)
-    no-repeat;
+  background: url('/icons/search-icon.svg') no-repeat;
   width: 30px;
   height: 30px;
   position: absolute;
-  top: 13px;
-  right: 12px;
+  top: 29px;
+  left: 28px;
   cursor: pointer;
 `;
 
@@ -151,11 +149,6 @@ export const ModalContent = props => {
 
   return (
     <ModalWrapper>
-      <TitleWrapper>
-        <div></div>
-        <h6>{item.label}</h6>
-        <IconWrapper type="button" onClick={() => setActive(false)} />
-      </TitleWrapper>
       {options.length == 0 ? (
         <EmptyWrapper>
           <img
@@ -166,14 +159,16 @@ export const ModalContent = props => {
         </EmptyWrapper>
       ) : (
         <>
-          <InputWrapper>
-            <Input
-              placeholder={'Nhập để tìm ' + item.label}
-              onChange={search}
-            />
-            <ButtonSearch type="button" />
-          </InputWrapper>
-          <ContentWrapper className="mb-scroll-y">
+          {item?.options?.length >= 11 && (
+            <InputWrapper>
+              <Input
+                placeholder={'Nhập để tìm ' + item.label}
+                onChange={search}
+              />
+              <ButtonSearch type="button" />
+            </InputWrapper>
+          )}
+          <ContentWrapper>
             {listFind.map(value => {
               return (
                 <CheckboxItem key={value.id}>
@@ -190,7 +185,6 @@ export const ModalContent = props => {
               );
             })}
           </ContentWrapper>
-          <ButtonSubmit onClick={() => setActive(false)}>Áp dụng</ButtonSubmit>
         </>
       )}
     </ModalWrapper>

@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
-
 export const BlockTitle = styled.div`
   display: flex;
   align-items: center;
@@ -25,7 +24,7 @@ export const WrapperItem = styled.div`
   margin-top: 20px;
   .input-wrapper {
     display: flex;
-    gap: 16px;
+    gap: 24px;
     flex-direction: column;
     > div {
       &:last-of-type {
@@ -33,12 +32,15 @@ export const WrapperItem = styled.div`
         box-shadow: 0px -3px 12px rgba(0, 0, 0, 0.08);
         > div {
           border-radius: 8px 8px 0px 0px;
-        }
-        ${device.down.lg`
-       margin-bottom: 50px;
+          ${device.down.lg`
+      padding-bottom: 160px;
   `}
+        }
       }
     }
+    ${device.down.lg`
+  gap: 8px;
+  `}
   }
   ${device.down.lg`
   margin-top: 0px;
@@ -58,36 +60,17 @@ export const BlockFooter = styled.div`
   border-top: 1px solid #ebebf0;
   > button {
     width: 200px;
-
-    ${device.down.lg`
-max-width: 155px;
-  `}
   }
 
   ${device.down.lg`
-    z-index: 100;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-    height: 68px;
+        z-index: 100;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 68px;
+        margin: 0;
+        padding: 12px 16px 16px 16px;
+        gap: 5px;
   `}
-`;
-
-export const ButtonSubmit = styled.button`
-  width: calc(50% - 5px);
-  background: #0671ca;
-  color: #fff;
-  text-align: center;
-  padding: 12px;
-  border-radius: 24px;
-  font-size: 16px;
-  &:disabled {
-    opacity: 0.4;
-  }
-`;
-export const ButtonPreview = styled(ButtonSubmit)`
-  background: transparent;
-  color: #0671ca;
-  border: 1px solid #0671ca;
 `;

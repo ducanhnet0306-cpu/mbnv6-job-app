@@ -8,7 +8,7 @@ export const PageContainer = styled.div`
   max-width: 750px;
   ${device.down.md`
     margin: 0;
-    height: 100vh;
+    height: calc(100vh - 50px);
   `}
   ${device.down.lg`
   width: 100%;
@@ -138,10 +138,10 @@ export const StepAllLoading = styled.div`
 export const IconArrow = styled.div`
   width: 24px;
   height: 24px;
-  /* background: url('${Resources.icon
-    .staticUrl}/images/icon/24/arrow/right/lineal.svg') no-repeat center;
+  background: url('${Resources.icon.staticUrl}/icons/arrow-right.svg') no-repeat
+    center;
   background-size: cover;
-  margin-left: 10px; */
+  margin-left: 10px;
 `;
 
 export const TitlePost = styled.div`

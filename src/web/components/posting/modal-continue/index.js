@@ -134,26 +134,16 @@ const ModalContinue = props => {
   const onRestore = async () => {
     let data = storage.getCache(Constant.posting_classified.key);
     setRecord(data.record);
-
-    getListConfig();
     setContinuePosting(false);
     setType(1);
   };
 
   const onCountinue = async () => {
     storage.removeCache(Constant.posting_classified.key);
-    getListConfig();
     setContinuePosting(false);
-
     setType(1);
   };
 
-  const getListConfig = async () => {
-    const resp = await postingServices.getJobPostings();
-    if (resp.success && resp.data) {
-      setConfig(resp.data);
-    }
-  };
   return (
     <>
       <ModalBackdrop />
@@ -179,7 +169,7 @@ const ModalContinue = props => {
                   type="submit"
                   onClick={onCountinue}
                 >
-                  Đăng tin mới
+                  Tin đăng mới
                 </Button>
               </WrapperButton>
             </ContentWrapper>

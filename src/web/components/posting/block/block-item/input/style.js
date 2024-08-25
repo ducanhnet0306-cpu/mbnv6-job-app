@@ -3,7 +3,7 @@ import { device } from 'styles/break-points';
 
 export const TextValue = styled.span`
   position: absolute;
-  top: 61%;
+  top: 66%;
   left: 13px;
   font-weight: 400;
   font-size: 14px;
@@ -30,7 +30,7 @@ export const InputWrapper = styled.div`
   cursor: pointer;
   height: ${props => (props.isArea ? '140px' : '51px')};
   border: 1px solid #dadcdf;
-  border-radius: 8px;
+  border-radius: 3px;
   position: relative;
   transition: all 0.2s;
   &:last-child {
@@ -41,7 +41,7 @@ export const InputWrapper = styled.div`
   ${props =>
     props.error ? 'border-color: #C8152B; margin-bottom: 20px !important;' : ''}
   .input-number {
-    padding: 25px 9px 13px 13px;
+    padding: 30px 9px 13px 13px;
     display: block;
     min-width: 0px;
     width: 100%;
@@ -96,7 +96,7 @@ export const InputPlaceholder = styled.span`
   `
       : `
     left: 0;
-    top: 24px;
+    top: 26px;
     font-size: 14px;
   `}
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
@@ -146,7 +146,7 @@ export const InputTextSub = styled.span`
 `;
 
 export const Input = styled.input`
-  padding: 25px 9px 13px 13px;
+  padding: 30px 9px 13px 13px;
   display: block;
   min-width: 0px;
   width: 100%;
@@ -160,10 +160,19 @@ export const Input = styled.input`
   ${device.down.lg`
     font-size: 14px;
   `}
+
+  &.hidden-input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+  }
 `;
 
 export const InputSelectWrapper = styled.div`
-  padding: 25px 0 13px 13px;
+  padding: 30px 0 13px 13px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -239,7 +248,7 @@ export const DescriptionField = styled.div`
 const WrapperIconList = styled.div`
   display: flex;
   position: relative;
-  top: -5px;
+  top: -8px;
 `;
 
 export const InputSelect = ({

@@ -87,10 +87,7 @@ export const InputSpin = props => {
   };
 
   return (
-    <SpinWrapper
-      widthItem={item?.width}
-      fullWidth={record?.flow_id === Constant.subcategory_id.find_job}
-    >
+    <SpinWrapper widthItem={item?.width}>
       <Title>{item.label}</Title>
       <SpinContent customWidth={item?.max_value >= 1000}>
         <Button

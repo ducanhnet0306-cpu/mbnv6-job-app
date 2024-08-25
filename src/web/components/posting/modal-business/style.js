@@ -17,23 +17,6 @@ export const ModalBackdrop = styled.div`
   animation: fadeIn 1s;
 `;
 
-export const ModalWrapper = styled.div`
-  position: fixed;
-  left: 0;
-  z-index: 9002;
-  visibility: visible;
-  opacity: 1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  outline: 0;
-  top: 50px;
-  ${device.up.lg`
-    top: 0;
-    padding-right: 14px;
-  `}
-`;
-
 export const ModalDialog = styled.div`
   position: relative;
   width: auto;
@@ -137,6 +120,8 @@ export const ButtonCloseWrapper = styled.button`
 export const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  padding: 34px 12px 16px 12px;
+  gap: 16px;
   h2 {
     font-weight: 400;
     font-size: 16px;
@@ -212,10 +197,11 @@ export const UploadWrapper = styled.div`
   }
   form {
     .form-content {
-      padding: 16px;
+      padding-top: 16px;
     }
     .form-wrapper {
-      margin-bottom: 16px;
+      margin: 16px 0px;
+
       label {
         color: #000;
         font-size: 14px;
@@ -228,30 +214,6 @@ export const UploadWrapper = styled.div`
           color: #c8152b;
         }
       }
-      input {
-        border: 1px solid #dadcdf;
-        height: 46px;
-        padding: 13px 12px;
-        color: var(--cement-darkest);
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 20px;
-        border-radius: 8px;
-        width: 100%;
-        cursor: auto;
-        &[aria-invalid='true'],
-        &[aria-valid='false'] {
-          border: 1px solid var(--state-negative);
-        }
-      }
-    }
-    .notice {
-      color: #000;
-      font-size: 12px;
-      font-style: normal;
-      font-weight: 400;
-      line-height: 150%;
     }
   }
 `;
@@ -344,6 +306,80 @@ const UploadImageWrapper = styled.div`
     font-size: 12px;
   }
   ${props => (props.disableBtn ? 'pointer-events: none; opacity: 0.5;' : null)}
+`;
+
+export const InputWrapper = styled.div`
+  width: 100%;
+  position: relative;
+  &[aria-invalid='true'] {
+    border: 1px solid var(--state-negative);
+    opacity: 1 !important;
+  }
+
+  height: 100%;
+  border: 1px solid #dadcdf;
+  border-radius: 4px;
+
+  transition: all 0.2s;
+  ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
+  ${props => (props.error ? 'border-color: #C8152B; ' : '')}
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+  }
+  input {
+    padding: 25px 9px 13px 13px;
+    cursor: text;
+    border: none;
+  }
+`;
+
+export const InputPlaceholder = styled.span`
+  position: absolute;
+  ${props =>
+    props.isShow
+      ? `
+    left: -10px;
+    top: 13px;
+      padding: 0 10px;
+      background: #fff;
+      font-size: 12px;
+      color: #B1B3B5;
+  `
+      : `
+    left: 0;
+    top: 27px;
+    font-size: 14px;
+  `}
+  ${props => (props.focused ? 'color: #52ABF4;' : '')}
+  ${props => (props.error ? 'color: #C8152B;' : '')}
+  transform: translate(14px, -12px);
+  transform-origin: left top;
+  transition:
+    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
+    max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.2s;
+  span {
+    color: #c8152b;
+  }
+  &.disable {
+    color: rgba(0, 0, 0, 0.15);
+    span {
+      color: rgba(0, 0, 0, 0.15);
+    }
+  }
+`;
+
+export const ModalWrapper = styled.div`
+  width: 100%;
+  height: 100%;
 `;
 
 export const UploadImage = props => {

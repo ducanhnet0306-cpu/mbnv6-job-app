@@ -1,4 +1,3 @@
-import { device } from 'styles/break-points';
 import { ModalContent } from './style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
@@ -19,12 +18,13 @@ const ModalEditImage = props => {
     <Popup
       open={isActive}
       isShowButtonClose={true}
-      type={isMobile ? PopupType.subModal : PopupType.center}
+      scrollBody={false}
+      type={PopupType.center}
       onClose={() => {
         setIsActive(false);
       }}
-      width={isMobile ? '320px' : '850px'}
-      height="464px"
+      width={isMobile ? '350px' : '850px'}
+      height="490px"
       body={
         <ModalContent
           isActive={isActive}

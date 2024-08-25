@@ -11,28 +11,6 @@ export const BlockItemWrapper = styled.div`
    border-radius:0px;
   `}
 `;
-export const BlockItemLabel = styled.div`
-  display: inline-block;
-  width: 100%;
-  background: ${props =>
-    props.blockFinish ? '#078959' : 'var(--rug-lightest)'};
-  padding: 12px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  label {
-    color: ${props =>
-      props.blockFinish ? 'var(--state-white)' : 'var(--rug-default)'};
-    font-weight: 700;
-    font-size: 16px;
-  }
-  span {
-    font-size: 20px;
-    ${props => (props.blockFinish ? 'filter: brightness(0) invert(1);' : '')}
-  }
-`;
 
 const contentDataExpanded = `
   height: auto;
@@ -103,13 +81,30 @@ export const BlockItemLabelSpecial = styled.div`
 
 export const BlockItemContentWrapperSpecial = styled.div`
   width: 100%;
-
   border-radius: 8px;
   background: var(--state-white);
   display: flex;
   flex-wrap: wrap;
   padding: 24px 32px;
   ${device.down.lg`
-   padding: 32px 16px;
+   padding: 32px 12px;
     `}
+`;
+
+export const LoadingItem = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  .block-spinner {
+    ${device.up.lg`
+position: relative;
+    top: -151px;
+    `}
+  }
 `;

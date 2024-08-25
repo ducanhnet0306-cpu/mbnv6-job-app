@@ -96,7 +96,10 @@ export const Constant = {
       int: 'int',
       decima: 'decimal'
     },
-    full_name: 'full_name'
+    full_name: 'full_name',
+    job_business_type: 'job_business_type',
+    business_name: 'business_name',
+    business_image: 'business_image'
   },
   input_type: {
     select: 'select',
@@ -232,7 +235,7 @@ export const Constant = {
   posting_classified: {
     key: 'posting_classified'
   },
-  subcategory_id: {
+  posting_categories: {
     find_job: 101,
     // Viêc làm
     category_id: 2,

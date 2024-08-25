@@ -336,11 +336,7 @@ export const InputMedia = props => {
               {item?.label ? item.label : 'Hình ảnh '}
               {item.is_required && <span>*</span>}
             </p>
-            {/* <p className="content">
-              Nhấp vào ô phía dưới để tải lên hình ảnh,
-              <br />
-              bạn có thể tải lên tối đa {maxFile} ảnh, mỗi ảnh tối đa 6MB.
-            </p> */}
+
             {files.length > 0 ? (
               <>
                 <ImageUploadWrapper>
@@ -399,31 +395,6 @@ export const InputMedia = props => {
                 Bạn cần tải lên ít nhất một ảnh
               </Error>
             )}
-            {/* <SuggestUploadImage>
-              <p>Gợi ý</p>
-              <ul>
-                <li>
-                  Đăng tải ảnh thật là cách tăng độ tin cậy để dễ dàng giao dịch
-                </li>
-                <li>
-                  Hình ảnh chất lượng được hơn 98% khách hàng coi là yếu tố quan
-                  trọng nhất khi xem tin
-                </li>
-              </ul>
-              <p>Hình ảnh minh họa</p>
-              <ul className="image-wrapper">
-                {listImage.map((item, index) => {
-                  return (
-                    <li key={index}>
-                      <img
-                        src={`${Resources.images.staticUrl}/images/post/description/${item}.jpg`}
-                        alt=""
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </SuggestUploadImage> */}
           </StepUploadImgWrapper>
           {imageEdit && (
             <ModalEditImage

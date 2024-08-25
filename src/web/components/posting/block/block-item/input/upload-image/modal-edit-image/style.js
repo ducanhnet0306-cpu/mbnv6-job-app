@@ -10,23 +10,11 @@ import { mediaServices } from '@/services';
 /* Modal Content */
 const ModalContentWrapper = styled.div`
   width: 100%;
+  padding: 16px 16px 10px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 12px 10px;
-  height: 100%;
-`;
-const Content = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 12px 10px;
-  background-color: var(--cement-darkest);
-  border-radius: 8px;
-  height: 100%;
 `;
 
 const CropperWrapper = styled.div`
@@ -34,7 +22,10 @@ const CropperWrapper = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 12px 12px 0 12px;
 
+  border-radius: 8px;
+  background-color: var(--cement-darkest);
   .cropper-view-box {
     display: none;
   }
@@ -119,55 +110,52 @@ export const ModalContent = props => {
 
   return (
     <ModalContentWrapper>
-      {/* <CropperStyle /> */}
-      <Content>
-        <CropperWrapper>
-          <Cropper
-            ref={cropperRef}
-            style={{ height: '380px', width: '100%' }}
-            zoomTo={0}
-            initialAspectRatio={1}
-            src={imageEdit.url}
-            viewMode={1}
-            background={false}
-            responsive={true}
-            checkOrientation={false}
-            autoCropArea={1}
-            onInitialized={instance => {
-              setCropper(instance);
-            }}
-            guides={false}
-            center={false}
-            cropBoxMovable={false}
-            cropBoxResizable={false}
-            zoomOnWheel={false}
-            mouseWheelZoom={false}
-            allowMouseWheelZoom={false}
-            dragMode="none"
-          />
-          <GroupBtnAction>
-            <Button
-              type="button"
-              variant={ButtonVariant.outline}
-              onClick={rotateClick}
-            >
-              <img
-                src={`${Resources.icon.staticUrl}/icons/lineal-primary.svg`}
-                alt=""
-              />
-              <span>Xoay hình</span>
-            </Button>
-            <Button
-              type="button"
-              variant={ButtonVariant.solidBlue}
-              onClick={handleSave}
-              spinner={spinner}
-            >
-              <span>Lưu</span>
-            </Button>
-          </GroupBtnAction>
-        </CropperWrapper>
-      </Content>
+      <CropperWrapper>
+        <Cropper
+          ref={cropperRef}
+          style={{ height: '380px', width: '100%' }}
+          zoomTo={0}
+          initialAspectRatio={1}
+          src={imageEdit.url}
+          viewMode={1}
+          background={false}
+          responsive={true}
+          checkOrientation={false}
+          autoCropArea={1}
+          onInitialized={instance => {
+            setCropper(instance);
+          }}
+          guides={false}
+          center={false}
+          cropBoxMovable={false}
+          cropBoxResizable={false}
+          zoomOnWheel={false}
+          mouseWheelZoom={false}
+          allowMouseWheelZoom={false}
+          dragMode="none"
+        />
+        <GroupBtnAction>
+          <Button
+            type="button"
+            variant={ButtonVariant.outline}
+            onClick={rotateClick}
+          >
+            <img
+              src={`${Resources.icon.staticUrl}/icons/lineal-primary.svg`}
+              alt=""
+            />
+            <span>Xoay hình</span>
+          </Button>
+          <Button
+            type="button"
+            variant={ButtonVariant.solidBlue}
+            onClick={handleSave}
+            spinner={spinner}
+          >
+            <span>Lưu</span>
+          </Button>
+        </GroupBtnAction>
+      </CropperWrapper>
     </ModalContentWrapper>
   );
 };
