@@ -3,10 +3,8 @@ import styled from 'styled-components';
 import { Constant, Resources } from 'resources';
 import { device } from 'styles/break-points';
 import { removeAccents } from 'utils/common';
-
 import { toast } from 'react-toastify';
 import { locationServices } from '@/services';
-import ModalConfirmStreet from '../modal-confirm-street';
 
 const ContentItem = styled.div`
   width: 100%;
@@ -214,7 +212,6 @@ export const ModalContent = props => {
   const dataType = 'int[]';
   const [listFind, setListFind] = useState([]);
   const [streetName, setStreetName] = useState('');
-  const [openModalConfirmStreet, setOpenModalConfirmStreet] = useState(false);
   useEffect(() => {
     setListFind(options);
   }, [options]);
@@ -365,40 +362,9 @@ export const ModalContent = props => {
                 </ContentItem>
               );
             })}
-            {item.name == Constant.filters.field.street && (
-              <AddStreetWrapper fixedBottom={listFind.length < 7}>
-                <AddStreetContent>
-                  <p>Mua bán chưa có đường này?</p>
-                  <p>
-                    {streetName
-                      ? streetName
-                      : 'Vui lòng nhập tìm kiếm để thêm đường chưa có'}
-                  </p>
-                  <p>
-                    {startsWithNumber(streetName) &&
-                      'Tên đường không bắt đầu bằng số. Vui lòng thêm từ “Đường”'}
-                  </p>
-                </AddStreetContent>
-                <ButtonAddWrapper
-                  onClick={() =>
-                    streetName != '' &&
-                    !startsWithNumber(streetName) &&
-                    setOpenModalConfirmStreet(true)
-                  }
-                >
-                  Thêm mới đường
-                </ButtonAddWrapper>
-              </AddStreetWrapper>
-            )}
           </ContentWrapperStreet>
         </>
       )}
-      <ModalConfirmStreet
-        isActive={openModalConfirmStreet}
-        setIsActive={setOpenModalConfirmStreet}
-        streetName={streetName}
-        addMoreStreet={addMoreStreet}
-      />
     </ModalWrapper>
   );
 };
