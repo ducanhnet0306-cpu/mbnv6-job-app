@@ -387,7 +387,7 @@ const BusinessContent = props => {
                     {item.is_required && <span>*</span>}
                   </InputPlaceholder>
                   <Input
-                    value={watch(fieldName.name)}
+                    // value={watch(fieldName.name) || ''}
                     {...register(fieldName.name, {
                       ...validationsBusiness,
                       onChange: e => onChangeText(e.target.value)

@@ -79,7 +79,7 @@ const RadioWrapper = styled.div`
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    border: 1px solid var(--cement-light);
+    border: 1px solid var(--default);
     appearance: none;
     margin: 0px 4px 0px 0px;
     padding: 0;
@@ -89,7 +89,7 @@ const RadioWrapper = styled.div`
     &:checked {
       background-color: var(--default);
       border-color: var(--state-white);
-      box-shadow: 0 0 0 1px rgb(255 100 30) !important;
+      box-shadow: 0 0 0 1px var(--default) !important;
       border: 4px solid var(--state-white) !important;
       &:disabled {
         outline-color: var(--cement-light) !important;

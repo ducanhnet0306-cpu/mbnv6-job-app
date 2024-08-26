@@ -32,6 +32,7 @@ const DateWrapper = styled.div`
     cursor: pointer;
     width: 100%;
     height: 49px;
+    font-size: 0;
   }
 `;
 

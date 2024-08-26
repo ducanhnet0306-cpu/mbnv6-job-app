@@ -7,9 +7,7 @@ import {
   ErrorSpan,
   DescriptionField
 } from './style';
-
 import { validationsPostings } from 'utils/validation';
-import { Constant } from 'resources';
 import ModalList from '../modal/modal-list';
 
 export const ListInput = props => {

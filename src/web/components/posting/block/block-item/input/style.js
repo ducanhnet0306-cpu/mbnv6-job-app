@@ -240,7 +240,7 @@ export const DescriptionField = styled.div`
   font-size: 14px;
   font-weight: 700;
   color: #000000;
-  padding: 16px 0px;
+  margin-bottom: 12px;
   width: 100%;
 `;
 

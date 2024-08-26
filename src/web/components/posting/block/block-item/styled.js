@@ -73,7 +73,8 @@ export const BlockItemLabelSpecial = styled.div`
   width: 100%;
   font-size: 20px;
   font-weight: 700;
-  padding-bottom: 24px;
+  margin-bottom: 24px;
+
   span {
     color: #c8152b;
   }
