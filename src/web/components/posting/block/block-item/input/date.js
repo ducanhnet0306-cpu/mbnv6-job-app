@@ -3,7 +3,6 @@ import styled from 'styled-components';
 import DatePicker, { registerLocale } from 'react-datepicker';
 import vi from 'date-fns/locale/vi';
 registerLocale('vi', vi);
-
 import {
   IconWrapper,
   InputPlaceholder,
@@ -12,51 +11,27 @@ import {
   TextValue
 } from './style';
 import { toVnDate } from 'utils/common';
-import { Constant } from 'resources';
 import DatePickerStyle from '@/styles/date-picker';
 
 const DateWrapper = styled.div`
-  position: relative;
-  .react-datepicker-popper {
-    z-index: 2;
-  }
-  .icon-date {
-    pointer-events: none;
-  }
-  .react-datepicker__day {
-    &:hover {
-      background: var(--default);
-      color: var(--state-white);
-    }
-  }
-  .react-datepicker__day--keyboard-selected {
-    background: var(--default);
-    color: var(--state-white);
-  }
-  .react-datepicker-popper[data-placement^='bottom'] {
-    padding-top: 15px;
-  }
-  .react-datepicker-popper[data-placement^='bottom']
-    .react-datepicker__triangle::before,
-  .react-datepicker-popper[data-placement^='bottom']
-    .react-datepicker__triangle::after {
-    left: -25px;
-  }
-  .react-datepicker-popper[data-placement^='top']
-    .react-datepicker__triangle::before,
-  .react-datepicker-popper[data-placement^='top']
-    .react-datepicker__triangle::after {
-    left: -25px;
-  }
   .react-datepicker__close-icon {
     display: none;
   }
-  input {
+
+  .react-datepicker-popper {
+    z-index: 2;
+  }
+
+  .react-datepicker-wrapper {
     width: 100%;
-    border: none;
-    background: transparent;
-    height: 46px;
-    font-size: 0;
+  }
+
+  .react-datepicker__input-container > input {
+    border-radius: 4px;
+    padding: 14px 8px;
+    cursor: pointer;
+    width: 100%;
+    height: 49px;
   }
 `;
 

@@ -27,7 +27,6 @@ export const InputWrapper = styled.div`
   }
   ${props =>
     props.isCurrency ? 'margin-bottom: 40px;' : 'margin-bottom: 24px;'}
-  cursor: pointer;
   height: ${props => (props.isArea ? '140px' : '51px')};
   border: 1px solid #dadcdf;
   border-radius: 3px;

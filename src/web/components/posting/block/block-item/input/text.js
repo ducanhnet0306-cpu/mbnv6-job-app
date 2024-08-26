@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-
 import { validationsPostings } from 'utils/validation';
 import {
   Input,
@@ -11,7 +10,6 @@ import {
   ErrorSpan,
   DescriptionField
 } from './style';
-import { Constant } from 'resources';
 
 export const InputText = props => {
   const { item, register, errors, record, setRecord, setValue, isEdit } = props;
