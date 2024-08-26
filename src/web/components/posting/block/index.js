@@ -17,6 +17,7 @@ import { BlockFooter, BlockWrapper, WrapperItem } from './styled';
 import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
+import ModalPreview from './modal-preview';
 
 const BlockPosting = props => {
   const {
@@ -36,7 +37,7 @@ const BlockPosting = props => {
   const [isLoading, setIsLoading] = useState(false);
   const [files, setFiles] = useState(record[Constant.posting.images] ?? []);
   const [finalFiles, setFinalFiles] = useState([]);
-  const [active, setActive] = useState(false);
+  const [openPreview, setOpenPreview] = useState(false);
   const [errorItem, setErrorItem] = useState('');
 
   const [submitType, setSubmitType] = useState('submit');
@@ -206,7 +207,7 @@ const BlockPosting = props => {
       return;
     }
     if (submitType == 'submit') {
-      setActive(false);
+      setOpenPreview(false);
       setIsLoading(true);
       if (isEdit) {
         let res = await classifiedServices.putClassified(recordTemp);
@@ -252,7 +253,7 @@ const BlockPosting = props => {
     }
 
     if (submitType == 'preview') {
-      setActive(true);
+      setOpenPreview(true);
     }
   };
 
@@ -327,19 +328,15 @@ const BlockPosting = props => {
               </BlockFooter>
             </form>
           </WrapperItem>
-          {/* {active && (
-          <ModalPreview
-            record={record}
-            setRecord={setRecord}
-            cities={cities}
-            categoryConfig={categoryConfig}
-            active={active}
-            setActive={setActive}
-            dataListAPI={dataListAPI}
-            config={config}
-            files={files}
-          />
-        )} */}
+          {openPreview && (
+            <ModalPreview
+              detail={record}
+              onClose={() => setOpenPreview(false)}
+              cityConfig={cities}
+              categoryConfig={categoryConfig}
+              postingConfig={config}
+            />
+          )}
         </BlockWrapper>
       )}
     </>
