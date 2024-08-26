@@ -49,7 +49,8 @@ const Title = styled.h5`
   color: #454749;
   margin-bottom: 8px;
 `;
-const Wrapper = styled.h5`
+
+const Wrapper = styled.div`
   width: 100%;
 `;
 

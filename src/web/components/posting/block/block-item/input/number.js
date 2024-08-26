@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-
 import {
   InputPlaceholder,
   InputWrapper,
@@ -11,10 +10,7 @@ import { validationsPostings } from 'utils/validation';
 import { Constant } from 'resources';
 import { convertNumberToLetter } from 'utils/common';
 import styled from 'styled-components';
-import NumberFormat, {
-  NumberFormatBase,
-  NumericFormat
-} from 'react-number-format';
+import { NumericFormat } from 'react-number-format';
 
 const PriceWord = styled.p`
   font-size: 12px;
@@ -58,6 +54,11 @@ export const InputNumber = props => {
     setValue(item.name, values.floatValue ?? '', { shouldValidate: true });
   };
 
+  const { ref, ...registerValues } = register(
+    item.name,
+    validationsPostings(item, inputValue)
+  );
+
   return (
     <>
       <InputWrapper
@@ -97,7 +98,8 @@ export const InputNumber = props => {
           decimalScale={item.data_type == Constant.posting.data.decima ? 2 : 0}
           onValueChange={values => onChangeNumber(item, values)}
           onFocus={onFocus}
-          {...register(item.name, validationsPostings(item, inputValue))}
+          getInputRef={ref}
+          {...registerValues}
           isAllowed={values => {
             const { value } = values;
             return item.is_max_value ? value <= item.max_value : true;
