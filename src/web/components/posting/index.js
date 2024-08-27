@@ -49,7 +49,7 @@ const PostingLayout = props => {
   const [isEdit, setIsEdit] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   // flow user là đại lý
-  const [isAgent, setIsAgent] = useState(false);
+  // const [isAgent, setIsAgent] = useState(false);
   const [user, setUser] = useState(null);
   const [userInfo, setUserInfo] = useState({});
   const [continuePosting, setContinuePosting] = useState(
@@ -58,7 +58,7 @@ const PostingLayout = props => {
   const [record, setRecord] = useState({});
   const [type, setType] = useState(DISPLAY_TYPE.default);
   const [config, setConfig] = useState({});
-  const [timerSave, setTimterSave] = useState(null);
+  const [timerSave, setTimerSave] = useState(null);
   const [activeBusiness, setActiveBusiness] = useState(false);
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [categoryConfig, setCategoryConfig] = useState({});
@@ -66,7 +66,7 @@ const PostingLayout = props => {
   useEffect(() => {
     if (!isEdit && record && saveLocalStore) {
       clearTimeout(timerSave);
-      setTimterSave(
+      setTimerSave(
         setTimeout(() => {
           storage.setCache(Constant.posting_classified.key, {
             record: record
@@ -155,7 +155,11 @@ const PostingLayout = props => {
   }, [user, userInfo]);
 
   const onBack = () => {
-    router.push('/');
+    if (isMobile) {
+      router.push(Resources.pages.employer);
+    } else {
+      router.push(Resources.pages.candidates);
+    }
   };
 
   const getListingConfig = async () => {

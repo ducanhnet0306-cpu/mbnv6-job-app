@@ -54,10 +54,10 @@ export const validationsPostings = (item, value) => {
       value: item.min_value,
       message:
         item.input_type == Constant.posting.currency
-          ? `${item.label} phải lớn hơn ${convertNumberToLetter(
+          ? `${item.label} phải lớn hơn hoặc bằng ${convertNumberToLetter(
               item.min_value
             )} `
-          : `${item.label.toLowerCase()} phải lớn hơn ${item.min_value} `
+          : `${item.label} phải lớn hơn hoặc bằng ${item.min_value} `
     };
   }
 

@@ -334,6 +334,8 @@ export const InputWrapper = styled.div`
     padding: 25px 9px 13px 13px;
     cursor: text;
     border: none;
+    width: 100%;
+    border-radius: 4px;
   }
 `;
 

@@ -1,6 +1,8 @@
+import { validationsPostings } from '@/utils/validation';
 import { useEffect, useState } from 'react';
 import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
+import { ErrorSpan } from './style';
 
 const Title = styled.h5`
   font-weight: 700;
@@ -19,22 +21,10 @@ const Title = styled.h5`
 const SpinWrapper = styled.div`
   margin-right: 4px;
   margin-bottom: 24px;
-  width: 25%;
-  ${device.down.lg`
-    width: 40%;
-  `}
   ${props =>
-    props.fullWidth &&
+    props.widthItem &&
     css`
-      width: ${props =>
-        props.widthItem == '50'
-          ? 'calc(50% - 4px); margin-right: 4px;'
-          : props.widthItem == '25'
-          ? '25%'
-          : 'calc(100% - 4px)'};
-      ${device.down.lg`
-    width: 100%;
-  `}
+      width: ${props => `${props.widthItem}%`};
     `}
 `;
 
@@ -44,7 +34,7 @@ const SpinContent = styled.div`
   gap: 16px;
 
   input {
-    width: 40px;
+    width: 56px;
     height: 31px;
     font-weight: 400;
     font-size: 15px;
@@ -54,7 +44,13 @@ const SpinContent = styled.div`
     padding: 4px 8px;
     border: solid 1px #dadcdf;
     border-radius: 4px;
+
+    &[aria-invalid='true'] {
+      border: 1px solid var(--state-negative);
+      opacity: 1 !important;
+    }
   }
+
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -68,6 +64,7 @@ const SpinContent = styled.div`
 `;
 
 const Button = styled.button`
+  flex: none;
   background: #dcf4fd;
   border-radius: 50%;
   width: 28px;
@@ -85,9 +82,14 @@ const Button = styled.button`
     width: 20px;
     height: 20px;
   }
+
+  &:disabled {
+    border-color: #b4cffe;
+    cursor: not-allowed;
+  }
 `;
 export const InputSpin = props => {
-  const { item, record, setRecord, setValue, register } = props;
+  const { item, record, setRecord, setValue, register, errors } = props;
   const [inputValue, setInputValue] = useState(record[item.name] ?? 0);
 
   useEffect(() => {
@@ -96,37 +98,49 @@ export const InputSpin = props => {
     setRecord(temp);
   }, [inputValue]);
 
-  const onChangeHandler = e => {
-    let value = e.target.value == '' ? 0 : e.target.value;
-    setValue(item.name, parseFloat(value));
+  const onChangeHandler = value => {
+    setValue(item.name, parseFloat(value), { shouldValidate: true });
     setInputValue(parseFloat(value));
   };
 
+  const disabledMinus = inputValue < item.min_value;
+
   return (
-    <SpinWrapper widthItem={item?.width}>
+    <SpinWrapper widthItem={item.width}>
       <Title>
         {item.label} {item.is_required && <span className="required">*</span>}
       </Title>
       <SpinContent>
         <Button
           type="button"
+          disabled={disabledMinus}
           onClick={() => {
-            setInputValue(inputValue > 0 ? inputValue - 1 : 0);
+            if (!disabledMinus) {
+              onChangeHandler(inputValue - 1);
+            }
           }}
         >
-          <img src="/icons/minus.svg" alt="" />
+          <img
+            src={
+              disabledMinus ? '/icons/minus-disabled.svg' : '/icons/minus.svg'
+            }
+            alt=""
+          />
         </Button>
         <input
           value={inputValue}
           type="number"
           {...register(item.name, {
-            onChange: e => onChangeHandler(e)
+            ...validationsPostings(item, inputValue),
+            onChange: e => onChangeHandler(e.target.value || 0)
           })}
+          aria-invalid={!!errors[item.name]}
         />
-        <Button type="button" onClick={() => setInputValue(inputValue + 1)}>
+        <Button type="button" onClick={() => onChangeHandler(inputValue + 1)}>
           <img src="/icons/plus.svg" alt="" />
         </Button>
       </SpinContent>
+      {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
     </SpinWrapper>
   );
 };

@@ -201,7 +201,7 @@ const ModalBusiness = props => {
             {self.has_business ? 'Cập nhật' : 'Xác nhận'}
           </Button>
         }
-        onScrollBody={false}
+        scrollBody={false}
         body={
           <ModalWrapper>
             <ContentWrapper>
