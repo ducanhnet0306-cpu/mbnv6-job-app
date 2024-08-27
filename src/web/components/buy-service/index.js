@@ -257,26 +257,17 @@ const BuyService = () => {
   };
 
   const preparePaymentBody = () => {
-    //Lấy dịch vụ 'Hiển thị tin'.
-    const serviceDisplay = cart.items?.find(
-      i => i.service_id === Constant.serviceIds.display
-    );
-
-    //Lấy dịch vụ 'Add on'.
-    const serviceAddOns = cart.items
-      ?.filter(i => i.service_id !== Constant.serviceIds.display)
-      ?.map(item => {
-        const { service_id, quantity } = item;
-        return { service_id, quantity };
-      });
+    const serviceCart = cart.items?.map(item => {
+      const { service_id, quantity, service_type } = item;
+      return { service_id, quantity, service_type };
+    });
 
     const body = {
       classified_id: classified.id,
-      service_id: Constant.serviceIds.display,
-      has_free: serviceDisplay?.is_free === true,
-      has_display: !!serviceDisplay,
-      coupon_code: cart?.coupon?.code,
-      service_add_on: serviceAddOns
+      coupon_code: cart?.coupon?.code ? cart?.coupon?.code : '',
+      description: '',
+      customer_id: 0,
+      service_cart: serviceCart
     };
 
     // Mua dịch vụ hộ.
