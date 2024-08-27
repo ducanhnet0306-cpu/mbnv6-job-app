@@ -171,12 +171,8 @@ export const InputMedia = props => {
     setFiles,
     isPreview,
     backToEdit,
-    disableBtn,
-    setDisableBtn,
     showRequiredUpload,
     setFinalFiles,
-    setUploadFor,
-    uploadFor,
     record
   } = props;
 
@@ -185,6 +181,8 @@ export const InputMedia = props => {
 
   const [imageEdit, setImageEdit] = useState(null);
   const [isActive, setIsActive] = useState(false);
+  const [uploadFor, setUploadFor] = useState(null);
+  const [disableBtn, setDisableBtn] = useState(false);
 
   useEffect(() => {
     checkingFileChange();
@@ -203,7 +201,8 @@ export const InputMedia = props => {
               setFiles(prevState => [
                 ...prevState,
                 {
-                  id: index + Math.random(),
+                  // id < 0 là id tạm thời.
+                  id: (index + Math.random()) * -1,
                   file: img.toDataURL(),
                   url: '',
                   status: Constant.upload.image.status.waiting
@@ -314,15 +313,20 @@ export const InputMedia = props => {
     clearTimeout(uploadFor);
     setUploadFor(
       setTimeout(() => {
-        const filesTemp = [...files];
-        filesTemp.forEach(async (value, index) => {
-          if (value.status == Constant.upload.image.status.waiting) {
-            setDisableBtn(true);
-            const imgBlob = dataURItoBlob(value.file);
-            await uploadAWS(imgBlob, index, filesTemp);
-          }
-        });
-        setFiles(filesTemp);
+        const hasWaitToUpload = files.some(
+          f => f.status == Constant.upload.image.status.waiting
+        );
+        if (hasWaitToUpload) {
+          const filesTemp = [...files];
+          filesTemp.forEach(async (value, index) => {
+            if (value.status == Constant.upload.image.status.waiting) {
+              setDisableBtn(true);
+              const imgBlob = dataURItoBlob(value.file);
+              await uploadAWS(imgBlob, index, filesTemp);
+            }
+          });
+          setFiles(filesTemp);
+        }
       }, 3000)
     );
   };

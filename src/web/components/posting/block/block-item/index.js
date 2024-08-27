@@ -50,10 +50,8 @@ const BlockItem = props => {
 
   const [blockData, setBlockData] = useState({ fields: [] });
   const [openConfirm, setOpenConfirm] = useState(false);
-  const [disableBtn, setDisableBtn] = useState(false);
   const [modalLoading, setModalLoading] = useState(false);
   const [options, setOptions] = useState([]);
-  const [uploadFor, setUploadFor] = useState(null);
   const haveDataConfig = Object.keys(config).length > 0;
 
   useEffect(() => {
@@ -248,13 +246,9 @@ const BlockItem = props => {
                           setValue={setValue}
                           setOpenConfirm={setOpenConfirm}
                           openConfirm={openConfirm}
-                          disableBtn={disableBtn}
-                          setDisableBtn={setDisableBtn}
                           isEdit={isEdit}
                           showRequiredUpload={showRequiredUpload}
                           setFinalFiles={setFinalFiles}
-                          uploadFor={uploadFor}
-                          setUploadFor={setUploadFor}
                           record={record}
                         />
                       ),

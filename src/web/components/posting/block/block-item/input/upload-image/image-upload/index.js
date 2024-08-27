@@ -12,7 +12,8 @@ import {
 
 const ImageUpload = props => {
   const { data, removeImage, editImage, disableBtn, showFirst } = props;
-  const status = data.id ? Constant.upload.image.status.success : data.status;
+  const status =
+    data.id > 0 ? Constant.upload.image.status.success : data.status;
 
   return (
     <ImageUploadBlock status={status}>
