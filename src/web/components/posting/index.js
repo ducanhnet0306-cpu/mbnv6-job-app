@@ -1,13 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import {
-  ChoiceItem,
-  IconArrow,
-  InputRadio,
-  PageContainer,
-  PostingChoice,
-  PostingChoiceWrapper,
-  TitlePost
-} from './styled';
+import { useEffect, useState } from 'react';
+import { PageContainer, TitlePost } from './styled';
 import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
 import { getHash } from '@/utils/common';
@@ -22,8 +14,7 @@ import ModalContinue from './modal-continue';
 import UpdateName from './customer/update-name';
 import { AccountNavigator } from '../account/style';
 import ModalBusiness from './modal-business';
-import { userAction } from '@/context/actions/user-action';
-import CustomerInfor from './customer';
+// import CustomerInfor from './customer';
 
 const DISPLAY_TYPE = {
   default: 0,
@@ -38,9 +29,8 @@ const PostingLayout = props => {
   const {
     state: {
       common: { isMobile },
-      user: { authorized, self, loginInfo }
-    },
-    dispatch
+      user: { self, loginInfo }
+    }
   } = useAppContext();
 
   const hashPath = getHash(router.asPath);
@@ -53,7 +43,7 @@ const PostingLayout = props => {
   const [user, setUser] = useState(null);
   const [userInfo, setUserInfo] = useState({});
   const [continuePosting, setContinuePosting] = useState(
-    recordStorage ? true : false
+    !hashPath.user_id && recordStorage ? true : false
   );
   const [record, setRecord] = useState({});
   const [type, setType] = useState(DISPLAY_TYPE.default);
@@ -98,12 +88,6 @@ const PostingLayout = props => {
       getLoginInfo(hashPath.user_id);
     }
   }, []);
-
-  useEffect(() => {
-    if (!!self?.id) {
-      getLoginInfo(self.id);
-    }
-  }, [self]);
 
   useEffect(() => {
     if (!hashPath.user_id) {
@@ -178,13 +162,10 @@ const PostingLayout = props => {
     setIsLoading(false);
   };
 
-  const getLoginInfo = async () => {
-    let resp = await userServices.getLoginInfo(self.id);
-    if (resp && resp.success) {
-      dispatch({
-        type: userAction.SET_LOGIN_INFO,
-        payload: { loginInfo: { ...resp.data } }
-      });
+  const getLoginInfo = async id => {
+    let resp = await userServices.getLoginInfo(id);
+    if (resp.success) {
+      setUserInfo({ ...resp.data });
     }
   };
 

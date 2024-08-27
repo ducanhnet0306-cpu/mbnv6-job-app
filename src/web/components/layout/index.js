@@ -125,6 +125,7 @@ const Layout = props => {
   const actionsAfterLoginSuccess = self => {
     connectChatSocket(self);
     getJobSeeker();
+    getLoginInfo();
     getUnreadInboxesAuthorized();
   };
 
@@ -136,6 +137,16 @@ const Layout = props => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total_unreads);
+    }
+  };
+
+  const getLoginInfo = async () => {
+    const resp = await userServices.getLoginInfo();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_LOGIN_INFO,
+        payload: { loginInfo: { ...resp.data } }
+      });
     }
   };
 
