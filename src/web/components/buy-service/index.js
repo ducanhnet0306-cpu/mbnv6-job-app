@@ -58,7 +58,7 @@ const BuyService = () => {
   const [openCart, setOpenCart] = useState(false);
 
   const [openExpiredService, setOpenExpiredService] = useState(false);
-  const [expiredServiceIds, setExpiredServiceIds] = useState([]);
+  const [invalidServiceIds, setInvalidServiceIds] = useState([]);
 
   const [openDetailService, setOpenDetailService] = useState(false);
   const [detailService, setDetailService] = useState(null);
@@ -195,10 +195,10 @@ const BuyService = () => {
     setCart(newCart);
 
     // Update trường hợp có dịch vụ hết hạn (api resp).
-    const newExpiredServiceIds = expiredServiceIds.filter(
+    const newInvalidServiceIds = invalidServiceIds.filter(
       service_id => service_id !== service.service_id
     );
-    setExpiredServiceIds(newExpiredServiceIds);
+    setInvalidServiceIds(newInvalidServiceIds);
   };
 
   const calculatePrice = (items, coupon) => {
@@ -301,16 +301,16 @@ const BuyService = () => {
 
   const processBuyServiceError = async error => {
     // Xử lí case hết hạn dịch vụ.
-    const { expired_service_ids = [], error_message } = error;
+    const { invalid_service_ids = [], error_message } = error;
 
     if (error_message) {
       toast.error(error_message);
     }
 
     // Có dịch vụ hết hạn.
-    if (expired_service_ids.length > 0) {
-      setExpiredServiceIds(expired_service_ids);
-      setOpenExpiredService(expired_service_ids.length > 0);
+    if (invalid_service_ids.length > 0) {
+      setInvalidServiceIds(invalid_service_ids);
+      setOpenExpiredService(invalid_service_ids.length > 0);
       await getClassified(classified.id);
     } else {
       // Không đủ tiền thanh toán.
@@ -356,7 +356,7 @@ const BuyService = () => {
   const hasCoupon = coupons?.some(c => !c.is_disabled);
 
   const disabledPayment =
-    cart.items.length === 0 || expiredServiceIds.length > 0;
+    cart.items.length === 0 || invalidServiceIds.length > 0;
 
   const renderLoadingConfig = () => (
     <LoadingWrapper>
@@ -420,7 +420,7 @@ const BuyService = () => {
           onRemoveFromCart={onRemoveFromCart}
           hasCoupon={hasCoupon}
           classified={classified}
-          expiredServiceIds={expiredServiceIds}
+          invalidServiceIds={invalidServiceIds}
           disabledPayment={disabledPayment}
         />
       )}

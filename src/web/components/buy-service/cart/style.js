@@ -197,7 +197,7 @@ export const OtherService = ({
   services,
   onRemove,
   onOpenServiceDetail,
-  expiredServiceIds
+  invalidServiceIds
 }) => {
   const service = services.find(item => item.service_id === price.service_id);
 
@@ -205,7 +205,7 @@ export const OtherService = ({
     return null;
   }
 
-  const needReSelectQuantity = expiredServiceIds?.includes(service.service_id);
+  const needReSelectQuantity = invalidServiceIds?.includes(service.service_id);
   const arrowIcon = needReSelectQuantity
     ? '/icons/16/arrow-down-green.svg'
     : '/icons/16/arrow-down.svg';

@@ -24,7 +24,7 @@ const Cart = ({
   onOpenPayment,
   hasCoupon,
   classified,
-  expiredServiceIds,
+  invalidServiceIds,
   disabledPayment
 }) => {
   const {
@@ -72,7 +72,7 @@ const Cart = ({
             services={services}
             onOpenServiceDetail={onOpenServiceDetail}
             onRemove={onRemoveFromCart}
-            expiredServiceIds={expiredServiceIds}
+            invalidServiceIds={invalidServiceIds}
           />
 
           {index < otherPrices.length - 1 && <Divider />}

@@ -218,12 +218,6 @@ const serviceSettings = {
   ]
 };
 
-const buyService = {
-  id_paid: false,
-  expired_service_ids: [7016],
-  message: 'có dịch vụ hết hạn'
-};
-
 export const serviceServices = {
   getServiceSetting: p =>
     //privateApi(`/listing/v1/jobservices/settings/${p.id}?${p.category_id}`, method.get),
