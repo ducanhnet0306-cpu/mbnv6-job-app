@@ -103,7 +103,7 @@ export const InputSpin = props => {
     setInputValue(parseFloat(value));
   };
 
-  const disabledMinus = inputValue < item.min_value;
+  const disabledMinus = inputValue <= item.min_value;
 
   return (
     <SpinWrapper widthItem={item.width}>
