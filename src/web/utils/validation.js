@@ -1,5 +1,5 @@
 import { Constant } from '@/resources';
-import { convertNumberToLetter } from './common';
+import { convertNumberToLetter, numberWithDots } from './common';
 
 export const validationsPostings = (item, value) => {
   let validation = {};
@@ -50,14 +50,16 @@ export const validationsPostings = (item, value) => {
   }
 
   if (item.is_min_value) {
+    let convertedValue = item.min_value;
+    if (item.input_type == Constant.posting.currency) {
+      convertedValue = convertNumberToLetter(item.min_value);
+    } else if (item.input_type == Constant.posting.number) {
+      convertedValue = numberWithDots(item.min_value);
+    }
+
     validation.min = {
       value: item.min_value,
-      message:
-        item.input_type == Constant.posting.currency
-          ? `${item.label} phải lớn hơn hoặc bằng ${convertNumberToLetter(
-              item.min_value
-            )} `
-          : `${item.label} phải lớn hơn hoặc bằng ${item.min_value} `
+      message: `${item.label} phải lớn hơn hoặc bằng ${convertedValue} `
     };
   }
 
