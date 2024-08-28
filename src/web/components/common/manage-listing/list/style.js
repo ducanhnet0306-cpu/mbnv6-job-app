@@ -249,8 +249,7 @@ const ButtonsClassified = ({
       router.push({
         pathname: Resources.pages.buyService,
         hash: queryString.stringify({
-          id: classified.id,
-          category_id: classified.category_id
+          id: classified.id
         })
       });
     } else {

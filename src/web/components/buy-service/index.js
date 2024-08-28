@@ -90,7 +90,7 @@ const BuyService = () => {
 
       if (hash.id > 0) {
         getClassified(hash.id);
-        getServiceSetting(hash.category_id);
+        getServiceSetting();
         getCoupons();
       }
     }
@@ -145,10 +145,10 @@ const BuyService = () => {
     }
   };
 
-  const getServiceSetting = async categoryId => {
+  const getServiceSetting = async () => {
     const resp = await serviceServices.getServiceSetting({
       id: self.user_type_id,
-      category_id: categoryId
+      category_id: Constant.catId
     });
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
@@ -170,7 +170,6 @@ const BuyService = () => {
   };
 
   const onAddToCart = service => {
-    console.log('onAddToCart service', service);
     // Update cart items.
     const items = [...cart.items];
     const existedIndex = items.findIndex(
@@ -327,13 +326,11 @@ const BuyService = () => {
   };
 
   const onChangeCoupon = coupon => {
-    console.log('onChangeCoupon coupon :>> ', coupon);
     const price = calculatePrice(cart.items, coupon);
     setCart({ ...cart, ...price, coupon });
   };
 
   const onShowDetail = service_id => {
-    console.log('onShowDetail service_id :>> ', service_id);
     setOpenDetailService(true);
     const service = services.find(s => s.service_id === service_id);
     setDetailService(service);
@@ -350,8 +347,6 @@ const BuyService = () => {
     setOpenPayment(false);
     setOpenCart(true);
   };
-
-  console.log('cart :>> ', cart);
 
   const hasCoupon = coupons?.some(c => !c.is_disabled);
 
