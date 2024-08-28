@@ -325,8 +325,7 @@ export const InputShortListSpecial = props => {
 
   useEffect(() => {
     if (item?.options?.length > 0) {
-      const listOptions = item.options.reverse();
-      setOptions(listOptions);
+      setOptions(item.options);
     }
   }, [item]);
 

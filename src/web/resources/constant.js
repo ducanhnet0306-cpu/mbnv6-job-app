@@ -245,11 +245,11 @@ export const Constant = {
   job_business_type: {
     business: {
       name: 'Doanh nghiệp',
-      code: 796
+      code: 799
     },
     personal: {
       name: 'Cá nhân',
-      code: 797
+      code: 798
     }
   },
   default_category_list: ['category_id', 'subcategory_id', 'property_type'],
