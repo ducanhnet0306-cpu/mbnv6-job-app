@@ -115,7 +115,8 @@ const Layout = props => {
       actionsAfterLoginSuccess(resp.data);
     } else {
       if (config.auth) {
-        router.push(Resources.mbnPages.login(router.asPath));
+        const returnUrl = encodeURIComponent(router.asPath);
+        router.push(Resources.mbnPages.login(returnUrl));
       } else {
         getUnreadInboxesUnAuthorized();
       }
