@@ -47,11 +47,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
   };
 
   const onAddPosting = () => {
-    if (authorized) {
-      router.push(Resources.pages.postingFlow);
-    } else {
-      router.push(Resources.mbnPages.login(router.asPath));
-    }
+    router.push(Resources.pages.postingFlow);
   };
 
   const getMenuData = menus => {
