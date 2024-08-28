@@ -30,7 +30,8 @@ const BlockPosting = props => {
     user,
     userInfo,
     setActiveBusiness,
-    actionSaveLocalStore
+    actionSaveLocalStore,
+    setSaveLocalStore
   } = props;
 
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
@@ -227,7 +228,10 @@ const BlockPosting = props => {
         let res = await classifiedServices.postClassified(recordTemp, user_id);
         if (res.success) {
           let result = res.data;
+          // Xử lí xóa nháp tin đăng.
+          setSaveLocalStore(false);
           storage.removeCache(Constant.storageKey.posting);
+
           let list_category = getCategoryList(
             categoryConfig,
             recordTemp.subcategory_id

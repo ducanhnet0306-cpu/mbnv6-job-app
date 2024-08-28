@@ -48,7 +48,6 @@ const PostingLayout = props => {
   const [record, setRecord] = useState({});
   const [displayType, setDisplayType] = useState(DISPLAY_TYPE.default);
   const [config, setConfig] = useState({});
-  const [timerSave, setTimerSave] = useState(null);
   const [activeBusiness, setActiveBusiness] = useState(false);
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [categoryConfig, setCategoryConfig] = useState({});
@@ -56,16 +55,15 @@ const PostingLayout = props => {
 
   useEffect(() => {
     if (!isEdit && record && saveLocalStore) {
-      clearTimeout(timerSave);
-      setTimerSave(
-        setTimeout(() => {
-          storage.setCache(Constant.storageKey.posting, {
-            record: record
-          });
-        }, 1000)
-      );
+      const tid = setTimeout(() => {
+        storage.setCache(Constant.storageKey.posting, {
+          record: record
+        });
+      }, 1000);
+
+      return () => clearTimeout(tid);
     }
-  }, [record]);
+  }, [record, saveLocalStore]);
 
   useEffect(() => {
     getListingConfig();
@@ -287,6 +285,7 @@ const PostingLayout = props => {
                         userInfo={userInfo}
                         setActiveBusiness={setActiveBusiness}
                         actionSaveLocalStore={actionSaveLocalStore}
+                        setSaveLocalStore={setSaveLocalStore}
                       />
                     ),
 
