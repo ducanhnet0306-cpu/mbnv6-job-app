@@ -85,7 +85,8 @@ const UpdateName = ({ user }) => {
             name: Constant.posting.phone,
             label: 'Số điện thoại',
             is_required: true,
-            max_length: 10
+            max_length: 10,
+            disabledWhenHasValue: true
           }}
           control={control}
           watch={watch}
@@ -93,7 +94,6 @@ const UpdateName = ({ user }) => {
           trigger={trigger}
           clearErrors={clearErrors}
           errors={errors}
-          disabled={!!user.phone}
         />
         <div className="wrapper-button">
           <Button variant={ButtonVariant.solidBlue} type="submit">
