@@ -43,7 +43,7 @@ const PostingLayout = props => {
   const [user, setUser] = useState(null);
   const [userInfo, setUserInfo] = useState({});
   const [continuePosting, setContinuePosting] = useState(
-    !hashPath.user_id && recordStorage ? true : false
+    recordStorage ? true : false
   );
   const [record, setRecord] = useState({});
   const [type, setType] = useState(DISPLAY_TYPE.default);
