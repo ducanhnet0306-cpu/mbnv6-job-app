@@ -34,7 +34,7 @@ const PostingLayout = props => {
   } = useAppContext();
 
   const hashPath = getHash(router.asPath);
-  const recordStorage = storage.getCache(Constant.posting_classified.key);
+  const recordStorage = storage.getCache(Constant.storageKey.posting);
 
   const [isEdit, setIsEdit] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -59,7 +59,7 @@ const PostingLayout = props => {
       clearTimeout(timerSave);
       setTimerSave(
         setTimeout(() => {
-          storage.setCache(Constant.posting_classified.key, {
+          storage.setCache(Constant.storageKey.posting, {
             record: record
           });
         }, 1000)

@@ -117,7 +117,7 @@ const ModalContinue = ({
   }, []);
 
   const onRestore = async () => {
-    const data = storage.getCache(Constant.posting_classified.key);
+    const data = storage.getCache(Constant.storageKey.posting);
     if (data?.record) {
       const { record } = data;
       // Case đăng hộ cần xóa thông tin đã lưu liên quan user.
@@ -133,7 +133,7 @@ const ModalContinue = ({
   };
 
   const onContinue = async () => {
-    storage.removeCache(Constant.posting_classified.key);
+    storage.removeCache(Constant.storageKey.posting);
     setContinuePosting(false);
     setDisplayType(DISPLAY_TYPE.posting);
   };

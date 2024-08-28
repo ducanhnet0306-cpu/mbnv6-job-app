@@ -56,7 +56,7 @@ export const InputConfig = props => {
       }
       setRecord(temp);
       setConfig({});
-      storage.removeCache(Constant.posting_classified.key);
+      storage.removeCache(Constant.storageKey.posting);
       clearErrors();
     }
   };

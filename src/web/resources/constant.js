@@ -36,7 +36,8 @@ export const Constant = {
     hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes',
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
     logoutMessage: 'logoutMessage',
-    mbn_cid: 'mbn_cid'
+    mbn_cid: 'mbn_cid',
+    posting: 'posting_classified'
   },
   pagination: {
     dots: '...',
@@ -231,9 +232,6 @@ export const Constant = {
     old: 'old_cv',
     // for create-jobseeker
     old_for_create: 'old_for_create'
-  },
-  posting_classified: {
-    key: 'posting_classified'
   },
   posting_categories: {
     find_job: 101,

@@ -227,7 +227,7 @@ const BlockPosting = props => {
         let res = await classifiedServices.postClassified(recordTemp, user_id);
         if (res.success) {
           let result = res.data;
-          storage.removeCache(Constant.posting_classified.key);
+          storage.removeCache(Constant.storageKey.posting);
           let list_category = getCategoryList(
             categoryConfig,
             recordTemp.subcategory_id
