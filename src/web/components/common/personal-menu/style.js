@@ -268,6 +268,7 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
+    storage.removeCache(Constant.posting_classified.key);
 
     // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,

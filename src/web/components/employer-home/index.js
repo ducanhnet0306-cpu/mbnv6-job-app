@@ -253,6 +253,7 @@ const EmployerHome = ({ menuConfig }) => {
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
+    storage.removeCache(Constant.posting_classified.key);
 
     router.push(Resources.mbnPages.logout(router.asPath));
   };

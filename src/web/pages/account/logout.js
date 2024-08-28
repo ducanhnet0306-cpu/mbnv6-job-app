@@ -10,6 +10,7 @@ const Logout = () => {
     if (!router.isReady) return;
 
     storage.removeCache(Constant.storageKey.token);
+    storage.removeCache(Constant.posting_classified.key);
 
     const timeout = setTimeout(() => {
       onLogoutSuccess();
