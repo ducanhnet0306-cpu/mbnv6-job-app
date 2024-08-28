@@ -27,20 +27,34 @@ export const CustomerWrapper = styled.div`
     display: flex;
     flex-direction: column;
     gap: 24px;
-
-    > button {
+    .wrapper-button {
       width: 200px;
       align-self: flex-end;
-
-      > img {
-        padding: 2px;
+      > button {
+        > img {
+          padding: 2px;
+        }
       }
+      ${device.down.lg`
+         position: absolute;
+         bottom: 0px;
+         left: 0;
+         width: 100%;
+         padding: 12px 16px 16px;
+         border-top: 1px solid rgb(236, 237, 239);
+        > button {
+        > img {
+         display: none;
+        }
+      }
+      `}
     }
   }
 
   ${device.down.lg`
     width: 100%;
     padding: 20px;
+    height: 100%;
     form {
       width: 100%;
     }

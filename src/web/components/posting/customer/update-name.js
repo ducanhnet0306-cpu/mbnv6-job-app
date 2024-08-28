@@ -95,11 +95,12 @@ const UpdateName = ({ user }) => {
           errors={errors}
           disabled={!!user.phone}
         />
-
-        <Button variant={ButtonVariant.solidBlue} type="submit">
-          <span>Tiếp tục</span>
-          <img alt="arrow" src="/icons/arrow-right-white.svg" />
-        </Button>
+        <div className="wrapper-button">
+          <Button variant={ButtonVariant.solidBlue} type="submit">
+            <span>Tiếp tục</span>
+            <img alt="arrow" src="/icons/arrow-right-white.svg" />
+          </Button>
+        </div>
       </form>
     </CustomerWrapper>
   );
