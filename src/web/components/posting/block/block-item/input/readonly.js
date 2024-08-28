@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { useEffect, useState } from 'react';
 import { Constant } from 'resources';
 import { Label } from 'components/common/form';
@@ -20,6 +20,11 @@ const Input = styled.input`
   font-size: 14px;
   line-height: 20px;
   color: #212325;
+  ${props =>
+    props.readOnly &&
+    css`
+      cursor: not-allowed;
+    `}
 `;
 
 const InputWrapper = styled.div`
@@ -31,7 +36,7 @@ const InputWrapper = styled.div`
   position: relative;
   transition: all 0.2s;
   cursor: not-allowed;
-  background: #f4f3f6;
+  background: rgba(0, 0, 0, 0.12);
 `;
 
 const InputPlaceholder = styled.span`
@@ -39,9 +44,9 @@ const InputPlaceholder = styled.span`
   left: -10px;
   top: 12px;
   padding: 0 10px;
-  background: #fff;
   font-size: 12px;
   color: #b1b3b5;
+  font-weight: 700;
   transform: translate(14px, -12px);
   z-index: 1;
   pointer-events: none;
@@ -50,7 +55,6 @@ const InputPlaceholder = styled.span`
   span {
     color: #c8152b;
   }
-  background: #f4f3f6;
   color: #b1b3b5;
 `;
 

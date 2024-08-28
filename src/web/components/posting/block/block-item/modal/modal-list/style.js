@@ -297,6 +297,7 @@ export const ModalContent = props => {
   } else {
     idActive = record[item.name];
   }
+
   return (
     <ModalWrapper>
       {options.length == 0 ? (
@@ -334,7 +335,7 @@ export const ModalContent = props => {
         </>
       ) : (
         <>
-          {item?.options?.length >= 11 && (
+          {options?.length >= 10 && (
             <InputWrapper>
               <Input
                 placeholder={'Nhập để tìm ' + item.label}

@@ -54,7 +54,7 @@ export const InputWrapper = styled.div`
   }
   &.disable {
     cursor: not-allowed;
-    background-color: #ecedef;
+    background-color: rgba(0, 0, 0, 0.12);
     border: 1px solid rgba(0, 0, 0, 0.05);
   }
   input:-webkit-autofill,
@@ -91,15 +91,22 @@ export const InputPlaceholder = styled.span`
       background: #fff;
       font-size: 12px;
       color: #B1B3B5;
+        font-weight: 700;
     ${props.isDisable ? 'cursor: not-allowed;' : ''}
   `
       : `
     left: 0;
     top: 26px;
     font-size: 14px;
+     font-weight: 400;
   `}
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
-  ${props => (props.error ? 'color: #C8152B;' : '')}
+  color: ${props =>
+    props.error && props.isShow
+      ? '#C8152B'
+      : props.isShow
+      ? '#B1B3B5'
+      : '#212325'};
   transform: translate(14px, -12px);
   transform-origin: left top;
   transition:
@@ -114,11 +121,8 @@ export const InputPlaceholder = styled.span`
     color: #c8152b;
   }
   &.disable {
-    background-color: #ecedef;
+    background-color: transparent;
     color: rgba(0, 0, 0, 0.15);
-    span {
-      color: rgba(0, 0, 0, 0.15);
-    }
   }
 `;
 
@@ -187,7 +191,7 @@ export const InputSelectWrapper = styled.div`
     text-overflow: ellipsis;
     font-size: 14px;
     width: calc(100% - 44px);
-    ${props => (props.isDisable ? 'color: rgba(0, 0, 0, 0.15);' : '')}
+    color: #212325;
   }
   small {
     background: #e6f7f0;

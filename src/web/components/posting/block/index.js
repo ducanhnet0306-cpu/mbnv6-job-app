@@ -184,11 +184,9 @@ const BlockPosting = props => {
   const submitWithData = async () => {
     let recordTemp = {
       ...record,
-      source_id: Constant.source_id,
-      flow_id: Constant.posting_categories.find_job,
-      category_id: Constant.posting_categories.category_id,
-      subcategory_id: Constant.posting_categories.subcategory_id
+      source_id: Constant.source_id
     };
+
     // xóa thông tin Doanh nghiệp
     if (!!recordTemp[Constant.posting.business_name]) {
       delete recordTemp[Constant.posting.business_name];
@@ -220,7 +218,12 @@ const BlockPosting = props => {
         }
       } else {
         let user_id = user.id ?? 0;
-
+        recordTemp = {
+          ...recordTemp,
+          flow_id: Constant.posting_categories.find_job,
+          category_id: Constant.posting_categories.category_id,
+          subcategory_id: Constant.posting_categories.subcategory_id
+        };
         let res = await classifiedServices.postClassified(recordTemp, user_id);
         if (res.success) {
           let result = res.data;
@@ -246,8 +249,8 @@ const BlockPosting = props => {
           const url = `${buyServiceUrl}#classified_id=${result.id}`;
           router.push(url);
         } else {
-          setIsLoading(false);
           toast.error(res.error.message);
+          setIsLoading(false);
         }
       }
     }

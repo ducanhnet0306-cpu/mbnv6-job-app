@@ -91,8 +91,12 @@ const InputPlaceholder = styled.span`
     top: 26px;
     font-size: 14px;
   `}
-  ${props => (props.focused ? 'color: #52ABF4;' : '')}
-  ${props => (props.error ? 'color: #C8152B;' : '')}
+  color: ${props =>
+    props.error && props.isShow
+      ? '#C8152B'
+      : props.isShow
+      ? '#B1B3B5'
+      : '#212325'};
   transform: translate(14px, -12px);
   transform-origin: left top;
   transition:

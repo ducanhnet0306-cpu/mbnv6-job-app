@@ -20,7 +20,8 @@ import {
   PickingWrapper,
   UploadImage,
   UploadImageButton,
-  UploadWrapper
+  UploadWrapper,
+  WrapperButton
 } from './style';
 
 import { bodyOverflow, dataURItoBlob } from 'utils/common';
@@ -144,10 +145,10 @@ const ModalBusiness = props => {
     });
     if (resp.success) {
       setImageSrc(resp.data.url);
-      setDisableBtn(false);
     } else {
       toast.error(resp.error.message);
     }
+    setDisableBtn(false);
   };
 
   const handleClose = () => {
@@ -194,13 +195,8 @@ const ModalBusiness = props => {
         onClose={handleClose}
         width="480px"
         height={isMobile ? '656px' : '680px'}
-        type={isMobile ? PopupType.pinBottomCustom : PopupType.subModal}
+        type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
         headerConfig={{ title: 'Xác thực thông tin' }}
-        footer={
-          <Button type="submit" variant={ButtonVariant.solidBlue}>
-            {self.has_business ? 'Cập nhật' : 'Xác nhận'}
-          </Button>
-        }
         scrollBody={false}
         body={
           <ModalWrapper>
@@ -262,6 +258,12 @@ const ModalBusiness = props => {
                       )}
                     </div>
                   </div>
+
+                  <WrapperButton>
+                    <Button type="submit" variant={ButtonVariant.solidBlue}>
+                      Lưu chỉnh sửa
+                    </Button>
+                  </WrapperButton>
                 </form>
               </UploadWrapper>
             </ContentWrapper>

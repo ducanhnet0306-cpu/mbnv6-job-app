@@ -66,7 +66,7 @@ export const InputText = props => {
           error={!!errors[item.name]}
         >
           {item.label}
-          {item.is_required && <span>*</span>}
+          {item.is_required && <span> * </span>}
         </InputPlaceholder>
         <InputTextSub focused={focused} error={!!errors[item.name]}>
           {inputValue.length}/{item.max_length}

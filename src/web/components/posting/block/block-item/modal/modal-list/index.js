@@ -32,14 +32,16 @@ const ModalList = props => {
       return () => bodyOverflow(false);
     }
   }, [active]);
+
+  const isLagerModal = options?.length >= 10 ?? false;
   return (
     <>
       <Popup
         open={active}
-        scrollBody
+        scrollBody={isLagerModal ? true : false}
         onClose={() => setActive(false)}
         type={isMobile ? PopupType.mobileFull : PopupType.center}
-        height={isMobile ? '100%' : '640px'}
+        height={isMobile ? '100%' : isLagerModal ? '640px' : '500px'}
         headerConfig={{ title: item.label }}
         isSubModal
         width="480px"

@@ -148,7 +148,7 @@ export const ListInput = props => {
           error={!!errors[item.name]}
         >
           {item.label}
-          {item.is_required && <span>*</span>}
+          {item.is_required && <span> * </span>}
         </InputPlaceholder>
         <Input
           {...register(item.name, validationsPostings(item))}

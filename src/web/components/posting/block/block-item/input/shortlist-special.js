@@ -12,10 +12,11 @@ const InputPlaceholder = styled.span`
   top: 12px;
   padding: 0 10px;
   background: #fff;
-  font-size: 12px;
+  font-size: 14px;
   color: #b1b3b5;
   transform: translate(14px, -12px);
   transform-origin: left top;
+
   transition:
     color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
     transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
@@ -29,12 +30,15 @@ const InputPlaceholder = styled.span`
   }
   &::disabled {
     color: rgba(0, 0, 0, 0.15);
+
     span {
       color: rgba(0, 0, 0, 0.15);
     }
   }
   &.disabled {
     background: #f4f3f6;
+    font-size: 12px;
+    font-weight: 700;
   }
 `;
 

@@ -122,6 +122,7 @@ export const ContentWrapper = styled.div`
   flex-direction: column;
   padding: 34px 12px 16px 12px;
   gap: 16px;
+  height: 100%;
   h2 {
     font-weight: 400;
     font-size: 16px;
@@ -184,9 +185,13 @@ export const PickingWrapper = styled.div`
 `;
 
 export const UploadWrapper = styled.div`
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   .logo-wrapper {
     width: 104px;
-    height: 104px;
+    height: 100%;
     position: relative;
     img {
       width: 100%;
@@ -196,6 +201,7 @@ export const UploadWrapper = styled.div`
     }
   }
   form {
+    height: 100%;
     .form-content {
       padding-top: 16px;
     }
@@ -350,14 +356,21 @@ export const InputPlaceholder = styled.span`
       background: #fff;
       font-size: 12px;
       color: #B1B3B5;
+      font-weight: 700;
   `
       : `
     left: 0;
     top: 27px;
     font-size: 14px;
+    font-weight: 400;
   `}
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
-  ${props => (props.error ? 'color: #C8152B;' : '')}
+  color: ${props =>
+    props.error && props.isShow
+      ? '#C8152B'
+      : props.isShow
+      ? '#B1B3B5'
+      : '#212325'};
   transform: translate(14px, -12px);
   transform-origin: left top;
   transition:
@@ -382,6 +395,14 @@ export const InputPlaceholder = styled.span`
 export const ModalWrapper = styled.div`
   width: 100%;
   height: 100%;
+`;
+export const WrapperButton = styled.div`
+  width: 100%;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid rgb(236, 237, 239);
 `;
 
 export const UploadImage = props => {

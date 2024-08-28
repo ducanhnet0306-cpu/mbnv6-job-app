@@ -48,6 +48,8 @@ const TextAreaWrapper = styled(InputWrapper)`
     font-family: Arial;
     line-height: 21px;
     margin-top: 25px;
+    font-size: 14px;
+    font-weight: 400;
   }
 `;
 
@@ -57,7 +59,12 @@ const PlaceHolderText = styled.p`
   line-height: 20px;
   color: #212325;
   ${props => (props.focused ? 'color: #52ABF4; font-size: 12px;' : '')}
-  ${props => (props.error ? 'color: #C8152B;' : '')}
+  color: ${props =>
+    props.error && props.isShow
+      ? '#C8152B'
+      : props.isShow
+      ? '#B1B3B5'
+      : '#212325'};
 `;
 
 const DescriptionNote = styled.div`
@@ -66,7 +73,7 @@ const DescriptionNote = styled.div`
   left: 13px;
   font-weight: 400;
   font-size: 14px;
-  line-height: 5px;
+  line-height: 4px;
   color: #b1b3b5;
   transition: all 0s;
   pointer-events: none;
