@@ -3,9 +3,8 @@ import { Constant, Resources } from 'resources';
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { storage } from 'browser/storage';
-import { toast } from 'react-toastify';
-import { postingServices } from '@/services/posting-service';
 import { Button, ButtonVariant } from '@/components/common/form';
+import { DISPLAY_TYPE } from '..';
 
 const ModalBackdrop = styled.div`
   position: fixed;
@@ -97,25 +96,6 @@ const ContentWrapper = styled.div`
     line-height: 24px;
   }
 `;
-const ButtonSubmit = styled.button`
-  background: #0671ca;
-  font-size: 16px;
-  border-radius: 24px;
-  padding: 14px;
-  text-align: center;
-  width: 100%;
-  color: var(--state-white);
-  margin-bottom: 16px;
-`;
-const ButtonCancel = styled.button`
-  background: #ecf6fe;
-  font-size: 16px;
-  border-radius: 24px;
-  padding: 14px;
-  text-align: center;
-  width: 100%;
-  color: #0671ca;
-`;
 
 const WrapperButton = styled.div`
   display: flex;
@@ -123,25 +103,39 @@ const WrapperButton = styled.div`
   gap: 4px;
   width: 100%;
 `;
-const ModalContinue = props => {
-  const { setIsLoading, setContinuePosting, setRecord, setConfig, setType } =
-    props;
 
+const ModalContinue = ({
+  setIsLoading,
+  setContinuePosting,
+  setRecord,
+  setDisplayType,
+  postByStaff,
+  user
+}) => {
   useEffect(() => {
     setIsLoading(false);
   }, []);
 
   const onRestore = async () => {
-    let data = storage.getCache(Constant.posting_classified.key);
-    setRecord(data.record);
+    const data = storage.getCache(Constant.posting_classified.key);
+    if (data?.record) {
+      const { record } = data;
+      // Case đăng hộ cần xóa thông tin đã lưu liên quan user.
+      // Sđt thì k cần xóa do logic phone sẽ được update theo userInfo.
+      if (postByStaff) {
+        record[Constant.posting.name] = user.full_name || user.phone;
+      }
+      setRecord(record);
+    }
+
     setContinuePosting(false);
-    setType(1);
+    setDisplayType(DISPLAY_TYPE.posting);
   };
 
-  const onCountinue = async () => {
+  const onContinue = async () => {
     storage.removeCache(Constant.posting_classified.key);
     setContinuePosting(false);
-    setType(1);
+    setDisplayType(DISPLAY_TYPE.posting);
   };
 
   return (
@@ -167,7 +161,7 @@ const ModalContinue = props => {
                 <Button
                   variant={ButtonVariant.outline}
                   type="submit"
-                  onClick={onCountinue}
+                  onClick={onContinue}
                 >
                   Tin đăng mới
                 </Button>

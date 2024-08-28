@@ -16,11 +16,11 @@ import { AccountNavigator } from '../account/style';
 import ModalBusiness from './modal-business';
 // import CustomerInfor from './customer';
 
-const DISPLAY_TYPE = {
+export const DISPLAY_TYPE = {
   default: 0,
   posting: 1,
   customer: 2,
-  name: 3
+  update_name: 3
 };
 
 const PostingLayout = props => {
@@ -46,12 +46,13 @@ const PostingLayout = props => {
     recordStorage ? true : false
   );
   const [record, setRecord] = useState({});
-  const [type, setType] = useState(DISPLAY_TYPE.default);
+  const [displayType, setDisplayType] = useState(DISPLAY_TYPE.default);
   const [config, setConfig] = useState({});
   const [timerSave, setTimerSave] = useState(null);
   const [activeBusiness, setActiveBusiness] = useState(false);
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [categoryConfig, setCategoryConfig] = useState({});
+  const [postByStaff, setPostByStaff] = useState(false);
 
   useEffect(() => {
     if (!isEdit && record && saveLocalStore) {
@@ -100,6 +101,10 @@ const PostingLayout = props => {
       setUser(self);
     }
 
+    if (hashPath.user_id && self.id > 0 && self.is_cpanel) {
+      setPostByStaff(true);
+    }
+
     // Kiểm tra luồng đăng hộ nếu không phải là nhân viên thì không cho phép đăng hộ.
     if (hashPath.user_id && self.id && !self.is_cpanel) {
       toast.error(Resources.auth.forbidden);
@@ -114,10 +119,10 @@ const PostingLayout = props => {
       // setIsAgent(self.is_agent);
       if (!user.full_name || !user.phone) {
         // flow cập nhật thông tin user
-        changeType(false, DISPLAY_TYPE.name);
+        changeDisplayType(false, DISPLAY_TYPE.update_name);
       } else {
         // Nếu flow user là Đại lý cần kiểm tra: !user.is_agent
-        changeType(false, DISPLAY_TYPE.posting);
+        changeDisplayType(false, DISPLAY_TYPE.posting);
       }
     }
   }, [user]);
@@ -181,7 +186,7 @@ const PostingLayout = props => {
         });
       }
       setRecord(result);
-      setType(DISPLAY_TYPE.posting);
+      setDisplayType(DISPLAY_TYPE.posting);
     } else {
       toast.error(res.error.message);
       router.push(Resources.pages.manageListing);
@@ -189,11 +194,11 @@ const PostingLayout = props => {
     setIsLoading(false);
   };
 
-  const changeType = (bool, id) => {
+  const changeDisplayType = (is_anonymous, id) => {
     let temp = { ...record };
-    temp[Constant.posting.anonymous] = bool;
+    temp[Constant.posting.anonymous] = is_anonymous;
     setRecord(temp);
-    setType(id);
+    setDisplayType(id);
   };
 
   const getUser = async id => {
@@ -235,10 +240,10 @@ const PostingLayout = props => {
               <ModalContinue
                 setIsLoading={setIsLoading}
                 setRecord={setRecord}
-                setType={setType}
+                setDisplayType={setDisplayType}
                 setContinuePosting={setContinuePosting}
-                setConfig={setConfig}
-                setActiveBusiness={setActiveBusiness}
+                postByStaff={postByStaff}
+                user={user}
               />
             ) : (
               <>
@@ -292,16 +297,8 @@ const PostingLayout = props => {
                     //     setType={setType}
                     //   />
                     // ),
-                    [DISPLAY_TYPE.name]: (
-                      <UpdateName
-                        record={record}
-                        setRecord={setRecord}
-                        setType={setType}
-                        self={user}
-                        user={user}
-                      />
-                    )
-                  }[type]
+                    [DISPLAY_TYPE.update_name]: <UpdateName user={user} />
+                  }[displayType]
                 }
               </>
             )}

@@ -8,9 +8,7 @@ import { useRouter } from 'next/router';
 import { userServices } from '@/services';
 import { InputText } from '@/components/common/recruit-ai';
 
-const UpdateName = props => {
-  const { user } = props;
-
+const UpdateName = ({ user }) => {
   const router = useRouter();
 
   const {
@@ -95,6 +93,7 @@ const UpdateName = props => {
           trigger={trigger}
           clearErrors={clearErrors}
           errors={errors}
+          disabled={!!user.phone}
         />
 
         <Button variant={ButtonVariant.solidBlue} type="submit">
