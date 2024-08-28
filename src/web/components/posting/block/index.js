@@ -320,7 +320,7 @@ const BlockPosting = props => {
                   type="submit"
                   onClick={checkConfig}
                 >
-                  <span>Tiếp tục</span>
+                  <span>{isEdit ? 'Lưu chỉnh sửa' : 'Tiếp tục'}</span>
                   <img
                     alt=""
                     src="/icons/arrow-right-white.svg"
