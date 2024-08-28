@@ -219,7 +219,6 @@ const IconBusiness = icon =>
 const IconBusinessActive = icon =>
   `${Resources.images.staticUrl}/images/post/type-business/${icon}-active.svg`;
 
-const IconActive = `${Resources.images.staticUrl}/images/post/active-icon.svg`;
 const SelectItem = styled.div`
   width: 120px;
   height: 101px;
