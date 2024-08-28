@@ -245,8 +245,8 @@ const BlockPosting = props => {
             userType: Constant.ga.user_type[user.user_type_id]
           });
 
-          const buyServiceUrl = Resources.pages.buyJobService;
-          const url = `${buyServiceUrl}#classified_id=${result.id}`;
+          const buyServiceUrl = Resources.pages.buyService;
+          const url = `${buyServiceUrl}#id=${result.id}`;
           router.push(url);
         } else {
           toast.error(res.error.message);
