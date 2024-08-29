@@ -188,7 +188,7 @@ const BusinessContent = props => {
   );
   const [disableBtn, setDisableBtn] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [allowSubmit, setAllowSubmit] = useState(false);
+  const [allowSubmit, setAllowSubmit] = useState(true);
 
   const {
     register,
@@ -203,8 +203,6 @@ const BusinessContent = props => {
     if (self?.has_business) {
       setValue(fieldName.name, self.business?.name);
       setAllowSubmit(true);
-    } else {
-      setAllowSubmit(false);
     }
   }, [self]);
 
@@ -232,7 +230,6 @@ const BusinessContent = props => {
           type: userAction.LOGIN,
           payload: { self: { ...resp.data } }
         });
-        setAllowSubmit(true);
       }
     } else {
       toast.error(res.error.message);
@@ -247,7 +244,9 @@ const BusinessContent = props => {
       onSubmitBusiness: () => {
         return !self.has_business && handleSubmit(onSubmit)();
       },
-      isSubmitBusiness: () => allowSubmit,
+      isSubmitBusiness: () => {
+        return allowSubmit;
+      },
       isValid: async () => {
         return !self.has_business && (await isValidName());
       },
@@ -255,7 +254,7 @@ const BusinessContent = props => {
         return !self.has_business && handleSubmit(onError)();
       }
     }),
-    [refFormBusiness, handleSubmit, onSubmit, allowSubmit, imageSrc]
+    [refFormBusiness, handleSubmit, onSubmit, allowSubmit, imageSrc, self]
   );
 
   const onChangeText = value => {
@@ -362,7 +361,7 @@ const BusinessContent = props => {
   };
 
   return (
-    <ModalWrapper>
+    <ModalWrapper ref={refFormBusiness}>
       {self.has_business ? (
         <InforBusinessSpecial
           callback={() => setActiveBusiness(true)}
@@ -372,10 +371,7 @@ const BusinessContent = props => {
       ) : (
         <ContentWrapper>
           <UploadWrapper>
-            <form
-              onSubmit={values => handleSubmit(onSubmit, onError)(values)}
-              ref={refFormBusiness}
-            >
+            <form onSubmit={values => handleSubmit(onSubmit, onError)(values)}>
               <ContainerInput>
                 <InputWrapper
                   focused={focused}
