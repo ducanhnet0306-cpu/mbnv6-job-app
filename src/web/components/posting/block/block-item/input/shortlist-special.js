@@ -314,7 +314,8 @@ export const InputShortListSpecial = props => {
     setRecord,
     setActiveBusiness,
     refFormBusiness,
-    actionSaveLocalStore
+    actionSaveLocalStore,
+    submitWithData
   } = props;
 
   const {
@@ -403,6 +404,7 @@ export const InputShortListSpecial = props => {
           refFormBusiness={refFormBusiness}
           actionSaveLocalStore={actionSaveLocalStore}
           setRecord={setRecord}
+          submitWithData={submitWithData}
         />
       )}
     </ShortListWrapper>

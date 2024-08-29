@@ -119,12 +119,6 @@ const BlockPosting = props => {
     if (haveDataConfig) {
       if (isCheckBusiness() && submitType == 'submit') {
         await handleSubmitBusiness();
-        if (
-          refFormBusiness?.current &&
-          refFormBusiness?.current?.isSubmitBusiness()
-        ) {
-          submitWithData();
-        }
       } else {
         submitWithData();
       }
@@ -306,6 +300,7 @@ const BlockPosting = props => {
                         refFormBusiness={refFormBusiness}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setIsLoading={setIsLoading}
+                        submitWithData={submitWithData}
                       />
                     </Fragment>
                   );

@@ -174,7 +174,8 @@ const BusinessContent = props => {
     refFormBusiness,
     actionSaveLocalStore,
     record,
-    setRecord
+    setRecord,
+    submitWithData
   } = props;
   const {
     state: {
@@ -188,7 +189,6 @@ const BusinessContent = props => {
   );
   const [disableBtn, setDisableBtn] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [allowSubmit, setAllowSubmit] = useState(true);
 
   const {
     register,
@@ -202,7 +202,7 @@ const BusinessContent = props => {
   useEffect(() => {
     if (self?.has_business) {
       setValue(fieldName.name, self.business?.name);
-      setAllowSubmit(true);
+    } else {
     }
   }, [self]);
 
@@ -215,6 +215,23 @@ const BusinessContent = props => {
       setImageSrc(record[Constant.posting.business_image]);
     }
   }, []);
+
+  useImperativeHandle(
+    refFormBusiness,
+    () => ({
+      // handel submit form nếu user chưa có Thông tin doanh nghiệp
+      onSubmitBusiness: () => {
+        return !self.has_business && handleSubmit(onSubmit)();
+      },
+      isValid: async () => {
+        return !self.has_business && (await isValidName());
+      },
+      onSubmitBusinessError: () => {
+        return !self.has_business && handleSubmit(onError)();
+      }
+    }),
+    [handleSubmit, self]
+  );
 
   const onSubmit = async data => {
     const params = {
@@ -230,32 +247,14 @@ const BusinessContent = props => {
           type: userAction.LOGIN,
           payload: { self: { ...resp.data } }
         });
+        if (submitWithData) {
+          submitWithData();
+        }
       }
     } else {
       toast.error(res.error.message);
-      setAllowSubmit(false);
     }
   };
-
-  useImperativeHandle(
-    refFormBusiness,
-    () => ({
-      // handel submit form nếu user chưa có Thông tin doanh nghiệp
-      onSubmitBusiness: () => {
-        return !self.has_business && handleSubmit(onSubmit)();
-      },
-      isSubmitBusiness: () => {
-        return allowSubmit;
-      },
-      isValid: async () => {
-        return !self.has_business && (await isValidName());
-      },
-      onSubmitBusinessError: () => {
-        return !self.has_business && handleSubmit(onError)();
-      }
-    }),
-    [refFormBusiness, handleSubmit, onSubmit, allowSubmit, imageSrc, self]
-  );
 
   const onChangeText = value => {
     setValue(fieldName.name, value, { shouldValidate: true });
@@ -306,7 +305,9 @@ const BusinessContent = props => {
       const res = await uploadAWSService.uploadImg(formData);
       if (res.success) {
         await uploadMedias(res.data);
+        setDisableBtn(true);
       } else {
+        setDisableBtn(false);
         toast.error(res.error.message);
       }
     }
@@ -328,6 +329,7 @@ const BusinessContent = props => {
       }
       setDisableBtn(false);
     } else {
+      setDisableBtn(false);
       toast.error(resp.error.message);
     }
   };
@@ -387,7 +389,9 @@ const BusinessContent = props => {
                     {item.is_required && <span>*</span>}
                   </InputPlaceholder>
                   <Input
-                    // value={watch(fieldName.name) || ''}
+                    // value={
+                    //   watch(fieldName.name)
+                    // }
                     {...register(fieldName.name, {
                       ...validationsBusiness,
                       onChange: e => onChangeText(e.target.value)
