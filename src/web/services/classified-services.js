@@ -29,7 +29,7 @@ export const classifiedServices = {
     return getCache(url, () => publicApi(url));
   },
   getSpecials: p => {
-    const url = `/listing/v1/classifieds/special?site_id=3&${query.stringify(
+    const url = `/listing/v1/jobclassifieds/topads?site_id=3&${query.stringify(
       p
     )}`;
     return getCache(url, () => publicApi(url));
