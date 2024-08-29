@@ -126,10 +126,11 @@ const BlockPosting = props => {
   const onSubmit = async () => {
     if (haveDataConfig) {
       if (isCheckBusiness() && submitType == 'submit') {
-        await handleSubmitBusiness();
         if (self.has_business) {
           submitWithData();
+          return;
         }
+        await handleSubmitBusiness();
       } else {
         submitWithData();
       }
