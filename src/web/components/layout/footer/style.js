@@ -86,7 +86,7 @@ const FooterMenuItem = item => {
 const FooterMenuListWrapper = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 `;
 
 const FooterMenuList = ({ items }) => (
@@ -200,8 +200,6 @@ const FooterLogoWrapper = styled.div`
   flex-direction: column;
   gap: 8px;
 
-  height: 68px;
-
   p {
     color: #d14200;
     font-size: 12px;
@@ -223,7 +221,6 @@ const FooterLogo = () => (
       unoptimized
       priority
     />
-    <p>Một sản phẩm của Muaban.net</p>
   </FooterLogoWrapper>
 );
 
@@ -286,55 +283,76 @@ const SocialNetworkList = styled.div`
   `}
 `;
 
-const SocialNetwork = () => (
-  <SocialNetwordWrapper className="social-network">
-    <ColumnWrapper>
-      <ColumnTitle>Mạng xã hội</ColumnTitle>
-      <SocialNetworkList>
-        <div>
-          <Link
-            href="https://www.tiktok.com/@vieclamnet"
-            rel="nofollow noreferrer"
-            target="_blank"
-            aria-label="Trang Tiktok của Vieclam.net"
-          >
-            <img src="/images/tiktok.png" alt="tiktok" />
-          </Link>
-        </div>
+const DMCA = styled.a`
+  margin-top: 16px;
+`;
 
-        <div>
-          <Link
-            href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
-            rel="nofollow noreferrer"
-            target="_blank"
-            aria-label="Trang Youtube của Vieclam.net"
-          >
-            <img src="/images/youtube.png" alt="youtube" />
-          </Link>
-        </div>
+const SocialNetwork = () => {
+  const [refurl, setRefurl] = useState('');
 
-        <div>
-          <Link
-            href="https://www.facebook.com/profile.php?id=61555386943851"
-            rel="nofollow noreferrer"
-            target="_blank"
-            aria-label="Trang facebook của Vieclam.net"
-          >
-            <img src="/images/facebook.png" alt="facebook" />
-          </Link>
-        </div>
-      </SocialNetworkList>
-    </ColumnWrapper>
+  const router = useRouter();
 
-    {/* <img
-      src="/images/qr.png"
-      className="img-qr-mobi"
-      width={84}
-      height={84}
-      alt="qr"
-    /> */}
-  </SocialNetwordWrapper>
-);
+  useEffect(() => {
+    setRefurl(window.location.href);
+  }, [router]);
+
+  return (
+    <SocialNetwordWrapper className="social-network">
+      <ColumnWrapper>
+        <ColumnTitle>Mạng xã hội</ColumnTitle>
+        <SocialNetworkList>
+          <div>
+            <Link
+              href="https://www.tiktok.com/@vieclamnet"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Trang Tiktok của Vieclam.net"
+            >
+              <img src="/images/tiktok.png" alt="tiktok" />
+            </Link>
+          </div>
+
+          <div>
+            <Link
+              href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Trang Youtube của Vieclam.net"
+            >
+              <img src="/images/youtube.png" alt="youtube" />
+            </Link>
+          </div>
+
+          <div>
+            <Link
+              href="https://www.facebook.com/profile.php?id=61555386943851"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Trang facebook của Vieclam.net"
+            >
+              <img src="/images/facebook.png" alt="facebook" />
+            </Link>
+          </div>
+        </SocialNetworkList>
+      </ColumnWrapper>
+
+      <DMCA
+        href={`//www.dmca.com/Protection/Status.aspx?ID=123e32a1-48c0-4151-aa3b-3e80b4d96192&amp;refurl=${refurl}`}
+        title="DMCA.com Protection Status"
+        className="dmca-badge"
+        rel="nofollow noreferrer"
+        target="_blank"
+      >
+        <img
+          src="/images/dmca_protected.png"
+          width={124}
+          height={24}
+          alt="dmca"
+        />
+      </DMCA>
+    </SocialNetwordWrapper>
+  );
+};
 
 const ContactColumn = styled.ul`
   display: flex;
@@ -346,7 +364,7 @@ const ContactColumn = styled.ul`
   .about {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
 
     font-size: 12px;
     line-height: 18px;
@@ -360,6 +378,10 @@ const ContactColumn = styled.ul`
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .support {
+    max-width: 223px;
   }
 
   ${device.down.lg`
@@ -396,7 +418,7 @@ export const FooterContent = ({ support, candidate, employer }) => (
     <FooterInfoWrapper>
       <ContactColumnWrapper>
         <ContactColumn>
-          <div className="flex_column">
+          <div className="flex_column support">
             <div>
               <li>
                 <ColumnTitle>Trung tâm hỗ trợ</ColumnTitle>
@@ -404,18 +426,26 @@ export const FooterContent = ({ support, candidate, employer }) => (
             </div>
             <div className="about">
               <li>
+                <span>CÔNG TY CỔ PHẦN ĐỊNH ANH</span>
+              </li>
+              <li>
                 <span>
-                  <b>Hotline:</b> 02873001234
+                  <b>Hotline:</b> 028 7300 1234
                 </span>
               </li>
               <li>
                 <span>
-                  <b>Email:</b>{' '}
-                  <a href="mailto:trogiup@muaban.net">
-                    <span className="underline">trogiup@muaban.net</span>
-                  </a>
+                  <b>MST:</b> 0100255844, cấp ngày 11/12/2008
                 </span>
               </li>
+              <li>
+                <span>
+                  <b>Trụ sở chính:</b> Số 28-30 Đường số 2,
+                  <br /> khu phố Hưng Gia 5, phường Tân Phong, Quận 7, TP. Hồ
+                  Chí Minh
+                </span>
+              </li>
+
               {support?.length > 0 && <FooterMenuList items={support} />}
             </div>
           </div>
@@ -432,11 +462,6 @@ export const FooterContent = ({ support, candidate, employer }) => (
 
           <AppAndConnectionColumn>
             <SocialNetwork />
-
-            <ColumnWrapper>
-              <ColumnTitle>Ứng dụng &amp; Kết nối</ColumnTitle>
-              <AppAndConnection />
-            </ColumnWrapper>
           </AppAndConnectionColumn>
         </ContactColumn>
       </ContactColumnWrapper>
