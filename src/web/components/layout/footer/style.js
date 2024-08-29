@@ -208,6 +208,11 @@ const FooterLogoWrapper = styled.div`
 
   ${device.down.lg`
     gap: 8px;
+
+    > img {
+      width: 190px;
+      height: 32px;
+    }
   `}
 `;
 
@@ -216,8 +221,8 @@ const FooterLogo = () => (
     <Image
       src={Resources.icon.logoFooter}
       alt=""
-      width={252}
-      height={42}
+      width={217}
+      height={36}
       unoptimized
       priority
     />
