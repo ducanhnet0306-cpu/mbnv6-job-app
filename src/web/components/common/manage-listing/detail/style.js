@@ -2,6 +2,7 @@ import { Badge } from '@/components/dashboard/candidates/style';
 import { GoodCandidateBadge } from '@/components/dashboard/candidates/views/style';
 import { device } from '@/styles/break-points';
 import {
+  getCandidateCoverLetter,
   getCandidatesLocation,
   getCoverBackgroundColor,
   numberWithDots,
@@ -675,8 +676,6 @@ export const CandidatesListMobile = ({
   setIsOpenPopup,
   setCandidateId
 }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   const getJobNames = (job_types = []) =>
@@ -711,7 +710,7 @@ export const CandidatesListMobile = ({
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 
@@ -777,8 +776,6 @@ export const CandidatesListPC = ({
   setIsOpenPopup,
   setCandidateId
 }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   const getJobNames = (job_types = []) =>
@@ -813,7 +810,7 @@ export const CandidatesListPC = ({
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 
@@ -896,8 +893,6 @@ export const CandidatesSuggestionItem = ({
   heart,
   setCandidateSelected
 }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name?.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   const getJobNames = (job_types = []) =>
@@ -920,7 +915,7 @@ export const CandidatesSuggestionItem = ({
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor} mobile={isMobile}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 

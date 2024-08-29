@@ -576,3 +576,13 @@ export const getErrorsInputGroup = (errorsObject, itemValues) => {
 };
 
 export const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
+
+export const getCandidateCoverLetter = (full_name = '') => {
+  if (full_name) {
+    const name = full_name.trim().split(' ');
+    const firstLetter = name[name.length - 1].charAt(0);
+    return removeAccents(firstLetter).toUpperCase();
+  }
+
+  return '';
+};

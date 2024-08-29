@@ -2,6 +2,7 @@ import { FavoriteCandidateIcon } from '@/components/common';
 import { useAppContext } from '@/context';
 import { device, size } from '@/styles/break-points';
 import {
+  getCandidateCoverLetter,
   getCandidateStatus,
   getCoverBackgroundColor,
   numberWithDots,
@@ -433,8 +434,6 @@ export const CandidateItem = ({
     jobConfig.experience?.find(ele => ele.id == id)?.name;
   const candidateStatus = getCandidateStatus(item.is_ready);
 
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
@@ -445,7 +444,7 @@ export const CandidateItem = ({
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 

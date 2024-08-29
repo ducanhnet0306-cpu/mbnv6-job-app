@@ -2,6 +2,7 @@ import styled, { css } from 'styled-components';
 import {
   copyToClipboard,
   formatDate,
+  getCandidateCoverLetter,
   getCandidateStatus,
   getCoverBackgroundColor,
   numberWithDots,
@@ -503,11 +504,6 @@ export const LeftColumn = ({
 }) => {
   const candidateStatus = getCandidateStatus(detail.is_ready);
 
-  let firstLetter = '';
-  if (detail?.full_name) {
-    const name = detail.full_name.trim().split(' ');
-    firstLetter = name[name.length - 1].charAt(0);
-  }
   const bgColor = getCoverBackgroundColor(detail?.user_id);
 
   const onCopy = (value, toastMsg) => {
@@ -545,7 +541,7 @@ export const LeftColumn = ({
               <img className="avatar" src={detail.avatar} alt="avatar" />
             ) : (
               <AvatarBackground bgColor={bgColor}>
-                <span>{firstLetter.toUpperCase()}</span>
+                <span>{getCandidateCoverLetter(detail?.full_name)}</span>
               </AvatarBackground>
             )}
 

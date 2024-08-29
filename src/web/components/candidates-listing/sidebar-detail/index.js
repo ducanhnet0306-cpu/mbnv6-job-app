@@ -20,6 +20,7 @@ import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-vi
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
   copyToClipboard,
+  getCandidateCoverLetter,
   getCandidateStatus,
   getCoverBackgroundColor,
   toastUnimplementFeature
@@ -153,9 +154,6 @@ const SidebarDetail = ({
     openChat();
   };
 
-  const name = detail?.full_name?.trim().split(' ');
-  const firstLetter = name?.[name?.length - 1].charAt(0);
-
   const renderButton = () => (
     <>
       {/* {detail.is_paid ? (
@@ -221,7 +219,7 @@ const SidebarDetail = ({
                 <AvatarBackground
                   bgColor={getCoverBackgroundColor(detail.user_id)}
                 >
-                  <span>{firstLetter?.toUpperCase()}</span>
+                  <span>{getCandidateCoverLetter(detail?.full_name)}</span>
                 </AvatarBackground>
               )}
               {detail.is_satisfied && (
