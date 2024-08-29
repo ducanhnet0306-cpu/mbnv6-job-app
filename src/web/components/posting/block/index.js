@@ -18,6 +18,7 @@ import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
 import ModalPreview from './modal-preview';
+import { useAppContext } from '@/context';
 
 const BlockPosting = props => {
   const {
@@ -33,6 +34,13 @@ const BlockPosting = props => {
     actionSaveLocalStore,
     setSaveLocalStore
   } = props;
+
+  const {
+    state: {
+      user: { self }
+    },
+    dispatch
+  } = useAppContext();
 
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -119,6 +127,9 @@ const BlockPosting = props => {
     if (haveDataConfig) {
       if (isCheckBusiness() && submitType == 'submit') {
         await handleSubmitBusiness();
+        if (self.has_business) {
+          submitWithData();
+        }
       } else {
         submitWithData();
       }
