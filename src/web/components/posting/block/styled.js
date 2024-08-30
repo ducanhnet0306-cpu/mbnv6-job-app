@@ -10,7 +10,7 @@ export const BlockTitle = styled.div`
 export const BlockWrapper = styled.div`
   margin: 0 auto;
   padding-bottom: 50px;
-  width: 100vw;
+  width: 100%;
   height: 100%;
 
   ${device.up.lg`
@@ -30,11 +30,16 @@ export const WrapperItem = styled.div`
       &:last-of-type {
         border-radius: 8px 8px 0px 0px;
         box-shadow: 0px -3px 12px rgba(0, 0, 0, 0.08);
+        ${device.down.lg`
+          box-shadow: none;
+          border-radius: 0px;
+       `}
         > div {
           border-radius: 8px 8px 0px 0px;
           ${device.down.lg`
-      padding-bottom: 160px;
-  `}
+          padding-bottom: 160px;
+          border-radius: 0px;
+       `}
         }
       }
     }
