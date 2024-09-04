@@ -220,7 +220,10 @@ const serviceSettings = {
 
 export const serviceServices = {
   getServiceSetting: p =>
-    //privateApi(`/listing/v1/jobservices/settings/${p.id}?${p.category_id}`, method.get),
-    new Promise(r => r({ success: true, data: serviceSettings })),
+    privateApi(
+      `/listing/v1/jobservices/settings/${p.id}?category_id=${p.category_id}`,
+      method.get
+    ),
+  // new Promise(r => r({ success: true, data: serviceSettings })),
   buyService: p => privateApi(`/listing/v1/jobservices/buy`, method.post, p)
 };

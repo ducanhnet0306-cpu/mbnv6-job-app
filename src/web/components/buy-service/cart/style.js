@@ -10,7 +10,7 @@ export const CartWrapper = styled.div`
 `;
 
 export const EmptyCart = styled.div`
-  padding: 24px 16px;
+  padding: 24px 16px 0 16px;
   display: flex;
   justify-content: center;
 

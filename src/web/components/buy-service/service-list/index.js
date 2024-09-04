@@ -10,7 +10,7 @@ const ServiceList = ({
   onRemoveFromCart,
   cart
 }) => {
-  const displayService = serviceSettings.displays[0];
+  const displayService = serviceSettings?.displays[0];
 
   const redirect = (
     <a href="/candidates" target="_blank">
@@ -34,14 +34,14 @@ const ServiceList = ({
       <ServiceWrapper>
         <ServiceItem
           title="Gia tăng hiệu quả"
-          items={serviceSettings.addons}
+          items={serviceSettings?.addons}
           onShowDetail={onShowDetail}
         />
 
         <ServiceItem
           title="Tìm thêm hồ sơ khác"
           subTitle="Hơn 100.000+ hồ sơ Vieclam.net đang sẵn sàng để bạn liên hệ."
-          items={serviceSettings.candidates}
+          items={serviceSettings?.candidates}
           onShowDetail={onShowDetail}
           showRedirect={redirect}
         />

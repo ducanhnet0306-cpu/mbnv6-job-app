@@ -143,7 +143,15 @@ const DisplayService = ({
           </OptionsWrapper>
           <InfoDisplay>
             <p>
-              Số ngày hiển thị còn lại: <b>7 ngày</b>
+              Số ngày hiển thị còn lại:{' '}
+              <b>
+                {
+                  classified?.datas.find(
+                    i => i.service_id === Constant.serviceIds.display
+                  )?.quantity
+                }{' '}
+                ngày
+              </b>
             </p>
           </InfoDisplay>
 
