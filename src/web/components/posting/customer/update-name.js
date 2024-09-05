@@ -86,7 +86,7 @@ const UpdateName = ({ user }) => {
             label: 'Số điện thoại',
             is_required: true,
             max_length: 10,
-            disabledWhenHasValue: true
+            disabledWhenHasValue: !!user.phone
           }}
           control={control}
           watch={watch}

@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Resources } from 'resources';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
@@ -92,6 +92,10 @@ export const AddPhoneWithAutoSendOTP = ({
   } = useForm({ mode: 'onBlur' });
 
   const router = useRouter();
+
+  useEffect(() => {
+    autoSent = true;
+  }, []);
 
   // Trigger auto send otp lần đầu tiên.
   const onResolvedOtp = captcha => {
