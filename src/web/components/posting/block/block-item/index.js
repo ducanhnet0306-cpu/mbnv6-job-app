@@ -201,6 +201,8 @@ const BlockItem = props => {
                           setRecord={setRecord}
                           user={user}
                           setValue={setValue}
+                          errors={errors}
+                          register={register}
                         />
                       ),
                       textarea: (

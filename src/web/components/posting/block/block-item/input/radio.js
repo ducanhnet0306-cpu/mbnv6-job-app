@@ -1,6 +1,7 @@
 import { device } from '@/styles/break-points';
 import { useState } from 'react';
 import styled from 'styled-components';
+import { ErrorSpan } from './style';
 
 const LabelWrapper = styled.label`
   width: auto;
@@ -37,10 +38,19 @@ const InputRadioWrapper = styled.div`
   margin-bottom: 24px;
   flex-wrap: wrap;
   width: 60%;
+  position: relative;
 
   ${device.down.lg`
       width: 100%;
     `}
+  > input.hidden-input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+  }
 `;
 
 const Title = styled.h5`
@@ -48,14 +58,21 @@ const Title = styled.h5`
   font-size: 14px;
   color: #454749;
   margin-bottom: 8px;
+  span {
+    color: #c8152b;
+  }
 `;
 
 const Wrapper = styled.div`
   width: 100%;
 `;
+const ContentError = styled.div`
+  position: relative;
+  bottom: 14px;
+`;
 
 export const InputRadio = props => {
-  const { item, record, setRecord, setValue } = props;
+  const { item, record, setRecord, setValue, errors, register } = props;
   const [inputValue, setInputValue] = useState(record[item.name] ?? '');
 
   const onSelectWrapper = id => {
@@ -72,9 +89,21 @@ export const InputRadio = props => {
     setRecord(temp);
   };
 
+  const getValidation = () => {
+    const validation = {};
+    if (item?.is_required) {
+      validation.validate = v =>
+        (v !== '' && v !== undefined && v !== null) ||
+        'Vui lòng chọn ' + (item?.placeholder || item.label);
+    }
+    return validation;
+  };
+
   return (
     <Wrapper>
-      <Title>{item.label}</Title>
+      <Title>
+        {item.label} {item?.is_required && <span> * </span>}{' '}
+      </Title>
       <InputRadioWrapper>
         {item.options.map(item => {
           return (
@@ -87,7 +116,20 @@ export const InputRadio = props => {
             </LabelWrapper>
           );
         })}
+
+        <input
+          {...register(item.name, getValidation())}
+          // aria-hidden="true"
+          tabIndex={-1}
+          className="hidden-input"
+          // readOnly
+        />
       </InputRadioWrapper>
+      {errors[item.name] && (
+        <ContentError>
+          <ErrorSpan>{errors[item.name]?.message}</ErrorSpan>
+        </ContentError>
+      )}
     </Wrapper>
   );
 };
