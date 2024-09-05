@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { ErrorSpan } from './style';
 
@@ -75,6 +75,15 @@ export const InputRadio = props => {
   const { item, record, setRecord, setValue, errors, register } = props;
   const [inputValue, setInputValue] = useState(record[item.name] ?? '');
 
+  /* set default value  */
+  useEffect(() => {
+    const value = record[item.name];
+    if (!!value) {
+      setValue(item.name, value);
+      setInputValue(value);
+    }
+  }, []);
+
   const onSelectWrapper = id => {
     let temp = { ...record };
     if (record[item.name] == id) {
@@ -119,10 +128,9 @@ export const InputRadio = props => {
 
         <input
           {...register(item.name, getValidation())}
-          // aria-hidden="true"
           tabIndex={-1}
           className="hidden-input"
-          // readOnly
+          type="hidden"
         />
       </InputRadioWrapper>
       {errors[item.name] && (
