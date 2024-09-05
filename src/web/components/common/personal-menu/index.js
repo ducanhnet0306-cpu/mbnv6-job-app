@@ -133,6 +133,7 @@ const PersonalMenu = ({
         authorized={authorized}
         authType={authType}
         isSidebar={isSidebar}
+        config={config}
       />
 
       <GroupMenu

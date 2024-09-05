@@ -14,13 +14,14 @@ const Posting = props => {
 
 Posting.config = {
   auth: true,
-  layout: Constant.layout.style.common,
+  layout: Constant.layout.style.employer,
   footer: true,
   desktop: {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: true
     },
     footer: true,
     onTop: true
