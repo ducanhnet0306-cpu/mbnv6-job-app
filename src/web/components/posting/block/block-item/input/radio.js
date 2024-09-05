@@ -130,7 +130,6 @@ export const InputRadio = props => {
           {...register(item.name, getValidation())}
           tabIndex={-1}
           className="hidden-input"
-          type="hidden"
         />
       </InputRadioWrapper>
       {errors[item.name] && (
