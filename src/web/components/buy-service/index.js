@@ -154,6 +154,8 @@ const BuyService = () => {
       setServiceSettings({ ...resp.data });
       const { displays, addons, candidates } = resp.data;
       setServices([...displays, ...addons, ...candidates]);
+    } else if (resp.error?.message) {
+      toast.error(resp.error.message);
     }
     setLoadingConfig(false);
   };
@@ -465,9 +467,22 @@ const BuyService = () => {
     </>
   );
 
+  const renderLoadConfigFailure = () => (
+    <AccountNavigator
+      title="Mua dịch vụ"
+      btnLeft
+      btnRight={() => {}}
+      onPrev={onBack}
+    />
+  );
+
   const renderContent = () => {
     if (loadingConfig) {
       return renderLoadingConfig();
+    }
+
+    if (!serviceSettings || Object.keys(serviceSettings).length === 0) {
+      return renderLoadConfigFailure();
     }
 
     return buySuccess && invoiceId > 0
