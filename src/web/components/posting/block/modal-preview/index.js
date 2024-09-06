@@ -151,21 +151,6 @@ const ModalPreview = ({ cityConfig, postingConfig, detail, onClose }) => {
     }
   }, [detail]);
 
-  useEffect(() => {
-    const onScroll = event => {
-      const pinnedOffset = pinnedRef.current?.offsetTop;
-      if (window.scrollY > pinnedOffset) {
-        setScrollOver(true);
-      } else {
-        setScrollOver(false);
-      }
-    };
-
-    window.addEventListener('scroll', onScroll);
-
-    return () => window.removeEventListener('scroll', onscroll);
-  }, []);
-
   const getPostingFieldValue = (field, value) => {
     if (!postingConfig || Object.keys(postingConfig).length === 0) {
       return null;
@@ -195,6 +180,12 @@ const ModalPreview = ({ cityConfig, postingConfig, detail, onClose }) => {
     detail.min_salary || detail.max_salary
       ? salaryFormat(detail.min_salary, detail.max_salary)
       : 'Thỏa thuận';
+
+  const onScrollBody = event => {
+    const { scrollTop } = event.target;
+    const pinnedOffset = pinnedRef.current?.offsetTop;
+    setScrollOver(scrollTop > pinnedOffset);
+  };
 
   const body = (
     <>
@@ -343,6 +334,7 @@ const ModalPreview = ({ cityConfig, postingConfig, detail, onClose }) => {
         type={isMobile ? PopupType.mobileFull : PopupType.center}
         open
         scrollBody
+        onScrollBody={onScrollBody}
         onClose={onClose}
         width="680px"
         closeWhenClickOutside
