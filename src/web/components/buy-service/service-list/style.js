@@ -7,7 +7,13 @@ export const ServiceWrapper = styled.div`
   gap: 32px;
 
   ${device.down.md`
-        background-color: #ffffff;
-        gap: 0;
-    `}
+    background-color: #ffffff;
+    gap: 0;
+  `}
+`;
+
+export const CandidateLink = styled.a`
+  color: var(--default);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 `;

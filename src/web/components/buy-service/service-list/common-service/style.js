@@ -33,12 +33,6 @@ export const ServiceItemTitle = styled.div`
     font-family: Arial;
     font-size: 14px;
     line-height: 21px;
-
-    > a {
-      color: var(--default);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
   }
 `;
 

@@ -11,22 +11,12 @@ import {
   ServiceItemWrapper
 } from './style';
 
-const ServiceItem = ({
-  items,
-  onShowDetail,
-  title,
-  subTitle,
-  showRedirect
-}) => {
+const ServiceItem = ({ items, onShowDetail, title, subTitle }) => {
   return (
     <ServiceItemWrapper>
       <ServiceItemTitle>
         <span className="title">{title}</span>
-        {subTitle && (
-          <span className="sub-title">
-            {subTitle} {showRedirect && showRedirect}
-          </span>
-        )}
+        {subTitle && <div className="sub-title">{subTitle}</div>}
       </ServiceItemTitle>
 
       {items?.map(item => (

@@ -52,7 +52,6 @@ const AddonService = ({
     classified,
     service.service_id
   );
-  console.log('remainingDisplayDays :>> ', remainingDisplayDays);
 
   useEffect(() => {
     if (service.price) {
@@ -141,7 +140,7 @@ const AddonService = ({
       {openBuyDisplay && (
         <BuyDisplayPopup
           onClose={() => setOpenBuyDisplay(false)}
-          displayOptions={serviceSettings.displays[0].prices}
+          displayOptions={serviceSettings.displays?.[0].prices}
           onAddToCart={onAddToCart}
         />
       )}

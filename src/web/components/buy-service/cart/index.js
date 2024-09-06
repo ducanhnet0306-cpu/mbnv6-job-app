@@ -56,7 +56,7 @@ const Cart = ({
       {displayPrice && (
         <DisplayServiceItem
           price={displayPrice}
-          serviceSetting={serviceSettings?.display[0]}
+          serviceSetting={serviceSettings.displays?.[0]}
           onChange={onAddToCart}
           onRemove={onRemoveFromCart}
           classified={classified}

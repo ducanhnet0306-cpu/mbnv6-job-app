@@ -1,6 +1,7 @@
 import DisplayService from './display-service';
 import ServiceItem from './common-service';
-import { ServiceWrapper } from './style';
+import { CandidateLink, ServiceWrapper } from './style';
+import { Resources } from '@/resources';
 
 const ServiceList = ({
   classified,
@@ -10,13 +11,7 @@ const ServiceList = ({
   onRemoveFromCart,
   cart
 }) => {
-  const displayService = serviceSettings?.display[0];
-
-  const redirect = (
-    <a href="/candidates" target="_blank">
-      Xem thêm
-    </a>
-  );
+  const displayService = serviceSettings?.displays?.[0];
 
   return (
     <>
@@ -40,10 +35,18 @@ const ServiceList = ({
 
         <ServiceItem
           title="Tìm thêm hồ sơ khác"
-          subTitle="Hơn 100.000+ hồ sơ Vieclam.net đang sẵn sàng để bạn liên hệ."
+          subTitle={
+            <>
+              <span>
+                Hơn 100.000+ hồ sơ Vieclam.net đang sẵn sàng để bạn liên hệ.
+              </span>{' '}
+              <CandidateLink href={Resources.pages.candidates} target="_blank">
+                Xem thêm
+              </CandidateLink>
+            </>
+          }
           items={serviceSettings?.candidates}
           onShowDetail={onShowDetail}
-          showRedirect={redirect}
         />
       </ServiceWrapper>
     </>
