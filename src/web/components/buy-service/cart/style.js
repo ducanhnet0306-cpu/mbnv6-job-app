@@ -171,7 +171,7 @@ export const DisplayServiceItem = ({
 
         <DisplayDropdown
           style={{ width: '98px', height: '28px' }}
-          options={serviceSetting.prices}
+          options={serviceSetting?.display?.prices}
           value={price}
           onChange={onChange}
         />

@@ -116,10 +116,10 @@ export const CandidateService = ({
   const calculatePrice = quantity => {
     const price = getPrice(quantity);
     if (price) {
-      const amount = quantity * price.amount;
+      const amount = quantity * price.amount_per_unit;
       const discountAmount = (price.discount * amount) / 100;
       const amountPerUnit =
-        price.amount - (price.amount * price.discount) / 100;
+        price.amount_per_unit - (price.amount_per_unit * price.discount) / 100;
       setResult({
         amount,
         discount_amount: discountAmount,
@@ -158,8 +158,6 @@ export const CandidateService = ({
       onClose();
     }
   };
-
-  console.log('result :>> ', result);
 
   const getServiceActive = service => service.quantity === result.quantity;
 

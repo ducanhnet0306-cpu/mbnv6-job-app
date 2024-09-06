@@ -1,21 +1,6 @@
 import query from 'query-string';
 import { method, privateApi, publicApi } from './api';
 import { getCache } from './cache';
-import { Constant } from '@/resources';
-
-const buyService = {
-  id: 123,
-  title: 'Test tin đăng mua dịch vụ', // thông tin tin đăng.
-  datas: [
-    { service_id: Constant.serviceIds.display, quantity: 7 },
-    { service_id: Constant.serviceIds.topads, quantity: 3 },
-    { service_id: Constant.serviceIds.urgent, quantity: 7 }
-  ],
-  is_expired: false,
-  is_staff: true,
-  user_id: 1015,
-  mac: 'abc'
-};
 
 export const classifiedServices = {
   getQuickLinks: p => {
@@ -60,7 +45,5 @@ export const classifiedServices = {
   addTrackingContact: p =>
     privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p),
   getBuyService: p =>
-    //    privateApi(`/listing/v1/jobclassified/${p.id}/buy-service`, method.get),
-
-    new Promise(r => r({ success: true, data: buyService }))
+    privateApi(`/listing/v1/jobclassified/${p.id}/buy-service`, method.get)
 };

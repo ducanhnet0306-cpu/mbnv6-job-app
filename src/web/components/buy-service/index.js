@@ -152,8 +152,8 @@ const BuyService = () => {
     });
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
-      const { displays, addons, candidates } = resp.data;
-      setServices([...displays, ...addons, ...candidates]);
+      const { display, addons, candidates } = resp.data;
+      setServices([...display, ...addons, ...candidates]);
     } else if (resp.error?.message) {
       toast.error(resp.error.message);
     }

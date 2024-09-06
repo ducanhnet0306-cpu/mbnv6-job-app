@@ -28,9 +28,7 @@ const DisplayService = ({
   } = useAppContext();
   const [isCheckDisplay, setIsCheckDisplay] = useState(false);
 
-  const [valueDisplay, setValueDisplay] = useState(
-    config?.prices.find(item => item.id === config?.price.id)
-  );
+  const [valueDisplay, setValueDisplay] = useState(config?.price);
 
   // Thêm cờ is_disabled vào list prices
   const mapOptions = config?.prices?.map(price => {
@@ -47,9 +45,7 @@ const DisplayService = ({
   useEffect(() => {
     // Set default value.
     if (serviceSettings && !valueDisplay) {
-      setValueDisplay(
-        config?.prices?.find(item => item.id === config?.price.id)
-      );
+      setValueDisplay(config?.price);
     }
   }, [serviceSettings]);
 
@@ -137,7 +133,7 @@ const DisplayService = ({
           <OptionsWrapper>
             <DisplayItems
               onChange={onChangeOptionsDisplay}
-              options={mapOptions}
+              options={config?.prices}
               value={valueDisplay}
             />
           </OptionsWrapper>
@@ -146,7 +142,7 @@ const DisplayService = ({
               Số ngày hiển thị còn lại:{' '}
               <b>
                 {
-                  classified?.datas.find(
+                  classified?.datas?.find(
                     i => i.service_id === Constant.serviceIds.display
                   )?.quantity
                 }{' '}

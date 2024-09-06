@@ -10,7 +10,7 @@ const ServiceList = ({
   onRemoveFromCart,
   cart
 }) => {
-  const displayService = serviceSettings?.displays[0];
+  const displayService = serviceSettings?.display[0];
 
   const redirect = (
     <a href="/candidates" target="_blank">
