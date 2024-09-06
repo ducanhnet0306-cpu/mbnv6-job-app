@@ -2,6 +2,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import {
   Buttons,
+  ContentWrapper,
   DetailBlock,
   DetailCompany,
   Divider,
@@ -188,7 +189,7 @@ const ModalPreview = ({ cityConfig, postingConfig, detail, onClose }) => {
   };
 
   const body = (
-    <>
+    <ContentWrapper>
       <JobHeaderWrapper>
         <JobHeaderInfo>
           <DetailCompany>
@@ -323,7 +324,7 @@ const ModalPreview = ({ cityConfig, postingConfig, detail, onClose }) => {
           )}
         </JobBodyMain>
       </JobBodyWrapper>
-    </>
+    </ContentWrapper>
   );
 
   return (

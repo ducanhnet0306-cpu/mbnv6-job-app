@@ -1,6 +1,12 @@
 import { device, size } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
+export const ContentWrapper = styled.div`
+  ${device.down.md`
+    margin-bottom: 76px;
+  `}
+`;
+
 export const JobHeaderWrapper = styled.div`
   display: flex;
   flex-direction: column;
