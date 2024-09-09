@@ -69,7 +69,11 @@ const AddonService = ({
     if (selectedPrice.quantity > remainingDisplayDays) {
       setOpenBuyDisplay(true);
     } else {
-      onAddToCart({ ...selectedPrice, service_id: service.service_id });
+      onAddToCart({
+        ...selectedPrice,
+        service_id: service.service_id,
+        service_type: service.service_type
+      });
       onClose();
     }
   };
