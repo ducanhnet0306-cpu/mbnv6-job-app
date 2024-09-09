@@ -141,11 +141,11 @@ const DisplayService = ({
             <p>
               Số ngày hiển thị còn lại:{' '}
               <b>
-                {
-                  classified?.datas?.find(
-                    i => i.service_id === Constant.serviceIds.display
-                  )?.quantity
-                }{' '}
+                {classified?.datas?.length > 0
+                  ? classified?.datas?.find(
+                      i => i.service_id === Constant.serviceIds.display
+                    )?.quantity
+                  : 0}{' '}
                 ngày
               </b>
             </p>
