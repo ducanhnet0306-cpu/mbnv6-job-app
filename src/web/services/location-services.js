@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { getCache } from './cache';
-import { publicApi } from './api';
+import { method, privateApi, publicApi } from './api';
 import { isBrowser } from '@/utils/common';
 
 export const locationServices = {
@@ -10,5 +10,6 @@ export const locationServices = {
     }
     const url = '/job/v1/cities/config';
     return getCache(url, () => publicApi(url));
-  }
+  },
+  addStreet: p => privateApi(`/listing/v1/streets/add`, method.post, p)
 };

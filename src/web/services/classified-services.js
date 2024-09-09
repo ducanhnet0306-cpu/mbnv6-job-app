@@ -45,5 +45,14 @@ export const classifiedServices = {
   addTrackingContact: p =>
     privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p),
   getBuyService: p =>
-    privateApi(`/listing/v1/jobclassified/${p.id}/buy-service`, method.get)
+    privateApi(`/listing/v1/jobclassified/${p.id}/buy-service`, method.get),
+  putClassified: p =>
+    privateApi(`/listing/v1/classifieds/${p.id}`, method.put, p),
+  postClassified: (p, user_id) =>
+    privateApi(
+      `/listing/v1/classifieds${user_id ? `?user_id=${user_id}` : ''}`,
+      method.post,
+      p
+    ),
+  getEdit: p => privateApi(`/listing/v1/classifieds/${p.id}/edit`)
 };

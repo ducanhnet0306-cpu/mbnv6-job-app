@@ -458,6 +458,7 @@ const RenderExpand = ({
   trackingUpJob
 }) => {
   const ref = useRef();
+  const router = useRouter();
 
   useOnClickOutside(ref, () => {
     if (expand) {

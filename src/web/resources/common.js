@@ -9,7 +9,7 @@ export const Resources = {
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
   icon: {
     logo: staticUrl + '/logo/vieclam.svg',
-    logoFooter: staticUrl + '/logo/vieclam-footer.svg',
+    logoFooter: staticUrl + '/logo/vieclam.svg',
     staticUrl: staticUrl
   },
   images: {
@@ -42,7 +42,10 @@ export const Resources = {
     employer: '/employer',
     manageListing: '/dashboard/manage-listing',
     promo: '/promo',
-    buyService: '/mua-dich-vu'
+    buyService: '/mua-dich-vu',
+    addPhone: '/dashboard/profile/phones/add',
+    postingFlow: '/dang-tin',
+    contact: ''
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
@@ -65,5 +68,10 @@ export const Resources = {
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,
     ZALO_OAID: process.env.NEXT_PUBLIC_ZALO_OAID
+  },
+  auth: {
+    login: 'Đăng nhập',
+    authorize: 'Bạn cần đăng nhập!',
+    forbidden: 'Bạn không thể thực hiện thao tác này!'
   }
 };

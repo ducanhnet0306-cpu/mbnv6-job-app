@@ -130,7 +130,7 @@ export const ButtonEdit = styled(ButtonRemove)`
     content: '';
     width: 14px;
     height: 14px;
-    background: url('/icons/edit-icon.svg') no-repeat center;
+    background: url('') no-repeat center;
     background-size: 14px;
     position: absolute;
     right: 8px;
