@@ -208,6 +208,11 @@ const BusinessContent = props => {
 
   //lưu ở local store
   useEffect(() => {
+    console.log(
+      'record[Constant.posting.business_name] >>',
+      record[Constant.posting.business_name]
+    );
+
     if (!!record[Constant.posting.business_name] && !self.has_business) {
       setValue(fieldName.name, record[Constant.posting.business_name]);
     }
