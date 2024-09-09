@@ -14,7 +14,6 @@ import Meta from '../seo/meta';
 import { Constant, Resources } from '@/resources';
 import { bannerServices, categoryServices } from '@/services';
 import Slider from 'react-slick';
-import Link from 'next/link';
 import SlickStyle from '@/styles/slick';
 import { useAppContext } from '@/context';
 
@@ -25,7 +24,7 @@ const defaultParams = {
   service_id: 0,
   service_ids: [],
   subcategory_id: Constant.catId,
-  site_id: 3,
+  site_id: Constant.siteId,
   keyword: ''
 };
 
