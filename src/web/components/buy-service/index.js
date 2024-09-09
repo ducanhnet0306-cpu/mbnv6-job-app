@@ -18,13 +18,15 @@ import Payment from './payment';
 import {
   classifiedServices,
   couponServices,
-  serviceServices
+  serviceServices,
+  userServices
 } from '@/services';
 import { toast } from 'react-toastify';
 import PopupCoupon from './common/popup-coupon';
 import Cart from './cart';
 import ConfirmExitPopup from './confirm-exit-popup';
 import ExpiredServicePopup from './expired-service-popup';
+import { userAction } from '@/context/actions/user-action';
 
 const defaultCart = {
   // Giá gốc chưa khuyến mãi.
@@ -49,7 +51,8 @@ const BuyService = () => {
     state: {
       common: { isMobile },
       user: { self }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const [classified, setClassified] = useState({});
@@ -152,8 +155,8 @@ const BuyService = () => {
     });
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
-      const { display, addons, candidates } = resp.data;
-      setServices([...display, ...addons, ...candidates]);
+      const { displays, addons, candidates } = resp.data;
+      setServices([...displays, ...addons, ...candidates]);
     } else if (resp.error?.message) {
       toast.error(resp.error.message);
     }
@@ -279,6 +282,16 @@ const BuyService = () => {
     return body;
   };
 
+  const getAccount = async () => {
+    const account = await userServices.getAccount();
+    if (account.success) {
+      dispatch({
+        type: userAction.SET_ACCOUNT,
+        payload: { account: account.data }
+      });
+    }
+  };
+
   const onPayment = async () => {
     setLoadingPayment(true);
 
@@ -286,7 +299,11 @@ const BuyService = () => {
 
     const resp = await serviceServices.buyService(body);
     if (resp.success) {
+      console.log('resp', resp);
+
       if (resp.data?.is_paid) {
+        console.log('ninh');
+        getAccount();
         setBuySuccess(true);
         setInvoiceId(resp.data.id);
         setCart(defaultCart);
