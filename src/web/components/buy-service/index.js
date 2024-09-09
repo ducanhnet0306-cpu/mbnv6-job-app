@@ -164,7 +164,9 @@ const BuyService = () => {
   };
 
   const getCoupons = async () => {
-    const resp = await couponServices.getMyCoupons({});
+    const resp = await couponServices.getMyCoupons({
+      site_id: Constant.siteId
+    });
     if (resp.success) {
       setCoupons(resp.data || []);
     }
