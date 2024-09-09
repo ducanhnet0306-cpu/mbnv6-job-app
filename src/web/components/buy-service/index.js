@@ -299,10 +299,7 @@ const BuyService = () => {
 
     const resp = await serviceServices.buyService(body);
     if (resp.success) {
-      console.log('resp', resp);
-
       if (resp.data?.is_paid) {
-        console.log('ninh');
         getAccount();
         setBuySuccess(true);
         setInvoiceId(resp.data.id);
