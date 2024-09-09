@@ -20,7 +20,8 @@ import {
   NoteService,
   DetailBodyMain,
   ParameterIcon,
-  WarningContainer
+  WarningContainer,
+  BodyWrapper
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -203,7 +204,7 @@ export const ModalDetail = ({
   };
 
   const renderDetail = () => (
-    <>
+    <BodyWrapper isButtonFixed={scrollOver}>
       <CloseButton type="button" onClick={onClose}>
         <img src="/icons/x-button-gray.svg" alt="" />
       </CloseButton>
@@ -456,11 +457,11 @@ export const ModalDetail = ({
       </CreatorWrapper>
 
       {detail.seo_meta?.footer && (
-        <WarningContainer isButtonFixed={scrollOver}>
+        <WarningContainer>
           <PostDetailWarning data={detail.seo_meta.footer} />
         </WarningContainer>
       )}
-    </>
+    </BodyWrapper>
   );
 
   const renderLoading = () => (

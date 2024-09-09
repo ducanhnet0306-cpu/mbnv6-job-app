@@ -3,6 +3,7 @@ import { Resources } from '@/resources';
 import {
   copyToClipboard,
   formatDate,
+  getCandidateCoverLetter,
   getCandidateStatus,
   numberWithDots,
   readSalary,
@@ -439,10 +440,6 @@ export const LeftColumn = ({
 
   const candidateStatus = getCandidateStatus(detail.is_ready);
 
-  const name = detail?.full_name?.trim().split(' ');
-  //Lấy chữ cuối của Tên (name.length - 1)
-  const firstLetter = name?.[name.length - 1].charAt(0);
-
   const onCopy = (value, toastMsg) => {
     copyToClipboard(value);
     toast.info(toastMsg);
@@ -457,7 +454,7 @@ export const LeftColumn = ({
               <img className="avatar" src={detail.avatar} alt="avatar" />
             ) : (
               <AvatarBackground bgColor={bgColor}>
-                <span>{firstLetter?.toUpperCase()}</span>
+                <span>{getCandidateCoverLetter(detail?.full_name)}</span>
               </AvatarBackground>
             )}
 

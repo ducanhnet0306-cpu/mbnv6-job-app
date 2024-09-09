@@ -21,13 +21,15 @@ import {
 } from '../style';
 import NoData from '../no-data';
 import Link from 'next/link';
-import { getCandidatesLocation, getCoverBackgroundColor } from '@/utils/common';
+import {
+  getCandidateCoverLetter,
+  getCandidatesLocation,
+  getCoverBackgroundColor
+} from '@/utils/common';
 import { LineHR } from '@/components/common';
 import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
 
 const MobileItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
@@ -41,7 +43,7 @@ const MobileItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 

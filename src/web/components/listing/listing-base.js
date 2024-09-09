@@ -106,7 +106,7 @@ const ListingBase = props => {
     }
     return props.classified;
   });
-  const [specialList, setSpecialList] = useState(specials);
+  const [specialList, setSpecialList] = useState(specials || []);
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);

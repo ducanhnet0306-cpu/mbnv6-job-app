@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import {
   BackDrop,
   ButtonClose,
@@ -7,7 +6,6 @@ import {
   ShareMethodList,
   ShareMethodWrapper
 } from './style';
-import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import Script from 'next/script';
@@ -20,14 +18,6 @@ export const ContentPopup = ({ show, setActive, setShowCopyAlert, detail }) => {
     }
   } = useAppContext();
   const urlToShare = `${Resources.url.rootUrl}${detail?.url}`;
-
-  const shareListRef = useRef(null);
-
-  useOnClickOutside(shareListRef, () => {
-    if (show) {
-      setActive(false);
-    }
-  });
 
   const onShareFacebook = () => {
     const url = `https://www.facebook.com/sharer.php?u=${urlToShare}`;
@@ -70,7 +60,7 @@ export const ContentPopup = ({ show, setActive, setShowCopyAlert, detail }) => {
 
       <BackDrop className={getBackdropClass()} />
 
-      <ShareMethodWrapper ref={shareListRef} show={show}>
+      <ShareMethodWrapper show={show}>
         <ShareMethodHeader>
           <div />
           <h3>Chia sẻ</h3>

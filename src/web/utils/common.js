@@ -96,6 +96,8 @@ export const numberWithDots = x => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 
+export const toVND = number => `${numberWithDots(number)}đ`;
+
 export const getListingCover = (item, categoryConfig = {}) => {
   let imgSrc;
   let position = null;
@@ -574,3 +576,25 @@ export const getErrorsInputGroup = (errorsObject, itemValues) => {
 };
 
 export const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
+export const compareArr = (arrA, arrB) => {
+  if (arrA.length !== arrB.length) return false;
+  else {
+    // Comparing each element of your array
+    for (var i = 0; i < arrA.length; i++) {
+      if (arrA[i] !== arrB[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+};
+
+export const getCandidateCoverLetter = (full_name = '') => {
+  if (full_name) {
+    const name = full_name.trim().split(' ');
+    const firstLetter = name[name.length - 1].charAt(0);
+    return removeAccents(firstLetter).toUpperCase();
+  }
+
+  return '';
+};

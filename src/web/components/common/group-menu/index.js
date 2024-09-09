@@ -8,7 +8,8 @@ const GroupMenu = ({
   isOpenNewTab = false,
   authorized,
   authType,
-  isSidebar = false
+  isSidebar = false,
+  config
 }) => {
   return (
     <GroupMenuWrapper>
@@ -26,6 +27,7 @@ const GroupMenu = ({
           authorized={authorized}
           authType={authType}
           isSidebar={isSidebar}
+          config={config}
         />
       ))}
     </GroupMenuWrapper>

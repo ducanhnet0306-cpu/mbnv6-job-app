@@ -118,7 +118,7 @@ const PriceItemWrapper = styled.div`
   }
 `;
 
-const PriceItem = ({ item, active, onSelect }) => (
+export const PriceItem = ({ item, active, onSelect }) => (
   <PriceItemWrapper
     active={active}
     onClick={() => onSelect(item.quantity_from)}
@@ -403,6 +403,7 @@ export const BuyViewModal = ({
       service =>
         service.quantity_from <= quantity && quantity <= service.quantity_to
     );
+    console.log('service :>> ', service);
     if (service) {
       const totalPrice = quantity * service.final_amount;
       setResult({ totalPrice, price: service.final_amount });
@@ -560,7 +561,7 @@ export const BuyViewModal = ({
         open
         onClose={onClose}
         scrollBody={false}
-        type={PopupType.pinBottomCustom}
+        type={PopupType.pinBottom70Percent}
         headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
         height={!paymentSuccess && '508px'}
