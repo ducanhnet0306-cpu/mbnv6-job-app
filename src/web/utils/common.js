@@ -574,3 +574,16 @@ export const getErrorsInputGroup = (errorsObject, itemValues) => {
 };
 
 export const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
+
+export const compareArr = (arrA, arrB) => {
+  if (arrA.length !== arrB.length) return false;
+  else {
+    // Comparing each element of your array
+    for (var i = 0; i < arrA.length; i++) {
+      if (arrA[i] !== arrB[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+};

@@ -37,6 +37,10 @@ export const DetailCompany = styled.div`
   }
 `;
 
+export const BodyWrapper = styled.div`
+  padding-bottom: ${props => (props.isButtonFixed ? '88px' : '12px')};
+`;
+
 export const CloseButton = styled.button`
   position: sticky;
   top: 14px;
@@ -426,5 +430,4 @@ export const CreatorWrapper = styled.div`
 
 export const WarningContainer = styled.div`
   margin: 16px 10px;
-  padding-bottom: ${props => (props.isButtonFixed ? '88px' : '12px')};
 `;

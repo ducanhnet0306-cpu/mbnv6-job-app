@@ -109,6 +109,9 @@ function userReducer(state = userInitialState, action) {
     case userAction.SET_LOYALTY:
       return { ...state, loyalty: payload.loyalty };
 
+    case userAction.SET_LOGIN_INFO:
+      return { ...state, loginInfo: payload.loginInfo };
+
     default:
       return state;
   }

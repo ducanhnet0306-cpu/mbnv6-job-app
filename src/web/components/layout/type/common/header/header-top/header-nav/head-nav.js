@@ -119,6 +119,7 @@ const TopbarUser = ({
                 authorized={authorized}
                 authType={authType}
                 isOpenNewTab={true}
+                config={config}
               />
 
               <GroupMenu
@@ -127,6 +128,7 @@ const TopbarUser = ({
                 authorized={authorized}
                 authType={authType}
                 isOpenNewTab={true}
+                config={config}
               />
             </div>
           )}

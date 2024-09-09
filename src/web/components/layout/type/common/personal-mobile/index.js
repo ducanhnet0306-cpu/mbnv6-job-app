@@ -77,6 +77,7 @@ const PersonalMobile = ({
             authorized={authorized}
             authType={authType}
             isOpenNewTab={true}
+            config={config}
           />
 
           <GroupMenu
@@ -85,6 +86,7 @@ const PersonalMobile = ({
             authorized={authorized}
             authType={authType}
             isOpenNewTab={true}
+            config={config}
           />
         </>
       )}

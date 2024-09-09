@@ -297,7 +297,7 @@ export const ModalPassword = ({ onClose }) => {
             </Button>
 
             {step.name === STEPS.success.name && (
-              <Link href={Resources.mbnPages.addPost} target="_blank">
+              <Link href={Resources.pages.postingFlow} target="_blank">
                 <Button variant={ButtonVariant.ghost}>
                   Đăng tin ngay với mã thưởng
                 </Button>

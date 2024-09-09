@@ -450,6 +450,7 @@ const RenderExpand = ({
   trackingUpJob
 }) => {
   const ref = useRef();
+  const router = useRouter();
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -460,7 +461,7 @@ const RenderExpand = ({
   const handleClickButton = item => {
     switch (item.code) {
       case keyCode.edit:
-        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
         break;
 
       case keyCode.hide:
@@ -666,7 +667,7 @@ const RenderExpandMobile = ({
   const handleClickButton = item => {
     switch (item.code) {
       case keyCode.edit:
-        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
         break;
 
       case keyCode.hide:

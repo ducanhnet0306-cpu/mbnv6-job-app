@@ -36,7 +36,8 @@ export const Constant = {
     hiddenConfirmDeleteInboxModal: 'hidden_confirm_delete_inboxes',
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
     logoutMessage: 'logoutMessage',
-    mbn_cid: 'mbn_cid'
+    mbn_cid: 'mbn_cid',
+    posting: 'posting_classified'
   },
   pagination: {
     dots: '...',
@@ -59,7 +60,12 @@ export const Constant = {
       district: 'district_id',
       project: 'project_id',
       sort: 'sort',
-      salary: 'salary'
+      salary: 'salary',
+      ward: 'ward_id',
+      street: 'street_id',
+      category_id: 'category_id',
+      subcategory_id: 'subcategory_id',
+      property_type: 'property_type'
     },
     code: {
       city: 'city',
@@ -91,7 +97,10 @@ export const Constant = {
       int: 'int',
       decima: 'decimal'
     },
-    full_name: 'full_name'
+    full_name: 'full_name',
+    job_business_type: 'job_business_type',
+    business_name: 'business_name',
+    business_image: 'business_image'
   },
   input_type: {
     select: 'select',
@@ -164,6 +173,13 @@ export const Constant = {
       latest: 'Việc làm mới nhất',
       similar: 'Việc làm tương tự',
       listing: 'Việc làm đang tuyển'
+    },
+    user_type: {
+      1: 'Cơ bản',
+      2: 'Đồng',
+      3: 'Bạc',
+      4: 'Vàng',
+      9: 'Đại lý'
     }
   },
   syscodes: {
@@ -216,5 +232,24 @@ export const Constant = {
     old: 'old_cv',
     // for create-jobseeker
     old_for_create: 'old_for_create'
-  }
+  },
+  posting_categories: {
+    find_job: 101,
+    // Viêc làm
+    category_id: 2,
+    // Việc tìm người
+    subcategory_id: 3
+  },
+  job_business_type: {
+    business: {
+      name: 'Doanh nghiệp',
+      code: 799
+    },
+    personal: {
+      name: 'Cá nhân',
+      code: 798
+    }
+  },
+  default_category_list: ['category_id', 'subcategory_id', 'property_type'],
+  source_id: 3
 };
