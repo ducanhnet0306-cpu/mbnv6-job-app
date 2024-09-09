@@ -195,7 +195,7 @@ const ModalBusiness = props => {
         onClose={handleClose}
         width="480px"
         height={isMobile ? '656px' : '680px'}
-        type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+        type={isMobile ? PopupType.pinBottom70Percent : PopupType.center}
         headerConfig={{ title: 'Xác thực thông tin' }}
         scrollBody={false}
         body={

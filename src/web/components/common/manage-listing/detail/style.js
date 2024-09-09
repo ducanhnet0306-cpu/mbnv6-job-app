@@ -2,6 +2,7 @@ import { Badge } from '@/components/dashboard/candidates/style';
 import { GoodCandidateBadge } from '@/components/dashboard/candidates/views/style';
 import { device } from '@/styles/break-points';
 import {
+  getCandidateCoverLetter,
   getCandidatesLocation,
   getCoverBackgroundColor,
   numberWithDots,
@@ -675,8 +676,6 @@ export const CandidatesListMobile = ({
   setIsOpenPopup,
   setCandidateId
 }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   const getJobNames = (job_types = []) =>
@@ -711,7 +710,7 @@ export const CandidatesListMobile = ({
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 
@@ -744,11 +743,12 @@ export const CandidatesListMobile = ({
       <StatusCandidates
         bgr={status.find(e => e.id === item.status_id)?.bgr}
         onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
+        ref={ref}
       >
         <StatusItem item={status.find(e => e.id === item.status_id)} />
 
         {isOpenStatusOptions && (
-          <StatusListWrapper ref={ref}>
+          <StatusListWrapper>
             {statusArray.map((status, index) => (
               <Fragment key={status.id}>
                 <StatusList
@@ -776,8 +776,6 @@ export const CandidatesListPC = ({
   setIsOpenPopup,
   setCandidateId
 }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   const getJobNames = (job_types = []) =>
@@ -812,7 +810,7 @@ export const CandidatesListPC = ({
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 
@@ -857,7 +855,7 @@ export const CandidatesListPC = ({
         )}
       </ContractWrapper>
 
-      <StatusWrapper>
+      <StatusWrapper ref={ref}>
         <StatusCandidates
           bgr={status.find(e => e.id === item.status_id)?.bgr}
           onClick={() => handleOpenOptions(setIsOpenStatusOptions)}
@@ -866,7 +864,7 @@ export const CandidatesListPC = ({
         </StatusCandidates>
 
         {isOpenStatusOptions && (
-          <StatusListWrapper ref={ref}>
+          <StatusListWrapper>
             {statusArray.map((status, index) => (
               <Fragment key={status.id}>
                 <StatusList
@@ -895,8 +893,6 @@ export const CandidatesSuggestionItem = ({
   heart,
   setCandidateSelected
 }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name?.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   const getJobNames = (job_types = []) =>
@@ -919,7 +915,7 @@ export const CandidatesSuggestionItem = ({
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor} mobile={isMobile}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 

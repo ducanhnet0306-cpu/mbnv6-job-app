@@ -1,4 +1,3 @@
-import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { bodyOverflow } from '@/utils/common';
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
@@ -21,7 +20,7 @@ export const PopupType = {
   pinBottom: 'pin_bottom',
   center: 'center',
   subModal: 'sub_modal',
-  pinBottomCustom: 'pin_bottom_custom'
+  pinBottom70Percent: 'pin_bottom_70_percent'
 };
 
 /**
@@ -36,12 +35,14 @@ const Popup = ({
   isSubModal,
   body,
   footer,
+  footerStyle,
   type,
   width,
   height,
   zIndex,
   onScrollBody,
-  scrollConfig
+  scrollConfig,
+  pinMarginTop
 }) => {
   const {
     state: {
@@ -66,14 +67,7 @@ const Popup = ({
     }
   }, [scrollConfig, open]);
 
-  useOnClickOutside(ref, () => {
-    if (closeWhenClickOutside && open) {
-      onClose();
-    }
-  });
-
   const getBackdropClass = () => (open ? 'open' : '');
-  const getWrapperClass = () => (open ? 'open' : '');
   const getDialogClass = () => {
     let className = '';
     if (scrollBody) className += ' dialog-scrollable';
@@ -95,8 +89,8 @@ const Popup = ({
         className += ' dialog-pin-bottom';
         break;
 
-      case PopupType.pinBottomCustom:
-        className += ' dialog-pin-bottom-custom';
+      case PopupType.pinBottom70Percent:
+        className += ' dialog-pin-bottom-70-percent';
         break;
     }
 
@@ -124,56 +118,54 @@ const Popup = ({
   };
 
   return (
-    <>
+    <ModalWrapper zIndex={zIndex} isSubModal={isSubModal} open={open}>
       <ModalBackDrop
         className={getBackdropClass()}
-        isSubModal={isSubModal}
-        zIndex={zIndex}
+        onClick={() => {
+          if (closeWhenClickOutside) {
+            onClose();
+          }
+        }}
       />
 
-      <ModalWrapper
-        isSubModal={isSubModal}
-        className={getWrapperClass()}
-        role="dialog"
-        aria-modal="true"
-        zIndex={zIndex}
+      <ModalDialog
+        ref={ref}
+        className={getDialogClass()}
+        height={height}
+        width={width}
+        marginTop={type === PopupType.pinBottom ? pinMarginTop : null}
       >
-        <ModalDialog
-          ref={ref}
-          className={getDialogClass()}
-          height={height}
-          width={width}
-        >
-          <ModalContent className="modal-content" height={height}>
-            {headerConfig && (
-              <ModalHeader>
-                {headerConfig.hasBack ? (
-                  <BackIcon onClick={onBack} />
-                ) : (
-                  <TransparentIcon />
-                )}
-                <h2 className="modal-title">{headerConfig.title}</h2>
-                {headerConfig.hasClose === false ? (
-                  <TransparentIcon />
-                ) : (
-                  <CloseIcon onClick={onClose} />
-                )}
-              </ModalHeader>
-            )}
-            <ModalBody
-              ref={bodyRef}
-              className={getBodyClass()}
-              onScroll={onScrollBody}
-            >
-              {body}
-            </ModalBody>
-            {footer && (
-              <ModalFooter className="modal-footer">{footer}</ModalFooter>
-            )}
-          </ModalContent>
-        </ModalDialog>
-      </ModalWrapper>
-    </>
+        <ModalContent className="modal-content" height={height}>
+          {headerConfig && (
+            <ModalHeader>
+              {headerConfig.hasBack ? (
+                <BackIcon onClick={onBack} />
+              ) : (
+                <TransparentIcon />
+              )}
+              <h2 className="modal-title">{headerConfig.title}</h2>
+              {headerConfig.hasClose === false ? (
+                <TransparentIcon />
+              ) : (
+                <CloseIcon onClick={onClose} />
+              )}
+            </ModalHeader>
+          )}
+          <ModalBody
+            ref={bodyRef}
+            className={getBodyClass()}
+            onScroll={onScrollBody}
+          >
+            {body}
+          </ModalBody>
+          {footer && (
+            <ModalFooter style={footerStyle} className="modal-footer">
+              {footer}
+            </ModalFooter>
+          )}
+        </ModalContent>
+      </ModalDialog>
+    </ModalWrapper>
   );
 };
 
@@ -210,7 +202,12 @@ Popup.propTypes = {
   scrollConfig: PropTypes.shape({
     scrollable: PropTypes.bool,
     offset: PropTypes.number
-  })
+  }),
+  /** Giá trị margin-top của popup content khi popup là `pin_bottom`.
+   * Chỉ hoạt động khi `type === pin_bottom`. Ví dụ: `100px` */
+  pinMarginTop: PropTypes.string,
+  /** footerStyle. */
+  footerStyle: PropTypes.object
 };
 
 Popup.defaultProps = {
@@ -222,7 +219,8 @@ Popup.defaultProps = {
   width: '522px',
   height: '',
   onScrollBody: () => void 0,
-  scrollConfig: { scrollable: false }
+  scrollConfig: { scrollable: false },
+  footerStyle: null
 };
 
 export default Popup;

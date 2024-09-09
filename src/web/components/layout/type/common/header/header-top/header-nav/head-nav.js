@@ -62,20 +62,15 @@ const TopbarUser = ({
   if (authorized) {
     const avatar = self.image_url || Resources.images.defaultAvatar;
     return (
-      <DropdownWrapper>
+      <DropdownWrapper ref={ref}>
         <UserMenuItem onClick={() => setShowMenu(!showMenu)}>
           <span className="avatar">
             <img src={avatar} alt="avatar" />
           </span>
-          <img
-            src="/icons/chevron-down.svg"
-            width="20px"
-            height="20px"
-            alt=""
-          />
+          <img src="/icons/chevron-down.svg" width={20} height={20} alt="" />
         </UserMenuItem>
 
-        <UserMenuWrapper ref={ref} show={showMenu}>
+        <UserMenuWrapper show={showMenu}>
           <TabWrapper>
             <TabItem
               tabIndex="0"

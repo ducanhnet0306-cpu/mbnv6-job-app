@@ -51,6 +51,7 @@ const StyledButton = styled.button`
   width: 100%;
   border: 1px solid var(--cement-light);
   box-sizing: border-box;
+  white-space: nowrap;
 
   ${props => {
     switch (props.desktopSize) {
@@ -184,9 +185,9 @@ const SolidGreenButton = styled(StyledButton)`
 
   &:disabled {
     border: none;
-    background-color: #48b977;
+    color: #00000026;
+    background-color: #0000001f;
     cursor: not-allowed;
-    opacity: 0.5;
   }
 `;
 
@@ -231,9 +232,39 @@ const RoundedButton = styled(StyledButton)`
   width: 40px !important;
 `;
 
-const BlueRounededButton = styled(RoundedButton)`
+const BlueRoundedButton = styled(RoundedButton)`
   border-color: var(--default);
   background-color: #fff;
+`;
+
+const SolidDarkerButton = styled(StyledButton)`
+  background-color: #02296a;
+  color: #fff;
+  &:disabled {
+    background-color: var(--cement-lighter) !important;
+    border: none;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
+`;
+
+const OutlineDarkerButton = styled(StyledButton)`
+  background-color: var(--state-white);
+  color: #02296a;
+  border: solid 1px #02296a;
+  &:hover {
+    background-color: var(--cement-lightest);
+  }
+  &:disabled {
+    background-color: var(--cement-lighter) !important;
+    border: none;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
 `;
 
 export const ButtonVariant = {
@@ -246,7 +277,9 @@ export const ButtonVariant = {
   ghostBlueColor: 'ghostBlueColor',
   outlineGray: 'outlineGray',
   rounded: 'rounded',
-  blueRounded: 'blueRouned'
+  blueRounded: 'blueRounded',
+  solidDarker: 'solidDarker',
+  outlineDarker: 'outlineDarker'
 };
 
 const Buttons = {
@@ -259,7 +292,9 @@ const Buttons = {
   [ButtonVariant.ghostBlueColor]: GhostButtonBlueColor,
   [ButtonVariant.outlineGray]: OutlineGrayButton,
   [ButtonVariant.rounded]: RoundedButton,
-  [ButtonVariant.blueRounded]: BlueRounededButton
+  [ButtonVariant.blueRounded]: BlueRoundedButton,
+  [ButtonVariant.solidDarker]: SolidDarkerButton,
+  [ButtonVariant.outlineDarker]: OutlineDarkerButton
 };
 
 export const Button = props => {

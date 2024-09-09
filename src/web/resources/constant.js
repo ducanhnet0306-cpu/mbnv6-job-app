@@ -233,6 +233,30 @@ export const Constant = {
     // for create-jobseeker
     old_for_create: 'old_for_create'
   },
+  serviceIds: {
+    buyCandidate: 7001,
+    display: 7004,
+    topads: 7016,
+    urgent: 7008
+  },
+  sourceId: {
+    mbn: 0,
+    vln: 3
+  },
+  manage_listing: {
+    keyCode: {
+      upFree: 'up_free_now',
+      upBuy: 'up_buy',
+      upHistory: 'up_history',
+      upNow: 'up_now',
+      hide: 'hide',
+      show: 'show',
+      edit: 'edit',
+      service: 'service',
+      extend: 'extend',
+      manage: 'manage'
+    }
+  },
   posting_categories: {
     find_job: 101,
     // Viêc làm
@@ -250,6 +274,5 @@ export const Constant = {
       code: 798
     }
   },
-  default_category_list: ['category_id', 'subcategory_id', 'property_type'],
-  source_id: 3
+  default_category_list: ['category_id', 'subcategory_id', 'property_type']
 };

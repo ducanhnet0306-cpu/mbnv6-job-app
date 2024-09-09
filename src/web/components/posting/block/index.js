@@ -187,7 +187,7 @@ const BlockPosting = props => {
   const submitWithData = async () => {
     let recordTemp = {
       ...record,
-      source_id: Constant.source_id
+      source_id: Constant.sourceId.vln
     };
 
     // xóa thông tin Doanh nghiệp

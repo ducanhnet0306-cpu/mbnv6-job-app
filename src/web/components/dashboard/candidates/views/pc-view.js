@@ -20,12 +20,14 @@ import {
   CandidatesWrapper,
   GoodCandidateBadge
 } from './style';
-import { getCandidatesLocation, getCoverBackgroundColor } from '@/utils/common';
+import {
+  getCandidateCoverLetter,
+  getCandidatesLocation,
+  getCoverBackgroundColor
+} from '@/utils/common';
 import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
 
 const PCItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
@@ -36,7 +38,7 @@ const PCItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
 

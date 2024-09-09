@@ -157,7 +157,7 @@ export const ModalConfirmInfo = ({
       <Popup
         open={openExitInfo}
         onClose={onClose}
-        type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+        type={isMobile ? PopupType.pinBottom70Percent : PopupType.center}
         height={isMobile ? '480px' : 'auto'}
         width={'360px'}
         closeWhenClickOutside={false}

@@ -25,6 +25,7 @@ import { Badge, FullName, ImageWrapper, RenderDate } from '../style';
 import {
   copyToClipboard,
   formatDate,
+  getCandidateCoverLetter,
   getCandidateLocationDetail,
   getCandidatesLocation,
   getCoverBackgroundColor,
@@ -210,8 +211,6 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     }
   };
 
-  const name = candidateDetail?.jobseeker?.full_name?.trim().split(' ');
-  const firstLetter = name?.[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(candidateDetail?.jobseeker?.user_id);
 
   let benefits = [];
@@ -244,7 +243,11 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               />
             ) : (
               <AvatarBackground bgColor={bgColor}>
-                <span>{firstLetter?.toUpperCase()}</span>
+                <span>
+                  {getCandidateCoverLetter(
+                    candidateDetail.jobseeker?.full_name
+                  )}
+                </span>
               </AvatarBackground>
             )}
 

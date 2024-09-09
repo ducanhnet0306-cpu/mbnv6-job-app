@@ -14,7 +14,7 @@ export const classifiedServices = {
     return getCache(url, () => publicApi(url));
   },
   getSpecials: p => {
-    const url = `/listing/v1/classifieds/special?site_id=3&${query.stringify(
+    const url = `/listing/v1/jobclassifieds/topads?site_id=3&${query.stringify(
       p
     )}`;
     return getCache(url, () => publicApi(url));
@@ -44,6 +44,8 @@ export const classifiedServices = {
     privateApi(`/listing/v1/classifieds/tracking-impression`, method.post, p),
   addTrackingContact: p =>
     privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p),
+  getBuyService: p =>
+    privateApi(`/listing/v1/jobclassified/${p.id}/buy-service`, method.get),
   putClassified: p =>
     privateApi(`/listing/v1/classifieds/${p.id}`, method.put, p),
   postClassified: (p, user_id) =>
