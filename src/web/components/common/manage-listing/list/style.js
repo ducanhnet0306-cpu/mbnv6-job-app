@@ -469,7 +469,7 @@ const RenderExpand = ({
   const handleClickButton = item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit:
-        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        window.open(`${Resources.pages.postingFlow}#id=${classified.id}`);
         break;
 
       case Constant.manage_listing.keyCode.hide:
