@@ -29,7 +29,7 @@ export const WrapperItem = styled.div`
     > div {
       &:last-of-type {
         border-radius: 8px 8px 0px 0px;
-        box-shadow: 0px -3px 12px rgba(0, 0, 0, 0.08);
+
         ${device.down.lg`
           box-shadow: none;
           border-radius: 0px;
@@ -44,7 +44,8 @@ export const WrapperItem = styled.div`
       }
     }
     ${device.down.lg`
-  gap: 8px;
+      gap: 8px;
+      box-shadow: 0px -3px 12px rgba(0, 0, 0, 0.08);
   `}
   }
   ${device.down.lg`
@@ -60,7 +61,6 @@ export const BlockFooter = styled.div`
   height: 96px;
   padding: 24px 32px;
   background-color: #fff;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
   border-radius: 0px 0px 8px 8px;
   border-top: 1px solid #ebebf0;
   > button {
@@ -77,5 +77,6 @@ export const BlockFooter = styled.div`
         margin: 0;
         padding: 12px 16px 16px 16px;
         gap: 5px;
+        border-top: 2px solid #ebebf0;
   `}
 `;
