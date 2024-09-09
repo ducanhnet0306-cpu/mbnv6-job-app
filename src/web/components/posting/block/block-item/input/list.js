@@ -27,7 +27,8 @@ export const ListInput = props => {
     modalLoading,
     setModalLoading,
     clearErrors,
-    isEdit
+    isEdit,
+    actionSaveLocalStore
   } = props;
 
   const [active, setActive] = useState(false);
@@ -58,6 +59,9 @@ export const ListInput = props => {
       } else {
         let newLabel = data.find(item => item.id == id);
         setLabel(newLabel?.name);
+      }
+      if (actionSaveLocalStore) {
+        actionSaveLocalStore();
       }
     } else {
       setLabel('');
