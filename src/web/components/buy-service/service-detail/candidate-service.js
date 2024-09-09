@@ -153,7 +153,8 @@ export const CandidateService = ({
       onAddToCart({
         ...price,
         ...result,
-        service_id: service.service_id
+        service_id: service.service_id,
+        service_type: service.service_type
       });
       onClose();
     }

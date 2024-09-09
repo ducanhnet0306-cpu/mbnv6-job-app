@@ -30,17 +30,6 @@ const DisplayService = ({
 
   const [valueDisplay, setValueDisplay] = useState(config?.price);
 
-  // Thêm cờ is_disabled vào list prices
-  const mapOptions = config?.prices?.map(price => {
-    const disabled =
-      price.is_free && price.used >= price.max_limit ? true : false;
-
-    return {
-      ...price,
-      is_disabled: disabled
-    };
-  });
-
   //--------------------------Effects--------------------------
   useEffect(() => {
     // Set default value.
@@ -79,11 +68,23 @@ const DisplayService = ({
   //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
+    // Lấy service type theo cờ is_free
+    let serviceType = '';
+    if (item.is_free) {
+      serviceType = 'free';
+    } else {
+      serviceType = 'display';
+    }
+
     if (!classified?.is_expired) {
       setIsCheckDisplay(true);
     }
 
-    onAddToCart({ ...item, service_id: config?.service_id });
+    onAddToCart({
+      ...item,
+      service_id: config?.service_id,
+      service_type: serviceType
+    });
   };
 
   const onChangeCheck = () => {
@@ -95,7 +96,18 @@ const DisplayService = ({
       } else {
         setIsCheckDisplay(true);
         setValueDisplay(config?.price);
-        onAddToCart({ ...config?.price, service_id: config?.service_id });
+        // Lấy service type theo cờ is_free
+        let serviceType = '';
+        if (config?.price.is_free) {
+          serviceType = 'free';
+        } else {
+          serviceType = 'display';
+        }
+        onAddToCart({
+          ...config?.price,
+          service_id: config?.service_id,
+          service_type: serviceType
+        });
       }
     }
   };
