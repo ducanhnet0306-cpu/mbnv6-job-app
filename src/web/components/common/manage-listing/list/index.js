@@ -6,6 +6,7 @@ import queryString from 'query-string';
 import { toast } from 'react-toastify';
 import { manageServices } from '@/services/manage-services';
 import { useRouter } from 'next/router';
+import { Constant } from '@/resources';
 
 const defaultConfirmBox = {
   image: '',
@@ -65,7 +66,7 @@ const ManageListingList = ({
   const openModalUpJob = async (classified_id, action) => {
     const resp = await manageServices.getClassifieds({
       id: classified_id,
-      site_id: 3
+      site_id: Constant.siteId
     });
     if (resp.success && resp.data?.length > 0) {
       setSelectedClassified(resp.data[0]);

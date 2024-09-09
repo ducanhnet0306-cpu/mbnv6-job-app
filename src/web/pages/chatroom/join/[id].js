@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { userServices } from '@/services';
+import { Constant } from '@/resources';
 const chatUrl = process.env.NEXT_PUBLIC_CHAT_URL;
 
 const ChatRoomRequest = () => {
@@ -9,7 +10,7 @@ const ChatRoomRequest = () => {
   useEffect(() => {
     if (!router.isReady) return;
     const request_id = router.query.id;
-    const site_id = 3;
+    const site_id = Constant.siteId;
     userServices.chatRoomRequest({ request_id, site_id }).then(resp => {
       if (resp.success) {
         document.location.href = chatUrl + `/join/${resp.data.room}`;

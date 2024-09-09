@@ -176,7 +176,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const getDetailClassified = async id => {
     const resp = await manageServices.getClassifieds({
       classified_id: id,
-      site_id: 3
+      site_id: Constant.siteId
     });
 
     if (resp.success && resp.data?.length > 0) {
@@ -200,7 +200,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
     const resp = await jobServices.getAppliedCandidates({
       classified_id: id,
       limit: defaultLimitCandidates,
-      site_id: 3
+      site_id: Constant.siteId
     });
 
     if (resp.success) {
