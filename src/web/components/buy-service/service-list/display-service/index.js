@@ -40,8 +40,19 @@ const DisplayService = ({
 
   useEffect(() => {
     if (classified?.is_expired) {
+      // Lấy service type theo cờ is_free
+      let serviceType = '';
+      if (item.is_free) {
+        serviceType = 'free';
+      } else {
+        serviceType = 'display';
+      }
       setValueDisplay(config?.price);
-      onAddToCart({ ...config?.price, service_id: config?.service_id });
+      onAddToCart({
+        ...config?.price,
+        service_id: config?.service_id,
+        service_type: serviceType
+      });
     } else {
       setValueDisplay(null);
       onRemoveFromCart({ service_id: config?.service_id });
