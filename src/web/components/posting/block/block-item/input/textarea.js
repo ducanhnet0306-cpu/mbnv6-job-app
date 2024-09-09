@@ -53,20 +53,6 @@ const TextAreaWrapper = styled(InputWrapper)`
   }
 `;
 
-const PlaceHolderText = styled.p`
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 20px;
-  color: #212325;
-  ${props => (props.focused ? 'color: #52ABF4; font-size: 12px;' : '')}
-  color: ${props =>
-    props.error && props.isShow
-      ? '#C8152B'
-      : props.isShow
-      ? '#B1B3B5'
-      : '#212325'};
-`;
-
 const DescriptionNote = styled.div`
   position: absolute;
   margin-top: 42px;
@@ -139,15 +125,7 @@ export const InputTextArea = props => {
           error={!!errors[item.name]}
           focused={focused}
         >
-          {descriptionValue == '' ? (
-            <PlaceHolderText focused={focused} error={!!errors[item.name]}>
-              {item.label} {item.is_required && <span>*</span>}
-            </PlaceHolderText>
-          ) : (
-            <>
-              {item.label} {item.is_required && <span>*</span>}
-            </>
-          )}
+          {item.label} {item.is_required && <span>*</span>}
         </InputPlaceholder>
 
         {item?.suggest && !descriptionValue && (

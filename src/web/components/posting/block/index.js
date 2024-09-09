@@ -164,10 +164,6 @@ const BlockPosting = props => {
     setSubmitType('submit');
   };
 
-  const onPress = () => {
-    router.push(Resources.pages.manageListing);
-  };
-
   const listRender = config.groups ?? [];
 
   /**

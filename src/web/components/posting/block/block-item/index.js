@@ -181,6 +181,7 @@ const BlockItem = props => {
                           modalLoading={modalLoading}
                           setModalLoading={setModalLoading}
                           isEdit={isEdit}
+                          actionSaveLocalStore={actionSaveLocalStore}
                         />
                       ),
                       text: (
@@ -239,6 +240,7 @@ const BlockItem = props => {
                           setRecord={setRecord}
                           isEdit={isEdit}
                           clearErrors={clearErrors}
+                          actionSaveLocalStore={actionSaveLocalStore}
                         />
                       ),
                       upload: (

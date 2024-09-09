@@ -37,7 +37,15 @@ const DateWrapper = styled.div`
 `;
 
 export const InputDate = props => {
-  const { item, setValue, errors, isEdit, record, setRecord } = props;
+  const {
+    item,
+    setValue,
+    errors,
+    isEdit,
+    record,
+    setRecord,
+    actionSaveLocalStore
+  } = props;
 
   const [startDate, setStartDate] = useState(
     record[item.name] ? new Date(record[item.name]) : ''
@@ -59,6 +67,9 @@ export const InputDate = props => {
       temp[item.name] = value.toISOString();
       setRecord(temp);
       setDisplayDate(toVnDate(value.toISOString()));
+      if (actionSaveLocalStore) {
+        actionSaveLocalStore();
+      }
     }
   }, [startDate]);
 
