@@ -468,10 +468,14 @@ const RenderExpand = ({
 
   const handleClickButton = item => {
     switch (item.code) {
-      case Constant.manage_listing.keyCode.edit:
-        window.open(`${Resources.pages.postingFlow}#id=${classified.id}`);
+      case Constant.manage_listing.keyCode.edit: {
+        let urlEdit = Resources.pages.postingFlow;
+        if (classified?.source_id === Constant.sourceId.mbn) {
+          urlEdit = Resources.mbnPages.addPost;
+        }
+        window.open(`${urlEdit}#id=${classified.id}`);
         break;
-
+      }
       case Constant.manage_listing.keyCode.hide:
         setIsOpenConfirmBox(true);
         setInfoConfirmBox({
@@ -689,10 +693,14 @@ const RenderExpandMobile = ({
 
   const handleClickButton = item => {
     switch (item.code) {
-      case Constant.manage_listing.keyCode.edit:
-        window.open(`${Resources.pages.postingFlow}#id=${classified.id}`);
+      case Constant.manage_listing.keyCode.edit: {
+        let urlEdit = Resources.pages.postingFlow;
+        if (classified?.source_id === Constant.sourceId.mbn) {
+          urlEdit = Resources.mbnPages.addPost;
+        }
+        window.open(`${urlEdit}#id=${classified.id}`);
         break;
-
+      }
       case Constant.manage_listing.keyCode.hide:
         setIsOpenConfirmBox(true);
         setInfoConfirmBox({

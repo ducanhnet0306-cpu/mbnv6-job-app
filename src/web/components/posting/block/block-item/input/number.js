@@ -25,10 +25,15 @@ export const InputNumber = props => {
 
   const [focused, setFocused] = useState(false);
   const [priceWord, setPriceWord] = useState('');
-  const [inputValue, setInputValue] = useState(record[item.name] ?? '');
+  const [inputValue, setInputValue] = useState(
+    record[item.name] > 0 ? record[item.name] : ''
+  );
+
   useEffect(() => {
     if (record[item.name]) {
-      setValue(item.name, record[item.name], { shouldValidate: true });
+      setValue(item.name, record[item.name] > 0 ? record[item.name] : '', {
+        shouldValidate: true
+      });
     }
   }, []);
 

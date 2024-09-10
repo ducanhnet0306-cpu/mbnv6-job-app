@@ -137,14 +137,19 @@ const BusinessInformationWrapper = styled.div`
     position: relative;
 
     .image-wrapper {
-      width: 80px;
-      height: 80px;
-      border-radius: 8px;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 1px solid #dadcdf;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       img {
-        width: 100%;
-        height: 100%;
+        width: 88px;
+        height: 88px;
         object-fit: cover;
         border-radius: 50%;
+        padding: 1px;
       }
     }
     .infor {

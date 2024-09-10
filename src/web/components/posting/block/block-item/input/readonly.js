@@ -15,6 +15,7 @@ const Input = styled.input`
   padding-right: 40px;
   ${device.down.lg`
     font-size: 14px;
+    color: #212325;
   `}
   font-weight: 400;
   font-size: 14px;
