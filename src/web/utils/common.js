@@ -432,30 +432,18 @@ export const MBN_VLN_MAPPINGS = {
 
 export const copyJSON = source => JSON.parse(JSON.stringify(source));
 
-const SERVICES = {
-  [Constant.mbnServiceIds.VIPS]: { label: 'Tuyển gấp', isUrgent: true },
-  [Constant.mbnServiceIds.SPTOP]: { label: 'Tuyển gấp', isUrgent: true },
-  [Constant.serviceIds.urgent]: { label: 'Tuyển gấp', isUrgent: true }
-};
-export const displayServiceMapping = classified => {
-  let service = null;
-  // Tin từ vieclamnet.
+const urgentMbn = [Constant.mbnServiceIds.VIPS, Constant.mbnServiceIds.SPTOP];
+const urgentVln = [Constant.serviceIds.urgent];
+export const isPostingUrgent = classified => {
+  // Case có `service_ids`.
   if (classified.service_ids?.length > 0) {
-    for (const id of classified.service_ids) {
-      if (SERVICES[id]) {
-        service = SERVICES[id];
-        break;
-      }
-    }
-  } else {
-    // Tin từ muabannet.
-    service = SERVICES[classified.service_id];
+    return classified.service_ids.some(
+      id => urgentMbn.includes(id) || urgentVln.includes(id)
+    );
   }
 
-  if (!service) {
-    service = {};
-  }
-  return service;
+  // Case k có `service_ids` (phiên bản cũ) chỉ có tin từ muaban.
+  return urgentMbn.includes(classified.service_id);
 };
 
 export const VLNServices = [
