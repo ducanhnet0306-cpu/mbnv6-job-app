@@ -51,6 +51,7 @@ const BlockPosting = props => {
 
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
+  const recordStorage = storage.getCache(Constant.storageKey.posting);
 
   /**
    * handle form:  Loại tin đăng  là Doanh nghiệp thuộc Việc tìm người
@@ -132,7 +133,16 @@ const BlockPosting = props => {
         }
         await handleSubmitBusiness();
       } else {
-        submitWithData();
+        if (isCheckBusiness() && refFormBusiness.current && !isEdit) {
+          const validBusiness = await refFormBusiness.current.isValid();
+          if (!validBusiness) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            submitWithData();
+          }
+        } else {
+          submitWithData();
+        }
       }
     }
   };
@@ -184,11 +194,18 @@ const BlockPosting = props => {
     }
   };
 
-  const submitWithData = async () => {
+  const submitWithData = async hasBusiness => {
     let recordTemp = {
       ...record,
       source_id: Constant.sourceId.vln
     };
+    // hasBusiness is true: Lấy data từ local store - case chưa có Thông tin doanh nghiệp
+    if (hasBusiness && !isEdit) {
+      recordTemp = {
+        ...recordTemp,
+        ...recordStorage.record
+      };
+    }
 
     // xóa thông tin Doanh nghiệp
     if (!!recordTemp[Constant.posting.business_name]) {
@@ -259,10 +276,10 @@ const BlockPosting = props => {
           setIsLoading(false);
         }
       }
-    }
-
-    if (submitType == 'preview') {
-      setOpenPreview(true);
+    } else {
+      if (submitType == 'preview') {
+        setOpenPreview(true);
+      }
     }
   };
 
@@ -340,10 +357,13 @@ const BlockPosting = props => {
           </WrapperItem>
           {openPreview && (
             <ModalPreview
-              detail={record}
-              onClose={() => setOpenPreview(false)}
+              detail={!isEdit ? recordStorage?.record : record}
+              onClose={() => {
+                setOpenPreview(false);
+                setSubmitType('submit');
+              }}
               cityConfig={cities}
-              categoryConfig={categoryConfig}
+              categoryConfig={config}
               postingConfig={config}
             />
           )}
