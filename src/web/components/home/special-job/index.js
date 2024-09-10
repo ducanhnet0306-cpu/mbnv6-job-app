@@ -15,7 +15,7 @@ import { getSelectJobGA } from '@/utils/ga';
 import { Container, SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
 
-const limitMobile = 4;
+const limitMobile = 3;
 const limitPC = 6;
 
 const SpecialJob = ({
@@ -78,6 +78,8 @@ const SpecialJob = ({
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({ ...data, post_listing });
   };
+
+  console.log('specialJobItems >>', specialJobItems);
 
   return (
     <>
