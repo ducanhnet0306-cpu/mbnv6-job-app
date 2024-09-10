@@ -79,6 +79,7 @@ export const CandidateService = ({
   } = useAppContext();
 
   const [minQuantity, setMinQuantity] = useState(1);
+  const [maxQuantity, setMaxQuantity] = useState(9999);
   const [result, setResult] = useState({
     amount: 0,
     discount_amount: 0,
@@ -89,6 +90,8 @@ export const CandidateService = ({
 
   useEffect(() => {
     const minQuantity = service.prices[0]?.quantity_from || 1;
+    const maxQuantity =
+      service.prices[service.prices.length]?.quantity_to || 9999;
 
     const defaultQuantity =
       cart.items?.find(
@@ -98,6 +101,7 @@ export const CandidateService = ({
       minQuantity;
 
     setMinQuantity(minQuantity);
+    setMaxQuantity(maxQuantity);
     calculatePrice(defaultQuantity);
   }, []);
 
@@ -225,6 +229,7 @@ export const CandidateService = ({
 
             <IncreaseButton
               type="button"
+              disabled={result.quantity >= maxQuantity}
               onClick={() => onQuantityChange(result.quantity + 1)}
             />
           </div>

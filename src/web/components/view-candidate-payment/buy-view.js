@@ -190,15 +190,19 @@ const StyledButton = styled.button`
 `;
 
 const DecreaseButton = styled(StyledButton)`
-  background: url('/icons/minus.svg') center no-repeat;
+  background: url('/icons/minus.png') center no-repeat;
 
   &:disabled {
-    background: url('/icons/minus-disabled.svg') center no-repeat;
+    background: url('/icons/minus-disabled.png') center no-repeat;
   }
 `;
 
 const IncreaseButton = styled(StyledButton)`
-  background: url('/icons/plus.svg') center no-repeat;
+  background: url('/icons/plus.png') center no-repeat;
+
+  &:disabled {
+    background: url('/icons/plus-disable.png') center no-repeat;
+  }
 `;
 
 const PaymentSuccess = styled.div`
@@ -262,6 +266,7 @@ export const BuyViewModal = ({
   // displayServices là danh sách service có khuyến mãi.
   const [displayServices, setDisplayServices] = useState([]);
   const [minQuantity, setMinQuantity] = useState(1);
+  const [maxQuantity, setMaxQuantity] = useState(9999);
   const [result, setResult] = useState({ totalPrice: 0, price: 0 });
   const [error, setError] = useState('');
   const [openOtherPayment, setOpenOtherPayment] = useState(false);
@@ -381,6 +386,10 @@ export const BuyViewModal = ({
       if (minService) {
         setMinQuantity(minService.quantity_from);
       }
+      const maxService = resp.data[resp.data.length - 1];
+      if (maxService) {
+        setMaxQuantity(maxService.quantity_to || 9999);
+      }
       setServices(resp.data);
       setDisplayServices(resp.data.filter(s => s.discount > 0));
     }
@@ -403,7 +412,6 @@ export const BuyViewModal = ({
       service =>
         service.quantity_from <= quantity && quantity <= service.quantity_to
     );
-    console.log('service :>> ', service);
     if (service) {
       const totalPrice = quantity * service.final_amount;
       setResult({ totalPrice, price: service.final_amount });
@@ -526,6 +534,7 @@ export const BuyViewModal = ({
 
               <IncreaseButton
                 type="button"
+                disabled={quantity >= maxQuantity}
                 onClick={() => onQuantityChange(quantity + 1)}
               />
             </div>
