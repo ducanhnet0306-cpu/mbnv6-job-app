@@ -184,11 +184,14 @@ export const UploadWrapper = styled.div`
     position: relative;
     border: 1px solid #dadcdf;
     border-radius: 4px;
+    display: flex;
+    justify-content: center;
     img {
       width: 108px;
       height: 108px;
       object-fit: cover;
       border-radius: 8px;
+      padding: 1px;
     }
   }
   form {

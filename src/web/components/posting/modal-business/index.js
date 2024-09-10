@@ -188,6 +188,10 @@ const ModalBusiness = props => {
     }
   };
 
+  const onRemoveData = () => {
+    setValue(fieldName.name, '', { shouldValidate: true });
+  };
+
   return (
     <>
       <Popup
@@ -224,6 +228,11 @@ const ModalBusiness = props => {
                         onFocus={() => setFocused(true)}
                         aria-invalid={!!errors[fieldName.name]}
                       />
+                      {watch(fieldName.name) != '' && (
+                        <IconWrapper onClick={onRemoveData}>
+                          <span className="icon-close"></span>
+                        </IconWrapper>
+                      )}
                     </InputWrapper>
 
                     {errors[fieldName.name] && (

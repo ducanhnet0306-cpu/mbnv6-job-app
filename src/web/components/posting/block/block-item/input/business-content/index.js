@@ -24,6 +24,7 @@ import { mediaServices, uploadAWSService, userServices } from '@/services';
 import { useAppContext } from '@/context';
 import { postingServices } from '@/services/posting-service';
 import { userAction } from '@/context/actions/user-action';
+import { MeasureContent } from '../style';
 
 const ContainerInput = styled.span`
   display: flex;
@@ -79,12 +80,12 @@ const InputPlaceholder = styled.span`
     props.isShow
       ? `
       left: -11px;
-    top: 12px;
+      top: 12px;
       padding: 0 10px;
       background: #fff;
       font-size: 12px;
       color: #B1B3B5;
-
+      font-weight: 700;
   `
       : `
     left: 0;
@@ -143,8 +144,8 @@ const ErrorSpan = styled.span`
 
 const IconWrapper = styled.button`
   position: absolute;
-  right: 0;
-  top: 0;
+  right: 0%;
+  top: 5%;
   ${props => (props.isDisable ? 'pointer-events: none; opacity: 0.15;' : '')}
   border: 0;
   cursor: pointer;
@@ -157,6 +158,11 @@ const IconWrapper = styled.button`
   span {
     pointer-events: none;
     font-size: 15px;
+  }
+  .icon-close {
+    width: 15px;
+    height: 15px;
+    background: url('/icons/x-button-gray.svg') center center no-repeat;
   }
 `;
 
@@ -189,6 +195,9 @@ const BusinessContent = props => {
   );
   const [disableBtn, setDisableBtn] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [inputValue, setInputValue] = useState(
+    self?.has_business ? self.business?.name : ''
+  );
 
   const {
     register,
@@ -196,28 +205,27 @@ const BusinessContent = props => {
     setValue,
     watch,
     trigger,
+    getValues,
     formState: { errors, isDirty }
   } = useForm({ mode: 'onChange' });
 
   useEffect(() => {
     if (self?.has_business) {
       setValue(fieldName.name, self.business?.name);
-    } else {
     }
   }, [self]);
 
   //lưu ở local store
   useEffect(() => {
-    console.log(
-      'record[Constant.posting.business_name] >>',
-      record[Constant.posting.business_name]
-    );
-
-    if (!!record[Constant.posting.business_name] && !self.has_business) {
-      setValue(fieldName.name, record[Constant.posting.business_name]);
-    }
     if (!!record[Constant.posting.business_image] && !self.has_business) {
       setImageSrc(record[Constant.posting.business_image]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!!record[Constant.posting.business_name] && !self.has_business) {
+      setValue(fieldName.name, record[Constant.posting.business_name]);
+      setInputValue(record[Constant.posting.business_name]);
     }
   }, []);
 
@@ -253,7 +261,7 @@ const BusinessContent = props => {
           payload: { self: { ...resp.data } }
         });
         if (submitWithData) {
-          submitWithData();
+          await submitWithData();
         }
       }
     } else {
@@ -263,12 +271,7 @@ const BusinessContent = props => {
 
   const onChangeText = value => {
     setValue(fieldName.name, value, { shouldValidate: true });
-    let temp = { ...record };
-    temp[Constant.posting.business_name] = value;
-    setRecord(temp);
-    if (actionSaveLocalStore) {
-      actionSaveLocalStore();
-    }
+    setInputValue(value);
   };
 
   const onDrop = useCallback((acceptedFile, rejectFile) => {
@@ -340,7 +343,14 @@ const BusinessContent = props => {
   };
 
   const onRemoveData = () => {
+    let temp = { ...record };
+    temp[Constant.posting.business_name] = '';
+    setRecord(temp);
     setValue(fieldName.name, '', { shouldValidate: true });
+    setInputValue('');
+    if (actionSaveLocalStore) {
+      actionSaveLocalStore();
+    }
   };
 
   const isValidName = async () => {
@@ -367,6 +377,16 @@ const BusinessContent = props => {
     }
   };
 
+  const onBlur = () => {
+    setFocused(false);
+    let temp = { ...record };
+    temp[Constant.posting.business_name] = getValues(fieldName.name);
+    setRecord(temp);
+    if (actionSaveLocalStore) {
+      actionSaveLocalStore();
+    }
+  };
+
   return (
     <ModalWrapper ref={refFormBusiness}>
       {self.has_business ? (
@@ -386,7 +406,7 @@ const BusinessContent = props => {
                   id={fieldName.name}
                 >
                   <InputPlaceholder
-                    isShow={watch(fieldName.name) != '' || focused}
+                    isShow={inputValue != '' || focused}
                     focused={focused}
                     error={!!errors[fieldName.name]}
                   >
@@ -394,18 +414,17 @@ const BusinessContent = props => {
                     {item.is_required && <span>*</span>}
                   </InputPlaceholder>
                   <Input
-                    // value={
-                    //   watch(fieldName.name)
-                    // }
+                    value={inputValue}
                     {...register(fieldName.name, {
                       ...validationsBusiness,
                       onChange: e => onChangeText(e.target.value)
                     })}
-                    onBlur={() => setFocused(false)}
+                    onBlur={onBlur}
                     onFocus={() => setFocused(true)}
                     aria-invalid={!!errors[fieldName.name]}
                   />
-                  {watch(fieldName.name) !== '' && (
+
+                  {inputValue != '' && (
                     <IconWrapper onClick={onRemoveData}>
                       <span className="icon-close"></span>
                     </IconWrapper>
