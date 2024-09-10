@@ -42,7 +42,7 @@ const DisplayService = ({
     if (classified?.is_expired) {
       // Lấy service type theo cờ is_free
       let serviceType = '';
-      if (item.is_free) {
+      if (config?.price?.is_free) {
         serviceType = 'free';
       } else {
         serviceType = 'display';
