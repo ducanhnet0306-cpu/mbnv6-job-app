@@ -271,7 +271,7 @@ const BuyService = () => {
     const body = {
       classified_id: classified.id,
       coupon_code: cart?.coupon?.code ? cart?.coupon?.code : '',
-      description: '',
+      description: classified.title,
       customer_id: 0,
       service_cart: serviceCart
     };
