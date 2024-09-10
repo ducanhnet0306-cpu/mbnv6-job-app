@@ -142,7 +142,9 @@ const DisplayDropdown = ({ style, onChange, value, options, minValue = 0 }) => {
     <Dropdown ref={ref} style={style}>
       <div className="wrapper" onClick={() => setOpen(!open)}>
         <DefaultDropdown className="dropdown-value">
-          <span className="value">{value?.description}</span>
+          <span className="value">
+            {value.is_free ? value?.description : `${value?.quantity} ngày`}
+          </span>
           <Image src="/icons/16/arrow-down.svg" width={16} height={16} alt="" />
         </DefaultDropdown>
       </div>
