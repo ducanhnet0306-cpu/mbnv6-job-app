@@ -240,7 +240,7 @@ export const JobItemPC = ({
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
-  const isUrgent = displayServiceMapping(item.service_id).isUrgent;
+  const isUrgent = displayServiceMapping(item).isUrgent;
 
   const getWrapperClasses = () => {
     const classNames = [];

@@ -433,10 +433,30 @@ export const MBN_VLN_MAPPINGS = {
 export const copyJSON = source => JSON.parse(JSON.stringify(source));
 
 const SERVICES = {
-  8: { label: 'Tuyển gấp', isUrgent: true }, // VIPS.
-  16: { label: 'Tuyển gấp', isUrgent: true } // Special: Mua Special tặng VIPS.
+  [Constant.mbnServiceIds.VIPS]: { label: 'Tuyển gấp', isUrgent: true },
+  [Constant.mbnServiceIds.SPTOP]: { label: 'Tuyển gấp', isUrgent: true },
+  [Constant.serviceIds.urgent]: { label: 'Tuyển gấp', isUrgent: true }
 };
-export const displayServiceMapping = service_id => SERVICES[service_id] || {};
+export const displayServiceMapping = classified => {
+  let service = null;
+  // Tin từ vieclamnet.
+  if (classified.service_ids?.length > 0) {
+    for (const id of classified.service_ids) {
+      if (SERVICES[id]) {
+        service = SERVICES[id];
+        break;
+      }
+    }
+  } else {
+    // Tin từ muabannet.
+    service = SERVICES[classified.service_id];
+  }
+
+  if (!service) {
+    service = {};
+  }
+  return service;
+};
 
 export const VLNServices = [
   { id: 128, name: 'Tin thường', service_ids: [128, 1, 2, 4, 7004] }, // RV, VIP3, VIP2, VIP1, Display.

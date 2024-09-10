@@ -130,7 +130,7 @@ const JobCompany = styled.div`
 `;
 
 export const JobItemMobile = ({ item, post_listing, onClick }) => {
-  const isUrgent = displayServiceMapping(item.service_id).isUrgent;
+  const isUrgent = displayServiceMapping(item).isUrgent;
   return (
     <JobItemWrapper id={item.id} isUrgent={isUrgent}>
       <JobItemContent>

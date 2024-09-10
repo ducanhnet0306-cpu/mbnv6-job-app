@@ -25,7 +25,7 @@ const CommonJobItemHome = ({
   post_listing,
   trackingIds
 }) => {
-  const isUrgent = displayServiceMapping(item.service_id).isUrgent;
+  const isUrgent = displayServiceMapping(item).isUrgent;
 
   const { ref, inView } = useInView({
     threshold: 0,

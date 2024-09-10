@@ -251,6 +251,14 @@ export const Constant = {
     topads: 7016,
     urgent: 7008
   },
+  mbnServiceIds: {
+    RV: 128,
+    VIP3: 1,
+    VIP2: 2,
+    VIP3: 4,
+    VIPS: 8,
+    SPTOP: 16
+  },
   sourceId: {
     mbn: 0,
     vln: 3
