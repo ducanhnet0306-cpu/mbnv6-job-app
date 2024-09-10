@@ -186,6 +186,7 @@ export const UploadWrapper = styled.div`
     border-radius: 4px;
     display: flex;
     justify-content: center;
+    align-items: center;
     img {
       width: 108px;
       height: 108px;
