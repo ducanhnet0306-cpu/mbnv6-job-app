@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { DropdownWrapper } from '@/components/common/notify-dropdown/style';
-import { ButtonUnderline } from '@/components/layout/type/common/style';
+import { UnderlineButton } from '@/components/layout/type/common/style';
 import { LineVertical } from '@/components/layout/type/common/header/header-top/header-nav/style';
 import { Button, ButtonVariant } from '@/components/common/form';
 
@@ -16,7 +16,7 @@ const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
 );
 
-const HeadNav = () => {
+const HeadNav = ({ config }) => {
   const {
     state: {
       user: { authorized, unreadInbox }
@@ -33,7 +33,11 @@ const HeadNav = () => {
   };
 
   const onLogin = () => {
-    router.push(Resources.mbnPages.login(router.asPath));
+    location.href = Resources.mbnPages.login(router.asPath);
+  };
+
+  const redirectToManageListing = () => {
+    router.push(Resources.pages.manageListing);
   };
 
   return (
@@ -78,13 +82,24 @@ const HeadNav = () => {
         </>
       )}
 
-      <Button
-        className="btn-switch"
-        variant={ButtonVariant.solidBlue}
-        onClick={onSwitch}
-      >
-        <span>Đến xem tin đăng</span>
-      </Button>
+      {/* showToFindJob được thêm vào sau, mặc định sẽ là undefined,
+        nên sẽ ẩn button 'Đến xem tin đăng' khi showToFindJob = false, ngược lại sẽ hiển thị. */}
+      {config.desktop.header.showToFindJob === false ? null : (
+        <Button
+          className="btn-switch"
+          variant={ButtonVariant.solidBlue}
+          onClick={onSwitch}
+        >
+          <span>Đến xem tin đăng</span>
+        </Button>
+      )}
+
+      {config.desktop.header.showToManageListing && (
+        <UnderlineButton
+          onClick={redirectToManageListing}
+          content="Về quản lý tin"
+        />
+      )}
     </MenuWrapper>
   );
 };

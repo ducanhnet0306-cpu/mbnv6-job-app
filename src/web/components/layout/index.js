@@ -27,7 +27,11 @@ export const defaultLayout = {
       main: true,
       mobile: false,
       showSearch: false,
-      showLogo: true
+      showLogo: true,
+      // Employer: Hiển thị button đến quản lý tin.
+      showToManageListing: false,
+      // Employer: Hiển thị button Switch phiên làm việc jobseeker.
+      showToFindJob: true
     },
     sidebar: true,
     footer: true,
