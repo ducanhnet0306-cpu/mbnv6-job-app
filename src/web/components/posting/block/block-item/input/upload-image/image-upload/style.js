@@ -39,6 +39,7 @@ export const ImageUploadBlock = styled.div`
   :hover {
     cursor: move;
   }
+  border: 1px solid #dadcdf;
 `;
 
 export const ButtonRemove = styled.div`

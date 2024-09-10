@@ -15,7 +15,6 @@ import { getSelectJobGA } from '@/utils/ga';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
-import { trackingImpression } from '@/utils/listing';
 
 const limitMobile = 6;
 

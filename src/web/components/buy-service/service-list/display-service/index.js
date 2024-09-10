@@ -30,6 +30,17 @@ const DisplayService = ({
 
   const [valueDisplay, setValueDisplay] = useState(config?.price);
 
+  // Thêm cờ is_disabled vào list prices
+  const mapOptions = config?.prices?.map(price => {
+    const disabled =
+      price.is_free && price.used >= price.max_limit ? true : false;
+
+    return {
+      ...price,
+      is_disabled: disabled
+    };
+  });
+
   //--------------------------Effects--------------------------
   useEffect(() => {
     // Set default value.
@@ -156,7 +167,7 @@ const DisplayService = ({
           <OptionsWrapper>
             <DisplayItems
               onChange={onChangeOptionsDisplay}
-              options={config?.prices}
+              options={mapOptions}
               value={valueDisplay}
             />
           </OptionsWrapper>
