@@ -18,7 +18,7 @@ const ButtonWrapper = styled.div`
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
-  color: ${props => props.color};
+  color: var(--default);
   font-family: Arial;
   font-size: 15px;
   font-weight: 700;
@@ -27,12 +27,9 @@ const ButtonWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  height: 40px;
 `;
 
-export const ButtonUnderline = ({ content, color, onClick }) => {
-  return (
-    <ButtonWrapper color={color} onClick={onClick}>
-      {content}
-    </ButtonWrapper>
-  );
+export const UnderlineButton = ({ content, onClick }) => {
+  return <ButtonWrapper onClick={onClick}>{content}</ButtonWrapper>;
 };

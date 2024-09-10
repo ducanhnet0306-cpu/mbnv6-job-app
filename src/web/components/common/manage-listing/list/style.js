@@ -469,11 +469,12 @@ const RenderExpand = ({
   const handleClickButton = item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
-        let urlEdit = Resources.pages.postingFlow;
         if (classified?.source_id === Constant.sourceId.mbn) {
-          urlEdit = Resources.mbnPages.addPost;
+          window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        } else {
+          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
         }
-        window.open(`${urlEdit}#id=${classified.id}`);
+
         break;
       }
       case Constant.manage_listing.keyCode.hide:
@@ -679,6 +680,7 @@ const RenderExpandMobile = ({
   trackingUpJob
 }) => {
   const ref = useRef();
+  const router = useRouter();
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -694,11 +696,11 @@ const RenderExpandMobile = ({
   const handleClickButton = item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
-        let urlEdit = Resources.pages.postingFlow;
         if (classified?.source_id === Constant.sourceId.mbn) {
-          urlEdit = Resources.mbnPages.addPost;
+          window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        } else {
+          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
         }
-        window.open(`${urlEdit}#id=${classified.id}`);
         break;
       }
       case Constant.manage_listing.keyCode.hide:

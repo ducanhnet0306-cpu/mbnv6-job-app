@@ -69,7 +69,8 @@ export const CandidateService = ({
   onAddToCart,
   onClose,
   service,
-  isSubModal
+  isSubModal,
+  hasUpdate
 }) => {
   const {
     state: {
@@ -170,7 +171,7 @@ export const CandidateService = ({
       variant={ButtonVariant.solidDarker}
       onClick={onPreCheckAddToCart}
     >
-      Thêm vào giỏ hàng
+      {hasUpdate ? 'Cập nhật giỏ hàng' : 'Thêm vào giỏ hàng'}
     </Button>
   );
 

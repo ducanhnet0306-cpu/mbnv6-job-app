@@ -21,7 +21,9 @@ Posting.config = {
       main: true,
       mobile: false,
       showSearch: false,
-      showLogo: true
+      showLogo: true,
+      showToManageListing: true,
+      showToFindJob: false
     },
     footer: true,
     onTop: true

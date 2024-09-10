@@ -17,7 +17,7 @@ const GroupMenu = ({
         <MenuItemTitle isSidebar={isSidebar}>{title}</MenuItemTitle>
       )}
 
-      {data.map(item => (
+      {data?.map(item => (
         <MenuItem
           key={item.id}
           item={item}
