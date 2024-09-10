@@ -71,6 +71,7 @@ export const SelectData = ({
     setParams({
       ...params,
       service_ids: item.service_ids,
+      service_add_on: item.service_add_on,
       page: 1,
       offset: 0
     });
