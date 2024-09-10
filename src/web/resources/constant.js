@@ -202,11 +202,23 @@ export const Constant = {
     logout: 'logout'
   },
   badgeServicesManager: {
+    // Tuyển gấp từ muabannet.
     8: {
       label: 'Tuyển gấp',
       background: '#078959'
     },
+    // TopAds từ muabannet.
     16: {
+      label: 'Top Ads',
+      background: '#BF1D28'
+    },
+    // Tuyển gấp từ vieclamnet.
+    7008: {
+      label: 'Tuyển gấp',
+      background: '#078959'
+    },
+    // TopAds từ vieclamnet.
+    7016: {
       label: 'Top Ads',
       background: '#BF1D28'
     }
