@@ -91,7 +91,7 @@ export const CandidateService = ({
   useEffect(() => {
     const minQuantity = service.prices[0]?.quantity_from || 1;
     const maxQuantity =
-      service.prices[service.prices.length]?.quantity_to || 9999;
+      service.prices[service.prices.length - 1]?.quantity_to || 9999;
 
     const defaultQuantity =
       cart.items?.find(
