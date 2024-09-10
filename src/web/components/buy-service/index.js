@@ -84,6 +84,8 @@ const BuyService = () => {
 
   const [openPayment, setOpenPayment] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
+  // Cờ xác định update giỏ hàng
+  const [hasUpdate, setHasUpdate] = useState(false);
 
   useEffect(() => {
     if (location.hash) {
@@ -271,7 +273,7 @@ const BuyService = () => {
     const body = {
       classified_id: classified.id,
       coupon_code: cart?.coupon?.code ? cart?.coupon?.code : '',
-      description: '',
+      description: classified.title,
       customer_id: 0,
       service_cart: serviceCart
     };
@@ -355,10 +357,11 @@ const BuyService = () => {
     setCart({ ...cart, ...price, coupon });
   };
 
-  const onShowDetail = service_id => {
+  const onShowDetail = (service_id, isUpdate = false) => {
     setOpenDetailService(true);
     const service = services.find(s => s.service_id === service_id);
     setDetailService(service);
+    setHasUpdate(isUpdate);
   };
 
   const onConfirmExit = () => {
@@ -423,6 +426,7 @@ const BuyService = () => {
           serviceSettings={serviceSettings}
           isSubModal={openCart}
           hasCoupon={hasCoupon}
+          hasUpdate={hasUpdate}
         />
       )}
 

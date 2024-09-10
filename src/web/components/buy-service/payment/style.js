@@ -28,6 +28,8 @@ export const CartPaymentWrapper = styled.div`
 
     > span:nth-child(even) {
       width: 80px;
+
+      margin-left: 50px;
     }
   }
 
@@ -51,6 +53,8 @@ export const CartPaymentWrapper = styled.div`
 
     > span:nth-child(even) {
       width: 80px;
+
+      margin-left: 50px;
     }
   }
 `;

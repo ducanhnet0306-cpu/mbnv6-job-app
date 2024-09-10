@@ -83,7 +83,6 @@ export const ServiceItemInfo = styled.div`
     .info-content {
       color: #64646d;
       font-size: 14px;
-      font-weight: 700;
       line-height: 21px;
     }
   }
