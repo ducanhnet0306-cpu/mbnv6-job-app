@@ -268,6 +268,7 @@ const BlockItem = props => {
                           setRecord={setRecord}
                           isEdit={isEdit}
                           clearErrors={clearErrors}
+                          actionSaveLocalStore={actionSaveLocalStore}
                         />
                       ),
                       shortlist: (

@@ -4,7 +4,6 @@ import { device } from 'styles/break-points';
 
 export const BlockItemWrapper = styled.div`
   width: 100%;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
   border-radius: 8px;
   ${device.down.lg`
    border-radius:0px;

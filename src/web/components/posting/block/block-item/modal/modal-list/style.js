@@ -212,6 +212,7 @@ export const ModalContent = props => {
   const dataType = 'int[]';
   const [listFind, setListFind] = useState([]);
   const [streetName, setStreetName] = useState('');
+
   useEffect(() => {
     setListFind(options);
   }, [options]);
@@ -248,6 +249,7 @@ export const ModalContent = props => {
       setValue(item.name, value.id, { shouldValidate: true });
     }
     setRecord(temp);
+
     clearErrors(item.name);
     setActive(false);
   };
@@ -275,6 +277,7 @@ export const ModalContent = props => {
       setActive(false);
       let recordTemp = { ...record };
       recordTemp[item.name] = result.id;
+
       setRecord(recordTemp);
       setValue(item.name, result.id, { shouldValidate: true });
       /* Data api */

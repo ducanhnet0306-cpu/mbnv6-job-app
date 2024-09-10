@@ -89,8 +89,24 @@ const Button = styled.button`
   }
 `;
 export const InputSpin = props => {
-  const { item, record, setRecord, setValue, register, errors } = props;
+  const {
+    item,
+    record,
+    setRecord,
+    setValue,
+    register,
+    errors,
+    actionSaveLocalStore
+  } = props;
   const [inputValue, setInputValue] = useState(record[item.name] ?? 0);
+
+  useEffect(() => {
+    if (item?.min_value > 0 && !record[item.name]) {
+      const minValue = item?.min_value;
+      setInputValue(minValue);
+      setValue(parseFloat(minValue - 1));
+    }
+  }, []);
 
   useEffect(() => {
     let temp = { ...record };
@@ -101,6 +117,9 @@ export const InputSpin = props => {
   const onChangeHandler = value => {
     setValue(item.name, parseFloat(value), { shouldValidate: true });
     setInputValue(parseFloat(value));
+    if (actionSaveLocalStore) {
+      actionSaveLocalStore();
+    }
   };
 
   const disabledMinus = inputValue <= item.min_value;

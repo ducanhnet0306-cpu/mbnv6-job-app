@@ -179,14 +179,19 @@ export const PickingWrapper = styled.div`
 
 export const UploadWrapper = styled.div`
   .logo-wrapper {
-    width: 104px;
-    height: 104px;
+    width: 108px;
+    height: 108px;
     position: relative;
+    border: 1px solid #dadcdf;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
     img {
-      width: 100%;
-      height: 100%;
+      width: 108px;
+      height: 108px;
       object-fit: cover;
       border-radius: 8px;
+      padding: 1px;
     }
   }
   form {

@@ -59,32 +59,18 @@ export const IconWrapper = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  span {
-    pointer-events: none;
-    font-size: 15px;
-    &.icon-arrow-left {
-      font-size: 22px;
-      ${device.down.lg`
-        font-size: 20px;
-      `}
-    }
-    &.icon-close {
-      font-size: 22px;
-      background: url(${Resources.icon.staticUrl}/icons/x-button.svg) no-repeat
-        center;
-      border: 0;
-      cursor: pointer;
-      top: 22px;
-      right: 22px;
-      width: 24px;
-      height: 24px;
+  position: absolute;
+  right: 0px;
+  top: 9%;
+  .icon-close {
+    background: url('/icons/x-button-gray.svg') center center no-repeat;
+    width: 15px;
+    height: 15px;
 
-      ${device.down.lg`
+    ${device.down.lg`
         font-size: 20px;
       `}
-    }
   }
-  ${props => (props.isReadOnly ? 'pointer-events: none; opacity: 0.15;' : '')}
 `;
 
 export const ModalContent = styled.div`
@@ -190,9 +176,11 @@ export const UploadWrapper = styled.div`
   flex-direction: column;
   justify-content: space-between;
   .logo-wrapper {
-    width: 104px;
-    height: 100%;
+    width: 108px;
+    height: 108px;
     position: relative;
+    border: 1px solid #dadcdf;
+    border-radius: 4px;
     img {
       width: 100%;
       height: 100%;
@@ -322,7 +310,7 @@ export const InputWrapper = styled.div`
     opacity: 1 !important;
   }
 
-  height: 100%;
+  height: 51px;
   border: 1px solid #dadcdf;
   border-radius: 4px;
 
@@ -342,6 +330,7 @@ export const InputWrapper = styled.div`
     border: none;
     width: 100%;
     border-radius: 4px;
+    height: 100%;
   }
 `;
 
