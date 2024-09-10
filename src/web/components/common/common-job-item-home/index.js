@@ -15,7 +15,7 @@ import {
   TitleUrgent
 } from './style';
 import { FavoriteClassifiedIcon } from '../favorite-icon';
-import { displayServiceMapping } from '@/utils/common';
+import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
 
@@ -25,7 +25,7 @@ const CommonJobItemHome = ({
   post_listing,
   trackingIds
 }) => {
-  const isUrgent = displayServiceMapping(item.service_id).isUrgent;
+  const isUrgent = isPostingUrgent(item);
 
   const { ref, inView } = useInView({
     threshold: 0,

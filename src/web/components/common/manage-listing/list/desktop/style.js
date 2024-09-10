@@ -12,6 +12,7 @@ import { device } from '@/styles/break-points';
 import { manageServices } from '@/services/manage-services';
 import { Constant, Resources } from '@/resources';
 import Image from 'next/image';
+import { getClassifiedServiceId } from '@/utils/common';
 
 export const ManageListingListPCContainer = styled.div`
   display: flex;
@@ -129,9 +130,11 @@ export const ManageListingListPCItem = ({
     }
   }, [data, isLoading]);
 
+  const serviceId = getClassifiedServiceId(item);
+
   return (
     <ManageListingListPCItemWrapper key={item.id}>
-      <ClassifiedBadge serviceId={item.service_id} />
+      <ClassifiedBadge serviceId={serviceId} />
       <ClassifiedStatus item={item} />
       <InfoClassifiedWrapper>
         <InfoClassifiedDetailWrapper>

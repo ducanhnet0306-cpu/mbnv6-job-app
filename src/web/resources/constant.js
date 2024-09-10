@@ -202,11 +202,23 @@ export const Constant = {
     logout: 'logout'
   },
   badgeServicesManager: {
+    // Tuyển gấp từ muabannet.
     8: {
       label: 'Tuyển gấp',
       background: '#078959'
     },
+    // TopAds từ muabannet.
     16: {
+      label: 'Top Ads',
+      background: '#BF1D28'
+    },
+    // Tuyển gấp từ vieclamnet.
+    7008: {
+      label: 'Tuyển gấp',
+      background: '#078959'
+    },
+    // TopAds từ vieclamnet.
+    7016: {
       label: 'Top Ads',
       background: '#BF1D28'
     }
@@ -238,6 +250,14 @@ export const Constant = {
     display: 7004,
     topads: 7016,
     urgent: 7008
+  },
+  mbnServiceIds: {
+    RV: 128,
+    VIP3: 1,
+    VIP2: 2,
+    VIP3: 4,
+    VIPS: 8,
+    SPTOP: 16
   },
   sourceId: {
     mbn: 0,

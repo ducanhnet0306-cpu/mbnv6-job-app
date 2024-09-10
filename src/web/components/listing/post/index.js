@@ -311,14 +311,12 @@ const ListingPosting = ({
                 {isMobile ? (
                   <JobItemMobile
                     item={item}
-                    isUrgent={item.is_urgent}
                     onClick={onClickJob}
                     post_listing={Constant.ga.post_list_name.listing}
                   />
                 ) : (
                   <JobItemPC
                     item={item}
-                    isUrgent={item.is_urgent}
                     onClick={onClickJob}
                     post_listing={Constant.ga.post_list_name.listing}
                     isActive={item.id === detail?.id && !isDetailSpecial}

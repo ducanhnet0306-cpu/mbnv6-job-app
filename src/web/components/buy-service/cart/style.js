@@ -2,6 +2,7 @@ import styled, { css } from 'styled-components';
 import DisplayDropdown from '../common/display-dropdown';
 import { toVND } from '@/utils/common';
 import { device } from '@/styles/break-points';
+import { Constant } from '@/resources';
 
 export const CartWrapper = styled.div`
   display: flex;
@@ -226,7 +227,12 @@ export const OtherService = ({
           {needReSelectQuantity ? (
             <span>Chọn lại số ngày</span>
           ) : (
-            <span>{price.quantity} ngày</span>
+            <span>
+              {price.quantity}{' '}
+              {price.service_id !== Constant.serviceIds.buyCandidate
+                ? 'ngày'
+                : 'lượt'}
+            </span>
           )}
           <img alt="arrow-down" src={arrowIcon} />
         </ServiceDropdown>
