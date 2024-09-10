@@ -36,7 +36,8 @@ const AddonService = ({
   onAddToCart,
   onClose,
   serviceSettings,
-  isSubModal
+  isSubModal,
+  hasUpdate
 }) => {
   const {
     state: {
@@ -85,7 +86,7 @@ const AddonService = ({
       onClick={onPreSave}
       disabled={!selectedPrice}
     >
-      Thêm vào giỏ hàng
+      {hasUpdate ? 'Cập nhật giỏ hàng' : 'Thêm vào giỏ hàng'}
     </Button>
   );
 

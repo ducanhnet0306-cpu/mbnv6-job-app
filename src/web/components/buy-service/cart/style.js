@@ -220,7 +220,7 @@ export const OtherService = ({
         <div className="title">{service.name}</div>
 
         <ServiceDropdown
-          onClick={() => onOpenServiceDetail(price.service_id)}
+          onClick={() => onOpenServiceDetail(price.service_id, true)}
           needReSelectQuantity={needReSelectQuantity}
         >
           {needReSelectQuantity ? (

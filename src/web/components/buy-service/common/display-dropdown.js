@@ -171,7 +171,7 @@ const DisplayDropdown = ({ style, onChange, value, options, minValue = 0 }) => {
                   </>
                 ) : (
                   <>
-                    <span className="display-name">{option.description}</span>
+                    <span className="display-name">{option.quantity} ngày</span>
                     <span className="amount">
                       {toVND(option.amount - option.discount_amount)}
                     </span>
