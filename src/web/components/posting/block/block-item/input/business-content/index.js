@@ -261,7 +261,7 @@ const BusinessContent = props => {
           payload: { self: { ...resp.data } }
         });
         if (submitWithData) {
-          await submitWithData();
+          await submitWithData(true);
         }
       }
     } else {
@@ -313,7 +313,6 @@ const BusinessContent = props => {
       const res = await uploadAWSService.uploadImg(formData);
       if (res.success) {
         await uploadMedias(res.data);
-        setDisableBtn(true);
       } else {
         setDisableBtn(false);
         toast.error(res.error.message);
@@ -322,6 +321,7 @@ const BusinessContent = props => {
   };
 
   const uploadMedias = async data => {
+    setDisableBtn(true);
     const resp = await mediaServices.postMedia({
       ...data,
       refer_type_id: 1,
@@ -364,6 +364,7 @@ const BusinessContent = props => {
 
   const handelRemoveImage = () => {
     setImageSrc('');
+    setDisableBtn(false);
     let temp = { ...record };
     if (
       !!temp[Constant.posting.business_image] ||
