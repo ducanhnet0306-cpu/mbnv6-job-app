@@ -23,7 +23,8 @@ export const UploadImageWrapper = styled.div`
 export const IconCamera = styled.div`
   width: 48px;
   height: 48px;
-  background: url('images/post/camera-fill-blue.svg') no-repeat center;
+  background: url(${Resources.icon.staticUrl}/images/post/camera-fill-blue.svg)
+    no-repeat center;
 `;
 export const IconAdd = styled.div`
   width: 48px;
