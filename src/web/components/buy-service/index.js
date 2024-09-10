@@ -316,9 +316,9 @@ const BuyService = () => {
     setLoadingPayment(false);
   };
 
-  const processBuyServiceError = async error => {
+  const processBuyServiceError = async data => {
     // Xử lí case hết hạn dịch vụ.
-    const { invalid_service_ids = [], error_message } = error;
+    const { invalid_service_ids = [], error_message, id: invoice_id } = data;
 
     if (error_message) {
       toast.error(error_message);
@@ -331,11 +331,18 @@ const BuyService = () => {
       await getClassified(classified.id);
     } else {
       // Không đủ tiền thanh toán.
-      const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
-      window.location.href = Resources.mbnPages.deposit({
-        returnUrl,
-        is_manage_VLN: true
-      });
+      const returnUrl = decodeURIComponent(
+        `${Resources.url.rootUrl}${router.asPath}`
+      );
+      setNeedConfirmChangeUrl(false);
+      setAllowChangeUrl(true);
+      setUrlToChange(
+        Resources.mbnPages.deposit({
+          invoice_id,
+          is_manage_VLN: true,
+          returnUrl
+        })
+      );
     }
   };
 
