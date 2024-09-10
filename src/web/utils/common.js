@@ -439,9 +439,9 @@ const SERVICES = {
 export const displayServiceMapping = service_id => SERVICES[service_id] || {};
 
 export const VLNServices = [
-  { id: 128, name: 'Tin thường' },
-  { id: 16, name: 'Tin TopAds' },
-  { id: 8, name: 'Tin tuyển gấp' }
+  { id: 128, name: 'Tin thường', service_ids: [128, 1, 2, 4, 7004] }, // RV, VIP3, VIP2, VIP1, Display.
+  { id: 16, name: 'Tin TopAds', service_ids: [16, 7016] },
+  { id: 8, name: 'Tin tuyển gấp', service_ids: [8, 7008] }
 ];
 
 export const getServiceName = id => {
