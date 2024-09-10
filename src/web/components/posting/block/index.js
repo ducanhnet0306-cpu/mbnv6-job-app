@@ -133,7 +133,12 @@ const BlockPosting = props => {
         }
         await handleSubmitBusiness();
       } else {
-        if (isCheckBusiness() && refFormBusiness.current && !isEdit) {
+        if (
+          isCheckBusiness() &&
+          refFormBusiness.current &&
+          !isEdit &&
+          !self?.has_business
+        ) {
           const validBusiness = await refFormBusiness.current.isValid();
           if (!validBusiness) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
