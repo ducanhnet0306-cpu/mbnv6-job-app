@@ -629,3 +629,6 @@ export const getClassifiedServiceId = classified => {
 
 export const getServiceUnitDisplay = service_id =>
   service_id !== Constant.serviceIds.buyCandidate ? 'ngày' : 'lượt';
+
+export const getDisplayServiceType = service =>
+  service.is_free ? 'free' : 'display';

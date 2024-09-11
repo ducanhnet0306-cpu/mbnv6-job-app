@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components';
 import { device } from '@/styles/break-points';
 import Image from 'next/image';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { toVND } from '@/utils/common';
+import { getDisplayServiceType, toVND } from '@/utils/common';
 import { Constant } from '@/resources';
 
 const Dropdown = styled.div`
@@ -133,7 +133,11 @@ const DisplayDropdown = ({ style, onChange, value, options, minValue = 0 }) => {
 
   const onSelect = item => {
     if (item.id !== value?.id) {
-      onChange({ ...item, service_id: Constant.serviceIds.display });
+      onChange({
+        ...item,
+        service_id: Constant.serviceIds.display,
+        service_type: getDisplayServiceType(item)
+      });
     }
     setOpen(false);
   };
