@@ -4,16 +4,16 @@ import {
   SpecialJobList,
   SpecialJobTitle,
   SpecialJobTitleWrapper,
-  SpecialJobViewMore,
   SpecialJobWrapper
 } from './style';
-import { numberWithDots } from '@/utils/common';
+
 import { useEffect, useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { Container, SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
+import PaginationDot from '@/components/common/pagination-dot';
 
 const limitMobile = 3;
 const limitPC = 6;
@@ -36,7 +36,6 @@ const SpecialJob = ({
     data || { items: [], total: 0 }
   );
   const [specialJobItems, setSpecialJobItems] = useState([]);
-  const [nextTotal, setNextTotal] = useState();
 
   const { items, total } = specialJobs;
 
@@ -44,31 +43,22 @@ const SpecialJob = ({
     if (isMobile) {
       setSpecialJobItems(items.slice(0, limitMobile));
     } else {
-      setSpecialJobItems(items);
+      setSpecialJobItems(items.slice(0, limitPC));
     }
   }, [isMobile]);
 
-  useEffect(() => {
-    if (specialJobItems.length > 0) {
-      setNextTotal(total - specialJobItems.length);
-    }
-  }, [specialJobItems]);
-
-  const onViewMore = async () => {
+  const onViewMore = async (offset, limit) => {
     setLoading(true);
 
     const resp = await classifiedServices.getSpecials({
-      offset: specialJobItems.length,
-      limit: isMobile ? limitMobile : limitPC,
+      offset,
+      limit,
       category_id: Constant.catId,
       page_type: 'home'
     });
+
     if (resp.success) {
-      setSpecialJobs({
-        total: resp.data.total,
-        items: [...specialJobs.items, ...resp.data.items]
-      });
-      setSpecialJobItems([...specialJobItems, ...resp.data.items]);
+      setSpecialJobItems([...resp.data.items]);
     }
 
     setLoading(false);
@@ -78,8 +68,6 @@ const SpecialJob = ({
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({ ...data, post_listing });
   };
-
-  console.log('specialJobItems >>', specialJobItems);
 
   return (
     <>
@@ -113,19 +101,12 @@ const SpecialJob = ({
                   ))}
                 </SpecialJobList>
 
-                {nextTotal > 0 && (
-                  <SpecialJobViewMore onClick={onViewMore} disabled={loading}>
-                    {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-                    {!loading && (
-                      <img
-                        src="/icons/special-down.svg"
-                        width={24}
-                        height={24}
-                        alt=""
-                      />
-                    )}
-                  </SpecialJobViewMore>
-                )}
+                <PaginationDot
+                  total={total}
+                  limit={isMobile ? limitMobile : limitPC}
+                  onViewMore={onViewMore}
+                  loading={loading}
+                />
               </SpecialJobContentWrapper>
             </Container>
           </SpecialJobWrapper>
