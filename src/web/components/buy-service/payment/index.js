@@ -4,7 +4,7 @@ import { useAppContext } from '@/context';
 import { Fragment } from 'react';
 import { LineHR } from '@/components/common';
 import { LineGrey } from '@/components/common/jobseeker/style';
-import { toVND } from '@/utils/common';
+import { getServiceUnitDisplay, toVND } from '@/utils/common';
 import { SelectCoupon } from '../common/select-coupon';
 import {
   CartPaymentWrapper,
@@ -57,10 +57,7 @@ const Payment = ({
             <div className="content">
               <span>{getService(item.service_id)?.name}</span>
               <span>
-                {item.quantity}{' '}
-                {item.service_id === Constant.serviceIds.buyCandidate
-                  ? 'lượt'
-                  : 'ngày'}
+                {item.quantity} {getServiceUnitDisplay(item.service_id)}
               </span>
               <span>
                 {item.is_free

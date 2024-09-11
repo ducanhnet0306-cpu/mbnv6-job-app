@@ -626,3 +626,6 @@ export const getClassifiedServiceId = classified => {
 
   return serviceId;
 };
+
+export const getServiceUnitDisplay = service_id =>
+  service_id !== Constant.serviceIds.buyCandidate ? 'ngày' : 'lượt';
