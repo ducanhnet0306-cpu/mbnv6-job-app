@@ -133,7 +133,18 @@ const DisplayDropdown = ({ style, onChange, value, options, minValue = 0 }) => {
 
   const onSelect = item => {
     if (item.id !== value?.id) {
-      onChange({ ...item, service_id: Constant.serviceIds.display });
+      // Lấy service type theo cờ is_free
+      let serviceType = '';
+      if (item?.is_free) {
+        serviceType = 'free';
+      } else {
+        serviceType = 'display';
+      }
+      onChange({
+        ...item,
+        service_id: Constant.serviceIds.display,
+        service_type: serviceType
+      });
     }
     setOpen(false);
   };
