@@ -341,7 +341,7 @@ const ModalPreview = ({
       <SlickStyle />
 
       <Popup
-        type={isMobile ? PopupType.mobileFull : PopupType.center}
+        type={isMobile ? PopupType.fullModal : PopupType.center}
         open
         scrollBody
         onScrollBody={onScrollBody}
