@@ -70,6 +70,7 @@ export const SelectData = ({
   const onChooseService = item => {
     setParams({
       ...params,
+      service_id: item.service_id,
       service_ids: item.service_ids,
       service_add_on: item.service_add_on,
       page: 1,

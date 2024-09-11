@@ -448,8 +448,8 @@ export const isPostingUrgent = classified => {
 
 export const VLNServices = [
   { id: 128, name: 'Tin thường', service_ids: [128, 1, 2, 4, 7004] }, // RV, VIP3, VIP2, VIP1, Display.
-  { id: 16, name: 'Tin TopAds', service_ids: [16], service_add_on: 7016 },
-  { id: 8, name: 'Tin tuyển gấp', service_ids: [8], service_add_on: 7008 }
+  { id: 16, name: 'Tin TopAds', service_id: 16, service_add_on: 7016 },
+  { id: 8, name: 'Tin tuyển gấp', service_id: 8, service_add_on: 7008 }
 ];
 
 export const getServiceName = id => {
@@ -626,3 +626,9 @@ export const getClassifiedServiceId = classified => {
 
   return serviceId;
 };
+
+export const getServiceUnitDisplay = service_id =>
+  service_id !== Constant.serviceIds.buyCandidate ? 'ngày' : 'lượt';
+
+export const getDisplayServiceType = service =>
+  service.is_free ? 'free' : 'display';
