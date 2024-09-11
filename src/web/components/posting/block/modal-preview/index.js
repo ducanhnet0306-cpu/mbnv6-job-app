@@ -46,7 +46,13 @@ const paramKeys = {
   education: { label: 'Học vấn tối thiểu', pos: { x: '596', y: '566' } }
 };
 
-const ModalPreview = ({ cityConfig, postingConfig, detail, onClose }) => {
+const ModalPreview = ({
+  cityConfig,
+  postingConfig,
+  detail,
+  onClose,
+  setSubmitType
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -58,6 +64,9 @@ const ModalPreview = ({ cityConfig, postingConfig, detail, onClose }) => {
   const [scrollOver, setScrollOver] = useState(false);
 
   const pinnedRef = useRef();
+  useEffect(() => {
+    return () => setSubmitType && setSubmitType('submit');
+  }, []);
 
   useEffect(() => {
     if (detail) {
