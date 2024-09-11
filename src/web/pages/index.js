@@ -122,13 +122,13 @@ const Home = props => {
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
-      <PotentialCandidate
+      {/* <PotentialCandidate
         title="Ứng viên tiềm năng"
         items={potentialCandidates?.items || []}
         total={potentialCandidates?.total}
         citiesConfig={citiesConfig}
         jobConfig={jobConfig}
-      />
+      /> */}
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
