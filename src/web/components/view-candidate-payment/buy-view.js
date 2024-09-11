@@ -403,7 +403,6 @@ export const BuyViewModal = ({
       service =>
         service.quantity_from <= quantity && quantity <= service.quantity_to
     );
-    console.log('service :>> ', service);
     if (service) {
       const totalPrice = quantity * service.final_amount;
       setResult({ totalPrice, price: service.final_amount });

@@ -85,8 +85,6 @@ const Home = props => {
     }
   }, [quickJobs]);
 
-  console.log('quickJobs: ', quickJobs);
-
   if (isBrowser) {
     const logoutMessage = sessionStorage.getItem(
       Constant.storageKey.logoutMessage
