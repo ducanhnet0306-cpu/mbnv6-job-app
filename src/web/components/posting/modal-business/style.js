@@ -325,7 +325,7 @@ export const InputWrapper = styled.div`
     transition: background-color 5000s ease-in-out 0s;
   }
   input {
-    padding: 25px 9px 13px 13px;
+    padding: 25px 40px 13px 13px;
     cursor: text;
     border: none;
     width: 100%;
