@@ -682,12 +682,6 @@ const RenderExpandMobile = ({
   const ref = useRef();
   const router = useRouter();
 
-  useOnClickOutside(ref, () => {
-    if (expand) {
-      setExpand(false);
-    }
-  });
-
   useEffect(() => {
     bodyOverflow(expand);
     return () => bodyOverflow(false);
@@ -1015,6 +1009,7 @@ export const ConfirmBox = ({
         type={PopupType.center}
         height="243px"
         width="400px"
+        zIndex={8001}
         headerConfig={{ title: 'Xác nhận' }}
         footer={renderFooter()}
         body={
