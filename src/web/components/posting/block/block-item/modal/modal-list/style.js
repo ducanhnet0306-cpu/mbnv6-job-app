@@ -32,6 +32,10 @@ const ContentItem = styled.div`
       transform: scale(1);
     }
   }
+  padding-left: 16px;
+  &:last-of-type {
+    border-bottom: none;
+  }
 `;
 
 const ContentItemAddMore = styled.li`
@@ -54,6 +58,11 @@ const ContentWrapper = styled.div`
 `;
 const ContentWrapperStreet = styled(ContentWrapper)`
   position: relative;
+  padding: 0px 8px 0px 0px;
+`;
+const ContentList = styled(ContentWrapper)`
+  position: relative;
+  padding: 0px 8px 0px 0px;
 `;
 
 const EmptyWrapper = styled.div`
@@ -109,7 +118,6 @@ const BtnAdd = styled.button`
 const ModalWrapper = styled.div`
   position: relative;
   min-height: calc(100% - 50px);
-  padding: 0px 0px 16px 16px;
 `;
 
 const TitleStreet = styled.p`
@@ -355,17 +363,19 @@ export const ModalContent = props => {
             </TitleStreet>
           )}
           <ContentWrapperStreet>
-            {listFind.map((value, index) => {
-              return (
-                <ContentItem
-                  key={value.id}
-                  onClick={() => onSelect(value)}
-                  className={value.id == idActive ? 'active' : ''}
-                >
-                  <p>{value.name}</p>
-                </ContentItem>
-              );
-            })}
+            <ContentList className="mb-scroll-y">
+              {listFind.map((value, index) => {
+                return (
+                  <ContentItem
+                    key={value.id}
+                    onClick={() => onSelect(value)}
+                    className={value.id == idActive ? 'active' : ''}
+                  >
+                    <p>{value.name}</p>
+                  </ContentItem>
+                );
+              })}
+            </ContentList>
           </ContentWrapperStreet>
         </>
       )}

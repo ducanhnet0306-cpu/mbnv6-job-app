@@ -1,6 +1,6 @@
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 const bgWhite = `
   ${device.down.lg`
@@ -83,6 +83,12 @@ const AccountNavigatorWrapper = styled.div`
     text-align: center;
     font-weight: bold;
   }
+  ${props =>
+    props.isSubModal &&
+    css`
+      position: relative;
+      z-index: 1000;
+    `}
 `;
 
 const BackButton = styled.button`
@@ -102,7 +108,7 @@ const CloseButton = styled.button`
 `;
 
 export const AccountNavigator = props => {
-  const { onPress, title, btnRight, btnLeft, onPrev } = props;
+  const { onPress, title, btnRight, btnLeft, onPrev, isSubModal } = props;
   const router = useRouter();
 
   const onBack = () => {
@@ -121,7 +127,7 @@ export const AccountNavigator = props => {
   };
 
   return (
-    <AccountNavigatorWrapper>
+    <AccountNavigatorWrapper isSubModal={isSubModal}>
       {btnLeft ? <BackButton onClick={onPrev} /> : <div></div>}
       <h6>{title}</h6>
       {btnRight ? <RenderBtnRight /> : <CloseButton onClick={onBack} />}

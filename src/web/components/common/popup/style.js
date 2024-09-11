@@ -123,6 +123,20 @@ export const ModalDialog = styled.div`
         border-bottom-right-radius: 0;
       }
     }
+
+    &.dialog-full-modal {
+      align-items: center;
+      margin: 0 auto;
+      max-width: 100vw;
+
+      > .modal-content {
+        border-radius: 0;
+        & > :first-of-type {
+          position: relative;
+          z-index: 2000;
+        }
+      }
+    }
   }
 `;
 
