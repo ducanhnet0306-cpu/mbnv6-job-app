@@ -8,12 +8,11 @@ import {
   ShowDisplay
 } from './style';
 import Image from 'next/image';
-import { useAppContext } from '@/context';
 import DisplayItems from '../../common/display-items';
 import { Constant } from '@/resources';
+import { getDisplayServiceType } from '@/utils/common';
 
 const DisplayService = ({
-  item,
   classified,
   onAddToCart,
   onRemoveFromCart,
@@ -21,11 +20,6 @@ const DisplayService = ({
   serviceSettings,
   cart
 }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
   const [isCheckDisplay, setIsCheckDisplay] = useState(false);
 
   const [valueDisplay, setValueDisplay] = useState(config?.price);
@@ -51,18 +45,11 @@ const DisplayService = ({
 
   useEffect(() => {
     if (classified?.is_expired) {
-      // Lấy service type theo cờ is_free
-      let serviceType = '';
-      if (config?.price?.is_free) {
-        serviceType = 'free';
-      } else {
-        serviceType = 'display';
-      }
       setValueDisplay(config?.price);
       onAddToCart({
         ...config?.price,
         service_id: config?.service_id,
-        service_type: serviceType
+        service_type: getDisplayServiceType(config.price)
       });
     } else {
       setValueDisplay(null);
@@ -90,13 +77,6 @@ const DisplayService = ({
   //--------------------------Functions--------------------------
   const onChangeOptionsDisplay = item => {
     setValueDisplay(item);
-    // Lấy service type theo cờ is_free
-    let serviceType = '';
-    if (item.is_free) {
-      serviceType = 'free';
-    } else {
-      serviceType = 'display';
-    }
 
     if (!classified?.is_expired) {
       setIsCheckDisplay(true);
@@ -105,7 +85,7 @@ const DisplayService = ({
     onAddToCart({
       ...item,
       service_id: config?.service_id,
-      service_type: serviceType
+      service_type: getDisplayServiceType(item)
     });
   };
 
@@ -118,17 +98,11 @@ const DisplayService = ({
       } else {
         setIsCheckDisplay(true);
         setValueDisplay(config?.price);
-        // Lấy service type theo cờ is_free
-        let serviceType = '';
-        if (config?.price.is_free) {
-          serviceType = 'free';
-        } else {
-          serviceType = 'display';
-        }
+
         onAddToCart({
           ...config?.price,
           service_id: config?.service_id,
-          service_type: serviceType
+          service_type: getDisplayServiceType(config.price)
         });
       }
     }

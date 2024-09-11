@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
 import DisplayDropdown from '../common/display-dropdown';
-import { toVND } from '@/utils/common';
+import { getServiceUnitDisplay, toVND } from '@/utils/common';
 import { device } from '@/styles/break-points';
 import { Constant } from '@/resources';
 
@@ -183,9 +183,6 @@ export const DisplayServiceItem = ({
               ? toVND(0)
               : toVND(price.amount - price.discount_amount)}
           </span>
-          {price.discount > 0 && (
-            <span className="original-price">{toVND(price.amount)}</span>
-          )}
         </div>
       </ServiceContent>
     </ServiceItemWrapper>
@@ -228,10 +225,7 @@ export const OtherService = ({
             <span>Chọn lại số ngày</span>
           ) : (
             <span>
-              {price.quantity}{' '}
-              {price.service_id !== Constant.serviceIds.buyCandidate
-                ? 'ngày'
-                : 'lượt'}
+              {price.quantity} {getServiceUnitDisplay(price.service_id)}
             </span>
           )}
           <img alt="arrow-down" src={arrowIcon} />
@@ -242,7 +236,6 @@ export const OtherService = ({
             <span className="final-price">
               {toVND(price.amount - price.discount_amount)}
             </span>
-            <span className="original-price">{toVND(price.amount)}</span>
           </div>
         )}
       </ServiceContent>
