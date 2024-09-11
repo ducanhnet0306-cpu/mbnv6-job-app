@@ -153,7 +153,8 @@ const BuyService = () => {
   const getServiceSetting = async () => {
     const resp = await serviceServices.getServiceSetting({
       id: self.user_type_id,
-      category_id: Constant.catId
+      category_id: Constant.posting_categories.category_id,
+      subcategory_id: Constant.posting_categories.subcategory_id
     });
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
