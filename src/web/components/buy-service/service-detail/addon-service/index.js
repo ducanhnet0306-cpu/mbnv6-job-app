@@ -12,8 +12,10 @@ import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { BuyDisplayPopup } from './buy-display-popup';
 
+/** Số ngày tối đa có thể mua dịch vụ addon. */
 const getRemainingDays = (cart, classified, service_id) => {
   let days = 0;
+  // Ngày hiển thị tin mua thêm.
   const displayService = cart.items.find(
     item => item.service_id === Constant.serviceIds.display
   );
@@ -21,9 +23,17 @@ const getRemainingDays = (cart, classified, service_id) => {
     days += displayService.quantity;
   }
 
-  days +=
+  // Ngày addon đã mua.
+  const addonBoughtDays =
     classified.datas.find(item => item.service_id === service_id)?.quantity ||
     0;
+  // Ngày hiển thị còn lại.
+  const remainingDisplayDays =
+    classified.datas.find(
+      item => item.service_id === Constant.serviceIds.display
+    )?.quantity || 0;
+
+  days += remainingDisplayDays - addonBoughtDays;
 
   return days;
 };

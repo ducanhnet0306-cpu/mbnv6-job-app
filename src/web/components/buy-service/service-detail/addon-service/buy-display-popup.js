@@ -3,7 +3,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import styled from 'styled-components';
 import { useState } from 'react';
 import { Constant } from '@/resources';
-import { toVND } from '@/utils/common';
+import { getDisplayServiceType, toVND } from '@/utils/common';
 import { useAppContext } from '@/context';
 
 const ContentWrapper = styled.div`
@@ -97,7 +97,8 @@ export const BuyDisplayPopup = ({ onClose, displayOptions, onAddToCart }) => {
     if (selectedOption) {
       onAddToCart({
         ...selectedOption,
-        service_id: Constant.serviceIds.display
+        service_id: Constant.serviceIds.display,
+        service_type: getDisplayServiceType(selectedOption)
       });
       onClose();
     }
