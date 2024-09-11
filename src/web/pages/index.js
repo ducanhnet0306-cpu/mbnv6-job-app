@@ -92,10 +92,6 @@ const Home = props => {
 
       <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
-
-      <Category />
-
       <SpecialJob
         title="Việc làm nổi bật"
         data={specialJobs}
@@ -122,6 +118,10 @@ const Home = props => {
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
+      <Category />
+
+      <SplitLine heightMobile={16} heightDesktop={32} />
+
       {/* <PotentialCandidate
         title="Ứng viên tiềm năng"
         items={potentialCandidates?.items || []}
@@ -130,7 +130,7 @@ const Home = props => {
         jobConfig={jobConfig}
       /> */}
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      {/* <SplitLine heightMobile={16} heightDesktop={32} /> */}
 
       {/* <Recruiter
         title="Doanh nghiệp đang tuyển"

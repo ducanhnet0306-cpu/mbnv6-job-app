@@ -6,7 +6,6 @@ export const LatestJobWrapper = styled.div`
   flex-direction: column;
   gap: 24px;
   border-radius: 12px;
-  border: solid 1px #dfe7eb;
   padding: 16px 0 24px 0;
   background-color: #fff;
 
