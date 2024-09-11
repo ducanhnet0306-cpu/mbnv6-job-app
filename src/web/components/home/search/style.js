@@ -3,14 +3,15 @@ import styled from 'styled-components';
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
-  height: 460px;
-  background: url(${props => props.cover}) center no-repeat;
+  min-height: 460px;
+  background: url(${props => props.cover}) no-repeat center;
   background-size: cover;
   position: relative;
 
   @media (max-width: ${size.md}px) {
-    height: 178px;
-    background-image: url(${props => props.coverMobile});
+    min-height: 178px;
+    background: url(${props => props.coverMobile}) no-repeat center;
+    background-size: cover;
   }
 
   &::after {
@@ -31,7 +32,7 @@ export const HomeSearchContent = styled.div`
   padding: 8px;
   z-index: 6;
 
-  ${device.down.md`
+  ${device.down.lg`
     margin: -22px auto auto;
     background-color: #ffffff;
     padding: 24px 12px;
@@ -166,7 +167,7 @@ export const TitleHome = styled.div`
     `}
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     color: #000;
     margin: 0;
   `}

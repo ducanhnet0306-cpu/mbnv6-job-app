@@ -142,7 +142,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
   return (
     <div>
-      <HomeSearchWrapper cover={cover} coverMobile={cover}>
+      <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
         {!isMobile && (
           <HomeSearchContent>
             <TitleHome>
