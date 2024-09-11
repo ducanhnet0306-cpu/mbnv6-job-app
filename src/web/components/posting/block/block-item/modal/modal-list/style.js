@@ -98,7 +98,7 @@ export const ButtonSearch = styled.button`
   width: 30px;
   height: 30px;
   position: absolute;
-  top: 29px;
+  top: 31px;
   left: 28px;
   cursor: pointer;
 `;
