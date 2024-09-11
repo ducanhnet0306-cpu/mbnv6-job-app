@@ -37,7 +37,7 @@ const InputWrapper = styled.div`
   position: relative;
   transition: all 0.2s;
   cursor: not-allowed;
-  background: rgba(0, 0, 0, 0.12);
+  background: rgb(244, 243, 246);
 `;
 
 const InputPlaceholder = styled.span`

@@ -941,11 +941,11 @@ const ClassifiedBadgeWrapper = styled.div`
   }
 `;
 
-export const ClassifiedBadge = serviceId => {
-  if (serviceId.serviceId > 0)
+export const ClassifiedBadge = ({ serviceId }) => {
+  if (serviceId > 0)
     return (
-      <ClassifiedBadgeWrapper serviceId={serviceId.serviceId}>
-        <span>{Constant.badgeServicesManager[serviceId.serviceId]?.label}</span>
+      <ClassifiedBadgeWrapper serviceId={serviceId}>
+        <span>{Constant.badgeServicesManager[serviceId]?.label}</span>
       </ClassifiedBadgeWrapper>
     );
 

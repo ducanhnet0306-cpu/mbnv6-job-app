@@ -432,16 +432,24 @@ export const MBN_VLN_MAPPINGS = {
 
 export const copyJSON = source => JSON.parse(JSON.stringify(source));
 
-const SERVICES = {
-  8: { label: 'Tuyển gấp', isUrgent: true }, // VIPS.
-  16: { label: 'Tuyển gấp', isUrgent: true } // Special: Mua Special tặng VIPS.
+const urgentMbn = [Constant.mbnServiceIds.VIPS, Constant.mbnServiceIds.SPTOP];
+const urgentVln = [Constant.serviceIds.urgent];
+export const isPostingUrgent = classified => {
+  // Case có `service_ids`.
+  if (classified.service_ids?.length > 0) {
+    return classified.service_ids.some(
+      id => urgentMbn.includes(id) || urgentVln.includes(id)
+    );
+  }
+
+  // Case k có `service_ids` (phiên bản cũ) chỉ có tin từ muaban.
+  return urgentMbn.includes(classified.service_id);
 };
-export const displayServiceMapping = service_id => SERVICES[service_id] || {};
 
 export const VLNServices = [
-  { id: 128, name: 'Tin thường' },
-  { id: 16, name: 'Tin TopAds' },
-  { id: 8, name: 'Tin tuyển gấp' }
+  { id: 128, name: 'Tin thường', service_ids: [128, 1, 2, 4, 7004] }, // RV, VIP3, VIP2, VIP1, Display.
+  { id: 16, name: 'Tin TopAds', service_ids: [16], service_add_on: 7016 },
+  { id: 8, name: 'Tin tuyển gấp', service_ids: [8], service_add_on: 7008 }
 ];
 
 export const getServiceName = id => {
@@ -597,4 +605,24 @@ export const getCandidateCoverLetter = (full_name = '') => {
   }
 
   return '';
+};
+
+/** service_id muaban từ classified.service_id, vieclam từ classified.service_ids. */
+export const getClassifiedServiceId = classified => {
+  let serviceId = 0;
+
+  if (classified.source_id === Constant.sourceId.mbn) {
+    serviceId = classified.service_id;
+  } else if (classified.source_id === Constant.sourceId.vln) {
+    // Ưu tiên topads > tuyển gấp.
+    if (classified.service_ids?.includes(Constant.serviceIds.topads)) {
+      serviceId = Constant.serviceIds.topads;
+    } else if (classified.service_ids?.includes(Constant.serviceIds.urgent)) {
+      serviceId = Constant.serviceIds.urgent;
+    } else {
+      serviceId = classified.service_ids?.[0] || 0;
+    }
+  }
+
+  return serviceId;
 };

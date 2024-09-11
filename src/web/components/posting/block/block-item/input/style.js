@@ -54,7 +54,7 @@ export const InputWrapper = styled.div`
   }
   &.disable {
     cursor: not-allowed;
-    background-color: rgba(0, 0, 0, 0.12);
+    background-color: rgb(244, 243, 246);
     border: 1px solid rgba(0, 0, 0, 0.05);
   }
   input:-webkit-autofill,
@@ -122,7 +122,7 @@ export const InputPlaceholder = styled.span`
   }
   &.disable {
     background-color: transparent;
-    color: rgba(0, 0, 0, 0.15);
+    color: rgba(33, 35, 37, 1);
   }
 `;
 
@@ -158,7 +158,7 @@ export const Input = styled.input`
   background-color: transparent;
   padding-right: 40px;
   &.disable {
-    color: rgba(0, 0, 0, 0.15);
+    color: rgba(0, 0, 0, 0.15) #212325;
   }
   ${device.down.lg`
     font-size: 14px;

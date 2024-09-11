@@ -195,15 +195,19 @@ const StyledButton = styled.button`
 `;
 
 export const DecreaseButton = styled(StyledButton)`
-  background: url('/icons/minus.svg') center no-repeat;
+  background: url('/icons/minus.png') center no-repeat;
 
   &:disabled {
-    background: url('/icons/minus-disabled.svg') center no-repeat;
+    background: url('/icons/minus-disabled.png') center no-repeat;
   }
 `;
 
 export const IncreaseButton = styled(StyledButton)`
-  background: url('/icons/plus.svg') center no-repeat;
+  background: url('/icons/plus.png') center no-repeat;
+
+  &:disabled {
+    background: url('/icons/plus-disable.png') center no-repeat;
+  }
 `;
 
 const priceItemActiveCss = css`
