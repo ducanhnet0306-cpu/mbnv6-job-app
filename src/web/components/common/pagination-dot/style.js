@@ -18,7 +18,11 @@ export const WrapperDot = styled.div`
   align-items: center;
   width: max-content;
   gap: 16px;
-  cursor: ${props => (props.loading ? 'not-allowed' : 'pointer')};
+  ${props =>
+    props.disable &&
+    css`
+      cursor: not-allowed;
+    `}
 `;
 
 export const ShapeCircle = styled.div`
