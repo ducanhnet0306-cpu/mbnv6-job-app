@@ -1,6 +1,5 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
-  LoadingWrapper,
   PaymentSuccessContainer,
   PaymentSuccessContent,
   PaymentSuccessImage,
@@ -10,11 +9,8 @@ import Image from 'next/image';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
-import { useEffect, useState } from 'react';
-import { invoiceServices } from '@/services';
-import { toast } from 'react-toastify';
 
-const PaymentSuccess = ({ invoice_id }) => {
+const PaymentSuccess = ({ classifiedId }) => {
   const {
     state: {
       common: { isMobile }
@@ -22,40 +18,6 @@ const PaymentSuccess = ({ invoice_id }) => {
   } = useAppContext();
 
   const router = useRouter();
-
-  const [invoice, setInvoice] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (invoice_id) {
-      getInvoice(invoice_id);
-    }
-  }, [invoice_id]);
-
-  const getInvoice = async id => {
-    setLoading(true);
-
-    const resp = await invoiceServices.getInvoice({ id });
-    if (resp.success) {
-      setInvoice(resp.data);
-    } else {
-      toast.error(resp.error?.message);
-    }
-
-    setLoading(false);
-  };
-
-  if (loading) {
-    return (
-      <LoadingWrapper>
-        <div className="block-spinner" />
-      </LoadingWrapper>
-    );
-  }
-
-  if (!invoice || !invoice.is_paid) {
-    return null;
-  }
 
   return (
     <>
@@ -67,8 +29,7 @@ const PaymentSuccess = ({ invoice_id }) => {
           <PaymentSuccessContent>
             <p>Cảm ơn bạn đã mua dịch vụ</p>
             <p>
-              Tin đăng <b>{invoice.classified_id}</b> đã được hiển thị thành
-              công
+              Tin đăng <b>{classifiedId}</b> đã được hiển thị thành công
             </p>
           </PaymentSuccessContent>
         </PaymentSuccessWrapper>

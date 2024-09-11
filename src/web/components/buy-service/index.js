@@ -80,7 +80,6 @@ const BuyService = () => {
   const [openWarningChangeUrl, setOpenWarningChangeUrl] = useState(false);
 
   const [buySuccess, setBuySuccess] = useState(false);
-  const [invoiceId, setInvoiceId] = useState(0);
 
   const [openPayment, setOpenPayment] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
@@ -94,9 +93,15 @@ const BuyService = () => {
       });
 
       if (hash.id > 0) {
-        getClassified(hash.id);
-        getServiceSetting();
-        getCoupons();
+        // Ưu tiên case hiển thị thanh toán thành công.
+        if (hash.invoice_id > 0) {
+          setBuySuccess(true);
+          setClassified({ id: hash.id });
+        } else {
+          getClassified(hash.id);
+          getServiceSetting();
+          getCoupons();
+        }
       }
     }
   }, [location.hash]);
@@ -306,7 +311,6 @@ const BuyService = () => {
       if (resp.data?.is_paid) {
         getAccount();
         setBuySuccess(true);
-        setInvoiceId(resp.data.id);
         setCart(defaultCart);
       } else {
         await processBuyServiceError(resp.data);
@@ -387,7 +391,9 @@ const BuyService = () => {
     </LoadingWrapper>
   );
 
-  const renderPaymentSuccess = () => <PaymentSuccess invoice_id={invoiceId} />;
+  const renderPaymentSuccess = () => (
+    <PaymentSuccess classifiedId={classified?.id} />
+  );
 
   const renderBuyService = () => (
     <>
@@ -504,6 +510,10 @@ const BuyService = () => {
   );
 
   const renderContent = () => {
+    if (buySuccess) {
+      return renderPaymentSuccess();
+    }
+
     if (loadingConfig) {
       return renderLoadingConfig();
     }
@@ -512,9 +522,7 @@ const BuyService = () => {
       return renderLoadConfigFailure();
     }
 
-    return buySuccess && invoiceId > 0
-      ? renderPaymentSuccess()
-      : renderBuyService();
+    return renderBuyService();
   };
 
   return (
