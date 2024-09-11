@@ -341,11 +341,10 @@ export const InputPlaceholder = styled.span`
       ? `
     left: -10px;
     top: 13px;
-      padding: 0 10px;
-      background: #fff;
-      font-size: 12px;
-      color: #B1B3B5;
-      font-weight: 700;
+    padding: 0 10px;
+    font-size: 12px;
+    color: #B1B3B5;
+    font-weight: 700;
   `
       : `
     left: 0;
