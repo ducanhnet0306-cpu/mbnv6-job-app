@@ -23,8 +23,8 @@ const getRemainingDays = (cart, classified, service_id) => {
     days += displayService.quantity;
   }
 
-  // Ngày addon đã mua.
-  const addonBoughtDays =
+  // Ngày addon còn lại chưa chạy.
+  const addonDays =
     classified.datas.find(item => item.service_id === service_id)?.quantity ||
     0;
   // Ngày hiển thị còn lại.
@@ -33,7 +33,7 @@ const getRemainingDays = (cart, classified, service_id) => {
       item => item.service_id === Constant.serviceIds.display
     )?.quantity || 0;
 
-  days += remainingDisplayDays - addonBoughtDays;
+  days += remainingDisplayDays - addonDays;
 
   return days;
 };
