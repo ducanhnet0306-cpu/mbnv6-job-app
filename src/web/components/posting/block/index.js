@@ -208,7 +208,8 @@ const BlockPosting = props => {
     if (hasBusiness && !isEdit) {
       recordTemp = {
         ...recordTemp,
-        ...recordStorage.record
+        ...recordStorage?.record,
+        job_business_type: record?.job_business_type
       };
     }
 
@@ -370,6 +371,7 @@ const BlockPosting = props => {
               cityConfig={cities}
               categoryConfig={config}
               postingConfig={config}
+              setSubmitType={setSubmitType}
             />
           )}
         </BlockWrapper>

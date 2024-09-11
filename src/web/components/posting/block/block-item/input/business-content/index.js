@@ -25,6 +25,7 @@ import { useAppContext } from '@/context';
 import { postingServices } from '@/services/posting-service';
 import { userAction } from '@/context/actions/user-action';
 import { MeasureContent } from '../style';
+import { storage } from '@/browser/storage';
 
 const ContainerInput = styled.span`
   display: flex;
@@ -189,6 +190,7 @@ const BusinessContent = props => {
     },
     dispatch
   } = useAppContext();
+  const recordStorage = storage.getCache(Constant.storageKey.posting);
 
   const [imageSrc, setImageSrc] = useState(
     self.has_business ? self.business.image : ''
@@ -233,23 +235,26 @@ const BusinessContent = props => {
     refFormBusiness,
     () => ({
       // handel submit form nếu user chưa có Thông tin doanh nghiệp
-      onSubmitBusiness: () => {
-        return !self.has_business && handleSubmit(onSubmit)();
+      onSubmitBusiness: async () => {
+        return !self.has_business && (await handleSubmit(onSubmit)());
       },
       isValid: async () => {
         return !self.has_business && (await isValidName());
       },
-      onSubmitBusinessError: () => {
-        return !self.has_business && handleSubmit(onError)();
+      onSubmitBusinessError: async () => {
+        return !self.has_business && (await handleSubmit(onError)());
       }
     }),
     [handleSubmit, self]
   );
 
   const onSubmit = async data => {
+    const image =
+      recordStorage?.record[Constant.posting.business_image] || imageSrc;
+
     const params = {
       name: data.name,
-      image: imageSrc
+      image
     };
 
     const res = await postingServices.postBusiness(params);

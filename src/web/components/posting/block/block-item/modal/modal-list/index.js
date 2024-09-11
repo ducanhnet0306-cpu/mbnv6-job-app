@@ -43,7 +43,6 @@ const ModalList = props => {
         type={isMobile ? PopupType.mobileFull : PopupType.center}
         height={isMobile ? '100%' : isLagerModal ? '640px' : '500px'}
         headerConfig={{ title: item.label }}
-        isSubModal
         width="480px"
         body={
           <>
