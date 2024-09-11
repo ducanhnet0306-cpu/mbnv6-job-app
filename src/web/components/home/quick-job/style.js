@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import { device, size } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
+import { useRouter } from 'next/router';
 
 export const QuickJobContainer = styled.div`
   display: flex;
@@ -80,6 +81,7 @@ const JobItemWrapper = styled.div`
   width: 150px;
   position: relative;
   border-radius: 8px;
+  cursor: pointer;
 
   &:hover {
     span.title {
@@ -92,8 +94,9 @@ const JobItemWrapper = styled.div`
     height: 56px;
   }
 
-  ${device.down.lg`
+  ${device.down.md`
     width: 100px;
+    justify-self: center;
 
     img {
       width: 48px;
@@ -173,9 +176,18 @@ const BackgroundImage = styled.div`
   }
 `;
 
-export const QuickJobItem = ({ item }) => {
+export const QuickJobItem = ({ item, setOpenJobs }) => {
+  const router = useRouter();
+
+  const handleClickJob = item => {
+    if (item.id !== 0) {
+      router.push(item.url);
+    } else {
+      setOpenJobs(true);
+    }
+  };
   return (
-    <JobItemWrapper>
+    <JobItemWrapper onClick={() => handleClickJob(item)}>
       <BackgroundImage
         position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
       >
@@ -183,9 +195,7 @@ export const QuickJobItem = ({ item }) => {
       </BackgroundImage>
 
       <JobDescription>
-        <Link href={item.url}>
-          <JobItemTitle className="title">{item.name}</JobItemTitle>
-        </Link>
+        <JobItemTitle className="title">{item.name}</JobItemTitle>
         {item.total > 0 && (
           <JobItemCount>
             {numberWithDots(item.total || 0)} công việc

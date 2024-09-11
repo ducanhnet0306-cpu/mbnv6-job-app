@@ -23,13 +23,14 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
 import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
+import QuickJobV2 from '@/components/home/quick-job-v2';
 
 const trackingIds = [];
 
@@ -46,6 +47,8 @@ const Home = props => {
     categoryConfig,
     seo
   } = props;
+
+  const [newQuickJobs, setNewQuickJobs] = useState([]);
 
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
@@ -66,6 +69,24 @@ const Home = props => {
     return () => clearInterval(t);
   }, []);
 
+  useEffect(() => {
+    if (quickJobs) {
+      const getQuickJobs = quickJobs.slice(0, 5);
+
+      setNewQuickJobs([
+        ...getQuickJobs,
+        {
+          id: 0,
+          name: 'Tất cả ngành nghề',
+          icon_pos: { x: '74', y: '2986' },
+          url: ''
+        }
+      ]);
+    }
+  }, [quickJobs]);
+
+  console.log('quickJobs: ', quickJobs);
+
   if (isBrowser) {
     const logoutMessage = sessionStorage.getItem(
       Constant.storageKey.logoutMessage
@@ -83,14 +104,23 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="/images/bg-search-desktop.webp"
+        cover="/images/bg-search-desktop.png"
         coverMobile="/images/bg-search-mobile.png"
         citiesConfig={citiesConfig}
       />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
-      <QuickJob title="Tìm việc nhanh theo ngành nghề" items={quickJobs} />
+      {/* <QuickJob title="Tìm việc nhanh theo ngành nghề" items={newQuickJobs} /> */}
+
+      {/**
+       * Type của ngành nghề sẽ là open popup
+       */}
+      <QuickJobV2
+        title="Tìm việc nhanh theo ngành nghề"
+        items={newQuickJobs}
+        quickJobs={quickJobs}
+      />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
