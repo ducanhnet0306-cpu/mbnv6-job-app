@@ -1676,6 +1676,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
         width="556px"
         height={isMobile ? '331px' : '560px'}
         headerConfig={{ title: 'Lịch sử dịch vụ', hasClose: true }}
+        zIndex={8001}
         body={
           <ServiceHistoryWrapper>
             {isMobile ? (
