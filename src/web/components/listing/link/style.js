@@ -1,6 +1,7 @@
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import { useRouter } from 'next/router';
+import Link from 'next/link';
+import { Fragment } from 'react';
 import { styled } from 'styled-components';
 
 export const ListingLinkWrapper = styled.div`
@@ -76,7 +77,33 @@ export const ListingLinkWrapper = styled.div`
   }
 `;
 
-const ListingLinkItemWrapper = styled.div`
+const ListingLinkItemWrapper = styled(Link)`
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 132px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 24px;
+  color: #212325;
+  text-align: center;
+  margin-right: 8px;
+
+  &:hover {
+    span.title {
+      color: var(--default);
+    }
+  }
+
+  ${device.down.lg`
+    padding: 8px 0;
+    width: 80px;
+    margin: 0;
+    justify-self: center;
+  `}
+`;
+
+const ListingDivItemWrapper = styled.div`
   display: inline-flex;
   flex-direction: column;
   gap: 8px;
@@ -146,22 +173,30 @@ const BackgroundImage = styled.div`
 `;
 
 export const ListingLinkItem = ({ item, setOpenPopup }) => {
-  const router = useRouter();
-  const onClickItem = item => {
-    if (item.id !== 0) {
-      router.push(item.url);
-    } else {
-      setOpenPopup(true);
-    }
+  const onClickItem = () => {
+    setOpenPopup(true);
   };
   return (
-    <ListingLinkItemWrapper onClick={() => onClickItem(item)}>
-      <BackgroundImage
-        position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-      >
-        {item.hot && <span className="hot">HOT</span>}
-      </BackgroundImage>
-      <span className="title">{item.name}</span>
-    </ListingLinkItemWrapper>
+    <Fragment key={item.id}>
+      {item.id !== 0 ? (
+        <ListingLinkItemWrapper href={item.url}>
+          <BackgroundImage
+            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
+          >
+            {item.hot && <span className="hot">HOT</span>}
+          </BackgroundImage>
+          <span className="title">{item.name}</span>
+        </ListingLinkItemWrapper>
+      ) : (
+        <ListingDivItemWrapper onClick={onClickItem}>
+          <BackgroundImage
+            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
+          >
+            {item.hot && <span className="hot">HOT</span>}
+          </BackgroundImage>
+          <span className="title">{item.name}</span>
+        </ListingDivItemWrapper>
+      )}
+    </Fragment>
   );
 };
