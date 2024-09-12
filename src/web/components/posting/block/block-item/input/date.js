@@ -34,6 +34,9 @@ const DateWrapper = styled.div`
     height: 49px;
     font-size: 0;
   }
+  input {
+    height: 100% !important;
+  }
 `;
 
 export const InputDate = props => {

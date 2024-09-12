@@ -87,7 +87,7 @@ export const InputPlaceholder = styled.span`
     props.isShow
       ? `
       left: 0;
-      top: 12px;
+      top: 13px;
       background: #fff;
       font-size: 12px;
       color: #B1B3B5;
