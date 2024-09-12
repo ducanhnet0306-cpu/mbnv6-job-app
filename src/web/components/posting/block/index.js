@@ -141,7 +141,7 @@ const BlockPosting = props => {
         ) {
           const validBusiness = await refFormBusiness.current.isValid();
           if (!validBusiness) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refFormBusiness.current.onSubmitBusinessError();
           } else {
             submitWithData();
           }
@@ -199,7 +199,7 @@ const BlockPosting = props => {
     }
   };
 
-  const submitWithData = async hasBusiness => {
+  const submitWithData = async (hasBusiness, recordStorageBusiness) => {
     let recordTemp = {
       ...record,
       source_id: Constant.sourceId.vln
@@ -208,9 +208,14 @@ const BlockPosting = props => {
     if (hasBusiness && !isEdit) {
       recordTemp = {
         ...recordTemp,
-        ...recordStorage?.record,
         job_business_type: record?.job_business_type
       };
+      if (recordStorageBusiness) {
+        recordTemp = {
+          ...recordTemp,
+          ...recordStorageBusiness
+        };
+      }
     }
 
     // xóa thông tin Doanh nghiệp
@@ -230,6 +235,7 @@ const BlockPosting = props => {
       element.scrollIntoView({ behavior: 'smooth' });
       return;
     }
+
     if (submitType == 'submit') {
       setOpenPreview(false);
       setIsLoading(true);
@@ -256,12 +262,10 @@ const BlockPosting = props => {
           // Xử lí xóa nháp tin đăng.
           setSaveLocalStore(false);
           storage.removeCache(Constant.storageKey.posting);
-
           let list_category = getCategoryList(
             categoryConfig,
             recordTemp.subcategory_id
           );
-
           window.dataLayer = window.dataLayer || [];
           dataLayer.push({
             event: 'post',
@@ -273,7 +277,6 @@ const BlockPosting = props => {
             userId: user.id,
             userType: Constant.ga.user_type[user.user_type_id]
           });
-
           const buyServiceUrl = Resources.pages.buyService;
           const url = `${buyServiceUrl}#id=${result.id}`;
           router.push(url);

@@ -261,13 +261,13 @@ const BusinessContent = props => {
     if (res.success) {
       const resp = await userServices.getSelf();
       if (resp.success) {
+        if (submitWithData) {
+          await submitWithData(true, recordStorage?.record || record);
+        }
         dispatch({
           type: userAction.LOGIN,
           payload: { self: { ...resp.data } }
         });
-        if (submitWithData) {
-          await submitWithData(true);
-        }
       }
     } else {
       toast.error(res.error.message);
