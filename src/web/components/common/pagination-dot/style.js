@@ -18,6 +18,13 @@ export const WrapperDot = styled.div`
   align-items: center;
   width: max-content;
   gap: 16px;
+  .content-dots {
+    display: flex;
+    justify-items: center;
+    flex-direction: row;
+    width: max-content;
+    gap: 12px;
+  }
   ${props =>
     props.disable &&
     css`
