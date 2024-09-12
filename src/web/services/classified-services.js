@@ -31,8 +31,8 @@ export const classifiedServices = {
     const url = `/job/v1/classifieds/suggest?${query.stringify(p)}`;
     return getCache(url, () => privateApi(url));
   },
-  getLatestJobs: () => {
-    const url = `/job/v1/classifieds/latest`;
+  getLatestJobs: p => {
+    const url = `/job/v1/classifieds/latest?${query.stringify(p)}`;
     return getCache(url, () => publicApi(url));
   },
   getApplied: p =>

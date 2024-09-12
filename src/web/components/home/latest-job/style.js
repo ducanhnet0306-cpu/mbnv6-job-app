@@ -6,7 +6,6 @@ export const LatestJobWrapper = styled.div`
   flex-direction: column;
   gap: 24px;
   border-radius: 12px;
-  border: solid 1px #dfe7eb;
   padding: 16px 0 24px 0;
   background-color: #fff;
 
@@ -32,11 +31,17 @@ export const LatestJobListWrapper = styled.div`
 export const LatestJobTitleWrapper = styled.div`
   padding: 0 24px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 
   ${device.down.md`
     padding: 0 16px 16px 16px;
   `}
+  .title-content {
+    display: flex;
+    flex-direction: column;
+  }
 `;
 
 export const LatestJobTitle = styled.div`
@@ -83,5 +88,18 @@ export const LatestJobList = styled.div`
   ${device.down.lg`
     padding: 0 16px;
     flex-direction: column;
+  `}
+`;
+
+export const ViewMore = styled.div`
+  font-size: 18px;
+  font-weight: 700;
+  color: #003a9b;
+  text-decoration: underline;
+  cursor: pointer;
+  ${device.down.lg`
+    font-size: 14px;
+   font-weight: 400;
+   margin-top: 16px;
   `}
 `;
