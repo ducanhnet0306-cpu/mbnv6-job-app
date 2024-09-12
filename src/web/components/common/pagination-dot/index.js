@@ -43,15 +43,17 @@ const PaginationDot = ({ total, limit, onViewMore, maxDotAllow, loading }) => {
             disable={activeIndex <= 0}
             onClick={() => handleArrowPagination()}
           />
-          {[...Array(paginationNumber)].map((_, index) => (
-            <ShapeCircleItem
-              key={index}
-              onClick={() => handleChangePagination(index)}
-              disable={activeIndex == index}
-            >
-              <div className={activeIndex == index && 'active'}></div>
-            </ShapeCircleItem>
-          ))}
+          <div className="content-dots">
+            {[...Array(paginationNumber)].map((_, index) => (
+              <ShapeCircleItem
+                key={index}
+                onClick={() => handleChangePagination(index)}
+                disable={activeIndex == index}
+              >
+                <div className={activeIndex == index && 'active'}></div>
+              </ShapeCircleItem>
+            ))}
+          </div>
 
           <ArrowLRight
             disable={activeIndex >= paginationNumber - 1}

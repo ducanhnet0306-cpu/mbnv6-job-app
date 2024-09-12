@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import {
-  ClassifiedBadge,
+  ClassifiedBadges,
   ClassifiedPerformance,
   ClassifiedStatus,
   InfoClassified,
@@ -9,10 +9,9 @@ import {
 } from '../style';
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
-import { manageServices } from '@/services/manage-services';
 import { Constant, Resources } from '@/resources';
 import Image from 'next/image';
-import { getClassifiedServiceId } from '@/utils/common';
+import { getClassifiedServiceIds } from '@/utils/common';
 
 export const ManageListingListPCContainer = styled.div`
   display: flex;
@@ -130,11 +129,11 @@ export const ManageListingListPCItem = ({
     }
   }, [data, isLoading]);
 
-  const serviceId = getClassifiedServiceId(item);
+  const serviceIds = getClassifiedServiceIds(item);
 
   return (
     <ManageListingListPCItemWrapper key={item.id}>
-      <ClassifiedBadge serviceId={serviceId} />
+      <ClassifiedBadges serviceIds={serviceIds} />
       <ClassifiedStatus item={item} />
       <InfoClassifiedWrapper>
         <InfoClassifiedDetailWrapper>
