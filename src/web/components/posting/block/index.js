@@ -213,7 +213,8 @@ const BlockPosting = props => {
       if (recordStorageBusiness) {
         recordTemp = {
           ...recordTemp,
-          ...recordStorageBusiness
+          ...recordStorageBusiness,
+          job_business_type: record?.job_business_type
         };
       }
     }
