@@ -8,7 +8,6 @@ export const PageContainer = styled.div`
   max-width: 750px;
   ${device.down.md`
     margin: 0;
-    height: calc(100vh - 50px);
   `}
   ${device.down.lg`
   width: 100%;

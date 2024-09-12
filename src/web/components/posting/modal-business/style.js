@@ -325,7 +325,7 @@ export const InputWrapper = styled.div`
     transition: background-color 5000s ease-in-out 0s;
   }
   input {
-    padding: 25px 9px 13px 13px;
+    padding: 25px 40px 13px 13px;
     cursor: text;
     border: none;
     width: 100%;
@@ -341,11 +341,10 @@ export const InputPlaceholder = styled.span`
       ? `
     left: -10px;
     top: 13px;
-      padding: 0 10px;
-      background: #fff;
-      font-size: 12px;
-      color: #B1B3B5;
-      font-weight: 700;
+    padding: 0 10px;
+    font-size: 12px;
+    color: #B1B3B5;
+    font-weight: 700;
   `
       : `
     left: 0;
