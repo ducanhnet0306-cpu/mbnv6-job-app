@@ -31,6 +31,7 @@ import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
+import { useAppContext } from '@/context';
 
 const trackingIds = [];
 
@@ -47,6 +48,11 @@ const Home = props => {
     categoryConfig,
     seo
   } = props;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const [newQuickJobs, setNewQuickJobs] = useState([]);
 
@@ -71,7 +77,7 @@ const Home = props => {
 
   useEffect(() => {
     if (quickJobs) {
-      const getQuickJobs = quickJobs.slice(0, 5);
+      const getQuickJobs = quickJobs.slice(0, isMobile ? 5 : 6);
 
       setNewQuickJobs([
         ...getQuickJobs,
