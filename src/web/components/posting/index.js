@@ -224,7 +224,6 @@ const PostingLayout = props => {
         btnLeft={false}
         btnRight={false}
         onPrev={onBack}
-        isSubModal={true}
       />
       {isLoading && <PageLoader />}
       {Object.keys(config).length > 0 && (

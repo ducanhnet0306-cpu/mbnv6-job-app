@@ -38,9 +38,9 @@ const ModalList = props => {
     <>
       <Popup
         open={active}
-        scrollBody={false}
+        scrollBody={isLagerModal ? true : false}
         onClose={() => setActive(false)}
-        type={isMobile ? PopupType.fullModal : PopupType.center}
+        type={isMobile ? PopupType.mobileFull : PopupType.center}
         height={isMobile ? '100%' : isLagerModal ? '640px' : '500px'}
         headerConfig={{ title: item.label }}
         width="480px"

@@ -20,8 +20,7 @@ export const PopupType = {
   pinBottom: 'pin_bottom',
   center: 'center',
   subModal: 'sub_modal',
-  pinBottom70Percent: 'pin_bottom_70_percent',
-  fullModal: 'full_modal'
+  pinBottom70Percent: 'pin_bottom_70_percent'
 };
 
 /**
@@ -92,10 +91,6 @@ const Popup = ({
 
       case PopupType.pinBottom70Percent:
         className += ' dialog-pin-bottom-70-percent';
-        break;
-
-      case PopupType.fullModal:
-        className += ' dialog-full-modal';
         break;
     }
 

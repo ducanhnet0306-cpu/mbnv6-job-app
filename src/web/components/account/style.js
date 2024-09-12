@@ -83,12 +83,6 @@ const AccountNavigatorWrapper = styled.div`
     text-align: center;
     font-weight: bold;
   }
-  ${props =>
-    props.isSubModal &&
-    css`
-      position: relative;
-      z-index: 1000;
-    `}
 `;
 
 const BackButton = styled.button`
@@ -108,7 +102,7 @@ const CloseButton = styled.button`
 `;
 
 export const AccountNavigator = props => {
-  const { onPress, title, btnRight, btnLeft, onPrev, isSubModal } = props;
+  const { onPress, title, btnRight, btnLeft, onPrev } = props;
   const router = useRouter();
 
   const onBack = () => {
@@ -127,7 +121,7 @@ export const AccountNavigator = props => {
   };
 
   return (
-    <AccountNavigatorWrapper isSubModal={isSubModal}>
+    <AccountNavigatorWrapper>
       {btnLeft ? <BackButton onClick={onPrev} /> : <div></div>}
       <h6>{title}</h6>
       {btnRight ? <RenderBtnRight /> : <CloseButton onClick={onBack} />}
