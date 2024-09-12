@@ -103,7 +103,7 @@ const ListingLinkItemWrapper = styled(Link)`
   `}
 `;
 
-const ListingDivItemWrapper = styled.div`
+const ListingViewAllItemWrapper = styled.div`
   display: inline-flex;
   flex-direction: column;
   gap: 8px;
@@ -173,7 +173,7 @@ const BackgroundImage = styled.div`
 `;
 
 export const ListingLinkItem = ({ item, setOpenPopup }) => {
-  const onClickItem = () => {
+  const onViewAll = () => {
     setOpenPopup(true);
   };
   return (
@@ -188,14 +188,14 @@ export const ListingLinkItem = ({ item, setOpenPopup }) => {
           <span className="title">{item.name}</span>
         </ListingLinkItemWrapper>
       ) : (
-        <ListingDivItemWrapper onClick={onClickItem}>
+        <ListingViewAllItemWrapper onClick={onViewAll}>
           <BackgroundImage
             position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
           >
             {item.hot && <span className="hot">HOT</span>}
           </BackgroundImage>
           <span className="title">{item.name}</span>
-        </ListingDivItemWrapper>
+        </ListingViewAllItemWrapper>
       )}
     </Fragment>
   );

@@ -105,7 +105,7 @@ const JobItemWrapper = styled(Link)`
   `}
 `;
 
-const JobItemDivWrapper = styled.div`
+const JobItemViewAllWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -212,7 +212,7 @@ const BackgroundImage = styled.div`
 export const QuickJobItem = ({ item, setOpenJobs }) => {
   const router = useRouter();
 
-  const handleClickJob = () => {
+  const onViewAll = () => {
     setOpenJobs(true);
   };
   return (
@@ -235,7 +235,7 @@ export const QuickJobItem = ({ item, setOpenJobs }) => {
           </JobDescription>
         </JobItemWrapper>
       ) : (
-        <JobItemDivWrapper onClick={handleClickJob}>
+        <JobItemViewAllWrapper onClick={onViewAll}>
           <BackgroundImage
             position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
           >
@@ -245,7 +245,7 @@ export const QuickJobItem = ({ item, setOpenJobs }) => {
           <JobDescription>
             <JobItemTitle className="title">{item.name}</JobItemTitle>
           </JobDescription>
-        </JobItemDivWrapper>
+        </JobItemViewAllWrapper>
       )}
     </Fragment>
   );
