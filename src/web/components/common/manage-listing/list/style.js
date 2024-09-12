@@ -916,11 +916,8 @@ export const RenderButtonsPopupClassified = ({
 };
 
 const ClassifiedBadgeWrapper = styled.div`
-  position: absolute;
-  right: 0;
-  top: 0;
   padding: 4px 16px;
-  border-radius: 0px 4px 0px 4px;
+  border-radius: 0px 0px 4px 4px;
 
   background: ${props =>
     props.serviceId &&
@@ -935,10 +932,31 @@ const ClassifiedBadgeWrapper = styled.div`
   }
 `;
 
-export const ClassifiedBadge = ({ serviceId }) => {
+const BadgeListWrapper = styled.div`
+  position: absolute;
+  right: 0;
+  top: 0;
+
+  display: flex;
+  gap: 8px;
+
+  .badge:last-child {
+    border-radius: 0 4px 0 4px !important;
+  }
+`;
+
+export const ClassifiedBadges = ({ serviceIds }) => (
+  <BadgeListWrapper>
+    {serviceIds?.map(serviceId => (
+      <ClassifiedBadge key={serviceId} serviceId={serviceId} />
+    ))}
+  </BadgeListWrapper>
+);
+
+const ClassifiedBadge = ({ serviceId }) => {
   if (serviceId > 0)
     return (
-      <ClassifiedBadgeWrapper serviceId={serviceId}>
+      <ClassifiedBadgeWrapper className="badge" serviceId={serviceId}>
         <span>{Constant.badgeServicesManager[serviceId]?.label}</span>
       </ClassifiedBadgeWrapper>
     );
