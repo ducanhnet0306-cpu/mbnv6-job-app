@@ -607,24 +607,23 @@ export const getCandidateCoverLetter = (full_name = '') => {
   return '';
 };
 
-/** service_id muaban từ classified.service_id, vieclam từ classified.service_ids. */
-export const getClassifiedServiceId = classified => {
-  let serviceId = 0;
+/** service_ids: muaban từ classified.service_id, vieclam từ classified.service_ids.
+ * @returns Mảng service_ids.
+ */
+export const getClassifiedServiceIds = classified => {
+  let serviceIds = [];
 
   if (classified.source_id === Constant.sourceId.mbn) {
-    serviceId = classified.service_id;
-  } else if (classified.source_id === Constant.sourceId.vln) {
-    // Ưu tiên topads > tuyển gấp.
-    if (classified.service_ids?.includes(Constant.serviceIds.topads)) {
-      serviceId = Constant.serviceIds.topads;
-    } else if (classified.service_ids?.includes(Constant.serviceIds.urgent)) {
-      serviceId = Constant.serviceIds.urgent;
-    } else {
-      serviceId = classified.service_ids?.[0] || 0;
+    // Case muabannet mua SPTOP tặng VIPS, tương ứng TopAds tặng Tuyển gấp.
+    if (classified.service_id === Constant.mbnServiceIds.SPTOP) {
+      serviceIds.push(Constant.mbnServiceIds.VIPS);
     }
+    serviceIds.push(classified.service_id);
+  } else if (classified.source_id === Constant.sourceId.vln) {
+    serviceIds = classified.service_ids;
   }
 
-  return serviceId;
+  return serviceIds;
 };
 
 export const getServiceUnitDisplay = service_id =>
