@@ -85,17 +85,19 @@ export const InputRadio = props => {
   }, []);
 
   const onSelectWrapper = id => {
-    let temp = { ...record };
-    if (record[item.name] == id) {
-      delete temp[item.name];
-      setValue(item.name, '', { shouldValidate: true });
-      setInputValue('');
-    } else {
-      setValue(item.name, id, { shouldValidate: true });
-      temp[item.name] = id;
-      setInputValue(id);
+    if (id !== record[item.name]) {
+      let temp = { ...record };
+      if (record[item.name] == id) {
+        delete temp[item.name];
+        setValue(item.name, '', { shouldValidate: true });
+        setInputValue('');
+      } else {
+        setValue(item.name, id, { shouldValidate: true });
+        temp[item.name] = id;
+        setInputValue(id);
+      }
+      setRecord(temp);
     }
-    setRecord(temp);
   };
 
   const getValidation = () => {
