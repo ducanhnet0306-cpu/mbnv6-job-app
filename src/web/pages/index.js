@@ -186,7 +186,10 @@ Home.getInitialProps = async () => {
     category_id: Constant.catId,
     page_type: 'home'
   });
-  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, null);
+  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, {
+    offset: 0,
+    limit: 9
+  });
   const potentialCandidateTask = getApiResp(
     jobseekerServices.getPotentialCandidates,
     null
