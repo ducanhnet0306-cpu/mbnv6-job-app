@@ -1,6 +1,6 @@
 import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { styled } from 'styled-components';
 
 export const ListingLinkWrapper = styled.div`
@@ -76,7 +76,7 @@ export const ListingLinkWrapper = styled.div`
   }
 `;
 
-const ListingLinkItemWrapper = styled(Link)`
+const ListingLinkItemWrapper = styled.div`
   display: inline-flex;
   flex-direction: column;
   gap: 8px;
@@ -87,6 +87,7 @@ const ListingLinkItemWrapper = styled(Link)`
   color: #212325;
   text-align: center;
   margin-right: 8px;
+  cursor: pointer;
 
   &:hover {
     span.title {
@@ -98,6 +99,7 @@ const ListingLinkItemWrapper = styled(Link)`
     padding: 8px 0;
     width: 80px;
     margin: 0;
+    justify-self: center;
   `}
 `;
 
@@ -143,11 +145,23 @@ const BackgroundImage = styled.div`
   }}
 `;
 
-export const ListingLinkItem = ({ item }) => (
-  <ListingLinkItemWrapper href={item.url}>
-    <BackgroundImage position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}>
-      {item.hot && <span className="hot">HOT</span>}
-    </BackgroundImage>
-    <span className="title">{item.name}</span>
-  </ListingLinkItemWrapper>
-);
+export const ListingLinkItem = ({ item, setOpenPopup }) => {
+  const router = useRouter();
+  const onClickItem = item => {
+    if (item.id !== 0) {
+      router.push(item.url);
+    } else {
+      setOpenPopup(true);
+    }
+  };
+  return (
+    <ListingLinkItemWrapper onClick={() => onClickItem(item)}>
+      <BackgroundImage
+        position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
+      >
+        {item.hot && <span className="hot">HOT</span>}
+      </BackgroundImage>
+      <span className="title">{item.name}</span>
+    </ListingLinkItemWrapper>
+  );
+};
