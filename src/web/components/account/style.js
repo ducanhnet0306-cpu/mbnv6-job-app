@@ -1,6 +1,6 @@
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 const bgWhite = `
   ${device.down.lg`

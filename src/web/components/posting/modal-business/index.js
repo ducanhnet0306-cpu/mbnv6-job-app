@@ -269,7 +269,11 @@ const ModalBusiness = props => {
                   </div>
 
                   <WrapperButton>
-                    <Button type="submit" variant={ButtonVariant.solidBlue}>
+                    <Button
+                      type="submit"
+                      variant={ButtonVariant.solidBlue}
+                      disabled={disableBtn}
+                    >
                       Lưu chỉnh sửa
                     </Button>
                   </WrapperButton>
