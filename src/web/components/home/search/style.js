@@ -4,13 +4,37 @@ import styled from 'styled-components';
 export const HomeSearchWrapper = styled.div`
   display: flex;
   min-height: 460px;
-  background: url(${props => props.cover}) no-repeat center;
+  background: url('/images/bg-search-desktop-1920.png') no-repeat center;
   background-size: cover;
   position: relative;
 
-  @media (max-width: ${size.md}px) {
+  @media (max-width: 400px) {
     min-height: 178px;
-    background: url(${props => props.coverMobile}) no-repeat center;
+    background: url('/images/bg-search-mobile-400.png') no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 500px) and (min-width: 401px) {
+    min-height: 178px;
+    background: url('/images/bg-search-mobile-500.png') no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 768px) and (min-width: 701px) {
+    min-height: 460px;
+    background: url('/images/bg-search-desktop-768.png') no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 1549px) and (min-width: 769px) {
+    min-height: 460px;
+    background: url(${props => props.cover}) no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 1920px) and (min-width: 1550px) {
+    min-height: 460px;
+    background: url('/images/bg-search-desktop-1920.png') no-repeat center;
     background-size: cover;
   }
 
