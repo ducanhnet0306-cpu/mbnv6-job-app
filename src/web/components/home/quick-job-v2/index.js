@@ -12,7 +12,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { removeAccents } from '@/utils/common';
 
-const QuickJobV2 = ({ title, items, quickJobs }) => {
+const QuickJobV2 = ({ title, quickJobs }) => {
   const {
     state: {
       common: { isMobile }
@@ -20,6 +20,8 @@ const QuickJobV2 = ({ title, items, quickJobs }) => {
   } = useAppContext();
   const [openJobs, setOpenJobs] = useState(false);
   const [listFind, setListFind] = useState([]);
+  const [newQuickJobs, setNewQuickJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (quickJobs) {
@@ -27,18 +29,42 @@ const QuickJobV2 = ({ title, items, quickJobs }) => {
     }
   }, [quickJobs]);
 
+  useEffect(() => {
+    if (quickJobs) {
+      setLoading(true);
+      const getQuickJobs = quickJobs?.slice(0, isMobile ? 5 : 6);
+
+      setNewQuickJobs([
+        ...getQuickJobs,
+        {
+          id: 0,
+          name: 'Tất cả ngành nghề',
+          icon_pos: { x: '74', y: '2986' },
+          url: ''
+        }
+      ]);
+
+      setLoading(false);
+    }
+  }, [quickJobs, isMobile]);
+
   const onClose = () => {
     setOpenJobs(false);
   };
 
   const search = e => {
     const keyword = removeAccents(e.target.value);
-    let listFinding = quickJobs.filter(e => {
+    let listFinding = quickJobs?.filter(e => {
       const name = removeAccents(e.name);
       return name.includes(keyword);
     });
     setListFind(listFinding);
   };
+
+  if (loading) {
+    return <></>;
+  }
+
   return (
     <Container>
       <QuickJobContainer>
@@ -50,7 +76,7 @@ const QuickJobV2 = ({ title, items, quickJobs }) => {
         <QuickJobSplitLine />
 
         <QuickJobItemWrapper>
-          {items.map(item => (
+          {newQuickJobs.map(item => (
             <QuickJobItem
               key={item.id}
               item={{ ...item }}

@@ -48,14 +48,6 @@ const Home = props => {
     categoryConfig,
     seo
   } = props;
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
-  const [newQuickJobs, setNewQuickJobs] = useState([]);
-
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
 
@@ -74,22 +66,6 @@ const Home = props => {
     }, 300);
     return () => clearInterval(t);
   }, []);
-
-  useEffect(() => {
-    if (quickJobs) {
-      const getQuickJobs = quickJobs.slice(0, isMobile ? 5 : 6);
-
-      setNewQuickJobs([
-        ...getQuickJobs,
-        {
-          id: 0,
-          name: 'Tất cả ngành nghề',
-          icon_pos: { x: '74', y: '2986' },
-          url: ''
-        }
-      ]);
-    }
-  }, [quickJobs]);
 
   if (isBrowser) {
     const logoutMessage = sessionStorage.getItem(
@@ -122,7 +98,6 @@ const Home = props => {
        */}
       <QuickJobV2
         title="Tìm việc nhanh theo ngành nghề"
-        items={newQuickJobs}
         quickJobs={quickJobs}
       />
 
