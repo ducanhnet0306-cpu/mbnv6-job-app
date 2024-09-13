@@ -203,26 +203,27 @@ const BuyService = () => {
     // Xóa mã thưởng khi update service.
     const coupon = null;
 
-    // Tính lại thông tin giá, KM, ...
-    const price = calculatePrice(newItems, coupon);
-    const newCart = { ...cart, coupon, items: newItems, ...price };
-    setCart(newCart);
-
     // Update trường hợp có dịch vụ hết hạn (api resp).
     const newInvalidServiceIds = invalidServiceIds.filter(
       service_id => service_id !== service.service_id
     );
     setInvalidServiceIds(newInvalidServiceIds);
+
+    // Tính lại thông tin giá, KM, ...
+    const price = calculatePrice(newItems, coupon, newInvalidServiceIds);
+    const newCart = { ...cart, coupon, items: newItems, ...price };
+    setCart(newCart);
   };
 
-  const calculatePrice = (items, coupon) => {
+  const calculatePrice = (items, coupon, excludeServices = []) => {
     let amount = 0;
     let discount_amount = 0;
     let coupon_amount = 0;
     let total = 0;
 
     items.forEach(item => {
-      if (!item.is_free) {
+      // Không tính tiền dịch vụ miễn phí và dịch vụ không hợp lệ.
+      if (!item.is_free && !excludeServices.includes(item.service_id)) {
         amount += item.amount;
         discount_amount += item.discount_amount;
         total += item.amount - item.discount_amount;
@@ -325,16 +326,17 @@ const BuyService = () => {
 
   const processBuyServiceError = async data => {
     // Xử lí case hết hạn dịch vụ.
-    const { invalid_service_ids = [], error_message, id: invoice_id } = data;
-
-    if (error_message) {
-      toast.error(error_message);
-    }
+    const { invalid_service_ids = [], id: invoice_id } = data;
 
     // Có dịch vụ hết hạn.
     if (invalid_service_ids.length > 0) {
       setInvalidServiceIds(invalid_service_ids);
       setOpenExpiredService(invalid_service_ids.length > 0);
+
+      // Tính lại giá tiền, xóa coupon nếu có dịch vụ hết hạn.
+      const price = calculatePrice(cart.items, null, invalid_service_ids);
+      setCart({ ...cart, ...price });
+
       await getClassified(classified.id);
     } else {
       // Không đủ tiền thanh toán.
@@ -358,7 +360,7 @@ const BuyService = () => {
   };
 
   const onChangeCoupon = coupon => {
-    const price = calculatePrice(cart.items, coupon);
+    const price = calculatePrice(cart.items, coupon, invalidServiceIds);
     setCart({ ...cart, ...price, coupon });
   };
 
