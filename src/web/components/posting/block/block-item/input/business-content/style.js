@@ -195,51 +195,46 @@ export const UploadWrapper = styled.div`
       padding: 1px;
     }
   }
-  form {
+  .form-content {
+  }
+  .form-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    .form-content {
-    }
-    .form-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      label {
-        color: #000;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 700;
-        line-height: 150%;
-        .danger {
-          color: #c8152b;
-        }
-      }
-      input {
-        border: 1px solid #dadcdf;
-        height: 46px;
-        padding: 13px 12px;
-        color: var(--cement-darkest);
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 20px;
-        border-radius: 8px;
-        width: 100%;
-        cursor: auto;
-        &[aria-invalid='true'],
-        &[aria-valid='false'] {
-          border: 1px solid var(--state-negative);
-        }
-      }
-    }
-    .notice {
+    gap: 12px;
+    label {
       color: #000;
-      font-size: 12px;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%;
+      .danger {
+        color: #c8152b;
+      }
+    }
+    input {
+      border: 1px solid #dadcdf;
+      height: 46px;
+      padding: 13px 12px;
+      color: var(--cement-darkest);
+      font-size: 14px;
       font-style: normal;
       font-weight: 400;
-      line-height: 150%;
+      line-height: 20px;
+      border-radius: 8px;
+      width: 100%;
+      cursor: auto;
+      &[aria-invalid='true'],
+      &[aria-valid='false'] {
+        border: 1px solid var(--state-negative);
+      }
     }
+  }
+  .notice {
+    color: #000;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
   }
 `;
 

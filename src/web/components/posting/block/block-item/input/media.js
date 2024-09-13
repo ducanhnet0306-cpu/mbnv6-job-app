@@ -304,6 +304,7 @@ export const InputMedia = props => {
       if (res.success) {
         await uploadMedias(res.data, index, filesUpdate);
       } else {
+        setDisableBtn(false);
         updateFileStatus(index, Constant.upload.image.status.error);
       }
     }
