@@ -55,6 +55,7 @@ const Home = props => {
   } = useAppContext();
 
   const [newQuickJobs, setNewQuickJobs] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
@@ -77,6 +78,7 @@ const Home = props => {
 
   useEffect(() => {
     if (quickJobs) {
+      setLoading(true);
       const getQuickJobs = quickJobs.slice(0, isMobile ? 5 : 6);
 
       setNewQuickJobs([
@@ -88,8 +90,10 @@ const Home = props => {
           url: ''
         }
       ]);
+
+      setLoading(false);
     }
-  }, [quickJobs]);
+  }, [quickJobs, isMobile]);
 
   if (isBrowser) {
     const logoutMessage = sessionStorage.getItem(
@@ -124,6 +128,7 @@ const Home = props => {
         title="Tìm việc nhanh theo ngành nghề"
         items={newQuickJobs}
         quickJobs={quickJobs}
+        loading={loading}
       />
 
       <SpecialJob

@@ -12,7 +12,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { removeAccents } from '@/utils/common';
 
-const QuickJobV2 = ({ title, items, quickJobs }) => {
+const QuickJobV2 = ({ title, items, quickJobs, loading }) => {
   const {
     state: {
       common: { isMobile }
@@ -39,6 +39,10 @@ const QuickJobV2 = ({ title, items, quickJobs }) => {
     });
     setListFind(listFinding);
   };
+  if (loading) {
+    return <></>;
+  }
+
   return (
     <Container>
       <QuickJobContainer>
