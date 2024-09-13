@@ -174,14 +174,6 @@ const BlockPosting = props => {
       job_business_type: record?.job_business_type
     };
 
-    // xóa thông tin Doanh nghiệp
-    if (!!recordTemp[Constant.posting.business_name]) {
-      delete recordTemp[Constant.posting.business_name];
-    }
-    if (!!recordTemp[Constant.posting.business_image]) {
-      delete recordTemp[Constant.posting.business_image];
-    }
-
     let mediaItem = Object.keys(config.items).find(
       ele => config.items[ele].name == Constant.posting.images
     );
@@ -195,6 +187,15 @@ const BlockPosting = props => {
     if (submitType == 'submit') {
       setOpenPreview(false);
       setIsLoading(true);
+
+      // xóa thông tin Doanh nghiệp
+      if (!!recordTemp[Constant.posting.business_name]) {
+        delete recordTemp[Constant.posting.business_name];
+      }
+      if (!!recordTemp[Constant.posting.business_image]) {
+        delete recordTemp[Constant.posting.business_image];
+      }
+
       if (isEdit) {
         let res = await classifiedServices.putClassified(recordTemp);
         if (res.success) {
