@@ -62,14 +62,12 @@ const DisplayService = ({
     const newItem = cart?.items.find(
       item => item.service_id === Constant.serviceIds.display
     );
-    if (!newItem) {
+    if (newItem) {
+      setIsCheckDisplay(true);
+      setValueDisplay(newItem);
+    } else {
       setIsCheckDisplay(false);
       setValueDisplay(null);
-    } else {
-      if (newItem) {
-        setIsCheckDisplay(true);
-        setValueDisplay(newItem);
-      }
     }
   }, [cart]);
 
