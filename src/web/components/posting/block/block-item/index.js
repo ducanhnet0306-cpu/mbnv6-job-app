@@ -44,9 +44,7 @@ const BlockItem = props => {
     dataListAPI,
     setDataListAPI,
     setActiveBusiness,
-    refFormBusiness,
-    actionSaveLocalStore,
-    submitWithData
+    actionSaveLocalStore
   } = props;
 
   const [blockData, setBlockData] = useState({ fields: [] });
@@ -277,9 +275,7 @@ const BlockItem = props => {
                           record={record}
                           setRecord={setRecord}
                           setActiveBusiness={setActiveBusiness}
-                          refFormBusiness={refFormBusiness}
                           actionSaveLocalStore={actionSaveLocalStore}
-                          submitWithData={submitWithData}
                         />
                       )
                     }[config.items[id].input_type]

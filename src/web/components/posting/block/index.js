@@ -1,7 +1,7 @@
 import { storage } from '@/browser/storage';
 import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
-import { classifiedServices } from '@/services';
+import { classifiedServices, userServices } from '@/services';
 import { compareArr } from '@/utils/common';
 import { useRouter } from 'next/router';
 import React, {
@@ -19,6 +19,9 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
 import ModalPreview from './modal-preview';
 import { useAppContext } from '@/context';
+import { postingServices } from '@/services/posting-service';
+import { toast } from 'react-toastify';
+import { userAction } from '@/context/actions/user-action';
 
 const BlockPosting = props => {
   const {
@@ -53,11 +56,6 @@ const BlockPosting = props => {
   const [filterArr, setFilterArr] = useState([]);
   const recordStorage = storage.getCache(Constant.storageKey.posting);
 
-  /**
-   * handle form:  Loại tin đăng  là Doanh nghiệp thuộc Việc tìm người
-   */
-  const refFormBusiness = useRef(null);
-
   const haveDataConfig = Object.keys(config).length > 0;
   const router = useRouter();
   const {
@@ -67,7 +65,7 @@ const BlockPosting = props => {
     clearErrors,
     reset,
     formState: { errors, isDirty }
-  } = useForm({ mode: 'onBlur' });
+  } = useForm({ mode: 'onBlur', defaultValues: {} });
 
   useEffect(() => {
     reset();
@@ -129,37 +127,16 @@ const BlockPosting = props => {
       if (isCheckBusiness() && submitType == 'submit') {
         if (self.has_business) {
           submitWithData();
-          return;
-        }
-        await handleSubmitBusiness();
-      } else {
-        if (
-          isCheckBusiness() &&
-          refFormBusiness.current &&
-          !isEdit &&
-          !self?.has_business
-        ) {
-          const validBusiness = await refFormBusiness.current.isValid();
-          if (!validBusiness) {
-            refFormBusiness.current.onSubmitBusinessError();
-          } else {
-            submitWithData();
-          }
         } else {
-          submitWithData();
+          onSubmitWithBusiness();
         }
+      } else {
+        submitWithData();
       }
     }
   };
 
   const onError = async errors => {
-    // Kiểm tra lỗi: Loại tin đăng: nếu là Doanh nghiệp thuộc Việc tìm người
-    if (isCheckBusiness() && refFormBusiness.current) {
-      const validBusiness = await refFormBusiness.current.isValid();
-      if (!validBusiness) {
-        refFormBusiness.current.onSubmitBusinessError();
-      }
-    }
     let mediaItem = Object.keys(config.items).find(
       ele => config.items[ele].name == Constant.posting.images
     );
@@ -190,34 +167,12 @@ const BlockPosting = props => {
     );
   }, [record]);
 
-  /**
-   * Submit form: User chưa có Thông tin doanh nghiệp thuộc  Việc tìm người
-   */
-  const handleSubmitBusiness = async () => {
-    if (isCheckBusiness() && !self?.has_business && refFormBusiness.current) {
-      await refFormBusiness.current.onSubmitBusiness();
-    }
-  };
-
-  const submitWithData = async (hasBusiness, recordStorageBusiness) => {
+  const submitWithData = async () => {
     let recordTemp = {
       ...record,
-      source_id: Constant.sourceId.vln
+      source_id: Constant.sourceId.vln,
+      job_business_type: record?.job_business_type
     };
-    // hasBusiness is true: Lấy data từ local store - case chưa có Thông tin doanh nghiệp
-    if (hasBusiness && !isEdit) {
-      recordTemp = {
-        ...recordTemp,
-        job_business_type: record?.job_business_type
-      };
-      if (recordStorageBusiness) {
-        recordTemp = {
-          ...recordTemp,
-          ...recordStorageBusiness,
-          job_business_type: record?.job_business_type
-        };
-      }
-    }
 
     // xóa thông tin Doanh nghiệp
     if (!!recordTemp[Constant.posting.business_name]) {
@@ -293,6 +248,30 @@ const BlockPosting = props => {
     }
   };
 
+  const onSubmitWithBusiness = async () => {
+    const image = record?.[Constant.posting.business_image] ?? '';
+    const name = record?.[Constant.posting.business_name] ?? '';
+
+    const params = {
+      name,
+      image
+    };
+
+    const res = await postingServices.postBusiness(params);
+    if (res.success) {
+      const resp = await userServices.getSelf();
+      if (resp.success) {
+        submitWithData();
+        dispatch({
+          type: userAction.LOGIN,
+          payload: { self: { ...resp.data } }
+        });
+      }
+    } else {
+      toast.error(res.error.message);
+    }
+  };
+
   return (
     <>
       {isLoading && <PageLoader />}
@@ -332,10 +311,8 @@ const BlockPosting = props => {
                         dataListAPI={dataListAPI}
                         setDataListAPI={setDataListAPI}
                         setActiveBusiness={setActiveBusiness}
-                        refFormBusiness={refFormBusiness}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setIsLoading={setIsLoading}
-                        submitWithData={submitWithData}
                       />
                     </Fragment>
                   );

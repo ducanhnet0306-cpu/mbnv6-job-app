@@ -313,15 +313,8 @@ const StatusDefault = {
 };
 
 export const InputShortListSpecial = props => {
-  const {
-    item,
-    record,
-    setRecord,
-    setActiveBusiness,
-    refFormBusiness,
-    actionSaveLocalStore,
-    submitWithData
-  } = props;
+  const { item, record, setRecord, setActiveBusiness, actionSaveLocalStore } =
+    props;
 
   const {
     state: {
@@ -406,10 +399,8 @@ export const InputShortListSpecial = props => {
           item={item}
           labelFiled={labelFiled}
           setActiveBusiness={setActiveBusiness}
-          refFormBusiness={refFormBusiness}
           actionSaveLocalStore={actionSaveLocalStore}
           setRecord={setRecord}
-          submitWithData={submitWithData}
         />
       )}
     </ShortListWrapper>
