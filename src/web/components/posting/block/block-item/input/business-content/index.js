@@ -211,6 +211,17 @@ const BusinessContent = props => {
     }
   }, [self]);
 
+  useEffect(() => {
+    let temp = { ...record };
+    if (imageSrc && !self.has_business) {
+      temp[Constant.posting.business_image] = imageSrc;
+      setRecord(temp);
+      if (actionSaveLocalStore) {
+        actionSaveLocalStore();
+      }
+    }
+  }, [imageSrc, self]);
+
   //lưu ở local store
   useEffect(() => {
     if (!!record[Constant.posting.business_image] && !self.has_business) {
@@ -283,13 +294,7 @@ const BusinessContent = props => {
       media_type: 1
     });
     if (resp.success) {
-      let temp = { ...record };
-      temp[Constant.posting.business_image] = resp.data.url;
-      setRecord(temp);
       setImageSrc(resp.data.url);
-      if (actionSaveLocalStore) {
-        actionSaveLocalStore();
-      }
       setDisableBtn(false);
     } else {
       setDisableBtn(false);
