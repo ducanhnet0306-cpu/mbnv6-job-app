@@ -57,16 +57,15 @@ const DisplayService = ({
     }
   }, [classified?.is_expired]);
 
-  // Nếu xóa hết item trong cart thì sẽ uncheck "Mua dịch vụ"
   // Nếu có item "Hiển thị" trong cart thì sẽ check dịch vụ tương ứng
   useEffect(() => {
-    if (cart.items.length === 0) {
+    const newItem = cart?.items.find(
+      item => item.service_id === Constant.serviceIds.display
+    );
+    if (!newItem) {
       setIsCheckDisplay(false);
       setValueDisplay(null);
     } else {
-      const newItem = cart?.items.find(
-        item => item.service_id === Constant.serviceIds.display
-      );
       if (newItem) {
         setIsCheckDisplay(true);
         setValueDisplay(newItem);
