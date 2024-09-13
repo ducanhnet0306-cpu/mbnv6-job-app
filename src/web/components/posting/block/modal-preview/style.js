@@ -267,7 +267,8 @@ export const DetailBlock = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > h3.title {
+  > h3.title,
+  h4.title {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;

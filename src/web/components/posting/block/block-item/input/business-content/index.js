@@ -20,17 +20,14 @@ import UploadImage from '../upload-image';
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { InforBusinessSpecial } from '../shortlist-special';
-import { mediaServices, uploadAWSService, userServices } from '@/services';
+import { mediaServices, uploadAWSService } from '@/services';
 import { useAppContext } from '@/context';
-import { postingServices } from '@/services/posting-service';
-import { userAction } from '@/context/actions/user-action';
-import { MeasureContent } from '../style';
-import { storage } from '@/browser/storage';
 
 const ContainerInput = styled.span`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  margin-bottom: 16px;
 `;
 const InputWrapper = styled.div`
   width: 100%;
@@ -73,6 +70,24 @@ const InputWrapper = styled.div`
     opacity: 0;
     pointer-events: none;
     width: 100%;
+  }
+  input {
+    padding: 25px 9px 13px 13px;
+    display: block;
+    min-width: 0px;
+    width: 100%;
+    height: 100%;
+    border: 0px;
+    border-radius: 4px;
+    background-color: #fff;
+    padding-right: 40px;
+    text-overflow: ellipsis;
+    cursor: text;
+
+    ${device.down.lg`
+    font-size: 14px;
+    
+  `}
   }
 `;
 const InputPlaceholder = styled.span`
@@ -120,24 +135,6 @@ const InputPlaceholder = styled.span`
   }
 `;
 
-const Input = styled.input`
-  padding: 25px 9px 13px 13px;
-  display: block;
-  min-width: 0px;
-  width: 100%;
-  height: 100%;
-  border: 0px;
-  border-radius: 4px;
-  background-color: #fff;
-  padding-right: 40px;
-  text-overflow: ellipsis;
-  cursor: text;
-
-  ${device.down.lg`
-    font-size: 14px;
-  `}
-`;
-
 const ErrorSpan = styled.span`
   font-size: 12px;
   color: var(--state-negative);
@@ -178,11 +175,9 @@ const BusinessContent = props => {
     item,
     labelFiled,
     setActiveBusiness,
-    refFormBusiness,
     actionSaveLocalStore,
     record,
-    setRecord,
-    submitWithData
+    setRecord
   } = props;
   const {
     state: {
@@ -190,7 +185,6 @@ const BusinessContent = props => {
     },
     dispatch
   } = useAppContext();
-  const recordStorage = storage.getCache(Constant.storageKey.posting);
 
   const [imageSrc, setImageSrc] = useState(
     self.has_business ? self.business.image : ''
@@ -201,19 +195,19 @@ const BusinessContent = props => {
     self?.has_business ? self.business?.name : ''
   );
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    watch,
-    trigger,
-    getValues,
-    formState: { errors, isDirty }
-  } = useForm({ mode: 'onChange' });
+  const { required, maxLength } = validationsBusiness;
+
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (self?.has_business) {
-      setValue(fieldName.name, self.business?.name);
+      setError('');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (self?.has_business) {
+      setInputValue(self.business?.name);
     }
   }, [self]);
 
@@ -226,57 +220,13 @@ const BusinessContent = props => {
 
   useEffect(() => {
     if (!!record[Constant.posting.business_name] && !self.has_business) {
-      setValue(fieldName.name, record[Constant.posting.business_name]);
       setInputValue(record[Constant.posting.business_name]);
     }
   }, []);
 
-  useImperativeHandle(
-    refFormBusiness,
-    () => ({
-      // handel submit form nếu user chưa có Thông tin doanh nghiệp
-      onSubmitBusiness: async () => {
-        return !self.has_business && (await handleSubmit(onSubmit)());
-      },
-      isValid: async () => {
-        return !self.has_business && (await isValidName());
-      },
-      onSubmitBusinessError: async () => {
-        return !self.has_business && (await handleSubmit(onError)());
-      }
-    }),
-    [handleSubmit, self]
-  );
-
-  const onSubmit = async data => {
-    const image =
-      recordStorage?.record[Constant.posting.business_image] || imageSrc;
-
-    const params = {
-      name: data.name,
-      image
-    };
-
-    const res = await postingServices.postBusiness(params);
-    if (res.success) {
-      const resp = await userServices.getSelf();
-      if (resp.success) {
-        if (submitWithData) {
-          await submitWithData(true, recordStorage?.record || record);
-        }
-        dispatch({
-          type: userAction.LOGIN,
-          payload: { self: { ...resp.data } }
-        });
-      }
-    } else {
-      toast.error(res.error.message);
-    }
-  };
-
   const onChangeText = value => {
-    setValue(fieldName.name, value, { shouldValidate: true });
     setInputValue(value);
+    validErrorBusiness(value);
   };
 
   const onDrop = useCallback((acceptedFile, rejectFile) => {
@@ -351,20 +301,11 @@ const BusinessContent = props => {
     let temp = { ...record };
     temp[Constant.posting.business_name] = '';
     setRecord(temp);
-    setValue(fieldName.name, '', { shouldValidate: true });
     setInputValue('');
     if (actionSaveLocalStore) {
       actionSaveLocalStore();
     }
-  };
-
-  const isValidName = async () => {
-    const valid = await trigger(fieldName.name);
-    return valid;
-  };
-
-  const onError = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setError(required);
   };
 
   const handelRemoveImage = () => {
@@ -384,17 +325,31 @@ const BusinessContent = props => {
   };
 
   const onBlur = () => {
+    setError('');
     setFocused(false);
     let temp = { ...record };
-    temp[Constant.posting.business_name] = getValues(fieldName.name);
+    temp[Constant.posting.business_name] = inputValue;
     setRecord(temp);
     if (actionSaveLocalStore) {
       actionSaveLocalStore();
     }
+    validErrorBusiness(inputValue);
+  };
+
+  const validErrorBusiness = value => {
+    if (!value) {
+      setError(required);
+    } else {
+      if (value.length > 100) {
+        setError(maxLength.message);
+      } else {
+        setError('');
+      }
+    }
   };
 
   return (
-    <ModalWrapper ref={refFormBusiness}>
+    <ModalWrapper>
       {self.has_business ? (
         <InforBusinessSpecial
           callback={() => setActiveBusiness(true)}
@@ -404,73 +359,73 @@ const BusinessContent = props => {
       ) : (
         <ContentWrapper>
           <UploadWrapper>
-            <form onSubmit={values => handleSubmit(onSubmit, onError)(values)}>
-              <ContainerInput>
-                <InputWrapper
+            <ContainerInput>
+              <InputWrapper
+                focused={focused}
+                aria-invalid={!!error}
+                id={fieldName.name}
+              >
+                <InputPlaceholder
+                  isShow={inputValue != '' || focused}
                   focused={focused}
-                  aria-invalid={!!errors[fieldName.name]}
-                  id={fieldName.name}
+                  error={!!error}
                 >
-                  <InputPlaceholder
-                    isShow={inputValue != '' || focused}
-                    focused={focused}
-                    error={!!errors[fieldName.name]}
-                  >
-                    {labelFiled.label}&nbsp;
-                    {item.is_required && <span>*</span>}
-                  </InputPlaceholder>
-                  <Input
-                    value={inputValue}
-                    {...register(fieldName.name, {
-                      ...validationsBusiness,
-                      onChange: e => onChangeText(e.target.value)
-                    })}
-                    onBlur={onBlur}
-                    onFocus={() => setFocused(true)}
-                    aria-invalid={!!errors[fieldName.name]}
-                  />
+                  {labelFiled.label}&nbsp;
+                  {item.is_required && <span>*</span>}
+                </InputPlaceholder>
 
-                  {inputValue != '' && (
-                    <IconWrapper onClick={onRemoveData}>
-                      <span className="icon-close"></span>
-                    </IconWrapper>
-                  )}
-                </InputWrapper>
+                <input
+                  placeholder=""
+                  id={Constant.posting.business_name}
+                  value={inputValue}
+                  onChange={e => onChangeText(e.target.value)}
+                  onBlur={onBlur}
+                  onFocus={() => setFocused(true)}
+                  maxLength={maxLength.value}
+                  required
+                  onInvalid={e => {
+                    e?.target?.setCustomValidity(' ');
+                    validErrorBusiness(inputValue);
+                  }}
+                  onInput={e => e?.target?.setCustomValidity('')}
+                />
 
-                {errors[fieldName.name] && (
-                  <ErrorSpan>{errors[fieldName.name].message}</ErrorSpan>
+                {inputValue != '' && (
+                  <IconWrapper onClick={onRemoveData}>
+                    <span className="icon-close"></span>
+                  </IconWrapper>
                 )}
-              </ContainerInput>
-              <div className="form-content">
-                <div className="form-wrapper">
-                  <label>Logo công ty</label>
-                  {imageSrc == '' ? (
-                    <UploadImage
-                      maxFile={1}
-                      maxSize={maxSize}
-                      onDrop={onDrop}
-                      disableBtn={disableBtn}
-                    />
-                  ) : (
-                    <>
-                      <div className="logo-wrapper">
-                        <img src={imageSrc} alt="" />
-                        <ButtonRemove
-                          type="button"
-                          onClick={handelRemoveImage}
-                        />
-                        <UploadImageButton
-                          maxFile={1}
-                          maxSize={maxSize}
-                          onDrop={onDrop}
-                          disableBtn={disableBtn}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
+              </InputWrapper>
+
+              {error && <ErrorSpan>{error}</ErrorSpan>}
+            </ContainerInput>
+
+            <div className="fo>rm-content">
+              <div className="form-wrapper">
+                <label>Logo công ty</label>
+                {imageSrc == '' ? (
+                  <UploadImage
+                    maxFile={1}
+                    maxSize={maxSize}
+                    onDrop={onDrop}
+                    disableBtn={disableBtn}
+                  />
+                ) : (
+                  <>
+                    <div className="logo-wrapper">
+                      <img src={imageSrc} alt="" />
+                      <ButtonRemove type="button" onClick={handelRemoveImage} />
+                      <UploadImageButton
+                        maxFile={1}
+                        maxSize={maxSize}
+                        onDrop={onDrop}
+                        disableBtn={disableBtn}
+                      />
+                    </div>
+                  </>
+                )}
               </div>
-            </form>
+            </div>
           </UploadWrapper>
         </ContentWrapper>
       )}
