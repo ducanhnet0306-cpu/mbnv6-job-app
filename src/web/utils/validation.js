@@ -1,5 +1,5 @@
 import { Constant } from '@/resources';
-import { convertNumberToLetter } from './common';
+import { convertNumberToLetter, numberWithDots } from './common';
 
 export const validationsPostings = (item, value) => {
   let validation = {};
@@ -33,7 +33,7 @@ export const validationsPostings = (item, value) => {
           : item.input_type == Constant.posting.phone
           ? 'nhập'
           : 'thêm'
-      } ${item.message}`;
+      } ${item?.message || item?.label}`;
     }
   }
   if (item.is_min_length) {
@@ -50,14 +50,16 @@ export const validationsPostings = (item, value) => {
   }
 
   if (item.is_min_value) {
+    let convertedValue = item.min_value;
+    if (item.input_type == Constant.posting.currency) {
+      convertedValue = convertNumberToLetter(item.min_value);
+    } else if (item.input_type == Constant.posting.number) {
+      convertedValue = numberWithDots(item.min_value);
+    }
+
     validation.min = {
       value: item.min_value,
-      message:
-        item.input_type == Constant.posting.currency
-          ? `${item.label} phải lớn hơn ${convertNumberToLetter(
-              item.min_value
-            )} `
-          : `${item.label.toLowerCase()} phải lớn hơn ${item.min_value} `
+      message: `${item.label} phải lớn hơn hoặc bằng ${convertedValue} `
     };
   }
 
@@ -153,3 +155,30 @@ export const validationsFullName = () => ({
   required: 'Vui lòng nhập họ và tên',
   validate: value => /^\D*$/.test(value) || 'Chỉ cho phép nhập chữ'
 });
+
+export const validationsPostingsBlock = (item, value) => {
+  if (item.is_min_length && value.length < item.min_length) {
+    return false;
+  }
+
+  if (item.is_max_length && value.length > item.max_length) {
+    return false;
+  }
+
+  if (item.is_max_value && value > item.max_value) {
+    return false;
+  }
+
+  if (item.is_min_value && value < item.min_value) {
+    return false;
+  }
+  return true;
+};
+
+export const validationsBusiness = {
+  required: 'Vui lòng nhập tên doanh nghiệp',
+  maxLength: {
+    value: 100,
+    message: 'Tên doanh nghiệp phải ít hơn 100 ký tự.'
+  }
+};

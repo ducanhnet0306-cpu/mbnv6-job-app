@@ -5,6 +5,7 @@ import { device, size } from '@/styles/break-points';
 import {
   copyToClipboard,
   formatDate,
+  getCandidateCoverLetter,
   getCandidateLocationDetail,
   getCandidatesLocation,
   getCoverBackgroundColor,
@@ -337,8 +338,6 @@ export const BodyPopupCandidateApplied = ({
     }, 500);
   };
 
-  const name = detail?.jobseeker?.full_name?.trim().split(' ');
-  const firstLetter = name?.[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(detail?.jobseeker?.user_id);
 
   let benefits = [];
@@ -360,7 +359,9 @@ export const BodyPopupCandidateApplied = ({
             />
           ) : (
             <AvatarBackground bgColor={bgColor}>
-              <span>{firstLetter?.toUpperCase()}</span>
+              <span>
+                {getCandidateCoverLetter(detail.jobseeker?.full_name)}
+              </span>
             </AvatarBackground>
           )}
 

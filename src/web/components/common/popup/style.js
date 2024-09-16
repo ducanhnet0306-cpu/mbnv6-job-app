@@ -5,10 +5,9 @@ export const ModalBackDrop = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  z-index: ${props =>
-    props.zIndex ? props.zIndex : props.isSubModal ? 9002 : 9000};
-  width: 100vw;
-  height: 100vh;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
   background-color: #000;
   display: none;
 
@@ -31,25 +30,19 @@ export const ModalBackDrop = styled.div`
 
 export const ModalWrapper = styled.div`
   position: fixed;
-  top: 0;
-  left: 0;
   z-index: ${props =>
-    props.zIndex ? props.zIndex : props.isSubModal ? 9003 : 9001};
-  display: none;
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  outline: 0;
-
-  &.open {
-    display: block;
-  }
+    props.zIndex ? props.zIndex : props.isSubModal ? 1301 : 1300};
+  inset: 0;
+  display: ${props => (props.open ? 'block' : 'none')};
 `;
 
 export const ModalDialog = styled.div`
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   max-width: ${props => props.width};
+  width: 100%;
   margin: 25px auto;
   display: flex;
   pointer-events: none;
@@ -66,12 +59,8 @@ export const ModalDialog = styled.div`
     align-items: center;
   }
 
-  &.dialog-pin-bottom {
-    align-items: center;
-    max-width: 400px;
-  }
-
-  &.dialog-pin-bottom-custom {
+  &.dialog-pin-bottom,
+  &.dialog-pin-bottom-70-percent {
     align-items: center;
     max-width: 400px;
   }
@@ -115,13 +104,15 @@ export const ModalDialog = styled.div`
       max-width: 100vw;
 
       > .modal-content {
-        max-height: 480px;
+        height: 100%;
+        max-height: ${props =>
+          props.marginTop ? `calc(100% - ${props.marginTop})` : '480px'};
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
       }
     }
 
-    &.dialog-pin-bottom-custom {
+    &.dialog-pin-bottom-70-percent {
       align-items: end;
       margin: 0;
       max-width: 100vw;

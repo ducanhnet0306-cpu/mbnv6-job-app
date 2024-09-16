@@ -1,6 +1,6 @@
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { device } from '@/styles/break-points';
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import styled from 'styled-components';
 
 const SelectDataWrapper = styled.div`
@@ -59,11 +59,6 @@ export const SelectData = ({
   pagination,
   setPagination
 }) => {
-  const RV = 128;
-  const VIP1 = 4;
-  const VIP2 = 2;
-  const VIP3 = 1;
-
   const ref = useRef();
 
   useOnClickOutside(ref, () => {
@@ -73,23 +68,14 @@ export const SelectData = ({
   });
 
   const onChooseService = item => {
-    if (item.id === RV) {
-      setParams({
-        ...params,
-        service_ids: [RV, VIP1, VIP2, VIP3],
-        service_id: 0,
-        page: 1,
-        offset: 0
-      });
-    } else {
-      setParams({
-        ...params,
-        service_id: item.id,
-        service_ids: [],
-        page: 1,
-        offset: 0
-      });
-    }
+    setParams({
+      ...params,
+      service_id: item.service_id,
+      service_ids: item.service_ids,
+      service_add_on: item.service_add_on,
+      page: 1,
+      offset: 0
+    });
 
     setPagination({ ...pagination, page: 1 });
     setSelected(item);
@@ -98,22 +84,19 @@ export const SelectData = ({
 
   return (
     <SelectDataWrapper ref={ref}>
-      {data &&
-        data.map(item => (
-          <>
-            <SelectItem
-              key={item.id}
-              className={selected.id === item.id && 'active'}
-              onClick={() => onChooseService(item)}
-            >
-              {item.name}
+      {data?.map(item => (
+        <SelectItem
+          key={item.id}
+          className={selected.id === item.id && 'active'}
+          onClick={() => onChooseService(item)}
+        >
+          {item.name}
 
-              {selected.id === item.id && (
-                <img src="/icons/tick-blue.svg" alt="" width={16} height={16} />
-              )}
-            </SelectItem>
-          </>
-        ))}
+          {selected.id === item.id && (
+            <img src="/icons/tick-blue.svg" alt="" width={16} height={16} />
+          )}
+        </SelectItem>
+      ))}
     </SelectDataWrapper>
   );
 };

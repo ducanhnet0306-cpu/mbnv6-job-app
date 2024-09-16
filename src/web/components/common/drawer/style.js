@@ -43,9 +43,17 @@ export const DrawerContainer = styled.div`
 
   &.open {
     display: block;
+    animation: show 0.5s;
   }
 
-  animation: show 0.5s;
+  &.closed.animating {
+    display: block;
+    animation: closing 0.5s;
+  }
+
+  &.closed:not(.animating) {
+    display: none;
+  }
 
   @keyframes show {
     from {
@@ -53,6 +61,15 @@ export const DrawerContainer = styled.div`
     }
     to {
       right: 0;
+    }
+  }
+
+  @keyframes closing {
+    from {
+      right: 0;
+    }
+    to {
+      right: -83%;
     }
   }
 `;

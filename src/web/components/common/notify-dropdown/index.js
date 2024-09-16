@@ -23,7 +23,7 @@ export const NotifyDropDown = ({ badgeCount, maxBadge }) => {
   });
 
   return (
-    <DropdownWrapper>
+    <DropdownWrapper ref={ref}>
       <RightTopbarIcon
         onClick={() => setShowMenu(!showMenu)}
         icon={
@@ -35,7 +35,7 @@ export const NotifyDropDown = ({ badgeCount, maxBadge }) => {
         <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
       )}
 
-      <NotifyWrapper ref={ref} show={showMenu}>
+      <NotifyWrapper show={showMenu}>
         <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
       </NotifyWrapper>
     </DropdownWrapper>

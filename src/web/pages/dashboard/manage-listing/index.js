@@ -1,4 +1,3 @@
-import { Container } from '@/components/common';
 import ManageListingClassified from '@/components/common/manage-listing';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';

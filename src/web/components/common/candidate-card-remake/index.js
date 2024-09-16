@@ -1,4 +1,8 @@
-import { getCandidateStatus, getCoverBackgroundColor } from '@/utils/common';
+import {
+  getCandidateCoverLetter,
+  getCandidateStatus,
+  getCoverBackgroundColor
+} from '@/utils/common';
 import {
   CandidateAvatarBackground,
   CandidateCardWrapper,
@@ -21,8 +25,6 @@ const CandidateCard = ({ item, jobTypes }) => {
 
   const candidateStatus = getCandidateStatus(item.is_ready);
 
-  const name = item.full_name.trim().split(' ');
-  const firstLetter = name[name.length - 1].charAt(0);
   const bgColor = getCoverBackgroundColor(item.user_id);
 
   return (
@@ -39,7 +41,7 @@ const CandidateCard = ({ item, jobTypes }) => {
             />
           ) : (
             <CandidateAvatarBackground bgColor={bgColor}>
-              <span>{firstLetter.toUpperCase()}</span>
+              <span>{getCandidateCoverLetter(item.full_name)}</span>
             </CandidateAvatarBackground>
           )}
 

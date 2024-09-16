@@ -29,5 +29,6 @@ export const userAction = {
   AUTH_TYPE: ActionType.Success(PREFIX + 'AUTH_TYPE'),
   SET_ACCOUNT: ActionType.Success(PREFIX + 'SET_ACCOUNT'),
   SET_UNREAD_INBOX: ActionType.Success(PREFIX + 'SET_UNREAD_INBOX'),
-  SET_LOYALTY: ActionType.Success(PREFIX + 'SET_LOYALTY')
+  SET_LOYALTY: ActionType.Success(PREFIX + 'SET_LOYALTY'),
+  SET_LOGIN_INFO: ActionType.Success(PREFIX + 'SET_LOGIN_INFO')
 };

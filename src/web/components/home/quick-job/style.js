@@ -2,6 +2,8 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import { device, size } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
+import { useRouter } from 'next/router';
+import { Fragment } from 'react';
 
 export const QuickJobContainer = styled.div`
   display: flex;
@@ -71,7 +73,7 @@ export const QuickJobSplitLine = styled.div`
   `}
 `;
 
-const JobItemWrapper = styled.div`
+const JobItemWrapper = styled(Link)`
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -92,8 +94,42 @@ const JobItemWrapper = styled.div`
     height: 56px;
   }
 
-  ${device.down.lg`
+  ${device.down.md`
     width: 100px;
+    justify-self: center;
+
+    img {
+      width: 48px;
+      height: 48px;
+    }
+  `}
+`;
+
+const JobItemViewAllWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 16px 0;
+  width: 150px;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    span.title {
+      color: var(--default);
+    }
+  }
+
+  img {
+    width: 56px;
+    height: 56px;
+  }
+
+  ${device.down.md`
+    width: 100px;
+    justify-self: center;
 
     img {
       width: 48px;
@@ -173,25 +209,44 @@ const BackgroundImage = styled.div`
   }
 `;
 
-export const QuickJobItem = ({ item }) => {
-  return (
-    <JobItemWrapper>
-      <BackgroundImage
-        position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-      >
-        {item.hot && <span className="hot">HOT</span>}
-      </BackgroundImage>
+export const QuickJobItem = ({ item, setOpenJobs }) => {
+  const router = useRouter();
 
-      <JobDescription>
-        <Link href={item.url}>
-          <JobItemTitle className="title">{item.name}</JobItemTitle>
-        </Link>
-        {item.total > 0 && (
-          <JobItemCount>
-            {numberWithDots(item.total || 0)} công việc
-          </JobItemCount>
-        )}
-      </JobDescription>
-    </JobItemWrapper>
+  const onViewAll = () => {
+    setOpenJobs(true);
+  };
+  return (
+    <Fragment key={item.id}>
+      {item.id !== 0 ? (
+        <JobItemWrapper href={item.url}>
+          <BackgroundImage
+            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
+          >
+            {item.hot && <span className="hot">HOT</span>}
+          </BackgroundImage>
+
+          <JobDescription>
+            <JobItemTitle className="title">{item.name}</JobItemTitle>
+            {item.total > 0 && (
+              <JobItemCount>
+                {numberWithDots(item.total || 0)} công việc
+              </JobItemCount>
+            )}
+          </JobDescription>
+        </JobItemWrapper>
+      ) : (
+        <JobItemViewAllWrapper onClick={onViewAll}>
+          <BackgroundImage
+            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
+          >
+            {item.hot && <span className="hot">HOT</span>}
+          </BackgroundImage>
+
+          <JobDescription>
+            <JobItemTitle className="title">{item.name}</JobItemTitle>
+          </JobDescription>
+        </JobItemViewAllWrapper>
+      )}
+    </Fragment>
   );
 };

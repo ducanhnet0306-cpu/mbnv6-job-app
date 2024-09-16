@@ -17,6 +17,8 @@ import { device } from '@/styles/break-points';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { Button, ButtonVariant } from '../../form';
 import Table from '../../table';
+import queryString from 'query-string';
+import Image from 'next/image';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -187,10 +189,6 @@ const ButtonWrapper = styled.div`
         ? '#02296A'
         : '#000000'};
   }
-
-  ${device.down.md`
-    width: 100%;
-  `}
 `;
 
 const ButtonsClassified = ({
@@ -213,6 +211,8 @@ const ButtonsClassified = ({
       user: { self, loyalty }
     }
   } = useAppContext();
+
+  const router = useRouter();
 
   const [showPushClassified, setShowPushClassified] = useState(false);
   const [commands, setCommands] = useState(item.childs);
@@ -245,6 +245,13 @@ const ButtonsClassified = ({
       if (setSelectedClassified) {
         setSelectedClassified(classified);
       }
+    } else if (item.code === 'buy') {
+      router.push({
+        pathname: Resources.pages.buyService,
+        hash: queryString.stringify({
+          id: classified.id
+        })
+      });
     } else {
       toastUnimplementFeature();
     }
@@ -400,6 +407,7 @@ const MenuItemManageButton = styled.div`
   padding: 10px 16px;
   transition: all 0.25s ease-in;
   white-space: nowrap;
+  align-items: center;
 
   .title {
     font-size: 14px;
@@ -450,6 +458,7 @@ const RenderExpand = ({
   trackingUpJob
 }) => {
   const ref = useRef();
+  const router = useRouter();
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -459,11 +468,16 @@ const RenderExpand = ({
 
   const handleClickButton = item => {
     switch (item.code) {
-      case keyCode.edit:
-        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
-        break;
+      case Constant.manage_listing.keyCode.edit: {
+        if (classified?.source_id === Constant.sourceId.mbn) {
+          window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        } else {
+          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
+        }
 
-      case keyCode.hide:
+        break;
+      }
+      case Constant.manage_listing.keyCode.hide:
         setIsOpenConfirmBox(true);
         setInfoConfirmBox({
           image: '/images/alert.png',
@@ -484,8 +498,8 @@ const RenderExpand = ({
         });
         break;
 
-      case keyCode.upFree:
-      case keyCode.upNow: {
+      case Constant.manage_listing.keyCode.upFree:
+      case Constant.manage_listing.keyCode.upNow: {
         pushClassified();
         if (trackingUpJob) {
           trackingUpJob(item);
@@ -493,11 +507,11 @@ const RenderExpand = ({
         break;
       }
 
-      case keyCode.upHistory:
+      case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
         break;
 
-      case keyCode.upBuy: {
+      case Constant.manage_listing.keyCode.upBuy: {
         setActivePushAuto(true);
         if (trackingUpJob) {
           trackingUpJob(item);
@@ -505,8 +519,18 @@ const RenderExpand = ({
         break;
       }
 
-      case keyCode.service:
+      case Constant.manage_listing.keyCode.service:
         setActiveServiceHistory(true);
+        break;
+
+      case Constant.manage_listing.keyCode.extend:
+        window.open(
+          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
+        );
+        break;
+
+      case Constant.manage_listing.keyCode.manage:
+        window.open(`${Resources.mbnPages.manageListing}`);
         break;
 
       default:
@@ -552,6 +576,15 @@ const RenderExpand = ({
             >
               <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
               <span className="title">{b.label}</span>
+              {b.code === Constant.manage_listing.keyCode.manage &&
+                classified.source_id === Constant.sourceId.mbn && (
+                  <Image
+                    src="/images/logo-mbn.png"
+                    width={80}
+                    height={11}
+                    alt={b.code}
+                  />
+                )}
             </MenuItemManageButton>
           </Fragment>
         ))}
@@ -569,10 +602,6 @@ const ButtonExpand = styled.div`
   cursor: pointer;
   background-color: #ecedef;
   border-radius: 8px;
-
-  ${device.down.md`
-    width: 30%;
-  `}
 `;
 
 const RenderExpandMobileBackDrop = styled.div`
@@ -651,12 +680,7 @@ const RenderExpandMobile = ({
   trackingUpJob
 }) => {
   const ref = useRef();
-
-  useOnClickOutside(ref, () => {
-    if (expand) {
-      setExpand(false);
-    }
-  });
+  const router = useRouter();
 
   useEffect(() => {
     bodyOverflow(expand);
@@ -665,11 +689,15 @@ const RenderExpandMobile = ({
 
   const handleClickButton = item => {
     switch (item.code) {
-      case keyCode.edit:
-        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+      case Constant.manage_listing.keyCode.edit: {
+        if (classified?.source_id === Constant.sourceId.mbn) {
+          window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        } else {
+          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
+        }
         break;
-
-      case keyCode.hide:
+      }
+      case Constant.manage_listing.keyCode.hide:
         setIsOpenConfirmBox(true);
         setInfoConfirmBox({
           image: '/images/alert.png',
@@ -690,8 +718,8 @@ const RenderExpandMobile = ({
         });
         break;
 
-      case keyCode.upFree:
-      case keyCode.upNow: {
+      case Constant.manage_listing.keyCode.upFree:
+      case Constant.manage_listing.keyCode.upNow: {
         pushClassified();
 
         if (trackingUpJob) {
@@ -700,12 +728,12 @@ const RenderExpandMobile = ({
         break;
       }
 
-      case keyCode.upHistory:
+      case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
         setExpand(false);
         break;
 
-      case keyCode.upBuy: {
+      case Constant.manage_listing.keyCode.upBuy: {
         setActivePushAuto(true);
         setExpand(false);
 
@@ -715,8 +743,18 @@ const RenderExpandMobile = ({
         break;
       }
 
-      case keyCode.service:
+      case Constant.manage_listing.keyCode.service:
         setActiveServiceHistory(true);
+        break;
+
+      case Constant.manage_listing.keyCode.extend:
+        window.open(
+          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
+        );
+        break;
+
+      case Constant.manage_listing.keyCode.manage:
+        window.open(`${Resources.mbnPages.manageListing}`);
         break;
 
       default:
@@ -769,6 +807,15 @@ const RenderExpandMobile = ({
             >
               <img src={`/icons/icon-${item.code}.svg`} alt={item.code} />
               <span>{item.label}</span>
+              {item.code === Constant.manage_listing.keyCode.manage &&
+                classified.source_id === Constant.sourceId.mbn && (
+                  <Image
+                    src="/images/logo-mbn.png"
+                    width={80}
+                    height={11}
+                    alt={item.code}
+                  />
+                )}
             </MenuItemMobile>
           ))}
         </ButtonsAction>
@@ -799,7 +846,7 @@ const ButtonClassifiedExpand = ({
   const [expand, setExpand] = useState(false);
 
   const handleExpand = () => {
-    setExpand(true);
+    setExpand(!expand);
     if (setSelectedClassified) {
       setSelectedClassified(classified);
     }
@@ -869,11 +916,8 @@ export const RenderButtonsPopupClassified = ({
 };
 
 const ClassifiedBadgeWrapper = styled.div`
-  position: absolute;
-  right: 0;
-  top: 0;
   padding: 4px 16px;
-  border-radius: 0px 4px 0px 4px;
+  border-radius: 0px 0px 4px 4px;
 
   background: ${props =>
     props.serviceId &&
@@ -888,11 +932,32 @@ const ClassifiedBadgeWrapper = styled.div`
   }
 `;
 
-export const ClassifiedBadge = serviceId => {
-  if (serviceId.serviceId > 0)
+const BadgeListWrapper = styled.div`
+  position: absolute;
+  right: 0;
+  top: 0;
+
+  display: flex;
+  gap: 8px;
+
+  .badge:last-child {
+    border-radius: 0 4px 0 4px !important;
+  }
+`;
+
+export const ClassifiedBadges = ({ serviceIds }) => (
+  <BadgeListWrapper>
+    {serviceIds?.map(serviceId => (
+      <ClassifiedBadge key={serviceId} serviceId={serviceId} />
+    ))}
+  </BadgeListWrapper>
+);
+
+const ClassifiedBadge = ({ serviceId }) => {
+  if (serviceId > 0)
     return (
-      <ClassifiedBadgeWrapper serviceId={serviceId.serviceId}>
-        <span>{Constant.badgeServicesManager[serviceId.serviceId]?.label}</span>
+      <ClassifiedBadgeWrapper className="badge" serviceId={serviceId}>
+        <span>{Constant.badgeServicesManager[serviceId]?.label}</span>
       </ClassifiedBadgeWrapper>
     );
 
@@ -962,6 +1027,7 @@ export const ConfirmBox = ({
         type={PopupType.center}
         height="243px"
         width="400px"
+        zIndex={8001}
         headerConfig={{ title: 'Xác nhận' }}
         footer={renderFooter()}
         body={
@@ -1173,7 +1239,7 @@ export const PopupHistory = ({
       onClose={onClosePopup}
       closeWhenClickOutside={false}
       scrollBody={true}
-      type={isMobile ? PopupType.pinBottomCustom : PopupType.center}
+      type={isMobile ? PopupType.pinBottom70Percent : PopupType.center}
       height={!isMobile ? '540px' : '100%'}
       width="480px"
       headerConfig={{
@@ -1628,6 +1694,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
         width="556px"
         height={isMobile ? '331px' : '560px'}
         headerConfig={{ title: 'Lịch sử dịch vụ', hasClose: true }}
+        zIndex={8001}
         body={
           <ServiceHistoryWrapper>
             {isMobile ? (

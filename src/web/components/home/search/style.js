@@ -1,19 +1,41 @@
 import { device, size } from 'styles/break-points';
-import styled, { css } from 'styled-components';
-import { Fragment, createRef, useEffect, useState } from 'react';
-import { LineHR } from '@/components/common';
-import { useOnClickOutside } from '@/hooks/use-click-outside';
+import styled from 'styled-components';
 
 export const HomeSearchWrapper = styled.div`
   display: flex;
-  height: 460px;
-  background: url(${props => props.cover}) center no-repeat;
+  min-height: 460px;
+  background: url('/images/bg-search-desktop-1920.png') no-repeat center;
   background-size: cover;
   position: relative;
 
-  @media (max-width: ${size.md}px) {
-    height: 178px;
-    background-image: url(${props => props.coverMobile});
+  @media (max-width: 400px) {
+    min-height: 178px;
+    background: url('/images/bg-search-mobile-400.png') no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 500px) and (min-width: 401px) {
+    min-height: 178px;
+    background: url('/images/bg-search-mobile-500.png') no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 768px) and (min-width: 701px) {
+    min-height: 460px;
+    background: url('/images/bg-search-desktop-768.png') no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 1549px) and (min-width: 769px) {
+    min-height: 460px;
+    background: url(${props => props.cover}) no-repeat center;
+    background-size: cover;
+  }
+
+  @media (max-width: 1920px) and (min-width: 1550px) {
+    min-height: 460px;
+    background: url('/images/bg-search-desktop-1920.png') no-repeat center;
+    background-size: cover;
   }
 
   &::after {
@@ -34,7 +56,7 @@ export const HomeSearchContent = styled.div`
   padding: 8px;
   z-index: 6;
 
-  ${device.down.md`
+  ${device.down.lg`
     margin: -22px auto auto;
     background-color: #ffffff;
     padding: 24px 12px;
@@ -109,6 +131,10 @@ export const SearchButton = styled.button`
   font-size: 15px;
   line-height: 22.5px;
 
+  &:disabled {
+    opacity: 0.7;
+  }
+
   ${device.down.md`
     max-width: 100%;
   `}
@@ -125,330 +151,6 @@ export const DropdownSearch = styled.div`
   border: 1px solid;
   z-index: 100;
 `;
-
-const DropdownLocation = styled.div`
-  width: 100%;
-  position: absolute;
-  background-color: white;
-  top: 56px;
-  left: 0;
-  border-radius: 8px;
-  box-shadow: 0px 1px 4px 0px #00000033;
-  padding: 16px 8px 16px 0px;
-  z-index: 100;
-
-  ${device.down.lg`
-    top: 46px;
-  `}
-`;
-
-const TitleDropdownLocation = styled.h2`
-  font-weight: 600;
-`;
-
-const LocationItems = styled.div`
-  width: 100%;
-  max-height: 435px;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  gap: 6px;
-  padding-right: 8px;
-
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: #dadcdf;
-    border-left: 2px solid white;
-    border-right: 2px solid white;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #b1b3b5;
-    border-radius: 8px;
-    background-clip: padding-box;
-  }
-`;
-
-const LocationItem = styled.div`
-  width: 100%;
-  height: 48px;
-  border-bottom: 1px solid #dddde3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  cursor: pointer;
-  transition: all 0.25s linear;
-
-  :hover {
-    color: #003a9b;
-  }
-
-  color: ${props => (props.active ? '#003A9B' : '#000')};
-`;
-
-const DistrictsItem = styled.div`
-  width: 100%;
-  height: 48px;
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 16px;
-  cursor: pointer;
-  transition: all 0.25s linear;
-
-  &:hover {
-    color: #003a9b;
-  }
-
-  ${({ active }) =>
-    active
-      ? css`
-          color: #003a9b;
-        `
-      : css`
-          color: black;
-        `}
-`;
-
-const Title = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0px 12px 16px;
-`;
-
-const pointerCss = css`
-  cursor: pointer;
-`;
-
-const IconBack = styled.div`
-  width: 20px;
-  height: 20px;
-  background-color: white;
-  text-align: center;
-  transition: all 0.2s;
-
-  ${props => props.pointer && pointerCss}
-`;
-
-const InputLocationWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  gap: 8px;
-`;
-
-let city = [];
-
-export const Location = props => {
-  const { citiesConfig, setDistrictId, setCityId } = props;
-
-  const [checkDropdown, setCheckDropdown] = useState(false);
-  const [cities, setCities] = useState([]);
-  const [districtOptions, setDistrictOptions] = useState();
-  const [valueInput, setValueInput] = useState();
-  const [expand, setExpand] = useState(null);
-  const [active, setActive] = useState(0);
-  const [activeDistrict, setActiveDistrict] = useState(0);
-  const [openDistrict, setOpenDistrict] = useState(false);
-  const [cityName, setCityName] = useState('');
-  const [districtName, setDistrictName] = useState('');
-  const [clickOutSide, setClickOutSide] = useState(false);
-
-  const ref = createRef(null);
-
-  //** Effect */
-  useEffect(() => {
-    if (citiesConfig) {
-      city = [{ id: 0, name: 'Toàn quốc' }];
-      const cityIds = citiesConfig['0']?.childs || [];
-      cityIds.forEach(cityId => {
-        city.push(citiesConfig[cityId]);
-      });
-      setCities(city);
-      setValueInput(city[0].name);
-    }
-  }, [citiesConfig]);
-
-  /** Function */
-  const handleFocus = () => {
-    setCheckDropdown(!checkDropdown);
-
-    if (!districtName || !activeDistrict) {
-      setExpand(null);
-    }
-  };
-
-  const handleClickDistrict = (district, index) => {
-    setCheckDropdown(false);
-    setValueInput(district.name);
-    setDistrictName(district.name);
-    setActiveDistrict(index);
-    setDistrictId(district.id);
-
-    if (index == 0) {
-      setValueInput(cityName);
-    }
-  };
-
-  const handleClickCity = (city, v) => {
-    const districts = [{ id: 0, name: 'Tất cả quận/ huyện' }];
-    const districtIds = citiesConfig[city.id]?.childs || [];
-    districtIds.forEach(districtId => {
-      districts.push(citiesConfig[districtId]);
-    });
-
-    setDistrictOptions(districts);
-    setValueInput(city.name);
-    setCityName(city.name);
-    setCityId(city.id);
-
-    if (expand === v) {
-      setExpand(null);
-      setActive(null);
-    } else {
-      setExpand(v);
-      setActive(v);
-    }
-
-    if (v == 0) {
-      setExpand(null);
-      setActive(0);
-      setActiveDistrict(0);
-    }
-
-    if (cityName != city.name) {
-      setActiveDistrict(0);
-    }
-
-    setOpenDistrict(true);
-  };
-
-  const handleBack = () => {
-    setExpand(null);
-    setOpenDistrict(false);
-  };
-
-  useOnClickOutside(ref, () => {
-    if (clickOutSide && checkDropdown) {
-      setCheckDropdown(!checkDropdown);
-      setExpand(null);
-    }
-  });
-
-  return (
-    <>
-      <InputLocationWrapper
-        onClick={handleFocus}
-        onMouseLeave={() => setClickOutSide(true)}
-        onMouseEnter={() => setClickOutSide(false)}
-      >
-        <img
-          src="/icons/search-location-blue.svg"
-          width={20}
-          height={20}
-          alt="search-location-blue"
-        />
-        <Input
-          pointer
-          readOnly
-          onChange={() => void 0}
-          value={valueInput || ''}
-        />
-        <img src="/icons/chevron-down.svg" width={24} height={24} alt="" />
-      </InputLocationWrapper>
-
-      {checkDropdown && (
-        <>
-          <DropdownLocation ref={ref}>
-            <Title>
-              {expand !== null ? (
-                <IconBack pointer={true} onClick={handleBack}>
-                  <img
-                    src="/icons/arrow-left.svg"
-                    width={24}
-                    height={24}
-                    alt=""
-                  />
-                </IconBack>
-              ) : (
-                <IconBack />
-              )}
-
-              <TitleDropdownLocation>Chọn khu vực</TitleDropdownLocation>
-              <div></div>
-            </Title>
-
-            {openDistrict && expand != null ? (
-              <LocationItems>
-                {expand == active && (
-                  <>
-                    {districtOptions &&
-                      districtOptions.map((district, index) => (
-                        <Fragment key={district.id}>
-                          <DistrictsItem
-                            key={district.id}
-                            onClick={() => handleClickDistrict(district, index)}
-                            active={activeDistrict == index ? true : false}
-                          >
-                            {district.name}
-                            {activeDistrict == index && (
-                              <img
-                                src="/icons/tick-blue.svg"
-                                width={16}
-                                height={11}
-                                alt=""
-                              />
-                            )}
-                          </DistrictsItem>
-                          <LineHR />
-                        </Fragment>
-                      ))}
-                  </>
-                )}
-              </LocationItems>
-            ) : (
-              <LocationItems>
-                {cities.map((item, index) => (
-                  <LocationItem
-                    key={item.id}
-                    onClick={() => handleClickCity(item, index)}
-                    active={active == index ? true : false}
-                  >
-                    <div>{item.name}</div>
-                    <div>
-                      {active == index ? (
-                        <img
-                          src="/icons/tick-blue.svg"
-                          width={16}
-                          height={11}
-                          alt=""
-                        />
-                      ) : (
-                        <img
-                          src="/icons/arrow-right.svg"
-                          width={24}
-                          height={24}
-                          alt=""
-                        />
-                      )}
-                    </div>
-                  </LocationItem>
-                ))}
-              </LocationItems>
-            )}
-          </DropdownLocation>
-        </>
-      )}
-    </>
-  );
-};
 
 export const Input = styled.input.attrs(props => ({
   type: 'text',
@@ -489,7 +191,7 @@ export const TitleHome = styled.div`
     `}
   }
 
-  ${device.down.md`
+  ${device.down.lg`
     color: #000;
     margin: 0;
   `}

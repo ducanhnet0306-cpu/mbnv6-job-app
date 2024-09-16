@@ -80,6 +80,7 @@ const GlobalStyle = createGlobalStyle`
   --solid-blue: #62b7ed;
   --solid-purple: #8384e3;
   --gray30: #ecedef;
+  --gray60: #808089;
   --gray70: #64646D;
   --green-default: #23A95D;
   --blue70: #0B74E5;
@@ -121,7 +122,7 @@ body {
   font-family: Arial;
   font-weight: 400;
   line-height: 22px;
-  ${props => (props.isBgr ? 'background: #F5F7F9' : null)}
+  ${props => (props.isBgr ? 'background: #f4f4f4;' : null)}
 }
 
 h1 {

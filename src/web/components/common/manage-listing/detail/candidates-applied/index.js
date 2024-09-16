@@ -10,7 +10,7 @@ import {
 import { CandidatesMoreList } from '../../style';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import queryString from 'query-string';
 import { jobServices } from '@/services';
 import { toast } from 'react-toastify';
@@ -40,7 +40,7 @@ const CandidatesApplied = ({
     const params = {
       classified_id: classifiedId,
       page: 1,
-      site_id: 3,
+      site_id: Constant.siteId,
       limit: 20
     };
     router.push({

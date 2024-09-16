@@ -96,6 +96,8 @@ export const numberWithDots = x => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 };
 
+export const toVND = number => `${numberWithDots(number)}đ`;
+
 export const getListingCover = (item, categoryConfig = {}) => {
   let imgSrc;
   let position = null;
@@ -430,16 +432,24 @@ export const MBN_VLN_MAPPINGS = {
 
 export const copyJSON = source => JSON.parse(JSON.stringify(source));
 
-const SERVICES = {
-  8: { label: 'Tuyển gấp', isUrgent: true }, // VIPS.
-  16: { label: 'Tuyển gấp', isUrgent: true } // Special: Mua Special tặng VIPS.
+const urgentMbn = [Constant.mbnServiceIds.VIPS, Constant.mbnServiceIds.SPTOP];
+const urgentVln = [Constant.serviceIds.urgent];
+export const isPostingUrgent = classified => {
+  // Case có `service_ids`.
+  if (classified.service_ids?.length > 0) {
+    return classified.service_ids.some(
+      id => urgentMbn.includes(id) || urgentVln.includes(id)
+    );
+  }
+
+  // Case k có `service_ids` (phiên bản cũ) chỉ có tin từ muaban.
+  return urgentMbn.includes(classified.service_id);
 };
-export const displayServiceMapping = service_id => SERVICES[service_id] || {};
 
 export const VLNServices = [
-  { id: 128, name: 'Tin thường' },
-  { id: 16, name: 'Tin TopAds' },
-  { id: 8, name: 'Tin tuyển gấp' }
+  { id: 128, name: 'Tin thường', service_ids: [128, 1, 2, 4, 7004] }, // RV, VIP3, VIP2, VIP1, Display.
+  { id: 16, name: 'Tin TopAds', service_id: 16, service_add_on: 7016 },
+  { id: 8, name: 'Tin tuyển gấp', service_id: 8, service_add_on: 7008 }
 ];
 
 export const getServiceName = id => {
@@ -574,3 +584,50 @@ export const getErrorsInputGroup = (errorsObject, itemValues) => {
 };
 
 export const isSandbox = process.env.NEXT_PUBLIC_IS_SANDBOX === 'true';
+export const compareArr = (arrA, arrB) => {
+  if (arrA.length !== arrB.length) return false;
+  else {
+    // Comparing each element of your array
+    for (var i = 0; i < arrA.length; i++) {
+      if (arrA[i] !== arrB[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+};
+
+export const getCandidateCoverLetter = (full_name = '') => {
+  if (full_name) {
+    const name = full_name.trim().split(' ');
+    const firstLetter = name[name.length - 1].charAt(0);
+    return removeAccents(firstLetter).toUpperCase();
+  }
+
+  return '';
+};
+
+/** service_ids: muaban từ classified.service_id, vieclam từ classified.service_ids.
+ * @returns Mảng service_ids.
+ */
+export const getClassifiedServiceIds = classified => {
+  let serviceIds = [];
+
+  if (classified.source_id === Constant.sourceId.mbn) {
+    // Case muabannet mua SPTOP tặng VIPS, tương ứng TopAds tặng Tuyển gấp.
+    if (classified.service_id === Constant.mbnServiceIds.SPTOP) {
+      serviceIds.push(Constant.mbnServiceIds.VIPS);
+    }
+    serviceIds.push(classified.service_id);
+  } else if (classified.source_id === Constant.sourceId.vln) {
+    serviceIds = classified.service_ids;
+  }
+
+  return serviceIds;
+};
+
+export const getServiceUnitDisplay = service_id =>
+  service_id !== Constant.serviceIds.buyCandidate ? 'ngày' : 'lượt';
+
+export const getDisplayServiceType = service =>
+  service.is_free ? 'free' : 'display';

@@ -27,7 +27,11 @@ export const defaultLayout = {
       main: true,
       mobile: false,
       showSearch: false,
-      showLogo: true
+      showLogo: true,
+      // Employer: Hiển thị button đến quản lý tin.
+      showToManageListing: false,
+      // Employer: Hiển thị button Switch phiên làm việc jobseeker.
+      showToFindJob: true
     },
     sidebar: true,
     footer: true,
@@ -115,7 +119,8 @@ const Layout = props => {
       actionsAfterLoginSuccess(resp.data);
     } else {
       if (config.auth) {
-        router.push(Resources.mbnPages.login(router.asPath));
+        const returnUrl = encodeURIComponent(router.asPath);
+        router.push(Resources.mbnPages.login(returnUrl));
       } else {
         getUnreadInboxesUnAuthorized();
       }
@@ -125,6 +130,7 @@ const Layout = props => {
   const actionsAfterLoginSuccess = self => {
     connectChatSocket(self);
     getJobSeeker();
+    getLoginInfo();
     getUnreadInboxesAuthorized();
   };
 
@@ -136,6 +142,16 @@ const Layout = props => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total_unreads);
+    }
+  };
+
+  const getLoginInfo = async () => {
+    const resp = await userServices.getLoginInfo();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_LOGIN_INFO,
+        payload: { loginInfo: { ...resp.data } }
+      });
     }
   };
 
