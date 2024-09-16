@@ -285,13 +285,13 @@ export const Constant = {
     subcategory_id: 3
   },
   job_business_type: {
-    business: {
-      name: 'Doanh nghiệp',
-      code: 799
-    },
     personal: {
       name: 'Cá nhân',
-      code: 798
+      code: 900
+    },
+    business: {
+      name: 'Doanh nghiệp',
+      code: 901
     }
   },
   default_category_list: ['category_id', 'subcategory_id', 'property_type']
