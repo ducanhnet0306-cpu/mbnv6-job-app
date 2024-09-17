@@ -100,7 +100,7 @@ export const EditInfoModal = ({
         experience: [Constant.syscodes.noExperienceId]
       });
     } else if (has_experience?.toString() === 'false') {
-      const experiences = jobConfig.experience;
+      const experiences = jobConfig.experience || [];
       setHiddenFields({
         ...hiddenFields,
         experience: experiences
