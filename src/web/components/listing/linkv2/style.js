@@ -77,15 +77,12 @@ const QuickJobsItem = styled.div`
 
 const BadgeJobs = styled.div`
   background-color: #bf1d28;
-  width: 40px;
   height: 18px;
   padding: 0 8px;
   text-align: center;
   border-radius: 4px;
-
-  font-family: Roboto;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 18px;
   color: #ffffff;
 `;
