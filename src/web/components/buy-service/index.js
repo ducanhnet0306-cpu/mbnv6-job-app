@@ -56,6 +56,7 @@ const BuyService = () => {
   } = useAppContext();
 
   const [classified, setClassified] = useState({});
+  const [loadingClassified, setLoadingClassified] = useState(true);
 
   const [cart, setCart] = useState(defaultCart);
   const [openCart, setOpenCart] = useState(false);
@@ -69,7 +70,7 @@ const BuyService = () => {
   const [openCoupon, setOpenCoupon] = useState(false);
   const [coupons, setCoupons] = useState([]);
 
-  const [loadingConfig, setLoadingConfig] = useState(true);
+  const [loadingSettings, setLoadingSettings] = useState(true);
   const [serviceSettings, setServiceSettings] = useState(null);
   // Tất cả loại dịch vụ.
   const [services, setServices] = useState([]);
@@ -148,11 +149,12 @@ const BuyService = () => {
 
   const getClassified = async id => {
     const resp = await classifiedServices.getBuyService({ id });
-    if (resp.success) {
-      setClassified(resp.data || {});
+    if (resp.success && resp.data) {
+      setClassified(resp.data);
     } else {
-      toast.error(resp.error?.message);
+      toast.error(resp.error?.message || Resources.generalError);
     }
+    setLoadingClassified(false);
   };
 
   const getServiceSetting = async () => {
@@ -165,10 +167,10 @@ const BuyService = () => {
       setServiceSettings({ ...resp.data });
       const { displays, addons, candidates } = resp.data;
       setServices([...displays, ...addons, ...candidates]);
-    } else if (resp.error?.message) {
-      toast.error(resp.error.message);
+    } else {
+      toast.error(resp.error?.message || Resources.generalError);
     }
-    setLoadingConfig(false);
+    setLoadingSettings(false);
   };
 
   const getCoupons = async () => {
@@ -517,11 +519,19 @@ const BuyService = () => {
       return renderPaymentSuccess();
     }
 
-    if (loadingConfig) {
+    // Chưa load được thông tin services settings hoặc tin đăng thì k cho mua dịch vụ.
+    if (loadingSettings || loadingClassified) {
       return renderLoadingConfig();
     }
 
-    if (!serviceSettings || Object.keys(serviceSettings).length === 0) {
+    // Load thông tin service settings hoặc tin đăng bị lỗi thì k cho mua dịch vụ.
+    const isLoadConfigFailure =
+      !serviceSettings ||
+      Object.keys(serviceSettings).length === 0 ||
+      !classified ||
+      Object.keys(classified).length === 0;
+
+    if (isLoadConfigFailure) {
       return renderLoadConfigFailure();
     }
 
