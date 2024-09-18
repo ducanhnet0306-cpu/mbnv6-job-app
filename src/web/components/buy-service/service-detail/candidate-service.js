@@ -12,7 +12,7 @@ import {
   ServiceDescription,
   ServiceWrapper
 } from './style';
-import { numberOnly, numberWithDots } from '@/utils/common';
+import { numberOnly, toVND } from '@/utils/common';
 import { LineHR } from '@/components/common';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
@@ -51,11 +51,11 @@ const PriceItem = ({ item, active, onSelect }) => {
       onClick={() => onSelect(item.quantity, item)}
     >
       <div className="detail">
-        <div className="quantity">{`${item.quantity} Lượt`}</div>
-        <div className="discount-price">{`${numberWithDots(
+        <div className="quantity">{`${item.quantity} lượt`}</div>
+        <div className="discount-price">{`${toVND(
           priceDiscountPerUnit
-        )} đ/Lượt`}</div>
-        <div className="price">{`${numberWithDots(pricePerUnit)} đ/lượt`}</div>
+        )}/ lượt`}</div>
+        <div className="price">{`${toVND(pricePerUnit)}/ lượt`}</div>
       </div>
       <div className="discount">
         {item.discount > 0 && `- ${item.discount}%`}
@@ -239,11 +239,11 @@ export const CandidateService = ({
 
         <div className="result">
           <span className="total">
-            Giá: {numberWithDots(result.amount - result.discount_amount)} VNĐ
+            Giá: {toVND(result.amount - result.discount_amount)}
           </span>
-          <span className="price">{`( Đơn giá: ${numberWithDots(
+          <span className="price">{`( Đơn giá: ${toVND(
             result.amount_per_unit
-          )}VNĐ/ lượt )`}</span>
+          )}/ lượt )`}</span>
         </div>
       </InputWrapper>
     </ServiceWrapper>

@@ -5,20 +5,21 @@ import Link from 'next/link';
 
 const slideSettings = {
   dots: true,
-  infinite: false,
-  speed: 500,
+  infinite: true,
   initialSlide: 0,
   slidesToShow: 1,
   slidesToScroll: 1,
   lazyLoad: false,
   autoplay: true,
+  autoplaySpeed: 6000,
   variableWidth: true,
-  swipe: true,
+  swipe: false,
   responsive: [
     {
       breakpoint: 992,
       settings: {
-        arrows: false
+        arrows: false,
+        swipe: true
       }
     }
   ]
