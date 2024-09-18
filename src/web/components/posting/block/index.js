@@ -345,7 +345,7 @@ const BlockPosting = props => {
           </WrapperItem>
           {openPreview && (
             <ModalPreview
-              detail={!isEdit ? recordStorage?.record : record}
+              detail={record}
               onClose={() => {
                 setOpenPreview(false);
                 setSubmitType('submit');
