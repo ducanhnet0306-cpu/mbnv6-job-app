@@ -115,13 +115,7 @@ const LoadingWrapper = styled.div`
   z-index: 10;
 `;
 
-const PopupCoupon = ({
-  onChange,
-  onClose,
-  selectedCoupon,
-  coupons,
-  loading
-}) => {
+const PopupCoupon = ({ onChange, onClose, selectedCoupon, coupons }) => {
   const {
     state: {
       common: { isMobile }
@@ -231,7 +225,7 @@ const PopupCoupon = ({
       pinMarginTop="248px"
       headerConfig={{ title: 'Mã khuyến mãi' }}
       footer={footer}
-      body={loading ? renderLoading : body}
+      body={body}
     />
   );
 };
