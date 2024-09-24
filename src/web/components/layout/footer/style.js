@@ -292,6 +292,17 @@ const DMCA = styled.a`
   margin-top: 16px;
 `;
 
+const WrapperLogo = styled.a`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  .description-logo {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64646d;
+  }
+`;
 const SocialNetwork = () => {
   const [refurl, setRefurl] = useState('');
 
@@ -387,13 +398,24 @@ const ContactColumn = styled.ul`
 
   .support {
     max-width: 223px;
+
+    ${device.down.lg`
+      max-width: 100%;
+      width: 100%;
+    `}
   }
 
   ${device.down.lg`
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 32px;
   `}
+
+  .right {
+    ${device.down.lg`
+       width: 43%;
+     `}
+  }
 `;
 
 const AppAndConnectionColumn = styled.div`
@@ -418,7 +440,10 @@ const AppAndConnectionColumn = styled.div`
 
 export const FooterContent = ({ support, candidate, employer, about }) => (
   <FooterContentWrapper>
-    <FooterLogo />
+    <WrapperLogo>
+      <FooterLogo />
+      <div className="description-logo">Phiên bản thử nghiệm</div>
+    </WrapperLogo>
 
     <FooterInfoWrapper>
       <ContactColumnWrapper>
@@ -445,9 +470,8 @@ export const FooterContent = ({ support, candidate, employer, about }) => (
               </li>
               <li>
                 <span>
-                  <b>Trụ sở chính:</b> Số 28-30 Đường số 2,
-                  <br /> khu phố Hưng Gia 5, phường Tân Phong, Quận 7, TP. Hồ
-                  Chí Minh
+                  <b>Trụ sở chính:</b> Số 28-30 Đường số 2, khu phố Hưng Gia 5,
+                  phường Tân Phong, Quận 7, TP. Hồ Chí Minh
                 </span>
               </li>
 
@@ -456,23 +480,23 @@ export const FooterContent = ({ support, candidate, employer, about }) => (
           </div>
 
           {about?.length > 0 && (
-            <div className="flex_column">
+            <div className="flex_column right">
               <ColumnTitle>Về chúng tôi</ColumnTitle>
               <FooterMenuList items={about} />
             </div>
           )}
 
-          <div className="flex_column">
+          <div className="flex_column right">
             <ColumnTitle>Dành cho ứng viên</ColumnTitle>
             {candidate?.length > 0 && <FooterMenuList items={candidate} />}
           </div>
 
-          <div className="flex_column">
+          <div className="flex_column right">
             <ColumnTitle>Dành cho nhà tuyển dụng</ColumnTitle>
             {employer?.length > 0 && <FooterMenuList items={employer} />}
           </div>
 
-          <AppAndConnectionColumn>
+          <AppAndConnectionColumn className="right">
             <SocialNetwork />
           </AppAndConnectionColumn>
         </ContactColumn>
