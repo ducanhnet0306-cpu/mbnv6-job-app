@@ -115,19 +115,19 @@ const LoadingWrapper = styled.div`
   z-index: 10;
 `;
 
-const PopupCoupon = ({ onChange, onClose, selectedCoupon, cart }) => {
+const PopupCoupon = ({
+  onChange,
+  onClose,
+  selectedCoupon,
+  coupons,
+  loading
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
   const [coupon, setCoupon] = useState(selectedCoupon);
-  const [coupons, setCoupons] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    getCoupons();
-  }, []);
 
   const onApplyCoupon = () => {
     onChange(coupon);
@@ -142,20 +142,6 @@ const PopupCoupon = ({ onChange, onClose, selectedCoupon, cart }) => {
         setCoupon(item);
       }
     }
-  };
-
-  const getCoupons = async () => {
-    const resp = await couponServices.getMyCoupons({
-      site_id: Constant.siteId,
-      category_id: Constant.posting_categories.category_id,
-      subcategory_id: Constant.posting_categories.subcategory_id,
-      service_code: 'SERVICE_CART',
-      amount: cart.amount
-    });
-    if (resp.success) {
-      setCoupons(resp.data || []);
-    }
-    setLoading(false);
   };
 
   const getActivated = item => item.id === coupon?.id;
