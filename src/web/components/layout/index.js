@@ -92,6 +92,25 @@ const Layout = props => {
     }
   }, [config.auth, router.isReady]);
 
+  useEffect(() => {
+    // Get the computed styles of the :root element
+    const rootStyles = getComputedStyle(document.documentElement);
+
+    // Log the value of --state-white
+    console.log(
+      '--state-white:',
+      rootStyles.getPropertyValue('--state-white').trim()
+    );
+
+    // Log all CSS custom properties
+    const cssVars = Array.from(rootStyles).filter(prop =>
+      prop.startsWith('--')
+    );
+    cssVars.forEach(prop => {
+      console.log(`${prop}:`, rootStyles.getPropertyValue(prop).trim());
+    });
+  }, []);
+
   const checkLogin = async tokenKey => {
     const resp = await userServices.getToken({ request_id: tokenKey });
     if (resp.success && resp.data.token) {
