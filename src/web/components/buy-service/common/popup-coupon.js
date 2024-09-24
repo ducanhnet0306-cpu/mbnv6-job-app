@@ -101,7 +101,7 @@ const EmptyCoupon = styled.div`
   }
 `;
 
-const PopupCoupon = ({ onChange, onClose, selectedCoupon, coupons }) => {
+const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   const {
     state: {
       common: { isMobile }
