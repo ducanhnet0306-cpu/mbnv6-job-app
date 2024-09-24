@@ -1,10 +1,8 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
-import { couponServices } from '@/services';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
 
 const CouponWrapper = styled.div`
