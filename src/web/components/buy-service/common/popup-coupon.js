@@ -1,8 +1,10 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
+import { couponServices } from '@/services';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 const CouponWrapper = styled.div`
@@ -101,13 +103,31 @@ const EmptyCoupon = styled.div`
   }
 `;
 
-const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
+const LoadingWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+`;
+
+const PopupCoupon = ({ onChange, onClose, selectedCoupon, cart }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
   const [coupon, setCoupon] = useState(selectedCoupon);
+  const [coupons, setCoupons] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getCoupons();
+  }, []);
 
   const onApplyCoupon = () => {
     onChange(coupon);
@@ -122,6 +142,20 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
         setCoupon(item);
       }
     }
+  };
+
+  const getCoupons = async () => {
+    const resp = await couponServices.getMyCoupons({
+      site_id: Constant.siteId,
+      category_id: Constant.posting_categories.category_id,
+      subcategory_id: Constant.posting_categories.subcategory_id,
+      service_code: 'SERVICE_CART',
+      amount: cart.amount
+    });
+    if (resp.success) {
+      setCoupons(resp.data || []);
+    }
+    setLoading(false);
   };
 
   const getActivated = item => item.id === coupon?.id;
@@ -149,6 +183,12 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
     >
       Áp dụng
     </Button>
+  );
+
+  const renderLoading = (
+    <LoadingWrapper>
+      <div className="block-spinner" />
+    </LoadingWrapper>
   );
 
   const body = (
@@ -205,7 +245,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
       pinMarginTop="248px"
       headerConfig={{ title: 'Mã khuyến mãi' }}
       footer={footer}
-      body={body}
+      body={loading ? renderLoading : body}
     />
   );
 };

@@ -436,7 +436,6 @@ const BuyService = () => {
           cart={cart}
           serviceSettings={serviceSettings}
           isSubModal={openCart}
-          hasCoupon={hasCoupon}
           hasUpdate={hasUpdate}
         />
       )}
@@ -451,7 +450,6 @@ const BuyService = () => {
           onOpenCoupon={() => setOpenCoupon(true)}
           onOpenServiceDetail={onShowDetail}
           onOpenPayment={onOpenPayment}
-          coupons={coupons}
           onRemoveFromCart={onRemoveFromCart}
           hasCoupon={hasCoupon}
           classified={classified}
@@ -485,7 +483,7 @@ const BuyService = () => {
           onChange={onChangeCoupon}
           onClose={() => setOpenCoupon(false)}
           selectedCoupon={cart.coupon}
-          coupons={coupons}
+          cart={cart}
         />
       )}
 
