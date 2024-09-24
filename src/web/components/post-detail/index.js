@@ -127,7 +127,7 @@ const PostDetail = ({
   }, []);
 
   const onLike = () => {
-    // Tạm thời đóng chức năng 'Thích Tin'
+    // Tạm thời đóng chức năng 'Thích Tin'.
     // liked
     //   ? deleteFavoriteClassified(detail.id, authorized, dispatch)
     //   : addFavoriteClassified(detail.id, authorized, dispatch);
