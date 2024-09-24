@@ -416,7 +416,7 @@ const AppAndConnectionColumn = styled.div`
   `}
 `;
 
-export const FooterContent = ({ support, candidate, employer }) => (
+export const FooterContent = ({ support, candidate, employer, about }) => (
   <FooterContentWrapper>
     <FooterLogo />
 
@@ -454,6 +454,13 @@ export const FooterContent = ({ support, candidate, employer }) => (
               {support?.length > 0 && <FooterMenuList items={support} />}
             </div>
           </div>
+
+          {about?.length > 0 && (
+            <div className="flex_column">
+              <ColumnTitle>Về chúng tôi</ColumnTitle>
+              <FooterMenuList items={about} />
+            </div>
+          )}
 
           <div className="flex_column">
             <ColumnTitle>Dành cho ứng viên</ColumnTitle>

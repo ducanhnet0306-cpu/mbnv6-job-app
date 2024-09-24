@@ -9,6 +9,7 @@ function Footer({ config, data }) {
           support={data?.support}
           candidate={data?.candidate}
           employer={data?.employer}
+          about={data?.about}
         />
       </Container>
     </FooterWrapper>
