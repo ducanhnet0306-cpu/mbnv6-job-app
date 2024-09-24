@@ -101,11 +101,16 @@ const BuyService = () => {
         } else {
           getClassified(hash.id);
           getServiceSetting();
-          getCoupons();
         }
       }
     }
   }, [location.hash]);
+
+  useEffect(() => {
+    if (cart.amount > 0) {
+      getCoupons();
+    }
+  }, [cart.amount]);
 
   useEffect(() => {
     setNeedConfirmChangeUrl(cart.items.length > 0);
@@ -175,7 +180,11 @@ const BuyService = () => {
 
   const getCoupons = async () => {
     const resp = await couponServices.getMyCoupons({
-      site_id: Constant.siteId
+      site_id: Constant.siteId,
+      category_id: Constant.posting_categories.category_id,
+      subcategory_id: Constant.posting_categories.subcategory_id,
+      service_code: 'SERVICE_CART',
+      amount: cart.amount
     });
     if (resp.success) {
       setCoupons(resp.data || []);
@@ -436,7 +445,6 @@ const BuyService = () => {
           cart={cart}
           serviceSettings={serviceSettings}
           isSubModal={openCart}
-          hasCoupon={hasCoupon}
           hasUpdate={hasUpdate}
         />
       )}
@@ -451,7 +459,6 @@ const BuyService = () => {
           onOpenCoupon={() => setOpenCoupon(true)}
           onOpenServiceDetail={onShowDetail}
           onOpenPayment={onOpenPayment}
-          coupons={coupons}
           onRemoveFromCart={onRemoveFromCart}
           hasCoupon={hasCoupon}
           classified={classified}
