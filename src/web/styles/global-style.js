@@ -43,7 +43,6 @@ const GlobalStyle = createGlobalStyle`
   }
 }
 
-// Style
 :root {
   --lightest: #fff1eb;
   --lighter: #ffc7ad;
