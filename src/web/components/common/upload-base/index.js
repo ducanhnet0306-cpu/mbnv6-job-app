@@ -7,7 +7,7 @@ import Popup, { PopupType } from '../popup';
 import { Button, ButtonVariant } from '../form';
 import { Cropper } from 'react-cropper';
 import { WrapCropImage, WrapperButton } from './style';
-import 'cropperjs/dist/cropper.css';
+// import 'cropperjs/dist/cropper.css';
 
 const maxSize = 30 * 1024 * 1024; // 30MB.
 
