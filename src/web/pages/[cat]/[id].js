@@ -134,7 +134,7 @@ const Detail = props => {
 
   return (
     <>
-      <Meta
+      {/* <Meta
         robots={'index,follow'}
         title={detail.title}
         description={detail.summary}
@@ -155,7 +155,7 @@ const Detail = props => {
 
       <SlickStyle />
 
-      {detail.breadcrumbs && <Breadcrumb data={detail.breadcrumbs} />}
+      {detail.breadcrumbs && <Breadcrumb data={detail.breadcrumbs} />} */}
 
       <PostDetail
         detail={detail}
@@ -166,7 +166,7 @@ const Detail = props => {
         openTooltip={openTooltip}
       />
 
-      <SplitLine heightDesktop={32} heightMobile={18} />
+      {/* <SplitLine heightDesktop={32} heightMobile={18} /> */}
     </>
   );
 };
