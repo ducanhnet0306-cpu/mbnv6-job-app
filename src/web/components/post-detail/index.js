@@ -27,6 +27,7 @@ import {
   ParameterIcon
 } from './style';
 import {
+  bodyOverflow,
   copyToClipboard,
   dateServiceEndExpired,
   formatDate,
@@ -48,6 +49,8 @@ import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
 import PostDetailWarning from '../post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../listing/style';
+import ReportViolation from './report-violation';
+import ModalReportViolation from './report-violation/modal';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -85,6 +88,8 @@ const PostDetail = ({
 
   const pinnedRef = useRef();
 
+  const [openFormReport, setOpenFormReport] = useState(false);
+
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
   }, [detail, favoriteClassifieds]);
@@ -111,7 +116,7 @@ const PostDetail = ({
 
   useEffect(() => {
     const onScroll = event => {
-      // 100px của header + breadcrumbs.
+      // 100px của header + breadcrumbs
       const offset = 100;
       const pinnedOffset = pinnedRef.current?.offsetTop + offset;
       if (window.scrollY > pinnedOffset) {
@@ -125,6 +130,11 @@ const PostDetail = ({
 
     return () => window.removeEventListener('scroll', onscroll);
   }, []);
+
+  useEffect(() => {
+    bodyOverflow(openFormReport);
+    return () => bodyOverflow(false);
+  }, [openFormReport]);
 
   const onLike = () => {
     // Tạm thời đóng chức năng 'Thích Tin'
@@ -264,6 +274,13 @@ const PostDetail = ({
     } else {
       nextFunction();
     }
+  };
+
+  const onCloseFormReport = () => {
+    setOpenFormReport(false);
+  };
+  const onOpenFormReport = () => {
+    setOpenFormReport(true);
   };
 
   return (
@@ -491,16 +508,18 @@ const PostDetail = ({
                   <span>Báo vi phạm</span>
                 </Button>
               </ButtonWrapper> */}
+
+              <ReportViolation detail={detail} setOpen={onOpenFormReport} />
             </JobBodyMain>
           </JobBodyWrapper>
 
-          <SplitLine heightDesktop={16} heightMobile={0} />
+          {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 
-          {detail.seo_meta?.footer && (
+          {/* {detail.seo_meta?.footer && (
             <div className="pc-only">
               <PostDetailWarning data={detail.seo_meta.footer} />
             </div>
-          )}
+          )} */}
         </MainInfo>
 
         <PostSidebar
@@ -524,6 +543,10 @@ const PostDetail = ({
         <WarningInvalidInfoModal
           onClose={() => setOpenWarnInvalidProfile(false)}
         />
+      )}
+
+      {openFormReport && (
+        <ModalReportViolation onClose={onCloseFormReport} detail={detail} />
       )}
     </Container>
   );

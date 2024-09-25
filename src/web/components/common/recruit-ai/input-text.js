@@ -12,7 +12,7 @@ import { commonValidations, validationsFullName } from '@/utils/validation';
 import PropTypes from 'prop-types';
 import { Controller } from 'react-hook-form';
 import { Constant } from '@/resources';
-import { getErrorsInputGroup } from '@/utils/common';
+import { getErrorsInputGroup, numberOnly } from '@/utils/common';
 
 const propTypes = {
   item: PropTypes.object,
@@ -30,7 +30,8 @@ const propTypes = {
 const defaultProps = {
   item: { label: '', name: 'input' },
   errors: {},
-  showRequired: true
+  showRequired: true,
+  isPhone: false
 };
 
 const InputText = props => {
@@ -43,7 +44,8 @@ const InputText = props => {
     watch,
     setValue,
     clearErrors,
-    trigger
+    trigger,
+    isPhone
   } = props;
 
   const [focused, setFocused] = useState(false);
@@ -70,7 +72,11 @@ const InputText = props => {
   };
 
   const onChange = e => {
-    setValue(item.name, e.target.value);
+    if (item?.name === 'phone' && isPhone) {
+      setValue(item.name, numberOnly(e.target.value));
+    } else {
+      setValue(item.name, e.target.value);
+    }
     clearErrors(item.name);
     trigger(item.name);
   };
