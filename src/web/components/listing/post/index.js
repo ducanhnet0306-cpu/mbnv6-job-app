@@ -395,6 +395,7 @@ const ListingPosting = ({
           openWarningInvalidInfo={openWarnInvalidProfile}
           refTooltip={refTooltip}
           openTooltip={openTooltip}
+          onOpenFormReport={onOpenFormReport}
         />
       )}
 

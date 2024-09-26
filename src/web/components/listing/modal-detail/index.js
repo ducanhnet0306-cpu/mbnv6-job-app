@@ -72,7 +72,8 @@ export const ModalDetail = ({
   openApply,
   openWarningInvalidInfo,
   refTooltip,
-  openTooltip
+  openTooltip,
+  onOpenFormReport
 }) => {
   const {
     state: {
@@ -459,7 +460,11 @@ export const ModalDetail = ({
 
       {/* Báo cáo vi phạm */}
       <WarningContainer>
-        <ReportViolation detail={detail || {}} isChildrenModal={true} />
+        <ReportViolation
+          detail={detail || {}}
+          isOnlyContent={true}
+          openWithContent={onOpenFormReport}
+        />
       </WarningContainer>
 
       {/* {detail.seo_meta?.footer && (
