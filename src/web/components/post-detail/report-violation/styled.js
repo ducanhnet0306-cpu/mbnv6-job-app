@@ -70,6 +70,9 @@ export const ContentList = styled.div`
   display: flex;
   flex-direction: row;
   gap: 8px;
+  > label {
+    cursor: pointer;
+  }
 `;
 
 export const CheckBox = styled.input`

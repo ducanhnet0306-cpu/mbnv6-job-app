@@ -131,6 +131,7 @@ const PostDetail = ({
     return () => window.removeEventListener('scroll', onscroll);
   }, []);
 
+  //Chặn scroll khi mở form Báo cáo vi phạm
   useEffect(() => {
     bodyOverflow(openFormReport);
     return () => bodyOverflow(false);
@@ -276,12 +277,9 @@ const PostDetail = ({
     }
   };
 
-  const onCloseFormReport = () => {
-    setOpenFormReport(false);
-  };
-  const onOpenFormReport = () => {
-    setOpenFormReport(true);
-  };
+  //Handle form Báo cáo vi phạm
+  const onCloseFormReport = () => setOpenFormReport(false);
+  const onOpenFormReport = () => setOpenFormReport(true);
 
   return (
     <Container>
@@ -509,7 +507,11 @@ const PostDetail = ({
                 </Button>
               </ButtonWrapper> */}
 
-              <ReportViolation detail={detail} setOpen={onOpenFormReport} />
+              {/* Báo cáo vi phạm */}
+              <ReportViolation
+                code={detail?.id || ''}
+                setOpen={onOpenFormReport}
+              />
             </JobBodyMain>
           </JobBodyWrapper>
 
@@ -545,8 +547,13 @@ const PostDetail = ({
         />
       )}
 
+      {/* Báo cáo vi phạm */}
       {openFormReport && (
-        <ModalReportViolation onClose={onCloseFormReport} detail={detail} />
+        <ModalReportViolation
+          onClose={onCloseFormReport}
+          detail={detail}
+          open={setOpenFormReport}
+        />
       )}
     </Container>
   );

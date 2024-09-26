@@ -40,7 +40,6 @@ export const listInput = [
         max_length: 2000,
         is_max_length: true,
         show_required: true
-        // show_required_special: true
       }
     ]
   },

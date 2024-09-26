@@ -1,6 +1,6 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ContentModal,
   BlockDescription,
@@ -13,7 +13,6 @@ import {
 import { useAppContext } from '@/context';
 import { feedBackData, listInput } from './data';
 import { useForm } from 'react-hook-form';
-
 import { Constant } from '@/resources';
 import { bodyOverflow } from '@/utils/common';
 import {
@@ -112,10 +111,9 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
 
   // feedBack step 1
   const [feedBack, setFeedBack] = useState(feedBackData);
+
   const [values, setValues] = useState([]);
-
   const [step, setStep] = useState(Step.feed_back);
-
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -145,15 +143,16 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
       };
       const successMessage = `Đã gửi báo lỗi cho mã tin ${detail.id} thành công`;
       setTimeout(() => {
-        setLoading(false);
         toast.success(successMessage);
         onClose();
+        setLoading(false);
       }, 1000);
     }
   };
 
   const checkDisable = () => {
     let disabled = true;
+
     if (step === Step.feed_back) {
       if (values.length > 0) {
         disabled = false;
@@ -161,7 +160,7 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
     }
 
     if (step === Step.info) {
-      disabled = !checkChange(); // Use custom dirty check
+      disabled = !checkChange();
     }
     return disabled;
   };
@@ -209,7 +208,7 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
                             onChange={() => setCheckbox(value)}
                             name={value.name}
                           />
-                          <label>
+                          <label onClick={() => setCheckbox(value)}>
                             <span>{value.name}</span>
                           </label>
                         </ContentList>
@@ -293,14 +292,13 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
   };
   return (
     <Popup
-      open
+      open={open}
       onClose={onClose}
       scrollBody={false}
       type={isMobile ? PopupType.subModal : PopupType.center}
       width="480px"
       isSubModal
       closeWhenClickOutside={false}
-      // height={isMobile ? '100%' : '655px'}
       headerConfig={{
         title: 'Báo cáo vi phạm',
         hasBack: Step.info === step ?? false,
@@ -308,6 +306,7 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
       }}
       body={renderBody()}
       footer={renderFooter()}
+      footerStyle={{ padding: '12px 12px 16px' }}
     />
   );
 };
