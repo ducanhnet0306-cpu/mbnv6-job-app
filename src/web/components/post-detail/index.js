@@ -27,7 +27,6 @@ import {
   ParameterIcon
 } from './style';
 import {
-  bodyOverflow,
   copyToClipboard,
   dateServiceEndExpired,
   formatDate,
@@ -50,7 +49,6 @@ import { trackingContact } from '@/utils/listing';
 import PostDetailWarning from '../post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../listing/style';
 import ReportViolation from './report-violation';
-import ModalReportViolation from './report-violation/modal';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -87,8 +85,6 @@ const PostDetail = ({
   const [scrollOver, setScrollOver] = useState(false);
 
   const pinnedRef = useRef();
-
-  const [openFormReport, setOpenFormReport] = useState(false);
 
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
@@ -130,12 +126,6 @@ const PostDetail = ({
 
     return () => window.removeEventListener('scroll', onscroll);
   }, []);
-
-  //Chặn scroll khi mở form Báo cáo vi phạm
-  useEffect(() => {
-    bodyOverflow(openFormReport);
-    return () => bodyOverflow(false);
-  }, [openFormReport]);
 
   const onLike = () => {
     // Tạm thời đóng chức năng 'Thích Tin'
@@ -276,10 +266,6 @@ const PostDetail = ({
       nextFunction();
     }
   };
-
-  //Handle form Báo cáo vi phạm
-  const onCloseFormReport = () => setOpenFormReport(false);
-  const onOpenFormReport = () => setOpenFormReport(true);
 
   return (
     <Container>
@@ -508,10 +494,7 @@ const PostDetail = ({
               </ButtonWrapper> */}
 
               {/* Báo cáo vi phạm */}
-              <ReportViolation
-                code={detail?.id || ''}
-                setOpen={onOpenFormReport}
-              />
+              <ReportViolation detail={detail || {}} />
             </JobBodyMain>
           </JobBodyWrapper>
 
@@ -544,15 +527,6 @@ const PostDetail = ({
       {openWarnInvalidProfile && (
         <WarningInvalidInfoModal
           onClose={() => setOpenWarnInvalidProfile(false)}
-        />
-      )}
-
-      {/* Báo cáo vi phạm */}
-      {openFormReport && (
-        <ModalReportViolation
-          onClose={onCloseFormReport}
-          detail={detail}
-          open={setOpenFormReport}
         />
       )}
     </Container>

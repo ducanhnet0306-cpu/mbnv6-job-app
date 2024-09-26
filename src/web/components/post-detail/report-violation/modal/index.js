@@ -116,11 +116,6 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
   const [step, setStep] = useState(Step.feed_back);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    bodyOverflow(open);
-    return () => bodyOverflow(false);
-  }, [open]);
-
   const setCheckbox = value => {
     let valuesTemp = [...values];
     if (valuesTemp.includes(value.id)) {
