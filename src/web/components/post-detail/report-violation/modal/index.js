@@ -22,6 +22,7 @@ import {
 } from '@/components/common/recruit-ai';
 import { validationsPhone } from '@/utils/validation';
 import { toast } from 'react-toastify';
+import PropTypes from 'prop-types';
 
 const Step = {
   feed_back: 'feed_back',
@@ -77,7 +78,7 @@ const InputRender = props => {
 
 const FormReport = 'form-report';
 
-const ModalReportViolation = ({ onClose, open, detail }) => {
+const ModalReportViolation = ({ onClose, open, detail, isChildrenModal }) => {
   const {
     state: {
       common: { isMobile },
@@ -116,6 +117,11 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
   const [step, setStep] = useState(Step.feed_back);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    bodyOverflow(open);
+    return () => bodyOverflow(false);
+  }, [open]);
+
   const setCheckbox = value => {
     let valuesTemp = [...values];
     if (valuesTemp.includes(value.id)) {
@@ -136,7 +142,7 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
         ...data,
         [fieldNames.feedbacks]: values
       };
-      const successMessage = `Đã gửi báo lỗi cho mã tin ${detail.id} thành công`;
+      const successMessage = `Đã gửi báo lỗi cho mã tin ${detail?.id} thành công`;
       setTimeout(() => {
         toast.success(successMessage);
         onClose();
@@ -271,7 +277,7 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
 
   const renderFooter = () => {
     return (
-      <WrapperButton>
+      <WrapperButton isChildrenModal={isChildrenModal}>
         <Button
           variant={
             checkDisable() ? ButtonVariant.solidGreen : ButtonVariant.solidBlue
@@ -306,4 +312,11 @@ const ModalReportViolation = ({ onClose, open, detail }) => {
   );
 };
 
+ModalReportViolation.propTypes = {
+  isChildrenModal: PropTypes.bool
+};
+
+ModalReportViolation.defaultProps = {
+  defaultProps: false
+};
 export default ModalReportViolation;

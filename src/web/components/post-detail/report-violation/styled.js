@@ -105,6 +105,11 @@ export const WrapperButton = styled.div`
   ${device.down.lg`
     margin-bottom: 16px;
   `}
+  ${props =>
+    props?.isChildrenModal &&
+    `${device.down.lg`
+       margin-bottom: 50px;
+  `}`}
 `;
 export const BlockInput = styled.div`
   display: flex;

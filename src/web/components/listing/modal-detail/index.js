@@ -48,6 +48,7 @@ import { trackingContact } from '@/utils/listing';
 import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
 import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
+import ReportViolation from '@/components/post-detail/report-violation';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -456,11 +457,16 @@ export const ModalDetail = ({
         )}
       </CreatorWrapper>
 
-      {detail.seo_meta?.footer && (
+      {/* Báo cáo vi phạm */}
+      <WarningContainer>
+        <ReportViolation detail={detail || {}} isChildrenModal={true} />
+      </WarningContainer>
+
+      {/* {detail.seo_meta?.footer && (
         <WarningContainer>
           <PostDetailWarning data={detail.seo_meta.footer} />
         </WarningContainer>
-      )}
+      )} */}
     </BodyWrapper>
   );
 

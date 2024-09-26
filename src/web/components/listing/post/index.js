@@ -32,6 +32,7 @@ import { JobItemPC } from '../job-item/pc-item';
 import { JobItemMobile } from '../job-item/mobile-item';
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import ModalReportViolation from '@/components/post-detail/report-violation/modal';
 
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
@@ -110,6 +111,8 @@ const ListingPosting = ({
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
   const refTooltip = useRef(null);
   const [openTooltip, setOpenTooltip] = useState(true);
+
+  const [openFormReport, setOpenFormReport] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -269,6 +272,10 @@ const ListingPosting = ({
     setOpenTooltip(false);
   });
 
+  //Handle form Báo cáo vi phạm
+  const onCloseFormReport = () => setOpenFormReport(false);
+  const onOpenFormReport = () => setOpenFormReport(true);
+
   return (
     <JobListingContainer>
       <JobListing showDetail={!!detail}>
@@ -369,6 +376,7 @@ const ListingPosting = ({
           loadingApply={loadingApply}
           refTooltip={refTooltip}
           openTooltip={openTooltip}
+          onOpenFormReport={onOpenFormReport}
         />
       )}
 
@@ -402,6 +410,14 @@ const ListingPosting = ({
       {openWarnInvalidProfile && (
         <WarningInvalidInfoModal
           onClose={() => setOpenWarnInvalidProfile(false)}
+        />
+      )}
+
+      {openFormReport && (
+        <ModalReportViolation
+          onClose={onCloseFormReport}
+          detail={detail}
+          open={setOpenFormReport}
         />
       )}
     </JobListingContainer>
