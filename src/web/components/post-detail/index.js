@@ -503,12 +503,12 @@ const PostDetail = ({
           )}
         </MainInfo>
 
-        <PostSidebar
+        {/* <PostSidebar
           detail={detail}
           categoryConfig={categoryConfig}
           similars={similars}
           userInfo={userInfo}
-        />
+        /> */}
       </PostInfoWrapper>
 
       {openApply && (
