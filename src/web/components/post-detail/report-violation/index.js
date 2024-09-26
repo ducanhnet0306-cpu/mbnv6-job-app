@@ -40,7 +40,7 @@ const ReportViolation = ({
                 {`Báo cáo mã tin ${detail?.id}: Nếu phát hiện thông tin không chính xác
           hoặc có dấu hiệu lừa đảo hãy `}
                 <span className="warning-detail" onClick={onOpenFormReport}>
-                  phản ánh với chúng tôi
+                  phản ánh với chúng tôi.
                 </span>
               </div>
             </Description>
