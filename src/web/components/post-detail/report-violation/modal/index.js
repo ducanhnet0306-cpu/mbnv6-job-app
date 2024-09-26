@@ -291,6 +291,7 @@ const ModalReportViolation = ({ onClose, open, detail, isChildrenModal }) => {
       </WrapperButton>
     );
   };
+
   return (
     <Popup
       open={open}

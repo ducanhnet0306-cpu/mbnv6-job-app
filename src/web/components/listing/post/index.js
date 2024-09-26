@@ -417,7 +417,7 @@ const ListingPosting = ({
         <ModalReportViolation
           onClose={onCloseFormReport}
           detail={detail}
-          open={setOpenFormReport}
+          open={openFormReport}
         />
       )}
     </JobListingContainer>

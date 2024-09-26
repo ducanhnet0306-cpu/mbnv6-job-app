@@ -18,44 +18,30 @@ const ReportViolation = ({
 
   return (
     <>
-      {isOnlyContent ? (
-        <WrapperReport>
-          <LogoWarning />
-          <Description>
-            <div>
-              {`Báo cáo mã tin ${detail?.id}: Nếu phát hiện thông tin không chính xác
+      <WrapperReport>
+        <LogoWarning />
+        <Description>
+          <div>
+            {`Báo cáo mã tin ${detail?.id}: Nếu phát hiện thông tin không chính xác
           hoặc có dấu hiệu lừa đảo hãy `}
-              <span className="warning-detail" onClick={openWithContent}>
-                phản ánh với chúng tôi
-              </span>
-            </div>
-          </Description>
-        </WrapperReport>
-      ) : (
-        <>
-          <WrapperReport>
-            <LogoWarning />
-            <Description>
-              <div>
-                {`Báo cáo mã tin ${detail?.id}: Nếu phát hiện thông tin không chính xác
-          hoặc có dấu hiệu lừa đảo hãy `}
-                <span className="warning-detail" onClick={onOpenFormReport}>
-                  phản ánh với chúng tôi.
-                </span>
-              </div>
-            </Description>
-          </WrapperReport>
+            <span
+              className="warning-detail"
+              onClick={isOnlyContent ? openWithContent : onOpenFormReport}
+            >
+              phản ánh với chúng tôi.
+            </span>
+          </div>
+        </Description>
+      </WrapperReport>
 
-          {/* Báo cáo vi phạm */}
-          {openFormReport && (
-            <ModalReportViolation
-              onClose={onCloseFormReport}
-              detail={detail}
-              open={setOpenFormReport}
-              isChildrenModal={isChildrenModal}
-            />
-          )}
-        </>
+      {/* Báo cáo vi phạm */}
+      {openFormReport && !isOnlyContent && (
+        <ModalReportViolation
+          onClose={onCloseFormReport}
+          detail={detail}
+          open={openFormReport}
+          isChildrenModal={isChildrenModal}
+        />
       )}
     </>
   );

@@ -103,7 +103,7 @@ export const CheckBox = styled.input`
 export const WrapperButton = styled.div`
   width: 100%;
   ${device.down.lg`
-    margin-bottom: 16px;
+    margin-bottom: 30px;
   `}
   ${props =>
     props?.isChildrenModal &&
