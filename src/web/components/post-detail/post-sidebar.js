@@ -61,9 +61,9 @@ const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
         )} */}
       </JobCompanyWrapper>
 
-      {similars?.length > 0 && (
+      {/* {similars?.length > 0 && (
         <SimilarPost items={similars} categoryConfig={categoryConfig} />
-      )}
+      )} */}
     </PostSidebarWrapper>
   );
 };
