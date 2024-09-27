@@ -298,7 +298,7 @@ const DMCA = styled.a`
   margin-top: 16px;
 `;
 
-const WrapperLogo = styled.a`
+const WrapperLogo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
