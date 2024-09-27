@@ -36,10 +36,10 @@ const GlobalStyle = createGlobalStyle`
 
 @keyframes placeholderMockup {
   0% {
-    background-position: 0 0
+    background-position: 0 0;
   }
   100% {
-    background-position: 1200px 0
+    background-position: 1200px 0;
   }
 }
 
@@ -87,8 +87,6 @@ const GlobalStyle = createGlobalStyle`
   --bg-disabled: #0000001F;
   --text-disabled: #00000061;
   --text-error: #BF1D28;
-
-  /* Width. */
   --employer-container-width: 1054px;
 }
 
@@ -121,7 +119,7 @@ body {
   font-family: Arial;
   font-weight: 400;
   line-height: 22px;
-  ${props => (props.isBgr ? 'background: #f4f4f4;' : null)}
+  background: ${props => (props.isBgr ? '#f4f4f4' : null)};
 }
 
 h1 {
@@ -184,7 +182,7 @@ b {
   overflow-x: auto;
   /* firefox*/
   scrollbar-width: thin;
-  scrollbar-color: #c1c1c1 white;
+  scrollbar-color: #c1c1c1 white; 
 }
 
   .mb-scroll::-webkit-scrollbar {
@@ -208,20 +206,18 @@ b {
 .mb-scroll-y::-webkit-scrollbar {
   width: 5px;
 }
-/* Track */
+
 .mb-scroll-y::-webkit-scrollbar-track {
   background: var(--cement-light);
   border: 2px solid var(--state-white);
 }
 
-/* Handle */
 .mb-scroll-y::-webkit-scrollbar-thumb {
   border-radius: 10px;
   -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
   background-color: var(--cement-default);
 }
 
-/* Handle on hover */
 .mb-scroll-y::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
@@ -365,7 +361,7 @@ iframe[scrolling="no"] {
   border: 3px solid #f5f5f5;
   border-radius: 50%;
   border-top: 3px solid #555;
-  -webkit-animation: spin 1s linear infinite; /* Safari */
+  -webkit-animation: spin 1s linear infinite;
   animation: spin 1s linear infinite;
 }
 
