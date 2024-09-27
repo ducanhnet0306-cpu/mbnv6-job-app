@@ -56,6 +56,8 @@ export const StyledInput = styled.div`
 
   ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
   ${props => (props.error ? 'border-color: #C8152B;' : '')}
+
+  ${props => props?.customHeightArea && `height: ${props?.customHeightArea}px`}
 `;
 
 export const StyledInputNumber = styled(NumericFormat).withConfig({

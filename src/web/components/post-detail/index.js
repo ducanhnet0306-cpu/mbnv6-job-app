@@ -48,6 +48,7 @@ import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
 import PostDetailWarning from '../post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../listing/style';
+import ReportViolation from './report-violation';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -111,7 +112,7 @@ const PostDetail = ({
 
   useEffect(() => {
     const onScroll = event => {
-      // 100px của header + breadcrumbs.
+      // 100px của header + breadcrumbs
       const offset = 100;
       const pinnedOffset = pinnedRef.current?.offsetTop + offset;
       if (window.scrollY > pinnedOffset) {
@@ -491,16 +492,19 @@ const PostDetail = ({
                   <span>Báo vi phạm</span>
                 </Button>
               </ButtonWrapper> */}
+
+              {/* Báo cáo vi phạm */}
+              <ReportViolation detail={detail || {}} />
             </JobBodyMain>
           </JobBodyWrapper>
 
-          <SplitLine heightDesktop={16} heightMobile={0} />
+          {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 
-          {detail.seo_meta?.footer && (
+          {/* {detail.seo_meta?.footer && (
             <div className="pc-only">
               <PostDetailWarning data={detail.seo_meta.footer} />
             </div>
-          )}
+          )} */}
         </MainInfo>
 
         {/* <PostSidebar
