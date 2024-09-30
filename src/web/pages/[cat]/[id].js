@@ -157,14 +157,14 @@ const Detail = props => {
 
       {detail.breadcrumbs && <Breadcrumb data={detail.breadcrumbs} />} */}
 
-      {/* <PostDetail
+      <PostDetail
         detail={detail}
         similars={props.similar.items}
         categoryConfig={props.categoryConfig}
         citiesConfig={props.citiesConfig}
         refTooltip={refTooltip}
         openTooltip={openTooltip}
-      /> */}
+      />
 
       {/* <SplitLine heightDesktop={32} heightMobile={18} /> */}
     </>
