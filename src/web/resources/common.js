@@ -57,7 +57,8 @@ export const Resources = {
     changePassword: p =>
       `${MBNUrl}/dashboard/profile/change-password?${queryString.stringify(p)}`,
     register: `${MBNUrl}/account/register`,
-    login: path => `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}`,
+    login: path =>
+      `${MBNUrl}/account/login?returnUrl=${rootUrl}${path || ''}&siteId=3`,
     addPost: `${MBNUrl}/dang-tin`,
     logout: path =>
       `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`,
