@@ -89,7 +89,7 @@ const ModalReportViolation = ({ onClose, open, detail, isChildrenModal }) => {
 
   const initialValues = {
     [fieldNames.phone]: self?.phone ?? '',
-    [fieldNames.contact_name]: self?.user_name ?? '',
+    [fieldNames.contact_name]: self?.full_name ?? '',
     [fieldNames.description]: '',
     [fieldNames.email]: ''
   };
@@ -241,7 +241,7 @@ const ModalReportViolation = ({ onClose, open, detail, isChildrenModal }) => {
                           if (item.name === fieldNames.contact_name) {
                             item = {
                               ...item,
-                              disabledWhenHasValue: !!self?.user_name
+                              disabledWhenHasValue: !!self?.full_name
                             };
                           }
 
