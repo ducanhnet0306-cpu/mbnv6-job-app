@@ -267,32 +267,38 @@ const ContactColumnWrapper = styled(ColumnWrapper)`
 `;
 
 const SocialNetwordWrapper = styled.div`
-  width: 156px;
+  width: 184px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  ${device.down.lg`
+      width: 100% !important;;
+  `}
 `;
 
 const SocialNetworkList = styled.div`
   display: flex;
   flex-direction: row;
   gap: 8px;
+  .social-group {
+    gap: 8px;
+    display: flex;
 
-  img {
-    width: 40px;
-    height: 40px;
-  }
-
-  ${device.down.lg`
-    gap: 16px;
+    ${device.down.lg`
+    flex-direction: column;
   `}
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
 `;
 
 const DMCA = styled.a`
   margin-top: 16px;
 `;
 
-const WrapperLogo = styled.a`
+const WrapperLogo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -317,7 +323,7 @@ const SocialNetwork = () => {
       <ColumnWrapper>
         <ColumnTitle>Mạng xã hội</ColumnTitle>
         <SocialNetworkList>
-          <div>
+          <div className="social-group">
             <Link
               href="https://www.tiktok.com/@vieclamnet"
               rel="nofollow noreferrer"
@@ -326,9 +332,7 @@ const SocialNetwork = () => {
             >
               <img src="/images/tiktok.png" alt="tiktok" />
             </Link>
-          </div>
 
-          <div>
             <Link
               href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
               rel="nofollow noreferrer"
@@ -339,7 +343,7 @@ const SocialNetwork = () => {
             </Link>
           </div>
 
-          <div>
+          <div className="social-group">
             <Link
               href="https://www.facebook.com/profile.php?id=61555386943851"
               rel="nofollow noreferrer"
@@ -347,6 +351,15 @@ const SocialNetwork = () => {
               aria-label="Trang facebook của Vieclam.net"
             >
               <img src="/images/facebook.png" alt="facebook" />
+            </Link>
+
+            <Link
+              href=" https://zalo.me/vieclamnet"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Trang zalo của Vieclam.net"
+            >
+              <img src="/images/zalo-footer.png" alt="facebook" />
             </Link>
           </div>
         </SocialNetworkList>
