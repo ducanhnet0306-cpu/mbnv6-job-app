@@ -54,16 +54,16 @@ const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
           </>
         )}
 
-        {detail.seo_meta?.footer && (
+        {/* {detail.seo_meta?.footer && (
           <MobileWarningWrapper className="mobile-only">
             <PostDetailWarning data={detail.seo_meta.footer} />
           </MobileWarningWrapper>
-        )}
+        )} */}
       </JobCompanyWrapper>
 
-      {/* {similars?.length > 0 && (
+      {similars?.length > 0 && (
         <SimilarPost items={similars} categoryConfig={categoryConfig} />
-      )} */}
+      )}
     </PostSidebarWrapper>
   );
 };
