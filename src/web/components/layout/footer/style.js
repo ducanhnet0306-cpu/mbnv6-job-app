@@ -354,12 +354,12 @@ const SocialNetwork = () => {
             </Link>
 
             <Link
-              href=" https://zalo.me/vieclamnet"
+              href="https://zalo.me/vieclamnet"
               rel="nofollow noreferrer"
               target="_blank"
               aria-label="Trang zalo của Vieclam.net"
             >
-              <img src="/images/zalo-footer.png" alt="facebook" />
+              <img src="/images/zalo-footer.png" alt="zalo" />
             </Link>
           </div>
         </SocialNetworkList>
