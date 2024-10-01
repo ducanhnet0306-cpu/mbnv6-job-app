@@ -43,6 +43,7 @@ import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
 import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
+import ReportViolation from '@/components/post-detail/report-violation';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -64,7 +65,8 @@ export const SidebarDetail = ({
   categoryConfig,
   loadingApply,
   refTooltip,
-  openTooltip
+  openTooltip,
+  onOpenFormReport
 }) => {
   const {
     state: {
@@ -420,13 +422,20 @@ export const SidebarDetail = ({
               <span>Báo vi phạm</span>
             </Button>
           </ButtonWrapper> */}
+
+          {/* Báo cáo vi phạm */}
+          <ReportViolation
+            detail={detail || {}}
+            isOnlyContent={true}
+            openWithContent={onOpenFormReport}
+          />
         </DetailBodyMain>
 
-        {detail.seo_meta?.footer && (
+        {/* {detail.seo_meta?.footer && (
           <WarningWrapper>
             <PostDetailWarning data={detail.seo_meta.footer} />
           </WarningWrapper>
-        )}
+        )} */}
       </DetailBody>
     </SidebarDetailWrapper>
   );

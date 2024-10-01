@@ -31,9 +31,7 @@ const Category = () => {
 
   const redirectMobile = (url, isNeedLogin) => {
     if (isNeedLogin && !authorized) {
-      const returnUrl = encodeURIComponent(
-        `${Resources.pages.employer}?redirectUrl=${url}`
-      );
+      const returnUrl = `${Resources.pages.employer}?redirectUrl=${url}`;
       router.push(Resources.mbnPages.login(returnUrl));
     } else {
       router.push({

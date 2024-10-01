@@ -17,7 +17,8 @@ import { device } from '@/styles/break-points';
 
 const TextAreaWrapper = styled(StyledInput)`
   textarea {
-    padding: 14px 0px 0px 16px;
+    padding: ${props =>
+      props?.isLabel ? '0px 0px 0px 16px' : '14px 0px 0px 16px'};
     display: block;
     min-width: 0px;
     width: 100%;
@@ -29,7 +30,9 @@ const TextAreaWrapper = styled(StyledInput)`
     color: #000;
     font-weight: 400;
     line-height: 150%;
-    margin-top: 8px;
+    margin-top: ${props => (props.isLabel ? '17px' : '8px')};
+
+    ${props => props?.customHeightArea && `height: 87%;`}
   }
 `;
 
@@ -73,7 +76,8 @@ export const InputArea = props => {
     getValues,
     clearErrors,
     trigger,
-    setValue
+    setValue,
+    customHeightArea
   } = props;
   const [showField, setShowField] = useState(true);
   const itemWithGroup = item?.name?.split('.');
@@ -127,9 +131,14 @@ export const InputArea = props => {
             rules={commonValidations(item)}
             render={({ field }) => (
               <InputWrapper>
-                <TextAreaWrapper isArea={true} focused={focused}>
-                  {item?.show_required_special ? '' : item.label}
+                <TextAreaWrapper
+                  isArea={true}
+                  focused={focused}
+                  isLabel={!!item.label}
+                  customHeightArea={customHeightArea && customHeightArea}
+                >
                   <InputPlaceholder isShow={focused || field.value.length > 0}>
+                    {item?.show_required_special ? '' : item.label}
                     {item.is_required &&
                       Object.hasOwn(item, 'label') &&
                       !item?.show_required_special &&

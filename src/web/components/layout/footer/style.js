@@ -267,31 +267,48 @@ const ContactColumnWrapper = styled(ColumnWrapper)`
 `;
 
 const SocialNetwordWrapper = styled.div`
-  width: 156px;
+  width: 184px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  ${device.down.lg`
+      width: 100% !important;;
+  `}
 `;
 
 const SocialNetworkList = styled.div`
   display: flex;
   flex-direction: row;
   gap: 8px;
+  .social-group {
+    gap: 8px;
+    display: flex;
 
-  img {
-    width: 40px;
-    height: 40px;
-  }
-
-  ${device.down.lg`
-    gap: 16px;
+    ${device.down.lg`
+    flex-direction: column;
   `}
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
 `;
 
 const DMCA = styled.a`
   margin-top: 16px;
 `;
 
+const WrapperLogo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  .description-logo {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64646d;
+  }
+`;
 const SocialNetwork = () => {
   const [refurl, setRefurl] = useState('');
 
@@ -306,7 +323,7 @@ const SocialNetwork = () => {
       <ColumnWrapper>
         <ColumnTitle>Mạng xã hội</ColumnTitle>
         <SocialNetworkList>
-          <div>
+          <div className="social-group">
             <Link
               href="https://www.tiktok.com/@vieclamnet"
               rel="nofollow noreferrer"
@@ -315,9 +332,7 @@ const SocialNetwork = () => {
             >
               <img src="/images/tiktok.png" alt="tiktok" />
             </Link>
-          </div>
 
-          <div>
             <Link
               href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
               rel="nofollow noreferrer"
@@ -328,7 +343,7 @@ const SocialNetwork = () => {
             </Link>
           </div>
 
-          <div>
+          <div className="social-group">
             <Link
               href="https://www.facebook.com/profile.php?id=61555386943851"
               rel="nofollow noreferrer"
@@ -336,6 +351,15 @@ const SocialNetwork = () => {
               aria-label="Trang facebook của Vieclam.net"
             >
               <img src="/images/facebook.png" alt="facebook" />
+            </Link>
+
+            <Link
+              href="https://zalo.me/vieclamnet"
+              rel="nofollow noreferrer"
+              target="_blank"
+              aria-label="Trang zalo của Vieclam.net"
+            >
+              <img src="/images/zalo-footer.png" alt="zalo" />
             </Link>
           </div>
         </SocialNetworkList>
@@ -387,13 +411,24 @@ const ContactColumn = styled.ul`
 
   .support {
     max-width: 223px;
+
+    ${device.down.lg`
+      max-width: 100%;
+      width: 100%;
+    `}
   }
 
   ${device.down.lg`
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 32px;
   `}
+
+  .right {
+    ${device.down.lg`
+       width: 43%;
+     `}
+  }
 `;
 
 const AppAndConnectionColumn = styled.div`
@@ -416,9 +451,12 @@ const AppAndConnectionColumn = styled.div`
   `}
 `;
 
-export const FooterContent = ({ support, candidate, employer }) => (
+export const FooterContent = ({ support, candidate, employer, about }) => (
   <FooterContentWrapper>
-    <FooterLogo />
+    <WrapperLogo>
+      <FooterLogo />
+      <div className="description-logo">Phiên bản thử nghiệm</div>
+    </WrapperLogo>
 
     <FooterInfoWrapper>
       <ContactColumnWrapper>
@@ -445,9 +483,8 @@ export const FooterContent = ({ support, candidate, employer }) => (
               </li>
               <li>
                 <span>
-                  <b>Trụ sở chính:</b> Số 28-30 Đường số 2,
-                  <br /> khu phố Hưng Gia 5, phường Tân Phong, Quận 7, TP. Hồ
-                  Chí Minh
+                  <b>Trụ sở chính:</b> Số 28-30 Đường số 2, khu phố Hưng Gia 5,
+                  phường Tân Phong, Quận 7, TP. Hồ Chí Minh
                 </span>
               </li>
 
@@ -455,17 +492,24 @@ export const FooterContent = ({ support, candidate, employer }) => (
             </div>
           </div>
 
-          <div className="flex_column">
+          {about?.length > 0 && (
+            <div className="flex_column right">
+              <ColumnTitle>Về chúng tôi</ColumnTitle>
+              <FooterMenuList items={about} />
+            </div>
+          )}
+
+          <div className="flex_column right">
             <ColumnTitle>Dành cho ứng viên</ColumnTitle>
             {candidate?.length > 0 && <FooterMenuList items={candidate} />}
           </div>
 
-          <div className="flex_column">
+          <div className="flex_column right">
             <ColumnTitle>Dành cho nhà tuyển dụng</ColumnTitle>
             {employer?.length > 0 && <FooterMenuList items={employer} />}
           </div>
 
-          <AppAndConnectionColumn>
+          <AppAndConnectionColumn className="right">
             <SocialNetwork />
           </AppAndConnectionColumn>
         </ContactColumn>
