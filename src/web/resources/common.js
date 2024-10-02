@@ -62,8 +62,10 @@ export const Resources = {
       return `${MBNUrl}/account/login?returnUrl=${returnUrl}&siteId=3`;
     },
     addPost: `${MBNUrl}/dang-tin`,
-    logout: path =>
-      `${MBNUrl}/account/logout?returnUrl=${rootUrl}${path || ''}`,
+    logout: path => {
+      const returnUrl = encodeURIComponent(`${rootUrl}${path || ''}`);
+      return `${MBNUrl}/account/logout?returnUrl=${returnUrl}&siteId=3`;
+    },
     manageListing: `${MBNUrl}/dashboard/manage-listing`,
     mbpay: `${MBNUrl}/dashboard/mbpay`,
     buyServiceJob: `${MBNUrl}/mua-dich-vu-viec-lam`
