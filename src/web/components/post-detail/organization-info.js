@@ -26,11 +26,18 @@ const OrganizationInfo = ({ data }) => {
 
       <OrganizationInfoWrapper>
         <OrganizationLogo>
-          <Image src={data.logo} layout="fill" quality={100} />
+          <Image src={data.image} layout="fill" quality={100} />
         </OrganizationLogo>
         <OrganizationName>
           <span className="name">{data.name}</span>
-          <span className="link" onClick={() => window.open(data.site_url)}>
+          <span
+            className="link"
+            onClick={() =>
+              window.open(
+                `/organization#org_id=${data.id}&tax_code=${data.tax_code}`
+              )
+            }
+          >
             <span>Xem công ty</span>
             <Image
               src="/icons/16/arrow-right-blue.svg"

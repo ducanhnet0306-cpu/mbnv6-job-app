@@ -49,6 +49,7 @@ import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
 import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
+import OrganizationInfo from './organization-info';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -424,22 +425,7 @@ export const ModalDetail = ({
       <Divider />
       <CreatorWrapper>
         {detail.business ? (
-          <>
-            <h4>Thông tin doanh nghiệp</h4>
-            <div className="info">
-              {detail.business.image && (
-                <img alt="" src={detail.business.image} />
-              )}
-              <NameWrapper>
-                <span>{detail.business.name}</span>
-                {userInfo.loyalty_id > 1 && (
-                  <BadgeLoyal>
-                    <span className="loyal">Khách hàng thân thiết</span>
-                  </BadgeLoyal>
-                )}
-              </NameWrapper>
-            </div>
-          </>
+          <OrganizationInfo data={detail.business} />
         ) : (
           <>
             <h4>Thông tin người đăng</h4>

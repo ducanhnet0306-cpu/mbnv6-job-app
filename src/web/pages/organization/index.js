@@ -2,23 +2,25 @@ import { AccountNavigator } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import OrganizationDetail from '@/components/organization-detail';
 import { Constant } from '@/resources';
-import { jobServices } from '@/services';
+import { classifiedServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
 
-const Organization = () => {
+const Organization = ({ categoryConfig }) => {
   const router = useRouter();
 
   const [detail, setDetail] = useState(null);
+  const [jobs, setJobs] = useState([]);
 
   //-----------------------Effects--------------------
   useEffect(() => {
-    const { tax_code, id } = queryString.parse(location.hash);
-    // if (tax_code && id) {
-    //   getOrganizationDetail(id, tax_code);
+    const { tax_code, org_id } = queryString.parse(location.hash);
+    // if (tax_code && org_id) {
+    //   getOrganizationDetail(org_id, tax_code);
     // }
-    getOrganizationDetail(id, tax_code);
+    getOrganizationDetail(org_id, tax_code);
+    getClassifiedsRecruiting(org_id);
   }, []);
   //-----------------------Functions--------------------
   const onBack = () => {
@@ -35,6 +37,15 @@ const Organization = () => {
     }
   };
 
+  const getClassifiedsRecruiting = async id => {
+    const resp = await classifiedServices.getClassifiedsRecruiting({
+      org_id: id
+    });
+    if (resp.success) {
+      setJobs(resp.data);
+    }
+  };
+
   return (
     <>
       <Meta title="Thông tin công ty" />
@@ -44,7 +55,11 @@ const Organization = () => {
         btnRight={() => {}}
         onPrev={onBack}
       />
-      <OrganizationDetail data={detail} />
+      <OrganizationDetail
+        data={detail}
+        jobs={jobs}
+        categoryConfig={categoryConfig}
+      />
     </>
   );
 };
@@ -64,8 +79,8 @@ Organization.config = {
   },
   mobile: {
     header: {
-      main: true,
-      mobile: true,
+      main: false,
+      mobile: false,
       showSearch: false,
       showHamburgerMenu: true
     },
@@ -73,6 +88,15 @@ Organization.config = {
     onTop: false
   },
   isBgr: true
+};
+
+Organization.getInitialProps = async () => {
+  const commonConfig = await getCommonConfig();
+
+  return {
+    categoryConfig: commonConfig.categories,
+    footer: commonConfig.footer
+  };
 };
 
 export default Organization;

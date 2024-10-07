@@ -9,32 +9,14 @@ import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
 import PostDetailWarning from '../post-detail-warning';
 import OrganizationInfo from './organization-info';
-import { jobServices } from '@/services';
-import { useEffect, useState } from 'react';
 
 const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
-  const [organizationDetail, setOrganizationDetail] = useState(null);
-
-  useEffect(() => {
-    getOrganizationDetail();
-  }, []);
-
-  const getOrganizationDetail = async () => {
-    const resp = await jobServices.getOrganizationDetail({
-      id: detail.id,
-      tax_code: detail?.tax_code || '123'
-    });
-
-    if (resp.success) {
-      setOrganizationDetail(resp.data);
-    }
-  };
 
   return (
     <PostSidebarWrapper>
       {detail.business ? (
-        <OrganizationInfo data={organizationDetail} />
+        <OrganizationInfo data={detail.business} />
       ) : (
         <JobCompanyWrapper>
           <h4>Thông tin người đăng</h4>

@@ -2,6 +2,101 @@ import query from 'query-string';
 import { method, privateApi, publicApi } from './api';
 import { getCache } from './cache';
 
+const data = [
+  {
+    id: 1,
+    user_id: 123,
+    location: 'Quận 11',
+    district_id: 246,
+    title:
+      'Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá',
+    price: 12000000,
+    price_display: '9-12 triệu/ tháng',
+    company_name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
+    company_image: '/logo/vieclam.svg',
+    url: 'https://winmart.vn',
+    publish_display: '18/10/2023'
+  },
+  {
+    id: 2,
+    user_id: 123,
+    location: 'Quận 11',
+    district_id: 246,
+    title: 'Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá',
+    price: 12000000,
+    price_display: '9-12 triệu/ tháng',
+    company_name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
+    company_image: '/logo/vieclam.svg',
+    url: 'https://winmart.vn',
+    publish_display: '18/10/2023'
+  },
+  {
+    id: 3,
+    user_id: 123,
+    location: 'Quận 11',
+    district_id: 246,
+    title: 'Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá',
+    price: 12000000,
+    price_display: '9-12 triệu/ tháng',
+    company_name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
+    company_image: '/logo/vieclam.svg',
+    url: 'https://winmart.vn',
+    publish_display: '18/10/2023'
+  },
+  {
+    id: 4,
+    user_id: 123,
+    location: 'Quận 11',
+    district_id: 246,
+    title: 'Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá',
+    price: 12000000,
+    price_display: '9-12 triệu/ tháng',
+    company_name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
+    company_image: '/logo/vieclam.svg',
+    url: 'https://winmart.vn',
+    publish_display: '18/10/2023'
+  },
+  {
+    id: 5,
+    user_id: 123,
+    location: 'Quận 11',
+    district_id: 246,
+    title: 'Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá',
+    price: 12000000,
+    price_display: '9-12 triệu/ tháng',
+    company_name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
+    company_image: '/logo/vieclam.svg',
+    url: 'https://winmart.vn',
+    publish_display: '18/10/2023'
+  },
+  {
+    id: 6,
+    user_id: 123,
+    location: 'Quận 11',
+    district_id: 246,
+    title: 'Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá',
+    price: 12000000,
+    price_display: '9-12 triệu/ tháng',
+    company_name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
+    company_image: '/logo/vieclam.svg',
+    url: 'https://winmart.vn',
+    publish_display: '18/10/2023'
+  },
+  {
+    id: 7,
+    user_id: 123,
+    location: 'Quận 11',
+    district_id: 246,
+    title: 'Cần Tuyển GẤP Nhân Viên Bán Hàng tạp hoá',
+    price: 12000000,
+    price_display: '9-12 triệu/ tháng',
+    company_name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
+    company_image: '/logo/vieclam.svg',
+    url: 'https://winmart.vn',
+    publish_display: '18/10/2023'
+  }
+];
+
 export const classifiedServices = {
   getQuickLinks: p => {
     const url = `/job/v1/classifieds/quicklinks?${query.stringify(p)}`;
@@ -54,5 +149,10 @@ export const classifiedServices = {
       method.post,
       p
     ),
-  getEdit: p => privateApi(`/listing/v1/classifieds/${p.id}/edit`)
+  getEdit: p => privateApi(`/listing/v1/classifieds/${p.id}/edit`),
+  // Các việc làm đang tuyển của doanh nghiệp
+  getClassifiedsRecruiting: p => {
+    // privateApi(`/job/v1/classifieds/recruiting?${query.stringify(p)}`);
+    return new Promise(resolve => resolve({ success: true, data: data }));
+  }
 };

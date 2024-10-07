@@ -96,8 +96,6 @@ const PostDetail = ({
     }
   }, [detail]);
 
-  console.log('detail', detail);
-
   useEffect(() => {
     if (detail?.parameters) {
       // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.

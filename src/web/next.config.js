@@ -17,6 +17,9 @@ const nextConfig = {
       }
     ];
   },
+  images: {
+    domains: ['stagingcdn.muaban.net']
+  },
   experimental: {
     scrollRestoration: true
   },

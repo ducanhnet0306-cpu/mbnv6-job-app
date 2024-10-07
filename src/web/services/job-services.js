@@ -11,7 +11,7 @@ const data = {
   org_level: 3,
   about:
     'Fullerton Health Fullerton Health is a leading vertically integrated healthcare platform in the Asia Pacific region. Founded in Singapore in 2010, today we own and operate an extensive network of healthcare facilities across 9 markets and partner with established and reputable healthcare providers in the region. We harness these resources to provide affordable and accessible care for all in Asia Pacific.',
-  name: 'Công ty TNHH Sinfonia Microtec (Việt Nam) aaaa aaaa aaaaa aaaaaaaaaaa',
+  name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
   address: '1058 Nguyễn Văn Linh, Khu Phố 1, Phường Tân Phong, Quận 7',
   jobs: 3,
   logo: '/logo/vieclam.svg'

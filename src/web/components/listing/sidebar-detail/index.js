@@ -44,6 +44,7 @@ import { ParameterIcon } from '../modal-detail/style';
 import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
+import OrganizationInfo from './organization-info';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -81,6 +82,7 @@ export const SidebarDetail = ({
   const [liked, setLiked] = useState(false);
 
   const headerRef = useRef(null);
+  console.log('detail: ', detail);
 
   useEffect(() => {
     if (detail) {
@@ -429,6 +431,8 @@ export const SidebarDetail = ({
             isOnlyContent={true}
             openWithContent={onOpenFormReport}
           />
+
+          {detail.business && <OrganizationInfo data={detail.business} />}
         </DetailBodyMain>
 
         {/* {detail.seo_meta?.footer && (
