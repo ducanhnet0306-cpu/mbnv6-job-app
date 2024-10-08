@@ -20,11 +20,7 @@ const OrganizationInfo = ({ data }) => {
           <span className="name">{data.name}</span>
           <span
             className="link"
-            onClick={() =>
-              window.open(
-                `/organization#org_id=${data.id}&tax_code=${data.tax_code}`
-              )
-            }
+            onClick={() => window.open(`/organization#org_id=${data.id}`)}
           >
             <span>Xem công ty</span>
             <Image

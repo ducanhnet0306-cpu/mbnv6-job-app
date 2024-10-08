@@ -1,5 +1,4 @@
 import { SplitLine } from 'components/common';
-import QuickJob from '@/components/home/quick-job';
 import HomeSearch from '@/components/home/search';
 import Category from 'components/home/category';
 import { Constant } from 'resources';
@@ -23,7 +22,7 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
@@ -31,7 +30,6 @@ import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
-import { useAppContext } from '@/context';
 import Recruiter from '@/components/home/recruiter';
 
 const trackingIds = [];
