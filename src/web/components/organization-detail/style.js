@@ -77,9 +77,6 @@ export const OrganizationLogo = styled.div`
   box-shadow: 0px 1px 8px 0px #00000014;
   border: 1px solid #ecedef;
   z-index: 16;
-  img {
-    padding: 8px;
-  }
 
   ${device.down.md`
     width: 80px;

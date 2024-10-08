@@ -82,7 +82,6 @@ export const SidebarDetail = ({
   const [liked, setLiked] = useState(false);
 
   const headerRef = useRef(null);
-  console.log('detail: ', detail);
 
   useEffect(() => {
     if (detail) {

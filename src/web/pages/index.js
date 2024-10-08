@@ -32,6 +32,7 @@ import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
 import { useAppContext } from '@/context';
+import Recruiter from '@/components/home/recruiter';
 
 const trackingIds = [];
 
@@ -101,6 +102,14 @@ const Home = props => {
         quickJobs={quickJobs}
       />
 
+      <SplitLine heightMobile={16} heightDesktop={32} />
+
+      <Recruiter
+        title="Doanh nghiệp đang tuyển"
+        items={recruiters?.items || []}
+        total={recruiters?.total}
+      />
+
       <SpecialJob
         title="Việc làm nổi bật"
         data={specialJobs}
@@ -140,14 +149,6 @@ const Home = props => {
       /> */}
 
       {/* <SplitLine heightMobile={16} heightDesktop={32} /> */}
-
-      {/* <Recruiter
-        title="Doanh nghiệp đang tuyển"
-        items={recruiters?.items || []}
-        total={recruiters?.total}
-      />
-
-      <SplitLine heightMobile={16} heightDesktop={32} /> */}
 
       <SEO data={seo} />
     </>
@@ -204,7 +205,7 @@ Home.getInitialProps = async () => {
     null
   );
   const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
-    limit: 7
+    limit: 6
   });
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
