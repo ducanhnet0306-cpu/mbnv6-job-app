@@ -1,4 +1,7 @@
+import { Input } from '@/components/common/form';
+import { useState } from 'react';
 import styled from 'styled-components';
+import UploadFiles from '../upload-files';
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
@@ -28,7 +31,7 @@ export const Level = styled.div`
     props.isActive ? '1px solid var(--default)' : 'none'};
 `;
 
-export const Level2Wrapper = styled.div`
+export const LevelWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -73,7 +76,7 @@ export const LevelContentItem = styled.div`
     padding: 12px 20px 16px 12px;
     margin-left: 3px;
     display: flex;
-    gap: 8px;
+    gap: 4px;
     flex-direction: column;
 
     button {
@@ -95,3 +98,49 @@ export const LevelContentItem = styled.div`
     }
   }
 `;
+
+export const LevelComponent = ({ valueInputEmail, setValueInputEmail }) => {
+  const [files, setFiles] = useState([]);
+  console.log('files: ', files);
+
+  const handleChangeEmail = e => {
+    setValueInputEmail(e.target.value);
+  };
+
+  return (
+    <LevelContent>
+      <LevelContentItem>
+        <div className="title">
+          <span className="circle"></span>
+          <span className="content">
+            Giấy phép kinh doanh <span className="required">*</span>
+          </span>
+        </div>
+        <div className="value">
+          <UploadFiles files={files} setFiles={setFiles} />
+
+          <span className="note">
+            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 10mb
+          </span>
+        </div>
+      </LevelContentItem>
+
+      <LevelContentItem>
+        <div className="title">
+          <span className="circle"></span>
+          <span className="content">
+            Nhập email cá nhân <span className="required">*</span>
+          </span>
+        </div>
+        <div className="value">
+          <Input
+            placeholder="Email cá nhân"
+            value={valueInputEmail}
+            onChange={handleChangeEmail}
+            type="email"
+          />
+        </div>
+      </LevelContentItem>
+    </LevelContent>
+  );
+};
