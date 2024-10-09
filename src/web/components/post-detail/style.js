@@ -842,6 +842,10 @@ export const OrganizationLogo = styled.div`
   box-shadow: 0px 1px 8px 0px #00000014;
   border-radius: 8px;
   background-color: #ffffff;
+
+  img {
+    border-radius: 8px;
+  }
 `;
 
 export const OrganizationName = styled.div`

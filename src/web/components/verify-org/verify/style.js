@@ -67,4 +67,31 @@ export const LevelContentItem = styled.div`
       }
     }
   }
+
+  .value {
+    border-left: 1px solid #b1b3b5;
+    padding: 12px 20px 16px 12px;
+    margin-left: 3px;
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+
+    button {
+      span {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 21px;
+      }
+    }
+
+    .note {
+      font-size: 12px;
+      line-height: 18px;
+      color: #64646d;
+    }
+
+    input {
+      max-width: 472px;
+    }
+  }
 `;

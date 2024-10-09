@@ -32,7 +32,7 @@ const OrganizationInfo = ({ data }) => {
           <span className="name">{data.name}</span>
           <span
             className="link"
-            onClick={() => window.open(`/organization#org_id=${data.id}`)}
+            onClick={() => window.open(`/doanh-nghiep/123456`)}
           >
             <span>Xem công ty</span>
             <Image

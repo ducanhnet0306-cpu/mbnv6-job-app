@@ -29,7 +29,7 @@ const Organization = ({ categoryConfig }) => {
 
   const getOrganizationDetail = async id => {
     const resp = await jobServices.getOrganizationDetail({
-      id: id
+      tax_code: router.query.tax_code
     });
     if (resp.success) {
       setDetail(resp.data);
