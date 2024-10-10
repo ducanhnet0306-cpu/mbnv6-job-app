@@ -9,7 +9,12 @@ import {
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
 import { useRouter } from 'next/router';
-import { classifiedServices, getCommonConfig } from '@/services';
+import {
+  classifiedServices,
+  commonServices,
+  getApiResp,
+  getCommonConfig
+} from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
@@ -164,6 +169,7 @@ const Detail = props => {
         citiesConfig={props.citiesConfig}
         refTooltip={refTooltip}
         openTooltip={openTooltip}
+        jobConfig={props.jobConfig}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
@@ -231,6 +237,13 @@ Detail.getInitialProps = async ({ res, query }) => {
       }
     }
 
+    let jobConfig = [];
+
+    const jobConfigResp = await commonServices.getJobConfig();
+    if (jobConfigResp.success) {
+      jobConfig = jobConfigResp.data;
+    }
+
     if (res) {
       res?.setHeader(
         'Cache-Control',
@@ -244,7 +257,8 @@ Detail.getInitialProps = async ({ res, query }) => {
       menuConfig,
       footer: commonConfig.footer,
       categoryConfig: commonConfig.categories,
-      citiesConfig: commonConfig.cities
+      citiesConfig: commonConfig.cities,
+      jobConfig
     };
   } else if (resp.error && resp.error.url) {
     redirectUrl = resp.error.url;

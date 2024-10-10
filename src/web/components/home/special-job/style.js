@@ -225,7 +225,7 @@ const JobCompany = styled.div`
   height: 32px;
 
   img {
-    border-radius: 50%;
+    border-radius: 4px;
     border: 1px solid #ecedef;
   }
 

@@ -49,7 +49,7 @@ import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
 import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
-import OrganizationInfo from './organization-info';
+import OrganizationInfo from '@/components/common/organization-info';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -74,7 +74,8 @@ export const ModalDetail = ({
   openWarningInvalidInfo,
   refTooltip,
   openTooltip,
-  onOpenFormReport
+  onOpenFormReport,
+  jobConfig
 }) => {
   const {
     state: {
@@ -425,7 +426,7 @@ export const ModalDetail = ({
       <Divider />
       <CreatorWrapper>
         {detail.business ? (
-          <OrganizationInfo data={detail.business} />
+          <OrganizationInfo data={detail.business} jobConfig={jobConfig} />
         ) : (
           <>
             <h4>Thông tin người đăng</h4>

@@ -67,7 +67,8 @@ export const SidebarDetail = ({
   loadingApply,
   refTooltip,
   openTooltip,
-  onOpenFormReport
+  onOpenFormReport,
+  jobConfig
 }) => {
   const {
     state: {
@@ -431,7 +432,9 @@ export const SidebarDetail = ({
             openWithContent={onOpenFormReport}
           />
 
-          {detail.business && <OrganizationInfo data={detail.business} />}
+          {detail.business && (
+            <OrganizationInfo data={detail.business} jobConfig={jobConfig} />
+          )}
         </DetailBodyMain>
 
         {/* {detail.seo_meta?.footer && (

@@ -14,30 +14,27 @@ const UploadMultiType = forwardRef((props, ref) => {
 
     const [updateFor, setUpdateFor] = useState(null);
     const [fileName, setFileName] = useState('');
+    const [fileType, setFileType] = useState('');
+    // Sử dụng state key để bắt buộc re-render lại component để chạy onDrop
+    const [key, setKey] = useState(0);
 
     const onDrop = useCallback((acceptedFile, rejectFile) => {
       acceptedFile.forEach(file => {
         const reader = new FileReader();
-        reader.onload = theFile => {
-          const image = new Image();
-          image.src = theFile.target.result;
-          image.onload = () => {
-            loadImage(
-              reader.result,
-              function (img) {
-                setFiles(prev => [
-                  ...prev,
-                  {
-                    file: img.toDataURL(),
-                    url: '',
-                    status: Constant.upload.image.status.waiting
-                  }
-                ]);
-                setFileName(file.name);
-              },
-              { maxWidth: 800, maxHeight: 800, canvas: true }
-            );
-          };
+        reader.onload = () => {
+          setFiles(prev => {
+            return [
+              ...prev,
+              {
+                file: reader.result,
+                url: '',
+                status: Constant.upload.image.status.waiting
+              }
+            ];
+          });
+          setFileName(file.name);
+          setFileType(file.type);
+          setKey(prev => prev + 1);
         };
 
         reader.readAsDataURL(file);
@@ -48,7 +45,7 @@ const UploadMultiType = forwardRef((props, ref) => {
           item => item.errors[0].code == 'file-too-large'
         );
         listFileLarge.forEach(ele => {
-          toast.error(`Ảnh ${ele.file.name} đã vượt quá 10MB`);
+          toast.error(`File ${ele.file.name} đã vượt quá 10MB`);
         });
 
         let manyFile = rejectFile.some(
@@ -115,7 +112,8 @@ const UploadMultiType = forwardRef((props, ref) => {
         url: data.url,
         status: Constant.upload.image.status.success,
         rotateNumber: 0,
-        fileName: fileName
+        fileName: fileName,
+        type: fileType
       };
       setFiles([...filesUpdate]);
     };
@@ -129,7 +127,7 @@ const UploadMultiType = forwardRef((props, ref) => {
     };
 
     return (
-      <div {...getRootProps()}>
+      <div {...getRootProps()} key={key}>
         <input {...getInputProps()} ref={ref} />
       </div>
     );

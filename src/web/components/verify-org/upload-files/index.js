@@ -1,7 +1,7 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { FileItemWrapper, UploadFilesWrapper } from '../style';
 
 const acceptFile = {

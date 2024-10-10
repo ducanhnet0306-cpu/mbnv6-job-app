@@ -9,7 +9,16 @@ import {
   OrganizationWrapper
 } from './style';
 
-const OrganizationInfo = ({ data }) => {
+const OrganizationInfo = ({ data, jobConfig }) => {
+  const getJobConfigValue = (name, value) =>
+    jobConfig[name]?.find(i => i.id === value)?.name || '';
+
+  const org_size = getJobConfigValue('org_sizes', data.org_size);
+  const industry =
+    data.industry_ids
+      ?.map(i => getJobConfigValue('org_industries', i))
+      .join(', ') || [];
+
   if (!data) {
     return <></>;
   }
@@ -48,11 +57,11 @@ const OrganizationInfo = ({ data }) => {
         <OrganizationInfoContent>
           <span className="info">
             <span className="info-name">Quy mô: </span>
-            <div className="info-value">{data.org_size}</div>
+            <div className="info-value">{org_size}</div>
           </span>
           <span className="info">
             <span className="info-name">Lĩnh vực:</span>
-            <div className="info-value area">Map theo danh sách Lĩnh vực</div>
+            <div className="info-value area">{industry}</div>
           </span>
           <span className="info">
             <span className="info-name">Địa điểm:</span>

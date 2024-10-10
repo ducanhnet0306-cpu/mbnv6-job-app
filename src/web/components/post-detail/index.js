@@ -65,7 +65,8 @@ const PostDetail = ({
   categoryConfig,
   citiesConfig,
   refTooltip,
-  openTooltip
+  openTooltip,
+  jobConfig
 }) => {
   const {
     state: {
@@ -512,6 +513,7 @@ const PostDetail = ({
           categoryConfig={categoryConfig}
           similars={similars}
           userInfo={userInfo}
+          jobConfig={jobConfig}
         />
       </PostInfoWrapper>
 

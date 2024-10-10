@@ -8,15 +8,21 @@ import {
 import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
 import PostDetailWarning from '../post-detail-warning';
-import OrganizationInfo from './organization-info';
+import OrganizationInfo from '../common/organization-info';
 
-const PostSidebar = ({ detail, categoryConfig, similars, userInfo }) => {
+const PostSidebar = ({
+  detail,
+  categoryConfig,
+  similars,
+  userInfo,
+  jobConfig
+}) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   return (
     <PostSidebarWrapper>
       {detail.business ? (
-        <OrganizationInfo data={detail.business} />
+        <OrganizationInfo data={detail.business} jobConfig={jobConfig} />
       ) : (
         <JobCompanyWrapper>
           <h4>Thông tin người đăng</h4>
