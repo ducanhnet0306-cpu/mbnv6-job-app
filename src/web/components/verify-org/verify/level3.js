@@ -5,6 +5,7 @@ import { LevelComponent, LevelContentItem, LevelWrapper } from './style';
 const Level3 = () => {
   const [personalEmail, setPersonalEmail] = useState('');
   const [orgEmail, setOrgEmail] = useState('');
+  const [files, setFiles] = useState([]);
 
   const handleChangeOrgEmail = e => {
     setOrgEmail(e.target.value);
@@ -14,6 +15,8 @@ const Level3 = () => {
       <LevelComponent
         valueInputEmail={personalEmail}
         setValueInputEmail={setPersonalEmail}
+        files={files}
+        setFiles={setFiles}
       />
 
       <LevelContentItem>

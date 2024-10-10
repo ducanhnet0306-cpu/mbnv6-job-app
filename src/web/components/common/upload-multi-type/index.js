@@ -4,14 +4,16 @@ import { dataURItoBlob } from '@/utils/common';
 import loadImage from 'blueimp-load-image';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
+import { toast } from 'react-toastify';
 
 const UploadMultiType = forwardRef((props, ref) => {
   {
-    const { maxFiles, files, setFiles } = props;
+    const { maxFiles, files, setFiles, acceptFile } = props;
 
     const maxSize = 10 * 1024 * 1024; // 10MB.
 
     const [updateFor, setUpdateFor] = useState(null);
+    const [fileName, setFileName] = useState('');
 
     const onDrop = useCallback((acceptedFile, rejectFile) => {
       acceptedFile.forEach(file => {
@@ -28,10 +30,10 @@ const UploadMultiType = forwardRef((props, ref) => {
                   {
                     file: img.toDataURL(),
                     url: '',
-                    status: Constant.upload.image.status.waiting,
-                    fileName: file.name
+                    status: Constant.upload.image.status.waiting
                   }
                 ]);
+                setFileName(file.name);
               },
               { maxWidth: 800, maxHeight: 800, canvas: true }
             );
@@ -60,7 +62,7 @@ const UploadMultiType = forwardRef((props, ref) => {
 
     const { getRootProps, getInputProps } = useDropzone({
       onDrop,
-      accept: { 'image/jpeg': [], 'image/gif': [], 'image/png': [] },
+      accept: acceptFile,
       maxFiles: maxFiles,
       maxSize: maxSize,
       noDrag: true,
@@ -113,7 +115,7 @@ const UploadMultiType = forwardRef((props, ref) => {
         url: data.url,
         status: Constant.upload.image.status.success,
         rotateNumber: 0,
-        fileName: filesUpdate.fileName
+        fileName: fileName
       };
       setFiles([...filesUpdate]);
     };

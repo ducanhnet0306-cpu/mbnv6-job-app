@@ -99,12 +99,20 @@ export const LevelContentItem = styled.div`
   }
 `;
 
-export const LevelComponent = ({ valueInputEmail, setValueInputEmail }) => {
-  const [files, setFiles] = useState([]);
-  console.log('files: ', files);
-
+export const LevelComponent = ({
+  valueInputEmail,
+  setValueInputEmail,
+  files,
+  setFiles
+}) => {
   const handleChangeEmail = e => {
     setValueInputEmail(e.target.value);
+  };
+
+  const handleRemoveFile = file => {
+    const newFiles = files.filter(f => f.fileName != file.fileName);
+
+    setFiles(newFiles);
   };
 
   return (
@@ -117,7 +125,11 @@ export const LevelComponent = ({ valueInputEmail, setValueInputEmail }) => {
           </span>
         </div>
         <div className="value">
-          <UploadFiles files={files} setFiles={setFiles} />
+          <UploadFiles
+            files={files}
+            setFiles={setFiles}
+            removeFile={handleRemoveFile}
+          />
 
           <span className="note">
             Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 10mb

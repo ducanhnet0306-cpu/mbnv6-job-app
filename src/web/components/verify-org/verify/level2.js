@@ -4,11 +4,14 @@ import { Button, ButtonVariant } from '@/components/common/form';
 
 const Level2 = () => {
   const [personalEmail, setPersonalEmail] = useState('');
+  const [files, setFiles] = useState([]);
   return (
     <LevelWrapper>
       <LevelComponent
         valueInputEmail={personalEmail}
         setValueInputEmail={setPersonalEmail}
+        files={files}
+        setFiles={setFiles}
       />
 
       <Button

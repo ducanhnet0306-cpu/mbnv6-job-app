@@ -186,3 +186,38 @@ export const Description = styled.div`
   line-height: 21px;
   color: #000000;
 `;
+
+export const FileItemWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--default);
+  border-radius: 4px;
+  padding: 6px 12px;
+  justify-content: space-between;
+
+  .name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: var(--default);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: default;
+  }
+
+  img {
+    cursor: pointer;
+  }
+`;
+
+export const UploadFilesWrapper = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 152px);
+  gap: 8px;
+  max-width: 472px;
+  align-items: center;
+`;
