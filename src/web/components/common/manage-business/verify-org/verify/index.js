@@ -3,10 +3,14 @@ import {
   Level,
   VerifyComponentLevel,
   VerifyComponentLevelItem,
-  VerifyComponentWrapper
+  VerifyComponentWrapper,
+  VerifyErrorContent,
+  VerifyErrorTitle,
+  VerifyErrorWrapper
 } from './style';
 import Level2 from './level2';
 import Level3 from './level3';
+import Image from 'next/image';
 
 const VerifyComponent = ({
   data,
@@ -34,6 +38,26 @@ const VerifyComponent = ({
           )}
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
+
+      {false && (
+        <VerifyErrorWrapper>
+          <VerifyErrorTitle>
+            <Image
+              src="/icons/24/error.svg"
+              height={24}
+              width={24}
+              alt="error"
+            />
+            <span>Có lỗi khi xác minh</span>
+          </VerifyErrorTitle>
+          <VerifyErrorContent>
+            <ul>
+              <li>Giấy tờ không hợp lệ.</li>
+              <li>Email không thuộc doanh nghiệp</li>
+            </ul>
+          </VerifyErrorContent>
+        </VerifyErrorWrapper>
+      )}
 
       {tab === 1 ? (
         <Level2

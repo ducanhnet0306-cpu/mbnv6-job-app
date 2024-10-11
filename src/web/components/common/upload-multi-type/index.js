@@ -8,9 +8,9 @@ import { toast } from 'react-toastify';
 
 const UploadMultiType = forwardRef((props, ref) => {
   {
-    const { maxFiles, files, setFiles, acceptFile } = props;
+    const { maxFiles, files, setFiles, acceptFile, size } = props;
 
-    const maxSize = 10 * 1024 * 1024; // 10MB.
+    const maxSize = size * 1024 * 1024; // 10MB.
 
     const [updateFor, setUpdateFor] = useState(null);
     const [fileName, setFileName] = useState('');
@@ -43,7 +43,7 @@ const UploadMultiType = forwardRef((props, ref) => {
           item => item.errors[0].code == 'file-too-large'
         );
         listFileLarge.forEach(ele => {
-          toast.error(`File ${ele.file.name} đã vượt quá 10MB`);
+          toast.error(`File ${ele.file.name} đã vượt quá ${size}MB`);
         });
 
         let manyFile = rejectFile.some(

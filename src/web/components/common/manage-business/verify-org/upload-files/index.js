@@ -59,6 +59,7 @@ const UploadFiles = ({ files, setFiles, removeFile }) => {
 
       <UploadMultiType
         maxFiles={5}
+        size={10}
         files={files}
         setFiles={setFiles}
         ref={uploadRef}

@@ -11,7 +11,7 @@ const VerifyEmail = () => {
   }, []);
 
   const handleVerifyEmail = async () => {
-    await recruiterServices.emailVerify({
+    const resp = await recruiterServices.emailVerify({
       verify_hash: router.query.verify_hash
     });
   };

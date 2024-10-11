@@ -108,6 +108,7 @@ const ManageInfoBusiness = props => {
                 handleEdit={handleEdit}
                 topTitle={topTitle}
                 isOrGByTaxCode={isOrGByTaxCode}
+                jobConfig={jobConfig}
               />
             )
           }[step]

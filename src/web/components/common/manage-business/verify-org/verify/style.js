@@ -1,7 +1,7 @@
 import { Input } from '@/components/common/form';
-import { useState } from 'react';
 import styled from 'styled-components';
 import UploadFiles from '../upload-files';
+import { device } from '@/styles/break-points';
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
@@ -17,6 +17,51 @@ export const VerifyComponentLevel = styled.div`
 export const VerifyComponentLevelItem = styled.div`
   margin: 0 24px;
   display: flex;
+`;
+
+export const VerifyErrorWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: #ffe9e9;
+  max-width: 492px;
+  margin: 0 24px;
+
+  ${device.down.md`
+    margin: 0 12px;
+  `}
+`;
+
+export const VerifyErrorTitle = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    letter-spacing: 0.0025em;
+    color: #000000;
+  }
+`;
+
+export const VerifyErrorContent = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  ul {
+    list-style-position: inside;
+    margin-left: 8px;
+    li {
+      font-size: 15px;
+      line-height: 22.5px;
+      letter-spacing: 0.0025em;
+      color: #000000;
+    }
+  }
 `;
 
 export const Level = styled.div`
@@ -36,6 +81,10 @@ export const LevelWrapper = styled.div`
   flex-direction: column;
   gap: 24px;
   margin: 0 24px;
+
+  ${device.down.md`
+    margin: 0 12px;
+  `}
 `;
 
 export const LevelContent = styled.div`
