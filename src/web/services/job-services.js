@@ -17,5 +17,9 @@ export const jobServices = {
     privateApi(`/job/v1/candidates/${p.id}/status`, method.put, p),
   updateRead: p => privateApi(`/job/v1/candidates/${p.id}/read`, method.put, p),
   getJobServices: () => privateApi('/listing/v1/service-prices/job'),
-  buyJob: p => privateApi('/listing/v1/services/buy-job', method.post, p)
+  buyJob: p => privateApi('/listing/v1/services/buy-job', method.post, p),
+  createOrganization: p => privateApi('/job/v1/', method.post, p),
+  updateOrganization: p => privateApi(`/job/v1/`, method.put, p),
+  getOrganizationByCode: p => privateApi(`/job/v1/${p.id}`, p),
+  getOrganization: p => privateApi(`/job/v1/`)
 };
