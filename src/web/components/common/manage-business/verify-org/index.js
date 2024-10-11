@@ -40,7 +40,7 @@ const dataTest = {
   verify_display: 'Chưa xác minh thuộc doanh nghiệp'
 };
 
-const VerifyOrg = ({ data, handleEdit, topTitle }) => {
+const VerifyOrg = ({ data, handleEdit, topTitle, isOrGByTaxCode }) => {
   const {
     state: {
       common: { isMobile }
@@ -69,12 +69,6 @@ const VerifyOrg = ({ data, handleEdit, topTitle }) => {
 
   return (
     <>
-      <AccountNavigator
-        title="Tạo thông tin doanh nghiệp"
-        btnLeft={true}
-        btnRight={() => {}}
-        onBack={() => router.back()}
-      />
       <VerifyOrgWrapper>
         <InfoWrapper>
           <VerifyTitle isHide={true}>{topTitle}</VerifyTitle>
@@ -103,9 +97,11 @@ const VerifyOrg = ({ data, handleEdit, topTitle }) => {
         <DescriptionWrapper>
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
-            <span className="edit" onClick={handleEdit}>
-              Chỉnh sửa
-            </span>
+            {!isOrGByTaxCode && (
+              <span className="edit" onClick={handleEdit}>
+                Chỉnh sửa
+              </span>
+            )}
           </VerifyTitleWrapper>
 
           <DescriptionInfoWrapper>

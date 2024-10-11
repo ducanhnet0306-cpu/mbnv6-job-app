@@ -65,7 +65,8 @@ const InfoBusiness = ({
   orgType,
   data,
   dispatch,
-  setModalWarning
+
+  setIsOrGByTaxCode
 }) => {
   const {
     handleSubmit,
@@ -180,10 +181,9 @@ const InfoBusiness = ({
     const resp = await jobServices.createOrganization(data);
     if (resp.success) {
       toast.success(resp.data.message);
+      // Không được chỉnh sửa
+      setIsOrGByTaxCode(true);
       getInfoOrganization();
-      if (isEdit) {
-        setModalWarning(true);
-      }
     } else {
       toast.success(resp?.error?.message);
     }
