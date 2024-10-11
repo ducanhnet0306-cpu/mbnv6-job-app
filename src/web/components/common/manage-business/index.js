@@ -7,7 +7,6 @@ import { Resources } from '@/resources';
 import InfoBusiness from './create';
 import { jobServices } from '@/services';
 import { useAppContext } from '@/context';
-import ModalWarningVerify from './modal-warning';
 import VerifyOrg from '@/components/common/manage-business/verify-org';
 
 export const STEP_BUSINESS = {
