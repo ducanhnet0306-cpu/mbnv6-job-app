@@ -22,7 +22,7 @@ export const listInputBusiness = org_type => [
     input_type: 'custom',
     is_required: true,
     name: 'tax_code',
-    max_length: '150',
+    max_length: '20',
     is_max_length: true,
     message:
       org_type === Constant.organization_types[0].id
@@ -39,7 +39,7 @@ export const listInputBusiness = org_type => [
     input_type: 'text',
     is_required: true,
     name: 'name',
-    max_length: '150',
+    max_length: '256',
     is_max_length: true,
     message:
       org_type === Constant.organization_types[0].id
@@ -82,7 +82,7 @@ export const listInputBusiness = org_type => [
     input_type: 'text',
     is_required: true,
     name: 'address',
-    max_length: '150',
+    max_length: '256',
     is_max_length: true,
     message: 'địa chỉ'
   },
@@ -92,7 +92,7 @@ export const listInputBusiness = org_type => [
     input_type: 'text',
     is_required: false,
     name: 'site_url',
-    max_length: '150',
+    max_length: '256',
     is_max_length: true,
     message: ''
   },
