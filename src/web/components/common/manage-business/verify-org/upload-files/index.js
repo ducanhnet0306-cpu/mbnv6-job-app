@@ -1,8 +1,9 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
-import React, { useRef, useState } from 'react';
+import React, { Fragment, useRef, useState } from 'react';
 import { FileItemWrapper, UploadFilesWrapper } from '../style';
+import { Constant } from '@/resources';
 
 const acceptFile = {
   'application/pdf': ['.pdf'],
@@ -22,16 +23,22 @@ const UploadFiles = ({ files, setFiles, removeFile }) => {
       <UploadFilesWrapper>
         {files.length > 0 &&
           files.map(file => (
-            <FileItemWrapper>
-              <span className="name">{file.fileName}</span>
-              <Image
-                src="/icons/20/close-icon.svg"
-                alt="remove"
-                width={20}
-                height={20}
-                onClick={() => removeFile(file)}
-              />
-            </FileItemWrapper>
+            <Fragment key={file.id}>
+              {file.status === Constant.upload.image.status.waiting ? (
+                <div className="block-spinner"></div>
+              ) : (
+                <FileItemWrapper>
+                  <span className="name">{file.fileName}</span>
+                  <Image
+                    src="/icons/20/close-icon.svg"
+                    alt="remove"
+                    width={20}
+                    height={20}
+                    onClick={() => removeFile(file)}
+                  />
+                </FileItemWrapper>
+              )}
+            </Fragment>
           ))}
         {files.length < 5 && (
           <Button

@@ -36,7 +36,10 @@ export const jobServices = {
   createOrganization: p => privateApi('/job/v1/', method.post, p),
   updateOrganization: p => privateApi(`/job/v1/`, method.put, p),
   getOrganizationByCode: p => privateApi(`/job/v1/${p.id}`, p),
-  getOrganization: p => privateApi(`/job/v1/`),
+  getOrganization: p => {
+    // privateApi(`/job/v1/`)
+    return new Promise(resolve => resolve({ success: true }));
+  },
   getOrganizationDetail: p => {
     // privateApi(`/job/v1/organizations/detail?${queryString.stringify(p)}`)
     return new Promise(resolve => resolve({ success: true, data: data }));

@@ -188,6 +188,7 @@ export const Description = styled.div`
 `;
 
 export const FileItemWrapper = styled.div`
+  position: relative;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -195,6 +196,7 @@ export const FileItemWrapper = styled.div`
   border-radius: 4px;
   padding: 6px 12px;
   justify-content: space-between;
+  height: 32px;
 
   .name {
     font-size: 14px;

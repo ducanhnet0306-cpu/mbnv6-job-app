@@ -81,7 +81,7 @@ const InfoBusiness = ({
     formState: { errors }
   } = useForm({
     mode: 'onBlur',
-    defaultValues: Object.entries(data).length > 0 ? data : initialValues
+    defaultValues: Object.entries(data)?.length > 0 ? data : initialValues
   });
   // Vai trò
   const [orgOptions, setOrgOptions] = useState(Constant.organization_types);

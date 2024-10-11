@@ -46,7 +46,8 @@ ManageBusiness.getInitialProps = async () => {
   return {
     menuConfig: commonConfig.config,
     footer: commonConfig.footer,
-    jobConfig
+    jobConfig,
+    citiesConfig: commonConfig.cities
   };
 };
 

@@ -8,6 +8,7 @@ import InfoBusiness from './create';
 import { jobServices } from '@/services';
 import { useAppContext } from '@/context';
 import ModalWarningVerify from './modal-warning';
+import VerifyOrg from '@/components/common/manage-business/verify-org';
 
 export const STEP_BUSINESS = {
   /**
@@ -67,7 +68,7 @@ const ManageInfoBusiness = props => {
    */
   const getInfoOrganization = async () => {
     const resp = await jobServices.getOrganization();
-    if (resp.success) {
+    if (resp.success && resp.data) {
       setStep(STEP_BUSINESS.VERIFY);
       setData(resp.data);
       setTopTitle(TITLE_FORM_BUSINESS.create);
@@ -102,9 +103,11 @@ const ManageInfoBusiness = props => {
               />
             ),
             [STEP_BUSINESS.VERIFY]: (
-              <div onClick={handleEdit} data={data}>
-                Test Step VERIFY
-              </div>
+              <VerifyOrg
+                data={data}
+                handleEdit={handleEdit}
+                topTitle={topTitle}
+              />
             )
           }[step]
         }

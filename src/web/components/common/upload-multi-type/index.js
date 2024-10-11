@@ -1,5 +1,5 @@
 import { Constant } from '@/resources';
-import { uploadAWSService } from '@/services';
+import { mediaServices, uploadAWSService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
 import loadImage from 'blueimp-load-image';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
@@ -14,7 +14,6 @@ const UploadMultiType = forwardRef((props, ref) => {
 
     const [updateFor, setUpdateFor] = useState(null);
     const [fileName, setFileName] = useState('');
-    const [fileType, setFileType] = useState('');
     // Sử dụng state key để bắt buộc re-render lại component để chạy onDrop
     const [key, setKey] = useState(0);
 
@@ -33,7 +32,6 @@ const UploadMultiType = forwardRef((props, ref) => {
             ];
           });
           setFileName(file.name);
-          setFileType(file.type);
           setKey(prev => prev + 1);
         };
 
@@ -100,22 +98,33 @@ const UploadMultiType = forwardRef((props, ref) => {
         formData.append('file', fileImage);
         const resp = await uploadAWSService.uploadAvatar(formData);
         if (resp.success && resp.data.success) {
-          uploadSuccess(resp.data, index, filesUpdate);
+          uploadMedias(resp.data, index, filesUpdate);
         } else {
           updateFileStatus(index, Constant.upload.image.status.error);
         }
       }
     };
 
-    const uploadSuccess = (data, index, filesUpdate) => {
-      filesUpdate[index] = {
-        url: data.url,
-        status: Constant.upload.image.status.success,
-        rotateNumber: 0,
-        fileName: fileName,
-        type: fileType
-      };
-      setFiles([...filesUpdate]);
+    const uploadMedias = async (data, index, filesUpdate) => {
+      const resp = await mediaServices.postMedia({
+        ...data,
+        refer_type_id: 1,
+        media_type: 1
+      });
+      if (resp.success) {
+        filesUpdate[index] = {
+          id: resp.data.id,
+          url: resp.data.url,
+          thumb_url: resp.data.thumb_url,
+          status: Constant.upload.image.status.success,
+          rotateNumber: 0,
+          fileName: fileName
+        };
+        setFiles([...filesUpdate]);
+      } else {
+        updateFileStatus(index, Constant.upload.image.status.error);
+        toast.error(resp.error.message);
+      }
     };
 
     const updateFileStatus = (index, status) => {

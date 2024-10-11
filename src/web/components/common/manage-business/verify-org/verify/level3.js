@@ -45,9 +45,11 @@ const Level3 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
             type="email"
           />
 
-          {emailValidData.message && emailValidData.is_org && (
-            <span className="error">{emailValidData.message}</span>
-          )}
+          {emailValidData &&
+            emailValidData.message &&
+            emailValidData.is_org && (
+              <span className="error">{emailValidData.message}</span>
+            )}
         </div>
       </LevelContentItem>
 

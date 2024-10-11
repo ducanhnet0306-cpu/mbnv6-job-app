@@ -19,7 +19,7 @@ import {
 } from './style';
 import Image from 'next/image';
 import BenefitPopup from './benefit-popup';
-import { AccountNavigator } from '../account/style';
+import { AccountNavigator } from '../../../account/style';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import VerifyComponent from './verify';
@@ -40,7 +40,7 @@ const dataTest = {
   verify_display: 'Chưa xác minh thuộc doanh nghiệp'
 };
 
-const VerifyOrg = ({ data }) => {
+const VerifyOrg = ({ data, handleEdit, topTitle }) => {
   const {
     state: {
       common: { isMobile }
@@ -77,7 +77,7 @@ const VerifyOrg = ({ data }) => {
       />
       <VerifyOrgWrapper>
         <InfoWrapper>
-          <VerifyTitle isHide={true}>Tạo thông tin doanh nghiệp</VerifyTitle>
+          <VerifyTitle isHide={true}>{topTitle}</VerifyTitle>
           <InfoContentWrapper>
             <LogoOrg>
               <Image src={dataTest.logo} layout="fill" alt="logo" />
@@ -103,7 +103,9 @@ const VerifyOrg = ({ data }) => {
         <DescriptionWrapper>
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
-            <span className="edit">Chỉnh sửa</span>
+            <span className="edit" onClick={handleEdit}>
+              Chỉnh sửa
+            </span>
           </VerifyTitleWrapper>
 
           <DescriptionInfoWrapper>

@@ -96,6 +96,12 @@ export const LevelContentItem = styled.div`
     input {
       max-width: 472px;
     }
+
+    .error {
+      font-size: 12px;
+      line-height: 18px;
+      color: #bf1d28;
+    }
   }
 `;
 
@@ -167,9 +173,11 @@ export const LevelComponent = ({
             type="email"
           />
 
-          {emailValidData.message && !emailValidData.is_org && (
-            <span className="error">{emailValidData.message}</span>
-          )}
+          {emailValidData &&
+            emailValidData?.message &&
+            !emailValidData?.is_org && (
+              <span className="error">{emailValidData.message}</span>
+            )}
         </div>
       </LevelContentItem>
     </LevelContent>

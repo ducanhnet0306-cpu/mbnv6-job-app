@@ -1,9 +1,9 @@
 import React from 'react';
-import Popup, { PopupType } from '../common/popup';
+import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import Image from 'next/image';
-import { Button, ButtonVariant } from '../common/form';
+import { Button, ButtonVariant } from '../../form';
 
 const BenefitWrapper = styled.div`
   display: flex;
