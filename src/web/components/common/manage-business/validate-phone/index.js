@@ -318,8 +318,8 @@ const RenderPhone = ({ item, moveBack, self, dispatch, successToast }) => {
               id="add-phone"
             >
               <p className="text-describle">
-                Cần xác thực số điện thoại để có thể ứng tuyển và nhận thêm gợi
-                ý các việc làm phù hợp mỗi ngày
+                Bạn cần xác thực số điện thoại để tiếp tục tạo thông tin doanh
+                nghiệp
               </p>
 
               <div>
