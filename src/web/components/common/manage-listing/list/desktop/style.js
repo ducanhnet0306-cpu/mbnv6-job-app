@@ -5,7 +5,8 @@ import {
   ClassifiedStatus,
   InfoClassified,
   RenderButtonsClassified,
-  RenderButtonsPopupClassified
+  RenderButtonsPopupClassified,
+  ViewBoxVerifyBusiness
 } from '../style';
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
@@ -159,7 +160,9 @@ export const ManageListingListPCItem = ({
                 </a>
               </ClassifiedFromMBNWrapper>
             ) : (
-              <div></div>
+              <div>
+                <ViewBoxVerifyBusiness item={item} />
+              </div>
             )}
 
             <div className="button-wrapper">
