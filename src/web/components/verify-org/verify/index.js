@@ -8,7 +8,12 @@ import {
 import Level2 from './level2';
 import Level3 from './level3';
 
-const VerifyComponent = ({ data }) => {
+const VerifyComponent = ({
+  data,
+  emailValidData,
+  checkEmailValid,
+  setEmailValidData
+}) => {
   const [tab, setTab] = useState(1);
 
   const onClickTab = value => {
@@ -30,7 +35,19 @@ const VerifyComponent = ({ data }) => {
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
 
-      {tab === 1 ? <Level2 /> : <Level3 />}
+      {tab === 1 ? (
+        <Level2
+          checkEmailValid={checkEmailValid}
+          emailValidData={emailValidData}
+          setEmailValidData={setEmailValidData}
+        />
+      ) : (
+        <Level3
+          checkEmailValid={checkEmailValid}
+          emailValidData={emailValidData}
+          setEmailValidData={setEmailValidData}
+        />
+      )}
     </VerifyComponentWrapper>
   );
 };

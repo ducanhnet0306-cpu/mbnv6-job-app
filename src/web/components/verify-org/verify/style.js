@@ -72,7 +72,7 @@ export const LevelContentItem = styled.div`
   }
 
   .value {
-    border-left: 1px solid #b1b3b5;
+    border-left: 1px solid ${props => (props.isError ? '#BF1D28' : '#b1b3b5')};
     padding: 12px 20px 16px 12px;
     margin-left: 3px;
     display: flex;
@@ -103,10 +103,14 @@ export const LevelComponent = ({
   valueInputEmail,
   setValueInputEmail,
   files,
-  setFiles
+  setFiles,
+  checkEmailValid,
+  emailValidData,
+  setEmailValidData
 }) => {
   const handleChangeEmail = e => {
     setValueInputEmail(e.target.value);
+    setEmailValidData(null);
   };
 
   const handleRemoveFile = file => {
@@ -137,20 +141,35 @@ export const LevelComponent = ({
         </div>
       </LevelContentItem>
 
-      <LevelContentItem>
+      <LevelContentItem
+        isError={
+          emailValidData &&
+          emailValidData.code == 'error' &&
+          !emailValidData.is_org
+            ? true
+            : false
+        }
+      >
         <div className="title">
           <span className="circle"></span>
           <span className="content">
             Nhập email cá nhân <span className="required">*</span>
           </span>
         </div>
-        <div className="value">
+        <div
+          className="value"
+          onBlur={() => checkEmailValid(valueInputEmail, true)}
+        >
           <Input
             placeholder="Email cá nhân"
             value={valueInputEmail}
             onChange={handleChangeEmail}
             type="email"
           />
+
+          {emailValidData.message && !emailValidData.is_org && (
+            <span className="error">{emailValidData.message}</span>
+          )}
         </div>
       </LevelContentItem>
     </LevelContent>

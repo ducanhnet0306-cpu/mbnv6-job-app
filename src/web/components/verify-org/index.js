@@ -23,6 +23,7 @@ import { AccountNavigator } from '../account/style';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import VerifyComponent from './verify';
+import { recruiterServices } from '@/services';
 
 const dataTest = {
   id: 1,
@@ -47,6 +48,7 @@ const VerifyOrg = ({ data }) => {
   } = useAppContext();
   const router = useRouter();
   const [openBenefit, setOpenBenefit] = useState(false);
+  const [emailValidData, setEmailValidData] = useState(null);
 
   const handleOpenBenefitPopup = () => {
     setOpenBenefit(true);
@@ -55,6 +57,16 @@ const VerifyOrg = ({ data }) => {
   const onCloseBenefitPopup = () => {
     setOpenBenefit(false);
   };
+
+  const checkEmailValid = async (email, isPersonal) => {
+    const resp = await recruiterServices.emailValid({
+      email: email,
+      is_personal: isPersonal
+    });
+
+    setEmailValidData(resp);
+  };
+
   return (
     <>
       <AccountNavigator
@@ -128,7 +140,12 @@ const VerifyOrg = ({ data }) => {
             </span>
           </div>
 
-          <VerifyComponent data={data} />
+          <VerifyComponent
+            data={data}
+            checkEmailValid={checkEmailValid}
+            emailValidData={emailValidData}
+            setEmailValidData={setEmailValidData}
+          />
         </VerifyWrapper>
       </VerifyOrgWrapper>
 

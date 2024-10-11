@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { LevelComponent, LevelWrapper } from './style';
 import { Button, ButtonVariant } from '@/components/common/form';
 
-const Level2 = () => {
+const Level2 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
   const [personalEmail, setPersonalEmail] = useState('');
   const [files, setFiles] = useState([]);
   return (
@@ -12,6 +12,9 @@ const Level2 = () => {
         setValueInputEmail={setPersonalEmail}
         files={files}
         setFiles={setFiles}
+        checkEmailValid={checkEmailValid}
+        emailValidData={emailValidData}
+        setEmailValidData={setEmailValidData}
       />
 
       <Button

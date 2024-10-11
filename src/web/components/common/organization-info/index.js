@@ -41,7 +41,7 @@ const OrganizationInfo = ({ data, jobConfig }) => {
           <span className="name">{data.name}</span>
           <span
             className="link"
-            onClick={() => window.open(`/doanh-nghiep/123456`)}
+            onClick={() => window.open(`/doanh-nghiep/${data.tax_code}`)}
           >
             <span>Xem công ty</span>
             <Image
