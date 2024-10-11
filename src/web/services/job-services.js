@@ -33,6 +33,10 @@ export const jobServices = {
   updateRead: p => privateApi(`/job/v1/candidates/${p.id}/read`, method.put, p),
   getJobServices: () => privateApi('/listing/v1/service-prices/job'),
   buyJob: p => privateApi('/listing/v1/services/buy-job', method.post, p),
+  createOrganization: p => privateApi('/job/v1/', method.post, p),
+  updateOrganization: p => privateApi(`/job/v1/`, method.put, p),
+  getOrganizationByCode: p => privateApi(`/job/v1/${p.id}`, p),
+  getOrganization: p => privateApi(`/job/v1/`),
   getOrganizationDetail: p => {
     // privateApi(`/job/v1/organizations/detail?${queryString.stringify(p)}`)
     return new Promise(resolve => resolve({ success: true, data: data }));

@@ -17,7 +17,7 @@ export const LayoutWrapper = styled.div`
 `;
 
 export const SidebarWrapper = styled.div`
-  background-color: #fafcff;
+  background-color: #ffffff;
   padding: 16px 0;
   width: 232px;
   flex: none;

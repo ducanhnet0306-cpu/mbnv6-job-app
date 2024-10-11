@@ -5,7 +5,8 @@ import {
   ClassifiedStatus,
   InfoClassified,
   RenderButtonsClassified,
-  RenderButtonsPopupClassified
+  RenderButtonsPopupClassified,
+  ViewBoxVerifyBusiness
 } from '../style';
 import { useEffect, useState } from 'react';
 import { Constant, Resources } from '@/resources';
@@ -169,6 +170,7 @@ export const ManageListingListMobileItem = ({
           />
         </div>
       </ButtonsAction>
+      <ViewBoxVerifyBusiness item={item} />
     </ManageListingListMobileItemWrapper>
   );
 };
