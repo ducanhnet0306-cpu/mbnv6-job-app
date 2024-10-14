@@ -141,161 +141,83 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
   };
 
   return (
-    <div>
-      <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
-        {!isMobile && (
-          <HomeSearchContent>
-            <TitleHome>
-              <h1 className="sub-title">
-                Việc tìm đúng người <br />
-                <span className="title">Người tìm đúng việc</span>
-              </h1>
-            </TitleHome>
-            <FilterWrapper>
-              <ComboInput>
-                <InputWrapper>
-                  <img
-                    src="/icons/search-blue.svg"
-                    width={20}
-                    height={20}
-                    alt="search-icon"
-                  />
-                  <Input
-                    placeholder="Nhập tên công việc, công ty..."
-                    value={input}
-                    onChange={e => handleChangeInput(e)}
-                    onFocus={onFocusInput}
-                    onBlur={onBlur}
-                  />
+    <>
+      <HomeSearchWrapper cover={cover} coverMobile={coverMobile} />
 
-                  {focusSearchText && (
-                    <>
-                      <SearchDetail
-                        setValueInput={setInput}
-                        historyListSearch={history}
-                        keyListSearch={listKeyword}
-                        popularSearch={popularSearch}
-                        setCheck={setFocusSearchText}
-                        isHaveInput={input.length > 0}
-                        isListing={false}
-                        selectFindingItem={handleSearch}
-                        setActive={() => {}}
-                      />
-                    </>
-                  )}
-                </InputWrapper>
-
-                <Location
-                  citiesConfig={citiesConfig}
-                  value={location}
-                  setValue={setLocation}
-                />
-
-                <SearchButton onClick={handleSearch} disabled={loading}>
-                  Tìm ngay
-                </SearchButton>
-              </ComboInput>
-
-              <Popular>
-                <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
-
-                {popularItem.length > 0 && (
-                  <PopularWrapper>
-                    <Slider {...slideSettings}>
-                      {popularItem.map((item, index) => (
-                        <ItemPopularWrapper
-                          key={index}
-                          onClick={() => router.push(item.url)}
-                        >
-                          <img src="/icons/dash-icon.svg" alt="" />
-                          <ItemPopular>{item.name}</ItemPopular>
-                        </ItemPopularWrapper>
-                      ))}
-                    </Slider>
-                  </PopularWrapper>
-                )}
-              </Popular>
-            </FilterWrapper>
-          </HomeSearchContent>
-        )}
-      </HomeSearchWrapper>
-
-      {isMobile && (
-        <HomeSearchContent>
-          <TitleHome>
-            <h1 className="sub-title">
-              Việc tìm đúng người <br />
-              <span className="title">Người tìm đúng việc</span>
-            </h1>
-          </TitleHome>
-          <FilterWrapper>
-            <ComboInput>
-              <InputWrapper>
-                <img
-                  src="/icons/search-blue.svg"
-                  width={20}
-                  height={20}
-                  alt="search-icon"
-                />
-                <Input
-                  placeholder="Nhập tên công việc, công ty..."
-                  value={input}
-                  onChange={e => handleChangeInput(e)}
-                  onFocus={onFocusInput}
-                  onBlur={onBlur}
-                />
-
-                {focusSearchText && (
-                  <>
-                    <SearchDetail
-                      setValueInput={setInput}
-                      historyListSearch={history}
-                      keyListSearch={listKeyword}
-                      popularSearch={popularSearch}
-                      setCheck={setFocusSearchText}
-                      isHaveInput={input.length > 0}
-                      isListing={false}
-                      selectFindingItem={handleSearch}
-                      setActive={() => {}}
-                    />
-                  </>
-                )}
-              </InputWrapper>
-
-              <Location
-                citiesConfig={citiesConfig}
-                value={location}
-                setValue={setLocation}
+      <HomeSearchContent>
+        <TitleHome>
+          <h1 className="sub-title">
+            Việc tìm đúng người <br />
+            <span className="title">Người tìm đúng việc</span>
+          </h1>
+        </TitleHome>
+        <FilterWrapper>
+          <ComboInput>
+            <InputWrapper>
+              <img
+                src="/icons/search-blue.svg"
+                width={20}
+                height={20}
+                alt="search-icon"
+              />
+              <Input
+                placeholder="Nhập tên công việc, công ty..."
+                value={input}
+                onChange={e => handleChangeInput(e)}
+                onFocus={onFocusInput}
+                onBlur={onBlur}
               />
 
-              <SearchButton onClick={handleSearch} disabled={loading}>
-                Tìm ngay
-              </SearchButton>
-            </ComboInput>
-
-            <Popular>
-              <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
-
-              {popularItem.length > 0 && (
-                <PopularWrapper>
-                  <Slider {...slideSettings}>
-                    {popularItem.map((item, index) => (
-                      <ItemPopularWrapper
-                        key={index}
-                        onClick={() => router.push(item.url)}
-                      >
-                        <img src="/icons/dash-icon.svg" alt="" />
-                        <ItemPopular>{item.name}</ItemPopular>
-                      </ItemPopularWrapper>
-                    ))}
-                  </Slider>
-                </PopularWrapper>
+              {focusSearchText && (
+                <>
+                  <SearchDetail
+                    setValueInput={setInput}
+                    historyListSearch={history}
+                    keyListSearch={listKeyword}
+                    popularSearch={popularSearch}
+                    setCheck={setFocusSearchText}
+                    isHaveInput={input.length > 0}
+                    isListing={false}
+                    selectFindingItem={handleSearch}
+                    setActive={() => {}}
+                  />
+                </>
               )}
-            </Popular>
-          </FilterWrapper>
-        </HomeSearchContent>
-      )}
-    </div>
+            </InputWrapper>
+
+            <Location
+              citiesConfig={citiesConfig}
+              value={location}
+              setValue={setLocation}
+            />
+
+            <SearchButton onClick={handleSearch} disabled={loading}>
+              Tìm ngay
+            </SearchButton>
+          </ComboInput>
+
+          <Popular>
+            <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
+
+            {popularItem.length > 0 && (
+              <PopularWrapper>
+                <Slider {...slideSettings}>
+                  {popularItem.map((item, index) => (
+                    <ItemPopularWrapper
+                      key={index}
+                      onClick={() => router.push(item.url)}
+                    >
+                      <img src="/icons/dash-icon.svg" alt="" />
+                      <ItemPopular>{item.name}</ItemPopular>
+                    </ItemPopularWrapper>
+                  ))}
+                </Slider>
+              </PopularWrapper>
+            )}
+          </Popular>
+        </FilterWrapper>
+      </HomeSearchContent>
+    </>
   );
 };
 

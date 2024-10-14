@@ -48,16 +48,22 @@ export const HomeSearchWrapper = styled.div`
 `;
 
 export const HomeSearchContent = styled.div`
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -35%);
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 183px auto auto;
   padding: 8px;
   z-index: 6;
 
   ${device.down.lg`
-    margin: -22px auto auto;
+    position: relative;
+    left: unset;
+    transform: unset;
+    width: 100vw;
+    margin: -22px 0 0;
     background-color: #ffffff;
     padding: 24px 12px;
     border-top-left-radius: 24px;
