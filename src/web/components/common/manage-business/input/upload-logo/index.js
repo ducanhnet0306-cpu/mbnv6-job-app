@@ -7,7 +7,6 @@ import {
   UploadImageWrapper,
   Wrapper
 } from './styled';
-import { Resources } from '@/resources';
 import { resizeLogoBusiness } from '@/utils/logo-resize';
 import { mediaServices, uploadAWSService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
@@ -39,7 +38,7 @@ const UploadLogoBusiness = props => {
         item => item.errors[0].code == 'file-too-large'
       );
       listFileLarge.forEach(element => {
-        toast.error(`Ảnh ${element.file.name} đã vượt quá 30MB.`);
+        toast.error(`Ảnh ${element.file.name} đã vượt quá 10MB.`);
       });
       let isManyFile = rejectFile.some(
         item => item.errors[0].code == 'too-many-files'
@@ -129,7 +128,10 @@ const UploadImage = props => {
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
-    accept: 'image/jpeg,image/png',
+    accept: {
+      'image/png': ['.png'],
+      'image/jpeg': ['.jpeg']
+    },
     maxFiles: filesLength < maxFile ? maxFile - filesLength : maxFile,
     maxSize: maxSize,
     noDrag: true

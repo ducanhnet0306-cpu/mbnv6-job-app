@@ -65,7 +65,6 @@ const InfoBusiness = ({
   orgType,
   data,
   dispatch,
-
   setIsOrGByTaxCode
 }) => {
   const {
@@ -158,6 +157,7 @@ const InfoBusiness = ({
   };
 
   const onSubmit = async data => {
+    setDisableSubmit(true);
     if (isEdit) {
       const resp = await jobServices.updateOrganization(data);
       if (resp.success) {
@@ -175,6 +175,7 @@ const InfoBusiness = ({
         toast.error(resp?.error?.message);
       }
     }
+    setDisableSubmit(false);
   };
 
   const handleSelectOrganization = async data => {
@@ -185,6 +186,7 @@ const InfoBusiness = ({
       setIsOrGByTaxCode(true);
       getInfoOrganization();
     } else {
+      setIsOrGByTaxCode(false);
       toast.success(resp?.error?.message);
     }
   };

@@ -14,8 +14,9 @@ const OptionInput = props => {
     clearErrors
   } = props;
 
-  const refOption = useRef();
+  const refOption = useRef(null);
   const [values, setValues] = useState([]);
+  const refInput = useRef(null);
 
   useEffect(() => {
     if (!!watch(item.name)) {
@@ -34,8 +35,11 @@ const OptionInput = props => {
     }
   }, [watch(item?.name)]);
 
-  useOnClickOutside(refOption, () => {
-    if (itemActive) {
+  useOnClickOutside(refInput || refOption, () => {
+    if (
+      dataOptions.length > 0 &&
+      refOption?.current?.contains(event.target) === false
+    ) {
       setItemActive({});
     }
   });
@@ -61,7 +65,7 @@ const OptionInput = props => {
   };
 
   return (
-    <WrapperInput>
+    <WrapperInput ref={refInput}>
       <OptionApi {...props} />
 
       {itemActive.name === item?.name && dataOptions.length > 0 && (
