@@ -1,7 +1,6 @@
 import { Resources } from '@/resources';
 import styled, { css } from 'styled-components';
 
-const borderBgDot = 'rgba(161, 214, 231, 1)';
 const disableBorder = 'rgba(218, 220, 223, 1)';
 
 export const SliderContainer = styled.div`
