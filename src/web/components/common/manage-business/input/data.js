@@ -22,7 +22,7 @@ export const listInputBusiness = org_type => [
     input_type: 'custom',
     is_required: true,
     name: 'tax_code',
-    max_length: '256',
+    max_length: '20',
     is_max_length: true,
     message:
       org_type === Constant.organization_types[0].id
