@@ -1,43 +1,16 @@
 import { Container } from '@/components/common';
 import {
   RecruiterItem,
-  RecruiterList,
   RecruiterTitle,
   RecruiterWrapper,
-  RecrutierListWrapper,
-  SliderContainer
+  RecrutierListWrapper
 } from './style';
 import { ViewMoreButton } from '@/components/common/form';
-import PaginationDot from '@/components/common/pagination-dot';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
-import Slider from 'react-slick';
+import SliderCustom from '@/components/common/slider-custom';
 
-const limit = 6;
-
-const slideSettings = {
-  dots: false,
-  infinite: false,
-  speed: 500,
-  initialSlide: 0,
-  slidesToShow: 6,
-  slidesToScroll: 6,
-  lazyLoad: false,
-  autoplay: false,
-  variableWidth: true,
-  swipe: false,
-  responsive: [
-    {
-      breakpoint: 992,
-      settings: {
-        arrows: false,
-        swipe: true,
-        slidesToShow: 2,
-        slidesToScroll: 2
-      }
-    }
-  ]
-};
+const limit = 20;
 
 const Recruiter = ({ title, items, total }) => {
   const {
@@ -77,35 +50,20 @@ const Recruiter = ({ title, items, total }) => {
   return (
     <RecruiterWrapper>
       <Container>
-        <RecrutierListWrapper>
+        <RecrutierListWrapper isPagination={recruiters.length > 6}>
           <RecruiterTitle>
             <h2 className="title">{title}</h2>
           </RecruiterTitle>
 
-          {isMobile ? (
-            <SliderContainer>
-              <Slider {...slideSettings}>
-                {recruiters?.map(item => (
-                  <RecruiterItem key={item.id} {...item} />
-                ))}
-              </Slider>
-            </SliderContainer>
-          ) : (
-            <>
-              <RecruiterList>
-                {recruiters?.map(item => (
-                  <RecruiterItem key={item.id} {...item} />
-                ))}
-              </RecruiterList>
-
-              <PaginationDot
-                total={total}
-                limit={6}
-                onViewMore={onViewMore}
-                loading={loading}
-              />
-            </>
-          )}
+          <SliderCustom
+            slidesToShow={6}
+            slidesToScroll={6}
+            totalSlide={recruiters.length || 0}
+          >
+            {recruiters?.map(item => (
+              <RecruiterItem key={item.id} {...item} />
+            ))}
+          </SliderCustom>
         </RecrutierListWrapper>
       </Container>
     </RecruiterWrapper>

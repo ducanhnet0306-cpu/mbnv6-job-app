@@ -8,7 +8,7 @@ import { toast } from 'react-toastify';
 
 const UploadMultiType = forwardRef((props, ref) => {
   {
-    const { maxFiles, files, setFiles, acceptFile, size } = props;
+    const { maxFiles, files, setFiles, acceptFile, size, setError } = props;
 
     const maxSize = size * 1024 * 1024; // 10MB.
 
@@ -39,18 +39,30 @@ const UploadMultiType = forwardRef((props, ref) => {
       });
 
       if (rejectFile.length > 0) {
+        //Xử lý file quá dung lượng
         let listFileLarge = rejectFile.filter(
           item => item.errors[0].code == 'file-too-large'
         );
         listFileLarge.forEach(ele => {
-          toast.error(`File ${ele.file.name} đã vượt quá ${size}MB`);
+          setError(`File ${ele.file.name} đã vượt quá ${size}MB`);
         });
 
+        //Xử lý upload quá số lượng file
         let manyFile = rejectFile.some(
           item => item.errors[0].code == 'too-many-file'
         );
         if (manyFile) {
-          toast.error(`Đã vượt quá ${maxFiles} file`);
+          setError(`Vui lòng tải lên tối đa ${maxFiles} file`);
+        }
+
+        //Xử lý upload file không đúng định dạng
+        let fileInvalidType = rejectFile.filter(
+          item => item.error[0].code == 'file-invalid-type'
+        );
+        if (fileInvalidType.length > 0) {
+          setError(
+            `Không đúng định dạng. Vui lòng tải lên giấy tờ là pdf, jpeg, png`
+          );
         }
       }
     });
@@ -147,7 +159,9 @@ UploadMultiType.displayName = 'UploadMultiType';
 
 UploadMultiType.defaultProps = {
   files: [],
-  setFiles: () => void 0
+  setFiles: () => void 0,
+  acceptFile: {},
+  setError: () => void 0
 };
 
 export default UploadMultiType;

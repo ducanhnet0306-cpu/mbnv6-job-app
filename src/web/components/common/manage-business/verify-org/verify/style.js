@@ -2,6 +2,7 @@ import { Input } from '@/components/common/form';
 import styled from 'styled-components';
 import UploadFiles from '../upload-files';
 import { device } from '@/styles/break-points';
+import { useState } from 'react';
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
@@ -163,6 +164,8 @@ export const LevelComponent = ({
   emailValidData,
   setEmailValidData
 }) => {
+  const [errorMessageUpload, setErrorMessageUpload] = useState('');
+
   const handleChangeEmail = e => {
     setValueInputEmail(e.target.value);
     setEmailValidData(null);
@@ -188,7 +191,12 @@ export const LevelComponent = ({
             files={files}
             setFiles={setFiles}
             removeFile={handleRemoveFile}
+            setError={setErrorMessageUpload}
           />
+
+          {errorMessageUpload && (
+            <span className="error">{errorMessageUpload}</span>
+          )}
 
           <span className="note">
             Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 10mb

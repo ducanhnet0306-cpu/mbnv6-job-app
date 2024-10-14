@@ -25,7 +25,7 @@ export const RecruiterWrapper = styled.div`
 `;
 
 export const RecrutierListWrapper = styled.div`
-  margin: 40px 0;
+  margin: ${props => (props.isPagination ? '40px 0 88px 0' : '40px 0')};
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -67,35 +67,12 @@ export const RecruiterList = styled.div`
   `}
 `;
 
-export const SliderContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background-color: #fff;
-  border-radius: 16px;
-  height: unset;
-
-  .slick-list {
-    margin: 0;
-  }
-
-  .slick-track {
-    display: flex;
-    gap: 16px;
-
-    &::before,
-    &::after {
-      display: none;
-    }
-  }
-`;
-
 const RecruiterItemWrapper = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  width: 100%;
+  width: 170px;
   height: 198px;
   padding: 16px;
   border: 1px solid #ecedef;
