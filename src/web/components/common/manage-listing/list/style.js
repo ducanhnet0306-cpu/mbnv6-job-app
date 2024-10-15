@@ -1671,7 +1671,6 @@ export const VerifiedBox = styled.div`
   ${device.down.lg`
     width: 100%;
     max-width: 100%;
-    margin-bottom: 12px;
     border-radius: 8px;
     padding: 6px;
   `}
@@ -1848,11 +1847,8 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
   );
 };
 
-export const ViewBoxVerifyBusiness = ({ item }) => {
+export const ViewBoxVerifyBusiness = () => {
   const router = useRouter();
-  //Kiểm tra xác thực Doanh nghiệp cho từng classified
-  const isVerifiedBusiness =
-    item?.[Constant.classified.verified_business] === false;
 
   const handleVerifiedBusiness = () => {
     router.push(Resources.pages.create_business);
@@ -1860,19 +1856,17 @@ export const ViewBoxVerifyBusiness = ({ item }) => {
 
   return (
     <>
-      {item.source_id !== Constant.sourceId.mbn && isVerifiedBusiness && (
-        <VerifiedBox onClick={handleVerifiedBusiness}>
-          <span className="icon-verify"></span>
-          <VerifiedContent>
-            <div className="right-content">
-              <p>Xác minh doanh nghiệp</p>
-              <span className="arrow-right"></span>
-            </div>
+      <VerifiedBox onClick={handleVerifiedBusiness}>
+        <span className="icon-verify"></span>
+        <VerifiedContent>
+          <div className="right-content">
+            <p>Xác minh doanh nghiệp</p>
+            <span className="arrow-right"></span>
+          </div>
 
-            <span>Tặng đến x35 lượt mở khoá hồ sơ</span>
-          </VerifiedContent>
-        </VerifiedBox>
-      )}
+          <span>Tặng đến x35 lượt mở khoá hồ sơ</span>
+        </VerifiedContent>
+      </VerifiedBox>
     </>
   );
 };

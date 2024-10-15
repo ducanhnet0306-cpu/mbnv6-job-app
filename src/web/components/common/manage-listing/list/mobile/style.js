@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { Constant, Resources } from '@/resources';
 import Image from 'next/image';
 import { getClassifiedServiceIds } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 export const ManageListingListMobileContainer = styled.div`
   display: flex;
@@ -83,6 +84,11 @@ export const ManageListingListMobileItem = ({
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
 
   useEffect(() => {
     if (Object.entries(dataTracking).length > 0) {
@@ -109,6 +115,11 @@ export const ManageListingListMobileItem = ({
   }, [data, isLoading]);
 
   const serviceIds = getClassifiedServiceIds(item);
+
+  //Kiểm tra xác thực Doanh nghiệp của user
+  const isVerifiedBusiness =
+    self?.[Constant.status_business.field] ===
+    Constant.status_business.status_value.approved;
 
   return (
     <ManageListingListMobileItemWrapper key={item.id}>
@@ -170,7 +181,7 @@ export const ManageListingListMobileItem = ({
           />
         </div>
       </ButtonsAction>
-      <ViewBoxVerifyBusiness item={item} />
+      {!isVerifiedBusiness && <ViewBoxVerifyBusiness />}
     </ManageListingListMobileItemWrapper>
   );
 };
