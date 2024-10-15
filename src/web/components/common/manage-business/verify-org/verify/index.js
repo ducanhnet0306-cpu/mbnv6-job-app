@@ -14,14 +14,22 @@ import Image from 'next/image';
 
 const VerifyComponent = ({
   data,
-  emailValidData,
   checkEmailValid,
-  setEmailValidData
+  emailData = {},
+  setEmailData,
+  orgEmailData = {},
+  setOrgEmailData,
+  verifyOrganization,
+  errorMessageUpload,
+  setErrorMessageUpload
 }) => {
   const [tab, setTab] = useState(1);
 
   const onClickTab = value => {
+    setErrorMessageUpload('');
     setTab(value);
+    setEmailData(null);
+    setOrgEmailData(null);
   };
 
   return (
@@ -31,7 +39,7 @@ const VerifyComponent = ({
           <Level isActive={tab === 1} onClick={() => onClickTab(1)}>
             Xác minh cấp 2
           </Level>
-          {true && (
+          {data.org_type == 1 && (
             <Level isActive={tab === 2} onClick={() => onClickTab(2)}>
               Xác minh cấp 3
             </Level>
@@ -62,14 +70,22 @@ const VerifyComponent = ({
       {tab === 1 ? (
         <Level2
           checkEmailValid={checkEmailValid}
-          emailValidData={emailValidData}
-          setEmailValidData={setEmailValidData}
+          emailData={emailData}
+          setEmailData={setEmailData}
+          verifyOrganization={verifyOrganization}
+          errorMessageUpload={errorMessageUpload}
+          setErrorMessageUpload={setErrorMessageUpload}
         />
       ) : (
         <Level3
           checkEmailValid={checkEmailValid}
-          emailValidData={emailValidData}
-          setEmailValidData={setEmailValidData}
+          emailData={emailData}
+          setEmailData={setEmailData}
+          orgEmailData={orgEmailData}
+          setOrgEmailData={setOrgEmailData}
+          verifyOrganization={verifyOrganization}
+          errorMessageUpload={errorMessageUpload}
+          setErrorMessageUpload={setErrorMessageUpload}
         />
       )}
     </VerifyComponentWrapper>

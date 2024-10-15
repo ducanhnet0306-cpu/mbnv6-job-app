@@ -2,13 +2,43 @@ import { Button, ButtonVariant, Input } from '@/components/common/form';
 import React, { useState } from 'react';
 import { LevelComponent, LevelContentItem, LevelWrapper } from './style';
 
-const Level3 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
+const Level3 = ({
+  checkEmailValid,
+  emailData = {},
+  setEmailData,
+  orgEmailData = {},
+  setOrgEmailData,
+  verifyOrganization,
+  errorMessageUpload,
+  setErrorMessageUpload
+}) => {
+  const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
+    const params = {
+      verify_level: level,
+      email: personalEmail,
+      org_email: orgEmail,
+      attachments: attachments
+    };
+
+    verifyOrganization(params);
+  };
+
   const [personalEmail, setPersonalEmail] = useState('');
   const [orgEmail, setOrgEmail] = useState('');
   const [files, setFiles] = useState([]);
 
   const handleChangeOrgEmail = e => {
     setOrgEmail(e.target.value);
+    setOrgEmailData(null);
+  };
+
+  const handleCheckEmailValid = (value, isOrgEmail) => {
+    if (value) {
+      checkEmailValid(value, isOrgEmail);
+    } else {
+      // trả message error
+      setOrgEmailData({ code: 'error', message: 'Email không được để trống' });
+    }
   };
   return (
     <LevelWrapper>
@@ -18,18 +48,14 @@ const Level3 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
         files={files}
         setFiles={setFiles}
         checkEmailValid={checkEmailValid}
-        emailValidData={emailValidData}
-        setEmailValidData={setEmailValidData}
+        emailData={emailData}
+        setEmailData={setEmailData}
+        errorMessageUpload={errorMessageUpload}
+        setErrorMessageUpload={setErrorMessageUpload}
       />
 
       <LevelContentItem
-        isError={
-          emailValidData &&
-          emailValidData.code == 'error' &&
-          emailValidData.is_org
-            ? true
-            : false
-        }
+        isError={orgEmailData && orgEmailData.code == 'error' ? true : false}
       >
         <div className="title">
           <span className="circle"></span>
@@ -37,7 +63,10 @@ const Level3 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
             Nhập email doanh nghiệp <span className="required">*</span>
           </span>
         </div>
-        <div className="value" onBlur={() => checkEmailValid(orgEmail, true)}>
+        <div
+          className="value"
+          onBlur={() => handleCheckEmailValid(orgEmail, true)}
+        >
           <Input
             placeholder="Email doanh nghiệp"
             value={orgEmail}
@@ -45,17 +74,15 @@ const Level3 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
             type="email"
           />
 
-          {emailValidData &&
-            emailValidData.message &&
-            emailValidData.is_org && (
-              <span className="error">{emailValidData.message}</span>
-            )}
+          {orgEmailData && orgEmailData?.message && (
+            <span className="error">{orgEmailData.message}</span>
+          )}
         </div>
       </LevelContentItem>
 
       <Button
         variant={ButtonVariant.solidDarker}
-        onClick={() => {}}
+        onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
         style={{ width: '160px', marginBottom: '16px' }}
       >
         Cập nhật

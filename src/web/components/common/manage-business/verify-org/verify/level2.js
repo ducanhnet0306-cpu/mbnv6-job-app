@@ -2,7 +2,24 @@ import React, { useState } from 'react';
 import { LevelComponent, LevelWrapper } from './style';
 import { Button, ButtonVariant } from '@/components/common/form';
 
-const Level2 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
+const Level2 = ({
+  checkEmailValid,
+  emailData = {},
+  setEmailData,
+  verifyOrganization,
+  errorMessageUpload,
+  setErrorMessageUpload
+}) => {
+  const handleSubmitVerify = (email, attachments, level) => {
+    const params = {
+      verify_level: level,
+      email: email,
+      attachments: attachments
+    };
+
+    verifyOrganization(params);
+  };
+
   const [personalEmail, setPersonalEmail] = useState('');
   const [files, setFiles] = useState([]);
   return (
@@ -13,13 +30,15 @@ const Level2 = ({ checkEmailValid, emailValidData, setEmailValidData }) => {
         files={files}
         setFiles={setFiles}
         checkEmailValid={checkEmailValid}
-        emailValidData={emailValidData}
-        setEmailValidData={setEmailValidData}
+        emailData={emailData}
+        setEmailData={setEmailData}
+        errorMessageUpload={errorMessageUpload}
+        setErrorMessageUpload={setErrorMessageUpload}
       />
 
       <Button
         variant={ButtonVariant.solidDarker}
-        onClick={() => {}}
+        onClick={() => handleSubmitVerify(personalEmail, files, 2)}
         style={{ width: '160px', marginBottom: '16px' }}
       >
         Cập nhật

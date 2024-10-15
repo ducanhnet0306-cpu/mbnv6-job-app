@@ -5,8 +5,8 @@ const data = {
   id: 1,
   tax_code: 123456789,
   site_url: 'https://winmart.vn',
-  industry_ids: [1, 2, 3],
-  org_size: '100-200 người',
+  industry_ids: [1713, 1714, 1715],
+  org_size: 1601,
   org_type: 1,
   org_level: 3,
   about:

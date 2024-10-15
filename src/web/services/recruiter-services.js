@@ -11,8 +11,11 @@ export const recruiterServices = {
     privateApi('/job/v1/recruiters/available-quantity'),
   unlockCandidate: p =>
     privateApi('/job/v1/recruiters/view-jobseeker', method.post, p),
+  //Check email hợp lệ
   emailValid: p =>
     privateApi(`/job/v1/recruiters/email-valid?${queryString.stringify(p)}`),
   emailVerify: p =>
-    privateApi(`identity/v1/recruiters/email-verify/login`, method.post, p)
+    privateApi(`identity/v1/recruiters/email-verify/login`, method.post, p),
+  //Xác minh doanh nghiệp
+  postAuditData: p => privateApi(`job/v1/recruiters/audit-data`, method.post, p)
 };
