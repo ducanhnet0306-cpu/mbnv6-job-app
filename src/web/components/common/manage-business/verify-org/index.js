@@ -23,6 +23,7 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import VerifyComponent from './verify';
 import { recruiterServices } from '@/services';
+import VerifySuccessPopup from './verify-success-popup';
 
 const VerifyOrg = ({
   data,
@@ -38,6 +39,7 @@ const VerifyOrg = ({
   } = useAppContext();
   const router = useRouter();
   const [openBenefit, setOpenBenefit] = useState(false);
+  const [requestVerifySuccess, setRequestVerifySuccess] = useState(false);
   const [personalEmailValidData, setPersonalEmailValidData] = useState(null);
   const [orgEmailValidData, setOrgEmailValidData] = useState(null);
   const [errorMessageUpload, setErrorMessageUpload] = useState('');
@@ -112,6 +114,7 @@ const VerifyOrg = ({
     if (allowCallApi) {
       const resp = await recruiterServices.postAuditData(data);
       if (resp.success) {
+        setRequestVerifySuccess(true);
       }
     }
   };
@@ -200,6 +203,9 @@ const VerifyOrg = ({
       </VerifyOrgWrapper>
 
       {openBenefit && <BenefitPopup onClose={onCloseBenefitPopup} />}
+      {requestVerifySuccess && (
+        <VerifySuccessPopup onClose={() => setRequestVerifySuccess(false)} />
+      )}
     </>
   );
 };
