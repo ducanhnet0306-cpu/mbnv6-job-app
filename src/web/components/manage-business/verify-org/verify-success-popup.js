@@ -1,9 +1,9 @@
 import React from 'react';
-import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import Image from 'next/image';
 import { device } from '@/styles/break-points';
+import Popup, { PopupType } from '@/components/common/popup';
 
 const PopupWrapper = styled.div`
   .modal-content {

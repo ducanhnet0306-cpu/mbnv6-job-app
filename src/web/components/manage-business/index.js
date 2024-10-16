@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import Meta from '../seo/meta';
 import { AccountNavigator } from '@/components/account/style';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
-import InfoBusiness from './create';
 import { jobServices } from '@/services';
 import { useAppContext } from '@/context';
-import VerifyOrg from '@/components/common/manage-business/verify-org';
+import Meta from '../common/seo/meta';
+import VerifyOrg from './verify-org';
+import InfoBusiness from './create';
 
 export const STEP_BUSINESS = {
   /**

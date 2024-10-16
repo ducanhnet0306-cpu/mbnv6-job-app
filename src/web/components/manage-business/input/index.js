@@ -1,8 +1,8 @@
 import React from 'react';
-import { InputArea, InputText } from '../../recruit-ai';
 import { Constant } from '@/resources';
-import UploadLogoBusiness from './upload-logo';
 import SelectOrg from './select-org';
+import { InputArea, InputText } from '@/components/common/recruit-ai';
+import UploadLogoBusiness from './upload-logo';
 import OptionInput from './option';
 import TaxCodeInput from './tax-code';
 

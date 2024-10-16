@@ -13,15 +13,15 @@ import {
 } from './style';
 import { useForm } from 'react-hook-form';
 import { Constant, Resources } from '@/resources';
-import { TITLE_FORM_BUSINESS } from '..';
-import { listInputBusiness } from '../input/data';
-import { Button, ButtonVariant } from '../../form';
-import InputsBusiness from '../input';
 import { MessageWrapper } from '@/components/job-apply/style';
-import { bodyOverflow } from '@/utils/common';
-import { AddPhonVerifiedBusiness } from '../validate-phone';
 import { jobServices } from '@/services';
 import { toast } from 'react-toastify';
+import { Button, ButtonVariant } from '@/components/common/form';
+import { AddPhonVerifiedBusiness } from '../validate-phone';
+import { TITLE_FORM_BUSINESS } from '..';
+import InputsBusiness from '../input';
+import { listInputBusiness } from '../input/data';
+import { bodyOverflow } from '@/utils/common';
 
 const MessageAddPhoneSuccess = () => {
   return (

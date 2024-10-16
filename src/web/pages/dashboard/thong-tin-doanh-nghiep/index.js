@@ -1,4 +1,4 @@
-import ManageInfoBusiness from '@/components/common/manage-business';
+import ManageInfoBusiness from '@/components/manage-business';
 import { Constant } from '@/resources';
 import { commonServices, getApiResp, getCommonConfig } from '@/services';
 

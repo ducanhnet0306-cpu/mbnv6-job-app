@@ -60,8 +60,8 @@ const VerifyComponent = ({
           </VerifyErrorTitle>
           <VerifyErrorContent>
             <ul>
-              {Object.value(data.error).map(err => (
-                <li>{err}</li>
+              {Object.value(data.error).map((err, index) => (
+                <li key={index}>{err}</li>
               ))}
             </ul>
           </VerifyErrorContent>
