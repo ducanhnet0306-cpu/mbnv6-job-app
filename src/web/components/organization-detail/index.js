@@ -28,7 +28,7 @@ import { useAppContext } from '@/context';
 
 const OFFSET = 3;
 
-const OrganizationDetail = ({ data, jobs, categoryConfig }) => {
+const OrganizationDetail = ({ data = {}, jobs, categoryConfig }) => {
   const {
     state: {
       common: { isMobile }

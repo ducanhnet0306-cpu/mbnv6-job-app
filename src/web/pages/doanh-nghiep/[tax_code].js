@@ -16,20 +16,18 @@ const Organization = ({ categoryConfig }) => {
   //-----------------------Effects--------------------
   useEffect(() => {
     const { org_id } = queryString.parse(location.hash);
-    // if (tax_code && org_id) {
-    //   getOrganizationDetail(org_id, tax_code);
-    // }
-    getOrganizationDetail(org_id);
+    getOrganizationDetail(router.query.tax_code);
     getClassifiedsRecruiting(org_id);
   }, []);
+
   //-----------------------Functions--------------------
   const onBack = () => {
     router.back();
   };
 
-  const getOrganizationDetail = async id => {
+  const getOrganizationDetail = async taxCode => {
     const resp = await jobServices.getOrganizationDetail({
-      tax_code: router.query.tax_code
+      tax_code: taxCode
     });
     if (resp.success) {
       setDetail(resp.data);
