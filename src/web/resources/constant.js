@@ -296,17 +296,17 @@ export const Constant = {
     }
   },
   default_category_list: ['category_id', 'subcategory_id', 'property_type'],
-  status_verify_business: {
-    verified: 'verified',
-    waiting: 'waiting_verified'
+  status_business: {
+    field: 'organization_status',
+    status_value: {
+      // Chưa xác thực hoặc vi phạm.
+      reject: 1,
+      // Chờ duyệt
+      waiting: 2,
+      //  Đã duyệt
+      approved: 3
+    }
   },
-  /**
-   * Xác thực doanh nghiệp ở manage listing
-   */
-  classified: {
-    verified_business: 'verified_business'
-  },
-
   organization_types: [
     {
       id: 1,

@@ -109,7 +109,10 @@ export const InputShortListSpecial = props => {
       let list = item.options;
       if (!isEdit) {
         // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
-        if (self?.[Constant.status_verify_business.verified]) {
+        if (
+          self?.[Constant.status_business.field] ==
+          Constant.status_business.status_value.approved
+        ) {
           list = item.options.filter(
             item => item.id === Constant.job_business_type.business.code
           );
@@ -161,7 +164,10 @@ export const InputShortListSpecial = props => {
       /**
        * Doanh nghiệp đang chờ duyệt
        */
-      if (data?.[Constant.status_verify_business.waiting] === true) {
+      if (
+        data?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.waiting
+      ) {
         setWarningBusiness(true);
         return;
       }
@@ -170,7 +176,10 @@ export const InputShortListSpecial = props => {
        * Doanh nghiệp  chưa được xác thực
        */
 
-      if (data?.[Constant.status_verify_business.verified] === false) {
+      if (
+        data?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.reject
+      ) {
         setVerifyBusiness(true);
         return;
       }
@@ -221,7 +230,8 @@ export const InputShortListSpecial = props => {
         })}
       </ListOption>
       {warningBusiness &&
-        self?.[Constant.status_verify_business.waiting] === true && (
+        self?.[Constant.status_business.field] ==
+          Constant.status_business.status_value.waiting && (
           <span className="verified-business">
             *Thông tin doanh nghiệp sẽ được hiển thị tại chi tiết tin sau khi
             được xét duyệt.
