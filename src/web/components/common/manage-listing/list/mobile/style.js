@@ -118,7 +118,7 @@ export const ManageListingListMobileItem = ({
 
   //Kiểm tra xác thực Doanh nghiệp của user
   const isVerifiedBusiness =
-    self?.[Constant.status_business.field] ===
+    self?.[Constant.status_business.field] ==
     Constant.status_business.status_value.approved;
 
   return (
