@@ -25,13 +25,7 @@ import VerifyComponent from './verify';
 import { recruiterServices } from '@/services';
 import VerifySuccessPopup from './verify-success-popup';
 
-const VerifyOrg = ({
-  data,
-  handleEdit,
-  topTitle,
-  isOrGByTaxCode,
-  jobConfig
-}) => {
+const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
   const {
     state: {
       common: { isMobile }
@@ -147,11 +141,9 @@ const VerifyOrg = ({
         <DescriptionWrapper>
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
-            {!isOrGByTaxCode && (
-              <span className="edit" onClick={handleEdit}>
-                Chỉnh sửa
-              </span>
-            )}
+            <span className="edit" onClick={handleEdit}>
+              Chỉnh sửa
+            </span>
           </VerifyTitleWrapper>
 
           <DescriptionInfoWrapper>

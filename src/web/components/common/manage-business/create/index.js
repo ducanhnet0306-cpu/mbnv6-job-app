@@ -64,8 +64,7 @@ const InfoBusiness = ({
   setOrgType,
   orgType,
   data,
-  dispatch,
-  setIsOrGByTaxCode
+  dispatch
 }) => {
   const {
     handleSubmit,
@@ -182,11 +181,8 @@ const InfoBusiness = ({
     const resp = await jobServices.createOrganization(data);
     if (resp.success) {
       toast.success(resp.data.message);
-      // Không được chỉnh sửa
-      setIsOrGByTaxCode(true);
       getInfoOrganization();
     } else {
-      setIsOrGByTaxCode(false);
       toast.success(resp?.error?.message);
     }
   };

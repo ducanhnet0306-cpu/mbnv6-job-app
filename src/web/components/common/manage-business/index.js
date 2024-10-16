@@ -41,8 +41,6 @@ const ManageInfoBusiness = props => {
   const [isEdit, setIsEdit] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [orgType, setOrgType] = useState('');
-  // Chọn DN cũ không cho chỉnh sửa
-  const [isOrGByTaxCode, setIsOrGByTaxCode] = useState(false);
 
   // Kiểm tra số điện thoại của user
   useEffect(() => {
@@ -99,7 +97,6 @@ const ManageInfoBusiness = props => {
                 orgType={orgType}
                 data={data}
                 dispatch={dispatch}
-                setIsOrGByTaxCode={setIsOrGByTaxCode}
               />
             ),
             [STEP_BUSINESS.VERIFY]: (
@@ -107,7 +104,6 @@ const ManageInfoBusiness = props => {
                 data={data}
                 handleEdit={handleEdit}
                 topTitle={topTitle}
-                isOrGByTaxCode={isOrGByTaxCode}
                 jobConfig={jobConfig}
               />
             )
