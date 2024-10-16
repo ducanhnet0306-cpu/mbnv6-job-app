@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import Meta from '../seo/meta';
-import SlickStyle from '@/styles/slick';
 import { AccountNavigator } from '@/components/account/style';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
@@ -116,8 +115,6 @@ const ManageInfoBusiness = props => {
   return (
     <>
       <Meta title="Thông tin doanh nghiệp" />
-
-      <SlickStyle />
 
       <AccountNavigator
         title={topTitle}
