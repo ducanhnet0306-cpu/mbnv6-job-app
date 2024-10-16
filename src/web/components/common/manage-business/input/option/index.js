@@ -77,8 +77,8 @@ const OptionInput = props => {
             return (
               <ItemOption
                 key={option.id}
-                onClick={() => !item.multiple && setCheckbox(option)}
-                multiple={item.multiple}
+                onClick={() => !disable && setCheckbox(option)}
+                disable={disable}
               >
                 <label>
                   <span>{option.name}</span>

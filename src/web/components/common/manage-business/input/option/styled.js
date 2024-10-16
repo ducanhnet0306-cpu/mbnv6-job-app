@@ -33,11 +33,11 @@ export const ItemOption = styled.div`
   &:last-of-type {
     border-bottom: none;
   }
-
+  cursor: pointer;
   ${props =>
-    !props?.multiple &&
+    props?.disable &&
     css`
-      cursor: pointer;
+      cursor: text;
     `}
 `;
 
