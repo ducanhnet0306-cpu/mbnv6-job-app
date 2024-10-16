@@ -17,22 +17,6 @@ const data = {
   logo: '/logo/vieclam.svg'
 };
 
-const dataOrganization = {
-  id: 1,
-  is_org: true,
-  name: 'Happy Meal',
-  address: '455 Trần Hưng Đạo, Quận 1, TP.Hồ Chí Minh',
-  tax_code: '456468715575136',
-  site_url: 'happymeal.com',
-  org_size: 1601,
-  industry_ids: [1713, 1714],
-  about: `Meta Tech is a provider of technology solutions and services blockchain applications to customers around the world.With the motto of professional and creative operation, the company aims to create a dynamic working environment and bring many benefits for employees. Meta Tech is an organization of employees  who make efforts and contribute to the development of the company and then receive worthy rewards as well as attractive remuneration. The company's operating principle is to focus on harnessing the power of blockchain technology and putting effort into in each project towards competitive quality in the field throughout the world market.`,
-  logo: '/logo/vieclam.svg',
-  is_verify: false,
-  verify_display: 'Chưa xác minh thuộc doanh nghiệp',
-  org_type: 1
-};
-
 export const jobServices = {
   checkApplied: p =>
     privateApi(`/job/v1/candidates/check-apply?${queryString.stringify(p)}`),

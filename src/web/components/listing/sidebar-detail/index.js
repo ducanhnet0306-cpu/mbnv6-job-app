@@ -365,9 +365,7 @@ export const SidebarDetail = ({
               </ParameterList>
             </ParameterListWrapper>
           </DetailBlock>
-
           <Divider />
-
           <DetailBlock>
             <h3>Mô tả công việc</h3>
             <JobDescription
@@ -375,7 +373,6 @@ export const SidebarDetail = ({
               ref={detectPhone}
             />
           </DetailBlock>
-
           {detail.job_skills && (
             <>
               <Divider />
@@ -388,7 +385,6 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
-
           {detail.job_benefits && (
             <>
               <Divider />
@@ -401,7 +397,6 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
-
           {detail.images?.length > 0 && (
             <>
               <Divider />
@@ -412,7 +407,6 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
-
           {/* <ButtonWrapper>
             <Button onClick={onLike} mobileSize="medium">
               <img alt="save" src="/icons/favorite.svg" />
@@ -424,16 +418,17 @@ export const SidebarDetail = ({
               <span>Báo vi phạm</span>
             </Button>
           </ButtonWrapper> */}
-
           {/* Báo cáo vi phạm */}
           <ReportViolation
             detail={detail || {}}
             isOnlyContent={true}
             openWithContent={onOpenFormReport}
           />
-
-          {detail.business && (
-            <OrganizationInfo data={detail.business} jobConfig={jobConfig} />
+          {detail.is_verify && (
+            <OrganizationInfo
+              data={detail.organization}
+              jobConfig={jobConfig}
+            />
           )}
         </DetailBodyMain>
 

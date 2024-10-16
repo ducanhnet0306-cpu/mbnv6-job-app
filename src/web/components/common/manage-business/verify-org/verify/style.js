@@ -123,7 +123,7 @@ export const LevelContentItem = styled.div`
   }
 
   .value {
-    border-left: 1px solid #bf1d28;
+    border-left: 1px solid #b1b3b5;
     padding: 12px 20px 16px 12px;
     margin-left: 3px;
     display: flex;

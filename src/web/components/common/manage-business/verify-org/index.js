@@ -46,6 +46,7 @@ const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
     data.industry_ids
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   const handleOpenBenefitPopup = () => {
     setOpenBenefit(true);
@@ -71,6 +72,8 @@ const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
   };
 
   const verifyOrganization = async data => {
+    //Xử lý message error cho các field email cá nhân, email doanh nghiệp, giấy phép kinh doanh
+    //khi call api mà bị trống
     let allowCallApi = true;
     if (data.attachments.length == 0) {
       setErrorMessageUpload('Bạn cần tải lên Giấy phép kinh doanh');
@@ -120,7 +123,7 @@ const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
           <VerifyTitle isHide={true}>{topTitle}</VerifyTitle>
           <InfoContentWrapper>
             <LogoOrg>
-              <Image src={data.logo} layout="fill" alt="logo" />
+              <Image src={data.logo || defaultLogo} layout="fill" alt="logo" />
             </LogoOrg>
             <InfoContent>
               <BadgeWrapper>
@@ -141,9 +144,12 @@ const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
         <DescriptionWrapper>
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
-            <span className="edit" onClick={handleEdit}>
-              Chỉnh sửa
-            </span>
+            {/** Hiện tại chưa có api get status. Khi có sẽ check thêm trường hợp level để hiển thị nút Chỉnh sửa */}
+            {!data.is_from_list && (
+              <span className="edit" onClick={handleEdit}>
+                Chỉnh sửa
+              </span>
+            )}
           </VerifyTitleWrapper>
 
           <DescriptionInfoWrapper>

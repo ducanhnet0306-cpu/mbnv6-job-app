@@ -21,24 +21,49 @@ const PostSidebar = ({
 
   return (
     <PostSidebarWrapper>
-      {detail.business ? (
-        <OrganizationInfo data={detail.business} jobConfig={jobConfig} />
+      {detail.is_verify ? (
+        <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
       ) : (
-        <JobCompanyWrapper>
-          <h4>Thông tin người đăng</h4>
-          <div className="creator">
-            <img className="avatar" alt="avatar" src={userAvatar} />
+        <>
+          {detail.business && !detail.is_outdate ? (
+            <JobCompanyWrapper>
+              <h4>Thông tin doanh nghiệp</h4>
+              <div className="creator">
+                {detail.business.image && (
+                  <img
+                    className="avatar"
+                    alt="avatar"
+                    src={detail.business.image}
+                  />
+                )}
+                <NameWrapper>
+                  <span>{detail.business.name}</span>
+                  {userInfo.loyalty_id > 1 && (
+                    <BadgeLoyal>
+                      <span className="loyal">Khách hàng thân thiết</span>
+                    </BadgeLoyal>
+                  )}
+                </NameWrapper>
+              </div>
+            </JobCompanyWrapper>
+          ) : (
+            <JobCompanyWrapper>
+              <h4>Thông tin người đăng</h4>
+              <div className="creator">
+                <img className="avatar" alt="avatar" src={userAvatar} />
 
-            <NameWrapper>
-              <span>{userInfo.full_name}</span>
-              {userInfo.loyalty_id > 1 && (
-                <BadgeLoyal>
-                  <span className="loyal">Khách hàng thân thiết</span>
-                </BadgeLoyal>
-              )}
-            </NameWrapper>
-          </div>
-        </JobCompanyWrapper>
+                <NameWrapper>
+                  <span>{userInfo.full_name}</span>
+                  {userInfo.loyalty_id > 1 && (
+                    <BadgeLoyal>
+                      <span className="loyal">Khách hàng thân thiết</span>
+                    </BadgeLoyal>
+                  )}
+                </NameWrapper>
+              </div>
+            </JobCompanyWrapper>
+          )}
+        </>
       )}
 
       {/* {detail.seo_meta?.footer && (

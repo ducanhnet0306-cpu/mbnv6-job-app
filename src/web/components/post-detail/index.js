@@ -275,22 +275,46 @@ const PostDetail = ({
           <JobHeaderWrapper>
             <JobHeaderInfo>
               <DetailCompany>
-                {detail.business ? (
+                {detail.is_verify ? (
                   <>
-                    {detail.business.image && (
+                    {detail.organization.logo && (
                       <img
                         className="avatar"
-                        src={detail.business.image}
+                        src={detail.organization.logo}
                         alt="Company"
                         width={48}
                         height={48}
                       />
                     )}
 
-                    <span className="company-name">{detail.business.name}</span>
+                    <span className="company-name">
+                      {detail.organization.name}
+                    </span>
                   </>
                 ) : (
-                  <span className="company-name">Nhà tuyển dụng cá nhân</span>
+                  <>
+                    {detail.business && !detail.is_outdate ? (
+                      <>
+                        {detail.business.image && (
+                          <img
+                            className="avatar"
+                            src={detail.business.image}
+                            alt="Company"
+                            width={48}
+                            height={48}
+                          />
+                        )}
+
+                        <span className="company-name">
+                          {detail.business.name}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="company-name">
+                        Nhà tuyển dụng cá nhân
+                      </span>
+                    )}
+                  </>
                 )}
               </DetailCompany>
 

@@ -47,7 +47,7 @@ const VerifyComponent = ({
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
 
-      {false && (
+      {data.is_rejected && (
         <VerifyErrorWrapper>
           <VerifyErrorTitle>
             <Image
@@ -60,8 +60,9 @@ const VerifyComponent = ({
           </VerifyErrorTitle>
           <VerifyErrorContent>
             <ul>
-              <li>Giấy tờ không hợp lệ.</li>
-              <li>Email không thuộc doanh nghiệp</li>
+              {Object.value(data.error).map(err => (
+                <li>{err}</li>
+              ))}
             </ul>
           </VerifyErrorContent>
         </VerifyErrorWrapper>

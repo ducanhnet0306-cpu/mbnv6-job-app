@@ -137,7 +137,7 @@ export const OrgAddress = styled.div`
 
 export const DescriptionInfoWrapper = styled.div`
   display: flex;
-  gap: 40px;
+  justify-content: space-between;
 
   ${device.down.md`
     display: grid;
@@ -158,10 +158,6 @@ export const DescriptionBlock = styled.div`
     line-height: 24px;
     color: #000000;
   }
-
-  ${device.up.lg`
-    width: 180px;
-  `}
 `;
 
 export const VerifyTitleWrapper = styled.div`
