@@ -157,22 +157,12 @@ const InfoBusiness = ({
 
   const onSubmit = async data => {
     setDisableSubmit(true);
-    if (isEdit) {
-      const resp = await jobServices.updateOrganization(data);
-      if (resp.success) {
-        toast.success(resp.data.message);
-        getInfoOrganization();
-      } else {
-        toast.error(resp?.error?.message);
-      }
+    const resp = await jobServices.createOrganization(data);
+    if (resp.success) {
+      toast.success(resp.data.message);
+      getInfoOrganization();
     } else {
-      const resp = await jobServices.createOrganization(data);
-      if (resp.success) {
-        toast.success(resp.data.message);
-        getInfoOrganization();
-      } else {
-        toast.error(resp?.error?.message);
-      }
+      toast.error(resp?.error?.message);
     }
     setDisableSubmit(false);
   };

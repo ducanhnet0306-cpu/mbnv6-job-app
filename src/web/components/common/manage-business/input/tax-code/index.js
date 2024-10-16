@@ -62,7 +62,7 @@ const TaxCodeInput = props => {
    * Lấy thông tin doanh nghiệp
    */
   const getInfoOrganization = async value => {
-    const resp = await jobServices.getOrganizationByCode({ id: value });
+    const resp = await jobServices.getOrganizationByCode({ tax_code: value });
     if (resp.success) {
       setOrgData(resp.data);
       setError(item.name, { type: 'custom', message: textWarning });
