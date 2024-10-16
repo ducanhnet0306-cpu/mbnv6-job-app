@@ -16,6 +16,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError }) => {
 
   const handleOpenUpload = () => {
     uploadRef.current.click();
+    setError('');
   };
 
   return (
@@ -24,11 +25,11 @@ const UploadFiles = ({ files, setFiles, removeFile, setError }) => {
         {files.length > 0 &&
           files.map(file => (
             <Fragment key={file.id}>
-              {file.status === Constant.upload.image.status.waiting ? (
+              {file.status !== Constant.upload.image.status.success ? (
                 <div className="block-spinner"></div>
               ) : (
                 <FileItemWrapper>
-                  <span className="name">{file.fileName}</span>
+                  <span className="name">{file.title}</span>
                   <Image
                     src="/icons/20/close-icon.svg"
                     alt="remove"

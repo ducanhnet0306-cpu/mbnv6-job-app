@@ -23,6 +23,7 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import VerifyComponent from './verify';
 import { recruiterServices } from '@/services';
+import VerifySuccessPopup from './verify-success-popup';
 
 const VerifyOrg = ({
   data,
@@ -38,7 +39,10 @@ const VerifyOrg = ({
   } = useAppContext();
   const router = useRouter();
   const [openBenefit, setOpenBenefit] = useState(false);
-  const [emailValidData, setEmailValidData] = useState(null);
+  const [requestVerifySuccess, setRequestVerifySuccess] = useState(false);
+  const [personalEmailValidData, setPersonalEmailValidData] = useState(null);
+  const [orgEmailValidData, setOrgEmailValidData] = useState(null);
+  const [errorMessageUpload, setErrorMessageUpload] = useState('');
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -57,13 +61,62 @@ const VerifyOrg = ({
     setOpenBenefit(false);
   };
 
-  const checkEmailValid = async (email, isPersonal) => {
+  const checkEmailValid = async (email, isOrgEmail) => {
     const resp = await recruiterServices.emailValid({
       email: email,
-      is_personal: isPersonal
+      is_org_email: isOrgEmail
     });
 
-    setEmailValidData(resp);
+    if (resp.code == 'error') {
+      if (resp.is_org_email) {
+        setOrgEmailValidData({ code: resp.code, message: resp.message });
+      } else {
+        setPersonalEmailValidData({ code: resp.code, message: resp.message });
+      }
+    }
+  };
+
+  const verifyOrganization = async data => {
+    let allowCallApi = true;
+    if (data.attachments.length == 0) {
+      setErrorMessageUpload('Bạn cần tải lên Giấy phép kinh doanh');
+      allowCallApi = false;
+    }
+
+    if (data.verify_level == 2) {
+      if (!data.email) {
+        setPersonalEmailValidData({
+          code: 'error',
+          message: 'Email không được để trống'
+        });
+        allowCallApi = false;
+      }
+    }
+
+    if (data.verify_level == 3) {
+      if (!data.email) {
+        setPersonalEmailValidData({
+          code: 'error',
+          message: 'Email không được để trống'
+        });
+        allowCallApi = false;
+      }
+
+      if (!data.org_email) {
+        setOrgEmailValidData({
+          code: 'error',
+          message: 'Email không được để trống'
+        });
+        allowCallApi = false;
+      }
+    }
+
+    if (allowCallApi) {
+      const resp = await recruiterServices.postAuditData(data);
+      if (resp.success) {
+        setRequestVerifySuccess(true);
+      }
+    }
   };
 
   return (
@@ -138,13 +191,21 @@ const VerifyOrg = ({
           <VerifyComponent
             data={data}
             checkEmailValid={checkEmailValid}
-            emailValidData={emailValidData}
-            setEmailValidData={setEmailValidData}
+            emailData={personalEmailValidData}
+            setEmailData={setPersonalEmailValidData}
+            orgEmailData={orgEmailValidData}
+            setOrgEmailData={setOrgEmailValidData}
+            verifyOrganization={verifyOrganization}
+            errorMessageUpload={errorMessageUpload}
+            setErrorMessageUpload={setErrorMessageUpload}
           />
         </VerifyWrapper>
       </VerifyOrgWrapper>
 
       {openBenefit && <BenefitPopup onClose={onCloseBenefitPopup} />}
+      {requestVerifySuccess && (
+        <VerifySuccessPopup onClose={() => setRequestVerifySuccess(false)} />
+      )}
     </>
   );
 };

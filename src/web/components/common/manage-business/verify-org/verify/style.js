@@ -2,7 +2,7 @@ import { Input } from '@/components/common/form';
 import styled from 'styled-components';
 import UploadFiles from '../upload-files';
 import { device } from '@/styles/break-points';
-import { useState } from 'react';
+import { useCallback } from 'react';
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
@@ -73,8 +73,9 @@ export const Level = styled.div`
   width: 127px;
   padding: 8px 12px;
   cursor: pointer;
-  border-bottom: ${props =>
-    props.isActive ? '1px solid var(--default)' : 'none'};
+  border-bottom: 1px solid
+    ${props => (props.isActive ? 'var(--default)' : '#ffffff')};
+  transition: all ease-out 0.25s;
 `;
 
 export const LevelWrapper = styled.div`
@@ -122,7 +123,7 @@ export const LevelContentItem = styled.div`
   }
 
   .value {
-    border-left: 1px solid ${props => (props.isError ? '#BF1D28' : '#b1b3b5')};
+    border-left: 1px solid #bf1d28;
     padding: 12px 20px 16px 12px;
     margin-left: 3px;
     display: flex;
@@ -145,6 +146,7 @@ export const LevelContentItem = styled.div`
 
     input {
       max-width: 472px;
+      border: 1px solid ${props => (props.isError ? '#BF1D28' : '#b1b3b5')};
     }
 
     .error {
@@ -161,20 +163,29 @@ export const LevelComponent = ({
   files,
   setFiles,
   checkEmailValid,
-  emailValidData,
-  setEmailValidData
+  emailData = {},
+  setEmailData,
+  errorMessageUpload,
+  setErrorMessageUpload
 }) => {
-  const [errorMessageUpload, setErrorMessageUpload] = useState('');
-
-  const handleChangeEmail = e => {
+  const handleChangeEmail = useCallback(e => {
     setValueInputEmail(e.target.value);
-    setEmailValidData(null);
-  };
+    setEmailData(null);
+  }, []);
 
   const handleRemoveFile = file => {
-    const newFiles = files.filter(f => f.fileName != file.fileName);
+    const newFiles = files.filter(f => f.id != file.id);
 
     setFiles(newFiles);
+  };
+
+  const handleCheckEmailValid = (value, isOrgEmail) => {
+    if (value) {
+      checkEmailValid(value, isOrgEmail);
+    } else {
+      // trả message error
+      setEmailData({ code: 'error', message: 'Email không được để  trống' });
+    }
   };
 
   return (
@@ -205,13 +216,7 @@ export const LevelComponent = ({
       </LevelContentItem>
 
       <LevelContentItem
-        isError={
-          emailValidData &&
-          emailValidData.code == 'error' &&
-          !emailValidData.is_org
-            ? true
-            : false
-        }
+        isError={emailData && emailData?.code == 'error' ? true : false}
       >
         <div className="title">
           <span className="circle"></span>
@@ -221,7 +226,7 @@ export const LevelComponent = ({
         </div>
         <div
           className="value"
-          onBlur={() => checkEmailValid(valueInputEmail, true)}
+          onBlur={() => handleCheckEmailValid(valueInputEmail, false)}
         >
           <Input
             placeholder="Email cá nhân"
@@ -230,11 +235,9 @@ export const LevelComponent = ({
             type="email"
           />
 
-          {emailValidData &&
-            emailValidData?.message &&
-            !emailValidData?.is_org && (
-              <span className="error">{emailValidData.message}</span>
-            )}
+          {emailData && emailData?.message && (
+            <span className="error">{emailData.message}</span>
+          )}
         </div>
       </LevelContentItem>
     </LevelContent>

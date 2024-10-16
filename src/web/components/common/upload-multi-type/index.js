@@ -103,7 +103,6 @@ const UploadMultiType = forwardRef((props, ref) => {
     };
 
     const uploadAWS = async (fileImage, index, filesUpdate) => {
-      console.log('filesUpdate: ', filesUpdate);
       if (fileImage) {
         updateFileStatus(index, Constant.upload.image.status.start);
         const formData = new FormData();
@@ -129,8 +128,7 @@ const UploadMultiType = forwardRef((props, ref) => {
           url: resp.data.url,
           thumb_url: resp.data.thumb_url,
           status: Constant.upload.image.status.success,
-          rotateNumber: 0,
-          fileName: fileName
+          title: fileName
         };
         setFiles([...filesUpdate]);
       } else {
