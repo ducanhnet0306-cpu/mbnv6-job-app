@@ -159,7 +159,9 @@ const InfoBusiness = ({
     setDisableSubmit(true);
     const resp = await jobServices.createOrganization(data);
     if (resp.success) {
-      toast.success(resp.data.message);
+      if (isEdit) {
+        toast.success(resp.data.message);
+      }
       getInfoOrganization();
     } else {
       toast.error(resp?.error?.message);
@@ -170,7 +172,9 @@ const InfoBusiness = ({
   const handleSelectOrganization = async data => {
     const resp = await jobServices.createOrganization(data);
     if (resp.success) {
-      toast.success(resp.data.message);
+      if (isEdit) {
+        toast.success(resp.data.message);
+      }
       getInfoOrganization();
     } else {
       toast.success(resp?.error?.message);
