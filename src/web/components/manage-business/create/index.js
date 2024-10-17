@@ -95,6 +95,7 @@ const InfoBusiness = ({
     Object.entries(data).length > 0 ?? false
   );
   const [disableSubmit, setDisableSubmit] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     bodyOverflow(openAddPhone);
@@ -156,7 +157,7 @@ const InfoBusiness = ({
   };
 
   const onSubmit = async data => {
-    setDisableSubmit(true);
+    setLoading(true);
     const resp = await jobServices.createOrganization(data);
     if (resp.success) {
       if (isEdit) {
@@ -167,7 +168,7 @@ const InfoBusiness = ({
     } else {
       toast.error(resp?.error?.message);
     }
-    setDisableSubmit(false);
+    setLoading(false);
   };
 
   const handleSelectOrganization = async data => {
@@ -238,7 +239,7 @@ const InfoBusiness = ({
                         ))}
                       </ContentListInput>
 
-                      <WrapperButton>
+                      <WrapperButton loading={loading}>
                         <Button
                           variant={ButtonVariant.solidDarker}
                           type="submit"
@@ -246,8 +247,9 @@ const InfoBusiness = ({
                           disabled={
                             disableSubmit || Object.entries(orgData).length > 0
                           }
+                          spinner={loading}
                         >
-                          Cập nhật
+                          {!loading && 'Cập nhật'}
                         </Button>
                       </WrapperButton>
                     </>

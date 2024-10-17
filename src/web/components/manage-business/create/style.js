@@ -140,5 +140,11 @@ export const WrapperButton = styled.div`
   margin-top: 8px;
   > button {
     width: 160px;
+    &::after {
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+    }
   }
 `;
