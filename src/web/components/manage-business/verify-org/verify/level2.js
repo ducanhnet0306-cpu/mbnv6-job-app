@@ -44,14 +44,9 @@ const Level2 = ({
         onClick={() => handleSubmitVerify(personalEmail, files, 2)}
         style={{ width: '160px', marginBottom: '16px', position: 'relative' }}
         disabled={loading}
+        spinner={loading}
       >
-        {loading ? (
-          <Loading>
-            <div className="block-spinner"></div>
-          </Loading>
-        ) : (
-          'Cập nhật'
-        )}
+        {!loading && 'Cập nhật'}
       </Button>
     </LevelWrapper>
   );

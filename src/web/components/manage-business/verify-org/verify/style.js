@@ -2,7 +2,8 @@ import { Input } from '@/components/common/form';
 import styled from 'styled-components';
 import UploadFiles from '../upload-files';
 import { device } from '@/styles/break-points';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
+import { recruiterServices } from '@/services';
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
@@ -87,6 +88,15 @@ export const LevelWrapper = styled.div`
   ${device.down.md`
     margin: 0 12px;
   `}
+
+  > button {
+    &::after {
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+    }
+  }
 `;
 
 export const LevelContent = styled.div`
@@ -154,6 +164,13 @@ export const LevelContentItem = styled.div`
       line-height: 18px;
       color: #bf1d28;
     }
+
+    .re-send {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--default);
+      cursor: pointer;
+    }
   }
 `;
 
@@ -194,10 +211,18 @@ export const LevelComponent = ({
   setErrorMessageUpload,
   data
 }) => {
-  const handleChangeEmail = useCallback(e => {
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      handleCheckEmailValid(valueInputEmail, false);
+    }, 1000);
+
+    return () => clearTimeout(debouncing);
+  }, [valueInputEmail]);
+
+  const handleChangeEmail = e => {
     setValueInputEmail(e.target.value);
     setEmailData(null);
-  }, []);
+  };
 
   const handleRemoveFile = file => {
     const newFiles = files.filter(f => f.id != file.id);
@@ -208,10 +233,11 @@ export const LevelComponent = ({
   const handleCheckEmailValid = (value, isOrgEmail) => {
     if (value) {
       checkEmailValid(value, isOrgEmail);
-    } else {
-      // trả message error
-      setEmailData({ code: 'error', message: 'Email không được để  trống' });
     }
+  };
+
+  const handleReSendEmail = () => {
+    // const resp = recruiterServices.reSendEmail({ email });
   };
 
   const findLicenseStatus = attachmentStatus.find(
@@ -259,10 +285,7 @@ export const LevelComponent = ({
             Nhập email cá nhân <span className="required">*</span>
           </span>
         </div>
-        <div
-          className="value"
-          onBlur={() => handleCheckEmailValid(valueInputEmail, false)}
-        >
+        <div className="value">
           <Input
             placeholder="Email cá nhân"
             value={valueInputEmail}
@@ -273,6 +296,10 @@ export const LevelComponent = ({
           {emailData && emailData?.message && (
             <span className="error">{emailData.message}</span>
           )}
+
+          {/* <div onClick={handleReSendEmail} className="re-send">
+            Gửi lại link xác thực
+          </div> */}
         </div>
       </LevelContentItem>
     </LevelContent>

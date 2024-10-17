@@ -1,5 +1,5 @@
 import { Button, ButtonVariant, Input } from '@/components/common/form';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   LevelComponent,
   LevelContentItem,
@@ -25,6 +25,18 @@ const Level3 = ({
   data,
   loading
 }) => {
+  const [personalEmail, setPersonalEmail] = useState('');
+  const [orgEmail, setOrgEmail] = useState('');
+  const [files, setFiles] = useState([]);
+
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      handleCheckEmailValid(orgEmail, true);
+    }, 1000);
+
+    return () => clearTimeout(debouncing);
+  }, [orgEmail]);
+
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
     const params = {
       verify_level: level,
@@ -36,10 +48,6 @@ const Level3 = ({
     verifyOrganization(params);
   };
 
-  const [personalEmail, setPersonalEmail] = useState('');
-  const [orgEmail, setOrgEmail] = useState('');
-  const [files, setFiles] = useState([]);
-
   const handleChangeOrgEmail = e => {
     setOrgEmail(e.target.value);
     setOrgEmailData(null);
@@ -48,9 +56,6 @@ const Level3 = ({
   const handleCheckEmailValid = (value, isOrgEmail) => {
     if (value) {
       checkEmailValid(value, isOrgEmail);
-    } else {
-      // trả message error
-      setOrgEmailData({ code: 'error', message: 'Email không được để trống' });
     }
   };
   return (
@@ -77,10 +82,7 @@ const Level3 = ({
             Nhập email doanh nghiệp <span className="required">*</span>
           </span>
         </div>
-        <div
-          className="value"
-          onBlur={() => handleCheckEmailValid(orgEmail, true)}
-        >
+        <div className="value">
           <Input
             placeholder="Email doanh nghiệp"
             value={orgEmail}
@@ -99,14 +101,9 @@ const Level3 = ({
         onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
         style={{ width: '160px', marginBottom: '16px' }}
         disabled={loading}
+        spinner={loading}
       >
-        {loading ? (
-          <Loading>
-            <div className="block-spinner"></div>
-          </Loading>
-        ) : (
-          'Cập nhật'
-        )}
+        {!loading && 'Cập nhật'}
       </Button>
     </LevelWrapper>
   );
