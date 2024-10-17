@@ -74,13 +74,12 @@ const ItemOption = styled.div`
 `;
 
 const SelectOrg = props => {
-  const { item, watch, setValue, setOrgData, resetInput } = props;
+  const { item, watch, setValue, resetInput } = props;
 
   const changeBusiness = id => {
     if (resetInput) {
       resetInput();
     }
-    setOrgData({});
     setValue(item.name, id);
   };
 
