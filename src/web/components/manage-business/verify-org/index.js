@@ -25,7 +25,13 @@ import VerifyComponent from './verify';
 import { recruiterServices } from '@/services';
 import VerifySuccessPopup from './verify-success-popup';
 
-const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
+const VerifyOrg = ({
+  data,
+  handleEdit,
+  topTitle,
+  jobConfig,
+  getInfoOrganization
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -62,11 +68,17 @@ const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
       is_org_email: isOrgEmail
     });
 
-    if (resp.code == 'error') {
-      if (resp.is_org_email) {
-        setOrgEmailValidData({ code: resp.code, message: resp.message });
+    if (resp.success && resp.data.code == 'error') {
+      if (resp.data.is_org_email) {
+        setOrgEmailValidData({
+          code: resp.data.code,
+          message: resp.data.message
+        });
       } else {
-        setPersonalEmailValidData({ code: resp.code, message: resp.message });
+        setPersonalEmailValidData({
+          code: resp.data.code,
+          message: resp.data.message
+        });
       }
     }
   };
@@ -112,6 +124,7 @@ const VerifyOrg = ({ data, handleEdit, topTitle, jobConfig }) => {
       const resp = await recruiterServices.postAuditData(data);
       if (resp.success) {
         setRequestVerifySuccess(true);
+        getInfoOrganization();
       }
     }
   };

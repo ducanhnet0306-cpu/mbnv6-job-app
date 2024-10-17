@@ -163,6 +163,7 @@ const InfoBusiness = ({
         toast.success(resp.data.message);
       }
       getInfoOrganization();
+      window.scrollTo(0, 0);
     } else {
       toast.error(resp?.error?.message);
     }

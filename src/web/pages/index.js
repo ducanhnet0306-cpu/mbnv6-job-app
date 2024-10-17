@@ -10,6 +10,7 @@ import {
   getApiResp,
   getCommonConfig,
   jobseekerServices,
+  jobServices,
   recruiterServices,
   seoServices
 } from 'services';
@@ -45,7 +46,8 @@ const Home = props => {
     citiesConfig,
     jobConfig,
     categoryConfig,
-    seo
+    seo,
+    organizations
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
@@ -205,6 +207,7 @@ Home.getInitialProps = async () => {
   const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
     limit: 6
   });
+  const organizationsTask = getApiResp(jobServices.getOrganizations, null);
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
 
@@ -217,7 +220,8 @@ Home.getInitialProps = async () => {
     potentialCandidates,
     recruiters,
     jobConfig,
-    seo
+    seo,
+    organizations
   ] = await Promise.all([
     commonConfigTask,
     filterValuesTask,
@@ -227,7 +231,8 @@ Home.getInitialProps = async () => {
     potentialCandidateTask,
     recruiterTask,
     jobConfigTask,
-    seoTask
+    seoTask,
+    organizationsTask
   ]);
 
   const menuConfig = commonConfig.config;
@@ -246,7 +251,8 @@ Home.getInitialProps = async () => {
     latestJobs,
     potentialCandidates,
     recruiters,
-    seo
+    seo,
+    organizations
   };
 };
 

@@ -1,7 +1,6 @@
 import { Constant } from '@/resources';
 import { mediaServices, uploadAWSService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
-import loadImage from 'blueimp-load-image';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'react-toastify';
@@ -13,8 +12,8 @@ const UploadMultiType = forwardRef((props, ref) => {
     const maxSize = size * 1024 * 1024; // 10MB.
 
     const [updateFor, setUpdateFor] = useState(null);
-    const [fileName, setFileName] = useState('');
     // Sử dụng state key để bắt buộc re-render lại component để chạy onDrop
+    // https://github.com/Shopify/polaris/issues/425
     const [key, setKey] = useState(0);
 
     const onDrop = useCallback((acceptedFile, rejectFile) => {
@@ -27,11 +26,11 @@ const UploadMultiType = forwardRef((props, ref) => {
               {
                 file: reader.result,
                 url: '',
-                status: Constant.upload.image.status.waiting
+                status: Constant.upload.image.status.waiting,
+                title: file.name
               }
             ];
           });
-          setFileName(file.name);
           setKey(prev => prev + 1);
         };
 
@@ -124,11 +123,11 @@ const UploadMultiType = forwardRef((props, ref) => {
       });
       if (resp.success) {
         filesUpdate[index] = {
+          ...filesUpdate[index],
           id: resp.data.id,
           url: resp.data.url,
           thumb_url: resp.data.thumb_url,
-          status: Constant.upload.image.status.success,
-          title: fileName
+          status: Constant.upload.image.status.success
         };
         setFiles([...filesUpdate]);
       } else {
