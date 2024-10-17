@@ -157,6 +157,31 @@ export const LevelContentItem = styled.div`
   }
 `;
 
+export const Loading = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%, -45%);
+  z-index: 10;
+`;
+
+export const BadgeStatus = styled.div`
+  background-color: ${props => props.bgColor};
+  border-radius: 16px;
+  padding: 4px 8px;
+  width: fit-content;
+`;
+
+const attachmentStatus = [
+  { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
+  { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' }
+];
+
+const personalEmailStatus = [
+  { id: 1, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
+  { id: 2, name: 'Đang xác thực', bgColor: '#B7EFC3' }
+];
+
 export const LevelComponent = ({
   valueInputEmail,
   setValueInputEmail,
@@ -166,7 +191,8 @@ export const LevelComponent = ({
   emailData = {},
   setEmailData,
   errorMessageUpload,
-  setErrorMessageUpload
+  setErrorMessageUpload,
+  data
 }) => {
   const handleChangeEmail = useCallback(e => {
     setValueInputEmail(e.target.value);
@@ -188,6 +214,10 @@ export const LevelComponent = ({
     }
   };
 
+  const findLicenseStatus = attachmentStatus.find(
+    a => a.id == data.license_status
+  );
+
   return (
     <LevelContent>
       <LevelContentItem>
@@ -196,6 +226,11 @@ export const LevelComponent = ({
           <span className="content">
             Giấy phép kinh doanh <span className="required">*</span>
           </span>
+          {data.license_status && (
+            <BadgeStatus bgColor={findLicenseStatus.bgColor}>
+              {findLicenseStatus.name}
+            </BadgeStatus>
+          )}
         </div>
         <div className="value">
           <UploadFiles

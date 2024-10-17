@@ -93,7 +93,6 @@ export const InfoContent = styled.div`
   display: flex;
   gap: 4px;
   flex-direction: column;
-  flex: none;
 `;
 
 export const BadgeWrapper = styled.div`

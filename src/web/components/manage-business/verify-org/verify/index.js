@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Level,
   VerifyComponentLevel,
@@ -21,9 +21,18 @@ const VerifyComponent = ({
   setOrgEmailData,
   verifyOrganization,
   errorMessageUpload,
-  setErrorMessageUpload
+  setErrorMessageUpload,
+  loading
 }) => {
   const [tab, setTab] = useState(1);
+
+  useEffect(() => {
+    if (data.org_level == 2) {
+      onClickTab(1);
+    } else if (data.org_level == 3) {
+      onClickTab(2);
+    }
+  }, []);
 
   const onClickTab = value => {
     setErrorMessageUpload('');
@@ -76,6 +85,8 @@ const VerifyComponent = ({
           verifyOrganization={verifyOrganization}
           errorMessageUpload={errorMessageUpload}
           setErrorMessageUpload={setErrorMessageUpload}
+          data={data}
+          loading={loading}
         />
       ) : (
         <Level3
@@ -87,6 +98,8 @@ const VerifyComponent = ({
           verifyOrganization={verifyOrganization}
           errorMessageUpload={errorMessageUpload}
           setErrorMessageUpload={setErrorMessageUpload}
+          data={data}
+          loading={loading}
         />
       )}
     </VerifyComponentWrapper>

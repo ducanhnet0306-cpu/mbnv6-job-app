@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LevelComponent, LevelWrapper } from './style';
+import { LevelComponent, LevelWrapper, Loading } from './style';
 import { Button, ButtonVariant } from '@/components/common/form';
 
 const Level2 = ({
@@ -8,7 +8,9 @@ const Level2 = ({
   setEmailData,
   verifyOrganization,
   errorMessageUpload,
-  setErrorMessageUpload
+  setErrorMessageUpload,
+  data,
+  loading
 }) => {
   const handleSubmitVerify = (email, attachments, level) => {
     const params = {
@@ -34,14 +36,22 @@ const Level2 = ({
         setEmailData={setEmailData}
         errorMessageUpload={errorMessageUpload}
         setErrorMessageUpload={setErrorMessageUpload}
+        data={data}
       />
 
       <Button
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, files, 2)}
-        style={{ width: '160px', marginBottom: '16px' }}
+        style={{ width: '160px', marginBottom: '16px', position: 'relative' }}
+        disabled={loading}
       >
-        Cập nhật
+        {loading ? (
+          <Loading>
+            <div className="block-spinner"></div>
+          </Loading>
+        ) : (
+          'Cập nhật'
+        )}
       </Button>
     </LevelWrapper>
   );

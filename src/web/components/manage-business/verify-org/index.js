@@ -19,11 +19,12 @@ import {
 } from './style';
 import Image from 'next/image';
 import BenefitPopup from './benefit-popup';
-import { useAppContext } from '@/context';
-import { useRouter } from 'next/router';
 import VerifyComponent from './verify';
 import { recruiterServices } from '@/services';
 import VerifySuccessPopup from './verify-success-popup';
+
+const minLevel = 2;
+const maxLevel = 3;
 
 const VerifyOrg = ({
   data,
@@ -32,17 +33,12 @@ const VerifyOrg = ({
   jobConfig,
   getInfoOrganization
 }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-  const router = useRouter();
   const [openBenefit, setOpenBenefit] = useState(false);
   const [requestVerifySuccess, setRequestVerifySuccess] = useState(false);
   const [personalEmailValidData, setPersonalEmailValidData] = useState(null);
   const [orgEmailValidData, setOrgEmailValidData] = useState(null);
   const [errorMessageUpload, setErrorMessageUpload] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -86,13 +82,14 @@ const VerifyOrg = ({
   const verifyOrganization = async data => {
     //Xử lý message error cho các field email cá nhân, email doanh nghiệp, giấy phép kinh doanh
     //khi call api mà bị trống
+    setLoading(true);
     let allowCallApi = true;
     if (data.attachments.length == 0) {
       setErrorMessageUpload('Bạn cần tải lên Giấy phép kinh doanh');
       allowCallApi = false;
     }
 
-    if (data.verify_level == 2) {
+    if (data.verify_level == minLevel) {
       if (!data.email) {
         setPersonalEmailValidData({
           code: 'error',
@@ -102,7 +99,7 @@ const VerifyOrg = ({
       }
     }
 
-    if (data.verify_level == 3) {
+    if (data.verify_level == maxLevel) {
       if (!data.email) {
         setPersonalEmailValidData({
           code: 'error',
@@ -127,6 +124,7 @@ const VerifyOrg = ({
         getInfoOrganization();
       }
     }
+    setLoading(false);
   };
 
   return (
@@ -144,8 +142,10 @@ const VerifyOrg = ({
             </LogoOrg>
             <InfoContent>
               <BadgeWrapper>
-                <Badge isVerify={data.org.is_verify}>
-                  {data.org.verify_display}
+                <Badge isVerify={data.org_level >= minLevel}>
+                  {data.org_level && data.org_level >= minLevel
+                    ? `Tài khoản xác minh: Cấp ${data.org_level}/3`
+                    : 'Chưa xác minh thuộc doanh nghiệp'}
                 </Badge>
                 <Image
                   src="/icons/tooltip-button.svg"
@@ -164,7 +164,7 @@ const VerifyOrg = ({
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
             {/** Hiện tại chưa có api get status. Khi có sẽ check thêm trường hợp level để hiển thị nút Chỉnh sửa */}
-            {!data.org.is_from_list && (
+            {data.org_level >= minLevel && !data.org.is_from_list && (
               <span className="edit" onClick={handleEdit}>
                 Chỉnh sửa
               </span>
@@ -180,7 +180,9 @@ const VerifyOrg = ({
             <DescriptionBlock>
               <span className="title">Website:</span>
               <br />
-              <span className="value">{data.org.site_url}</span>
+              <span className="value">
+                {data.org.site_url ? data.org.site_url : 'Không có'}
+              </span>
             </DescriptionBlock>
             <DescriptionBlock>
               <span className="title">Quy mô:</span>
@@ -215,6 +217,7 @@ const VerifyOrg = ({
             verifyOrganization={verifyOrganization}
             errorMessageUpload={errorMessageUpload}
             setErrorMessageUpload={setErrorMessageUpload}
+            loading={loading}
           />
         </VerifyWrapper>
       </VerifyOrgWrapper>

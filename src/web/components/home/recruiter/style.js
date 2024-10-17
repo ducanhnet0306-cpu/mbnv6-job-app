@@ -72,7 +72,7 @@ const RecruiterItemWrapper = styled.div`
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  width: 170px;
+  width: 169px;
   height: 198px;
   padding: 16px;
   border: 1px solid #ecedef;

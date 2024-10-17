@@ -1,6 +1,17 @@
 import { Button, ButtonVariant, Input } from '@/components/common/form';
 import React, { useState } from 'react';
-import { LevelComponent, LevelContentItem, LevelWrapper } from './style';
+import {
+  LevelComponent,
+  LevelContentItem,
+  LevelWrapper,
+  Loading
+} from './style';
+
+const orgEmailStatus = [
+  { id: 1, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
+  { id: 2, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
+  { id: 3, name: 'Đã được duyệt', bgColor: '#B7EFC3' }
+];
 
 const Level3 = ({
   checkEmailValid,
@@ -10,7 +21,9 @@ const Level3 = ({
   setOrgEmailData,
   verifyOrganization,
   errorMessageUpload,
-  setErrorMessageUpload
+  setErrorMessageUpload,
+  data,
+  loading
 }) => {
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
     const params = {
@@ -52,6 +65,7 @@ const Level3 = ({
         setEmailData={setEmailData}
         errorMessageUpload={errorMessageUpload}
         setErrorMessageUpload={setErrorMessageUpload}
+        data={data}
       />
 
       <LevelContentItem
@@ -84,8 +98,15 @@ const Level3 = ({
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
         style={{ width: '160px', marginBottom: '16px' }}
+        disabled={loading}
       >
-        Cập nhật
+        {loading ? (
+          <Loading>
+            <div className="block-spinner"></div>
+          </Loading>
+        ) : (
+          'Cập nhật'
+        )}
       </Button>
     </LevelWrapper>
   );
