@@ -128,6 +128,10 @@ export const InputShortListSpecial = props => {
         ...prevState,
         job_business_type: item.options[0].id
       }));
+
+      if (actionSaveLocalStore) {
+        actionSaveLocalStore();
+      }
     }
   }, [options, record]);
 
@@ -208,7 +212,7 @@ export const InputShortListSpecial = props => {
     <ShortListWrapper>
       {item?.label && (
         <div className="label">
-          {item.label} {item.is_required && <span> * </span>}{' '}
+          {item.label} {item.is_required && <span> * </span>}
         </div>
       )}
 
