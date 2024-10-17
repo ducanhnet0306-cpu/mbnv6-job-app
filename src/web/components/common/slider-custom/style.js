@@ -1,11 +1,12 @@
 import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
 const disableBorder = 'rgba(218, 220, 223, 1)';
 
 export const SliderContainer = styled.div`
+  position: relative;
   display: flex;
-  flex-direction: column;
   gap: 16px;
   background-color: #fff;
   border-radius: 16px;
@@ -17,98 +18,64 @@ export const SliderContainer = styled.div`
 
   .slick-track {
     display: flex;
-    gap: 16px;
+    gap: 24px;
+
+    ${device.down.md`
+      gap: 16px;
+    `}
 
     &::before,
     &::after {
       display: none;
     }
   }
-
-  .slick-dots {
-    height: fit-content;
-    bottom: -46px;
-    gap: 16px;
-    align-items: center;
-
-    li {
-      margin: 0;
-    }
-  }
-
-  .custom-dot-class li div {
-    width: 100%;
-    height: 100%;
-    position: relative;
-  }
-  .dot-image,
-  .dot-image-active {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    transition: opacity 0.3s ease;
-  }
-
-  .dot-image-active {
-    opacity: 0;
-  }
-  .custom-dot-class li.slick-active .dot-image {
-    opacity: 0;
-  }
-  .custom-dot-class li.slick-active .dot-image-active {
-    opacity: 1;
-  }
 `;
 
 const ShapeCircle = styled.div`
-  width: 24px;
-  height: 24px;
-  border: 1px solid rgba(8, 74, 185, 1);
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   cursor: pointer;
 `;
 
-const IconLeft = props =>
-  `${Resources.icon.staticUrl}/icons/${
-    props.disable ? 'arrow-left-dot-disable' : 'arrow-left-dot'
-  }.svg`;
+const IconLeft = props => `${Resources.icon.staticUrl}/icons/32/arrow-left.svg`;
 
 export const ArrowLeft = styled(ShapeCircle)`
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: -44px;
+  transform: translate(0, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
   background-image: url(${props => IconLeft(props)});
   background-position: center;
   background-repeat: no-repeat;
+  flex: none;
   ${props =>
     props.disable &&
     css`
       cursor: not-allowed;
-      border: 1px solid ${disableBorder};
     `}
 `;
 
 const IconRight = props =>
-  `${Resources.icon.staticUrl}/icons/${
-    props.disable ? 'arrow-right-dot-disable' : 'arrow-right-dot'
-  }.svg`;
+  `${Resources.icon.staticUrl}/icons/32/arrow-right.svg`;
 
 export const ArrowLRight = styled(ShapeCircle)`
-  position: relative;
+  position: absolute;
+  top: 50%;
+  right: -44px;
+  transform: translate(0, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
   background-image: url(${props => IconRight(props)});
   background-position: center;
   background-repeat: no-repeat;
+  flex: none;
   ${props =>
     props.disable &&
     css`
       cursor: not-allowed;
-      border: 1px solid ${disableBorder};
     `}
 `;

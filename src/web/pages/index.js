@@ -207,7 +207,10 @@ Home.getInitialProps = async () => {
   const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
     limit: 6
   });
-  const organizationsTask = getApiResp(jobServices.getOrganizations, null);
+  const organizationsTask = getApiResp(jobServices.getOrganizations, {
+    offset: 0,
+    limit: 6
+  });
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
 

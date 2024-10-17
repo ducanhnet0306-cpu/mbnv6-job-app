@@ -47,9 +47,9 @@ const VerifyOrg = ({
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
-  const org_size = getJobConfigValue('org_sizes', data.org_size);
+  const org_size = getJobConfigValue('org_sizes', data.org.org_size);
   const industry =
-    data.industry_ids
+    data.org.industry_ids
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
@@ -136,11 +136,17 @@ const VerifyOrg = ({
           <VerifyTitle isHide={true}>{topTitle}</VerifyTitle>
           <InfoContentWrapper>
             <LogoOrg>
-              <Image src={data.logo || defaultLogo} layout="fill" alt="logo" />
+              <Image
+                src={data.org.logo || defaultLogo}
+                layout="fill"
+                alt="logo"
+              />
             </LogoOrg>
             <InfoContent>
               <BadgeWrapper>
-                <Badge isVerify={data.is_verify}>{data.verify_display}</Badge>
+                <Badge isVerify={data.org.is_verify}>
+                  {data.org.verify_display}
+                </Badge>
                 <Image
                   src="/icons/tooltip-button.svg"
                   width={20}
@@ -148,8 +154,8 @@ const VerifyOrg = ({
                   alt="more info"
                 />
               </BadgeWrapper>
-              <OrgName>{data.name}</OrgName>
-              <OrgAddress>{data.address}</OrgAddress>
+              <OrgName>{data.org.name}</OrgName>
+              <OrgAddress>{data.org.address}</OrgAddress>
             </InfoContent>
           </InfoContentWrapper>
         </InfoWrapper>
@@ -158,7 +164,7 @@ const VerifyOrg = ({
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
             {/** Hiện tại chưa có api get status. Khi có sẽ check thêm trường hợp level để hiển thị nút Chỉnh sửa */}
-            {!data.is_from_list && (
+            {!data.org.is_from_list && (
               <span className="edit" onClick={handleEdit}>
                 Chỉnh sửa
               </span>
@@ -169,12 +175,12 @@ const VerifyOrg = ({
             <DescriptionBlock>
               <span className="title">Mã số thuế:</span>
               <br />
-              <span className="value">{data.tax_code}</span>
+              <span className="value">{data.org.tax_code}</span>
             </DescriptionBlock>
             <DescriptionBlock>
               <span className="title">Website:</span>
               <br />
-              <span className="value">{data.site_url}</span>
+              <span className="value">{data.org.site_url}</span>
             </DescriptionBlock>
             <DescriptionBlock>
               <span className="title">Quy mô:</span>
@@ -188,7 +194,7 @@ const VerifyOrg = ({
             </DescriptionBlock>
           </DescriptionInfoWrapper>
 
-          <Description>{data.about}</Description>
+          <Description>{data.org.about}</Description>
         </DescriptionWrapper>
 
         <VerifyWrapper>

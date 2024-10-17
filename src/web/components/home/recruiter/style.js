@@ -25,7 +25,7 @@ export const RecruiterWrapper = styled.div`
 `;
 
 export const RecrutierListWrapper = styled.div`
-  margin: ${props => (props.isPagination ? '40px 0 88px 0' : '40px 0')};
+  margin: 40px 0;
   display: flex;
   flex-direction: column;
   gap: 24px;

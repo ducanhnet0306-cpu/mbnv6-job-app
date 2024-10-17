@@ -39,7 +39,7 @@ const VerifyComponent = ({
           <Level isActive={tab === 1} onClick={() => onClickTab(1)}>
             Xác minh cấp 2
           </Level>
-          {data.org_type == 1 && (
+          {data.org.org_type == 1 && (
             <Level isActive={tab === 2} onClick={() => onClickTab(2)}>
               Xác minh cấp 3
             </Level>
@@ -47,7 +47,7 @@ const VerifyComponent = ({
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
 
-      {data.is_rejected && (
+      {data.org.is_rejected && (
         <VerifyErrorWrapper>
           <VerifyErrorTitle>
             <Image
@@ -60,7 +60,7 @@ const VerifyComponent = ({
           </VerifyErrorTitle>
           <VerifyErrorContent>
             <ul>
-              {Object.value(data.error).map((err, index) => (
+              {Object.value(data.org.error).map((err, index) => (
                 <li key={index}>{err}</li>
               ))}
             </ul>
