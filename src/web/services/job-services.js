@@ -1,22 +1,6 @@
 import queryString from 'query-string';
 import { method, privateApi } from './api';
 
-const data = {
-  id: 1,
-  tax_code: 123456789,
-  site_url: 'https://winmart.vn',
-  industry_ids: [1713, 1714, 1715],
-  org_size: 1601,
-  org_type: 1,
-  org_level: 3,
-  about:
-    'Fullerton Health Fullerton Health is a leading vertically integrated healthcare platform in the Asia Pacific region. Founded in Singapore in 2010, today we own and operate an extensive network of healthcare facilities across 9 markets and partner with established and reputable healthcare providers in the region. We harness these resources to provide affordable and accessible care for all in Asia Pacific.',
-  name: 'Công ty TNHH Sinfonia Microtec (Việt Nam)',
-  address: '1058 Nguyễn Văn Linh, Khu Phố 1, Phường Tân Phong, Quận 7',
-  jobs: 3,
-  logo: '/logo/vieclam.svg'
-};
-
 export const jobServices = {
   checkApplied: p =>
     privateApi(`/job/v1/candidates/check-apply?${queryString.stringify(p)}`),
@@ -39,7 +23,8 @@ export const jobServices = {
     privateApi(`/job/v1/organizations/detail?${queryString.stringify(p)}`),
   getOrganization: () => privateApi(`/job/v1/recruiters/org-audit/detail`),
   getOrganizationDetail: p => {
-    // privateApi(`/job/v1/organizations/detail?${queryString.stringify(p)}`)
-    return new Promise(resolve => resolve({ success: true, data: data }));
-  }
+    privateApi(`/job/v1/organizations/detail?${queryString.stringify(p)}`);
+  },
+  getOrganizations: p =>
+    privateApi(`/job/v1/organizations/outstanding?${queryString.stringify(p)}`)
 };
