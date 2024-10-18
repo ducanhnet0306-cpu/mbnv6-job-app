@@ -50,6 +50,7 @@ const TaxCodeInput = props => {
   useEffect(() => {
     if (watch(item.name) === '') {
       setOrgData({});
+      setTaxCodeValue('');
     }
   }, [watch(item.name)]);
 
@@ -70,6 +71,7 @@ const TaxCodeInput = props => {
       setOrgData(resp.data);
       setError(item.name, { type: 'custom', message: textWarning });
     } else {
+      setOrgData({});
       clearErrors(item.name);
     }
   };
