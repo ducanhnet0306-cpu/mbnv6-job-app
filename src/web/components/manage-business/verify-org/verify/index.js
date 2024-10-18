@@ -41,6 +41,19 @@ const VerifyComponent = ({
   const [orgEmail, setOrgEmail] = useState('');
 
   useEffect(() => {
+    if (data.attachments?.length > 0) {
+      data.attachments.forEach(file => {
+        setFiles(prev => {
+          return [
+            ...prev,
+            { ...file, status: Constant.upload.image.status.success }
+          ];
+        });
+      });
+    }
+  }, []);
+
+  useEffect(() => {
     if (data.org_level == 2) {
       onClickTab(1);
     } else if (data.org_level == 3) {
@@ -49,11 +62,11 @@ const VerifyComponent = ({
   }, []);
 
   useEffect(() => {
-    if (data.email.value) {
+    if (data.email?.value) {
       setPersonalEmail(data.email.value);
     }
 
-    if (data.org_email.value) {
+    if (data.org_email?.value) {
       setOrgEmail(data.org_email.value);
     }
   }, []);
@@ -83,7 +96,7 @@ const VerifyComponent = ({
           <Level isActive={tab === 1} onClick={() => onClickTab(1)}>
             Xác minh cấp 2
           </Level>
-          {data.org.org_type == 1 && (
+          {data.org?.org_type == 1 && (
             <Level isActive={tab === 2} onClick={() => onClickTab(2)}>
               Xác minh cấp 3
             </Level>
@@ -91,7 +104,7 @@ const VerifyComponent = ({
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
 
-      {data.audit_error.length > 0 && (
+      {data.audit_error?.length > 0 && (
         <VerifyErrorWrapper>
           <VerifyErrorTitle>
             <Image
@@ -104,7 +117,7 @@ const VerifyComponent = ({
           </VerifyErrorTitle>
           <VerifyErrorContent>
             <ul>
-              {data.audit_error.map((value, index) => (
+              {data.audit_error?.map((value, index) => (
                 <li key={index}>{value}</li>
               ))}
             </ul>

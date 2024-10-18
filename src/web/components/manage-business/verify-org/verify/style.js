@@ -202,27 +202,14 @@ export const LevelComponent = ({
   setEmailData,
   errorMessageUpload,
   setErrorMessageUpload,
-  data,
+  data = {},
   status,
   handleReSendEmail
 }) => {
   useEffect(() => {
-    if (data.attachments.length > 0) {
-      data.attachments.forEach(file => {
-        setFiles(prev => {
-          return [
-            ...prev,
-            { ...file, status: Constant.upload.image.status.success }
-          ];
-        });
-      });
-    }
-  }, []);
-
-  useEffect(() => {
     if (
       data.email &&
-      JSON.stringify(data.email.value) !== JSON.stringify(valueInputEmail)
+      JSON.stringify(data.email?.value) !== JSON.stringify(valueInputEmail)
     ) {
       const debouncing = setTimeout(() => {
         handleCheckEmailValid(valueInputEmail, false);
@@ -312,7 +299,7 @@ export const LevelComponent = ({
           )}
 
           {data.email &&
-            JSON.stringify(data.email.value) ===
+            JSON.stringify(data.email?.value) ===
               JSON.stringify(valueInputEmail) && (
               <div
                 onClick={() =>

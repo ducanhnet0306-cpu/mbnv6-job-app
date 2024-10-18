@@ -9,7 +9,7 @@ const Level2 = ({
   verifyOrganization,
   errorMessageUpload,
   setErrorMessageUpload,
-  data,
+  data = {},
   loading,
   status,
   files,

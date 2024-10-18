@@ -106,8 +106,8 @@ const Home = props => {
 
       <Recruiter
         title="Doanh nghiệp đang tuyển"
-        items={recruiters?.items || []}
-        total={recruiters?.total}
+        items={organizations?.data || []}
+        total={organizations?.total}
       />
 
       <SpecialJob
