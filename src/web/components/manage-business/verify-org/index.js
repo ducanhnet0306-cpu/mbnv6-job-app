@@ -135,7 +135,8 @@ const VerifyOrg = ({
    */
   const canEdit = () =>
     data.org?.is_rejected ||
-    (data.attachments?.length <= 0 && !data.org?.is_from_list);
+    ((data.attachments?.length <= 0 || !data.attachments) &&
+      !data.org?.is_from_list);
 
   return (
     <>
