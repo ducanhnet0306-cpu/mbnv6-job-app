@@ -10,7 +10,7 @@ import {
   getApiResp,
   getCommonConfig,
   jobseekerServices,
-  jobServices,
+  orgServices,
   recruiterServices,
   seoServices
 } from 'services';
@@ -207,7 +207,7 @@ Home.getInitialProps = async () => {
   const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
     limit: 6
   });
-  const organizationsTask = getApiResp(jobServices.getOrganizations, {
+  const organizationsTask = getApiResp(orgServices.getOrganizations, {
     offset: 0,
     limit: 6
   });

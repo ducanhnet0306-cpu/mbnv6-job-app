@@ -14,7 +14,7 @@ import {
 import { commonValidations } from '@/utils/validation';
 import { Controller } from 'react-hook-form';
 import { Resources } from '@/resources';
-import { jobServices } from '@/services';
+import { orgServices } from '@/services';
 
 const textWarning =
   'Doanh nghiệp bạn tạo đang có sẵn. Vui lòng chọn doanh nghiệp để tiếp tục';
@@ -65,7 +65,7 @@ const TaxCodeInput = props => {
   const getInfoOrganization = async value => {
     if (value === taxCodeValue) return;
     setTaxCodeValue(value);
-    const resp = await jobServices.getOrganizationByCode({ tax_code: value });
+    const resp = await orgServices.getOrganizationByCode({ tax_code: value });
     if (resp.success) {
       setOrgData(resp.data);
       setError(item.name, { type: 'custom', message: textWarning });

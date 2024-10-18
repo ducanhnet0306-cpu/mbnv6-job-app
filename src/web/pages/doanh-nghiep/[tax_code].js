@@ -2,7 +2,8 @@ import { AccountNavigator } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import OrganizationDetail from '@/components/organization-detail';
 import { Constant } from '@/resources';
-import { classifiedServices, getCommonConfig, jobServices } from '@/services';
+import { classifiedServices, getCommonConfig, orgServices } from '@/services';
+
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
@@ -26,7 +27,7 @@ const Organization = ({ categoryConfig }) => {
   };
 
   const getOrganizationDetail = async taxCode => {
-    const resp = await jobServices.getOrganizationDetail({
+    const resp = await orgServices.getOrganizationDetail({
       tax_code: taxCode
     });
     if (resp.success) {
