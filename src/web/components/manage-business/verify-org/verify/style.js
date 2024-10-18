@@ -2,8 +2,9 @@ import { Input } from '@/components/common/form';
 import styled from 'styled-components';
 import UploadFiles from '../upload-files';
 import { device } from '@/styles/break-points';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { recruiterServices } from '@/services';
+import { Constant } from '@/resources';
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
@@ -187,17 +188,9 @@ export const BadgeStatus = styled.div`
   border-radius: 16px;
   padding: 4px 8px;
   width: fit-content;
+  font-size: 12px;
+  line-height: 18px;
 `;
-
-const attachmentStatus = [
-  { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
-  { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' }
-];
-
-const personalEmailStatus = [
-  { id: 1, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-  { id: 2, name: 'Đang xác thực', bgColor: '#B7EFC3' }
-];
 
 export const LevelComponent = ({
   valueInputEmail,
@@ -209,14 +202,34 @@ export const LevelComponent = ({
   setEmailData,
   errorMessageUpload,
   setErrorMessageUpload,
-  data
+  data,
+  status,
+  handleReSendEmail
 }) => {
   useEffect(() => {
-    const debouncing = setTimeout(() => {
-      handleCheckEmailValid(valueInputEmail, false);
-    }, 1000);
+    if (data.attachments.length > 0) {
+      data.attachments.forEach(file => {
+        setFiles(prev => {
+          return [
+            ...prev,
+            { ...file, status: Constant.upload.image.status.success }
+          ];
+        });
+      });
+    }
+  }, []);
 
-    return () => clearTimeout(debouncing);
+  useEffect(() => {
+    if (
+      data.email &&
+      JSON.stringify(data.email.value) !== JSON.stringify(valueInputEmail)
+    ) {
+      const debouncing = setTimeout(() => {
+        handleCheckEmailValid(valueInputEmail, false);
+      }, 1000);
+
+      return () => clearTimeout(debouncing);
+    }
   }, [valueInputEmail]);
 
   const handleChangeEmail = e => {
@@ -236,13 +249,9 @@ export const LevelComponent = ({
     }
   };
 
-  const handleReSendEmail = () => {
-    // const resp = recruiterServices.reSendEmail({ email });
-  };
+  const findLicenseStatus = status.find(a => a.id == data.license_status);
 
-  const findLicenseStatus = attachmentStatus.find(
-    a => a.id == data.license_status
-  );
+  const personalEmailStatus = status.find(e => e.id == data.email_status);
 
   return (
     <LevelContent>
@@ -284,6 +293,11 @@ export const LevelComponent = ({
           <span className="content">
             Nhập email cá nhân <span className="required">*</span>
           </span>
+          {data.email_status && (
+            <BadgeStatus bgColor={personalEmailStatus.bgColor}>
+              {personalEmailStatus.name}
+            </BadgeStatus>
+          )}
         </div>
         <div className="value">
           <Input
@@ -297,9 +311,18 @@ export const LevelComponent = ({
             <span className="error">{emailData.message}</span>
           )}
 
-          {/* <div onClick={handleReSendEmail} className="re-send">
-            Gửi lại link xác thực
-          </div> */}
+          {data.email &&
+            JSON.stringify(data.email.value) ===
+              JSON.stringify(valueInputEmail) && (
+              <div
+                onClick={() =>
+                  handleReSendEmail(data.email.value, data.email.key)
+                }
+                className="re-send"
+              >
+                Gửi lại link xác thực
+              </div>
+            )}
         </div>
       </LevelContentItem>
     </LevelContent>

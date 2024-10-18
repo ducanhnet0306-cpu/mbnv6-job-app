@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LevelComponent, LevelWrapper, Loading } from './style';
 import { Button, ButtonVariant } from '@/components/common/form';
 
@@ -10,7 +10,13 @@ const Level2 = ({
   errorMessageUpload,
   setErrorMessageUpload,
   data,
-  loading
+  loading,
+  status,
+  files,
+  setFiles,
+  personalEmail,
+  setPersonalEmail,
+  handleReSendEmail
 }) => {
   const handleSubmitVerify = (email, attachments, level) => {
     const params = {
@@ -22,8 +28,6 @@ const Level2 = ({
     verifyOrganization(params);
   };
 
-  const [personalEmail, setPersonalEmail] = useState('');
-  const [files, setFiles] = useState([]);
   return (
     <LevelWrapper>
       <LevelComponent
@@ -37,6 +41,8 @@ const Level2 = ({
         errorMessageUpload={errorMessageUpload}
         setErrorMessageUpload={setErrorMessageUpload}
         data={data}
+        status={status}
+        handleReSendEmail={handleReSendEmail}
       />
 
       <Button

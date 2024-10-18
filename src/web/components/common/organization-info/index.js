@@ -42,7 +42,7 @@ const OrganizationInfo = ({ data, jobConfig }) => {
           <span
             className="link"
             onClick={() =>
-              window.open(`/doanh-nghiep/${data.tax_code}#org_id=${data.id}`)
+              window.open(`/doanh-nghiep/${data.tax_code}?org_id=${data.id}`)
             }
           >
             <span>Xem công ty</span>

@@ -1,17 +1,11 @@
 import { Button, ButtonVariant, Input } from '@/components/common/form';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
+  BadgeStatus,
   LevelComponent,
   LevelContentItem,
-  LevelWrapper,
-  Loading
+  LevelWrapper
 } from './style';
-
-const orgEmailStatus = [
-  { id: 1, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-  { id: 2, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
-  { id: 3, name: 'Đã được duyệt', bgColor: '#B7EFC3' }
-];
 
 const Level3 = ({
   checkEmailValid,
@@ -23,18 +17,27 @@ const Level3 = ({
   errorMessageUpload,
   setErrorMessageUpload,
   data,
-  loading
+  loading,
+  status,
+  files,
+  setFiles,
+  personalEmail,
+  setPersonalEmail,
+  orgEmail,
+  setOrgEmail,
+  handleReSendEmail
 }) => {
-  const [personalEmail, setPersonalEmail] = useState('');
-  const [orgEmail, setOrgEmail] = useState('');
-  const [files, setFiles] = useState([]);
-
   useEffect(() => {
-    const debouncing = setTimeout(() => {
-      handleCheckEmailValid(orgEmail, true);
-    }, 1000);
+    if (
+      data.org_email &&
+      JSON.stringify(data.org_email.value) !== JSON.stringify(orgEmail)
+    ) {
+      const debouncing = setTimeout(() => {
+        handleCheckEmailValid(orgEmail, false);
+      }, 1000);
 
-    return () => clearTimeout(debouncing);
+      return () => clearTimeout(debouncing);
+    }
   }, [orgEmail]);
 
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
@@ -58,6 +61,9 @@ const Level3 = ({
       checkEmailValid(value, isOrgEmail);
     }
   };
+
+  const findOrgEmailStatus = status.find(o => o.id == data.org_email_status);
+
   return (
     <LevelWrapper>
       <LevelComponent
@@ -71,6 +77,8 @@ const Level3 = ({
         errorMessageUpload={errorMessageUpload}
         setErrorMessageUpload={setErrorMessageUpload}
         data={data}
+        status={status}
+        handleReSendEmail={handleReSendEmail}
       />
 
       <LevelContentItem
@@ -81,6 +89,11 @@ const Level3 = ({
           <span className="content">
             Nhập email doanh nghiệp <span className="required">*</span>
           </span>
+          {data.org_email_status && (
+            <BadgeStatus bgColor={findOrgEmailStatus.bgColor}>
+              {findOrgEmailStatus.name}
+            </BadgeStatus>
+          )}
         </div>
         <div className="value">
           <Input
@@ -93,6 +106,19 @@ const Level3 = ({
           {orgEmailData && orgEmailData?.message && (
             <span className="error">{orgEmailData.message}</span>
           )}
+
+          {data.org_email &&
+            JSON.stringify(data.org_email.value) ===
+              JSON.stringify(orgEmail) && (
+              <div
+                onClick={() =>
+                  handleReSendEmail(data.org_email.value, data.org_email.key)
+                }
+                className="re-send"
+              >
+                Gửi lại link xác thực
+              </div>
+            )}
         </div>
       </LevelContentItem>
 

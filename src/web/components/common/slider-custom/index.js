@@ -60,7 +60,7 @@ const SliderCustom = ({
             console.log('next', next);
             setIndex(next);
 
-            if (next == data.length - slidesToScrollMobile) {
+            if (next >= data.length - slidesToScrollMobile) {
               appendData();
             }
           }

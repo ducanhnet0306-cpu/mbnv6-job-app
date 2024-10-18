@@ -24,7 +24,7 @@ const VerifyEmail = () => {
     }
   };
 
-  return <div></div>;
+  return <div className="block-spinner"></div>;
 };
 
 VerifyEmail.config = {

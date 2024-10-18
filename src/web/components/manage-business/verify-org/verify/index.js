@@ -11,6 +11,17 @@ import {
 import Level2 from './level2';
 import Level3 from './level3';
 import Image from 'next/image';
+import { Constant } from '@/resources';
+import { recruiterServices } from '@/services';
+import { toast } from 'react-toastify';
+
+const status = [
+  { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
+  { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
+  { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
+  { id: 5, name: 'Đang xác thực', bgColor: '#B7EFC3' },
+  { id: 4, name: '', bgColor: '#FFFFFF' }
+];
 
 const VerifyComponent = ({
   data = {},
@@ -25,6 +36,9 @@ const VerifyComponent = ({
   loading
 }) => {
   const [tab, setTab] = useState(1);
+  const [files, setFiles] = useState([]);
+  const [personalEmail, setPersonalEmail] = useState('');
+  const [orgEmail, setOrgEmail] = useState('');
 
   useEffect(() => {
     if (data.org_level == 2) {
@@ -34,11 +48,32 @@ const VerifyComponent = ({
     }
   }, []);
 
+  useEffect(() => {
+    if (data.email.value) {
+      setPersonalEmail(data.email.value);
+    }
+
+    if (data.org_email.value) {
+      setOrgEmail(data.org_email.value);
+    }
+  }, []);
+
   const onClickTab = value => {
     setErrorMessageUpload('');
     setTab(value);
     setEmailData(null);
     setOrgEmailData(null);
+  };
+
+  const handleReSendEmail = async (email, key) => {
+    if (email && key) {
+      const params = [{ email: email, key: key }];
+      const resp = await recruiterServices.reSendEmail({ emails: params });
+
+      if (resp.success) {
+        toast.success(resp.data.message);
+      }
+    }
   };
 
   return (
@@ -56,7 +91,7 @@ const VerifyComponent = ({
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
 
-      {data.org.is_rejected && (
+      {data.audit_error.length > 0 && (
         <VerifyErrorWrapper>
           <VerifyErrorTitle>
             <Image
@@ -69,8 +104,8 @@ const VerifyComponent = ({
           </VerifyErrorTitle>
           <VerifyErrorContent>
             <ul>
-              {Object.entries(data.org.error.org).map(([key, value]) => (
-                <li key={key}>{value}</li>
+              {data.audit_error.map((value, index) => (
+                <li key={index}>{value}</li>
               ))}
             </ul>
           </VerifyErrorContent>
@@ -87,6 +122,12 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
+          status={status}
+          files={files}
+          setFiles={setFiles}
+          personalEmail={personalEmail}
+          setPersonalEmail={setPersonalEmail}
+          handleReSendEmail={handleReSendEmail}
         />
       ) : (
         <Level3
@@ -100,6 +141,14 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
+          status={status}
+          files={files}
+          setFiles={setFiles}
+          personalEmail={personalEmail}
+          setPersonalEmail={setPersonalEmail}
+          orgEmail={orgEmail}
+          setOrgEmail={setOrgEmail}
+          handleReSendEmail={handleReSendEmail}
         />
       )}
     </VerifyComponentWrapper>

@@ -2,45 +2,21 @@ import { AccountNavigator } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import OrganizationDetail from '@/components/organization-detail';
 import { Constant } from '@/resources';
-import { classifiedServices, getCommonConfig, jobServices } from '@/services';
+import {
+  classifiedServices,
+  getApiResp,
+  getCommonConfig,
+  jobServices
+} from '@/services';
 import { useRouter } from 'next/router';
-import queryString from 'query-string';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
-const Organization = ({ categoryConfig }) => {
+const Organization = ({ categoryConfig, detail, jobs }) => {
   const router = useRouter();
-
-  const [detail, setDetail] = useState(null);
-  const [jobs, setJobs] = useState([]);
-
-  //-----------------------Effects--------------------
-  useEffect(() => {
-    const { org_id } = queryString.parse(location.hash);
-    getOrganizationDetail(router.query.tax_code);
-    getClassifiedsRecruiting(org_id);
-  }, []);
 
   //-----------------------Functions--------------------
   const onBack = () => {
     router.back();
-  };
-
-  const getOrganizationDetail = async taxCode => {
-    const resp = await jobServices.getOrganizationDetail({
-      tax_code: taxCode
-    });
-    if (resp.success) {
-      setDetail(resp.data);
-    }
-  };
-
-  const getClassifiedsRecruiting = async id => {
-    const resp = await classifiedServices.getClassifiedsRecruiting({
-      org_id: id
-    });
-    if (resp.success) {
-      setJobs(resp.data);
-    }
   };
 
   return (
@@ -87,12 +63,27 @@ Organization.config = {
   isBgr: true
 };
 
-Organization.getInitialProps = async () => {
+Organization.getInitialProps = async ({ query }) => {
+  const router = useRouter();
   const commonConfig = await getCommonConfig();
+  const getOrganizationDetail = getApiResp(jobServices.getOrganizationDetail, {
+    tax_code: router.query.tax_code
+  });
+  const getClassifiedsRecruiting = getApiResp(
+    classifiedServices.getClassifiedsRecruiting,
+    { org_id: query.org_id }
+  );
+
+  const [detail, jobs] = await Promise.all([
+    getOrganizationDetail,
+    getClassifiedsRecruiting
+  ]);
 
   return {
     categoryConfig: commonConfig.categories,
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    detail,
+    jobs
   };
 };
 
