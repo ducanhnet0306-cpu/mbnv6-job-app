@@ -1,4 +1,4 @@
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { getCommonConfig, recruiterServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
@@ -17,8 +17,11 @@ const VerifyEmail = () => {
     });
 
     if (resp.success) {
-      localStorage.setItem('token', JSON.stringify(resp.data.access_token));
-      location.href = '/dashboard/thong-tin-doanh-nghiep';
+      localStorage.setItem(
+        Constant.storageKey.token,
+        JSON.stringify(resp.data.access_token)
+      );
+      location.href = Resources.pages.manageBusiness;
     } else {
       toast.error(resp.error.message);
     }
