@@ -127,6 +127,16 @@ const VerifyOrg = ({
     setLoading(false);
   };
 
+  /**
+   *
+   * @returns true : Nếu
+   * Thông tin Doanh nghiệp bị vi phạm  hoặc
+   * Chưa thực hiện bước Xác thực với điều kiện TT DN chưa tồn tại
+   */
+  const canEdit = () =>
+    data.org?.is_rejected ||
+    (data.attachments?.length <= 0 && !data.org?.is_from_list);
+
   return (
     <>
       <VerifyOrgWrapper>
@@ -163,9 +173,8 @@ const VerifyOrg = ({
         <DescriptionWrapper>
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
-            {/** Hiện tại chưa có api get status. Khi có sẽ check thêm trường hợp level để hiển thị nút Chỉnh sửa */}
-            {(data.org.is_rejected ||
-              (data.org_level >= minLevel && !data.org.is_from_list)) && (
+
+            {canEdit() && (
               <span className="edit" onClick={handleEdit}>
                 Chỉnh sửa
               </span>
