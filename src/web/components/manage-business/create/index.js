@@ -14,7 +14,6 @@ import {
 import { useForm } from 'react-hook-form';
 import { Constant, Resources } from '@/resources';
 import { MessageWrapper } from '@/components/job-apply/style';
-import { jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { AddPhonVerifiedBusiness } from '../validate-phone';
@@ -22,6 +21,7 @@ import { TITLE_FORM_BUSINESS } from '..';
 import InputsBusiness from '../input';
 import { listInputBusiness } from '../input/data';
 import { bodyOverflow } from '@/utils/common';
+import { orgServices } from '@/services';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -158,7 +158,7 @@ const InfoBusiness = ({
 
   const onSubmit = async data => {
     setLoading(true);
-    const resp = await jobServices.createOrganization(data);
+    const resp = await orgServices.createOrganization(data);
     if (resp.success) {
       if (isEdit) {
         toast.success(resp.data.message);
@@ -172,7 +172,7 @@ const InfoBusiness = ({
   };
 
   const handleSelectOrganization = async data => {
-    const resp = await jobServices.createOrganization(data);
+    const resp = await orgServices.createOrganization(data);
     if (resp.success) {
       if (isEdit) {
         toast.success(resp.data.message);

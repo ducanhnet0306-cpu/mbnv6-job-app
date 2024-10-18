@@ -8,7 +8,8 @@ import {
 import { useAppContext } from '@/context';
 import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
-import { jobServices } from '@/services';
+import { orgServices } from '@/services';
+
 const datatest = [
   {
     id: 3081,
@@ -58,7 +59,7 @@ const Recruiter = ({ title, items, total = 60 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const fetchData = async page => {
-    const resp = await jobServices.getOrganizations({
+    const resp = await orgServices.getOrganizations({
       offset: page * limit,
       limit
     });

@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { AccountNavigator } from '@/components/account/style';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
-import { jobServices } from '@/services';
 import { useAppContext } from '@/context';
 import Meta from '../common/seo/meta';
 import VerifyOrg from './verify-org';
 import InfoBusiness from './create';
+import { orgServices } from '@/services';
 
 export const STEP_BUSINESS = {
   /**
@@ -64,7 +64,7 @@ const ManageInfoBusiness = props => {
    * Lấy thông tin doanh nghiệp
    */
   const getInfoOrganization = async () => {
-    const resp = await jobServices.getOrganization();
+    const resp = await orgServices.getOrganization();
     if (resp.success && resp.data) {
       setStep(STEP_BUSINESS.VERIFY);
       setData(resp.data);
