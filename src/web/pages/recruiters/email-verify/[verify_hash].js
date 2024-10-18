@@ -58,9 +58,7 @@ VerifyEmail.config = {
 };
 
 VerifyEmail.getInitialProps = async () => {
-  const commonConfigTask = getCommonConfig();
-
-  const [commonConfig] = await Promise.all([commonConfigTask]);
+  const commonConfig = await getCommonConfig();
 
   return {
     menuConfig: commonConfig.config,
