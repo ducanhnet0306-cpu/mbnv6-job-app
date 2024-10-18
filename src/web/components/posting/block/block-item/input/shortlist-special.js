@@ -79,14 +79,8 @@ const ItemOption = styled.div`
 `;
 
 export const InputShortListSpecial = props => {
-  const {
-    item,
-    record,
-    setRecord,
-    actionSaveLocalStore,
-    setVerifyBusiness,
-    isEdit
-  } = props;
+  const { item, record, setRecord, actionSaveLocalStore, setVerifyBusiness } =
+    props;
 
   let {
     state: {
@@ -99,7 +93,7 @@ export const InputShortListSpecial = props => {
   const [warningBusiness, setWarningBusiness] = useState(false);
 
   useEffect(() => {
-    if (!!record?.job_business_type && !isEdit) {
+    if (!!record?.job_business_type) {
       openModalVerifyBusiness(record?.job_business_type, self);
     }
   }, []);
@@ -107,23 +101,21 @@ export const InputShortListSpecial = props => {
   useEffect(() => {
     if (item?.options?.length > 0) {
       let list = item.options;
-      if (!isEdit) {
-        // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
-        if (
-          self?.[Constant.status_business.field] ==
-          Constant.status_business.status_value.approved
-        ) {
-          list = item.options.filter(
-            item => item.id === Constant.job_business_type.business.code
-          );
-        }
+      // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
+      if (
+        self?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.approved
+      ) {
+        list = item.options.filter(
+          item => item.id === Constant.job_business_type.business.code
+        );
       }
       setOptions(list);
     }
   }, [item, self]);
 
   useEffect(() => {
-    if (item?.options?.length > 0 && !record?.job_business_type && !isEdit) {
+    if (item?.options?.length > 0 && !record?.job_business_type) {
       setRecord(prevState => ({
         ...prevState,
         job_business_type: item.options[0].id
@@ -152,7 +144,7 @@ export const InputShortListSpecial = props => {
       actionSaveLocalStore();
     }
     // Nếu chọn Doanh Nghiệp gọi lại thông tin của user
-    if (code === Constant.job_business_type.business.code && !isEdit) {
+    if (code === Constant.job_business_type.business.code) {
       getSelf(code);
     }
   };
