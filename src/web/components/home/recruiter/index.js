@@ -45,7 +45,7 @@ const datatest = [
 
 const limit = 6;
 
-const Recruiter = ({ title, items, total = 60 }) => {
+const Recruiter = ({ title, items = [], total = 0 }) => {
   const {
     state: {
       common: { isMobile }
@@ -78,7 +78,7 @@ const Recruiter = ({ title, items, total = 60 }) => {
     const nextPage = page + 1;
     const newData = await fetchData(nextPage);
 
-    if (datatest.length > 0) {
+    if (newData.length > 0) {
       setOrganization([...organizations, ...datatest]);
       setPage(nextPage);
       // Đợi cho state cập nhật và re-render

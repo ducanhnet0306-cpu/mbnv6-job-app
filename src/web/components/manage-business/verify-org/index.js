@@ -29,7 +29,7 @@ const maxLevel = 3;
 const fieldsError = ['license_status', 'email_status', 'org_email_status'];
 
 const VerifyOrg = ({
-  data,
+  data = {},
   handleEdit,
   topTitle,
   jobConfig,
@@ -45,9 +45,9 @@ const VerifyOrg = ({
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
-  const org_size = getJobConfigValue('org_sizes', data.org.org_size);
+  const org_size = getJobConfigValue('org_sizes', data.org?.org_size);
   const industry =
-    data.org.industry_ids
+    data.org?.industry_ids
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
@@ -86,7 +86,7 @@ const VerifyOrg = ({
     //khi call api mà bị trống
     setLoading(true);
     let allowCallApi = true;
-    if (data.attachments.length == 0) {
+    if (data.attachments?.length == 0) {
       setErrorMessageUpload('Bạn cần tải lên Giấy phép kinh doanh');
       allowCallApi = false;
     }
@@ -163,7 +163,7 @@ const VerifyOrg = ({
           <InfoContentWrapper>
             <LogoOrg>
               <Image
-                src={data.org.logo || defaultLogo}
+                src={data.org?.logo || defaultLogo}
                 layout="fill"
                 alt="logo"
               />
@@ -203,13 +203,13 @@ const VerifyOrg = ({
             <DescriptionBlock>
               <span className="title">Mã số thuế:</span>
               <br />
-              <span className="value">{data.org.tax_code}</span>
+              <span className="value">{data.org?.tax_code}</span>
             </DescriptionBlock>
             <DescriptionBlock>
               <span className="title">Website:</span>
               <br />
               <span className="value">
-                {data.org.site_url ? data.org.site_url : 'Không có'}
+                {data.org?.site_url ? data.org?.site_url : 'Không có'}
               </span>
             </DescriptionBlock>
             <DescriptionBlock>
@@ -224,7 +224,7 @@ const VerifyOrg = ({
             </DescriptionBlock>
           </DescriptionInfoWrapper>
 
-          <Description>{data.org.about}</Description>
+          <Description>{data.org?.about}</Description>
         </DescriptionWrapper>
 
         <VerifyWrapper>

@@ -16,7 +16,7 @@ const Level3 = ({
   verifyOrganization,
   errorMessageUpload,
   setErrorMessageUpload,
-  data,
+  data = {},
   loading,
   status,
   files,
@@ -30,7 +30,7 @@ const Level3 = ({
   useEffect(() => {
     if (
       data.org_email &&
-      JSON.stringify(data.org_email.value) !== JSON.stringify(orgEmail)
+      JSON.stringify(data.org_email?.value) !== JSON.stringify(orgEmail)
     ) {
       const debouncing = setTimeout(() => {
         handleCheckEmailValid(orgEmail, false);

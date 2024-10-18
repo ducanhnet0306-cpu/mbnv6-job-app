@@ -1,5 +1,6 @@
 import queryString from 'query-string';
 import { method, privateApi } from './api';
+import { getCache } from './cache';
 
 export const orgServices = {
   createOrganization: p =>
@@ -10,6 +11,8 @@ export const orgServices = {
   getOrganizationDetail: p => {
     privateApi(`/job/v1/organizations/detail?${queryString.stringify(p)}`);
   },
-  getOrganizations: p =>
-    privateApi(`/job/v1/organizations/outstanding?${queryString.stringify(p)}`)
+  getOrganizations: p => {
+    const url = `/job/v1/organizations/outstanding?${queryString.stringify(p)}`;
+    return getCache(url, () => privateApi(url));
+  }
 };

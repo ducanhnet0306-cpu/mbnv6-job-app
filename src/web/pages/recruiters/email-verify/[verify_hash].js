@@ -1,8 +1,23 @@
+import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import { getCommonConfig, recruiterServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { toast } from 'react-toastify';
+import styled from 'styled-components';
+
+const PageLoadingWrapper = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9002;
+  width: 100vw;
+  height: 100vh;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
 
 const VerifyEmail = () => {
   const router = useRouter();
@@ -27,12 +42,16 @@ const VerifyEmail = () => {
     }
   };
 
-  return <div className="block-spinner"></div>;
+  return (
+    <PageLoadingWrapper>
+      <div className="block-spinner"></div>
+    </PageLoadingWrapper>
+  );
 };
 
 VerifyEmail.config = {
   auth: true,
-  layout: Constant.layout.style.employer,
+  layout: Constant.layout.style.common,
   footer: true,
   desktop: {
     header: {
