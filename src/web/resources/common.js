@@ -46,7 +46,7 @@ export const Resources = {
     addPhone: '/dashboard/profile/phones/add',
     postingFlow: '/dang-tin',
     contact: '',
-    create_business: '/dashboard/thong-tin-doanh-nghiep'
+    manageBusiness: '/dashboard/thong-tin-doanh-nghiep'
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,

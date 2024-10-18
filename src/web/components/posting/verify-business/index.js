@@ -59,7 +59,7 @@ const VerifyBusinessModal = ({
   }, [verifyBusiness]);
 
   const handleModal = () => {
-    router.push(Resources.pages.create_business);
+    router.push(Resources.pages.manageBusiness);
     setVerifyBusiness(false);
   };
 

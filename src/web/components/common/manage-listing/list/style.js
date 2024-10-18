@@ -1851,7 +1851,7 @@ export const ViewBoxVerifyBusiness = () => {
   const router = useRouter();
 
   const handleVerifiedBusiness = () => {
-    router.push(Resources.pages.create_business);
+    router.push(Resources.pages.manageBusiness);
   };
 
   return (
