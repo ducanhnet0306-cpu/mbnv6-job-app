@@ -37,6 +37,7 @@ const TaxCodeInput = props => {
   const showPlaceholder = value => value !== '' || focused;
 
   const [focused, setFocused] = useState(false);
+  const [taxCodeValue, setTaxCodeValue] = useState('');
 
   const onChange = e => {
     clearErrors(item.name);
@@ -62,6 +63,8 @@ const TaxCodeInput = props => {
    * Lấy thông tin doanh nghiệp
    */
   const getInfoOrganization = async value => {
+    if (value === taxCodeValue) return;
+    setTaxCodeValue(value);
     const resp = await jobServices.getOrganizationByCode({ tax_code: value });
     if (resp.success) {
       setOrgData(resp.data);
