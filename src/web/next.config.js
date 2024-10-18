@@ -18,7 +18,15 @@ const nextConfig = {
     ];
   },
   images: {
-    domains: ['stagingcdn.muaban.net']
+    domains: ['cloud.muaban.net', 'stagingcdn.muaban.net', 'dev.muaban.net'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '*.muaban.net'
+      }
+    ],
+    deviceSizes: [800, 1024],
+    formats: ['image/webp']
   },
   experimental: {
     scrollRestoration: true

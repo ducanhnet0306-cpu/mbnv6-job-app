@@ -13,7 +13,7 @@ import Level3 from './level3';
 import Image from 'next/image';
 
 const VerifyComponent = ({
-  data,
+  data = {},
   checkEmailValid,
   emailData = {},
   setEmailData,
@@ -69,8 +69,8 @@ const VerifyComponent = ({
           </VerifyErrorTitle>
           <VerifyErrorContent>
             <ul>
-              {Object.value(data.org.error).map((err, index) => (
-                <li key={index}>{err}</li>
+              {Object.entries(data.org.error.org).map(([key, value]) => (
+                <li key={key}>{value}</li>
               ))}
             </ul>
           </VerifyErrorContent>

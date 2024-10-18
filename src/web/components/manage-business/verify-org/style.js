@@ -146,6 +146,7 @@ export const DescriptionInfoWrapper = styled.div`
 `;
 
 export const DescriptionBlock = styled.div`
+  max-width: 300px;
   .title {
     font-size: 14px;
     line-height: 21px;
