@@ -26,6 +26,8 @@ import VerifySuccessPopup from './verify-success-popup';
 const minLevel = 2;
 const maxLevel = 3;
 
+const fieldsError = ['license_status', 'email_status', 'org_email_status'];
+
 const VerifyOrg = ({
   data,
   handleEdit,
@@ -127,16 +129,31 @@ const VerifyOrg = ({
     setLoading(false);
   };
 
-  /**
-   *
-   * @returns true : Nếu
-   * Thông tin Doanh nghiệp bị vi phạm  hoặc
-   * Chưa thực hiện bước Xác thực với điều kiện TT DN chưa tồn tại
-   */
-  const canEdit = () =>
-    data.org?.is_rejected ||
-    ((data.attachments?.length <= 0 || !data.attachments) &&
-      !data.org?.is_from_list);
+  const canEdit = () => {
+    const statusError = 4;
+    let hasEdit = true;
+
+    // Thông tin Doanh nghiệp đã tồn tại
+    if (data.org?.is_from_list) {
+      hasEdit = false;
+    }
+
+    let isReject = false;
+    // Vi phạm (_status = 4)
+    const fieldError = fieldsError.find(
+      item => data?.[`${item}`] == statusError
+    );
+
+    if (!!fieldError) {
+      isReject = true;
+    } else {
+      if (!data?.attachments && !data.org?.is_from_list) {
+        isReject = true;
+      }
+    }
+
+    return isReject && hasEdit;
+  };
 
   return (
     <>
@@ -175,7 +192,7 @@ const VerifyOrg = ({
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
 
-            {canEdit() && (
+            {(canEdit() || data.org?.is_rejected) && (
               <span className="edit" onClick={handleEdit}>
                 Chỉnh sửa
               </span>
