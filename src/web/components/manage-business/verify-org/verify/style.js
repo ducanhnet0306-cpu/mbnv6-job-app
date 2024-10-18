@@ -248,10 +248,12 @@ export const LevelComponent = ({
           <span className="content">
             Giấy phép kinh doanh <span className="required">*</span>
           </span>
-          {data.license_status && (
+          {data.license_status ? (
             <BadgeStatus bgColor={findLicenseStatus.bgColor}>
               {findLicenseStatus.name}
             </BadgeStatus>
+          ) : (
+            <></>
           )}
         </div>
         <div className="value">
@@ -280,10 +282,12 @@ export const LevelComponent = ({
           <span className="content">
             Nhập email cá nhân <span className="required">*</span>
           </span>
-          {data.email_status && (
+          {data.email_status ? (
             <BadgeStatus bgColor={personalEmailStatus.bgColor}>
               {personalEmailStatus.name}
             </BadgeStatus>
+          ) : (
+            <></>
           )}
         </div>
         <div className="value">

@@ -10,39 +10,6 @@ import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
 import { orgServices } from '@/services';
 
-const datatest = [
-  {
-    id: 3081,
-    name: 'Nhật Tân',
-    total_job: 2
-  },
-  {
-    id: 3083,
-    name: 'Nhật ân',
-    total_job: 2
-  },
-  {
-    id: 3083,
-    name: 'Nhật Tâ',
-    total_job: 2
-  },
-  {
-    id: 3084,
-    name: 'Nhật Tn',
-    total_job: 2
-  },
-  {
-    id: 3085,
-    name: 'Nht Tân',
-    total_job: 2
-  },
-  {
-    id: 3086,
-    name: 'Nhậ Tân',
-    total_job: 2
-  }
-];
-
 const limit = 6;
 
 const Recruiter = ({ title, items = [], total = 0 }) => {
@@ -79,7 +46,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     const newData = await fetchData(nextPage);
 
     if (newData.length > 0) {
-      setOrganization([...organizations, ...datatest]);
+      setOrganization([...organizations, ...newData]);
       setPage(nextPage);
       // Đợi cho state cập nhật và re-render
       setTimeout(() => {

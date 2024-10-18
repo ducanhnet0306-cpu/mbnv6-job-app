@@ -89,10 +89,12 @@ const Level3 = ({
           <span className="content">
             Nhập email doanh nghiệp <span className="required">*</span>
           </span>
-          {data.org_email_status && (
+          {data.org_email_status ? (
             <BadgeStatus bgColor={findOrgEmailStatus.bgColor}>
               {findOrgEmailStatus.name}
             </BadgeStatus>
+          ) : (
+            <></>
           )}
         </div>
         <div className="value">
