@@ -30,7 +30,7 @@ const Level3 = ({
 }) => {
   useEffect(() => {
     const debouncing = setTimeout(() => {
-      handleCheckEmailValid(orgEmail, false);
+      handleCheckEmailValid(orgEmail, true);
     }, 1000);
 
     return () => clearTimeout(debouncing);
