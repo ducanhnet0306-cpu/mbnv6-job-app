@@ -32,7 +32,6 @@ import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
 import Recruiter from '@/components/home/recruiter';
-import { useAppContext } from '@/context';
 
 const trackingIds = [];
 
@@ -52,16 +51,6 @@ const Home = props => {
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
-
-  const {
-    state: {
-      user: { authorized, self, jobseeker, authType, loadJobseekerError },
-      common: { isMobile }
-    },
-    dispatch
-  } = useAppContext();
-
-  console.log('self: ', self);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
