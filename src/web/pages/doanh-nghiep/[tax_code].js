@@ -2,7 +2,12 @@ import { AccountNavigator } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import OrganizationDetail from '@/components/organization-detail';
 import { Constant } from '@/resources';
-import { classifiedServices, getCommonConfig, orgServices } from '@/services';
+import {
+  classifiedServices,
+  getApiResp,
+  getCommonConfig,
+  orgServices
+} from '@/services';
 import { useRouter } from 'next/router';
 import React from 'react';
 
@@ -58,10 +63,10 @@ Organization.config = {
   isBgr: true
 };
 
-Organization.getInitialProps = async ({ query, router }) => {
+Organization.getInitialProps = async ({ query }) => {
   const commonConfig = await getCommonConfig();
   const getOrganizationDetail = getApiResp(orgServices.getOrganizationDetail, {
-    tax_code: router.query.tax_code
+    tax_code: query.tax_code
   });
   const getClassifiedsRecruiting = getApiResp(
     classifiedServices.getClassifiedsRecruiting,
@@ -77,7 +82,7 @@ Organization.getInitialProps = async ({ query, router }) => {
     categoryConfig: commonConfig.categories,
     footer: commonConfig.footer,
     detail,
-    jobs
+    jobs: jobs || []
   };
 };
 
