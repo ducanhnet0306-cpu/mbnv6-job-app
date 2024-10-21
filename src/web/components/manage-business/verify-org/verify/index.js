@@ -15,6 +15,8 @@ import { Constant } from '@/resources';
 import { recruiterServices } from '@/services';
 import { toast } from 'react-toastify';
 
+const errorStatus = 4;
+
 const status = [
   { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
   { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
@@ -89,6 +91,17 @@ const VerifyComponent = ({
     }
   };
 
+  const getDisabledFromOrgEmailStatus = () => {
+    if (
+      data.org_email_status == errorStatus &&
+      JSON.stringify(personalEmail) == JSON.stringify(data.org_email?.value)
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
   return (
     <VerifyComponentWrapper>
       <VerifyComponentLevel>
@@ -141,6 +154,7 @@ const VerifyComponent = ({
           personalEmail={personalEmail}
           setPersonalEmail={setPersonalEmail}
           handleReSendEmail={handleReSendEmail}
+          getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
         />
       ) : (
         <Level3
@@ -162,6 +176,7 @@ const VerifyComponent = ({
           orgEmail={orgEmail}
           setOrgEmail={setOrgEmail}
           handleReSendEmail={handleReSendEmail}
+          getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
         />
       )}
     </VerifyComponentWrapper>

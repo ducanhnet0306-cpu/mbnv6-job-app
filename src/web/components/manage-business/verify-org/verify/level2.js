@@ -16,7 +16,8 @@ const Level2 = ({
   setFiles,
   personalEmail,
   setPersonalEmail,
-  handleReSendEmail
+  handleReSendEmail,
+  getDisabledFromOrgEmailStatus
 }) => {
   const handleSubmitVerify = (email, attachments, level) => {
     const params = {
@@ -49,7 +50,7 @@ const Level2 = ({
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, files, 2)}
         style={{ width: '160px', marginBottom: '16px', position: 'relative' }}
-        disabled={loading}
+        disabled={getDisabledFromOrgEmailStatus() || loading}
         spinner={loading}
       >
         {!loading && 'Cập nhật'}

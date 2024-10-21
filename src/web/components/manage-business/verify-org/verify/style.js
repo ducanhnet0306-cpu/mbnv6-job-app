@@ -307,7 +307,7 @@ export const LevelComponent = ({
               JSON.stringify(valueInputEmail) && (
               <div
                 onClick={() =>
-                  handleReSendEmail(data.email.value, data.email.key)
+                  handleReSendEmail(data.email?.value, data.email?.key)
                 }
                 className="re-send"
               >

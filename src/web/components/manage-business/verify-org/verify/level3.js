@@ -25,7 +25,8 @@ const Level3 = ({
   setPersonalEmail,
   orgEmail,
   setOrgEmail,
-  handleReSendEmail
+  handleReSendEmail,
+  getDisabledFromOrgEmailStatus
 }) => {
   useEffect(() => {
     if (
@@ -128,7 +129,7 @@ const Level3 = ({
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
         style={{ width: '160px', marginBottom: '16px' }}
-        disabled={loading}
+        disabled={getDisabledFromOrgEmailStatus() || loading}
         spinner={loading}
       >
         {!loading && 'Cập nhật'}
