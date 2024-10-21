@@ -237,7 +237,7 @@ Detail.getInitialProps = async ({ res, query }) => {
       }
     }
 
-    let jobConfig = [];
+    let jobConfig = {};
 
     const jobConfigResp = await commonServices.getJobConfig();
     if (jobConfigResp.success) {

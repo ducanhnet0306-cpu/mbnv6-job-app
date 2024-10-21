@@ -32,6 +32,7 @@ import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
 import Recruiter from '@/components/home/recruiter';
+import { useAppContext } from '@/context';
 
 const trackingIds = [];
 
