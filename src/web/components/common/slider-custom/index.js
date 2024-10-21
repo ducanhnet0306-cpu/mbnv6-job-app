@@ -12,10 +12,11 @@ const SliderCustom = ({
   appendData,
   sliderRef,
   data,
-  hasMore,
   index,
-  setIndex
+  setIndex,
+  total
 }) => {
+  const hasMore = data.length < total;
   const next = () => {
     const slideCount = data.length;
 
