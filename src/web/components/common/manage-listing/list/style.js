@@ -1647,6 +1647,65 @@ const ServiceHistoryContentMobile = styled.div`
   }
 `;
 
+const IconVerify = `${Resources.icon.staticUrl}/images/buy-service/verified-business.svg`;
+
+export const VerifiedBox = styled.div`
+  border: 1px solid var(--cement-light);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 3px 8px;
+  max-width: 196px;
+  cursor: pointer;
+  z-index: 100;
+  .icon-verify {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url(${IconVerify});
+  }
+  ${device.down.lg`
+    width: 100%;
+    max-width: 100%;
+    border-radius: 8px;
+    padding: 6px;
+  `}
+`;
+
+const ArrowRight = `${Resources.icon.staticUrl}/icons/16/arrow-right-black-bold.svg`;
+export const VerifiedContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  height: 100%;
+  width: calc(100% - 16px);
+  .right-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    > p {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    span {
+      width: 16px;
+      height: 16px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-image: url(${ArrowRight});
+    }
+  }
+
+  span {
+    font-size: 10px;
+    font-weight: 400;
+  }
+`;
+
 const NormalServices = [1, 2, 4, 128];
 const UrgentService = 8;
 const TopAdsService = 16;
@@ -1785,5 +1844,29 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
         }
       />
     </PopupWrapper>
+  );
+};
+
+export const ViewBoxVerifyBusiness = () => {
+  const router = useRouter();
+
+  const handleVerifiedBusiness = () => {
+    router.push(Resources.pages.manageBusiness);
+  };
+
+  return (
+    <>
+      <VerifiedBox onClick={handleVerifiedBusiness}>
+        <span className="icon-verify"></span>
+        <VerifiedContent>
+          <div className="right-content">
+            <p>Xác minh doanh nghiệp</p>
+            <span className="arrow-right"></span>
+          </div>
+
+          <span>Tặng đến x35 lượt mở khoá hồ sơ</span>
+        </VerifiedContent>
+      </VerifiedBox>
+    </>
   );
 };

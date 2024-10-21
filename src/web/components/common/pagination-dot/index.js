@@ -35,6 +35,10 @@ const PaginationDot = ({ total, limit, onViewMore, maxDotAllow, loading }) => {
     }
   };
 
+  if (paginationNumber <= 1) {
+    return <></>;
+  }
+
   return (
     <>
       <SpecialContainer loading={loading}>

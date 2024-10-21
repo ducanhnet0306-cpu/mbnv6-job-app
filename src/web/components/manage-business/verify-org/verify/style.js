@@ -1,0 +1,316 @@
+import { Input } from '@/components/common/form';
+import styled from 'styled-components';
+import UploadFiles from '../upload-files';
+import { device } from '@/styles/break-points';
+import { useCallback, useEffect, useState } from 'react';
+import { recruiterServices } from '@/services';
+import { Constant } from '@/resources';
+
+export const VerifyComponentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+`;
+
+export const VerifyComponentLevel = styled.div`
+  border-bottom: 1px solid #ecedef;
+  width: 100%;
+`;
+
+export const VerifyComponentLevelItem = styled.div`
+  margin: 0 24px;
+  display: flex;
+`;
+
+export const VerifyErrorWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: #ffe9e9;
+  max-width: 492px;
+  margin: 0 24px;
+
+  ${device.down.md`
+    margin: 0 12px;
+  `}
+`;
+
+export const VerifyErrorTitle = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    letter-spacing: 0.0025em;
+    color: #000000;
+  }
+`;
+
+export const VerifyErrorContent = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  ul {
+    list-style-position: inside;
+    margin-left: 8px;
+    li {
+      font-size: 15px;
+      line-height: 22.5px;
+      letter-spacing: 0.0025em;
+      color: #000000;
+    }
+  }
+`;
+
+export const Level = styled.div`
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  color: ${props => (props.isActive ? 'var(--default)' : '#808089')};
+  width: 127px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid
+    ${props => (props.isActive ? 'var(--default)' : '#ffffff')};
+  transition: all ease-out 0.25s;
+`;
+
+export const LevelWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 24px;
+
+  ${device.down.md`
+    margin: 0 12px;
+  `}
+
+  > button {
+    &::after {
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+    }
+  }
+`;
+
+export const LevelContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+export const LevelContentItem = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  .title {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    .circle {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #b1b3b5;
+    }
+
+    .content {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 19.5px;
+
+      .required {
+        color: #bf1d28;
+      }
+    }
+  }
+
+  .value {
+    border-left: 1px solid #b1b3b5;
+    padding: 12px 20px 16px 12px;
+    margin-left: 3px;
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+
+    button {
+      span {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 21px;
+      }
+    }
+
+    .note {
+      font-size: 12px;
+      line-height: 18px;
+      color: #64646d;
+    }
+
+    input {
+      max-width: 472px;
+      border: 1px solid ${props => (props.isError ? '#BF1D28' : '#b1b3b5')};
+    }
+
+    .error {
+      font-size: 12px;
+      line-height: 18px;
+      color: #bf1d28;
+    }
+
+    .re-send {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--default);
+      cursor: pointer;
+    }
+  }
+`;
+
+export const Loading = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%, -45%);
+  z-index: 10;
+`;
+
+export const BadgeStatus = styled.div`
+  background-color: ${props => props.bgColor};
+  border-radius: 16px;
+  padding: 4px 8px;
+  width: fit-content;
+  font-size: 12px;
+  line-height: 18px;
+`;
+
+export const LevelComponent = ({
+  valueInputEmail,
+  setValueInputEmail,
+  files,
+  setFiles,
+  checkEmailValid,
+  emailData = {},
+  setEmailData,
+  errorMessageUpload,
+  setErrorMessageUpload,
+  data = {},
+  status,
+  handleReSendEmail
+}) => {
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      handleCheckEmailValid(valueInputEmail, false);
+    }, 1000);
+
+    return () => clearTimeout(debouncing);
+  }, [valueInputEmail]);
+
+  const handleChangeEmail = e => {
+    setValueInputEmail(e.target.value);
+    setEmailData(null);
+  };
+
+  const handleRemoveFile = file => {
+    const newFiles = files.filter(f => f.id != file.id);
+
+    setFiles(newFiles);
+  };
+
+  const handleCheckEmailValid = (value, isOrgEmail) => {
+    if (value) {
+      checkEmailValid(value, isOrgEmail);
+    }
+  };
+
+  const findLicenseStatus = status.find(a => a.id == data.license_status);
+
+  const personalEmailStatus = status.find(e => e.id == data.email_status);
+
+  return (
+    <LevelContent>
+      <LevelContentItem>
+        <div className="title">
+          <span className="circle"></span>
+          <span className="content">
+            Giấy phép kinh doanh <span className="required">*</span>
+          </span>
+          {data.license_status ? (
+            <BadgeStatus bgColor={findLicenseStatus.bgColor}>
+              {findLicenseStatus.name}
+            </BadgeStatus>
+          ) : (
+            <></>
+          )}
+        </div>
+        <div className="value">
+          <UploadFiles
+            files={files}
+            setFiles={setFiles}
+            removeFile={handleRemoveFile}
+            setError={setErrorMessageUpload}
+          />
+
+          {errorMessageUpload && (
+            <span className="error">{errorMessageUpload}</span>
+          )}
+
+          <span className="note">
+            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 10mb
+          </span>
+        </div>
+      </LevelContentItem>
+
+      <LevelContentItem
+        isError={emailData && emailData?.code == 'error' ? true : false}
+      >
+        <div className="title">
+          <span className="circle"></span>
+          <span className="content">
+            Nhập email cá nhân <span className="required">*</span>
+          </span>
+          {data.email_status ? (
+            <BadgeStatus bgColor={personalEmailStatus.bgColor}>
+              {personalEmailStatus.name}
+            </BadgeStatus>
+          ) : (
+            <></>
+          )}
+        </div>
+        <div className="value">
+          <Input
+            placeholder="Email cá nhân"
+            value={valueInputEmail}
+            onChange={handleChangeEmail}
+            type="email"
+          />
+
+          {emailData && emailData?.message && (
+            <span className="error">{emailData.message}</span>
+          )}
+
+          {data.email &&
+            JSON.stringify(data.email?.value) ===
+              JSON.stringify(valueInputEmail) && (
+              <div
+                onClick={() =>
+                  handleReSendEmail(data.email?.value, data.email?.key)
+                }
+                className="re-send"
+              >
+                Gửi lại link xác thực
+              </div>
+            )}
+        </div>
+      </LevelContentItem>
+    </LevelContent>
+  );
+};

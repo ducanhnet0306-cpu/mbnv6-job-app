@@ -121,7 +121,8 @@ export const Constant = {
     validate: 'validate',
     upload: 'upload',
     upload_avatar: 'upload_avatar',
-    text_validate: 'text_validate'
+    text_validate: 'text_validate',
+    custom: 'custom'
   },
   input_name: {
     birth_year: 'birth_year',
@@ -294,5 +295,28 @@ export const Constant = {
       code: 901
     }
   },
-  default_category_list: ['category_id', 'subcategory_id', 'property_type']
+  default_category_list: ['category_id', 'subcategory_id', 'property_type'],
+  status_business: {
+    field: 'organization_status',
+    status_value: {
+      // Chưa xác thực hoặc vi phạm.
+      reject: 1,
+      // Chờ duyệt
+      waiting: 2,
+      //  Đã duyệt
+      approved: 3
+    }
+  },
+  organization_types: [
+    {
+      id: 1,
+      label: 'Doanh nghiệp',
+      icon: 'default-logo-business'
+    },
+    {
+      id: 2,
+      label: 'Hộ kinh doanh',
+      icon: 'default-logo-business-household'
+    }
+  ]
 };

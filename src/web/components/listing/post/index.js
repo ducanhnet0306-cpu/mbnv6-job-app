@@ -377,6 +377,7 @@ const ListingPosting = ({
           refTooltip={refTooltip}
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
+          jobConfig={jobConfig}
         />
       )}
 
@@ -396,6 +397,7 @@ const ListingPosting = ({
           refTooltip={refTooltip}
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
+          jobConfig={jobConfig}
         />
       )}
 

@@ -1,59 +1,77 @@
+import { Container } from '@/components/common';
 import {
   RecruiterItem,
-  RecruiterList,
   RecruiterTitle,
   RecruiterWrapper,
-  RecrutierListWrapper,
-  Divider
+  RecrutierListWrapper
 } from './style';
-import { ViewMoreButton } from '@/components/common/form';
-import { useAppContext } from '@/context';
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
+import SliderCustom from '@/components/common/slider-custom';
+import { orgServices } from '@/services';
 
-// View mobile hiển thị max 4 items, desktop 7 items.
-const MOBILE_MAX_ITEMS = 4;
+const limit = 6;
 
-const Recruiter = ({ title, items, total }) => {
-  const {
-    state: {
-      common: { isMobile }
+const Recruiter = ({ title, items = [], total = 0 }) => {
+  const sliderRef = useRef(null);
+
+  const [organizations, setOrganization] = useState(items);
+  const [page, setPage] = useState(1);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const fetchData = async page => {
+    const resp = await orgServices.getOrganizations({
+      offset: page * limit,
+      limit
+    });
+
+    if (resp.success) {
+      return resp.data;
     }
-  } = useAppContext();
+    return [];
+  };
 
-  const [recruiters, setRecruiters] = useState([]);
+  const handleChangePage = async () => {
+    const nextPage = page + 1;
+    const newData = await fetchData(nextPage);
 
-  useEffect(() => {
-    if (isMobile) {
-      setRecruiters(items.slice(0, MOBILE_MAX_ITEMS));
-    } else {
-      setRecruiters([...items]);
+    if (newData.length > 0) {
+      setOrganization([...organizations, ...newData]);
+      setPage(nextPage);
+      // Đợi cho state cập nhật và re-render
+      setTimeout(() => {
+        sliderRef.current.slickGoTo(currentIndex + limit);
+      }, 0);
     }
-  }, [isMobile, items]);
-
-  const nextTotal = total - recruiters.length;
+  };
 
   return (
     <RecruiterWrapper>
-      <RecrutierListWrapper>
-        <RecruiterTitle>
-          <h2>{title}</h2>
-        </RecruiterTitle>
+      <Container>
+        <RecrutierListWrapper>
+          <RecruiterTitle>
+            <h2 className="title">{title}</h2>
+          </RecruiterTitle>
 
-        <Divider />
-
-        <RecruiterList>
-          {recruiters?.map(item => (
-            <RecruiterItem key={item.id} {...item} />
-          ))}
-        </RecruiterList>
-      </RecrutierListWrapper>
-
-      {nextTotal > 0 && (
-        <ViewMoreButton>
-          {`Xem thêm doanh nghiệp`}
-          <img src="/icons/arrow-right-green.svg" alt="" />
-        </ViewMoreButton>
-      )}
+          {organizations.length > 0 && (
+            <SliderCustom
+              slidesToShow={6}
+              slidesToScroll={6}
+              slidesToShowMobile={2}
+              slidesToScrollMobile={2}
+              appendData={handleChangePage}
+              sliderRef={sliderRef}
+              data={organizations}
+              index={currentIndex}
+              setIndex={setCurrentIndex}
+              total={total}
+            >
+              {organizations?.map(item => (
+                <RecruiterItem key={item.id} {...item} />
+              ))}
+            </SliderCustom>
+          )}
+        </RecrutierListWrapper>
+      </Container>
     </RecruiterWrapper>
   );
 };

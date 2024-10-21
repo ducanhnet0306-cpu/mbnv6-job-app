@@ -1,3 +1,4 @@
+import queryString from 'query-string';
 import { method, privateApi, publicApi } from './api';
 import { getCache } from './cache';
 
@@ -9,5 +10,15 @@ export const recruiterServices = {
   getAvailableQuantity: () =>
     privateApi('/job/v1/recruiters/available-quantity'),
   unlockCandidate: p =>
-    privateApi('/job/v1/recruiters/view-jobseeker', method.post, p)
+    privateApi('/job/v1/recruiters/view-jobseeker', method.post, p),
+  //Check email hợp lệ
+  emailValid: p =>
+    privateApi(`/job/v1/recruiters/email-valid?${queryString.stringify(p)}`),
+  reSendEmail: p =>
+    privateApi(`/job/v1/recruiters/verify-email/send`, method.post, p),
+  emailVerify: p =>
+    privateApi(`/identity/v1/recruiters/email-verify/login`, method.post, p),
+  //Xác minh doanh nghiệp
+  postAuditData: p =>
+    privateApi(`/job/v1/recruiters/audit-data`, method.post, p)
 };

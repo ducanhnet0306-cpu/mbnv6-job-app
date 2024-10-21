@@ -1,5 +1,4 @@
 import { SplitLine } from 'components/common';
-import QuickJob from '@/components/home/quick-job';
 import HomeSearch from '@/components/home/search';
 import Category from 'components/home/category';
 import { Constant } from 'resources';
@@ -11,6 +10,7 @@ import {
   getApiResp,
   getCommonConfig,
   jobseekerServices,
+  orgServices,
   recruiterServices,
   seoServices
 } from 'services';
@@ -23,7 +23,7 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
@@ -31,6 +31,7 @@ import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
+import Recruiter from '@/components/home/recruiter';
 import { useAppContext } from '@/context';
 
 const trackingIds = [];
@@ -46,10 +47,21 @@ const Home = props => {
     citiesConfig,
     jobConfig,
     categoryConfig,
-    seo
+    seo,
+    organizations
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
+
+  const {
+    state: {
+      user: { authorized, self, jobseeker, authType, loadJobseekerError },
+      common: { isMobile }
+    },
+    dispatch
+  } = useAppContext();
+
+  console.log('self: ', self);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -101,6 +113,14 @@ const Home = props => {
         quickJobs={quickJobs}
       />
 
+      <SplitLine heightMobile={16} heightDesktop={32} />
+
+      <Recruiter
+        title="Doanh nghiệp đang tuyển"
+        items={organizations?.data || []}
+        total={organizations?.total}
+      />
+
       <SpecialJob
         title="Việc làm nổi bật"
         data={specialJobs}
@@ -140,14 +160,6 @@ const Home = props => {
       /> */}
 
       {/* <SplitLine heightMobile={16} heightDesktop={32} /> */}
-
-      {/* <Recruiter
-        title="Doanh nghiệp đang tuyển"
-        items={recruiters?.items || []}
-        total={recruiters?.total}
-      />
-
-      <SplitLine heightMobile={16} heightDesktop={32} /> */}
 
       <SEO data={seo} />
     </>
@@ -204,7 +216,11 @@ Home.getInitialProps = async () => {
     null
   );
   const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
-    limit: 7
+    limit: 6
+  });
+  const organizationsTask = getApiResp(orgServices.getOrganizations, {
+    offset: 0,
+    limit: 6
   });
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
@@ -218,7 +234,8 @@ Home.getInitialProps = async () => {
     potentialCandidates,
     recruiters,
     jobConfig,
-    seo
+    seo,
+    organizations
   ] = await Promise.all([
     commonConfigTask,
     filterValuesTask,
@@ -228,7 +245,8 @@ Home.getInitialProps = async () => {
     potentialCandidateTask,
     recruiterTask,
     jobConfigTask,
-    seoTask
+    seoTask,
+    organizationsTask
   ]);
 
   const menuConfig = commonConfig.config;
@@ -247,7 +265,8 @@ Home.getInitialProps = async () => {
     latestJobs,
     potentialCandidates,
     recruiters,
-    seo
+    seo,
+    organizations
   };
 };
 

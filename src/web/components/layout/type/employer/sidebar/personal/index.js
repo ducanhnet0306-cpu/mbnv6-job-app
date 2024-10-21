@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation';
 import React from 'react';
 import {
   SidebarItemWrapper,
@@ -9,6 +8,7 @@ import {
 import { Constant, Resources } from '@/resources';
 import { storage } from '@/browser/storage';
 import { userServices } from '@/services';
+import { useRouter } from 'next/router';
 
 const Personal = ({ data, onClickMenuItem, authorized }) => {
   const router = useRouter();
@@ -40,6 +40,7 @@ const Personal = ({ data, onClickMenuItem, authorized }) => {
             isLogout={item.action === Constant.menu.action.signOut}
             isAuthorized={authorized}
             onClick={() => onClickItem(item)}
+            isActive={item?.url && router.pathname.startsWith(item.url)}
           >
             <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>

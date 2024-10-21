@@ -1,0 +1,136 @@
+import { Button, ButtonVariant, Input } from '@/components/common/form';
+import React, { useEffect } from 'react';
+import {
+  BadgeStatus,
+  LevelComponent,
+  LevelContentItem,
+  LevelWrapper
+} from './style';
+
+const Level3 = ({
+  checkEmailValid,
+  emailData = {},
+  setEmailData,
+  orgEmailData = {},
+  setOrgEmailData,
+  verifyOrganization,
+  errorMessageUpload,
+  setErrorMessageUpload,
+  data = {},
+  loading,
+  status,
+  files,
+  setFiles,
+  personalEmail,
+  setPersonalEmail,
+  orgEmail,
+  setOrgEmail,
+  handleReSendEmail,
+  getDisabledFromOrgEmailStatus
+}) => {
+  useEffect(() => {
+    const debouncing = setTimeout(() => {
+      handleCheckEmailValid(orgEmail, true);
+    }, 1000);
+
+    return () => clearTimeout(debouncing);
+  }, [orgEmail]);
+
+  const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
+    const params = {
+      verify_level: level,
+      email: personalEmail,
+      org_email: orgEmail,
+      attachments: attachments
+    };
+
+    verifyOrganization(params);
+  };
+
+  const handleChangeOrgEmail = e => {
+    setOrgEmail(e.target.value);
+    setOrgEmailData(null);
+  };
+
+  const handleCheckEmailValid = (value, isOrgEmail) => {
+    if (value) {
+      checkEmailValid(value, isOrgEmail);
+    }
+  };
+
+  const findOrgEmailStatus = status.find(o => o.id == data.org_email_status);
+
+  return (
+    <LevelWrapper>
+      <LevelComponent
+        valueInputEmail={personalEmail}
+        setValueInputEmail={setPersonalEmail}
+        files={files}
+        setFiles={setFiles}
+        checkEmailValid={checkEmailValid}
+        emailData={emailData}
+        setEmailData={setEmailData}
+        errorMessageUpload={errorMessageUpload}
+        setErrorMessageUpload={setErrorMessageUpload}
+        data={data}
+        status={status}
+        handleReSendEmail={handleReSendEmail}
+      />
+
+      <LevelContentItem
+        isError={orgEmailData && orgEmailData.code == 'error' ? true : false}
+      >
+        <div className="title">
+          <span className="circle"></span>
+          <span className="content">
+            Nhập email doanh nghiệp <span className="required">*</span>
+          </span>
+          {data.org_email_status ? (
+            <BadgeStatus bgColor={findOrgEmailStatus.bgColor}>
+              {findOrgEmailStatus.name}
+            </BadgeStatus>
+          ) : (
+            <></>
+          )}
+        </div>
+        <div className="value">
+          <Input
+            placeholder="Email doanh nghiệp"
+            value={orgEmail}
+            onChange={handleChangeOrgEmail}
+            type="email"
+          />
+
+          {orgEmailData && orgEmailData?.message && (
+            <span className="error">{orgEmailData.message}</span>
+          )}
+
+          {data.org_email &&
+            JSON.stringify(data.org_email.value) ===
+              JSON.stringify(orgEmail) && (
+              <div
+                onClick={() =>
+                  handleReSendEmail(data.org_email.value, data.org_email.key)
+                }
+                className="re-send"
+              >
+                Gửi lại link xác thực
+              </div>
+            )}
+        </div>
+      </LevelContentItem>
+
+      <Button
+        variant={ButtonVariant.solidDarker}
+        onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
+        style={{ width: '160px', marginBottom: '16px' }}
+        disabled={getDisabledFromOrgEmailStatus() || loading}
+        spinner={loading}
+      >
+        {!loading && 'Cập nhật'}
+      </Button>
+    </LevelWrapper>
+  );
+};
+
+export default Level3;
