@@ -32,7 +32,10 @@ const TaxCodeInput = props => {
     setValue,
     setError,
     jobConfig,
-    handleSelectOrganization
+    handleSelectOrganization,
+    isEdit,
+    data,
+    disableSelected
   } = props;
   const showPlaceholder = value => value !== '' || focused;
 
@@ -57,6 +60,13 @@ const TaxCodeInput = props => {
   const onBlurInput = e => {
     setFocused(false);
     if (e.target.value === '') return;
+    if (isEdit) {
+      const { tax_code } = data.org;
+      if (e.target.value === tax_code) {
+        setOrgData({});
+        return;
+      }
+    }
     getInfoOrganization(e.target.value);
   };
 
@@ -136,7 +146,7 @@ const TaxCodeInput = props => {
 
       {Object.entries(orgData).length > 0 && watch(item.name) != '' && (
         <ContentOrg>
-          <ContentOrgTop>
+          <ContentOrgTop disable={disableSelected}>
             <div className="left-content">
               <img
                 src={
@@ -156,7 +166,9 @@ const TaxCodeInput = props => {
 
             <span
               className="right-button"
-              onClick={() => handleSelectOrganization(orgData)}
+              onClick={() =>
+                !disableSelected && handleSelectOrganization(orgData)
+              }
             >
               Chọn
             </span>

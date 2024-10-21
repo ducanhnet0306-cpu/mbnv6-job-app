@@ -96,6 +96,7 @@ const InfoBusiness = ({
   );
   const [disableSubmit, setDisableSubmit] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [disableSelected, setDisableSelected] = useState(false);
 
   useEffect(() => {
     bodyOverflow(openAddPhone);
@@ -172,6 +173,7 @@ const InfoBusiness = ({
   };
 
   const handleSelectOrganization = async data => {
+    setDisableSelected(true);
     const resp = await orgServices.createOrganization(data);
     if (resp.success) {
       if (isEdit) {
@@ -181,6 +183,7 @@ const InfoBusiness = ({
     } else {
       toast.success(resp?.error?.message);
     }
+    setDisableSelected(false);
   };
 
   // Lấy danh sách input theo org_type
@@ -235,11 +238,14 @@ const InfoBusiness = ({
                             resetInput={resetInput}
                             handleSelectOrganization={handleSelectOrganization}
                             setDisableSubmit={setDisableSubmit}
+                            isEdit={isEdit}
+                            data={data}
+                            disableSelected={disableSelected}
                           />
                         ))}
                       </ContentListInput>
 
-                      <WrapperButton loading={loading}>
+                      <WrapperButton>
                         <Button
                           variant={ButtonVariant.solidDarker}
                           type="submit"
