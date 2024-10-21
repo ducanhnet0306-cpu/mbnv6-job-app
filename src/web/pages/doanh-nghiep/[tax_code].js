@@ -58,8 +58,7 @@ Organization.config = {
   isBgr: true
 };
 
-Organization.getInitialProps = async ({ query }) => {
-  const router = useRouter();
+Organization.getInitialProps = async ({ query, router }) => {
   const commonConfig = await getCommonConfig();
   const getOrganizationDetail = getApiResp(orgServices.getOrganizationDetail, {
     tax_code: router.query.tax_code
