@@ -29,16 +29,11 @@ const Level3 = ({
   getDisabledFromOrgEmailStatus
 }) => {
   useEffect(() => {
-    if (
-      data.org_email &&
-      JSON.stringify(data.org_email?.value) !== JSON.stringify(orgEmail)
-    ) {
-      const debouncing = setTimeout(() => {
-        handleCheckEmailValid(orgEmail, false);
-      }, 1000);
+    const debouncing = setTimeout(() => {
+      handleCheckEmailValid(orgEmail, false);
+    }, 1000);
 
-      return () => clearTimeout(debouncing);
-    }
+    return () => clearTimeout(debouncing);
   }, [orgEmail]);
 
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {

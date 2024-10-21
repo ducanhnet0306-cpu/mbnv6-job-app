@@ -53,6 +53,16 @@ const Home = props => {
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
 
+  const {
+    state: {
+      user: { authorized, self, jobseeker, authType, loadJobseekerError },
+      common: { isMobile }
+    },
+    dispatch
+  } = useAppContext();
+
+  console.log('self: ', self);
+
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({

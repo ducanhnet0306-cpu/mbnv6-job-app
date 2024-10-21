@@ -207,16 +207,11 @@ export const LevelComponent = ({
   handleReSendEmail
 }) => {
   useEffect(() => {
-    if (
-      data.email &&
-      JSON.stringify(data.email?.value) !== JSON.stringify(valueInputEmail)
-    ) {
-      const debouncing = setTimeout(() => {
-        handleCheckEmailValid(valueInputEmail, false);
-      }, 1000);
+    const debouncing = setTimeout(() => {
+      handleCheckEmailValid(valueInputEmail, false);
+    }, 1000);
 
-      return () => clearTimeout(debouncing);
-    }
+    return () => clearTimeout(debouncing);
   }, [valueInputEmail]);
 
   const handleChangeEmail = e => {
