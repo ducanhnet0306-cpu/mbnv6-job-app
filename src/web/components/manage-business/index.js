@@ -36,7 +36,7 @@ const ManageInfoBusiness = props => {
 
   const [step, setStep] = useState('');
   const [data, setData] = useState({});
-  const [topTitle, setTopTitle] = useState(TITLE_FORM_BUSINESS.info);
+  const [topTitle, setTopTitle] = useState(TITLE_FORM_BUSINESS.create);
   const [isEdit, setIsEdit] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [orgType, setOrgType] = useState('');
@@ -68,7 +68,7 @@ const ManageInfoBusiness = props => {
     if (resp.success && resp.data) {
       setStep(STEP_BUSINESS.VERIFY);
       setData(resp.data);
-      setTopTitle(TITLE_FORM_BUSINESS.create);
+      setTopTitle(TITLE_FORM_BUSINESS.info);
     } else {
       setStep(STEP_BUSINESS.INFO);
     }
