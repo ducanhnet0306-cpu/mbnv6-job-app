@@ -9,7 +9,6 @@ import React, {
   useCallback,
   useEffect,
   useReducer,
-  useRef,
   useState
 } from 'react';
 import { useForm } from 'react-hook-form';
@@ -33,9 +32,9 @@ const BlockPosting = props => {
     categoryConfig,
     user,
     userInfo,
-    setActiveBusiness,
     actionSaveLocalStore,
-    setSaveLocalStore
+    setSaveLocalStore,
+    setVerifyBusiness
   } = props;
 
   const {
@@ -51,10 +50,8 @@ const BlockPosting = props => {
   const [finalFiles, setFinalFiles] = useState([]);
   const [openPreview, setOpenPreview] = useState(false);
   const [errorItem, setErrorItem] = useState('');
-
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
-  const recordStorage = storage.getCache(Constant.storageKey.posting);
 
   const haveDataConfig = Object.keys(config).length > 0;
   const router = useRouter();
@@ -311,9 +308,9 @@ const BlockPosting = props => {
                         setErrorItem={setErrorItem}
                         dataListAPI={dataListAPI}
                         setDataListAPI={setDataListAPI}
-                        setActiveBusiness={setActiveBusiness}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setIsLoading={setIsLoading}
+                        setVerifyBusiness={setVerifyBusiness}
                       />
                     </Fragment>
                   );

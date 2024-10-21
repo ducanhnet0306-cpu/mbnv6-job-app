@@ -6,6 +6,10 @@ export const PostInfoWrapper = styled.div`
   flex-wrap: wrap;
   column-gap: 24px;
   row-gap: 16px;
+
+  ${device.down.md`
+    row-gap: 0px;
+  `}
 `;
 
 export const SimilarPostWrapper = styled.div`
@@ -18,7 +22,6 @@ export const SimilarPostHeader = styled.div`
   align-items: center;
   gap: 12px;
   padding: 16px 12px;
-  background-color: var(--state-white);
   border-bottom: solid 1px var(--cement-lighter);
 
   > h3 {
@@ -89,6 +92,7 @@ export const PostSidebarWrapper = styled.div`
 
   ${device.down.lg`
     width: 100%;
+    background: #ffffff;
   `}
 `;
 

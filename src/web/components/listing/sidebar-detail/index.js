@@ -44,6 +44,7 @@ import { ParameterIcon } from '../modal-detail/style';
 import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
+import OrganizationInfo from './organization-info';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -66,7 +67,8 @@ export const SidebarDetail = ({
   loadingApply,
   refTooltip,
   openTooltip,
-  onOpenFormReport
+  onOpenFormReport,
+  jobConfig
 }) => {
   const {
     state: {
@@ -363,9 +365,7 @@ export const SidebarDetail = ({
               </ParameterList>
             </ParameterListWrapper>
           </DetailBlock>
-
           <Divider />
-
           <DetailBlock>
             <h3>Mô tả công việc</h3>
             <JobDescription
@@ -373,7 +373,6 @@ export const SidebarDetail = ({
               ref={detectPhone}
             />
           </DetailBlock>
-
           {detail.job_skills && (
             <>
               <Divider />
@@ -386,7 +385,6 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
-
           {detail.job_benefits && (
             <>
               <Divider />
@@ -399,7 +397,6 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
-
           {detail.images?.length > 0 && (
             <>
               <Divider />
@@ -410,7 +407,6 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
-
           {/* <ButtonWrapper>
             <Button onClick={onLike} mobileSize="medium">
               <img alt="save" src="/icons/favorite.svg" />
@@ -422,13 +418,18 @@ export const SidebarDetail = ({
               <span>Báo vi phạm</span>
             </Button>
           </ButtonWrapper> */}
-
           {/* Báo cáo vi phạm */}
           <ReportViolation
             detail={detail || {}}
             isOnlyContent={true}
             openWithContent={onOpenFormReport}
           />
+          {detail.is_verify && (
+            <OrganizationInfo
+              data={detail.organization}
+              jobConfig={jobConfig}
+            />
+          )}
         </DetailBodyMain>
 
         {/* {detail.seo_meta?.footer && (

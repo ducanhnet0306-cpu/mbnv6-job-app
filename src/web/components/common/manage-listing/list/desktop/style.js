@@ -1,17 +1,19 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import {
   ClassifiedBadges,
   ClassifiedPerformance,
   ClassifiedStatus,
   InfoClassified,
   RenderButtonsClassified,
-  RenderButtonsPopupClassified
+  RenderButtonsPopupClassified,
+  ViewBoxVerifyBusiness
 } from '../style';
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
 import { Constant, Resources } from '@/resources';
 import Image from 'next/image';
 import { getClassifiedServiceIds } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 export const ManageListingListPCContainer = styled.div`
   display: flex;
@@ -51,10 +53,14 @@ const InfoClassifiedDetailWrapper = styled.div`
 const InfoClassifiedButtonsWrapper = styled.div`
   display: flex;
   gap: 8px;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   z-index: 1;
-
+  ${props =>
+    props?.flexEnd &&
+    css`
+      align-items: flex-end;
+    `}
   .button-wrapper {
     display: flex;
     gap: 8px;
@@ -105,6 +111,12 @@ export const ManageListingListPCItem = ({
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
 
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
+
   useEffect(() => {
     if (Object.entries(dataTracking).length > 0) {
       if (classifiedTracking?.classified_id === dataTracking.classified_id) {
@@ -131,6 +143,11 @@ export const ManageListingListPCItem = ({
 
   const serviceIds = getClassifiedServiceIds(item);
 
+  //Kiểm tra xác thực Doanh nghiệp của user
+  const isVerifiedBusiness =
+    self?.[Constant.status_business.field] ==
+    Constant.status_business.status_value.approved;
+
   return (
     <ManageListingListPCItemWrapper key={item.id}>
       <ClassifiedBadges serviceIds={serviceIds} />
@@ -139,7 +156,9 @@ export const ManageListingListPCItem = ({
         <InfoClassifiedDetailWrapper>
           <InfoClassified item={item} />
 
-          <InfoClassifiedButtonsWrapper>
+          <InfoClassifiedButtonsWrapper
+            flexEnd={item.source_id === Constant.sourceId.mbn}
+          >
             {item.source_id === Constant.sourceId.mbn ? (
               <ClassifiedFromMBNWrapper>
                 <span>
@@ -159,7 +178,7 @@ export const ManageListingListPCItem = ({
                 </a>
               </ClassifiedFromMBNWrapper>
             ) : (
-              <div></div>
+              <div>{!isVerifiedBusiness && <ViewBoxVerifyBusiness />}</div>
             )}
 
             <div className="button-wrapper">

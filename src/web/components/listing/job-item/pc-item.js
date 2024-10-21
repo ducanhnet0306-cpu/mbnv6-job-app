@@ -161,7 +161,7 @@ const JobCompany = styled.div`
 
   img {
     border: solid 1px #ecedef;
-    border-radius: 50%;
+    border-radius: ${props => (props.isUrgent ? '50%' : '4px')};
     object-fit: cover;
   }
 
@@ -274,7 +274,10 @@ export const JobItemPC = ({
           </JobItemUrgentBadge>
         )}
 
-        <JobCompany onClick={() => onClick(item, post_listing)}>
+        <JobCompany
+          isUrgent={isUrgent}
+          onClick={() => onClick(item, post_listing)}
+        >
           {item.company_name ? (
             <>
               {item.company_image && (

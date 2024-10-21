@@ -38,6 +38,8 @@ export const OptionApi = props => {
           const values =
             formValue.map(v => options.find(ele => ele.id === v)?.name) || [];
           setValue(values.join(', '));
+        } else {
+          setValue('');
         }
       } else {
         let value = options.find(ele => ele.id === formValue);
