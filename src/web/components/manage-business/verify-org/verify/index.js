@@ -15,17 +15,7 @@ import { Constant } from '@/resources';
 import { recruiterServices } from '@/services';
 import { toast } from 'react-toastify';
 
-const errorStatus = 4;
-
 const fieldsError = ['license_status', 'email_status', 'org_email_status'];
-
-const status = [
-  { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
-  { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
-  { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-  { id: 5, name: 'Đã xác thực', bgColor: '#B7EFC3' },
-  { id: 4, name: '', bgColor: '#FFFFFF' }
-];
 
 const VerifyComponent = ({
   data = {},
@@ -95,10 +85,14 @@ const VerifyComponent = ({
 
   const getIsShowError = () => {
     const fieldError = fieldsError.find(
-      item => data?.[`${item}`] == errorStatus
+      item => data?.[`${item}`] == Constant.verify_status_ids.error
     );
 
     if (!!fieldError) {
+      return true;
+    }
+
+    if (data.org?.error?.org && Object.keys(data.org?.error?.org).length > 0) {
       return true;
     }
 
@@ -107,7 +101,7 @@ const VerifyComponent = ({
 
   const getDisabledFromOrgEmailStatus = () => {
     if (
-      data.org_email_status == errorStatus &&
+      data.org_email_status == Constant.verify_status_ids.error &&
       orgEmail == data.org_email?.value
     ) {
       return true;
@@ -115,9 +109,6 @@ const VerifyComponent = ({
       return false;
     }
   };
-
-  console.log('data: ', data);
-
   return (
     <VerifyComponentWrapper>
       <VerifyComponentLevel>
@@ -164,7 +155,7 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
-          status={status}
+          status={Constant.verify_status}
           files={files}
           setFiles={setFiles}
           personalEmail={personalEmail}
@@ -183,7 +174,7 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
-          status={status}
+          status={Constant.verify_status}
           files={files}
           setFiles={setFiles}
           personalEmail={personalEmail}

@@ -173,6 +173,10 @@ const InfoBusiness = ({
   };
 
   const handleSelectOrganization = async data => {
+    data = {
+      ...data,
+      org_id: data.id
+    };
     setDisableSelected(true);
     const resp = await orgServices.createOrganization(data);
     if (resp.success) {

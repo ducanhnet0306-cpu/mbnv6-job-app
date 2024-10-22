@@ -14,6 +14,7 @@ import ModalContinue from './modal-continue';
 import UpdateName from './customer/update-name';
 import { AccountNavigator } from '../account/style';
 import VerifyBusinessModal from './verify-business';
+import { userAction } from '@/context/actions/user-action';
 // import CustomerInfor from './customer';
 
 export const DISPLAY_TYPE = {
@@ -30,7 +31,8 @@ const PostingLayout = props => {
     state: {
       common: { isMobile },
       user: { self, loginInfo }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const hashPath = getHash(router.asPath);
@@ -68,6 +70,7 @@ const PostingLayout = props => {
   useEffect(() => {
     getListingConfig();
     getCategoryConfig();
+    getSelf();
   }, []);
 
   useEffect(() => {
@@ -207,6 +210,17 @@ const PostingLayout = props => {
     const resp = await categoryServices.getConfig();
     if (resp.success) {
       setCategoryConfig(resp.data);
+    }
+  };
+
+  // Get thông tin user
+  const getSelf = async () => {
+    const resp = await userServices.getSelf();
+    if (resp.success) {
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...resp.data } }
+      });
     }
   };
 

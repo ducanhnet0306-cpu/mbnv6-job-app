@@ -6,6 +6,7 @@ import {
   LevelContentItem,
   LevelWrapper
 } from './style';
+import { Constant } from '@/resources';
 
 const Level3 = ({
   checkEmailValid,
@@ -101,6 +102,10 @@ const Level3 = ({
             value={orgEmail}
             onChange={handleChangeOrgEmail}
             type="email"
+            disabled={
+              data.org_email_status ==
+              Constant.verify_status_ids.waiting_approved
+            }
           />
 
           {orgEmailData && orgEmailData?.message && (
@@ -108,8 +113,8 @@ const Level3 = ({
           )}
 
           {data.org_email &&
-            JSON.stringify(data.org_email.value) ===
-              JSON.stringify(orgEmail) && (
+            JSON.stringify(data.org_email.value) === JSON.stringify(orgEmail) &&
+            data.org_email_status != Constant.verify_status_ids.verified && (
               <div
                 onClick={() =>
                   handleReSendEmail(data.org_email.value, data.org_email.key)
