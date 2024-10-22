@@ -12,10 +12,11 @@ import { manageServices } from '@/services/manage-services';
 import ManageListingList from './list';
 import Meta from '../seo/meta';
 import { Constant, Resources } from '@/resources';
-import { bannerServices, categoryServices } from '@/services';
+import { bannerServices, categoryServices, userServices } from '@/services';
 import Slider from 'react-slick';
 import SlickStyle from '@/styles/slick';
 import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 
 const defaultParams = {
   page: 1,
@@ -48,7 +49,8 @@ const ManageListingClassified = ({ filters }) => {
   const {
     state: {
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const [filterTabs, setFilterTabs] = useState([]);
@@ -67,6 +69,7 @@ const ManageListingClassified = ({ filters }) => {
   useEffect(() => {
     getCategoryConfig();
     getBanners();
+    getSelf();
   }, []);
 
   useEffect(() => {
@@ -189,6 +192,17 @@ const ManageListingClassified = ({ filters }) => {
 
     if (resp.success) {
       setBanners(resp.data);
+    }
+  };
+
+  // Get thông tin user
+  const getSelf = async () => {
+    const resp = await userServices.getSelf();
+    if (resp.success) {
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...resp.data } }
+      });
     }
   };
 

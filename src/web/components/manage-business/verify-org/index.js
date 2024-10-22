@@ -23,6 +23,7 @@ import BenefitPopup from './benefit-popup';
 import VerifyComponent from './verify';
 import { recruiterServices } from '@/services';
 import VerifySuccessPopup from './verify-success-popup';
+import { toast } from 'react-toastify';
 
 const minLevel = 2;
 const maxLevel = 3;
@@ -138,6 +139,8 @@ const VerifyOrg = ({
       if (resp.success) {
         setRequestVerifySuccess(true);
         getInfoOrganization();
+      } else {
+        toast.error(resp.error.message);
       }
     }
     setLoading(false);

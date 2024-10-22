@@ -11,7 +11,7 @@ const acceptFile = {
   'image/png': ['.png']
 };
 
-const UploadFiles = ({ files, setFiles, removeFile, setError }) => {
+const UploadFiles = ({ files, setFiles, removeFile, setError, data = {} }) => {
   const uploadRef = useRef();
 
   const handleOpenUpload = () => {
@@ -32,32 +32,37 @@ const UploadFiles = ({ files, setFiles, removeFile, setError }) => {
               ) : (
                 <FileItemWrapper>
                   <span className="name">{file.title}</span>
-                  <Image
-                    src="/icons/20/close-icon.svg"
-                    alt="remove"
-                    width={20}
-                    height={20}
-                    onClick={() => removeFile(file)}
-                  />
+                  {data.license_status !=
+                    Constant.verify_status_ids.waiting_approved && (
+                    <Image
+                      src="/icons/20/close-icon.svg"
+                      alt="remove"
+                      width={20}
+                      height={20}
+                      onClick={() => removeFile(file)}
+                    />
+                  )}
                 </FileItemWrapper>
               )}
             </Fragment>
           ))}
-        {files.length < 5 && (
-          <Button
-            variant={ButtonVariant.outline}
-            onClick={handleOpenUpload}
-            style={{ width: '97px', height: '32px' }}
-          >
-            <Image
-              src="/icons/20/upload-icon.svg"
-              width={20}
-              height={20}
-              alt="upload icon"
-            />
-            <span>Tải lên</span>
-          </Button>
-        )}
+        {files.length < 5 &&
+          data.license_status !=
+            Constant.verify_status_ids.waiting_approved && (
+            <Button
+              variant={ButtonVariant.outline}
+              onClick={handleOpenUpload}
+              style={{ width: '97px', height: '32px' }}
+            >
+              <Image
+                src="/icons/20/upload-icon.svg"
+                width={20}
+                height={20}
+                alt="upload icon"
+              />
+              <span>Tải lên</span>
+            </Button>
+          )}
       </UploadFilesWrapper>
 
       <UploadMultiType
