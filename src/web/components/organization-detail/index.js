@@ -25,28 +25,39 @@ import OrganizationJobItem from './organization-job-item';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { useAppContext } from '@/context';
+import { useRouter } from 'next/router';
+import { classifiedServices } from '@/services';
 
-const OFFSET = 3;
+const limit = 3;
 
-const OrganizationDetail = ({ data = {}, jobs = [], categoryConfig }) => {
+const OrganizationDetail = ({
+  data = {},
+  jobs = {},
+  categoryConfig,
+  totalJobs,
+  jobConfig
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-  const [page, setPage] = useState(1);
-  const [totalPage, setTotalPage] = useState(0);
-  const [sliceJobs, setSliceJobs] = useState([]);
+  const router = useRouter();
+  const [page, setPage] = useState(0);
+  const [sliceJobs, setSliceJobs] = useState(jobs.items);
+
+  const getJobConfigValue = (name, value) =>
+    jobConfig[name]?.find(i => i.id === value)?.name || '';
+
+  const org_size = getJobConfigValue('org_sizes', data.org_size);
+  const industry =
+    data.industry_ids
+      ?.map(i => getJobConfigValue('org_industries', i))
+      .join(', ') || [];
+  const defaultLogo = '/images/post/default-logo-business.png';
+  const totalPage = Math.floor(totalJobs / limit);
 
   //-------------------------Effects-----------------------------
-  useEffect(() => {
-    const delta = Math.floor(jobs.length / OFFSET);
-    const totalPage = jobs.length % OFFSET === 0 ? delta : delta + 1;
-    setTotalPage(totalPage);
-    setSliceJobs(jobs.slice(0, OFFSET));
-    setPage(1);
-  }, [jobs]);
-
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -56,25 +67,42 @@ const OrganizationDetail = ({ data = {}, jobs = [], categoryConfig }) => {
     });
   };
 
-  const handleChangePage = page => {
-    const from = (page - 1) * OFFSET;
-    return jobs.slice(from, from + OFFSET);
+  const fetchJobs = async page => {
+    const resp = await classifiedServices.getClassifiedsRecruiting({
+      offset: page * limit,
+      limit,
+      org_id: router.query.org_id
+    });
+
+    if (resp.success) {
+      return resp.data;
+    }
+    return [];
+  };
+
+  const handleChangePage = async page => {
+    const newData = await fetchJobs(page);
+
+    if (newData.items.length > 0) {
+      setPage(page);
+      setSliceJobs(newData.items);
+    }
   };
 
   const onGetPrevs = () => {
-    if (page > 1) {
-      const newPage = page - 1;
-      setPage(newPage);
-      setSliceJobs(handleChangePage(newPage));
+    if (page > 0) {
+      handleChangePage(page - 1);
     }
   };
 
   const onGetNexts = () => {
     if (page < totalPage) {
-      const newPage = page + 1;
-      setPage(newPage);
-      setSliceJobs(handleChangePage(newPage));
+      handleChangePage(page + 1);
     }
+  };
+
+  const onBack = () => {
+    router.back();
   };
 
   if (!data) {
@@ -85,7 +113,7 @@ const OrganizationDetail = ({ data = {}, jobs = [], categoryConfig }) => {
     <Container>
       <OrganizationDetailWrapper>
         {!isMobile && (
-          <BackWrapper>
+          <BackWrapper onClick={onBack}>
             <Image
               src="/icons/chevron-left.svg"
               width={20}
@@ -109,7 +137,12 @@ const OrganizationDetail = ({ data = {}, jobs = [], categoryConfig }) => {
         <OrganizationDetailInfo>
           <OrganizationHead>
             <OrganizationLogo>
-              <Image src={data.logo} layout="fill" alt="logo" quality={100} />
+              <Image
+                src={data.logo || defaultLogo}
+                layout="fill"
+                alt="logo"
+                quality={100}
+              />
             </OrganizationLogo>
             <OrganizationDetailName>
               <span className="name">{data.name}</span>
@@ -148,7 +181,6 @@ const OrganizationDetail = ({ data = {}, jobs = [], categoryConfig }) => {
             <OrganizationGeneralInfo>
               <General>
                 <GeneralTitle>Thông tin chung</GeneralTitle>
-                {isMobile && <LineHR />}
 
                 <GeneralContent>
                   <div className="content">
@@ -156,66 +188,77 @@ const OrganizationDetail = ({ data = {}, jobs = [], categoryConfig }) => {
                     <br />
                     <span className="value">{data.tax_code}</span>
                   </div>
-                  {isMobile && <LineHR />}
                   <div className="content">
                     <span>Website:</span>
                     <br />
                     <span className="value">
-                      <Link href={data.site_url} target="_blank">
-                        {data.site_url}
-                      </Link>
+                      {data.site_url ? (
+                        <Link href={data.site_url} target="_blank">
+                          {data.site_url}
+                        </Link>
+                      ) : (
+                        'Không có'
+                      )}
                     </span>
                   </div>
-                  {isMobile && <LineHR />}
                   <div className="content">
                     <span>Lĩnh vực:</span>
                     <br />
-                    <span className="value">{data.tax_code}</span>
+                    <span className="value">{industry}</span>
                   </div>
-                  {isMobile && <LineHR />}
                   <div className="content">
                     <span>Quy mô:</span>
                     <br />
-                    <span className="value">{data.org_size}</span>
+                    <span className="value">{org_size}</span>
                   </div>
                 </GeneralContent>
               </General>
-              <General>
-                <GeneralTitle>Giới thiệu công ty</GeneralTitle>
-                <span className="about">{data.about}</span>
-              </General>
+              {data.about && (
+                <General>
+                  <GeneralTitle>Giới thiệu công ty</GeneralTitle>
+                  <span className="about">{data.about}</span>
+                </General>
+              )}
             </OrganizationGeneralInfo>
 
             <OrganizationJobs>
               <OrganizationJobsHeader>
                 <h3>Việc làm đang tuyển</h3>
 
-                <ArrowButtons>
-                  <button
-                    type="button"
-                    onClick={onGetPrevs}
-                    disabled={page < 2}
-                  >
-                    <img alt="" src="/icons/similar-arrow-left.svg" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onGetNexts}
-                    disabled={page === totalPage}
-                  >
-                    <img alt="" src="/icons/similar-arrow-right.svg" />
-                  </button>
-                </ArrowButtons>
+                {sliceJobs.length > 0 && (
+                  <ArrowButtons>
+                    <button
+                      type="button"
+                      onClick={onGetPrevs}
+                      disabled={page < 1}
+                    >
+                      <img alt="" src="/icons/similar-arrow-left.svg" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onGetNexts}
+                      disabled={page === totalPage}
+                    >
+                      <img alt="" src="/icons/similar-arrow-right.svg" />
+                    </button>
+                  </ArrowButtons>
+                )}
               </OrganizationJobsHeader>
               <OrganizationJobsList>
-                {sliceJobs.map(item => (
-                  <OrganizationJobItem
-                    item={item}
-                    key={item.id}
-                    post_listing={Constant.ga.post_list_name.similar}
-                    onTrackingGA={onTrackingGA}
-                  />
-                ))}
+                {sliceJobs.length > 0 ? (
+                  sliceJobs.map(item => (
+                    <OrganizationJobItem
+                      item={item}
+                      key={item.id}
+                      post_listing={Constant.ga.post_list_name.similar}
+                      onTrackingGA={onTrackingGA}
+                    />
+                  ))
+                ) : (
+                  <span className="notify">
+                    Doanh nghiệp hiện đang không có tin đăng tuyển dụng nào
+                  </span>
+                )}
               </OrganizationJobsList>
             </OrganizationJobs>
           </OrganizationContent>

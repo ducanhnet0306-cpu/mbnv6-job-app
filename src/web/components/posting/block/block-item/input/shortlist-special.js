@@ -116,16 +116,24 @@ export const InputShortListSpecial = props => {
 
   useEffect(() => {
     if (item?.options?.length > 0 && !record?.job_business_type) {
+      let optionId = item.options[0].id;
+      // Trường hợp doanh nghiệp đã xác thực
+      if (
+        self?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.approved
+      ) {
+        optionId = item.options[1].id;
+      }
       setRecord(prevState => ({
         ...prevState,
-        job_business_type: item.options[0].id
+        job_business_type: optionId
       }));
 
       if (actionSaveLocalStore) {
         actionSaveLocalStore();
       }
     }
-  }, [options, record]);
+  }, [options, self, record]);
 
   const changeBusiness = code => {
     // if (record.is_anonymous) {

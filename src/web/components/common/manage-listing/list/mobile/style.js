@@ -181,7 +181,10 @@ export const ManageListingListMobileItem = ({
           />
         </div>
       </ButtonsAction>
-      {!isVerifiedBusiness && <ViewBoxVerifyBusiness />}
+
+      {!isVerifiedBusiness && item.source_id !== Constant.sourceId.mbn && (
+        <ViewBoxVerifyBusiness />
+      )}
     </ManageListingListMobileItemWrapper>
   );
 };

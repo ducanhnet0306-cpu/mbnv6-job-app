@@ -4,6 +4,7 @@ import OrganizationDetail from '@/components/organization-detail';
 import { Constant } from '@/resources';
 import {
   classifiedServices,
+  commonServices,
   getApiResp,
   getCommonConfig,
   orgServices
@@ -11,7 +12,7 @@ import {
 import { useRouter } from 'next/router';
 import React from 'react';
 
-const Organization = ({ categoryConfig, detail, jobs }) => {
+const Organization = ({ categoryConfig, detail, jobs, jobConfig }) => {
   const router = useRouter();
 
   //-----------------------Functions--------------------
@@ -31,7 +32,9 @@ const Organization = ({ categoryConfig, detail, jobs }) => {
       <OrganizationDetail
         data={detail}
         jobs={jobs}
+        totalJobs={jobs.total}
         categoryConfig={categoryConfig}
+        jobConfig={jobConfig}
       />
     </>
   );
@@ -70,19 +73,22 @@ Organization.getInitialProps = async ({ query }) => {
   });
   const getClassifiedsRecruiting = getApiResp(
     classifiedServices.getClassifiedsRecruiting,
-    { org_id: query.org_id }
+    { org_id: query.org_id, limit: 3, offset: 0 }
   );
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
 
-  const [detail, jobs] = await Promise.all([
+  const [detail, jobs, jobConfig] = await Promise.all([
     getOrganizationDetail,
-    getClassifiedsRecruiting
+    getClassifiedsRecruiting,
+    jobConfigTask
   ]);
 
   return {
     categoryConfig: commonConfig.categories,
     footer: commonConfig.footer,
     detail,
-    jobs: jobs || []
+    jobs: jobs || {},
+    jobConfig
   };
 };
 

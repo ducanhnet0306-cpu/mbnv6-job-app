@@ -12,6 +12,7 @@ export const BackWrapper = styled.div`
   align-items: center;
   gap: 2px;
   margin: 16px 0;
+  cursor: pointer;
 
   > span {
     font-family: Arial;
@@ -78,6 +79,11 @@ export const OrganizationLogo = styled.div`
   border: 1px solid #ecedef;
   z-index: 16;
 
+  img {
+    border-radius: 8px;
+    padding: 8px;
+  }
+
   ${device.down.md`
     width: 80px;
     height: 80px;
@@ -106,7 +112,6 @@ export const OrganizationDetailName = styled.div`
   .location-wrapper {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 24px;
 
     .value {
@@ -196,7 +201,8 @@ export const GeneralTitle = styled.div`
   color: #000000;
 
   ${device.down.md`
-    padding: 32px 12px 0 12px;
+    padding: 32px 12px 16px 12px;
+    border-bottom: 1px solid #ecedef;
   `}
 `;
 
@@ -209,6 +215,18 @@ export const GeneralContent = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #808089;
+
+    &:last-child {
+      ${device.down.md`
+        padding-bottom: 0;
+        border-bottom: none;
+      `}
+    }
+
+    ${device.down.md`
+      padding-bottom: 16px;
+      border-bottom: 1px solid #ecedef;
+    `}
 
     .value {
       font-size: 16px;

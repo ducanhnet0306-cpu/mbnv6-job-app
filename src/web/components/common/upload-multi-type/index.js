@@ -10,13 +10,16 @@ const UploadMultiType = forwardRef((props, ref) => {
     const { maxFiles, files, setFiles, acceptFile, size, setError } = props;
 
     const maxSize = size * 1024 * 1024; // 10MB.
-
-    const [updateFor, setUpdateFor] = useState(null);
     // Sử dụng state key để bắt buộc re-render lại component để chạy onDrop
     // https://github.com/Shopify/polaris/issues/425
     const [key, setKey] = useState(0);
 
     const onDrop = useCallback((acceptedFile, rejectFile) => {
+      if (files.length + acceptedFile.length > maxFiles) {
+        setError(`Số file tối đa tải lên là ${maxFiles} file`);
+        return;
+      }
+
       acceptedFile.forEach(file => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -46,14 +49,6 @@ const UploadMultiType = forwardRef((props, ref) => {
           setError(`File ${ele.file.name} đã vượt quá ${size}MB`);
         });
 
-        //Xử lý upload quá số lượng file
-        let manyFile = rejectFile.some(
-          item => item.errors[0].code == 'too-many-file'
-        );
-        if (manyFile) {
-          setError(`Vui lòng tải lên tối đa ${maxFiles} file`);
-        }
-
         //Xử lý upload file không đúng định dạng
         let fileInvalidType = rejectFile.filter(
           item => item.error[0].code == 'file-invalid-type'
@@ -80,25 +75,20 @@ const UploadMultiType = forwardRef((props, ref) => {
     }, [files]);
 
     const checkUploadFiles = async () => {
-      clearTimeout(updateFor);
-      setUpdateFor(
-        setTimeout(() => {
-          const hasFileNotUpload = files.some(
-            f => f.status === Constant.upload.image.status.waiting
-          );
-          if (hasFileNotUpload) {
-            const fileTemp = [...files];
-
-            fileTemp.forEach(async (value, index) => {
-              if (value.status == Constant.upload.image.status.waiting) {
-                const imgBlob = dataURItoBlob(value.file);
-                await uploadAWS(imgBlob, index, fileTemp);
-              }
-            });
-            setFiles(fileTemp);
-          }
-        }, [3000])
+      const hasFileNotUpload = files.some(
+        f => f.status === Constant.upload.image.status.waiting
       );
+      if (hasFileNotUpload) {
+        const fileTemp = [...files];
+
+        fileTemp.forEach(async (value, index) => {
+          if (value.status == Constant.upload.image.status.waiting) {
+            const imgBlob = dataURItoBlob(value.file);
+            await uploadAWS(imgBlob, index, fileTemp);
+          }
+        });
+        setFiles(fileTemp);
+      }
     };
 
     const uploadAWS = async (fileImage, index, filesUpdate) => {
