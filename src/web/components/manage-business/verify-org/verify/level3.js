@@ -25,7 +25,8 @@ const Level3 = ({
   setPersonalEmail,
   orgEmail,
   setOrgEmail,
-  handleReSendEmail
+  handleReSendEmail,
+  getDisabledFromOrgEmailStatus
 }) => {
   useEffect(() => {
     if (JSON.stringify(orgEmail) !== JSON.stringify(data.org_email?.value)) {
@@ -127,6 +128,7 @@ const Level3 = ({
         style={{ width: '160px', marginBottom: '16px' }}
         disabled={
           files.length == 0 ||
+          getDisabledFromOrgEmailStatus() ||
           orgEmailData?.code === 'error' ||
           emailData?.code === 'error' ||
           loading
