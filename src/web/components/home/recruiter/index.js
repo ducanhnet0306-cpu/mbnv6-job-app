@@ -1,4 +1,4 @@
-import { Container } from '@/components/common';
+import { Container, SplitLine } from '@/components/common';
 import {
   RecruiterItem,
   RecruiterTitle,
@@ -45,34 +45,39 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
   };
 
   return (
-    <RecruiterWrapper>
-      <Container>
-        <RecrutierListWrapper>
-          <RecruiterTitle>
-            <h2 className="title">{title}</h2>
-          </RecruiterTitle>
+    <>
+      {organizations.length > 0 && (
+        <>
+          <SplitLine heightMobile={16} heightDesktop={32} />
+          <RecruiterWrapper>
+            <Container>
+              <RecrutierListWrapper>
+                <RecruiterTitle>
+                  <h2 className="title">{title}</h2>
+                </RecruiterTitle>
 
-          {organizations.length > 0 && (
-            <SliderCustom
-              slidesToShow={6}
-              slidesToScroll={6}
-              slidesToShowMobile={2}
-              slidesToScrollMobile={2}
-              appendData={handleChangePage}
-              sliderRef={sliderRef}
-              data={organizations}
-              index={currentIndex}
-              setIndex={setCurrentIndex}
-              total={total}
-            >
-              {organizations?.map(item => (
-                <RecruiterItem key={item.id} {...item} />
-              ))}
-            </SliderCustom>
-          )}
-        </RecrutierListWrapper>
-      </Container>
-    </RecruiterWrapper>
+                <SliderCustom
+                  slidesToShow={6}
+                  slidesToScroll={6}
+                  slidesToShowMobile={2}
+                  slidesToScrollMobile={2}
+                  appendData={handleChangePage}
+                  sliderRef={sliderRef}
+                  data={organizations}
+                  index={currentIndex}
+                  setIndex={setCurrentIndex}
+                  total={total}
+                >
+                  {organizations?.map(item => (
+                    <RecruiterItem key={item.id} {...item} />
+                  ))}
+                </SliderCustom>
+              </RecrutierListWrapper>
+            </Container>
+          </RecruiterWrapper>
+        </>
+      )}
+    </>
   );
 };
 

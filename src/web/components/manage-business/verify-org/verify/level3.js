@@ -25,15 +25,16 @@ const Level3 = ({
   setPersonalEmail,
   orgEmail,
   setOrgEmail,
-  handleReSendEmail,
-  getDisabledFromOrgEmailStatus
+  handleReSendEmail
 }) => {
   useEffect(() => {
-    const debouncing = setTimeout(() => {
-      handleCheckEmailValid(orgEmail, true);
-    }, 1000);
+    if (JSON.stringify(orgEmail) !== JSON.stringify(data.org_email?.value)) {
+      const debouncing = setTimeout(() => {
+        handleCheckEmailValid(orgEmail, true);
+      }, 500);
 
-    return () => clearTimeout(debouncing);
+      return () => clearTimeout(debouncing);
+    }
   }, [orgEmail]);
 
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
@@ -124,7 +125,12 @@ const Level3 = ({
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
         style={{ width: '160px', marginBottom: '16px' }}
-        disabled={getDisabledFromOrgEmailStatus() || loading}
+        disabled={
+          files.length == 0 ||
+          orgEmailData?.code === 'error' ||
+          emailData?.code === 'error' ||
+          loading
+        }
         spinner={loading}
       >
         {!loading && 'Cập nhật'}

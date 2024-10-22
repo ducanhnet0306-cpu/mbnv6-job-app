@@ -90,6 +90,7 @@ export const LogoOrg = styled.div`
 `;
 
 export const InfoContent = styled.div`
+  position: relative;
   display: flex;
   gap: 4px;
   flex-direction: column;
@@ -219,3 +220,63 @@ export const UploadFilesWrapper = styled.div`
   max-width: 472px;
   align-items: center;
 `;
+
+export const Spinner = styled.div`
+  position: relative;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+const TooltipWrapper = styled.div`
+  background-color: #454749;
+  padding: 6px;
+  border-radius: 4px;
+  position: absolute;
+  bottom: 86px;
+  right: -101px;
+  width: fit-content;
+  text-align: center;
+  width: 177px;
+
+  &::before {
+    content: ' ';
+    left: 32px;
+    border: solid transparent;
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    border-width: 8px;
+    margin-left: calc(9px * -1);
+    top: 100%;
+    border-top-color: #454749;
+    ${device.down.md`
+      display: none;
+    `}
+  }
+
+  ${device.down.md`
+    bottom: -6px;
+    right: 8px;
+  `}
+`;
+
+const TooltipContent = styled.div`
+  span {
+    font-size: 12px;
+    line-height: 13.8px;
+    color: #ffffff;
+  }
+`;
+
+export const Tooltip = ({ title }) => {
+  return (
+    <TooltipWrapper>
+      <TooltipContent>
+        <span>{title}</span>
+      </TooltipContent>
+    </TooltipWrapper>
+  );
+};

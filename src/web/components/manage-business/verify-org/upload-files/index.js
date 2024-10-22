@@ -2,7 +2,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
 import React, { Fragment, useRef, useState } from 'react';
-import { FileItemWrapper, UploadFilesWrapper } from '../style';
+import { FileItemWrapper, Spinner, UploadFilesWrapper } from '../style';
 import { Constant } from '@/resources';
 
 const acceptFile = {
@@ -26,7 +26,9 @@ const UploadFiles = ({ files, setFiles, removeFile, setError }) => {
           files.map(file => (
             <Fragment key={file.id}>
               {file.status !== Constant.upload.image.status.success ? (
-                <div className="block-spinner"></div>
+                <Spinner>
+                  <div className="block-spinner"></div>
+                </Spinner>
               ) : (
                 <FileItemWrapper>
                   <span className="name">{file.title}</span>

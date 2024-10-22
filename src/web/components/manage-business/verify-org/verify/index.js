@@ -21,7 +21,7 @@ const status = [
   { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
   { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
   { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-  { id: 5, name: 'Đang xác thực', bgColor: '#B7EFC3' },
+  { id: 5, name: 'Đã xác thực', bgColor: '#B7EFC3' },
   { id: 4, name: '', bgColor: '#FFFFFF' }
 ];
 
@@ -56,10 +56,10 @@ const VerifyComponent = ({
   }, []);
 
   useEffect(() => {
-    if (data.org_level == 2) {
-      onClickTab(1);
-    } else if (data.org_level == 3) {
+    if (data.org_email?.value) {
       onClickTab(2);
+    } else {
+      onClickTab(1);
     }
   }, []);
 
@@ -88,17 +88,6 @@ const VerifyComponent = ({
       if (resp.success) {
         toast.success(resp.data.message);
       }
-    }
-  };
-
-  const getDisabledFromOrgEmailStatus = () => {
-    if (
-      data.org_email_status == errorStatus &&
-      JSON.stringify(personalEmail) == JSON.stringify(data.org_email?.value)
-    ) {
-      return true;
-    } else {
-      return false;
     }
   };
 
@@ -154,7 +143,6 @@ const VerifyComponent = ({
           personalEmail={personalEmail}
           setPersonalEmail={setPersonalEmail}
           handleReSendEmail={handleReSendEmail}
-          getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
         />
       ) : (
         <Level3
@@ -176,7 +164,6 @@ const VerifyComponent = ({
           orgEmail={orgEmail}
           setOrgEmail={setOrgEmail}
           handleReSendEmail={handleReSendEmail}
-          getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
         />
       )}
     </VerifyComponentWrapper>
