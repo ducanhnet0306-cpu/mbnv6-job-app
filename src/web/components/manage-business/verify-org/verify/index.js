@@ -15,15 +15,7 @@ import { Constant } from '@/resources';
 import { recruiterServices } from '@/services';
 import { toast } from 'react-toastify';
 
-const errorStatus = 4;
-
-const status = [
-  { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
-  { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
-  { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-  { id: 5, name: 'Đang xác thực', bgColor: '#B7EFC3' },
-  { id: 4, name: '', bgColor: '#FFFFFF' }
-];
+const fieldsError = ['license_status', 'email_status', 'org_email_status'];
 
 const VerifyComponent = ({
   data = {},
@@ -91,10 +83,22 @@ const VerifyComponent = ({
     }
   };
 
+  const getIsShowError = () => {
+    const fieldError = fieldsError.find(
+      item => data?.[`${item}`] == Constant.verify_status_ids.error
+    );
+
+    if (!!fieldError) {
+      return true;
+    }
+
+    return false;
+  };
+
   const getDisabledFromOrgEmailStatus = () => {
     if (
-      data.org_email_status == errorStatus &&
-      JSON.stringify(personalEmail) == JSON.stringify(data.org_email?.value)
+      data.org_email_status == Constant.verify_status_ids.error &&
+      orgEmail == data.org_email?.value
     ) {
       return true;
     } else {
@@ -117,7 +121,7 @@ const VerifyComponent = ({
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
 
-      {data.audit_error?.length > 0 && (
+      {getIsShowError() && data.audit_error?.length > 0 && (
         <VerifyErrorWrapper>
           <VerifyErrorTitle>
             <Image
@@ -148,7 +152,7 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
-          status={status}
+          status={Constant.verify_status}
           files={files}
           setFiles={setFiles}
           personalEmail={personalEmail}
@@ -168,7 +172,7 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
-          status={status}
+          status={Constant.verify_status}
           files={files}
           setFiles={setFiles}
           personalEmail={personalEmail}

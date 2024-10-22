@@ -6,6 +6,7 @@ import {
   LevelContentItem,
   LevelWrapper
 } from './style';
+import { Constant } from '@/resources';
 
 const Level3 = ({
   checkEmailValid,
@@ -99,6 +100,10 @@ const Level3 = ({
             value={orgEmail}
             onChange={handleChangeOrgEmail}
             type="email"
+            disabled={
+              data.org_email_status ==
+              Constant.verify_status_ids.waiting_approved
+            }
           />
 
           {orgEmailData && orgEmailData?.message && (

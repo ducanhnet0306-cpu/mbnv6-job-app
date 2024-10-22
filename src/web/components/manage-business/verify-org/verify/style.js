@@ -78,6 +78,7 @@ export const Level = styled.div`
   border-bottom: 1px solid
     ${props => (props.isActive ? 'var(--default)' : '#ffffff')};
   transition: all ease-out 0.25s;
+  white-space: nowrap;
 `;
 
 export const LevelWrapper = styled.div`
@@ -171,6 +172,7 @@ export const LevelContentItem = styled.div`
       line-height: 18px;
       color: var(--default);
       cursor: pointer;
+      width: fit-content;
     }
   }
 `;
@@ -257,6 +259,7 @@ export const LevelComponent = ({
             setFiles={setFiles}
             removeFile={handleRemoveFile}
             setError={setErrorMessageUpload}
+            data={data}
           />
 
           {errorMessageUpload && (
