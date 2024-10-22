@@ -17,11 +17,13 @@ import { toast } from 'react-toastify';
 
 const errorStatus = 4;
 
+const fieldsError = ['license_status', 'email_status', 'org_email_status'];
+
 const status = [
   { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
   { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
   { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-  { id: 5, name: 'Đang xác thực', bgColor: '#B7EFC3' },
+  { id: 5, name: 'Đã xác thực', bgColor: '#B7EFC3' },
   { id: 4, name: '', bgColor: '#FFFFFF' }
 ];
 
@@ -56,10 +58,10 @@ const VerifyComponent = ({
   }, []);
 
   useEffect(() => {
-    if (data.org_level == 2) {
-      onClickTab(1);
-    } else if (data.org_level == 3) {
+    if (data.org_email?.value) {
       onClickTab(2);
+    } else {
+      onClickTab(1);
     }
   }, []);
 
@@ -91,16 +93,30 @@ const VerifyComponent = ({
     }
   };
 
+  const getIsShowError = () => {
+    const fieldError = fieldsError.find(
+      item => data?.[`${item}`] == errorStatus
+    );
+
+    if (!!fieldError) {
+      return true;
+    }
+
+    return false;
+  };
+
   const getDisabledFromOrgEmailStatus = () => {
     if (
       data.org_email_status == errorStatus &&
-      JSON.stringify(personalEmail) == JSON.stringify(data.org_email?.value)
+      orgEmail == data.org_email?.value
     ) {
       return true;
     } else {
       return false;
     }
   };
+
+  console.log('data: ', data);
 
   return (
     <VerifyComponentWrapper>
@@ -117,7 +133,7 @@ const VerifyComponent = ({
         </VerifyComponentLevelItem>
       </VerifyComponentLevel>
 
-      {data.audit_error?.length > 0 && (
+      {getIsShowError() && data.audit_error?.length > 0 && (
         <VerifyErrorWrapper>
           <VerifyErrorTitle>
             <Image
@@ -154,7 +170,6 @@ const VerifyComponent = ({
           personalEmail={personalEmail}
           setPersonalEmail={setPersonalEmail}
           handleReSendEmail={handleReSendEmail}
-          getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
         />
       ) : (
         <Level3
