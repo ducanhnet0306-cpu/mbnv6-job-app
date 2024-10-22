@@ -1,5 +1,6 @@
+import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
-import { mediaServices, uploadAWSService } from '@/services';
+import { mediaServices, uploadAWSService, uploadService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
@@ -7,9 +8,23 @@ import { toast } from 'react-toastify';
 
 const UploadMultiType = forwardRef((props, ref) => {
   {
-    const { maxFiles, files, setFiles, acceptFile, size, setError } = props;
+    const {
+      maxFiles,
+      files,
+      setFiles,
+      acceptFile,
+      size,
+      setError,
+      orgData = {}
+    } = props;
 
-    const maxSize = size * 1024 * 1024; // 10MB.
+    const {
+      state: {
+        user: { self }
+      }
+    } = useAppContext();
+
+    const maxSize = size * 1024 * 1024; // 10MB
     // Sử dụng state key để bắt buộc re-render lại component để chạy onDrop
     // https://github.com/Shopify/polaris/issues/425
     const [key, setKey] = useState(0);
@@ -75,28 +90,49 @@ const UploadMultiType = forwardRef((props, ref) => {
     }, [files]);
 
     const checkUploadFiles = async () => {
+      let exts = [];
+      let mediasItems = {};
       const hasFileNotUpload = files.some(
         f => f.status === Constant.upload.image.status.waiting
       );
       if (hasFileNotUpload) {
         const fileTemp = [...files];
+        fileTemp.forEach(file => {
+          const ext = file.title.split('.').pop();
+          if (!exts.includes(ext)) {
+            exts.push(ext);
+          }
+        });
+
+        const respMedias = await uploadService.mediasRequest({ exts: exts });
+        if (respMedias.success) {
+          mediasItems = respMedias.data.items;
+        }
 
         fileTemp.forEach(async (value, index) => {
           if (value.status == Constant.upload.image.status.waiting) {
             const imgBlob = dataURItoBlob(value.file);
-            await uploadAWS(imgBlob, index, fileTemp);
+            await uploadAWS(imgBlob, index, fileTemp, mediasItems);
           }
         });
         setFiles(fileTemp);
       }
     };
 
-    const uploadAWS = async (fileImage, index, filesUpdate) => {
+    const uploadAWS = async (fileImage, index, filesUpdate, mediasItems) => {
+      const itemFromType = mediasItems.map(item => {
+        if (item.key.split('.').pop() == getTypeUpload(fileImage.type)) {
+          return item;
+        }
+      });
+
+      const header = itemFromType[0];
+
       if (fileImage) {
         updateFileStatus(index, Constant.upload.image.status.start);
         const formData = new FormData();
         formData.append('file', fileImage);
-        const resp = await uploadAWSService.uploadAvatar(formData);
+        const resp = await uploadService.uploadOrgs(header, formData);
         if (resp.success && resp.data.success) {
           uploadMedias(resp.data, index, filesUpdate);
         } else {
@@ -106,10 +142,12 @@ const UploadMultiType = forwardRef((props, ref) => {
     };
 
     const uploadMedias = async (data, index, filesUpdate) => {
-      const resp = await mediaServices.postMedia({
+      const resp = await uploadService.postMediaOrgs({
         ...data,
-        refer_type_id: 1,
-        media_type: 1
+        refer_type: Constant.refer_type.attachments,
+        org_id: orgData.org?.org_id,
+        title: filesUpdate[index].title,
+        recruiter_id: self.id
       });
       if (resp.success) {
         filesUpdate[index] = {
@@ -132,6 +170,12 @@ const UploadMultiType = forwardRef((props, ref) => {
         fileTemp[index].status = status;
         setFiles(fileTemp);
       }
+    };
+
+    const getTypeUpload = type => {
+      const values = type.split('/');
+      const length = values.length;
+      return values[length - 1];
     };
 
     return (

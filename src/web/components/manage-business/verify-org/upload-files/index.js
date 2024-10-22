@@ -11,7 +11,7 @@ const acceptFile = {
   'image/png': ['.png']
 };
 
-const UploadFiles = ({ files, setFiles, removeFile, setError }) => {
+const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
   const uploadRef = useRef();
 
   const handleOpenUpload = () => {
@@ -68,6 +68,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError }) => {
         ref={uploadRef}
         acceptFile={acceptFile}
         setError={setError}
+        orgData={orgData}
       />
     </>
   );
