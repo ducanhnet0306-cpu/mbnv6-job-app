@@ -319,6 +319,20 @@ export const Constant = {
       icon: 'default-logo-business-household'
     }
   ],
+  verify_status: [
+    { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
+    { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
+    { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
+    { id: 5, name: 'Đã xác thực', bgColor: '#B7EFC3' },
+    { id: 4, name: '', bgColor: '#FFFFFF' }
+  ],
+  verify_status_ids: {
+    waiting_approved: 1,
+    approved: 2,
+    waiting_verify: 3,
+    error: 4,
+    verified: 5
+  },
   refer_type: {
     logo: 1,
     attachments: 2
