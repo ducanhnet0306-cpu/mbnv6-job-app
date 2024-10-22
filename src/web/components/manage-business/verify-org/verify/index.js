@@ -92,6 +92,10 @@ const VerifyComponent = ({
       return true;
     }
 
+    if (data.org?.error?.org && Object.keys(data.org?.error?.org).length > 0) {
+      return true;
+    }
+
     return false;
   };
 
