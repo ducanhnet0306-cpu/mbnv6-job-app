@@ -7,9 +7,10 @@ import {
   UploadImageWrapper,
   Wrapper
 } from './styled';
-import { resizeLogoBusiness } from '@/utils/logo-resize';
-import { mediaServices, uploadAWSService } from '@/services';
+import { resizeUploadOrgs } from '@/utils/logo-resize';
 import { dataURItoBlob } from '@/utils/common';
+import { Constant } from '@/resources';
+import { uploadService } from '@/services';
 
 const maxSize = 10485760; // 10MB
 
@@ -26,7 +27,8 @@ const UploadLogoBusiness = props => {
         const image = new Image();
         image.src = theFile.target.result;
         image.onload = () => {
-          resizeLogoBusiness(image, index, uploadAWS);
+          const { type } = acceptedFile[0];
+          mediasRequest(type, image, index);
           setDisableBtn(true);
           setDisableSubmit(true);
         };
@@ -50,11 +52,12 @@ const UploadLogoBusiness = props => {
   }, []);
 
   const uploadAWS = async fileImage => {
+    const header = fileImage.items[0];
     const imgBlob = dataURItoBlob(fileImage.file);
     if (imgBlob) {
       const formData = new FormData();
       formData.append('file', imgBlob);
-      const res = await uploadAWSService.uploadImg(formData);
+      const res = await uploadService.uploadOrgs(header, formData);
       if (res.success) {
         await uploadMedias(res.data);
       } else {
@@ -66,10 +69,9 @@ const UploadLogoBusiness = props => {
 
   const uploadMedias = async data => {
     setDisableBtn(true);
-    const resp = await mediaServices.postMedia({
+    const resp = await uploadService.postMediaOrgs({
       ...data,
-      refer_type_id: 1,
-      media_type: 1
+      refer_type: Constant.refer_type.logo
     });
     if (resp.success) {
       setImageSrc(resp.data.url);
@@ -86,6 +88,20 @@ const UploadLogoBusiness = props => {
   const handelRemoveImage = () => {
     setImageSrc('');
     setValue(item.name, '');
+  };
+
+  const mediasRequest = async (type, image, index) => {
+    const typeRequest = getTypeUpload(type);
+    const resp = await uploadService.mediasRequest({ exts: [typeRequest] });
+    if (resp.success) {
+      resizeUploadOrgs(image, index, uploadAWS, resp.data.items);
+    }
+  };
+
+  const getTypeUpload = type => {
+    const values = type.split('/');
+    const length = values.length;
+    return values[length - 1];
   };
 
   return (

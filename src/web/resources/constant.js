@@ -318,5 +318,9 @@ export const Constant = {
       label: 'Hộ kinh doanh',
       icon: 'default-logo-business-household'
     }
-  ]
+  ],
+  refer_type: {
+    logo: 1,
+    attachments: 2
+  }
 };

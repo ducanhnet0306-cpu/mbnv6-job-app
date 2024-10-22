@@ -95,3 +95,17 @@ export const getQueryString = p => {
     .map(key => key + '=' + encodeURI(p[key] ?? ''))
     .join('&');
 };
+
+const UploadOrgs = process.env.NEXT_PUBLIC_CDN_URL;
+export const uploadApiOrgs = async (prefix, header, body) => {
+  const { time, mac, key } = header;
+  let headersRequest = {};
+  headersRequest = {
+    ...headersRequest,
+    'file-time': time,
+    'file-mac': mac,
+    'file-key': key
+  };
+  const url = UploadOrgs + prefix;
+  return await callApi(url, method.post, headersRequest, body, true);
+};
