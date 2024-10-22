@@ -113,8 +113,8 @@ const Level3 = ({
           )}
 
           {data.org_email &&
-            JSON.stringify(data.org_email.value) ===
-              JSON.stringify(orgEmail) && (
+            JSON.stringify(data.org_email.value) === JSON.stringify(orgEmail) &&
+            data.org_email_status != Constant.verify_status_ids.verified && (
               <div
                 onClick={() =>
                   handleReSendEmail(data.org_email.value, data.org_email.key)

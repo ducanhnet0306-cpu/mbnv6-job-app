@@ -331,6 +331,6 @@ export const Constant = {
     approved: 2,
     waiting_verify: 3,
     error: 4,
-    verify: 5
+    verified: 5
   }
 };

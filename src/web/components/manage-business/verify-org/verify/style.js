@@ -304,7 +304,8 @@ export const LevelComponent = ({
 
           {data.email &&
             JSON.stringify(data.email?.value) ===
-              JSON.stringify(valueInputEmail) && (
+              JSON.stringify(valueInputEmail) &&
+            data.email_status != Constant.verify_status_ids.verified && (
               <div
                 onClick={() =>
                   handleReSendEmail(data.email?.value, data.email?.key)
