@@ -1657,7 +1657,6 @@ export const VerifiedBox = styled.div`
   align-items: flex-start;
   gap: 4px;
   padding: 3px 8px;
-  max-width: 196px;
   cursor: pointer;
   z-index: 100;
   .icon-verify {
