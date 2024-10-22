@@ -1659,6 +1659,8 @@ export const VerifiedBox = styled.div`
   padding: 3px 8px;
   cursor: pointer;
   z-index: 100;
+  width: 200px;
+  min-width: 200px;
   .icon-verify {
     width: 16px;
     height: 16px;
