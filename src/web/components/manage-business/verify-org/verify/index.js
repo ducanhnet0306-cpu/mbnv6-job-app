@@ -48,10 +48,10 @@ const VerifyComponent = ({
   }, []);
 
   useEffect(() => {
-    if (data.org_level == 2) {
-      onClickTab(1);
-    } else if (data.org_level == 3) {
+    if (data.org_email?.value) {
       onClickTab(2);
+    } else {
+      onClickTab(1);
     }
   }, []);
 
@@ -105,7 +105,6 @@ const VerifyComponent = ({
       return false;
     }
   };
-
   return (
     <VerifyComponentWrapper>
       <VerifyComponentLevel>
@@ -158,7 +157,6 @@ const VerifyComponent = ({
           personalEmail={personalEmail}
           setPersonalEmail={setPersonalEmail}
           handleReSendEmail={handleReSendEmail}
-          getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
         />
       ) : (
         <Level3

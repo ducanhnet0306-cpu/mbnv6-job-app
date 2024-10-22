@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Badge,
   BadgeWrapper,
@@ -12,6 +12,7 @@ import {
   LogoOrg,
   OrgAddress,
   OrgName,
+  Tooltip,
   VerifyOrgWrapper,
   VerifyTitle,
   VerifyTitleWrapper,
@@ -41,6 +42,17 @@ const VerifyOrg = ({
   const [orgEmailValidData, setOrgEmailValidData] = useState(null);
   const [errorMessageUpload, setErrorMessageUpload] = useState('');
   const [loading, setLoading] = useState(false);
+  const [openTooltip, setOpenTooltip] = useState(false);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (openTooltip) {
+        setOpenTooltip(false);
+      }
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, [openTooltip]);
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -70,12 +82,14 @@ const VerifyOrg = ({
       if (resp.data.is_org_email) {
         setOrgEmailValidData({
           code: resp.data.code,
-          message: resp.data.message
+          message: resp.data.message,
+          is_org_email: resp.data.is_org_email
         });
       } else {
         setPersonalEmailValidData({
           code: resp.data.code,
-          message: resp.data.message
+          message: resp.data.message,
+          is_org_email: resp.data.is_org_email
         });
       }
     }
@@ -180,7 +194,11 @@ const VerifyOrg = ({
                   width={20}
                   height={20}
                   alt="more info"
+                  onClick={() => setOpenTooltip(!openTooltip)}
                 />
+                {openTooltip && (
+                  <Tooltip title="Thông tin chỉ được hiển thị ở tin đăng khi đã xác minh doanh nghiệp" />
+                )}
               </BadgeWrapper>
               <OrgName>{data.org.name}</OrgName>
               <OrgAddress>{data.org.address}</OrgAddress>

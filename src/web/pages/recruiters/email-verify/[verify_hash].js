@@ -1,4 +1,3 @@
-import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import { getCommonConfig, recruiterServices } from '@/services';
 import { useRouter } from 'next/router';
@@ -50,7 +49,7 @@ const VerifyEmail = () => {
 };
 
 VerifyEmail.config = {
-  auth: true,
+  auth: false,
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {

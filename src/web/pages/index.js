@@ -78,6 +78,8 @@ const Home = props => {
     }
   }
 
+  console.log('organizations: ', organizations);
+
   return (
     <>
       <Meta {...seo} />
@@ -102,11 +104,9 @@ const Home = props => {
         quickJobs={quickJobs}
       />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
-
       <Recruiter
-        title="Doanh nghiệp đang tuyển"
-        items={organizations?.data || []}
+        title="Doanh nghiệp nổi bật"
+        items={organizations?.items || []}
         total={organizations?.total}
       />
 

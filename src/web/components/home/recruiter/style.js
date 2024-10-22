@@ -142,9 +142,7 @@ export const RecruiterItem = item => (
 
     <RecruiterItemJobs>
       <Link href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}>
-        <RecruiterName>
-          {numberWithDots(item.total_job)} công việc
-        </RecruiterName>
+        <RecruiterName>{numberWithDots(item.jobs)} công việc</RecruiterName>
       </Link>
       <Image
         src="/icons/16/chevron-right.svg"
