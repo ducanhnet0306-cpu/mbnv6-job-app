@@ -62,8 +62,6 @@ const UploadMultiType = forwardRef((props, ref) => {
         }
       }
 
-      console.log('rejectedFiles', rejectedFiles);
-
       // Xử lý rejected files
       if (rejectedFiles.length > 0) {
         rejectedFiles.forEach(file => {
