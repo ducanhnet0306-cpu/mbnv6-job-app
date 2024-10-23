@@ -120,13 +120,11 @@ const UploadMultiType = forwardRef((props, ref) => {
     };
 
     const uploadAWS = async (fileImage, index, filesUpdate, mediasItems) => {
-      const itemFromType = mediasItems.map(item => {
+      const header = mediasItems.find(item => {
         if (item.key.split('.').pop() == getTypeUpload(fileImage.type)) {
           return item;
         }
       });
-
-      const header = itemFromType[0];
 
       if (fileImage) {
         updateFileStatus(index, Constant.upload.image.status.start);
