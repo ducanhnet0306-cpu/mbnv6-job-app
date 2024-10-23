@@ -7,15 +7,15 @@ import {
   UploadImageWrapper,
   Wrapper
 } from './styled';
-import { resizeLogoBusiness } from '@/utils/logo-resize';
-import { mediaServices, uploadAWSService } from '@/services';
+import { resizeUploadOrgs } from '@/utils/logo-resize';
 import { dataURItoBlob } from '@/utils/common';
+import { Constant } from '@/resources';
+import { uploadService } from '@/services';
 
 const maxSize = 10485760; // 10MB
 
 const UploadLogoBusiness = props => {
   const { item, setValue, setDisableSubmit, watch } = props;
-
   const [imageSrc, setImageSrc] = useState(watch(item.name) ?? '');
   const [disableBtn, setDisableBtn] = useState(false);
 
@@ -26,9 +26,9 @@ const UploadLogoBusiness = props => {
         const image = new Image();
         image.src = theFile.target.result;
         image.onload = () => {
-          resizeLogoBusiness(image, index, uploadAWS);
-          setDisableBtn(true);
-          setDisableSubmit(true);
+          const { type } = acceptedFile[0];
+          setStatusButtons(true);
+          mediasRequest(type, image, index);
         };
       };
       reader.readAsDataURL(file);
@@ -50,42 +50,59 @@ const UploadLogoBusiness = props => {
   }, []);
 
   const uploadAWS = async fileImage => {
+    const header = fileImage.items[0];
     const imgBlob = dataURItoBlob(fileImage.file);
     if (imgBlob) {
       const formData = new FormData();
       formData.append('file', imgBlob);
-      const res = await uploadAWSService.uploadImg(formData);
+      const res = await uploadService.uploadOrgs(header, formData);
       if (res.success) {
         await uploadMedias(res.data);
       } else {
-        setDisableBtn(false);
+        setStatusButtons(false);
         toast.error(res.error.message);
       }
     }
   };
 
   const uploadMedias = async data => {
-    setDisableBtn(true);
-    const resp = await mediaServices.postMedia({
+    const resp = await uploadService.postMediaOrgs({
       ...data,
-      refer_type_id: 1,
-      media_type: 1
+      refer_type: Constant.refer_type.logo
     });
     if (resp.success) {
       setImageSrc(resp.data.url);
       setValue(item.name, resp.data.url);
-      setDisableBtn(false);
-      setDisableSubmit(false);
     } else {
-      setDisableBtn(false);
       toast.error(resp.error.message);
-      setDisableSubmit(false);
     }
+    setStatusButtons(false);
   };
 
   const handelRemoveImage = () => {
     setImageSrc('');
     setValue(item.name, '');
+  };
+
+  const mediasRequest = async (type, image, index) => {
+    const typeRequest = getTypeUpload(type);
+    const resp = await uploadService.mediasRequest({ exts: [typeRequest] });
+    if (resp.success) {
+      resizeUploadOrgs(image, index, uploadAWS, resp.data.items);
+    } else {
+      setStatusButtons(false);
+    }
+  };
+
+  const getTypeUpload = type => {
+    const values = type.split('/');
+    const length = values.length;
+    return values[length - 1];
+  };
+
+  const setStatusButtons = boolean => {
+    setDisableBtn(boolean);
+    setDisableSubmit(boolean);
   };
 
   return (

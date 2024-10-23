@@ -1,7 +1,7 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useRef } from 'react';
 import { FileItemWrapper, Spinner, UploadFilesWrapper } from '../style';
 import { Constant } from '@/resources';
 
@@ -11,7 +11,7 @@ const acceptFile = {
   'image/png': ['.png']
 };
 
-const UploadFiles = ({ files, setFiles, removeFile, setError, data = {} }) => {
+const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
   const uploadRef = useRef();
 
   const handleOpenUpload = () => {
@@ -32,7 +32,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, data = {} }) => {
               ) : (
                 <FileItemWrapper>
                   <span className="name">{file.title}</span>
-                  {data.license_status !=
+                  {orgData.license_status !=
                     Constant.verify_status_ids.waiting_approved && (
                     <Image
                       src="/icons/20/close-icon.svg"
@@ -47,7 +47,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, data = {} }) => {
             </Fragment>
           ))}
         {files.length < 5 &&
-          data.license_status !=
+          orgData.license_status !=
             Constant.verify_status_ids.waiting_approved && (
             <Button
               variant={ButtonVariant.outline}
@@ -73,6 +73,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, data = {} }) => {
         ref={uploadRef}
         acceptFile={acceptFile}
         setError={setError}
+        orgData={orgData}
       />
     </>
   );
