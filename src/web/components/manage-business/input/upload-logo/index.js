@@ -16,7 +16,6 @@ const maxSize = 10485760; // 10MB
 
 const UploadLogoBusiness = props => {
   const { item, setValue, setDisableSubmit, watch } = props;
-
   const [imageSrc, setImageSrc] = useState(watch(item.name) ?? '');
   const [disableBtn, setDisableBtn] = useState(false);
 
@@ -28,9 +27,8 @@ const UploadLogoBusiness = props => {
         image.src = theFile.target.result;
         image.onload = () => {
           const { type } = acceptedFile[0];
+          setStatusButtons(true);
           mediasRequest(type, image, index);
-          setDisableBtn(true);
-          setDisableSubmit(true);
         };
       };
       reader.readAsDataURL(file);
@@ -61,14 +59,13 @@ const UploadLogoBusiness = props => {
       if (res.success) {
         await uploadMedias(res.data);
       } else {
-        setDisableBtn(false);
+        setStatusButtons(false);
         toast.error(res.error.message);
       }
     }
   };
 
   const uploadMedias = async data => {
-    setDisableBtn(true);
     const resp = await uploadService.postMediaOrgs({
       ...data,
       refer_type: Constant.refer_type.logo
@@ -76,13 +73,10 @@ const UploadLogoBusiness = props => {
     if (resp.success) {
       setImageSrc(resp.data.url);
       setValue(item.name, resp.data.url);
-      setDisableBtn(false);
-      setDisableSubmit(false);
     } else {
-      setDisableBtn(false);
       toast.error(resp.error.message);
-      setDisableSubmit(false);
     }
+    setStatusButtons(false);
   };
 
   const handelRemoveImage = () => {
@@ -95,6 +89,8 @@ const UploadLogoBusiness = props => {
     const resp = await uploadService.mediasRequest({ exts: [typeRequest] });
     if (resp.success) {
       resizeUploadOrgs(image, index, uploadAWS, resp.data.items);
+    } else {
+      setStatusButtons(false);
     }
   };
 
@@ -102,6 +98,11 @@ const UploadLogoBusiness = props => {
     const values = type.split('/');
     const length = values.length;
     return values[length - 1];
+  };
+
+  const setStatusButtons = boolean => {
+    setDisableBtn(boolean);
+    setDisableSubmit(boolean);
   };
 
   return (
