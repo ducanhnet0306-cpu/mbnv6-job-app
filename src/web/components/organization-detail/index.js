@@ -44,14 +44,14 @@ const OrganizationDetail = ({
   } = useAppContext();
   const router = useRouter();
   const [page, setPage] = useState(0);
-  const [sliceJobs, setSliceJobs] = useState(jobs.items);
+  const [sliceJobs, setSliceJobs] = useState(jobs.items || []);
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
-  const org_size = getJobConfigValue('org_sizes', data.org_size);
+  const org_size = getJobConfigValue('org_sizes', data?.org_size);
   const industry =
-    data.industry_ids
+    data?.industry_ids
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
@@ -102,7 +102,11 @@ const OrganizationDetail = ({
   };
 
   const onBack = () => {
-    router.back();
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push('/');
+    }
   };
 
   if (!data) {
@@ -213,12 +217,12 @@ const OrganizationDetail = ({
                   </div>
                 </GeneralContent>
               </General>
-              {data.about && (
-                <General>
-                  <GeneralTitle>Giới thiệu công ty</GeneralTitle>
-                  <span className="about">{data.about}</span>
-                </General>
-              )}
+              <General>
+                <GeneralTitle>Giới thiệu công ty</GeneralTitle>
+                <span className="about">
+                  {data.about ? data.about : 'Chưa có mô tả'}
+                </span>
+              </General>
             </OrganizationGeneralInfo>
 
             <OrganizationJobs>

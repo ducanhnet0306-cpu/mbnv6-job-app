@@ -16,7 +16,6 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
 
   const handleOpenUpload = () => {
     uploadRef.current.click();
-    setError('');
   };
 
   return (

@@ -1,5 +1,4 @@
-import Image from 'next/image';
-import React, { useRef } from 'react';
+import React from 'react';
 import { ArrowLeft, ArrowLRight, SliderContainer } from './style';
 import Slider from 'react-slick';
 
@@ -71,15 +70,23 @@ const SliderCustom = ({
 
   return (
     <SliderContainer>
-      <ArrowLeft disable={index === 0} onClick={previous} className="pc-only" />
+      {total > slidesToShow && (
+        <ArrowLeft
+          disable={index === 0}
+          onClick={previous}
+          className="pc-only"
+        />
+      )}
       <Slider ref={sliderRef} {...slideSettings}>
         {children}
       </Slider>
-      <ArrowLRight
-        disable={!hasMore && index + slidesToShow >= data.length}
-        onClick={next}
-        className="pc-only"
-      />
+      {total > slidesToShow && (
+        <ArrowLRight
+          disable={!hasMore && index + slidesToShow >= data.length}
+          onClick={next}
+          className="pc-only"
+        />
+      )}
     </SliderContainer>
   );
 };
