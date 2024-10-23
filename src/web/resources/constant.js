@@ -332,5 +332,9 @@ export const Constant = {
     waiting_verify: 3,
     error: 4,
     verified: 5
+  },
+  refer_type: {
+    logo: 1,
+    attachments: 2
   }
 };

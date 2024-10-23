@@ -261,7 +261,7 @@ export const LevelComponent = ({
             setFiles={setFiles}
             removeFile={handleRemoveFile}
             setError={setErrorMessageUpload}
-            data={data}
+            orgData={data}
           />
 
           {errorMessageUpload && (

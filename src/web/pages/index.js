@@ -78,8 +78,6 @@ const Home = props => {
     }
   }
 
-  console.log('organizations: ', organizations);
-
   return (
     <>
       <Meta {...seo} />
