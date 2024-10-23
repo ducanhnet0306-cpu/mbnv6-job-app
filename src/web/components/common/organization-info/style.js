@@ -47,6 +47,7 @@ export const OrganizationLogo = styled.div`
 
   img {
     border-radius: 8px;
+    padding: 8px;
   }
 `;
 

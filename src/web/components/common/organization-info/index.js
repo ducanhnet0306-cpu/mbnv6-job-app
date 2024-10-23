@@ -18,6 +18,7 @@ const OrganizationInfo = ({ data, jobConfig }) => {
     data.industry_ids
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   if (!data) {
     return <></>;
@@ -35,7 +36,7 @@ const OrganizationInfo = ({ data, jobConfig }) => {
 
       <OrganizationInfoWrapper>
         <OrganizationLogo>
-          <Image src={data.image} layout="fill" quality={100} />
+          <Image src={data.image || defaultLogo} layout="fill" quality={100} />
         </OrganizationLogo>
         <OrganizationName>
           <span className="name">{data.name}</span>

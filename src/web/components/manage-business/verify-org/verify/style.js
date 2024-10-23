@@ -296,6 +296,11 @@ export const LevelComponent = ({
           <span className="content">
             Nhập email cá nhân <span className="required">*</span>
           </span>
+          {/**
+           * Điều kiện để hiện trạng thái
+           *  + email hiện tại trùng với email api trả về
+           *  + email_status phải > 0
+           */}
           {JSON.stringify(valueInputEmail) ===
             JSON.stringify(data.email?.value) && data.email_status ? (
             <BadgeStatus bgColor={personalEmailStatus.bgColor}>
@@ -323,6 +328,12 @@ export const LevelComponent = ({
             <span className="error">{emailData.message}</span>
           )}
 
+          {/**
+           * Điều kiện để hiện text Gửi lại link xác thực
+           *  + có email api trả về
+           *  + email hiện tại = email api trả về
+           *  + email_status khác 5
+           */}
           {data.email &&
             JSON.stringify(data.email?.value) ===
               JSON.stringify(valueInputEmail) &&
