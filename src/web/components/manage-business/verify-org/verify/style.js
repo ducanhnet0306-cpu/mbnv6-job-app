@@ -312,7 +312,7 @@ export const LevelComponent = ({
             type="email"
           />
 
-          {data.email_status > 0 && (
+          {valueInputEmail && data.email_status > 0 && (
             <span className="suffix" onClick={clearValueInput}>
               <Image src="/icons/x-button.svg" width={20} height={20} alt="" />
             </span>

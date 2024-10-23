@@ -114,7 +114,8 @@ const Level3 = ({
             }
           />
 
-          {data.org_email_status > 0 &&
+          {orgEmail &&
+            data.org_email_status > 0 &&
             data.org_email_status !=
               Constant.verify_status_ids.waiting_approved && (
               <span className="suffix" onClick={clearValueInput}>
