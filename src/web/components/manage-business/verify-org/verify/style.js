@@ -296,7 +296,8 @@ export const LevelComponent = ({
           <span className="content">
             Nhập email cá nhân <span className="required">*</span>
           </span>
-          {data.email_status ? (
+          {JSON.stringify(valueInputEmail) ===
+            JSON.stringify(data.email?.value) && data.email_status ? (
             <BadgeStatus bgColor={personalEmailStatus.bgColor}>
               {personalEmailStatus.name}
             </BadgeStatus>
