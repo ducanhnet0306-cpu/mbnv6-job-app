@@ -7,6 +7,7 @@ import {
   LevelWrapper
 } from './style';
 import { Constant } from '@/resources';
+import Image from 'next/image';
 
 const Level3 = ({
   checkEmailValid,
@@ -33,7 +34,7 @@ const Level3 = ({
     if (JSON.stringify(orgEmail) !== JSON.stringify(data.org_email?.value)) {
       const debouncing = setTimeout(() => {
         handleCheckEmailValid(orgEmail, true);
-      }, 500);
+      }, 1000);
 
       return () => clearTimeout(debouncing);
     }
@@ -59,6 +60,11 @@ const Level3 = ({
     if (value) {
       checkEmailValid(value, isOrgEmail);
     }
+  };
+
+  const clearValueInput = () => {
+    setOrgEmail('');
+    setOrgEmailData(null);
   };
 
   const findOrgEmailStatus = status.find(o => o.id == data.org_email_status);
@@ -107,6 +113,19 @@ const Level3 = ({
               Constant.verify_status_ids.waiting_approved
             }
           />
+
+          {data.org_email_status > 0 &&
+            data.org_email_status !=
+              Constant.verify_status_ids.waiting_approved && (
+              <span className="suffix" onClick={clearValueInput}>
+                <Image
+                  src="/icons/x-button.svg"
+                  width={20}
+                  height={20}
+                  alt=""
+                />
+              </span>
+            )}
 
           {orgEmailData && orgEmailData?.message && (
             <span className="error">{orgEmailData.message}</span>

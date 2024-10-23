@@ -137,7 +137,7 @@ export const OrgAddress = styled.div`
 
 export const DescriptionInfoWrapper = styled.div`
   display: flex;
-  justify-content: space-between;
+  gap: 56px;
 
   ${device.down.md`
     display: grid;
@@ -147,7 +147,7 @@ export const DescriptionInfoWrapper = styled.div`
 `;
 
 export const DescriptionBlock = styled.div`
-  max-width: 300px;
+  max-width: 350px;
   .title {
     font-size: 14px;
     line-height: 21px;
@@ -217,7 +217,6 @@ export const UploadFilesWrapper = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, 152px);
   gap: 8px;
-  max-width: 472px;
   align-items: center;
 `;
 

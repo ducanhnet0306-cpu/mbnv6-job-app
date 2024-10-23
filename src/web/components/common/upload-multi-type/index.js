@@ -1,6 +1,6 @@
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
-import { mediaServices, uploadAWSService, uploadService } from '@/services';
+import { uploadService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
@@ -29,7 +29,7 @@ const UploadMultiType = forwardRef((props, ref) => {
     // https://github.com/Shopify/polaris/issues/425
     const [key, setKey] = useState(0);
 
-    const onDrop = useCallback(async (acceptedFile, rejectFile) => {
+    const onDrop = useCallback((acceptedFile, rejectedFiles) => {
       if (files.length + acceptedFile.length > maxFiles) {
         setError(`Số file tối đa tải lên là ${maxFiles} file`);
         return;
@@ -52,6 +52,7 @@ const UploadMultiType = forwardRef((props, ref) => {
               ];
             });
             setKey(prev => prev + 1);
+            setError('');
           };
 
           reader.readAsDataURL(file);
@@ -61,24 +62,21 @@ const UploadMultiType = forwardRef((props, ref) => {
         }
       }
 
-      if (rejectFile.length > 0) {
-        //Xử lý file quá dung lượng
-        let listFileLarge = rejectFile.filter(
-          item => item.errors[0].code == 'file-too-large'
-        );
-        listFileLarge.forEach(ele => {
-          setError(`File ${ele.file.name} đã vượt quá ${size}MB`);
+      // Xử lý rejected files
+      if (rejectedFiles.length > 0) {
+        rejectedFiles.forEach(file => {
+          if (file.errors[0].code === 'file-too-large') {
+            setError(prev =>
+              prev
+                ? `${prev}\nFile ${file.file.name} đã vượt quá ${size}MB`
+                : `File ${file.file.name} đã vượt quá ${size}MB`
+            );
+          } else if (file.errors[0].code === 'file-invalid-type') {
+            setError(
+              `Không đúng định dạng. Vui lòng tải lên giấy tờ là pdf, jpeg, png`
+            );
+          }
         });
-
-        //Xử lý upload file không đúng định dạng
-        let fileInvalidType = rejectFile.filter(
-          item => item.error[0].code == 'file-invalid-type'
-        );
-        if (fileInvalidType.length > 0) {
-          setError(
-            `Không đúng định dạng. Vui lòng tải lên giấy tờ là pdf, jpeg, png`
-          );
-        }
       }
     });
 
@@ -97,37 +95,40 @@ const UploadMultiType = forwardRef((props, ref) => {
 
     const checkUploadFiles = async () => {
       let exts = [];
-      let mediasItems = {};
       const hasFileNotUpload = files.some(
         f => f.status === Constant.upload.image.status.waiting
       );
       if (hasFileNotUpload) {
         const fileTemp = [...files];
         fileTemp.forEach(file => {
-          const ext = file.title.split('.').pop();
-          if (!exts.includes(ext)) {
-            exts.push(ext);
+          if (file.status == Constant.upload.image.status.waiting) {
+            const ext = file.title.split('.').pop();
+            if (!exts.includes(ext)) {
+              exts.push(ext);
+            }
           }
         });
 
         const respMedias = await uploadService.mediasRequest({ exts: exts });
         if (respMedias.success) {
-          mediasItems = respMedias.data.items;
+          fileTemp.forEach(async (value, index) => {
+            if (value.status == Constant.upload.image.status.waiting) {
+              const imgBlob = dataURItoBlob(value.file);
+              await uploadAWS(imgBlob, index, fileTemp, respMedias.data.items);
+            }
+          });
+          setFiles(fileTemp);
+        } else {
+          toast.error('Lỗi upload file');
         }
-
-        fileTemp.forEach(async (value, index) => {
-          if (value.status == Constant.upload.image.status.waiting) {
-            const imgBlob = dataURItoBlob(value.file);
-            await uploadAWS(imgBlob, index, fileTemp, mediasItems);
-          }
-        });
-        setFiles(fileTemp);
       }
     };
 
     const uploadAWS = async (fileImage, index, filesUpdate, mediasItems) => {
       const header = mediasItems.find(item => {
-        if (item.key.split('.').pop() == getTypeUpload(fileImage.type)) {
+        if (
+          item.key.split('.').pop() == filesUpdate[index].title.split('.').pop()
+        ) {
           return item;
         }
       });
@@ -174,12 +175,6 @@ const UploadMultiType = forwardRef((props, ref) => {
         fileTemp[index].status = status;
         setFiles(fileTemp);
       }
-    };
-
-    const getTypeUpload = type => {
-      const values = type.split('/');
-      const length = values.length;
-      return values[length - 1];
     };
 
     return (

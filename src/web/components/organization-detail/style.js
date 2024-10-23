@@ -13,6 +13,7 @@ export const BackWrapper = styled.div`
   gap: 2px;
   margin: 16px 0;
   cursor: pointer;
+  width: fit-content;
 
   > span {
     font-family: Arial;
@@ -208,7 +209,7 @@ export const GeneralTitle = styled.div`
 
 export const GeneralContent = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 195px));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 250px));
   gap: 16px;
 
   .content {

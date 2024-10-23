@@ -2,9 +2,9 @@ import { Input } from '@/components/common/form';
 import styled from 'styled-components';
 import UploadFiles from '../upload-files';
 import { device } from '@/styles/break-points';
-import { useCallback, useEffect, useState } from 'react';
-import { recruiterServices } from '@/services';
+import { useEffect } from 'react';
 import { Constant } from '@/resources';
+import Image from 'next/image';
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
@@ -141,6 +141,15 @@ export const LevelContentItem = styled.div`
     display: flex;
     gap: 4px;
     flex-direction: column;
+    position: relative;
+    max-width: 512px;
+
+    .suffix {
+      position: absolute;
+      top: 22px;
+      right: 25px;
+      cursor: pointer;
+    }
 
     button {
       span {
@@ -157,8 +166,8 @@ export const LevelContentItem = styled.div`
     }
 
     input {
-      max-width: 472px;
       border: 1px solid ${props => (props.isError ? '#BF1D28' : '#b1b3b5')};
+      padding-right: 36px !important;
     }
 
     .error {
@@ -212,7 +221,7 @@ export const LevelComponent = ({
     if (JSON.stringify(valueInputEmail) !== JSON.stringify(data.email?.value)) {
       const debouncing = setTimeout(() => {
         handleCheckEmailValid(valueInputEmail, false);
-      }, 500);
+      }, 1000);
 
       return () => clearTimeout(debouncing);
     }
@@ -233,6 +242,11 @@ export const LevelComponent = ({
     if (value) {
       checkEmailValid(value, isOrgEmail);
     }
+  };
+
+  const clearValueInput = () => {
+    setValueInputEmail('');
+    setEmailData(null);
   };
 
   const findLicenseStatus = status.find(a => a.id == data.license_status);
@@ -297,6 +311,12 @@ export const LevelComponent = ({
             onChange={handleChangeEmail}
             type="email"
           />
+
+          {data.email_status > 0 && (
+            <span className="suffix" onClick={clearValueInput}>
+              <Image src="/icons/x-button.svg" width={20} height={20} alt="" />
+            </span>
+          )}
 
           {emailData && emailData?.message && (
             <span className="error">{emailData.message}</span>
