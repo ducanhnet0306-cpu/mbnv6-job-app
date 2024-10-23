@@ -29,31 +29,37 @@ const UploadMultiType = forwardRef((props, ref) => {
     // https://github.com/Shopify/polaris/issues/425
     const [key, setKey] = useState(0);
 
-    const onDrop = useCallback((acceptedFile, rejectFile) => {
+    const onDrop = useCallback(async (acceptedFile, rejectFile) => {
       if (files.length + acceptedFile.length > maxFiles) {
         setError(`Số file tối đa tải lên là ${maxFiles} file`);
         return;
       }
 
-      acceptedFile.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          setFiles(prev => {
-            return [
-              ...prev,
-              {
-                file: reader.result,
-                url: '',
-                status: Constant.upload.image.status.waiting,
-                title: file.name
-              }
-            ];
-          });
-          setKey(prev => prev + 1);
-        };
+      // Xử lý từng file một cách tuần tự
+      for (const file of acceptedFile) {
+        try {
+          const reader = new FileReader();
+          reader.onload = () => {
+            setFiles(prev => {
+              return [
+                ...prev,
+                {
+                  file: reader.result,
+                  url: '',
+                  status: Constant.upload.image.status.waiting,
+                  title: file.name
+                }
+              ];
+            });
+            setKey(prev => prev + 1);
+          };
 
-        reader.readAsDataURL(file);
-      });
+          reader.readAsDataURL(file);
+        } catch (error) {
+          console.error(`Error reading file ${file.name}:`, error);
+          setError(`Lỗi khi đọc file ${file.name}`);
+        }
+      }
 
       if (rejectFile.length > 0) {
         //Xử lý file quá dung lượng
