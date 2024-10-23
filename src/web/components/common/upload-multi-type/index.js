@@ -31,7 +31,7 @@ const UploadMultiType = forwardRef((props, ref) => {
 
     const onDrop = useCallback((acceptedFile, rejectedFiles) => {
       if (files.length + acceptedFile.length > maxFiles) {
-        setError(`Số file tối đa tải lên là ${maxFiles} file`);
+        setError(`Vui lòng tải lên tối đa ${maxFiles} file`);
         return;
       }
 
@@ -62,6 +62,8 @@ const UploadMultiType = forwardRef((props, ref) => {
         }
       }
 
+      console.log('rejectedFiles', rejectedFiles);
+
       // Xử lý rejected files
       if (rejectedFiles.length > 0) {
         rejectedFiles.forEach(file => {
@@ -75,6 +77,8 @@ const UploadMultiType = forwardRef((props, ref) => {
             setError(
               `Không đúng định dạng. Vui lòng tải lên giấy tờ là pdf, jpeg, png`
             );
+          } else if (file.errors[0].code === 'too-many-files') {
+            setError(`Vui lòng tải lên tối đa ${maxFiles} file`);
           }
         });
       }
