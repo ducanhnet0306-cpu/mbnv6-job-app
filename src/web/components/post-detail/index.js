@@ -60,7 +60,7 @@ const notRenderParams = [
 ];
 
 const PostDetail = ({
-  detail,
+  detail = {},
   similars,
   categoryConfig,
   citiesConfig,
@@ -275,9 +275,9 @@ const PostDetail = ({
           <JobHeaderWrapper>
             <JobHeaderInfo>
               <DetailCompany>
-                {detail.is_verify ? (
+                {detail.is_verify && detail.organization ? (
                   <>
-                    {detail.organization.logo && (
+                    {detail.organization?.logo && (
                       <img
                         className="avatar"
                         src={detail.organization.logo}
@@ -288,7 +288,7 @@ const PostDetail = ({
                     )}
 
                     <span className="company-name">
-                      {detail.organization.name}
+                      {detail.organization?.name}
                     </span>
                   </>
                 ) : (

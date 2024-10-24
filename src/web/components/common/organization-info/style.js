@@ -6,7 +6,7 @@ export const OrganizationWrapper = styled.div`
   background-color: #ffffff;
 
   ${device.down.md`
-    margin: 0 12px;
+    margin: 12px 12px 0 12px;
     border: 1px solid #DADCDF;
     background: #FFFFFF;
   `}
@@ -15,7 +15,6 @@ export const OrganizationWrapper = styled.div`
 export const OrganizationCover = styled.div`
   position: relative;
   height: 100px;
-  width: 100%;
   min-width: 336px;
   img {
     border-top-right-radius: 8px;

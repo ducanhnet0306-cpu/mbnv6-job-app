@@ -21,7 +21,7 @@ const PostSidebar = ({
 
   return (
     <PostSidebarWrapper>
-      {detail.is_verify ? (
+      {detail.is_verify && detail.organization ? (
         <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
       ) : (
         <>

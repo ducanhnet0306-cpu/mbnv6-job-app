@@ -9,7 +9,7 @@ import {
   OrganizationWrapper
 } from './style';
 
-const OrganizationInfo = ({ data, jobConfig }) => {
+const OrganizationInfo = ({ data = {}, jobConfig }) => {
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
@@ -36,7 +36,7 @@ const OrganizationInfo = ({ data, jobConfig }) => {
 
       <OrganizationInfoWrapper>
         <OrganizationLogo>
-          <Image src={data.image || defaultLogo} layout="fill" quality={100} />
+          <Image src={data.logo || defaultLogo} layout="fill" quality={100} />
         </OrganizationLogo>
         <OrganizationName>
           <span className="name">{data.name}</span>
