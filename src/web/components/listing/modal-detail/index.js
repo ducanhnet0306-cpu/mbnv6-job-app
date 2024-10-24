@@ -424,47 +424,46 @@ export const ModalDetail = ({
         </DetailBodyMain>
       </DetailBody>
       <Divider />
-      <CreatorWrapper>
-        {detail.is_verify ? (
-          <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
-        ) : (
-          <>
-            {detail.business && !detail.is_outdate ? (
-              <>
-                <h4>Thông tin doanh nghiệp</h4>
-                <div className="info">
-                  {detail.business.image && (
-                    <img alt="" src={detail.business.image} />
+
+      {detail.is_verify && detail.organization ? (
+        <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
+      ) : (
+        <CreatorWrapper>
+          {detail.business && !detail.is_outdate ? (
+            <>
+              <h4>Thông tin doanh nghiệp</h4>
+              <div className="info">
+                {detail.business.image && (
+                  <img alt="" src={detail.business.image} />
+                )}
+                <NameWrapper>
+                  <span>{detail.business.name}</span>
+                  {userInfo.loyalty_id > 1 && (
+                    <BadgeLoyal>
+                      <span className="loyal">Khách hàng thân thiết</span>
+                    </BadgeLoyal>
                   )}
-                  <NameWrapper>
-                    <span>{detail.business.name}</span>
-                    {userInfo.loyalty_id > 1 && (
-                      <BadgeLoyal>
-                        <span className="loyal">Khách hàng thân thiết</span>
-                      </BadgeLoyal>
-                    )}
-                  </NameWrapper>
-                </div>
-              </>
-            ) : (
-              <>
-                <h4>Thông tin người đăng</h4>
-                <div className="info">
-                  <img alt="" src={avatar} />
-                  <NameWrapper>
-                    <span>{userInfo.full_name}</span>
-                    {userInfo.loyalty_id > 1 && (
-                      <BadgeLoyal>
-                        <span className="loyal">Khách hàng thân thiết</span>
-                      </BadgeLoyal>
-                    )}
-                  </NameWrapper>
-                </div>
-              </>
-            )}
-          </>
-        )}
-      </CreatorWrapper>
+                </NameWrapper>
+              </div>
+            </>
+          ) : (
+            <>
+              <h4>Thông tin người đăng</h4>
+              <div className="info">
+                <img alt="" src={avatar} />
+                <NameWrapper>
+                  <span>{userInfo.full_name}</span>
+                  {userInfo.loyalty_id > 1 && (
+                    <BadgeLoyal>
+                      <span className="loyal">Khách hàng thân thiết</span>
+                    </BadgeLoyal>
+                  )}
+                </NameWrapper>
+              </div>
+            </>
+          )}
+        </CreatorWrapper>
+      )}
 
       {/* Báo cáo vi phạm */}
       <WarningContainer>

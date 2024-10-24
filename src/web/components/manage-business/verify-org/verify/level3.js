@@ -94,7 +94,8 @@ const Level3 = ({
           <span className="content">
             Nhập email doanh nghiệp <span className="required">*</span>
           </span>
-          {data.org_email_status ? (
+          {JSON.stringify(orgEmail) === JSON.stringify(data.org_email?.value) &&
+          data.org_email_status ? (
             <BadgeStatus bgColor={findOrgEmailStatus.bgColor}>
               {findOrgEmailStatus.name}
             </BadgeStatus>
@@ -114,7 +115,8 @@ const Level3 = ({
             }
           />
 
-          {data.org_email_status > 0 &&
+          {orgEmail &&
+            data.org_email_status > 0 &&
             data.org_email_status !=
               Constant.verify_status_ids.waiting_approved && (
               <span className="suffix" onClick={clearValueInput}>

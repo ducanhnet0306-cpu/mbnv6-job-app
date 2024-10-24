@@ -187,6 +187,10 @@ const VerifyOrg = ({
             </LogoOrg>
             <InfoContent>
               <BadgeWrapper>
+                {/**
+                 * Điều kiện để hiển thị thông tin xác minh
+                 *  + level >= 2
+                 */}
                 <Badge isVerify={data.org_level >= minLevel}>
                   {data.org_level && data.org_level >= minLevel
                     ? `Tài khoản xác minh: Cấp ${data.org_level}/3`

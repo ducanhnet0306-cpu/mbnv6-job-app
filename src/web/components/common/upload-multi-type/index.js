@@ -61,7 +61,6 @@ const UploadMultiType = forwardRef((props, ref) => {
           setError(`Lỗi khi đọc file ${file.name}`);
         }
       }
-
       // Xử lý rejected files
       if (rejectedFiles.length > 0) {
         rejectedFiles.forEach(file => {
@@ -144,6 +143,7 @@ const UploadMultiType = forwardRef((props, ref) => {
           uploadMedias(resp.data, index, filesUpdate);
         } else {
           updateFileStatus(index, Constant.upload.image.status.error);
+          setError(`File ${filesUpdate[index].title} upload không thành công!`);
         }
       }
     };
@@ -167,7 +167,7 @@ const UploadMultiType = forwardRef((props, ref) => {
         setFiles([...filesUpdate]);
       } else {
         updateFileStatus(index, Constant.upload.image.status.error);
-        toast.error(resp.error.message);
+        toast.error('Lỗi upload file');
       }
     };
 
@@ -175,7 +175,10 @@ const UploadMultiType = forwardRef((props, ref) => {
       let fileTemp = [...files];
       if (fileTemp[index]) {
         fileTemp[index].status = status;
-        setFiles(fileTemp);
+        const removeFileError = fileTemp.filter(
+          file => file.status !== Constant.upload.image.status.error
+        );
+        setFiles(removeFileError);
       }
     };
 
