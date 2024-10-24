@@ -161,7 +161,6 @@ const UploadMultiType = forwardRef((props, ref) => {
           ...filesUpdate[index],
           id: resp.data.id,
           url: resp.data.url,
-          thumb_url: resp.data.thumb_url,
           status: Constant.upload.image.status.success
         };
         setFiles([...filesUpdate]);
