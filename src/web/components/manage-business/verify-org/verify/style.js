@@ -215,7 +215,8 @@ export const LevelComponent = ({
   setErrorMessageUpload,
   data = {},
   status,
-  handleReSendEmail
+  handleReSendEmail,
+  onSetFileDeleted
 }) => {
   useEffect(() => {
     if (JSON.stringify(valueInputEmail) !== JSON.stringify(data.email?.value)) {
@@ -233,6 +234,7 @@ export const LevelComponent = ({
   };
 
   const handleRemoveFile = file => {
+    onSetFileDeleted(file);
     const newFiles = files.filter(f => f.id != file.id);
 
     setFiles(newFiles);
@@ -259,7 +261,7 @@ export const LevelComponent = ({
   const compareFiles = () => {
     if (files.length > 0 && data.attachments) {
       return data.attachments.every(a => {
-        return files.some(f => f.title == a.title);
+        return files.some(f => f.id == a.id);
       });
     } else {
       return false;
@@ -296,7 +298,7 @@ export const LevelComponent = ({
           )}
 
           <span className="note">
-            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 10mb
+            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 5mb
           </span>
         </div>
       </LevelContentItem>

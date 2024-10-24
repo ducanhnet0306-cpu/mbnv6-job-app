@@ -143,13 +143,16 @@ const Level3 = ({
            * Điều hiện hiển thị text Gửi lại link xác thực
            *  + có email doanh nghiệp từ api trả về
            *  + email doanh nghiệp = với email hiện tại
-           *  + trạng thái của email doanh nghiệp phải khác Đã duyệt (org_email_status != 2)
+           *  + trạng thái của email doanh nghiệp phải khác Đã được duyệt (org_email_status != 2)
+           *  + trạng thái của email doanh nghiệp phải khác Đang chờ duyệt (org_email_status != 1)
            */}
 
           {data.org_email &&
             data.org_email?.value &&
             JSON.stringify(data.org_email.value) === JSON.stringify(orgEmail) &&
-            data.org_email_status != Constant.verify_status_ids.approved && (
+            data.org_email_status != Constant.verify_status_ids.approved &&
+            data.org_email_status !=
+              Constant.verify_status_ids.waiting_approved && (
               <div
                 onClick={() =>
                   handleReSendEmail(data.org_email.value, data.org_email.key)

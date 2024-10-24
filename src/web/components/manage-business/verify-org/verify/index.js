@@ -27,10 +27,12 @@ const VerifyComponent = ({
   verifyOrganization,
   errorMessageUpload,
   setErrorMessageUpload,
-  loading
+  loading,
+  files,
+  setFiles,
+  onSetFileDeleted
 }) => {
   const [tab, setTab] = useState(1);
-  const [files, setFiles] = useState([]);
   const [personalEmail, setPersonalEmail] = useState('');
   const [orgEmail, setOrgEmail] = useState('');
 
@@ -165,6 +167,7 @@ const VerifyComponent = ({
           personalEmail={personalEmail}
           setPersonalEmail={setPersonalEmail}
           handleReSendEmail={handleReSendEmail}
+          onSetFileDeleted={onSetFileDeleted}
         />
       ) : (
         <Level3

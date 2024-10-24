@@ -22,7 +22,7 @@ import {
 } from './style';
 import Link from 'next/link';
 import OrganizationJobItem from './organization-job-item';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
@@ -103,9 +103,9 @@ const OrganizationDetail = ({
 
   const onBack = () => {
     if (window.history.length > 1) {
-      router.back();
-    } else {
       router.push('/');
+    } else {
+      router.push(Resources.pages.listing);
     }
   };
 

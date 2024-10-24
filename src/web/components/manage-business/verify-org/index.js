@@ -42,6 +42,8 @@ const VerifyOrg = ({
   const [personalEmailValidData, setPersonalEmailValidData] = useState(null);
   const [orgEmailValidData, setOrgEmailValidData] = useState(null);
   const [errorMessageUpload, setErrorMessageUpload] = useState('');
+  const [files, setFiles] = useState([]);
+  const [deletedFiles, setDeletedFiles] = useState([]);
   const [loading, setLoading] = useState(false);
   const [openTooltip, setOpenTooltip] = useState(false);
 
@@ -134,6 +136,12 @@ const VerifyOrg = ({
       }
     }
 
+    const getDeletedFilesApi = deletedFiles.map(file => {
+      //call api
+    });
+
+    await Promise.all(getDeletedFilesApi);
+
     if (allowCallApi) {
       const resp = await recruiterServices.postAuditData(data);
       if (resp.success) {
@@ -171,6 +179,8 @@ const VerifyOrg = ({
 
     return isReject && hasEdit;
   };
+
+  const onSetFileDeleted = file => setDeletedFiles([...deletedFiles, file]);
 
   return (
     <>
@@ -271,6 +281,9 @@ const VerifyOrg = ({
             errorMessageUpload={errorMessageUpload}
             setErrorMessageUpload={setErrorMessageUpload}
             loading={loading}
+            files={files}
+            setFiles={setFiles}
+            onSetFileDeleted={onSetFileDeleted}
           />
         </VerifyWrapper>
       </VerifyOrgWrapper>

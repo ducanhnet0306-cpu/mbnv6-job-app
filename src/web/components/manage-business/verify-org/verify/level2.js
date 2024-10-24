@@ -16,7 +16,8 @@ const Level2 = ({
   setFiles,
   personalEmail,
   setPersonalEmail,
-  handleReSendEmail
+  handleReSendEmail,
+  onSetFileDeleted
 }) => {
   const handleSubmitVerify = (email, attachments, level) => {
     const params = {
@@ -43,6 +44,7 @@ const Level2 = ({
         data={data}
         status={status}
         handleReSendEmail={handleReSendEmail}
+        onSetFileDeleted={onSetFileDeleted}
       />
 
       <Button
