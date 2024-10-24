@@ -116,6 +116,10 @@ const VerifyComponent = ({
           <Level isActive={tab === 1} onClick={() => onClickTab(1)}>
             Xác minh cấp 2
           </Level>
+          {/**
+           * Điều kiện hiển thị Xác minh cấp 3
+           *  + Là doanh nghiệp (org_type = 1)
+           */}
           {data.org?.org_type == 1 && (
             <Level isActive={tab === 2} onClick={() => onClickTab(2)}>
               Xác minh cấp 3

@@ -399,6 +399,11 @@ export const OrganizationLogo = styled.div`
   box-shadow: 0px 1px 8px 0px #00000014;
   border-radius: 8px;
   flex: none;
+
+  img {
+    border-radius: 8px;
+    padding: 8px;
+  }
 `;
 
 export const OrganizationInfoContent = styled.div`

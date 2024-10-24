@@ -8,7 +8,7 @@ import {
 } from './style';
 import Image from 'next/image';
 
-const OrganizationInfo = ({ data, jobConfig }) => {
+const OrganizationInfo = ({ data = {}, jobConfig }) => {
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
@@ -17,11 +17,12 @@ const OrganizationInfo = ({ data, jobConfig }) => {
     data.industry_ids
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   return (
     <OrganizationInfoWrapper>
       <OrganizationLogo>
-        <Image src={data.image} layout="fill" alt="logo" />
+        <Image src={data.logo || defaultLogo} layout="fill" alt="logo" />
       </OrganizationLogo>
 
       <OrganizationInfoContent>
