@@ -21,7 +21,7 @@ import { TITLE_FORM_BUSINESS } from '..';
 import InputsBusiness from '../input';
 import { listInputBusiness } from '../input/data';
 import { bodyOverflow } from '@/utils/common';
-import { orgServices } from '@/services';
+import { orgServices, uploadService } from '@/services';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -49,7 +49,8 @@ const inputs = {
   // Lĩnh vực kinh doanh
   industry_ids: 'industry_ids',
   // Quy mô
-  org_size: 'org_size'
+  org_size: 'org_size',
+  logo: 'logo'
 };
 const FormInfoBusiness = 'info_business';
 const InfoBusiness = ({
@@ -97,6 +98,8 @@ const InfoBusiness = ({
   const [disableSubmit, setDisableSubmit] = useState(false);
   const [loading, setLoading] = useState(false);
   const [disableSelected, setDisableSelected] = useState(false);
+
+  const logoData = data?.org?.logo || '';
 
   useEffect(() => {
     bodyOverflow(openAddPhone);
@@ -159,6 +162,24 @@ const InfoBusiness = ({
 
   const onSubmit = async data => {
     setLoading(true);
+
+    if (isEdit && !!logoData) {
+      const params = {
+        url: logoData
+      };
+
+      const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
+        params,
+        true
+      );
+
+      if (!imageDeleted) {
+        messageDelete && toast.error(messageDelete);
+        setLoading(false);
+        return;
+      }
+    }
+
     const resp = await orgServices.createOrganization(data);
     if (resp.success) {
       if (isEdit) {
@@ -194,6 +215,30 @@ const InfoBusiness = ({
   const inputData = useCallback(() => {
     return listInputBusiness(watch(inputs.org_type));
   }, [watch(inputs.org_type)])();
+
+  // Xóa file: Ảnh
+  const handleDeleteMediaOrgs = async (data, body = false) => {
+    // Nếu là is_cpanel thì truyền thêm user_id
+    if (self?.is_cpanel) {
+      data = {
+        ...data,
+        user_id: self.id
+      };
+    }
+
+    let imageDeleted = false;
+    let messageDelete = '';
+
+    const resp = await uploadService.delateMediaOrgs(data, body);
+
+    if (resp.success) {
+      imageDeleted = true;
+    } else {
+      imageDeleted = false;
+      messageDelete = resp?.error?.message;
+    }
+    return { imageDeleted, messageDelete };
+  };
 
   return (
     <>
@@ -245,6 +290,7 @@ const InfoBusiness = ({
                             isEdit={isEdit}
                             data={data}
                             disableSelected={disableSelected}
+                            handleDeleteMediaOrgs={handleDeleteMediaOrgs}
                           />
                         ))}
                       </ContentListInput>

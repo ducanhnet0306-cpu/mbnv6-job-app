@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import {
@@ -11,13 +11,25 @@ import { resizeUploadOrgs } from '@/utils/logo-resize';
 import { dataURItoBlob } from '@/utils/common';
 import { Constant } from '@/resources';
 import { uploadService } from '@/services';
+import { toast } from 'react-toastify';
 
 const maxSize = 10485760; // 10MB
 
 const UploadLogoBusiness = props => {
-  const { item, setValue, setDisableSubmit, watch } = props;
+  const {
+    item,
+    setValue,
+    setDisableSubmit,
+    watch,
+    handleDeleteMediaOrgs,
+    isEdit,
+    data
+  } = props;
   const [imageSrc, setImageSrc] = useState(watch(item.name) ?? '');
   const [disableBtn, setDisableBtn] = useState(false);
+
+  const [imageData, setImageData] = useState({});
+  const logoData = data?.org?.logo || '';
 
   const onDrop = useCallback((acceptedFile, rejectFile) => {
     acceptedFile.forEach((file, index) => {
@@ -73,15 +85,31 @@ const UploadLogoBusiness = props => {
     if (resp.success) {
       setImageSrc(resp.data.url);
       setValue(item.name, resp.data.url);
+      setImageData(resp.data);
     } else {
       toast.error(resp.error.message);
+      setImageData({});
     }
     setStatusButtons(false);
   };
 
-  const handelRemoveImage = () => {
+  const handelRemoveImage = async () => {
+    // Trường hợp tạo mới thì xóa trực tiếp hoặc xóa khi chỉnh sửa khi có data request
+    if (!isEdit || (isEdit && Object.entries(imageData)?.length > 0)) {
+      const { id } = imageData;
+      const params = { id };
+      const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
+        params,
+        false
+      );
+      if (!imageDeleted) {
+        messageDelete && toast.error(messageDelete);
+        return;
+      }
+    }
     setImageSrc('');
     setValue(item.name, '');
+    setImageData({});
   };
 
   const mediasRequest = async (type, image, index) => {
@@ -103,6 +131,10 @@ const UploadLogoBusiness = props => {
   const setStatusButtons = boolean => {
     setDisableBtn(boolean);
     setDisableSubmit(boolean);
+  };
+
+  const checkDifferentLogo = logoUrl => {
+    return logoData === logoUrl;
   };
 
   return (
