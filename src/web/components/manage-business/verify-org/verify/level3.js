@@ -115,6 +115,12 @@ const Level3 = ({
             }
           />
 
+          {/**
+           * Điều kiện cho phép chỉnh sửa
+           *  + có email doanh nghiệp
+           *  + trang thái email doanh nghiệp phải > 0
+           *  + trạng thái email doanh nghiệp phải khác Đang chờ duyệt (org_email_status != 1)
+           */}
           {orgEmail &&
             data.org_email_status > 0 &&
             data.org_email_status !=
@@ -133,9 +139,17 @@ const Level3 = ({
             <span className="error">{orgEmailData.message}</span>
           )}
 
+          {/**
+           * Điều hiện hiển thị text Gửi lại link xác thực
+           *  + có email doanh nghiệp từ api trả về
+           *  + email doanh nghiệp = với email hiện tại
+           *  + trạng thái của email doanh nghiệp phải khác Đã duyệt (org_email_status != 2)
+           */}
+
           {data.org_email &&
+            data.org_email?.value &&
             JSON.stringify(data.org_email.value) === JSON.stringify(orgEmail) &&
-            data.org_email_status != Constant.verify_status_ids.verified && (
+            data.org_email_status != Constant.verify_status_ids.approved && (
               <div
                 onClick={() =>
                   handleReSendEmail(data.org_email.value, data.org_email.key)
