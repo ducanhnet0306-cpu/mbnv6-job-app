@@ -45,6 +45,11 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
               )}
             </Fragment>
           ))}
+        {/**
+         * Điều kiện hiển thị button Tải lên
+         *  + số file hiện tại phải < 5
+         *  + trạng thái của giấy phép phải khác Đang chờ duyệt (license_status != 1)
+         */}
         {files.length < 5 &&
           orgData.license_status !=
             Constant.verify_status_ids.waiting_approved && (

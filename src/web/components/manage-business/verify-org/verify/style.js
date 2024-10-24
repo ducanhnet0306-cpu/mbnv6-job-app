@@ -253,6 +253,19 @@ export const LevelComponent = ({
 
   const personalEmailStatus = status.find(e => e.id == data.email_status);
 
+  // Xử lý so sánh files hiện tại và files được api trả về
+  // Nếu return true thì sẽ hiện status
+  // Ngược lại sẽ ẩn status
+  const compareFiles = () => {
+    if (files.length > 0 && data.attachments) {
+      return data.attachments.every(a => {
+        return files.some(f => f.title == a.title);
+      });
+    } else {
+      return false;
+    }
+  };
+
   return (
     <LevelContent>
       <LevelContentItem>
@@ -261,7 +274,7 @@ export const LevelComponent = ({
           <span className="content">
             Giấy phép kinh doanh <span className="required">*</span>
           </span>
-          {data.license_status ? (
+          {compareFiles() && data.license_status ? (
             <BadgeStatus bgColor={findLicenseStatus.bgColor}>
               {findLicenseStatus.name}
             </BadgeStatus>
@@ -335,6 +348,7 @@ export const LevelComponent = ({
            *  + email_status khác 5
            */}
           {data.email &&
+            data.email?.value &&
             JSON.stringify(data.email?.value) ===
               JSON.stringify(valueInputEmail) &&
             data.email_status != Constant.verify_status_ids.verified && (
