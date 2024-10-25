@@ -3,7 +3,6 @@ import { LevelComponent, LevelWrapper, Loading } from './style';
 import { Button, ButtonVariant } from '@/components/common/form';
 
 const Level2 = ({
-  checkEmailValid,
   emailData = {},
   setEmailData,
   verifyOrganization,
@@ -29,6 +28,19 @@ const Level2 = ({
     verifyOrganization(params);
   };
 
+  const isDisabledSubmit = () => {
+    if (
+      files.length == 0 ||
+      !personalEmail ||
+      emailData?.code === 'error' ||
+      loading
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
   return (
     <LevelWrapper>
       <LevelComponent
@@ -36,7 +48,6 @@ const Level2 = ({
         setValueInputEmail={setPersonalEmail}
         files={files}
         setFiles={setFiles}
-        checkEmailValid={checkEmailValid}
         emailData={emailData}
         setEmailData={setEmailData}
         errorMessageUpload={errorMessageUpload}
@@ -51,7 +62,7 @@ const Level2 = ({
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, files, 2)}
         style={{ width: '160px', marginBottom: '16px', position: 'relative' }}
-        disabled={files.length == 0 || emailData?.code === 'error' || loading}
+        disabled={isDisabledSubmit()}
         spinner={loading}
       >
         {!loading && 'Cập nhật'}

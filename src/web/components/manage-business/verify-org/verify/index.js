@@ -153,7 +153,6 @@ const VerifyComponent = ({
 
       {tab === 1 ? (
         <Level2
-          checkEmailValid={checkEmailValid}
           emailData={emailData}
           setEmailData={setEmailData}
           verifyOrganization={verifyOrganization}
@@ -171,7 +170,6 @@ const VerifyComponent = ({
         />
       ) : (
         <Level3
-          checkEmailValid={checkEmailValid}
           emailData={emailData}
           setEmailData={setEmailData}
           orgEmailData={orgEmailData}
@@ -190,6 +188,7 @@ const VerifyComponent = ({
           setOrgEmail={setOrgEmail}
           handleReSendEmail={handleReSendEmail}
           getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
+          onSetFileDeleted={onSetFileDeleted}
         />
       )}
     </VerifyComponentWrapper>
