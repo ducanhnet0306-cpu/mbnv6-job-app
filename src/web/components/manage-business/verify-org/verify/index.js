@@ -19,7 +19,6 @@ const fieldsError = ['license_status', 'email_status', 'org_email_status'];
 
 const VerifyComponent = ({
   data = {},
-  checkEmailValid,
   emailData = {},
   setEmailData,
   orgEmailData = {},
@@ -30,7 +29,8 @@ const VerifyComponent = ({
   loading,
   files,
   setFiles,
-  onSetFileDeleted
+  onSetFileDeleted,
+  deleteMediasById
 }) => {
   const [tab, setTab] = useState(1);
   const [personalEmail, setPersonalEmail] = useState('');
@@ -167,6 +167,7 @@ const VerifyComponent = ({
           setPersonalEmail={setPersonalEmail}
           handleReSendEmail={handleReSendEmail}
           onSetFileDeleted={onSetFileDeleted}
+          deleteMediasById={deleteMediasById}
         />
       ) : (
         <Level3
@@ -189,6 +190,7 @@ const VerifyComponent = ({
           handleReSendEmail={handleReSendEmail}
           getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
           onSetFileDeleted={onSetFileDeleted}
+          deleteMediasById={deleteMediasById}
         />
       )}
     </VerifyComponentWrapper>

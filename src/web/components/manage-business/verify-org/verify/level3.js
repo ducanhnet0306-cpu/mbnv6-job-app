@@ -29,7 +29,8 @@ const Level3 = ({
   setOrgEmail,
   handleReSendEmail,
   getDisabledFromOrgEmailStatus,
-  onSetFileDeleted
+  onSetFileDeleted,
+  deleteMediasById
 }) => {
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
     const params = {
@@ -140,6 +141,7 @@ const Level3 = ({
         status={status}
         handleReSendEmail={handleReSendEmail}
         onSetFileDeleted={onSetFileDeleted}
+        deleteMediasById={deleteMediasById}
       />
 
       <LevelContentItem

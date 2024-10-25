@@ -83,7 +83,10 @@ Organization.getInitialProps = async ({ query }) => {
     jobConfigTask
   ]);
 
+  const menuConfig = commonConfig.config;
+
   return {
+    menuConfig,
     categoryConfig: commonConfig.categories,
     footer: commonConfig.footer,
     detail,

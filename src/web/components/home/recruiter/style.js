@@ -130,7 +130,7 @@ export const RecruiterItem = item => (
     <RecruiterItemName>
       <Avatar>
         <Image
-          src={item.avatar || '/icons/default-logo-org.svg'}
+          src={item.logo || '/icons/default-logo-org.svg'}
           layout="fill"
           alt="avatar"
           quality={100}
