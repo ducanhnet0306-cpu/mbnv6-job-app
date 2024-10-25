@@ -26,6 +26,7 @@ const OrganizationJobItem = ({
   trackingIds
 }) => {
   const isUrgent = isPostingUrgent(item);
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   const { ref, inView } = useInView({
     threshold: 0,
@@ -77,9 +78,12 @@ const OrganizationJobItem = ({
         <CoverWrapper isUrgent={isUrgent}>
           {item.company_name ? (
             <>
-              {item.company_image && (
-                <Image src={item.company_image} width={32} height={32} alt="" />
-              )}
+              <Image
+                src={item.company_image || defaultLogo}
+                width={32}
+                height={32}
+                alt=""
+              />
 
               <span>{item.company_name}</span>
             </>

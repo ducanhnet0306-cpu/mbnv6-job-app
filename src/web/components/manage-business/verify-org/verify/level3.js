@@ -1,7 +1,8 @@
-import { Button, ButtonVariant, Input } from '@/components/common/form';
-import React, { useEffect } from 'react';
+import { Button, ButtonVariant } from '@/components/common/form';
+import React from 'react';
 import {
   BadgeStatus,
+  Input,
   LevelComponent,
   LevelContentItem,
   LevelWrapper
