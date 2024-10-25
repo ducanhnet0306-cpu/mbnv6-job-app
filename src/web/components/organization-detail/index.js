@@ -34,7 +34,7 @@ const OrganizationDetail = ({
   data = {},
   jobs = {},
   categoryConfig,
-  totalJobs,
+  totalJobs = 0,
   jobConfig
 }) => {
   const {
@@ -174,7 +174,7 @@ const OrganizationDetail = ({
                   </Icon>
 
                   <span className="content">
-                    {data.jobs} việc làm đang tuyển dụng
+                    {totalJobs} việc làm đang tuyển dụng
                   </span>
                 </div>
               </div>
