@@ -218,14 +218,6 @@ const InfoBusiness = ({
 
   // Xóa file: Ảnh
   const handleDeleteMediaOrgs = async (data, body = false) => {
-    // Nếu là is_cpanel thì truyền thêm user_id
-    if (self?.is_cpanel) {
-      data = {
-        ...data,
-        user_id: self.id
-      };
-    }
-
     let imageDeleted = false;
     let messageDelete = '';
 
