@@ -1,10 +1,44 @@
-import { Input } from '@/components/common/form';
 import styled from 'styled-components';
 import UploadFiles from '../upload-files';
 import { device } from '@/styles/break-points';
-import { useEffect } from 'react';
 import { Constant } from '@/resources';
 import Image from 'next/image';
+
+export const Input = styled.input`
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  outline: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+
+  &::placeholder {
+    color: #b1b3b5;
+    font-size: inherit;
+  }
+
+  &:disabled {
+    color: #b1b3b5;
+    background-color: #ecedef;
+    cursor: not-allowed;
+  }
+  &:read-only {
+    background-color: var(--cement-lightest);
+    cursor: not-allowed;
+  }
+  &:focus {
+    border: 1px solid var(--rug-light);
+  }
+  border: 1px solid #dddde3;
+  &[aria-invalid='true'],
+  &[aria-valid='false'] {
+    border: 1px solid var(--state-negative);
+  }
+  ${device.down.lg`
+    font-size: 14px;
+  `}
+`;
 
 export const VerifyComponentWrapper = styled.div`
   display: flex;
