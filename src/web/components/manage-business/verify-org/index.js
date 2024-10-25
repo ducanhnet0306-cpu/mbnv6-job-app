@@ -21,7 +21,7 @@ import {
 import Image from 'next/image';
 import BenefitPopup from './benefit-popup';
 import VerifyComponent from './verify';
-import { recruiterServices } from '@/services';
+import { recruiterServices, uploadService } from '@/services';
 import VerifySuccessPopup from './verify-success-popup';
 import { toast } from 'react-toastify';
 
@@ -42,6 +42,8 @@ const VerifyOrg = ({
   const [personalEmailValidData, setPersonalEmailValidData] = useState(null);
   const [orgEmailValidData, setOrgEmailValidData] = useState(null);
   const [errorMessageUpload, setErrorMessageUpload] = useState('');
+  const [files, setFiles] = useState([]);
+  const [deletedFiles, setDeletedFiles] = useState([]);
   const [loading, setLoading] = useState(false);
   const [openTooltip, setOpenTooltip] = useState(false);
 
@@ -96,18 +98,56 @@ const VerifyOrg = ({
     }
   };
 
-  const verifyOrganization = async data => {
+  const deleteMediasById = async id => {
+    await uploadService.delateMediaOrgs({ id: id });
+  };
+
+  const verifyOrganization = async dataSubmit => {
     //Xử lý message error cho các field email cá nhân, email doanh nghiệp, giấy phép kinh doanh
     //khi call api mà bị trống
     setLoading(true);
     let allowCallApi = true;
-    if (data.attachments?.length == 0) {
+    if (dataSubmit.attachments?.length == 0) {
       setErrorMessageUpload('Bạn cần tải lên Giấy phép kinh doanh');
       allowCallApi = false;
     }
 
-    if (data.verify_level == minLevel) {
-      if (!data.email) {
+    // Check email + email doanh nghiệp validate
+    if (dataSubmit.email && dataSubmit.email != data.email?.value) {
+      const resp = await recruiterServices.emailValid({
+        email: dataSubmit.email,
+        is_org_email: false
+      });
+
+      if (resp.success && resp.data.code == 'error') {
+        setPersonalEmailValidData({
+          code: resp.data.code,
+          message: resp.data.message,
+          is_org_email: resp.data.is_org_email
+        });
+        allowCallApi = false;
+      }
+    }
+
+    if (dataSubmit.org_email && dataSubmit.org_email != data.org_email?.value) {
+      const resp = await recruiterServices.emailValid({
+        email: dataSubmit.org_email,
+        is_org_email: true
+      });
+
+      if (resp.success && resp.data.code == 'error') {
+        setOrgEmailValidData({
+          code: resp.data.code,
+          message: resp.data.message,
+          is_org_email: resp.data.is_org_email
+        });
+        allowCallApi = false;
+      }
+    }
+    //----------------------------------------------
+
+    if (dataSubmit.verify_level == minLevel) {
+      if (!dataSubmit.email) {
         setPersonalEmailValidData({
           code: 'error',
           message: 'Email không được để trống'
@@ -116,8 +156,8 @@ const VerifyOrg = ({
       }
     }
 
-    if (data.verify_level == maxLevel) {
-      if (!data.email) {
+    if (dataSubmit.verify_level == maxLevel) {
+      if (!dataSubmit.email) {
         setPersonalEmailValidData({
           code: 'error',
           message: 'Email không được để trống'
@@ -125,7 +165,7 @@ const VerifyOrg = ({
         allowCallApi = false;
       }
 
-      if (!data.org_email) {
+      if (!dataSubmit.org_email) {
         setOrgEmailValidData({
           code: 'error',
           message: 'Email không được để trống'
@@ -135,7 +175,15 @@ const VerifyOrg = ({
     }
 
     if (allowCallApi) {
-      const resp = await recruiterServices.postAuditData(data);
+      // Chỉ gọi api xóa. Không cần handle case error
+      // Xóa xong mới chạy api Cập nhật
+      const getDeletedFilesApi = deletedFiles.map(file =>
+        deleteMediasById(file.id)
+      );
+
+      await Promise.all(getDeletedFilesApi);
+
+      const resp = await recruiterServices.postAuditData(dataSubmit);
       if (resp.success) {
         setRequestVerifySuccess(true);
         getInfoOrganization();
@@ -171,6 +219,8 @@ const VerifyOrg = ({
 
     return isReject && hasEdit;
   };
+
+  const onSetFileDeleted = file => setDeletedFiles([...deletedFiles, file]);
 
   return (
     <>
@@ -271,6 +321,9 @@ const VerifyOrg = ({
             errorMessageUpload={errorMessageUpload}
             setErrorMessageUpload={setErrorMessageUpload}
             loading={loading}
+            files={files}
+            setFiles={setFiles}
+            onSetFileDeleted={onSetFileDeleted}
           />
         </VerifyWrapper>
       </VerifyOrgWrapper>
