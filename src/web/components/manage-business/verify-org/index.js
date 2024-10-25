@@ -324,6 +324,7 @@ const VerifyOrg = ({
             files={files}
             setFiles={setFiles}
             onSetFileDeleted={onSetFileDeleted}
+            deleteMediasById={deleteMediasById}
           />
         </VerifyWrapper>
       </VerifyOrgWrapper>

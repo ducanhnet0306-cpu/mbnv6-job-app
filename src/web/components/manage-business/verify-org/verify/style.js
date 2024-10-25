@@ -249,7 +249,8 @@ export const LevelComponent = ({
   data = {},
   status,
   handleReSendEmail,
-  onSetFileDeleted
+  onSetFileDeleted,
+  deleteMediasById
 }) => {
   const handleChangeEmail = e => {
     setValueInputEmail(e.target.value);
@@ -257,10 +258,16 @@ export const LevelComponent = ({
   };
 
   const handleRemoveFile = file => {
-    onSetFileDeleted(file);
-    const newFiles = files.filter(f => f.id != file.id);
-
-    setFiles(newFiles);
+    const fileDeletedClient = files.filter(f => f.id != file.id);
+    // Check nếu file tồn tại trong attachments api trả về thì sẽ không xóa liền
+    // Ngược lại sẽ xóa ngay lập tức
+    const newFile = data.attachments?.find(a => a.id == file.id);
+    if (newFile) {
+      onSetFileDeleted(file);
+    } else {
+      deleteMediasById(file.id);
+    }
+    setFiles(fileDeletedClient);
   };
 
   const clearValueInput = () => {
