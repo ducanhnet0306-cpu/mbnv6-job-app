@@ -7,6 +7,6 @@ export const uploadService = {
   delateMediaOrgs: (p, hasBody) => {
     // hasBody: true khi xóa bằng url
     const url = hasBody ? `/job/v1/org-medias` : `/job/v1/org-medias/${p.id}`;
-    return privateApi(url, method.delete, hasBody ? bodyRequest : undefined);
+    return privateApi(url, method.delete, hasBody ? p : undefined);
   }
 };
