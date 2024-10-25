@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import {
@@ -13,7 +13,7 @@ import { Constant } from '@/resources';
 import { uploadService } from '@/services';
 import { toast } from 'react-toastify';
 
-const maxSize = 10485760; // 10MB
+const maxSize = 5242880; // 5MB
 
 const UploadLogoBusiness = props => {
   const {
@@ -156,7 +156,7 @@ const UploadLogoBusiness = props => {
             </div>
           </>
         )}
-        <span className="description">{`Chấp nhận định jpeg, png và dung lượng <10mb `}</span>
+        <span className="description">{`Chấp nhận định jpeg, png và dung lượng <5mb `}</span>
       </ContentImage>
     </Wrapper>
   );
