@@ -21,7 +21,7 @@ import { TITLE_FORM_BUSINESS } from '..';
 import InputsBusiness from '../input';
 import { listInputBusiness } from '../input/data';
 import { bodyOverflow } from '@/utils/common';
-import { orgServices } from '@/services';
+import { orgServices, uploadService } from '@/services';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -49,7 +49,8 @@ const inputs = {
   // Lĩnh vực kinh doanh
   industry_ids: 'industry_ids',
   // Quy mô
-  org_size: 'org_size'
+  org_size: 'org_size',
+  logo: 'logo'
 };
 const FormInfoBusiness = 'info_business';
 const InfoBusiness = ({
@@ -98,10 +99,19 @@ const InfoBusiness = ({
   const [loading, setLoading] = useState(false);
   const [disableSelected, setDisableSelected] = useState(false);
 
+  const logoData = data?.org?.logo || '';
+
   useEffect(() => {
     bodyOverflow(openAddPhone);
     return () => bodyOverflow(false);
   }, [openAddPhone]);
+
+  useEffect(() => {
+    if (isEdit && Object.entries(data.org)?.length > 0) {
+      const ableEdit = checkChangeForEdit(watch(), data.org);
+      setDisableSubmit(!ableEdit);
+    }
+  }, [watch(), isEdit, data]);
 
   const OnSelectOption = async id => {
     if (!self?.phone) {
@@ -159,6 +169,24 @@ const InfoBusiness = ({
 
   const onSubmit = async data => {
     setLoading(true);
+
+    if (isEdit && !!logoData) {
+      const params = {
+        url: logoData
+      };
+
+      const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
+        params,
+        true
+      );
+
+      if (!imageDeleted) {
+        messageDelete && toast.error(messageDelete);
+        setLoading(false);
+        return;
+      }
+    }
+
     const resp = await orgServices.createOrganization(data);
     if (resp.success) {
       if (isEdit) {
@@ -194,6 +222,62 @@ const InfoBusiness = ({
   const inputData = useCallback(() => {
     return listInputBusiness(watch(inputs.org_type));
   }, [watch(inputs.org_type)])();
+
+  // Xóa file: Ảnh
+  const handleDeleteMediaOrgs = async (data, body = false) => {
+    let imageDeleted = false;
+    let messageDelete = '';
+
+    const resp = await uploadService.delateMediaOrgs(data, body);
+
+    if (resp.success) {
+      imageDeleted = true;
+    } else {
+      imageDeleted = false;
+      messageDelete = resp?.error?.message;
+    }
+    return { imageDeleted, messageDelete };
+  };
+
+  const checkChangeForEdit = useCallback(
+    (values, orgValues) => {
+      const trimObjectOrArray = obj => {
+        return Object.keys(obj).reduce((acc, key) => {
+          acc[key] = typeof obj[key] === 'string' ? obj[key].trim() : obj[key];
+          return acc;
+        }, {});
+      };
+      // Convert mảng là số
+      const convertToString = object => {
+        let valueObject = {};
+
+        Object.keys(object).map(item => {
+          const value = object[`${item}`];
+          if (
+            Array.isArray(value) &&
+            value.every(item => typeof item === 'number')
+          ) {
+            const valueSort = value.sort();
+            valueObject = {
+              ...object,
+              [`${item}`]: valueSort.toString()
+            };
+          } else {
+            valueObject = {
+              ...object
+            };
+          }
+        });
+        return valueObject;
+      };
+
+      const trimmedValues = trimObjectOrArray(convertToString(values));
+      const trimmedOrgValues = trimObjectOrArray(convertToString(orgValues));
+
+      return JSON.stringify(trimmedValues) !== JSON.stringify(trimmedOrgValues);
+    },
+    [watch()]
+  );
 
   return (
     <>
@@ -245,6 +329,7 @@ const InfoBusiness = ({
                             isEdit={isEdit}
                             data={data}
                             disableSelected={disableSelected}
+                            handleDeleteMediaOrgs={handleDeleteMediaOrgs}
                           />
                         ))}
                       </ContentListInput>

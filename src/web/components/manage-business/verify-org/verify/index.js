@@ -27,10 +27,12 @@ const VerifyComponent = ({
   verifyOrganization,
   errorMessageUpload,
   setErrorMessageUpload,
-  loading
+  loading,
+  files,
+  setFiles,
+  onSetFileDeleted
 }) => {
   const [tab, setTab] = useState(1);
-  const [files, setFiles] = useState([]);
   const [personalEmail, setPersonalEmail] = useState('');
   const [orgEmail, setOrgEmail] = useState('');
 
@@ -151,7 +153,6 @@ const VerifyComponent = ({
 
       {tab === 1 ? (
         <Level2
-          checkEmailValid={checkEmailValid}
           emailData={emailData}
           setEmailData={setEmailData}
           verifyOrganization={verifyOrganization}
@@ -165,10 +166,10 @@ const VerifyComponent = ({
           personalEmail={personalEmail}
           setPersonalEmail={setPersonalEmail}
           handleReSendEmail={handleReSendEmail}
+          onSetFileDeleted={onSetFileDeleted}
         />
       ) : (
         <Level3
-          checkEmailValid={checkEmailValid}
           emailData={emailData}
           setEmailData={setEmailData}
           orgEmailData={orgEmailData}
@@ -187,6 +188,7 @@ const VerifyComponent = ({
           setOrgEmail={setOrgEmail}
           handleReSendEmail={handleReSendEmail}
           getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
+          onSetFileDeleted={onSetFileDeleted}
         />
       )}
     </VerifyComponentWrapper>

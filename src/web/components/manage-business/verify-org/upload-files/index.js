@@ -18,6 +18,22 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
     uploadRef.current.click();
   };
 
+  /**
+   * Điều kiện hiển thị button Tải lên
+   *  + số file hiện tại phải < 5
+   *  + trạng thái của giấy phép phải khác Đang chờ duyệt và Đã được duyệt (license_status != 1 và 2)
+   */
+  const isCanEdit = () => {
+    if (
+      orgData.license_status != Constant.verify_status_ids.waiting_approved &&
+      orgData.license_status != Constant.verify_status_ids.approved
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
   return (
     <>
       <UploadFilesWrapper>
@@ -31,8 +47,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
               ) : (
                 <FileItemWrapper>
                   <span className="name">{file.title}</span>
-                  {orgData.license_status !=
-                    Constant.verify_status_ids.waiting_approved && (
+                  {isCanEdit() && (
                     <Image
                       src="/icons/20/close-icon.svg"
                       alt="remove"
@@ -45,33 +60,26 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
               )}
             </Fragment>
           ))}
-        {/**
-         * Điều kiện hiển thị button Tải lên
-         *  + số file hiện tại phải < 5
-         *  + trạng thái của giấy phép phải khác Đang chờ duyệt (license_status != 1)
-         */}
-        {files.length < 5 &&
-          orgData.license_status !=
-            Constant.verify_status_ids.waiting_approved && (
-            <Button
-              variant={ButtonVariant.outline}
-              onClick={handleOpenUpload}
-              style={{ width: '97px', height: '32px' }}
-            >
-              <Image
-                src="/icons/20/upload-icon.svg"
-                width={20}
-                height={20}
-                alt="upload icon"
-              />
-              <span>Tải lên</span>
-            </Button>
-          )}
+        {files.length < 5 && isCanEdit() && (
+          <Button
+            variant={ButtonVariant.outline}
+            onClick={handleOpenUpload}
+            style={{ width: '97px', height: '32px' }}
+          >
+            <Image
+              src="/icons/20/upload-icon.svg"
+              width={20}
+              height={20}
+              alt="upload icon"
+            />
+            <span>Tải lên</span>
+          </Button>
+        )}
       </UploadFilesWrapper>
 
       <UploadMultiType
         maxFiles={5}
-        size={10}
+        size={5}
         files={files}
         setFiles={setFiles}
         ref={uploadRef}

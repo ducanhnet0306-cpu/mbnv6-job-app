@@ -208,40 +208,25 @@ export const LevelComponent = ({
   setValueInputEmail,
   files,
   setFiles,
-  checkEmailValid,
   emailData = {},
   setEmailData,
   errorMessageUpload,
   setErrorMessageUpload,
   data = {},
   status,
-  handleReSendEmail
+  handleReSendEmail,
+  onSetFileDeleted
 }) => {
-  useEffect(() => {
-    if (JSON.stringify(valueInputEmail) !== JSON.stringify(data.email?.value)) {
-      const debouncing = setTimeout(() => {
-        handleCheckEmailValid(valueInputEmail, false);
-      }, 1000);
-
-      return () => clearTimeout(debouncing);
-    }
-  }, [valueInputEmail]);
-
   const handleChangeEmail = e => {
     setValueInputEmail(e.target.value);
     setEmailData(null);
   };
 
   const handleRemoveFile = file => {
+    onSetFileDeleted(file);
     const newFiles = files.filter(f => f.id != file.id);
 
     setFiles(newFiles);
-  };
-
-  const handleCheckEmailValid = (value, isOrgEmail) => {
-    if (value) {
-      checkEmailValid(value, isOrgEmail);
-    }
   };
 
   const clearValueInput = () => {
@@ -259,8 +244,61 @@ export const LevelComponent = ({
   const compareFiles = () => {
     if (files.length > 0 && data.attachments) {
       return data.attachments.every(a => {
-        return files.some(f => f.title == a.title);
+        return files.some(f => f.id == a.id);
       });
+    } else {
+      return false;
+    }
+  };
+
+  /**
+   * Điều kiện để hiện text Gửi lại link xác thực
+   *  + có email api trả về
+   *  + email hiện tại = email api trả về
+   *  + email_status khác 5
+   */
+  const isShowTextLink = () => {
+    if (
+      data.email &&
+      data.email?.value &&
+      JSON.stringify(data.email?.value) === JSON.stringify(valueInputEmail) &&
+      data.email_status != Constant.verify_status_ids.verified
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
+  /**
+   * Điều kiện để có thể chỉnh sửa
+   *  + có email
+   *  + email_status phải > 0
+   *  + trạng thái phải khác Đã xác thực (email_status != 5)
+   */
+  const isCanEdit = () => {
+    if (
+      valueInputEmail &&
+      data.email_status > 0 &&
+      data.email_status != Constant.verify_status_ids.verified
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
+  /**
+   * Điều kiện để hiện trạng thái
+   *  + email hiện tại trùng với email api trả về
+   *  + email_status phải > 0
+   */
+  const isShowStatus = () => {
+    if (
+      JSON.stringify(valueInputEmail) === JSON.stringify(data.email?.value) &&
+      data.email_status
+    ) {
+      return true;
     } else {
       return false;
     }
@@ -296,7 +334,7 @@ export const LevelComponent = ({
           )}
 
           <span className="note">
-            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 10mb
+            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 5mb
           </span>
         </div>
       </LevelContentItem>
@@ -309,13 +347,7 @@ export const LevelComponent = ({
           <span className="content">
             Nhập email cá nhân <span className="required">*</span>
           </span>
-          {/**
-           * Điều kiện để hiện trạng thái
-           *  + email hiện tại trùng với email api trả về
-           *  + email_status phải > 0
-           */}
-          {JSON.stringify(valueInputEmail) ===
-            JSON.stringify(data.email?.value) && data.email_status ? (
+          {isShowStatus() ? (
             <BadgeStatus bgColor={personalEmailStatus.bgColor}>
               {personalEmailStatus.name}
             </BadgeStatus>
@@ -329,9 +361,10 @@ export const LevelComponent = ({
             value={valueInputEmail}
             onChange={handleChangeEmail}
             type="email"
+            disabled={data.email_status == Constant.verify_status_ids.verified}
           />
 
-          {valueInputEmail && data.email_status > 0 && (
+          {isCanEdit() && (
             <span className="suffix" onClick={clearValueInput}>
               <Image src="/icons/x-button.svg" width={20} height={20} alt="" />
             </span>
@@ -341,26 +374,16 @@ export const LevelComponent = ({
             <span className="error">{emailData.message}</span>
           )}
 
-          {/**
-           * Điều kiện để hiện text Gửi lại link xác thực
-           *  + có email api trả về
-           *  + email hiện tại = email api trả về
-           *  + email_status khác 5
-           */}
-          {data.email &&
-            data.email?.value &&
-            JSON.stringify(data.email?.value) ===
-              JSON.stringify(valueInputEmail) &&
-            data.email_status != Constant.verify_status_ids.verified && (
-              <div
-                onClick={() =>
-                  handleReSendEmail(data.email?.value, data.email?.key)
-                }
-                className="re-send"
-              >
-                Gửi lại link xác thực
-              </div>
-            )}
+          {isShowTextLink() && (
+            <div
+              onClick={() =>
+                handleReSendEmail(data.email?.value, data.email?.key)
+              }
+              className="re-send"
+            >
+              Gửi lại link xác thực
+            </div>
+          )}
         </div>
       </LevelContentItem>
     </LevelContent>
