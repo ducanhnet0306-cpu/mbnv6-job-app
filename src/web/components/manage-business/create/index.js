@@ -106,6 +106,13 @@ const InfoBusiness = ({
     return () => bodyOverflow(false);
   }, [openAddPhone]);
 
+  useEffect(() => {
+    if (isEdit && Object.entries(data.org)?.length > 0) {
+      const ableEdit = checkChangeForEdit(watch(), data.org);
+      setDisableSubmit(!ableEdit);
+    }
+  }, [watch(), isEdit, data]);
+
   const OnSelectOption = async id => {
     if (!self?.phone) {
       setOpenAddPhone(true);
@@ -231,6 +238,46 @@ const InfoBusiness = ({
     }
     return { imageDeleted, messageDelete };
   };
+
+  const checkChangeForEdit = useCallback(
+    (values, orgValues) => {
+      const trimObjectOrArray = obj => {
+        return Object.keys(obj).reduce((acc, key) => {
+          acc[key] = typeof obj[key] === 'string' ? obj[key].trim() : obj[key];
+          return acc;
+        }, {});
+      };
+      // Convert mảng là số
+      const convertToString = object => {
+        let valueObject = {};
+
+        Object.keys(object).map(item => {
+          const value = object[`${item}`];
+          if (
+            Array.isArray(value) &&
+            value.every(item => typeof item === 'number')
+          ) {
+            const valueSort = value.sort();
+            valueObject = {
+              ...object,
+              [`${item}`]: valueSort.toString()
+            };
+          } else {
+            valueObject = {
+              ...object
+            };
+          }
+        });
+        return valueObject;
+      };
+
+      const trimmedValues = trimObjectOrArray(convertToString(values));
+      const trimmedOrgValues = trimObjectOrArray(convertToString(orgValues));
+
+      return JSON.stringify(trimmedValues) !== JSON.stringify(trimmedOrgValues);
+    },
+    [watch()]
+  );
 
   return (
     <>
