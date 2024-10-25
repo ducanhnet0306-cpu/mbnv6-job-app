@@ -170,7 +170,7 @@ const InfoBusiness = ({
   const onSubmit = async data => {
     setLoading(true);
 
-    if (isEdit && !!logoData) {
+    if (isEdit && !!logoData && logoData.toString() !== watch(inputs.logo)) {
       const params = {
         url: logoData
       };
