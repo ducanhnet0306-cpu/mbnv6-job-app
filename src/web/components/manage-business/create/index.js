@@ -170,6 +170,10 @@ const InfoBusiness = ({
   const onSubmit = async data => {
     setLoading(true);
 
+    if (isEdit && Object.hasOwn(data, 'org_id')) {
+      delete data.org_id;
+    }
+
     if (isEdit && !!logoData && logoData.toString() !== watch(inputs.logo)) {
       const params = {
         url: logoData
@@ -203,7 +207,8 @@ const InfoBusiness = ({
   const handleSelectOrganization = async data => {
     data = {
       ...data,
-      org_id: data.id
+      org_id: data.id,
+      org_selected: true
     };
     setDisableSelected(true);
     const resp = await orgServices.createOrganization(data);
