@@ -43,7 +43,7 @@ const OrganizationDetail = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(1);
   const [sliceJobs, setSliceJobs] = useState(jobs.items || []);
 
   const getJobConfigValue = (name, value) =>
@@ -55,7 +55,8 @@ const OrganizationDetail = ({
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
-  const totalPage = Math.floor(totalJobs / limit);
+  const delta = Math.floor(totalJobs / limit);
+  const totalPage = totalJobs % limit === 0 ? delta : delta + 1;
 
   //-------------------------Effects-----------------------------
   //-------------------------Functions-----------------------------
@@ -69,13 +70,13 @@ const OrganizationDetail = ({
 
   const fetchJobs = async page => {
     const resp = await classifiedServices.getClassifiedsRecruiting({
-      offset: page * limit,
+      offset: (page - 1) * limit,
       limit,
       org_id: router.query.org_id
     });
 
     if (resp.success) {
-      return resp.data;
+      return resp.data.items;
     }
     return [];
   };
@@ -83,21 +84,24 @@ const OrganizationDetail = ({
   const handleChangePage = async page => {
     const newData = await fetchJobs(page);
 
-    if (newData.items.length > 0) {
-      setPage(page);
-      setSliceJobs(newData.items);
+    if (newData.length > 0) {
+      setSliceJobs(newData);
     }
   };
 
   const onGetPrevs = () => {
-    if (page > 0) {
-      handleChangePage(page - 1);
+    if (page > 1) {
+      const newPage = page - 1;
+      setPage(newPage);
+      handleChangePage(newPage);
     }
   };
 
   const onGetNexts = () => {
     if (page < totalPage) {
-      handleChangePage(page + 1);
+      const newPage = page + 1;
+      setPage(newPage);
+      handleChangePage(newPage);
     }
   };
 
@@ -234,7 +238,7 @@ const OrganizationDetail = ({
                     <button
                       type="button"
                       onClick={onGetPrevs}
-                      disabled={page < 1}
+                      disabled={page < 2}
                     >
                       <img alt="" src="/icons/similar-arrow-left.svg" />
                     </button>
