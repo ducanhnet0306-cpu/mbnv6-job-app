@@ -74,26 +74,28 @@ const RecruiterItemWrapper = styled.div`
   gap: 16px;
   width: 169px;
   height: 198px;
-  padding: 16px;
   border: 1px solid #ecedef;
   border-radius: 8px;
   align-items: center;
   position: relative;
 
-  background: url('/images/bg-org-card.png') center center no-repeat;
-  background-size: cover;
-
   a::after {
     content: '';
     position: absolute;
     inset: -1px;
-    z-index: 1;
+    z-index: 5;
   }
 
   ${device.down.lg`
     width: 140px;
     height: 172px;
   `}
+
+  > img {
+    opacity: 0.4;
+    z-index: 1;
+    object-fit: cover;
+  }
 `;
 
 const Avatar = styled.div`
@@ -117,16 +119,26 @@ const RecruiterItemName = styled.div`
   gap: 8px;
   flex-direction: column;
   align-items: center;
+  padding: 16px;
+  z-index: 2;
 `;
 
 const RecruiterItemJobs = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
+  background: linear-gradient(180deg, rgba(251, 251, 253, 0) 0%, #f4f3f6 100%);
+  width: 100%;
+  justify-content: center;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  padding-bottom: 12px;
+  z-index: 2;
 `;
 
 export const RecruiterItem = item => (
   <RecruiterItemWrapper>
+    <Image src="/images/bg-org-card.png" alt="" layout="fill" />
     <RecruiterItemName>
       <Avatar>
         <Image
