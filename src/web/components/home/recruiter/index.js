@@ -15,7 +15,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
   const sliderRef = useRef(null);
 
   const [organizations, setOrganization] = useState(items);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const fetchData = async page => {
@@ -25,7 +25,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     });
 
     if (resp.success) {
-      return resp.data;
+      return resp.data.items;
     }
     return [];
   };
