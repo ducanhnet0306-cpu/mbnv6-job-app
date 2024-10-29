@@ -38,6 +38,7 @@ const Candidates = ({ citiesConfig }) => {
     rowPerPage: PAGE_LIMIT,
     totalRows: 0
   });
+  const [loading, setLoading] = useState(false);
 
   //** Effects */
   useEffect(() => {
@@ -136,6 +137,7 @@ const Candidates = ({ citiesConfig }) => {
   };
 
   const getListCandidates = async (data, fetchWhenMount = false) => {
+    setLoading(true);
     const query = {
       ...data,
       offset: (data.page - 1) * PAGE_LIMIT,
@@ -151,6 +153,7 @@ const Candidates = ({ citiesConfig }) => {
     if (resp.success) {
       setListRecruiter(resp.data.items);
       setPagination({ ...pagination, totalRows: resp.data.total });
+      setLoading(false);
     }
 
     if (fetchWhenMount) {
@@ -238,6 +241,7 @@ const Candidates = ({ citiesConfig }) => {
           searchValue={searchValue}
           setSearchValue={setSearchValue}
           citiesConfig={citiesConfig}
+          loading={loading}
         />
       </AccountWrapper>
     </>

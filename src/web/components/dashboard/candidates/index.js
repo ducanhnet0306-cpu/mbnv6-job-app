@@ -38,7 +38,8 @@ const CandidatesContent = ({
   searchValue,
   setSearchValue,
   citiesConfig,
-  categoryConfig
+  categoryConfig,
+  loading
 }) => {
   const {
     state: {
@@ -129,6 +130,7 @@ const CandidatesContent = ({
                 citiesConfig={citiesConfig}
                 trackingClassified={trackingClassified}
                 trackingSelectCandidate={trackingSelectCandidate}
+                loading={loading}
               />
             </>
           )}
