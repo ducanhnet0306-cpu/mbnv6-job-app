@@ -119,6 +119,7 @@ const CandidatesContent = ({
                 citiesConfig={citiesConfig}
                 trackingClassified={trackingClassified}
                 trackingSelectCandidate={trackingSelectCandidate}
+                loading={loading}
               />
             </>
           ) : (

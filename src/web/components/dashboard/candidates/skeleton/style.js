@@ -19,6 +19,16 @@ export const HeaderContainer = styled.div`
   border-bottom: 1px solid #ecedef;
   border-left: 1px solid #ecedef;
   border-right: 1px solid #ecedef;
+
+  ${device.down.md`
+    flex-direction: column;
+    background-color: #fff;
+    padding: 12px 8px;
+    border-radius: 8px;
+    border: 1px solid #dadcdf;
+    gap: 8px;
+    position: relative;
+  `}
 `;
 
 const SkeletonBase = styled.div`
@@ -34,19 +44,6 @@ export const AvatarSkeleton = styled(SkeletonBase)`
   border-radius: 4px;
 `;
 
-export const ContentContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-`;
-
-export const TopRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-`;
-
 export const NameSkeleton = styled(SkeletonBase)`
   width: 60px;
   height: 16px;
@@ -54,11 +51,6 @@ export const NameSkeleton = styled(SkeletonBase)`
 
 export const LocationTimeSkeleton = styled(SkeletonBase)`
   width: 180px;
-  height: 14px;
-`;
-
-export const JobTitleSkeleton = styled(SkeletonBase)`
-  width: 240px;
   height: 14px;
 `;
 
@@ -103,12 +95,17 @@ export const JobWrapper = styled.div`
   max-width: 257px;
 
   ${device.down.md`
-    max-width: 100%;
     width: 100%;
+    max-width: 100%;
   `}
 `;
 
 export const StatusWrapper = styled.div`
   width: 100%;
   max-width: 132px;
+
+  ${device.down.md`
+    width: 100%;
+    max-width: 100%;
+  `}
 `;

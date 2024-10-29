@@ -4,15 +4,12 @@ import {
   AvatarSkeleton,
   CandidateInfoWrapper,
   ClassifiedWrapper,
-  ContentContainer,
   HeaderContainer,
   InfoSkeleton,
-  JobTitleSkeleton,
   JobWrapper,
   LocationTimeSkeleton,
   NameSkeleton,
-  StatusWrapper,
-  TopRow
+  StatusWrapper
 } from './style';
 
 const DashboardCandidatesSkeleton = () => {
