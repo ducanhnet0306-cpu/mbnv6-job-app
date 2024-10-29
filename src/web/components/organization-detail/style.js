@@ -119,6 +119,7 @@ export const OrganizationDetailName = styled.div`
       display: flex;
       gap: 4px;
       align-items: center;
+      white-space: nowrap;
 
       .content {
         font-family: Arial;
