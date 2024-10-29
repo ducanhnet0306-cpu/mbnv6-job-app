@@ -11,7 +11,6 @@ import {
   getCommonConfig,
   jobseekerServices,
   orgServices,
-  recruiterServices,
   seoServices
 } from 'services';
 import SlickStyle from '@/styles/slick';
@@ -42,7 +41,6 @@ const Home = props => {
     specialJobs,
     latestJobs,
     potentialCandidates,
-    recruiters,
     citiesConfig,
     jobConfig,
     categoryConfig,
@@ -51,6 +49,10 @@ const Home = props => {
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -202,9 +204,6 @@ Home.getInitialProps = async () => {
     jobseekerServices.getPotentialCandidates,
     null
   );
-  const recruiterTask = getApiResp(recruiterServices.getRecruiterJobPosting, {
-    limit: 6
-  });
   const organizationsTask = getApiResp(orgServices.getOrganizations, {
     offset: 0,
     limit: 6
@@ -219,7 +218,6 @@ Home.getInitialProps = async () => {
     specialJobs,
     latestJobs,
     potentialCandidates,
-    recruiters,
     jobConfig,
     seo,
     organizations
@@ -230,7 +228,6 @@ Home.getInitialProps = async () => {
     specialJobTask,
     latestJobTask,
     potentialCandidateTask,
-    recruiterTask,
     jobConfigTask,
     seoTask,
     organizationsTask
@@ -251,7 +248,6 @@ Home.getInitialProps = async () => {
     specialJobs,
     latestJobs,
     potentialCandidates,
-    recruiters,
     seo,
     organizations
   };
