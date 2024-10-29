@@ -35,7 +35,8 @@ const OrganizationDetail = ({
   jobs = {},
   categoryConfig,
   totalJobs = 0,
-  jobConfig
+  jobConfig = {},
+  onBack
 }) => {
   const {
     state: {
@@ -102,14 +103,6 @@ const OrganizationDetail = ({
       const newPage = page + 1;
       setPage(newPage);
       handleChangePage(newPage);
-    }
-  };
-
-  const onBack = () => {
-    if (window.history.length > 1) {
-      router.push('/');
-    } else {
-      router.push(Resources.pages.listing);
     }
   };
 

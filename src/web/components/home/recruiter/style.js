@@ -71,13 +71,13 @@ const RecruiterItemWrapper = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
   width: 169px;
   height: 198px;
   border: 1px solid #ecedef;
   border-radius: 8px;
   align-items: center;
   position: relative;
+  overflow: hidden;
 
   a::after {
     content: '';
@@ -86,7 +86,7 @@ const RecruiterItemWrapper = styled.div`
     z-index: 5;
   }
 
-  ${device.down.lg`
+  ${device.down.md`
     width: 140px;
     height: 172px;
   `}
@@ -112,6 +112,11 @@ const Avatar = styled.div`
 const RecruiterName = styled.span`
   font-size: 12px;
   line-height: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 const RecruiterItemName = styled.div`
