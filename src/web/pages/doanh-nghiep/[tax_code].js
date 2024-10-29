@@ -1,7 +1,7 @@
 import { AccountNavigator } from '@/components/account/style';
 import Meta from '@/components/common/seo/meta';
 import OrganizationDetail from '@/components/organization-detail';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   classifiedServices,
   commonServices,
@@ -17,7 +17,11 @@ const Organization = ({ categoryConfig, detail, jobs, jobConfig }) => {
 
   //-----------------------Functions--------------------
   const onBack = () => {
-    router.back();
+    if (window.history.length > 1) {
+      router.push('/');
+    } else {
+      router.push(Resources.pages.listing);
+    }
   };
 
   return (
@@ -35,6 +39,7 @@ const Organization = ({ categoryConfig, detail, jobs, jobConfig }) => {
         totalJobs={jobs.total}
         categoryConfig={categoryConfig}
         jobConfig={jobConfig}
+        onBack={onBack}
       />
     </>
   );
