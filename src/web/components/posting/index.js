@@ -13,7 +13,8 @@ import { PageLoader } from '../common';
 import ModalContinue from './modal-continue';
 import UpdateName from './customer/update-name';
 import { AccountNavigator } from '../account/style';
-import ModalBusiness from './modal-business';
+import VerifyBusinessModal from './verify-business';
+import { userAction } from '@/context/actions/user-action';
 // import CustomerInfor from './customer';
 
 export const DISPLAY_TYPE = {
@@ -30,7 +31,8 @@ const PostingLayout = props => {
     state: {
       common: { isMobile },
       user: { self, loginInfo }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const hashPath = getHash(router.asPath);
@@ -48,10 +50,10 @@ const PostingLayout = props => {
   const [record, setRecord] = useState({});
   const [displayType, setDisplayType] = useState(DISPLAY_TYPE.default);
   const [config, setConfig] = useState({});
-  const [activeBusiness, setActiveBusiness] = useState(false);
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [categoryConfig, setCategoryConfig] = useState({});
   const [postByStaff, setPostByStaff] = useState(false);
+  const [verifyBusiness, setVerifyBusiness] = useState(false);
 
   useEffect(() => {
     if (!isEdit && record && saveLocalStore) {
@@ -68,6 +70,7 @@ const PostingLayout = props => {
   useEffect(() => {
     getListingConfig();
     getCategoryConfig();
+    getSelf();
   }, []);
 
   useEffect(() => {
@@ -154,13 +157,6 @@ const PostingLayout = props => {
     const resp = await postingServices.getJobPostings();
     if (resp.success && resp.data) {
       setConfig(resp.data);
-      //  default business type là Doanh nghiệp
-      setRecord(prevState => ({
-        ...prevState,
-        [Constant.posting.job_business_type]:
-          Constant.job_business_type.business.code,
-        [Constant.posting.anonymous]: false
-      }));
     }
     setIsLoading(false);
   };
@@ -214,6 +210,17 @@ const PostingLayout = props => {
     const resp = await categoryServices.getConfig();
     if (resp.success) {
       setCategoryConfig(resp.data);
+    }
+  };
+
+  // Get thông tin user
+  const getSelf = async () => {
+    const resp = await userServices.getSelf();
+    if (resp.success) {
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...resp.data } }
+      });
     }
   };
 
@@ -283,9 +290,9 @@ const PostingLayout = props => {
                         categoryConfig={categoryConfig}
                         user={user}
                         userInfo={userInfo}
-                        setActiveBusiness={setActiveBusiness}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setSaveLocalStore={setSaveLocalStore}
+                        setVerifyBusiness={setVerifyBusiness}
                       />
                     ),
 
@@ -302,13 +309,13 @@ const PostingLayout = props => {
               </>
             )}
           </>
-          {activeBusiness && (
-            <ModalBusiness
-              active={activeBusiness}
-              setActive={setActiveBusiness}
+
+          {verifyBusiness && (
+            <VerifyBusinessModal
+              setVerifyBusiness={setVerifyBusiness}
+              verifyBusiness={verifyBusiness}
               record={record}
               setRecord={setRecord}
-              setConfig={setConfig}
               actionSaveLocalStore={actionSaveLocalStore}
             />
           )}

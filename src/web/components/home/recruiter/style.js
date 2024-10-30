@@ -2,31 +2,37 @@ import { Container } from '@/components/common';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
+import Image from 'next/image';
 import Link from 'next/link';
 import { styled } from 'styled-components';
 
-export const RecruiterWrapper = styled(Container)`
+export const RecruiterWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  padding-top: 16px;
-  padding-bottom: 24px;
-  border: solid 1px #dfe7eb;
-  border-radius: 12px;
-  background-color: #fff;
-  gap: 32px;
+  gap: 24px;
+  margin: 0 auto;
+  position: relative;
+  background-color: #ffffff;
+
+  ${device.up.lg`
+    max-width: 100vw;
+  `};
 
   ${device.down.lg`
-    gap: 24px;
+    padding: 0 16px;
     border-radius: 0;
-    border-left: none;
-    border-right: none;
   `}
 `;
 
 export const RecrutierListWrapper = styled.div`
+  margin: 40px 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+
+  ${device.down.md`
+    margin: 24px 0;
+  `}
 `;
 
 export const Divider = styled.div`
@@ -35,98 +41,132 @@ export const Divider = styled.div`
 `;
 
 export const RecruiterTitle = styled.div`
-  padding: 0 16px;
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 37px;
+    text-align: left;
+    color: #043c9a;
 
-  h2 {
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 32px;
-    color: #212325;
-  }
-
-  ${device.down.lg`
-    h2 {
+    ${device.down.md`
       font-size: 18px;
       line-height: 27px;
-    }
-  `}
+    `}
+  }
 `;
 
 export const RecruiterList = styled.div`
-  display: flex;
-  flex-flow: row wrap;
-  padding: 0 16px;
-  gap: 8px;
-  width: 990px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 170px));
 
-  ${device.down.lg`
-    justify-content: space-between;
-    width: 100%;
+  gap: 24px;
+  width: 100%;
+
+  ${device.up.lg`
+    grid-auto-flow: column;
   `}
 `;
 
 const RecruiterItemWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 130px;
-  height: 151px;
-  padding: 9px;
-  border: solid 1px #ecedef;
+  justify-content: space-between;
+  width: 169px;
+  height: 198px;
+  border: 1px solid #ecedef;
   border-radius: 8px;
   align-items: center;
   position: relative;
-  box-shadow: 0px 4px 12px 0px #00000014;
+  overflow: hidden;
 
   a::after {
     content: '';
     position: absolute;
     inset: -1px;
-    z-index: 1;
+    z-index: 5;
   }
 
-  ${device.down.lg`
-    padding: 2px 6px;
-    gap: 4px;
-    width: 76px;
-    height: 90px;
+  ${device.down.md`
+    width: 140px;
+    height: 172px;
   `}
+
+  > img {
+    opacity: 0.4;
+    z-index: 1;
+    object-fit: cover;
+  }
 `;
 
 const Avatar = styled.div`
-  width: 102px;
-  height: 102px;
+  position: relative;
+  width: 80px;
+  height: 80px;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  ${device.down.lg`
+  ${device.down.md`
     width: 60px;
     height: 60px;
   `}
 `;
 
 const RecruiterName = styled.span`
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 12px;
+  line-height: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
 
-  ${device.down.lg`
-    font-size: 12px;
-    line-height: 18px;
-  `}
+const RecruiterItemName = styled.div`
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  z-index: 2;
+`;
+
+const RecruiterItemJobs = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(251, 251, 253, 0) 0%, #f4f3f6 100%);
+  width: 100%;
+  justify-content: center;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  padding-bottom: 12px;
+  z-index: 2;
 `;
 
 export const RecruiterItem = item => (
   <RecruiterItemWrapper>
-    <Avatar>
-      <img src={item.avatar || '/icons/default-company.svg'} alt="avatar" />
-    </Avatar>
+    <Image src="/images/bg-org-card.png" alt="" layout="fill" />
+    <RecruiterItemName>
+      <Avatar>
+        <Image
+          src={item.logo || '/icons/default-logo-org.svg'}
+          layout="fill"
+          alt="avatar"
+          quality={100}
+        />
+      </Avatar>
 
-    <Link href={`${Resources.pages.recruiters}/${item.id}`}>
-      <RecruiterName>{numberWithDots(item.total_job)} công việc</RecruiterName>
-    </Link>
+      <RecruiterName>{item.name}</RecruiterName>
+    </RecruiterItemName>
+
+    <RecruiterItemJobs>
+      <Link href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}>
+        <RecruiterName>{numberWithDots(item.jobs)} công việc</RecruiterName>
+      </Link>
+      <Image
+        src="/icons/16/chevron-right.svg"
+        width={16}
+        height={16}
+        alt="avatar"
+      />
+    </RecruiterItemJobs>
   </RecruiterItemWrapper>
 );

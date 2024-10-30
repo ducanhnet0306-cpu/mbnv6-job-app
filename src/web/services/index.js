@@ -23,3 +23,5 @@ export * from './manage-services';
 export * from './ai-services';
 export * from './coupon-services';
 export * from './service-services';
+export * from './org-service';
+export * from './upload-services';

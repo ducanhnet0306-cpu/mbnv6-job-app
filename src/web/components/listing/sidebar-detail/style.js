@@ -381,3 +381,100 @@ export const ButtonWrapper = styled.div`
 export const WarningWrapper = styled.div`
   margin-top: 16px;
 `;
+
+export const OrganizationInfoWrapper = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px solid #dadcdf;
+  padding: 16px 12px;
+  border-radius: 8px;
+  width: 100%;
+`;
+
+export const OrganizationLogo = styled.div`
+  position: relative;
+  width: 80px;
+  height: 80px;
+  box-shadow: 0px 1px 8px 0px #00000014;
+  border-radius: 8px;
+  flex: none;
+
+  img {
+    border-radius: 8px;
+    padding: 8px;
+  }
+`;
+
+export const OrganizationInfoContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const OrganizationName = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+
+  .name {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+    color: #38383d;
+  }
+
+  .link {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    cursor: pointer;
+
+    > span {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--default);
+    }
+  }
+`;
+
+export const OrganizationInformation = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+
+  .info {
+    display: flex;
+    gap: 8px;
+
+    .info-name {
+      font-size: 14px;
+      line-height: 21px;
+      color: #808089;
+      width: 60px;
+      white-space: nowrap;
+    }
+
+    .info-value {
+      font-size: 16px;
+      line-height: 24px;
+      color: #000000;
+    }
+
+    .ellipsis {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .area {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+`;

@@ -54,5 +54,10 @@ export const classifiedServices = {
       method.post,
       p
     ),
-  getEdit: p => privateApi(`/listing/v1/classifieds/${p.id}/edit`)
+  getEdit: p => privateApi(`/listing/v1/classifieds/${p.id}/edit`),
+  // Các việc làm đang tuyển của doanh nghiệp
+  getClassifiedsRecruiting: p =>
+    privateApi(
+      `/job/v1/classifieds/organization-recruiting?${query.stringify(p)}`
+    )
 };

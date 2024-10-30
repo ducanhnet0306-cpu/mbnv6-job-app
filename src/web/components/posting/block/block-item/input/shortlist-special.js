@@ -1,322 +1,88 @@
-import { useEffect, useRef, useState } from 'react';
-import { Constant, Resources } from 'resources';
-import styled, { css } from 'styled-components';
+import { useEffect, useState } from 'react';
+import { Constant } from 'resources';
+import styled from 'styled-components';
 import { device } from 'styles/break-points';
-
-import BusinessContent from './business-content';
 import { useAppContext } from '@/context';
+import { userServices } from '@/services';
+import { userAction } from '@/context/actions/user-action';
 
-const InputPlaceholder = styled.span`
-  position: absolute;
-  left: -11px;
-  top: 12px;
-  padding: 0 10px;
-  background: #fff;
-  font-size: 14px;
-  color: #b1b3b5;
-  transform: translate(14px, -12px);
-  transform-origin: left top;
-
-  transition:
-    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
-    transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
-    max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
-  z-index: 1;
-  pointer-events: none;
-  user-select: none;
-  transition: all 0.2s;
-  span {
-    color: #c8152b;
-  }
-  &::disabled {
-    color: rgba(0, 0, 0, 0.15);
-
-    span {
-      color: rgba(0, 0, 0, 0.15);
-    }
-  }
-  &.disabled {
-    background: #f4f3f6;
-    font-size: 12px;
-    font-weight: 700;
-  }
-`;
-
-const InputWrapper = styled.div`
-  width: calc(100% - 4px);
-  &[aria-invalid='true'] {
-    border: 1px solid var(--state-negative);
-    margin-bottom: 34px !important;
-    opacity: 1 !important;
-  }
-  margin-bottom: 24px;
-  cursor: pointer;
-  height: 51px;
-  border: 1px solid #dadcdf;
-  border-radius: 3px;
-  position: relative;
-  transition: all 0.2s;
-  .input-number {
-    padding: 25px 9px 13px 13px;
-    display: block;
-    min-width: 0px;
-    width: 100%;
-    height: 100%;
-    border: 0px;
-    background: transparent;
-    cursor: text;
-    ${device.down.lg`
-      font-size: 14px;
-    `}
-  }
-  &.disabled {
-    cursor: not-allowed;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    background-color: #f4f3f6;
-  }
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  input:-webkit-autofill:active {
-    transition: background-color 5000s ease-in-out 0s;
-  }
-`;
-
-const InputSelectWrapper = styled.div`
-  padding: 25px 0 13px 13px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-width: 0px;
-  width: 100%;
-  height: 100%;
-  border: 0px;
-  background: transparent;
-  .value {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 14px;
-    width: calc(100% - 44px);
-    &.disabled {
-      color: rgba(0, 0, 0, 0.15);
-    }
-  }
-  small {
-    background: #e6f7f0;
-    border-radius: 10px;
-    padding: 0 8px;
-    color: #078959;
-    font-size: 12px;
-    margin-left: 16px;
-  }
-`;
+const selectedColor = 'rgba(8, 74, 185, 1)';
+const borderColor = 'rgba(218, 220, 223, 1)';
 
 const ShortListWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-`;
-
-const BusinessInformationWrapper = styled.div`
-  width: calc(100% - 4px);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  ${props => (props.maxWidth ? 'max-width: 400px;' : '')}
-  .wrapper {
-    display: flex;
-    align-items: end;
-    border-radius: 8px;
-    border: 1px solid
-      ${props =>
-        props.borderBadge ? props.borderBadge : 'var(--cement-lighter)'};
-    background-color: #ffffff;
-    padding: 36px 12px 12px;
-    min-height: 136px;
-    position: relative;
-
-    .image-wrapper {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      border: 1px solid #dadcdf;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      img {
-        width: 88px;
-        height: 88px;
-        object-fit: cover;
-        border-radius: 50%;
-        padding: 1px;
-      }
-    }
-    .infor {
-      width: calc(100% - 80px);
-
-      p {
-        color: #000000;
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 700;
-        line-height: 150%;
-      }
-      h5 {
-        color: #000000;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 150%;
-        margin: 4px 0;
-        min-height: 48px;
-      }
-      button {
-        border: none;
-        background: none;
-        color: #0b74e5;
-        font-size: 12px;
-        font-weight: 400;
-        line-height: 150%;
-        text-decoration-line: underline;
-      }
+  gap: 8px;
+  margin-bottom: 24px;
+  .label {
+    font-size: 14px;
+    font-weight: 700;
+    span {
+      color: #c8152b;
     }
   }
-`;
-
-const LoadingWrapper = styled.div`
-  background-color: #ffe880;
-  border-radius: 40px;
-  padding: 4px 8px;
-  display: inline-flex;
-  margin-bottom: 8px;
-  img {
-    width: 16px;
-    height: 16px;
-    margin-right: 4px;
-  }
-  span {
-    color: #000;
-    font-size: 12px;
-    font-style: normal;
+  .verified-business {
+    font-size: 14px;
     font-weight: 400;
-    line-height: 150%;
-    white-space: nowrap;
+    color: #808089;
   }
 `;
 
-const ErrorWrapper = styled(LoadingWrapper)`
-  background-color: #ffb8bc;
-`;
-
-const ValidWrapper = styled(LoadingWrapper)`
-  background-color: #78da90;
-`;
-
-const WrapperSelect = styled.div`
+const ListOption = styled.div`
   display: flex;
   flex-direction: row;
-  gap: 12px;
+  gap: 8px;
+  align-content: center;
 `;
 
-const IconBusiness = icon =>
-  `${Resources.images.staticUrl}/images/post/type-business/${icon}.svg`;
-const IconBusinessActive = icon =>
-  `${Resources.images.staticUrl}/images/post/type-business/${icon}-active.svg`;
-
-const SelectItem = styled.div`
-  width: 120px;
-  height: 101px;
+const ItemOption = styled.div`
+  border-radius: 20px;
+  border: 1px solid;
+  border-color: ${props =>
+    props.active ? `${selectedColor}` : ` ${borderColor}`};
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  border: solid 1px ${props => (props.active ? '#0671CA' : '#ECEDEF')};
-  background-color: ${props => (props.active ? '#ECF6FE' : 'transparent')};
-
-  background-repeat: no-repeat;
+  padding: 5px 16px 5px 8px;
+  background-color: ${props => props.active && '#ECF6FE'};
+  gap: 4px;
   cursor: pointer;
-  .main {
+  .icon {
+    width: 20px;
+    height: 20px;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
     align-items: center;
+    justify-content: center;
+    border: 1px solid;
+    border-radius: 50%;
+    border-color: ${props =>
+      props.active ? `${selectedColor}` : ` ${borderColor}`};
 
-    .icon-business {
-      width: 40px;
-      height: 40px;
-      background-image: url(${props => IconBusiness(props.icon)});
-      ${props =>
-        props.active &&
-        css`
-          background-image: url(${props => IconBusinessActive(props.icon)});
-        `}
-    }
-    .tag-name {
-      font-size: 14px;
-      font-size: 400;
+    background-color: #ffff;
+    .active {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: ${selectedColor};
     }
   }
-  &:hover {
-    background-color: #ecf6fe;
-    border: solid 1px #0671ca;
+  .label {
+    font-size: 14px;
+    font-weight: 400;
+    color: ${props => (props.active ? `${selectedColor}` : `#000000`)};
+    ${device.down.lg`
+     font-size: 13px;
+  `}
   }
 `;
-const WrapperBadge = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  .status {
-    font-size: 12px;
-    font-weight: 700;
-    color: ${props => (props.color ? props.color : '#ffffff')};
-  }
-  background-color: ${props => props.bg && props.bg};
-  border-radius: 8px 0px 8px 0px;
-  padding: 4px 12px;
-`;
-
-const LabelOptions = {
-  [Constant.job_business_type.business.code]: {
-    label: 'Tên doanh nghiệp',
-    placeholder: 'Tên doanh nghiệp',
-    disable: false
-  },
-  [Constant.job_business_type.personal.code]: {
-    label: 'Vai trò đăng tin',
-    placeholder: 'Nhà tuyển dụng cá nhân',
-    disable: true
-  }
-};
-
-const TypesCode = {
-  is_approved: 'is_approved',
-  is_invalid: 'is_invalid',
-  valid: 'valid',
-  pending: 'pending'
-};
-
-const StatusDefault = {
-  [TypesCode.is_approved]: {
-    label: 'Đã được duyệt',
-    backgroundColor: '#078959'
-  },
-  [TypesCode.pending]: {
-    label: 'Đang chờ duyệt',
-    backgroundColor: '#F6E445',
-    color: '#000000'
-  },
-  [TypesCode.is_invalid]: {
-    label: '',
-    backgroundColor: '#BF1D28'
-  }
-};
 
 export const InputShortListSpecial = props => {
-  const { item, record, setRecord, setActiveBusiness, actionSaveLocalStore } =
+  const { item, record, setRecord, actionSaveLocalStore, setVerifyBusiness } =
     props;
 
-  const {
+  let {
     state: {
       user: { self }
     },
@@ -324,155 +90,157 @@ export const InputShortListSpecial = props => {
   } = useAppContext();
 
   const [options, setOptions] = useState([]);
+  const [warningBusiness, setWarningBusiness] = useState(false);
+
+  useEffect(() => {
+    if (!!record?.job_business_type) {
+      openModalVerifyBusiness(record?.job_business_type, self);
+    }
+  }, []);
 
   useEffect(() => {
     if (item?.options?.length > 0) {
-      setOptions(item.options);
+      let list = item.options;
+      // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
+      if (
+        self?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.approved
+      ) {
+        list = item.options.filter(
+          item => item.id === Constant.job_business_type.business.code
+        );
+      }
+      setOptions(list);
     }
-  }, [item]);
+  }, [item, self]);
 
-  const changeBussiness = code => {
-    if (record.is_anonymous) {
+  useEffect(() => {
+    if (item?.options?.length > 0 && !record?.job_business_type) {
+      let optionId = item.options[0].id;
+      // Trường hợp doanh nghiệp đã xác thực
+      if (
+        self?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.approved
+      ) {
+        optionId = item.options[1].id;
+      }
+      setRecord(prevState => ({
+        ...prevState,
+        job_business_type: optionId
+      }));
+
+      if (actionSaveLocalStore) {
+        actionSaveLocalStore();
+      }
+    }
+  }, [options, self, record]);
+
+  const changeBusiness = code => {
+    // if (record.is_anonymous) {
+    //   return;
+    // }
+    if (code === record.job_business_type) {
       return;
     }
-    if (code !== record.job_business_type) {
-      let temp = { ...record };
-      temp.job_business_type = code;
-      setRecord(temp);
-    }
+    setWarningBusiness(false);
+    setRecord(prevState => ({
+      ...prevState,
+      job_business_type: code
+    }));
+
     if (actionSaveLocalStore) {
       actionSaveLocalStore();
     }
+    // Nếu chọn Doanh Nghiệp gọi lại thông tin của user
+    if (code === Constant.job_business_type.business.code) {
+      getSelf(code);
+    }
   };
 
-  const labelFiled = record?.job_business_type
-    ? LabelOptions[record?.job_business_type]
-    : LabelOptions[Constant.job_business_type.business.code];
+  /**
+   *
+   * @param {*} code type job_business_type
+   * @param {*} data user info
+   * @returns
+   */
+  const openModalVerifyBusiness = (code, data) => {
+    if (code === Constant.job_business_type.business.code) {
+      /**
+       * Doanh nghiệp đang chờ duyệt
+       */
+      if (
+        data?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.waiting
+      ) {
+        setWarningBusiness(true);
+        return;
+      }
+
+      /**
+       * Doanh nghiệp  chưa được xác thực
+       */
+
+      if (
+        data?.[Constant.status_business.field] ==
+        Constant.status_business.status_value.reject
+      ) {
+        setVerifyBusiness(true);
+        return;
+      }
+    }
+  };
+
+  // Get thông tin user
+  const getSelf = async code => {
+    const resp = await userServices.getSelf();
+
+    if (resp.success) {
+      const data = {
+        ...resp.data
+      };
+
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...data } }
+      });
+      // Kiểm tra thông tin Doanh nghiệp của user
+      openModalVerifyBusiness(code, data);
+    }
+  };
 
   return (
     <ShortListWrapper>
-      <WrapperSelect>
-        {options.length > 0 && (
-          <>
-            {options.map((item, key) => (
-              <SelectItem
-                active={item.id === record?.job_business_type}
-                icon={item.id}
-                onClick={() => changeBussiness(item.id)}
-                key={item.id}
-              >
-                <div className="main">
-                  <span className="icon-business"></span>
-
-                  <span className="tag-name">{item.name}</span>
-                </div>
-              </SelectItem>
-            ))}
-          </>
-        )}
-      </WrapperSelect>
-      {record?.job_business_type == Constant.job_business_type.personal.code ? (
-        <InputWrapper
-          id={item.name}
-          className={labelFiled.disable && 'disabled'}
-        >
-          <InputPlaceholder
-            isShow={true}
-            className={labelFiled.disable && 'disabled'}
-          >
-            {labelFiled.label}
-            {item.is_required && <span>*</span>}
-          </InputPlaceholder>
-          <InputSelectWrapper className={labelFiled.disable && 'disabled'}>
-            <span className="value">
-              {self.has_business &&
-              record.job_business_type ==
-                Constant.job_business_type.business.code
-                ? self.business.name
-                : labelFiled.placeholder}
-            </span>
-          </InputSelectWrapper>
-        </InputWrapper>
-      ) : (
-        <BusinessContent
-          record={record}
-          item={item}
-          labelFiled={labelFiled}
-          setActiveBusiness={setActiveBusiness}
-          actionSaveLocalStore={actionSaveLocalStore}
-          setRecord={setRecord}
-        />
+      {item?.label && (
+        <div className="label">
+          {item.label} {item.is_required && <span> * </span>}
+        </div>
       )}
-    </ShortListWrapper>
-  );
-};
 
-const InforBusinessBadge = ({ statusCurrent }) => {
-  return (
-    <WrapperBadge
-      bg={statusCurrent.backgroundColor}
-      color={statusCurrent.color}
-    >
-      <span className="status">{statusCurrent.label}</span>
-    </WrapperBadge>
-  );
-};
-
-export const InforBusinessSpecial = ({ callback, self, maxWidth }) => {
-  const defaultImage = `${Resources.images.staticUrl}/images/post/default-business.png`;
-  const nameStatus = () => {
-    let statusCode = '';
-    if (self.business.is_approved) {
-      if (self.business.is_invalid) {
-        let status = {};
-        status = StatusDefault[TypesCode.is_invalid];
-        status = {
-          ...status,
-          label: self?.business?.invalid_label ?? ''
-        };
-        statusCode = status;
-      } else {
-        statusCode = StatusDefault[TypesCode.is_approved];
-      }
-    } else {
-      statusCode = StatusDefault[TypesCode.pending];
-    }
-    return statusCode;
-  };
-
-  const statusCurrent = self?.has_business && nameStatus();
-
-  return (
-    <BusinessInformationWrapper
-      maxWidth={maxWidth}
-      isBlur={self.business?.is_approved && self.business?.is_invalid}
-      borderBadge={statusCurrent.backgroundColor}
-    >
-      <div className="wrapper">
-        {self?.has_business && (
-          <InforBusinessBadge statusCurrent={statusCurrent} />
+      <ListOption>
+        {options.map((option, index) => {
+          const active = record?.job_business_type === option.id;
+          return (
+            <ItemOption
+              key={option.id || index}
+              active={active}
+              onClick={() => changeBusiness(option.id)}
+            >
+              <div className="icon">
+                {active && <span className="active"></span>}
+              </div>
+              <div className="label">{option.name}</div>
+            </ItemOption>
+          );
+        })}
+      </ListOption>
+      {warningBusiness &&
+        self?.[Constant.status_business.field] ==
+          Constant.status_business.status_value.waiting && (
+          <span className="verified-business">
+            *Thông tin doanh nghiệp sẽ được hiển thị tại chi tiết tin sau khi
+            được xét duyệt.
+          </span>
         )}
-
-        <div className="infor">
-          <p>Thông tin doanh nghiệp</p>
-          <h5>{self.has_business ? self.business.name : ''}</h5>
-          {self.has_business && self.business?.is_approved && (
-            <button className="edit" type="button" onClick={callback}>
-              Chỉnh sửa
-            </button>
-          )}
-        </div>
-        <div className="image-wrapper">
-          <img
-            src={
-              self.has_business
-                ? self.business.image || defaultImage
-                : defaultImage
-            }
-            alt=""
-          />
-        </div>
-      </div>
-    </BusinessInformationWrapper>
+    </ShortListWrapper>
   );
 };
