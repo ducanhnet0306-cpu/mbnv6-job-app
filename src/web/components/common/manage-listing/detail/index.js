@@ -6,6 +6,7 @@ import {
   ButtonsActionMobile,
   FlexRow,
   Info,
+  Loading,
   ManageListingDetailApplied,
   ManageListingDetailCandidates,
   ManageListingDetailContainer,
@@ -77,7 +78,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const { id } = hash;
 
   const [detail, setDetail] = useState({});
+  const [loadingDetail, setLoadingDetail] = useState(true);
   const [classifiedTracking, setClassifiedTracking] = useState([]);
+  const [loadingClassifiedTracking, setLoadingClassifiedTracking] =
+    useState(true);
   const [statusClassified, setStatusClassified] = useState([]);
   const [activeTab, setActiveTab] = useState('tab1');
   const [appliedCandidates, setAppliedCandidates] = useState([]);
@@ -181,6 +185,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
     if (resp.success && resp.data?.length > 0) {
       setDetail(resp.data[0]);
+      setLoadingDetail(false);
     } else {
       toast.error('Không tìm thấy tin đăng');
     }
@@ -193,6 +198,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
     if (resp.success) {
       setClassifiedTracking(resp.data[0]);
+      setLoadingClassifiedTracking(false);
     }
   };
 
@@ -324,6 +330,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const fetchAfterChangeStatus = id => {
     getAppliedCandidates(id);
   };
+
+  if (loadingDetail || loadingClassifiedTracking) {
+    return (
+      <Loading>
+        <div className="block-spinner"></div>
+      </Loading>
+    );
+  }
 
   return (
     <>
