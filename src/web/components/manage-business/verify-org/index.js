@@ -6,6 +6,7 @@ import {
   DescriptionBlock,
   DescriptionInfoWrapper,
   DescriptionWrapper,
+  ImageWrapper,
   InfoContent,
   InfoContentWrapper,
   InfoWrapper,
@@ -246,16 +247,18 @@ const VerifyOrg = ({
                     ? `Tài khoản xác minh: Cấp ${data.org_level}/3`
                     : 'Chưa xác minh thuộc doanh nghiệp'}
                 </Badge>
-                <Image
-                  src="/icons/tooltip-button.svg"
-                  width={20}
-                  height={20}
-                  alt="more info"
-                  onClick={() => setOpenTooltip(!openTooltip)}
-                />
-                {openTooltip && (
-                  <Tooltip title="Thông tin chỉ được hiển thị ở tin đăng khi đã xác minh doanh nghiệp" />
-                )}
+
+                <ImageWrapper>
+                  <Image
+                    src="/icons/tooltip-button.svg"
+                    layout="fill"
+                    alt="more info"
+                    onClick={() => setOpenTooltip(!openTooltip)}
+                  />
+                  {openTooltip && (
+                    <Tooltip title="Thông tin chỉ được hiển thị ở tin đăng khi đã xác minh doanh nghiệp" />
+                  )}
+                </ImageWrapper>
               </BadgeWrapper>
               <OrgName>{data.org.name}</OrgName>
               <OrgAddress>{data.org.address}</OrgAddress>
@@ -280,10 +283,10 @@ const VerifyOrg = ({
               <br />
               <span className="value">{data.org?.tax_code}</span>
             </DescriptionBlock>
-            <DescriptionBlock>
+            <DescriptionBlock className="website">
               <span className="title">Website:</span>
               <br />
-              <span className="value">
+              <span className="value site">
                 {data.org?.site_url ? data.org?.site_url : 'Không có'}
               </span>
             </DescriptionBlock>
