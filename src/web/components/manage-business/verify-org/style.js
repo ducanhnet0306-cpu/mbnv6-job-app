@@ -111,6 +111,10 @@ export const ImageWrapper = styled.div`
   position: relative;
   width: 20px;
   height: 20px;
+
+  img {
+    cursor: pointer;
+  }
 `;
 
 export const Badge = styled.div`
@@ -137,6 +141,7 @@ export const OrgAddress = styled.div`
   font-size: 14px;
   line-height: 21px;
   color: #64646d;
+  cursor: default;
   ${device.down.md`
     max-width: 248px;
   `}
