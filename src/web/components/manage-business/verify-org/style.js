@@ -138,6 +138,7 @@ export const OrgAddress = styled.div`
 export const DescriptionInfoWrapper = styled.div`
   display: flex;
   gap: 56px;
+  width: 100%;
 
   ${device.down.md`
     display: grid;
@@ -147,17 +148,22 @@ export const DescriptionInfoWrapper = styled.div`
 `;
 
 export const DescriptionBlock = styled.div`
-  max-width: 350px;
   .title {
     font-size: 14px;
     line-height: 21px;
     color: #808089;
+    white-space: nowrap;
   }
 
   .value {
     font-size: 16px;
     line-height: 24px;
     color: #000000;
+    white-space: nowrap;
+  }
+
+  .last-child {
+    white-space: normal;
   }
 `;
 
