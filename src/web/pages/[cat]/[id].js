@@ -30,6 +30,10 @@ const Detail = props => {
   const refTooltip = useRef(null);
   const [openTooltip, setOpenTooltip] = useState(false);
 
+  useOnClickOutside(refTooltip, () => {
+    setOpenTooltip(false);
+  });
+
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
@@ -84,10 +88,6 @@ const Detail = props => {
       preloads.push({ desktop: firstImg, mobile: firstImg });
     });
   }
-
-  useOnClickOutside(refTooltip, () => {
-    setOpenTooltip(false);
-  });
 
   const jobPostingSchema = {
     '@context': 'http://schema.org',
