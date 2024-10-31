@@ -41,15 +41,17 @@ const Detail = props => {
 
   useEffect(() => {
     if (!router.isReady) return;
-    if (detail.id !== props.detail.id) {
+    if (props.detail?.id && detail.id !== props.detail?.id) {
       setDetail(props.detail);
     }
   }, [router]);
 
   useEffect(() => {
-    viewJobGA(detail);
+    if (detail) {
+      viewJobGA(detail);
 
-    trackingView(detail.id);
+      trackingView(detail.id);
+    }
   }, [detail]);
 
   useEffect(() => {
@@ -64,6 +66,10 @@ const Detail = props => {
     const data = getViewJobGA(detail, props.categoryConfig);
     dataLayer.push(data);
   };
+
+  if (props.notFound) {
+    return null;
+  }
 
   const canonical = Resources.url.rootUrl + detail.url;
   const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;
@@ -270,6 +276,7 @@ Detail.getInitialProps = async ({ res, query }) => {
     res.end();
   } else {
     window.location.replace(redirectUrl);
+    return { notFound: true };
   }
 };
 

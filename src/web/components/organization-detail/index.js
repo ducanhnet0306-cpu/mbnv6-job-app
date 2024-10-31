@@ -110,6 +110,36 @@ const OrganizationDetail = ({
     return <></>;
   }
 
+  const b = {
+    id: 2970,
+    user_id: 3082,
+    city_id: 13,
+    district_id: 172,
+    category_id: 2,
+    subcategory_id: 3,
+    category_ids: [2, 3, 15],
+    is_company: true,
+    property_type: 0,
+    property_subtype: 0,
+    job_types: [15],
+    brand_id: 0,
+    title: 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
+    total_images: 0,
+    price: 0,
+    price_display: 'Thỏa thuận',
+    url: '/tim-viec-lam-tai-quan-thot-not-can-tho/wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww-id2970',
+    service_id: 7004,
+    service_ids: [7004, 7008],
+    publish_at: '2024-10-31T00:00:10.263+07:00',
+    publish_display: 'Hôm nay',
+    location: 'Quận Thốt Nốt, Cần Thơ',
+    company_name: 'TNHH Finaly',
+    company_image:
+      'https://stagingcdn.muaban.net/orgs/2024/10/29/594/ca0ed0f13d0b4b6f922d336ecc8006fd.jpeg',
+    attributes: [],
+    sort: 2410311000010
+  };
+
   return (
     <Container>
       <OrganizationDetailWrapper>
@@ -246,6 +276,17 @@ const OrganizationDetail = ({
                 )}
               </OrganizationJobsHeader>
               <OrganizationJobsList>
+                {/* https://sandbox-job.muaban.net/tim-viec-lam-tai-huyen-an-lao-hai-phong/tuyen-dung-da-nghanh-nghe-1015-id3482 */}
+                <OrganizationJobItem
+                  item={{
+                    ...b,
+                    title: 'abc',
+                    url: 'https://dev.muaban.net/tim-viec-lam-tai-huyen-an-lao-hai-phong/tuyen-dung-da-nghanh-nghe-1015-id3482'
+                  }}
+                  post_listing={Constant.ga.post_list_name.similar}
+                  onTrackingGA={onTrackingGA}
+                />
+
                 {sliceJobs.length > 0 ? (
                   sliceJobs.map(item => (
                     <OrganizationJobItem
