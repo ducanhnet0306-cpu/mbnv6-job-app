@@ -97,6 +97,7 @@ export const InfoContent = styled.div`
 `;
 
 export const BadgeWrapper = styled.div`
+  position: relative;
   display: flex;
   gap: 4px;
   align-items: center;
@@ -104,6 +105,12 @@ export const BadgeWrapper = styled.div`
   > img {
     cursor: pointer;
   }
+`;
+
+export const ImageWrapper = styled.div`
+  position: relative;
+  width: 20px;
+  height: 20px;
 `;
 
 export const Badge = styled.div`
@@ -193,6 +200,7 @@ export const Description = styled.div`
   font-size: 14px;
   line-height: 21px;
   color: #000000;
+  white-space: pre-wrap;
 `;
 
 export const FileItemWrapper = styled.div`
@@ -244,8 +252,8 @@ const TooltipWrapper = styled.div`
   padding: 6px;
   border-radius: 4px;
   position: absolute;
-  bottom: 86px;
-  right: -101px;
+  bottom: 27px;
+  left: -20px;
   width: fit-content;
   text-align: center;
   width: 177px;
@@ -268,8 +276,8 @@ const TooltipWrapper = styled.div`
   }
 
   ${device.down.md`
-    bottom: -6px;
-    right: 8px;
+    bottom: -83px;
+    left: -154px;
   `}
 `;
 
