@@ -47,7 +47,7 @@ const Detail = props => {
   }, [router]);
 
   useEffect(() => {
-    if (detail) {
+    if (Object.keys(detail).length > 0) {
       viewJobGA(detail);
 
       trackingView(detail.id);
@@ -55,7 +55,7 @@ const Detail = props => {
   }, [detail]);
 
   useEffect(() => {
-    if (detail) {
+    if (Object.keys(detail).length > 0) {
       setOpenTooltip(
         isShowTooltipApply(detail.service_end, detail.subcategory_id)
       );
