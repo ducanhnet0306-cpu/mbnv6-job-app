@@ -135,6 +135,7 @@ export const OrganizationDetailName = styled.div`
 
       ${device.down.md`
         white-space: unset;
+        padding: 0 4px;
       `}
     }
 
