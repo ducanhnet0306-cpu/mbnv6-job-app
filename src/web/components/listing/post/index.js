@@ -196,7 +196,11 @@ const ListingPosting = ({
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
       );
     } else {
-      toast.error(resp.error.message);
+      if (resp.error?.code === '302' && resp.error?.message === 'redirect') {
+        toast.error('Tin đăng đã được ẩn');
+      } else {
+        toast.error(resp.error.message);
+      }
       setDetail(null);
     }
 
