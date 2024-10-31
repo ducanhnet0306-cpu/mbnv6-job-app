@@ -295,7 +295,7 @@ const VerifyOrg = ({
             <DescriptionBlock>
               <span className="title">Lĩnh vực:</span>
               <br />
-              <span className="value">{industry}</span>
+              <span className="value last-child">{industry}</span>
             </DescriptionBlock>
           </DescriptionInfoWrapper>
 
