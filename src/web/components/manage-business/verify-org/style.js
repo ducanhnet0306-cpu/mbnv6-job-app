@@ -140,6 +140,10 @@ export const DescriptionInfoWrapper = styled.div`
   gap: 56px;
   width: 100%;
 
+  .website {
+    max-width: 350px;
+  }
+
   ${device.down.md`
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -162,7 +166,8 @@ export const DescriptionBlock = styled.div`
     white-space: nowrap;
   }
 
-  .last-child {
+  .last-child,
+  .site {
     white-space: normal;
   }
 `;

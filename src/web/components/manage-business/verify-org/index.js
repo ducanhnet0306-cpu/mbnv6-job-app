@@ -280,10 +280,10 @@ const VerifyOrg = ({
               <br />
               <span className="value">{data.org?.tax_code}</span>
             </DescriptionBlock>
-            <DescriptionBlock>
+            <DescriptionBlock className="website">
               <span className="title">Website:</span>
               <br />
-              <span className="value">
+              <span className="value site">
                 {data.org?.site_url ? data.org?.site_url : 'Không có'}
               </span>
             </DescriptionBlock>
