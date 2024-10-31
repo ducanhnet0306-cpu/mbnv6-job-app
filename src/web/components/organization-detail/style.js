@@ -132,6 +132,10 @@ export const OrganizationDetailName = styled.div`
           line-height: 21px;
         `}
       }
+
+      ${device.down.md`
+        white-space: unset;
+      `}
     }
 
     ${device.down.md`
