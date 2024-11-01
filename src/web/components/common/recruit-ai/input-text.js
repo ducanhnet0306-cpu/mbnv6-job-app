@@ -115,6 +115,7 @@ const InputText = props => {
                 onKeyDown={onKeyDown}
                 name={item.name}
                 onChange={e => onChange(e)}
+                capitalize={item?.capitalize}
               />
             </StyledInput>
 

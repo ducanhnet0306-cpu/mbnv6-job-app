@@ -155,6 +155,11 @@ export const Input = styled.input`
   ${device.down.lg`
     font-size: 14px;
   `}
+  ${props =>
+    props?.capitalize &&
+    css`
+      text-transform: capitalize;
+    `}
 `;
 
 export const ErrorSpan = styled.span`
