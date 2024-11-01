@@ -44,7 +44,8 @@ export const listInputBusiness = org_type => [
     message:
       org_type === Constant.organization_types[0].id
         ? `tên doanh nghiệp`
-        : `tên hộ kinh doanh`
+        : `tên hộ kinh doanh`,
+    capitalize: true
   },
 
   {

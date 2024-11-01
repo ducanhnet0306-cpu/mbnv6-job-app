@@ -79,8 +79,14 @@ const ItemOption = styled.div`
 `;
 
 export const InputShortListSpecial = props => {
-  const { item, record, setRecord, actionSaveLocalStore, setVerifyBusiness } =
-    props;
+  const {
+    item,
+    record,
+    setRecord,
+    actionSaveLocalStore,
+    setVerifyBusiness,
+    isEdit
+  } = props;
 
   let {
     state: {
@@ -99,6 +105,18 @@ export const InputShortListSpecial = props => {
   }, []);
 
   useEffect(() => {
+    if (isEdit && !!record?.job_business_type) {
+      let recordTemp = { ...record };
+      recordTemp = {
+        ...recordTemp,
+        job_business_type: record.job_business_type
+      };
+
+      setRecord(prevState => ({ ...prevState, ...recordTemp }));
+    }
+  }, [isEdit, record?.job_business_type]);
+
+  useEffect(() => {
     if (item?.options?.length > 0) {
       let list = item.options;
       // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
@@ -106,9 +124,13 @@ export const InputShortListSpecial = props => {
         self?.[Constant.status_business.field] ==
         Constant.status_business.status_value.approved
       ) {
-        list = item.options.filter(
-          item => item.id === Constant.job_business_type.business.code
-        );
+        if (isEdit && !record?.is_company) {
+          list = item.options;
+        } else {
+          list = item.options.filter(
+            item => item.id === Constant.job_business_type.business.code
+          );
+        }
       }
       setOptions(list);
     }
