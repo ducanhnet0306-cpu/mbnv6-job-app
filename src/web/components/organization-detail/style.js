@@ -1,72 +1,81 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
+import { Container } from '../common';
+
+const maxWidth = '1136px';
 
 export const OrganizationDetailWrapper = styled.div`
   display: flex;
   flex-direction: column;
   margin-bottom: 70px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  ${device.down.md`
+    gap: 16px;
+    margin-bottom: 16px;
+  `}
 `;
 
 export const BackWrapper = styled.div`
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin: 16px 0;
-  cursor: pointer;
-  width: fit-content;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  color: var(--state-white);
+  top: 14px;
 
-  > span {
-    font-family: Arial;
-    font-size: 14px;
-    line-height: 20px;
+  .content-top {
+    width: 100%;
+    max-width: ${maxWidth};
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+
+    > div {
+      gap: 2px;
+      display: flex;
+      align-items: flex-start;
+      cursor: pointer;
+      > span {
+        font-family: Arial;
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+
+    ${device.down.md`
+     max-width: 100%;
+     left: 12px;
+     padding: 0px;
+    `}
   }
 `;
 
 export const OrganizationDetailCover = styled.div`
   position: relative;
   width: 100%;
-  height: 240px;
-
-  img {
-    border-radius: 16px;
-
-    ${device.down.md`
-      border-radius: 0px;
-    `}
-  }
+  height: 292px;
 
   ${device.down.md`
-    height: 160px;
-    z-index: 15;
+    height: 120px;
+   display: flex;
+    align-items: center;
   `}
 `;
 
 export const OrganizationDetailInfo = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 40px;
-  margin: -120px 96px 0 96px;
-
-  ${device.down.md`
-    margin: -96px 0 0 0;
-    gap: 8px;
-  `}
-`;
-
-export const OrganizationHead = styled.div`
-  position: relative;
-  display: flex;
-  gap: 34px;
-  align-items: flex-end;
-
-  ${device.down.md`
-    background-color: #ffffff;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding-bottom: 32px;
-  `}
+  width: 100%;
+  ${device.up.lg`
+    max-width: 1136px;
+  `};
 `;
 
 export const OrganizationLogo = styled.div`
@@ -91,72 +100,26 @@ export const OrganizationLogo = styled.div`
   `}
 `;
 
-export const OrganizationDetailName = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 5px;
-
-  .name {
-    font-family: Arial;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 42px;
-
-    ${device.down.md`
-      font-size: 18px;
-      line-height: 27px;
-      text-align: center;
-    `}
-  }
-
-  .location-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-
-    .value {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      white-space: nowrap;
-
-      .content {
-        font-family: Arial;
-        font-size: 15px;
-        line-height: 22.5px;
-        color: #64646d;
-
-        ${device.down.md`
-          font-size: 14px;
-          line-height: 21px;
-        `}
-      }
-
-      ${device.down.md`
-        white-space: unset;
-        padding: 0 4px;
-      `}
-    }
-
-    ${device.down.md`
-      flex-direction: column;
-      gap: 8px;
-    `}
-  }
-  ${device.down.md`
-    align-items: center;
-  `}
-`;
-
 export const OrganizationContent = styled.div`
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-
+  display: grid;
+  grid-template-columns: calc(100% - 363px - 24px) 363px;
+  gap: 24px;
   ${device.down.md`
-    flex-direction: column-reverse;
-    gap: 8px;
+        gap: 16px;
+        grid-template-columns: 100%;
+        grid-template-rows: auto;
+
+        & > :first-child {
+        order: 2;
+        }
+
+        & > :last-child {
+        order: 1;
+        }
+
+        & > * {
+        order: unset; 
+        }
   `}
 `;
 
@@ -164,7 +127,7 @@ export const OrganizationGeneralInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 60%;
+  width: 100%;
   flex: none;
 
   ${device.down.md`
@@ -177,11 +140,11 @@ export const General = styled.div`
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   padding: 24px;
   border-radius: 8px;
   box-shadow: 0px 1px 4px 0px #0000001f;
-
+  position: relative;
   .about {
     font-size: 14px;
     line-height: 21px;
@@ -199,6 +162,17 @@ export const General = styled.div`
     gap: 16px;
     box-shadow: none;
   `}
+
+  >span {
+    &.line {
+      border-bottom: 2px dotted #ecedef;
+
+      ${device.down.md`
+      margin: 0 12px;
+      border-bottom: 1px dotted #ecedef;
+      `}
+    }
+  }
 `;
 
 export const GeneralTitle = styled.div`
@@ -209,32 +183,27 @@ export const GeneralTitle = styled.div`
   color: #000000;
 
   ${device.down.md`
-    padding: 32px 12px 16px 12px;
-    border-bottom: 1px solid #ecedef;
+    padding: 16px 12px 0 12px;
+
   `}
 `;
 
 export const GeneralContent = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 250px));
+  display: flex;
+  width: 100%;
   gap: 16px;
-
+  flex-direction: column;
   .content {
     font-size: 14px;
     line-height: 21px;
     color: #808089;
-
+    width: 100%;
     &:last-child {
       ${device.down.md`
         padding-bottom: 0;
         border-bottom: none;
       `}
     }
-
-    ${device.down.md`
-      padding-bottom: 16px;
-      border-bottom: 1px solid #ecedef;
-    `}
 
     .value {
       font-size: 16px;
@@ -256,16 +225,16 @@ export const GeneralContent = styled.div`
 
 export const OrganizationJobs = styled.div`
   background-color: #ffffff;
-  width: 40%;
+  width: 100%;
   box-shadow: 0px 1px 4px 0px #0000001f;
   border-radius: 8px;
-  padding: 16px 12px 24px 12px;
+  padding: 24px;
   flex: none;
 
   ${device.down.md`
     width: 100%;
     border-radius: 0px;
-    padding: 32px 12px;
+    padding: 16px;
     box-shadow: none;
   `}
 `;
@@ -293,7 +262,7 @@ export const OrganizationJobsList = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-
+  width: 100%;
   .job-item {
     width: 100%;
   }
@@ -486,13 +455,89 @@ export const Salary = styled.span`
   color: ${props => (props.isUrgent ? '#187741' : '#d14200')};
 `;
 
-export const Icon = styled.div`
-  position: relative;
-  width: 20px;
-  height: 20px;
+export const ContainerPage = styled(Container)`
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+`;
 
+export const LeftContent = styled.div`
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 24px;
   ${device.down.md`
-    width: 16px;
-    height: 16px;
+     gap: 16px;
   `}
+`;
+
+export const WrapperTopLogo = styled.div`
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  width: 100%;
+  bottom: 24px;
+  .content-top {
+    width: 100%;
+    max-width: ${maxWidth};
+    padding: 0px 5%;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 34px;
+    ${device.down.md`
+     padding: 0px 14px;
+     gap: 12px;
+     bottom: 0;
+  `}
+
+    .top-right {
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--state-white);
+      line-height: 42px;
+      max-height: 160px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      ${device.down.md`
+        width: calc(100% - 80px);
+          font-size: 14px;
+          line-height: 21px;
+    `}
+    }
+  }
+`;
+
+export const EmptyBox = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  img {
+    height: 240px;
+  }
+  span {
+    font-size: 16px;
+    font-weight: 400;
+  }
+`;
+
+export const WrapperButton = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  > button {
+    width: 160px;
+    color: #084ab9 !important;
+    background-color: #ecf6fe !important;
+  }
 `;
