@@ -480,6 +480,10 @@ export const WrapperTopLogo = styled.div`
   z-index: 1;
   width: 100%;
   bottom: 24px;
+  ${device.down.md`
+      bottom: 0px;
+      height: 100%;
+  `}
   .content-top {
     width: 100%;
     max-width: ${maxWidth};
