@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import {
   BackWrapper,
@@ -53,6 +53,7 @@ const OrganizationDetail = ({
   const [listData, setListData] = useState(
     jobs?.items?.length > 0 ? jobs?.items : []
   );
+  const [newSiteUrl, setNewSiteUrl] = useState(data.site_url || '');
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -65,6 +66,11 @@ const OrganizationDetail = ({
   const defaultLogo = '/images/post/default-logo-business.png';
 
   //-------------------------Effects-----------------------------
+  useEffect(() => {
+    if (data.site_url && !data.site_url.startsWith('https://')) {
+      setNewSiteUrl('https://' + data.site_url);
+    }
+  }, []);
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -231,7 +237,7 @@ const OrganizationDetail = ({
                     <br />
                     <span className="value">
                       {data.site_url ? (
-                        <Link href={data.site_url} target="_blank">
+                        <Link href={newSiteUrl} target="_blank">
                           {data.site_url}
                         </Link>
                       ) : (
