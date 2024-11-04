@@ -31,6 +31,7 @@ import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
 import Recruiter from '@/components/home/recruiter';
+import { getPopularSearches } from '@/components/home/search/data';
 
 const trackingIds = [];
 
@@ -45,7 +46,8 @@ const Home = props => {
     jobConfig,
     categoryConfig,
     seo,
-    organizations
+    organizations,
+    popularSearches
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
@@ -87,9 +89,8 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="/images/bg-search-desktop.png"
-        coverMobile="/images/bg-search-mobile.png"
         citiesConfig={citiesConfig}
+        popularSearches={popularSearches}
       />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
@@ -211,6 +212,8 @@ Home.getInitialProps = async () => {
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
 
+  const popularSearches = getPopularSearches();
+
   const [
     commonConfig,
     filterValues,
@@ -249,7 +252,8 @@ Home.getInitialProps = async () => {
     latestJobs,
     potentialCandidates,
     seo,
-    organizations
+    organizations,
+    popularSearches
   };
 };
 
