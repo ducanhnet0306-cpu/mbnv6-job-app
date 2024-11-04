@@ -25,8 +25,8 @@ const limitPC = 9;
 
 const LatestJob = ({
   title,
-  items,
-  total,
+  items = [],
+  total = 0,
   categoryConfig,
   subTitle,
   trackingIds
@@ -45,10 +45,12 @@ const LatestJob = ({
   const viewMore = total - latestJobItems.length;
 
   useEffect(() => {
-    if (isMobile) {
-      setLatestJobItems(items.slice(0, limitMobile));
-    } else {
-      setLatestJobItems(items.slice(0, limitPC));
+    if (items.length > 0) {
+      if (isMobile) {
+        setLatestJobItems(items.slice(0, limitMobile));
+      } else {
+        setLatestJobItems(items.slice(0, limitPC));
+      }
     }
   }, [isMobile]);
 
@@ -110,12 +112,14 @@ const LatestJob = ({
           </LatestJobList>
         </LatestJobListWrapper>
 
-        <PaginationDot
-          total={total}
-          limit={isMobile ? limitMobile : limitPC}
-          onViewMore={onChangePage}
-          loading={loading}
-        />
+        {latestJobItems.length > 0 && (
+          <PaginationDot
+            total={total}
+            limit={isMobile ? limitMobile : limitPC}
+            onViewMore={onChangePage}
+            loading={loading}
+          />
+        )}
       </LatestJobWrapper>
     </Container>
   );
