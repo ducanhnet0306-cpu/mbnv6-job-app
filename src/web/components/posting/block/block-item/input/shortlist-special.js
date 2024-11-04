@@ -138,13 +138,13 @@ export const InputShortListSpecial = props => {
 
   useEffect(() => {
     if (item?.options?.length > 0 && !record?.job_business_type) {
-      let optionId = item.options[0].id;
+      let optionId = Constant.job_business_type.personal.code;
       // Trường hợp doanh nghiệp đã xác thực
       if (
         self?.[Constant.status_business.field] ==
         Constant.status_business.status_value.approved
       ) {
-        optionId = item.options[1].id;
+        optionId = Constant.job_business_type.business.code;
       }
       setRecord(prevState => ({
         ...prevState,

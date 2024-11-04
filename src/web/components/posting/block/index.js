@@ -1,13 +1,14 @@
 import { storage } from '@/browser/storage';
 import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
-import { classifiedServices, userServices } from '@/services';
+import { classifiedServices } from '@/services';
 import { compareArr } from '@/utils/common';
 import { useRouter } from 'next/router';
 import React, {
   Fragment,
   useCallback,
   useEffect,
+  useMemo,
   useReducer,
   useState
 } from 'react';
@@ -17,10 +18,7 @@ import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
 import ModalPreview from './modal-preview';
-import { useAppContext } from '@/context';
-import { postingServices } from '@/services/posting-service';
 import { toast } from 'react-toastify';
-import { userAction } from '@/context/actions/user-action';
 
 const BlockPosting = props => {
   const {
@@ -37,12 +35,13 @@ const BlockPosting = props => {
     setVerifyBusiness
   } = props;
 
-  const {
-    state: {
-      user: { self }
-    },
-    dispatch
-  } = useAppContext();
+  const haveDataConfig = useMemo(
+    () => Object.keys(config).length > 0,
+    [config]
+  );
+
+  // Danh sách input
+  const listRender = useMemo(() => config.groups ?? [], [config?.groups]);
 
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -53,7 +52,6 @@ const BlockPosting = props => {
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
 
-  const haveDataConfig = Object.keys(config).length > 0;
   const router = useRouter();
   const {
     register,
@@ -67,7 +65,7 @@ const BlockPosting = props => {
   useEffect(() => {
     reset();
     setShowRequiredUpload(false);
-  }, [config]);
+  }, [config, reset]);
 
   const [dataListAPI, setDataListAPI] = useReducer(
     (state, newState) => ({ ...state, ...newState }),
@@ -84,85 +82,67 @@ const BlockPosting = props => {
       delete temp['images'];
     }
     setRecord(temp);
-  }, [finalFiles]);
+  }, [finalFiles, setRecord]);
 
   useEffect(() => {
     if (isDirty && actionSaveLocalStore) {
       actionSaveLocalStore();
     }
-  }, [isDirty]);
+  }, [isDirty, actionSaveLocalStore]);
 
   useEffect(() => {
     if (haveDataConfig) {
-      let filterData = [];
-      config.groups.forEach(item => {
-        item.fields.forEach(id => {
-          filterData.push(config.items[id].name);
-        });
-      });
+      const filterData = config.groups.flatMap(item =>
+        item.fields.map(id => config.items[id].name)
+      );
       setFilterArr(filterData);
     } else {
       setFiles([]);
     }
-  }, [haveDataConfig]);
+  }, [haveDataConfig, config]);
 
   useEffect(() => {
-    if (
-      files.length > 0 &&
-      !compareArr(files, finalFiles) &&
-      files.every(item => item.status == Constant.upload.image.status.success)
-    ) {
+    const allFilesSuccess = files?.every(
+      item => item.status == Constant.upload.image.status.success
+    );
+    if (files.length > 0 && !compareArr(files, finalFiles) && allFilesSuccess) {
       setFinalFiles(files);
     }
     if (files.length > 0 && showRequiredUpload) {
       setShowRequiredUpload(false);
     }
-  }, [files]);
+  }, [files, setFinalFiles, showRequiredUpload]);
 
   const onSubmit = async () => {
     if (haveDataConfig) {
-      if (isCheckBusiness() && submitType == 'submit') {
-        if (self.has_business) {
-          submitWithData();
-        } else {
-          onSubmitWithBusiness();
-        }
-      } else {
-        submitWithData();
-      }
+      submitWithData();
     }
   };
 
-  const onError = async errors => {
-    let mediaItem = Object.keys(config.items).find(
-      ele => config.items[ele].name == Constant.posting.images
-    );
-    if (config.items[mediaItem].is_required && files.length == 0) {
-      setShowRequiredUpload(true);
-    }
-    let data = filterArr.filter(name =>
-      Object.keys(errors).find(errorName => name == errorName)
-    );
-    if (haveDataConfig) {
-      let item = data[0];
-      setErrorItem(item);
-    }
-  };
+  const onError = useCallback(
+    errors => {
+      let mediaItem = Object.keys(config.items).find(
+        ele => config.items[ele].name == Constant.posting.images
+      );
+
+      if (config.items[mediaItem].is_required && files.length == 0) {
+        setShowRequiredUpload(true);
+      }
+
+      let data = filterArr.filter(name =>
+        Object.keys(errors).find(errorName => name == errorName)
+      );
+      if (haveDataConfig) {
+        let item = data[0];
+        setErrorItem(item);
+      }
+    },
+    [config?.items, files, filterArr, haveDataConfig]
+  );
 
   const checkConfig = async () => {
     setSubmitType('submit');
   };
-
-  const listRender = config.groups ?? [];
-
-  /**
-   *  Kiểm tra Loại tin đăng: nếu là Doanh nghiệp thuộc Việc tìm người
-   */
-  const isCheckBusiness = useCallback(() => {
-    return (
-      record?.job_business_type === Constant.job_business_type.business.code
-    );
-  }, [record]);
 
   const submitWithData = async () => {
     let recordTemp = {
@@ -184,14 +164,6 @@ const BlockPosting = props => {
     if (submitType == 'submit') {
       setOpenPreview(false);
       setIsLoading(true);
-
-      // xóa thông tin Doanh nghiệp
-      if (!!recordTemp[Constant.posting.business_name]) {
-        delete recordTemp[Constant.posting.business_name];
-      }
-      if (!!recordTemp[Constant.posting.business_image]) {
-        delete recordTemp[Constant.posting.business_image];
-      }
 
       if (isEdit) {
         let res = await classifiedServices.putClassified(recordTemp);
@@ -243,30 +215,6 @@ const BlockPosting = props => {
       if (submitType == 'preview') {
         setOpenPreview(true);
       }
-    }
-  };
-
-  const onSubmitWithBusiness = async () => {
-    const image = record?.[Constant.posting.business_image] ?? '';
-    const name = record?.[Constant.posting.business_name] ?? '';
-
-    const params = {
-      name,
-      image
-    };
-
-    const res = await postingServices.postBusiness(params);
-    if (res.success) {
-      const resp = await userServices.getSelf();
-      if (resp.success) {
-        submitWithData();
-        dispatch({
-          type: userAction.LOGIN,
-          payload: { self: { ...resp.data } }
-        });
-      }
-    } else {
-      toast.error(res.error.message);
     }
   };
 
