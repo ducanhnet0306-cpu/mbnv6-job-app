@@ -96,12 +96,21 @@ const UploadMultiType = forwardRef((props, ref) => {
 
     const checkUploadFiles = async () => {
       let exts = [];
+      const notUploadIndex = [];
+      const notUploadFiles = [];
+
+      files.forEach((f, index) => {
+        if (f.status === Constant.upload.image.status.waiting) {
+          notUploadIndex.push(index);
+          notUploadFiles.push(f);
+        }
+      });
+
       const hasFileNotUpload = files.some(
         f => f.status === Constant.upload.image.status.waiting
       );
       if (hasFileNotUpload) {
-        const fileTemp = [...files];
-        fileTemp.forEach(file => {
+        notUploadFiles.forEach(file => {
           if (file.status == Constant.upload.image.status.waiting) {
             const ext = file.title.split('.').pop();
             exts.push(ext);
@@ -110,33 +119,48 @@ const UploadMultiType = forwardRef((props, ref) => {
 
         const respMedias = await uploadService.mediasRequest({ exts: exts });
         if (respMedias.success) {
-          fileTemp.forEach(async (value, index) => {
+          notUploadFiles.forEach(async (value, index) => {
             if (value.status == Constant.upload.image.status.waiting) {
               const imgBlob = dataURItoBlob(value.file);
-              await uploadAWS(imgBlob, index, fileTemp, respMedias.data.items);
+              await uploadAWS(
+                imgBlob,
+                index,
+                files,
+                respMedias.data.items,
+                notUploadIndex
+              );
             }
           });
-          setFiles(fileTemp);
         } else {
           toast.error('Lỗi upload file');
         }
       }
     };
 
-    const uploadAWS = async (fileImage, index, filesUpdate, mediasItems) => {
+    const uploadAWS = async (
+      fileImage,
+      index,
+      filesUpdate,
+      mediasItems,
+      notUploadIndex
+    ) => {
+      const originIndex = notUploadIndex[index];
       if (fileImage) {
-        updateFileStatus(index, Constant.upload.image.status.start);
+        updateFileStatus(originIndex, Constant.upload.image.status.start);
         const formData = new FormData();
         formData.append('file', fileImage);
+
         const resp = await uploadService.uploadOrgs(
           mediasItems[index],
           formData
         );
         if (resp.success && resp.data.success) {
-          uploadMedias(resp.data, index, filesUpdate);
+          uploadMedias(resp.data, originIndex, filesUpdate);
         } else {
-          updateFileStatus(index, Constant.upload.image.status.error);
-          setError(`File ${filesUpdate[index].title} upload không thành công!`);
+          updateFileStatus(originIndex, Constant.upload.image.status.error);
+          setError(
+            `File ${filesUpdate[originIndex].title} upload không thành công!`
+          );
         }
       }
     };
