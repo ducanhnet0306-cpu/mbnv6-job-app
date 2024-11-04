@@ -8,16 +8,23 @@ export const isBrowser = typeof window !== 'undefined';
 
 export const numberOnly = value => value.replace(/[^0-9]/g, '');
 
+let scrollbarWidth = 0;
 export const bodyOverflow = active => {
   if (active) {
+    // Phải tính scrollbarWidth trước khi set overflow hidden vì lúc đó k còn scrollbar.
+    if (scrollbarWidth === 0) {
+      scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    }
+
     document.body.style.setProperty('overflow', 'hidden');
     if (
       window.innerWidth > Constant.layout.width.lg &&
       document.body.scrollHeight > document.documentElement.clientHeight
     ) {
-      document.body.style.setProperty('padding-right', '18px');
+      document.body.style.setProperty('padding-right', `${scrollbarWidth}px`);
     }
   } else {
+    scrollbarWidth = 0;
     document.body.removeAttribute('style');
   }
 };
