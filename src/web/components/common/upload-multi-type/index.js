@@ -104,9 +104,7 @@ const UploadMultiType = forwardRef((props, ref) => {
         fileTemp.forEach(file => {
           if (file.status == Constant.upload.image.status.waiting) {
             const ext = file.title.split('.').pop();
-            if (!exts.includes(ext)) {
-              exts.push(ext);
-            }
+            exts.push(ext);
           }
         });
 
@@ -126,19 +124,14 @@ const UploadMultiType = forwardRef((props, ref) => {
     };
 
     const uploadAWS = async (fileImage, index, filesUpdate, mediasItems) => {
-      const header = mediasItems.find(item => {
-        if (
-          item.key.split('.').pop() == filesUpdate[index].title.split('.').pop()
-        ) {
-          return item;
-        }
-      });
-
       if (fileImage) {
         updateFileStatus(index, Constant.upload.image.status.start);
         const formData = new FormData();
         formData.append('file', fileImage);
-        const resp = await uploadService.uploadOrgs(header, formData);
+        const resp = await uploadService.uploadOrgs(
+          mediasItems[index],
+          formData
+        );
         if (resp.success && resp.data.success) {
           uploadMedias(resp.data, index, filesUpdate);
         } else {
