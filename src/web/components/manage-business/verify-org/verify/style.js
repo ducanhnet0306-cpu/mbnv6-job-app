@@ -208,6 +208,7 @@ export const LevelContentItem = styled.div`
       font-size: 12px;
       line-height: 18px;
       color: #bf1d28;
+      white-space: pre-wrap;
     }
 
     .re-send {
@@ -375,7 +376,7 @@ export const LevelComponent = ({
           )}
 
           <span className="note">
-            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 5mb
+            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 4mb
           </span>
         </div>
       </LevelContentItem>
