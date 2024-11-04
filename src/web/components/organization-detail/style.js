@@ -132,6 +132,11 @@ export const OrganizationDetailName = styled.div`
           line-height: 21px;
         `}
       }
+
+      ${device.down.md`
+        white-space: unset;
+        padding: 0 4px;
+      `}
     }
 
     ${device.down.md`
@@ -181,6 +186,7 @@ export const General = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #000000;
+    white-space: pre-wrap;
 
     ${device.down.md`
       padding: 0px 12px 32px 12px;

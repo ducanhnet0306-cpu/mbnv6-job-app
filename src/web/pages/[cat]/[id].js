@@ -30,6 +30,10 @@ const Detail = props => {
   const refTooltip = useRef(null);
   const [openTooltip, setOpenTooltip] = useState(false);
 
+  useOnClickOutside(refTooltip, () => {
+    setOpenTooltip(false);
+  });
+
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
@@ -41,19 +45,21 @@ const Detail = props => {
 
   useEffect(() => {
     if (!router.isReady) return;
-    if (detail.id !== props.detail.id) {
+    if (props.detail?.id && detail.id !== props.detail?.id) {
       setDetail(props.detail);
     }
   }, [router]);
 
   useEffect(() => {
-    viewJobGA(detail);
+    if (Object.keys(detail).length > 0) {
+      viewJobGA(detail);
 
-    trackingView(detail.id);
+      trackingView(detail.id);
+    }
   }, [detail]);
 
   useEffect(() => {
-    if (detail) {
+    if (Object.keys(detail).length > 0) {
       setOpenTooltip(
         isShowTooltipApply(detail.service_end, detail.subcategory_id)
       );
@@ -64,6 +70,10 @@ const Detail = props => {
     const data = getViewJobGA(detail, props.categoryConfig);
     dataLayer.push(data);
   };
+
+  if (props.notFound) {
+    return null;
+  }
 
   const canonical = Resources.url.rootUrl + detail.url;
   const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;
@@ -78,10 +88,6 @@ const Detail = props => {
       preloads.push({ desktop: firstImg, mobile: firstImg });
     });
   }
-
-  useOnClickOutside(refTooltip, () => {
-    setOpenTooltip(false);
-  });
 
   const jobPostingSchema = {
     '@context': 'http://schema.org',
@@ -270,6 +276,7 @@ Detail.getInitialProps = async ({ res, query }) => {
     res.end();
   } else {
     window.location.replace(redirectUrl);
+    return { notFound: true };
   }
 };
 

@@ -97,11 +97,22 @@ export const InfoContent = styled.div`
 `;
 
 export const BadgeWrapper = styled.div`
+  position: relative;
   display: flex;
   gap: 4px;
   align-items: center;
 
   > img {
+    cursor: pointer;
+  }
+`;
+
+export const ImageWrapper = styled.div`
+  position: relative;
+  width: 20px;
+  height: 20px;
+
+  img {
     cursor: pointer;
   }
 `;
@@ -130,6 +141,7 @@ export const OrgAddress = styled.div`
   font-size: 14px;
   line-height: 21px;
   color: #64646d;
+  cursor: default;
   ${device.down.md`
     max-width: 248px;
   `}
@@ -138,6 +150,11 @@ export const OrgAddress = styled.div`
 export const DescriptionInfoWrapper = styled.div`
   display: flex;
   gap: 56px;
+  width: 100%;
+
+  .website {
+    max-width: 350px;
+  }
 
   ${device.down.md`
     display: grid;
@@ -147,17 +164,23 @@ export const DescriptionInfoWrapper = styled.div`
 `;
 
 export const DescriptionBlock = styled.div`
-  max-width: 350px;
   .title {
     font-size: 14px;
     line-height: 21px;
     color: #808089;
+    white-space: nowrap;
   }
 
   .value {
     font-size: 16px;
     line-height: 24px;
     color: #000000;
+    white-space: nowrap;
+  }
+
+  .last-child,
+  .site {
+    white-space: normal;
   }
 `;
 
@@ -182,6 +205,7 @@ export const Description = styled.div`
   font-size: 14px;
   line-height: 21px;
   color: #000000;
+  white-space: pre-wrap;
 `;
 
 export const FileItemWrapper = styled.div`
@@ -233,8 +257,8 @@ const TooltipWrapper = styled.div`
   padding: 6px;
   border-radius: 4px;
   position: absolute;
-  bottom: 86px;
-  right: -101px;
+  bottom: 27px;
+  left: -20px;
   width: fit-content;
   text-align: center;
   width: 177px;
@@ -257,8 +281,8 @@ const TooltipWrapper = styled.div`
   }
 
   ${device.down.md`
-    bottom: -6px;
-    right: 8px;
+    bottom: -83px;
+    left: -154px;
   `}
 `;
 
