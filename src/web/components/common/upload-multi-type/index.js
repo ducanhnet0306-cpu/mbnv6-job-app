@@ -131,6 +131,7 @@ const UploadMultiType = forwardRef((props, ref) => {
               );
             }
           });
+          setFiles(files);
         } else {
           toast.error('Lỗi upload file');
         }
