@@ -46,6 +46,7 @@ const OrganizationDetail = ({
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [sliceJobs, setSliceJobs] = useState(jobs.items || []);
+  const [newSiteUrl, setNewSiteUrl] = useState(data.site_url || '');
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -60,6 +61,11 @@ const OrganizationDetail = ({
   const totalPage = totalJobs % limit === 0 ? delta : delta + 1;
 
   //-------------------------Effects-----------------------------
+  useEffect(() => {
+    if (data.site_url && !data.site_url.startsWith('https://')) {
+      setNewSiteUrl('https://' + data.site_url);
+    }
+  }, []);
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -194,7 +200,7 @@ const OrganizationDetail = ({
                     <br />
                     <span className="value">
                       {data.site_url ? (
-                        <Link href={data.site_url} target="_blank">
+                        <Link href={newSiteUrl} target="_blank">
                           {data.site_url}
                         </Link>
                       ) : (
