@@ -8,28 +8,32 @@ import {
   LatestJobTitleWrapper,
   ViewMore
 } from './style';
-
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
-
 import { getSelectJobGA } from '@/utils/ga';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
 import { useAppContext } from '@/context';
-import { useEffect, useState } from 'react';
-
+import { useState } from 'react';
 import PaginationDot from '@/components/common/pagination-dot';
 import { classifiedServices } from '@/services';
 
 const limitMobile = 6;
 const limitPC = 9;
+const maxPage = 8;
+
+const getInitItems = (items = []) =>
+  items.map((item, index) => ({
+    ...item,
+    pcOnly: index >= limitMobile
+  }));
 
 const LatestJob = ({
   title,
-  items,
-  total,
-  categoryConfig,
+  items = [],
+  total = 0,
+  categoryConfig = {},
   subTitle,
-  trackingIds
+  trackingIds = []
 }) => {
   const router = useRouter();
 
@@ -39,18 +43,11 @@ const LatestJob = ({
     }
   } = useAppContext();
 
-  const [latestJobItems, setLatestJobItems] = useState([]);
+  const [latestJobItems, setLatestJobItems] = useState(getInitItems(items));
   const [loading, setLoading] = useState(false);
 
-  const viewMore = total - latestJobItems.length;
-
-  useEffect(() => {
-    if (isMobile) {
-      setLatestJobItems(items.slice(0, limitMobile));
-    } else {
-      setLatestJobItems(items.slice(0, limitPC));
-    }
-  }, [isMobile]);
+  const currentLimit = isMobile ? limitMobile : limitPC;
+  const viewMore = total > maxPage * currentLimit;
 
   const onViewMore = () => {
     router.push(Resources.pages.listing);
@@ -90,9 +87,7 @@ const LatestJob = ({
               {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
             </div>
 
-            {viewMore > 0 && (
-              <ViewMore onClick={onViewMore}> Xem thêm </ViewMore>
-            )}
+            {viewMore && <ViewMore onClick={onViewMore}> Xem thêm </ViewMore>}
           </LatestJobTitleWrapper>
 
           {!isMobile && <LineHR />}
@@ -112,9 +107,10 @@ const LatestJob = ({
 
         <PaginationDot
           total={total}
-          limit={isMobile ? limitMobile : limitPC}
+          limit={currentLimit}
           onViewMore={onChangePage}
           loading={loading}
+          maxDotAllow={maxPage}
         />
       </LatestJobWrapper>
     </Container>

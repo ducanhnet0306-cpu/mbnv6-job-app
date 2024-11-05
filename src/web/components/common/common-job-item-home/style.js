@@ -15,6 +15,12 @@ export const JobCardHomeWrapper = styled.div`
   box-shadow: 0px 1px 8px 0px #00000014;
   transition: all 0.25s ease-out;
 
+  &.up-lg-only {
+    ${device.down.lg`
+      display: none !important;
+  `};
+  }
+
   &:hover {
     box-shadow: 0px 1px 16px 0px
       ${props => (props.isUrgent ? '#23A95D3D' : '#262de629')};

@@ -10,7 +10,6 @@ import {
   JobHomeTitle,
   JobItemExtra,
   Location,
-  RecruiterName,
   Salary,
   TitleUrgent
 } from './style';
@@ -57,9 +56,11 @@ const CommonJobItemHome = ({
     </JobItemExtra>
   );
 
+  const className = `job-item ${item.pcOnly ? 'up-lg-only' : ''}`;
+
   return (
     <JobCardHomeWrapper
-      className="job-item"
+      className={className}
       onClick={() => onTrackingGA(item, post_listing)}
       isUrgent={isUrgent}
       ref={ref}
