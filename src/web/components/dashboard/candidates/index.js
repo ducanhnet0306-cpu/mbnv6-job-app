@@ -29,7 +29,6 @@ const CandidatesContent = ({
   params,
   setParams,
   listRecruiter,
-  setListRecruiter,
   pagination,
   onPageChange,
   candidateFilterConfig,
@@ -38,7 +37,6 @@ const CandidatesContent = ({
   searchValue,
   setSearchValue,
   citiesConfig,
-  categoryConfig,
   loading
 }) => {
   const {

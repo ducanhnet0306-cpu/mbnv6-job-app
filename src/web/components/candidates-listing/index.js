@@ -74,6 +74,7 @@ const CandidatesListing = props => {
   const [params, setParams] = useState(defaultValue);
   //---------//
   const [jobSeekers, setJobSeekers] = useState();
+  const [loading, setLoading] = useState(true);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -164,6 +165,7 @@ const CandidatesListing = props => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
+      setLoading(false);
     }
 
     if (fetchWhenMount) {
@@ -248,6 +250,7 @@ const CandidatesListing = props => {
           similars.push(...resp.data.similars);
         }
         total = resp.data.total;
+        setLoading(false);
       }
     }
 
@@ -424,6 +427,7 @@ const CandidatesListing = props => {
                 quantity={quantity}
                 setQuantity={setQuantity}
                 params={params}
+                loading={loading}
               />
             </ListingMain>
           </ListingContent>
