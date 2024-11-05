@@ -195,16 +195,16 @@ export const Popular = styled.div`
 `;
 
 export const PopularWrapper = styled.div`
-  display: flex;
-  gap: 12px;
-
   .slick-track {
     display: flex;
-    gap: 12px;
 
     ${device.down.md`
       margin-left: 2px;
     `}
+
+    >div:not(:first-child) {
+      margin-left: 12px;
+    }
   }
 `;
 

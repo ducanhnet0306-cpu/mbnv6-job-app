@@ -184,7 +184,12 @@ const HomeSearch = ({ citiesConfig = {}, popularSearches = [] }) => {
                       <Fragment key={index}>
                         <Link href={item.url}>
                           <ItemPopularWrapper>
-                            <img src="/icons/dash-icon.svg" alt="" />
+                            <img
+                              src="/icons/dash-icon.svg"
+                              alt=""
+                              width={14}
+                              height={19}
+                            />
                             <ItemPopular>{item.name}</ItemPopular>
                           </ItemPopularWrapper>
                         </Link>
