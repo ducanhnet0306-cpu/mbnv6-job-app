@@ -121,6 +121,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       setLoading(false);
     } else {
       toast.error(resp.error?.message);
+      setLoading(false);
     }
   };
 

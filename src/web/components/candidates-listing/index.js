@@ -29,6 +29,7 @@ import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
 import { CandidateTotalView } from './listing/style';
 import { AccountNavigator } from '../account/style';
+import { toast } from 'react-toastify';
 
 const defaultValue = {
   changed_at: 0,
@@ -165,6 +166,9 @@ const CandidatesListing = props => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
+      setLoading(false);
+    } else {
+      toast.error(resp.error?.message);
       setLoading(false);
     }
 

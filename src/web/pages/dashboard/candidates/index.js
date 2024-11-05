@@ -8,6 +8,7 @@ import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 
 const PAGE_LIMIT = 10;
 const defaultPage = 1;
@@ -153,6 +154,9 @@ const Candidates = ({ citiesConfig }) => {
     if (resp.success) {
       setListRecruiter(resp.data.items);
       setPagination({ ...pagination, totalRows: resp.data.total });
+      setLoading(false);
+    } else {
+      toast.error(resp.error?.message);
       setLoading(false);
     }
 

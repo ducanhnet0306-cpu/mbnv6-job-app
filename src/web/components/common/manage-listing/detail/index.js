@@ -188,6 +188,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
       setLoadingDetail(false);
     } else {
       toast.error('Không tìm thấy tin đăng');
+      setLoadingDetail(false);
     }
   };
 
