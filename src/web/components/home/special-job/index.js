@@ -6,8 +6,7 @@ import {
   SpecialJobTitleWrapper,
   SpecialJobWrapper
 } from './style';
-
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
@@ -17,13 +16,20 @@ import PaginationDot from '@/components/common/pagination-dot';
 
 const limitMobile = 3;
 const limitPC = 6;
+const maxPage = 8;
+
+const getInitItems = (items = []) =>
+  items.map((item, index) => ({
+    ...item,
+    pcOnly: index >= limitMobile
+  }));
 
 const SpecialJob = ({
-  data,
+  data = { items: [], total: 0 },
   title,
-  categoryConfig,
-  jobConfig,
-  trackingIds
+  categoryConfig = {},
+  jobConfig = {},
+  trackingIds = []
 }) => {
   const {
     state: {
@@ -32,22 +38,11 @@ const SpecialJob = ({
   } = useAppContext();
 
   const [loading, setLoading] = useState(false);
-  const [specialJobs, setSpecialJobs] = useState(
-    data || { items: [], total: 0 }
+  const [specialJobItems, setSpecialJobItems] = useState(
+    getInitItems(data.items)
   );
-  const [specialJobItems, setSpecialJobItems] = useState([]);
 
-  const { items, total } = specialJobs;
-
-  useEffect(() => {
-    if (isMobile) {
-      setSpecialJobItems(items.slice(0, limitMobile));
-    } else {
-      setSpecialJobItems(items.slice(0, limitPC));
-    }
-  }, [isMobile]);
-
-  const onViewMore = async (offset, limit) => {
+  const onPageChange = async (offset, limit) => {
     setLoading(true);
 
     const resp = await classifiedServices.getSpecials({
@@ -102,10 +97,11 @@ const SpecialJob = ({
                 </SpecialJobList>
 
                 <PaginationDot
-                  total={total}
+                  total={data.total}
                   limit={isMobile ? limitMobile : limitPC}
-                  onViewMore={onViewMore}
+                  onPageChange={onPageChange}
                   loading={loading}
+                  maxDotAllow={maxPage}
                 />
               </SpecialJobContentWrapper>
             </Container>

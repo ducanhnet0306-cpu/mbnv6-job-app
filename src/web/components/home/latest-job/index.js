@@ -61,7 +61,7 @@ const LatestJob = ({
     });
   };
 
-  const onChangePage = async (offset, limit) => {
+  const onPageChange = async (offset, limit) => {
     setLoading(true);
     const resp = await classifiedServices.getLatestJobs({
       offset,
@@ -108,7 +108,7 @@ const LatestJob = ({
         <PaginationDot
           total={total}
           limit={currentLimit}
-          onViewMore={onChangePage}
+          onPageChange={onPageChange}
           loading={loading}
           maxDotAllow={maxPage}
         />
