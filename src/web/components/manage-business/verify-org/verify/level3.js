@@ -20,7 +20,6 @@ const Level3 = ({
   setErrorMessageUpload,
   data = {},
   loading,
-  status,
   files,
   setFiles,
   personalEmail,
@@ -30,7 +29,8 @@ const Level3 = ({
   handleReSendEmail,
   getDisabledFromOrgEmailStatus,
   onSetFileDeleted,
-  deleteMediasById
+  deleteMediasById,
+  isDisabledWhenFileLoading
 }) => {
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
     const params = {
@@ -53,7 +53,9 @@ const Level3 = ({
     setOrgEmailData(null);
   };
 
-  const findOrgEmailStatus = status.find(o => o.id == data.org_email_status);
+  const findOrgEmailStatus = Constant.verify_status.find(
+    o => o.id == data.org_email_status
+  );
 
   /**
    * Điều hiện hiển thị text Gửi lại link xác thực
@@ -138,7 +140,6 @@ const Level3 = ({
         errorMessageUpload={errorMessageUpload}
         setErrorMessageUpload={setErrorMessageUpload}
         data={data}
-        status={status}
         handleReSendEmail={handleReSendEmail}
         onSetFileDeleted={onSetFileDeleted}
         deleteMediasById={deleteMediasById}
@@ -197,7 +198,7 @@ const Level3 = ({
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
         style={{ width: '160px', marginBottom: '16px' }}
-        disabled={isDisabledSubmit()}
+        disabled={isDisabledSubmit() || isDisabledWhenFileLoading}
         spinner={loading}
       >
         {!loading && 'Cập nhật'}
