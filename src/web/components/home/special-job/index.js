@@ -18,12 +18,6 @@ const limitMobile = 3;
 const limitPC = 6;
 const maxPage = 8;
 
-const getInitItems = (items = []) =>
-  items.map((item, index) => ({
-    ...item,
-    pcOnly: index >= limitMobile
-  }));
-
 const SpecialJob = ({
   data = { items: [], total: 0 },
   title,
@@ -38,9 +32,16 @@ const SpecialJob = ({
   } = useAppContext();
 
   const [loading, setLoading] = useState(false);
-  const [specialJobItems, setSpecialJobItems] = useState(
-    getInitItems(data?.items || [])
-  );
+  const [specialJobItems, setSpecialJobItems] = useState(() => {
+    if (data?.items?.length > 0) {
+      return data.items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
+    }
+
+    return [];
+  });
 
   const onPageChange = async (offset, limit) => {
     setLoading(true);

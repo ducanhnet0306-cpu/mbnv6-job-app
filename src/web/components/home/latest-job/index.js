@@ -21,12 +21,6 @@ const limitMobile = 6;
 const limitPC = 9;
 const maxPage = 8;
 
-const getInitItems = (items = []) =>
-  items.map((item, index) => ({
-    ...item,
-    pcOnly: index >= limitMobile
-  }));
-
 const LatestJob = ({
   title,
   items = [],
@@ -43,7 +37,16 @@ const LatestJob = ({
     }
   } = useAppContext();
 
-  const [latestJobItems, setLatestJobItems] = useState(getInitItems(items));
+  const [latestJobItems, setLatestJobItems] = useState(() => {
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
+    }
+
+    return [];
+  });
   const [loading, setLoading] = useState(false);
 
   const currentLimit = isMobile ? limitMobile : limitPC;
