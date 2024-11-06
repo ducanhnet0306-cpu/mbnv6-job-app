@@ -112,10 +112,11 @@ const Home = props => {
 
       <SpecialJob
         title="Việc làm nổi bật"
-        data={specialJobs}
+        data={specialJobs?.items || []}
         categoryConfig={categoryConfig}
         jobConfig={jobConfig}
         trackingIds={trackingIds}
+        total={specialJobs?.total}
       />
 
       {banners?.length > 0 && <Banner items={banners} />}

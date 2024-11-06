@@ -19,11 +19,12 @@ const limitMobile = 3;
 const limitPC = 6;
 
 const SpecialJob = ({
-  data,
+  data = [],
   title,
   categoryConfig,
   jobConfig,
-  trackingIds
+  trackingIds,
+  total = 0
 }) => {
   const {
     state: {
@@ -32,18 +33,16 @@ const SpecialJob = ({
   } = useAppContext();
 
   const [loading, setLoading] = useState(false);
-  const [specialJobs, setSpecialJobs] = useState(
-    data || { items: [], total: 0 }
-  );
+
   const [specialJobItems, setSpecialJobItems] = useState([]);
 
-  const { items, total } = specialJobs;
-
   useEffect(() => {
-    if (isMobile) {
-      setSpecialJobItems(items.slice(0, limitMobile));
-    } else {
-      setSpecialJobItems(items.slice(0, limitPC));
+    if (data.length > 0) {
+      if (isMobile) {
+        setSpecialJobItems(data.slice(0, limitMobile));
+      } else {
+        setSpecialJobItems(data.slice(0, limitPC));
+      }
     }
   }, [isMobile]);
 
@@ -101,12 +100,14 @@ const SpecialJob = ({
                   ))}
                 </SpecialJobList>
 
-                <PaginationDot
-                  total={total}
-                  limit={isMobile ? limitMobile : limitPC}
-                  onViewMore={onViewMore}
-                  loading={loading}
-                />
+                {specialJobItems.length > 0 && (
+                  <PaginationDot
+                    total={total}
+                    limit={isMobile ? limitMobile : limitPC}
+                    onViewMore={onViewMore}
+                    loading={loading}
+                  />
+                )}
               </SpecialJobContentWrapper>
             </Container>
           </SpecialJobWrapper>

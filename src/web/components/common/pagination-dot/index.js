@@ -7,7 +7,13 @@ import {
   WrapperDot
 } from './style';
 
-const PaginationDot = ({ total, limit, onViewMore, maxDotAllow, loading }) => {
+const PaginationDot = ({
+  total = 0,
+  limit,
+  onViewMore,
+  maxDotAllow,
+  loading
+}) => {
   // Số dots phân trang
   const [paginationNumber, setPaginationNumber] = useState(0);
 
