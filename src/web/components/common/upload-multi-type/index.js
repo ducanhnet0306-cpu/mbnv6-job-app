@@ -35,14 +35,21 @@ const UploadMultiType = forwardRef((props, ref) => {
       }
 
       // Xử lý từng file một cách tuần tự
-      const f = acceptedFile.map(file => ({
-        file: file,
-        url: '',
-        status: Constant.upload.image.status.waiting,
-        title: file.name
-      }));
-      setFiles(f);
-      setKey(prev => prev + 1);
+      for (const file of acceptedFile) {
+        setFiles(prev => {
+          return [
+            ...prev,
+            {
+              file: file,
+              url: '',
+              status: Constant.upload.image.status.waiting,
+              title: file.name
+            }
+          ];
+        });
+        setKey(prev => prev + 1);
+        setError('');
+      }
 
       // Xử lý rejected files
       if (rejectedFiles.length > 0) {

@@ -30,7 +30,8 @@ const Level3 = ({
   handleReSendEmail,
   getDisabledFromOrgEmailStatus,
   onSetFileDeleted,
-  deleteMediasById
+  deleteMediasById,
+  isDisabledWhenFileLoading
 }) => {
   const handleSubmitVerify = (personalEmail, orgEmail, attachments, level) => {
     const params = {
@@ -197,7 +198,7 @@ const Level3 = ({
         variant={ButtonVariant.solidDarker}
         onClick={() => handleSubmitVerify(personalEmail, orgEmail, files, 3)}
         style={{ width: '160px', marginBottom: '16px' }}
-        disabled={isDisabledSubmit()}
+        disabled={isDisabledSubmit() || isDisabledWhenFileLoading}
         spinner={loading}
       >
         {!loading && 'Cập nhật'}
