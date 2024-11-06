@@ -39,7 +39,7 @@ const SpecialJob = ({
 
   const [loading, setLoading] = useState(false);
   const [specialJobItems, setSpecialJobItems] = useState(
-    getInitItems(data.items)
+    getInitItems(data?.items || [])
   );
 
   const onPageChange = async (offset, limit) => {
@@ -97,7 +97,7 @@ const SpecialJob = ({
                 </SpecialJobList>
 
                 <PaginationDot
-                  total={data.total}
+                  total={data?.total || 0}
                   limit={isMobile ? limitMobile : limitPC}
                   onPageChange={onPageChange}
                   loading={loading}
