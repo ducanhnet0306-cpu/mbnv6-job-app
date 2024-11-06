@@ -10,7 +10,6 @@ const Level2 = ({
   setErrorMessageUpload,
   data = {},
   loading,
-  status,
   files,
   setFiles,
   personalEmail,
@@ -55,7 +54,6 @@ const Level2 = ({
         errorMessageUpload={errorMessageUpload}
         setErrorMessageUpload={setErrorMessageUpload}
         data={data}
-        status={status}
         handleReSendEmail={handleReSendEmail}
         onSetFileDeleted={onSetFileDeleted}
         deleteMediasById={deleteMediasById}

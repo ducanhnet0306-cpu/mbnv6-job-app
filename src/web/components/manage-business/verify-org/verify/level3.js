@@ -20,7 +20,6 @@ const Level3 = ({
   setErrorMessageUpload,
   data = {},
   loading,
-  status,
   files,
   setFiles,
   personalEmail,
@@ -54,7 +53,9 @@ const Level3 = ({
     setOrgEmailData(null);
   };
 
-  const findOrgEmailStatus = status.find(o => o.id == data.org_email_status);
+  const findOrgEmailStatus = Constant.verify_status.find(
+    o => o.id == data.org_email_status
+  );
 
   /**
    * Điều hiện hiển thị text Gửi lại link xác thực
@@ -139,7 +140,6 @@ const Level3 = ({
         errorMessageUpload={errorMessageUpload}
         setErrorMessageUpload={setErrorMessageUpload}
         data={data}
-        status={status}
         handleReSendEmail={handleReSendEmail}
         onSetFileDeleted={onSetFileDeleted}
         deleteMediasById={deleteMediasById}
