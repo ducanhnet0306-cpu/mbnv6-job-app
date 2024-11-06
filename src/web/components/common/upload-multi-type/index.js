@@ -1,7 +1,6 @@
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { uploadService } from '@/services';
-import { dataURItoBlob } from '@/utils/common';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'react-toastify';
@@ -24,7 +23,7 @@ const UploadMultiType = forwardRef((props, ref) => {
       }
     } = useAppContext();
 
-    const maxSize = size * 1024 * 1024; // 10MB
+    const maxSize = size * 1024 * 1024;
     // Sử dụng state key để bắt buộc re-render lại component để chạy onDrop
     // https://github.com/Shopify/polaris/issues/425
     const [key, setKey] = useState(0);
@@ -37,30 +36,21 @@ const UploadMultiType = forwardRef((props, ref) => {
 
       // Xử lý từng file một cách tuần tự
       for (const file of acceptedFile) {
-        try {
-          const reader = new FileReader();
-          reader.onload = () => {
-            setFiles(prev => {
-              return [
-                ...prev,
-                {
-                  file: reader.result,
-                  url: '',
-                  status: Constant.upload.image.status.waiting,
-                  title: file.name
-                }
-              ];
-            });
-            setKey(prev => prev + 1);
-            setError('');
-          };
-
-          reader.readAsDataURL(file);
-        } catch (error) {
-          console.error(`Error reading file ${file.name}:`, error);
-          setError(`Lỗi khi đọc file ${file.name}`);
-        }
+        setFiles(prev => {
+          return [
+            ...prev,
+            {
+              file: file,
+              url: '',
+              status: Constant.upload.image.status.waiting,
+              title: file.name
+            }
+          ];
+        });
+        setKey(prev => prev + 1);
+        setError('');
       }
+
       // Xử lý rejected files
       if (rejectedFiles.length > 0) {
         rejectedFiles.forEach(file => {
@@ -99,6 +89,8 @@ const UploadMultiType = forwardRef((props, ref) => {
       const notUploadIndex = [];
       const notUploadFiles = [];
 
+      // Xử lý lấy chỉ lấy index của những file chưa upload
+      // Sử dụng index này để chạy api mediasRequest
       files.forEach((f, index) => {
         if (f.status === Constant.upload.image.status.waiting) {
           notUploadIndex.push(index);
@@ -106,32 +98,23 @@ const UploadMultiType = forwardRef((props, ref) => {
         }
       });
 
-      const hasFileNotUpload = files.some(
-        f => f.status === Constant.upload.image.status.waiting
-      );
-      if (hasFileNotUpload) {
+      if (notUploadFiles.length > 0) {
         notUploadFiles.forEach(file => {
-          if (file.status == Constant.upload.image.status.waiting) {
-            const ext = file.title.split('.').pop();
-            exts.push(ext);
-          }
+          const ext = file.title.split('.').pop();
+          exts.push(ext);
         });
 
         const respMedias = await uploadService.mediasRequest({ exts: exts });
         if (respMedias.success) {
           notUploadFiles.forEach(async (value, index) => {
-            if (value.status == Constant.upload.image.status.waiting) {
-              const imgBlob = dataURItoBlob(value.file);
-              await uploadAWS(
-                imgBlob,
-                index,
-                files,
-                respMedias.data.items,
-                notUploadIndex
-              );
-            }
+            await uploadAWS(
+              value.file,
+              index,
+              files,
+              respMedias.data.items,
+              notUploadIndex
+            );
           });
-          setFiles(files);
         } else {
           toast.error('Lỗi upload file');
         }
@@ -145,6 +128,7 @@ const UploadMultiType = forwardRef((props, ref) => {
       mediasItems,
       notUploadIndex
     ) => {
+      // Index thực của tất cả file
       const originIndex = notUploadIndex[index];
       if (fileImage) {
         updateFileStatus(originIndex, Constant.upload.image.status.start);
