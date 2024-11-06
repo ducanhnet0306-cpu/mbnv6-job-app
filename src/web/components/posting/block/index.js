@@ -8,6 +8,7 @@ import React, {
   Fragment,
   useCallback,
   useEffect,
+  useMemo,
   useReducer,
   useState
 } from 'react';
@@ -17,10 +18,10 @@ import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
 import ModalPreview from './modal-preview';
-import { useAppContext } from '@/context';
-import { postingServices } from '@/services/posting-service';
 import { toast } from 'react-toastify';
+import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
+import { postingServices } from '@/services/posting-service';
 
 const BlockPosting = props => {
   const {
@@ -44,6 +45,14 @@ const BlockPosting = props => {
     dispatch
   } = useAppContext();
 
+  const haveDataConfig = useMemo(
+    () => Object.keys(config).length > 0,
+    [config]
+  );
+
+  // Danh sách input
+  const listRender = useMemo(() => config.groups ?? [], [config?.groups]);
+
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [files, setFiles] = useState(record[Constant.posting.images] ?? []);
@@ -53,7 +62,6 @@ const BlockPosting = props => {
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
 
-  const haveDataConfig = Object.keys(config).length > 0;
   const router = useRouter();
   const {
     register,
@@ -67,7 +75,7 @@ const BlockPosting = props => {
   useEffect(() => {
     reset();
     setShowRequiredUpload(false);
-  }, [config]);
+  }, [config, reset]);
 
   const [dataListAPI, setDataListAPI] = useReducer(
     (state, newState) => ({ ...state, ...newState }),
@@ -84,40 +92,36 @@ const BlockPosting = props => {
       delete temp['images'];
     }
     setRecord(temp);
-  }, [finalFiles]);
+  }, [finalFiles, setRecord]);
 
   useEffect(() => {
     if (isDirty && actionSaveLocalStore) {
       actionSaveLocalStore();
     }
-  }, [isDirty]);
+  }, [isDirty, actionSaveLocalStore]);
 
   useEffect(() => {
     if (haveDataConfig) {
-      let filterData = [];
-      config.groups.forEach(item => {
-        item.fields.forEach(id => {
-          filterData.push(config.items[id].name);
-        });
-      });
+      const filterData = config.groups.flatMap(item =>
+        item.fields.map(id => config.items[id].name)
+      );
       setFilterArr(filterData);
     } else {
       setFiles([]);
     }
-  }, [haveDataConfig]);
+  }, [haveDataConfig, config]);
 
   useEffect(() => {
-    if (
-      files.length > 0 &&
-      !compareArr(files, finalFiles) &&
-      files.every(item => item.status == Constant.upload.image.status.success)
-    ) {
+    const allFilesSuccess = files?.every(
+      item => item.status == Constant.upload.image.status.success
+    );
+    if (files.length > 0 && !compareArr(files, finalFiles) && allFilesSuccess) {
       setFinalFiles(files);
     }
     if (files.length > 0 && showRequiredUpload) {
       setShowRequiredUpload(false);
     }
-  }, [files]);
+  }, [files, setFinalFiles, showRequiredUpload]);
 
   const onSubmit = async () => {
     if (haveDataConfig) {
@@ -133,27 +137,30 @@ const BlockPosting = props => {
     }
   };
 
-  const onError = async errors => {
-    let mediaItem = Object.keys(config.items).find(
-      ele => config.items[ele].name == Constant.posting.images
-    );
-    if (config.items[mediaItem].is_required && files.length == 0) {
-      setShowRequiredUpload(true);
-    }
-    let data = filterArr.filter(name =>
-      Object.keys(errors).find(errorName => name == errorName)
-    );
-    if (haveDataConfig) {
-      let item = data[0];
-      setErrorItem(item);
-    }
-  };
+  const onError = useCallback(
+    errors => {
+      let mediaItem = Object.keys(config.items).find(
+        ele => config.items[ele].name == Constant.posting.images
+      );
+
+      if (config.items[mediaItem].is_required && files.length == 0) {
+        setShowRequiredUpload(true);
+      }
+
+      let data = filterArr.filter(name =>
+        Object.keys(errors).find(errorName => name == errorName)
+      );
+      if (haveDataConfig) {
+        let item = data[0];
+        setErrorItem(item);
+      }
+    },
+    [config?.items, files, filterArr, haveDataConfig]
+  );
 
   const checkConfig = async () => {
     setSubmitType('submit');
   };
-
-  const listRender = config.groups ?? [];
 
   /**
    *  Kiểm tra Loại tin đăng: nếu là Doanh nghiệp thuộc Việc tìm người
