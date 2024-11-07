@@ -351,7 +351,10 @@ const popularSearchs = [
     name: 'Hành chính nhân sự tại Hà Nội',
     url: 'https://vieclam.net/tim-viec-lam-nhan-vien-van-phong-hanh-chinh-nhan-su-tai-ha-noi'
   },
-  { name: 'Kỹ sư xây dựng tại Hà Nội', url: '' },
+  {
+    name: 'Kỹ sư xây dựng tại Hà Nội',
+    url: 'https://vieclam.net/tim-viec-lam-ky-su-xay-dung-co-khi-tai-ha-noi'
+  },
   {
     name: 'Việc làm Đông Anh',
     url: 'https://vieclam.net/tim-viec-lam-tai-huyen-dong-anh-ha-noi'
@@ -679,7 +682,7 @@ const popularSearchs = [
   }
 ];
 
-export const getPopularSearchs = (limit = 5) => {
+export const getPopularSearches = (limit = 5) => {
   const generateds = [];
   const max = popularSearchs.length;
   for (let index = 0; index < limit; index++) {

@@ -43,7 +43,6 @@ export const ModalDialog = styled.div`
   transform: translate(-50%, -50%);
   max-width: ${props => props.width};
   width: 100%;
-  margin: 25px auto;
   display: flex;
   pointer-events: none;
   height: calc(100% - 50px);
@@ -88,9 +87,13 @@ export const ModalDialog = styled.div`
     }
 
     &.dialog-sub-modal {
-      margin: 50px auto 0;
+      margin-top: 50px;
       height: calc(100% - 50px);
       max-width: 100%;
+
+      top: 0;
+      left: 0;
+      transform: none;
 
       > .modal-content {
         border-bottom-left-radius: 0;
