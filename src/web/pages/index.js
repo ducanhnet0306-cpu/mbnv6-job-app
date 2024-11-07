@@ -107,7 +107,7 @@ const Home = props => {
 
       <SpecialJob
         title="Việc làm nổi bật"
-        data={specialJobs?.items || []}
+        items={specialJobs?.items || []}
         categoryConfig={categoryConfig}
         jobConfig={jobConfig}
         trackingIds={trackingIds}
