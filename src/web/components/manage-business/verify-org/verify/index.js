@@ -111,6 +111,11 @@ const VerifyComponent = ({
       return false;
     }
   };
+
+  const isDisabledWhenFileLoading = files.some(
+    f => f.status !== Constant.upload.image.status.success
+  );
+
   return (
     <VerifyComponentWrapper>
       <VerifyComponentLevel>
@@ -160,7 +165,6 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
-          status={Constant.verify_status}
           files={files}
           setFiles={setFiles}
           personalEmail={personalEmail}
@@ -168,6 +172,7 @@ const VerifyComponent = ({
           handleReSendEmail={handleReSendEmail}
           onSetFileDeleted={onSetFileDeleted}
           deleteMediasById={deleteMediasById}
+          isDisabledWhenFileLoading={isDisabledWhenFileLoading}
         />
       ) : (
         <Level3
@@ -180,7 +185,6 @@ const VerifyComponent = ({
           setErrorMessageUpload={setErrorMessageUpload}
           data={data}
           loading={loading}
-          status={Constant.verify_status}
           files={files}
           setFiles={setFiles}
           personalEmail={personalEmail}
@@ -191,6 +195,7 @@ const VerifyComponent = ({
           getDisabledFromOrgEmailStatus={getDisabledFromOrgEmailStatus}
           onSetFileDeleted={onSetFileDeleted}
           deleteMediasById={deleteMediasById}
+          isDisabledWhenFileLoading={isDisabledWhenFileLoading}
         />
       )}
     </VerifyComponentWrapper>

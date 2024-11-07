@@ -22,7 +22,12 @@ const SliderCustom = ({
     if (index + slidesToShow >= slideCount && hasMore) {
       appendData();
     } else {
-      sliderRef.current.slickNext();
+      // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
+      if (index + slidesToShow >= slideCount && !hasMore) {
+        sliderRef.current.slickGoTo(0);
+      } else {
+        sliderRef.current.slickNext();
+      }
     }
   };
 
@@ -81,11 +86,7 @@ const SliderCustom = ({
         {children}
       </Slider>
       {total > slidesToShow && (
-        <ArrowLRight
-          disable={!hasMore && index + slidesToShow >= data.length}
-          onClick={next}
-          className="pc-only"
-        />
+        <ArrowLRight onClick={next} className="pc-only" />
       )}
     </SliderContainer>
   );
