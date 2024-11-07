@@ -17,7 +17,6 @@ import SlickStyle from '@/styles/slick';
 import Banner from '@/components/home/banner';
 import SpecialJob from '@/components/home/special-job';
 import LatestJob from '@/components/home/latest-job';
-import PotentialCandidate from '@/components/home/potential-candidate';
 import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
@@ -31,6 +30,7 @@ import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJobV2 from '@/components/home/quick-job-v2';
 import Recruiter from '@/components/home/recruiter';
+import { getPopularSearches } from '@/components/home/search/data';
 
 const trackingIds = [];
 
@@ -40,19 +40,15 @@ const Home = props => {
     banners,
     specialJobs,
     latestJobs,
-    potentialCandidates,
     citiesConfig,
     jobConfig,
     categoryConfig,
     seo,
-    organizations
+    organizations,
+    popularSearches
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -87,9 +83,8 @@ const Home = props => {
       <SlickStyle />
 
       <HomeSearch
-        cover="/images/bg-search-desktop.png"
-        coverMobile="/images/bg-search-mobile.png"
         citiesConfig={citiesConfig}
+        popularSearches={popularSearches}
       />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
@@ -140,16 +135,6 @@ const Home = props => {
       <Category />
 
       <SplitLine heightMobile={16} heightDesktop={32} />
-
-      {/* <PotentialCandidate
-        title="Ứng viên tiềm năng"
-        items={potentialCandidates?.items || []}
-        total={potentialCandidates?.total}
-        citiesConfig={citiesConfig}
-        jobConfig={jobConfig}
-      /> */}
-
-      {/* <SplitLine heightMobile={16} heightDesktop={32} /> */}
 
       <SEO data={seo} />
     </>
@@ -212,13 +197,14 @@ Home.getInitialProps = async () => {
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
 
+  const popularSearches = getPopularSearches();
+
   const [
     commonConfig,
     filterValues,
     banners,
     specialJobs,
     latestJobs,
-    potentialCandidates,
     jobConfig,
     seo,
     organizations
@@ -228,7 +214,6 @@ Home.getInitialProps = async () => {
     bannerTask,
     specialJobTask,
     latestJobTask,
-    potentialCandidateTask,
     jobConfigTask,
     seoTask,
     organizationsTask
@@ -248,9 +233,9 @@ Home.getInitialProps = async () => {
     banners,
     specialJobs,
     latestJobs,
-    potentialCandidates,
     seo,
-    organizations
+    organizations,
+    popularSearches
   };
 };
 
