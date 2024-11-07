@@ -226,6 +226,25 @@ Detail.getInitialProps = async ({ res, query }) => {
   const resp = await classifiedServices.getDetail({ id: classified_id });
   if (resp.success) {
     const detail = resp.data;
+
+    // Nếu url từ browser khác detail.url -> redirect đến detail.url.
+    const queryUrl = `/${query.cat}/${query.id}`;
+    if (queryUrl !== detail.url) {
+      if (res) {
+        redirect(res, 301, detail.url);
+        res.end();
+      } else {
+        window.location.pathname = detail.url;
+
+        // Trong thời gian chờ load page (redirectUrl), để tránh render component page hiện tại ([id].js)
+        // cần await 1 Promise "never-resolving".
+        // https://maxschmitt.me/posts/next-js-redirects.
+        await new Promise(resolve => {});
+
+        return { notFound: true };
+      }
+    }
+
     let similar = {};
     const similarParams = getClassifiedProperties(detail, []);
     const similarResp = await classifiedServices.getSimilars({
@@ -276,6 +295,9 @@ Detail.getInitialProps = async ({ res, query }) => {
     res.end();
   } else {
     window.location.replace(redirectUrl);
+
+    await new Promise(resolve => {});
+
     return { notFound: true };
   }
 };
