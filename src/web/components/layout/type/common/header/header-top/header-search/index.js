@@ -6,7 +6,7 @@ import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
 import { useRouter } from 'next/router';
-import { getPopularSearchs } from '@/components/home/search/data';
+import { getPopularSearches } from '@/components/home/search/data';
 import { Resources } from '@/resources';
 
 const limit = 5;
@@ -53,7 +53,7 @@ const HeaderSearch = ({ config, filterValues }) => {
   }, [filterValues]);
 
   useEffect(() => {
-    const popular = getPopularSearchs(limitForPopular);
+    const popular = getPopularSearches(limitForPopular);
     setPopularSearch(popular);
   }, [isMobile]);
 

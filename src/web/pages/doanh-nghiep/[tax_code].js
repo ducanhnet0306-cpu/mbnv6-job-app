@@ -36,7 +36,6 @@ const Organization = ({ categoryConfig, detail, jobs, jobConfig }) => {
       <OrganizationDetail
         data={detail}
         jobs={jobs}
-        totalJobs={jobs.total}
         categoryConfig={categoryConfig}
         jobConfig={jobConfig}
         onBack={onBack}
@@ -78,7 +77,7 @@ Organization.getInitialProps = async ({ query }) => {
   });
   const getClassifiedsRecruiting = getApiResp(
     classifiedServices.getClassifiedsRecruiting,
-    { org_id: query.org_id, limit: 3, offset: 0 }
+    { org_id: query.org_id, limit: 10, offset: 0 }
   );
   const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
 
