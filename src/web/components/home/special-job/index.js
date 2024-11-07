@@ -19,7 +19,8 @@ const limitPC = 6;
 const maxPage = 8;
 
 const SpecialJob = ({
-  data = { items: [], total: 0 },
+  items = [],
+  total = 0,
   title,
   categoryConfig = {},
   jobConfig = {},
@@ -33,8 +34,8 @@ const SpecialJob = ({
 
   const [loading, setLoading] = useState(false);
   const [specialJobItems, setSpecialJobItems] = useState(() => {
-    if (data?.items?.length > 0) {
-      return data.items.map((item, index) => ({
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
         ...item,
         pcOnly: index >= limitMobile
       }));
@@ -98,7 +99,7 @@ const SpecialJob = ({
                 </SpecialJobList>
 
                 <PaginationDot
-                  total={data?.total || 0}
+                  total={total}
                   limit={isMobile ? limitMobile : limitPC}
                   onPageChange={onPageChange}
                   loading={loading}

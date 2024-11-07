@@ -208,6 +208,7 @@ export const LevelContentItem = styled.div`
       font-size: 12px;
       line-height: 18px;
       color: #bf1d28;
+      white-space: pre-wrap;
     }
 
     .re-send {
@@ -247,7 +248,6 @@ export const LevelComponent = ({
   errorMessageUpload,
   setErrorMessageUpload,
   data = {},
-  status,
   handleReSendEmail,
   onSetFileDeleted,
   deleteMediasById
@@ -275,9 +275,13 @@ export const LevelComponent = ({
     setEmailData(null);
   };
 
-  const findLicenseStatus = status.find(a => a.id == data.license_status);
+  const findLicenseStatus = Constant.verify_status.find(
+    a => a.id == data.license_status
+  );
 
-  const personalEmailStatus = status.find(e => e.id == data.email_status);
+  const personalEmailStatus = Constant.verify_status.find(
+    e => e.id == data.email_status
+  );
 
   // Xử lý so sánh files hiện tại và files được api trả về
   // Nếu return true thì sẽ hiện status
@@ -375,7 +379,7 @@ export const LevelComponent = ({
           )}
 
           <span className="note">
-            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 5mb
+            Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 4mb
           </span>
         </div>
       </LevelContentItem>
