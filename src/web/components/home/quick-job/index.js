@@ -27,7 +27,7 @@ const QuickJob = ({ title, quickJobs = [] }) => {
 
     if (items.length > 0) {
       // PC hiện 6, mobile hiện 5 items => Xử lí thêm thuộc tính để mobile ẩn item cuối danh sách, k tính item "Tất cả".
-      items[items.length - 1].pc_only = true;
+      items[items.length - 1].pcOnly = true;
     }
 
     if (quickJobs.length > items.length) {

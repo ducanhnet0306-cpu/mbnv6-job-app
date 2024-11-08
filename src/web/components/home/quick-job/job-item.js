@@ -148,7 +148,7 @@ export const QuickJobItem = ({ item, setOpenJobs }) => {
       {item.id !== 0 ? (
         <JobItemWrapper
           href={item.url}
-          className={item.pc_only ? 'pc-only' : ''}
+          className={item.pcOnly ? 'pc-only' : ''}
         >
           <BackgroundImage
             position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
