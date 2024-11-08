@@ -8,9 +8,6 @@ export const ContainerBusiness = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  ${device.up.lg`
-    min-width: var(--employer-container-width);
-  `}
 
   ${device.down.lg`
     gap: 1px;

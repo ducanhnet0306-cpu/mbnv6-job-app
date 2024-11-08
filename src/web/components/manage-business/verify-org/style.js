@@ -24,10 +24,6 @@ export const VerifyOrgWrapper = styled.div`
   display: flex;
   gap: 16px;
   flex-direction: column;
-
-  ${device.up.lg`
-    min-width: var(--employer-container-width);
-  `}
 `;
 
 export const InfoWrapper = styled(FlexGap16)`
