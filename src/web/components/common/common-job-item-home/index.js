@@ -2,7 +2,6 @@ import Link from 'next/link';
 import {
   Content,
   CoverWrapper,
-  DesktopWrapper,
   ExtraItem,
   FavoriteIconWrapper,
   JobCardHomeWrapper,
@@ -65,7 +64,7 @@ const CommonJobItemHome = ({
       isUrgent={isUrgent}
       ref={ref}
     >
-      <DesktopWrapper>
+      <>
         {isUrgent && (
           <TitleUrgent>
             <img src="/icons/urgent.svg" alt="" />
@@ -101,7 +100,7 @@ const CommonJobItemHome = ({
           </JobHomeOverview>
           <RenderExtend item={item} />
         </Content>
-      </DesktopWrapper>
+      </>
     </JobCardHomeWrapper>
   );
 };
