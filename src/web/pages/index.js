@@ -89,7 +89,10 @@ const Home = props => {
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
-      <QuickJob title="Tìm việc nhanh theo ngành nghề" quickJobs={quickJobs} />
+      <QuickJob
+        title="Tìm việc nhanh theo ngành nghề"
+        quickJobs={quickJobs || []}
+      />
 
       <Recruiter
         title="Doanh nghiệp nổi bật"
