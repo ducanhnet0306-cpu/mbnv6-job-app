@@ -166,11 +166,10 @@ const CandidatesListing = props => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
-      setLoading(false);
     } else {
       toast.error(resp.error?.message);
-      setLoading(false);
     }
+    setLoading(false);
 
     if (fetchWhenMount) {
       router.replace(
@@ -254,9 +253,10 @@ const CandidatesListing = props => {
           similars.push(...resp.data.similars);
         }
         total = resp.data.total;
-        setLoading(false);
       }
     }
+
+    setLoading(false);
 
     router.push(
       {

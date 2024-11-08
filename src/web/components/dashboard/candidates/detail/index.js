@@ -118,11 +118,10 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
       }
       setCandidateDetail(result);
       setStatusId(result.status_id);
-      setLoading(false);
     } else {
       toast.error(resp.error?.message);
-      setLoading(false);
     }
+    setLoading(false);
   };
 
   const trackingViewCandidate = detail => {

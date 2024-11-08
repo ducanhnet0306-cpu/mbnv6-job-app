@@ -185,11 +185,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
     if (resp.success && resp.data?.length > 0) {
       setDetail(resp.data[0]);
-      setLoadingDetail(false);
     } else {
       toast.error('Không tìm thấy tin đăng');
-      setLoadingDetail(false);
     }
+    setLoadingDetail(false);
   };
 
   const getDetailClassifiedsTracking = async id => {

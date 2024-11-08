@@ -163,10 +163,8 @@ const ManageListingClassified = ({ filters }) => {
 
     if (resp.success) {
       setClassifieds(resp.data);
-      setLoading(false);
-    } else {
-      setLoading(false);
     }
+    setLoading(false);
   };
 
   const fetchAfterAction = () => {

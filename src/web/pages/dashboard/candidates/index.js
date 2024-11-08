@@ -154,11 +154,11 @@ const Candidates = ({ citiesConfig }) => {
     if (resp.success) {
       setListRecruiter(resp.data.items);
       setPagination({ ...pagination, totalRows: resp.data.total });
-      setLoading(false);
     } else {
       toast.error(resp.error?.message);
-      setLoading(false);
     }
+
+    setLoading(false);
 
     if (fetchWhenMount) {
       router.replace(
