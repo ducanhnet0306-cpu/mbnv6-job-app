@@ -1,80 +1,165 @@
-import { FavoriteClassifiedIcon } from '@/components/common';
+import { device, size } from '@/styles/break-points';
 import { getCoverBackgroundColor } from '@/utils/common';
-import { useState } from 'react';
 import styled from 'styled-components';
 
 const ItemWrapper = styled.div`
-  position: relative;
-  background-color: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  height: 375px;
-  box-shadow: 0px 4px 8px 0px #00000029;
+  ${device.down.lg`
+    position: relative;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 375px;
+    box-shadow: 0px 4px 8px 0px #00000029;
+  `}
+
+  ${device.up.lg`
+    position: relative;
+    background-color: #fff;
+    border-radius: 4px;
+    border: solid 1px var(--gray30);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 146px;
+  `}
 `;
 
 const SpecialBadge = styled.div`
-  position: absolute;
-  left: 0;
-  bottom: 12px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px 12px;
-  width: 92px;
-  height: 22px;
-  background-image: url('/images/listing-special-bg-mobile.png');
-  background-repeat: no-repeat;
+  ${device.down.lg`
+    position: absolute;
+    left: 0;
+    bottom: 12px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 12px;
+    width: 92px;
+    height: 22px;
+    background-image: url('/images/listing-special-bg-mobile.png');
+    background-repeat: no-repeat;
 
-  span {
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 14px;
-    color: #fff;
-  }
+    span {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 14px;
+      color: #fff;
+    }
+  `}
+
+  ${device.up.lg`
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 2px;
+    padding-right: 2px;
+    width: 75px;
+    height: 22px;
+    background-image: url('/images/listing-special-bg.png');
+    background-repeat: no-repeat;
+
+    span {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 14px;
+      color: #fff;
+      white-space: nowrap;
+    }
+  `}
 `;
 
 const CoverContainer = styled.div`
-  width: 100%;
-  height: 184px;
-  flex: none;
-
-  img {
+  ${device.down.lg`
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+    height: 184px;
+    flex: none;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  `}
+
+  ${device.up.lg`
+    width: 259px;
+    height: 146px;
+    flex: none;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  `}
 `;
 
 const DefaultCoverWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-  padding: 16px;
-  background-color: ${props => props.bgColor};
-  color: #fff;
-  display: flex;
-  flex-direction: column;
+  @media (max-width: ${size.lg - 0.2}px) {
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    background-color: ${props => props.bgColor};
+    color: #fff;
+    display: flex;
+    flex-direction: column;
 
-  .job-types {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 24px;
+    .cover-job-types {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+
+    .cover-company {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+
+    .cover-salary {
+      margin-top: auto;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 30px;
+    }
   }
 
-  .company {
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
-  }
+  @media (min-width: ${size.lg}px) {
+    width: 100%;
+    height: 100%;
+    padding: 16px 12px;
+    background-color: ${props => props.bgColor};
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 
-  .salary {
-    margin-top: auto;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 30px;
+    .cover-job-types {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .cover-company {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 15px;
+    }
+
+    .cover-salary {
+      margin-top: auto;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
   }
 `;
 
@@ -87,105 +172,233 @@ const DefaultCover = ({ item, jobConfig, bgColor }) => {
 
   return (
     <DefaultCoverWrapper bgColor={bgColor}>
-      <span className="job-types">{getJobNames(item.job_types)}</span>
+      <span className="cover-job-types">{getJobNames(item.job_types)}</span>
       {item.company_name && (
-        <span className="company">{item.company_name}</span>
+        <span className="cover-company">{item.company_name}</span>
       )}
-      <span className="salary">{item.price_display}</span>
+      <span className="cover-salary">{item.price_display}</span>
     </DefaultCoverWrapper>
   );
 };
 
 const Description = styled.div`
-  display: flex;
-  gap: 8px;
-  flex-direction: column;
-  padding: 0 12px;
+  ${device.down.lg`
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+    padding: 0 12px;
+  `}
+
+  ${device.up.lg`
+    padding-right: 12px;
+    max-width: 442px;
+    width: 100%;
+    flex: none;
+  `}
 `;
 
 const Company = styled.div`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-family: system-ui;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  color: #212325;
-  height: 36px;
+  ${device.down.lg`
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: system-ui;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #212325;
+    height: 36px;
 
-  img {
-    border: solid 1px #ecedef;
-    border-radius: 50%;
-  }
+    img {
+      border: solid 1px #ecedef;
+      border-radius: 50%;
+    }
 
-  span {
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 332px;
-    text-overflow: ellipsis;
-  }
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 332px;
+      text-overflow: ellipsis;
+    }
+  `}
+
+  ${device.up.lg`
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: system-ui;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #212325;
+    height: 32px;
+
+    img {
+      border: solid 1px #ecedef;
+      border-radius: 50%;
+    }
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 332px;
+      text-overflow: ellipsis;
+    }
+  `}
+`;
+
+const TitleWrapper = styled.div`
+  ${device.up.lg`
+    margin-top: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  `}
 `;
 
 const Title = styled.h2`
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-  color: #000;
+  @media (max-width: ${size.lg - 0.2}px) {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #000;
 
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 
-  &::after {
-    position: absolute;
-    z-index: 10;
-    content: '';
-    inset: -1px;
+    &::after {
+      position: absolute;
+      z-index: 10;
+      content: '';
+      inset: -1px;
+    }
+  }
+
+  @media (min-width: ${size.lg}px) {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #000;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    position: relative;
+    z-index: 15;
   }
 `;
 
 const Salary = styled.span`
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
+  ${device.down.lg`
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
 
-  color: #bf1d28;
+    color: #bf1d28;
+  `}
+
+  ${device.up.lg`
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 23px;
+    color: #bf1d28;
+
+    white-space: nowrap;
+    max-width: 125px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  `}
 `;
 
 const ExtraWrapper = styled.div`
-  display: flex;
-  gap: 16px;
+  ${device.down.lg`
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+  `}
+
+  ${device.up.lg`
+    margin-top: 12px;
+    display: flex;
+    flex-direction: row-reverse;
+    position: relative;
+    justify-content: space-between;
+  `}
+`;
+
+const LocationAndTimeWrapper = styled.div`
+  ${device.down.lg`
+    display: flex;
+    gap: 16px;
+  `}
+
+  ${device.up.lg`
+    display: flex;
+    gap: 24px;
+  `}
 `;
 
 const LocationAndTimeItem = styled.div`
-  display: flex;
-  gap: 2px;
-  align-items: center;
-  max-width: 30%;
-
-  &.location {
+  ${device.down.lg`
+    display: flex;
+    gap: 2px;
+    align-items: center;
     max-width: 50%;
-  }
 
-  .title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    picture {
+      width: 16px;
+      height: 16px;
+    }
 
-    font-size: 13px;
-    line-height: 20px;
-    font-weight: 400;
-    color: var(--gray70);
-  }
+    .text-wrapper {
+      max-width: calc(100% - 16px);
+    }
+
+    .title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--gray70);
+    }
+
+    .label {
+      display: none;
+    }
+  `}
+
+  ${device.up.lg`
+    display: flex;
+    gap: 4px;
+
+    .label {
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 400;
+      color: #b1b3b5;
+    }
+
+    .title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 150px;
+
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--gray70);
+    }
+  `}
 `;
 
-const FavoriteIconWrapper = styled.div`
-  position: relative;
-  z-index: 20;
-  margin-left: auto;
-`;
-
+/** Vì render theo `isMobile` (client-side) nên SSR luôn render Component này.
+ * Do đó cần khởi tạo css cho phiên bản desktop (sử dụng media min-width lg) tránh layout-shift trên desktop.
+ */
 export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
   return (
     <ItemWrapper>
@@ -225,24 +438,44 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
           )}
         </Company>
 
-        <Title onClick={() => onClick(item)}>{item.title}</Title>
-
-        <Salary>{item.price_display}</Salary>
+        <TitleWrapper>
+          <Title onClick={() => onClick(item)}>{item.title}</Title>
+        </TitleWrapper>
 
         <ExtraWrapper>
-          <LocationAndTimeItem className="location">
-            <img src="/icons/location.svg" width={16} height={16} alt="" />
-            <div className="title">{item.location}</div>
-          </LocationAndTimeItem>
+          <Salary>{item.price_display}</Salary>
 
-          <LocationAndTimeItem>
-            <img src="/icons/clock.svg" width={16} height={16} alt="" />{' '}
-            <div className="title">{item.publish_display}</div>
-          </LocationAndTimeItem>
+          <LocationAndTimeWrapper>
+            <LocationAndTimeItem className="location">
+              <picture>
+                <source
+                  media={`(max-width: ${size.lg - 0.2}px)`}
+                  srcSet="/icons/location.svg"
+                />
+                <img src="/icons/location-gray.svg" alt="" />
+              </picture>
 
-          <FavoriteIconWrapper>
-            <FavoriteClassifiedIcon id={item.id} />
-          </FavoriteIconWrapper>
+              <div className="text-wrapper">
+                <div className="label">Địa điểm làm việc</div>
+                <div className="title">{item.location}</div>
+              </div>
+            </LocationAndTimeItem>
+
+            <LocationAndTimeItem>
+              <picture>
+                <source
+                  media={`(max-width: ${size.lg - 0.2}px)`}
+                  srcSet="/icons/clock.svg"
+                />
+                <img src="/icons/clock-gray.svg" alt="" />
+              </picture>
+
+              <div className="text-wrapper">
+                <div className="label">Ngày đăng tin</div>
+                <div className="title">{item.publish_display}</div>
+              </div>
+            </LocationAndTimeItem>
+          </LocationAndTimeWrapper>
         </ExtraWrapper>
       </Description>
     </ItemWrapper>
