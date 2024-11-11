@@ -35,18 +35,23 @@ const ListingLinkV2 = ({ items = [] }) => {
     setListFind(listFinding);
   };
 
-  const topItems = useMemo(
-    () => [
-      ...items.slice(0, 5),
-      {
-        id: 0,
-        name: 'Tất cả ngành nghề',
-        icon_pos: { x: '74', y: '2986' },
-        url: ''
+  const topItems = useMemo(() => {
+    const results = [];
+    if (items?.length > 0) {
+      results.push(...items.slice(0, 5));
+
+      if (items.length > results.length) {
+        results.push({
+          id: 0,
+          name: 'Tất cả ngành nghề',
+          icon_pos: { x: '74', y: '2986' },
+          url: ''
+        });
       }
-    ],
-    [items]
-  );
+    }
+
+    return results;
+  }, [items]);
 
   return (
     <Container>
