@@ -11,7 +11,7 @@ import CommonJobItemHome from '../common/common-job-item-home';
 
 const OFFSET = 4;
 const SimilarPost = ({ items = [], categoryConfig }) => {
-  const [similars, setSimilars] = useState([]);
+  const [similars, setSimilars] = useState(items.slice(0, OFFSET));
   const [page, setPage] = useState(1);
   const [totalPage, setTotalPage] = useState(0);
 
