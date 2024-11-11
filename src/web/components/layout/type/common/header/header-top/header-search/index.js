@@ -158,18 +158,10 @@ const HeaderSearch = ({ config, filterValues }) => {
             </>
           )}
         </SearchInput>
-        {!isMobile && (
-          <SearchButton onClick={selectFindingItem}>
-            <span>Tìm việc</span>
-            <img
-              src="/icons/search-white.svg"
-              className="mobile-search-icon"
-              width="20px"
-              height="20px"
-              alt="search"
-            />
-          </SearchButton>
-        )}
+
+        <SearchButton onClick={selectFindingItem}>
+          <span>Tìm việc</span>
+        </SearchButton>
       </SearchInner>
 
       {isMobile && (
