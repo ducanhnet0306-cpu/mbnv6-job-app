@@ -32,15 +32,22 @@ export const WrapperDot = styled.div`
     `}
 `;
 
-export const ShapeCircle = styled.div`
+export const ArrowButton = styled.button.attrs({ type: 'button' })`
   width: 24px;
   height: 24px;
-  border: 1px solid rgba(8, 74, 185, 1);
+  border: 1px solid var(--default);
   border-radius: 50%;
-  cursor: pointer;
+  background-color: #dbeeff;
+
+  ${props =>
+    props.disabled &&
+    css`
+      cursor: not-allowed;
+      border-color: ${disableBorder};
+    `}
 `;
 
-export const ShapeCircleItem = styled.div`
+export const ShapeCircleItem = styled.button.attrs({ type: 'button' })`
   width: 16px;
   height: 16px;
   border: 1px solid ${borderBgDot};
@@ -49,7 +56,8 @@ export const ShapeCircleItem = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  background-color: #fff;
+
   .active {
     position: absolute;
     width: 12px;
@@ -58,51 +66,31 @@ export const ShapeCircleItem = styled.div`
     border-radius: 50%;
     background-color: ${borderBgDot};
   }
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-    `}
+
+  &:disabled {
+    cursor: not-allowed;
+    border-color: ${disableBorder};
+
+    .active {
+      background-color: ${disableBorder};
+    }
+  }
 `;
 
 const IconLeft = props =>
   `${Resources.icon.staticUrl}/icons/${
-    props.disable ? 'arrow-left-dot-disable' : 'arrow-left-dot'
+    props.disabled ? 'arrow-left-dot-disable' : 'arrow-left-dot'
   }.svg`;
 
-export const ArrowLeft = styled(ShapeCircle)`
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url(${props => IconLeft(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-      border: 1px solid ${disableBorder};
-    `}
+export const ArrowLeft = styled(ArrowButton)`
+  background: url(${props => IconLeft(props)}) center no-repeat;
 `;
 
 const IconRight = props =>
   `${Resources.icon.staticUrl}/icons/${
-    props.disable ? 'arrow-right-dot-disable' : 'arrow-right-dot'
+    props.disabled ? 'arrow-right-dot-disable' : 'arrow-right-dot'
   }.svg`;
 
-export const ArrowLRight = styled(ShapeCircle)`
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url(${props => IconRight(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-      border: 1px solid ${disableBorder};
-    `}
+export const ArrowLRight = styled(ArrowButton)`
+  background: url(${props => IconRight(props)}) center no-repeat;
 `;

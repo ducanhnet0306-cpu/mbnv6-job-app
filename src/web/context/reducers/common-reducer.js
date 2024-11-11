@@ -4,7 +4,7 @@ export const commonInitialState = {
   isMobile: true
 };
 
-function commmonReducer(state = commonInitialState, action) {
+function commonReducer(state = commonInitialState, action) {
   const payload = action.payload;
   if (!payload) return state;
 
@@ -22,4 +22,4 @@ function commmonReducer(state = commonInitialState, action) {
   }
 }
 
-export default commmonReducer;
+export default commonReducer;

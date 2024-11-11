@@ -99,7 +99,7 @@ export const JobseekerCard = ({
             noneJobseekerContent={
               <>
                 <CardTitle>
-                  <h2 className="title">Hồ sơ của tôi</h2>
+                  <span className="title">Hồ sơ của tôi</span>
                   <span className="view-button" />
                 </CardTitle>
                 <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>

@@ -118,10 +118,16 @@ const JobCardWrapper = styled.div`
   box-shadow: 0px 1px 8px 0px #00000029;
   transition: all 0.25s ease-out;
 
+  &.up-lg-only {
+    ${device.down.lg`
+      display: none !important;
+  `};
+  }
+
   ${device.up.lg`
-      &:hover {
-        box-shadow: 0px 1px 8px 0px #262de629;
-      }
+    &:hover {
+      box-shadow: 0px 1px 8px 0px #262de629;
+    }
   `}
 
   ${device.down.lg`
@@ -392,6 +398,7 @@ export const SpecialJobItem = ({
     <JobCardWrapper
       ref={ref}
       onClick={() => onTrackingGA(item, Constant.ga.post_list_name.special)}
+      className={item.pcOnly ? 'up-lg-only' : ''}
     >
       <SpecialBadge>
         <span>Top Ads</span>
