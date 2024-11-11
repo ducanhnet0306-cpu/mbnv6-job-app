@@ -15,7 +15,6 @@ import ListingPosting from './post';
 import ListingQuickLink from './quicklink';
 import SEO from '../common/seo';
 import ListingTag from './tag';
-import ListingLink from './link';
 import Filter from './filter';
 import { classifiedServices, filterServices, getApiResp } from '@/services';
 import {
@@ -112,7 +111,6 @@ const ListingBase = props => {
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
   const [currentPage, setCurrentPage] = useState(1);
-  const [newQuickJobs, setNewQuickJobs] = useState([]);
 
   /* Record filter */
   const [filters, setFilters] = useState(() =>
@@ -207,22 +205,6 @@ const ListingBase = props => {
       });
     }
   }, [classifiedList]);
-
-  useEffect(() => {
-    if (currentFilterValues?.links) {
-      const getQuickJobs = currentFilterValues.links.slice(0, 5);
-
-      setNewQuickJobs([
-        ...getQuickJobs,
-        {
-          id: 0,
-          name: 'Tất cả ngành nghề',
-          icon_pos: { x: '74', y: '2986' },
-          url: ''
-        }
-      ]);
-    }
-  }, [currentFilterValues?.links]);
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList?.total > 0;
@@ -367,14 +349,7 @@ const ListingBase = props => {
           <ListingMain showDetail={!!detail}>
             {showTags && <ListingTag items={currentFilterValues.tags} />}
 
-            {/* {showLinks && <ListingLink items={currentFilterValues.links} />} */}
-
-            {showLinks && (
-              <ListingLinkV2
-                items={newQuickJobs}
-                quickJobs={currentFilterValues.links}
-              />
-            )}
+            {showLinks && <ListingLinkV2 items={currentFilterValues.links} />}
 
             {isMobile && (
               <div className="mobile-only">
