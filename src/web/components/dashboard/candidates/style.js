@@ -4,7 +4,6 @@ import { getCandidateStatus, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
 export const CandidatesWrapper = styled.div`
-  width: var(--employer-container-width);
   border-radius: 4px;
 
   ${device.down.lg`
