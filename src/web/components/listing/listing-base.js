@@ -115,7 +115,7 @@ const ListingBase = props => {
   const [newQuickJobs, setNewQuickJobs] = useState([]);
 
   /* Record filter */
-  const [filters, setFilters] = useState(
+  const [filters, setFilters] = useState(() =>
     convertObjectToObjectByID(filterValues?.filters)
   );
   const [currentFilterValues, setCurrentFilterValues] = useState(

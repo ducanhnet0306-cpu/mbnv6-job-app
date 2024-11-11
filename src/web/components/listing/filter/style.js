@@ -1,5 +1,5 @@
 import { Constant } from '@/resources';
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
 import { device } from '@/styles/break-points';
 import { styled } from 'styled-components';
 import { useAppContext } from '@/context';
@@ -195,18 +195,18 @@ export const FilterSub = props => {
   const { handleClick, item, resultsFilter, recordFilter, filterConfig } =
     props;
 
-  const [label, setLabel] = useState('');
-
-  useEffect(() => {
-    updateLabel(
-      resultsFilter?.filters,
-      item,
-      filterConfig,
-      recordFilter,
-      setLabel,
-      true
-    );
-  }, [resultsFilter, recordFilter]);
+  const label = useMemo(
+    () =>
+      updateLabel(
+        resultsFilter?.filters,
+        item,
+        filterConfig,
+        recordFilter,
+        null,
+        true
+      ),
+    [resultsFilter, recordFilter]
+  );
 
   return (
     <>
@@ -272,18 +272,18 @@ export const SelectedFilter = props => {
     filterConfig
   } = props;
 
-  const [label, setLabel] = useState('');
-
-  useEffect(() => {
-    updateLabel(
-      resultsFilter?.filters,
-      item,
-      filterConfig,
-      recordFilter,
-      setLabel,
-      true
-    );
-  }, [resultsFilter, recordFilter]);
+  const label = useMemo(
+    () =>
+      updateLabel(
+        resultsFilter?.filters,
+        item,
+        filterConfig,
+        recordFilter,
+        null,
+        true
+      ),
+    [resultsFilter, recordFilter]
+  );
 
   //** Functions */
   const deleteRecordFilter = () => {
