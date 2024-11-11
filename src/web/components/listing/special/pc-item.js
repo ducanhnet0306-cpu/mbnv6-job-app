@@ -608,12 +608,12 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             </Link>
           </Title>
 
-          <FavoriteIconWrapper
+          {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
           >
             <FavoriteClassifiedIcon id={item.id} />
-          </FavoriteIconWrapper>
+          </FavoriteIconWrapper> */}
         </TitleWrapper>
 
         <ExtraWrapper>
