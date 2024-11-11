@@ -14,11 +14,11 @@ import { numberWithDots } from '@/utils/common';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
 import CandidateSimilar from '../similar';
-import ClassifiedNote from '@/components/listing/note';
 import { loadFavoriteCandidates } from '@/utils/favorites';
 import ModalDetail from '../modal-detail';
 import { useAppContext } from '@/context';
 import SidebarDetail from '../sidebar-detail';
+import CandidateNote from '../note';
 
 const CandidateListing = ({
   authorized,
@@ -66,7 +66,7 @@ const CandidateListing = ({
 
   return (
     <div>
-      {isEmpty && <ClassifiedNote status="empty" />}
+      {isEmpty && <CandidateNote status="empty" />}
 
       {isEmpty && similar?.length > 0 && (
         <SimilarTitle>
