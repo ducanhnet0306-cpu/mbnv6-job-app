@@ -46,6 +46,12 @@ export const FilterRight = styled.div`
     display: flex !important;
     margin: 0 !important;
   }
+
+  ${device.down.lg`
+    .slick-arrow {
+      display: none !important;
+    }
+  `}
 `;
 
 export const FilterItemAccess = styled.div`
