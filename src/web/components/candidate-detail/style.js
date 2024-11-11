@@ -18,8 +18,6 @@ import { getCandidateGA } from '@/utils/ga';
 import { Resources } from '@/resources';
 
 export const CandidateDetailContainer = styled.div`
-  width: var(--employer-container-width);
-
   ${device.down.lg`
     width: 100%;
   `}

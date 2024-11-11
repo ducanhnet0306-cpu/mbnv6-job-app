@@ -8,28 +8,26 @@ import {
   LatestJobTitleWrapper,
   ViewMore
 } from './style';
-
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
-
 import { getSelectJobGA } from '@/utils/ga';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
 import { useAppContext } from '@/context';
-import { useEffect, useState } from 'react';
-
+import { useState } from 'react';
 import PaginationDot from '@/components/common/pagination-dot';
 import { classifiedServices } from '@/services';
 
 const limitMobile = 6;
 const limitPC = 9;
+const maxPage = 8;
 
 const LatestJob = ({
   title,
   items = [],
   total = 0,
-  categoryConfig,
+  categoryConfig = {},
   subTitle,
-  trackingIds
+  trackingIds = []
 }) => {
   const router = useRouter();
 
@@ -39,20 +37,20 @@ const LatestJob = ({
     }
   } = useAppContext();
 
-  const [latestJobItems, setLatestJobItems] = useState([]);
+  const [latestJobItems, setLatestJobItems] = useState(() => {
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
+    }
+
+    return [];
+  });
   const [loading, setLoading] = useState(false);
 
-  const viewMore = total - latestJobItems.length;
-
-  useEffect(() => {
-    if (items.length > 0) {
-      if (isMobile) {
-        setLatestJobItems(items.slice(0, limitMobile));
-      } else {
-        setLatestJobItems(items.slice(0, limitPC));
-      }
-    }
-  }, [isMobile]);
+  const currentLimit = isMobile ? limitMobile : limitPC;
+  const viewMore = total > maxPage * currentLimit;
 
   const onViewMore = () => {
     router.push(Resources.pages.listing);
@@ -66,7 +64,7 @@ const LatestJob = ({
     });
   };
 
-  const onChangePage = async (offset, limit) => {
+  const onPageChange = async (offset, limit) => {
     setLoading(true);
     const resp = await classifiedServices.getLatestJobs({
       offset,
@@ -92,9 +90,7 @@ const LatestJob = ({
               {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
             </div>
 
-            {viewMore > 0 && (
-              <ViewMore onClick={onViewMore}> Xem thêm </ViewMore>
-            )}
+            {viewMore && <ViewMore onClick={onViewMore}> Xem thêm </ViewMore>}
           </LatestJobTitleWrapper>
 
           {!isMobile && <LineHR />}
@@ -112,14 +108,13 @@ const LatestJob = ({
           </LatestJobList>
         </LatestJobListWrapper>
 
-        {latestJobItems.length > 0 && (
-          <PaginationDot
-            total={total}
-            limit={isMobile ? limitMobile : limitPC}
-            onViewMore={onChangePage}
-            loading={loading}
-          />
-        )}
+        <PaginationDot
+          total={total}
+          limit={currentLimit}
+          onPageChange={onPageChange}
+          loading={loading}
+          maxDotAllow={maxPage}
+        />
       </LatestJobWrapper>
     </Container>
   );

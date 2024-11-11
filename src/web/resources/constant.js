@@ -5,7 +5,7 @@ export const Constant = {
       employer: 'employer'
     },
     width: {
-      lg: 992
+      lg: 990
     }
   },
   menu: {
