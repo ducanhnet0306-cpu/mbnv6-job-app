@@ -96,6 +96,7 @@ export const convertFilterValues = p => {
   return resp;
 };
 
+/** Format số. VD `1234` -> `1.234` */
 export const numberWithDots = x => {
   if (x === null || x === undefined) {
     return '';
