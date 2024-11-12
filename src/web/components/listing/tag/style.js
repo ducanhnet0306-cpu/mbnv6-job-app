@@ -1,7 +1,7 @@
 import { Container } from '@/components/common';
 import { device } from '@/styles/break-points';
 import dynamic from 'next/dynamic';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const ListingCatWrapper = styled(Container)`
   width: 100%;

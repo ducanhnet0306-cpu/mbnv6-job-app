@@ -1,7 +1,7 @@
 import { Constant } from '@/resources';
 import { useMemo } from 'react';
 import { device } from '@/styles/break-points';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { useAppContext } from '@/context';
 
 export const FilterWrapper = styled.div`

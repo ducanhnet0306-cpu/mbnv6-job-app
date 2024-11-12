@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const BannerWrapper = styled.div``;
 

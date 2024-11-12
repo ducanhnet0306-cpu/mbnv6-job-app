@@ -1,17 +1,9 @@
-import { styled } from 'styled-components';
-import { device, size } from '@/styles/break-points';
+import styled from 'styled-components';
+import { device } from '@/styles/break-points';
 import { Fragment, useEffect, useState } from 'react';
 import { updateLabel } from '../style';
 import { InputSelect } from '@/components/common/form';
-import Link from 'next/link';
-import Image from 'next/image';
-import { EmployerLogo } from '@/components/common/logo';
 import { Logo } from '@/components/layout/type/common/header/header-top/style';
-
-export const ModalWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
 
 //** Modal header */
 const TitleWrapper = styled.div`
