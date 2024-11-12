@@ -149,6 +149,7 @@ export const LevelContentItem = styled.div`
     display: flex;
     gap: 12px;
     align-items: center;
+    height: 30px;
 
     .circle {
       width: 8px;
