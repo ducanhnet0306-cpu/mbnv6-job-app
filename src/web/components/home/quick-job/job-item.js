@@ -1,4 +1,5 @@
 import { device, size } from '@/styles/break-points';
+import { numberWithDots } from '@/utils/common';
 import Link from 'next/link';
 import styled from 'styled-components';
 
