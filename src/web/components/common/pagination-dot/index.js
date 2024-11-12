@@ -15,7 +15,9 @@ const PaginationDot = ({
   loading = false
 }) => {
   // Số dots phân trang
-  const [paginationNumber, setPaginationNumber] = useState(0);
+  const [paginationNumber, setPaginationNumber] = useState(() =>
+    Math.min(Math.floor(total / limit), maxDotAllow)
+  );
 
   const [activeIndex, setActiveIndex] = useState(0);
 
