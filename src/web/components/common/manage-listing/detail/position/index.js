@@ -153,7 +153,12 @@ const listBgr = [
   '#DD453E'
 ];
 
-const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
+const PositionClassified = ({
+  item,
+  data,
+  getDetailClassifiedsTracking,
+  loading
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -207,29 +212,33 @@ const PositionClassified = ({ item, data, getDetailClassifiedsTracking }) => {
         </a>
       </PositionClassifiedTitle>
 
-      <PositionWrapper isMargin={data.message ? false : true}>
-        {data.message && data.message != '' ? (
-          <MessageWrapper>
-            <span className="message">{data.message}</span>
-            <img src="/images/position-disable.png" alt="" />
-          </MessageWrapper>
-        ) : (
-          <>
-            {listBgr.map((bgr, index) => {
-              return <PositionItem key={index} bgrColor={bgr} />;
-            })}
+      {loading ? (
+        <div className="block-spinner"></div>
+      ) : (
+        <PositionWrapper isMargin={data.message ? false : true}>
+          {data.message && data.message != '' ? (
+            <MessageWrapper>
+              <span className="message">{data.message}</span>
+              <img src="/images/position-disable.png" alt="" />
+            </MessageWrapper>
+          ) : (
+            <>
+              {listBgr.map((bgr, index) => {
+                return <PositionItem key={index} bgrColor={bgr} />;
+              })}
 
-            <PositionNote pos={posDirect + 3} colorText={isColor}>
-              <div className="content">
-                <p className="label">Trang {data.page}</p>
+              <PositionNote pos={posDirect + 3} colorText={isColor}>
+                <div className="content">
+                  <p className="label">Trang {data.page}</p>
 
-                <p className="pos">(Vị Trí {data.index})</p>
-              </div>
-              <div className="triangle"></div>
-            </PositionNote>
-          </>
-        )}
-      </PositionWrapper>
+                  <p className="pos">(Vị Trí {data.index})</p>
+                </div>
+                <div className="triangle"></div>
+              </PositionNote>
+            </>
+          )}
+        </PositionWrapper>
+      )}
 
       <PositionClassifiedInfoViews>
         <PushClassified>{item.up_display}</PushClassified>

@@ -198,8 +198,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
     if (resp.success) {
       setClassifiedTracking(resp.data[0]);
-      setLoadingClassifiedTracking(false);
     }
+    setLoadingClassifiedTracking(false);
   };
 
   const getAppliedCandidates = async id => {
@@ -331,7 +331,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
     getAppliedCandidates(id);
   };
 
-  if (loadingDetail || loadingClassifiedTracking) {
+  if (loadingDetail) {
     return (
       <Loading>
         <div className="block-spinner"></div>
@@ -404,6 +404,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               item={detail}
               data={classifiedTracking}
               getDetailClassifiedsTracking={getDetailClassifiedsTracking}
+              loading={loadingClassifiedTracking}
             />
           </ManageListingDetailPosition>
 
