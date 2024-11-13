@@ -1,37 +1,59 @@
-import {
-  QuickJobTitle,
-  QuickJobItem,
-  QuickJobContainer,
-  QuickJobSplitLine
-} from './style';
-import Slider from 'react-slick';
 import { Container } from '@/components/common';
+import {
+  QuickJobContainer,
+  QuickJobItemWrapper,
+  QuickJobSplitLine,
+  QuickJobsPopup,
+  QuickJobTitle
+} from './style';
+import { useMemo, useState } from 'react';
+import Popup, { PopupType } from '@/components/common/popup';
+import { useAppContext } from '@/context';
+import { removeAccents } from '@/utils/common';
+import { QuickJobItem } from './job-item';
 
-const slideSettings = {
-  dots: false,
-  infinite: false,
-  speed: 500,
-  initialSlide: 0,
-  slidesToShow: 6,
-  slidesToScroll: 6,
-  lazyLoad: false,
-  autoplay: false,
-  variableWidth: true,
-  swipe: false,
-  responsive: [
-    {
-      breakpoint: 992,
-      settings: {
-        arrows: false,
-        swipe: true,
-        slidesToShow: 3,
-        slidesToScroll: 3
-      }
+const QuickJob = ({ title, quickJobs = [] }) => {
+  const {
+    state: {
+      common: { isMobile }
     }
-  ]
-};
+  } = useAppContext();
 
-const QuickJob = ({ title, items }) => {
+  const [openJobs, setOpenJobs] = useState(false);
+  const [listFind, setListFind] = useState(quickJobs);
+
+  const displayItems = useMemo(() => {
+    const items = quickJobs.slice(0, 6);
+
+    if (items.length > 0) {
+      // PC hiện 6, mobile hiện 5 items => Xử lí thêm thuộc tính để mobile ẩn item cuối danh sách, k tính item "Tất cả".
+      items[items.length - 1].pcOnly = true;
+    }
+
+    if (quickJobs.length > items.length) {
+      items.push({
+        id: 0,
+        name: 'Tất cả ngành nghề',
+        icon_pos: { x: '74', y: '2986' },
+        url: ''
+      });
+    }
+    return items;
+  }, [quickJobs]);
+
+  const onClose = () => {
+    setOpenJobs(false);
+  };
+
+  const search = e => {
+    const keyword = removeAccents(e.target.value);
+    let listFinding = quickJobs?.filter(e => {
+      const name = removeAccents(e.name);
+      return name.includes(keyword);
+    });
+    setListFind(listFinding);
+  };
+
   return (
     <Container>
       <QuickJobContainer>
@@ -42,12 +64,30 @@ const QuickJob = ({ title, items }) => {
 
         <QuickJobSplitLine />
 
-        <Slider {...slideSettings}>
-          {items.map(item => (
-            <QuickJobItem key={item.id} item={{ ...item }} />
+        <QuickJobItemWrapper>
+          {displayItems.map(item => (
+            <QuickJobItem
+              key={item.id}
+              item={{ ...item }}
+              setOpenJobs={setOpenJobs}
+            />
           ))}
-        </Slider>
+        </QuickJobItemWrapper>
       </QuickJobContainer>
+
+      {openJobs && (
+        <Popup
+          open
+          scrollBody
+          width="522px"
+          height={!isMobile ? '620px' : null}
+          onClose={onClose}
+          type={isMobile ? PopupType.mobileFull : PopupType.center}
+          closeWhenClickOutside
+          headerConfig={{ title: 'Tất cả ngành nghề' }}
+          body={<QuickJobsPopup data={listFind} search={search} />}
+        />
+      )}
     </Container>
   );
 };

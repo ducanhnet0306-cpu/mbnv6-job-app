@@ -31,15 +31,18 @@ export const SidebarWrapper = styled.div`
 export const LayoutContent = styled.div`
   width: 100%;
   display: flex;
+  gap: 4px;
 
   ${device.down.lg`
     flex-direction: column;
+    gap: 0;
   `}
 `;
 
 export const MainContent = styled.div`
   margin: 24px auto;
   max-width: var(--employer-container-width);
+  width: 100%;
 
   ${props =>
     props.config.desktop.fullWidth &&
@@ -50,7 +53,7 @@ export const MainContent = styled.div`
     `}
 
   ${device.down.lg`
-      margin: 0;
-      max-width: 100vw;
-    `}
+    margin: 0;
+    max-width: 100vw;
+  `}
 `;

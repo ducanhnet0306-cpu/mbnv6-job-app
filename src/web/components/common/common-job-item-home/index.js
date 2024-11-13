@@ -2,7 +2,6 @@ import Link from 'next/link';
 import {
   Content,
   CoverWrapper,
-  DesktopWrapper,
   ExtraItem,
   FavoriteIconWrapper,
   JobCardHomeWrapper,
@@ -10,7 +9,6 @@ import {
   JobHomeTitle,
   JobItemExtra,
   Location,
-  RecruiterName,
   Salary,
   TitleUrgent
 } from './style';
@@ -57,14 +55,16 @@ const CommonJobItemHome = ({
     </JobItemExtra>
   );
 
+  const className = `job-item ${item.pcOnly ? 'up-lg-only' : ''}`;
+
   return (
     <JobCardHomeWrapper
-      className="job-item"
+      className={className}
       onClick={() => onTrackingGA(item, post_listing)}
       isUrgent={isUrgent}
       ref={ref}
     >
-      <DesktopWrapper>
+      <>
         {isUrgent && (
           <TitleUrgent>
             <img src="/icons/urgent.svg" alt="" />
@@ -100,7 +100,7 @@ const CommonJobItemHome = ({
           </JobHomeOverview>
           <RenderExtend item={item} />
         </Content>
-      </DesktopWrapper>
+      </>
     </JobCardHomeWrapper>
   );
 };

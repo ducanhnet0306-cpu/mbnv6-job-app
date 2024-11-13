@@ -6,8 +6,7 @@ import {
   SpecialJobTitleWrapper,
   SpecialJobWrapper
 } from './style';
-
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
@@ -17,14 +16,15 @@ import PaginationDot from '@/components/common/pagination-dot';
 
 const limitMobile = 3;
 const limitPC = 6;
+const maxPage = 8;
 
 const SpecialJob = ({
-  data = [],
+  items = [],
+  total = 0,
   title,
-  categoryConfig,
-  jobConfig,
-  trackingIds,
-  total = 0
+  categoryConfig = {},
+  jobConfig = {},
+  trackingIds = []
 }) => {
   const {
     state: {
@@ -33,20 +33,18 @@ const SpecialJob = ({
   } = useAppContext();
 
   const [loading, setLoading] = useState(false);
-
-  const [specialJobItems, setSpecialJobItems] = useState([]);
-
-  useEffect(() => {
-    if (data.length > 0) {
-      if (isMobile) {
-        setSpecialJobItems(data.slice(0, limitMobile));
-      } else {
-        setSpecialJobItems(data.slice(0, limitPC));
-      }
+  const [specialJobItems, setSpecialJobItems] = useState(() => {
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
     }
-  }, [isMobile]);
 
-  const onViewMore = async (offset, limit) => {
+    return [];
+  });
+
+  const onPageChange = async (offset, limit) => {
     setLoading(true);
 
     const resp = await classifiedServices.getSpecials({
@@ -100,14 +98,13 @@ const SpecialJob = ({
                   ))}
                 </SpecialJobList>
 
-                {specialJobItems.length > 0 && (
-                  <PaginationDot
-                    total={total}
-                    limit={isMobile ? limitMobile : limitPC}
-                    onViewMore={onViewMore}
-                    loading={loading}
-                  />
-                )}
+                <PaginationDot
+                  total={total}
+                  limit={isMobile ? limitMobile : limitPC}
+                  onPageChange={onPageChange}
+                  loading={loading}
+                  maxDotAllow={maxPage}
+                />
               </SpecialJobContentWrapper>
             </Container>
           </SpecialJobWrapper>

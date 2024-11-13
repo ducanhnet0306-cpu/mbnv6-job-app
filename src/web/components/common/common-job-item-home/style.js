@@ -3,6 +3,7 @@ import { styled } from 'styled-components';
 
 export const JobCardHomeWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 8px;
   width: calc(33.33% - 16px);
   height: 149px;
@@ -15,13 +16,18 @@ export const JobCardHomeWrapper = styled.div`
   box-shadow: 0px 1px 8px 0px #00000014;
   transition: all 0.25s ease-out;
 
+  &.up-lg-only {
+    ${device.down.lg`
+      display: none !important;
+  `};
+  }
+
   &:hover {
     box-shadow: 0px 1px 16px 0px
       ${props => (props.isUrgent ? '#23A95D3D' : '#262de629')};
   }
 
   ${device.down.lg`
-    flex-direction: column;
     padding: 12px;
     width: 100%;
     height: 155px;
@@ -54,14 +60,6 @@ export const CoverWrapper = styled.div`
     overflow: hidden;
     width: ${props => (props.isUrgent ? 'calc(100% - 110px)' : '100%')};
   }
-`;
-
-export const DesktopWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: 8px;
-  position: relative;
 `;
 
 export const Content = styled.div`
@@ -199,11 +197,6 @@ export const Title = styled.div`
 
 export const TitleUrgent = styled.div`
   position: absolute;
-  top: -16px;
-  right: -16px;
-
-  ${device.down.md`
-    top: -12px;
-    right: -12px;
-  `}
+  top: 0;
+  right: 0;
 `;

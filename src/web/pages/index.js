@@ -28,7 +28,7 @@ import CreateJobseekerHome from '@/components/home/create-jobseeker';
 import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
-import QuickJobV2 from '@/components/home/quick-job-v2';
+import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
 
@@ -89,14 +89,9 @@ const Home = props => {
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
-      {/* <QuickJob title="Tìm việc nhanh theo ngành nghề" items={newQuickJobs} /> */}
-
-      {/**
-       * Type của ngành nghề sẽ là open popup
-       */}
-      <QuickJobV2
+      <QuickJob
         title="Tìm việc nhanh theo ngành nghề"
-        quickJobs={quickJobs}
+        quickJobs={quickJobs || []}
       />
 
       <Recruiter
@@ -107,7 +102,7 @@ const Home = props => {
 
       <SpecialJob
         title="Việc làm nổi bật"
-        data={specialJobs?.items || []}
+        items={specialJobs?.items || []}
         categoryConfig={categoryConfig}
         jobConfig={jobConfig}
         trackingIds={trackingIds}

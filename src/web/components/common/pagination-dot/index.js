@@ -9,13 +9,15 @@ import {
 
 const PaginationDot = ({
   total = 0,
-  limit,
-  onViewMore,
-  maxDotAllow,
-  loading
+  limit = 1,
+  onPageChange,
+  maxDotAllow = 8,
+  loading = false
 }) => {
   // Số dots phân trang
-  const [paginationNumber, setPaginationNumber] = useState(0);
+  const [paginationNumber, setPaginationNumber] = useState(() =>
+    Math.min(Math.floor(total / limit), maxDotAllow)
+  );
 
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -28,7 +30,7 @@ const PaginationDot = ({
     if (index !== activeIndex) {
       setActiveIndex(index);
       const offset = index * limit;
-      onViewMore(offset, limit);
+      onPageChange(offset, limit);
     }
   };
 
@@ -37,20 +39,20 @@ const PaginationDot = ({
     if (newIndex >= 0 && newIndex < paginationNumber) {
       setActiveIndex(newIndex);
       const offset = newIndex * limit;
-      onViewMore(offset, limit);
+      onPageChange(offset, limit);
     }
   };
 
   if (paginationNumber <= 1) {
-    return <></>;
+    return null;
   }
 
   return (
     <>
-      <SpecialContainer loading={loading}>
+      <SpecialContainer>
         <WrapperDot>
           <ArrowLeft
-            disable={activeIndex <= 0}
+            disabled={activeIndex <= 0 || loading}
             onClick={() => handleArrowPagination()}
           />
           <div className="content-dots">
@@ -58,26 +60,21 @@ const PaginationDot = ({
               <ShapeCircleItem
                 key={index}
                 onClick={() => handleChangePagination(index)}
-                disable={activeIndex == index}
+                disabled={loading}
               >
-                <div className={activeIndex == index && 'active'}></div>
+                <div className={activeIndex == index ? 'active' : ''}></div>
               </ShapeCircleItem>
             ))}
           </div>
 
           <ArrowLRight
-            disable={activeIndex >= paginationNumber - 1}
+            disabled={activeIndex >= paginationNumber - 1 || loading}
             onClick={() => handleArrowPagination(true)}
           />
         </WrapperDot>
       </SpecialContainer>
     </>
   );
-};
-
-PaginationDot.defaultProps = {
-  //Hiển thị tối đa
-  maxDotAllow: 8
 };
 
 export default PaginationDot;

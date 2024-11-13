@@ -67,7 +67,7 @@ const Level3 = ({
     if (
       data.org_email &&
       data.org_email?.value &&
-      JSON.stringify(data.org_email.value) === JSON.stringify(orgEmail) &&
+      data.org_email.value === orgEmail.toLowerCase() &&
       data.org_email_status == Constant.verify_status_ids.waiting_verify
     ) {
       return true;
@@ -151,7 +151,7 @@ const Level3 = ({
           <span className="content">
             Nhập email doanh nghiệp <span className="required">*</span>
           </span>
-          {JSON.stringify(orgEmail) === JSON.stringify(data.org_email?.value) &&
+          {orgEmail.toLowerCase() === data.org_email?.value &&
           data.org_email_status ? (
             <BadgeStatus bgColor={findOrgEmailStatus.bgColor}>
               {findOrgEmailStatus.name}
