@@ -307,8 +307,8 @@ export const LevelComponent = ({
     if (
       data.email &&
       data.email?.value &&
-      data.email?.value === valueInputEmail &&
-      data.email_status == Constant.verify_status_ids.waiting_verify
+      data.email?.value === valueInputEmail.toLowerCase() &&
+      data.email_status != Constant.verify_status_ids.verified
     ) {
       return true;
     } else {
