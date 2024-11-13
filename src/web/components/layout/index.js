@@ -87,7 +87,12 @@ const Layout = props => {
       if (key) {
         checkLogin(key);
       } else if (!authorized) {
-        validToken();
+        const token = storage.getCache(Constant.storageKey.token);
+        if (token) {
+          validToken();
+        } else {
+          actionsIfNotLogin();
+        }
       }
     }
   }, [config.auth, router.isReady]);
@@ -118,12 +123,16 @@ const Layout = props => {
 
       actionsAfterLoginSuccess(resp.data);
     } else {
-      if (config.auth) {
-        const returnUrl = router.asPath;
-        router.push(Resources.mbnPages.login(returnUrl));
-      } else {
-        getUnreadInboxesUnAuthorized();
-      }
+      actionsIfNotLogin();
+    }
+  };
+
+  const actionsIfNotLogin = () => {
+    if (config.auth) {
+      const returnUrl = router.asPath;
+      window.location.href = Resources.mbnPages.login(returnUrl);
+    } else {
+      getUnreadInboxesUnAuthorized();
     }
   };
 
