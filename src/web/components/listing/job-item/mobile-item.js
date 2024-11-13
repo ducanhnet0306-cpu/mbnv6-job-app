@@ -1,23 +1,45 @@
 import { FavoriteClassifiedIcon } from '@/components/common';
+import { device, size } from '@/styles/break-points';
 import { isPostingUrgent } from '@/utils/common';
 import styled from 'styled-components';
 
 const JobItemWrapper = styled.div`
-  position: relative;
-  border: solid 1px;
-  border-color: ${props => (props.isUrgent ? '#23A95D' : '#ECEDEF')};
-  background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
-  border-radius: 4px;
-  padding: 12px;
-  padding-bottom: 16px;
-  max-height: 168px;
-  box-shadow: 0px 1px 8px 0px #00000014;
+  @media (max-width: ${size.lg - 0.2}px) {
+    position: relative;
+    border: solid 1px;
+    border-color: ${props => (props.isUrgent ? '#23A95D' : '#ECEDEF')};
+    background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
+    border-radius: 4px;
+    padding: 12px;
+    padding-bottom: 16px;
+    max-height: 168px;
+    box-shadow: 0px 1px 8px 0px #00000014;
+  }
+
+  @media (min-width: ${size.lg}px) {
+    position: relative;
+    border: solid 1px;
+    border-color: ${props => (props.isUrgent ? '#23A95D' : '#DADCDF')};
+    background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
+    border-radius: 4px;
+    padding: 16px;
+    height: 146px;
+    overflow: hidden;
+  }
 `;
 
 const JobItemContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  ${device.down.lg`
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  `}
+
+  ${device.up.lg`
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  `}
 `;
 
 const JobItemDescription = styled.div`
@@ -45,28 +67,60 @@ const JobItemUrgentBadge = styled.div`
 `;
 
 const JobItemTitle = styled.h2`
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 21px;
-  color: #000;
+  ${device.down.lg`
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
 
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
-  &::after {
-    position: absolute;
-    z-index: 10;
-    content: '';
-    inset: -1px;
-  }
+    &::after {
+      position: absolute;
+      z-index: 10;
+      content: '';
+      inset: -1px;
+    }
+  `}
+
+  ${device.up.lg`
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #000;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  `}
 `;
 
 const JobItemSalary = styled.div`
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
-  color: #bf1d28;
+  ${device.down.lg`
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #bf1d28;
+  `}
+
+  ${device.up.lg`
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 23px;
+    color: #bf1d28;
+
+    position: absolute;
+    right: 0;
+  `}
+`;
+
+const MoreInfoWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
 `;
 
 const JobItemExtra = styled.div`
@@ -91,10 +145,19 @@ const ExtraItem = styled.div`
     line-height: 20px;
     color: #64646d;
 
-    max-width: 115px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    ${device.down.lg`
+      max-width: 115px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    `}
+
+    ${device.up.lg`
+      max-width: 250px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    `}
   }
 `;
 
@@ -105,30 +168,67 @@ const FavoriteIconWrapper = styled.div`
 `;
 
 const JobCompany = styled.div`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-family: system-ui;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  color: #212325;
-  height: 32px;
+  @media (max-width: ${size.lg - 0.2}px) {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: system-ui;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #212325;
+    height: 32px;
 
-  img {
-    border: solid 1px #ecedef;
-    border-radius: 50%;
-    object-fit: cover;
+    img {
+      border: solid 1px #ecedef;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 100%;
+      text-overflow: ellipsis;
+    }
   }
 
-  span {
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: ${props => (props.isUrgent ? 'calc(100% - 90px)' : '645px')};
-    text-overflow: ellipsis;
+  @media (min-width: ${size.lg}px) {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: system-ui;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #212325;
+    height: 32px;
+
+    img {
+      border: solid 1px #ecedef;
+      border-radius: ${props => (props.isUrgent ? '50%' : '4px')};
+      object-fit: cover;
+    }
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 645px;
+      text-overflow: ellipsis;
+    }
+
+    &::after {
+      position: absolute;
+      z-index: 10;
+      content: '';
+      inset: -1px;
+    }
   }
 `;
 
+/** Vì render theo `isMobile` (client-side) nên SSR luôn render Component này.
+ * Do đó cần khởi tạo css cho phiên bản desktop (sử dụng media min-width lg) tránh layout-shift trên desktop.
+ */
 export const JobItemMobile = ({ item, post_listing, onClick }) => {
   const isUrgent = isPostingUrgent(item);
   return (
@@ -164,33 +264,40 @@ export const JobItemMobile = ({ item, post_listing, onClick }) => {
             <span>{item.title}</span>
           </JobItemTitle>
 
-          <JobItemSalary>{item.price_display}</JobItemSalary>
+          <MoreInfoWrapper>
+            <JobItemSalary>{item.price_display}</JobItemSalary>
 
-          <JobItemExtra>
-            <ExtraItem>
-              <img
-                src="/icons/location-gray.svg"
-                width={16}
-                height={16}
-                alt=""
-              />
-              <div>
-                <div className="label">Địa điểm làm việc</div>
-                <div className="title">{item.location}</div>
-              </div>
-            </ExtraItem>
-            <ExtraItem>
-              <img src="/icons/clock-gray.svg" width={16} height={16} alt="" />
-              <div>
-                <div className="label">Ngày đăng tin</div>
-                <div className="title">{item.publish_display}</div>
-              </div>
-            </ExtraItem>
+            <JobItemExtra>
+              <ExtraItem>
+                <img
+                  src="/icons/location-gray.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+                <div>
+                  <div className="label">Địa điểm làm việc</div>
+                  <div className="title">{item.location}</div>
+                </div>
+              </ExtraItem>
+              <ExtraItem>
+                <img
+                  src="/icons/clock-gray.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+                <div>
+                  <div className="label">Ngày đăng tin</div>
+                  <div className="title">{item.publish_display}</div>
+                </div>
+              </ExtraItem>
 
-            <FavoriteIconWrapper>
-              <FavoriteClassifiedIcon id={item.id} />
-            </FavoriteIconWrapper>
-          </JobItemExtra>
+              <FavoriteIconWrapper>
+                <FavoriteClassifiedIcon id={item.id} />
+              </FavoriteIconWrapper>
+            </JobItemExtra>
+          </MoreInfoWrapper>
         </JobItemDescription>
       </JobItemContent>
     </JobItemWrapper>
