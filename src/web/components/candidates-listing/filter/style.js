@@ -268,4 +268,8 @@ export const FilterTitleWrapper = styled.div`
     font-weight: 700;
     line-height: 30px;
   }
+
+  ${device.down.lg`
+    display: none !important;
+  `}
 `;

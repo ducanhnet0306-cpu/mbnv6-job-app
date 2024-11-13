@@ -4,22 +4,10 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
 import { ModalCities, ModalDistricts } from '../sub-modal/style';
-import queryString from 'query-string';
-import { useRouter } from 'next/router';
 
 const ModalCandidateLocation = props => {
-  const {
-    isActive,
-    setIsActive,
-    reset,
-    params,
-    citiesConfig,
-    setValueInputLocation,
-    setValue,
-    watch
-  } = props;
+  const { isActive, setIsActive, reset, params, citiesConfig } = props;
 
-  const router = useRouter();
   const {
     state: {
       common: { isMobile }
@@ -71,35 +59,6 @@ const ModalCandidateLocation = props => {
       }
     }
   }, [params.city_id, params.district_id, isActive]);
-
-  useEffect(() => {
-    let { city_id, district_id } = queryString.parse(location.hash, {
-      parseNumbers: true
-    });
-
-    if (district_id === 0 || district_id === undefined) {
-      district_id = [];
-    }
-
-    if (!Array.isArray(district_id)) {
-      district_id = [district_id];
-    }
-
-    if (city_id == 0) {
-      setValueInputLocation('');
-      setValue('city_id', 0);
-      setValue('district_id', []);
-    } else if (city_id && district_id.length === 0) {
-      setValueInputLocation(citiesConfig[city_id]?.name);
-      setValue('city_id', city_id);
-      setValue('district_id', []);
-    } else if (city_id && district_id.length > 0) {
-      const valuesDistrict = district_id.map(v => citiesConfig[v]?.name) || [];
-      setValueInputLocation(valuesDistrict.join(', '));
-      setValue('city_id', city_id);
-      setValue('district_id', district_id);
-    }
-  }, [router.asPath]);
 
   //** Functions */
   const onReset = () => {

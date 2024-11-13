@@ -4,7 +4,6 @@ import {
   CandidateList,
   CandidateListWrapper,
   CandidateListingWrapper,
-  CandidateTotalView,
   ListingCandidateImage,
   SimilarTitle,
   StyledCandidateListing
