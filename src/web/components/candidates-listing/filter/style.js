@@ -1,6 +1,4 @@
 import { CountRecordStyle } from '@/components/listing/filter/style';
-import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
@@ -215,15 +213,13 @@ const FilterIcon = styled.div`
 
 export const FilterMainCandidate = props => {
   const { handleClick, count } = props;
-  const {
-    state: { common }
-  } = useAppContext();
 
   return (
     <>
       <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
         <FilterIcon count={count ? true : false}></FilterIcon>
-        {common.isMobile ? <span>Lọc</span> : <span>Lọc ứng viên</span>}
+        <span className="mobile-only">Lọc</span>
+        <span className="pc-only">Lọc ứng viên</span>
         {count == 0 ? null : <CountRecordStyle>{count}</CountRecordStyle>}
       </FilterMainWrapper>
     </>

@@ -2,7 +2,6 @@ import { Constant } from '@/resources';
 import { useMemo } from 'react';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
-import { useAppContext } from '@/context';
 
 export const FilterWrapper = styled.div`
   display: flex;
@@ -181,15 +180,13 @@ export const CountRecordStyle = styled.div`
 
 export const FilterMain = props => {
   const { handleClick, count } = props;
-  const {
-    state: { common }
-  } = useAppContext();
 
   return (
     <>
       <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
         <FilterIcon count={count ? true : false}></FilterIcon>
-        {common.isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
+        <span className="mobile-only">Lọc</span>
+        <span className="pc-only">Bộ lọc</span>
 
         {count == 0 ? null : <CountRecordStyle>{count}</CountRecordStyle>}
       </FilterMainWrapper>
