@@ -307,7 +307,7 @@ export const LevelComponent = ({
     if (
       data.email &&
       data.email?.value &&
-      JSON.stringify(data.email?.value) === JSON.stringify(valueInputEmail) &&
+      data.email?.value === valueInputEmail.toLowerCase() &&
       data.email_status != Constant.verify_status_ids.verified
     ) {
       return true;
@@ -341,7 +341,7 @@ export const LevelComponent = ({
    */
   const isShowStatus = () => {
     if (
-      JSON.stringify(valueInputEmail) === JSON.stringify(data.email?.value) &&
+      valueInputEmail.toLowerCase() === data.email?.value &&
       data.email_status
     ) {
       return true;
