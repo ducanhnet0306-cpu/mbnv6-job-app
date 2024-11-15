@@ -5,6 +5,7 @@ import { useAppContext } from '@/context';
 import { commonServices, locationServices } from '@/services';
 import { useRouter } from 'next/router';
 import PersonalMobile from '../../../personal-mobile';
+import Image from 'next/image';
 
 const maxBadge = 99;
 
@@ -64,7 +65,7 @@ const HamburgerMenu = ({ config, menuConfig }) => {
         {badgeCount > 0 && (
           <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
         )}
-        <img alt="Menu" src="/icons/hamburger.svg" />
+        <Image width={16} height={16} alt="Menu" src="/icons/hamburger.svg" />
       </HamburgerMenuWrapper>
 
       <Drawer open={showMenu} onClose={() => setShowMenu(false)}>

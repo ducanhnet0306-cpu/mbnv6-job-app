@@ -73,7 +73,7 @@ export const NotiNum = styled.div`
   line-height: 15px;
   font-weight: 700;
   text-align: center;
-  background-color: #d93843;
+  background-color: #ff424f;
   border-radius: 8px;
   border: 1px solid #ffffff;
 `;

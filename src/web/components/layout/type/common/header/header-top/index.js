@@ -1,8 +1,9 @@
-import { BackIcon, HeaderTopWrapper, Logo } from './style';
+import { BackIcon, HeaderTopWrapper, Logo, MenuWrapper } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
 import { useRouter } from 'next/router';
 import HamburgerMenu from './hamburger-menu';
+import OtherBtn from './other-btn';
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
@@ -30,7 +31,11 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
       <HeaderSearch config={config} filterValues={filterValues} />
 
-      <HamburgerMenu config={config} menuConfig={menuConfig} />
+      <MenuWrapper>
+        <OtherBtn config={config} />
+
+        <HamburgerMenu config={config} menuConfig={menuConfig} />
+      </MenuWrapper>
 
       <HeadNavBlock menuConfig={menuConfig} config={config} />
     </HeaderTopWrapper>

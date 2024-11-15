@@ -83,3 +83,8 @@ export const BackIcon = styled.img`
     display: ${props => (props.showBack ? 'block' : 'none')};
   }
 `;
+
+export const MenuWrapper = styled.div`
+  display: flex;
+  gap: 12px;
+`;
