@@ -12,6 +12,7 @@ import {
   InfoDetailItemWrapper,
   InfoDetailWrapper,
   InfoTitleWrapper,
+  Loading,
   ModalFooter,
   PhoneIcon,
   StatusCandidateWrapper,
@@ -80,6 +81,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const [candidateDetail, setCandidateDetail] = useState({});
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const location = getCandidatesLocation(
     candidateDetail.jobseeker?.locations,
@@ -119,6 +121,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     } else {
       toast.error(resp.error?.message);
     }
+    setLoading(false);
   };
 
   const trackingViewCandidate = detail => {
@@ -212,6 +215,14 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   const bgColor = getCoverBackgroundColor(candidateDetail?.jobseeker?.user_id);
+
+  if (loading) {
+    return (
+      <Loading>
+        <div className="block-spinner"></div>
+      </Loading>
+    );
+  }
 
   let benefits = [];
   if (Array.isArray(candidateDetail.jobseeker?.benefit_ids)) {
