@@ -11,7 +11,7 @@ const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const OtherBtn = ({ config }) => {
   const {
     state: {
-      user: { unreadInbox },
+      user: { unreadInbox, authorized },
       chat: { notification }
     }
   } = useAppContext();
@@ -26,16 +26,21 @@ const OtherBtn = ({ config }) => {
     }
   };
 
+  const redirectNotifyPage = () => {
+    if (!authorized) {
+      router.push(Resources.mbnPages.login(router.asPath));
+    } else {
+      router.push(Resources.pages.notify);
+    }
+  };
+
   if (!config.mobile.header.showOtherBtn) {
     return null;
   }
 
   return (
     <>
-      <OtherBtnWrapper
-        config={config}
-        onClick={() => router.push(Resources.pages.notify)}
-      >
+      <OtherBtnWrapper config={config} onClick={redirectNotifyPage}>
         {unreadInbox > 0 && (
           <NotiNum>{unreadInbox > maxBadge ? maxBadge : unreadInbox}</NotiNum>
         )}

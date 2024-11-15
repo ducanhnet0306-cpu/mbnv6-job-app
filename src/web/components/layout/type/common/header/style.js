@@ -27,6 +27,7 @@ export const HeaderWrapper = styled.header`
 
 export const HeaderMain = styled.div`
   display: none;
+  position: relative;
   ${props => (props.config.desktop.header.main ? displayPC : null)}
   ${props => (props.config.mobile.header.main ? displayMobile : null)}
 `;

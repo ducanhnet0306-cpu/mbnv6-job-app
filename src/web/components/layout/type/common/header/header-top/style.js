@@ -12,6 +12,15 @@ export const HeaderTopWrapper = styled.div`
   padding: 16px 40px;
   gap: 8px;
   height: 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+  transform: translateY(${props => (props.isVisible ? '0' : '-100%')});
+  z-index: 100;
+  background-color: #ffffff;
 
   @media (max-width: ${size.lg}px) {
     height: 57px;
