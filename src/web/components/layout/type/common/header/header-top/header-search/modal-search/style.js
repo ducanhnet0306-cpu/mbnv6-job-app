@@ -2,7 +2,7 @@ import { Input } from '@/components/home/search/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { useEffect, useState } from 'react';
 import SearchDetail from '../search-detail';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { useAppContext } from '@/context';
 import { getPopularSearches } from '@/components/home/search/data';
 

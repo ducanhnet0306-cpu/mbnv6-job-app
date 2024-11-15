@@ -79,22 +79,7 @@ export const SearchButton = styled.button`
     background-color: #084ab9;
   }
 
-  .mobile-search-icon {
-    display: none;
-  }
-
   ${device.down.md`
-    background-color: var(--default);
-    width: 41px;
-    padding: 0;
-    border: none;
-
-    span {
-      display: none;
-    }
-
-    .mobile-search-icon {
-      display: block
-    }
+    display: none;
   `}
 `;

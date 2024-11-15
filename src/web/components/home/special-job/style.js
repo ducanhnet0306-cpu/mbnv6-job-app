@@ -5,7 +5,7 @@ import { getCoverBackgroundColor } from '@/utils/common';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
-import { css, styled } from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const SpecialJobWrapper = styled.div`
   display: flex;

@@ -1,7 +1,7 @@
-const { device } = require('@/styles/break-points');
-const { default: styled } = require('styled-components');
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
 
-export const HamburgerMenuWrapper = styled.div`
+export const HamburgerMenuWrapper = styled.button.attrs({ type: 'button' })`
   flex: none;
   border-radius: 50%;
   width: 32px;

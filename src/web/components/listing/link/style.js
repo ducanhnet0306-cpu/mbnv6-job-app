@@ -2,7 +2,7 @@ import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import Link from 'next/link';
 import { Fragment } from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const ListingLinkWrapper = styled.div`
   border-radius: 8px 8px 2px 2px;

@@ -121,6 +121,10 @@ const InputLocationWrapper = styled.div`
   align-items: center;
   cursor: pointer;
   gap: 8px;
+
+  > img {
+    flex: none;
+  }
 `;
 
 const allCityOption = { id: 0, name: 'Toàn quốc' };

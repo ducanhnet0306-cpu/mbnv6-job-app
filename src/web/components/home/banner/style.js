@@ -1,9 +1,11 @@
 import { device } from '@/styles/break-points';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const BannerWrapper = styled.div``;
 
 export const SlideWrapper = styled.div`
+  background: #fff;
+
   .slick-list {
     overflow: hidden;
   }
@@ -30,6 +32,7 @@ export const SlideWrapper = styled.div`
 
 export const BannerItem = styled.div`
   width: 1136px !important;
+  min-height: 185px;
 
   ${device.down.md`
     width: 100vw !important;
