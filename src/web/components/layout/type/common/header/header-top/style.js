@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import Image from 'next/image';
 import { Resources } from 'resources';
-import { size } from 'styles/break-points';
+import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
 
 /* Header Styled */
@@ -12,15 +12,18 @@ export const HeaderTopWrapper = styled.div`
   padding: 16px 40px;
   gap: 8px;
   height: 80px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease-in-out;
-  transform: translateY(${props => (props.isVisible ? '0' : '-100%')});
-  z-index: 100;
   background-color: #ffffff;
+  transform: translateY(${props => (props.isVisible ? '0' : '-100%')});
+
+  ${device.down.md`
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    z-index: 100;
+  `}
 
   @media (max-width: ${size.lg}px) {
     height: 57px;
