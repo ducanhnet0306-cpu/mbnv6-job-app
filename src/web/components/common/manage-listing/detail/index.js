@@ -6,6 +6,7 @@ import {
   ButtonsActionMobile,
   FlexRow,
   Info,
+  Loading,
   ManageListingDetailApplied,
   ManageListingDetailCandidates,
   ManageListingDetailContainer,
@@ -77,7 +78,10 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const { id } = hash;
 
   const [detail, setDetail] = useState({});
+  const [loadingDetail, setLoadingDetail] = useState(true);
   const [classifiedTracking, setClassifiedTracking] = useState([]);
+  const [loadingClassifiedTracking, setLoadingClassifiedTracking] =
+    useState(true);
   const [statusClassified, setStatusClassified] = useState([]);
   const [activeTab, setActiveTab] = useState('tab1');
   const [appliedCandidates, setAppliedCandidates] = useState([]);
@@ -184,6 +188,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
     } else {
       toast.error('Không tìm thấy tin đăng');
     }
+    setLoadingDetail(false);
   };
 
   const getDetailClassifiedsTracking = async id => {
@@ -194,6 +199,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
     if (resp.success) {
       setClassifiedTracking(resp.data[0]);
     }
+    setLoadingClassifiedTracking(false);
   };
 
   const getAppliedCandidates = async id => {
@@ -325,6 +331,14 @@ const ManageListingDetail = ({ citiesConfig }) => {
     getAppliedCandidates(id);
   };
 
+  if (loadingDetail) {
+    return (
+      <Loading>
+        <div className="block-spinner"></div>
+      </Loading>
+    );
+  }
+
   return (
     <>
       <Meta title="Thống kê hiệu quả" />
@@ -390,6 +404,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               item={detail}
               data={classifiedTracking}
               getDetailClassifiedsTracking={getDetailClassifiedsTracking}
+              loading={loadingClassifiedTracking}
             />
           </ManageListingDetailPosition>
 

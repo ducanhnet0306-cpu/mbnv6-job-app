@@ -28,6 +28,7 @@ import {
 } from '@/utils/common';
 import { LineHR } from '@/components/common';
 import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
+import DashboardCandidatesSkeleton from '../skeleton';
 
 const MobileItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
   const bgColor = getCoverBackgroundColor(item.user_id);
@@ -98,7 +99,8 @@ const RenderCandidateMobileView = ({
   rootDetail,
   citiesConfig,
   trackingClassified,
-  trackingSelectCandidate
+  trackingSelectCandidate,
+  loading
 }) => {
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
@@ -108,6 +110,18 @@ const RenderCandidateMobileView = ({
       trackingClassified(item);
     }
   };
+
+  if (loading) {
+    return (
+      <CandidateMobileViewWrapper>
+        {Array(5)
+          .fill(null)
+          .map((_, index) => (
+            <DashboardCandidatesSkeleton key={index} />
+          ))}
+      </CandidateMobileViewWrapper>
+    );
+  }
 
   return (
     <>

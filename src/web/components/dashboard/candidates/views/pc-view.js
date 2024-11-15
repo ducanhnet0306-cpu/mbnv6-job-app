@@ -26,6 +26,7 @@ import {
   getCoverBackgroundColor
 } from '@/utils/common';
 import { AvatarBackground } from '@/components/candidates-listing/sidebar-detail/style';
+import DashboardCandidatesSkeleton from '../skeleton';
 
 const PCItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
   const bgColor = getCoverBackgroundColor(item.user_id);
@@ -93,7 +94,8 @@ const RenderCandidatePCView = ({
   rootDetail,
   citiesConfig,
   trackingClassified,
-  trackingSelectCandidate
+  trackingSelectCandidate,
+  loading
 }) => {
   const onClickItem = (e, item) => {
     if (e.target?.tagName?.toLocaleLowerCase() !== 'a') {
@@ -103,6 +105,18 @@ const RenderCandidatePCView = ({
       trackingClassified(item);
     }
   };
+
+  if (loading) {
+    return (
+      <>
+        {Array(5)
+          .fill(null)
+          .map((_, index) => (
+            <DashboardCandidatesSkeleton key={index} />
+          ))}
+      </>
+    );
+  }
 
   return (
     <>
