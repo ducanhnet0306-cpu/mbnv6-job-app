@@ -149,7 +149,6 @@ export const ModalLocationFilter = props => {
     setIsActive,
     setParams,
     params,
-    setValueInputLocation,
     handleSubmit,
     inputCity,
     inputDistrict,
@@ -160,11 +159,6 @@ export const ModalLocationFilter = props => {
   //** Functions */
   const onSubmit = data => {
     setParams({ ...params, ...data });
-    if (inputCity && inputDistrict) {
-      setValueInputLocation(inputDistrict);
-    } else {
-      setValueInputLocation(inputCity);
-    }
 
     setIsActive(false);
   };

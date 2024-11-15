@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Container, SplitLine } from '../common';
 import ImageSlide from './image-slide';
 import PostSidebar from './post-sidebar';
@@ -75,8 +75,6 @@ const PostDetail = ({
   } = useAppContext();
 
   const [liked, setLiked] = useState(false);
-  const [leftParams, setLeftParams] = useState([]);
-  const [rightParams, setRightParams] = useState([]);
   const [userInfo, setUserInfo] = useState({});
 
   const [openApply, setOpenApply] = useState(false);
@@ -87,6 +85,25 @@ const PostDetail = ({
 
   const pinnedRef = useRef();
 
+  const [leftParams, rightParams] = useMemo(() => {
+    if (detail?.parameters) {
+      // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
+      const params =
+        detail.parameters?.filter(
+          p => notRenderParams.includes(p.label) === false
+        ) || [];
+
+      const length = params.length;
+      const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
+      const left = params.slice(0, sliceIndex);
+      const right = params.slice(sliceIndex);
+
+      return [left, right];
+    }
+
+    return [[], []];
+  }, [detail?.parameters]);
+
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
   }, [detail, favoriteClassifieds]);
@@ -96,20 +113,6 @@ const PostDetail = ({
       getDetailUser();
     }
   }, [detail]);
-
-  useEffect(() => {
-    if (detail?.parameters) {
-      // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
-      const params = detail.parameters?.filter(
-        p => notRenderParams.includes(p.label) === false
-      );
-
-      const length = params.length;
-      const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
-      setLeftParams(params.slice(0, sliceIndex));
-      setRightParams(params.slice(sliceIndex));
-    }
-  }, [detail?.parameters]);
 
   useEffect(() => {
     const onScroll = event => {

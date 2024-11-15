@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import Image from 'next/image';
 import { Resources } from 'resources';
-import { size } from 'styles/break-points';
+import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
 
 /* Header Styled */
@@ -24,6 +24,18 @@ export const HeaderTopWrapper = styled.div`
         ? 'space-between'
         : 'center'};
   }
+`;
+
+// TODO: max-width theo content head-nav, hiện tại 480px (width lớn nhất với content ở head-nav - chưa đăng nhập).
+// Nếu thay đổi cần set lại max-width này.
+// Lí do: Thanh search đang bị dịch chuyển vị trí ở CSR do head-nav k render ở server nên cần fix-content bọc head-nav.
+export const HeadNavWrapper = styled.div`
+  width: 100%;
+  max-width: 480px;
+
+  ${device.down.lg`
+    display: none;
+  `}
 `;
 
 const LogoWrapper = styled.div`

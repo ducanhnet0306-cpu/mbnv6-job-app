@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { CheckboxItem } from './slider';
 import { removeAccents } from '@/utils/common';
 import { Constant } from '@/resources';
