@@ -42,7 +42,7 @@ Tags.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
+      mobile: false,
       showSearch: true
     },
     footer: true,

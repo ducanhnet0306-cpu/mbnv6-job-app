@@ -212,7 +212,6 @@ export const ModalDetail = ({
       <CloseButton type="button" onClick={onClose}>
         <img src="/icons/x-button-gray.svg" alt="" />
       </CloseButton>
-
       <DetailHeader>
         <DetailOverview>
           <DetailCompany>
@@ -464,7 +463,6 @@ export const ModalDetail = ({
           )}
         </CreatorWrapper>
       )}
-
       {/* Báo cáo vi phạm */}
       <WarningContainer>
         <ReportViolation
@@ -473,7 +471,6 @@ export const ModalDetail = ({
           openWithContent={onOpenFormReport}
         />
       </WarningContainer>
-
       {/* {detail.seo_meta?.footer && (
         <WarningContainer>
           <PostDetailWarning data={detail.seo_meta.footer} />
