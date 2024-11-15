@@ -149,6 +149,7 @@ export const LevelContentItem = styled.div`
     display: flex;
     gap: 12px;
     align-items: center;
+    height: 30px;
 
     .circle {
       width: 8px;
@@ -300,13 +301,13 @@ export const LevelComponent = ({
    * Điều kiện để hiện text Gửi lại link xác thực
    *  + có email api trả về
    *  + email hiện tại = email api trả về
-   *  + email_status khác 5
+   *  + email_status = 3
    */
   const isShowTextLink = () => {
     if (
       data.email &&
       data.email?.value &&
-      JSON.stringify(data.email?.value) === JSON.stringify(valueInputEmail) &&
+      data.email?.value === valueInputEmail.toLowerCase() &&
       data.email_status != Constant.verify_status_ids.verified
     ) {
       return true;
@@ -340,7 +341,7 @@ export const LevelComponent = ({
    */
   const isShowStatus = () => {
     if (
-      JSON.stringify(valueInputEmail) === JSON.stringify(data.email?.value) &&
+      valueInputEmail.toLowerCase() === data.email?.value &&
       data.email_status
     ) {
       return true;

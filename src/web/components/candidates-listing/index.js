@@ -29,6 +29,7 @@ import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
 import { CandidateTotalView } from './listing/style';
 import { AccountNavigator } from '../account/style';
+import { toast } from 'react-toastify';
 
 const defaultValue = {
   changed_at: 0,
@@ -81,6 +82,7 @@ const CandidatesListing = props => {
   const [params, setParams] = useState(defaultValue);
   //---------//
   const [jobSeekers, setJobSeekers] = useState();
+  const [loading, setLoading] = useState(true);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -166,7 +168,10 @@ const CandidatesListing = props => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
+    } else {
+      toast.error(resp.error?.message);
     }
+    setLoading(false);
 
     if (fetchWhenMount) {
       router.replace(
@@ -252,6 +257,8 @@ const CandidatesListing = props => {
         total = resp.data.total;
       }
     }
+
+    setLoading(false);
 
     router.push(
       {
@@ -426,6 +433,7 @@ const CandidatesListing = props => {
                 quantity={quantity}
                 setQuantity={setQuantity}
                 params={params}
+                loading={loading}
               />
             </ListingMain>
           </ListingContent>

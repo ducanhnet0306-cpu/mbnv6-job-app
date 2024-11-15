@@ -61,16 +61,14 @@ const Level3 = ({
    * Điều hiện hiển thị text Gửi lại link xác thực
    *  + có email doanh nghiệp từ api trả về
    *  + email doanh nghiệp = với email hiện tại
-   *  + trạng thái của email doanh nghiệp phải khác Đã được duyệt (org_email_status != 2)
-   *  + trạng thái của email doanh nghiệp phải khác Đang chờ duyệt (org_email_status != 1)
+   *  + trạng thái của email doanh nghiệp là Đang chờ xác thực (org_email_status = 3)
    */
   const isShowTextLink = () => {
     if (
       data.org_email &&
       data.org_email?.value &&
-      JSON.stringify(data.org_email.value) === JSON.stringify(orgEmail) &&
-      data.org_email_status != Constant.verify_status_ids.approved &&
-      data.org_email_status != Constant.verify_status_ids.waiting_approved
+      data.org_email.value === orgEmail.toLowerCase() &&
+      data.org_email_status == Constant.verify_status_ids.waiting_verify
     ) {
       return true;
     } else {
@@ -153,7 +151,7 @@ const Level3 = ({
           <span className="content">
             Nhập email doanh nghiệp <span className="required">*</span>
           </span>
-          {JSON.stringify(orgEmail) === JSON.stringify(data.org_email?.value) &&
+          {orgEmail.toLowerCase() === data.org_email?.value &&
           data.org_email_status ? (
             <BadgeStatus bgColor={findOrgEmailStatus.bgColor}>
               {findOrgEmailStatus.name}
