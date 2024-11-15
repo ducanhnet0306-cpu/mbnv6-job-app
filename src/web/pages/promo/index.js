@@ -26,7 +26,7 @@ Promo.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: true,
