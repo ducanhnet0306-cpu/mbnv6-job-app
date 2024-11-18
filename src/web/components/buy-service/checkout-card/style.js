@@ -5,7 +5,7 @@ export const PurchasePaymentWrapper = styled.div`
   position: fixed;
   bottom: 0;
   background-color: #ffffff;
-  width: 100vw;
+  width: calc(100% - var(--missing-scrollbar-width, 0px));
   box-shadow: 0px 1px 4px 0px #00000029;
 `;
 
