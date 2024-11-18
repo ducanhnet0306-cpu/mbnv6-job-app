@@ -17,7 +17,8 @@ export const ViewMoreWrapper = styled.div`
 export const JobListingContainer = styled.div`
   background-color: #fff;
   display: flex;
-  padding-top: ${props => (props.empty ? '0' : '8px')};
+  padding-top: ${props => (props.empty ? '0' : '24px')};
+  border-radius: 16px;
 `;
 
 export const JobListing = styled.div`
@@ -34,7 +35,6 @@ export const JobListWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   border-radius: 2px;
-  background-color: #fff;
   padding: 0 16px;
 
   ${device.down.lg`

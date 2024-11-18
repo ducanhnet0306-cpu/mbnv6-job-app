@@ -33,14 +33,7 @@ const SpecialJob = ({
                   item={item}
                   trackingIds={trackingIds}
                 >
-                  {isMobile ? (
-                    <SpecialJobItemMobile
-                      item={{ ...item }}
-                      jobConfig={jobConfig}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                    />
-                  ) : showDetail ? (
+                  {showDetail ? (
                     <ShrinkSpecialJobItem
                       item={{ ...item }}
                       onTrackingGA={onTrackingGA}

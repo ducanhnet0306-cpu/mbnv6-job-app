@@ -1,8 +1,10 @@
 import { FavoriteClassifiedIcon } from '@/components/common';
+import { device } from '@/styles/break-points';
 import {
   getCoverBackgroundColor,
   getSpecialListingDefaultCover
 } from '@/utils/common';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import styled from 'styled-components';
@@ -90,13 +92,13 @@ const AvailableImageCount = styled.span`
 const ItemWrapper = styled.div`
   position: relative;
   background-color: #fff;
-  border-radius: 4px;
+  border-radius: 8px;
   border: solid 1px var(--gray30);
   overflow: hidden;
   display: flex;
-  align-items: center;
   gap: 16px;
-  height: 146px;
+  height: 200px;
+  padding: 12px;
 
   &:hover {
     cursor: pointer;
@@ -120,24 +122,24 @@ const ItemWrapper = styled.div`
 
 const SpecialBadge = styled.div`
   position: absolute;
-  right: 0;
-  top: 0;
   z-index: 10;
+  bottom: 0px;
+  right: 0px;
+  width: 111px;
+  height: 42px;
   display: flex;
+  gap: 4px;
   align-items: center;
-  gap: 2px;
-  padding: 2px 6px;
-  width: 75px;
-  height: 22px;
-  background-image: url('/images/listing-special-bg.png');
-  background-repeat: no-repeat;
+  justify-content: center;
+  padding: 16px 0 0 12px;
+  background: url('/images/special-home-bg-v2.png') center center no-repeat;
+  border-bottom-right-radius: 8px;
 
   span {
     font-size: 12px;
     font-weight: 700;
-    line-height: 14px;
-    color: #fff;
-    white-space: nowrap;
+    line-height: 20px;
+    color: #ffffff;
   }
 `;
 
@@ -154,17 +156,43 @@ const CoverContainer = styled.div`
 `;
 
 const Description = styled.div`
+  display: flex;
+  gap: 12px;
   padding-right: 12px;
   max-width: 442px;
   width: 100%;
   flex: none;
 `;
 
+const Info = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
 const TitleWrapper = styled.div`
   margin-top: 8px;
   display: flex;
   gap: 12px;
-  align-items: center;
+  flex-direction: column;
+  width: calc(100% - 88px);
+
+  > span {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    line-height: 21px;
+    color: #64646d;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 10;
+    content: '';
+    inset: -1px;
+  }
 `;
 
 const Title = styled.h2`
@@ -191,46 +219,28 @@ const ShrinkTitle = styled.div`
 `;
 
 const Company = styled.div`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-family: system-ui;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  color: #212325;
-  height: 32px;
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex: none;
 
   img {
     border: solid 1px #ecedef;
-    border-radius: 50%;
+    padding: 4px;
+    border-radius: 4px;
   }
 
-  span {
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 332px;
-    text-overflow: ellipsis;
-  }
-
-  &::after {
-    position: absolute;
-    z-index: 10;
-    content: '';
-    inset: -1px;
-  }
+  ${device.down.md`
+    width: 64px;
+    height: 64px;
+  `}
 `;
 
 const Salary = styled.span`
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 23px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
   color: #bf1d28;
-
-  white-space: nowrap;
-  max-width: 125px;
-  overflow: hidden;
-  text-overflow: ellipsis;
 `;
 
 const ShrinkSalary = styled.span`
@@ -250,18 +260,22 @@ const ShrinkSalary = styled.span`
 const ExtraWrapper = styled.div`
   margin-top: 12px;
   display: flex;
+  flex-direction: column;
+  gap: 16px;
   position: relative;
   justify-content: space-between;
 `;
 
 const LocationAndTimeWrapper = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 12px;
+  flex-direction: column;
 `;
 
 const LocationAndTimeItem = styled.div`
   display: flex;
   gap: 4px;
+  align-items: center;
 
   .label {
     font-size: 12px;
@@ -557,104 +571,87 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
     return classNames.join(' ');
   };
 
+  const defaultLogo = '/images/post/default-logo-business.png';
+
   return (
     <ItemWrapper className={getWrapperClasses()}>
       <SpecialBadge>
-        <img src="/icons/special-job.svg" width={18} height={18} alt="" />
+        <Image src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
-
-      <CoverContainer>
-        {item.covers?.length > 0 ? (
-          <img src={item.covers[0]} alt={item.title} />
-        ) : (
-          <DefaultCover
-            item={item}
-            jobConfig={jobConfig}
-            bgColor={getCoverBackgroundColor(item.id)}
-          />
-        )}
-      </CoverContainer>
-
       <Description>
-        <Company onClick={() => onClick(item)}>
-          {item.company_name ? (
-            <>
-              {item.company_image && (
-                <img
-                  src={item.company_image}
-                  alt="Company avatar"
-                  width={34}
-                  height={34}
-                />
-              )}
-              <span>{item.company_name}</span>
-            </>
-          ) : (
-            <span>Nhà tuyển dụng cá nhân</span>
-          )}
+        <Company>
+          <Image
+            src={item.company_image || defaultLogo}
+            alt="Company avatar"
+            layout="fill"
+          />
         </Company>
 
-        <TitleWrapper>
-          <Title>
-            <Link
-              href={item.url}
-              target="_blank"
-              onMouseOver={() => setHasHoverEffect(false)}
-              onMouseLeave={() => setHasHoverEffect(true)}
-              className="classified-title"
-            >
-              {item.title}
-            </Link>
-          </Title>
-
-          {/* <FavoriteIconWrapper
+        <Info>
+          <TitleWrapper onClick={() => onClick(item)}>
+            <Title>
+              <Link
+                href={item.url}
+                target="_blank"
+                onMouseOver={() => setHasHoverEffect(false)}
+                onMouseLeave={() => setHasHoverEffect(true)}
+                className="classified-title"
+              >
+                {item.title}
+              </Link>
+            </Title>
+            <span>{item.company_name}</span>
+            {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
           >
             <FavoriteClassifiedIcon id={item.id} />
           </FavoriteIconWrapper> */}
-        </TitleWrapper>
+          </TitleWrapper>
 
-        <ExtraWrapper>
-          <LocationAndTimeWrapper>
-            <LocationAndTimeItem>
-              <img
-                src="/icons/location-gray.svg"
-                width={16}
-                height={16}
-                alt=""
-              />
-              <div>
-                <div className="label">Địa điểm làm việc</div>
-                <div className="title">{item.location}</div>
-              </div>
-            </LocationAndTimeItem>
+          <ExtraWrapper>
+            <Salary>{item.price_display}</Salary>
+            <LocationAndTimeWrapper>
+              <LocationAndTimeItem>
+                <Image
+                  src="/icons/16/location-black.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+                <div>
+                  <div className="title">{item.location}</div>
+                </div>
+              </LocationAndTimeItem>
 
-            <LocationAndTimeItem>
-              <img src="/icons/clock-gray.svg" width={16} height={16} alt="" />{' '}
-              <div>
-                <div className="label">Ngày đăng tin</div>
-                <div className="title">{item.publish_display}</div>
-              </div>
-            </LocationAndTimeItem>
-          </LocationAndTimeWrapper>
-
-          <Salary className="salary">{item.price_display}</Salary>
-
-          <QuickViewWrapper className="quick-view">
-            <button>
-              <span>Xem nhanh</span>
-              <img
-                alt="quick view"
-                src="/icons/quick-view.svg"
-                width={20}
-                height={20}
-              />
-            </button>
-          </QuickViewWrapper>
-        </ExtraWrapper>
+              <LocationAndTimeItem>
+                <Image
+                  src="/icons/16/clock-black.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />{' '}
+                <div>
+                  <div className="title">{item.publish_display}</div>
+                </div>
+              </LocationAndTimeItem>
+            </LocationAndTimeWrapper>
+          </ExtraWrapper>
+        </Info>
       </Description>
+
+      <QuickViewWrapper className="quick-view">
+        <button>
+          <span>Xem nhanh</span>
+          <img
+            alt="quick view"
+            src="/icons/quick-view.svg"
+            width={20}
+            height={20}
+          />
+        </button>
+      </QuickViewWrapper>
     </ItemWrapper>
   );
 };

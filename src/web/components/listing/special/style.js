@@ -6,7 +6,6 @@ export const SpecialWrapper = styled.div`
   flex-direction: column;
   gap: 16px;
   border-radius: 2px;
-  background-color: #fff;
   padding: 0 16px 16px;
 
   ${device.down.lg`
