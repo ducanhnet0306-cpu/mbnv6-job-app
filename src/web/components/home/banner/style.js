@@ -4,8 +4,6 @@ import styled from 'styled-components';
 export const BannerWrapper = styled.div``;
 
 export const SlideWrapper = styled.div`
-  background: #fff;
-
   .slick-list {
     overflow: hidden;
   }
