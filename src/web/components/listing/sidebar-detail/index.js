@@ -205,52 +205,21 @@ export const SidebarDetail = ({
     <SidebarDetailWrapper>
       <DetailHeader ref={headerRef}>
         <DetailCompany>
-          {detail.is_verify && detail.organization ? (
-            <>
-              {detail.organization.logo && (
-                <img
-                  className="avatar"
-                  src={detail.organization.logo}
-                  alt="Company"
-                  width={32}
-                  height={32}
-                />
-              )}
-              <span className="company-name">{detail.organization.name}</span>
-            </>
-          ) : (
-            <>
-              {detail.business && !detail.is_outdate ? (
-                <>
-                  {detail.business.image && (
-                    <img
-                      className="avatar"
-                      src={detail.business.image}
-                      alt="Company"
-                      width={32}
-                      height={32}
-                    />
-                  )}
-                  <span className="company-name">{detail.business.name}</span>
-                </>
-              ) : (
-                <span className="company-name">Nhà tuyển dụng cá nhân</span>
-              )}
-            </>
-          )}
+          <DetailTitle>
+            <Link href={detail.url} target="_blank">
+              {detail.title}
+            </Link>
+          </DetailTitle>
 
           <button className="close" type="button" onClick={onClose}>
             <img src="/icons/x-button-gray.svg" alt="" />
           </button>
         </DetailCompany>
 
-        <div>
-          <DetailTitle>
-            <Link href={detail.url} target="_blank">
-              {detail.title}
-            </Link>
-          </DetailTitle>
-        </div>
+        {detail.organization?.name && (
+          <span className="company-name">{detail.organization?.name}</span>
+        )}
+
         <DetailSalary>{detail.price_display}</DetailSalary>
 
         <TimeAndLocation>

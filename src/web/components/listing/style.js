@@ -44,6 +44,18 @@ export const ListingTitleWrapper = styled.div`
     text-overflow: ellipsis;
     overflow: hidden;
     color: var(--cement-darkest);
+
+    ${device.down.md`
+      font-size: 18px;
+      line-height: 27px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      white-space: unset;
+    `}
   }
 `;
 

@@ -8,7 +8,7 @@ export const ListingLinkWrapper = styled.div`
   display: flex;
   gap: 8px;
   justify-content: space-around;
-  border-radius: 8px 8px 2px 2px;
+  border-radius: 8px;
   background-color: #fff;
   padding: 24px 16px;
 

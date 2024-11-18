@@ -5,12 +5,13 @@ import styled from 'styled-components';
 export const SidebarDetailWrapper = styled.div`
   max-width: 692px;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 16px;
   border: solid 1px var(--gray30);
   position: sticky;
   top: 10px;
   height: fit-content;
   margin-bottom: 12px;
+  background-color: #ffffff;
 `;
 
 export const DetailHeader = styled.div`
@@ -20,6 +21,19 @@ export const DetailHeader = styled.div`
   gap: 12px;
   box-shadow: 0px 1px 4px 0px #00000033;
   position: relative;
+  border-top-right-radius: 16px;
+  border-top-left-radius: 16px;
+
+  span.company-name {
+    font-size: 14px;
+    line-height: 21px;
+    color: #64646d;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 `;
 
 export const DetailCompany = styled.div`
@@ -30,14 +44,6 @@ export const DetailCompany = styled.div`
   img.avatar {
     border: solid 1px #ecedef;
     border-radius: 50%;
-  }
-
-  span.company-name {
-    font-family: system-ui;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 18px;
-    color: #212325;
   }
 
   button.close {
@@ -62,6 +68,11 @@ export const DetailTitle = styled.h2`
   font-weight: 700;
   line-height: 27px;
   color: #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   &:hover {
     text-decoration: underline;
@@ -89,7 +100,8 @@ export const Loading = styled.div`
 
 export const TimeAndLocation = styled.div`
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
 
   .item {
     display: flex;

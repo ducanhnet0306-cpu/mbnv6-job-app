@@ -10,13 +10,13 @@ import { useState } from 'react';
 import styled from 'styled-components';
 
 const ShrinkItemWrapper = styled.div`
-  border-radius: 4px;
-  border: solid 1px #a1d6e7;
+  border-radius: 12px;
+  border: solid 1px #dadcdf;
   position: relative;
-  background-color: #fff;
+  padding: 12px;
 
   &.active {
-    border: solid 1px var(--default);
+    border: solid 2px #bf1d28;
   }
 
   &:hover:not(.active) {
@@ -31,11 +31,17 @@ const ShrinkItemWrapper = styled.div`
   }
 `;
 
-const ShrinkDescription = styled.div`
+const ShrinkDescriptionWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 12px;
+`;
+
+const ShrinkDescription = styled.div`
+  display: flex;
   gap: 8px;
-  padding: 16px;
+  width: 100%;
+  flex: none;
 `;
 
 const ShrinkMainContent = styled.div`
@@ -46,8 +52,19 @@ const ShrinkMainContent = styled.div`
 
 const ShrinkTitleWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: center;
+
+  > span {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    line-height: 21px;
+    color: #64646d;
+  }
 `;
 
 const ShrinkSpecialCovers = styled.div`
@@ -97,7 +114,6 @@ const ItemWrapper = styled.div`
   overflow: hidden;
   display: flex;
   gap: 16px;
-  height: 200px;
   padding: 12px;
 
   &:hover {
@@ -106,12 +122,8 @@ const ItemWrapper = styled.div`
   }
 
   &.has-hover-effect:hover {
-    .salary {
-      display: none;
-    }
-
     .quick-view {
-      transform: translateX(0) !important;
+      opacity: 1 !important;
     }
 
     .classified-title {
@@ -158,8 +170,6 @@ const CoverContainer = styled.div`
 const Description = styled.div`
   display: flex;
   gap: 12px;
-  padding-right: 12px;
-  max-width: 442px;
   width: 100%;
   flex: none;
 `;
@@ -167,6 +177,7 @@ const Description = styled.div`
 const Info = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 16px;
 `;
 
 const TitleWrapper = styled.div`
@@ -174,7 +185,6 @@ const TitleWrapper = styled.div`
   display: flex;
   gap: 12px;
   flex-direction: column;
-  width: calc(100% - 88px);
 
   > span {
     display: -webkit-box;
@@ -185,13 +195,13 @@ const TitleWrapper = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
-  }
 
-  &::after {
-    position: absolute;
-    z-index: 10;
-    content: '';
-    inset: -1px;
+    &::after {
+      position: absolute;
+      z-index: 10;
+      content: '';
+      inset: -1px;
+    }
   }
 `;
 
@@ -200,9 +210,12 @@ const Title = styled.h2`
   font-weight: 700;
   line-height: 24px;
   color: #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  width: 100%;
 
   position: relative;
   z-index: 15;
@@ -211,11 +224,14 @@ const Title = styled.h2`
 const ShrinkTitle = styled.div`
   font-size: 16px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 24px;
   color: #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  width: 100%;
 `;
 
 const Company = styled.div`
@@ -244,9 +260,10 @@ const Salary = styled.span`
 `;
 
 const ShrinkSalary = styled.span`
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 23px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+
   color: #bf1d28;
 
   &::after {
@@ -258,7 +275,6 @@ const ShrinkSalary = styled.span`
 `;
 
 const ExtraWrapper = styled.div`
-  margin-top: 12px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -293,7 +309,7 @@ const LocationAndTimeItem = styled.div`
     font-size: 13px;
     line-height: 20px;
     font-weight: 400;
-    color: var(--gray70);
+    color: #000000;
   }
 `;
 
@@ -311,12 +327,14 @@ const Divider = styled.div`
 
 const ShrinkLocationAndTimeWrapper = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 12px;
+  flex-direction: column;
 `;
 
 const ShrinkLocationAndTime = styled.div`
   display: flex;
   gap: 4px;
+  align-items: center;
 
   .label {
     font-size: 12px;
@@ -334,7 +352,7 @@ const ShrinkLocationAndTime = styled.div`
     font-size: 13px;
     line-height: 20px;
     font-weight: 400;
-    color: var(--gray70);
+    color: #000000;
   }
 `;
 
@@ -346,6 +364,7 @@ export const ShrinkSpecialJobItem = ({
   categoryConfig
 }) => {
   const covers = item.covers || [];
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
@@ -365,31 +384,19 @@ export const ShrinkSpecialJobItem = ({
 
   return (
     <ShrinkItemWrapper className={getWrapperClasses()}>
-      {isActive && <ActiveBorder />}
-
       <SpecialBadge>
-        <img src="/icons/special-job.svg" width={18} height={18} alt="" />
+        <Image src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
 
-      <div>
+      <ShrinkDescriptionWrapper>
         <ShrinkDescription>
           <Company>
-            {item.company_name ? (
-              <>
-                {item.company_image && (
-                  <img
-                    src={item.company_image}
-                    alt="Company avatar"
-                    width={32}
-                    height={32}
-                  />
-                )}
-                <span>{item.company_name}</span>
-              </>
-            ) : (
-              <span>Nhà tuyển dụng cá nhân</span>
-            )}
+            <Image
+              src={item.company_image || defaultLogo}
+              alt="Company avatar"
+              layout="fill"
+            />
           </Company>
 
           <ShrinkMainContent>
@@ -398,64 +405,47 @@ export const ShrinkSpecialJobItem = ({
                 {item.title}
               </ShrinkTitle>
 
-              <FavoriteIconWrapper
+              <span>{item.company_name}</span>
+
+              {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
                 onMouseLeave={() => setHasHoverEffect(true)}
               >
                 <FavoriteClassifiedIcon id={item.id} />
-              </FavoriteIconWrapper>
+              </FavoriteIconWrapper> */}
             </ShrinkTitleWrapper>
-
-            <ShrinkSalary onClick={() => onClick(item)}>
-              {item.price_display}
-            </ShrinkSalary>
-
-            <ShrinkLocationAndTimeWrapper>
-              <ShrinkLocationAndTime>
-                <img src="/icons/location.svg" width={16} height={16} alt="" />
-                <div>
-                  <div className="label">Địa điểm làm việc</div>
-                  <div className="title">{item.location}</div>
-                </div>
-              </ShrinkLocationAndTime>
-
-              <LocationAndTimeItem>
-                <img src="/icons/clock.svg" width={16} height={16} alt="" />{' '}
-                <div>
-                  <div className="label">Ngày đăng tin</div>
-                  <div className="title">{item.publish_display}</div>
-                </div>
-              </LocationAndTimeItem>
-            </ShrinkLocationAndTimeWrapper>
           </ShrinkMainContent>
         </ShrinkDescription>
-      </div>
 
-      <Divider />
-
-      <ShrinkSpecialCovers>
-        {covers.length > 0 ? (
-          <>
-            <ShrinkCover src={covers[0]} alt="" />
-
-            {item.total_images > 1 && (
-              <DefaultShrinkCover>
-                <AvailableImageCount>
-                  +{item.total_images - 1}
-                </AvailableImageCount>
-              </DefaultShrinkCover>
-            )}
-          </>
-        ) : (
-          <DefaultShrinkCover>
-            <DefaultCoverImg
-              alt="Cover"
-              position={getSpecialListingDefaultCover(item, categoryConfig)}
+        <ShrinkSalary onClick={() => onClick(item)}>
+          {item.price_display}
+        </ShrinkSalary>
+        <ShrinkLocationAndTimeWrapper>
+          <ShrinkLocationAndTime>
+            <Image
+              src="/icons/16/location-black.svg"
+              width={16}
+              height={16}
+              alt=""
             />
-          </DefaultShrinkCover>
-        )}
-      </ShrinkSpecialCovers>
+            <div>
+              <div className="title">{item.location}</div>
+            </div>
+          </ShrinkLocationAndTime>
 
+          <LocationAndTimeItem>
+            <Image
+              src="/icons/16/clock-black.svg"
+              width={16}
+              height={16}
+              alt=""
+            />
+            <div>
+              <div className="title">{item.publish_display}</div>
+            </div>
+          </LocationAndTimeItem>
+        </ShrinkLocationAndTimeWrapper>
+      </ShrinkDescriptionWrapper>
       {isActive && <ActiveRectangle />}
     </ShrinkItemWrapper>
   );
@@ -523,20 +513,21 @@ const ActiveBorder = styled.div`
 const ActiveRectangle = styled.div`
   position: absolute;
   right: -10px;
-  top: calc(50% - 5px);
+  top: calc(50% - 10px);
   width: 0;
   height: 0;
-  border-top: 5px solid transparent;
-  border-left: 10px solid var(--default);
-  border-bottom: 5px solid transparent;
+  border-top: 10px solid transparent;
+  border-left: 10px solid #bf1d28;
+  border-bottom: 10px solid transparent;
 `;
 
 const QuickViewWrapper = styled.div`
   margin-left: auto;
-  transform: translateX(150%);
-  transition: transform 0.5s;
+  opacity: 0;
+  transition: opacity 0.2s ease-in;
   position: absolute;
-  right: 0;
+  right: 12px;
+  bottom: 48px;
 
   > button {
     height: 36px;
@@ -589,19 +580,18 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
         </Company>
 
         <Info>
-          <TitleWrapper onClick={() => onClick(item)}>
+          <TitleWrapper>
             <Title>
               <Link
                 href={item.url}
                 target="_blank"
-                onMouseOver={() => setHasHoverEffect(false)}
                 onMouseLeave={() => setHasHoverEffect(true)}
                 className="classified-title"
               >
                 {item.title}
               </Link>
             </Title>
-            <span>{item.company_name}</span>
+            <span onClick={() => onClick(item)}>{item.company_name}</span>
             {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
