@@ -186,7 +186,7 @@ const JobTitle = styled.div`
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 412px;
+  width: 100%;
   transition: all 0.25s ease-out;
 
   a::after {
@@ -290,18 +290,31 @@ const SubInfoWrapper = styled.div`
 const JobInfoWrapper = styled.div`
   display: flex;
   gap: 8px;
+`;
+
+const JobInfoLogo = styled.div`
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex: none;
 
   > img {
     border: 1px solid #ecedef;
     border-radius: 4px;
     padding: 4px;
   }
+
+  ${device.down.md`
+      width: 64px;
+      height: 64px;
+  `}
 `;
 
 const JobInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: calc(100% - 88px);
 
   > span {
     display: -webkit-box;
@@ -318,6 +331,10 @@ const JobInfo = styled.div`
       line-height: 18px;
     `}
   }
+
+  ${device.down.md`
+      width: calc(100% - 72px);
+  `}
 `;
 
 export const SpecialJobItem = ({
@@ -353,12 +370,14 @@ export const SpecialJobItem = ({
 
       <Content>
         <JobInfoWrapper>
-          <Image
-            src={item.company_image || defaultLogo}
-            width={88}
-            height={88}
-            alt=""
-          />
+          <JobInfoLogo>
+            <Image
+              src={item.company_image || defaultLogo}
+              layout="fill"
+              alt=""
+            />
+          </JobInfoLogo>
+
           <JobInfo>
             <JobTitle>
               <Link href={item.url}>

@@ -1,8 +1,20 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Image from 'next/image';
 import { Resources } from 'resources';
 import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
+
+const cssHeaderScrollUp = css`
+  ${device.down.md`
+    transform: translateY(-100%);
+  `}
+`;
+
+const cssHeaderScrollDown = css`
+  ${device.down.md`
+    transform: translateY(0);
+  `}
+`;
 
 /* Header Styled */
 export const HeaderTopWrapper = styled.div`
@@ -13,9 +25,9 @@ export const HeaderTopWrapper = styled.div`
   gap: 8px;
   height: 80px;
   background-color: #ffffff;
-  transform: translateY(${props => (props.isVisible ? '0' : '-100%')});
+  ${props => (props.isVisible ? cssHeaderScrollDown : cssHeaderScrollUp)}
 
-  ${device.down.md`
+  ${device.down.lg`
     position: fixed;
     top: 0;
     left: 0;

@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
-import { Container, SplitLine } from '@/components/common';
+import { ContainerV2, SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
 import PaginationDot from '@/components/common/pagination-dot';
 import Image from 'next/image';
@@ -73,7 +73,7 @@ const SpecialJob = ({
       {specialJobItems.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={32} />
-          <Container
+          <ContainerV2
             style={{
               background:
                 'linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.03) 100%), url(/images/special-job-bg.jpg) center center no-repeat',
@@ -92,27 +92,29 @@ const SpecialJob = ({
                 </SpecialJobTitle>
               </SpecialJobTitleWrapper>
 
-              <SpecialJobList>
-                {specialJobItems.map(item => (
-                  <SpecialJobItem
-                    key={item.id}
-                    item={item}
-                    onTrackingGA={onTrackingGA}
-                    jobConfig={jobConfig}
-                    trackingIds={trackingIds}
-                  />
-                ))}
-              </SpecialJobList>
+              <div style={{ backgroundColor: '#ffffff' }}>
+                <SpecialJobList>
+                  {specialJobItems.map(item => (
+                    <SpecialJobItem
+                      key={item.id}
+                      item={item}
+                      onTrackingGA={onTrackingGA}
+                      jobConfig={jobConfig}
+                      trackingIds={trackingIds}
+                    />
+                  ))}
+                </SpecialJobList>
 
-              <PaginationDot
-                total={total}
-                limit={isMobile ? limitMobile : limitPC}
-                onPageChange={onPageChange}
-                loading={loading}
-                maxDotAllow={maxPage}
-              />
+                <PaginationDot
+                  total={total}
+                  limit={isMobile ? limitMobile : limitPC}
+                  onPageChange={onPageChange}
+                  loading={loading}
+                  maxDotAllow={maxPage}
+                />
+              </div>
             </SpecialJobContentWrapper>
-          </Container>
+          </ContainerV2>
         </>
       )}
     </>

@@ -7,13 +7,10 @@ import {
   WrapperDot
 } from './style';
 
-const PaginationDot = ({
-  total = 0,
-  limit = 1,
-  onPageChange,
-  loading = false
-}) => {
-  // Số dots phân trang
+const maxPages = 80;
+
+const PaginationDot = ({ total = 0, limit = 1, onPageChange }) => {
+  // Số trang
   const [paginationNumber, setPaginationNumber] = useState(() =>
     Math.floor(total / limit)
   );
@@ -37,7 +34,11 @@ const PaginationDot = ({
   const handleNextPagination = () => {
     const newIndex = activeIndex + 1;
 
-    if (newIndex >= 0 && newIndex < paginationNumber) {
+    if (
+      newIndex >= 0 &&
+      newIndex < paginationNumber &&
+      paginationNumber < maxPages
+    ) {
       setActiveIndex(newIndex);
       setPage(newIndex + 1);
       const offset = newIndex * limit;
@@ -63,7 +64,8 @@ const PaginationDot = ({
           <ArrowLeft onClick={handlePrevPagination} />
 
           <div className="content">
-            {page > 0 ? page : 1}/{paginationNumber} Trang
+            {page > 0 ? page : 1}/
+            {paginationNumber > maxPages ? maxPages : paginationNumber} Trang
           </div>
 
           <ArrowLRight onClick={handleNextPagination} />

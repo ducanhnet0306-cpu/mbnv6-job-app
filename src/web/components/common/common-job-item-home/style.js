@@ -4,10 +4,8 @@ import styled from 'styled-components';
 export const JobCardHomeWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: calc(33.33% - 16px);
-  height: 149px;
-  padding: 16px;
+  gap: 12px;
+  padding: 12px;
   border: solid 1px ${props => (props.isUrgent ? '#23A95D' : '#dadcdf')};
   border-radius: 4px;
   position: relative;
@@ -30,7 +28,7 @@ export const JobCardHomeWrapper = styled.div`
   ${device.down.lg`
     padding: 12px;
     width: 100%;
-    height: 155px;
+    gap: 8px;
 
     &:hover {
       box-shadow: none;
@@ -38,57 +36,87 @@ export const JobCardHomeWrapper = styled.div`
   `};
 `;
 
-export const CoverWrapper = styled.div`
+export const JobCardInfoWrapper = styled.div`
   display: flex;
-  align-items: center;
   gap: 8px;
-  height: 32px;
+`;
+
+export const CoverWrapper = styled.div`
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex: none;
+
+  ${device.down.md`
+    width: 64px;
+    height: 64px;
+  `}
 
   img {
-    border-radius: 50%;
-    border: 1px solid #ecedef;
-  }
+    border: 1px solid ${props => (props.isUrgent ? '#8eeabe' : '#ECEDEF')};
+    padding: 4px;
+    border-radius: 4px;
 
-  span {
-    font-family: system-ui;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 18px;
-    color: #212325;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-    width: ${props => (props.isUrgent ? 'calc(100% - 110px)' : '100%')};
+    ${device.down.md`
+      padding: 2px;
+    `}
   }
+`;
+
+export const JobCardInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: calc(100% - 88px);
+
+  ${device.down.md`
+    width: calc(100% - 64px);
+    gap: 4px;
+  `}
 `;
 
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 12px;
   width: 100%;
   justify-content: space-between;
 
   ${device.down.lg`
     width: 100%;
+    gap: 8px;
   `}
 `;
 
-export const JobHomeOverview = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+export const JobHomeCompanyName = styled.div`
+  font-size: 14px;
+  line-height: 21px;
+  color: #64646d;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+
+  ${device.down.md`
+    font-size: 12px;
+    line-height: 18px;
+  `}
 `;
 
 export const JobHomeTitle = styled.span`
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 24px;
   color: #010203;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
   width: 100%;
+  overflow-wrap: break-word;
   transition: all 0.25s ease-out;
 
   a::after {
@@ -109,8 +137,8 @@ export const JobHomeTitle = styled.span`
   `}
 
   ${device.down.lg`
-    font-size: 14px;
-    line-height: 21px;
+    font-size: 15px;
+    line-height: 22.5px;
   `}
 `;
 
@@ -131,12 +159,17 @@ export const Salary = styled.span`
   font-size: 15px;
   font-weight: 700;
   line-height: 23px;
-  color: ${props => (props.isUrgent ? '#187741' : '#d14200')};
+  color: ${props => (props.isUrgent ? '#187741' : '#BF1D28')};
 `;
 
 export const JobItemExtra = styled.div`
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 12px;
+
+  ${device.down.md`
+    gap: 8px;
+  `}
 `;
 
 export const ExtraItem = styled.div`
@@ -147,17 +180,19 @@ export const ExtraItem = styled.div`
   span {
     font-size: 13px;
     line-height: 20px;
-    color: #64646d;
-    white-space: nowrap;
+    color: #000000;
   }
 `;
 
 export const Location = styled(ExtraItem)`
   overflow: hidden;
   span {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    width: 170px;
+    width: 100%;
   }
 `;
 
@@ -196,7 +231,25 @@ export const Title = styled.div`
 `;
 
 export const TitleUrgent = styled.div`
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: relative;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  background-color: #078959;
+  border-radius: 8px;
+  padding: 2px 8px;
+
+  > span {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #ffffff;
+  }
+`;
+
+export const ExtraWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 24px;
 `;

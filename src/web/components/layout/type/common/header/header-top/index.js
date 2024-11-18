@@ -1,4 +1,10 @@
-import { BackIcon, HeaderTopWrapper, HeadNavWrapper, Logo } from './style';
+import {
+  BackIcon,
+  HeaderTopWrapper,
+  HeadNavWrapper,
+  Logo,
+  MenuWrapper
+} from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
 import { useRouter } from 'next/router';
