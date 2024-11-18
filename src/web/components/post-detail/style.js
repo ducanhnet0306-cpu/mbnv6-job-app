@@ -1,5 +1,5 @@
 import { device, size } from '@/styles/break-points';
-import { css, styled } from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const PostInfoWrapper = styled.div`
   display: flex;

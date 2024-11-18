@@ -8,6 +8,7 @@ import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import React, { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 
 const PAGE_LIMIT = 10;
 const defaultPage = 1;
@@ -38,6 +39,7 @@ const Candidates = ({ citiesConfig }) => {
     rowPerPage: PAGE_LIMIT,
     totalRows: 0
   });
+  const [loading, setLoading] = useState(false);
 
   //** Effects */
   useEffect(() => {
@@ -136,6 +138,7 @@ const Candidates = ({ citiesConfig }) => {
   };
 
   const getListCandidates = async (data, fetchWhenMount = false) => {
+    setLoading(true);
     const query = {
       ...data,
       offset: (data.page - 1) * PAGE_LIMIT,
@@ -151,7 +154,11 @@ const Candidates = ({ citiesConfig }) => {
     if (resp.success) {
       setListRecruiter(resp.data.items);
       setPagination({ ...pagination, totalRows: resp.data.total });
+    } else {
+      toast.error(resp.error?.message);
     }
+
+    setLoading(false);
 
     if (fetchWhenMount) {
       router.replace(
@@ -238,6 +245,7 @@ const Candidates = ({ citiesConfig }) => {
           searchValue={searchValue}
           setSearchValue={setSearchValue}
           citiesConfig={citiesConfig}
+          loading={loading}
         />
       </AccountWrapper>
     </>

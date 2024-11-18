@@ -3,7 +3,7 @@ import { device } from '@/styles/break-points';
 import React, { forwardRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
-import { css, keyframes, styled } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 export const InputWrapper = styled.div`
   display: flex;

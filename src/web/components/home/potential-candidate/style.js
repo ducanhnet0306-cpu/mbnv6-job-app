@@ -9,7 +9,7 @@ import {
   toVnDate
 } from '@/utils/common';
 import Link from 'next/link';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
   display: flex;

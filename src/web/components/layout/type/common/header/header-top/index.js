@@ -1,4 +1,4 @@
-import { BackIcon, HeaderTopWrapper, Logo, MenuWrapper } from './style';
+import { BackIcon, HeaderTopWrapper, HeadNavWrapper, Logo } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
 import { useRouter } from 'next/router';
@@ -94,7 +94,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
         <Logo config={config} />
 
-        <span />
+        <div className="pc-only" />
 
         <HeaderSearch config={config} filterValues={filterValues} />
 
@@ -108,9 +108,10 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
           />
         </MenuWrapper>
 
-        <HeadNavBlock menuConfig={menuConfig} config={config} />
+        <HeadNavWrapper>
+          <HeadNavBlock menuConfig={menuConfig} config={config} />
+        </HeadNavWrapper>
       </HeaderTopWrapper>
-
       <Drawer open={showMenu} onClose={() => setShowMenu(false)}>
         <PersonalMobile
           authorized={authorized}

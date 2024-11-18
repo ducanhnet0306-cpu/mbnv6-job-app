@@ -139,6 +139,11 @@ const ExtraItem = styled.div`
     font-weight: 400;
     line-height: 20px;
     color: #64646d;
+
+    max-width: 250px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 `;
 

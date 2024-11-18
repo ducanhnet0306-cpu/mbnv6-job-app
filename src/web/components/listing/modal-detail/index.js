@@ -494,7 +494,7 @@ export const ModalDetail = ({
         closeWhenClickOutside={allowCloseWhenClickOutside}
         type={PopupType.subModal}
         onClose={onClose}
-        open={open}
+        open
         scrollBody
         body={loadingDetail ? renderLoading() : renderDetail()}
         onScrollBody={onScroll}

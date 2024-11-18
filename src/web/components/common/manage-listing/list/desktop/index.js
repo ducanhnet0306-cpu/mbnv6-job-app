@@ -15,6 +15,7 @@ import {
 } from '../style';
 import { Constant } from '@/resources';
 import { PopupDescribe, PopupPushAuto } from '../../push-popup';
+import ClassifiedCardSkeleton from '../../skeleton';
 
 const ManageListingListPC = ({
   classifieds,
@@ -117,6 +118,18 @@ const ManageListingListPC = ({
       }, Constant.trackingIntervals);
     }, 3000);
   };
+
+  if (loading) {
+    return (
+      <ManageListingListPCContainer>
+        {Array(5)
+          .fill(null)
+          .map((_, index) => (
+            <ClassifiedCardSkeleton key={index} />
+          ))}
+      </ManageListingListPCContainer>
+    );
+  }
 
   if (!loading && classifieds.length == 0) {
     return <ManageListingNotFound minHeight="559px" />;

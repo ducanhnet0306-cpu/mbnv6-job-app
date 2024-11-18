@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
-import { css, styled } from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const SpecialJobContentWrapper = styled.div`
   margin: 40px 0;

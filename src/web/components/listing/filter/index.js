@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   FilterContainer,
   FilterLeft,
@@ -60,25 +60,16 @@ const settings = {
 const Filter = props => {
   const { filterConfig, recordFilter, setRecordFilter, resultsFilter } = props;
 
-  const filterRef = useRef();
-
   const [input, setInput] = useState();
   const [active, setActive] = useState(false);
   const [currentItem, setCurrentItem] = useState({});
   const [options, setOptions] = useState([]);
   const [citiesConfig, setCitiesConfig] = useState([]);
-  const [countRecord, setCountRecord] = useState(
+  const [countRecord, setCountRecord] = useState(() =>
     getCountRecord(filterConfig, recordFilter)
   );
-  const [openActiveFilter, setOpenActiveFilter] = useState(false);
 
   /** Effects */
-  useEffect(() => {
-    lastScrollTop = getYOffset();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () =>
-      window.removeEventListener('scroll', handleScroll, { passive: true });
-  });
 
   useEffect(() => {
     getCitesConfig();
@@ -95,57 +86,66 @@ const Filter = props => {
   }, [active]);
 
   /** Functions */
-  const openModal = (item, input) => {
+  const openModal = useCallback((item, input) => {
     setInput(input);
     setActive(true);
     setCurrentItem(item);
-  };
+  }, []);
 
-  const openSubModal = (item, input) => {
+  const openSubModal = useCallback((item, input) => {
     setInput(input);
     setActive(true);
     setCurrentItem(item);
-  };
+  }, []);
 
-  const filterItem = filterConfig.ids.map(id => {
-    const item = filterConfig.filters[id];
+  const filterItems = useMemo(() => {
+    const renderFilterItems = [];
 
-    if (!item.filter) {
-      return null;
-    }
+    filterConfig.ids.forEach(id => {
+      const item = filterConfig.filters[id];
 
-    return (
-      <FilterSub
-        key={id}
-        handleClick={() => openModal(item, item.input)}
-        item={item}
-        resultsFilter={resultsFilter}
-        filterConfig={filterConfig}
-        recordFilter={recordFilter}
-      />
-    );
-  });
+      if (item.filter) {
+        renderFilterItems.push(
+          <FilterSub
+            key={id}
+            handleClick={() => openModal(item, item.input)}
+            item={item}
+            resultsFilter={resultsFilter}
+            filterConfig={filterConfig}
+            recordFilter={recordFilter}
+          />
+        );
+      }
+    });
 
-  const selectedFilter = [];
-  filterConfig.ids.forEach(id => {
-    const item = filterConfig.filters[id];
-    if (
-      recordFilter[item.field] !== undefined &&
-      !selectedFiltersNotRender.includes(item.field)
-    ) {
-      selectedFilter.push(
-        <SelectedFilter
-          key={id}
-          handleClick={() => openSubModal(item, item.input)}
-          item={item}
-          resultsFilter={resultsFilter}
-          filterConfig={filterConfig}
-          recordFilter={recordFilter}
-          setRecordFilter={setRecordFilter}
-        />
-      );
-    }
-  });
+    return renderFilterItems;
+  }, [filterConfig, resultsFilter, recordFilter]);
+
+  const selectedFilters = useMemo(() => {
+    const results = [];
+
+    filterConfig.ids.forEach(id => {
+      const item = filterConfig.filters[id];
+      if (
+        recordFilter[item.field] !== undefined &&
+        !selectedFiltersNotRender.includes(item.field)
+      ) {
+        results.push(
+          <SelectedFilter
+            key={id}
+            handleClick={() => openSubModal(item, item.input)}
+            item={item}
+            resultsFilter={resultsFilter}
+            filterConfig={filterConfig}
+            recordFilter={recordFilter}
+            setRecordFilter={setRecordFilter}
+          />
+        );
+      }
+    });
+
+    return results;
+  }, [filterConfig, resultsFilter, recordFilter]);
 
   const getCitesConfig = async () => {
     const resp = await locationServices.getCities();
@@ -197,36 +197,21 @@ const Filter = props => {
     }
   };
 
-  // Filter: Auto hide
-  const getYOffset = () =>
-    window.pageYOffset || document.documentElement.scrollTop;
-  let lastScrollTop = 0;
-  const handleScroll = () => {
-    try {
-      let scrollTop = getYOffset();
-      filterRef.current.style.top =
-        lastScrollTop >= scrollTop || scrollTop <= 110 ? '109px' : '56px';
-      lastScrollTop = scrollTop;
-    } catch {
-      // Catch Error
-    }
-  };
-
   return (
     <>
       <FilterContainer>
         <Container>
-          <FilterWrapper isGap={selectedFilter.length > 0}>
+          <FilterWrapper isGap={selectedFilters.length > 0}>
             <FilterLeft>
               <FilterMain
                 count={countRecord}
                 handleClick={() => openModal(filterConfig, 'all')}
               />
-              {filterItem}
+              {filterItems}
             </FilterLeft>
 
             <FilterRight>
-              <Slider {...settings}>{selectedFilter}</Slider>
+              <Slider {...settings}>{selectedFilters}</Slider>
             </FilterRight>
           </FilterWrapper>
         </Container>

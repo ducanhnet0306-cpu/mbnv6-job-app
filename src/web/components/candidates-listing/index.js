@@ -29,6 +29,7 @@ import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
 import { CandidateTotalView } from './listing/style';
 import { AccountNavigator } from '../account/style';
+import { toast } from 'react-toastify';
 
 const defaultValue = {
   changed_at: 0,
@@ -58,6 +59,13 @@ const getPages = page => {
   return arr;
 };
 
+const convertArrayParam = param => {
+  if (param) {
+    return Array.isArray(param) ? param : [param];
+  }
+  return [];
+};
+
 const CandidatesListing = props => {
   const router = useRouter();
   const {
@@ -74,6 +82,7 @@ const CandidatesListing = props => {
   const [params, setParams] = useState(defaultValue);
   //---------//
   const [jobSeekers, setJobSeekers] = useState();
+  const [loading, setLoading] = useState(true);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -106,22 +115,17 @@ const CandidatesListing = props => {
         delete data.invoice_id;
       }
 
-      let p = { ...data, sort_types: [801] };
+      const job_types = convertArrayParam(data.job_types);
+      const district_id = convertArrayParam(data.district_id);
 
-      if (!data.job_types) {
-        p = { ...p, job_types: 0 };
-      }
+      const hashParams = { ...data, sort_types: [801], job_types, district_id };
 
-      if (!data.district_id) {
-        p = { ...p, district_id: 0 };
-      }
+      setSelectedUserId(hashParams?.user_id || null);
 
-      setSelectedUserId(p?.user_id || null);
-
-      setParams({ ...p });
+      setParams(hashParams);
 
       const pages = getPages(hashPage);
-      getJobseekersAtPage(pages, p);
+      getJobseekersAtPage(pages, hashParams);
     } else {
       getJobSeekers(params, true);
     }
@@ -164,7 +168,10 @@ const CandidatesListing = props => {
     const resp = await jobseekerServices.getJobSeekers(data);
     if (resp.success) {
       setJobSeekers(resp.data);
+    } else {
+      toast.error(resp.error?.message);
     }
+    setLoading(false);
 
     if (fetchWhenMount) {
       router.replace(
@@ -250,6 +257,8 @@ const CandidatesListing = props => {
         total = resp.data.total;
       }
     }
+
+    setLoading(false);
 
     router.push(
       {
@@ -424,6 +433,7 @@ const CandidatesListing = props => {
                 quantity={quantity}
                 setQuantity={setQuantity}
                 params={params}
+                loading={loading}
               />
             </ListingMain>
           </ListingContent>

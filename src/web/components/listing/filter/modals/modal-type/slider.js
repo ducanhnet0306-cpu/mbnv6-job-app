@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { ModalFooter } from '../style';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { Constant } from '@/resources';
 import { NumericFormat } from 'react-number-format';
 import { convertNumberToLetter } from '@/utils/common';

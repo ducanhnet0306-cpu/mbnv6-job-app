@@ -56,6 +56,11 @@ const SortItem = styled.div`
     font-weight: 700;
   }
 
+  > img {
+    width: 20px;
+    height: 20px;
+  }
+
   ${device.down.md`
     font-size: 12px;
     line-height: 18px;
