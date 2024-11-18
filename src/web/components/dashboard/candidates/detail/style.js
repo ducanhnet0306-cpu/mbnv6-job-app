@@ -5,6 +5,7 @@ export const CandidateDetailWrapper = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
+  margin: 0 auto;
   background-color: var(--state-white);
   width: 100%;
   border-radius: 4px;
@@ -12,13 +13,6 @@ export const CandidateDetailWrapper = styled.div`
   ${device.up.lg`
         width: 522px;
     `}
-`;
-
-export const Loading = styled.div`
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 `;
 
 export const Title = styled.div`
