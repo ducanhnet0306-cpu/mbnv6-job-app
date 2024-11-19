@@ -11,7 +11,7 @@ const ItemWrapper = styled.div`
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
     border: 1px solid #DADCDF;
     padding: 12px;
   `}
@@ -19,12 +19,13 @@ const ItemWrapper = styled.div`
   ${device.up.lg`
     position: relative;
     background-color: #fff;
-    border-radius: 4px;
+    border-radius: 8px;
     border: solid 1px var(--gray30);
     overflow: hidden;
     display: flex;
-    align-items: center;
     gap: 16px;
+    padding: 12px;
+    flex-direction: column;
   `}
 `;
 
@@ -54,25 +55,24 @@ const SpecialBadge = styled.div`
 
   ${device.up.lg`
     position: absolute;
-    right: 0;
-    top: 0;
     z-index: 10;
+    bottom: 0px;
+    right: 0px;
+    width: 111px;
+    height: 42px;
     display: flex;
-    flex-direction: row-reverse;
+    gap: 4px;
     align-items: center;
-    gap: 2px;
-    padding-right: 2px;
-    width: 75px;
-    height: 22px;
-    background-image: url('/images/listing-special-bg.png');
-    background-repeat: no-repeat;
+    justify-content: center;
+    padding: 16px 0 0 12px;
+    background: url('/images/special-home-bg-v2.png') center center no-repeat;
+    border-bottom-right-radius: 8px;
 
     span {
       font-size: 12px;
       font-weight: 700;
-      line-height: 14px;
-      color: #fff;
-      white-space: nowrap;
+      line-height: 20px;
+      color: #ffffff;
     }
   `}
 `;
@@ -189,8 +189,8 @@ const Description = styled.div`
   `}
 
   ${device.up.lg`
-    padding-right: 12px;
-    max-width: 442px;
+    display: flex;
+    gap: 12px;
     width: 100%;
     flex: none;
   `}
@@ -230,6 +230,35 @@ const TitleWrapper = styled.div`
     display: flex;
     gap: 12px;
     align-items: center;
+
+    > span {
+      font-size: 12px;
+      line-height: 18px;
+      color: #64646D;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  `}
+
+  ${device.down.lg`
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-direction: column;
+
+    > span {
+      font-size: 12px;
+      line-height: 18px;
+      color: #64646D;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   `}
 `;
 
@@ -279,15 +308,10 @@ const Salary = styled.span`
   `}
 
   ${device.up.lg`
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 23px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 27px;
     color: #bf1d28;
-
-    white-space: nowrap;
-    max-width: 125px;
-    overflow: hidden;
-    text-overflow: ellipsis;
   `}
 `;
 
@@ -299,9 +323,9 @@ const ExtraWrapper = styled.div`
   `}
 
   ${device.up.lg`
-    margin-top: 12px;
     display: flex;
-    flex-direction: row-reverse;
+    flex-direction: column;
+    gap: 16px;
     position: relative;
     justify-content: space-between;
   `}
@@ -316,7 +340,8 @@ const LocationAndTimeWrapper = styled.div`
 
   ${device.up.lg`
     display: flex;
-    gap: 24px;
+    gap: 12px;
+    flex-direction: column;
   `}
 `;
 
@@ -348,15 +373,12 @@ const LocationAndTimeItem = styled.div`
       font-weight: 400;
       color: #000000;
     }
-
-    .label {
-      display: none;
-    }
   `}
 
   ${device.up.lg`
     display: flex;
     gap: 4px;
+    align-items: center;
 
     .label {
       font-size: 12px;
@@ -366,15 +388,17 @@ const LocationAndTimeItem = styled.div`
     }
 
     .title {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
       width: 100%;
 
       font-size: 13px;
       line-height: 20px;
       font-weight: 400;
-      color: var(--gray70);
+      color: #000000;
     }
   `}
 `;
@@ -384,34 +408,12 @@ const Info = styled.div`
     display: flex;
     flex-direction: column;
     gap: 4px;
-
-    > span {
-      font-size: 12px;
-      line-height: 18px;
-      color: #64646D;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
   `}
 
   ${device.up.lg`
     display: flex;
     flex-direction: column;
-    gap: 4px;
-
-    > span {
-      font-size: 12px;
-      line-height: 18px;
-      color: #64646D;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    gap: 16px;
   `}
 `;
 
@@ -439,12 +441,49 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
         <Info>
           <TitleWrapper>
             <Title onClick={() => onClick(item)}>{item.title}</Title>
+            {item.company_name && <span>{item.company_name}</span>}
           </TitleWrapper>
-          <span>{item.company_name}</span>
+
+          <ExtraWrapper className="pc-only">
+            <Salary>{item.price_display}</Salary>
+
+            <LocationAndTimeWrapper>
+              <LocationAndTimeItem className="location">
+                <picture>
+                  <source
+                    media={`(max-width: ${size.lg - 0.2}px)`}
+                    srcSet="/icons/16/location-black.svg"
+                  />
+                  <img src="/icons/16/location-black.svg" alt="" />
+                </picture>
+
+                <div className="text-wrapper">
+                  <div className="title">{item.location}</div>
+                </div>
+              </LocationAndTimeItem>
+
+              <LocationAndTimeItem>
+                <picture>
+                  <source
+                    media={`(max-width: ${size.lg - 0.2}px)`}
+                    srcSet="/icons/16/clock-black.svg"
+                  />
+                  <img src="/icons/16/clock-black.svg" alt="" />
+                </picture>
+
+                <div className="text-wrapper">
+                  <div className="title">{item.publish_display}</div>
+                </div>
+              </LocationAndTimeItem>
+            </LocationAndTimeWrapper>
+          </ExtraWrapper>
         </Info>
       </Description>
 
-      <ExtraWrapper>
+      {/**
+       * Chỉ hiển thị ở mobile
+       */}
+      <ExtraWrapper className="mobile-only">
         <Salary>{item.price_display}</Salary>
 
         <LocationAndTimeWrapper>
@@ -458,7 +497,6 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
             </picture>
 
             <div className="text-wrapper">
-              <div className="label">Địa điểm làm việc</div>
               <div className="title">{item.location}</div>
             </div>
           </LocationAndTimeItem>
@@ -473,7 +511,6 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
             </picture>
 
             <div className="text-wrapper">
-              <div className="label">Ngày đăng tin</div>
               <div className="title">{item.publish_display}</div>
             </div>
           </LocationAndTimeItem>

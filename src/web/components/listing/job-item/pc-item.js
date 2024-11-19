@@ -3,21 +3,23 @@ import Link from 'next/link';
 import { FavoriteClassifiedIcon } from '@/components/common';
 import styled from 'styled-components';
 import { isPostingUrgent } from '@/utils/common';
+import Image from 'next/image';
+import { device } from '@/styles/break-points';
 
 const JobItemWrapper = styled.div`
   position: relative;
   border: solid 1px;
   border-color: ${props => (props.isUrgent ? '#23A95D' : '#DADCDF')};
   background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 16px;
-  height: ${props => (props.showDetail ? '181px' : '146px')};
   overflow: ${props => !props.showDetail && 'hidden'};
-  transition: all 0.25s ease-in-out;
+  display: flex;
+  gap: 16px;
+  flex-direction: column;
 
   &.active {
-    border: solid 1px
-      ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
+    border: solid 2px #23a95d;
   }
 
   &:hover:not(.active) {
@@ -34,7 +36,7 @@ const JobItemWrapper = styled.div`
     }
 
     .quick-view {
-      transform: translateX(0) !important;
+      opacity: 1 !important;
     }
 
     .classified-title span {
@@ -46,7 +48,7 @@ const JobItemWrapper = styled.div`
 const JobItemContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 `;
 
 const JobItemDescription = styled.div`
@@ -58,25 +60,28 @@ const JobItemDescription = styled.div`
 
 const JobItemUrgentBadge = styled.div`
   position: absolute;
-  top: 0px;
-  right: -2px;
+  right: 12px;
+  bottom: 18px;
   display: flex;
-  align-items: center;
   gap: 2px;
-  padding: 1px 0 1px 6px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 14px;
-  color: #fff;
-  width: 82px;
-  background-image: url('/images/urgent-bg-2.png');
-  background-repeat: no-repeat;
+  align-items: center;
+  background-color: #078959;
+  border-radius: 8px;
+  padding: 2px 8px;
+
+  > span {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #ffffff;
+  }
 `;
 
 const TitleWrapper = styled.div`
   display: flex;
-  gap: 12px;
-  align-items: center;
+  gap: 16px;
+  flex-direction: column;
+  width: calc(100% - 88px);
 `;
 
 const ShrinkTitle = styled.div`
@@ -85,9 +90,13 @@ const ShrinkTitle = styled.div`
   line-height: 24px;
   color: #000;
 
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+  width: 100%;
+  overflow-wrap: break-word;
 `;
 
 const JobItemTitle = styled.h2`
@@ -96,9 +105,13 @@ const JobItemTitle = styled.h2`
   line-height: 24px;
   color: #000;
 
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+  width: 100%;
+  overflow-wrap: break-word;
 
   > a {
     position: relative;
@@ -110,22 +123,31 @@ const JobItemSalary = styled.div`
   margin-left: ${props => (props.isMarginLeft ? 'auto' : 'none')};
 
   span.salary {
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 23px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 27px;
     color: #bf1d28;
+
+    &::after {
+      position: absolute;
+      z-index: 10;
+      content: '';
+      inset: -1px;
+    }
   }
 `;
 
 const JobItemExtra = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 12px;
+  flex-direction: column;
   position: relative;
 `;
 
 const ExtraItem = styled.div`
   display: flex;
   gap: 2px;
+  align-items: center;
 
   .label {
     font-size: 12px;
@@ -138,12 +160,14 @@ const ExtraItem = styled.div`
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;
-    color: #64646d;
+    color: #000000;
 
-    max-width: 250px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    white-space: nowrap;
     text-overflow: ellipsis;
+    width: 100%;
   }
 `;
 
@@ -156,33 +180,11 @@ const FavoriteIconWrapper = styled.div`
 const JobCompany = styled.div`
   display: flex;
   gap: 8px;
-  align-items: center;
   font-family: system-ui;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   color: #212325;
-  height: 32px;
-
-  img {
-    border: solid 1px #ecedef;
-    border-radius: ${props => (props.isUrgent ? '50%' : '4px')};
-    object-fit: cover;
-  }
-
-  span {
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 645px;
-    text-overflow: ellipsis;
-  }
-
-  &::after {
-    position: absolute;
-    z-index: 10;
-    content: '';
-    inset: -1px;
-  }
 `;
 
 const ActiveBorder = styled.div`
@@ -191,7 +193,7 @@ const ActiveBorder = styled.div`
   position: absolute;
   width: 4px;
   height: calc(100% - 8px);
-  background-color: ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
+  background-color: #23a95d;
   border-top-right-radius: 4px;
   border-bottom-right-radius: 4px;
 `;
@@ -199,21 +201,21 @@ const ActiveBorder = styled.div`
 const ActiveRectangle = styled.div`
   position: absolute;
   right: -10px;
-  top: calc(50% - 5px);
+  top: calc(50% - 10px);
   width: 0;
   height: 0;
-  border-top: 5px solid transparent;
-  border-left: 10px solid
-    ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
-  border-bottom: 5px solid transparent;
+  border-top: 10px solid transparent;
+  border-left: 10px solid #23a95d;
+  border-bottom: 10px solid transparent;
 `;
 
 const QuickViewWrapper = styled.div`
   margin-left: auto;
-  transform: translateX(150%);
-  transition: transform 0.5s;
+  opacity: 0;
+  transition: opacity 0.2s ease-in;
   position: absolute;
-  right: 0;
+  right: 12px;
+  bottom: 48px;
 
   > button {
     height: 36px;
@@ -236,6 +238,43 @@ const QuickViewWrapper = styled.div`
   }
 `;
 
+const CompanyLogo = styled.div`
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex: none;
+
+  > img {
+    border: 1px solid ${props => (props.isUrgent ? '#8eeabe' : '#ECEDEF')};
+    padding: 4px;
+    border-radius: 4px;
+  }
+
+  ${device.down.md`
+    width: 64px;
+    height: 64px;
+  `}
+`;
+
+const Title = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  > span {
+    font-size: 14px;
+    line-height: 21px;
+    color: #64646d;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+`;
+
 export const JobItemPC = ({
   item,
   post_listing,
@@ -246,6 +285,8 @@ export const JobItemPC = ({
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
   const isUrgent = isPostingUrgent(item);
+
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   const getWrapperClasses = () => {
     const classNames = [];
@@ -269,96 +310,156 @@ export const JobItemPC = ({
       showDetail={showDetail}
     >
       <JobItemContent>
-        {isActive && <ActiveBorder isUrgent={isUrgent} />}
         {isActive && <ActiveRectangle isUrgent={isUrgent} />}
 
         {isUrgent && (
           <JobItemUrgentBadge>
-            <img src="/icons/urgent-job.svg" width={18} height={18} alt="" />
             <span>Tuyển gấp</span>
+            <Image
+              src="/icons/urgent-job-v2.svg"
+              width={14}
+              height={16}
+              alt=""
+            />
           </JobItemUrgentBadge>
         )}
 
-        <JobCompany
-          isUrgent={isUrgent}
-          onClick={() => onClick(item, post_listing)}
-        >
-          {item.company_name ? (
-            <>
-              {item.company_image && (
-                <img
-                  src={item.company_image}
-                  alt="Company avatar"
-                  width={34}
-                  height={34}
-                />
-              )}
-              <span>{item.company_name}</span>
-            </>
-          ) : (
-            <span>Nhà tuyển dụng cá nhân</span>
-          )}
-        </JobCompany>
+        <JobCompany isUrgent={isUrgent}>
+          <CompanyLogo isUrgent={isUrgent}>
+            <Image
+              src={item.company_image || defaultLogo}
+              alt="Company avatar"
+              layout="fill"
+              className="logo"
+            />
+          </CompanyLogo>
 
-        <JobItemDescription>
           <TitleWrapper>
-            {showDetail ? (
-              <ShrinkTitle className="classified-title">
-                <span>{item.title}</span>
-              </ShrinkTitle>
-            ) : (
-              <JobItemTitle
-                onMouseOver={() => setHasHoverEffect(false)}
-                onMouseLeave={() => setHasHoverEffect(true)}
-                className="classified-title"
-              >
-                <Link href={item.url} target="_blank">
-                  <span>{item.title}</span>
-                </Link>
-              </JobItemTitle>
+            <Title>
+              {showDetail ? (
+                <ShrinkTitle className="classified-title">
+                  {item.title}
+                </ShrinkTitle>
+              ) : (
+                <JobItemTitle
+                  onMouseLeave={() => setHasHoverEffect(true)}
+                  className="classified-title"
+                >
+                  <Link href={item.url} target="_blank">
+                    {item.title}
+                  </Link>
+                </JobItemTitle>
+              )}
+              {item.company_name && <span>{item.company_name}</span>}
+            </Title>
+
+            {!showDetail && (
+              <JobItemDescription>
+                <JobItemSalary
+                  onClick={() => onClick(item, post_listing)}
+                  isMarginLeft={false}
+                >
+                  <span className="salary">{item.price_display}</span>
+                </JobItemSalary>
+
+                <JobItemExtra>
+                  <ExtraItem>
+                    <Image
+                      src="/icons/16/location-black.svg"
+                      width={16}
+                      height={16}
+                      alt=""
+                    />
+                    <div>
+                      <div className="title">{item.location}</div>
+                    </div>
+                  </ExtraItem>
+                  <ExtraItem>
+                    <Image
+                      src="/icons/16/clock-black.svg"
+                      width={16}
+                      height={16}
+                      alt=""
+                    />
+                    <div>
+                      <div className="title">{item.publish_display}</div>
+                    </div>
+                  </ExtraItem>
+                </JobItemExtra>
+                {!showDetail && (
+                  <>
+                    <QuickViewWrapper
+                      className="quick-view"
+                      isUrgent={isUrgent}
+                    >
+                      <button>
+                        <span>Xem nhanh</span>
+                        {isUrgent ? (
+                          <img
+                            alt="quick view"
+                            src="/icons/quick-view-urgent.svg"
+                            width={20}
+                            height={20}
+                          />
+                        ) : (
+                          <img
+                            alt="quick view"
+                            src="/icons/quick-view.svg"
+                            width={20}
+                            height={20}
+                          />
+                        )}
+                      </button>
+                    </QuickViewWrapper>
+                  </>
+                )}
+              </JobItemDescription>
             )}
 
-            <FavoriteIconWrapper
+            {/* <FavoriteIconWrapper
               onMouseOver={() => setHasHoverEffect(false)}
               onMouseLeave={() => setHasHoverEffect(true)}
             >
               <FavoriteClassifiedIcon id={item.id} />
-            </FavoriteIconWrapper>
+            </FavoriteIconWrapper> */}
           </TitleWrapper>
+        </JobCompany>
 
-          {showDetail && (
-            <JobItemSalary isMarginLeft={false}>
+        {showDetail && (
+          <JobItemDescription>
+            <JobItemSalary
+              onClick={() => onClick(item, post_listing)}
+              isMarginLeft={false}
+            >
               <span className="salary">{item.price_display}</span>
             </JobItemSalary>
-          )}
 
-          <JobItemExtra>
-            <ExtraItem>
-              <img
-                src="/icons/location-gray.svg"
-                width={16}
-                height={16}
-                alt=""
-              />
-              <div>
-                <div className="label">Địa điểm làm việc</div>
-                <div className="title">{item.location}</div>
-              </div>
-            </ExtraItem>
-            <ExtraItem>
-              <img src="/icons/clock-gray.svg" width={16} height={16} alt="" />
-              <div>
-                <div className="label">Ngày đăng tin</div>
-                <div className="title">{item.publish_display}</div>
-              </div>
-            </ExtraItem>
-
+            <JobItemExtra>
+              <ExtraItem>
+                <Image
+                  src="/icons/16/location-black.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+                <div>
+                  <div className="title">{item.location}</div>
+                </div>
+              </ExtraItem>
+              <ExtraItem>
+                <Image
+                  src="/icons/16/clock-black.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+                <div>
+                  <div className="title">{item.publish_display}</div>
+                </div>
+              </ExtraItem>
+            </JobItemExtra>
             {!showDetail && (
               <>
-                <JobItemSalary isMarginLeft>
-                  <span className="salary display">{item.price_display}</span>
-                </JobItemSalary>
-
                 <QuickViewWrapper className="quick-view" isUrgent={isUrgent}>
                   <button>
                     <span>Xem nhanh</span>
@@ -381,8 +482,8 @@ export const JobItemPC = ({
                 </QuickViewWrapper>
               </>
             )}
-          </JobItemExtra>
-        </JobItemDescription>
+          </JobItemDescription>
+        )}
       </JobItemContent>
     </JobItemWrapper>
   );

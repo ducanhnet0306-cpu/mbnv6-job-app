@@ -36,7 +36,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
@@ -217,7 +217,17 @@ export const SidebarDetail = ({
         </DetailCompany>
 
         {detail.organization?.name && (
-          <span className="company-name">{detail.organization?.name}</span>
+          <span className="company-name">
+            <Link
+              href={Resources.pages.organization({
+                taxCode: detail.organization?.tax_code,
+                orgId: detail.organization?.id
+              })}
+              target="_blank"
+            >
+              {detail.organization?.name}
+            </Link>
+          </span>
         )}
 
         <DetailSalary>{detail.price_display}</DetailSalary>

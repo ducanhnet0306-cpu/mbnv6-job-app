@@ -195,13 +195,6 @@ const TitleWrapper = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
-
-    &::after {
-      position: absolute;
-      z-index: 10;
-      content: '';
-      inset: -1px;
-    }
   }
 `;
 
@@ -257,6 +250,13 @@ const Salary = styled.span`
   font-weight: 700;
   line-height: 27px;
   color: #bf1d28;
+
+  &::after {
+    position: absolute;
+    z-index: 10;
+    content: '';
+    inset: -1px;
+  }
 `;
 
 const ShrinkSalary = styled.span`
@@ -278,7 +278,6 @@ const ExtraWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  position: relative;
   justify-content: space-between;
 `;
 
@@ -301,10 +300,12 @@ const LocationAndTimeItem = styled.div`
   }
 
   .title {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 150px;
+    width: 100%;
 
     font-size: 13px;
     line-height: 20px;
@@ -405,7 +406,7 @@ export const ShrinkSpecialJobItem = ({
                 {item.title}
               </ShrinkTitle>
 
-              <span>{item.company_name}</span>
+              {item.company_name && <span>{item.company_name}</span>}
 
               {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
@@ -591,7 +592,8 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
                 {item.title}
               </Link>
             </Title>
-            <span onClick={() => onClick(item)}>{item.company_name}</span>
+            {item.company_name && <span>{item.company_name}</span>}
+
             {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
@@ -601,7 +603,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
           </TitleWrapper>
 
           <ExtraWrapper>
-            <Salary>{item.price_display}</Salary>
+            <Salary onClick={() => onClick(item)}>{item.price_display}</Salary>
             <LocationAndTimeWrapper>
               <LocationAndTimeItem>
                 <Image
@@ -631,7 +633,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
         </Info>
       </Description>
 
-      <QuickViewWrapper className="quick-view">
+      <QuickViewWrapper onClick={() => onClick(item)} className="quick-view">
         <button>
           <span>Xem nhanh</span>
           <img

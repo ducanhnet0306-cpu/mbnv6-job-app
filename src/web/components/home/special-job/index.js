@@ -92,7 +92,7 @@ const SpecialJob = ({
                 </SpecialJobTitle>
               </SpecialJobTitleWrapper>
 
-              <div style={{ backgroundColor: '#ffffff' }}>
+              <div style={{ backgroundColor: '#ffffff', borderRadius: '12px' }}>
                 <SpecialJobList>
                   {specialJobItems.map(item => (
                     <SpecialJobItem
