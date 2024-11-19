@@ -40,12 +40,13 @@ export const SimilarJobSubTitle = styled.div`
 `;
 
 export const SimilarJobList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   background-color: var(--state-white);
 
   ${device.down.md`
     padding: 0 12px 24px 12px;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
   `}
 `;
