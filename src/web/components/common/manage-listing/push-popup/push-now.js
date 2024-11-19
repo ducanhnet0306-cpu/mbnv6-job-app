@@ -35,6 +35,17 @@ const BodyPushClassified = styled.div`
   }
 `;
 
+const Description = styled.div`
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #f4f3f6;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #000;
+`;
+
 const AmountWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -259,9 +270,9 @@ const PopupDescribe = ({
               alt=""
               className="image_push_now"
             />
-            <div
-              dangerouslySetInnerHTML={{ __html: dataDescribe.description }}
-            />
+            <Description>
+              Tin đăng ngay lập tức được đẩy lên vị trí đầu tiên của trang
+            </Description>
 
             <LineGrey height="1px" />
 
