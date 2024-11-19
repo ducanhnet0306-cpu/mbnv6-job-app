@@ -133,6 +133,8 @@ const Layout = props => {
       window.location.href = Resources.mbnPages.login(returnUrl);
     } else {
       getUnreadInboxesUnAuthorized();
+      // Set jobseeker = null và loadingJobseeker = false.
+      dispatch({ type: userAction.SET_JOBSEEKER, payload: { data: null } });
     }
   };
 
@@ -177,6 +179,8 @@ const Layout = props => {
   };
 
   const getJobSeeker = async () => {
+    dispatch({ type: userAction.SET_LOADING_JOBSEEKER, payload: {} });
+
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
       dispatch({

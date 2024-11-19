@@ -59,11 +59,11 @@ const getPages = page => {
   return arr;
 };
 
-const convertArrayParam = param => {
+const convertArrayParam = (param, defaultValues = []) => {
   if (param) {
     return Array.isArray(param) ? param : [param];
   }
-  return [];
+  return defaultValues;
 };
 
 const CandidatesListing = props => {
@@ -117,8 +117,9 @@ const CandidatesListing = props => {
 
       const job_types = convertArrayParam(data.job_types);
       const district_id = convertArrayParam(data.district_id);
+      const sort_types = convertArrayParam(data.sort_types, [801]);
 
-      const hashParams = { ...data, sort_types: [801], job_types, district_id };
+      const hashParams = { ...data, sort_types, job_types, district_id };
 
       setSelectedUserId(hashParams?.user_id || null);
 
