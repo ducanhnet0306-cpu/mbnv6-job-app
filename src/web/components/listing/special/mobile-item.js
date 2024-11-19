@@ -25,7 +25,6 @@ const ItemWrapper = styled.div`
     display: flex;
     gap: 16px;
     padding: 12px;
-    flex-direction: column;
   `}
 `;
 
@@ -226,14 +225,13 @@ const Company = styled.div`
 
 const TitleWrapper = styled.div`
   ${device.up.lg`
-    margin-top: 8px;
     display: flex;
     gap: 12px;
-    align-items: center;
+    flex-direction: column;
 
     > span {
-      font-size: 12px;
-      line-height: 18px;
+      font-size: 14px;
+      line-height: 21px;
       color: #64646D;
       display: -webkit-box;
       -webkit-line-clamp: 1;
@@ -246,7 +244,6 @@ const TitleWrapper = styled.div`
   ${device.down.lg`
     display: flex;
     gap: 4px;
-    align-items: center;
     flex-direction: column;
 
     > span {
@@ -275,6 +272,7 @@ const Title = styled.h2`
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    overflow-wrap: break-word;
 
     &::after {
       position: absolute;
@@ -387,6 +385,11 @@ const LocationAndTimeItem = styled.div`
       color: #b1b3b5;
     }
 
+    picture {
+      width: 16px;
+      height: 16px;
+    }
+
     .title {
       display: -webkit-box;
       -webkit-line-clamp: 1;
@@ -408,12 +411,14 @@ const Info = styled.div`
     display: flex;
     flex-direction: column;
     gap: 4px;
+    width: calc(100% - 72px);
   `}
 
   ${device.up.lg`
     display: flex;
     flex-direction: column;
     gap: 16px;
+    width: calc(100% - 96px);
   `}
 `;
 

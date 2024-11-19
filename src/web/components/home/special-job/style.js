@@ -187,6 +187,7 @@ const JobTitle = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
+  overflow-wrap: break-word;
   transition: all 0.25s ease-out;
 
   a::after {
@@ -218,14 +219,10 @@ const Salary = styled.span`
   font-weight: 700;
   line-height: 27px;
   color: #bf1d28;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 
   ${device.down.md`
-font-size: 14px;
-line-height: 21px;
-
+    font-size: 14px;
+    line-height: 21px;
   `}
 `;
 
@@ -314,9 +311,9 @@ const JobInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: calc(100% - 88px);
+  width: calc(100% - 96px);
 
-  > span {
+  .company-name {
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -384,7 +381,7 @@ export const SpecialJobItem = ({
                 <span>{item.title}</span>
               </Link>
             </JobTitle>
-            <span>{item.company_name}</span>
+            <span className="company-name">{item.company_name}</span>
           </JobInfo>
         </JobInfoWrapper>
 
@@ -413,9 +410,9 @@ export const SpecialJobItem = ({
             </TimeItem>
           </TimeAndLocationWrapper>
 
-          <FavoriteIconWrapper>
+          {/* <FavoriteIconWrapper>
             <FavoriteClassifiedIcon id={item.id} />
-          </FavoriteIconWrapper>
+          </FavoriteIconWrapper> */}
         </SubInfoWrapper>
       </Content>
     </JobCardWrapper>

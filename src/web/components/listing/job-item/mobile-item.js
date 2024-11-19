@@ -237,22 +237,43 @@ const TitleWrapper = styled.div`
 `;
 
 const Title = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  ${device.up.lg`
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 
-  > span {
-    font-size: 14px;
-    line-height: 21px;
-    color: #64646d;
+    > span {
+      font-size: 14px;
+      line-height: 21px;
+      color: #64646d;
 
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: 100%;
-  }
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+  `}
+
+  ${device.down.lg`
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    > span {
+      font-size: 14px;
+      line-height: 21px;
+      color: #64646d;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+  `}
 `;
 
 /** Vì render theo `isMobile` (client-side) nên SSR luôn render Component này.

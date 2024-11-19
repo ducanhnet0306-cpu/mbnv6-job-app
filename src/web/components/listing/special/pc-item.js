@@ -48,6 +48,11 @@ const ShrinkMainContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: calc(100% - 96px);
+
+  ${device.down.md`
+    width: calc(100% - 72px);
+  `}
 `;
 
 const ShrinkTitleWrapper = styled.div`
@@ -178,10 +183,14 @@ const Info = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: calc(100% - 96px);
+
+  ${device.down.md`
+      width: calc(100% - 72px);
+  `}
 `;
 
 const TitleWrapper = styled.div`
-  margin-top: 8px;
   display: flex;
   gap: 12px;
   flex-direction: column;
@@ -209,6 +218,7 @@ const Title = styled.h2`
   overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
+  overflow-wrap: break-word;
 
   position: relative;
   z-index: 15;

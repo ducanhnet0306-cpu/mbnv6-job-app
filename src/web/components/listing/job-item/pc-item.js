@@ -81,7 +81,11 @@ const TitleWrapper = styled.div`
   display: flex;
   gap: 16px;
   flex-direction: column;
-  width: calc(100% - 88px);
+  width: calc(100% - 96px);
+
+  ${device.down.md`
+    width: calc(100% - 72px);
+  `}
 `;
 
 const ShrinkTitle = styled.div`
