@@ -9,7 +9,7 @@ import { Button, ButtonVariant } from '../../form';
 import Popup, { PopupType } from '../../popup';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
-import { RankInfo, getServiceName, toCommas } from '@/utils/common';
+import { RankInfo, getServiceName, toCommas, toVND } from '@/utils/common';
 import { LineGrey } from '../../jobseeker/style';
 import { toast } from 'react-toastify';
 import { NotEnoughMoney } from '.';
@@ -33,6 +33,17 @@ const BodyPushClassified = styled.div`
       max-width: calc(100vw - 32px);
     `}
   }
+`;
+
+const Description = styled.div`
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #f4f3f6;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #000;
 `;
 
 const AmountWrapper = styled.div`
@@ -235,7 +246,7 @@ const PopupDescribe = ({
         <span>
           Thanh toán{' '}
           {dataDescribe.final_amount > 0 &&
-            `${toCommas(dataDescribe.final_amount)} Đ`}
+            `${toVND(dataDescribe.final_amount)}`}
         </span>
       </Button>
     </>
@@ -259,9 +270,9 @@ const PopupDescribe = ({
               alt=""
               className="image_push_now"
             />
-            <div
-              dangerouslySetInnerHTML={{ __html: dataDescribe.description }}
-            />
+            <Description>
+              Tin đăng ngay lập tức được đẩy lên vị trí đầu tiên của trang
+            </Description>
 
             <LineGrey height="1px" />
 
@@ -284,9 +295,7 @@ const PopupDescribe = ({
                 <AMountItem>
                   <span className="amount">Đơn giá</span>
                   <Discount>
-                    <span className="amount">
-                      {toCommas(dataDescribe.amount)} đ
-                    </span>
+                    <span className="amount">{toVND(dataDescribe.amount)}</span>
                   </Discount>
                 </AMountItem>
 
@@ -300,16 +309,16 @@ const PopupDescribe = ({
 
                   <span className="amount">
                     {dataDescribe.final_amount > 0 &&
-                      `-${toCommas(
+                      `-${toVND(
                         dataDescribe.amount - dataDescribe.final_amount
-                      )} đ`}
+                      )}`}
                   </span>
                 </AMountItem>
 
                 <AMountItem>
                   <span className="amount-total-title">Thành tiền</span>
                   <span className="amount-total">
-                    {toCommas(dataDescribe.final_amount)} đ
+                    {toVND(dataDescribe.final_amount)}
                   </span>
                 </AMountItem>
               </AmountItemWrapper>
