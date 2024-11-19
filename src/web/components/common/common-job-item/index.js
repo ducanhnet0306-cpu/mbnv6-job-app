@@ -32,7 +32,7 @@ const CommonJobItem = ({
           <Content>
             <JobOverview>
               <RecruiterName>
-                {item.company_name ? (
+                {item.company_name && (
                   <>
                     {item.company_image && (
                       <img
@@ -45,8 +45,6 @@ const CommonJobItem = ({
 
                     <span>{item.company_name}</span>
                   </>
-                ) : (
-                  <span>Nhà tuyển dụng cá nhân</span>
                 )}
               </RecruiterName>
 

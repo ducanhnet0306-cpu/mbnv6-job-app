@@ -171,17 +171,15 @@ const OrganizationDetail = ({
                 <OrganizationJobsList>
                   {listData.length > 0 ? (
                     <>
-                      <>
-                        {listData.map((item, index) => (
-                          <OrganizationJobItem
-                            item={item}
-                            key={item.id}
-                            post_listing={Constant.ga.post_list_name.similar}
-                            onTrackingGA={onTrackingGA}
-                            // ref={index === listData.length - 1 ? lastElement : null}
-                          />
-                        ))}
-                      </>
+                      {listData.map((item, index) => (
+                        <OrganizationJobItem
+                          item={item}
+                          key={item.id}
+                          post_listing={Constant.ga.post_list_name.similar}
+                          onTrackingGA={onTrackingGA}
+                          // ref={index === listData.length - 1 ? lastElement : null}
+                        />
+                      ))}
                       {isLoadMore() && (
                         <WrapperButton>
                           <Button
