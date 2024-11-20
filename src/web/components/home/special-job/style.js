@@ -330,7 +330,8 @@ const JobInfo = styled.div`
   }
 
   ${device.down.md`
-      width: calc(100% - 72px);
+    width: calc(100% - 72px);
+    gap: 4px;
   `}
 `;
 

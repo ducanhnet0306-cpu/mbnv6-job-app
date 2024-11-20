@@ -259,7 +259,7 @@ const Title = styled.div`
   ${device.down.lg`
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 4px;
 
     > span {
       font-size: 14px;
