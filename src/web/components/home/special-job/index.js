@@ -1,5 +1,4 @@
 import {
-  BackgroundSpecialJob,
   IconSpecialJob,
   SpecialJobContentWrapper,
   SpecialJobItem,

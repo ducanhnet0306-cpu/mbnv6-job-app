@@ -4,7 +4,6 @@ import {
   CoverWrapper,
   ExtraItem,
   ExtraWrapper,
-  FavoriteIconWrapper,
   JobCardHomeWrapper,
   JobCardInfo,
   JobCardInfoWrapper,
@@ -15,7 +14,6 @@ import {
   Salary,
   TitleUrgent
 } from './style';
-import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';

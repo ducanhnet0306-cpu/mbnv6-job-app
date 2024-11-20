@@ -118,7 +118,7 @@ export const LatestJobList = styled.div`
 
   ${device.down.lg`
     padding: 0 16px;
-    flex-direction: column;
+    gap: 8px;
   `}
 `;
 

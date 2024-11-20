@@ -80,7 +80,7 @@ export const SpecialJobList = styled.div`
   border-top-left-radius: 12px;
   margin-top: -8px;
   ${device.down.lg`
-    column-gap: 8px;
+    gap: 16px;
     padding: 24px 16px;
     border-top-right-radius: 0px;
     border-top-left-radius: 0px;

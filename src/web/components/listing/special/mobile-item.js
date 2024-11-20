@@ -1,5 +1,4 @@
 import { device, size } from '@/styles/break-points';
-import { getCoverBackgroundColor } from '@/utils/common';
 import Image from 'next/image';
 import styled from 'styled-components';
 
@@ -75,111 +74,6 @@ const SpecialBadge = styled.div`
     }
   `}
 `;
-
-const CoverContainer = styled.div`
-  ${device.down.lg`
-    width: 100%;
-    height: 184px;
-    flex: none;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  `}
-
-  ${device.up.lg`
-    width: 259px;
-    height: 146px;
-    flex: none;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  `}
-`;
-
-const DefaultCoverWrapper = styled.div`
-  @media (max-width: ${size.lg - 0.2}px) {
-    width: 100%;
-    height: 100%;
-    padding: 16px;
-    background-color: ${props => props.bgColor};
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-
-    .cover-job-types {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 24px;
-    }
-
-    .cover-company {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 18px;
-    }
-
-    .cover-salary {
-      margin-top: auto;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 30px;
-    }
-  }
-
-  @media (min-width: ${size.lg}px) {
-    width: 100%;
-    height: 100%;
-    padding: 16px 12px;
-    background-color: ${props => props.bgColor};
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-
-    .cover-job-types {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 20px;
-    }
-
-    .cover-company {
-      font-size: 10px;
-      font-weight: 400;
-      line-height: 15px;
-    }
-
-    .cover-salary {
-      margin-top: auto;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 24px;
-    }
-  }
-`;
-
-const DefaultCover = ({ item, jobConfig, bgColor }) => {
-  const getJobNames = (job_types = []) =>
-    job_types.map(id => getJobName(id)).join(', ');
-
-  const getJobName = id =>
-    jobConfig?.job_types?.find(i => i.id === id)?.name || '';
-
-  return (
-    <DefaultCoverWrapper bgColor={bgColor}>
-      <span className="cover-job-types">{getJobNames(item.job_types)}</span>
-      {item.company_name && (
-        <span className="cover-company">{item.company_name}</span>
-      )}
-      <span className="cover-salary">{item.price_display}</span>
-    </DefaultCoverWrapper>
-  );
-};
 
 const Description = styled.div`
   ${device.down.lg`

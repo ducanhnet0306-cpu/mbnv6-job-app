@@ -7,7 +7,7 @@ export const JobCardHomeWrapper = styled.div`
   gap: 12px;
   padding: 12px;
   border: solid 1px ${props => (props.isUrgent ? '#23A95D' : '#dadcdf')};
-  border-radius: 4px;
+  border-radius: 8px;
   position: relative;
   background-color: ${props =>
     props.isUrgent ? '#F2FBF6' : 'var(--state-white)'};

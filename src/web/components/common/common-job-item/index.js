@@ -7,7 +7,6 @@ import {
   JobCardWrapper,
   RecruiterName,
   Salary,
-  FavoriteIconWrapper,
   JobItemExtra,
   ExtraItem,
   Location,
@@ -19,19 +18,12 @@ import {
   JobTitleWrapper,
   TitleUrgent
 } from './style';
-import { FavoriteClassifiedIcon } from '../favorite-icon';
 import Image from 'next/image';
 import { isPostingUrgent } from '@/utils/common';
 
 const defaultLogo = '/images/post/default-logo-business.png';
 
-const CommonJobItem = ({
-  item,
-  categoryConfig,
-  showIsRead,
-  onTrackingGA,
-  post_listing
-}) => {
+const CommonJobItem = ({ item, showIsRead, onTrackingGA, post_listing }) => {
   const isUrgent = isPostingUrgent(item);
   return (
     <Wrapper>

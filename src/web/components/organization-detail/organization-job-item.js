@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { FavoriteClassifiedIcon } from '../common';
 import {
   CardInfo,
   CardInfoWrapper,
@@ -7,7 +6,6 @@ import {
   CoverWrapper,
   DesktopWrapper,
   ExtraItem,
-  FavoriteIconWrapper,
   JobCardWrapper,
   JobItemExtra,
   JobOverview,

@@ -12,6 +12,5 @@ export const SpecialWrapper = styled.div`
 
   ${device.down.lg`
     border: none;
-    gap: 16px;
   `}
 `;

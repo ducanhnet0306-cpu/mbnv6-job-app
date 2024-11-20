@@ -11,8 +11,7 @@ export const JobCardWrapper = styled.div`
 
   &:hover {
     box-shadow: 0px 1px 16px 0px
-      ${props =>
-        props.isUrgent ? '#23A95D3D' : 'rgba(0, 0, 0, 0.3) 0px 1px 7px 0px'};
+      ${props => (props.isUrgent ? '#23A95D3D' : '#262de629')};
   }
 
   ${device.down.md`

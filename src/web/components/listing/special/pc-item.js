@@ -1,9 +1,4 @@
-import { FavoriteClassifiedIcon } from '@/components/common';
 import { device } from '@/styles/break-points';
-import {
-  getCoverBackgroundColor,
-  getSpecialListingDefaultCover
-} from '@/utils/common';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -72,45 +67,6 @@ const ShrinkTitleWrapper = styled.div`
   }
 `;
 
-const ShrinkSpecialCovers = styled.div`
-  display: flex;
-  gap: 12px;
-  padding: 16px;
-`;
-
-const DefaultShrinkCover = styled.div`
-  width: 113px;
-  height: 64px;
-  background-color: #ecedef;
-  border-radius: 8px;
-  display: flex;
-`;
-
-const DefaultCoverImg = styled.img`
-  margin: auto;
-  width: 64px;
-  height: 64px;
-  object-fit: none;
-  content: url('/images/thumbnail-mobile.png');
-  object-position: ${props =>
-    `-${props.position?.x}px -${props.position?.y}px`};
-`;
-
-const ShrinkCover = styled.img`
-  width: 113.33px;
-  height: 63.75px;
-  object-fit: cover;
-  border-radius: 2px;
-`;
-
-const AvailableImageCount = styled.span`
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
-  color: #000;
-  margin: auto;
-`;
-
 const ItemWrapper = styled.div`
   position: relative;
   background-color: #fff;
@@ -157,18 +113,6 @@ const SpecialBadge = styled.div`
     font-weight: 700;
     line-height: 20px;
     color: #ffffff;
-  }
-`;
-
-const CoverContainer = styled.div`
-  width: 259px;
-  height: 146px;
-  flex: none;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 `;
 
@@ -324,18 +268,6 @@ const LocationAndTimeItem = styled.div`
   }
 `;
 
-const FavoriteIconWrapper = styled.div`
-  position: relative;
-  z-index: 20;
-  margin-left: auto;
-`;
-
-const Divider = styled.div`
-  width: 100%;
-  height: 1px;
-  background-color: #ecedef;
-`;
-
 const ShrinkLocationAndTimeWrapper = styled.div`
   display: flex;
   gap: 12px;
@@ -374,7 +306,6 @@ export const ShrinkSpecialJobItem = ({
   isActive,
   categoryConfig
 }) => {
-  const covers = item.covers || [];
   const defaultLogo = '/images/post/default-logo-business.png';
 
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
@@ -461,65 +392,6 @@ export const ShrinkSpecialJobItem = ({
     </ShrinkItemWrapper>
   );
 };
-
-const DefaultCoverWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-  padding: 16px 12px;
-  background-color: ${props => props.bgColor};
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-
-  .job-types {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 20px;
-  }
-
-  .company {
-    font-size: 10px;
-    font-weight: 400;
-    line-height: 15px;
-  }
-
-  .cover-salary {
-    margin-top: auto;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 24px;
-  }
-`;
-
-const DefaultCover = ({ item, jobConfig, bgColor }) => {
-  const getJobNames = (job_types = []) =>
-    job_types.map(id => getJobName(id)).join(', ');
-
-  const getJobName = id =>
-    jobConfig?.job_types?.find(i => i.id === id)?.name || '';
-
-  return (
-    <DefaultCoverWrapper bgColor={bgColor}>
-      <span className="job-types">{getJobNames(item.job_types)}</span>
-      {item.company_name && (
-        <span className="company">{item.company_name}</span>
-      )}
-      <span className="cover-salary">{item.price_display}</span>
-    </DefaultCoverWrapper>
-  );
-};
-
-const ActiveBorder = styled.div`
-  left: 0;
-  top: 4px;
-  position: absolute;
-  width: 4px;
-  height: calc(100% - 8px);
-  background-color: var(--default);
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
-`;
 
 const ActiveRectangle = styled.div`
   position: absolute;
