@@ -156,10 +156,15 @@ export const JobHomeTitle = styled.span`
 // `;
 
 export const Salary = styled.span`
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 23px;
+  line-height: 27px;
   color: ${props => (props.isUrgent ? '#187741' : '#BF1D28')};
+
+  ${device.down.md`
+    font-size: 14px;
+    line-height: 21px;
+  `}
 `;
 
 export const JobItemExtra = styled.div`

@@ -166,14 +166,13 @@ const FavoriteIconWrapper = styled.div`
 `;
 
 const Content = styled.div`
-  padding: 12px 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 
   ${device.down.md`
     gap: 8px;
-    padding: 12px;
   `}
 `;
 

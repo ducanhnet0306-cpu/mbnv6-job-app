@@ -92,6 +92,7 @@ export const Loading = styled.div`
   height: calc(100vh - 20px);
   background-color: #fff;
   position: relative;
+  border-radius: 16px;
 
   > * {
     margin: auto;

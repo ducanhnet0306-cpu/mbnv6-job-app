@@ -10,7 +10,7 @@ const JobItemWrapper = styled.div`
     border: solid 1px;
     border-color: ${props => (props.isUrgent ? '#23A95D' : '#ECEDEF')};
     background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
-    border-radius: 4px;
+    border-radius: 8px;
     padding: 12px;
     padding-bottom: 16px;
     box-shadow: 0px 1px 8px 0px #00000014;

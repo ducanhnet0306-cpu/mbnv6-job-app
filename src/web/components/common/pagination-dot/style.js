@@ -1,4 +1,5 @@
 import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
 const borderBgDot = 'rgba(161, 214, 231, 1)';
@@ -14,6 +15,11 @@ export const SpecialContainer = styled.div`
   border-bottom-left-radius: 12px;
   border-bottom-right-radius: 12px;
   padding-bottom: 24px;
+
+  ${device.down.md`
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  `}
 `;
 
 export const WrapperDot = styled.div`

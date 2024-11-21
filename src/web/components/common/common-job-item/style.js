@@ -68,6 +68,7 @@ export const Content = styled.div`
 
   ${device.down.lg`
     padding: 12px;
+    gap: 8px;
   `}
 `;
 

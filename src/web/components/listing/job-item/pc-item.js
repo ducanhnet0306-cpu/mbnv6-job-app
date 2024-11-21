@@ -12,11 +12,8 @@ const JobItemWrapper = styled.div`
   border-color: ${props => (props.isUrgent ? '#23A95D' : '#DADCDF')};
   background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
   border-radius: 8px;
-  padding: 16px;
+  padding: 12px;
   overflow: ${props => !props.showDetail && 'hidden'};
-  display: flex;
-  gap: 16px;
-  flex-direction: column;
 
   &.active {
     border: solid 2px #23a95d;
@@ -48,7 +45,7 @@ const JobItemWrapper = styled.div`
 const JobItemContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 `;
 
 const JobItemDescription = styled.div`
@@ -189,17 +186,6 @@ const JobCompany = styled.div`
   font-weight: 500;
   line-height: 18px;
   color: #212325;
-`;
-
-const ActiveBorder = styled.div`
-  left: 0;
-  top: 4px;
-  position: absolute;
-  width: 4px;
-  height: calc(100% - 8px);
-  background-color: #23a95d;
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
 `;
 
 const ActiveRectangle = styled.div`
