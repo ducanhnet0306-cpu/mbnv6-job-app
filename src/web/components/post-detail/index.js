@@ -70,7 +70,7 @@ const PostDetail = ({
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds, jobseeker }
+      user: { authorized, favoriteClassifieds, jobseeker, loadingJobseeker }
     }
   } = useAppContext();
 
@@ -271,6 +271,9 @@ const PostDetail = ({
     }
   };
 
+  const checkAllowOpenApplyTooltip = () =>
+    openTooltip && !loadingJobseeker && !jobseeker;
+
   return (
     <Container>
       <PostInfoWrapper>
@@ -352,7 +355,7 @@ const PostDetail = ({
                   Ứng tuyển ngay
                 </Button>
 
-                {openTooltip && !jobseeker && (
+                {checkAllowOpenApplyTooltip() && (
                   <TooltipApply
                     ref={refTooltip}
                     positionBottom={!scrollOver ?? true}

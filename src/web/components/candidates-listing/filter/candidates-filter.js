@@ -246,7 +246,7 @@ const CandidatesFilter = props => {
             <FilterMainCandidate handleClick={openModal} count={getCount()} />
             {filterLocationItem}
             {filterJobItem}
-            {!isMobile && filterExperienceItem}
+            <div className="pc-only">{filterExperienceItem}</div>
           </FilterLeft>
 
           <FilterRight>

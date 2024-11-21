@@ -12,7 +12,6 @@ import {
   InfoDetailItemWrapper,
   InfoDetailWrapper,
   InfoTitleWrapper,
-  Loading,
   ModalFooter,
   PhoneIcon,
   StatusCandidateWrapper,
@@ -217,11 +216,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const bgColor = getCoverBackgroundColor(candidateDetail?.jobseeker?.user_id);
 
   if (loading) {
-    return (
-      <Loading>
-        <div className="block-spinner"></div>
-      </Loading>
-    );
+    return <div className="block-spinner"></div>;
   }
 
   let benefits = [];

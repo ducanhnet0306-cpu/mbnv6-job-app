@@ -12,6 +12,7 @@ export const userInitialState = {
   favoriteCandidates: [],
   jobseeker: null,
   loadJobseekerError: false,
+  loadingJobseeker: true,
   unread: 0,
   authType: Constant.authType.jobseeker,
   account: null,
@@ -84,12 +85,26 @@ function userReducer(state = userInitialState, action) {
       };
     }
 
+    case userAction.SET_LOADING_JOBSEEKER: {
+      return { ...state, loadingJobseeker: true };
+    }
+
     case userAction.SET_JOBSEEKER: {
-      return { ...state, jobseeker: payload.data, loadJobseekerError: false };
+      return {
+        ...state,
+        jobseeker: payload.data,
+        loadJobseekerError: false,
+        loadingJobseeker: false
+      };
     }
 
     case userAction.GET_JOBSEEKER_ERROR: {
-      return { ...state, jobseeker: null, loadJobseekerError: true };
+      return {
+        ...state,
+        jobseeker: null,
+        loadJobseekerError: true,
+        loadingJobseeker: false
+      };
     }
 
     case userAction.SET_UNREAD: {
