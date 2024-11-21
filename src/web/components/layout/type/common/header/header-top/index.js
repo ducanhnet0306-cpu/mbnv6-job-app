@@ -1,4 +1,4 @@
-import { BackIcon, HeaderTopWrapper, Logo } from './style';
+import { BackIcon, HeaderTopWrapper, HeadNavWrapper, Logo } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
 import { useRouter } from 'next/router';
@@ -26,13 +26,15 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
       <Logo config={config} />
 
-      <span />
+      <div className="pc-only" />
 
       <HeaderSearch config={config} filterValues={filterValues} />
 
       <HamburgerMenu config={config} menuConfig={menuConfig} />
 
-      <HeadNavBlock menuConfig={menuConfig} config={config} />
+      <HeadNavWrapper>
+        <HeadNavBlock menuConfig={menuConfig} config={config} />
+      </HeadNavWrapper>
     </HeaderTopWrapper>
   );
 };

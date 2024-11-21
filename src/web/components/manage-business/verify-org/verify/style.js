@@ -301,7 +301,7 @@ export const LevelComponent = ({
    * Điều kiện để hiện text Gửi lại link xác thực
    *  + có email api trả về
    *  + email hiện tại = email api trả về
-   *  + email_status khác 5
+   *  + email_status = 3
    */
   const isShowTextLink = () => {
     if (

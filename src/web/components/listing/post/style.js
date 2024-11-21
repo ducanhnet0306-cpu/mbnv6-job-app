@@ -17,7 +17,7 @@ export const ViewMoreWrapper = styled.div`
 export const JobListingContainer = styled.div`
   background-color: #fff;
   display: flex;
-  padding-top: 8px;
+  padding-top: ${props => (props.empty ? '0' : '8px')};
 `;
 
 export const JobListing = styled.div`

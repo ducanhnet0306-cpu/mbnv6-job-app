@@ -1,8 +1,7 @@
 import { Constant } from '@/resources';
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
 import { device } from '@/styles/break-points';
-import { styled } from 'styled-components';
-import { useAppContext } from '@/context';
+import styled from 'styled-components';
 
 export const FilterWrapper = styled.div`
   display: flex;
@@ -46,6 +45,12 @@ export const FilterRight = styled.div`
     display: flex !important;
     margin: 0 !important;
   }
+
+  ${device.down.lg`
+    .slick-arrow {
+      display: none !important;
+    }
+  `}
 `;
 
 export const FilterItemAccess = styled.div`
@@ -175,15 +180,13 @@ export const CountRecordStyle = styled.div`
 
 export const FilterMain = props => {
   const { handleClick, count } = props;
-  const {
-    state: { common }
-  } = useAppContext();
 
   return (
     <>
       <FilterMainWrapper onClick={handleClick} count={count ? true : false}>
         <FilterIcon count={count ? true : false}></FilterIcon>
-        {common.isMobile ? <span>Lọc</span> : <span>Bộ lọc</span>}
+        <span className="mobile-only">Lọc</span>
+        <span className="pc-only">Bộ lọc</span>
 
         {count == 0 ? null : <CountRecordStyle>{count}</CountRecordStyle>}
       </FilterMainWrapper>
@@ -195,18 +198,18 @@ export const FilterSub = props => {
   const { handleClick, item, resultsFilter, recordFilter, filterConfig } =
     props;
 
-  const [label, setLabel] = useState('');
-
-  useEffect(() => {
-    updateLabel(
-      resultsFilter?.filters,
-      item,
-      filterConfig,
-      recordFilter,
-      setLabel,
-      true
-    );
-  }, [resultsFilter, recordFilter]);
+  const label = useMemo(
+    () =>
+      updateLabel(
+        resultsFilter?.filters,
+        item,
+        filterConfig,
+        recordFilter,
+        null,
+        true
+      ),
+    [resultsFilter, recordFilter]
+  );
 
   return (
     <>
@@ -272,18 +275,18 @@ export const SelectedFilter = props => {
     filterConfig
   } = props;
 
-  const [label, setLabel] = useState('');
-
-  useEffect(() => {
-    updateLabel(
-      resultsFilter?.filters,
-      item,
-      filterConfig,
-      recordFilter,
-      setLabel,
-      true
-    );
-  }, [resultsFilter, recordFilter]);
+  const label = useMemo(
+    () =>
+      updateLabel(
+        resultsFilter?.filters,
+        item,
+        filterConfig,
+        recordFilter,
+        null,
+        true
+      ),
+    [resultsFilter, recordFilter]
+  );
 
   //** Functions */
   const deleteRecordFilter = () => {

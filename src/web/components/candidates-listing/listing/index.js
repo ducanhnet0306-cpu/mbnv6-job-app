@@ -4,7 +4,6 @@ import {
   CandidateList,
   CandidateListWrapper,
   CandidateListingWrapper,
-  CandidateTotalView,
   ListingCandidateImage,
   SimilarTitle,
   StyledCandidateListing
@@ -14,11 +13,12 @@ import { numberWithDots } from '@/utils/common';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
 import CandidateSimilar from '../similar';
-import ClassifiedNote from '@/components/listing/note';
 import { loadFavoriteCandidates } from '@/utils/favorites';
 import ModalDetail from '../modal-detail';
 import { useAppContext } from '@/context';
 import SidebarDetail from '../sidebar-detail';
+import CandidateNote from '../note';
+import CandidatesSkeleton from '../skeleton';
 
 const CandidateListing = ({
   authorized,
@@ -40,7 +40,8 @@ const CandidateListing = ({
   onPaymentSuccess,
   quantity,
   setQuantity,
-  params
+  params,
+  loading
 }) => {
   loadFavoriteCandidates();
 
@@ -64,11 +65,19 @@ const CandidateListing = ({
   const nextTotal = total - items?.length;
   const isEmpty = items !== null && items.length === 0;
 
+  if (loading) {
+    return (
+      <CandidateListingWrapper show={true}>
+        <CandidatesSkeleton />
+      </CandidateListingWrapper>
+    );
+  }
+
   return (
     <div>
-      {isEmpty && <ClassifiedNote status="empty" />}
+      {isEmpty && <CandidateNote status="empty" />}
 
-      {isEmpty && similar?.length > 0 && (
+      {isEmpty && !loading && similar?.length > 0 && (
         <SimilarTitle>
           Gợi ý ứng viên có cùng ngành nghề tại{' '}
           {citiesConfig[params.city_id].name}
@@ -78,7 +87,7 @@ const CandidateListing = ({
       <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         <StyledCandidateListing>
           <CandidateListWrapper>
-            {!isEmpty && (
+            {!isEmpty && !loading && (
               <>
                 <CandidateList>
                   {items?.map(item => (

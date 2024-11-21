@@ -281,7 +281,9 @@ const ListingPosting = ({
   const onOpenFormReport = () => setOpenFormReport(true);
 
   return (
-    <JobListingContainer>
+    <JobListingContainer
+      empty={classifieds.length === 0 && similars.length === 0}
+    >
       <JobListing showDetail={!!detail}>
         {/* <SortByWrapper>
         <span>Lọc tin theo:</span>

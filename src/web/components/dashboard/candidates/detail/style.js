@@ -2,8 +2,10 @@ import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const CandidateDetailWrapper = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
+  margin: 0 auto;
   background-color: var(--state-white);
   width: 100%;
   border-radius: 4px;

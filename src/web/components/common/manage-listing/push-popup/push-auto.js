@@ -9,7 +9,8 @@ import {
   formatDate,
   getServiceName,
   numberOnly,
-  toCommas
+  toCommas,
+  toVND
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../../form';
 import { LineGrey } from '../../jobseeker/style';
@@ -319,7 +320,7 @@ const PopupPushAuto = ({
         setUpOptions(resp.data.up_options);
       }
 
-      setCountDays(resp.data.max_up_days);
+      setCountDays(1);
 
       if (resp.data.message) {
         toast.error(resp.data.message);
@@ -468,7 +469,7 @@ const PopupPushAuto = ({
       onClick={buyPushAuto}
       disabled={loading}
     >
-      <span>Thanh toán {totalAmount > 0 && `${toCommas(totalAmount)}Đ`}</span>
+      <span>Thanh toán {totalAmount > 0 && `${toVND(totalAmount)}`}</span>
     </Button>
   );
 
@@ -607,14 +608,10 @@ const TitlePushWrapper = styled.div`
   padding: 12px;
   border-radius: 16px;
 
-  ul {
-    padding: 0 0 0 20px;
-  }
-
-  .underline {
-    cursor: pointer;
-    text-decoration: underline;
-  }
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #000000;
 `;
 
 const PushAutoWrapper = styled.div`
@@ -912,7 +909,11 @@ const PushAuto = ({
   };
 
   const handleChangeDays = e => {
-    setCountDays(numberOnly(e.target.value));
+    let value = numberOnly(e.target.value);
+    if (value <= 0) {
+      value = 1;
+    }
+    setCountDays(value);
   };
 
   return (
@@ -924,25 +925,8 @@ const PushAuto = ({
       />
 
       <TitlePushWrapper>
-        <ul>
-          <li>
-            <span className="tooltip">
-              Tự động đẩy tin lên vị trí đầu tiên vào 1 tới 3 khung giờ có lượt
-              truy cập cao nhất trang trong ngày.
-            </span>
-          </li>
-          <li>
-            <span className="tooltip discount_title">
-              Mừng ra mắt,{' '}
-              <b>
-                giảm giá lên tới 80%.{' '}
-                <span className="underline" onClick={handleOpenPriceTable}>
-                  Xem bảng giá
-                </span>
-              </b>
-            </span>
-          </li>
-        </ul>
+        Tự động đẩy tin lên vị trí đầu tiên của danh sách tin vào các khung giờ
+        có lượt truy cập cao nhất trang trong ngày.
       </TitlePushWrapper>
 
       <LineGrey height="1px" />
@@ -1109,7 +1093,7 @@ const PushAuto = ({
             <span className="amount">Đơn giá</span>
             <Discount>
               <span className="amount">
-                {toCommas(option.service_prices[0].amount)} đ
+                {toVND(option.service_prices[0].amount)}
               </span>
             </Discount>
           </AMountItem>
@@ -1123,16 +1107,13 @@ const PushAuto = ({
             </DiscountPercentWrapper>
 
             <span className="amount">
-              {discountPrice > 0
-                ? `-${toCommas(discountPrice)}`
-                : discountPrice}{' '}
-              đ
+              {discountPrice > 0 ? `-${toVND(discountPrice)}` : toVND(0)}
             </span>
           </AMountItem>
 
           <AMountItem>
             <span className="amount-total-title">Thành tiền</span>
-            <span className="amount-total">{toCommas(totalAmount)} đ</span>
+            <span className="amount-total">{toVND(totalAmount)}</span>
           </AMountItem>
         </AmountItemWrapper>
       </AmountWrapper>

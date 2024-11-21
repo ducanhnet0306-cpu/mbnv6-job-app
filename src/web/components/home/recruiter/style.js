@@ -1,10 +1,8 @@
-import { Container } from '@/components/common';
-import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
 import Image from 'next/image';
 import Link from 'next/link';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const RecruiterWrapper = styled.div`
   display: flex;

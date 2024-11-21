@@ -1,7 +1,5 @@
-import { Container } from '@/components/common';
 import { FilterLeft, FilterWrapper } from '@/components/listing/filter/style';
 import React, { useEffect, useState } from 'react';
-import Slider from 'react-slick';
 import {
   CandidatesFilterContainer,
   FilterMainCandidate,
@@ -15,35 +13,12 @@ import ModalCandidateLocation from './modals/location-modal';
 import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
 import { useAppContext } from '@/context';
-import queryString from 'query-string';
 import { CandidatesSubFilter } from './modals/sub-modal';
 import { bodyOverflow } from '@/utils/common';
-import { CandidateTotalView } from '../listing/style';
 import { SortFilterCandidate } from '../style';
 
 const fieldRenderJobTypes = ['job_types'];
 const fieldRenderExperience = ['experience'];
-
-const settings = {
-  dots: false,
-  infinite: false,
-  speed: 500,
-  slidesToShow: 2,
-  slidesToScroll: 2,
-  variableWidth: true,
-  arrows: true,
-  swipe: true,
-  responsive: [
-    {
-      breakpoint: 768,
-      settings: {
-        arrows: false,
-        slidesToScroll: 1,
-        slidesToShow: 1
-      }
-    }
-  ]
-};
 
 const CandidatesFilter = props => {
   const {
@@ -82,21 +57,15 @@ const CandidatesFilter = props => {
   const [active, setActive] = useState(false);
   const [activeSubModal, setActiveSubModal] = useState(false);
   const [activeLocation, setActiveLocation] = useState(false);
-  const [valueInputLocation, setValueInputLocation] = useState('');
   const [typeInput, setTypeInput] = useState('tick');
   const [optionAll, setOptionAll] = useState('Tất cả');
   const [isAll, setIsAll] = useState(false);
 
-  //** Effects */
   useEffect(() => {
-    const hash = queryString.parse(location.hash, {
-      parseNumbers: true
-    });
-
-    if (hash) {
-      reset(hash);
+    if (params && Object.keys(params).length > 0) {
+      reset({ ...params });
     }
-  }, []);
+  }, [params]);
 
   useEffect(() => {
     bodyOverflow(activeSubModal);
@@ -104,6 +73,22 @@ const CandidatesFilter = props => {
   }, [activeSubModal]);
 
   //** Functions */
+  const getLocationValue = () => {
+    if (params && Object.keys(params).length > 0) {
+      const { city_id = 0, district_id = [] } = params;
+      if (district_id.length > 0) {
+        const v = district_id.map(v => citiesConfig[v]?.name || '');
+        return v.join(', ');
+      }
+
+      if (city_id > 0) {
+        return citiesConfig[city_id]?.name;
+      }
+    }
+
+    return '';
+  };
+
   const openModal = () => {
     setActive(true);
   };
@@ -129,6 +114,8 @@ const CandidatesFilter = props => {
     setParams({ ...params, [item.name]: 0 });
     setValue(item.name, 0);
   };
+
+  const valueInputLocation = getLocationValue();
 
   const filterLocationItem = filterConfig?.ids.map(id => {
     const item = filterConfig.filters[id];
@@ -250,18 +237,16 @@ const CandidatesFilter = props => {
   return (
     <>
       <CandidatesFilterContainer>
-        {!isMobile && (
-          <FilterTitleWrapper>
-            <span className="title">Tìm kiếm ứng viên phù hợp</span>
-          </FilterTitleWrapper>
-        )}
+        <FilterTitleWrapper>
+          <span className="title">Tìm kiếm ứng viên phù hợp</span>
+        </FilterTitleWrapper>
 
         <FilterWrapper isGap={selectedFilter.length > 0}>
           <FilterLeft>
             <FilterMainCandidate handleClick={openModal} count={getCount()} />
             {filterLocationItem}
             {filterJobItem}
-            {!isMobile && filterExperienceItem}
+            <div className="pc-only">{filterExperienceItem}</div>
           </FilterLeft>
 
           <FilterRight>
@@ -307,7 +292,6 @@ const CandidatesFilter = props => {
           setParams={setParams}
           citiesConfig={citiesConfig}
           item={itemLocation}
-          setValueInputLocation={setValueInputLocation}
           handleSubmit={handleSubmit}
           setValue={setValue}
           register={register}
