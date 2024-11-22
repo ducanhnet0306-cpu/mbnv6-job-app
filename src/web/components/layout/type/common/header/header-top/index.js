@@ -26,7 +26,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
       <Logo config={config} />
 
-      <div className="pc-only" />
+      <div />
 
       <HeaderSearch config={config} filterValues={filterValues} />
 
