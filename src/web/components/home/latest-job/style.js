@@ -11,7 +11,6 @@ export const LatestJobWrapper = styled.div`
 
   ${device.down.lg`
     padding: 0;
-    padding-bottom: 24px;
     gap: 16px;
     border-radius: 0;
     border: none;
