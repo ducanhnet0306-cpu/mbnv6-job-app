@@ -155,10 +155,15 @@ export const RecruiterName = styled.div`
 `;
 
 export const Salary = styled.span`
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 23px;
-  color: #d14200;
+  line-height: 27px;
+  color: #bf1d28;
+
+  ${device.down.md`
+    font-size: 14px;
+    line-height: 21px;
+  `}
 `;
 
 export const JobItemExtra = styled.div`
