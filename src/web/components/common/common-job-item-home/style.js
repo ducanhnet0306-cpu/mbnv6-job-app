@@ -26,7 +26,6 @@ export const JobCardHomeWrapper = styled.div`
   }
 
   ${device.down.lg`
-    padding: 12px;
     width: 100%;
     gap: 8px;
 

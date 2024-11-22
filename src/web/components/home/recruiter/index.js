@@ -60,7 +60,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                   slidesToShow={6}
                   slidesToScroll={6}
                   slidesToShowMobile={2}
-                  slidesToScrollMobile={2}
+                  slidesToScrollMobile={1}
                   appendData={handleChangePage}
                   sliderRef={sliderRef}
                   data={organizations}

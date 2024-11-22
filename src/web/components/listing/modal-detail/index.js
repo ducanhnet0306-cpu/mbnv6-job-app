@@ -207,10 +207,6 @@ export const ModalDetail = ({
     }
   };
 
-  const defaultLogo = '/images/post/default-logo-business.png';
-
-  console.log('detail', detail);
-
   const renderDetail = () => (
     <BodyWrapper isButtonFixed={scrollOver}>
       <CloseButton type="button" onClick={onClose}>
