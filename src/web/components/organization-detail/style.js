@@ -312,6 +312,11 @@ export const ExtraItem = styled.div`
     line-height: 21px;
     color: #000000;
     white-space: nowrap;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
   }
 `;
 
@@ -420,6 +425,7 @@ export const JobTitle = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
+  overflow-wrap: break-word;
   transition: all 0.25s ease-out;
 
   a::after {
@@ -576,6 +582,7 @@ export const CardInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: calc(100% - 96px);
 
   .company-name {
     font-size: 14px;
@@ -587,10 +594,12 @@ export const CardInfo = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    overflow-wrap: break-word;
   }
 
   ${device.down.md`
     gap: 8px;
+    width: calc(100% - 72px);
   `}
 `;
 

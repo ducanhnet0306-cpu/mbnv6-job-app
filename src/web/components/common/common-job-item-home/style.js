@@ -66,7 +66,7 @@ export const JobCardInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: calc(100% - 88px);
+  width: calc(100% - 96px);
 
   ${device.down.md`
     width: calc(100% - 64px);
@@ -97,6 +97,7 @@ export const JobHomeCompanyName = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
+  overflow-wrap: break-word;
 
   ${device.down.md`
     font-size: 12px;
@@ -141,19 +142,6 @@ export const JobHomeTitle = styled.span`
   `}
 `;
 
-// export const RecruiterName = styled.div`
-//   display: flex;
-//   align-items: center;
-//   gap: 2px;
-//   font-size: 14px;
-//   line-height: 21px;
-//   color: #64646d;
-
-//   ${device.down.lg`
-//     gap: 4px;
-//   `}
-// `;
-
 export const Salary = styled.span`
   font-size: 18px;
   font-weight: 700;
@@ -182,9 +170,14 @@ export const ExtraItem = styled.div`
   align-items: center;
 
   span {
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 21px;
     color: #000000;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
   }
 `;
 

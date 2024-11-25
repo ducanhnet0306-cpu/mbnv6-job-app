@@ -132,6 +132,8 @@ const TitleWrapper = styled.div`
       -webkit-box-orient: vertical;
       overflow: hidden;
       text-overflow: ellipsis;
+      width: 100%;
+      overflow-wrap: break-word;
     }
   `}
 
@@ -149,6 +151,8 @@ const TitleWrapper = styled.div`
       -webkit-box-orient: vertical;
       overflow: hidden;
       text-overflow: ellipsis;
+      width: 100%;
+      overflow-wrap: break-word;
     }
   `}
 `;
@@ -260,8 +264,8 @@ const LocationAndTimeItem = styled.div`
       text-overflow: ellipsis;
       width: 100%;
 
-      font-size: 13px;
-      line-height: 20px;
+      font-size: 12px;
+      line-height: 18px;
       font-weight: 400;
       color: #000000;
     }
@@ -292,8 +296,8 @@ const LocationAndTimeItem = styled.div`
       text-overflow: ellipsis;
       width: 100%;
 
-      font-size: 13px;
-      line-height: 20px;
+      font-size: 14px;
+      line-height: 21px;
       font-weight: 400;
       color: #000000;
     }

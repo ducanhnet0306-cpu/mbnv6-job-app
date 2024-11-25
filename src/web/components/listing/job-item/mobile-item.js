@@ -151,12 +151,12 @@ const ExtraItem = styled.div`
   }
 
   .title {
-    font-size: 13px;
     font-weight: 400;
-    line-height: 20px;
     color: #000000;
 
     ${device.down.lg`
+      font-size: 12px;
+      line-height: 18px;
       display: -webkit-box;
       -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
@@ -166,6 +166,8 @@ const ExtraItem = styled.div`
     `}
 
     ${device.up.lg`
+      font-size: 14px;
+      line-height: 21px;
       display: -webkit-box;
       -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
@@ -253,6 +255,7 @@ const Title = styled.div`
       overflow: hidden;
       text-overflow: ellipsis;
       width: 100%;
+      overflow-wrap: break-word;
     }
   `}
 
@@ -272,6 +275,7 @@ const Title = styled.div`
       overflow: hidden;
       text-overflow: ellipsis;
       width: 100%;
+      overflow-wrap: break-word;
     }
   `}
 `;

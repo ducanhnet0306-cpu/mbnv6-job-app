@@ -61,6 +61,8 @@ const ShrinkTitleWrapper = styled.div`
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
+    width: 100%;
+    overflow-wrap: break-word;
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
@@ -145,6 +147,8 @@ const TitleWrapper = styled.div`
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
+    width: 100%;
+    overflow-wrap: break-word;
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
@@ -261,8 +265,8 @@ const LocationAndTimeItem = styled.div`
     text-overflow: ellipsis;
     width: 100%;
 
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 21px;
     font-weight: 400;
     color: #000000;
   }
@@ -292,8 +296,8 @@ const ShrinkLocationAndTime = styled.div`
     white-space: nowrap;
     max-width: 220px;
 
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 21px;
     font-weight: 400;
     color: #000000;
   }

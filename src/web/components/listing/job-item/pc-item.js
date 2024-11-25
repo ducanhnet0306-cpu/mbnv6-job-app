@@ -158,9 +158,9 @@ const ExtraItem = styled.div`
   }
 
   .title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 21px;
     color: #000000;
 
     display: -webkit-box;
@@ -262,6 +262,7 @@ const Title = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    overflow-wrap: break-word;
   }
 `;
 

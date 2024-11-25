@@ -318,6 +318,8 @@ const JobInfo = styled.div`
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
+    width: 100%;
+    overflow-wrap: break-word;
     font-size: 14px;
     line-height: 21px;
     color: #64646d;

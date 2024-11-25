@@ -120,6 +120,7 @@ export const JobTitleWrapper = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    overflow-wrap: break-word;
 
     ${device.down.md`
       font-size: 12px;
@@ -129,6 +130,7 @@ export const JobTitleWrapper = styled.div`
 
   ${device.down.md`
     gap: 4px;
+    width: calc(100% - 72px);
   `}
 `;
 
@@ -185,6 +187,11 @@ export const ExtraItem = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #000000;
+
+    ${device.down.md`
+      font-size: 12px;
+      line-height: 18px;
+    `}
   }
 `;
 
