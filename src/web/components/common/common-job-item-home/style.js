@@ -69,7 +69,7 @@ export const JobCardInfo = styled.div`
   width: calc(100% - 96px);
 
   ${device.down.md`
-    width: calc(100% - 64px);
+    width: calc(100% - 72px);
     gap: 4px;
   `}
 `;
