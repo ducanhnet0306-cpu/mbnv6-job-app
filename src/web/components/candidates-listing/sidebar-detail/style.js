@@ -292,6 +292,7 @@ const TextDisplayWrapper = styled.div`
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
+    white-space: pre-wrap;
   }
 
   /* ${device.down.lg`
