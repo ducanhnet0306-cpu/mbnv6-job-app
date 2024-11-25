@@ -168,8 +168,10 @@ const Title = styled.h2`
   width: 100%;
   overflow-wrap: break-word;
 
-  position: relative;
-  z-index: 15;
+  > a {
+    position: relative;
+    z-index: 15;
+  }
 `;
 
 const ShrinkTitle = styled.div`

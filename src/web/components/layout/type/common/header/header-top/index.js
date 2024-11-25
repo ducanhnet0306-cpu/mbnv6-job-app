@@ -104,7 +104,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
         <HeaderSearch config={config} filterValues={filterValues} />
 
-        <MenuWrapper className="mobile-only">
+        <MenuWrapper>
           <OtherBtn config={config} />
 
           <HamburgerMenu

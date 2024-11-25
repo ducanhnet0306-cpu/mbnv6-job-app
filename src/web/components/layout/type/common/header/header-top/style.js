@@ -5,13 +5,13 @@ import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
 
 const cssHeaderScrollUp = css`
-  ${device.down.md`
+  ${device.down.lg`
     transform: translateY(-100%);
   `}
 `;
 
 const cssHeaderScrollDown = css`
-  ${device.down.md`
+  ${device.down.lg`
     transform: translateY(0);
   `}
 `;
@@ -123,4 +123,8 @@ export const BackIcon = styled.img`
 export const MenuWrapper = styled.div`
   display: flex;
   gap: 12px;
+
+  ${device.up.lg`
+    display: none;
+  `}
 `;
