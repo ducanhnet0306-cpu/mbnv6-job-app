@@ -63,10 +63,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     setLoading(false);
   };
 
-  console.log('loading: ', loading);
-  console.log('total', total);
-  console.log('currentIndex', currentIndex);
-
   const isShowLoading = () => {
     if (loading && isMobile && currentIndex + slidesToShowMobile < total) {
       return true;

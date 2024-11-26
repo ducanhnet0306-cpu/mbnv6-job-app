@@ -77,18 +77,12 @@ const SliderCustom = ({
   return (
     <SliderContainer>
       {total > slidesToShow && (
-        <ArrowLeft
-          disable={index === 0}
-          onClick={previous}
-          className="pc-only"
-        />
+        <ArrowLeft disable={index === 0} onClick={previous} />
       )}
       <Slider ref={sliderRef} {...slideSettings}>
         {children}
       </Slider>
-      {total > slidesToShow && (
-        <ArrowLRight onClick={next} className="pc-only" />
-      )}
+      {total > slidesToShow && <ArrowLRight onClick={next} />}
     </SliderContainer>
   );
 };
