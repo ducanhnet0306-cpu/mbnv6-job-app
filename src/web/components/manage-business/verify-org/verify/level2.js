@@ -47,6 +47,7 @@ const Level2 = ({
       <LevelComponent
         valueInputEmail={personalEmail}
         setValueInputEmail={setPersonalEmail}
+        emailConfig={{ required: true }}
         files={files}
         setFiles={setFiles}
         emailData={emailData}
