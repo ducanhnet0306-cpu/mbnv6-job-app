@@ -60,7 +60,6 @@ const SliderCustom = ({
           swipe: true,
           slidesToShow: slidesToShowMobile,
           slidesToScroll: slidesToScrollMobile,
-          swipeToSlide: true, // Cho phép swipe tự do
           dots: false,
           beforeChange: (current, next) => {
             setIndex(next);
