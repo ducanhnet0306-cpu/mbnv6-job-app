@@ -242,6 +242,7 @@ export const BadgeStatus = styled.div`
 export const LevelComponent = ({
   valueInputEmail,
   setValueInputEmail,
+  emailConfig = { required: true },
   files,
   setFiles,
   emailData = {},
@@ -391,7 +392,8 @@ export const LevelComponent = ({
         <div className="title">
           <span className="circle"></span>
           <span className="content">
-            Nhập email cá nhân <span className="required">*</span>
+            Nhập email cá nhân
+            {emailConfig?.required && <span className="required"> *</span>}
           </span>
           {isShowStatus() ? (
             <BadgeStatus bgColor={personalEmailStatus.bgColor}>

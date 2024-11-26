@@ -98,7 +98,6 @@ const Level3 = ({
   const isDisabledSubmit = () => {
     if (
       files.length == 0 ||
-      !personalEmail ||
       !orgEmail ||
       getDisabledFromOrgEmailStatus() ||
       orgEmailData?.code === 'error' ||
@@ -131,6 +130,7 @@ const Level3 = ({
       <LevelComponent
         valueInputEmail={personalEmail}
         setValueInputEmail={setPersonalEmail}
+        emailConfig={{ required: false }}
         files={files}
         setFiles={setFiles}
         emailData={emailData}
