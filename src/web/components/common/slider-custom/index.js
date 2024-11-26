@@ -49,6 +49,7 @@ const SliderCustom = ({
     variableWidth: true,
     swipe: false,
     arrows: false,
+    cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
       setIndex(next);
     },
@@ -61,10 +62,10 @@ const SliderCustom = ({
           slidesToShow: slidesToShowMobile,
           slidesToScroll: slidesToScrollMobile,
           dots: false,
-          beforeChange: (current, next) => {
-            setIndex(next);
+          afterChange: current => {
+            setIndex(current);
 
-            if (next >= data.length - slidesToScrollMobile) {
+            if (current + slidesToShowMobile >= data.length) {
               appendData();
             }
           }
