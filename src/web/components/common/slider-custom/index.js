@@ -55,12 +55,29 @@ const SliderCustom = ({
     },
     responsive: [
       {
-        breakpoint: 992,
+        breakpoint: 990,
         settings: {
           arrows: false,
           swipe: true,
           slidesToShow: slidesToShowMobile,
           slidesToScroll: slidesToScrollMobile,
+          dots: false,
+          afterChange: current => {
+            setIndex(current);
+
+            if (current + slidesToShowMobile >= data.length) {
+              appendData();
+            }
+          }
+        }
+      },
+      {
+        breakpoint: 1226,
+        settings: {
+          arrows: false,
+          swipe: true,
+          slidesToShow: slidesToShowMobile,
+          slidesToScroll: slidesToShowMobile,
           dots: false,
           afterChange: current => {
             setIndex(current);

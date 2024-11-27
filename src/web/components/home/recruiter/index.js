@@ -11,6 +11,7 @@ import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
 import { orgServices } from '@/services';
 import { useAppContext } from '@/context';
+import useWindowSize from '@/hooks/use-window-size';
 
 const limit = 6;
 const slidesToShowPc = 6;
@@ -23,6 +24,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     }
   } = useAppContext();
   const sliderRef = useRef(null);
+  const { width } = useWindowSize();
 
   const [organizations, setOrganization] = useState(items);
   const [page, setPage] = useState(0);
@@ -50,7 +52,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
       setOrganization([...organizations, ...newData]);
       setPage(nextPage);
       // Đợi cho state cập nhật và re-render
-      if (isMobile) {
+      if (width <= 1225) {
         setTimeout(() => {
           sliderRef.current.slickGoTo(currentIndex + slidesToShowMobile);
         }, 0);
@@ -64,7 +66,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
   };
 
   const isShowLoading = () => {
-    if (loading && isMobile && currentIndex + slidesToShowMobile < total) {
+    if (loading && width <= 1225 && currentIndex + slidesToShowMobile < total) {
       return true;
     } else {
       return false;

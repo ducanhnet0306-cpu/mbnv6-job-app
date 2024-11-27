@@ -57,9 +57,9 @@ export const ArrowLeft = styled(ShapeCircle)`
       cursor: not-allowed;
     `}
 
-  ${device.down.lg`
+  @media (max-width: 1225px) {
     display: none;
-  `}
+  }
 `;
 
 const IconRight = props =>
@@ -83,7 +83,7 @@ export const ArrowLRight = styled(ShapeCircle)`
       cursor: not-allowed;
     `}
 
-  ${device.down.lg`
+  @media (max-width: 1225px) {
     display: none;
-  `}
+  }
 `;
