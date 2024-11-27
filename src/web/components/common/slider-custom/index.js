@@ -54,7 +54,7 @@ const SliderCustom = ({
     },
     responsive: [
       {
-        breakpoint: 1025,
+        breakpoint: 992,
         settings: {
           arrows: false,
           swipe: true,
