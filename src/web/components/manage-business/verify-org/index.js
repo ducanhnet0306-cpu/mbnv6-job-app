@@ -158,14 +158,6 @@ const VerifyOrg = ({
     }
 
     if (dataSubmit.verify_level == maxLevel) {
-      if (!dataSubmit.email) {
-        setPersonalEmailValidData({
-          code: 'error',
-          message: 'Email không được để trống'
-        });
-        allowCallApi = false;
-      }
-
       if (!dataSubmit.org_email) {
         setOrgEmailValidData({
           code: 'error',
