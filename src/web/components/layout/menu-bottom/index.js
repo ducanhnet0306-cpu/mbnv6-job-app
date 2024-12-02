@@ -13,7 +13,7 @@ const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const MenuBottom = ({ menuConfig, config }) => {
   const router = useRouter();
 
-  const { menu_bottom } = menuConfig;
+  const { menu_bottom = [] } = menuConfig;
 
   const {
     state: {
