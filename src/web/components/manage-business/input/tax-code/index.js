@@ -154,6 +154,7 @@ const TaxCodeInput = props => {
                     ? orgData?.logo
                     : `${Resources.images.staticUrl}/images/post/default-logo-business.png`
                 }
+                alt="logo"
               />
               <Info>
                 <div className="label">{orgData.name}</div>

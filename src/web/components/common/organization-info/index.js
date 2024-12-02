@@ -36,7 +36,12 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
 
       <OrganizationInfoWrapper>
         <OrganizationLogo>
-          <Image src={data.logo || defaultLogo} layout="fill" quality={100} />
+          <Image
+            src={data.logo || defaultLogo}
+            layout="fill"
+            quality={100}
+            alt="logo"
+          />
         </OrganizationLogo>
         <OrganizationName>
           <span className="name">{data.name}</span>
