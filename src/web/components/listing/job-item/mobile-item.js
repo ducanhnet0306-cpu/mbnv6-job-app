@@ -291,8 +291,13 @@ export const JobItemMobile = ({ item, post_listing, onClick }) => {
       <JobItemContent>
         {isUrgent && (
           <JobItemUrgentBadge>
-            <img src="/icons/urgent-job.svg" width={18} height={18} alt="" />
             <span>Tuyển gấp</span>
+            <Image
+              src="/icons/urgent-job-v2.svg"
+              width={14}
+              height={16}
+              alt=""
+            />
           </JobItemUrgentBadge>
         )}
 

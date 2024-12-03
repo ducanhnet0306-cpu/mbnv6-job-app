@@ -127,4 +127,9 @@ export const MenuWrapper = styled.div`
   ${device.up.lg`
     display: none;
   `}
+
+  ${props =>
+    !props.config.mobile.header.showOtherBtn &&
+    !props.config.mobile.header.showHamburgerMenu &&
+    'display: none;'}
 `;
