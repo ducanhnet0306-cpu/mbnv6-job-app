@@ -15,9 +15,8 @@ export const ViewMoreWrapper = styled.div`
 `;
 
 export const JobListingContainer = styled.div`
-  background-color: #fff;
   display: flex;
-  padding-top: ${props => (props.empty ? '0' : '8px')};
+  gap: 16px;
 `;
 
 export const JobListing = styled.div`
@@ -33,14 +32,15 @@ export const JobListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border-radius: 2px;
-  background-color: #fff;
   padding: 0 16px;
+  background-color: #ffffff;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
 
   ${device.down.lg`
     border: none;
     border-radius: 0;
-    padding: 24px 16px;
+    padding: 0px 16px;
   `}
 `;
 

@@ -6,12 +6,11 @@ export const LatestJobWrapper = styled.div`
   flex-direction: column;
   gap: 24px;
   border-radius: 12px;
-  padding: 16px 0 24px 0;
+  padding: 16px 0 0 0;
   background-color: #fff;
 
   ${device.down.lg`
     padding: 0;
-    padding-bottom: 24px;
     gap: 16px;
     border-radius: 0;
     border: none;
@@ -47,23 +46,54 @@ export const LatestJobTitleWrapper = styled.div`
 export const LatestJobTitle = styled.div`
   display: flex;
   gap: 12px;
+  align-items: center;
 
   .title {
     font-size: 24px;
     font-weight: 700;
     line-height: 36px;
 
-    ${device.down.lg`
-    font-size: 18px;
-    line-height: 27px;
-  `}
+    ${device.down.md`
+      font-size: 18px;
+      line-height: 27px;
+    `}
   }
 
   ${device.down.lg`
     padding-top: 16px;
-    font-size: 18px;
-    line-height: 27px;
     gap: 8px;
+  `}
+`;
+
+export const IconJobTitle = styled.div`
+  position: relative;
+  width: 48px;
+  height: 48px;
+
+  ${device.down.md`
+    width: 24px;
+    height: 24px;
+  `}
+`;
+
+export const ViewAllWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  ${device.down.md`
+    margin-top: 16px;
+  `}
+`;
+
+export const IconViewAll = styled.div`
+  position: relative;
+  width: 24px;
+  height: 24px;
+
+  ${device.down.md`
+    width: 16px;
+    height: 16px;
   `}
 `;
 
@@ -80,26 +110,27 @@ export const LatestJobSubTitle = styled.div`
 `;
 
 export const LatestJobList = styled.div`
-  display: flex;
-  flex-flow: row wrap;
-  gap: 16px;
-  padding: 0 8px 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(328px, 1fr));
+  gap: 24px;
+  padding: 0 24px 0 24px;
 
   ${device.down.lg`
     padding: 0 16px;
-    flex-direction: column;
+    gap: 8px;
   `}
 `;
 
 export const ViewMore = styled.div`
   font-size: 18px;
   font-weight: 700;
-  color: #003a9b;
-  text-decoration: underline;
+  line-height: 27px;
+  color: #084ab9;
   cursor: pointer;
+
   ${device.down.lg`
     font-size: 14px;
-   font-weight: 400;
-   margin-top: 16px;
+    line-height: 21px;
+    font-weight: 400;
   `}
 `;

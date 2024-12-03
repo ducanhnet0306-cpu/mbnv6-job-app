@@ -57,19 +57,20 @@ const MenuBottom = ({ menuConfig, config }) => {
   if (!config.mobile.header.mobile) return <></>;
 
   return (
-    <MenuMobileWrapper config={config}>
-      <MenuMobileListWrapper>
-        {menu_bottom.map(item => (
-          <MenuMobileItem
-            key={item.id}
-            item={item}
-            authType={authType}
-            badgeCount={getBadge(item)}
-            onClickMenuItem={onClickMenuItem}
-          />
-        ))}
-      </MenuMobileListWrapper>
-    </MenuMobileWrapper>
+    // <MenuMobileWrapper config={config}>
+    //   <MenuMobileListWrapper>
+    //     {menu_bottom.map(item => (
+    //       <MenuMobileItem
+    //         key={item.id}
+    //         item={item}
+    //         authType={authType}
+    //         badgeCount={getBadge(item)}
+    //         onClickMenuItem={onClickMenuItem}
+    //       />
+    //     ))}
+    //   </MenuMobileListWrapper>
+    // </MenuMobileWrapper>
+    <></>
   );
 };
 

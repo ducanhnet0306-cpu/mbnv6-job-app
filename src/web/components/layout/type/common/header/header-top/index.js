@@ -1,11 +1,70 @@
-import { BackIcon, HeaderTopWrapper, HeadNavWrapper, Logo } from './style';
+import {
+  BackIcon,
+  HeaderTopWrapper,
+  HeadNavWrapper,
+  Logo,
+  MenuWrapper
+} from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
 import { useRouter } from 'next/router';
 import HamburgerMenu from './hamburger-menu';
+import OtherBtn from './other-btn';
+import { useEffect, useState } from 'react';
+import { useAppContext } from '@/context';
+import { commonServices, locationServices } from '@/services';
+import PersonalMobile from '../../personal-mobile';
+import { Drawer } from '@/components/common';
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
+
+  const {
+    state: {
+      user: { authorized, self, authType }
+    }
+  } = useAppContext();
+
+  const [showMenu, setShowMenu] = useState(false);
+  const [jobConfig, setJobConfig] = useState({});
+  const [citiesConfig, setCitiesConfig] = useState({});
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const controlHeader = () => {
+      const currentScrollY = window.scrollY;
+
+      // Show header when scrolling up, hide when scrolling down
+      if (currentScrollY > lastScrollY) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+
+      // Update last scroll position
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', controlHeader);
+
+    return () => {
+      window.removeEventListener('scroll', controlHeader);
+    };
+  }, [lastScrollY]);
+
+  useEffect(() => {
+    if (showMenu && Object.keys(jobConfig).length === 0) {
+      getJobConfig();
+    }
+    if (showMenu && Object.keys(citiesConfig).length === 0) {
+      getCitiesConfig();
+    }
+  }, [showMenu]);
+
+  useEffect(() => {
+    setShowMenu(false);
+  }, [router.pathname]);
 
   const onBack = () => {
     if (history.length === 1) {
@@ -15,27 +74,63 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
     }
   };
 
+  const getJobConfig = async () => {
+    const resp = await commonServices.getJobConfig();
+    if (resp.success) {
+      setJobConfig(resp.data);
+    }
+  };
+
+  const getCitiesConfig = async () => {
+    const resp = await locationServices.getCities();
+    if (resp.success) {
+      setCitiesConfig(resp.data);
+    }
+  };
+
   return (
-    <HeaderTopWrapper config={config}>
-      <BackIcon
-        src="/icons/chevron-left.svg"
-        alt="back"
-        showBack={config.mobile.header.showBack}
-        onClick={onBack}
-      />
+    <>
+      <HeaderTopWrapper config={config} isVisible={isVisible}>
+        <BackIcon
+          src="/icons/chevron-left.svg"
+          alt="back"
+          showBack={config.mobile.header.showBack}
+          onClick={onBack}
+        />
 
-      <Logo config={config} />
+        <Logo config={config} />
 
-      <div />
+        <div />
 
-      <HeaderSearch config={config} filterValues={filterValues} />
+        <HeaderSearch config={config} filterValues={filterValues} />
 
-      <HamburgerMenu config={config} menuConfig={menuConfig} />
+        <MenuWrapper>
+          <OtherBtn config={config} />
 
-      <HeadNavWrapper>
-        <HeadNavBlock menuConfig={menuConfig} config={config} />
-      </HeadNavWrapper>
-    </HeaderTopWrapper>
+          <HamburgerMenu
+            config={config}
+            menuConfig={menuConfig}
+            setShowMenu={setShowMenu}
+          />
+        </MenuWrapper>
+
+        <HeadNavWrapper>
+          <HeadNavBlock menuConfig={menuConfig} config={config} />
+        </HeadNavWrapper>
+      </HeaderTopWrapper>
+      <Drawer open={showMenu} onClose={() => setShowMenu(false)}>
+        <PersonalMobile
+          authorized={authorized}
+          citiesConfig={citiesConfig}
+          config={config}
+          jobConfig={jobConfig}
+          menuConfig={menuConfig}
+          self={self}
+          showPersonal={showMenu}
+          authType={authType}
+        />
+      </Drawer>
+    </>
   );
 };
 

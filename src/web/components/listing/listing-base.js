@@ -311,10 +311,6 @@ const ListingBase = props => {
     }
   };
 
-  const onChangeSort = sortBy => {
-    onFilterChanged({ ...filters, sort: sortBy });
-  };
-
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({ ...data, post_listing });
@@ -372,11 +368,6 @@ const ListingBase = props => {
               specials={specialList.items}
               onViewMore={onViewMore}
               getMoreLoading={loading}
-              sortBy={
-                currentFilterValues?.filters[Constant.filters.field.sort] || 0
-              }
-              filterConfig={filterConfig}
-              onChangeSort={onChangeSort}
               jobConfig={jobConfig}
               onTrackingGA={onTrackingGA}
               detail={detail}

@@ -212,30 +212,16 @@ export const ModalDetail = ({
       <CloseButton type="button" onClick={onClose}>
         <img src="/icons/x-button-gray.svg" alt="" />
       </CloseButton>
-
       <DetailHeader>
         <DetailOverview>
-          <DetailCompany>
-            {detail.business ? (
-              <>
-                {detail.business.image && (
-                  <img
-                    className="avatar"
-                    src={detail.business.image}
-                    alt="Company"
-                    width={48}
-                    height={48}
-                  />
-                )}
-
-                <span className="company-name">{detail.business.name}</span>
-              </>
-            ) : (
-              <span className="company-name">Nhà tuyển dụng cá nhân</span>
-            )}
-          </DetailCompany>
-
           <DetailTitle>{detail.title}</DetailTitle>
+
+          {detail.organization?.name && (
+            <DetailCompany>
+              <span className="company-name">{detail.organization?.name}</span>
+            </DetailCompany>
+          )}
+
           <DetailSalary>{detail.price_display}</DetailSalary>
 
           <TimeAndLocation>
@@ -464,7 +450,6 @@ export const ModalDetail = ({
           )}
         </CreatorWrapper>
       )}
-
       {/* Báo cáo vi phạm */}
       <WarningContainer>
         <ReportViolation
@@ -473,7 +458,6 @@ export const ModalDetail = ({
           openWithContent={onOpenFormReport}
         />
       </WarningContainer>
-
       {/* {detail.seo_meta?.footer && (
         <WarningContainer>
           <PostDetailWarning data={detail.seo_meta.footer} />

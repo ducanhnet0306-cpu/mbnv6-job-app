@@ -42,7 +42,7 @@ ListingLevel1.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
+      mobile: false,
       showSearch: true,
       showLogo: false,
       showBack: true,

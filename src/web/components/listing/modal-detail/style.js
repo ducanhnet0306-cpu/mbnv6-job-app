@@ -21,7 +21,7 @@ export const DetailCompany = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  max-width: calc(100% - 28px);
+  max-width: calc(100%);
 
   img.avatar {
     border: solid 1px #ecedef;
@@ -34,6 +34,12 @@ export const DetailCompany = styled.div`
     font-weight: 500;
     line-height: 18px;
     color: #212325;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
   }
 `;
 
@@ -64,6 +70,14 @@ export const DetailTitle = styled.h2`
   font-weight: 700;
   line-height: 24px;
   color: #000;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: calc(100% - 28px);
+  overflow-wrap: break-word;
 `;
 
 export const DetailSalary = styled.div`

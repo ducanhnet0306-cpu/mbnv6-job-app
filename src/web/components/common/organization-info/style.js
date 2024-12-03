@@ -15,7 +15,6 @@ export const OrganizationWrapper = styled.div`
 export const OrganizationCover = styled.div`
   position: relative;
   height: 100px;
-  min-width: 336px;
   img {
     border-top-right-radius: 8px;
     border-top-left-radius: 8px;

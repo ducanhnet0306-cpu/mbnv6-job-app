@@ -202,7 +202,7 @@ const ModalPreview = ({
       <JobHeaderWrapper>
         <JobHeaderInfo>
           <DetailCompany>
-            {detail.business ? (
+            {detail.business && (
               <>
                 {detail.business.image && (
                   <img
@@ -216,8 +216,6 @@ const ModalPreview = ({
 
                 <span className="company-name">{detail.business.name}</span>
               </>
-            ) : (
-              <span className="company-name">Nhà tuyển dụng cá nhân</span>
             )}
           </DetailCompany>
 

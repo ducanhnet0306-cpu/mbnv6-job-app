@@ -5,14 +5,12 @@ export const SpecialWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border-radius: 2px;
-  background-color: #fff;
-  padding: 0 16px 16px;
+  border-top-right-radius: 16px;
+  border-top-left-radius: 16px;
+  padding: 24px 16px 16px 16px;
+  background-color: #ffffff;
 
   ${device.down.lg`
     border: none;
-    border-radius: 0;
-    gap: 24px;
-    padding: 0 16px;
   `}
 `;

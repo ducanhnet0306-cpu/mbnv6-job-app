@@ -40,6 +40,7 @@ export const DrawerContainer = styled.div`
   overflow-y: auto;
   outline: 0;
   background-color: #fff;
+  transform: none;
 
   &.open {
     display: block;

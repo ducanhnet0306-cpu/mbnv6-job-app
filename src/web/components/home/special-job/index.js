@@ -1,18 +1,19 @@
 import {
+  IconSpecialJob,
   SpecialJobContentWrapper,
   SpecialJobItem,
   SpecialJobList,
   SpecialJobTitle,
-  SpecialJobTitleWrapper,
-  SpecialJobWrapper
+  SpecialJobTitleWrapper
 } from './style';
 import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
-import { Container, SplitLine } from '@/components/common';
+import { ContainerV2, SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
 import PaginationDot from '@/components/common/pagination-dot';
+import Image from 'next/image';
 
 const limitMobile = 3;
 const limitPC = 6;
@@ -71,21 +72,26 @@ const SpecialJob = ({
       {specialJobItems.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={32} />
-          <SpecialJobWrapper>
-            <Container>
-              <SpecialJobContentWrapper>
-                <SpecialJobTitleWrapper>
-                  <SpecialJobTitle>
-                    <h2 className="title">{title}</h2>
-                    <img
-                      src="/icons/special-job.svg"
-                      width={24}
-                      height={24}
-                      alt=""
-                    />
-                  </SpecialJobTitle>
-                </SpecialJobTitleWrapper>
+          <ContainerV2
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.03) 100%), url(/images/special-job-bg.jpg) center center no-repeat',
+              backgroundSize: 'cover',
+              borderRadius: '16px'
+            }}
+          >
+            <SpecialJobContentWrapper>
+              <SpecialJobTitleWrapper>
+                <SpecialJobTitle>
+                  <IconSpecialJob>
+                    <Image src="/icons/special-job.svg" layout="fill" alt="" />
+                  </IconSpecialJob>
 
+                  <h2 className="title">{title}</h2>
+                </SpecialJobTitle>
+              </SpecialJobTitleWrapper>
+
+              <div style={{ backgroundColor: '#ffffff', borderRadius: '12px' }}>
                 <SpecialJobList>
                   {specialJobItems.map(item => (
                     <SpecialJobItem
@@ -105,9 +111,9 @@ const SpecialJob = ({
                   loading={loading}
                   maxDotAllow={maxPage}
                 />
-              </SpecialJobContentWrapper>
-            </Container>
-          </SpecialJobWrapper>
+              </div>
+            </SpecialJobContentWrapper>
+          </ContainerV2>
         </>
       )}
     </>

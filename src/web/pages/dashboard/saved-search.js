@@ -22,7 +22,7 @@ SavedSearch.config = {
   mobile: {
     header: {
       main: false,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: true,
