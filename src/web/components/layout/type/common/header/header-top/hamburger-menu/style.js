@@ -11,8 +11,6 @@ export const HamburgerMenuWrapper = styled.button.attrs({ type: 'button' })`
   display: flex;
 
   img {
-    width: 16px;
-    height: 16px;
     margin: auto;
   }
 
@@ -32,7 +30,7 @@ export const NotiNum = styled.div`
   font-weight: 700;
 
   padding: 0px 4px;
-  background-color: #bf1d28;
+  background-color: #ff424f;
   border-radius: 8px;
   border: 1px solid white;
 `;

@@ -36,7 +36,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
@@ -205,52 +205,31 @@ export const SidebarDetail = ({
     <SidebarDetailWrapper>
       <DetailHeader ref={headerRef}>
         <DetailCompany>
-          {detail.is_verify && detail.organization ? (
-            <>
-              {detail.organization.logo && (
-                <img
-                  className="avatar"
-                  src={detail.organization.logo}
-                  alt="Company"
-                  width={32}
-                  height={32}
-                />
-              )}
-              <span className="company-name">{detail.organization.name}</span>
-            </>
-          ) : (
-            <>
-              {detail.business && !detail.is_outdate ? (
-                <>
-                  {detail.business.image && (
-                    <img
-                      className="avatar"
-                      src={detail.business.image}
-                      alt="Company"
-                      width={32}
-                      height={32}
-                    />
-                  )}
-                  <span className="company-name">{detail.business.name}</span>
-                </>
-              ) : (
-                <span className="company-name">Nhà tuyển dụng cá nhân</span>
-              )}
-            </>
-          )}
+          <DetailTitle>
+            <Link href={detail.url} target="_blank">
+              {detail.title}
+            </Link>
+          </DetailTitle>
 
           <button className="close" type="button" onClick={onClose}>
             <img src="/icons/x-button-gray.svg" alt="" />
           </button>
         </DetailCompany>
 
-        <div>
-          <DetailTitle>
-            <Link href={detail.url} target="_blank">
-              {detail.title}
+        {detail.organization?.name && (
+          <span className="company-name">
+            <Link
+              href={Resources.pages.organization({
+                taxCode: detail.organization?.tax_code,
+                orgId: detail.organization?.id
+              })}
+              target="_blank"
+            >
+              {detail.organization?.name}
             </Link>
-          </DetailTitle>
-        </div>
+          </span>
+        )}
+
         <DetailSalary>{detail.price_display}</DetailSalary>
 
         <TimeAndLocation>

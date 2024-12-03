@@ -1,8 +1,20 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Image from 'next/image';
 import { Resources } from 'resources';
 import { device, size } from 'styles/break-points';
 import { useRouter } from 'next/router';
+
+const cssHeaderScrollUp = css`
+  ${device.down.lg`
+    transform: translateY(-100%);
+  `}
+`;
+
+const cssHeaderScrollDown = css`
+  ${device.down.lg`
+    transform: translateY(0);
+  `}
+`;
 
 /* Header Styled */
 export const HeaderTopWrapper = styled.div`
@@ -12,6 +24,18 @@ export const HeaderTopWrapper = styled.div`
   padding: 16px 40px;
   gap: 8px;
   height: 80px;
+  background-color: #ffffff;
+  ${props => (props.isVisible ? cssHeaderScrollDown : cssHeaderScrollUp)}
+
+  ${device.down.lg`
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    z-index: 100;
+  `}
 
   @media (max-width: ${size.lg}px) {
     height: 57px;
@@ -94,4 +118,13 @@ export const BackIcon = styled.img`
   @media (max-width: ${size.lg}px) {
     display: ${props => (props.showBack ? 'block' : 'none')};
   }
+`;
+
+export const MenuWrapper = styled.div`
+  display: flex;
+  gap: 12px;
+
+  ${device.up.lg`
+    display: none;
+  `}
 `;

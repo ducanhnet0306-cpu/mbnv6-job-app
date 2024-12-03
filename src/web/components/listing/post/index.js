@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
-  SortByWrapper,
-  SortByRadioWrapper,
-  Radio,
   ViewMoreWrapper,
   JobListingContainer,
   JobListing,
@@ -18,7 +15,7 @@ import {
   numberWithDots
 } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
-import { SortItems, trackingContact, trackingView } from '@/utils/listing';
+import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
@@ -84,9 +81,6 @@ const ListingPosting = ({
   total,
   onViewMore,
   getMoreLoading,
-  filterConfig,
-  sortBy,
-  onChangeSort,
   onTrackingGA,
   jobConfig,
   setDetail,

@@ -1,4 +1,5 @@
 export * from './container';
+export * from './containerV2';
 export * from './display';
 export * from './split-line';
 export * from './toast';

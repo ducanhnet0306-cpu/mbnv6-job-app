@@ -617,11 +617,8 @@ const TextDisplayWrapper = styled.div`
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
+    white-space: pre-wrap;
   }
-
-  /* ${device.down.lg`
-    border-bottom: solid 1px #ECEDEF;
-  `} */
 `;
 
 const TagDisplayWrapper = styled.div`

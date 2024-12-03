@@ -196,7 +196,7 @@ export const Description = styled.div`
       background-color: #edf8fc;
     }
     &.skills {
-      white-space: break-spaces;
+      white-space: pre-wrap;
       text-align: justify;
     }
   }

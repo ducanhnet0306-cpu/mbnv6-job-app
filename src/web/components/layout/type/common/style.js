@@ -4,8 +4,13 @@ import styled, { css } from 'styled-components';
 const mobileCss = css`
   margin-bottom: 74px;
 `;
+const mobileHeaderMainCss = css`
+  margin-top: 57px;
+`;
 export const LayoutWrapper = styled.div`
   @media (max-width: ${size.lg}px) {
+    ${props => (props.config.mobile.header.main ? mobileHeaderMainCss : null)}
+
     ${props =>
       props.config.mobile.header.mobile && !props.config.mobile.footer
         ? mobileCss
