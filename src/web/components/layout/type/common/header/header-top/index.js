@@ -35,8 +35,8 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
     const controlHeader = () => {
       const currentScrollY = window.scrollY;
 
-      // Show header when scrolling up, hide when scrolling down
-      if (currentScrollY > lastScrollY) {
+      // Show header when scrolling up and scroll to top, hide when scrolling down
+      if (currentScrollY > lastScrollY && currentScrollY !== 0) {
         setIsVisible(false);
       } else {
         setIsVisible(true);
