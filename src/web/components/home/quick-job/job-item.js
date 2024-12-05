@@ -33,6 +33,23 @@ const JobItemWrapper = styled(Link)`
       height: 48px;
     }
   `}
+  .hot-icon {
+    position: absolute;
+    top: 0px;
+    width: 32px;
+    right: 15%;
+    background-color: #bf1d28;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 4px;
+    color: var(--state-white);
+    ${device.down.lg`
+      right: 0px;
+  `}
+  }
 `;
 
 const BackgroundImage = styled.div`
@@ -151,6 +168,7 @@ export const QuickJobItem = ({ item, setOpenJobs }) => {
           href={item.url}
           className={item.pcOnly ? 'pc-only' : ''}
         >
+          {item.hot && <span className="hot-icon">Hot</span>}
           <BackgroundImage
             position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
           />
