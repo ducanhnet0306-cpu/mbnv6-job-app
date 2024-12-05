@@ -128,7 +128,7 @@ const JobCardWrapper = styled.div`
 
   ${device.up.lg`
     &:hover {
-      box-shadow: 0px 1px 8px 0px #262de629;
+      box-shadow: 0px 6px 6px 0px #00537D1A;
     }
   `}
 
