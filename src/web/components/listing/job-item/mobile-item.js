@@ -13,7 +13,6 @@ const JobItemWrapper = styled.div`
     border-radius: 8px;
     padding: 12px;
     padding-bottom: 16px;
-    box-shadow: 0px 1px 8px 0px #00000014;
   }
 
   @media (min-width: ${size.lg}px) {

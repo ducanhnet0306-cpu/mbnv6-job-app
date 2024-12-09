@@ -7,11 +7,10 @@ export const JobCardWrapper = styled.div`
   position: relative;
   background-color: ${props =>
     props.isUrgent ? '#F2FBF6' : 'var(--state-white)'};
-  box-shadow: 0px 1px 8px 0px #00000014;
+  transition: all 0.25s ease-out;
 
   &:hover {
-    box-shadow: 0px 1px 16px 0px
-      ${props => (props.isUrgent ? '#23A95D3D' : '#262de629')};
+    box-shadow: 0px 6px 6px 0px #00537d1a;
   }
 
   ${device.down.md`
@@ -96,6 +95,10 @@ export const JobTitle = styled.span`
     position: absolute;
     inset: 0;
     z-index: 1;
+  }
+
+  :hover {
+    color: ${props => (props.isUrgent ? '#079449' : 'var(--default)')};
   }
 
   ${device.down.lg`

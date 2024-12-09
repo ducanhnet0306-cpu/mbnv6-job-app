@@ -44,7 +44,7 @@ const CommonJobItem = ({ item, showIsRead, onTrackingGA, post_listing }) => {
                 </RecruiterName>
 
                 <JobTitleWrapper>
-                  <JobTitle>
+                  <JobTitle isUrgent={isUrgent}>
                     <Link href={item.url}>{item.title}</Link>
                   </JobTitle>
 

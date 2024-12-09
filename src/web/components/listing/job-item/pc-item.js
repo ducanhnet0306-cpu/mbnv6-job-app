@@ -21,10 +21,7 @@ const JobItemWrapper = styled.div`
 
   &:hover:not(.active) {
     cursor: pointer;
-    box-shadow: ${props =>
-      props.isUrgent
-        ? '0px 1px 8px 0px #00000014'
-        : 'rgba(0, 0, 0, 0.3) 0px 1px 7px 0px'};
+    box-shadow: 0px 6px 6px 0px #00537d1a;
   }
 
   &.has-hover-effect:hover {
@@ -36,8 +33,8 @@ const JobItemWrapper = styled.div`
       opacity: 1 !important;
     }
 
-    .classified-title span {
-      color: ${props => (props.isUrgent ? '#064F25' : 'var(--default)')};
+    .classified-title {
+      color: ${props => (props.isUrgent ? '#079449' : 'var(--default)')};
     }
   }
 `;
@@ -332,11 +329,13 @@ export const JobItemPC = ({
                   {item.title}
                 </ShrinkTitle>
               ) : (
-                <JobItemTitle
-                  onMouseLeave={() => setHasHoverEffect(true)}
-                  className="classified-title"
-                >
-                  <Link href={item.url} target="_blank">
+                <JobItemTitle>
+                  <Link
+                    href={item.url}
+                    target="_blank"
+                    onMouseLeave={() => setHasHoverEffect(true)}
+                    className="classified-title"
+                  >
                     {item.title}
                   </Link>
                 </JobItemTitle>
