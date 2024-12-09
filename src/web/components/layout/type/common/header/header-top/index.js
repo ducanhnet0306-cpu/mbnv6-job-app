@@ -34,7 +34,8 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
   useEffect(() => {
     const controlHeader = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY == 0) {
+
+      if (currentScrollY < 50) {
         setIsVisible(true);
         return;
       }
