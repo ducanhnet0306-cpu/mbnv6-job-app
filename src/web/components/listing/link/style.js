@@ -140,14 +140,15 @@ const BackgroundImage = styled.div`
 
   > .hot {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: -4px;
+    right: -9px;
     padding: 0 5px;
-    border-radius: 8px;
-
+    border-radius: 4px;
+    width: 32px;
     color: #fff;
     background-color: rgb(200, 21, 43);
-    font-size: 11px;
+    font-size: 9px;
+    font-weight: 700;
     line-height: 14px;
   }
 
