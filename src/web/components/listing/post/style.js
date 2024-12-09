@@ -50,7 +50,7 @@ export const JobListWrapper = styled.div`
   ${props =>
     props.emptySpecialList ? cssEmptySpecialList : cssNotEmptySpecialList};
 
-  ${props => !props.hasMore && cssHasMore}
+  ${props => !props.hasMore && !props.emptySpecialList && cssHasMore}
 
   ${device.down.lg`
     border: none;
