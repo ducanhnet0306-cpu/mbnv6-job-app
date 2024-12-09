@@ -8,13 +8,8 @@ import { useInView } from 'react-intersection-observer';
 import styled, { css } from 'styled-components';
 
 export const SpecialJobContentWrapper = styled.div`
-  margin: 40px 0;
   display: flex;
   flex-direction: column;
-
-  ${device.down.md`
-    margin: 24px 0;
-  `}
 `;
 
 export const SpecialJobTitleWrapper = styled.div`
@@ -128,7 +123,7 @@ const JobCardWrapper = styled.div`
 
   ${device.up.lg`
     &:hover {
-      box-shadow: 0px 1px 8px 0px #262de629;
+      box-shadow: 0px 6px 6px 0px #00537D1A;
     }
   `}
 

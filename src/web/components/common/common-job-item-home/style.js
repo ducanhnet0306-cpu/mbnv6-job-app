@@ -11,7 +11,6 @@ export const JobCardHomeWrapper = styled.div`
   position: relative;
   background-color: ${props =>
     props.isUrgent ? '#F2FBF6' : 'var(--state-white)'};
-  box-shadow: 0px 1px 8px 0px #00000014;
   transition: all 0.25s ease-out;
 
   &.up-lg-only {
@@ -21,8 +20,7 @@ export const JobCardHomeWrapper = styled.div`
   }
 
   &:hover {
-    box-shadow: 0px 1px 16px 0px
-      ${props => (props.isUrgent ? '#23A95D3D' : '#262de629')};
+    box-shadow: 0px 6px 6px 0px #00537d1a;
   }
 
   ${device.down.lg`
@@ -127,7 +125,7 @@ export const JobHomeTitle = styled.span`
   }
 
   :hover {
-    color: ${props => (props.isUrgent ? '#064F25' : '#02296a')};
+    color: ${props => (props.isUrgent ? '#079449' : '#084AB9')};
   }
 
   ${device.down.md`

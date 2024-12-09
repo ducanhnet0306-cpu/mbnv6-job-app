@@ -77,7 +77,7 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
 const ListingPosting = ({
   classifieds,
   similars,
-  specials,
+  specials = [],
   total,
   onViewMore,
   getMoreLoading,
@@ -274,6 +274,8 @@ const ListingPosting = ({
   const onCloseFormReport = () => setOpenFormReport(false);
   const onOpenFormReport = () => setOpenFormReport(true);
 
+  const emptySpecialList = specials.length === 0;
+
   return (
     <JobListingContainer
       empty={classifieds.length === 0 && similars.length === 0}
@@ -308,7 +310,10 @@ const ListingPosting = ({
         />
 
         {classifieds.length > 0 && (
-          <JobListWrapper>
+          <JobListWrapper
+            emptySpecialList={emptySpecialList}
+            hasMore={nextTotal > 0}
+          >
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}

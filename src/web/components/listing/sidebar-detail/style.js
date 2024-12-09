@@ -10,7 +10,6 @@ export const SidebarDetailWrapper = styled.div`
   position: sticky;
   top: 10px;
   height: fit-content;
-  margin-bottom: 12px;
   background-color: #ffffff;
 `;
 

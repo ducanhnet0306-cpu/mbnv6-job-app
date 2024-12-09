@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
@@ -28,19 +28,32 @@ export const JobListing = styled.div`
   `}
 `;
 
+const cssEmptySpecialList = css`
+  padding: 16px;
+  border-radius: 16px;
+`;
+
+const cssNotEmptySpecialList = css`
+  padding: 0 16px;
+  border-radius: 0 0 16px 16px;
+`;
+
+const cssHasMore = css`
+  padding: 0 16px 16px 16px;
+`;
+
 export const JobListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 0 16px;
   background-color: #ffffff;
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
+  ${props =>
+    props.emptySpecialList ? cssEmptySpecialList : cssNotEmptySpecialList};
+
+  ${props => !props.hasMore && !props.emptySpecialList && cssHasMore}
 
   ${device.down.lg`
     border: none;
-    border-radius: 0;
-    padding: 0px 16px;
   `}
 `;
 
@@ -106,7 +119,8 @@ export const QuickLinkCreateCV = () => {
 
 export const SimilarWrapper = styled.div`
   background-color: var(--state-white);
-  border-radius: 2px;
+  border-radius: 16px;
+  padding: 16px 0;
 
   h2.panel-title {
     padding: 0 16px 8px;

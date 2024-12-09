@@ -10,12 +10,6 @@ const cssHeaderScrollUp = css`
   `}
 `;
 
-const cssHeaderScrollDown = css`
-  ${device.down.lg`
-    transform: translateY(0);
-  `}
-`;
-
 /* Header Styled */
 export const HeaderTopWrapper = styled.div`
   display: flex;
@@ -25,7 +19,7 @@ export const HeaderTopWrapper = styled.div`
   gap: 8px;
   height: 80px;
   background-color: #ffffff;
-  ${props => (props.isVisible ? cssHeaderScrollDown : cssHeaderScrollUp)}
+  ${props => !props.isVisible && cssHeaderScrollUp}
 
   ${device.down.lg`
     position: fixed;

@@ -81,7 +81,7 @@ const ItemWrapper = styled.div`
 
   &:hover {
     cursor: pointer;
-    box-shadow: 0px 4px 8px 0px #00000029;
+    box-shadow: 0px 6px 6px 0px #00537d1a;
   }
 
   &.has-hover-effect:hover {
