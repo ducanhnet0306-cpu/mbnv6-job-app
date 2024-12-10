@@ -7,7 +7,7 @@ import {
   WrapperDot
 } from './style';
 
-const maxPages = 10;
+const maxPages = 80;
 
 const PaginationDot = ({ total = 0, limit = 1, onPageChange }) => {
   // Số trang
