@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
-  SortByWrapper,
-  SortByRadioWrapper,
-  Radio,
   ViewMoreWrapper,
   JobListingContainer,
   JobListing,
@@ -18,7 +15,7 @@ import {
   numberWithDots
 } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
-import { SortItems, trackingContact, trackingView } from '@/utils/listing';
+import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
@@ -80,13 +77,10 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
 const ListingPosting = ({
   classifieds,
   similars,
-  specials,
+  specials = [],
   total,
   onViewMore,
   getMoreLoading,
-  filterConfig,
-  sortBy,
-  onChangeSort,
   onTrackingGA,
   jobConfig,
   setDetail,
@@ -280,6 +274,8 @@ const ListingPosting = ({
   const onCloseFormReport = () => setOpenFormReport(false);
   const onOpenFormReport = () => setOpenFormReport(true);
 
+  const emptySpecialList = specials.length === 0;
+
   return (
     <JobListingContainer
       empty={classifieds.length === 0 && similars.length === 0}
@@ -314,7 +310,10 @@ const ListingPosting = ({
         />
 
         {classifieds.length > 0 && (
-          <JobListWrapper>
+          <JobListWrapper
+            emptySpecialList={emptySpecialList}
+            hasMore={nextTotal > 0}
+          >
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}

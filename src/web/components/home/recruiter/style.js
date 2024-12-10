@@ -2,7 +2,7 @@ import { device } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
 import Image from 'next/image';
 import Link from 'next/link';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const RecruiterWrapper = styled.div`
   display: flex;
@@ -168,3 +168,41 @@ export const RecruiterItem = item => (
     </RecruiterItemJobs>
   </RecruiterItemWrapper>
 );
+
+const shimmer = keyframes`
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+`;
+
+const SkeletonBase = styled.div`
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: ${shimmer} 1.5s infinite;
+  border-radius: 8px;
+`;
+
+export const LoadingCard = styled(SkeletonBase)`
+  width: 169px !important;
+  display: block !important;
+  height: 198px;
+  border: 1px solid #ecedef;
+  border-radius: 8px;
+
+  ${device.down.md`
+    width: 140px;
+    height: 172px;
+  `}
+`;
+
+export const LoadingWrapper = styled.div`
+  display: flex !important;
+  gap: 24px;
+
+  ${device.down.md`
+    gap: 16px;
+  `}
+`;

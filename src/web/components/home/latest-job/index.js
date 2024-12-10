@@ -1,4 +1,4 @@
-import { Container, LineHR } from '@/components/common';
+import { ContainerV2, LineHR } from '@/components/common';
 import {
   LatestJobListWrapper,
   LatestJobList,
@@ -6,7 +6,10 @@ import {
   LatestJobWrapper,
   LatestJobSubTitle,
   LatestJobTitleWrapper,
-  ViewMore
+  ViewMore,
+  IconJobTitle,
+  ViewAllWrapper,
+  IconViewAll
 } from './style';
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
@@ -16,6 +19,7 @@ import { useAppContext } from '@/context';
 import { useState } from 'react';
 import PaginationDot from '@/components/common/pagination-dot';
 import { classifiedServices } from '@/services';
+import Image from 'next/image';
 
 const limitMobile = 6;
 const limitPC = 9;
@@ -48,9 +52,7 @@ const LatestJob = ({
     return [];
   });
   const [loading, setLoading] = useState(false);
-
   const currentLimit = isMobile ? limitMobile : limitPC;
-  const viewMore = total > maxPage * currentLimit;
 
   const onViewMore = () => {
     router.push(Resources.pages.listing);
@@ -78,19 +80,31 @@ const LatestJob = ({
   };
 
   return (
-    <Container>
+    <ContainerV2>
       <LatestJobWrapper>
         <LatestJobListWrapper>
           <LatestJobTitleWrapper>
             <div className="title-content">
               <LatestJobTitle>
+                <IconJobTitle>
+                  <Image
+                    layout="fill"
+                    src="/icons/48/job-latest-icon-home.svg"
+                    alt=""
+                  />
+                </IconJobTitle>
+
                 <h2 className="title">{title}</h2>
-                <img src="/icons/lightning.svg" alt="" />
               </LatestJobTitle>
               {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
             </div>
 
-            {viewMore && <ViewMore onClick={onViewMore}> Xem thêm </ViewMore>}
+            <ViewAllWrapper>
+              <ViewMore onClick={onViewMore}> Xem tất cả tin</ViewMore>
+              <IconViewAll>
+                <Image layout="fill" alt="" src="/icons/quick-view-blue.svg" />
+              </IconViewAll>
+            </ViewAllWrapper>
           </LatestJobTitleWrapper>
 
           {!isMobile && <LineHR />}
@@ -116,7 +130,7 @@ const LatestJob = ({
           maxDotAllow={maxPage}
         />
       </LatestJobWrapper>
-    </Container>
+    </ContainerV2>
   );
 };
 

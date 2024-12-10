@@ -299,7 +299,7 @@ const PostDetail = ({
                   </>
                 ) : (
                   <>
-                    {detail.business && !detail.is_outdate ? (
+                    {detail.business && !detail.is_outdate && (
                       <>
                         {detail.business.image && (
                           <img
@@ -315,10 +315,6 @@ const PostDetail = ({
                           {detail.business.name}
                         </span>
                       </>
-                    ) : (
-                      <span className="company-name">
-                        Nhà tuyển dụng cá nhân
-                      </span>
                     )}
                   </>
                 )}

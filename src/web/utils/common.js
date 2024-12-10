@@ -21,10 +21,19 @@ export const bodyOverflow = active => {
       window.innerWidth > Constant.layout.width.lg &&
       document.body.scrollHeight > document.documentElement.clientHeight
     ) {
-      document.body.style.setProperty('padding-right', `${scrollbarWidth}px`);
+      const scrollbarWidthAsString = `${scrollbarWidth}px`;
+      document.body.style.setProperty('padding-right', scrollbarWidthAsString);
+      document.documentElement.style.setProperty(
+        '--missing-scrollbar-width',
+        scrollbarWidthAsString
+      );
     }
   } else {
     scrollbarWidth = 0;
+    document.documentElement.style.setProperty(
+      '--missing-scrollbar-width',
+      '0px'
+    );
     document.body.removeAttribute('style');
   }
 };
