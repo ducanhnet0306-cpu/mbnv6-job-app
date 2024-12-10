@@ -109,7 +109,6 @@ const SpecialJob = ({
                   limit={isMobile ? limitMobile : limitPC}
                   onPageChange={onPageChange}
                   loading={loading}
-                  maxDotAllow={maxPage}
                 />
               </div>
             </SpecialJobContentWrapper>

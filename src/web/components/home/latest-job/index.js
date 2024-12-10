@@ -127,7 +127,6 @@ const LatestJob = ({
           limit={currentLimit}
           onPageChange={onPageChange}
           loading={loading}
-          maxDotAllow={maxPage}
         />
       </LatestJobWrapper>
     </ContainerV2>
