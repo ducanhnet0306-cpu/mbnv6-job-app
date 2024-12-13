@@ -30,6 +30,7 @@ import { JobItemMobile } from '../job-item/mobile-item';
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
+import ListingPagination from '../pagination';
 
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
@@ -79,8 +80,8 @@ const ListingPosting = ({
   similars,
   specials = [],
   total,
-  onViewMore,
-  getMoreLoading,
+  activePage,
+  onPageChange,
   onTrackingGA,
   jobConfig,
   setDetail,
@@ -338,21 +339,12 @@ const ListingPosting = ({
               </ImpressionTrackingWrapper>
             ))}
 
-            {nextTotal > 0 && (
-              <ViewMoreWrapper>
-                <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
-                  {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-                  {!getMoreLoading && (
-                    <img
-                      src="/icons/arrow-down-blue.svg"
-                      width={20}
-                      height={20}
-                      alt="more"
-                    />
-                  )}
-                </ViewMoreButton>
-              </ViewMoreWrapper>
-            )}
+            <ListingPagination
+              totalPage={total}
+              activePage={activePage}
+              onPageChange={onPageChange}
+              wrapperClassName="pagination-wrapper"
+            />
           </JobListWrapper>
         )}
 
