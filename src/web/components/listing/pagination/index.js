@@ -182,7 +182,7 @@ const ListingPagination = ({
     ? '/icons/arrow-right-dot-disable.svg'
     : '/icons/arrow-right.svg';
 
-  if (totalPage <= 0) return null;
+  if (totalPage <= 1) return null;
 
   return (
     <PaginationWrapper className={wrapperClassName}>

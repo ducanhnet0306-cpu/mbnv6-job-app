@@ -340,7 +340,7 @@ const ListingPosting = ({
             ))}
 
             <ListingPagination
-              totalPage={total}
+              totalPage={Math.ceil(total / Constant.pagination.limit)}
               activePage={activePage}
               onPageChange={onPageChange}
               wrapperClassName="pagination-wrapper"
