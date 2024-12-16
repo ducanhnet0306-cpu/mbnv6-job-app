@@ -20,7 +20,7 @@ const getPCItems = (totalPage, activePage) => {
       .map((_, index) => ({ id: pageId++, page: index + 1, pcOnly: true }));
   }
 
-  const results = [{ id: pageId++, page: 1 }];
+  const results = [{ id: pageId++, page: 1, pcOnly: true }];
 
   if (activePage < maxChainPagePC) {
     results.push(
@@ -81,7 +81,7 @@ const getMobileItems = (totalPage, activePage) => {
       .map((_, index) => ({ id: pageId++, page: index + 1, mobileOnly: true }));
   }
 
-  const results = [{ id: pageId++, page: 1 }];
+  const results = [{ id: pageId++, page: 1, mobileOnly: true }];
   if (activePage < maxItemsMobile) {
     const count = Math.min(maxItemsMobile, totalPage) - 1;
     results.push(
