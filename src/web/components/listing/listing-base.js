@@ -179,9 +179,8 @@ const ListingBase = props => {
   const onPageChange = async page => {
     if (page > 0 && page !== currentPage) {
       const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
-      router.push(newUrl, undefined, { scroll: false }).then(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      router.push(newUrl, undefined, { scroll: false });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
