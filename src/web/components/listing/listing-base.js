@@ -180,7 +180,7 @@ const ListingBase = props => {
     if (page > 0 && page !== currentPage) {
       const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
       router.push(newUrl, undefined, { scroll: false }).then(() => {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
   };
