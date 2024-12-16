@@ -19,7 +19,8 @@ import Filter from './filter';
 import { filterServices, getApiResp } from '@/services';
 import {
   convertObjectToObjectByID,
-  convertObjectToParam
+  convertObjectToParam,
+  scrollToTopSmoothly
 } from '@/utils/common';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -180,7 +181,7 @@ const ListingBase = props => {
     if (page > 0 && page !== currentPage) {
       const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
       router.push(newUrl, undefined, { scroll: false });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTopSmoothly(500);
     }
   };
 

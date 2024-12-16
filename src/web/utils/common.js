@@ -648,3 +648,29 @@ export const getServiceUnitDisplay = service_id =>
 
 export const getDisplayServiceType = service =>
   service.is_free ? 'free' : 'display';
+
+const easeInOutQuad = t => {
+  return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+};
+
+/** Scroll top smooth, k dùng built-in vì có thể tắt ở cài đặt của trình duyệt. */
+export const scrollToTopSmoothly = (duration = 450) => {
+  const start = window.pageYOffset;
+  const startTime =
+    'now' in window.performance ? performance.now() : new Date().getTime();
+
+  const scroll = () => {
+    const now =
+      'now' in window.performance ? performance.now() : new Date().getTime();
+    const time = Math.min(1, (now - startTime) / duration);
+    const timeFunction = easeInOutQuad(time);
+
+    window.scrollTo(0, Math.ceil((1 - timeFunction) * start));
+
+    if (time < 1) {
+      requestAnimationFrame(scroll);
+    }
+  };
+
+  requestAnimationFrame(scroll);
+};
