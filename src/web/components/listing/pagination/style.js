@@ -23,6 +23,7 @@ export const PaginationItem = styled.button.attrs({ type: 'button' })`
 
   &.dot {
     cursor: unset;
+    color: #b1b3b5;
   }
 
   &:not(.dot, :disabled) {
