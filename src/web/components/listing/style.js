@@ -20,7 +20,7 @@ export const ListingMain = styled.div`
 `;
 
 export const ListingSidebar = styled.div`
-  width: 300px;
+  width: 266px;
   display: flex;
   flex-direction: column;
   gap: 8px;
