@@ -1,3 +1,4 @@
+import { SplitLine } from '@/components/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
@@ -47,26 +48,30 @@ const Description = styled.p`
 
 function NotFound() {
   return (
-    <NotFoundWrapper>
-      <Image
-        src="/images/not-found.png"
-        alt="not found"
-        width={342}
-        height={342}
-      />
-      <Title>Đã có lỗi xảy ra!</Title>
+    <>
+      <NotFoundWrapper>
+        <Image
+          src="/images/not-found.png"
+          alt="not found"
+          width={342}
+          height={342}
+        />
+        <Title>Đã có lỗi xảy ra!</Title>
 
-      <Description>
-        Trang bạn đang tìm không còn tồn tại. Vui lòng kiểm tra lại đường dẫn
-        hoặc quay lại trang chủ để tiếp tục tìm kiếm
-      </Description>
+        <Description>
+          Trang bạn đang tìm không còn tồn tại. Vui lòng kiểm tra lại đường dẫn
+          hoặc quay lại trang chủ để tiếp tục tìm kiếm
+        </Description>
 
-      <Link href="/">
-        <Button variant={ButtonVariant.solidBlue} style={{ width: 163 }}>
-          Quay về trang chủ
-        </Button>
-      </Link>
-    </NotFoundWrapper>
+        <Link href="/">
+          <Button variant={ButtonVariant.solidBlue} style={{ width: 163 }}>
+            Quay về trang chủ
+          </Button>
+        </Link>
+      </NotFoundWrapper>
+
+      <SplitLine heightDesktop={8} heightMobile={8} bgrcolor="#F4F4F4" />
+    </>
   );
 }
 

@@ -11,6 +11,8 @@ import Image from 'next/image';
 export const FooterWrapper = styled.div`
   background-color: var(--state-white);
   display: none;
+  box-shadow: 0px -2px 8px 0px #00000014;
+
   ${props => (props.config.desktop.footer ? displayPC : null)}
   ${props => (props.config.mobile.footer ? displayMobile : null)}
 `;
