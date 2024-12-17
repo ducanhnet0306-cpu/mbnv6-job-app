@@ -367,7 +367,8 @@ const InfoBusiness = ({
                               <img
                                 className="logo"
                                 src={`${Resources.images.staticUrl}/images/post/${item.icon}.png`}
-                              ></img>
+                                alt=""
+                              />
 
                               <OptionOrgLabel>
                                 <div className="icon">

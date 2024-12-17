@@ -21,7 +21,7 @@ export const JobListingContainer = styled.div`
 
 export const JobListing = styled.div`
   width: 100%;
-  max-width: ${props => (props.showDetail ? '428px' : '100%')};
+  max-width: ${props => (props.showDetail ? '459px' : '100%')};
 
   ${device.down.lg`
     max-width: 100vw;
@@ -51,6 +51,10 @@ export const JobListWrapper = styled.div`
     props.emptySpecialList ? cssEmptySpecialList : cssNotEmptySpecialList};
 
   ${props => !props.hasMore && !props.emptySpecialList && cssHasMore}
+
+  .pagination-wrapper {
+    margin: 8px auto 24px;
+  }
 
   ${device.down.lg`
     border: none;

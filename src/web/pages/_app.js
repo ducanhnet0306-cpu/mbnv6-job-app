@@ -47,7 +47,7 @@ function MyApp({ Component, pageProps }) {
           <Layout
             config={config}
             footer={footer}
-            menuConfig={menuConfig}
+            menuConfig={menuConfig || {}}
             filterValues={filterValues}
           >
             <Component {...pageProps} config={config} />
