@@ -11,6 +11,8 @@ import Image from 'next/image';
 export const FooterWrapper = styled.div`
   background-color: var(--state-white);
   display: none;
+  box-shadow: 0px -2px 8px 0px #00000014;
+
   ${props => (props.config.desktop.footer ? displayPC : null)}
   ${props => (props.config.mobile.footer ? displayMobile : null)}
 `;
@@ -72,7 +74,7 @@ const Title = styled.span`
 const FooterMenuItem = item => {
   const att = {};
   if (item.target_blank) att.target = '_blank';
-  if (item.no_follow) att.rel = 'nofollow noreferrer';
+  if (item.no_follow) att.rel = 'noreferrer';
 
   return (
     <FooterRightMenuItemWrapper key={item.id}>
