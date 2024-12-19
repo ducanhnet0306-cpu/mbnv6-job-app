@@ -85,9 +85,9 @@ export const BlockItemContentWrapperSpecial = styled.div`
   background: var(--state-white);
   display: flex;
   flex-wrap: wrap;
-  padding: 24px 32px;
+  padding: 24px 32px 16px 32px;
   ${device.down.lg`
-   padding: 32px 12px;
+   padding: 32px 12px 6px 12px;
    border-radius: 0px;
     `}
 `;

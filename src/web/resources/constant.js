@@ -98,9 +98,7 @@ export const Constant = {
       decima: 'decimal'
     },
     full_name: 'full_name',
-    job_business_type: 'job_business_type',
-    business_name: 'business_name',
-    business_image: 'business_image'
+    job_business_type: 'job_business_type'
   },
   input_type: {
     select: 'select',
