@@ -322,7 +322,7 @@ export const Constant = {
   verify_status: [
     { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
     { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
-    { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
+    { id: 3, name: 'Cần xác thực', bgColor: '#FFE880' },
     { id: 5, name: 'Đã xác thực', bgColor: '#B7EFC3' },
     { id: 4, name: '', bgColor: '#FFFFFF' }
   ],

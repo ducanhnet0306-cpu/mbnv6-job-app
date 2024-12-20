@@ -2,10 +2,14 @@ import React, { useEffect, useState } from 'react';
 import {
   Badge,
   BadgeWrapper,
+  ContentVerifyItem,
+  ContentVerifyTitle,
+  ContentVerifyWrapper,
   Description,
   DescriptionBlock,
   DescriptionInfoWrapper,
   DescriptionWrapper,
+  EditWrapper,
   ImageWrapper,
   InfoContent,
   InfoContentWrapper,
@@ -13,6 +17,8 @@ import {
   LogoOrg,
   OrgAddress,
   OrgName,
+  ResendEmail,
+  Title,
   Tooltip,
   VerifyOrgWrapper,
   VerifyTitle,
@@ -25,6 +31,18 @@ import VerifyComponent from './verify';
 import { recruiterServices, uploadService } from '@/services';
 import VerifySuccessPopup from './verify-success-popup';
 import { toast } from 'react-toastify';
+import { Constant } from '@/resources';
+import { BadgeStatus, Input } from './verify/style';
+import { useAppContext } from '@/context';
+import styled from 'styled-components';
+import { device } from '@/styles/break-points';
+
+const LineHR = styled.div`
+  border-bottom: 1px solid #ecedef;
+  ${device.down.md`
+    display: none;
+  `}
+`;
 
 const minLevel = 2;
 const maxLevel = 3;
@@ -38,25 +56,13 @@ const VerifyOrg = ({
   jobConfig,
   getInfoOrganization
 }) => {
-  const [openBenefit, setOpenBenefit] = useState(false);
-  const [requestVerifySuccess, setRequestVerifySuccess] = useState(false);
-  const [personalEmailValidData, setPersonalEmailValidData] = useState(null);
-  const [orgEmailValidData, setOrgEmailValidData] = useState(null);
-  const [errorMessageUpload, setErrorMessageUpload] = useState('');
-  const [files, setFiles] = useState([]);
-  const [deletedFiles, setDeletedFiles] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [openTooltip, setOpenTooltip] = useState(false);
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      if (openTooltip) {
-        setOpenTooltip(false);
-      }
-    }, 3000);
-
-    return () => clearTimeout(timeout);
-  }, [openTooltip]);
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -68,124 +74,13 @@ const VerifyOrg = ({
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
 
-  const handleOpenBenefitPopup = () => {
-    setOpenBenefit(true);
-  };
+  const findLicenseStatus = Constant.verify_status.find(
+    a => a.id == data.license_status
+  );
 
-  const onCloseBenefitPopup = () => {
-    setOpenBenefit(false);
-  };
-
-  const checkEmailValid = async (email, isOrgEmail) => {
-    const resp = await recruiterServices.emailValid({
-      email: email,
-      is_org_email: isOrgEmail
-    });
-
-    if (resp.success && resp.data.code == 'error') {
-      if (resp.data.is_org_email) {
-        setOrgEmailValidData({
-          code: resp.data.code,
-          message: resp.data.message,
-          is_org_email: resp.data.is_org_email
-        });
-      } else {
-        setPersonalEmailValidData({
-          code: resp.data.code,
-          message: resp.data.message,
-          is_org_email: resp.data.is_org_email
-        });
-      }
-    }
-  };
-
-  const deleteMediasById = async id => {
-    await uploadService.delateMediaOrgs({ id: id });
-  };
-
-  const verifyOrganization = async dataSubmit => {
-    //Xử lý message error cho các field email cá nhân, email doanh nghiệp, giấy phép kinh doanh
-    //khi call api mà bị trống
-    setLoading(true);
-    let allowCallApi = true;
-    if (dataSubmit.attachments?.length == 0) {
-      setErrorMessageUpload('Bạn cần tải lên Giấy phép kinh doanh');
-      allowCallApi = false;
-    }
-
-    // Check email + email doanh nghiệp validate
-    if (dataSubmit.email && dataSubmit.email != data.email?.value) {
-      const resp = await recruiterServices.emailValid({
-        email: dataSubmit.email,
-        is_org_email: false
-      });
-
-      if (resp.success && resp.data.code == 'error') {
-        setPersonalEmailValidData({
-          code: resp.data.code,
-          message: resp.data.message,
-          is_org_email: resp.data.is_org_email
-        });
-        allowCallApi = false;
-      }
-    }
-
-    if (dataSubmit.org_email && dataSubmit.org_email != data.org_email?.value) {
-      const resp = await recruiterServices.emailValid({
-        email: dataSubmit.org_email,
-        is_org_email: true
-      });
-
-      if (resp.success && resp.data.code == 'error') {
-        setOrgEmailValidData({
-          code: resp.data.code,
-          message: resp.data.message,
-          is_org_email: resp.data.is_org_email
-        });
-        allowCallApi = false;
-      }
-    }
-    //----------------------------------------------
-
-    if (dataSubmit.verify_level == minLevel) {
-      if (!dataSubmit.email) {
-        setPersonalEmailValidData({
-          code: 'error',
-          message: 'Email không được để trống'
-        });
-        allowCallApi = false;
-      }
-    }
-
-    if (dataSubmit.verify_level == maxLevel) {
-      if (!dataSubmit.org_email) {
-        setOrgEmailValidData({
-          code: 'error',
-          message: 'Email không được để trống'
-        });
-        allowCallApi = false;
-      }
-    }
-
-    if (allowCallApi) {
-      // Chỉ gọi api xóa. Không cần handle case error
-      // Xóa xong mới chạy api Cập nhật
-      const getDeletedFilesApi = deletedFiles.map(file =>
-        deleteMediasById(file.id)
-      );
-
-      await Promise.all(getDeletedFilesApi);
-
-      const resp = await recruiterServices.postAuditData(dataSubmit);
-      if (resp.success) {
-        setRequestVerifySuccess(true);
-        getInfoOrganization();
-      } else {
-        toast.error(resp.error.message);
-      }
-    }
-    setLoading(false);
-  };
+  const emailStatus = Constant.verify_status.find(
+    e => e.id == data.email_status
+  );
 
   const canEdit = () => {
     const statusError = 4;
@@ -213,7 +108,24 @@ const VerifyOrg = ({
     return isReject && hasEdit;
   };
 
-  const onSetFileDeleted = file => setDeletedFiles([...deletedFiles, file]);
+  /**
+   * Điều kiện để hiện text Gửi lại link xác thực
+   *  + có email api trả về
+   *  + email hiện tại = email api trả về
+   *  + email_status = 3
+   */
+  const isShowTextLink = () => {
+    if (
+      data.email &&
+      data.email?.value &&
+      // data.email?.value === valueInputEmail.toLowerCase() &&
+      data.email_status != Constant.verify_status_ids.verified
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  };
 
   return (
     <>
@@ -237,20 +149,8 @@ const VerifyOrg = ({
                 <Badge isVerify={data.org_level >= minLevel}>
                   {data.org_level && data.org_level >= minLevel
                     ? `Tài khoản xác minh: Cấp ${data.org_level}/3`
-                    : 'Chưa xác minh thuộc doanh nghiệp'}
+                    : 'Chưa xác minh'}
                 </Badge>
-
-                <ImageWrapper>
-                  <Image
-                    src="/icons/tooltip-button.svg"
-                    layout="fill"
-                    alt="more info"
-                    onClick={() => setOpenTooltip(!openTooltip)}
-                  />
-                  {openTooltip && (
-                    <Tooltip title="Thông tin chỉ được hiển thị ở tin đăng khi đã xác minh doanh nghiệp" />
-                  )}
-                </ImageWrapper>
               </BadgeWrapper>
               <OrgName>{data.org.name}</OrgName>
               <OrgAddress>{data.org.address}</OrgAddress>
@@ -258,14 +158,24 @@ const VerifyOrg = ({
           </InfoContentWrapper>
         </InfoWrapper>
 
+        <LineHR />
+
         <DescriptionWrapper>
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
 
-            {(canEdit() || data.org?.is_rejected) && (
-              <span className="edit" onClick={handleEdit}>
-                Chỉnh sửa
-              </span>
+            {(true || data.org?.is_rejected) && (
+              <EditWrapper>
+                <span className="edit" onClick={handleEdit}>
+                  Chỉnh sửa
+                </span>
+                <Image
+                  src="/icons/16/pencil-blue.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+              </EditWrapper>
             )}
           </VerifyTitleWrapper>
 
@@ -275,7 +185,7 @@ const VerifyOrg = ({
               <br />
               <span className="value">{data.org?.tax_code}</span>
             </DescriptionBlock>
-            <DescriptionBlock className="website">
+            <DescriptionBlock>
               <span className="title">Website:</span>
               <br />
               <span className="value site">
@@ -297,37 +207,81 @@ const VerifyOrg = ({
           <Description>{data.org?.about}</Description>
         </DescriptionWrapper>
 
-        <VerifyWrapper>
-          <div className="title-wrapper">
-            <VerifyTitle>Xác minh tài khoản thuộc doanh nghiệp</VerifyTitle>
-            <span className="benefit" onClick={handleOpenBenefitPopup}>
-              Xem quyền lợi
-            </span>
-          </div>
+        <LineHR />
 
-          <VerifyComponent
-            data={data}
-            checkEmailValid={checkEmailValid}
-            emailData={personalEmailValidData}
-            setEmailData={setPersonalEmailValidData}
-            orgEmailData={orgEmailValidData}
-            setOrgEmailData={setOrgEmailValidData}
-            verifyOrganization={verifyOrganization}
-            errorMessageUpload={errorMessageUpload}
-            setErrorMessageUpload={setErrorMessageUpload}
-            loading={loading}
-            files={files}
-            setFiles={setFiles}
-            onSetFileDeleted={onSetFileDeleted}
-            deleteMediasById={deleteMediasById}
-          />
+        <VerifyWrapper>
+          <VerifyTitleWrapper justifyContent="space-between">
+            <VerifyTitle>Xác minh tài khoản thuộc doanh nghiệp</VerifyTitle>
+
+            {(true || data.org?.is_rejected) && (
+              <EditWrapper>
+                <span className="edit" onClick={handleEdit}>
+                  Chỉnh sửa
+                </span>
+                <Image
+                  src="/icons/16/pencil-blue.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+              </EditWrapper>
+            )}
+          </VerifyTitleWrapper>
+
+          <ContentVerifyWrapper>
+            <ContentVerifyItem>
+              <ContentVerifyTitle>
+                <Title>
+                  <span className="title">
+                    Giấy phép kinh doanh <span className="required">*</span>
+                  </span>
+
+                  {data.license_status ? (
+                    <BadgeStatus bgColor={findLicenseStatus.bgColor}>
+                      {findLicenseStatus.name}
+                    </BadgeStatus>
+                  ) : (
+                    <></>
+                  )}
+                </Title>
+              </ContentVerifyTitle>
+            </ContentVerifyItem>
+            <ContentVerifyItem>
+              <ContentVerifyTitle>
+                <Title>
+                  <span className="title">
+                    Nhập email cá nhân/công ty{' '}
+                    <span className="required">*</span>
+                  </span>
+
+                  {data.email_status ? (
+                    <BadgeStatus bgColor={emailStatus.bgColor}>
+                      {emailStatus.name}
+                    </BadgeStatus>
+                  ) : (
+                    <></>
+                  )}
+                </Title>
+
+                {isShowTextLink() && !isMobile && (
+                  <ResendEmail>Gửi lại link xác thực</ResendEmail>
+                )}
+              </ContentVerifyTitle>
+
+              <Input
+                placeholder="Email cá nhân"
+                type="email"
+                disabled={true}
+                value="nninh@gmail.com"
+              />
+
+              {isShowTextLink() && isMobile && (
+                <ResendEmail>Gửi lại link xác thực</ResendEmail>
+              )}
+            </ContentVerifyItem>
+          </ContentVerifyWrapper>
         </VerifyWrapper>
       </VerifyOrgWrapper>
-
-      {openBenefit && <BenefitPopup onClose={onCloseBenefitPopup} />}
-      {requestVerifySuccess && (
-        <VerifySuccessPopup onClose={() => setRequestVerifySuccess(false)} />
-      )}
     </>
   );
 };
