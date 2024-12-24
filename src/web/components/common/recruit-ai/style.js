@@ -11,7 +11,7 @@ export const InputWrapper = styled.div`
   gap: 4px;
   width: ${props => (props.width ? `${props.width}` : '')};
   ${device.down.lg`
-width: 100%;
+    width: 100%;
 
   `}
 `;
@@ -259,6 +259,7 @@ export const InputTextSub = styled.span`
   transition: all 0.2s;
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
   ${props => (props.error ? 'color: #C8152B;' : '')}
+  ${props => props?.hiddenLength && `display: none;`}
 `;
 
 export const SpecialLabel = styled.div`

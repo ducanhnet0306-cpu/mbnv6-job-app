@@ -55,7 +55,10 @@ const InputText = props => {
 
   const getDisabled = value => {
     let disabled = false;
-    if (item.disabledWhenHasValue && value) {
+    if (
+      (item.disabledWhenHasValue && value) ||
+      (item.disabledWhenHasValue && item?.valueEmpty)
+    ) {
       disabled = true;
     }
     return disabled;
