@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AttachmentItem,
+  AttachmentsWrapper,
   Badge,
   BadgeWrapper,
+  BoxInfo,
   ContentVerifyItem,
   ContentVerifyTitle,
   ContentVerifyWrapper,
@@ -18,6 +21,7 @@ import {
   OrgAddress,
   OrgName,
   ResendEmail,
+  SuggestionBox,
   Title,
   Tooltip,
   VerifyOrgWrapper,
@@ -36,6 +40,9 @@ import { BadgeStatus, Input } from './verify/style';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
+import { Button, ButtonVariant } from '@/components/common/form';
+import ActionPopup from './action-popup';
+import Link from 'next/link';
 
 const LineHR = styled.div`
   border-bottom: 1px solid #ecedef;
@@ -44,10 +51,27 @@ const LineHR = styled.div`
   `}
 `;
 
+const BodyWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin: 16px 16px 0 16px;
+
+  > p {
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+  }
+
+  ${device.down.md`
+    margin: 12px 16px 0 16px;
+  `}
+`;
+
 const minLevel = 2;
 const maxLevel = 3;
-
-const fieldsError = ['license_status', 'email_status', 'org_email_status'];
 
 const VerifyOrg = ({
   data = {},
@@ -56,13 +80,13 @@ const VerifyOrg = ({
   jobConfig,
   getInfoOrganization
 }) => {
-  const [openTooltip, setOpenTooltip] = useState(false);
-
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+
+  const [openUnlinkPopup, setOpenUnlinkPopup] = useState(false);
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -74,58 +98,53 @@ const VerifyOrg = ({
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
 
-  const findLicenseStatus = Constant.verify_status.find(
-    a => a.id == data.license_status
-  );
-
   const emailStatus = Constant.verify_status.find(
-    e => e.id == data.email_status
+    e => e.id == data.org_email_status
   );
-
-  const canEdit = () => {
-    const statusError = 4;
-    let hasEdit = true;
-
-    // Thông tin Doanh nghiệp đã tồn tại
-    if (data.org?.is_from_list) {
-      hasEdit = false;
-    }
-
-    let isReject = false;
-    // Vi phạm (_status = 4)
-    const fieldError = fieldsError.find(
-      item => data?.[`${item}`] == statusError
-    );
-
-    if (!!fieldError) {
-      isReject = true;
-    } else {
-      if (!data?.attachments && !data.org?.is_from_list) {
-        isReject = true;
-      }
-    }
-
-    return isReject && hasEdit;
-  };
 
   /**
    * Điều kiện để hiện text Gửi lại link xác thực
    *  + có email api trả về
-   *  + email hiện tại = email api trả về
-   *  + email_status = 3
+   *  + org_email_status = 3
    */
   const isShowTextLink = () => {
     if (
-      data.email &&
-      data.email?.value &&
-      // data.email?.value === valueInputEmail.toLowerCase() &&
-      data.email_status != Constant.verify_status_ids.verified
+      data.org_email &&
+      data.org_email?.value &&
+      data.org_email_status != Constant.verify_status_ids.approved
     ) {
       return true;
     } else {
       return false;
     }
   };
+
+  const handleReSendEmail = async (email, key) => {
+    if (email && key) {
+      const params = [{ email: email, key: key }];
+      const resp = await recruiterServices.reSendEmail({ emails: params });
+
+      if (resp.success) {
+        toast.success(resp.data.message);
+      }
+    }
+  };
+
+  const handleUnlink = () => {};
+
+  const bodyUnlinkPopup = (
+    <BodyWrapper>
+      <p>
+        Bạn chắc chắn muốn <b>hủy liên kết với doanh nghiệp?</b>
+      </p>
+      <p>
+        Thông tin doanh nghiệp và cấp tài khoản sẽ bị huỷ. Bạn có thể tạo và xác
+        minh doanh nghiệp khác.
+      </p>
+    </BodyWrapper>
+  );
+
+  console.log('data', data);
 
   return (
     <>
@@ -164,19 +183,17 @@ const VerifyOrg = ({
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
 
-            {(true || data.org?.is_rejected) && (
-              <EditWrapper>
-                <span className="edit" onClick={handleEdit}>
-                  Chỉnh sửa
-                </span>
-                <Image
-                  src="/icons/16/pencil-blue.svg"
-                  width={16}
-                  height={16}
-                  alt=""
-                />
-              </EditWrapper>
-            )}
+            <EditWrapper>
+              <span className="edit" onClick={() => handleEdit('info')}>
+                Chỉnh sửa
+              </span>
+              <Image
+                src="/icons/16/pencil-blue.svg"
+                width={16}
+                height={16}
+                alt=""
+              />
+            </EditWrapper>
           </VerifyTitleWrapper>
 
           <DescriptionInfoWrapper>
@@ -213,19 +230,17 @@ const VerifyOrg = ({
           <VerifyTitleWrapper justifyContent="space-between">
             <VerifyTitle>Xác minh tài khoản thuộc doanh nghiệp</VerifyTitle>
 
-            {(true || data.org?.is_rejected) && (
-              <EditWrapper>
-                <span className="edit" onClick={handleEdit}>
-                  Chỉnh sửa
-                </span>
-                <Image
-                  src="/icons/16/pencil-blue.svg"
-                  width={16}
-                  height={16}
-                  alt=""
-                />
-              </EditWrapper>
-            )}
+            <EditWrapper>
+              <span className="edit" onClick={() => handleEdit('upload_file')}>
+                Chỉnh sửa
+              </span>
+              <Image
+                src="/icons/16/pencil-blue.svg"
+                width={16}
+                height={16}
+                alt=""
+              />
+            </EditWrapper>
           </VerifyTitleWrapper>
 
           <ContentVerifyWrapper>
@@ -235,16 +250,14 @@ const VerifyOrg = ({
                   <span className="title">
                     Giấy phép kinh doanh <span className="required">*</span>
                   </span>
-
-                  {data.license_status ? (
-                    <BadgeStatus bgColor={findLicenseStatus.bgColor}>
-                      {findLicenseStatus.name}
-                    </BadgeStatus>
-                  ) : (
-                    <></>
-                  )}
                 </Title>
               </ContentVerifyTitle>
+
+              <AttachmentsWrapper>
+                {data.attachments?.map(item => (
+                  <AttachmentItem key={item.id} item={item} />
+                ))}
+              </AttachmentsWrapper>
             </ContentVerifyItem>
             <ContentVerifyItem>
               <ContentVerifyTitle>
@@ -254,7 +267,7 @@ const VerifyOrg = ({
                     <span className="required">*</span>
                   </span>
 
-                  {data.email_status ? (
+                  {data.org_email_status ? (
                     <BadgeStatus bgColor={emailStatus.bgColor}>
                       {emailStatus.name}
                     </BadgeStatus>
@@ -264,7 +277,16 @@ const VerifyOrg = ({
                 </Title>
 
                 {isShowTextLink() && !isMobile && (
-                  <ResendEmail>Gửi lại link xác thực</ResendEmail>
+                  <ResendEmail
+                    onClick={() =>
+                      handleReSendEmail(
+                        data.org_email?.value,
+                        data.org_email?.key
+                      )
+                    }
+                  >
+                    Gửi lại link xác thực
+                  </ResendEmail>
                 )}
               </ContentVerifyTitle>
 
@@ -272,16 +294,100 @@ const VerifyOrg = ({
                 placeholder="Email cá nhân"
                 type="email"
                 disabled={true}
-                value="nninh@gmail.com"
+                value={data.org_email?.value}
               />
 
               {isShowTextLink() && isMobile && (
-                <ResendEmail>Gửi lại link xác thực</ResendEmail>
+                <ResendEmail
+                  onClick={() =>
+                    handleReSendEmail(
+                      data.org_email?.value,
+                      data.org_email?.key
+                    )
+                  }
+                >
+                  Gửi lại link xác thực
+                </ResendEmail>
+              )}
+
+              {data.org_level == minLevel && (
+                <SuggestionBox
+                  title="Mẹo cho bạn: Nâng tài khoản lên cấp 3 để mở khoá thêm nhiều quyền lợi"
+                  content={
+                    <>
+                      <li>
+                        <b>Thay đổi email cá nhân bằng email công ty</b>
+                        để tài khoản được nâng lên cấp 3. Nhận thêm tới 30 lượt
+                        mở khoá hố sơ, hiển thị logo ngoài trang chủ và nhiều
+                        đặc quyền khác.{' '}
+                        <a onClick={() => handleEdit('email')}>
+                          Thay đổi email
+                        </a>
+                      </li>
+                    </>
+                  }
+                />
+              )}
+
+              {data.org_email_status ==
+                Constant.verify_status_ids.waiting_verify && (
+                <SuggestionBox
+                  title="Mẹo cho bạn: Không nhận được email xác thực?"
+                  content={
+                    <>
+                      <li>
+                        Bạn cần kiểm tra lại địa chỉ email đã chính xác chưa
+                      </li>
+                      <li>
+                        Bạn cũng có thể chủ động xác thực{' '}
+                        <Link
+                          href="https://vieclam.net/blog/huong-dan-xac-minh-doanh-nghiep-23594/"
+                          target="_blank"
+                        >
+                          qua hướng dẫn sau đây
+                        </Link>
+                      </li>
+                    </>
+                  }
+                />
               )}
             </ContentVerifyItem>
+
+            {data.org_level >= minLevel && (
+              <Button
+                style={{
+                  width: '160px',
+                  height: '40px',
+                  display: 'flex',
+                  gap: '8px',
+                  alignItems: 'center'
+                }}
+                variant={ButtonVariant.outlineDarker}
+                onClick={() => setOpenUnlinkPopup(true)}
+              >
+                <Image
+                  src="/icons/24/unlink.svg"
+                  width={24}
+                  height={24}
+                  alt=""
+                />
+                <span>Hủy liên kết</span>
+              </Button>
+            )}
           </ContentVerifyWrapper>
         </VerifyWrapper>
       </VerifyOrgWrapper>
+
+      {openUnlinkPopup && (
+        <ActionPopup
+          open={openUnlinkPopup}
+          title="Xác nhận hủy"
+          titleButton="Hủy liên kết"
+          onClose={() => setOpenUnlinkPopup(false)}
+          onAction={handleUnlink}
+          body={bodyUnlinkPopup}
+        />
+      )}
     </>
   );
 };

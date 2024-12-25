@@ -1,4 +1,5 @@
 import { device } from '@/styles/break-points';
+import Image from 'next/image';
 import styled from 'styled-components';
 
 const FlexGap16 = styled.div`
@@ -315,3 +316,102 @@ export const EditWrapper = styled.div`
     white-space: nowrap;
   }
 `;
+
+export const AttachmentsWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+`;
+
+const AttachmentItemWrapper = styled.a`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  border-radius: 4px;
+  outline: 1px solid var(--default);
+  padding: 5.5px 12px;
+  width: 124px;
+  cursor: pointer;
+  > span {
+    color: var(--default);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+`;
+
+export const AttachmentItem = ({ item }) => {
+  return (
+    <AttachmentItemWrapper href={item.url} target="_blank">
+      <span>{item.title}</span>
+    </AttachmentItemWrapper>
+  );
+};
+
+const SuggestionBoxWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background-color: #fffced;
+  border: 1px solid #ffe880;
+  border-radius: 8px;
+`;
+
+const SuggestionBoxTitle = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 19.5px;
+    color: #078959;
+  }
+`;
+
+const SuggestionBoxContent = styled.div`
+  > li {
+    font-size: 13px;
+    line-height: 1.5;
+    list-style: none;
+    margin-left: 0;
+    position: relative;
+    padding-left: 20px;
+
+    &::before {
+      content: '•'; /* bullet point */
+      position: absolute;
+      left: 4px;
+      color: #000;
+      font-size: 16px; /* Tăng kích thước bullet point */
+      line-height: 1.2; /* Điều chỉnh để căn giữa với text */
+    }
+
+    a {
+      color: #084ab9;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+`;
+
+export const SuggestionBox = ({ title, content }) => {
+  return (
+    <SuggestionBoxWrapper>
+      <SuggestionBoxTitle>
+        <Image
+          src="/images/manage-organization/suggest-icon.svg"
+          width={24}
+          height={24}
+          alt=""
+        />
+        <span>{title}</span>
+      </SuggestionBoxTitle>
+      <SuggestionBoxContent>{content}</SuggestionBoxContent>
+    </SuggestionBoxWrapper>
+  );
+};
