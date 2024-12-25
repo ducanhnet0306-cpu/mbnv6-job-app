@@ -149,12 +149,12 @@ const TaxCodeInput = props => {
           <ContentOrgTop disable={disableSelected}>
             <div className="left-content">
               <img
-                alt=""
                 src={
                   orgData?.logo
                     ? orgData?.logo
                     : `${Resources.images.staticUrl}/images/post/default-logo-business.png`
                 }
+                alt="logo"
               />
               <Info>
                 <div className="label">{orgData.name}</div>

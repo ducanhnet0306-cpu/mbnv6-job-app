@@ -105,8 +105,6 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
         <Logo config={config} />
 
-        <div />
-
         <HeaderSearch config={config} filterValues={filterValues} />
 
         <MenuWrapper config={config}>
