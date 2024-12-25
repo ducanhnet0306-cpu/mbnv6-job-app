@@ -49,22 +49,23 @@ const SliderCustom = ({
     variableWidth: true,
     swipe: false,
     arrows: false,
+    cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
       setIndex(next);
     },
     responsive: [
       {
-        breakpoint: 992,
+        breakpoint: 1226,
         settings: {
           arrows: false,
           swipe: true,
           slidesToShow: slidesToShowMobile,
-          slidesToScroll: slidesToScrollMobile,
+          slidesToScroll: slidesToShowMobile,
           dots: false,
-          beforeChange: (current, next) => {
-            setIndex(next);
+          afterChange: current => {
+            setIndex(current);
 
-            if (next >= data.length - slidesToScrollMobile) {
+            if (current + slidesToShowMobile >= data.length) {
               appendData();
             }
           }
@@ -76,18 +77,12 @@ const SliderCustom = ({
   return (
     <SliderContainer>
       {total > slidesToShow && (
-        <ArrowLeft
-          disable={index === 0}
-          onClick={previous}
-          className="pc-only"
-        />
+        <ArrowLeft disable={index === 0} onClick={previous} />
       )}
       <Slider ref={sliderRef} {...slideSettings}>
         {children}
       </Slider>
-      {total > slidesToShow && (
-        <ArrowLRight onClick={next} className="pc-only" />
-      )}
+      {total > slidesToShow && <ArrowLRight onClick={next} />}
     </SliderContainer>
   );
 };

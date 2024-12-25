@@ -16,11 +16,11 @@ import ListingQuickLink from './quicklink';
 import SEO from '../common/seo';
 import ListingTag from './tag';
 import Filter from './filter';
-import { classifiedServices, filterServices, getApiResp } from '@/services';
+import { filterServices, getApiResp } from '@/services';
 import {
   convertObjectToObjectByID,
   convertObjectToParam,
-  getHash
+  scrollToTopSmoothly
 } from '@/utils/common';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -45,23 +45,8 @@ const propTypes = {
   categoryConfig: PropTypes.object
 };
 
-/** Cached classifieds. */
-const _classifieds = {};
-
 const getUrl = f => {
   return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
-};
-
-const getPages = page => {
-  let arr = [];
-  for (let i = 1; i <= page; i++) {
-    arr.push(i);
-  }
-  return arr;
-};
-
-const convertURLtoID = url => {
-  return url.replace(/[^a-zA-Z0-9]/g, '');
 };
 
 const ListingBase = props => {
@@ -87,30 +72,20 @@ const ListingBase = props => {
     jobConfig
   } = props;
 
-  // Location hash for paging.
-  const hashID = convertURLtoID(router.asPath);
-  const hashPath = getHash(router.asPath);
-  const hashPage = Math.max(1, parseInt(hashPath.page || 1));
-  const hashFocusId = parseInt(hashPath.focus_id || 0);
+  const { query } = router;
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
 
   /* Classified */
-  const [classifiedList, setClassifiedList] = useState(() => {
-    if (hashPage > 1) {
-      const data = _classifieds[hashID];
-      if (data) {
-        return data;
-      }
-    }
-    return props.classified;
-  });
+  const [classifiedList, setClassifiedList] = useState(
+    props.classified || { total: 0, items: [] }
+  );
   const [specialList, setSpecialList] = useState(specials || []);
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(parseInt(query.page || 1));
 
   /* Record filter */
   const [filters, setFilters] = useState(() =>
@@ -126,9 +101,7 @@ const ListingBase = props => {
     }
   );
 
-  const [loading, setLoading] = useState(false);
   const [detail, setDetail] = useState(null);
-  const [loadMultiPageDone, setLoadMultiPageDone] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -167,35 +140,14 @@ const ListingBase = props => {
   useEffect(() => {
     if (!router.isReady) return;
 
-    const data = _classifieds[hashID];
-    if (hashPage > 1) {
-      if (data) {
-        setClassifiedList(data);
-      } else {
-        const pages = getPages(hashPage);
-        getClassifiedsAtPage(pages);
-      }
-    } else {
-      if (!data) _classifieds[hashID] = props.classified;
-      setClassifiedList(props.classified);
-    }
+    setClassifiedList(props.classified);
 
-    if (hashPage != currentPage) {
-      setCurrentPage(hashPage);
+    const page = Math.max(1, parseInt(query.page || 1));
+    if (page != currentPage) {
+      setDetail(null);
+      setCurrentPage(page);
     }
   }, [router]);
-
-  useEffect(() => {
-    if (!router.isReady) return;
-
-    const getDataDone = hashPage === 1 || (hashPage > 1 && loadMultiPageDone);
-    if (hashFocusId > 0 && getDataDone) {
-      const element = document.getElementById(hashFocusId);
-      if (element) {
-        element.scrollIntoView({ block: 'center' });
-      }
-    }
-  }, [router, loadMultiPageDone]);
 
   useEffect(() => {
     if (classifiedList.items.length === 0) {
@@ -211,27 +163,6 @@ const ListingBase = props => {
 
   const showTags = hasClassified && currentFilterValues.tags?.length > 0;
 
-  const getClassifiedsAtPage = async pages => {
-    let newItems = [];
-    let total = 0;
-    setLoadMultiPageDone(false);
-    for (const page of pages) {
-      let resp = await classifiedServices.getClassifieds({
-        ...filters,
-        offset: (page - 1) * Constant.pagination.limit,
-        limit: Constant.pagination.limit
-      });
-      if (resp.success) {
-        newItems = newItems.concat(resp.data.items);
-        total = resp.data.total;
-      }
-    }
-    const data = { total, items: newItems };
-    _classifieds[hashID] = data;
-    setClassifiedList(data);
-    setLoadMultiPageDone(true);
-  };
-
   const showLinks =
     hasClassified &&
     !showTags &&
@@ -246,28 +177,12 @@ const ListingBase = props => {
     );
   }
 
-  const onViewMore = async () => {
-    setLoading(true);
-
-    const offset = currentPage * Constant.pagination.limit;
-    const obj = { ...filters, offset, limit: Constant.pagination.limit };
-    const params = convertObjectToParam(obj);
-    const resp = await getApiResp(classifiedServices.getClassifieds, params);
-    if (resp?.items) {
-      const newPage = currentPage + 1;
-      setCurrentPage(newPage);
-      const newUrl = getUrl(currentFilterValues) + `#page=${newPage}`;
-      const data = {
-        total: resp.total,
-        items: [...classifiedList.items, ...resp.items]
-      };
-      const urlID = convertURLtoID(newUrl);
-      setClassifiedList(data);
-      _classifieds[urlID] = data;
-
-      router.push(newUrl, undefined, { shallow: true });
+  const onPageChange = async page => {
+    if (page > 0 && page !== currentPage) {
+      const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
+      router.push(newUrl, undefined, { scroll: false });
+      scrollToTopSmoothly(500);
     }
-    setLoading(false);
   };
 
   const onFilterChanged = async filter => {
@@ -309,10 +224,6 @@ const ListingBase = props => {
         location: location.join(', ')
       });
     }
-  };
-
-  const onChangeSort = sortBy => {
-    onFilterChanged({ ...filters, sort: sortBy });
   };
 
   const onTrackingGA = (item, post_listing) => {
@@ -370,13 +281,8 @@ const ListingBase = props => {
               similars={classifiedList.similars}
               total={classifiedList?.total}
               specials={specialList.items}
-              onViewMore={onViewMore}
-              getMoreLoading={loading}
-              sortBy={
-                currentFilterValues?.filters[Constant.filters.field.sort] || 0
-              }
-              filterConfig={filterConfig}
-              onChangeSort={onChangeSort}
+              activePage={currentPage}
+              onPageChange={onPageChange}
               jobConfig={jobConfig}
               onTrackingGA={onTrackingGA}
               detail={detail}

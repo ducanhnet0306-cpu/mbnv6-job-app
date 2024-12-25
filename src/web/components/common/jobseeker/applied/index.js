@@ -10,7 +10,7 @@ import { useAppContext } from '@/context';
 const Applied = props => {
   let offset = 0;
   let limit = 4;
-  const { categoryConfig, setTotalApplied } = props;
+  const { setTotalApplied } = props;
   const {
     state: {
       common: { isMobile }
@@ -68,7 +68,6 @@ const Applied = props => {
               key={item.id}
               item={item}
               hasSplit={index < appliedJobs.length - 1}
-              categoryConfig={categoryConfig}
               showIsRead
             />
           ))}

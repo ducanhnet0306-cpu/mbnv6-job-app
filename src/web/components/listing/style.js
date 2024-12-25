@@ -4,7 +4,6 @@ import { device } from 'styles/break-points';
 
 export const ListingContent = styled.div`
   display: flex;
-  flex-wrap: wrap;
   gap: 24px;
 `;
 
@@ -12,7 +11,7 @@ export const ListingMain = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: ${props => (props.showDetail ? '100%' : '749px')};
+  max-width: ${props => (props.showDetail ? '100%' : '846px')};
   width: 100%;
 
   ${device.down.lg`
@@ -21,7 +20,7 @@ export const ListingMain = styled.div`
 `;
 
 export const ListingSidebar = styled.div`
-  width: 300px;
+  width: 266px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -38,13 +37,25 @@ export const ListingTitleWrapper = styled.div`
   `}
 
   h1 {
-    font-size: 18px;
-    line-height: 40px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 36px;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    font-weight: 700;
     color: var(--cement-darkest);
+
+    ${device.down.md`
+      font-size: 18px;
+      line-height: 27px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      white-space: unset;
+    `}
   }
 `;
 

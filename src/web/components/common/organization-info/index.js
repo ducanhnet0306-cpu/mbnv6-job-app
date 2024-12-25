@@ -40,7 +40,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
             src={data.logo || defaultLogo}
             layout="fill"
             quality={100}
-            alt="logo"
+            alt=""
           />
         </OrganizationLogo>
         <OrganizationName>

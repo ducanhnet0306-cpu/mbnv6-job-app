@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
-  SortByWrapper,
-  SortByRadioWrapper,
-  Radio,
   ViewMoreWrapper,
   JobListingContainer,
   JobListing,
@@ -18,7 +15,7 @@ import {
   numberWithDots
 } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
-import { SortItems, trackingContact, trackingView } from '@/utils/listing';
+import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
@@ -33,6 +30,7 @@ import { JobItemMobile } from '../job-item/mobile-item';
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
+import ListingPagination from '../pagination';
 
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
@@ -80,13 +78,10 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
 const ListingPosting = ({
   classifieds,
   similars,
-  specials,
+  specials = [],
   total,
-  onViewMore,
-  getMoreLoading,
-  filterConfig,
-  sortBy,
-  onChangeSort,
+  activePage,
+  onPageChange,
   onTrackingGA,
   jobConfig,
   setDetail,
@@ -280,6 +275,8 @@ const ListingPosting = ({
   const onCloseFormReport = () => setOpenFormReport(false);
   const onOpenFormReport = () => setOpenFormReport(true);
 
+  const emptySpecialList = specials.length === 0;
+
   return (
     <JobListingContainer
       empty={classifieds.length === 0 && similars.length === 0}
@@ -314,7 +311,10 @@ const ListingPosting = ({
         />
 
         {classifieds.length > 0 && (
-          <JobListWrapper>
+          <JobListWrapper
+            emptySpecialList={emptySpecialList}
+            hasMore={nextTotal > 0}
+          >
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}
@@ -339,21 +339,12 @@ const ListingPosting = ({
               </ImpressionTrackingWrapper>
             ))}
 
-            {nextTotal > 0 && (
-              <ViewMoreWrapper>
-                <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
-                  {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-                  {!getMoreLoading && (
-                    <img
-                      src="/icons/arrow-down-blue.svg"
-                      width={20}
-                      height={20}
-                      alt="more"
-                    />
-                  )}
-                </ViewMoreButton>
-              </ViewMoreWrapper>
-            )}
+            <ListingPagination
+              totalPage={Math.ceil(total / Constant.pagination.limit)}
+              activePage={activePage}
+              onPageChange={onPageChange}
+              wrapperClassName="pagination-wrapper"
+            />
           </JobListWrapper>
         )}
 

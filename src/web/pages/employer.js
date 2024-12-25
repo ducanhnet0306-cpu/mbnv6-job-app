@@ -22,7 +22,7 @@ Employer.config = {
   mobile: {
     header: {
       main: false,
-      mobile: true,
+      mobile: false,
       showSearch: false,
       showLogo: false
     },

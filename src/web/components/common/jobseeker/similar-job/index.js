@@ -9,7 +9,7 @@ import {
 import CommonJobItem from '../../common-job-item';
 
 const SimilarJob = props => {
-  const { items = [], categoryConfig } = props;
+  const { items = [] } = props;
 
   return (
     <SimilarJobWrapper>
@@ -27,7 +27,6 @@ const SimilarJob = props => {
               key={item.id}
               item={item}
               hasSplit={index < items.length - 1}
-              categoryConfig={categoryConfig}
             />
           ))}
       </SimilarJobList>

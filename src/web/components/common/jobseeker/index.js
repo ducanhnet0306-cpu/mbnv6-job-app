@@ -273,17 +273,9 @@ const Jobseeker = props => {
               </PageContainer>
 
               {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-              <Applied
-                categoryConfig={categoryConfig}
-                setTotalApplied={setTotalApplied}
-              />
+              <Applied setTotalApplied={setTotalApplied} />
 
-              {similar?.items && (
-                <SimilarJob
-                  items={similar?.items}
-                  categoryConfig={categoryConfig}
-                />
-              )}
+              {similar?.items && <SimilarJob items={similar?.items} />}
             </AccountContentMain>
           </AccountContentWrapper>
         </AccountContainer>

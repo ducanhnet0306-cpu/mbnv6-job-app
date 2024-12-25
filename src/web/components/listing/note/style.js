@@ -8,7 +8,7 @@ export const ContentClassifiedEmpty = styled.div`
   align-items: center;
   padding: 16px;
   margin-bottom: 8px;
-  border-radius: 4px;
+  border-radius: 16px;
   background-color: var(--state-white);
 
   img {
@@ -19,6 +19,7 @@ export const ContentClassifiedEmpty = styled.div`
   ${device.down.lg`
     padding: 8px 16px;
     gap: 8px;
+    border-radius: 4px;
     
     img {
       width: 98px;
