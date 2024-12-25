@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import GlobalStyle from 'styles/global-style';
 import { Constant, Resources } from 'resources';
 import ChatSupport from './footer/chat-support';
 import { useAppContext, useSocketContext } from '@/context';
@@ -207,8 +206,6 @@ const Layout = props => {
 
   return (
     <>
-      <GlobalStyle isBgr={config.isBgr} />
-
       {renderLayout()}
 
       <Toast />

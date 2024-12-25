@@ -1,7 +1,4 @@
 import styled from 'styled-components';
-import Link from 'next/link';
-import Image from 'next/image';
-import { Resources } from 'resources';
 import { size } from 'styles/break-points';
 
 /* Header Styled */
@@ -25,44 +22,6 @@ export const HeaderTopWrapper = styled.div`
         : 'center'};
   }
 `;
-
-const LogoWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: start;
-
-  display: ${props =>
-    props.config.desktop.header.showLogo === false ? 'none' : 'flex'};
-
-  @media (max-width: ${size.lg}px) {
-    a,
-    img {
-      width: 123px;
-      height: 20px;
-    }
-
-    display: ${props =>
-      props.config.mobile.header.showLogo === false ? 'none' : 'flex'};
-  }
-`;
-
-export const Logo = ({ config }) => {
-  return (
-    <LogoWrapper config={config}>
-      <Link href={`${Resources.url.rootUrl}/`}>
-        <Image
-          src={Resources.icon.logo}
-          alt="Việc làm"
-          title="Việc làm"
-          width={180}
-          height={30}
-          unoptimized={true}
-          priority={true}
-        />
-      </Link>
-    </LogoWrapper>
-  );
-};
 
 export const BackIcon = styled.img`
   width: 20px;
