@@ -13,6 +13,7 @@ import {
   convertFilterValues,
   convertObjectToParam
 } from '@/utils/common';
+import { redirect } from 'next/dist/server/api-utils';
 
 const getSeoParam = p => {
   let s = '';
@@ -54,7 +55,7 @@ Tags.config = {
   isBgr: true
 };
 
-Tags.getInitialProps = async ({ query }) => {
+Tags.getInitialProps = async ({ res, query }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
@@ -62,8 +63,9 @@ Tags.getInitialProps = async ({ query }) => {
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterValues = {};
   const { slug, page, ...queryParams } = query;
+  const path = `/tag/${slug}`;
   const getFilterValuesResp = await filterServices.getFilterValues({
-    path: `/tag/${slug}`,
+    path,
     ...queryParams
   });
   if (getFilterValuesResp.success) {
@@ -72,6 +74,20 @@ Tags.getInitialProps = async ({ query }) => {
 
   if (!filterValues.filters) {
     return { menuConfig, footer: commonConfig.footer, notfound: true };
+  }
+
+  // Check redirect.
+  if (filterValues.redirect > 0 && filterValues.url) {
+    if (path !== filterValues.url) {
+      if (res) {
+        redirect(res, filterValues.redirect, filterValues.url);
+        res.end();
+      } else {
+        window.location.href = filterValues.url;
+        await new Promise(resolve => {});
+        return { notfound: true };
+      }
+    }
   }
 
   let listingConfig = {};
