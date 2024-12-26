@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const ContentClassifiedEmpty = styled.div`
@@ -10,6 +10,12 @@ export const ContentClassifiedEmpty = styled.div`
   margin-bottom: 8px;
   border-radius: 16px;
   background-color: var(--state-white);
+
+  ${props =>
+    props.isNotFound &&
+    css`
+      margin: 8px 0;
+    `}
 
   img {
     width: 180px;
