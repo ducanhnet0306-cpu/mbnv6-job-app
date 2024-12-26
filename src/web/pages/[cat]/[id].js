@@ -272,7 +272,7 @@ Detail.getInitialProps = async ({ res, query }) => {
     if (res) {
       res?.setHeader(
         'Cache-Control',
-        process.env.NEXT_PUBLIC_CACHE_DETAIL || 'no-cache'
+        process.env.NEXT_PUBLIC_CACHE_DETAIL || 'public, max-age=30'
       );
     }
 
