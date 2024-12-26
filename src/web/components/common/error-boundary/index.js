@@ -1,5 +1,6 @@
 import React from 'react';
 import ErrorComponent from './error';
+import { withRouter } from 'next/router';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -16,6 +17,18 @@ class ErrorBoundary extends React.Component {
   //   console.log(error, errorInfo);
   // }
 
+  componentDidMount() {
+    this.props.router.events.on('routeChangeComplete', this.onRouteChanged);
+  }
+
+  componentWillUnmount() {
+    this.props.router.events.off('routeChangeComplete', this.onRouteChanged);
+  }
+
+  onRouteChanged = url => {
+    this.setState({ hasError: false });
+  };
+
   render() {
     if (this.state.hasError) {
       return <ErrorComponent />;
@@ -25,4 +38,4 @@ class ErrorBoundary extends React.Component {
   }
 }
 
-export default ErrorBoundary;
+export default withRouter(ErrorBoundary);
