@@ -104,7 +104,7 @@ NotFound.config = {
 
 export const getStaticProps = async () => {
   const commonConfig = await getCommonConfig();
-  const menuConfig = commonConfig.config;
+  const menuConfig = commonConfig.config || {};
 
   return {
     props: {
