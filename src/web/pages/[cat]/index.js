@@ -140,6 +140,13 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
       filterConfig,
       jobConfig
     };
+
+    if (res) {
+      res?.setHeader(
+        'Cache-Control',
+        process.env.NEXT_PUBLIC_CACHE_LISTING || 'public, max-age=30'
+      );
+    }
   }
 
   return {
