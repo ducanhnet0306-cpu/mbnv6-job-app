@@ -109,7 +109,7 @@ export const getStaticProps = async () => {
   return {
     props: {
       menuConfig,
-      footer: commonConfig.footer
+      footer: commonConfig.footer || {}
     }
   };
 };
