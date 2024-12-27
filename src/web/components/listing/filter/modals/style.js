@@ -44,7 +44,13 @@ export const ModalHeader = props => {
     <>
       <TitleWrapper>
         <div>{!isAll && <BackButton onClick={onClose} />}</div>
-        {label ? <div className="label">{label}</div> : <Logo />}
+        {label ? (
+          <div className="label">{label}</div>
+        ) : (
+          <div>
+            <Logo />
+          </div>
+        )}
 
         <div>{isAll && <CloseButton onClick={onClose} />}</div>
       </TitleWrapper>
