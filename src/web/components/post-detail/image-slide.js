@@ -61,7 +61,7 @@ const ImageSlide = ({ items }) => {
       <Slider {...slideSettings}>
         {items?.map((item, index) => (
           <ImageItemWrapper key={item.id} onClick={() => handleClickImg(index)}>
-            <img src={item.url} alt="image" />
+            <img src={item.thumb_url} alt="image" />
           </ImageItemWrapper>
         ))}
       </Slider>
