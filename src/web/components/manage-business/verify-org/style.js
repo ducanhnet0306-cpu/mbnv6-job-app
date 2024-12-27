@@ -60,7 +60,7 @@ export const VerifyTitle = styled.span`
   color: #212325;
   cursor: default;
 
-  ${props => props.isHide && `${device.down.md`display: none;`}`}
+  ${props => props.isHide && `${device.down.lg`display: none;`}`}
 
   ${device.down.md`
     font-size: 15px;
@@ -363,7 +363,7 @@ const SuggestionBoxWrapper = styled.div`
 const SuggestionBoxTitle = styled.div`
   display: flex;
   gap: 4px;
-  align-items: center;
+  align-items: flex-start;
 
   > span {
     font-size: 13px;

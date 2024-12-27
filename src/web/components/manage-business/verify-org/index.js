@@ -43,6 +43,7 @@ import { device } from '@/styles/break-points';
 import { Button, ButtonVariant } from '@/components/common/form';
 import ActionPopup from './action-popup';
 import Link from 'next/link';
+import AlertPopup from './alert-popup';
 
 const LineHR = styled.div`
   border-bottom: 1px solid #ecedef;
@@ -73,6 +74,30 @@ const BodyWrapper = styled.div`
 const minLevel = 2;
 const maxLevel = 3;
 
+const status = [
+  {
+    id: 1,
+    title: 'Cần xác thực email',
+    icon: '/icons/24/alert.svg',
+    bgColor: 'none',
+    borderColor: '#000000'
+  },
+  {
+    id: 2,
+    title: 'Chờ duyệt thông tin',
+    icon: '/icons/24/clock-orange.svg',
+    bgColor: '#FFF5C7',
+    borderColor: 'none'
+  },
+  {
+    id: 3,
+    title: 'Có lỗi vi phạm',
+    icon: '/icons/24/alert-red-outline.svg',
+    bgColor: '#FFE9E9',
+    borderColor: 'none'
+  }
+];
+
 const VerifyOrg = ({
   data = {},
   handleEdit,
@@ -85,8 +110,9 @@ const VerifyOrg = ({
       common: { isMobile }
     }
   } = useAppContext();
-
   const [openUnlinkPopup, setOpenUnlinkPopup] = useState(false);
+  const [openResetInfoPopup, setOpenResetInfoPopup] = useState(false);
+  const [openAlertPopup, setOpenAlertPopup] = useState(true);
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -97,6 +123,7 @@ const VerifyOrg = ({
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
+  const getDataStatusOrg = status.find(e => e.id == 1);
 
   const emailStatus = Constant.verify_status.find(
     e => e.id == data.org_email_status
@@ -144,13 +171,35 @@ const VerifyOrg = ({
     </BodyWrapper>
   );
 
-  console.log('data', data);
+  const handleResetInfo = () => {};
+
+  const bodyResetInfoPopup = (
+    <BodyWrapper>
+      <p>
+        Bạn chắc chắn muốn <b>khôi phục thông tin cũ?</b>
+      </p>
+      <p>
+        Thông tin doanh nghiệp và cấp xác minh sẽ được khôi phục lại như trước
+        khi có thay đổi. Bạn không cần phải xác minh lại.
+      </p>
+    </BodyWrapper>
+  );
 
   return (
     <>
       <VerifyOrgWrapper>
         <InfoWrapper>
           <VerifyTitle isHide={true}>{topTitle}</VerifyTitle>
+          {openAlertPopup && (
+            <AlertPopup
+              title={getDataStatusOrg.title}
+              icon={getDataStatusOrg.icon}
+              bgColor={getDataStatusOrg.bgColor}
+              borderColor={getDataStatusOrg.borderColor}
+              content="Thông tin doanh nghiệp đã được tạo thành công, nhưng bạn còn <b>cần xác thực email</b> để hoàn tất xác minh và hiển thị thông tin này."
+              onClose={() => setOpenAlertPopup(false)}
+            />
+          )}
           <InfoContentWrapper>
             <LogoOrg>
               <Image
@@ -310,13 +359,13 @@ const VerifyOrg = ({
                 </ResendEmail>
               )}
 
-              {data.org_level == minLevel && (
+              {true && (
                 <SuggestionBox
                   title="Mẹo cho bạn: Nâng tài khoản lên cấp 3 để mở khoá thêm nhiều quyền lợi"
                   content={
                     <>
                       <li>
-                        <b>Thay đổi email cá nhân bằng email công ty</b>
+                        <b>Thay đổi email cá nhân bằng email công ty </b>
                         để tài khoản được nâng lên cấp 3. Nhận thêm tới 30 lượt
                         mở khoá hố sơ, hiển thị logo ngoài trang chủ và nhiều
                         đặc quyền khác.{' '}
@@ -386,6 +435,17 @@ const VerifyOrg = ({
           onClose={() => setOpenUnlinkPopup(false)}
           onAction={handleUnlink}
           body={bodyUnlinkPopup}
+        />
+      )}
+
+      {openResetInfoPopup && (
+        <ActionPopup
+          open={openResetInfoPopup}
+          title="Khôi phục thông tin"
+          titleButton="Khôi phục"
+          onClose={() => setOpenResetInfoPopup(false)}
+          onAction={handleResetInfo}
+          body={bodyResetInfoPopup}
         />
       )}
     </>
