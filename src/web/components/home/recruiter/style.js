@@ -1,6 +1,5 @@
 import { device } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
-import Image from 'next/image';
 import Link from 'next/link';
 import styled, { keyframes } from 'styled-components';
 
@@ -89,15 +88,23 @@ const RecruiterItemWrapper = styled.div`
     height: 172px;
   `}
 
-  > img {
+  > img.bg-cover {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: transparent;
+
     opacity: 0.4;
     z-index: 1;
     object-fit: cover;
   }
 `;
 
-const Avatar = styled.div`
-  position: relative;
+const Avatar = styled.img`
   width: 80px;
   height: 80px;
 
@@ -141,16 +148,13 @@ const RecruiterItemJobs = styled.div`
 
 export const RecruiterItem = item => (
   <RecruiterItemWrapper>
-    <Image src="/images/bg-org-card.png" alt="" layout="fill" />
+    <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
     <RecruiterItemName>
-      <Avatar>
-        <Image
-          src={item.logo || '/icons/default-logo-org.svg'}
-          layout="fill"
-          alt="avatar"
-          quality={100}
-        />
-      </Avatar>
+      <Avatar
+        className="avatar"
+        src={item.logo || '/icons/default-logo-org.svg'}
+        alt={item.name}
+      />
 
       <RecruiterName>{item.name}</RecruiterName>
     </RecruiterItemName>
@@ -159,7 +163,7 @@ export const RecruiterItem = item => (
       <Link href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}>
         <RecruiterName>{numberWithDots(item.jobs)} công việc</RecruiterName>
       </Link>
-      <Image
+      <img
         src="/icons/16/chevron-right.svg"
         width={16}
         height={16}
