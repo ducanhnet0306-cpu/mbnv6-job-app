@@ -53,6 +53,8 @@ export const CoverWrapper = styled.div`
     border: 1px solid ${props => (props.isUrgent ? '#8eeabe' : '#ECEDEF')};
     padding: 4px;
     border-radius: 4px;
+    width: 100%;
+    height: 100%;
 
     ${device.down.md`
       padding: 2px;

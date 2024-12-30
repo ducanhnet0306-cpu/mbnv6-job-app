@@ -6,7 +6,6 @@ import {
   OrganizationLogo,
   OrganizationName
 } from './style';
-import Image from 'next/image';
 
 const OrganizationInfo = ({ data = {}, jobConfig }) => {
   const getJobConfigValue = (name, value) =>
@@ -22,7 +21,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
   return (
     <OrganizationInfoWrapper>
       <OrganizationLogo>
-        <Image src={data.logo || defaultLogo} layout="fill" alt="logo" />
+        <img src={data.logo || defaultLogo} alt="logo" />
       </OrganizationLogo>
 
       <OrganizationInfoContent>
@@ -35,7 +34,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
             }
           >
             <span>Xem công ty</span>
-            <Image
+            <img
               src="/icons/16/arrow-right-blue.svg"
               width={16}
               height={16}

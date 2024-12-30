@@ -61,9 +61,15 @@ export const OrganizationDetailCover = styled.div`
   width: 100%;
   height: 292px;
 
+  > img.bg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+  }
+
   ${device.down.md`
     height: 120px;
-   display: flex;
+    display: flex;
     align-items: center;
   `}
 `;
@@ -78,7 +84,7 @@ export const OrganizationDetailInfo = styled.div`
   `};
 `;
 
-export const OrganizationLogo = styled.div`
+export const OrganizationLogo = styled.img`
   position: relative;
   flex: none;
   width: 160px;
@@ -89,10 +95,8 @@ export const OrganizationLogo = styled.div`
   border: 1px solid #ecedef;
   z-index: 16;
 
-  img {
-    border-radius: 8px;
-    padding: 8px;
-  }
+  border-radius: 8px;
+  padding: 8px;
 
   ${device.down.md`
     width: 80px;
@@ -307,6 +311,10 @@ export const ExtraItem = styled.div`
   gap: 4px;
   align-items: center;
 
+  > img {
+    flex: none;
+  }
+
   span {
     font-size: 14px;
     line-height: 21px;
@@ -365,7 +373,6 @@ export const JobCardWrapper = styled.div`
 `;
 
 export const CoverWrapper = styled.div`
-  position: relative;
   width: 88px;
   height: 88px;
   flex: none;
@@ -379,6 +386,8 @@ export const CoverWrapper = styled.div`
     border: 1px solid ${props => (props.isUrgent ? '#8eeabe' : '#ECEDEF')};
     padding: 4px;
     border-radius: 4px;
+    width: 100%;
+    height: 100%;
 
     ${device.down.md`
       padding: 2px;

@@ -18,6 +18,8 @@ export const OrganizationCover = styled.div`
   img {
     border-top-right-radius: 8px;
     border-top-left-radius: 8px;
+    width: 100%;
+    height: 100%;
   }
 `;
 
@@ -46,6 +48,8 @@ export const OrganizationLogo = styled.div`
   img {
     border-radius: 8px;
     padding: 8px;
+    width: 100%;
+    height: 100%;
   }
 `;
 
