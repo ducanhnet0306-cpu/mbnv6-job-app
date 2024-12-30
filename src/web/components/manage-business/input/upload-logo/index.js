@@ -96,12 +96,23 @@ const UploadLogoBusiness = props => {
   const handelRemoveImage = async () => {
     // Trường hợp tạo mới thì xóa trực tiếp hoặc xóa khi chỉnh sửa khi có data request
     if (!isEdit || (isEdit && Object.entries(imageData)?.length > 0)) {
-      const { id } = imageData;
-      const params = { id };
+      const body = !imageData?.id;
+      let params = {};
+
+      // xóa theo id hoặc xóa theo url
+      if (imageData?.id) {
+        const { id } = imageData;
+        params = { id };
+      } else {
+        params = {
+          url: imageSrc
+        };
+      }
       const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
         params,
-        false
+        body
       );
+
       if (!imageDeleted) {
         messageDelete && toast.error(messageDelete);
         return;
