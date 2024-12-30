@@ -405,7 +405,6 @@ export const OrganizationInfoWrapper = styled.div`
 `;
 
 export const OrganizationLogo = styled.div`
-  position: relative;
   width: 80px;
   height: 80px;
   box-shadow: 0px 1px 8px 0px #00000014;
@@ -415,6 +414,8 @@ export const OrganizationLogo = styled.div`
   img {
     border-radius: 8px;
     padding: 8px;
+    width: 100%;
+    height: 100%;
   }
 `;
 
