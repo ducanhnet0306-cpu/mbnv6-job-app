@@ -1,5 +1,4 @@
 import { device, size } from '@/styles/break-points';
-import Image from 'next/image';
 import styled from 'styled-components';
 
 const ItemWrapper = styled.div`
@@ -89,31 +88,25 @@ const Description = styled.div`
   `}
 `;
 
-const Company = styled.div`
+const Company = styled.img`
   ${device.down.lg`
-    position: relative;
     width: 64px;
     height: 64px;
     flex: none;
 
-    img {
-      border: solid 1px #ecedef;
-      padding: 4px;
-      border-radius: 4px;
-    }
+    border: solid 1px #ecedef;
+    padding: 4px;
+    border-radius: 4px;
   `}
 
   ${device.up.lg`
-    position: relative;
     width: 88px;
     height: 88px;
     flex: none;
 
-    img {
-      border: solid 1px #ecedef;
-      padding: 4px;
-      border-radius: 4px;
-    }
+    border: solid 1px #ecedef;
+    padding: 4px;
+    border-radius: 4px;
   `}
 `;
 
@@ -328,18 +321,12 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
   return (
     <ItemWrapper>
       <SpecialBadge>
-        <Image src="/icons/special-job.svg" width={16} height={16} alt="" />
+        <img src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
 
       <Description>
-        <Company>
-          <Image
-            src={item.company_image || defaultLogo}
-            alt="Company avatar"
-            layout="fill"
-          />
-        </Company>
+        <Company src={item.company_image || defaultLogo} alt="Company avatar" />
 
         <Info>
           <TitleWrapper>

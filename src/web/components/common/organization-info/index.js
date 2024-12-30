@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import React from 'react';
 import {
   OrganizationCover,
@@ -26,22 +25,12 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
   return (
     <OrganizationWrapper>
       <OrganizationCover>
-        <Image
-          src="/images/bg-organization.png"
-          layout="fill"
-          quality={100}
-          alt=""
-        />
+        <img src="/images/bg-organization.png" alt="" />
       </OrganizationCover>
 
       <OrganizationInfoWrapper>
         <OrganizationLogo>
-          <Image
-            src={data.logo || defaultLogo}
-            layout="fill"
-            quality={100}
-            alt=""
-          />
+          <img src={data.logo || defaultLogo} alt="" />
         </OrganizationLogo>
         <OrganizationName>
           <span className="name">{data.name}</span>
@@ -52,11 +41,10 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
             }
           >
             <span>Xem công ty</span>
-            <Image
+            <img
               src="/icons/16/arrow-right-blue.svg"
               width={16}
               height={16}
-              quality={100}
               alt="logo company"
             />
           </span>

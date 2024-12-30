@@ -65,8 +65,7 @@ export const LatestJobTitle = styled.div`
   `}
 `;
 
-export const IconJobTitle = styled.div`
-  position: relative;
+export const IconJobTitle = styled.img`
   width: 48px;
   height: 48px;
 
@@ -86,8 +85,7 @@ export const ViewAllWrapper = styled.div`
   `}
 `;
 
-export const IconViewAll = styled.div`
-  position: relative;
+export const IconViewAll = styled.img`
   width: 24px;
   height: 24px;
 

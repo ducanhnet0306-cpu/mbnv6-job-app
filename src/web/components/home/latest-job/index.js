@@ -19,11 +19,9 @@ import { useAppContext } from '@/context';
 import { useState } from 'react';
 import PaginationDot from '@/components/common/pagination-dot';
 import { classifiedServices } from '@/services';
-import Image from 'next/image';
 
 const limitMobile = 6;
 const limitPC = 9;
-const maxPage = 8;
 
 const LatestJob = ({
   title,
@@ -86,13 +84,7 @@ const LatestJob = ({
           <LatestJobTitleWrapper>
             <div className="title-content">
               <LatestJobTitle>
-                <IconJobTitle>
-                  <Image
-                    layout="fill"
-                    src="/icons/48/job-latest-icon-home.svg"
-                    alt=""
-                  />
-                </IconJobTitle>
+                <IconJobTitle src="/icons/48/job-latest-icon-home.svg" alt="" />
 
                 <h2 className="title">{title}</h2>
               </LatestJobTitle>
@@ -100,10 +92,8 @@ const LatestJob = ({
             </div>
 
             <ViewAllWrapper>
-              <ViewMore onClick={onViewMore}> Xem tất cả tin</ViewMore>
-              <IconViewAll>
-                <Image layout="fill" alt="" src="/icons/quick-view-blue.svg" />
-              </IconViewAll>
+              <ViewMore onClick={onViewMore}>Xem tất cả tin</ViewMore>
+              <IconViewAll alt="" src="/icons/quick-view-blue.svg" />
             </ViewAllWrapper>
           </LatestJobTitleWrapper>
 
