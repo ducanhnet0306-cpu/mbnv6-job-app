@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import Image from 'next/image';
 import {
   BackWrapper,
   ContainerPage,
@@ -122,10 +121,9 @@ const OrganizationDetail = ({
     <ContainerPage>
       <OrganizationDetailWrapper>
         <OrganizationDetailCover>
-          <Image
+          <img
+            className="bg"
             src="/images/bg-organization-info.png"
-            layout="fill"
-            quality={100}
             alt="background-organization"
           />
 
@@ -133,11 +131,10 @@ const OrganizationDetail = ({
             <BackWrapper>
               <div className="content-top">
                 <div className="left" onClick={onBack}>
-                  <Image
+                  <img
                     src="/icons/20/arrow-left-white.svg"
                     width={20}
                     height={20}
-                    quality={100}
                     alt=""
                   />
                   <span>Về trang trước</span>
@@ -148,14 +145,7 @@ const OrganizationDetail = ({
 
           <WrapperTopLogo>
             <div className="content-top">
-              <OrganizationLogo>
-                <Image
-                  src={data.logo || defaultLogo}
-                  layout="fill"
-                  alt="logo-organization"
-                  quality={100}
-                />
-              </OrganizationLogo>
+              <OrganizationLogo src={data.logo || defaultLogo} />
               <h1 className="top-right">{data.name}</h1>
             </div>
           </WrapperTopLogo>
@@ -207,9 +197,8 @@ const OrganizationDetail = ({
                     data.about
                   ) : (
                     <EmptyBox>
-                      <Image
+                      <img
                         src="/images/empty-organization.png"
-                        quality={100}
                         alt="about-organization"
                         width={240}
                         height={240}

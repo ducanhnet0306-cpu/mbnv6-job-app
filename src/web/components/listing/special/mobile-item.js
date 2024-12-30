@@ -1,5 +1,4 @@
 import { device, size } from '@/styles/break-points';
-import Image from 'next/image';
 import styled from 'styled-components';
 
 const ItemWrapper = styled.div`

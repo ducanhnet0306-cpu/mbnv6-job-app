@@ -44,7 +44,7 @@ const OrganizationJobItem = ({
   const RenderExtend = ({ item }) => (
     <JobItemExtra>
       <Location>
-        <Image
+        <img
           src="/icons/16/location-black.svg"
           width={16}
           height={16}
@@ -54,7 +54,7 @@ const OrganizationJobItem = ({
       </Location>
 
       <ExtraItem>
-        <Image
+        <img
           src="/icons/16/clock-black.svg"
           width={16}
           height={16}
@@ -80,21 +80,12 @@ const OrganizationJobItem = ({
           <TitleUrgent>
             <span>Tuyển gấp</span>
 
-            <Image
-              src="/icons/urgent-job-v2.svg"
-              width={14}
-              height={16}
-              alt=""
-            />
+            <img src="/icons/urgent-job-v2.svg" width={14} height={16} alt="" />
           </TitleUrgent>
         )}
         <CardInfoWrapper>
           <CoverWrapper isUrgent={isUrgent}>
-            <Image
-              src={item.company_image || defaultLogo}
-              layout="fill"
-              alt=""
-            />
+            <img src={item.company_image || defaultLogo} alt="" />
           </CoverWrapper>
 
           <CardInfo>
