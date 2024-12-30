@@ -39,6 +39,11 @@ const LatestJob = ({
     }
   } = useAppContext();
 
+  /** page: dùng để tạo id cho tin mới nhất. Không dùng trực tiếp item.id vì có thể xảy ra trùng key do cơ chế
+   * đẩy tin mới lên đâu có thể gây ra trùng id.
+   */
+  const [page, setPage] = useState(1);
+
   const [latestJobItems, setLatestJobItems] = useState(() => {
     if (items?.length > 0) {
       return items.map((item, index) => ({
@@ -66,6 +71,9 @@ const LatestJob = ({
 
   const onPageChange = async (offset, limit) => {
     setLoading(true);
+
+    setPage(offset / limit + 1);
+
     const resp = await classifiedServices.getLatestJobs({
       offset,
       limit
@@ -76,6 +84,8 @@ const LatestJob = ({
     }
     setLoading(false);
   };
+
+  const getKey = item => `${page}_${item.id}`;
 
   return (
     <ContainerV2>
@@ -102,7 +112,7 @@ const LatestJob = ({
           <LatestJobList>
             {latestJobItems.map(item => (
               <CommonJobItemHome
-                key={item.id}
+                key={getKey(item)}
                 item={item}
                 onTrackingGA={onClickItem}
                 post_listing={Constant.ga.post_list_name.latest}
