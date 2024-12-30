@@ -141,7 +141,7 @@ const TaxCodeInput = props => {
       clearErrors(item.name);
       if (isOrgByTaxCode) {
         // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
-        reset({ ...initialValues, [`${item.name}`]: value });
+        reset({ ...initialValues, [`${item.name}`]: '' });
       }
     }
   };
