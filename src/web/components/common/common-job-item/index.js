@@ -5,7 +5,7 @@ import {
   JobOverview,
   JobTitle,
   JobCardWrapper,
-  RecruiterName,
+  OrgLogo,
   Salary,
   JobItemExtra,
   ExtraItem,
@@ -18,7 +18,6 @@ import {
   JobTitleWrapper,
   TitleUrgent
 } from './style';
-import Image from 'next/image';
 import { isPostingUrgent } from '@/utils/common';
 
 const defaultLogo = '/images/post/default-logo-business.png';
@@ -35,13 +34,9 @@ const CommonJobItem = ({ item, showIsRead, onTrackingGA, post_listing }) => {
           <DesktopWrapper>
             <Content>
               <JobOverview>
-                <RecruiterName isUrgent={isUrgent}>
-                  <Image
-                    src={item.company_image || defaultLogo}
-                    layout="fill"
-                    alt=""
-                  />
-                </RecruiterName>
+                <OrgLogo isUrgent={isUrgent}>
+                  <img src={item.company_image || defaultLogo} alt="" />
+                </OrgLogo>
 
                 <JobTitleWrapper>
                   <JobTitle isUrgent={isUrgent}>
@@ -63,12 +58,7 @@ const CommonJobItem = ({ item, showIsRead, onTrackingGA, post_listing }) => {
           <TitleUrgent>
             <span>Tuyển gấp</span>
 
-            <Image
-              src="/icons/urgent-job-v2.svg"
-              width={14}
-              height={16}
-              alt=""
-            />
+            <img src="/icons/urgent-job-v2.svg" width={14} height={16} alt="" />
           </TitleUrgent>
         )}
       </JobCardWrapper>
