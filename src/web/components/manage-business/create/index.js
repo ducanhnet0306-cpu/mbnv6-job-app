@@ -35,7 +35,6 @@ const MessageAddPhoneSuccess = () => {
 };
 
 export let initialValues = {
-  org_type: '',
   tax_code: '',
   address: '',
   industry_ids: '',
@@ -51,8 +50,7 @@ export let initialValues = {
 export const inputs = {
   // Mã số thuế
   tax_code: 'tax_code',
-  // Loại hình
-  org_type: 'org_type',
+
   // Lĩnh vực kinh doanh
   industry_ids: 'industry_ids',
   // Quy mô
@@ -411,7 +409,7 @@ const InfoBusiness = ({
     reset({ ...values });
   };
 
-  // Lấy danh sách input theo org_type
+  // Lấy danh sách input theo bước (1,2,3)
   const inputData = useCallback(() => {
     return InputSteps[step];
   }, [step])();
