@@ -25,6 +25,7 @@ import VerifyComponent from './verify';
 import { recruiterServices, uploadService } from '@/services';
 import VerifySuccessPopup from './verify-success-popup';
 import { toast } from 'react-toastify';
+import { StepsType } from '../input/data';
 
 const minLevel = 2;
 const maxLevel = 3;
@@ -263,10 +264,21 @@ const VerifyOrg = ({
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
 
             {(canEdit() || data.org?.is_rejected) && (
-              <span className="edit" onClick={handleEdit}>
+              <span className="edit" onClick={() => handleEdit(StepsType.INFO)}>
                 Chỉnh sửa
               </span>
             )}
+
+            <span className="edit" onClick={() => handleEdit(StepsType.INFO)}>
+              Chỉnh sửa
+            </span>
+
+            <span
+              className="edit"
+              onClick={() => handleEdit(StepsType.VERIFY_FILE)}
+            >
+              Chỉnh sửa
+            </span>
           </VerifyTitleWrapper>
 
           <DescriptionInfoWrapper>

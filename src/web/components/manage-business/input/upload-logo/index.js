@@ -137,6 +137,17 @@ const UploadLogoBusiness = props => {
     return logoData === logoUrl;
   };
 
+  const getDisabled = value => {
+    let disabled = false;
+    if (
+      (item?.disabledWhenHasValue && value) ||
+      (item?.disabledWhenHasValue && item?.valueEmpty)
+    ) {
+      disabled = true;
+    }
+    return disabled;
+  };
+
   return (
     <Wrapper>
       <h3 className="label">{item.label}</h3>
@@ -146,17 +157,21 @@ const UploadLogoBusiness = props => {
             maxFile={1}
             maxSize={maxSize}
             onDrop={onDrop}
-            disableBtn={disableBtn}
+            disableBtn={getDisabled() || disableBtn}
           />
         ) : (
           <>
             <div className="logo-wrapper">
               <img src={imageSrc} alt="" />
-              <ButtonRemove type="button" onClick={handelRemoveImage} />
+              <ButtonRemove
+                type="button"
+                onClick={handelRemoveImage}
+                disableBtn={getDisabled()}
+              />
             </div>
           </>
         )}
-        <span className="description">{`Chấp nhận định jpeg, png và dung lượng <5mb `}</span>
+        <span className="description">{`Chấp nhận định dạng jpeg, png và dung lượng <4mb `}</span>
       </ContentImage>
     </Wrapper>
   );

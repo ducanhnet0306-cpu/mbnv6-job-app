@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { AccountNavigator } from '@/components/account/style';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import Meta from '../common/seo/meta';
 import VerifyOrg from './verify-org';
 import InfoBusiness from './create';
 import { orgServices } from '@/services';
+import { StepsType } from './input/data';
+import { storage } from '@/browser/storage';
 
 export const STEP_BUSINESS = {
   /**
@@ -19,10 +21,7 @@ export const STEP_BUSINESS = {
   VERIFY: 'verify'
 };
 
-export const TITLE_FORM_BUSINESS = {
-  info: 'Thông tin doanh nghiệp',
-  create: 'Tạo thông tin doanh nghiệp '
-};
+const topTitle = 'Tạo thông tin doanh nghiệp';
 
 const ManageInfoBusiness = props => {
   const { jobConfig } = props;
@@ -34,20 +33,35 @@ const ManageInfoBusiness = props => {
     dispatch
   } = useAppContext();
 
-  const [step, setStep] = useState('');
+  const [stepWrapper, setStepWrapper] = useState('');
   const [data, setData] = useState({});
-  const [topTitle, setTopTitle] = useState(TITLE_FORM_BUSINESS.info);
+
   const [isEdit, setIsEdit] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
-  const [orgType, setOrgType] = useState('');
+  const [isOnboardScreen, setIsOnboardScreen] = useState(true);
+
+  // Bước cho step INFO
+  const [step, setStep] = useState(StepsType.INFO);
+
+  const storageOrg =
+    storage.getCache(Constant.storageKey.manage_business) || {};
+
+  const storageOrgValues = Object.hasOwn(
+    storageOrg,
+    Constant.storageKey.manage_business
+  );
+
+  const isSaveStore = !isEdit && storageOrgValues;
 
   // Kiểm tra số điện thoại của user
   useEffect(() => {
-    if (!self?.phone) {
-      setStep(STEP_BUSINESS.INFO);
-      setOpenAddPhone(true);
-    } else {
-      getInfoOrganization();
+    getInfoOrganization();
+  }, []);
+
+  useEffect(() => {
+    // Kểm tra
+    if (isSaveStore) {
+      setIsOnboardScreen(false);
     }
   }, []);
 
@@ -55,9 +69,15 @@ const ManageInfoBusiness = props => {
     router.push(Resources.pages.employer);
   };
 
-  const handleEdit = () => {
+  const handleEdit = type => {
     setIsEdit(true);
-    setStep(STEP_BUSINESS.INFO);
+    setStepWrapper(STEP_BUSINESS.INFO);
+    /**
+     * Chỉnh sửa theo bước
+     * - TTDN
+     * - Upload file
+     */
+    setStep(type);
   };
 
   /**
@@ -66,11 +86,13 @@ const ManageInfoBusiness = props => {
   const getInfoOrganization = async () => {
     const resp = await orgServices.getOrganization();
     if (resp.success && resp.data) {
-      setStep(STEP_BUSINESS.VERIFY);
-      setData(resp.data);
-      setTopTitle(TITLE_FORM_BUSINESS.create);
+      setStepWrapper(STEP_BUSINESS.VERIFY);
+      setData({
+        ...resp.data
+      });
+      setIsOnboardScreen(false);
     } else {
-      setStep(STEP_BUSINESS.INFO);
+      setStepWrapper(STEP_BUSINESS.INFO);
     }
   };
 
@@ -81,8 +103,7 @@ const ManageInfoBusiness = props => {
           {
             [STEP_BUSINESS.INFO]: (
               <InfoBusiness
-                setStep={setStep}
-                setTopTitle={setTopTitle}
+                setStepWrapper={setStepWrapper}
                 topTitle={topTitle}
                 jobConfig={jobConfig}
                 setData={setData}
@@ -92,10 +113,12 @@ const ManageInfoBusiness = props => {
                 openAddPhone={openAddPhone}
                 setOpenAddPhone={setOpenAddPhone}
                 self={self}
-                setOrgType={setOrgType}
-                orgType={orgType}
                 data={data}
                 dispatch={dispatch}
+                isOnboardScreen={isOnboardScreen}
+                setIsOnboardScreen={setIsOnboardScreen}
+                step={step}
+                setStep={setStep}
               />
             ),
             [STEP_BUSINESS.VERIFY]: (
@@ -107,7 +130,7 @@ const ManageInfoBusiness = props => {
                 getInfoOrganization={getInfoOrganization}
               />
             )
-          }[step]
+          }[stepWrapper]
         }
       </>
     );
