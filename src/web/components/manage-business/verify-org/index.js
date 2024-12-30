@@ -359,7 +359,7 @@ const VerifyOrg = ({
                 </ResendEmail>
               )}
 
-              {true && (
+              {data.org_level == minLevel && (
                 <SuggestionBox
                   title="Mẹo cho bạn: Nâng tài khoản lên cấp 3 để mở khoá thêm nhiều quyền lợi"
                   content={
