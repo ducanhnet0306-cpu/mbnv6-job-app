@@ -13,7 +13,6 @@ import { getSelectJobGA } from '@/utils/ga';
 import { ContainerV2, SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
 import PaginationDot from '@/components/common/pagination-dot';
-import Image from 'next/image';
 
 const limitMobile = 3;
 const limitPC = 6;

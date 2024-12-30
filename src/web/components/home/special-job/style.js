@@ -1,7 +1,6 @@
 import { FavoriteClassifiedIcon } from '@/components/common';
 import { Constant } from '@/resources';
 import { device, size } from '@/styles/break-points';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
