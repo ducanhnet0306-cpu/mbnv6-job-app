@@ -84,6 +84,13 @@ const LogoWrapper = styled.div`
 // Mobile header case show logo sẽ justify-content space-between nên cần 1 element ở cuối để logo căn giữa.
 const MakeLogoCenter = styled.div`
   @media (max-width: ${size.lg - 0.2}px) {
+    ${props =>
+      props.config?.mobile?.header?.showBack &&
+      css`
+        width: 20px;
+        height: 20px;
+      `}
+
     display: ${props =>
       props.config?.mobile?.header?.showLogo === false ? 'none' : 'block'};
   }
@@ -126,7 +133,7 @@ export const BackIcon = styled.img`
   height: 20px;
   display: none;
 
-  @media (max-width: ${size.lg}px) {
+  @media (max-width: ${size.lg - 0.2}px) {
     display: ${props => (props.showBack ? 'block' : 'none')};
   }
 `;
