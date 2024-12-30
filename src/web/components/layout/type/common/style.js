@@ -5,7 +5,7 @@ const mobileCss = css`
   margin-bottom: 74px;
 `;
 const mobileHeaderMainCss = css`
-  margin-top: 57px;
+  padding-top: 57px;
 `;
 export const LayoutWrapper = styled.div`
   @media (max-width: ${size.lg}px) {

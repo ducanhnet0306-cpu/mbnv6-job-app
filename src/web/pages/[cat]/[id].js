@@ -234,7 +234,7 @@ Detail.getInitialProps = async ({ res, query }) => {
         redirect(res, 301, detail.url);
         res.end();
       } else {
-        window.location.pathname = detail.url;
+        window.location.href = detail.url;
 
         // Trong thời gian chờ load page (redirectUrl), để tránh render component page hiện tại ([id].js)
         // cần await 1 Promise "never-resolving".
@@ -272,7 +272,7 @@ Detail.getInitialProps = async ({ res, query }) => {
     if (res) {
       res?.setHeader(
         'Cache-Control',
-        process.env.NEXT_PUBLIC_CACHE_DETAIL || 'no-cache'
+        process.env.NEXT_PUBLIC_CACHE_DETAIL || 'public, max-age=30'
       );
     }
 
