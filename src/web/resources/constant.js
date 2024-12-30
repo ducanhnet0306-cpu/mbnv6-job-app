@@ -37,7 +37,8 @@ export const Constant = {
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
     logoutMessage: 'logoutMessage',
     mbn_cid: 'mbn_cid',
-    posting: 'posting_classified'
+    posting: 'posting_classified',
+    manage_business: 'manage_business'
   },
   pagination: {
     dots: '...',
@@ -120,7 +121,9 @@ export const Constant = {
     upload: 'upload',
     upload_avatar: 'upload_avatar',
     text_validate: 'text_validate',
-    custom: 'custom'
+    custom: 'custom',
+    upload_files: 'upload_files',
+    email_org: 'email_org'
   },
   input_name: {
     birth_year: 'birth_year',
