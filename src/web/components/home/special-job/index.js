@@ -83,9 +83,7 @@ const SpecialJob = ({
             <SpecialJobContentWrapper>
               <SpecialJobTitleWrapper>
                 <SpecialJobTitle>
-                  <IconSpecialJob>
-                    <Image src="/icons/special-job.svg" layout="fill" alt="" />
-                  </IconSpecialJob>
+                  <IconSpecialJob src="/icons/special-job.svg" alt="" />
 
                   <h2 className="title">{title}</h2>
                 </SpecialJobTitle>

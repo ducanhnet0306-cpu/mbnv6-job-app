@@ -54,8 +54,7 @@ export const SpecialJobTitle = styled.div`
   `}
 `;
 
-export const IconSpecialJob = styled.div`
-  position: relative;
+export const IconSpecialJob = styled.img`
   width: 48px;
   height: 48px;
 
@@ -283,21 +282,18 @@ const JobInfoWrapper = styled.div`
   gap: 8px;
 `;
 
-const JobInfoLogo = styled.div`
-  position: relative;
+const JobInfoLogo = styled.img`
   width: 88px;
   height: 88px;
   flex: none;
 
-  > img {
-    border: 1px solid #ecedef;
-    border-radius: 4px;
-    padding: 4px;
-  }
+  border: 1px solid #ecedef;
+  border-radius: 4px;
+  padding: 4px;
 
   ${device.down.md`
-      width: 64px;
-      height: 64px;
+    width: 64px;
+    height: 64px;
   `}
 `;
 
@@ -358,19 +354,13 @@ export const SpecialJobItem = ({
       className={item.pcOnly ? 'up-lg-only' : ''}
     >
       <SpecialBadge>
-        <Image src="/icons/special-job.svg" width={16} height={16} alt="" />
+        <img src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
 
       <Content>
         <JobInfoWrapper>
-          <JobInfoLogo>
-            <Image
-              src={item.company_image || defaultLogo}
-              layout="fill"
-              alt=""
-            />
-          </JobInfoLogo>
+          <JobInfoLogo src={item.company_image || defaultLogo} alt="" />
 
           <JobInfo>
             <JobTitle>
@@ -387,7 +377,7 @@ export const SpecialJobItem = ({
         <SubInfoWrapper>
           <TimeAndLocationWrapper>
             <LocationItem>
-              <Image
+              <img
                 src="/icons/location.svg"
                 width={16}
                 height={16}
@@ -397,12 +387,7 @@ export const SpecialJobItem = ({
             </LocationItem>
 
             <TimeItem>
-              <Image
-                src="/icons/clock.svg"
-                width={16}
-                height={16}
-                alt="clock"
-              />
+              <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
               <span>{item.publish_display}</span>
             </TimeItem>
           </TimeAndLocationWrapper>
