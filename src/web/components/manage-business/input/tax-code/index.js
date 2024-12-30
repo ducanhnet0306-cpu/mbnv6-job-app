@@ -64,8 +64,10 @@ const TaxCodeInput = props => {
     // Kiểm tra TTDN  đã có trong Org list chưa từ store - flow tạo
     if (isSaveStore && isFirstStoreTaxCode) {
       const value = storageOrg.manage_business[`${item.name}`];
-      setIsOrgByTaxCode(true);
-      getInfoOrganization(value);
+      if (value) {
+        setIsOrgByTaxCode(true);
+        getInfoOrganization(value);
+      }
     }
   }, []);
 
