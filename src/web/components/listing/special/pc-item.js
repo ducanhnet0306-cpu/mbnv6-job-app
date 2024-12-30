@@ -335,10 +335,7 @@ export const ShrinkSpecialJobItem = ({
 
       <ShrinkDescriptionWrapper>
         <ShrinkDescription>
-          <Company
-            src={item.company_image || defaultLogo}
-            alt="Company avatar"
-          />
+          <Company src={item.org?.logo || defaultLogo} alt="Company avatar" />
 
           <ShrinkMainContent>
             <ShrinkTitleWrapper>
@@ -346,7 +343,7 @@ export const ShrinkSpecialJobItem = ({
                 {item.title}
               </ShrinkTitle>
 
-              {item.company_name && <span>{item.company_name}</span>}
+              {item.org?.name && <span>{item.org?.name}</span>}
 
               {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
@@ -453,7 +450,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
         <span>Top Ads</span>
       </SpecialBadge>
       <Description>
-        <Company src={item.company_image || defaultLogo} alt="Company avatar" />
+        <Company src={item.org?.logo || defaultLogo} alt="Company avatar" />
 
         <Info>
           <TitleWrapper>
@@ -467,7 +464,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
                 {item.title}
               </Link>
             </Title>
-            {item.company_name && <span>{item.company_name}</span>}
+            {item.company_name && <span>{item.org?.name}</span>}
 
             {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
