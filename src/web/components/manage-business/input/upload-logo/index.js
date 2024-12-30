@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import {
@@ -23,13 +23,13 @@ const UploadLogoBusiness = props => {
     watch,
     handleDeleteMediaOrgs,
     isEdit,
-    data
+    data,
+    imageSrc,
+    setImageSrc
   } = props;
-  const [imageSrc, setImageSrc] = useState(watch(item.name) ?? '');
-  const [disableBtn, setDisableBtn] = useState(false);
 
+  const [disableBtn, setDisableBtn] = useState(false);
   const [imageData, setImageData] = useState({});
-  const logoData = data?.org?.logo || '';
 
   const onDrop = useCallback((acceptedFile, rejectFile) => {
     acceptedFile.forEach((file, index) => {
@@ -131,10 +131,6 @@ const UploadLogoBusiness = props => {
   const setStatusButtons = boolean => {
     setDisableBtn(boolean);
     setDisableSubmit(boolean);
-  };
-
-  const checkDifferentLogo = logoUrl => {
-    return logoData === logoUrl;
   };
 
   const getDisabled = value => {

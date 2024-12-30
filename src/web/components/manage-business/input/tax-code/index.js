@@ -45,7 +45,8 @@ const TaxCodeInput = props => {
     reset,
     setIsUnlinkOrg,
     isFirstStoreTaxCode,
-    setIsFirstStoreTaxCode
+    setIsFirstStoreTaxCode,
+    setImageSrc
   } = props;
   const showPlaceholder = value => value !== '' || focused;
   const storageOrg =
@@ -78,6 +79,7 @@ const TaxCodeInput = props => {
 
     // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
     if (isOrgByTaxCode) {
+      setImageSrc('');
       reset({ ...initialValues, [`${item.name}`]: value });
     }
   };
@@ -94,16 +96,19 @@ const TaxCodeInput = props => {
   }, [watch(item.name)]);
 
   const onBlurInput = e => {
-    setFocused(false);
-    if (e.target.value === '') return;
-    if (isEdit) {
-      const { tax_code } = data.org;
-      if (e.target.value === tax_code) {
-        setOrgData({});
-        return;
+    if (Object.entries(orgData).length <= 0) {
+      setFocused(false);
+      if (e.target.value === '') return;
+      if (isEdit) {
+        const { tax_code } = data.org;
+        if (e.target.value === tax_code) {
+          setOrgData({});
+          return;
+        }
       }
+
+      getInfoOrganization(e.target.value);
     }
-    getInfoOrganization(e.target.value);
   };
 
   /**
@@ -137,11 +142,11 @@ const TaxCodeInput = props => {
     if (!getDisabled(item.name)) {
       setValue(item.name, '');
       setOrgData({});
-
       clearErrors(item.name);
       if (isOrgByTaxCode) {
         // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
         reset({ ...initialValues, [`${item.name}`]: '' });
+        setImageSrc('');
       }
     }
   };

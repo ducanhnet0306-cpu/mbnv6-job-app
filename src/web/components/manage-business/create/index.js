@@ -150,6 +150,8 @@ const InfoBusiness = ({
   const [isFirstStoreTaxCode, setIsFirstStoreTaxCode] = useState(
     isSaveStore ? true : false
   );
+  // Logo
+  const [imageSrc, setImageSrc] = useState(watch(inputs.logo) ?? '');
 
   useEffect(() => {
     // Kểm tra local store
@@ -161,6 +163,7 @@ const InfoBusiness = ({
           ? values[`${inputs.attachments}`]
           : [];
       setFiles(fileStore);
+      setImageSrc(values?.[inputs.logo] || '');
 
       setTimeout(() => {
         setIsLoadForm(false);
@@ -254,7 +257,13 @@ const InfoBusiness = ({
 
     const deferentPathCurrent = router.asPath != url;
 
-    if (!isConfirmPopup && !allowExit && hadData && !isEdit) {
+    if (
+      !isConfirmPopup &&
+      !allowExit &&
+      hadData &&
+      !isEdit &&
+      deferentPathCurrent
+    ) {
       router.events.on('routeChangeError', () => {});
 
       setAllowExit(true);
@@ -398,6 +407,7 @@ const InfoBusiness = ({
       org_email: ''
     };
     setFiles([]);
+    setImageSrc(values?.logo || '');
     reset({ ...values });
   };
 
@@ -649,6 +659,8 @@ const InfoBusiness = ({
                             setIsUnlinkOrg={setIsUnlinkOrg}
                             isFirstStoreTaxCode={isFirstStoreTaxCode}
                             setIsFirstStoreTaxCode={setIsFirstStoreTaxCode}
+                            imageSrc={imageSrc}
+                            setImageSrc={setImageSrc}
                           />
                         );
                       })}
