@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 import Image from 'next/image';
 import { Resources } from 'resources';
 import { device, size } from 'styles/break-points';
-import { useRouter } from 'next/router';
+import Link from 'next/link';
 
 const cssHeaderScrollUp = css`
   ${device.down.lg`
@@ -65,6 +65,10 @@ const LogoWrapper = styled.div`
   display: ${props =>
     props.config?.desktop?.header?.showLogo === false ? 'none' : 'flex'};
 
+  img {
+    display: block;
+  }
+
   @media (max-width: ${size.lg}px) {
     a,
     img {
@@ -77,30 +81,43 @@ const LogoWrapper = styled.div`
   }
 `;
 
-export const Logo = ({ config }) => {
-  const router = useRouter();
+// Mobile header case show logo sẽ justify-content space-between nên cần 1 element ở cuối để logo căn giữa.
+const MakeLogoCenter = styled.div`
+  @media (max-width: ${size.lg - 0.2}px) {
+    display: ${props =>
+      props.config?.mobile?.header?.showLogo === false ? 'none' : 'block'};
+  }
+`;
 
-  const reloadPage = () => {
+export const Logo = ({ config }) => {
+  const onGoHome = e => {
     if (location.pathname === '/') {
-      window.location.reload();
-    } else {
-      router.push(Resources.url.rootUrl);
+      e.preventDefault();
+      location.reload();
     }
   };
+
+  // Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
+  const normalizeUrl = url => (url.endsWith('/') ? url : `${url}/`);
+
   return (
-    <LogoWrapper config={config}>
-      <div onClick={reloadPage}>
-        <Image
-          src={Resources.icon.logo}
-          alt="Việc làm"
-          title="Việc làm"
-          width={180}
-          height={30}
-          unoptimized={true}
-          priority={true}
-        />
-      </div>
-    </LogoWrapper>
+    <>
+      <LogoWrapper config={config}>
+        <Link href={normalizeUrl(Resources.url.rootUrl)} onClick={onGoHome}>
+          <Image
+            src={Resources.icon.logo}
+            alt="Việc làm"
+            title="Việc làm"
+            width={180}
+            height={30}
+            unoptimized={true}
+            priority={true}
+          />
+        </Link>
+      </LogoWrapper>
+
+      <MakeLogoCenter config={config} />
+    </>
   );
 };
 
