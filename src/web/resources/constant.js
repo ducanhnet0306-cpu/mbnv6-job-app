@@ -37,7 +37,8 @@ export const Constant = {
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
     logoutMessage: 'logoutMessage',
     mbn_cid: 'mbn_cid',
-    posting: 'posting_classified'
+    posting: 'posting_classified',
+    manage_business: 'manage_business'
   },
   pagination: {
     dots: '...',
@@ -98,9 +99,7 @@ export const Constant = {
       decima: 'decimal'
     },
     full_name: 'full_name',
-    job_business_type: 'job_business_type',
-    business_name: 'business_name',
-    business_image: 'business_image'
+    job_business_type: 'job_business_type'
   },
   input_type: {
     select: 'select',
@@ -122,7 +121,9 @@ export const Constant = {
     upload: 'upload',
     upload_avatar: 'upload_avatar',
     text_validate: 'text_validate',
-    custom: 'custom'
+    custom: 'custom',
+    upload_files: 'upload_files',
+    email_org: 'email_org'
   },
   input_name: {
     birth_year: 'birth_year',
