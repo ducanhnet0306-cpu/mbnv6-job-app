@@ -464,7 +464,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
                 {item.title}
               </Link>
             </Title>
-            {item.company_name && <span>{item.org?.name}</span>}
+            {item.org?.name && <span>{item.org?.name}</span>}
 
             {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
