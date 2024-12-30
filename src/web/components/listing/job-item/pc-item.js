@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { FavoriteClassifiedIcon } from '@/components/common';
 import styled from 'styled-components';
 import { isPostingUrgent } from '@/utils/common';
-import Image from 'next/image';
 import { device } from '@/styles/break-points';
 
 const JobItemWrapper = styled.div`
