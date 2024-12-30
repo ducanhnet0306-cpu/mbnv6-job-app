@@ -537,6 +537,27 @@ const ProgressBarWrapperApply = styled.div`
   background-color: var(--state-base);
 `;
 
+export const WrapperCloseButton = styled.div`
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  align-items: center;
+  z-index: 1;
+  padding: 0 8px;
+  cursor: text;
+  .button-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+`;
+
 export const UploadImage = forwardRef((props, ref) => {
   {
     const { onDrop, maxFiles, maxSize, sizeMin, title, hidden } = props;

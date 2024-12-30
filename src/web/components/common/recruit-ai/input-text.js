@@ -6,7 +6,8 @@ import {
   StyledInput,
   SpecialLabel,
   InputWrapper,
-  SatisfiedRequired
+  SatisfiedRequired,
+  WrapperCloseButton
 } from './style';
 import { commonValidations, validationsFullName } from '@/utils/validation';
 import PropTypes from 'prop-types';
@@ -84,6 +85,10 @@ const InputText = props => {
     trigger(item.name);
   };
 
+  const onClose = () => {
+    setValue(item.name, '');
+  };
+
   return (
     <div>
       {item.specialLabel && <SpecialLabel>{item.specialLabel}</SpecialLabel>}
@@ -120,6 +125,21 @@ const InputText = props => {
                 onChange={e => onChange(e)}
                 capitalize={item?.capitalize}
               />
+
+              {item?.icon_close &&
+                watch(item.name) != '' &&
+                !getDisabled(field.value) && (
+                  <WrapperCloseButton>
+                    <div className="button-close" onClick={onClose}>
+                      <img
+                        src="/icons/24/x-button.svg"
+                        alt="close"
+                        width={24}
+                        height={24}
+                      />
+                    </div>
+                  </WrapperCloseButton>
+                )}
             </StyledInput>
 
             {!watch(item.name) && item.satisfiedRequired && (
