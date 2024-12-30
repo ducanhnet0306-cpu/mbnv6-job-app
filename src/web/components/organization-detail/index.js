@@ -145,7 +145,10 @@ const OrganizationDetail = ({
 
           <WrapperTopLogo>
             <div className="content-top">
-              <OrganizationLogo src={data.logo || defaultLogo} />
+              <OrganizationLogo
+                src={data.logo || defaultLogo}
+                alt="logo-organization"
+              />
               <h1 className="top-right">{data.name}</h1>
             </div>
           </WrapperTopLogo>
