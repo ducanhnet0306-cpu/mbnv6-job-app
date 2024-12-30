@@ -57,7 +57,7 @@ export const ModalHeader = props => {
           </div>
         )}
 
-        <div>{isAll && <CloseButton onClick={onClose} />}</div>
+        <>{isAll ? <CloseButton onClick={onClose} /> : <FakeIcon />}</>
       </TitleWrapper>
     </>
   );
