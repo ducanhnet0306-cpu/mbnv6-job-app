@@ -15,7 +15,6 @@ import {
   Salary,
   TitleUrgent
 } from './style';
-import Image from 'next/image';
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
