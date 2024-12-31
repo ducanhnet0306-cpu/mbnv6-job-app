@@ -10,6 +10,7 @@ export const DetailWrapper = styled.div`
   position: sticky;
   top: 12px;
   height: fit-content;
+  min-height: 300px;
 `;
 
 export const ContactBlock = styled.div`
@@ -615,6 +616,6 @@ export const Loading = styled.div`
   position: absolute;
   top: 0;
   z-index: 10;
-  opacity: 0.3;
-  background-color: #000;
+  opacity: 0.2;
+  background-color: #00000024;
 `;

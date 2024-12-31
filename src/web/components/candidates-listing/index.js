@@ -149,10 +149,11 @@ const CandidatesListing = props => {
 
   useEffect(() => {
     if (!isMobile) {
-      if (jobSeekers && jobSeekers.items.length > 0) {
-        setSelectedUserId(jobSeekers.items[0].user_id);
-      } else {
-        if (jobSeekers?.similars?.length > 0) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      if (!hash.user_id) {
+        if (jobSeekers?.items?.length > 0) {
+          setSelectedUserId(jobSeekers.items[0].user_id);
+        } else if (jobSeekers?.similars?.length > 0) {
           setSelectedUserId(jobSeekers.similars[0].user_id);
         }
       }
@@ -353,7 +354,7 @@ const CandidatesListing = props => {
     const userId = item?.user_id;
     setSelectedUserId(userId);
 
-    if (!userId) {
+    if (!userId || userId !== selectedUserId) {
       const data = queryString.parse(location.hash, { parseNumbers: true });
       if (data.user_id) {
         delete data.user_id;
