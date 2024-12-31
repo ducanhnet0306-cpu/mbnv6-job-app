@@ -13,6 +13,8 @@ import { toast } from 'react-toastify';
 const PAGE_LIMIT = 10;
 const defaultPage = 1;
 
+let isUnmounted = false;
+
 const Candidates = ({ citiesConfig }) => {
   const router = useRouter();
 
@@ -42,6 +44,14 @@ const Candidates = ({ citiesConfig }) => {
   const [loading, setLoading] = useState(false);
 
   //** Effects */
+  useEffect(() => {
+    isUnmounted = false;
+
+    return () => {
+      isUnmounted = true;
+    };
+  }, []);
+
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
@@ -150,6 +160,8 @@ const Candidates = ({ citiesConfig }) => {
 
     let convertParams = resetQuery(query);
     const resp = await jobServices.getAppliedCandidates(convertParams);
+
+    if (isUnmounted) return;
 
     if (resp.success) {
       setListRecruiter(resp.data.items);
