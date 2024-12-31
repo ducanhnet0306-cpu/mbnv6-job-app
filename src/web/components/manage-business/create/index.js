@@ -381,6 +381,9 @@ const InfoBusiness = ({
 
     const resp = await orgServices.createOrganization(data);
     if (resp.success) {
+      if (isSaveStore) {
+        handleRemoveCache();
+      }
       if (isEdit) {
         toast.success(resp.data.message);
       }
