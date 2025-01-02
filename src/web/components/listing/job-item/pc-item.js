@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { FavoriteClassifiedIcon } from '@/components/common';
 import styled from 'styled-components';
 import { isPostingUrgent } from '@/utils/common';
-import Image from 'next/image';
 import { device } from '@/styles/break-points';
 
 const JobItemWrapper = styled.div`
@@ -225,17 +224,14 @@ const QuickViewWrapper = styled.div`
   }
 `;
 
-const CompanyLogo = styled.div`
-  position: relative;
+const CompanyLogo = styled.img`
   width: 88px;
   height: 88px;
   flex: none;
 
-  > img {
-    border: 1px solid ${props => (props.isUrgent ? '#8eeabe' : '#ECEDEF')};
-    padding: 4px;
-    border-radius: 4px;
-  }
+  border: 1px solid ${props => (props.isUrgent ? '#8eeabe' : '#ECEDEF')};
+  padding: 4px;
+  border-radius: 4px;
 
   ${device.down.md`
     width: 64px;
@@ -303,24 +299,17 @@ export const JobItemPC = ({
         {isUrgent && (
           <JobItemUrgentBadge>
             <span>Tuyển gấp</span>
-            <Image
-              src="/icons/urgent-job-v2.svg"
-              width={14}
-              height={16}
-              alt=""
-            />
+            <img src="/icons/urgent-job-v2.svg" width={14} height={16} alt="" />
           </JobItemUrgentBadge>
         )}
 
         <JobCompany isUrgent={isUrgent}>
-          <CompanyLogo isUrgent={isUrgent}>
-            <Image
-              src={item.company_image || defaultLogo}
-              alt="Company avatar"
-              layout="fill"
-              className="logo"
-            />
-          </CompanyLogo>
+          <CompanyLogo
+            isUrgent={isUrgent}
+            src={item.company_image || defaultLogo}
+            alt="Company avatar"
+            className="logo"
+          />
 
           <TitleWrapper>
             <Title>
@@ -354,7 +343,7 @@ export const JobItemPC = ({
 
                 <JobItemExtra>
                   <ExtraItem>
-                    <Image
+                    <img
                       src="/icons/16/location-black.svg"
                       width={16}
                       height={16}
@@ -365,7 +354,7 @@ export const JobItemPC = ({
                     </div>
                   </ExtraItem>
                   <ExtraItem>
-                    <Image
+                    <img
                       src="/icons/16/clock-black.svg"
                       width={16}
                       height={16}
@@ -426,7 +415,7 @@ export const JobItemPC = ({
 
             <JobItemExtra>
               <ExtraItem>
-                <Image
+                <img
                   src="/icons/16/location-black.svg"
                   width={16}
                   height={16}
@@ -437,7 +426,7 @@ export const JobItemPC = ({
                 </div>
               </ExtraItem>
               <ExtraItem>
-                <Image
+                <img
                   src="/icons/16/clock-black.svg"
                   width={16}
                   height={16}

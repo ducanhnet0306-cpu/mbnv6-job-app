@@ -38,15 +38,26 @@ const BackButton = styled.button`
   height: 24px;
 `;
 
+const FakeIcon = styled.div`
+  width: 24px;
+  height: 24px;
+`;
+
 export const ModalHeader = props => {
   const { label, onClose, isAll } = props;
   return (
     <>
       <TitleWrapper>
-        <div>{!isAll && <BackButton onClick={onClose} />}</div>
-        {label ? <div className="label">{label}</div> : <Logo />}
+        {isAll ? <FakeIcon /> : <BackButton onClick={onClose} />}
+        {label ? (
+          <div className="label">{label}</div>
+        ) : (
+          <div>
+            <Logo />
+          </div>
+        )}
 
-        <div>{isAll && <CloseButton onClick={onClose} />}</div>
+        <>{isAll ? <CloseButton onClick={onClose} /> : <FakeIcon />}</>
       </TitleWrapper>
     </>
   );

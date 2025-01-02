@@ -137,7 +137,7 @@ export const JobTitleWrapper = styled.div`
   `}
 `;
 
-export const RecruiterName = styled.div`
+export const OrgLogo = styled.div`
   position: relative;
   width: 88px;
   height: 88px;
@@ -152,6 +152,8 @@ export const RecruiterName = styled.div`
     border: 1px solid ${props => (props.isUrgent ? '#8eeabe' : '#ECEDEF')};
     padding: 4px;
     border-radius: 4px;
+    width: 100%;
+    height: 100%;
 
     ${device.down.md`
       padding: 2px;

@@ -1,5 +1,4 @@
 import { device } from '@/styles/break-points';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import styled from 'styled-components';
@@ -187,17 +186,14 @@ const ShrinkTitle = styled.div`
   width: 100%;
 `;
 
-const Company = styled.div`
-  position: relative;
+const Company = styled.img`
   width: 88px;
   height: 88px;
   flex: none;
 
-  img {
-    border: solid 1px #ecedef;
-    padding: 4px;
-    border-radius: 4px;
-  }
+  border: solid 1px #ecedef;
+  padding: 4px;
+  border-radius: 4px;
 
   ${device.down.md`
     width: 64px;
@@ -333,19 +329,16 @@ export const ShrinkSpecialJobItem = ({
   return (
     <ShrinkItemWrapper className={getWrapperClasses()}>
       <SpecialBadge>
-        <Image src="/icons/special-job.svg" width={16} height={16} alt="" />
+        <img src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
 
       <ShrinkDescriptionWrapper>
         <ShrinkDescription>
-          <Company>
-            <Image
-              src={item.company_image || defaultLogo}
-              alt="Company avatar"
-              layout="fill"
-            />
-          </Company>
+          <Company
+            src={item.company_image || defaultLogo}
+            alt="Company avatar"
+          />
 
           <ShrinkMainContent>
             <ShrinkTitleWrapper>
@@ -370,7 +363,7 @@ export const ShrinkSpecialJobItem = ({
         </ShrinkSalary>
         <ShrinkLocationAndTimeWrapper>
           <ShrinkLocationAndTime>
-            <Image
+            <img
               src="/icons/16/location-black.svg"
               width={16}
               height={16}
@@ -382,7 +375,7 @@ export const ShrinkSpecialJobItem = ({
           </ShrinkLocationAndTime>
 
           <LocationAndTimeItem>
-            <Image
+            <img
               src="/icons/16/clock-black.svg"
               width={16}
               height={16}
@@ -456,17 +449,11 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
   return (
     <ItemWrapper className={getWrapperClasses()}>
       <SpecialBadge>
-        <Image src="/icons/special-job.svg" width={16} height={16} alt="" />
+        <img src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
       <Description>
-        <Company>
-          <Image
-            src={item.company_image || defaultLogo}
-            alt="Company avatar"
-            layout="fill"
-          />
-        </Company>
+        <Company src={item.company_image || defaultLogo} alt="Company avatar" />
 
         <Info>
           <TitleWrapper>
@@ -494,7 +481,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             <Salary onClick={() => onClick(item)}>{item.price_display}</Salary>
             <LocationAndTimeWrapper>
               <LocationAndTimeItem>
-                <Image
+                <img
                   src="/icons/16/location-black.svg"
                   width={16}
                   height={16}
@@ -506,7 +493,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
               </LocationAndTimeItem>
 
               <LocationAndTimeItem>
-                <Image
+                <img
                   src="/icons/16/clock-black.svg"
                   width={16}
                   height={16}
