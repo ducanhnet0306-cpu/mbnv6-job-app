@@ -66,8 +66,14 @@ const OrganizationDetail = ({
 
   //-------------------------Effects-----------------------------
   useEffect(() => {
-    if (data.site_url && !data.site_url.startsWith('https://')) {
-      setNewSiteUrl('https://' + data.site_url);
+    const trimUrl = data.site_url?.trim();
+
+    if (trimUrl) {
+      if (!trimUrl.startsWith('https://') && !trimUrl.startsWith('http://')) {
+        setNewSiteUrl('https://' + trimUrl);
+      } else {
+        setNewSiteUrl(trimUrl);
+      }
     }
   }, []);
   //-------------------------Functions-----------------------------
