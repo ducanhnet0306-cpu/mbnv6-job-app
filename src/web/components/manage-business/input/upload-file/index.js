@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import UploadContainer from './upload-container';
 import UploadFiles from './files';
 import { uploadService } from '@/services';
+import { toast } from 'react-toastify';
 
 const UploadFile = props => {
   const {
@@ -16,25 +17,41 @@ const UploadFile = props => {
     register,
     files,
     setFiles,
-    setLoading
+    setLoading,
+    isEdit,
+    handleDeleteMediaOrgs
   } = props;
 
   const [deletedFiles, setDeletedFiles] = useState([]);
 
-  const handleRemoveFile = file => {
+  const handleRemoveFile = async file => {
     const values = watch(item.name);
-
-    const fileDeletedClient = files.filter(f => f.id != file.id);
-    // Check nếu file tồn tại trong attachments api trả về thì sẽ không xóa liền
-    // Ngược lại sẽ xóa ngay lập tức
-    const newFile = values.length > 0 && values.find(a => a.id == file.id);
-
-    if (newFile) {
-      onSetFileDeleted(file);
+    // Xóa file: trường hợp tạo mới
+    if (!isEdit) {
+      const params = { id: file.id };
+      const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
+        params,
+        false
+      );
+      if (imageDeleted) {
+        const fileTemp = files.filter(f => f.id != file.id);
+        setFiles(fileTemp);
+      } else {
+        messageDelete && toast.error(messageDelete);
+      }
     } else {
-      deleteMediasById(file.id);
+      const fileDeletedClient = files.filter(f => f.id != file.id);
+      // Check nếu file tồn tại trong attachments api trả về thì sẽ không xóa liền
+      // Ngược lại sẽ xóa ngay lập tức
+      const newFile = values.length > 0 && values.find(a => a.id == file.id);
+
+      if (newFile) {
+        onSetFileDeleted(file);
+      } else {
+        deleteMediasById(file.id);
+      }
+      setFiles(fileDeletedClient);
     }
-    setFiles(fileDeletedClient);
   };
 
   const deleteMediasById = async id => {
