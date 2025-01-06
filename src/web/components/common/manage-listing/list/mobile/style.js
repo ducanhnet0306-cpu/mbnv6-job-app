@@ -63,6 +63,8 @@ const ClassifiedFromMBNWrapper = styled.div`
     text-decoration: underline;
     text-underline-offset: 3px;
     color: var(--default);
+    z-index: 5;
+    width: fit-content;
   }
 `;
 
