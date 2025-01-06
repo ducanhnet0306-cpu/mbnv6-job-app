@@ -150,10 +150,9 @@ const UploadFiles = ({
                   </Spinner>
                 ) : (
                   <FileItemWrapper>
-                    <a href={file.url || '#'} target="_blank" className="name">
-                      {file.title}
+                    <a href={file.url || '#'} target="_blank">
+                      <span className="name"> {file.title}</span>
                     </a>
-
                     {isCanUpload() && (
                       <Image
                         src="/icons/20/close-icon.svg"

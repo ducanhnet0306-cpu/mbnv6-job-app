@@ -40,20 +40,24 @@ export const UploadFilesContainer = styled.div`
 `;
 
 export const FileItemWrapper = styled.div`
-  position: relative;
-  display: flex;
-  gap: 8px;
-  align-items: center;
+  width: 100%;
+  align-items: start;
   border: 1px solid var(--default);
   border-radius: 4px;
-  justify-content: space-between;
   height: 32px;
-  width: 100%;
-  padding: 5.5px 12px;
+  align-items: center;
+  position: relative;
   a {
+    height: 100%;
     cursor: pointer;
-    &.name {
-      width: calc(100% - 20px);
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    position: relative;
+    padding-left: 12px;
+    .name {
+      width: calc(100% - 38px);
       font-size: 14px;
       font-weight: 700;
       line-height: 21px;
@@ -61,12 +65,16 @@ export const FileItemWrapper = styled.div`
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      padding: 5px 0;
     }
   }
-
   img {
     cursor: pointer;
     height: 100%;
+    right: 0px;
+    top: 0px;
+    position: absolute;
+    margin-right: 11px;
   }
 `;
 
