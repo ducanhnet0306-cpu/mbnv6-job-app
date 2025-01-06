@@ -19,10 +19,7 @@ import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
 import { getCandidateGA } from '@/utils/ga';
-import {
-  getCoverBackgroundColor,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { getCoverBackgroundColor } from '@/utils/common';
 import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 
 const ModalDetail = ({
@@ -205,6 +202,39 @@ const ModalDetail = ({
     </>
   );
 
+  const renderBody = () => {
+    if (loading) {
+      return (
+        <Loading>
+          <div className="block-spinner" />
+        </Loading>
+      );
+    }
+
+    if (!detail || Object.keys(detail).length === 0) {
+      return null;
+    }
+
+    return (
+      <CandidateContent>
+        <LeftColumn
+          detail={detail}
+          totalView={totalView}
+          bgColor={getCoverBackgroundColor(detail.user_id)}
+          citiesConfig={citiesConfig}
+          renderButton={renderButton}
+          pinnedRef={pinnedRef}
+        />
+
+        <RightColumn
+          detail={detail}
+          citiesConfig={citiesConfig}
+          jobConfig={jobConfig}
+        />
+      </CandidateContent>
+    );
+  };
+
   return (
     <>
       <Popup
@@ -216,32 +246,7 @@ const ModalDetail = ({
         headerConfig={{ title: 'Hồ sơ ứng viên' }}
         footer={detail.is_paid && renderFooter()}
         onScrollBody={onScroll}
-        body={
-          <>
-            {loading ? (
-              <Loading>
-                <div className="block-spinner" />
-              </Loading>
-            ) : (
-              <CandidateContent>
-                <LeftColumn
-                  detail={detail}
-                  totalView={totalView}
-                  bgColor={getCoverBackgroundColor(detail.user_id)}
-                  citiesConfig={citiesConfig}
-                  renderButton={renderButton}
-                  pinnedRef={pinnedRef}
-                />
-
-                <RightColumn
-                  detail={detail}
-                  citiesConfig={citiesConfig}
-                  jobConfig={jobConfig}
-                />
-              </CandidateContent>
-            )}
-          </>
-        }
+        body={renderBody()}
       />
 
       {openBuyView && (

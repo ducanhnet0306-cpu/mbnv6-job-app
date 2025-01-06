@@ -22,12 +22,10 @@ import {
   copyToClipboard,
   getCandidateCoverLetter,
   getCandidateStatus,
-  getCoverBackgroundColor,
-  toastUnimplementFeature
+  getCoverBackgroundColor
 } from '@/utils/common';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
-import { FavoriteCandidateIcon } from '@/components/common';
 import { getCandidateGA } from '@/utils/ga';
 import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 import { UpdatedAndLocation } from '../listing/style';
@@ -64,6 +62,7 @@ const SidebarDetail = ({
     if (resp.success) {
       setDetail(resp.data);
     } else {
+      setDetail({});
       toast.error(resp.error.message);
     }
 
@@ -128,66 +127,13 @@ const SidebarDetail = ({
     toast.info(toastMsg);
   };
 
-  const trackingChatCandidate = () => {
-    dataLayer.push({
-      event: 'click_chat_candidate',
-      ...getCandidateGA(detail, citiesConfig)
-    });
-  };
-
   const handleOpenNotEnoughView = () => {
     setIsNotEnoughView(false);
     setOpenBuyView(true);
   };
 
-  const openChat = () => {
-    window.open(
-      Resources.pages.chat({
-        user_id: detail.user_id,
-        classified_id: 0
-      })
-    );
-  };
-
-  const onChat = () => {
-    trackingChatCandidate();
-    openChat();
-  };
-
   const renderButton = () => (
     <>
-      {/* {detail.is_paid ? (
-        <>
-          <Button variant={ButtonVariant.solidBlue} onClick={onChat}>
-            <img
-              alt=""
-              src="/icons/candidate-message.svg"
-              width={20}
-              height={20}
-            />
-            <span>Nhắn tin</span>
-          </Button>
-        </>
-      ) : (
-        <Button
-          variant={ButtonVariant.solidBlue}
-          onClick={onUnlockCandidate}
-          disabled={loading || unlocking}
-        >
-          <img alt="" src="/icons/locked-white.svg" width={20} height={20} />
-          <span>Mở khóa thông tin liên hệ</span>
-        </Button>
-      )} */}
-
-      {/* <button className="favorite">
-        <FavoriteCandidateIcon
-          notLikeIcon="/icons/favorite-blue.svg"
-          width={28}
-          height={28}
-          id={detail.user_id}
-        />
-      </button> */}
-
       <Button
         variant={ButtonVariant.solidBlue}
         onClick={onUnlockCandidate}
@@ -199,17 +145,25 @@ const SidebarDetail = ({
     </>
   );
 
+  if (loading) {
+    return (
+      <DetailWrapper>
+        <Loading>
+          <div className="block-spinner" />
+        </Loading>
+      </DetailWrapper>
+    );
+  }
+
+  if (!detail || Object.keys(detail).length === 0) {
+    return null;
+  }
+
   const candidateStatus = getCandidateStatus(detail.is_ready);
 
   return (
     <>
       <DetailWrapper>
-        {loading && (
-          <Loading>
-            <div className="block-spinner" />
-          </Loading>
-        )}
-
         <ContactBlock>
           <ContactContent>
             <div className="avatar">

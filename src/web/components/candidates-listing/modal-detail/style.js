@@ -1,13 +1,11 @@
 import styled, { css } from 'styled-components';
-import { Resources } from '@/resources';
 import {
   copyToClipboard,
   formatDate,
   getCandidateCoverLetter,
   getCandidateStatus,
   numberWithDots,
-  readSalary,
-  toVnDate
+  readSalary
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
@@ -154,66 +152,6 @@ const JobStatus = styled.div`
   `}
 `;
 
-const GoodCandidate = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/jobseeker-good-profile.svg') center no-repeat;
-  }
-
-  .name {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-
-    color: var(--default);
-  }
-
-  ${device.down.lg`
-    height: 22px;
-    .name {
-      line-height: 18px;
-    }
-  `}
-`;
-
-const DateWrapper = styled.div`
-  display: flex;
-  gap: 32px;
-`;
-
-const DateItem = styled.div`
-  display: flex;
-  gap: 4px;
-  align-items: center;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-  }
-
-  .title {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 20px;
-    color: var(--gray70);
-  }
-
-  &.updated .icon {
-    background: url('/icons/clock-fill.svg') center no-repeat;
-  }
-
-  &.view .icon {
-    background: url('/icons/eye-fill.svg') center no-repeat;
-  }
-`;
-
 const ContactWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -340,12 +278,6 @@ const ContactInput = styled.div`
       }
     }
   }
-`;
-
-const InputDivider = styled.div`
-  width: 100%;
-  height: 1px;
-  background-color: #ecedef;
 `;
 
 export const CallButton = styled.button`
@@ -526,7 +458,9 @@ export const LeftColumn = ({
           {!detail.is_paid && (
             <>
               {totalView > 0 && (
-                <TotalView>* Bạn có {totalView} lượt xem hồ sơ</TotalView>
+                <TotalView>
+                  * Bạn có {numberWithDots(totalView)} lượt xem hồ sơ
+                </TotalView>
               )}
             </>
           )}

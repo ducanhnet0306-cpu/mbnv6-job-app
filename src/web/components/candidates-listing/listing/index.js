@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from 'react';
 import {
   CandidateItem,
   CandidateList,
   CandidateListWrapper,
   CandidateListingWrapper,
-  ListingCandidateImage,
   SimilarTitle,
   StyledCandidateListing
 } from './style';
@@ -51,19 +49,14 @@ const CandidateListing = ({
     }
   } = useAppContext();
 
-  const [isOpenDetail, setIsOpenDetail] = useState(false);
-
-  useEffect(() => {
-    const open = selectedUserId > 0;
-    setIsOpenDetail(open);
-  }, [selectedUserId]);
+  const isOpenDetail = selectedUserId > 0;
 
   const onCloseDetail = () => {
     onToggleOpenDetail(null);
   };
 
   const nextTotal = total - items?.length;
-  const isEmpty = items !== null && items.length === 0;
+  const isEmpty = !items || items.length === 0;
 
   if (loading) {
     return (
@@ -77,7 +70,7 @@ const CandidateListing = ({
     <div>
       {isEmpty && <CandidateNote status="empty" />}
 
-      {isEmpty && !loading && similar?.length > 0 && (
+      {isEmpty && similar?.length > 0 && (
         <SimilarTitle>
           Gợi ý ứng viên có cùng ngành nghề tại{' '}
           {citiesConfig[params.city_id].name}
@@ -87,7 +80,7 @@ const CandidateListing = ({
       <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         <StyledCandidateListing>
           <CandidateListWrapper>
-            {!isEmpty && !loading && (
+            {!isEmpty && (
               <>
                 <CandidateList>
                   {items?.map(item => (
@@ -134,12 +127,6 @@ const CandidateListing = ({
               onReload={onPaymentSuccess}
               isMobile={isMobile}
             />
-          )}
-
-          {!isMobile && !isOpenDetail && !isEmpty && (
-            <ListingCandidateImage>
-              <img src="/images/listing-candidates.png" alt="" />
-            </ListingCandidateImage>
           )}
         </StyledCandidateListing>
       </CandidateListingWrapper>
