@@ -80,23 +80,6 @@ const UploadFiles = ({
     setLoading(true);
   };
 
-  /**
-   * Điều kiện hiển thị button Tải lên
-   *  + số file hiện tại phải < 5
-   *  + trạng thái của giấy phép phải khác Đang chờ duyệ   t và Đã được duyệt (license_status != 1 và 2)
-   */
-  const isCanUpload = () => {
-    // if (
-    //   orgData.license_status != Constant.verify_status_ids.waiting_approved &&
-    //   orgData.license_status != Constant.verify_status_ids.approved
-    // ) {
-    //   return true;
-    // } else {
-    //   return false;
-    // }
-    return true;
-  };
-
   useEffect(() => {
     setLoading(checkStatusFiles(files));
   }, [files]);
@@ -153,21 +136,19 @@ const UploadFiles = ({
                     <a href={file.url || '#'} target="_blank">
                       <span className="name"> {file.title}</span>
                     </a>
-                    {isCanUpload() && (
-                      <Image
-                        src="/icons/20/close-icon.svg"
-                        alt="remove"
-                        width={20}
-                        height={20}
-                        onClick={() => removeFile(file)}
-                      />
-                    )}
+                    <Image
+                      src="/icons/20/close-icon.svg"
+                      alt="remove"
+                      width={20}
+                      height={20}
+                      onClick={() => removeFile(file)}
+                    />
                   </FileItemWrapper>
                 )}
               </Fragment>
             ))}
 
-          {files.length < 5 && isCanUpload() && (
+          {files.length < 5 && (
             <UploadStyledButton
               variant={ButtonVariant.default}
               onClick={handleOpenUpload}
