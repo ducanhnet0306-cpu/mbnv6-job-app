@@ -152,6 +152,18 @@ const InfoBusiness = ({
   const [imageSrc, setImageSrc] = useState(watch(inputs.logo) ?? '');
 
   useEffect(() => {
+    const values = getValues();
+    if (!isEdit && !isOnboardScreen && hadValue(values)) {
+      const tid = setTimeout(() => {
+        storage.setCache(Constant.storageKey.manage_business, {
+          manage_business: values
+        });
+      }, 1000);
+      return () => clearTimeout(tid);
+    }
+  }, [getValues(), isOnboardScreen, isEdit]);
+
+  useEffect(() => {
     // Kểm tra local store
     if (isSaveStore) {
       const values = { ...storageOrg.manage_business };
@@ -216,13 +228,10 @@ const InfoBusiness = ({
   // Lưu data ở local store
   const onSaveStore = () => {
     const values = getValues();
-
-    if (!isEdit && !isOnboardScreen) {
-      if (hadValue(values)) {
-        storage.setCache(Constant.storageKey.manage_business, {
-          manage_business: values
-        });
-      }
+    if (!isEdit && !isOnboardScreen && hadValue(values) && !storageOrgValues) {
+      storage.setCache(Constant.storageKey.manage_business, {
+        manage_business: values
+      });
     }
   };
 
