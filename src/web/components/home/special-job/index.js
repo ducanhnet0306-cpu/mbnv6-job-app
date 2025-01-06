@@ -16,7 +16,6 @@ import PaginationDot from '@/components/common/pagination-dot';
 
 const limitMobile = 3;
 const limitPC = 6;
-const maxPage = 8;
 
 const SpecialJob = ({
   items = [],
@@ -32,6 +31,10 @@ const SpecialJob = ({
     }
   } = useAppContext();
 
+  /** page: dùng để tạo id cho tin nổi bật. Không dùng trực tiếp item.id vì có thể xảy ra trùng key do cơ chế
+   * xoay vòng của tin nổi bật gây ra trùng id.
+   */
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [specialJobItems, setSpecialJobItems] = useState(() => {
     if (items?.length > 0) {
@@ -46,6 +49,8 @@ const SpecialJob = ({
 
   const onPageChange = async (offset, limit) => {
     setLoading(true);
+
+    setPage(offset / limit + 1);
 
     const resp = await classifiedServices.getSpecials({
       offset,
@@ -65,6 +70,8 @@ const SpecialJob = ({
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({ ...data, post_listing });
   };
+
+  const getKey = item => `${page}_${item.id}`;
 
   return (
     <>
@@ -92,7 +99,7 @@ const SpecialJob = ({
                 <SpecialJobList>
                   {specialJobItems.map(item => (
                     <SpecialJobItem
-                      key={item.id}
+                      key={getKey(item)}
                       item={item}
                       onTrackingGA={onTrackingGA}
                       jobConfig={jobConfig}
