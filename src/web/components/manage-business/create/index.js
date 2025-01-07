@@ -111,7 +111,13 @@ const InfoBusiness = ({
     formState: { errors }
   } = useForm({
     mode: 'onBlur',
-    defaultValues: Object.entries(data)?.length > 0 ? data?.org : initialValues
+    defaultValues:
+      Object.entries(data)?.length > 0
+        ? {
+            ...data?.org,
+            [inputs.org_email]: data?.[inputs.org_email]?.value || ''
+          }
+        : initialValues
   });
   const router = useRouter();
 
@@ -554,7 +560,7 @@ const InfoBusiness = ({
 
   const checkEmailForEdit = async () => {
     const currentEmail = watch(inputs.org_email)?.toLowerCase();
-    const orgEmailData = data?.org?.[inputs.org_email]?.toLowerCase() || '';
+    const orgEmailData = data?.[inputs.org_email]?.value?.toLowerCase() || '';
     if (orgEmailData && currentEmail !== orgEmailData) {
       const validMail = await checkEmail(inputs.org_email, currentEmail);
       // Kiểm tra org_email
