@@ -81,7 +81,7 @@ export const CaptionError = styled.div`
   .left-content {
     display: flex;
     flex-direction: row;
-    gap: 4px;
+    gap: 8px;
     .icon {
       width: 24px;
       height: 24px;
