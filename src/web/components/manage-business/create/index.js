@@ -94,7 +94,8 @@ const InfoBusiness = ({
 
   step,
   setStep,
-  setStepWrapper
+  setStepWrapper,
+  handleUnlinkOrg
 }) => {
   const {
     handleSubmit,
@@ -193,10 +194,10 @@ const InfoBusiness = ({
 
   /**
    * Chỉnh sửa thông tin doanh nghiệp đã có sẵn
-   * Nếu org_level > 2
+   * Nếu has_unlink
    */
   const isEditOrgExist = useMemo(() => {
-    return data?.org_level >= 2 ? true : false;
+    return data?.has_unlink;
   }, [data]);
 
   useEffect(() => {
@@ -387,6 +388,13 @@ const InfoBusiness = ({
         return;
       }
     }
+    // Tạo mới DN đã có sẵn org_selected: true
+    if (!isEdit && Object.entries(orgData).length > 0 && isOrgByTaxCode) {
+      data = {
+        ...data,
+        org_selected: true
+      };
+    }
 
     const resp = await orgServices.createOrganization(data);
     if (resp.success) {
@@ -533,16 +541,7 @@ const InfoBusiness = ({
   // Xác nhận hủy liên hết
   const onConfirmUnlinkOrg = async () => {
     setIsUnlinkOrg(false);
-
-    // const resp = await orgServices.getOrganization();
-    // if (resp.success) {
-    //   toast.success(resp?.data?.message);
-    //   setIsOnboardScreen(true);
-    //   setStep(StepsType.INFO);
-    //   setStepWrapper(STEP_BUSINESS.INFO);
-    // } else {
-    //   toast.error(resp?.error?.message);
-    // }
+    handleUnlinkOrg();
   };
 
   // Đóng xác nhận hủy liên kết

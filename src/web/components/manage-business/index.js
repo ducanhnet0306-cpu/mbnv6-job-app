@@ -6,9 +6,10 @@ import { useAppContext } from '@/context';
 import Meta from '../common/seo/meta';
 import VerifyOrg from './verify-org';
 import InfoBusiness from './create';
-import { orgServices } from '@/services';
+import { orgServices, recruiterServices } from '@/services';
 import { StepsType } from './input/data';
 import { storage } from '@/browser/storage';
+import { toast } from 'react-toastify';
 
 export const STEP_BUSINESS = {
   /**
@@ -96,6 +97,19 @@ const ManageInfoBusiness = props => {
     }
   };
 
+  // Hủy xác minh  doanh nghiệp
+  const handleUnlinkOrg = async () => {
+    const resp = await recruiterServices.unlinkOrganization();
+    if (resp.success) {
+      toast.success(resp?.data?.message);
+      setIsOnboardScreen(true);
+      setStep(StepsType.INFO);
+      setStepWrapper(STEP_BUSINESS.INFO);
+    } else {
+      toast.error(resp?.error?.message);
+    }
+  };
+
   const renderContent = () => {
     return (
       <>
@@ -119,6 +133,7 @@ const ManageInfoBusiness = props => {
                 setIsOnboardScreen={setIsOnboardScreen}
                 step={step}
                 setStep={setStep}
+                handleUnlinkOrg={handleUnlinkOrg}
               />
             ),
             [STEP_BUSINESS.VERIFY]: (

@@ -20,5 +20,7 @@ export const recruiterServices = {
     privateApi(`/identity/v1/recruiters/email-verify/login`, method.post, p),
   //Xác minh doanh nghiệp
   postAuditData: p =>
-    privateApi(`/job/v1/recruiters/audit-data`, method.post, p)
+    privateApi(`/job/v1/recruiters/audit-data`, method.post, p),
+  unlinkOrganization: () =>
+    privateApi('/job/v1/recruiters/org-unlink', method.put)
 };
