@@ -396,7 +396,7 @@ const InfoBusiness = ({
       };
     }
 
-    const resp = await orgServices.createOrganization(data);
+    const resp = await recruiterServices.createOrganization(data);
     if (resp.success) {
       if (isSaveStore) {
         handleRemoveCache();
@@ -524,8 +524,7 @@ const InfoBusiness = ({
   const checkEmail = async (filed, data) => {
     let valid = false;
     const resp = await recruiterServices.emailValid({
-      email: data,
-      is_org_email: false
+      email: data
     });
 
     if (resp.success && resp.data.code == 'success') {
