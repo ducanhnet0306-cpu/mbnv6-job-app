@@ -22,5 +22,7 @@ export const recruiterServices = {
   postAuditData: p =>
     privateApi(`/job/v1/recruiters/audit-data`, method.post, p),
   unlinkOrganization: () =>
-    privateApi('/job/v1/recruiters/org-unlink', method.put)
+    privateApi('/job/v1/recruiters/org-unlink', method.put),
+  restoreOrganization: p =>
+    privateApi(`/job/v1/recruiters/org-restore`, method.put, p)
 };

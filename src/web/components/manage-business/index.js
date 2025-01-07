@@ -110,6 +110,18 @@ const ManageInfoBusiness = props => {
     }
   };
 
+  // Khôi phục thông tin doanh nghiệp
+  const handleRestoreOrg = async () => {
+    const resp = await recruiterServices.restoreOrganization();
+
+    if (resp.success) {
+      toast.success(resp?.data?.message);
+      getInfoOrganization();
+    } else {
+      toast.error(resp?.error?.message);
+    }
+  };
+
   const renderContent = () => {
     return (
       <>
@@ -143,6 +155,8 @@ const ManageInfoBusiness = props => {
                 topTitle={topTitle}
                 jobConfig={jobConfig}
                 getInfoOrganization={getInfoOrganization}
+                handleUnlinkOrg={handleUnlinkOrg}
+                handleRestoreOrg={handleRestoreOrg}
               />
             )
           }[stepWrapper]

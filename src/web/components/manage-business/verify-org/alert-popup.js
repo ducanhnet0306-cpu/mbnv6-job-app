@@ -30,6 +30,18 @@ const AlertPopupTitle = styled.div`
     font-weight: 700;
     line-height: 22.5px;
   }
+
+  .revert {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #084ab9;
+    cursor: pointer;
+  }
 `;
 
 const AlertPopupContent = styled.div`
@@ -38,6 +50,8 @@ const AlertPopupContent = styled.div`
 `;
 
 const AlertPopup = ({
+  data,
+  setOpenResetInfoPopup,
   title,
   content,
   icon,
@@ -46,26 +60,38 @@ const AlertPopup = ({
   borderColor
 }) => {
   return (
-    <AlertPopupWrapper bgColor={bgColor} borderColor={borderColor}>
-      <AlertPopupTitleWrapper>
-        <AlertPopupTitle>
-          <Image src={icon} width={24} height={24} alt="" />
-          <span>{title}</span>
-        </AlertPopupTitle>
+    <>
+      {content && (
+        <AlertPopupWrapper bgColor={bgColor} borderColor={borderColor}>
+          <AlertPopupTitleWrapper>
+            <AlertPopupTitle>
+              <Image src={icon} width={24} height={24} alt="" />
+              <span>{title}</span>
+              {data.has_revert && (
+                <span
+                  className="revert"
+                  onClick={() => setOpenResetInfoPopup(true)}
+                >
+                  Khôi phục thông tin cũ
+                </span>
+              )}
+            </AlertPopupTitle>
 
-        <Image
-          src="/icons/24/x-button.svg"
-          width={24}
-          height={24}
-          alt=""
-          onClick={onClose}
-          style={{ cursor: 'pointer' }}
-        />
-      </AlertPopupTitleWrapper>
-      <AlertPopupContent>
-        <div dangerouslySetInnerHTML={{ __html: content }}></div>
-      </AlertPopupContent>
-    </AlertPopupWrapper>
+            <Image
+              src="/icons/24/x-button.svg"
+              width={24}
+              height={24}
+              alt=""
+              onClick={onClose}
+              style={{ cursor: 'pointer' }}
+            />
+          </AlertPopupTitleWrapper>
+          <AlertPopupContent>
+            <div dangerouslySetInnerHTML={{ __html: content }}></div>
+          </AlertPopupContent>
+        </AlertPopupWrapper>
+      )}
+    </>
   );
 };
 

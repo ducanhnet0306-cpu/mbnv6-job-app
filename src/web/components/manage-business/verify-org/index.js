@@ -76,21 +76,21 @@ const maxLevel = 3;
 
 const status = [
   {
-    id: 1,
+    id: 3,
     title: 'Cần xác thực email',
     icon: '/icons/24/alert.svg',
     bgColor: 'none',
     borderColor: '#000000'
   },
   {
-    id: 2,
+    id: 1,
     title: 'Chờ duyệt thông tin',
     icon: '/icons/24/clock-orange.svg',
     bgColor: '#FFF5C7',
     borderColor: 'none'
   },
   {
-    id: 3,
+    id: 4,
     title: 'Có lỗi vi phạm',
     icon: '/icons/24/alert-red-outline.svg',
     bgColor: '#FFE9E9',
@@ -103,7 +103,9 @@ const VerifyOrg = ({
   handleEdit,
   topTitle,
   jobConfig,
-  getInfoOrganization
+  getInfoOrganization,
+  handleUnlinkOrg,
+  handleRestoreOrg
 }) => {
   const {
     state: {
@@ -123,7 +125,7 @@ const VerifyOrg = ({
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
-  const getDataStatusOrg = status.find(e => e.id == 1);
+  const getDataStatusOrg = status.find(e => e.id == data.audit_status);
 
   const emailStatus = Constant.verify_status.find(
     e => e.id == data.org_email_status
@@ -138,7 +140,7 @@ const VerifyOrg = ({
     if (
       data.org_email &&
       data.org_email?.value &&
-      data.org_email_status != Constant.verify_status_ids.approved
+      data.org_email_status != Constant.verify_status_ids.waiting_verify
     ) {
       return true;
     } else {
@@ -157,7 +159,14 @@ const VerifyOrg = ({
     }
   };
 
-  const handleUnlink = () => {};
+  const onEdit = type => {
+    if (data.audit_status == 0) {
+      toast.error('Không thể chỉnh sửa ở trạng thái chờ duyệt');
+      return;
+    }
+
+    handleEdit(type);
+  };
 
   const bodyUnlinkPopup = (
     <BodyWrapper>
@@ -170,8 +179,6 @@ const VerifyOrg = ({
       </p>
     </BodyWrapper>
   );
-
-  const handleResetInfo = () => {};
 
   const bodyResetInfoPopup = (
     <BodyWrapper>
@@ -192,11 +199,13 @@ const VerifyOrg = ({
           <VerifyTitle isHide={true}>{topTitle}</VerifyTitle>
           {openAlertPopup && (
             <AlertPopup
-              title={getDataStatusOrg.title}
-              icon={getDataStatusOrg.icon}
-              bgColor={getDataStatusOrg.bgColor}
-              borderColor={getDataStatusOrg.borderColor}
-              content="Thông tin doanh nghiệp đã được tạo thành công, nhưng bạn còn <b>cần xác thực email</b> để hoàn tất xác minh và hiển thị thông tin này."
+              data={data}
+              setOpenResetInfoPopup={setOpenResetInfoPopup}
+              title={getDataStatusOrg?.title}
+              icon={getDataStatusOrg?.icon}
+              bgColor={getDataStatusOrg?.bgColor}
+              borderColor={getDataStatusOrg?.borderColor}
+              content={data.audit_message}
               onClose={() => setOpenAlertPopup(false)}
             />
           )}
@@ -233,7 +242,7 @@ const VerifyOrg = ({
             <VerifyTitle>Giới thiệu về công ty</VerifyTitle>
 
             <EditWrapper>
-              <span className="edit" onClick={() => handleEdit('info')}>
+              <span className="edit" onClick={() => onEdit('info')}>
                 Chỉnh sửa
               </span>
               <Image
@@ -280,7 +289,7 @@ const VerifyOrg = ({
             <VerifyTitle>Xác minh tài khoản thuộc doanh nghiệp</VerifyTitle>
 
             <EditWrapper>
-              <span className="edit" onClick={() => handleEdit('upload_file')}>
+              <span className="edit" onClick={() => onEdit('upload_file')}>
                 Chỉnh sửa
               </span>
               <Image
@@ -402,7 +411,7 @@ const VerifyOrg = ({
               )}
             </ContentVerifyItem>
 
-            {data.org_level >= minLevel && (
+            {data.has_unlink && (
               <Button
                 style={{
                   width: '160px',
@@ -433,7 +442,7 @@ const VerifyOrg = ({
           title="Xác nhận hủy"
           titleButton="Hủy liên kết"
           onClose={() => setOpenUnlinkPopup(false)}
-          onAction={handleUnlink}
+          onAction={handleUnlinkOrg}
           body={bodyUnlinkPopup}
         />
       )}
@@ -444,7 +453,7 @@ const VerifyOrg = ({
           title="Khôi phục thông tin"
           titleButton="Khôi phục"
           onClose={() => setOpenResetInfoPopup(false)}
-          onAction={handleResetInfo}
+          onAction={handleRestoreOrg}
           body={bodyResetInfoPopup}
         />
       )}
