@@ -51,6 +51,8 @@ const sortAll = 800;
 
 const defaultQuantity = 5;
 
+let isUnmounted = false;
+
 const getPages = page => {
   let arr = [];
   for (let i = 1; i <= page; i++) {
@@ -133,6 +135,14 @@ const CandidatesListing = props => {
   }, []);
 
   useEffect(() => {
+    isUnmounted = false;
+
+    return () => {
+      isUnmounted = true;
+    };
+  }, []);
+
+  useEffect(() => {
     // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
     // check lại phần payment.
     if (authorized && invoiceId) {
@@ -149,10 +159,11 @@ const CandidatesListing = props => {
 
   useEffect(() => {
     if (!isMobile) {
-      if (jobSeekers && jobSeekers.items.length > 0) {
-        setSelectedUserId(jobSeekers.items[0].user_id);
-      } else {
-        if (jobSeekers?.similars?.length > 0) {
+      const hash = queryString.parse(location.hash, { parseNumbers: true });
+      if (!hash.user_id) {
+        if (jobSeekers?.items?.length > 0) {
+          setSelectedUserId(jobSeekers.items[0].user_id);
+        } else if (jobSeekers?.similars?.length > 0) {
           setSelectedUserId(jobSeekers.similars[0].user_id);
         }
       }
@@ -167,6 +178,9 @@ const CandidatesListing = props => {
 
   const getJobSeekers = async (data, fetchWhenMount = false) => {
     const resp = await jobseekerServices.getJobSeekers(data);
+
+    if (isUnmounted) return;
+
     if (resp.success) {
       setJobSeekers(resp.data);
     } else {
@@ -221,6 +235,9 @@ const CandidatesListing = props => {
     };
 
     const resp = await getApiResp(jobseekerServices.getJobSeekers, data);
+
+    if (isUnmounted) return;
+
     if (resp?.items) {
       setJobSeekers({
         total: resp.total,
@@ -258,6 +275,8 @@ const CandidatesListing = props => {
         total = resp.data.total;
       }
     }
+
+    if (isUnmounted) return;
 
     setLoading(false);
 
@@ -308,7 +327,7 @@ const CandidatesListing = props => {
       setOpenBuyView(true);
       setQuantity(defaultQuantity);
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      window.location.href = Resources.mbnPages.login(router.asPath);
     }
   };
 
@@ -317,7 +336,7 @@ const CandidatesListing = props => {
       setOpenBuyView(true);
       setQuantity(item.quantity_from);
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      window.location.href = Resources.mbnPages.login(router.asPath);
     }
   };
 
@@ -353,7 +372,7 @@ const CandidatesListing = props => {
     const userId = item?.user_id;
     setSelectedUserId(userId);
 
-    if (!userId) {
+    if (!userId || userId !== selectedUserId) {
       const data = queryString.parse(location.hash, { parseNumbers: true });
       if (data.user_id) {
         delete data.user_id;

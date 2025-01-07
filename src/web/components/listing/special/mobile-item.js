@@ -326,12 +326,12 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
       </SpecialBadge>
 
       <Description>
-        <Company src={item.company_image || defaultLogo} alt="Company avatar" />
+        <Company src={item.org?.logo || defaultLogo} alt="Company avatar" />
 
         <Info>
           <TitleWrapper>
             <Title onClick={() => onClick(item)}>{item.title}</Title>
-            {item.company_name && <span>{item.company_name}</span>}
+            {item.org?.name && <span>{item.org?.name}</span>}
           </TitleWrapper>
 
           <ExtraWrapper className="pc-only">

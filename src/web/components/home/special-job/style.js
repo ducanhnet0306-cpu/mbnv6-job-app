@@ -327,7 +327,7 @@ const JobInfo = styled.div`
 `;
 
 export const SpecialJobItem = ({
-  item,
+  item = {},
   onTrackingGA,
   jobConfig,
   trackingIds
@@ -359,7 +359,7 @@ export const SpecialJobItem = ({
 
       <Content>
         <JobInfoWrapper>
-          <JobInfoLogo src={item.company_image || defaultLogo} alt="" />
+          <JobInfoLogo src={item.org?.logo || defaultLogo} alt="" />
 
           <JobInfo>
             <JobTitle>
@@ -367,7 +367,7 @@ export const SpecialJobItem = ({
                 <span>{item.title}</span>
               </Link>
             </JobTitle>
-            <span className="company-name">{item.company_name}</span>
+            <span className="company-name">{item.org?.name}</span>
           </JobInfo>
         </JobInfoWrapper>
 
