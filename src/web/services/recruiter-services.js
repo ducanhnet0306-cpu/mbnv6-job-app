@@ -13,7 +13,9 @@ export const recruiterServices = {
     privateApi('/job/v1/recruiters/view-jobseeker', method.post, p),
   //Check email hợp lệ
   emailValid: p =>
-    privateApi(`/job/v1/recruiters/email-valid?${queryString.stringify(p)}`),
+    privateApi(
+      `/job/v1/recruiters/org-email-valid?${queryString.stringify(p)}`
+    ),
   reSendEmail: p =>
     privateApi(`/job/v1/recruiters/verify-email/send`, method.post, p),
   emailVerify: p =>
