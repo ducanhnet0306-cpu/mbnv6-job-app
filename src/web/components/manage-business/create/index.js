@@ -314,10 +314,10 @@ const InfoBusiness = ({
     let list = [];
 
     if (name == inputs.org_size) {
-      list = jobConfig['org_sizes'] ?? [];
+      list = jobConfig?.['org_sizes'] ?? [];
     }
     if (name == inputs.industry_ids) {
-      list = jobConfig['org_industries'] ?? [];
+      list = jobConfig?.['org_industries'] ?? [];
     }
     setDataOptions(list);
   };
