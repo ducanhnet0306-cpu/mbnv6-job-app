@@ -63,7 +63,10 @@ const OnboardView = ({ handleNextStep }) => {
             <h3 className="sub-title">{item.title}</h3>
 
             {item.items.map(sub => (
-              <div key={sub.id} className="description">
+              <div
+                key={sub.id}
+                className={`description ${sub?.isTextBold && 'bold'}`}
+              >
                 <span className="icon"></span>
                 {sub.title}
               </div>

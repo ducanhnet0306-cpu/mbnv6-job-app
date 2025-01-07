@@ -77,7 +77,6 @@ const UploadFiles = ({
 
   const handleOpenUpload = () => {
     uploadRef.current.click();
-    setLoading(true);
   };
 
   useEffect(() => {
@@ -169,7 +168,8 @@ const UploadFiles = ({
       {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
 
       <span className="note">
-        Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 4mb
+        Chấp nhận định dạng pdf, jpeg, png, và dung lượng &#60; 4mb. Upload tối
+        đa 5 file
       </span>
 
       <UploadMultiType

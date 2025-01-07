@@ -45,6 +45,9 @@ export const LeftDescription = styled.div`
       height: 24px;
       background: url(${IconVerified}) no-repeat center;
     }
+    &.bold {
+      font-weight: 700;
+    }
   }
 `;
 

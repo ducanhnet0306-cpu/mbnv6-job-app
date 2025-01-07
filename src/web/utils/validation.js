@@ -86,7 +86,8 @@ export const commonValidations = item => {
         ? 'chọn'
         : item.input_type == Constant.posting.phone ||
           item.input_type == Constant.input_type.text ||
-          Constant.input_type.text_validate === item.input_type
+          Constant.input_type.text_validate === item.input_type ||
+          item.input_type == Constant.input_type.email_org
         ? 'nhập'
         : 'thêm'
     } ${item.message || item.label}`;

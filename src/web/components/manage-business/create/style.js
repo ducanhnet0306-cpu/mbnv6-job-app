@@ -32,6 +32,7 @@ export const WrapperContentMain = styled.div`
 export const Title = styled.h2`
   font-size: 20px;
   font-weight: 700;
+  line-height: 30px;
   ${device.down.lg`
     display: none;
   `}
