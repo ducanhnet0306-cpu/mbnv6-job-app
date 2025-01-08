@@ -2,7 +2,6 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-
 import { Constant } from '@/resources';
 import styled, { css } from 'styled-components';
 import {
@@ -12,10 +11,6 @@ import {
   UploadFilesContainer,
   UploadFilesWrapper
 } from './styled';
-import { Controller } from 'react-hook-form';
-import { validationsPostings } from '@/utils/validation';
-import { uploadService } from '@/services';
-import { inputs } from '../../create';
 
 const acceptFile = {
   'application/pdf': ['.pdf'],

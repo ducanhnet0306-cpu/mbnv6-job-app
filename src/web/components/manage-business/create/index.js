@@ -157,6 +157,8 @@ const InfoBusiness = ({
   );
   // Logo
   const [imageSrc, setImageSrc] = useState(watch(inputs.logo) ?? '');
+  // Xóa file case Chỉnh sửa
+  const [deletedFiles, setDeletedFiles] = useState([]);
 
   useEffect(() => {
     const values = getValues();
@@ -401,7 +403,19 @@ const InfoBusiness = ({
         org_selected: true
       };
     }
-
+    // Case: Chỉnh sửa xóa file
+    if (isEdit && deletedFiles.length > 0) {
+      const deleteResults = await Promise.all(
+        deletedFiles.map(file => handleDeleteMediaOrgs({ id: file.id }, false))
+      );
+      deleteResults.forEach(({ imageDeleted, messageDelete }) => {
+        if (!imageDeleted && messageDelete) {
+          toast.error(messageDelete);
+          setLoading(false);
+          return;
+        }
+      });
+    }
     const resp = await recruiterServices.createOrganization(data);
     if (resp.success) {
       if (isSaveStore) {
@@ -675,6 +689,8 @@ const InfoBusiness = ({
                             setIsFirstStoreTaxCode={setIsFirstStoreTaxCode}
                             imageSrc={imageSrc}
                             setImageSrc={setImageSrc}
+                            deletedFiles={deletedFiles}
+                            setDeletedFiles={setDeletedFiles}
                           />
                         );
                       })}

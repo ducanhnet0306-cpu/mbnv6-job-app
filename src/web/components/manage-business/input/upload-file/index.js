@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import UploadContainer from './upload-container';
 import UploadFiles from './files';
-import { uploadService } from '@/services';
 import { toast } from 'react-toastify';
+import { inputs } from '../../create';
 
 const UploadFile = props => {
   const {
@@ -19,43 +19,52 @@ const UploadFile = props => {
     setFiles,
     setLoading,
     isEdit,
-    handleDeleteMediaOrgs
+    handleDeleteMediaOrgs,
+    deletedFiles,
+    setDeletedFiles
   } = props;
 
-  const [deletedFiles, setDeletedFiles] = useState([]);
-
   const handleRemoveFile = async file => {
-    const values = watch(item.name);
-    // Xóa file: trường hợp tạo mới
+    const fileId = file.id;
+
+    const updateFiles = () => {
+      const fileTemp = files.filter(f => f.id !== fileId);
+      setFiles(fileTemp);
+    };
+
+    const params = { id: fileId };
+    // Case tạo mới
     if (!isEdit) {
-      const params = { id: file.id };
       const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
         params,
         false
       );
       if (imageDeleted) {
-        const fileTemp = files.filter(f => f.id != file.id);
-        setFiles(fileTemp);
+        updateFiles();
       } else {
         messageDelete && toast.error(messageDelete);
       }
     } else {
-      const fileDeletedClient = files.filter(f => f.id != file.id);
-      // Check nếu file tồn tại trong attachments api trả về thì sẽ không xóa liền
-      // Ngược lại sẽ xóa ngay lập tức
-      const newFile = values.length > 0 && values.find(a => a.id == file.id);
+      const dataAttachments = data?.[inputs.attachments] || [];
+      const fileFormAttachment =
+        dataAttachments.length > 0 && dataAttachments.find(a => a.id == fileId);
 
-      if (newFile) {
+      if (fileFormAttachment) {
+        updateFiles();
         onSetFileDeleted(file);
       } else {
-        deleteMediasById(file.id);
+        // Case chỉnh sửa không có trong attachments
+        const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
+          params,
+          false
+        );
+        if (imageDeleted) {
+          updateFiles();
+        } else {
+          messageDelete && toast.error(messageDelete);
+        }
       }
-      setFiles(fileDeletedClient);
     }
-  };
-
-  const deleteMediasById = async id => {
-    await uploadService.delateMediaOrgs({ id: id });
   };
 
   const onSetFileDeleted = file => setDeletedFiles([...deletedFiles, file]);
