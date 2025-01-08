@@ -546,7 +546,7 @@ const InfoBusiness = ({
   // Xác nhận hủy liên hết
   const onConfirmUnlinkOrg = async () => {
     setIsUnlinkOrg(false);
-    handleUnlinkOrg();
+    handleUnlinkOrg(() => reset({ ...initialValues }));
   };
 
   // Đóng xác nhận hủy liên kết
