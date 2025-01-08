@@ -72,7 +72,7 @@ const BodyWrapper = styled.div`
 `;
 
 const minLevel = 2;
-const maxLevel = 3;
+const waiting_approve = 1;
 
 const status = [
   {
@@ -160,7 +160,7 @@ const VerifyOrg = ({
   };
 
   const onEdit = type => {
-    if (data.audit_status == 0) {
+    if (data.audit_status == waiting_approve) {
       toast.error('Không thể chỉnh sửa ở trạng thái chờ duyệt');
       return;
     }
