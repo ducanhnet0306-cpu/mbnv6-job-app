@@ -96,15 +96,20 @@ const ManageInfoBusiness = props => {
       setIsOnboardScreen(false);
     } else {
       setStepWrapper(STEP_BUSINESS.INFO);
+      setData({});
     }
   };
 
   // Hủy xác minh  doanh nghiệp
-  const handleUnlinkOrg = async () => {
+  const handleUnlinkOrg = async nextFunction => {
     setLoading(true);
     const resp = await recruiterServices.unlinkOrganization();
     if (resp.success) {
+      if (nextFunction) {
+        nextFunction();
+      }
       toast.success(resp?.data?.message);
+      setIsEdit(false);
       getInfoOrganization();
       setIsOnboardScreen(true);
       window.scrollTo(0, 0);
