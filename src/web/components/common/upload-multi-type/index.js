@@ -14,7 +14,9 @@ const UploadMultiType = forwardRef((props, ref) => {
       acceptFile,
       size,
       setError,
-      orgData = {}
+      orgData = {},
+      item,
+      setLoading
     } = props;
 
     const {
@@ -28,9 +30,16 @@ const UploadMultiType = forwardRef((props, ref) => {
     // https://github.com/Shopify/polaris/issues/425
     const [key, setKey] = useState(0);
 
+    const handleButtonSubmit = isLoad => {
+      setLoading(isLoad);
+    };
+
     const onDrop = useCallback((acceptedFile, rejectedFiles) => {
       if (files.length + acceptedFile.length > maxFiles) {
-        setError(`Vui lòng tải lên tối đa ${maxFiles} file`);
+        setError(item.name, {
+          message: `Vượt quá số lượng yêu cầu, chỉ được tối đa ${maxFiles}  file, vui lòng thử lại`
+        });
+        handleButtonSubmit(false);
         return;
       }
 
@@ -48,26 +57,31 @@ const UploadMultiType = forwardRef((props, ref) => {
           ];
         });
         setKey(prev => prev + 1);
-        setError('');
+        setError(item.name, '');
       }
 
       // Xử lý rejected files
-      if (rejectedFiles.length > 0) {
-        rejectedFiles.forEach(file => {
-          if (file.errors[0].code === 'file-too-large') {
-            setError(prev =>
-              prev
-                ? `${prev}\nFile ${file.file.name} đã vượt quá ${size}MB`
-                : `File ${file.file.name} đã vượt quá ${size}MB`
-            );
-          } else if (file.errors[0].code === 'file-invalid-type') {
-            setError(
-              `Không đúng định dạng. Vui lòng tải lên giấy tờ là pdf, jpeg, png`
-            );
-          } else if (file.errors[0].code === 'too-many-files') {
-            setError(`Vui lòng tải lên tối đa ${maxFiles} file`);
+      if (rejectedFiles.length > 0 && rejectedFiles[0]?.errors[0]?.code) {
+        switch (rejectedFiles[0].errors[0].code) {
+          case 'file-too-large': {
+            setError(item.name, {
+              message: `${rejectedFiles.name} - Vượt quá dung lượng tối đa cho phép ${size}mb, vui lòng thử lại`
+            });
+            handleButtonSubmit(false);
           }
-        });
+          case 'file-invalid-type': {
+            setError(item.name, {
+              message: `${rejectedFiles.name} - Vui lòng tải lên giấy tờ thuộc định dạng pdf, jpeg, png`
+            });
+            handleButtonSubmit(false);
+          }
+          case 'too-many-files': {
+            setError(item.name, {
+              message: `Vượt quá số lượng yêu cầu, chỉ được tối đa ${maxFiles}  file, vui lòng thử lại`
+            });
+            handleButtonSubmit(false);
+          }
+        }
       }
     });
 
@@ -130,6 +144,7 @@ const UploadMultiType = forwardRef((props, ref) => {
     ) => {
       // Index thực của tất cả file
       const originIndex = notUploadIndex[index];
+
       if (fileImage) {
         updateFileStatus(originIndex, Constant.upload.image.status.start);
         const formData = new FormData();
@@ -144,6 +159,7 @@ const UploadMultiType = forwardRef((props, ref) => {
         } else {
           updateFileStatus(originIndex, Constant.upload.image.status.error);
           setError(
+            item.name,
             `File ${filesUpdate[originIndex].title} upload không thành công!`
           );
         }
@@ -197,7 +213,8 @@ UploadMultiType.defaultProps = {
   files: [],
   setFiles: () => void 0,
   acceptFile: {},
-  setError: () => void 0
+  setError: () => void 0,
+  setLoading: () => void 0
 };
 
 export default UploadMultiType;

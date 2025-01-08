@@ -226,3 +226,42 @@ export const IndustryContent = styled.div`
     font-weight: 400;
   }
 `;
+
+export const WrapperCloseButton = styled.div`
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  align-items: center;
+  z-index: 1;
+  padding: 0 8px;
+  cursor: text;
+  .button-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  }
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+`;
+
+export const UnLinkBusiness = styled.div`
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  margin-top: 4px;
+  > span {
+    cursor: pointer;
+    color: var(--default);
+    text-decoration: underline;
+  }
+`;
