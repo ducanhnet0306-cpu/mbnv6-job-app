@@ -370,7 +370,7 @@ const VerifyOrg = ({
                 </ResendEmail>
               )}
 
-              {data.org_level == minLevel && (
+              {data.org_level == minLevel && data.audit_status == 2 && (
                 <SuggestionBox
                   title="Mẹo cho bạn: Nâng tài khoản lên cấp 3 để mở khoá thêm nhiều quyền lợi"
                   content={
@@ -390,27 +390,28 @@ const VerifyOrg = ({
               )}
 
               {data.org_email_status ==
-                Constant.verify_status_ids.waiting_verify && (
-                <SuggestionBox
-                  title="Mẹo cho bạn: Không nhận được email xác thực?"
-                  content={
-                    <>
-                      <li>
-                        Bạn cần kiểm tra lại địa chỉ email đã chính xác chưa
-                      </li>
-                      <li>
-                        Bạn cũng có thể chủ động xác thực{' '}
-                        <Link
-                          href="https://vieclam.net/blog/huong-dan-xac-minh-doanh-nghiep-23594/"
-                          target="_blank"
-                        >
-                          qua hướng dẫn sau đây
-                        </Link>
-                      </li>
-                    </>
-                  }
-                />
-              )}
+                Constant.verify_status_ids.waiting_verify &&
+                data.audit_status == 3 && (
+                  <SuggestionBox
+                    title="Mẹo cho bạn: Không nhận được email xác thực?"
+                    content={
+                      <>
+                        <li>
+                          Bạn cần kiểm tra lại địa chỉ email đã chính xác chưa
+                        </li>
+                        <li>
+                          Bạn cũng có thể chủ động xác thực{' '}
+                          <Link
+                            href="https://vieclam.net/blog/huong-dan-xac-minh-doanh-nghiep-23594/"
+                            target="_blank"
+                          >
+                            qua hướng dẫn sau đây
+                          </Link>
+                        </li>
+                      </>
+                    }
+                  />
+                )}
             </ContentVerifyItem>
 
             {data.has_unlink && (
