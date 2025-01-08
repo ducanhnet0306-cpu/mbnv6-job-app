@@ -152,3 +152,9 @@ export const ContentUnlink = styled.div`
     font-weight: 400;
   }
 `;
+
+export const PopupWrapper = styled.div`
+  .modal-content {
+    margin: 0 12px;
+  }
+`;
