@@ -95,7 +95,6 @@ const ManageInfoBusiness = props => {
       });
       setIsOnboardScreen(false);
     } else {
-      setIsOnboardScreen(true);
       setStepWrapper(STEP_BUSINESS.INFO);
     }
   };
@@ -107,6 +106,7 @@ const ManageInfoBusiness = props => {
     if (resp.success) {
       toast.success(resp?.data?.message);
       getInfoOrganization();
+      setIsOnboardScreen(true);
       window.scrollTo(0, 0);
     } else {
       toast.error(resp?.error?.message);
