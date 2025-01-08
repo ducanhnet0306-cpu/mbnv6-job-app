@@ -1,7 +1,7 @@
 import { storage } from '@/browser/storage';
 import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
-import { classifiedServices, userServices } from '@/services';
+import { classifiedServices } from '@/services';
 import { compareArr } from '@/utils/common';
 import { useRouter } from 'next/router';
 import React, {
@@ -19,9 +19,6 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
 import ModalPreview from './modal-preview';
 import { toast } from 'react-toastify';
-import { useAppContext } from '@/context';
-import { userAction } from '@/context/actions/user-action';
-import { postingServices } from '@/services/posting-service';
 
 const BlockPosting = props => {
   const {
@@ -37,13 +34,6 @@ const BlockPosting = props => {
     setSaveLocalStore,
     setVerifyBusiness
   } = props;
-
-  const {
-    state: {
-      user: { self }
-    },
-    dispatch
-  } = useAppContext();
 
   const haveDataConfig = useMemo(
     () => Object.keys(config).length > 0,
@@ -125,15 +115,7 @@ const BlockPosting = props => {
 
   const onSubmit = async () => {
     if (haveDataConfig) {
-      if (isCheckBusiness() && submitType == 'submit') {
-        if (self.has_business) {
-          submitWithData();
-        } else {
-          onSubmitWithBusiness();
-        }
-      } else {
-        submitWithData();
-      }
+      submitWithData();
     }
   };
 
@@ -162,15 +144,6 @@ const BlockPosting = props => {
     setSubmitType('submit');
   };
 
-  /**
-   *  Kiểm tra Loại tin đăng: nếu là Doanh nghiệp thuộc Việc tìm người
-   */
-  const isCheckBusiness = useCallback(() => {
-    return (
-      record?.job_business_type === Constant.job_business_type.business.code
-    );
-  }, [record]);
-
   const submitWithData = async () => {
     let recordTemp = {
       ...record,
@@ -191,14 +164,6 @@ const BlockPosting = props => {
     if (submitType == 'submit') {
       setOpenPreview(false);
       setIsLoading(true);
-
-      // xóa thông tin Doanh nghiệp
-      if (!!recordTemp[Constant.posting.business_name]) {
-        delete recordTemp[Constant.posting.business_name];
-      }
-      if (!!recordTemp[Constant.posting.business_image]) {
-        delete recordTemp[Constant.posting.business_image];
-      }
 
       if (isEdit) {
         let res = await classifiedServices.putClassified(recordTemp);
@@ -250,30 +215,6 @@ const BlockPosting = props => {
       if (submitType == 'preview') {
         setOpenPreview(true);
       }
-    }
-  };
-
-  const onSubmitWithBusiness = async () => {
-    const image = record?.[Constant.posting.business_image] ?? '';
-    const name = record?.[Constant.posting.business_name] ?? '';
-
-    const params = {
-      name,
-      image
-    };
-
-    const res = await postingServices.postBusiness(params);
-    if (res.success) {
-      const resp = await userServices.getSelf();
-      if (resp.success) {
-        submitWithData();
-        dispatch({
-          type: userAction.LOGIN,
-          payload: { self: { ...resp.data } }
-        });
-      }
-    } else {
-      toast.error(res.error.message);
     }
   };
 

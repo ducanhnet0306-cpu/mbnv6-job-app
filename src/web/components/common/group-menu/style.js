@@ -77,6 +77,7 @@ export const MenuItem = ({
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
+    storage.removeCache(Constant.storageKey.manage_business);
 
     // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,
