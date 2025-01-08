@@ -3,7 +3,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
-import { ContentUnlink } from './style';
+import { ContentUnlink, PopupWrapper } from './style';
 
 const Content = styled.div`
   padding: 12px 16px 16px;
@@ -44,6 +44,11 @@ const ButtonWrapper = styled.div`
           width: 100%;
        `};
       `}
+    &.btn-confirm {
+      ${device.down.lg`
+         width: 100%;
+      `};
+    }
   }
 `;
 
@@ -81,7 +86,11 @@ const ConfirmPopup = ({
         </span>
       )}
       <ButtonWrapper popupUnlinkOrg={popupUnlinkOrg}>
-        <Button onClick={onConfirm} variant={ButtonVariant.solidDarker}>
+        <Button
+          onClick={onConfirm}
+          variant={ButtonVariant.solidDarker}
+          className="btn-confirm"
+        >
           {titleConfirm}
         </Button>
         <Button
@@ -96,18 +105,20 @@ const ConfirmPopup = ({
   );
 
   return (
-    <Popup
-      open
-      scrollBody
-      width={isMobile ? '336px' : '480px'}
-      onClose={onClose}
-      type={PopupType.center}
-      pinMarginTop="94px"
-      closeWhenClickOutside={false}
-      zIndex={1400} // Đè lên các popup khác.
-      headerConfig={{ title: title }}
-      body={body}
-    />
+    <PopupWrapper>
+      <Popup
+        open
+        scrollBody
+        width={'480px'}
+        onClose={onClose}
+        type={PopupType.center}
+        pinMarginTop="94px"
+        closeWhenClickOutside={false}
+        zIndex={1400} // Đè lên các popup khác.
+        headerConfig={{ title: title }}
+        body={body}
+      />
+    </PopupWrapper>
   );
 };
 
