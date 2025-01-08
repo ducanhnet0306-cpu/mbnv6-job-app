@@ -44,6 +44,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import ActionPopup from './action-popup';
 import Link from 'next/link';
 import AlertPopup from './alert-popup';
+import { PageLoader } from '@/components/common';
 
 const LineHR = styled.div`
   border-bottom: 1px solid #ecedef;
@@ -105,7 +106,8 @@ const VerifyOrg = ({
   jobConfig,
   getInfoOrganization,
   handleUnlinkOrg,
-  handleRestoreOrg
+  handleRestoreOrg,
+  loading
 }) => {
   const {
     state: {
@@ -140,7 +142,7 @@ const VerifyOrg = ({
     if (
       data.org_email &&
       data.org_email?.value &&
-      data.org_email_status != Constant.verify_status_ids.waiting_verify
+      data.org_email_status == Constant.verify_status_ids.waiting_verify
     ) {
       return true;
     } else {
@@ -457,6 +459,8 @@ const VerifyOrg = ({
           body={bodyResetInfoPopup}
         />
       )}
+
+      {loading && <PageLoader />}
     </>
   );
 };

@@ -26,6 +26,11 @@ const ActionPopup = ({ title, body, titleButton, open, onClose, onAction }) => {
       common: { isMobile }
     }
   } = useAppContext();
+
+  const handleAction = () => {
+    onAction();
+    onClose();
+  };
   return (
     <PopupWrapper>
       <Popup
@@ -45,7 +50,7 @@ const ActionPopup = ({ title, body, titleButton, open, onClose, onAction }) => {
             <Button
               style={{ width: isMobile ? '304px' : '248px', height: '40px' }}
               variant={ButtonVariant.solidDarker}
-              onClick={onAction}
+              onClick={handleAction}
             >
               {titleButton}
             </Button>

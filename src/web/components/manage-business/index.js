@@ -40,6 +40,7 @@ const ManageInfoBusiness = props => {
   const [isEdit, setIsEdit] = useState(false);
   const [openAddPhone, setOpenAddPhone] = useState(false);
   const [isOnboardScreen, setIsOnboardScreen] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   // Bước cho step INFO
   const [step, setStep] = useState(StepsType.INFO);
@@ -79,6 +80,7 @@ const ManageInfoBusiness = props => {
      * - Upload file
      */
     setStep(type);
+    window.scrollTo(0, 0);
   };
 
   /**
@@ -99,27 +101,33 @@ const ManageInfoBusiness = props => {
 
   // Hủy xác minh  doanh nghiệp
   const handleUnlinkOrg = async () => {
+    setLoading(true);
     const resp = await recruiterServices.unlinkOrganization();
     if (resp.success) {
       toast.success(resp?.data?.message);
       setIsOnboardScreen(true);
       setStep(StepsType.INFO);
       setStepWrapper(STEP_BUSINESS.INFO);
+      window.scrollTo(0, 0);
     } else {
       toast.error(resp?.error?.message);
     }
+    setLoading(false);
   };
 
   // Khôi phục thông tin doanh nghiệp
   const handleRestoreOrg = async () => {
+    setLoading(true);
     const resp = await recruiterServices.restoreOrganization();
 
     if (resp.success) {
       toast.success(resp?.data?.message);
+      window.scrollTo(0, 0);
       getInfoOrganization();
     } else {
       toast.error(resp?.error?.message);
     }
+    setLoading(false);
   };
 
   const renderContent = () => {
@@ -157,6 +165,7 @@ const ManageInfoBusiness = props => {
                 getInfoOrganization={getInfoOrganization}
                 handleUnlinkOrg={handleUnlinkOrg}
                 handleRestoreOrg={handleRestoreOrg}
+                loading={loading}
               />
             )
           }[stepWrapper]
