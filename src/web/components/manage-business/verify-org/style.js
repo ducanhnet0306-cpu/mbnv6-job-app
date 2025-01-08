@@ -181,12 +181,10 @@ export const DescriptionBlock = styled.div`
   }
 
   .site {
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
+    display: block;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: unset !important;
   }
 
   ${device.down.md`
