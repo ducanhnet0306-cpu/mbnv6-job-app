@@ -93,6 +93,7 @@ const ManageInfoBusiness = props => {
       });
       setIsOnboardScreen(false);
     } else {
+      setIsOnboardScreen(true);
       setStepWrapper(STEP_BUSINESS.INFO);
     }
   };
@@ -102,9 +103,7 @@ const ManageInfoBusiness = props => {
     const resp = await recruiterServices.unlinkOrganization();
     if (resp.success) {
       toast.success(resp?.data?.message);
-      setIsOnboardScreen(true);
-      setStep(StepsType.INFO);
-      setStepWrapper(STEP_BUSINESS.INFO);
+      getInfoOrganization();
     } else {
       toast.error(resp?.error?.message);
     }
