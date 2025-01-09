@@ -723,7 +723,9 @@ const InfoBusiness = ({
                         variant={ButtonVariant.solidDarker}
                         type="submit"
                         form={FormInfoBusiness}
-                        className="button-right"
+                        className={`button-right ${
+                          step == StepsType.VERIFY_EMAIL && 'center'
+                        }`}
                         disabled={
                           disableSubmit ||
                           (Object.entries(orgData).length > 0 &&
