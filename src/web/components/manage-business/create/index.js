@@ -560,7 +560,11 @@ const InfoBusiness = ({
   // Xác nhận hủy liên hết
   const onConfirmUnlinkOrg = async () => {
     setIsUnlinkOrg(false);
-    handleUnlinkOrg(() => reset({ ...initialValues }));
+    handleUnlinkOrg(() => {
+      reset({ ...initialValues });
+      setFiles([]);
+      setImageSrc('');
+    });
   };
 
   // Đóng xác nhận hủy liên kết
