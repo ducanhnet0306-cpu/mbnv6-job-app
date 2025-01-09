@@ -185,6 +185,15 @@ export const DescriptionBlock = styled.div`
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    ${device.down.md`
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: unset;
+    `}
   }
 
   ${device.down.md`
@@ -318,6 +327,7 @@ export const EditWrapper = styled.div`
 export const AttachmentsWrapper = styled.div`
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 `;
 
 const AttachmentItemWrapper = styled.a`
@@ -361,7 +371,7 @@ const SuggestionBoxWrapper = styled.div`
 const SuggestionBoxTitle = styled.div`
   display: flex;
   gap: 4px;
-  align-items: flex-start;
+  align-items: center;
 
   > span {
     font-size: 13px;
