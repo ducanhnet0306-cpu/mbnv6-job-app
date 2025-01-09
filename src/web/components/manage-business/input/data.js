@@ -104,8 +104,7 @@ export const InputSteps = {
         message:
           'Thông tin mô tả không được vượt quá 2000 ký tự. Vui lòng thử lại',
         length: 2000,
-        hidden_length: true,
-        icon_close: true
+        hidden_length: true
       },
       {
         id: 10,
