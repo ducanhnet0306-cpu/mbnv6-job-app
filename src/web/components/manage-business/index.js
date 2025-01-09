@@ -22,7 +22,7 @@ export const STEP_BUSINESS = {
   VERIFY: 'verify'
 };
 
-const topTitle = 'Tạo thông tin doanh nghiệp';
+const topTitle = 'Tạo thông tin doanh nghiệp - 02';
 
 const ManageInfoBusiness = props => {
   const { jobConfig } = props;
