@@ -72,19 +72,25 @@ export const WrapperButton = styled.div`
 
   > button {
     &.button-left {
+      padding: 8px 16px;
       width: 155px;
       color: #02296a;
       ${device.up.lg`
-      width: 122px;
-    `}
+       width: 122px;
+       padding: 8px 20px 8px 12px;
+      `}
     }
     &.button-right {
+      padding: 8px 16px;
       width: 165px;
       ${device.up.lg`
        width: 122px;
+        padding: 8px 12px 8px 20px;
+        &.center {
+          padding: 8px 16px;
+        }
       `}
     }
-    padding: 8px 16px;
   }
 `;
 
