@@ -371,7 +371,7 @@ const SuggestionBoxWrapper = styled.div`
 const SuggestionBoxTitle = styled.div`
   display: flex;
   gap: 4px;
-  align-items: flex-start;
+  align-items: center;
 
   > span {
     font-size: 13px;
