@@ -36,8 +36,8 @@ const TextAreaWrapper = styled(StyledInput)`
     color: #000;
     font-weight: 400;
     line-height: 150%;
-    margin-top: ${props => (props.isLabel ? '17px' : '8px')};
-    ${props => props?.customHeightArea && `height: 87%;`}
+    margin-top: ${props => (props.isLabel ? '25px' : '8px')};
+    ${props => props?.customHeightArea && `height: 83.5%;`}
     &:disabled {
       ${DisableStyled}
     }
