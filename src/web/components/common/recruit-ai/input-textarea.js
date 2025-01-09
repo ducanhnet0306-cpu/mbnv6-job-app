@@ -136,10 +136,6 @@ export const InputArea = props => {
     return disabled;
   };
 
-  const onClose = () => {
-    setValue(item.name, '');
-  };
-
   return (
     <>
       {showField ? (
@@ -211,21 +207,6 @@ export const InputArea = props => {
                     onChange={e => onChange(e)}
                     disabled={getDisabled(field.value)}
                   />
-
-                  {item?.icon_close &&
-                    watch(item.name) != '' &&
-                    !getDisabled(field.value) && (
-                      <WrapperCloseButton className="content-close">
-                        <div className="button-close" onClick={onClose}>
-                          <img
-                            src="/icons/24/x-button.svg"
-                            alt="close"
-                            width={24}
-                            height={24}
-                          />
-                        </div>
-                      </WrapperCloseButton>
-                    )}
                 </TextAreaWrapper>
 
                 {!watch(item.name) && item.satisfiedRequired && (
