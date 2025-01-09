@@ -74,9 +74,15 @@ export const WrapperButton = styled.div`
     &.button-left {
       width: 155px;
       color: #02296a;
+      ${device.up.lg`
+      width: 122px;
+    `}
     }
     &.button-right {
       width: 165px;
+      ${device.up.lg`
+       width: 122px;
+      `}
     }
     padding: 8px 16px;
   }
