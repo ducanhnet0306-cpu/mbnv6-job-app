@@ -276,7 +276,8 @@ const SocialNetwork = () => {
         target="_blank"
       >
         <img
-          src="/images/dmca_protected.png"
+          className="lazyload"
+          data-src="/images/dmca_protected.png"
           width={124}
           height={24}
           alt="dmca"
@@ -289,7 +290,13 @@ const SocialNetwork = () => {
         target="_blank"
         aria-label="Bộ Công Thương"
       >
-        <img src="/images/gov.png" width={127} height={39} alt="gov" />
+        <img
+          className="lazyload"
+          data-src="/images/gov.png"
+          width={127}
+          height={39}
+          alt="gov"
+        />
       </a>
     </SocialNetworkWrapper>
   );
