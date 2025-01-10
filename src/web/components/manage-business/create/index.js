@@ -78,6 +78,8 @@ const FieldsError = {
   org_email: 'org_email'
 };
 
+const NoneLevel = 0;
+
 const InfoBusiness = ({
   topTitle,
   jobConfig,
@@ -652,6 +654,20 @@ const InfoBusiness = ({
                           item = {
                             ...item,
                             disabledWhenHasValue: true,
+                            disabled: true
+                          };
+                        }
+                        // TTDN chọn từ org list thì không được chỉnh sửa TTDN
+                        if (
+                          isEdit &&
+                          data?.org?.is_from_list &&
+                          data?.org_level == NoneLevel &&
+                          !allowModifyItem
+                        ) {
+                          item = {
+                            ...item,
+                            disabledWhenHasValue: true,
+                            valueEmpty: true,
                             disabled: true
                           };
                         }
