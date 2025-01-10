@@ -225,8 +225,15 @@ const VerifyOrg = ({
                  * Điều kiện để hiển thị thông tin xác minh
                  *  + level >= 2
                  */}
-                <Badge isVerify={data.org_level >= minLevel}>
-                  {data.org_level && data.org_level >= minLevel
+                <Badge
+                  isVerify={
+                    data.org_level >= minLevel &&
+                    data.audit_status != Constant.verify_status_ids.error
+                  }
+                >
+                  {data.org_level &&
+                  data.org_level >= minLevel &&
+                  data.audit_status != Constant.verify_status_ids.error
                     ? `Tài khoản xác minh: Cấp ${data.org_level}/3`
                     : 'Chưa xác minh'}
                 </Badge>
