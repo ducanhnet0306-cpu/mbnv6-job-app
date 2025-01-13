@@ -79,12 +79,12 @@ const SpecialJob = ({
         <>
           <SplitLine heightMobile={16} heightDesktop={32} />
           <ContainerV2
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.03) 100%), url(/images/special-job-bg.jpg) center center no-repeat',
-              backgroundSize: 'cover',
-              borderRadius: '16px'
-            }}
+          // style={{
+          //   background:
+          //     'linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.03) 100%), url(/images/special-job-bg.jpg) center center no-repeat',
+          //   backgroundSize: 'cover',
+          //   borderRadius: '16px'
+          // }}
           >
             <SpecialJobContentWrapper>
               <SpecialJobTitleWrapper>

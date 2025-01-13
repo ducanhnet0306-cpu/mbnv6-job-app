@@ -20,7 +20,7 @@ export const LatestJobWrapper = styled.div`
 export const LatestJobListWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 
   ${device.down.lg`
     gap: 0;

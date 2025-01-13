@@ -57,14 +57,21 @@ const PaginationDot = ({ total = 0, limit = 1, onPageChange }) => {
     <>
       <SpecialContainer>
         <WrapperDot>
-          <ArrowLeft onClick={handlePrevPagination} />
+          <ArrowLeft onClick={handlePrevPagination} disabled={page == 1} />
 
           <div className="content">
             {page > 0 ? page : 1}/
             {paginationNumber > maxPages ? maxPages : paginationNumber} Trang
           </div>
 
-          <ArrowLRight onClick={handleNextPagination} />
+          <ArrowLRight
+            onClick={handleNextPagination}
+            disabled={
+              paginationNumber > maxPages
+                ? page == maxPages
+                : page == paginationNumber
+            }
+          />
         </WrapperDot>
       </SpecialContainer>
     </>
