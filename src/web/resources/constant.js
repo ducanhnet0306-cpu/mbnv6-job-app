@@ -305,7 +305,9 @@ export const Constant = {
       // Chờ duyệt
       waiting: 2,
       //  Đã duyệt
-      approved: 3
+      approved: 3,
+      // org_level >= 2
+      is_business: 4
     }
   },
   organization_types: [
