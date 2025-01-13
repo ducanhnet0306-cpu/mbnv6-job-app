@@ -390,7 +390,11 @@ const InfoBusiness = ({
       return;
     }
 
-    if (isEdit && Object.hasOwn(data, 'org_id')) {
+    if (
+      isEdit &&
+      Object.hasOwn(data, 'org_id') &&
+      Object.entries(orgData).length <= 0
+    ) {
       delete data.org_id;
     }
 
@@ -415,7 +419,7 @@ const InfoBusiness = ({
       data = {
         ...data,
         org_selected: true,
-        org_id: data.id
+        org_id: orgData.id
       };
     }
     // Case: Chỉnh sửa xóa file
@@ -619,9 +623,10 @@ const InfoBusiness = ({
       isEdit &&
       data?.org?.is_from_list &&
       listAuditStatusNoneApprove.includes(data.audit_status) &&
-      !data?.has_unlink
+      !data?.has_unlink &&
+      data?.org?.[inputs.name] == getValues(inputs.name)
     );
-  }, [data, isEdit]);
+  }, [data, isEdit, getValues(inputs.name)]);
 
   return (
     <>
@@ -693,16 +698,12 @@ const InfoBusiness = ({
                         // TTDN chọn từ org list thì không được chỉnh sửa TTDN
                         // input disable phải có giá trị
                         if (isEditOrgFromList && !allowModifyItem) {
-                          // Lấy giá trị của Tên DN đại diện
-                          const valueName = getValues(inputs.name);
-                          if (valueName) {
-                            item = {
-                              ...item,
-                              disabledWhenHasValue: true,
-                              valueEmpty: true,
-                              disabled: true
-                            };
-                          }
+                          item = {
+                            ...item,
+                            disabledWhenHasValue: true,
+                            valueEmpty: true,
+                            disabled: true
+                          };
                         }
 
                         return (
