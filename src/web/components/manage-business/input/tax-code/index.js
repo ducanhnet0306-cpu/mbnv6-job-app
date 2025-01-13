@@ -16,7 +16,7 @@ import {
 import { Controller } from 'react-hook-form';
 import { Constant, Resources } from '@/resources';
 import { orgServices } from '@/services';
-import { initialValues } from '../../create';
+import { initialValues, inputs } from '../../create';
 import { storage } from '@/browser/storage';
 
 const textWarning =
@@ -46,7 +46,8 @@ const TaxCodeInput = props => {
     setIsUnlinkOrg,
     isFirstStoreTaxCode,
     setIsFirstStoreTaxCode,
-    setImageSrc
+    setImageSrc,
+    setFiles
   } = props;
   const showPlaceholder = value => value !== '' || focused;
   const storageOrg =
@@ -59,14 +60,17 @@ const TaxCodeInput = props => {
 
   const isSaveStore = !isEdit && storageOrgValues;
   const [focused, setFocused] = useState(false);
+  const [taxCodeValue, setTaxCodeValue] = useState(
+    data?.org?.[inputs.tax_code] || ''
+  );
 
   useEffect(() => {
     // Kiểm tra TTDN  đã có trong Org list chưa từ store - flow tạo
     if (isSaveStore && isFirstStoreTaxCode) {
       const value = storageOrg.manage_business[`${item.name}`];
       if (value) {
-        setIsOrgByTaxCode(true);
-        getInfoOrganization(value);
+        getInfoOrganization(value, true);
+        setTaxCodeValue(value);
       }
     }
   }, []);
@@ -78,12 +82,9 @@ const TaxCodeInput = props => {
     trigger(item.name);
     setOrgData({});
     setIsOrgByTaxCode(false);
-
+    setTaxCodeValue('');
     // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
-    if (isOrgByTaxCode) {
-      setImageSrc('');
-      reset({ ...initialValues, [`${item.name}`]: value });
-    }
+    clearDataWithOrgFormList(value, false);
   };
 
   const getRules = () => {
@@ -97,18 +98,14 @@ const TaxCodeInput = props => {
     }
   }, [watch(item.name)]);
 
-  const onBlurInput = e => {
+  const onBlurInput = async e => {
     if (Object.entries(orgData).length <= 0) {
       setFocused(false);
+      setTaxCodeValue(e.target.value);
       if (e.target.value === '') return;
-      if (isEdit) {
-        const { tax_code } = data.org;
-        if (e.target.value === tax_code) {
-          setOrgData({});
-          return;
-        }
+      if (taxCodeValue == e.target.value) {
+        return;
       }
-
       getInfoOrganization(e.target.value);
     }
   };
@@ -116,19 +113,23 @@ const TaxCodeInput = props => {
   /**
    * Lấy thông tin doanh nghiệp
    */
-  const getInfoOrganization = async value => {
+  const getInfoOrganization = async (value, isOrgFormList) => {
     const resp = await orgServices.getOrganizationByCode({ tax_code: value });
     if (resp.success) {
       setOrgData(resp.data);
-      if (isFirstStoreTaxCode) {
+      if (isFirstStoreTaxCode && isOrgFormList) {
         clearErrors(item.name);
         setIsFirstStoreTaxCode(false);
+        setIsOrgByTaxCode(true);
         return;
       }
       setError(item.name, { type: 'custom', message: textWarning });
     } else {
       setOrgData({});
       clearErrors(item.name);
+      if (isOrgFormList && isFirstStoreTaxCode) {
+        setIsOrgByTaxCode(false);
+      }
     }
   };
 
@@ -142,19 +143,38 @@ const TaxCodeInput = props => {
 
   const onClose = () => {
     if (!getDisabled(item.name)) {
+      setIsOrgByTaxCode(false);
       setValue(item.name, '');
       setOrgData({});
       clearErrors(item.name);
-      if (isOrgByTaxCode) {
-        // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
-        reset({ ...initialValues, [`${item.name}`]: '' });
-        setImageSrc('');
-      }
+      clearDataWithOrgFormList('', true);
     }
   };
 
   const handleUnLinkBusiness = () => {
     setIsUnlinkOrg(true);
+  };
+
+  const clearDataWithOrgFormList = (value, clearValue) => {
+    let itemValue = value;
+    // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
+    if (isOrgByTaxCode) {
+      if (clearValue) {
+        itemValue = '';
+      }
+      reset({ ...initialValues, [`${item.name}`]: itemValue });
+      setImageSrc('');
+    }
+    // Chỉnh sửa với DN đã có trong org list và chưa được duyệt
+    const isEditWithOrgNone = isEdit && data?.org?.is_from_list;
+    if (isEditWithOrgNone) {
+      if (clearValue) {
+        itemValue = '';
+      }
+      reset({ ...initialValues, [`${item.name}`]: itemValue });
+      setFiles([]);
+      setImageSrc('');
+    }
   };
 
   const BoxIndustryContent = () => {

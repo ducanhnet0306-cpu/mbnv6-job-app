@@ -59,7 +59,9 @@ export const inputs = {
   // Mô tả
   about: 'about',
   attachments: 'attachments',
-  org_email: 'org_email'
+  org_email: 'org_email',
+  name: 'name',
+  address: 'address'
 };
 const FormInfoBusiness = 'info_business';
 
@@ -78,7 +80,17 @@ const FieldsError = {
   org_email: 'org_email'
 };
 
-const NoneLevel = 0;
+export const NoneLevel = 0;
+
+/**
+ * Danh sách input required - Step 1
+ */
+const fieldsRequired = [
+  inputs.name,
+  inputs.org_size,
+  inputs.industry_ids,
+  inputs.address
+];
 
 const InfoBusiness = ({
   topTitle,
@@ -399,10 +411,11 @@ const InfoBusiness = ({
       }
     }
     // Tạo mới DN đã có sẵn org_selected: true
-    if (!isEdit && Object.entries(orgData).length > 0 && isOrgByTaxCode) {
+    if (Object.entries(orgData).length > 0 && isOrgByTaxCode) {
       data = {
         ...data,
-        org_selected: true
+        org_selected: true,
+        org_id: data.id
       };
     }
     // Case: Chỉnh sửa xóa file
@@ -590,6 +603,25 @@ const InfoBusiness = ({
     }
     return true;
   };
+  /**
+   * Chỉnh sửa TTDN đã tồn tại trong org list
+   * Tài khoản DN chưa được xác minh ( có audit_status khác 3)
+   */
+  const isEditOrgFromList = useMemo(() => {
+    // Trạng thái khác được duyệt
+    const listAuditStatusNoneApprove = [
+      Constant.verify_status_ids.error,
+      Constant.verify_status_ids.verified,
+      Constant.verify_status_ids.waiting_approved,
+      Constant.verify_status_ids.waiting_verify
+    ];
+    return (
+      isEdit &&
+      data?.org?.is_from_list &&
+      listAuditStatusNoneApprove.includes(data.audit_status) &&
+      !data?.has_unlink
+    );
+  }, [data, isEdit]);
 
   return (
     <>
@@ -636,7 +668,6 @@ const InfoBusiness = ({
                         const allowModifyItem = fieldsNonDisable.includes(
                           item.name
                         );
-
                         if (!allowModifyItem) {
                           item = {
                             ...item,
@@ -646,6 +677,7 @@ const InfoBusiness = ({
                           };
                         }
 
+                        // Chỉnh sửa: DN đã duyệt thì disable tax_code
                         if (
                           item.name == inputs.tax_code &&
                           isEditOrgExist &&
@@ -657,19 +689,20 @@ const InfoBusiness = ({
                             disabled: true
                           };
                         }
+
                         // TTDN chọn từ org list thì không được chỉnh sửa TTDN
-                        if (
-                          isEdit &&
-                          data?.org?.is_from_list &&
-                          data?.org_level == NoneLevel &&
-                          !allowModifyItem
-                        ) {
-                          item = {
-                            ...item,
-                            disabledWhenHasValue: true,
-                            valueEmpty: true,
-                            disabled: true
-                          };
+                        // input disable phải có giá trị
+                        if (isEditOrgFromList && !allowModifyItem) {
+                          // Lấy giá trị của Tên DN đại diện
+                          const valueName = getValues(inputs.name);
+                          if (valueName) {
+                            item = {
+                              ...item,
+                              disabledWhenHasValue: true,
+                              valueEmpty: true,
+                              disabled: true
+                            };
+                          }
                         }
 
                         return (
