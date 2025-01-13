@@ -6,7 +6,6 @@ import {
   WrapperOnboard
 } from './styled';
 import Image from 'next/image';
-import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '@/components/common/form';
 
 const OnboardData = {
@@ -50,7 +49,6 @@ const OnboardData = {
     }
   ]
 };
-const DescriptionLogo = `${Resources.images.staticUrl}/images/manage-organization/organization-onboard.png`;
 
 const OnboardView = ({ handleNextStep }) => {
   return (
@@ -83,10 +81,11 @@ const OnboardView = ({ handleNextStep }) => {
 
       <ImageDescription>
         <Image
-          src={DescriptionLogo}
+          src="/images/manage-organization/organization-onboard.png"
           width={400}
           height={400}
           alt="organization-onboard"
+          priority
         />
       </ImageDescription>
     </WrapperOnboard>
