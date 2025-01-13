@@ -1407,31 +1407,30 @@ const ClassifiedPerformanceDetail = styled.div`
   gap: 4px;
   align-items: center;
   justify-content: flex-end;
-  cursor: pointer;
 
-  span {
-    font-family: Arial;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
+  > div {
+    width: fit-content;
     display: flex;
-    gap: 4px;
     align-items: center;
-  }
+    gap: 4px;
+    cursor: pointer;
+    span {
+      font-family: Arial;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
 
-  ::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-  }
+    .img {
+      background: url('/icons/quick-view-black.svg') center center no-repeat;
+      width: 16px;
+      height: 16px;
+    }
 
-  .img {
-    background: url('/icons/quick-view-black.svg') center center no-repeat;
-    width: 16px;
-    height: 16px;
-  }
-
-  ${device.up.lg`
+    ${device.up.lg`
     &:hover {
     span {
       color: #084ab9;
@@ -1444,6 +1443,7 @@ const ClassifiedPerformanceDetail = styled.div`
     }
   }
   `}
+  }
 `;
 
 const DropClassified = styled.div`
@@ -1519,9 +1519,11 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>
 
-      <ClassifiedPerformanceDetail onClick={handleClick}>
-        <span>Xem thống kê chi tiết</span>
-        <span className="img"></span>
+      <ClassifiedPerformanceDetail>
+        <div onClick={handleClick}>
+          <span>Xem thống kê chi tiết</span>
+          <span className="img"></span>
+        </div>
       </ClassifiedPerformanceDetail>
     </ClassifiedPerformanceWrapper>
   );
