@@ -7,13 +7,19 @@ import {
   StyledInput,
   SpecialLabel,
   InputWrapper,
-  SatisfiedRequired
+  SatisfiedRequired,
+  WrapperCloseButton
 } from './style';
 import { commonValidations } from '@/utils/validation';
 import { Controller } from 'react-hook-form';
 import { Constant } from '@/resources';
 import { getErrorsInputGroup } from '@/utils/common';
 import { device } from '@/styles/break-points';
+
+const DisableStyled = `
+    cursor: not-allowed;
+    background: #f4f3f6;
+`;
 
 const TextAreaWrapper = styled(StyledInput)`
   textarea {
@@ -30,9 +36,17 @@ const TextAreaWrapper = styled(StyledInput)`
     color: #000;
     font-weight: 400;
     line-height: 150%;
-    margin-top: ${props => (props.isLabel ? '17px' : '8px')};
+    margin-top: ${props => (props.isLabel ? '25px' : '8px')};
+    ${props => props?.customHeightArea && `height: 83.5%;`}
+    &:disabled {
+      ${DisableStyled}
+    }
+  }
 
-    ${props => props?.customHeightArea && `height: 87%;`}
+  ${props => props.disabled && `${DisableStyled}`}
+  .content-close {
+    height: auto;
+    top: 10px;
   }
 `;
 
@@ -111,6 +125,17 @@ export const InputArea = props => {
     trigger(item.name);
   };
 
+  const getDisabled = value => {
+    let disabled = false;
+    if (
+      (item?.disabledWhenHasValue && value) ||
+      (item?.disabledWhenHasValue && item?.valueEmpty)
+    ) {
+      disabled = true;
+    }
+    return disabled;
+  };
+
   return (
     <>
       {showField ? (
@@ -136,6 +161,7 @@ export const InputArea = props => {
                   focused={focused}
                   isLabel={!!item.label}
                   customHeightArea={customHeightArea && customHeightArea}
+                  disabled={getDisabled(field.value)}
                 >
                   <InputPlaceholder isShow={focused || field.value.length > 0}>
                     {item?.show_required_special ? '' : item.label}
@@ -165,6 +191,7 @@ export const InputArea = props => {
                     error={!!errors[item.name]}
                     focused={focused}
                     hasReviewError={hasReviewError}
+                    hiddenLength={item?.hidden_length}
                   >
                     {field.value.length}/{item.max_length}
                   </InputTextSub>
@@ -178,6 +205,7 @@ export const InputArea = props => {
                     aria-invalid={!!errors[item.name]}
                     rows={4}
                     onChange={e => onChange(e)}
+                    disabled={getDisabled(field.value)}
                   />
                 </TextAreaWrapper>
 

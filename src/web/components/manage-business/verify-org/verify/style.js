@@ -19,9 +19,10 @@ export const Input = styled.input`
   }
 
   &:disabled {
-    color: #b1b3b5;
+    color: #212325;
     background-color: #ecedef;
     cursor: not-allowed;
+    border: 1px solid #dadcdf;
   }
   &:read-only {
     background-color: var(--cement-lightest);
@@ -52,7 +53,6 @@ export const VerifyComponentLevel = styled.div`
 `;
 
 export const VerifyComponentLevelItem = styled.div`
-  margin: 0 24px;
   display: flex;
 `;
 
@@ -119,7 +119,6 @@ export const LevelWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-  margin: 0 24px;
 
   ${device.down.md`
     margin: 0 12px;

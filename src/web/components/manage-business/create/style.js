@@ -1,20 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
-
-const selectedColor = 'rgba(8, 74, 185, 1)';
-const borderColor = 'rgba(218, 220, 223, 1)';
-
-export const ContainerBusiness = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  ${device.down.lg`
-    gap: 1px;
-    min-height: calc(100vh - 50px);
-    background-color: var(--state-white);
-  `}
-`;
+import styled, { css } from 'styled-components';
 
 export const WrapperContent = styled.div`
   display: flex;
@@ -23,98 +8,34 @@ export const WrapperContent = styled.div`
   background-color: var(--state-white);
   border-radius: 4px;
   ${device.down.lg`
-    gap: 1px;
     height: 100%;  
-    padding: 16px 12px;
-  `}
-`;
-export const WrapperTitle = styled(WrapperContent)`
-  ${device.down.lg`
-     display: none;
-  `}
-`;
-export const WrapperContentMain = styled(WrapperContent)`
-  gap: 16px;
-
-  h3 {
-    font-size: 15px;
-    font-weight: 700;
-  }
-`;
-
-export const Title = styled.div`
-  font-size: 20px;
-  font-weight: 700;
-`;
-export const WrapperOrg = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
-  ${device.down.lg`
-    justify-content: center;
   `}
 `;
 
-export const OptionOrg = styled.div`
+export const WrapperContentMain = styled.div`
   display: flex;
   flex-direction: column;
-  border-radius: 8px;
-  border: 1px solid;
-  border-color: var(--gray30);
-  width: 140px;
-  height: 172px;
-  align-items: center;
-  cursor: pointer;
+  background-color: var(--state-white);
+  border-radius: 4px;
+  gap: 16px;
+  max-width: 540px;
   ${device.down.lg`
-    width: 160px;
+    height: 100%; 
   `}
-  .logo {
-    padding: 12px;
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
 `;
 
-export const OptionOrgLabel = styled.div`
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-
-  background-color: ${props => props.active && '#ECF6FE'};
-  gap: 4px;
-
-  width: 100%;
-  padding: 12px 0px;
-  border-top: 1px solid;
-  border-color: var(--gray30);
-  .icon {
-    width: 20px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid;
-    border-radius: 50%;
-    cursor: pointer;
-    border-color: ${props =>
-      props.active ? `${selectedColor}` : ` ${borderColor}`};
-
-    background-color: #ffff;
-    .active {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background-color: ${selectedColor};
-    }
-  }
-  .label {
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 400;
-    color: ${props => (props.active ? `${selectedColor}` : `#000000`)};
-    ${device.down.lg`
-     font-size: 13px;
+export const Title = styled.h2`
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  ${device.down.lg`
+    display: none;
   `}
-  }
 `;
 
 export const Loading = styled.div`
@@ -130,18 +51,122 @@ export const ContentListInput = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 540px;
 `;
+
 export const WrapperButton = styled.div`
   width: 100%;
-  margin-top: 8px;
+  background-color: var(--state-white);
+  display: flex;
+  justify-content: ${props =>
+    props.isLeftButton ? 'space-between' : 'flex-end'};
+  align-items: stretch;
+
+  ${device.down.lg`
+    width: 100%;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid #EBEBF0;
+  `}
+
   > button {
-    width: 160px;
-    &::after {
-      top: auto !important;
-      left: auto !important;
-      right: auto !important;
-      bottom: auto !important;
+    &.button-left {
+      padding: 8px 16px;
+      width: 155px;
+      color: #02296a;
+      ${device.up.lg`
+       width: 122px;
+       padding: 8px 20px 8px 12px;
+      `}
     }
+    &.button-right {
+      padding: 8px 16px;
+      width: 165px;
+      ${device.up.lg`
+       width: 122px;
+        padding: 8px 12px 8px 20px;
+        &.center {
+          padding: 8px 16px;
+        }
+      `}
+    }
+  }
+`;
+
+export const ContainerPage = styled.div`
+  display: flex;
+  flex-direction: column;
+  background-color: var(--state-white);
+  gap: 24px;
+  padding: 24px 32px;
+  border-radius: 4px;
+  position: relative;
+  min-height: 835px;
+  ${props =>
+    props.isOnboard
+      ? css`
+          gap: 16px;
+          padding: 24px 64px;
+          ${device.down.lg`
+          padding: 16px 12px;
+      `}
+        `
+      : css`
+          ${device.down.lg`
+           padding: 16px 14px;
+      `}
+        `}
+
+  ${device.down.lg`
+    min-height: calc(100vh - 50px);
+    padding-bottom: 100px;
+  `}
+`;
+
+export const StepContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  h2 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+`;
+
+export const ProcessBar = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  height: 12px;
+  .process-item {
+    width: 100%;
+    background-color: #ecedef;
+    border-radius: 2px;
+    &.active {
+      background-color: #00ab56;
+    }
+  }
+`;
+
+export const ContentUnlink = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 5px;
+  gap: 8px;
+  p {
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 400;
+  }
+`;
+
+export const PopupWrapper = styled.div`
+  .modal-content {
+    margin: 0 12px;
   }
 `;

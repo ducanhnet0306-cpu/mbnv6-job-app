@@ -17,6 +17,7 @@ const Personal = ({ data, onClickMenuItem, authorized }) => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
+    storage.removeCache(Constant.storageKey.manage_business);
 
     // Sidebar của employer, và employer k có homepage nên redirect về /candidates.
     router.push(Resources.mbnPages.logout(Resources.pages.candidates));

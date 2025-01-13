@@ -37,7 +37,8 @@ export const Constant = {
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
     logoutMessage: 'logoutMessage',
     mbn_cid: 'mbn_cid',
-    posting: 'posting_classified'
+    posting: 'posting_classified',
+    manage_business: 'manage_business'
   },
   pagination: {
     dots: '...',
@@ -98,9 +99,7 @@ export const Constant = {
       decima: 'decimal'
     },
     full_name: 'full_name',
-    job_business_type: 'job_business_type',
-    business_name: 'business_name',
-    business_image: 'business_image'
+    job_business_type: 'job_business_type'
   },
   input_type: {
     select: 'select',
@@ -122,7 +121,9 @@ export const Constant = {
     upload: 'upload',
     upload_avatar: 'upload_avatar',
     text_validate: 'text_validate',
-    custom: 'custom'
+    custom: 'custom',
+    upload_files: 'upload_files',
+    email_org: 'email_org'
   },
   input_name: {
     birth_year: 'birth_year',
@@ -304,7 +305,9 @@ export const Constant = {
       // Chờ duyệt
       waiting: 2,
       //  Đã duyệt
-      approved: 3
+      approved: 3,
+      // org_level >= 2
+      is_business: 4
     }
   },
   organization_types: [
@@ -320,11 +323,11 @@ export const Constant = {
     }
   ],
   verify_status: [
-    { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
-    { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
-    { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-    { id: 5, name: 'Đã xác thực', bgColor: '#B7EFC3' },
-    { id: 4, name: '', bgColor: '#FFFFFF' }
+    { id: 1, name: '', bgColor: 'none' },
+    { id: 2, name: '', bgColor: 'none' },
+    { id: 5, name: '', bgColor: 'none' },
+    { id: 4, name: '', bgColor: 'none' },
+    { id: 3, name: 'Cần xác thực', bgColor: '#FFE880' }
   ],
   verify_status_ids: {
     waiting_approved: 1,

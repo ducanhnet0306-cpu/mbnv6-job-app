@@ -11,7 +11,7 @@ export const InputWrapper = styled.div`
   gap: 4px;
   width: ${props => (props.width ? `${props.width}` : '')};
   ${device.down.lg`
-width: 100%;
+    width: 100%;
 
   `}
 `;
@@ -259,6 +259,7 @@ export const InputTextSub = styled.span`
   transition: all 0.2s;
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
   ${props => (props.error ? 'color: #C8152B;' : '')}
+  ${props => props?.hiddenLength && `display: none;`}
 `;
 
 export const SpecialLabel = styled.div`
@@ -534,6 +535,27 @@ const ProgressBarWrapperApply = styled.div`
   width: 80%;
   border-radius: 3px;
   background-color: var(--state-base);
+`;
+
+export const WrapperCloseButton = styled.div`
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  align-items: center;
+  z-index: 1;
+  padding: 0 8px;
+  cursor: text;
+  .button-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
 `;
 
 export const UploadImage = forwardRef((props, ref) => {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import {
@@ -23,13 +23,13 @@ const UploadLogoBusiness = props => {
     watch,
     handleDeleteMediaOrgs,
     isEdit,
-    data
+    data,
+    imageSrc,
+    setImageSrc
   } = props;
-  const [imageSrc, setImageSrc] = useState(watch(item.name) ?? '');
-  const [disableBtn, setDisableBtn] = useState(false);
 
+  const [disableBtn, setDisableBtn] = useState(false);
   const [imageData, setImageData] = useState({});
-  const logoData = data?.org?.logo || '';
 
   const onDrop = useCallback((acceptedFile, rejectFile) => {
     acceptedFile.forEach((file, index) => {
@@ -96,12 +96,23 @@ const UploadLogoBusiness = props => {
   const handelRemoveImage = async () => {
     // Trường hợp tạo mới thì xóa trực tiếp hoặc xóa khi chỉnh sửa khi có data request
     if (!isEdit || (isEdit && Object.entries(imageData)?.length > 0)) {
-      const { id } = imageData;
-      const params = { id };
+      const body = !imageData?.id;
+      let params = {};
+
+      // xóa theo id hoặc xóa theo url
+      if (imageData?.id) {
+        const { id } = imageData;
+        params = { id };
+      } else {
+        params = {
+          url: imageSrc
+        };
+      }
       const { imageDeleted, messageDelete } = await handleDeleteMediaOrgs(
         params,
-        false
+        body
       );
+
       if (!imageDeleted) {
         messageDelete && toast.error(messageDelete);
         return;
@@ -133,8 +144,15 @@ const UploadLogoBusiness = props => {
     setDisableSubmit(boolean);
   };
 
-  const checkDifferentLogo = logoUrl => {
-    return logoData === logoUrl;
+  const getDisabled = value => {
+    let disabled = false;
+    if (
+      (item?.disabledWhenHasValue && value) ||
+      (item?.disabledWhenHasValue && item?.valueEmpty)
+    ) {
+      disabled = true;
+    }
+    return disabled;
   };
 
   return (
@@ -146,17 +164,21 @@ const UploadLogoBusiness = props => {
             maxFile={1}
             maxSize={maxSize}
             onDrop={onDrop}
-            disableBtn={disableBtn}
+            disableBtn={getDisabled() || disableBtn}
           />
         ) : (
           <>
             <div className="logo-wrapper">
               <img src={imageSrc} alt="" />
-              <ButtonRemove type="button" onClick={handelRemoveImage} />
+              <ButtonRemove
+                type="button"
+                onClick={handelRemoveImage}
+                disableBtn={getDisabled()}
+              />
             </div>
           </>
         )}
-        <span className="description">{`Chấp nhận định jpeg, png và dung lượng <5mb `}</span>
+        <span className="description">{`Chấp nhận định dạng jpeg, png và dung lượng <4mb `}</span>
       </ContentImage>
     </Wrapper>
   );
