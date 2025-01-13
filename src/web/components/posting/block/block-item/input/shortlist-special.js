@@ -120,10 +120,8 @@ export const InputShortListSpecial = props => {
     if (item?.options?.length > 0) {
       let list = item.options;
       // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
-      if (
-        self?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.approved
-      ) {
+
+      if (isOnlyTypeBusiness(self)) {
         if (isEdit && !record?.is_company) {
           list = item.options;
         } else {
@@ -140,10 +138,7 @@ export const InputShortListSpecial = props => {
     if (item?.options?.length > 0 && !record?.job_business_type) {
       let optionId = Constant.job_business_type.personal.code;
       // Trường hợp doanh nghiệp đã xác thực
-      if (
-        self?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.approved
-      ) {
+      if (isOnlyTypeBusiness(self)) {
         optionId = Constant.job_business_type.business.code;
       }
       setRecord(prevState => ({
@@ -156,6 +151,17 @@ export const InputShortListSpecial = props => {
       }
     }
   }, [options, self, record]);
+
+  /**
+   *
+   * @param {*} info thông tin user
+   * @returns true: User đã có thông tin DN hoặc org_level >= 2
+   */
+  const isOnlyTypeBusiness = info =>
+    info?.[Constant.status_business.field] ==
+      Constant.status_business.status_value.approved ||
+    info?.[Constant.status_business.field] ==
+      Constant.status_business.status_value.is_business;
 
   const changeBusiness = code => {
     // if (record.is_anonymous) {

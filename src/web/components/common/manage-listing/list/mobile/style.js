@@ -121,7 +121,9 @@ export const ManageListingListMobileItem = ({
   //Kiểm tra xác thực Doanh nghiệp của user
   const isVerifiedBusiness =
     self?.[Constant.status_business.field] ==
-    Constant.status_business.status_value.approved;
+      Constant.status_business.status_value.approved ||
+    self?.[Constant.status_business.field] ==
+      Constant.status_business.status_value.is_business;
 
   return (
     <ManageListingListMobileItemWrapper key={item.id}>
