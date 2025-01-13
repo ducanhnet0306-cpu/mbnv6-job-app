@@ -166,7 +166,11 @@ const TaxCodeInput = props => {
       setImageSrc('');
     }
     // Chỉnh sửa với DN đã có trong org list và chưa được duyệt
-    const isEditWithOrgNone = isEdit && data?.org?.is_from_list;
+    const isEditWithOrgNone =
+      isEdit &&
+      data?.org?.is_from_list &&
+      data?.org?.[inputs.name] == watch(inputs.name);
+
     if (isEditWithOrgNone) {
       if (clearValue) {
         itemValue = '';
