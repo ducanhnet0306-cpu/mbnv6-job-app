@@ -18,7 +18,7 @@ export const DetailHeader = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0px 1px 4px 0px #00000033;
+  box-shadow: 0px 2px 4px -1px #00000033;
   position: relative;
   border-top-right-radius: 16px;
   border-top-left-radius: 16px;
@@ -26,8 +26,12 @@ export const DetailHeader = styled.div`
   span.company-name {
     font-size: 14px;
     line-height: 21px;
-    color: #64646d;
+
     cursor: pointer;
+
+    > a {
+      color: #64646d;
+    }
 
     &:hover {
       text-decoration: underline;
@@ -264,9 +268,7 @@ export const ParameterItem = styled.div`
 
   span.label {
     font-size: 14px;
-    font-weight: 700;
     line-height: 21px;
-    color: #808089;
 
     &:after {
       content: ':';

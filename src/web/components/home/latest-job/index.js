@@ -107,8 +107,6 @@ const LatestJob = ({
             </ViewAllWrapper>
           </LatestJobTitleWrapper>
 
-          {!isMobile && <LineHR />}
-
           <LatestJobList>
             {latestJobItems.map(item => (
               <CommonJobItemHome

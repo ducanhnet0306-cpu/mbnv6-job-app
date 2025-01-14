@@ -90,14 +90,13 @@ export const OrganizationInfoContent = styled.div`
 
   .info {
     display: flex;
-    justify-content: space-between;
-    gap: 36px;
+    gap: 12px;
 
     .info-name {
       font-size: 14px;
       line-height: 21px;
       color: #808089;
-      width: 86px;
+      width: 60px;
       white-space: nowrap;
     }
 
@@ -110,13 +109,6 @@ export const OrganizationInfoContent = styled.div`
     .ellipsis {
       display: -webkit-box;
       -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .area {
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }

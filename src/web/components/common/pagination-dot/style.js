@@ -77,14 +77,22 @@ export const ShapeCircleItem = styled.button.attrs({ type: 'button' })`
 `;
 
 const IconLeft = props => `${Resources.icon.staticUrl}/icons/32/arrow-left.svg`;
+const IconLeftDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-left-disabled.svg`;
 
 export const ArrowLeft = styled(ArrowButton)`
-  background: url(${props => IconLeft(props)}) center no-repeat;
+  background: url(${props =>
+      props.disabled ? IconLeftDisabled(props) : IconLeft(props)})
+    center no-repeat;
 `;
 
 const IconRight = props =>
   `${Resources.icon.staticUrl}/icons/32/arrow-right.svg`;
+const IconRightDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-right-disabled.svg`;
 
 export const ArrowLRight = styled(ArrowButton)`
-  background: url(${props => IconRight(props)}) center no-repeat;
+  background: url(${props =>
+      props.disabled ? IconRightDisabled(props) : IconRight(props)})
+    center no-repeat;
 `;
