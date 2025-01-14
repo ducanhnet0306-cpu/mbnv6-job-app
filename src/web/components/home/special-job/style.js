@@ -54,7 +54,7 @@ export const SpecialJobTitle = styled.div`
   }
 
   ${device.down.md`
-      padding: 16px 12px;
+      padding: 12px 12px;
   `}
 `;
 
