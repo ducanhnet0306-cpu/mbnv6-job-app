@@ -50,8 +50,9 @@ const SortItem = styled.div`
   line-height: 21px;
   font-weight: 400;
   cursor: pointer;
-  pointer-events: ${props => props.isPointEvent && 'none'};
-
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
   .sort-title {
     font-weight: 700;
   }
@@ -67,12 +68,7 @@ const SortItem = styled.div`
   `}
 `;
 
-export const SortFilterCandidate = ({
-  flexDirection,
-  params,
-  setParams,
-  sortAll
-}) => {
+export const SortFilterCandidate = ({ flexDirection, params, setParams }) => {
   const { sort_types } = params;
 
   const handleClickOption = item => {
@@ -86,33 +82,30 @@ export const SortFilterCandidate = ({
     setParams({ ...params, sort_types: newValues });
   };
 
-  const isActive = item => {
-    return sort_types?.includes(item.id);
-  };
-
   return (
     <SortWrapper flexDirection={flexDirection}>
       <SortItem>
         <span className="sort-title">Sắp xếp theo:</span>
       </SortItem>
 
-      {sortData.map(item => (
-        <SortItem
-          key={item.id}
-          onClick={() => handleClickOption(item)}
-          isPointEvent={sort_types?.includes(sortAll) && item.id !== sortAll}
-        >
-          {sort_types?.includes(sortAll) && item.id !== sortAll ? (
-            <img src="/icons/checkbox-icon-active-disable.svg" alt="" />
-          ) : isActive(item) ? (
-            <img src="/icons/checkbox-icon-active.svg" alt="" />
-          ) : (
-            <img src="/icons/checkbox-icon.svg" alt="" />
-          )}
+      {sortData.map(item => {
+        const disabled = sort_types?.length == 1 && sort_types[0] == item.id;
+        return (
+          <SortItem
+            key={item.id}
+            onClick={() => !disabled && handleClickOption(item)}
+            aria-disabled={disabled}
+          >
+            {sort_types?.includes(item.id) ? (
+              <img src="/icons/checkbox-icon-active.svg" alt="" />
+            ) : (
+              <img src="/icons/checkbox-icon.svg" alt="" />
+            )}
 
-          <span className="sort-content">{item.label}</span>
-        </SortItem>
-      ))}
+            <span className="sort-content">{item.label}</span>
+          </SortItem>
+        );
+      })}
     </SortWrapper>
   );
 };
