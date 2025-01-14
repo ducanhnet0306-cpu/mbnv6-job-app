@@ -57,7 +57,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
           </span>
           <span className="info">
             <span className="info-name">Lĩnh vực:</span>
-            <div className="info-value area">{industry}</div>
+            <div className="info-value area ellipsis">{industry}</div>
           </span>
           <span className="info">
             <span className="info-name">Địa điểm:</span>
