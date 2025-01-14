@@ -557,7 +557,14 @@ const InfoBusiness = ({
     const fieldError = getFiledErrorByStep();
     const error = data.audit_error?.error?.[`${fieldError}`] || {};
     if (Object.keys(error).length <= 0) return;
-    return <ErrorContent error={error} key={fieldError} />;
+
+    return (
+      <>
+        {data?.audit_status == Constant.verify_status_ids.error && (
+          <ErrorContent error={error} key={fieldError} />
+        )}
+      </>
+    );
   });
 
   const checkEmail = async (filed, data) => {
