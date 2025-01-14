@@ -7,15 +7,14 @@ import { device } from '@/styles/break-points';
 
 const JobItemWrapper = styled.div`
   position: relative;
-  border: solid 1px;
-  border-color: ${props => (props.isUrgent ? '#23A95D' : '#DADCDF')};
+  outline: solid 1px ${props => (props.isUrgent ? '#23A95D' : '#DADCDF')};
   background-color: ${props => (props.isUrgent ? '#DFF4EA' : '#fff')};
   border-radius: 8px;
   padding: 12px;
   overflow: ${props => !props.showDetail && 'hidden'};
 
   &.active {
-    border: solid 2px #23a95d;
+    outline: solid 2px #23a95d;
   }
 
   &:hover:not(.active) {
