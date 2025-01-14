@@ -43,11 +43,9 @@ const defaultValue = {
   city_id: 0,
   district_id: [],
   offset: 0,
-  sort_types: [801],
+  sort_types: [802],
   limit: 20
 };
-
-const sortAll = 800;
 
 const defaultQuantity = 5;
 
@@ -119,7 +117,7 @@ const CandidatesListing = props => {
 
       const job_types = convertArrayParam(data.job_types);
       const district_id = convertArrayParam(data.district_id);
-      const sort_types = convertArrayParam(data.sort_types, [801]);
+      const sort_types = convertArrayParam(data.sort_types, [802]);
 
       const hashParams = { ...data, sort_types, job_types, district_id };
 
@@ -344,13 +342,6 @@ const CandidatesListing = props => {
     const { user_id, ...params } = data;
     let getParams = { ...params };
 
-    if (
-      params.sort_types?.length >= 2 &&
-      !params.sort_types.includes(sortAll)
-    ) {
-      getParams = { ...params, sort_types: [sortAll] };
-    }
-
     if (typeof params.sort_types == 'number') {
       getParams = { ...params, sort_types: [params.sort_types] };
     }
@@ -412,7 +403,6 @@ const CandidatesListing = props => {
             params={params}
             citiesConfig={citiesConfig}
             filterConfig={filterConfig}
-            sortAll={sortAll}
           />
 
           <CandidateTotalViewWrapper>
