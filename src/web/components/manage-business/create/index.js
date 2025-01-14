@@ -363,7 +363,7 @@ const InfoBusiness = ({
           setStep(StepsType.INFO);
         }
       }
-
+      window.scrollTo(0, 0);
       setLoading(false);
     },
 
