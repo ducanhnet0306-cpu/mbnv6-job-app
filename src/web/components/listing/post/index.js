@@ -185,7 +185,7 @@ const ListingPosting = ({
     const resp = await classifiedServices.getDetail({ id });
     if (resp.success) {
       setDetail(resp.data);
-      trackingView(id);
+      trackingView(id, resp.data?.user_id);
       viewJobGA(resp.data);
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
@@ -253,7 +253,7 @@ const ListingPosting = ({
 
   const onClickChat = () => {
     openChat();
-    trackingContact(detail.id);
+    trackingContact(detail.id, detail.user_id);
   };
 
   const openChat = () => {
