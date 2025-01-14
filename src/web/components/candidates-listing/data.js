@@ -91,7 +91,7 @@ export const candidatesFilter = [
 ];
 
 export const sortData = [
-  { id: 800, label: 'Tất cả' },
-  { id: 801, label: 'Hồ sơ tốt' },
-  { id: 802, label: 'Mới nhất' }
+  // { id: 800, label: 'Tất cả' },
+  { id: 802, label: 'Mới nhất' },
+  { id: 801, label: 'Hồ sơ tốt' }
 ];
