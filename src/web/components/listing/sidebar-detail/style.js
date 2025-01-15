@@ -3,7 +3,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 export const SidebarDetailWrapper = styled.div`
-  max-width: 692px;
+  max-width: 661px;
   width: 100%;
   border-radius: 16px;
   border: solid 1px var(--gray30);
