@@ -8,6 +8,7 @@ export const BannerNewYearContainer = styled.div`
   cursor: pointer;
   transition: all 0.25s;
   opacity: ${props => (props.isShow ? 1 : 0)};
+  z-index: 9999;
 
   ${device.down.md`
     display: none;

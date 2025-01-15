@@ -222,3 +222,22 @@ export const PayRankMore = styled.div`
     line-height: 18px;
   }
 `;
+
+export const SidebarOptions = styled.div`
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+export const Badge = styled.div`
+  border-radius: 16px;
+  padding: 0 8px;
+  text-align: center;
+  background-color: #bf1d28;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #ffffff;
+  margin-right: 8px;
+`;
