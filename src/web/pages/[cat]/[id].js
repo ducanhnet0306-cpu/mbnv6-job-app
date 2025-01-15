@@ -54,7 +54,7 @@ const Detail = props => {
     if (Object.keys(detail).length > 0) {
       viewJobGA(detail);
 
-      trackingView(detail.id);
+      trackingView(detail.id, detail.user_id);
     }
   }, [detail]);
 

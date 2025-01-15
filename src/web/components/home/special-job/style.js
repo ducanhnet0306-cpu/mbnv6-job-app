@@ -14,7 +14,12 @@ export const SpecialJobContentWrapper = styled.div`
 export const SpecialJobTitleWrapper = styled.div`
   display: flex;
   flex-direction: column;
-
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.03) 100%),
+    url(/images/special-job-bg.png) center center no-repeat;
+  background-size: cover;
+  border-top-right-radius: 16px;
+  border-top-left-radius: 16px;
   .sub-title {
     font-size: 16px;
     font-weight: 400;
@@ -34,7 +39,7 @@ export const SpecialJobTitle = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 16px 24px;
+  padding: 14px 24px;
 
   .title {
     font-size: 24px;
@@ -49,7 +54,7 @@ export const SpecialJobTitle = styled.div`
   }
 
   ${device.down.md`
-      padding: 16px 12px;
+      padding: 12px 12px;
   `}
 `;
 
@@ -64,8 +69,8 @@ export const IconSpecialJob = styled.img`
 `;
 
 export const SpecialJobList = styled.div`
-  display: flex;
-  flex-flow: row wrap;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   background-color: #ffffff;
   padding: 24px;
@@ -77,6 +82,7 @@ export const SpecialJobList = styled.div`
     padding: 24px 16px;
     border-top-right-radius: 0px;
     border-top-left-radius: 0px;
+    grid-template-columns: repeat(1, 1fr);
   `};
 `;
 
@@ -107,7 +113,6 @@ export const SpecialJobViewMore = styled.button`
 `;
 
 const JobCardWrapper = styled.div`
-  width: calc(50% - 16px);
   border-radius: 8px;
   border: solid 1px #dadcdf;
   position: relative;
@@ -377,7 +382,7 @@ export const SpecialJobItem = ({
           <TimeAndLocationWrapper>
             <LocationItem>
               <img
-                src="/icons/location.svg"
+                src="/icons/16/location-black.svg"
                 width={16}
                 height={16}
                 alt="location"
@@ -386,7 +391,12 @@ export const SpecialJobItem = ({
             </LocationItem>
 
             <TimeItem>
-              <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
+              <img
+                src="/icons/16/clock-black.svg"
+                width={16}
+                height={16}
+                alt="clock"
+              />
               <span>{item.publish_display}</span>
             </TimeItem>
           </TimeAndLocationWrapper>

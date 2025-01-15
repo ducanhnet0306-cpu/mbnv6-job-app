@@ -161,7 +161,7 @@ export const SidebarDetail = ({
   };
 
   const onCopyPhone = () => {
-    trackingContact(detail.id);
+    trackingContact(detail.id, detail.user_id);
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');
   };

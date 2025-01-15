@@ -27,7 +27,7 @@ const CandidatesFilter = props => {
     params,
     citiesConfig,
     filterConfig,
-    sortAll,
+
     jobConfig
   } = props;
 
@@ -254,7 +254,6 @@ const CandidatesFilter = props => {
               flexDirection="row"
               params={params}
               setParams={setParams}
-              sortAll={sortAll}
               isMain={true}
               setValue={setValue}
               control={control}
@@ -277,7 +276,6 @@ const CandidatesFilter = props => {
           control={control}
           reset={reset}
           clearErrors={clearErrors}
-          sortAll={sortAll}
           jobConfig={jobConfig}
           isAll={isAll}
           setIsAll={setIsAll}

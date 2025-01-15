@@ -5,12 +5,12 @@ import styled from 'styled-components';
 
 const ShrinkItemWrapper = styled.div`
   border-radius: 12px;
-  border: solid 1px #dadcdf;
+  outline: solid 1px #dadcdf;
   position: relative;
   padding: 12px;
 
   &.active {
-    border: solid 2px #bf1d28;
+    outline: solid 2px #bf1d28;
   }
 
   &:hover:not(.active) {
