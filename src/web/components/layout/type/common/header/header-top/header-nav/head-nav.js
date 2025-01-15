@@ -9,7 +9,9 @@ import {
   Tooltip,
   WrapperTooltip,
   TabWrapper,
-  TabItem
+  TabItem,
+  ButtonSale,
+  Badge
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -256,6 +258,12 @@ const HeadNav = ({ menuConfig, config }) => {
           config={config}
           authType={authType}
         />
+
+        <ButtonSale>
+          <img src="/images/newyear-2025/gold.png" alt="" />
+          <span>Nạp tiền</span>
+          <Badge>+30%</Badge>
+        </ButtonSale>
 
         <WrapperTooltip>
           <Button

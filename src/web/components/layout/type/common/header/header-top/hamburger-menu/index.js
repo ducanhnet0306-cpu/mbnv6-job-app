@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { HamburgerMenuWrapper, NotiNum } from './style';
+import { BadgeHot, HamburgerMenuWrapper, NotiNum } from './style';
 import { useAppContext } from '@/context';
 import Image from 'next/image';
 
@@ -25,8 +25,10 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
 
   return (
     <HamburgerMenuWrapper config={config} onClick={() => setShowMenu(true)}>
-      {badgeCount > 0 && (
+      {badgeCount > 0 ? (
         <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
+      ) : (
+        <BadgeHot>HOT</BadgeHot>
       )}
       <Image width={16} height={16} alt="Menu" src="/icons/hamburger.svg" />
     </HamburgerMenuWrapper>
