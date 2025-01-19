@@ -153,8 +153,11 @@ export const validationsPassword = () => ({
 });
 
 export const validationsFullName = () => ({
-  required: 'Vui lòng nhập họ và tên',
-  validate: value => /^\D*$/.test(value) || 'Chỉ cho phép nhập chữ'
+  required: 'Vui lòng nhập họ tên',
+  maxLength: { value: 150, message: 'Tối đa 150 ký tự' },
+  validate: value =>
+    /^[a-zA-Z\s\u00C0-\u1EF9]+$/.test(value) ||
+    'Không được nhập số hoặc ký tự đặc biệt vào họ tên'
 });
 
 export const validationsPostingsBlock = (item, value) => {
