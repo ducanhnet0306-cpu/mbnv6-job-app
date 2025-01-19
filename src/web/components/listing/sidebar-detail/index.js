@@ -68,7 +68,8 @@ export const SidebarDetail = ({
   refTooltip,
   openTooltip,
   onOpenFormReport,
-  jobConfig
+  jobConfig,
+  setShowLogin
 }) => {
   const {
     state: {
@@ -126,10 +127,16 @@ export const SidebarDetail = ({
   };
 
   const showPhoneHandle = child => {
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
+
     child.querySelectorAll('span').forEach(item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyToClipboard(item.textContent);
+        trackingContact(detail.id, detail.user_id);
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -145,7 +152,7 @@ export const SidebarDetail = ({
     if (!el) return f;
     el.querySelectorAll('div.phone-wrapper').forEach(child => {
       child.onclick = () => {
-        showPhoneHandle(child);
+        handleWithServiceEnd(() => showPhoneHandle(child));
       };
       f = true;
     });
@@ -161,6 +168,11 @@ export const SidebarDetail = ({
   };
 
   const onCopyPhone = () => {
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
+
     trackingContact(detail.id, detail.user_id);
     copyToClipboard(userInfo.phone);
     toast.success('Đã sao chép số điện thoại');

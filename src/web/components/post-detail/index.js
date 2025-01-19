@@ -49,6 +49,7 @@ import { trackingContact } from '@/utils/listing';
 import PostDetailWarning from '../post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../listing/style';
 import ReportViolation from './report-violation';
+import LoginModal from '../login-modal';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -82,6 +83,8 @@ const PostDetail = ({
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
 
   const [scrollOver, setScrollOver] = useState(false);
+
+  const [showLogin, setShowLogin] = useState(false);
 
   const pinnedRef = useRef();
 
@@ -163,10 +166,16 @@ const PostDetail = ({
   };
 
   const showPhoneHandle = child => {
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
+
     child.querySelectorAll('span').forEach(item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyToClipboard(item.textContent);
+        trackingContact(detail.id, detail.user_id);
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -182,7 +191,7 @@ const PostDetail = ({
     if (!el) return f;
     el.querySelectorAll('div.phone-wrapper').forEach(child => {
       child.onclick = () => {
-        showPhoneHandle(child);
+        handleWithServiceEnd(() => showPhoneHandle(child));
       };
       f = true;
     });
@@ -208,7 +217,7 @@ const PostDetail = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setOpenApply(true);
+      setShowLogin(true);
       return;
     }
 
@@ -244,6 +253,11 @@ const PostDetail = ({
   };
 
   const onClickChat = () => {
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
+
     trackingContact(detail.id, detail.user_id);
     openChat();
   };
@@ -257,6 +271,11 @@ const PostDetail = ({
   };
 
   const onCopyPhone = () => {
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
+
     trackingContact(detail.id, detail.user_id);
 
     copyToClipboard(userInfo.phone);
@@ -557,6 +576,8 @@ const PostDetail = ({
           onClose={() => setOpenWarnInvalidProfile(false)}
         />
       )}
+
+      {showLogin && <LoginModal onClose={() => setShowLogin(false)} />}
     </Container>
   );
 };

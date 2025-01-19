@@ -31,5 +31,7 @@ export const userServices = {
   getLoginInfo: id =>
     privateApi(`/identity/v1/users/login-info` + (id ? `?user_id=${id}` : '')),
   getUser: id => privateApi(`/identity/v1/users/self?user_id=${id}`),
-  updateUsername: p => privateApi(`/identity/v1/users/full-name`, method.put, p)
+  updateUsername: p =>
+    privateApi(`/identity/v1/users/full-name`, method.put, p),
+  loginOtp: p => privateApi('/identity/v1/users/login-otp', p)
 };
