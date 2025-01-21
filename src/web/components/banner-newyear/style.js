@@ -8,18 +8,8 @@ export const BannerNewYearContainer = styled.div`
   cursor: pointer;
   transition: all 0.25s;
   opacity: ${props => (props.isShow ? 1 : 0)};
-  z-index: 9999;
-
-  ${device.down.md`
-    display: none;
-  `}
-`;
-
-export const BgBannerNewYear = styled.div`
-  position: relative;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
+  pointer-events: ${props => (props.isShow ? 'all' : 'none')};
+  z-index: 9998;
 
   .close {
     position: absolute;
@@ -27,4 +17,13 @@ export const BgBannerNewYear = styled.div`
     top: 12px;
     z-index: 5;
   }
+
+  ${device.down.md`
+    display: none;
+  `}
+`;
+
+export const BgBannerNewYear = styled.a`
+  position: relative;
+  z-index: 2;
 `;

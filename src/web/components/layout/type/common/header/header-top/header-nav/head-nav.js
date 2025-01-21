@@ -260,7 +260,7 @@ const HeadNav = ({ menuConfig, config }) => {
         />
 
         <ButtonSale>
-          <img src="/images/newyear-2025/gold.png" alt="" />
+          <img src="/images/newyear/gold.png" alt="" />
           <span>Nạp tiền</span>
           <Badge>+30%</Badge>
         </ButtonSale>
