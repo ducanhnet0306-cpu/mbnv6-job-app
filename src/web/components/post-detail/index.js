@@ -346,8 +346,6 @@ const PostDetail = ({
       <div>{children}</div>
     );
 
-  detail.phone = null;
-
   return (
     <Container>
       <PostInfoWrapper>
