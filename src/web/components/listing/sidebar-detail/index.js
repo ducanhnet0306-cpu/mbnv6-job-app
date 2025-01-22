@@ -190,7 +190,6 @@ export const SidebarDetail = ({
       Constant.tracking_contact_type.call
     );
     copyToClipboard(phoneDetail);
-    console.log('phoneDetail :>> ', phoneDetail);
     toast.success('Đã sao chép số điện thoại');
   };
 
