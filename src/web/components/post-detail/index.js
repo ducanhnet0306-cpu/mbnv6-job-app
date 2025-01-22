@@ -12,7 +12,6 @@ import {
   ParameterWrapper,
   JobDescription,
   JobDescriptionContent,
-  ButtonWrapper,
   ParameterListWrapper,
   NoteService,
   PostTitle,
@@ -46,10 +45,10 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
-import PostDetailWarning from '../post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../listing/style';
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
+import { getEncryptedPhone } from '@/utils/detail';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -71,7 +70,13 @@ const PostDetail = ({
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds, jobseeker, loadingJobseeker }
+      user: {
+        authorized,
+        favoriteClassifieds,
+        jobseeker,
+        loadingJobseeker,
+        self
+      }
     }
   } = useAppContext();
 
@@ -85,6 +90,8 @@ const PostDetail = ({
   const [scrollOver, setScrollOver] = useState(false);
 
   const [showLogin, setShowLogin] = useState(false);
+
+  const [phoneDetail, setPhoneDetail] = useState('');
 
   const pinnedRef = useRef();
 
@@ -134,6 +141,19 @@ const PostDetail = ({
     return () => window.removeEventListener('scroll', onscroll);
   }, []);
 
+  useEffect(() => {
+    if (authorized && detail?.id > 0) {
+      getPhoneDetail();
+    }
+  }, [authorized, detail]);
+
+  const getPhoneDetail = async () => {
+    const phone =
+      detail.phone ||
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
+    setPhoneDetail(phone);
+  };
+
   const onLike = () => {
     // Tạm thời đóng chức năng 'Thích Tin'.
     // liked
@@ -171,11 +191,30 @@ const PostDetail = ({
       return;
     }
 
-    child.querySelectorAll('span').forEach(item => {
+    child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyToClipboard(item.textContent);
-        trackingContact(detail.id, detail.user_id);
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
+      } else if (item.dataset.phoneEnc) {
+        const phone = await getEncryptedPhone(
+          detail.id,
+          item.dataset.phoneEnc,
+          self.id
+        );
+        if (phone) {
+          item.innerText = phone;
+          copyToClipboard(item.textContent);
+        }
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -258,7 +297,11 @@ const PostDetail = ({
       return;
     }
 
-    trackingContact(detail.id, detail.user_id);
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.chat
+    );
     openChat();
   };
 
@@ -276,10 +319,13 @@ const PostDetail = ({
       return;
     }
 
-    trackingContact(detail.id, detail.user_id);
-
-    copyToClipboard(userInfo.phone);
-    toast.success('Đã sao chép số điện thoại');
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.call
+    );
+    copyToClipboard(phoneDetail);
+    toast.success('Đã sao chép số điện thoại 2');
   };
 
   const handleWithServiceEnd = nextFunction => {
@@ -292,6 +338,15 @@ const PostDetail = ({
 
   const checkAllowOpenApplyTooltip = () =>
     openTooltip && !loadingJobseeker && !jobseeker;
+
+  const PhoneWrapper = ({ children }) =>
+    !dateServiceEndExpired(detail.service_end) && phoneDetail ? (
+      <a href={`tel:${phoneDetail}`}>{children}</a>
+    ) : (
+      <div>{children}</div>
+    );
+
+  detail.phone = null;
 
   return (
     <Container>
@@ -397,13 +452,7 @@ const PostDetail = ({
                 </button>
               )}
 
-              <a
-                href={
-                  dateServiceEndExpired(detail.service_end)
-                    ? 'javascript:;'
-                    : `tel:${userInfo.phone}`
-                }
-              >
+              <PhoneWrapper>
                 <button
                   className="default"
                   onClick={() => {
@@ -414,7 +463,7 @@ const PostDetail = ({
                 >
                   <img alt="Call" src="/icons/phone.svg" />
                 </button>
-              </a>
+              </PhoneWrapper>
 
               <div className="default">
                 <ShareButton detail={detail} />
@@ -577,7 +626,9 @@ const PostDetail = ({
         />
       )}
 
-      {showLogin && <LoginModal onClose={() => setShowLogin(false)} />}
+      {showLogin && (
+        <LoginModal onClose={() => setShowLogin(false)} detail={detail} />
+      )}
     </Container>
   );
 };

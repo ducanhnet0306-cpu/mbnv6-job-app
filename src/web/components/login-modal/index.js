@@ -30,12 +30,14 @@ import { useCountdown } from '@/hooks/use-countdown';
 import { userAction } from '@/context/actions/user-action';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '../common/popup';
+import { trackingContact } from '@/utils/listing';
+import { storage } from '@/browser/storage';
 
 const defaultValues = { phone: '', captcha: '', otp: '' };
 
 const Step = { phone: 'phone', otp: 'otp' };
 
-const LoginModal = ({ onClose, isSubModal }) => {
+const LoginModal = ({ detail, onClose, isSubModal }) => {
   const {
     state: {
       common: { isMobile }
@@ -47,6 +49,7 @@ const LoginModal = ({ onClose, isSubModal }) => {
 
   const [loading, setLoading] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
+  const [phoneExisted, setPhoneExisted] = useState(false);
 
   const refCaptcha = useRef();
 
@@ -61,7 +64,7 @@ const LoginModal = ({ onClose, isSubModal }) => {
 
   const onSubmit = data => {
     if (step === Step.phone) {
-      sendOtp(data);
+      checkPhoneExist(data);
     } else if (step === Step.otp) {
       onVerify(data);
     }
@@ -72,24 +75,43 @@ const LoginModal = ({ onClose, isSubModal }) => {
     setValue('phone', value);
   };
 
-  const sendOtp = async data => {
+  const checkPhoneExist = async data => {
     setLoading(true);
+    const resp = await userServices.checkPhoneExist({ phone: data.phone });
+    if (resp.success) {
+      sendOtp(data, resp.data);
+      setPhoneExisted(resp.data);
+    } else if (resp.error.message) {
+      toast.error(resp.error.message);
+    }
+    setLoading(false);
+  };
 
+  const sendOtp = async (data, phoneExisted) => {
     const captcha = await refCaptcha.current.execute();
-    const res = await otpServices.send({ captcha, phone: data.phone });
+    const res = await otpServices.send({
+      captcha,
+      phone: data.phone,
+      is_register: true,
+      is_candidate: phoneExisted
+    });
     if (res.success) {
       setStep(Step.otp);
+      setValue('otp', '');
       resetCounter(60);
     } else {
       toast.error(res.error.message);
     }
-
-    setLoading(false);
   };
 
   const reSendOTP = async () => {
     const captcha = await refCaptcha.current.execute();
-    const res = await otpServices.send({ captcha, phone: getValues('phone') });
+    const res = await otpServices.send({
+      captcha,
+      phone: getValues('phone'),
+      is_register: true,
+      is_candidate: phoneExisted
+    });
     if (res.success) {
       resetCounter(60);
     } else {
@@ -106,7 +128,7 @@ const LoginModal = ({ onClose, isSubModal }) => {
     const resp = await otpServices.verify({ captcha, phone, otp });
 
     if (resp.success) {
-      loginByOtp(otp);
+      loginByOtp(data, resp.data.otp_verify);
     } else {
       setError('otp', { type: 'custom', message: resp.error.message });
     }
@@ -114,11 +136,21 @@ const LoginModal = ({ onClose, isSubModal }) => {
     setLoading(false);
   };
 
-  const loginByOtp = async otp => {
-    const { phone } = getValues();
-    const resp = await userServices.loginOtp({ otp, phone });
+  const loginByOtp = async (data, otpVerify) => {
+    const { phone, otp } = data;
+
+    const captcha = await refCaptcha.current.execute();
+
+    const resp = await userServices.register({
+      captcha,
+      phone,
+      password: '',
+      otp,
+      otp_verify: otpVerify,
+      is_candidate: true
+    });
     if (resp.success) {
-      onLoginSuccess(resp.data.token);
+      onLoginSuccess(resp.data.access_token);
     } else {
       toast.error(resp.error.message);
     }
@@ -128,6 +160,13 @@ const LoginModal = ({ onClose, isSubModal }) => {
     storage.setCache(Constant.storageKey.token, token);
     getSelf();
     getJobSeeker();
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.login
+    );
+    toast.success('Đăng nhập thành công');
+    onClose();
   };
 
   const getSelf = async () => {
@@ -173,7 +212,7 @@ const LoginModal = ({ onClose, isSubModal }) => {
           <input
             {...register('phone', validationsPhone())}
             onChange={onChangePhone}
-            type="text"
+            type="tel"
             placeholder="Nhập số điện thoại bạn muốn sử dụng"
             maxLength="10"
             aria-invalid={!!errors.phone}

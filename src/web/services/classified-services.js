@@ -65,5 +65,6 @@ export const classifiedServices = {
   getClassifiedsRecruiting: p =>
     privateApi(
       `/job/v1/classifieds/organization-recruiting?${query.stringify(p)}`
-    )
+    ),
+  showPhone: p => privateApi('/listing/v1/phone/show', method.post, p)
 };

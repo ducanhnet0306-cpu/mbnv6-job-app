@@ -49,9 +49,9 @@ export const trackingView = async (id, oid) => {
   }
 };
 
-export const trackingContact = async (id, oid) => {
+export const trackingContact = async (id, oid, contact_type) => {
   const k = Constant.storageKey.mbn_cid;
-  const p = { id, client_id: localStorage.getItem(k), oid };
+  const p = { id, client_id: localStorage.getItem(k), oid, contact_type };
   const resp = await classifiedServices.addTrackingContact(p);
   if (resp.success) {
     const clientId = resp.data?.client_id || '';

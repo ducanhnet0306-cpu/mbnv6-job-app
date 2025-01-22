@@ -1,6 +1,5 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
-  ButtonWrapper,
   Buttons,
   DetailBlock,
   DetailBody,
@@ -46,10 +45,10 @@ import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
 import { trackingContact } from '@/utils/listing';
 import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
-import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from '@/components/common/organization-info';
+import { getEncryptedPhone } from '@/utils/detail';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -80,7 +79,7 @@ export const ModalDetail = ({
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds, jobseeker }
+      user: { authorized, favoriteClassifieds, jobseeker, self }
     },
     dispatch
   } = useAppContext();
@@ -89,6 +88,8 @@ export const ModalDetail = ({
   const [params, setParams] = useState([]);
   const [liked, setLiked] = useState(false);
   const [scrollOver, setScrollOver] = useState(false);
+
+  const [phoneDetail, setPhoneDetail] = useState('');
 
   const pinnedRef = useRef();
 
@@ -115,6 +116,19 @@ export const ModalDetail = ({
       setLiked(favoriteClassifieds.includes(detail.id));
     }
   }, [detail, favoriteClassifieds]);
+
+  useEffect(() => {
+    if (authorized && detail?.id > 0) {
+      getPhoneDetail();
+    }
+  }, [authorized, detail]);
+
+  const getPhoneDetail = async () => {
+    const phone =
+      detail.phone ||
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
+    setPhoneDetail(phone);
+  };
 
   const onScroll = event => {
     const pinnedOffset = pinnedRef.current?.offsetTop;
@@ -149,11 +163,30 @@ export const ModalDetail = ({
       return;
     }
 
-    child.querySelectorAll('span').forEach(item => {
+    child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyToClipboard(item.textContent);
-        trackingContact(detail.id, detail.user_id);
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
+      } else if (item.dataset.phoneEnc) {
+        const phone = await getEncryptedPhone(
+          detail.id,
+          item.dataset.phoneEnc,
+          self.id
+        );
+        if (phone) {
+          item.innerText = phone;
+          copyToClipboard(item.textContent);
+        }
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -190,9 +223,13 @@ export const ModalDetail = ({
       return;
     }
 
-    trackingContact(detail.id, detail.user_id);
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.call
+    );
 
-    copyToClipboard(userInfo.phone);
+    copyToClipboard(phoneDetail);
     toast.success('Đã sao chép số điện thoại');
   };
 
@@ -218,6 +255,13 @@ export const ModalDetail = ({
       nextFunction();
     }
   };
+
+  const PhoneWrapper = ({ children }) =>
+    !dateServiceEndExpired(detail.service_end) && phoneDetail ? (
+      <a href={`tel:${phoneDetail}`}>{children}</a>
+    ) : (
+      <div>{children}</div>
+    );
 
   const renderDetail = () => (
     <BodyWrapper isButtonFixed={scrollOver}>
@@ -289,13 +333,7 @@ export const ModalDetail = ({
             </button>
           )}
 
-          <a
-            href={
-              dateServiceEndExpired(detail.service_end)
-                ? 'javascript:;'
-                : `tel:${userInfo.phone}`
-            }
-          >
+          <PhoneWrapper>
             <button
               className="default"
               onClick={() => {
@@ -306,7 +344,7 @@ export const ModalDetail = ({
             >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
-          </a>
+          </PhoneWrapper>
 
           <div className="default">
             <ShareButton turnOffOverflowWhenClose={false} detail={detail} />

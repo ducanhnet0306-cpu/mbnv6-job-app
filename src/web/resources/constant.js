@@ -339,5 +339,6 @@ export const Constant = {
   refer_type: {
     logo: 1,
     attachments: 2
-  }
+  },
+  tracking_contact_type: { call: 0, chat: 1, login: 2 }
 };

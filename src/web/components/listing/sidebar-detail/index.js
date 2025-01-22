@@ -1,6 +1,5 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
-  ButtonWrapper,
   Buttons,
   DetailBodyMain,
   DetailBlock,
@@ -17,8 +16,7 @@ import {
   ParameterList,
   ParameterListWrapper,
   SidebarDetailWrapper,
-  TimeAndLocation,
-  WarningWrapper
+  TimeAndLocation
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -41,10 +39,10 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
-import PostDetailWarning from '@/components/post-detail-warning';
 import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
+import { getEncryptedPhone } from '@/utils/detail';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -73,22 +71,21 @@ export const SidebarDetail = ({
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds, jobseeker }
+      user: { authorized, favoriteClassifieds, jobseeker, self }
     },
     dispatch
   } = useAppContext();
 
-  const [userInfo, setUserInfo] = useState({});
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
   const [liked, setLiked] = useState(false);
+
+  const [phoneDetail, setPhoneDetail] = useState('');
 
   const headerRef = useRef(null);
 
   useEffect(() => {
     if (detail) {
-      getDetailUser();
-
       if (detail.parameters) {
         const params = detail.parameters?.filter(
           p => notRenderParams.includes(p.label) === false
@@ -108,22 +105,17 @@ export const SidebarDetail = ({
     }
   }, [detail, favoriteClassifieds]);
 
-  const getDetailUser = async () => {
-    const contact = {
-      full_name: detail.contact_name,
-      phone: detail.phone,
-      post_hidden_microsite: true
-    };
-    if (!detail.is_anonymous && detail.user_id > 0) {
-      const res = await classifiedServices.getProfile({ id: detail.user_id });
-      if (res.success && detail.phone == res.data.phone) {
-        setUserInfo({ ...contact, ...res.data });
-      } else {
-        setUserInfo({ ...contact });
-      }
-    } else {
-      setUserInfo({ ...contact });
+  useEffect(() => {
+    if (authorized && detail?.id > 0) {
+      getPhoneDetail();
     }
+  }, [authorized, detail]);
+
+  const getPhoneDetail = async () => {
+    const phone =
+      detail.phone ||
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
+    setPhoneDetail(phone);
   };
 
   const showPhoneHandle = child => {
@@ -132,11 +124,30 @@ export const SidebarDetail = ({
       return;
     }
 
-    child.querySelectorAll('span').forEach(item => {
+    child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyToClipboard(item.textContent);
-        trackingContact(detail.id, detail.user_id);
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
+      } else if (item.dataset.phoneEnc) {
+        const phone = await getEncryptedPhone(
+          detail.id,
+          item.dataset.phoneEnc,
+          self.id
+        );
+        if (phone) {
+          item.innerText = phone;
+          copyToClipboard(item.textContent);
+        }
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -173,8 +184,13 @@ export const SidebarDetail = ({
       return;
     }
 
-    trackingContact(detail.id, detail.user_id);
-    copyToClipboard(userInfo.phone);
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.call
+    );
+    copyToClipboard(phoneDetail);
+    console.log('phoneDetail :>> ', phoneDetail);
     toast.success('Đã sao chép số điện thoại');
   };
 
@@ -212,6 +228,13 @@ export const SidebarDetail = ({
   const bodyMaxHeight = `calc(100vh - 20px - ${
     headerRef.current?.clientHeight || 0
   }px)`;
+
+  const PhoneWrapper = ({ children }) =>
+    !dateServiceEndExpired(detail.service_end) && phoneDetail ? (
+      <a href={`tel:${phoneDetail}`}>{children}</a>
+    ) : (
+      <div>{children}</div>
+    );
 
   return (
     <SidebarDetailWrapper>
@@ -293,13 +316,7 @@ export const SidebarDetail = ({
             </button>
           )}
 
-          <a
-            href={
-              dateServiceEndExpired(detail.service_end)
-                ? 'javascript:;'
-                : `tel:${userInfo.phone}`
-            }
-          >
+          <PhoneWrapper>
             <button
               className="default"
               onClick={() => {
@@ -310,7 +327,7 @@ export const SidebarDetail = ({
             >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
-          </a>
+          </PhoneWrapper>
 
           <div className="default">
             <ShareButton detail={detail} />

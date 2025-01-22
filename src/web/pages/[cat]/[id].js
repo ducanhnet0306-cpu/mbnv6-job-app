@@ -12,7 +12,6 @@ import { useRouter } from 'next/router';
 import {
   classifiedServices,
   commonServices,
-  getApiResp,
   getCommonConfig
 } from '@/services';
 import { redirect } from 'next/dist/server/api-utils';

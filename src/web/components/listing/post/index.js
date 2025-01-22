@@ -261,7 +261,11 @@ const ListingPosting = ({
     }
 
     openChat();
-    trackingContact(detail.id, detail.user_id);
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.chat
+    );
   };
 
   const openChat = () => {
@@ -432,7 +436,11 @@ const ListingPosting = ({
       )}
 
       {showLogin && (
-        <LoginModal onClose={() => setShowLogin(false)} isSubModal={isMobile} />
+        <LoginModal
+          onClose={() => setShowLogin(false)}
+          isSubModal={isMobile}
+          detail={detail}
+        />
       )}
     </JobListingContainer>
   );
