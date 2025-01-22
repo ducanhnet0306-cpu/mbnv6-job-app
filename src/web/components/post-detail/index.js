@@ -325,7 +325,7 @@ const PostDetail = ({
       Constant.tracking_contact_type.call
     );
     copyToClipboard(phoneDetail);
-    toast.success('Đã sao chép số điện thoại 2');
+    toast.success('Đã sao chép số điện thoại');
   };
 
   const handleWithServiceEnd = nextFunction => {
