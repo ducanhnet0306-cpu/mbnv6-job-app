@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { userServices } from '@/services';
 import { InputText } from '@/components/common/recruit-ai';
+import { validationsFullName } from '@/utils/validation';
 
 const UpdateName = ({ user }) => {
   const router = useRouter();
@@ -77,6 +78,7 @@ const UpdateName = ({ user }) => {
           trigger={trigger}
           clearErrors={clearErrors}
           errors={errors}
+          validations={validationsFullName()}
         />
 
         <InputText
