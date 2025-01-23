@@ -214,6 +214,11 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  const onDeposit = () => {
+    const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
+    router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
+  };
+
   return (
     <MenuWrapper>
       {isChatSandbox && (
@@ -259,7 +264,7 @@ const HeadNav = ({ menuConfig, config }) => {
           authType={authType}
         />
 
-        <ButtonSale>
+        <ButtonSale onClick={onDeposit}>
           <img src="/images/newyear/gold.png" alt="" />
           <span>Nạp tiền</span>
           <Badge>+30%</Badge>
