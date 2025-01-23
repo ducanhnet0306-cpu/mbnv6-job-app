@@ -30,6 +30,7 @@ export const ImageContent = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 12px;
 
   > span {
