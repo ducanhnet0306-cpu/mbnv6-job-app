@@ -212,6 +212,7 @@ export const ButtonSale = styled.div`
   border: 1px solid #d14200;
   padding: 8px 12px;
   cursor: pointer;
+  flex: none;
 
   > span {
     font-size: 15px;
