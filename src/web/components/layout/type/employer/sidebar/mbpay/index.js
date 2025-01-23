@@ -66,11 +66,8 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
       )}
       <SidebarItemsContent>
         {data?.map(item => (
-          <SidebarOptions>
-            <SidebarItemWrapper
-              key={item.id}
-              onClick={() => onClickMenuItem(item)}
-            >
+          <SidebarOptions key={item.id} onClick={() => onClickMenuItem(item)}>
+            <SidebarItemWrapper>
               <img src={item.icon_url} width={24} height={24} alt="" />
               <span className="content">{item.name}</span>
             </SidebarItemWrapper>

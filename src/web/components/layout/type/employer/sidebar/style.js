@@ -120,7 +120,6 @@ export const SidebarItemWrapper = styled.div`
   align-items: center;
   padding: 8px;
   border-radius: 8px;
-  cursor: pointer;
 
   span {
     font-size: 14px;
@@ -228,6 +227,7 @@ export const SidebarOptions = styled.div`
   gap: 8px;
   justify-content: space-between;
   align-items: center;
+  cursor: pointer;
 `;
 
 export const Badge = styled.div`
