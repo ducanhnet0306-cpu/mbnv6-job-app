@@ -46,7 +46,8 @@ const InputText = props => {
     setValue,
     clearErrors,
     trigger,
-    isPhone
+    isPhone,
+    validations
   } = props;
 
   const [focused, setFocused] = useState(false);
@@ -65,10 +66,14 @@ const InputText = props => {
     return disabled;
   };
 
-  const getRules = () =>
-    item.name === Constant.posting.full_name
+  const getRules = () => {
+    if (validations) {
+      return typeof validations === 'function' ? validations() : validations;
+    }
+    return item.name === Constant.posting.full_name
       ? validationsFullName()
       : commonValidations(item);
+  };
 
   const RenderErrorGroup = () => {
     const fieldError = getErrorsInputGroup(errors, itemWithGroup);

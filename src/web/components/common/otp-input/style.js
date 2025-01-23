@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const OTPContainer = styled.div`
   display: flex;
@@ -12,6 +12,14 @@ export const OTPContainer = styled.div`
     -webkit-appearance: none;
     /* margin: 0; */
   }
+
+  ${props =>
+    props.error &&
+    css`
+      input {
+        border: solid 1px #bf1d28;
+      }
+    `}
 `;
 
 export const StyledOTPInput = styled.input`
@@ -34,13 +42,5 @@ export const StyledOTPInput = styled.input`
 
   &::placeholder {
     color: #b1b3b5;
-  }
-
-  &:focus {
-    border: 1px solid var(--default);
-  }
-
-  &:active {
-    border: 1px solid var(--default);
   }
 `;

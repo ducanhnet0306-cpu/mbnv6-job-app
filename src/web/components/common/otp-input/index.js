@@ -14,7 +14,7 @@ const inputs = {
   input6: ''
 };
 
-const OTPInput = ({ error, value, onChange, register }) => {
+const OTPInput = ({ error, value, onChange, register, className }) => {
   const [inputValues, setInputValues] = useState(inputs);
 
   useEffect(() => {
@@ -70,9 +70,16 @@ const OTPInput = ({ error, value, onChange, register }) => {
     return re.test(number);
   };
 
+  const hasError = !!error;
+
   return (
     <div>
-      <OTPContainer id="OTPInputGroup" data-autosubmit="true">
+      <OTPContainer
+        id="OTPInputGroup"
+        className={className}
+        data-autosubmit="true"
+        error={hasError}
+      >
         <input type="hidden" {...register} />
 
         <Input

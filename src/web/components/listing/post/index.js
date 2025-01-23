@@ -31,6 +31,7 @@ import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-in
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
 import ListingPagination from '../pagination';
+import LoginModal from '@/components/login-modal';
 
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
@@ -108,6 +109,8 @@ const ListingPosting = ({
   const [openTooltip, setOpenTooltip] = useState(true);
 
   const [openFormReport, setOpenFormReport] = useState(false);
+
+  const [showLogin, setShowLogin] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -216,7 +219,7 @@ const ListingPosting = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setOpenApply(true);
+      setShowLogin(true);
       return;
     }
 
@@ -252,8 +255,17 @@ const ListingPosting = ({
   };
 
   const onClickChat = () => {
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
+
     openChat();
-    trackingContact(detail.id, detail.user_id);
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.chat
+    );
   };
 
   const openChat = () => {
@@ -375,6 +387,7 @@ const ListingPosting = ({
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
+          setShowLogin={setShowLogin}
         />
       )}
 
@@ -395,6 +408,7 @@ const ListingPosting = ({
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
+          setShowLogin={setShowLogin}
         />
       )}
 
@@ -418,6 +432,14 @@ const ListingPosting = ({
           onClose={onCloseFormReport}
           detail={detail}
           open={openFormReport}
+        />
+      )}
+
+      {showLogin && (
+        <LoginModal
+          onClose={() => setShowLogin(false)}
+          isSubModal={isMobile}
+          detail={detail}
         />
       )}
     </JobListingContainer>
