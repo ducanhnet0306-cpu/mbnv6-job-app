@@ -11,8 +11,6 @@ const GroupMenu = ({
   isSidebar = false,
   config
 }) => {
-  console.log('data', data);
-
   return (
     <GroupMenuWrapper>
       {authorized && (
