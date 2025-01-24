@@ -136,7 +136,8 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       password: '',
       otp,
       otp_verify: otpVerify,
-      is_candidate: true
+      is_candidate: false,
+      is_reader: true
     });
     if (resp.success) {
       onLoginSuccess(resp.data.access_token);
