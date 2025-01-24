@@ -117,7 +117,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     const resp = await otpServices.verify({ captcha, phone, otp });
 
     if (resp.success) {
-      loginByOtp(data, resp.data.otp_verify);
+      await loginByOtp(data, resp.data.otp_verify);
     } else {
       setError('otp', { type: 'custom', message: resp.error.message });
     }
