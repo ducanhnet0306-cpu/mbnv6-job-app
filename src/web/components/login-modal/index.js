@@ -49,7 +49,6 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
 
   const [loading, setLoading] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
-  const [phoneExisted, setPhoneExisted] = useState(false);
 
   const refCaptcha = useRef();
 
@@ -64,7 +63,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
 
   const onSubmit = data => {
     if (step === Step.phone) {
-      checkPhoneExist(data);
+      sendOtp(data);
     } else if (step === Step.otp) {
       onVerify(data);
     }
@@ -75,25 +74,14 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     setValue('phone', value);
   };
 
-  const checkPhoneExist = async data => {
-    setLoading(true);
-    const resp = await userServices.checkPhoneExist({ phone: data.phone });
-    if (resp.success) {
-      sendOtp(data, resp.data);
-      setPhoneExisted(resp.data);
-    } else if (resp.error.message) {
-      toast.error(resp.error.message);
-    }
-    setLoading(false);
-  };
-
-  const sendOtp = async (data, phoneExisted) => {
+  const sendOtp = async data => {
     const captcha = await refCaptcha.current.execute();
     const res = await otpServices.send({
       captcha,
       phone: data.phone,
       is_register: true,
-      is_candidate: phoneExisted
+      is_candidate: false,
+      is_reader: true
     });
     if (res.success) {
       setStep(Step.otp);
@@ -110,7 +98,8 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       captcha,
       phone: getValues('phone'),
       is_register: true,
-      is_candidate: phoneExisted
+      is_candidate: false,
+      is_reader: true
     });
     if (res.success) {
       resetCounter(60);
