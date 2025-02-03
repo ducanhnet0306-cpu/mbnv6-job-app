@@ -1,4 +1,5 @@
 import { storage } from '@/browser/storage';
+import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
@@ -85,6 +86,11 @@ export const MenuItem = ({
   isSidebar
 }) => {
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
 
   const onLogout = async () => {
     await userServices.logout();
@@ -180,7 +186,7 @@ export const MenuItem = ({
         </ContentRight>
       )}
 
-      {item.code === 'deposit' && (
+      {item.code === 'deposit' && self?.has_deposit_reward && (
         <SaleWrapper>
           <span>Tặng 30%</span>
         </SaleWrapper>
