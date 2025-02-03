@@ -143,7 +143,9 @@ const Home = props => {
 
       <SEO data={seo} />
 
-      <BannerNewYear isShow={showBanner} setIsShow={setShowBanner} />
+      {showBanner && (
+        <BannerNewYear isShow={showBanner} setIsShow={setShowBanner} />
+      )}
     </>
   );
 };

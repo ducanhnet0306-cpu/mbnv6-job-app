@@ -213,7 +213,9 @@ const EmployerHome = ({ menuConfig }) => {
         >
           <img alt="" src={menu.icon_url} />
           <span>{menu.name}</span>
-          {menu.code === 'deposit' && <div className="sale">Tặng 30%</div>}
+          {menu.code === 'deposit' && self?.has_deposit_reward && (
+            <div className="sale">Tặng 30%</div>
+          )}
         </div>
       ))}
     </MBPayMenu>

@@ -186,7 +186,7 @@ export const BadgeHot = styled.div`
   font-weight: 700;
 
   padding: 0px 4px;
-  background-color: #ff424f;
+  background-color: #bf1d28;
   border-radius: 8px;
   border: 1px solid white;
 `;
