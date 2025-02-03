@@ -9,7 +9,9 @@ import {
   Tooltip,
   WrapperTooltip,
   TabWrapper,
-  TabItem
+  TabItem,
+  ButtonSale,
+  Badge
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -212,6 +214,11 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  const onDeposit = () => {
+    const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
+    router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
+  };
+
   return (
     <MenuWrapper>
       {isChatSandbox && (
@@ -256,6 +263,12 @@ const HeadNav = ({ menuConfig, config }) => {
           config={config}
           authType={authType}
         />
+
+        <ButtonSale onClick={onDeposit}>
+          <img src="/images/newyear/gold.png" alt="" />
+          <span>Nạp tiền</span>
+          <Badge>+30%</Badge>
+        </ButtonSale>
 
         <WrapperTooltip>
           <Button

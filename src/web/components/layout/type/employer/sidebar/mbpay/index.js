@@ -1,8 +1,10 @@
 import React from 'react';
 import {
+  Badge,
   SidebarItemWrapper,
   SidebarItemsContent,
-  SidebarItemsWrapper
+  SidebarItemsWrapper,
+  SidebarOptions
 } from '../style';
 import styled from 'styled-components';
 import { numberWithDots } from '@/utils/common';
@@ -62,16 +64,16 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
           </MBPayBalance>
         </MBPayContent>
       )}
-
       <SidebarItemsContent>
         {data?.map(item => (
-          <SidebarItemWrapper
-            key={item.id}
-            onClick={() => onClickMenuItem(item)}
-          >
-            <img src={item.icon_url} width={24} height={24} alt="" />
-            <span className="content">{item.name}</span>
-          </SidebarItemWrapper>
+          <SidebarOptions key={item.id} onClick={() => onClickMenuItem(item)}>
+            <SidebarItemWrapper>
+              <img src={item.icon_url} width={24} height={24} alt="" />
+              <span className="content">{item.name}</span>
+            </SidebarItemWrapper>
+
+            {item.code === 'deposit' && <Badge>Tặng 30%</Badge>}
+          </SidebarOptions>
         ))}
       </SidebarItemsContent>
     </SidebarItemsWrapper>
