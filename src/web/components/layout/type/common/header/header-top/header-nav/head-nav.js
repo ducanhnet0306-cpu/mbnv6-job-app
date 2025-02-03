@@ -216,7 +216,11 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const onDeposit = () => {
     const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
-    router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
+    if (authorized) {
+      router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
   };
 
   return (
