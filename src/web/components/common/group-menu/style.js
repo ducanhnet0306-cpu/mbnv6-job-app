@@ -58,6 +58,19 @@ const ContentRight = styled.div`
   display: flex;
 `;
 
+const SaleWrapper = styled.div`
+  background-color: #bf1d28;
+  border-radius: 16px;
+  padding: 0 8px;
+  text-align: center;
+
+  > span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #ffffff;
+  }
+`;
+
 const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -165,6 +178,12 @@ export const MenuItem = ({
         <ContentRight>
           <img src={suffixIcon} alt="" />
         </ContentRight>
+      )}
+
+      {item.code === 'deposit' && (
+        <SaleWrapper>
+          <span>Tặng 30%</span>
+        </SaleWrapper>
       )}
     </MenuItemContentWrapper>
   );
