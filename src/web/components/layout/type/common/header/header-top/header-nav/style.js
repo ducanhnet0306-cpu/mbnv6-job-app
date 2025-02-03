@@ -150,6 +150,7 @@ export const Tooltip = styled.div`
 `;
 
 export const TabWrapper = styled.div`
+  position: relative;
   display: flex;
   width: 100%;
 
@@ -174,6 +175,22 @@ export const TabWrapper = styled.div`
   }
 `;
 
+export const BadgeHot = styled.div`
+  position: absolute;
+  top: 0px;
+  right: 0px;
+
+  font-size: 10px;
+  color: #ffffff;
+  line-height: 15px;
+  font-weight: 700;
+
+  padding: 0px 4px;
+  background-color: #bf1d28;
+  border-radius: 8px;
+  border: 1px solid white;
+`;
+
 export const TabItem = styled.div`
   width: 50%;
   text-align: center;
@@ -185,4 +202,39 @@ export const TabItem = styled.div`
   color: #b1b3b5;
   cursor: pointer;
   transition: all ease-in 0.25;
+`;
+
+export const ButtonSale = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid #d14200;
+  padding: 8px 12px;
+  cursor: pointer;
+  flex: none;
+
+  > span {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    color: #d14200;
+    white-space: nowrap;
+  }
+
+  > img {
+    width: 100%;
+    height: 100%;
+  }
+`;
+
+export const Badge = styled.div`
+  background-color: #b63013;
+  border-radius: 40px;
+  padding: 0px 2px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  color: #ffffff;
 `;

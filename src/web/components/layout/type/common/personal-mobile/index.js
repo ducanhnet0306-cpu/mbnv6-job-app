@@ -2,7 +2,7 @@ import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { TabItem, TabWrapper } from '../header/header-top/header-nav/style';
 import { useState } from 'react';
 import GroupMenu from '@/components/common/group-menu';
-import { ShowTitle, TitleBottom } from './style';
+import { BadgeHot, ShowTitle, TitleBottom } from './style';
 import { useRouter } from 'next/navigation';
 import { Resources } from '@/resources';
 
@@ -45,6 +45,7 @@ const PersonalMobile = ({
           >
             Nhà tuyển dụng
           </TabItem>
+          {self?.has_deposit_reward && <BadgeHot>HOT</BadgeHot>}
         </TabWrapper>
       ) : (
         <ShowTitle>

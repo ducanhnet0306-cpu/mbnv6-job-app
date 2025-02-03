@@ -20,7 +20,7 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
@@ -30,6 +30,7 @@ import { trackingImpression } from '@/utils/listing';
 import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
+import BannerNewYear from '@/components/banner-newyear';
 
 const trackingIds = [];
 
@@ -48,6 +49,8 @@ const Home = props => {
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
+
+  const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -74,6 +77,14 @@ const Home = props => {
       sessionStorage.removeItem(Constant.storageKey.logoutMessage);
     }
   }
+
+  useEffect(() => {
+    const time = setTimeout(() => {
+      setShowBanner(true);
+    }, 2000);
+
+    return () => clearTimeout(time);
+  }, []);
 
   return (
     <>
@@ -131,6 +142,10 @@ const Home = props => {
       <SplitLine heightMobile={16} heightDesktop={32} />
 
       <SEO data={seo} />
+
+      {showBanner && (
+        <BannerNewYear isShow={showBanner} setIsShow={setShowBanner} />
+      )}
     </>
   );
 };

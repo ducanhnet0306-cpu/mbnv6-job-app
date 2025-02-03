@@ -49,7 +49,7 @@ export const HeaderTopWrapper = styled.div`
 // Lí do: Thanh search đang bị dịch chuyển vị trí ở CSR do head-nav k render ở server nên cần fix-content bọc head-nav.
 export const HeadNavWrapper = styled.div`
   width: 100%;
-  max-width: 480px;
+  max-width: 594px;
 
   ${device.down.lg`
     display: none;

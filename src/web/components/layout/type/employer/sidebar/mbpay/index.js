@@ -1,12 +1,15 @@
 import React from 'react';
 import {
+  Badge,
   SidebarItemWrapper,
   SidebarItemsContent,
-  SidebarItemsWrapper
+  SidebarItemsWrapper,
+  SidebarOptions
 } from '../style';
 import styled from 'styled-components';
 import { numberWithDots } from '@/utils/common';
 import MBPayRankInfo from './rank-info';
+import { useAppContext } from '@/context';
 
 const MBPayContent = styled.div`
   display: flex;
@@ -40,6 +43,12 @@ const LineDash = styled.div`
 `;
 
 const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
+
   return (
     <SidebarItemsWrapper>
       <MBPayRankInfo />
@@ -62,16 +71,18 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
           </MBPayBalance>
         </MBPayContent>
       )}
-
       <SidebarItemsContent>
         {data?.map(item => (
-          <SidebarItemWrapper
-            key={item.id}
-            onClick={() => onClickMenuItem(item)}
-          >
-            <img src={item.icon_url} width={24} height={24} alt="" />
-            <span className="content">{item.name}</span>
-          </SidebarItemWrapper>
+          <SidebarOptions key={item.id} onClick={() => onClickMenuItem(item)}>
+            <SidebarItemWrapper>
+              <img src={item.icon_url} width={24} height={24} alt="" />
+              <span className="content">{item.name}</span>
+            </SidebarItemWrapper>
+
+            {item.code === 'deposit' && self?.has_deposit_reward && (
+              <Badge>Tặng 30%</Badge>
+            )}
+          </SidebarOptions>
         ))}
       </SidebarItemsContent>
     </SidebarItemsWrapper>
