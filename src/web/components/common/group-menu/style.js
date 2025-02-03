@@ -180,11 +180,11 @@ export const MenuItem = ({
         </ContentRight>
       )}
 
-      {item.code === 'deposit' && (
+      {/* {item.code === 'deposit' && (
         <SaleWrapper>
           <span>Tặng 30%</span>
         </SaleWrapper>
-      )}
+      )} */}
     </MenuItemContentWrapper>
   );
 };

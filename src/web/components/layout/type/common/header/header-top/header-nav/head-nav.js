@@ -268,11 +268,11 @@ const HeadNav = ({ menuConfig, config }) => {
           authType={authType}
         />
 
-        <ButtonSale onClick={onDeposit}>
+        {/* <ButtonSale onClick={onDeposit}>
           <img src="/images/newyear/gold.png" alt="" />
           <span>Nạp tiền</span>
           <Badge>+30%</Badge>
-        </ButtonSale>
+        </ButtonSale> */}
 
         <WrapperTooltip>
           <Button

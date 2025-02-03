@@ -45,7 +45,7 @@ const PersonalMobile = ({
           >
             Nhà tuyển dụng
           </TabItem>
-          <BadgeHot>HOT</BadgeHot>
+          {/* <BadgeHot>HOT</BadgeHot> */}
         </TabWrapper>
       ) : (
         <ShowTitle>

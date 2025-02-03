@@ -25,12 +25,11 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
 
   return (
     <HamburgerMenuWrapper config={config} onClick={() => setShowMenu(true)}>
-      {/** Tạm thời đóng, xong chương trình Thần tài sẽ hiển thị lại */}
-      {/* {badgeCount > 0 && (
+      {badgeCount > 0 && (
         <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
-      )} */}
+      )}
 
-      <BadgeHot>HOT</BadgeHot>
+      {/* <BadgeHot>HOT</BadgeHot> */}
       <Image width={16} height={16} alt="Menu" src="/icons/hamburger.svg" />
     </HamburgerMenuWrapper>
   );
