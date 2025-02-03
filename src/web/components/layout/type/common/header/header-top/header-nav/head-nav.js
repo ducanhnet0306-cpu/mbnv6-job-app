@@ -223,6 +223,8 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  console.log('self: ', self);
+
   return (
     <MenuWrapper>
       {isChatSandbox && (
@@ -268,11 +270,13 @@ const HeadNav = ({ menuConfig, config }) => {
           authType={authType}
         />
 
-        {/* <ButtonSale onClick={onDeposit}>
-          <img src="/images/newyear/gold.png" alt="" />
-          <span>Nạp tiền</span>
-          <Badge>+30%</Badge>
-        </ButtonSale> */}
+        {self?.has_deposit_reward && (
+          <ButtonSale onClick={onDeposit}>
+            <img src="/images/newyear/gold.png" alt="" />
+            <span>Nạp tiền</span>
+            <Badge>+30%</Badge>
+          </ButtonSale>
+        )}
 
         <WrapperTooltip>
           <Button

@@ -1,14 +1,22 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+const slideIn = keyframes`
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+`;
 
 export const BannerNewYearContainer = styled.div`
   position: fixed;
   bottom: 20px;
   right: 30px;
   cursor: pointer;
-  transition: all 0.25s;
-  opacity: ${props => (props.isShow ? 1 : 0)};
   pointer-events: ${props => (props.isShow ? 'all' : 'none')};
+  animation: ${slideIn} 0.5s ease-out forwards;
   z-index: 9998;
 
   .close {

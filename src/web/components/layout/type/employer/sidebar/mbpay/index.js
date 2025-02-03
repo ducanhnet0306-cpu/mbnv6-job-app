@@ -9,6 +9,7 @@ import {
 import styled from 'styled-components';
 import { numberWithDots } from '@/utils/common';
 import MBPayRankInfo from './rank-info';
+import { useAppContext } from '@/context';
 
 const MBPayContent = styled.div`
   display: flex;
@@ -42,6 +43,12 @@ const LineDash = styled.div`
 `;
 
 const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
+
   return (
     <SidebarItemsWrapper>
       <MBPayRankInfo />
@@ -72,7 +79,9 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
               <span className="content">{item.name}</span>
             </SidebarItemWrapper>
 
-            {/* {item.code === 'deposit' && <Badge>Tặng 30%</Badge>} */}
+            {item.code === 'deposit' && self?.has_deposit_reward && (
+              <Badge>Tặng 30%</Badge>
+            )}
           </SidebarOptions>
         ))}
       </SidebarItemsContent>
