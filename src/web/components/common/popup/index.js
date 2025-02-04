@@ -94,7 +94,7 @@ const Popup = ({
   };
 
   const getDialogClass = () => {
-    const classNames = open ? ['open'] : [];
+    const classNames = [];
     if (scrollBody) classNames.push('dialog-scrollable');
 
     switch (type) {
