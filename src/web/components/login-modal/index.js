@@ -51,6 +51,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
   const { counter, resetCounter } = useCountdown(0);
 
   const refCaptcha = useRef();
+  const popupRef = useRef(null);
 
   const {
     register,
@@ -146,6 +147,14 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     }
   };
 
+  const onCloseWithAnimation = () => {
+    if (popupRef.current?.onCloseWithAnimation) {
+      popupRef.current.onCloseWithAnimation();
+    } else {
+      onClose();
+    }
+  };
+
   const onLoginSuccess = token => {
     storage.setCache(Constant.storageKey.token, token);
     getSelf();
@@ -156,7 +165,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       Constant.tracking_contact_type.login
     );
     toast.success('Đăng nhập thành công');
-    onClose();
+    onCloseWithAnimation();
   };
 
   const getSelf = async () => {
@@ -295,11 +304,19 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
                 ? 'Đăng nhập để tiếp tục'
                 : 'Xác thực số điện thoại'}
             </div>
-            <button className="close-icon " type="button" onClick={onClose} />
+            <button
+              className="close-icon "
+              type="button"
+              onClick={onCloseWithAnimation}
+            />
           </HeaderPC>
 
           <HeaderMobile className="mobile-only">
-            <button className="close-icon " type="button" onClick={onClose}>
+            <button
+              className="close-icon "
+              type="button"
+              onClick={onCloseWithAnimation}
+            >
               <img
                 alt="close"
                 src="/icons/x-button.svg"
@@ -349,6 +366,8 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       pinMarginTop="99px"
       body={renderContent()}
       isSubModal={isSubModal}
+      hasAnimation={isMobile}
+      callbackRef={popupRef}
     />
   );
 };
