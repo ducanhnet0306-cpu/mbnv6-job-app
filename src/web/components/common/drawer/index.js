@@ -15,11 +15,11 @@ const Drawer = ({ open, onClose, children }) => {
 
   useOnClickOutside(ref, () => {
     if (open) {
-      onCloseByTimeout();
+      onCloseWithAnimation();
     }
   });
 
-  const onCloseByTimeout = () => {
+  const onCloseWithAnimation = () => {
     setAnimation(true);
     onClose();
 
@@ -44,7 +44,11 @@ const Drawer = ({ open, onClose, children }) => {
 
       <DrawerContainer ref={ref} className={getClassName()}>
         <DrawerHeader>
-          <button type="button" className="close" onClick={onCloseByTimeout} />
+          <button
+            type="button"
+            className="close"
+            onClick={onCloseWithAnimation}
+          />
         </DrawerHeader>
 
         {children}
