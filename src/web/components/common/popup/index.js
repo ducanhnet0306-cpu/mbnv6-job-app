@@ -1,5 +1,5 @@
 import { bodyOverflow } from '@/utils/common';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import {
   BackIcon,
@@ -42,7 +42,9 @@ const Popup = ({
   zIndex,
   onScrollBody,
   scrollConfig,
-  pinMarginTop
+  pinMarginTop,
+  hasAnimation,
+  callbackRef
 }) => {
   const {
     state: {
@@ -50,7 +52,8 @@ const Popup = ({
     }
   } = useAppContext();
 
-  const ref = useRef();
+  const [opening, setOpening] = useState(false);
+  const [closing, setClosing] = useState(false);
 
   const bodyRef = useRef();
 
@@ -62,46 +65,79 @@ const Popup = ({
   }, [open]);
 
   useEffect(() => {
+    if (open) {
+      // Luôn có animation cho open.
+      setOpening(true);
+
+      if (hasAnimation) {
+        setClosing(false);
+      }
+    }
+  }, [open, hasAnimation]);
+
+  useEffect(() => {
     if (open && scrollBody && scrollConfig?.scrollable) {
       scrollIntoMiddle(scrollConfig.offset);
     }
   }, [scrollConfig, open]);
 
-  const getBackdropClass = () => (open ? 'open' : '');
+  const getBackdropClass = () => {
+    const classNames = open ? ['open'] : [];
+
+    if (opening) {
+      classNames.push('opening');
+    }
+
+    if (closing) classNames.push('closing');
+
+    return classNames.join(' ');
+  };
+
   const getDialogClass = () => {
-    let className = '';
-    if (scrollBody) className += ' dialog-scrollable';
+    const classNames = open ? ['open'] : [];
+    if (scrollBody) classNames.push('dialog-scrollable');
 
     switch (type) {
       case PopupType.center:
-        className += ' dialog-center';
+        classNames.push('dialog-center');
         break;
 
       case PopupType.mobileFull:
-        className += ' dialog-full-screen';
+        classNames.push('dialog-full-screen');
         break;
 
       case PopupType.subModal:
-        className += ' dialog-sub-modal';
+        classNames.push('dialog-sub-modal');
         break;
 
       case PopupType.pinBottom:
-        className += ' dialog-pin-bottom';
+        classNames.push('dialog-pin-bottom');
         break;
 
       case PopupType.pinBottom70Percent:
-        className += ' dialog-pin-bottom-70-percent';
+        classNames.push('dialog-pin-bottom-70-percent');
         break;
     }
 
-    return className;
+    return classNames.join(' ');
   };
+
+  const getModalContentClass = () => {
+    const classNames = ['modal-content'];
+
+    if (opening) classNames.push('opening');
+
+    if (closing) classNames.push('closing');
+
+    return classNames.join(' ');
+  };
+
   const getBodyClass = () => {
-    let className = 'modal-body';
+    const classNames = ['modal-body'];
     if (scrollBody || isMobile) {
-      className += ' mb-scroll-y';
+      classNames.push('mb-scroll-y');
     }
-    return className;
+    return classNames.join(' ');
   };
 
   const onBack = e => {
@@ -117,25 +153,47 @@ const Popup = ({
     }
   };
 
+  const onCloseWithAnimation = () => {
+    if (hasAnimation) {
+      setClosing(true);
+
+      setTimeout(() => {
+        setClosing(false);
+        setOpening(false);
+        onClose();
+      }, 450);
+    } else {
+      setOpening(false);
+      onClose();
+    }
+  };
+
+  useImperativeHandle(callbackRef, () => ({ onCloseWithAnimation }));
+
+  if (!open) return null;
+
   return (
     <ModalWrapper zIndex={zIndex} isSubModal={isSubModal} open={open}>
       <ModalBackDrop
         className={getBackdropClass()}
         onClick={() => {
           if (closeWhenClickOutside) {
-            onClose();
+            onCloseWithAnimation();
           }
         }}
       />
 
       <ModalDialog
-        ref={ref}
         className={getDialogClass()}
         height={height}
         width={width}
         marginTop={type === PopupType.pinBottom ? pinMarginTop : null}
       >
-        <ModalContent className="modal-content" height={height}>
+        <ModalContent
+          className={getModalContentClass()}
+          height={height}
+          hasAnimation={hasAnimation}
+        >
           {headerConfig && (
             <ModalHeader>
               {headerConfig.hasBack ? (
@@ -147,7 +205,7 @@ const Popup = ({
               {headerConfig.hasClose === false ? (
                 <TransparentIcon />
               ) : (
-                <CloseIcon onClick={onClose} />
+                <CloseIcon onClick={onCloseWithAnimation} />
               )}
             </ModalHeader>
           )}
