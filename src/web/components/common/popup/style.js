@@ -1,5 +1,5 @@
 import { size } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const ModalBackDrop = styled.div`
   position: fixed;
@@ -11,20 +11,19 @@ export const ModalBackDrop = styled.div`
   background-color: #000;
   display: none;
 
+  opacity: 0;
+  transition: opacity 0.4s ease-in;
+
   &.open {
     display: block;
+  }
+
+  &.opening {
     opacity: 0.3;
   }
 
-  animation: fadeIn 1s;
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 0.3;
-    }
+  &.closing {
+    opacity: 0;
   }
 `;
 
@@ -140,6 +139,21 @@ export const ModalContent = styled.div`
   border-radius: 16px;
   outline: 0;
   height: ${props => props.height} !important;
+
+  ${props =>
+    props.hasAnimation &&
+    css`
+      transform: translateY(100%);
+      transition: transform 0.4s ease-in;
+
+      &.opening {
+        transform: translateY(0);
+      }
+
+      &.closing {
+        transform: translateY(100%);
+      }
+    `}
 `;
 
 export const ModalHeader = styled.div`
