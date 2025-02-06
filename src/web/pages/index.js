@@ -24,7 +24,7 @@ import { useEffect, useState } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
-import { isBrowser } from '@/utils/common';
+import { isBrowser, showInfoWithDate } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJob from '@/components/home/quick-job';
@@ -51,6 +51,7 @@ const Home = props => {
   loadFavoriteCandidates();
 
   const [showBanner, setShowBanner] = useState(false);
+  const hideBanner = showInfoWithDate(7, 1, 2025);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -143,7 +144,7 @@ const Home = props => {
 
       <SEO data={seo} />
 
-      {showBanner && (
+      {!hideBanner && showBanner && (
         <BannerNewYear isShow={showBanner} setIsShow={setShowBanner} />
       )}
     </>
