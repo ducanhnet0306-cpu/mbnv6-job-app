@@ -223,8 +223,6 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
-  console.log('self: ', self);
-
   return (
     <MenuWrapper>
       {isChatSandbox && (
