@@ -8,7 +8,7 @@ const BannerNewYear = ({ isShow, setIsShow }) => {
   const router = useRouter();
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
 
@@ -19,7 +19,13 @@ const BannerNewYear = ({ isShow, setIsShow }) => {
   const onAction = () => {
     const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
     if (authorized) {
-      router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
+      if (self?.has_deposit_reward) {
+        router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
+      } else {
+        router.push(
+          'https://muaban.net/wiki/nap-tien-phu-quy-toi-2025-nhan-toi-30-trieu'
+        );
+      }
     } else {
       router.push(Resources.mbnPages.login(router.asPath));
     }
