@@ -25,10 +25,12 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
 
   return (
     <HamburgerMenuWrapper config={config} onClick={() => setShowMenu(true)}>
-      {badgeCount > 0 && !self?.has_deposit_reward ? (
+      {self?.has_deposit_reward ? (
+        <BadgeHot>HOT</BadgeHot>
+      ) : badgeCount > 0 ? (
         <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
       ) : (
-        <BadgeHot>HOT</BadgeHot>
+        ''
       )}
 
       <Image width={16} height={16} alt="Menu" src="/icons/hamburger.svg" />
