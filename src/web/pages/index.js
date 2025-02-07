@@ -51,7 +51,7 @@ const Home = props => {
   loadFavoriteCandidates();
 
   const [showBanner, setShowBanner] = useState(false);
-  const hideBanner = showInfoWithDate(7, 1, 2025);
+  const hideBanner = showInfoWithDate(7, 2, 2025);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
