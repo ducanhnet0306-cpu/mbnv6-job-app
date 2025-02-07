@@ -51,6 +51,7 @@ const Home = props => {
   loadFavoriteCandidates();
 
   const [showBanner, setShowBanner] = useState(false);
+  // hideBanner = true sẽ ẩn và ngược lại
   const hideBanner = showInfoWithDate(7, 2, 2025);
 
   useEffect(() => {
