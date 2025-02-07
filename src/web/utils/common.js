@@ -678,10 +678,11 @@ export const scrollToTopSmoothly = (duration = 450) => {
 // Get show info with date
 export const showInfoWithDate = (day, month, year) => {
   //Ngày hiện tại phải >= ngày được truyền vào thì mới hiển hị thông tin
+  //Tháng trong javascript sẽ bắt đầu từ 0
   const now = new Date();
   const currentDay = now.getDate();
   const currentMonth = now.getMonth();
   const currentYear = now.getFullYear();
 
-  return currentDay >= day && currentMonth === month && currentYear === year;
+  return currentDay > day && currentMonth === month && currentYear === year;
 };
