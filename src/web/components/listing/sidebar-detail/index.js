@@ -193,8 +193,6 @@ export const SidebarDetail = ({
 
     copyToClipboard(phone);
     toast.success('Đã sao chép số điện thoại');
-
-    window.location.href = `tel:${phone}`;
   };
 
   const onLike = () => {
