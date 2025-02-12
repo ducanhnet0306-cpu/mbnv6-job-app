@@ -117,17 +117,13 @@ export const ModalDetail = ({
     }
   }, [detail, favoriteClassifieds]);
 
-  useEffect(() => {
-    if (authorized && detail?.id > 0) {
-      getPhoneDetail();
-    }
-  }, [authorized, detail]);
-
   const getPhoneDetail = async () => {
     const phone =
       detail.phone ||
       (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
     setPhoneDetail(phone);
+
+    return phone;
   };
 
   const onScroll = event => {
@@ -147,7 +143,7 @@ export const ModalDetail = ({
     };
     if (!detail.is_anonymous && detail.user_id > 0) {
       const res = await classifiedServices.getProfile({ id: detail.user_id });
-      if (res.success && detail.phone == res.data.phone) {
+      if (res.success) {
         setUserInfo({ ...contact, ...res.data });
       } else {
         setUserInfo({ ...contact });
@@ -217,7 +213,7 @@ export const ModalDetail = ({
     dataLayer.push(data);
   };
 
-  const onCopyPhone = () => {
+  const onClickPhone = async () => {
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -229,8 +225,15 @@ export const ModalDetail = ({
       Constant.tracking_contact_type.call
     );
 
-    copyToClipboard(phoneDetail);
+    let phone = phoneDetail;
+    if (!phone) {
+      phone = await getPhoneDetail();
+    }
+
+    copyToClipboard(phone);
     toast.success('Đã sao chép số điện thoại');
+
+    window.location.href = `tel:${phone}`;
   };
 
   const onLike = () => {
@@ -255,13 +258,6 @@ export const ModalDetail = ({
       nextFunction();
     }
   };
-
-  const PhoneWrapper = ({ children }) =>
-    !dateServiceEndExpired(detail.service_end) && phoneDetail ? (
-      <a href={`tel:${phoneDetail}`}>{children}</a>
-    ) : (
-      <div>{children}</div>
-    );
 
   const renderDetail = () => (
     <BodyWrapper isButtonFixed={scrollOver}>
@@ -333,18 +329,18 @@ export const ModalDetail = ({
             </button>
           )}
 
-          <PhoneWrapper>
+          <div>
             <button
               className="default"
               onClick={() => {
                 pushCallGA();
-                handleWithServiceEnd(onCopyPhone);
+                handleWithServiceEnd(onClickPhone);
               }}
               type="button"
             >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
-          </PhoneWrapper>
+          </div>
 
           <div className="default">
             <ShareButton turnOffOverflowWhenClose={false} detail={detail} />
