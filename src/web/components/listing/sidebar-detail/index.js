@@ -105,17 +105,13 @@ export const SidebarDetail = ({
     }
   }, [detail, favoriteClassifieds]);
 
-  useEffect(() => {
-    if (authorized && detail?.id > 0) {
-      getPhoneDetail();
-    }
-  }, [authorized, detail]);
-
   const getPhoneDetail = async () => {
     const phone =
       detail.phone ||
       (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
     setPhoneDetail(phone);
+
+    return phone;
   };
 
   const showPhoneHandle = child => {
@@ -178,7 +174,7 @@ export const SidebarDetail = ({
     dataLayer.push(data);
   };
 
-  const onCopyPhone = () => {
+  const onClickPhone = async () => {
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -189,7 +185,13 @@ export const SidebarDetail = ({
       detail.user_id,
       Constant.tracking_contact_type.call
     );
-    copyToClipboard(phoneDetail);
+
+    let phone = phoneDetail;
+    if (!phone) {
+      phone = await getPhoneDetail();
+    }
+
+    copyToClipboard(phone);
     toast.success('Đã sao chép số điện thoại');
   };
 
@@ -227,13 +229,6 @@ export const SidebarDetail = ({
   const bodyMaxHeight = `calc(100vh - 20px - ${
     headerRef.current?.clientHeight || 0
   }px)`;
-
-  const PhoneWrapper = ({ children }) =>
-    !dateServiceEndExpired(detail.service_end) && phoneDetail ? (
-      <a href={`tel:${phoneDetail}`}>{children}</a>
-    ) : (
-      <div>{children}</div>
-    );
 
   return (
     <SidebarDetailWrapper>
@@ -315,18 +310,18 @@ export const SidebarDetail = ({
             </button>
           )}
 
-          <PhoneWrapper>
+          <div>
             <button
               className="default"
               onClick={() => {
                 pushCallGA();
-                handleWithServiceEnd(onCopyPhone);
+                handleWithServiceEnd(onClickPhone);
               }}
               type="button"
             >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
-          </PhoneWrapper>
+          </div>
 
           <div className="default">
             <ShareButton detail={detail} />
