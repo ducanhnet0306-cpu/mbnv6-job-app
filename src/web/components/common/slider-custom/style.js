@@ -14,11 +14,12 @@ export const SliderContainer = styled.div`
 
   .slick-list {
     margin: 0;
+    padding: 0 -24px;
   }
 
   .slick-track {
-    display: flex;
-    gap: 24px;
+    display: flex !important;
+    gap: 9px;
 
     ${device.down.md`
       gap: 16px;
@@ -28,6 +29,12 @@ export const SliderContainer = styled.div`
     &::after {
       display: none;
     }
+  }
+
+  .slick-slide {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
   }
 `;
 

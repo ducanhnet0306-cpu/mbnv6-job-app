@@ -5,7 +5,6 @@ import {
   LoadingWrapper,
   RecruiterItem,
   RecruiterTitle,
-  RecruiterWrapper,
   RecrutierListWrapper,
   ViewAll
 } from './style';
@@ -15,7 +14,8 @@ import { orgServices } from '@/services';
 import { useAppContext } from '@/context';
 import useWindowSize from '@/hooks/use-window-size';
 
-const limit = 6;
+const limitMobile = 3;
+const limitPC = 6;
 const slidesToShowPc = 6;
 const slidesToShowMobile = 2;
 
@@ -28,15 +28,24 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
   const sliderRef = useRef(null);
   const { width } = useWindowSize();
 
-  const [organizations, setOrganization] = useState(items);
+  const [organizations, setOrganization] = useState(() => {
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
+    }
+
+    return [];
+  });
   const [page, setPage] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const fetchData = async page => {
     const resp = await orgServices.getOrganizations({
-      offset: page * limit,
-      limit
+      offset: page * limitPC,
+      limit: limitPC
     });
 
     if (resp.success) {
@@ -67,63 +76,47 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     setLoading(false);
   };
 
-  const isShowLoading = () => {
-    if (loading && width <= 1225 && currentIndex + slidesToShowMobile < total) {
-      return true;
-    } else {
-      return false;
-    }
-  };
+  const getKey = item => `${page}_${item.id}`;
 
   return (
     <>
       {organizations.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={24} />
-          <RecruiterWrapper>
-            <ContainerV2>
-              <RecrutierListWrapper>
-                <RecruiterTitle>
-                  <h2 className="title">{title}</h2>
-                  <ViewAll>
-                    <span>Xem tất cả</span>
-                    <img
-                      src="/icons/quick-view-blue.svg"
-                      width={24}
-                      height={24}
-                    />
-                  </ViewAll>
-                </RecruiterTitle>
+          <ContainerV2>
+            <RecrutierListWrapper>
+              <RecruiterTitle>
+                <h2 className="title">{title}</h2>
+                <ViewAll>
+                  <span>Xem tất cả</span>
+                  <img
+                    src="/icons/quick-view-blue.svg"
+                    width={24}
+                    height={24}
+                  />
+                </ViewAll>
+              </RecruiterTitle>
 
-                <SliderCustom
-                  slidesToShow={slidesToShowPc}
-                  slidesToScroll={slidesToShowPc}
-                  slidesToShowMobile={slidesToShowMobile}
-                  slidesToScrollMobile={slidesToShowMobile}
-                  appendData={handleChangePage}
-                  sliderRef={sliderRef}
-                  data={organizations}
-                  index={currentIndex}
-                  setIndex={setCurrentIndex}
-                  total={total}
-                >
-                  {organizations?.map(item => (
-                    <RecruiterItem key={item.id} {...item} />
-                  ))}
+              <Divider />
 
-                  {isShowLoading() && (
-                    <LoadingWrapper>
-                      {Array(6)
-                        .fill(null)
-                        .map((_, index) => (
-                          <LoadingCard key={index} />
-                        ))}
-                    </LoadingWrapper>
-                  )}
-                </SliderCustom>
-              </RecrutierListWrapper>
-            </ContainerV2>
-          </RecruiterWrapper>
+              <SliderCustom
+                slidesToShow={slidesToShowPc}
+                slidesToScroll={slidesToShowPc}
+                slidesToShowMobile={slidesToShowMobile}
+                slidesToScrollMobile={slidesToShowMobile}
+                appendData={handleChangePage}
+                sliderRef={sliderRef}
+                data={organizations}
+                index={currentIndex}
+                setIndex={setCurrentIndex}
+                total={total}
+              >
+                {organizations?.map(item => (
+                  <RecruiterItem key={getKey(item)} {...item} />
+                ))}
+              </SliderCustom>
+            </RecrutierListWrapper>
+          </ContainerV2>
         </>
       )}
     </>

@@ -42,8 +42,10 @@ const SliderCustom = ({
     infinite: false,
     speed: 500,
     initialSlide: 0,
-    slidesToShow: slidesToShow,
-    slidesToScroll: slidesToScroll,
+    slidesToShow: 3,
+    slidesToScroll: 3,
+    rows: 2,
+    slidesPerRow: 1,
     lazyLoad: false,
     autoplay: false,
     variableWidth: true,
@@ -59,8 +61,10 @@ const SliderCustom = ({
         settings: {
           arrows: false,
           swipe: true,
-          slidesToShow: slidesToShowMobile,
-          slidesToScroll: slidesToShowMobile,
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          rows: 3,
+          slidesPerRow: 1,
           dots: false,
           afterChange: current => {
             setIndex(current);
