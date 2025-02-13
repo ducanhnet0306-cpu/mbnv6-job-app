@@ -1,5 +1,6 @@
-import { Container, SplitLine } from '@/components/common';
+import { ContainerV2, SplitLine } from '@/components/common';
 import {
+  Divider,
   LoadingCard,
   LoadingWrapper,
   RecruiterItem,
@@ -77,43 +78,51 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     <>
       {organizations.length > 0 && (
         <>
-          <SplitLine heightMobile={16} heightDesktop={32} />
-          <RecruiterWrapper>
-            <Container>
-              <RecrutierListWrapper>
-                <RecruiterTitle>
-                  <h2 className="title">{title}</h2>
-                </RecruiterTitle>
+          <SplitLine heightMobile={16} heightDesktop={24} />
+          <ContainerV2>
+            <RecrutierListWrapper>
+              <RecruiterTitle>
+                <h2 className="title">{title}</h2>
+                <ViewAll>
+                  <span>Xem tất cả</span>
+                  <img
+                    src="/icons/quick-view-blue.svg"
+                    width={24}
+                    height={24}
+                  />
+                </ViewAll>
+              </RecruiterTitle>
 
-                <SliderCustom
-                  slidesToShow={slidesToShowPc}
-                  slidesToScroll={slidesToShowPc}
-                  slidesToShowMobile={slidesToShowMobile}
-                  slidesToScrollMobile={slidesToShowMobile}
-                  appendData={handleChangePage}
-                  sliderRef={sliderRef}
-                  data={organizations}
-                  index={currentIndex}
-                  setIndex={setCurrentIndex}
-                  total={total}
-                >
-                  {organizations?.map(item => (
-                    <RecruiterItem key={item.id} {...item} />
-                  ))}
+              <Divider />
 
-                  {isShowLoading() && (
-                    <LoadingWrapper>
-                      {Array(6)
-                        .fill(null)
-                        .map((_, index) => (
-                          <LoadingCard key={index} />
-                        ))}
-                    </LoadingWrapper>
-                  )}
-                </SliderCustom>
-              </RecrutierListWrapper>
-            </Container>
-          </RecruiterWrapper>
+              <SliderCustom
+                slidesToShow={slidesToShowPc}
+                slidesToScroll={slidesToShowPc}
+                slidesToShowMobile={slidesToShowMobile}
+                slidesToScrollMobile={slidesToShowMobile}
+                appendData={handleChangePage}
+                sliderRef={sliderRef}
+                data={organizations}
+                index={currentIndex}
+                setIndex={setCurrentIndex}
+                total={total}
+              >
+                {organizations?.map(item => (
+                  <RecruiterItem key={item.id} {...item} />
+                ))}
+
+                {isShowLoading() && (
+                  <LoadingWrapper>
+                    {Array(6)
+                      .fill(null)
+                      .map((_, index) => (
+                        <LoadingCard key={index} />
+                      ))}
+                  </LoadingWrapper>
+                )}
+              </SliderCustom>
+            </RecrutierListWrapper>
+          </ContainerV2>
         </>
       )}
     </>

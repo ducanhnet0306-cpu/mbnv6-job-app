@@ -97,7 +97,7 @@ const Home = props => {
         popularSearches={popularSearches}
       />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={12} />
 
       <QuickJob
         title="Tìm việc nhanh theo ngành nghề"
@@ -121,7 +121,7 @@ const Home = props => {
 
       {banners?.length > 0 && <Banner items={banners} />}
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <LatestJob
         title="Việc làm mới nhất"
@@ -131,15 +131,15 @@ const Home = props => {
         trackingIds={trackingIds}
       />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <CreateJobseekerHome />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <Category />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <SEO data={seo} />
     </>

@@ -1,4 +1,4 @@
-import { Container, SplitLine } from '@/components/common';
+import { ContainerV2, SplitLine } from '@/components/common';
 import Slider from 'react-slick';
 import { BannerItem, BannerWrapper, SlideWrapper } from './style';
 import Link from 'next/link';
@@ -27,9 +27,9 @@ const slideSettings = {
 
 const Banner = ({ items }) => {
   return (
-    <Container>
+    <ContainerV2>
       <BannerWrapper>
-        <SplitLine heightMobile={16} heightDesktop={32} />
+        <SplitLine heightMobile={16} heightDesktop={24} />
 
         <SlideWrapper>
           <Slider {...slideSettings}>
@@ -53,7 +53,7 @@ const Banner = ({ items }) => {
           </Slider>
         </SlideWrapper>
       </BannerWrapper>
-    </Container>
+    </ContainerV2>
   );
 };
 

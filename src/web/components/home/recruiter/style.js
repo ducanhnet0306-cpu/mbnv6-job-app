@@ -3,33 +3,12 @@ import { numberWithDots } from '@/utils/common';
 import Link from 'next/link';
 import styled, { keyframes } from 'styled-components';
 
-export const RecruiterWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin: 0 auto;
-  position: relative;
-  background-color: #ffffff;
-
-  ${device.up.lg`
-    max-width: 100vw;
-  `};
-
-  ${device.down.lg`
-    padding: 0 16px;
-    border-radius: 0;
-  `}
-`;
-
 export const RecrutierListWrapper = styled.div`
   margin: 40px 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-
-  ${device.down.md`
-    margin: 24px 0;
-  `}
+  gap: 12px;
+  padding: 24px;
 `;
 
 export const Divider = styled.div`
