@@ -237,7 +237,7 @@ const SocialNetwork = () => {
             </Link>
 
             <Link
-              href="https://www.youtube.com/@Vieclam_net/videos"
+              href="https://www.youtube.com/@Vieclam_net"
               rel="nofollow noreferrer"
               target="_blank"
               aria-label="Trang Youtube của Vieclam.net"
