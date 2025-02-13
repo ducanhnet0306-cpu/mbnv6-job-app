@@ -4,7 +4,8 @@ import Link from 'next/link';
 import styled, { keyframes } from 'styled-components';
 
 export const RecrutierListWrapper = styled.div`
-  margin: 40px 0;
+  background-color: #fff;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -17,12 +18,13 @@ export const Divider = styled.div`
 `;
 
 export const RecruiterTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   .title {
-    font-size: 32px;
     font-weight: 700;
-    line-height: 37px;
-    text-align: left;
-    color: #043c9a;
+    font-size: 24px;
+    line-height: 27.6px;
 
     ${device.down.md`
       font-size: 18px;
@@ -188,4 +190,18 @@ export const LoadingWrapper = styled.div`
   ${device.down.md`
     gap: 16px;
   `}
+`;
+
+export const ViewAll = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+
+  span {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 27px;
+    color: #084ab9;
+  }
 `;

@@ -6,7 +6,8 @@ import {
   RecruiterItem,
   RecruiterTitle,
   RecruiterWrapper,
-  RecrutierListWrapper
+  RecrutierListWrapper,
+  ViewAll
 } from './style';
 import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
@@ -79,50 +80,50 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
       {organizations.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={24} />
-          <ContainerV2>
-            <RecrutierListWrapper>
-              <RecruiterTitle>
-                <h2 className="title">{title}</h2>
-                <ViewAll>
-                  <span>Xem tất cả</span>
-                  <img
-                    src="/icons/quick-view-blue.svg"
-                    width={24}
-                    height={24}
-                  />
-                </ViewAll>
-              </RecruiterTitle>
+          <RecruiterWrapper>
+            <ContainerV2>
+              <RecrutierListWrapper>
+                <RecruiterTitle>
+                  <h2 className="title">{title}</h2>
+                  <ViewAll>
+                    <span>Xem tất cả</span>
+                    <img
+                      src="/icons/quick-view-blue.svg"
+                      width={24}
+                      height={24}
+                    />
+                  </ViewAll>
+                </RecruiterTitle>
 
-              <Divider />
+                <SliderCustom
+                  slidesToShow={slidesToShowPc}
+                  slidesToScroll={slidesToShowPc}
+                  slidesToShowMobile={slidesToShowMobile}
+                  slidesToScrollMobile={slidesToShowMobile}
+                  appendData={handleChangePage}
+                  sliderRef={sliderRef}
+                  data={organizations}
+                  index={currentIndex}
+                  setIndex={setCurrentIndex}
+                  total={total}
+                >
+                  {organizations?.map(item => (
+                    <RecruiterItem key={item.id} {...item} />
+                  ))}
 
-              <SliderCustom
-                slidesToShow={slidesToShowPc}
-                slidesToScroll={slidesToShowPc}
-                slidesToShowMobile={slidesToShowMobile}
-                slidesToScrollMobile={slidesToShowMobile}
-                appendData={handleChangePage}
-                sliderRef={sliderRef}
-                data={organizations}
-                index={currentIndex}
-                setIndex={setCurrentIndex}
-                total={total}
-              >
-                {organizations?.map(item => (
-                  <RecruiterItem key={item.id} {...item} />
-                ))}
-
-                {isShowLoading() && (
-                  <LoadingWrapper>
-                    {Array(6)
-                      .fill(null)
-                      .map((_, index) => (
-                        <LoadingCard key={index} />
-                      ))}
-                  </LoadingWrapper>
-                )}
-              </SliderCustom>
-            </RecrutierListWrapper>
-          </ContainerV2>
+                  {isShowLoading() && (
+                    <LoadingWrapper>
+                      {Array(6)
+                        .fill(null)
+                        .map((_, index) => (
+                          <LoadingCard key={index} />
+                        ))}
+                    </LoadingWrapper>
+                  )}
+                </SliderCustom>
+              </RecrutierListWrapper>
+            </ContainerV2>
+          </RecruiterWrapper>
         </>
       )}
     </>
