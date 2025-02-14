@@ -318,9 +318,15 @@ const ContactColumn = styled.ul`
     line-height: 18px;
 
     .location {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       > ul {
         padding-left: 20px;
         list-style: disc;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
     }
   }
