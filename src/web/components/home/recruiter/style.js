@@ -19,6 +19,11 @@ export const RecrutierListWrapper = styled.div`
   flex-direction: column;
   gap: 12px;
   padding: 24px;
+
+  ${device.down.md`
+    padding: 24px 16px;
+    border-radius: 0px;
+  `}
 `;
 
 export const Divider = styled.div`
@@ -244,5 +249,10 @@ export const ViewAll = styled.div`
     font-weight: 700;
     line-height: 27px;
     color: #084ab9;
+
+    ${device.down.md`
+      font-size: 14px;
+      line-height: 21px;
+    `}
   }
 `;

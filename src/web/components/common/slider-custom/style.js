@@ -1,5 +1,6 @@
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
+import { useEffect, useState } from 'react';
 import styled, { css } from 'styled-components';
 
 const disableBorder = 'rgba(218, 220, 223, 1)';
@@ -7,6 +8,7 @@ const disableBorder = 'rgba(218, 220, 223, 1)';
 export const SliderContainer = styled.div`
   position: relative;
   display: flex;
+  flex-direction: column;
   gap: 16px;
   background-color: #fff;
   border-radius: 16px;
@@ -19,11 +21,6 @@ export const SliderContainer = styled.div`
 
   .slick-track {
     display: flex !important;
-    gap: 9px;
-
-    ${device.down.md`
-      gap: 16px;
-    `}
 
     &::before,
     &::after {
@@ -35,62 +32,56 @@ export const SliderContainer = styled.div`
     display: flex !important;
     flex-direction: column;
     gap: 16px;
-  }
-`;
+    margin-right: 24px;
 
-const ShapeCircle = styled.div`
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
+    ${device.down.md`
+      margin-right: 0;
+    `}
+  }
+
+  /* Reset margin cho item cuối của mỗi row (cứ 3 items) */
+  .slick-slide:nth-child(3n) {
+    margin-right: 0;
+  }
 `;
 
 const IconLeft = props => `${Resources.icon.staticUrl}/icons/32/arrow-left.svg`;
-
-export const ArrowLeft = styled(ShapeCircle)`
-  position: absolute;
-  top: 50%;
-  left: -44px;
-  transform: translate(0, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url(${props => IconLeft(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  flex: none;
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-    `}
-
-  @media (max-width: 1225px) {
-    display: none;
-  }
-`;
+const IconLeftDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-left-disabled.svg`;
 
 const IconRight = props =>
   `${Resources.icon.staticUrl}/icons/32/arrow-right.svg`;
+const IconRightDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-right-disabled.svg`;
 
-export const ArrowLRight = styled(ShapeCircle)`
-  position: absolute;
-  top: 50%;
-  right: -44px;
-  transform: translate(0, -50%);
+export const ArrowButton = styled.button.attrs({ type: 'button' })`
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #dbeeff;
+`;
+
+export const ArrowLeft = styled(ArrowButton)`
+  background: url(${props =>
+      props.disabled ? IconLeftDisabled(props) : IconLeft(props)})
+    center no-repeat;
+`;
+
+export const ArrowRight = styled(ArrowButton)`
+  background: url(${props =>
+      props.disabled ? IconRightDisabled(props) : IconRight(props)})
+    center no-repeat;
+`;
+
+export const PaginationWrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url(${props => IconRight(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  flex: none;
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-    `}
+  gap: 12px;
+`;
 
-  @media (max-width: 1225px) {
-    display: none;
-  }
+export const PageWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
 `;

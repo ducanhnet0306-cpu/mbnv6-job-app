@@ -16,8 +16,9 @@ import useWindowSize from '@/hooks/use-window-size';
 
 const limitMobile = 3;
 const limitPC = 6;
-const slidesToShowPc = 6;
-const slidesToShowMobile = 2;
+const slidesToShowPc = 3;
+const slidesToShowMobile = 1;
+const rows = 2;
 
 const Recruiter = ({ title, items = [], total = 0 }) => {
   const {
@@ -27,6 +28,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
   } = useAppContext();
   const sliderRef = useRef(null);
   const { width } = useWindowSize();
+  const currentLimit = isMobile ? limitMobile : limitPC;
 
   const [organizations, setOrganization] = useState(() => {
     if (items?.length > 0) {
@@ -76,6 +78,8 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     setLoading(false);
   };
 
+  console.log('page', page);
+
   const getKey = item => `${page}_${item.id}`;
 
   return (
@@ -97,19 +101,21 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 </ViewAll>
               </RecruiterTitle>
 
-              <Divider />
+              {!isMobile && <Divider />}
 
               <SliderCustom
                 slidesToShow={slidesToShowPc}
-                slidesToScroll={slidesToShowPc}
                 slidesToShowMobile={slidesToShowMobile}
-                slidesToScrollMobile={slidesToShowMobile}
                 appendData={handleChangePage}
                 sliderRef={sliderRef}
                 data={organizations}
                 index={currentIndex}
                 setIndex={setCurrentIndex}
                 total={total}
+                limit={currentLimit}
+                rows={rows}
+                page={page}
+                setPage={setPage}
               >
                 {organizations?.map(item => (
                   <RecruiterItem key={getKey(item)} {...item} />
