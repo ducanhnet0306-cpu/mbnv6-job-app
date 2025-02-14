@@ -16,7 +16,6 @@ export const SliderContainer = styled.div`
 
   .slick-list {
     margin: 0;
-    padding: 0 -24px;
   }
 
   .slick-track {
@@ -32,16 +31,7 @@ export const SliderContainer = styled.div`
     display: flex !important;
     flex-direction: column;
     gap: 16px;
-    margin-right: 24px;
-
-    ${device.down.md`
-      margin-right: 0;
-    `}
-  }
-
-  /* Reset margin cho item cuối của mỗi row (cứ 3 items) */
-  .slick-slide:nth-child(3n) {
-    margin-right: 0;
+    padding-right: 24px;
   }
 `;
 

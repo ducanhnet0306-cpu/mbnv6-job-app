@@ -1,6 +1,7 @@
 import { device } from '@/styles/break-points';
 import { capitalizeWords, numberWithDots } from '@/utils/common';
 import Link from 'next/link';
+import { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 export const RecruiterWrapper = styled.div`
@@ -66,9 +67,9 @@ const RecruiterItemWrapper = styled.div`
   border: 1px solid #ecedef;
   border-radius: 8px;
   position: relative;
-  overflow: hidden;
   padding: 16px;
   width: 362px;
+  height: 134px;
 
   ${device.down.md`
     width: 100%;
@@ -162,6 +163,7 @@ const RecruiterItemFooter = styled.div`
 `;
 
 const RecruiterBadge = styled.div`
+  position: relative;
   background-color: #f26622;
   border-radius: 6px;
   padding: 3px 16px;
@@ -169,36 +171,73 @@ const RecruiterBadge = styled.div`
   font-size: 12px;
   line-height: 18px;
   color: #ffffff;
+  z-index: 6;
 `;
 
-export const RecruiterItem = item => (
-  <RecruiterItemWrapper className={item.pcOnly ? 'up-lg-only' : ''}>
-    <RecruiterItemName>
-      <Avatar
-        className="avatar"
-        src={item.logo || '/icons/default-logo-org.svg'}
-        alt={item.name}
-      />
+const TooltipWrapper = styled.div`
+  background-color: #001018;
+  border-radius: 4px;
+  padding: 8px;
+  position: absolute;
+  width: 225px;
 
-      <RecruiterNameWrapper>
-        <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
-        <RecruiterName>{capitalizeWords(item.name)}</RecruiterName>
-        <span className="field">Bán lẻ - Hàng tiêu dùng - FMCG</span>
-      </RecruiterNameWrapper>
-    </RecruiterItemName>
+  span {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 24px;
+    color: #ffffff;
+  }
+`;
 
-    <RecruiterItemFooter>
-      <RecruiterItemJobs>
-        <img src="/icons/16/job.svg" width={16} height={16} alt="" />
-        <Link href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}>
-          <span>{numberWithDots(item.jobs)} công việc</span>
-        </Link>
-      </RecruiterItemJobs>
+export const RecruiterItem = item => {
+  const [openTooltip, setOpenTooltip] = useState(false);
 
-      <RecruiterBadge>Đối tác</RecruiterBadge>
-    </RecruiterItemFooter>
-  </RecruiterItemWrapper>
-);
+  const onActionTooltip = () => {
+    setOpenTooltip(!openTooltip);
+  };
+  return (
+    <RecruiterItemWrapper className={item.pcOnly ? 'up-lg-only' : ''}>
+      <RecruiterItemName>
+        <Avatar
+          className="avatar"
+          src={item.logo || '/icons/default-logo-org.svg'}
+          alt={item.name}
+        />
+
+        <RecruiterNameWrapper>
+          <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
+          <RecruiterName>{capitalizeWords(item.name)}</RecruiterName>
+          <span className="field">Bán lẻ - Hàng tiêu dùng - FMCG</span>
+        </RecruiterNameWrapper>
+      </RecruiterItemName>
+
+      <RecruiterItemFooter>
+        <RecruiterItemJobs>
+          <img src="/icons/16/job.svg" width={16} height={16} alt="" />
+          <Link href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}>
+            <span>{numberWithDots(item.jobs)} công việc</span>
+          </Link>
+        </RecruiterItemJobs>
+
+        {true && (
+          <RecruiterBadge onClick={onActionTooltip}>
+            Đối tác
+            {openTooltip && (
+              <TooltipWrapper>
+                <span>Đối tác tuyển dụng</span>
+                <ul>
+                  <li>Doanh nghiệp uy tín</li>
+                  <li>Cam kết tin đăng thật</li>
+                  <li>Phản hồi ứng viên trong 24h</li>
+                </ul>
+              </TooltipWrapper>
+            )}
+          </RecruiterBadge>
+        )}
+      </RecruiterItemFooter>
+    </RecruiterItemWrapper>
+  );
+};
 
 const shimmer = keyframes`
   0% {

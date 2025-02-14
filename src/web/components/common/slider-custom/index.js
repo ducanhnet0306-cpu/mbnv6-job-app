@@ -7,11 +7,11 @@ import {
   SliderContainer
 } from './style';
 import Slider from 'react-slick';
+import { set } from 'date-fns';
 
 const SliderCustom = ({
   children,
   slidesToShow,
-  slidesToShowMobile,
   appendData,
   sliderRef,
   data,
@@ -20,36 +20,28 @@ const SliderCustom = ({
   total,
   limit,
   rows,
-  page,
-  setPage
+  loading
 }) => {
-  const [autoPlay, setAutoPlay] = useState(true);
   const hasMore = data.length < total;
+  const [currentPage, setCurrentPage] = useState(0);
+  const slideCount = data.length;
 
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     next();
-  //     setAutoPlay(!autoPlay);
-  //   }, 5000);
+  const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
 
-  //   return () => clearTimeout(timer);
-  // }, [autoPlay]);
+  const isLastPage = currentPage + 1 === totalPages;
 
-  const next = () => {
-    const slideCount = data.length;
-
-    if (index + slidesToShow * rows >= slideCount && hasMore) {
-      appendData();
-    } else {
-      // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
-      if (
-        index + slidesToShow * rows >= Math.floor(slideCount / 2) &&
-        !hasMore
-      ) {
-        sliderRef.current.slickGoTo(0);
-        setPage(0);
+  const next = async () => {
+    const newPage = currentPage + 1;
+    if (!loading) {
+      if (newPage >= totalPages && hasMore) {
+        await appendData();
       } else {
-        sliderRef.current.slickNext();
+        // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
+        if (isLastPage) {
+          sliderRef.current.slickGoTo(0);
+        } else {
+          sliderRef.current.slickNext();
+        }
       }
     }
   };
@@ -57,12 +49,13 @@ const SliderCustom = ({
   const previous = () => {
     if (index !== 0) {
       sliderRef.current.slickPrev();
+      setCurrentPage(prev => prev - 1);
     }
   };
 
   const slideSettings = {
     dots: false,
-    infinite: false,
+    infinite: true,
     speed: 500,
     initialSlide: 0,
     slidesToShow: slidesToShow,
@@ -70,33 +63,29 @@ const SliderCustom = ({
     rows: 2,
     slidesPerRow: 1,
     lazyLoad: false,
-    autoplay: false,
+    autoplay: true,
+    autoplaySpeed: 2000,
     variableWidth: true,
     swipe: false,
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
       setIndex(next);
+      const newPage = Math.ceil(next / slidesToShow);
+      setCurrentPage(newPage);
+      console.log('newPage', newPage);
     },
     responsive: [
       {
         breakpoint: 1226,
         settings: {
           arrows: false,
-          swipe: true,
-          slidesToShow: slidesToShowMobile,
-          slidesToScroll: slidesToShowMobile,
+          swipe: false,
+          slidesToShow: slidesToShow,
+          slidesToScroll: slidesToShow,
           rows: 3,
           slidesPerRow: 1,
-          dots: false,
-          afterChange: current => {
-            setIndex(current);
-
-            //Vì mobile chỉ hiển thị 3 items nên phải lấy length / số row để ra được số items hiển thị trong màn hình để so sánh
-            if (current + slidesToShowMobile * rows >= data.length / 2) {
-              appendData();
-            }
-          }
+          dots: false
         }
       }
     ]
@@ -111,9 +100,9 @@ const SliderCustom = ({
       <PaginationWrapper>
         <ArrowLeft onClick={previous} disabled={index === 0} />
         <PageWrapper>
-          <span>{page + 1}</span>
+          <span>{currentPage + 1}</span>
           <span>/</span>
-          <span>{Math.floor(total / limit)}</span>
+          <span>{Math.ceil(total / limit)}</span>
           <span>Trang</span>
         </PageWrapper>
         <ArrowRight onClick={next} />

@@ -78,10 +78,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     setLoading(false);
   };
 
-  console.log('page', page);
-
-  const getKey = item => `${page}_${item.id}`;
-
   return (
     <>
       {organizations.length > 0 && (
@@ -104,8 +100,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
               {!isMobile && <Divider />}
 
               <SliderCustom
-                slidesToShow={slidesToShowPc}
-                slidesToShowMobile={slidesToShowMobile}
+                slidesToShow={isMobile ? slidesToShowMobile : slidesToShowPc}
                 appendData={handleChangePage}
                 sliderRef={sliderRef}
                 data={organizations}
@@ -113,12 +108,11 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 setIndex={setCurrentIndex}
                 total={total}
                 limit={currentLimit}
-                rows={rows}
-                page={page}
-                setPage={setPage}
+                rows={isMobile ? 3 : 2}
+                loading={loading}
               >
                 {organizations?.map(item => (
-                  <RecruiterItem key={getKey(item)} {...item} />
+                  <RecruiterItem key={item.id} {...item} />
                 ))}
               </SliderCustom>
             </RecrutierListWrapper>
