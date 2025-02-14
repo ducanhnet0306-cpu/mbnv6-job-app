@@ -113,6 +113,12 @@ const ProfileDetail = styled.div`
     word-break: break-word;
   }
 
+  > span {
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+  }
+
   ${device.down.lg`
     gap: 4px; 
     max-width: calc(100% - 88px);
@@ -554,8 +560,8 @@ export const LeftColumn = ({
           <ProfileDetail>
             <h3 className="full-name">{detail.full_name}</h3>
 
-            <BadgeWrapper>
-              {detail.is_ready && (
+            {detail.is_ready && (
+              <BadgeWrapper>
                 <JobStatus
                   icon={candidateStatus.icon}
                   color={candidateStatus.color}
@@ -563,8 +569,8 @@ export const LeftColumn = ({
                   <span className="icon" />
                   <span className="name">{candidateStatus.name}</span>
                 </JobStatus>
-              )}
-            </BadgeWrapper>
+              </BadgeWrapper>
+            )}
 
             <DateWrapper>
               <DateItem className="updated">

@@ -16,7 +16,7 @@ const renderPreloads = items => {
   });
 };
 const Meta = props => {
-  const { description, keyword, preloads, fontCss } = props;
+  const { description, keyword, preloads, fontCss, onlyTitle } = props;
   const title = props.title || 'Vieclam.net';
   const robots = props.robots || 'index,follow';
   const og_image = props.og_image || Resources.images.og_image;
@@ -25,7 +25,7 @@ const Meta = props => {
     (canonical.startsWith('http') ? '' : Resources.url.rootUrl) + canonical;
   return (
     <Head>
-      <title>{title} - Vieclam.net</title>
+      <title>{onlyTitle ? `${title}` : `${title} - Vieclam.net`} </title>
       {description && <meta name="description" content={description} />}
       {keyword && <meta name="keywords" content={keyword} />}
       <meta name="robots" content={robots} />
