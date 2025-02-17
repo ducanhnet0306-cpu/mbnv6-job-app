@@ -32,6 +32,10 @@ export const SliderContainer = styled.div`
     flex-direction: column;
     gap: 16px;
     padding-right: 24px;
+
+    ${device.down.md`
+      padding-right: 0px;
+    `}
   }
 `;
 

@@ -12,7 +12,7 @@ import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
 import { orgServices } from '@/services';
 import { useAppContext } from '@/context';
-import useWindowSize from '@/hooks/use-window-size';
+import { useRouter } from 'next/router';
 
 const limitMobile = 3;
 const limitPC = 6;
@@ -27,7 +27,8 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     }
   } = useAppContext();
   const sliderRef = useRef(null);
-  const { width } = useWindowSize();
+  const router = useRouter();
+
   const currentLimit = isMobile ? limitMobile : limitPC;
 
   const [organizations, setOrganization] = useState(() => {
@@ -64,16 +65,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     if (newData.length > 0) {
       setOrganization([...organizations, ...newData]);
       setPage(nextPage);
-      // Đợi cho state cập nhật và re-render
-      if (width <= 1225) {
-        setTimeout(() => {
-          sliderRef.current.slickGoTo(currentIndex + slidesToShowMobile);
-        }, 0);
-      } else {
-        setTimeout(() => {
-          sliderRef.current.slickGoTo(currentIndex + slidesToShowPc);
-        }, 0);
-      }
     }
     setLoading(false);
   };
@@ -87,13 +78,9 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
             <RecrutierListWrapper>
               <RecruiterTitle>
                 <h2 className="title">{title}</h2>
-                <ViewAll>
+                <ViewAll onClick={() => router('/business-listing')}>
                   <span>Xem tất cả</span>
-                  <img
-                    src="/icons/quick-view-blue.svg"
-                    width={24}
-                    height={24}
-                  />
+                  <img src="/icons/quick-view-blue.svg" alt="" />
                 </ViewAll>
               </RecruiterTitle>
 
@@ -109,7 +96,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 total={total}
                 limit={currentLimit}
                 rows={isMobile ? 3 : 2}
-                loading={loading}
               >
                 {organizations?.map(item => (
                   <RecruiterItem key={item.id} {...item} />

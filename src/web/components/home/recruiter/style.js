@@ -219,20 +219,8 @@ export const RecruiterItem = item => {
           </Link>
         </RecruiterItemJobs>
 
-        {true && (
-          <RecruiterBadge onClick={onActionTooltip}>
-            Đối tác
-            {openTooltip && (
-              <TooltipWrapper>
-                <span>Đối tác tuyển dụng</span>
-                <ul>
-                  <li>Doanh nghiệp uy tín</li>
-                  <li>Cam kết tin đăng thật</li>
-                  <li>Phản hồi ứng viên trong 24h</li>
-                </ul>
-              </TooltipWrapper>
-            )}
-          </RecruiterBadge>
+        {item.is_partner && (
+          <RecruiterBadge onClick={onActionTooltip}>Đối tác</RecruiterBadge>
         )}
       </RecruiterItemFooter>
     </RecruiterItemWrapper>
@@ -292,6 +280,16 @@ export const ViewAll = styled.div`
     ${device.down.md`
       font-size: 14px;
       line-height: 21px;
+    `}
+  }
+
+  img {
+    width: 24px;
+    height: 24px;
+
+    ${device.down.md`
+      width: 16px;
+      height: 16px;
     `}
   }
 `;

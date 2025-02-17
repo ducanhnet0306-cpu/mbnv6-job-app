@@ -7,7 +7,7 @@ import {
   SliderContainer
 } from './style';
 import Slider from 'react-slick';
-import { set } from 'date-fns';
+import useWindowSize from '@/hooks/use-window-size';
 
 const SliderCustom = ({
   children,
@@ -19,29 +19,51 @@ const SliderCustom = ({
   setIndex,
   total,
   limit,
-  rows,
-  loading
+  rows
 }) => {
   const hasMore = data.length < total;
   const [currentPage, setCurrentPage] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const { width } = useWindowSize();
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
 
   const isLastPage = currentPage + 1 === totalPages;
 
+  // Gọi api sau 7s nếu còn data để hiển thị
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (hasMore) {
+        appendData();
+        setAutoPlay(!autoPlay);
+      }
+    }, 7000);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [autoPlay]);
+
   const next = async () => {
     const newPage = currentPage + 1;
-    if (!loading) {
-      if (newPage >= totalPages && hasMore) {
-        await appendData();
+    if (newPage >= totalPages && hasMore) {
+      await appendData();
+      if (width <= 1225) {
+        setTimeout(() => {
+          sliderRef.current.slickGoTo(index + slidesToShow);
+        }, 0);
       } else {
-        // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
-        if (isLastPage) {
-          sliderRef.current.slickGoTo(0);
-        } else {
-          sliderRef.current.slickNext();
-        }
+        setTimeout(() => {
+          sliderRef.current.slickGoTo(index + slidesToShow);
+        }, 0);
+      }
+    } else {
+      // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
+      if (isLastPage) {
+        sliderRef.current.slickGoTo(0);
+      } else {
+        sliderRef.current.slickNext();
       }
     }
   };
@@ -64,16 +86,16 @@ const SliderCustom = ({
     slidesPerRow: 1,
     lazyLoad: false,
     autoplay: true,
-    autoplaySpeed: 2000,
+    autoplaySpeed: 10000,
     variableWidth: true,
     swipe: false,
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
       setIndex(next);
+      // Lấy trang hiện tại
       const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
-      console.log('newPage', newPage);
     },
     responsive: [
       {
@@ -85,7 +107,9 @@ const SliderCustom = ({
           slidesToScroll: slidesToShow,
           rows: 3,
           slidesPerRow: 1,
-          dots: false
+          dots: false,
+          autoplay: true,
+          autoplaySpeed: 10000
         }
       }
     ]
