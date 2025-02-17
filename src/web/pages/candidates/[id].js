@@ -25,6 +25,7 @@ const Candidate = props => {
   const id = router.query.id;
 
   const [detail, setDetail] = useState({});
+  const [title, setTitle] = useState('');
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -39,6 +40,18 @@ const Candidate = props => {
     getDetail(id);
   }, [id]);
 
+  useEffect(() => {
+    if (detail) {
+      const getJobConfigValue = (name, value) =>
+        jobConfig[name]?.find(i => i.id === value)?.name || '';
+
+      const gender = getJobConfigValue('gender', detail.gender);
+      setTitle(
+        `${detail.full_name}, sinh năm ${detail.birth_year}, giới tính ${gender}`
+      );
+    }
+  }, [detail]);
+
   const getDetail = async id => {
     const resp = await jobseekerServices.getDetail({ id });
     if (resp.success) {
@@ -50,7 +63,7 @@ const Candidate = props => {
 
   return (
     <>
-      <Meta title="Chi tiết ứng viên" />
+      <Meta title={title} onlyTitle={true} />
 
       <CandidateDetail
         citiesConfig={citiesConfig}
