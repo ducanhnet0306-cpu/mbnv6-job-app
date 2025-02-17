@@ -120,6 +120,7 @@ export const SidebarItemWrapper = styled.div`
   align-items: center;
   padding: 8px;
   border-radius: 8px;
+  cursor: pointer;
 
   span {
     font-size: 14px;

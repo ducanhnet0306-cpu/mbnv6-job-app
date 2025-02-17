@@ -237,7 +237,7 @@ const SocialNetwork = () => {
             </Link>
 
             <Link
-              href="https://www.youtube.com/channel/UCMduyoUa_6aiNRDb9d9kmww"
+              href="https://www.youtube.com/@Vieclam_net"
               rel="nofollow noreferrer"
               target="_blank"
               aria-label="Trang Youtube của Vieclam.net"
@@ -248,7 +248,7 @@ const SocialNetwork = () => {
 
           <div className="social-group">
             <Link
-              href="https://www.facebook.com/profile.php?id=61555386943851"
+              href="https://www.facebook.com/vieclamnet.official/"
               rel="nofollow noreferrer"
               target="_blank"
               aria-label="Trang facebook của Vieclam.net"
@@ -316,6 +316,19 @@ const ContactColumn = styled.ul`
 
     font-size: 12px;
     line-height: 18px;
+
+    .location {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      > ul {
+        padding-left: 20px;
+        list-style: disc;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
   }
 
   .underline {
@@ -391,19 +404,22 @@ export const FooterContent = ({ support, candidate, employer, about }) => (
               </li>
               <li>
                 <span>
-                  <b>Hotline:</b> 028 7300 1234
-                </span>
-              </li>
-              <li>
-                <span>
                   <b>MST:</b> 0100255844, cấp ngày 11/12/2008
                 </span>
               </li>
               <li>
                 <span>
-                  <b>Trụ sở chính:</b> Số 28-30 Đường số 2, khu phố Hưng Gia 5,
-                  phường Tân Phong, Quận 7, TP. Hồ Chí Minh
+                  <b>Hotline:</b> 028 7300 1234 - 024 7300 1234
                 </span>
+              </li>
+              <li className="location">
+                <span>
+                  <b>Văn phòng giao dịch</b>
+                </span>
+                <ul>
+                  <li>A35 Nam Quang 2, P.Tân Phong, Quận 7, TPHCM </li>
+                  <li>38 Cửa Đông, P.Cửa Đông, Quận Hoàn Kiếm, Hà Nội </li>
+                </ul>
               </li>
 
               {support?.length > 0 && <FooterMenuList items={support} />}
