@@ -78,7 +78,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
             <RecrutierListWrapper>
               <RecruiterTitle>
                 <h2 className="title">{title}</h2>
-                <ViewAll onClick={() => router('/business-listing')}>
+                <ViewAll onClick={() => router.push('/doanh-nghiep')}>
                   <span>Xem tất cả</span>
                   <img src="/icons/quick-view-blue.svg" alt="" />
                 </ViewAll>
