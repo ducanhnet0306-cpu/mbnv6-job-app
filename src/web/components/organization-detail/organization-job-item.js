@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import {
   CardInfo,
   CardInfoWrapper,
+  CompanyInfo,
   Content,
   CoverWrapper,
   DesktopWrapper,
@@ -11,6 +12,7 @@ import {
   JobOverview,
   JobTitle,
   JobTitleWrapper,
+  LabelPartner,
   Location,
   Salary,
   TitleUrgent
@@ -39,6 +41,8 @@ const OrganizationJobItem = ({
       trackingIds?.push(item.id);
     }
   }, [inView]);
+
+  const isPartner = item?.is_partner;
 
   const RenderExtend = ({ item }) => (
     <JobItemExtra>
@@ -92,7 +96,10 @@ const OrganizationJobItem = ({
               <JobTitle isUrgent={isUrgent}>
                 <Link href={item.url}>{item.title}</Link>
               </JobTitle>
-              <span className="company-name">{item.company_name}</span>
+              <CompanyInfo isPartner={isPartner}>
+                {isPartner && <LabelPartnerContent isCheckSmall={true} />}
+                <span className="company-name">{item.company_name}</span>
+              </CompanyInfo>
             </JobTitleWrapper>
             <Content className="pc-only">
               <JobOverview>
@@ -119,3 +126,11 @@ const OrganizationJobItem = ({
 };
 
 export default OrganizationJobItem;
+
+export const LabelPartnerContent = ({ isCheckSmall = false }) => {
+  return (
+    <LabelPartner className={`label-des ${isCheckSmall ? 'small' : ''}`}>
+      Đối tác
+    </LabelPartner>
+  );
+};

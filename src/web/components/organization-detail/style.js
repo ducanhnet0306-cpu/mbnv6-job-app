@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { Container } from '../common';
 
 const maxWidth = '1136px';
@@ -12,7 +12,7 @@ export const OrganizationDetailWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 24px;
+
   ${device.down.md`
     gap: 16px;
     margin-bottom: 16px;
@@ -59,33 +59,40 @@ export const BackWrapper = styled.div`
 export const OrganizationDetailCover = styled.div`
   position: relative;
   width: 100%;
-  height: 292px;
+  height: 315px;
 
   > img.bg {
     width: 100%;
     height: 100%;
     position: absolute;
+    object-fit: cover;
   }
 
   ${device.down.md`
     height: 120px;
     display: flex;
     align-items: center;
+
   `}
 `;
 
 export const OrganizationDetailInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
   width: 100%;
-  ${device.up.lg`
+  position: relative;
+  top: -80px;
+  max-width: 1136px;
+  ${device.down.lg`
+  top: -56px;
     max-width: 1136px;
+      gap: 16px;
   `};
 `;
 
 export const OrganizationLogo = styled.img`
-  position: relative;
+  position: absolute;
   flex: none;
   width: 160px;
   height: 160px;
@@ -101,6 +108,7 @@ export const OrganizationLogo = styled.img`
   ${device.down.md`
     width: 80px;
     height: 80px;
+    left:16px;
   `}
 `;
 
@@ -130,13 +138,14 @@ export const OrganizationContent = styled.div`
 export const OrganizationGeneralInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   width: 100%;
   flex: none;
 
   ${device.down.md`
     width: 100%;
-    gap: 8px;
+    gap: 0px;
+      background-color: #ffffff;
   `}
 `;
 
@@ -145,7 +154,7 @@ export const General = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 24px;
+  padding: 16px;
   border-radius: 8px;
   box-shadow: 0px 1px 4px 0px #0000001f;
   position: relative;
@@ -156,7 +165,7 @@ export const General = styled.div`
     white-space: pre-wrap;
 
     ${device.down.md`
-      padding: 0px 12px 32px 12px;
+      padding: 0px 16px 32px 16px;
     `}
   }
 
@@ -172,7 +181,7 @@ export const General = styled.div`
       border-bottom: 2px dotted #ecedef;
 
       ${device.down.md`
-      margin: 0 12px;
+      margin: 0 16px;
       border-bottom: 1px dotted #ecedef;
       `}
     }
@@ -187,7 +196,7 @@ export const GeneralTitle = styled.div`
   color: #000000;
 
   ${device.down.md`
-    padding: 16px 12px 0 12px;
+    padding: 16px 16px 0 16px;
 
   `}
 `;
@@ -221,7 +230,7 @@ export const GeneralContent = styled.div`
   }
 
   ${device.down.lg`
-    padding: 0px 12px 32px 12px;
+    padding: 0px 16px 16px 16px;
     display: flex;
     flex-direction: column;
   `}
@@ -232,7 +241,7 @@ export const OrganizationJobs = styled.div`
   width: 100%;
   box-shadow: 0px 1px 4px 0px #0000001f;
   border-radius: 8px;
-  padding: 24px;
+  padding: 16px;
   flex: none;
 
   ${device.down.md`
@@ -378,8 +387,9 @@ export const CoverWrapper = styled.div`
   flex: none;
 
   ${device.down.md`
-    width: 64px;
-    height: 64px;
+    width: 36px;
+    height: 36px;
+    position: absolute;
   `}
 
   img {
@@ -401,6 +411,9 @@ export const DesktopWrapper = styled.div`
   width: 100%;
   gap: 8px;
   position: relative;
+  ${device.down.md`
+      gap: 6px;
+    `}
 `;
 
 export const Content = styled.div`
@@ -422,18 +435,26 @@ export const JobOverview = styled.div`
 `;
 
 export const JobTitle = styled.span`
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-  color: #000000;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  width: 100%;
-  overflow-wrap: break-word;
-  transition: all 0.25s ease-out;
+  a {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #000000;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    overflow-wrap: break-word;
+    transition: all 0.25s ease-out;
+    inset: -1px;
+
+    ${device.down.md`
+    font-size: 14px;
+    line-height: 21px;
+    `}
+  }
 
   a::after {
     content: '';
@@ -450,11 +471,6 @@ export const JobTitle = styled.span`
     :hover {
       color: unset;
     }
-  `}
-
-  ${device.down.lg`
-    font-size: 14px;
-    line-height: 21px;
   `}
 `;
 
@@ -493,6 +509,7 @@ export const ContainerPage = styled(Container)`
   display: flex;
   justify-content: center;
   max-width: 100%;
+  flex-direction: column;
 `;
 
 export const LeftContent = styled.div`
@@ -506,17 +523,18 @@ export const LeftContent = styled.div`
 `;
 
 export const WrapperTopLogo = styled.div`
-  position: absolute;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   z-index: 1;
   width: 100%;
-  bottom: 24px;
+
   ${device.down.md`
-      bottom: 0px;
-      height: 100%;
+    top: 89px;
+    height: 100%;
+
+      
   `}
   .content-top {
     width: 100%;
@@ -524,31 +542,38 @@ export const WrapperTopLogo = styled.div`
     padding: 0px 5%;
     position: relative;
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 34px;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 16px 15px 16px;
     ${device.down.md`
-     padding: 0px 14px;
-     gap: 12px;
-     bottom: 0;
-  `}
+     gap: 8px;
+      gap: 0;
+     padding: 0 ;
+   `}
 
-    .top-right {
-      font-weight: 700;
-      font-size: 28px;
-      color: var(--state-white);
-      line-height: 42px;
-      max-height: 160px;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      ${device.down.md`
-        width: calc(100% - 80px);
-          font-size: 14px;
-          line-height: 21px;
-    `}
+    .title-content {
+      ${device.down.md`  
+        padding: 8px 16px 15px 16px ;
+        background-color: #ffffff;
+      `}
+
+      .top-right {
+        font-weight: 700;
+        font-size: 24px;
+        color: #000000;
+        line-height: 36px;
+        max-height: 160px;
+        text-overflow: ellipsis;
+        -webkit-line-clamp: 3;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        text-transform: capitalize;
+        overflow: hidden;
+        ${device.down.md`  
+          font-size: 15px;
+          line-height: 23px;  
+       `}
+      }
     }
   }
 `;
@@ -559,12 +584,15 @@ export const EmptyBox = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   img {
-    height: 240px;
+    height: 108px;
+    object-fit: contain;
   }
   span {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 400;
+    line-height: 24px;
   }
 `;
 
@@ -574,7 +602,7 @@ export const WrapperButton = styled.div`
   align-items: center;
   justify-content: center;
   > button {
-    width: 160px;
+    width: 136px;
     color: #084ab9 !important;
     background-color: #ecf6fe !important;
   }
@@ -583,6 +611,10 @@ export const WrapperButton = styled.div`
 export const CardInfoWrapper = styled.div`
   display: flex;
   gap: 8px;
+
+  ${device.down.md`
+     flex-direction: column;
+  `}
 `;
 
 export const CardInfo = styled.div`
@@ -590,6 +622,109 @@ export const CardInfo = styled.div`
   flex-direction: column;
   gap: 16px;
   width: calc(100% - 96px);
+
+  ${device.down.md`
+    gap: 8px;
+    width: 100%;
+  `}
+`;
+
+export const JobTitleWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  ${device.down.md`
+    gap: 8px;
+    flex-direction: column-reverse;
+  `}
+`;
+
+// overwrite Breadcrumb styled
+export const WrapperBreadcrumb = styled.div`
+  ${device.down.lg`
+   margin-left: 8px;
+  `}
+`;
+
+export const WrapperLogo = styled.div`
+  display: flex;
+  flex-direction: column;
+  height: 160px;
+  width: 100%;
+  ${device.down.md`
+     height: 80px;
+  `}
+  .box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    .box-item {
+      width: 100%;
+      height: 50%;
+    }
+    .box-item-bottom {
+      width: 100%;
+      height: 50%;
+      ${device.down.md`
+         background-color: #ffffff;
+  `}
+    }
+  }
+`;
+
+export const BoxPartner = styled.div`
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background-color: #fff8e7;
+  border: 1px solid #fad48d;
+  border-radius: 8px;
+  gap: 8px;
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .title {
+      font-weight: 700;
+      line-height: 24px;
+      font-size: 16px;
+    }
+  }
+
+  .partner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    .partner-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+  }
+
+  ${device.down.md`
+     margin: 0  16px  16px 16px;
+  `}
+`;
+
+export const CompanyInfo = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+
+  ${device.down.md`
+    padding-left: 40px;
+    flex-direction: column;
+    gap: 2px;
+  `}
 
   .company-name {
     font-size: 14px;
@@ -602,20 +737,40 @@ export const CardInfo = styled.div`
     text-overflow: ellipsis;
     width: 100%;
     overflow-wrap: break-word;
-  }
 
-  ${device.down.md`
-    gap: 8px;
-    width: calc(100% - 72px);
-  `}
+    ${props =>
+      !props.isPartner &&
+      css`
+        ${device.down.md`
+         display: flex;
+         height: 38px;
+         align-items: center;
+       `}
+      `}
+
+    ${device.down.md`
+      font-size: 12px;
+      font-weight: 400;
+    `}
+  }
 `;
 
-export const JobTitleWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+export const LabelPartner = styled.span`
+  width: 72px;
+  min-width: 72px;
+  padding: 3px 16px;
+  border-radius: 5.5px;
+  background: #f26622;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 18px;
 
-  ${device.down.md`
-    gap: 4px;
-  `}
+  &.small {
+    ${device.down.md`
+     width: 57px;
+     min-width: 57px;
+     padding: 0 8px;
+    `}
+  }
 `;
