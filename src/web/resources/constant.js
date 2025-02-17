@@ -340,5 +340,15 @@ export const Constant = {
     logo: 1,
     attachments: 2
   },
-  tracking_contact_type: { call: 0, chat: 1, login: 2 }
+  tracking_contact_type: { call: 0, chat: 1, login: 2 },
+  business_types: [
+    { id: 1, name: 'Đối tác tuyển dụng' },
+    { id: 2, name: 'Doanh nghiệp khác' }
+  ],
+  business_sort_types: [
+    { id: 0, name: 'Tin mới nhất' },
+    { id: 2, name: 'Tin nhiều nhất' },
+    { id: 1, name: 'Đối tác' },
+    { id: 3, name: 'Quy mô' }
+  ]
 };
