@@ -1,3 +1,4 @@
+import { LabelPartnerWrapper } from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
@@ -331,7 +332,9 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
         <Info>
           <TitleWrapper>
             <Title onClick={() => onClick(item)}>{item.title}</Title>
-            {item.org?.name && <span>{item.org?.name}</span>}
+            <LabelPartnerWrapper isPartner={item?.is_partner}>
+              {item.org?.name && <span>{item.org?.name}</span>}
+            </LabelPartnerWrapper>
           </TitleWrapper>
 
           <ExtraWrapper className="pc-only">

@@ -1,4 +1,7 @@
-import { FavoriteClassifiedIcon } from '@/components/common';
+import {
+  FavoriteClassifiedIcon,
+  LabelPartnerWrapper
+} from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import { isPostingUrgent } from '@/utils/common';
 import styled from 'styled-components';
@@ -272,13 +275,27 @@ const Title = styled.div`
       width: 100%;
       overflow-wrap: break-word;
     }
+
+   .company-name {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      overflow-wrap: break-word;
+    }
   `}
 `;
 
 /** Vì render theo `isMobile` (client-side) nên SSR luôn render Component này.
  * Do đó cần khởi tạo css cho phiên bản desktop (sử dụng media min-width lg) tránh layout-shift trên desktop.
  */
-export const JobItemMobile = ({ item, post_listing, onClick }) => {
+export const JobItemMobile = ({
+  item,
+  post_listing,
+  onClick,
+  hiddenPartner
+}) => {
   const isUrgent = isPostingUrgent(item);
   const defaultLogo = '/images/post/default-logo-business.png';
   return (
@@ -304,7 +321,13 @@ export const JobItemMobile = ({ item, post_listing, onClick }) => {
               <JobItemTitle onClick={() => onClick(item, post_listing)}>
                 <span>{item.title}</span>
               </JobItemTitle>
-              <span>{item.company_name}</span>
+
+              <LabelPartnerWrapper
+                hiddenPartner={hiddenPartner}
+                isPartner={item?.is_partner}
+              >
+                <span className="company-name">{item.company_name}</span>
+              </LabelPartnerWrapper>
             </Title>
 
             <JobItemDescription className="pc-only">

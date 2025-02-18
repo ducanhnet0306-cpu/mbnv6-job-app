@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import { FavoriteClassifiedIcon } from '@/components/common';
+import {
+  FavoriteClassifiedIcon,
+  LabelPartnerWrapper
+} from '@/components/common';
 import styled from 'styled-components';
 import { isPostingUrgent } from '@/utils/common';
 import { device } from '@/styles/break-points';
@@ -263,7 +266,8 @@ export const JobItemPC = ({
   post_listing,
   onClick,
   isActive,
-  showDetail
+  showDetail,
+  hiddenPartner
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
@@ -328,7 +332,13 @@ export const JobItemPC = ({
                   </Link>
                 </JobItemTitle>
               )}
-              {item.company_name && <span>{item.company_name}</span>}
+
+              <LabelPartnerWrapper
+                hiddenPartner={hiddenPartner}
+                isPartner={item?.is_partner}
+              >
+                {item.company_name && <span>{item.company_name}</span>}
+              </LabelPartnerWrapper>
             </Title>
 
             {!showDetail && (

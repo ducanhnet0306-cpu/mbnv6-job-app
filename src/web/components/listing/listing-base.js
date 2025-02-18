@@ -45,7 +45,7 @@ const propTypes = {
   categoryConfig: PropTypes.object
 };
 
-const getUrl = f => {
+export const getUrl = f => {
   return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
@@ -102,6 +102,10 @@ const ListingBase = props => {
   );
 
   const [detail, setDetail] = useState(null);
+
+  const [sortValue, setSortValue] = useState(
+    query.sort || Constant.sort_type_latest
+  );
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -178,15 +182,14 @@ const ListingBase = props => {
 
   const onPageChange = async page => {
     if (page > 0 && page !== currentPage) {
-      const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
+      const newUrl =
+        getUrl(currentFilterValues) + `?page=${page}` + `&sort=${sortValue}`;
       router.push(newUrl, undefined, { scroll: false });
       scrollToTopSmoothly(500);
     }
   };
 
   const onFilterChanged = async filter => {
-    console.log('filter >>> onFilterChanged', filter);
-
     setDetail(null);
     setFilters(filter);
 
@@ -294,6 +297,9 @@ const ListingBase = props => {
               setClassifiedList={setClassifiedList}
               setSpecialList={setSpecialList}
               filters={filters}
+              sortValue={sortValue}
+              setSortValue={setSortValue}
+              currentFilterValues={currentFilterValues}
             />
           </ListingMain>
 

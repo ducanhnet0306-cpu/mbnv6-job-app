@@ -403,7 +403,7 @@ export const SpecialJobItem = ({
                 <span>{item.title}</span>
               </Link>
             </JobTitle>
-            <LabelPartnerWrapper>
+            <LabelPartnerWrapper isPartner={item?.is_partner}>
               <span className="company-name">{item.org?.name}</span>
             </LabelPartnerWrapper>
           </JobInfo>

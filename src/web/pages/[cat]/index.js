@@ -1,4 +1,3 @@
-import { jobSortType } from '@/components/listing/data-job-type';
 import ListingBase from '@/components/listing/listing-base';
 import { Constant } from '@/resources';
 import {
@@ -102,18 +101,19 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
     });
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
+
     const offset = Constant.pagination.limit * (pageNo - 1);
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...convertObjectToParam(objFilter),
       offset,
-      sort: Constant.sort_type_latest,
+      sort: query.sort || Constant.sort_type_latest,
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
       offset: 0,
       limit: 3,
-      sort: Constant.sort_type_latest
+      sort: query.sort || Constant.sort_type_latest
     });
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
@@ -140,7 +140,7 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
       seo,
       filterValues,
       filterConfig,
-      jobConfig: { ...jobConfig, job_sort: jobSortType }
+      jobConfig
     };
 
     if (res) {

@@ -445,3 +445,11 @@ export const CreatorWrapper = styled.div`
 export const WarningContainer = styled.div`
   margin: 16px 10px;
 `;
+
+export const ContentBoxPartner = styled.div`
+  .box-partner {
+    ${device.down.md`
+     margin: 12px;
+    `}
+  }
+`;

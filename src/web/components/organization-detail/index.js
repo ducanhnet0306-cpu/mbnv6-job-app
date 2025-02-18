@@ -80,6 +80,16 @@ const OrganizationDetail = ({
       }
     }
   }, []);
+
+  const getRandomCover = coverList => {
+    const randomIndex = Math.floor(Math.random() * coverList.length);
+    return coverList[randomIndex];
+  };
+
+  const coverBusiness = useMemo(() => {
+    return getRandomCover(CoverList);
+  }, [CoverList]);
+
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -126,15 +136,6 @@ const OrganizationDetail = ({
       </div>
     );
   };
-
-  const getRandomCover = coverList => {
-    const randomIndex = Math.floor(Math.random() * coverList.length);
-    return coverList[randomIndex];
-  };
-
-  const coverBusiness = useMemo(() => {
-    return getRandomCover(CoverList);
-  }, [data]);
 
   return (
     <ContainerPage>

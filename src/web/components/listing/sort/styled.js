@@ -49,7 +49,8 @@ export const SortListContent = styled.ul`
   }
 `;
 
-const colorSelected = `#f4f3f6`;
+const colorSelected = `#F4F3F6`;
+const colorHover = `#F4F7F9`;
 
 export const SortItem = styled.li`
   padding: 8px 16px;
@@ -60,6 +61,6 @@ export const SortItem = styled.li`
     background-color: ${colorSelected};
   }
   &:hover {
-    background-color: ${colorSelected};
+    background-color: ${colorHover};
   }
 `;

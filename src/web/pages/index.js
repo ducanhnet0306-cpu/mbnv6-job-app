@@ -31,7 +31,6 @@ import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
 import BannerNewYear from '@/components/banner-newyear';
-import { jobSortType } from '@/components/listing/data-job-type';
 
 const trackingIds = [];
 
@@ -252,7 +251,7 @@ Home.getInitialProps = async () => {
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities,
     categoryConfig: commonConfig.categories,
-    jobConfig: { ...jobConfig, job_sort: jobSortType },
+    jobConfig,
     quickJobs,
     banners,
     specialJobs,

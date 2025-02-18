@@ -43,8 +43,6 @@ const OrganizationJobItem = ({
     }
   }, [inView]);
 
-  const isPartner = item?.is_partner;
-
   const RenderExtend = ({ item }) => (
     <JobItemExtra>
       <Location>
@@ -97,8 +95,10 @@ const OrganizationJobItem = ({
               <JobTitle isUrgent={isUrgent}>
                 <Link href={item.url}>{item.title}</Link>
               </JobTitle>
-              <CompanyInfo isPartner={isPartner}>
-                {isPartner && <LabelPartnerContent isCheckSmall={true} />}
+              <CompanyInfo isPartner={item?.is_partner}>
+                {item?.is_partner && (
+                  <LabelPartnerContent isCheckSmall={true} />
+                )}
                 <span className="company-name">{item.company_name}</span>
               </CompanyInfo>
             </JobTitleWrapper>

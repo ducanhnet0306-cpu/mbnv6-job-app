@@ -25,7 +25,9 @@ const PostSidebar = ({
       {detail.is_verify && detail.organization ? (
         <>
           <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
-          <BoxPartnerDescription className="box-partner" />
+          {detail?.is_partner && (
+            <BoxPartnerDescription className="box-partner" />
+          )}
         </>
       ) : (
         <>

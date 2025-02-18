@@ -681,7 +681,7 @@ export const CompanyInfo = styled.div`
   gap: 8px;
 
   ${device.down.md`
-    padding-left: 40px;
+    padding-left: 44px;
     flex-direction: column;
     gap: 2px;
   `}

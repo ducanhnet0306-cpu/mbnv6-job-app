@@ -19,7 +19,6 @@ export const InfoBusinessItem = styled.div`
     font-weight: 700;
     line-height: 18px;
     border-radius: 5.5px;
-    z-index: 2;
     cursor: pointer;
 
     ${device.down.md`
@@ -29,6 +28,10 @@ export const InfoBusinessItem = styled.div`
       height: 18px;
     `}
   }
+
+  ${device.down.lg`
+     gap: 4px;
+ `}
 `;
 
 export const BoxPartner = styled.div`
@@ -109,10 +112,16 @@ const PartnerData = {
   ]
 };
 
-export const LabelPartnerWrapper = ({ children }) => {
+export const LabelPartnerWrapper = ({
+  children,
+  hiddenPartner = false,
+  isPartner = false
+}) => {
   return (
     <InfoBusinessItem>
-      <span className="label-partner">Đối tác</span>
+      {!hiddenPartner && isPartner && (
+        <div className="label-partner">Đối tác</div>
+      )}
       {children}
     </InfoBusinessItem>
   );

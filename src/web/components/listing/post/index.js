@@ -12,7 +12,8 @@ import { SplitLine } from '@/components/common';
 import {
   bodyOverflow,
   isShowTooltipApply,
-  numberWithDots
+  numberWithDots,
+  scrollToTopSmoothly
 } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { trackingContact, trackingView } from '@/utils/listing';
@@ -33,8 +34,16 @@ import ModalReportViolation from '@/components/post-detail/report-violation/moda
 import ListingPagination from '../pagination';
 import LoginModal from '@/components/login-modal';
 import SortListing from '../sort';
+import { getUrl } from '../listing-base';
+import { useRouter } from 'next/router';
 
-const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
+const Similar = ({
+  similars = [],
+  onClickJob,
+  detail,
+  trackingIds,
+  hiddenPartner = false
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -60,6 +69,7 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
+                hiddenPartner={hiddenPartner}
               />
             ) : (
               <JobItemPC
@@ -68,6 +78,7 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
                 post_listing={Constant.ga.post_list_name.similar}
                 isActive={item.id === detail?.id}
                 showDetail={!!detail}
+                hiddenPartner={hiddenPartner}
               />
             )}
           </ImpressionTrackingWrapper>
@@ -93,7 +104,10 @@ const ListingPosting = ({
   trackingIds,
   setClassifiedList,
   setSpecialList,
-  filters
+  filters,
+  sortValue,
+  setSortValue,
+  currentFilterValues
 }) => {
   const {
     state: {
@@ -102,6 +116,7 @@ const ListingPosting = ({
     }
   } = useAppContext();
 
+  const router = useRouter();
   // const [sorts, setSorts] = useState(SortItems);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [openApply, setOpenApply] = useState(false);
@@ -115,7 +130,6 @@ const ListingPosting = ({
   const [openFormReport, setOpenFormReport] = useState(false);
 
   const [showLogin, setShowLogin] = useState(false);
-  const [sortValue, setSortValue] = useState(Constant.sort_type_latest);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -132,11 +146,6 @@ const ListingPosting = ({
       bodyOverflow(true);
     }
   }, [isMobile, detail, openApply]);
-
-  useEffect(() => {
-    if (sortValue) {
-    }
-  }, [sortValue]);
 
   useEffect(() => {
     if (detail) {
@@ -302,8 +311,11 @@ const ListingPosting = ({
   const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
 
   const getListingBySort = async sortId => {
-    console.log('getListingBySort >>>');
-    console.log('filters >>>', filters);
+    const newUrl = getUrl(currentFilterValues);
+    router.push({ pathname: newUrl, query: { sort: sortId } }, undefined, {
+      scroll: false
+    });
+    scrollToTopSmoothly(500);
 
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...filters,
@@ -323,10 +335,6 @@ const ListingPosting = ({
       classifiedTask,
       specialTask
     ]);
-
-    console.log('classified >>', classified);
-
-    console.log('specials >>>', specials);
 
     setClassifiedList(classified || { total: 0, items: [] });
     setSpecialList(specials || {});
@@ -424,6 +432,7 @@ const ListingPosting = ({
           onClickJob={onClickJob}
           detail={detail}
           trackingIds={trackingIds}
+          hiddenPartner={true}
         />
       </JobListing>
 
