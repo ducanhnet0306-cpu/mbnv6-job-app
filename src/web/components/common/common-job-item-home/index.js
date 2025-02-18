@@ -17,6 +17,7 @@ import {
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
+import { LabelPartnerWrapper } from '../partner-business';
 
 const CommonJobItemHome = ({
   item,
@@ -96,9 +97,11 @@ const CommonJobItemHome = ({
             <Link href={item.url}>{item.title}</Link>
           </JobHomeTitle>
 
-          {item.company_name && (
-            <JobHomeCompanyName>{item.company_name}</JobHomeCompanyName>
-          )}
+          <LabelPartnerWrapper>
+            {item.company_name && (
+              <JobHomeCompanyName>{item.company_name}</JobHomeCompanyName>
+            )}
+          </LabelPartnerWrapper>
         </JobCardInfo>
       </JobCardInfoWrapper>
 

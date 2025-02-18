@@ -23,17 +23,15 @@ import {
   WrapperTopLogo
 } from './style';
 import Link from 'next/link';
-import OrganizationJobItem, {
-  LabelPartnerContent
-} from './organization-job-item';
+import OrganizationJobItem from './organization-job-item';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { Button, ButtonVariant } from '../common/form';
-import { Breadcrumb } from '../common';
-import { BreadcrumbBusiness, CoverList, PartnerData } from './data';
+import { BoxPartnerDescription, Breadcrumb } from '../common';
+import { BreadcrumbBusiness, CoverList } from './data';
 import Image from 'next/image';
 
 const limit = 10;
@@ -264,23 +262,7 @@ const OrganizationDetail = ({
                   <ItemInfo title="Mã số thuế" value={data.tax_code ?? ''} />
                 </GeneralContent>
               </General>
-              {data?.is_partner && (
-                <BoxPartner>
-                  <div className="top">
-                    <LabelPartnerContent />
-                    <h3 className="title">{PartnerData.title}</h3>
-                  </div>
-
-                  <div className="partner-list">
-                    {PartnerData.items.map((item, index) => (
-                      <div className="partner-item" key={item.id || index}>
-                        <img src="/icons/24/partner-check.svg" alt="icon" />
-                        <span className="label">{item.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </BoxPartner>
-              )}
+              {data?.is_partner && <BoxPartnerDescription />}
             </OrganizationGeneralInfo>
           </OrganizationContent>
         </OrganizationDetailInfo>

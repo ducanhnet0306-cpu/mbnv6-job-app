@@ -12,3 +12,4 @@ export * from './loader';
 export * from './mobile-header';
 export * from './popup';
 export * from './drawer';
+export * from './partner-business';

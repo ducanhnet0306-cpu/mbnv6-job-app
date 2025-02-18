@@ -1,17 +1,16 @@
-import { ContainerV2, LineHR } from '@/components/common';
+import { ContainerV2 } from '@/components/common';
 import {
   LatestJobListWrapper,
   LatestJobList,
   LatestJobTitle,
   LatestJobWrapper,
-  LatestJobSubTitle,
   LatestJobTitleWrapper,
   ViewMore,
   IconJobTitle,
   ViewAllWrapper,
-  IconViewAll
+  IconViewAll,
+  LineTop
 } from './style';
-import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
@@ -20,19 +19,25 @@ import { useState } from 'react';
 import PaginationDot from '@/components/common/pagination-dot';
 import { classifiedServices } from '@/services';
 
+import Link from 'next/link';
+
 const limitMobile = 6;
 const limitPC = 9;
+
+const TypeLatestItem = {
+  job: 'job',
+  // Tin đăng từ doanh nghiệp
+  business: 'business'
+};
 
 const LatestJob = ({
   title,
   items = [],
   total = 0,
   categoryConfig = {},
-  subTitle,
-  trackingIds = []
+  trackingIds = [],
+  typeItem = ''
 }) => {
-  const router = useRouter();
-
   const {
     state: {
       common: { isMobile }
@@ -56,10 +61,6 @@ const LatestJob = ({
   });
   const [loading, setLoading] = useState(false);
   const currentLimit = isMobile ? limitMobile : limitPC;
-
-  const onViewMore = () => {
-    router.push(Resources.pages.listing);
-  };
 
   const onClickItem = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -87,6 +88,25 @@ const LatestJob = ({
 
   const getKey = item => `${page}_${item.id}`;
 
+  const IconSrc = type => {
+    switch (type) {
+      case TypeLatestItem.business:
+        return '/icons/48/business-latest-icon-home.svg';
+      default:
+        return '/icons/48/job-latest-icon-home.svg';
+    }
+  };
+
+  const renderViewMore = () => {
+    return (
+      <ViewAllWrapper>
+        <ViewMore>
+          <Link href={Resources.pages.listing}>Xem tất cả tin</Link>
+        </ViewMore>
+        <IconViewAll alt="" src="/icons/quick-view-blue.svg" />
+      </ViewAllWrapper>
+    );
+  };
   return (
     <ContainerV2>
       <LatestJobWrapper>
@@ -94,18 +114,15 @@ const LatestJob = ({
           <LatestJobTitleWrapper>
             <div className="title-content">
               <LatestJobTitle>
-                <IconJobTitle src="/icons/48/job-latest-icon-home.svg" alt="" />
+                <IconJobTitle src={IconSrc(typeItem)} alt="" />
 
                 <h2 className="title">{title}</h2>
               </LatestJobTitle>
-              {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
             </div>
-
-            <ViewAllWrapper>
-              <ViewMore onClick={onViewMore}>Xem tất cả tin</ViewMore>
-              <IconViewAll alt="" src="/icons/quick-view-blue.svg" />
-            </ViewAllWrapper>
+            {renderViewMore()}
           </LatestJobTitleWrapper>
+
+          <LineTop />
 
           <LatestJobList>
             {latestJobItems.map(item => (

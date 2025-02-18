@@ -675,46 +675,6 @@ export const WrapperLogo = styled.div`
   }
 `;
 
-export const BoxPartner = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 16px;
-  background-color: #fff8e7;
-  border: 1px solid #fad48d;
-  border-radius: 8px;
-  gap: 8px;
-
-  .top {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-
-    .title {
-      font-weight: 700;
-      line-height: 24px;
-      font-size: 16px;
-    }
-  }
-
-  .partner-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    .partner-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 24px;
-    }
-  }
-
-  ${device.down.md`
-     margin: 0  16px  16px 16px;
-  `}
-`;
-
 export const CompanyInfo = styled.div`
   display: flex;
   flex-direction: row;
@@ -751,26 +711,6 @@ export const CompanyInfo = styled.div`
     ${device.down.md`
       font-size: 12px;
       font-weight: 400;
-    `}
-  }
-`;
-
-export const LabelPartner = styled.span`
-  width: 72px;
-  min-width: 72px;
-  padding: 3px 16px;
-  border-radius: 5.5px;
-  background: #f26622;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-
-  &.small {
-    ${device.down.md`
-     width: 57px;
-     min-width: 57px;
-     padding: 0 8px;
     `}
   }
 `;

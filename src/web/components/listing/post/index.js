@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
@@ -19,7 +19,7 @@ import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
-import { classifiedServices, jobServices } from '@/services';
+import { classifiedServices, getApiResp, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
@@ -32,6 +32,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
 import ListingPagination from '../pagination';
 import LoginModal from '@/components/login-modal';
+import SortListing from '../sort';
 
 const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
   const {
@@ -89,7 +90,10 @@ const ListingPosting = ({
   detail,
   categoryConfig,
   citiesConfig,
-  trackingIds
+  trackingIds,
+  setClassifiedList,
+  setSpecialList,
+  filters
 }) => {
   const {
     state: {
@@ -111,6 +115,7 @@ const ListingPosting = ({
   const [openFormReport, setOpenFormReport] = useState(false);
 
   const [showLogin, setShowLogin] = useState(false);
+  const [sortValue, setSortValue] = useState(Constant.sort_type_latest);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -127,6 +132,11 @@ const ListingPosting = ({
       bodyOverflow(true);
     }
   }, [isMobile, detail, openApply]);
+
+  useEffect(() => {
+    if (sortValue) {
+    }
+  }, [sortValue]);
 
   useEffect(() => {
     if (detail) {
@@ -289,6 +299,39 @@ const ListingPosting = ({
 
   const emptySpecialList = specials.length === 0;
 
+  const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
+
+  const getListingBySort = async sortId => {
+    console.log('getListingBySort >>>');
+    console.log('filters >>>', filters);
+
+    const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
+      ...filters,
+      offset: 0,
+      sort: sortId,
+      limit: Constant.pagination.limit
+    });
+
+    const specialTask = getApiResp(classifiedServices.getSpecials, {
+      ...filters,
+      offset: 0,
+      limit: 3,
+      sort: sortId
+    });
+
+    const [classified, specials] = await Promise.all([
+      classifiedTask,
+      specialTask
+    ]);
+
+    console.log('classified >>', classified);
+
+    console.log('specials >>>', specials);
+
+    setClassifiedList(classified || { total: 0, items: [] });
+    setSpecialList(specials || {});
+  };
+
   return (
     <JobListingContainer
       empty={classifieds.length === 0 && similars.length === 0}
@@ -320,6 +363,10 @@ const ListingPosting = ({
           categoryConfig={categoryConfig}
           isSpecial={isDetailSpecial}
           trackingIds={trackingIds}
+          isListingSpecial={isListingSpecial}
+          sortValue={sortValue}
+          setSortValue={setSortValue}
+          getListingBySort={getListingBySort}
         />
 
         {classifieds.length > 0 && (
@@ -327,6 +374,14 @@ const ListingPosting = ({
             emptySpecialList={emptySpecialList}
             hasMore={nextTotal > 0}
           >
+            {!isListingSpecial && (
+              <SortListing
+                sortList={jobConfig?.job_sort || []}
+                sortValue={sortValue}
+                setSortValue={setSortValue}
+                getListingBySort={getListingBySort}
+              />
+            )}
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}

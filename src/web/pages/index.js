@@ -31,6 +31,7 @@ import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
 import BannerNewYear from '@/components/banner-newyear';
+import { jobSortType } from '@/components/listing/data-job-type';
 
 const trackingIds = [];
 
@@ -122,6 +123,20 @@ const Home = props => {
       />
 
       {banners?.length > 0 && <Banner items={banners} />}
+
+      {latestJobs?.items?.length > 0 && (
+        <>
+          <SplitLine heightMobile={16} heightDesktop={32} />
+          <LatestJob
+            title="Tin từ doanh nghiệp"
+            items={latestJobs?.items || []}
+            total={latestJobs?.total}
+            categoryConfig={categoryConfig}
+            trackingIds={trackingIds}
+            typeItem="business"
+          />
+        </>
+      )}
 
       <SplitLine heightMobile={16} heightDesktop={32} />
 
@@ -237,7 +252,7 @@ Home.getInitialProps = async () => {
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities,
     categoryConfig: commonConfig.categories,
-    jobConfig,
+    jobConfig: { ...jobConfig, job_sort: jobSortType },
     quickJobs,
     banners,
     specialJobs,

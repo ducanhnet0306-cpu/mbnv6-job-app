@@ -132,7 +132,6 @@ const ListingBase = props => {
       trackingSearch(filters);
       setFilters(filters);
       setCurrentFilterValues(filterValues);
-
       setDetail(null);
     }
   }, [props.id]);
@@ -186,6 +185,8 @@ const ListingBase = props => {
   };
 
   const onFilterChanged = async filter => {
+    console.log('filter >>> onFilterChanged', filter);
+
     setDetail(null);
     setFilters(filter);
 
@@ -290,6 +291,9 @@ const ListingBase = props => {
               categoryConfig={categoryConfig}
               citiesConfig={citiesConfig}
               trackingIds={trackingIds}
+              setClassifiedList={setClassifiedList}
+              setSpecialList={setSpecialList}
+              filters={filters}
             />
           </ListingMain>
 

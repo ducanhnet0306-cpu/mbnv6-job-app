@@ -20,6 +20,7 @@ import {
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
+import { LabelPartnerContent } from '../common';
 
 const OrganizationJobItem = ({
   item,
@@ -126,11 +127,3 @@ const OrganizationJobItem = ({
 };
 
 export default OrganizationJobItem;
-
-export const LabelPartnerContent = ({ isCheckSmall = false }) => {
-  return (
-    <LabelPartner className={`label-des ${isCheckSmall ? 'small' : ''}`}>
-      Đối tác
-    </LabelPartner>
-  );
-};

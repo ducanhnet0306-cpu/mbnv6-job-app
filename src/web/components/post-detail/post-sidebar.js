@@ -9,6 +9,7 @@ import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
 import PostDetailWarning from '../post-detail-warning';
 import OrganizationInfo from '../common/organization-info';
+import { BoxPartnerDescription } from '../common';
 
 const PostSidebar = ({
   detail,
@@ -22,7 +23,10 @@ const PostSidebar = ({
   return (
     <PostSidebarWrapper>
       {detail.is_verify && detail.organization ? (
-        <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
+        <>
+          <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
+          <BoxPartnerDescription className="box-partner" />
+        </>
       ) : (
         <>
           {detail.business && !detail.is_outdate ? (
