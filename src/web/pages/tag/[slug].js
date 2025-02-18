@@ -105,14 +105,15 @@ Tags.getInitialProps = async ({ res, query }) => {
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...convertObjectToParam(objFilter),
       offset,
-      sort: query.sort || Constant.sort_type_latest,
+      sort: 0,
+      job_sort: query?.job_sort || Constant.sort_type_latest,
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
       offset: 0,
       limit: 3,
-      sort: query.sort || Constant.sort_type_latest
+      job_sort: query?.job_sort || Constant.sort_type_latest
     });
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));

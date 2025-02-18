@@ -104,7 +104,7 @@ const ListingBase = props => {
   const [detail, setDetail] = useState(null);
 
   const [sortValue, setSortValue] = useState(
-    query.sort || Constant.sort_type_latest
+    query?.job_sort || Constant.sort_type_latest
   );
 
   useEffect(() => {
@@ -183,7 +183,9 @@ const ListingBase = props => {
   const onPageChange = async page => {
     if (page > 0 && page !== currentPage) {
       const newUrl =
-        getUrl(currentFilterValues) + `?page=${page}` + `&sort=${sortValue}`;
+        getUrl(currentFilterValues) +
+        `?page=${page}` +
+        `&job_sort=${sortValue}`;
       router.push(newUrl, undefined, { scroll: false });
       scrollToTopSmoothly(500);
     }

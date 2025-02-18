@@ -312,7 +312,7 @@ const ListingPosting = ({
 
   const getListingBySort = async sortId => {
     const newUrl = getUrl(currentFilterValues);
-    router.push({ pathname: newUrl, query: { sort: sortId } }, undefined, {
+    router.push({ pathname: newUrl, query: { job_sort: sortId } }, undefined, {
       scroll: false
     });
     scrollToTopSmoothly(500);
