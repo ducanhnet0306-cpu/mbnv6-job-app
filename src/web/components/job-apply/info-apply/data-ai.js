@@ -6,7 +6,7 @@ export const stepApplyJobConfigAI = [
     id: 1,
     input: {
       description:
-        'Bạn cần nhập và xác thực số điện thoại trước. Vì nhà tuyển dụng sẽ liên hệ bạn qua cách này!',
+        'Nhà tuyển dụng sẽ liên hệ bạn qua cách này. Nhập và xác thực các thông tin sau:',
       items: [
         {
           id: 102,
