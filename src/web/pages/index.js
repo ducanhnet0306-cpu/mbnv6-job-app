@@ -45,7 +45,8 @@ const Home = props => {
     categoryConfig,
     seo,
     organizations,
-    popularSearches
+    popularSearches,
+    latestEnterprises
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
@@ -123,13 +124,13 @@ const Home = props => {
 
       {banners?.length > 0 && <Banner items={banners} />}
 
-      {latestJobs?.items?.length > 0 && (
+      {latestEnterprises?.items?.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={32} />
           <LatestJob
             title="Tin từ doanh nghiệp"
-            items={latestJobs?.items || []}
-            total={latestJobs?.total}
+            items={latestEnterprises?.items || []}
+            total={latestEnterprises?.total}
             categoryConfig={categoryConfig}
             trackingIds={trackingIds}
             typeItem="business"
@@ -222,6 +223,14 @@ Home.getInitialProps = async () => {
 
   const popularSearches = getPopularSearches();
 
+  const latestEnterpriseTask = getApiResp(
+    classifiedServices.getLatestEnterprise,
+    {
+      offset: 0,
+      limit: 9
+    }
+  );
+
   const [
     commonConfig,
     filterValues,
@@ -230,7 +239,8 @@ Home.getInitialProps = async () => {
     latestJobs,
     jobConfig,
     seo,
-    organizations
+    organizations,
+    latestEnterprises
   ] = await Promise.all([
     commonConfigTask,
     filterValuesTask,
@@ -239,7 +249,8 @@ Home.getInitialProps = async () => {
     latestJobTask,
     jobConfigTask,
     seoTask,
-    organizationsTask
+    organizationsTask,
+    latestEnterpriseTask
   ]);
 
   const menuConfig = commonConfig.config;
@@ -258,7 +269,8 @@ Home.getInitialProps = async () => {
     latestJobs,
     seo,
     organizations,
-    popularSearches
+    popularSearches,
+    latestEnterprises
   };
 };
 
