@@ -114,12 +114,12 @@ const PartnerData = {
 
 export const PartnerBadgeWrapper = ({
   children,
-  hiddenPartner = false,
+  hidePartnerBadge = false,
   isVerifiedPartner = false
 }) => {
   return (
     <BusinessInfoItem>
-      {!hiddenPartner && isVerifiedPartner && (
+      {!hidePartnerBadge && isVerifiedPartner && (
         <div className="label-partner">Đối tác</div>
       )}
       {children}

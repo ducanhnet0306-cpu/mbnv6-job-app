@@ -285,7 +285,7 @@ export const JobItemMobile = ({
   item,
   post_listing,
   onClick,
-  hiddenPartner
+  hidePartnerBadge
 }) => {
   const isUrgent = isPostingUrgent(item);
   const defaultLogo = '/images/post/default-logo-business.png';
@@ -314,7 +314,7 @@ export const JobItemMobile = ({
               </JobItemTitle>
 
               <PartnerBadgeWrapper
-                hiddenPartner={hiddenPartner}
+                hidePartnerBadge={hidePartnerBadge}
                 isVerifiedPartner={item?.is_partner}
               >
                 <span className="company-name">{item.company_name}</span>

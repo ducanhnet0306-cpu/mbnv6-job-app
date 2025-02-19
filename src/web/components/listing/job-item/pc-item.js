@@ -268,7 +268,7 @@ export const JobItemPC = ({
   onClick,
   isActive,
   showDetail,
-  hiddenPartner
+  hidePartnerBadge
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
@@ -335,7 +335,7 @@ export const JobItemPC = ({
               )}
 
               <PartnerBadgeWrapper
-                hiddenPartner={hiddenPartner}
+                hidePartnerBadge={hidePartnerBadge}
                 isVerifiedPartner={item?.is_partner}
               >
                 {item.company_name && (

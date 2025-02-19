@@ -42,7 +42,7 @@ const Similar = ({
   onClickJob,
   detail,
   trackingIds,
-  hiddenPartner = false
+  hidePartnerBadge = false
 }) => {
   const {
     state: {
@@ -69,7 +69,7 @@ const Similar = ({
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
-                hiddenPartner={hiddenPartner}
+                hidePartnerBadge={hidePartnerBadge}
               />
             ) : (
               <JobItemPC
@@ -78,7 +78,7 @@ const Similar = ({
                 post_listing={Constant.ga.post_list_name.similar}
                 isActive={item.id === detail?.id}
                 showDetail={!!detail}
-                hiddenPartner={hiddenPartner}
+                hidePartnerBadge={hidePartnerBadge}
               />
             )}
           </ImpressionTrackingWrapper>
@@ -432,7 +432,7 @@ const ListingPosting = ({
           onClickJob={onClickJob}
           detail={detail}
           trackingIds={trackingIds}
-          hiddenPartner={true}
+          hidePartnerBadge={true}
         />
       </JobListing>
 
