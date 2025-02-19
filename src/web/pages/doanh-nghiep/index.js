@@ -17,7 +17,7 @@ const breadcrumb = [
   { url: '', name: 'Danh sách công ty' }
 ];
 
-const BusinessListing = ({ banners, jobConfig = {} }) => {
+const BusinessListing = ({ banners, jobConfig = {}, citiesConfig = {} }) => {
   return (
     <>
       <Meta title="Doanh nghiệp" />
@@ -30,7 +30,10 @@ const BusinessListing = ({ banners, jobConfig = {} }) => {
 
         {banners?.length > 0 && <Banner items={banners} />}
 
-        <BusinessListingComponent jobConfig={jobConfig} />
+        <BusinessListingComponent
+          jobConfig={jobConfig}
+          citiesConfig={citiesConfig}
+        />
       </Container>
     </>
   );

@@ -1,9 +1,35 @@
-import React from 'react';
-import { BusinessFilterCommon, BusinessFilterWrapper } from './style';
+import React, { useEffect, useState } from 'react';
+import {
+  BusinessFilterCommon,
+  BusinessFilterWrapper,
+  ResetButton
+} from './style';
 import FilterInput from './input';
 import { LineHR } from '@/components/common';
 
-const BusinessFilter = ({ params, setParams, jobConfig }) => {
+const BusinessFilter = ({
+  params,
+  setParams,
+  jobConfig,
+  citiesConfig,
+  disabled,
+  defaultValues
+}) => {
+  const [cities, setCities] = useState([]);
+
+  //----------------------Effects-----------------------
+  useEffect(() => {
+    if (citiesConfig) {
+      let city = [];
+      const cityIds = citiesConfig['0']?.childs || [];
+      cityIds.forEach(cityId => {
+        city.push(citiesConfig[cityId]);
+      });
+      setCities(city);
+    }
+  }, [citiesConfig]);
+
+  //----------------------Functions-----------------------
   const onChangeCheckbox = (name, value) => {
     const existedValueRemoved = params[name].filter(i => i !== value);
     if (params[name].includes(value)) {
@@ -23,12 +49,18 @@ const BusinessFilter = ({ params, setParams, jobConfig }) => {
     setParams({ ...params, [name]: value });
   };
 
+  const onResetValues = () => {
+    setParams(defaultValues);
+  };
+
   return (
     <BusinessFilterWrapper>
       <FilterInput
         title={'Tìm doanh nghiệp'}
         placeholder={'Nhập tên doanh nghiệp'}
-        onChange={() => onChangeInput('keyword')}
+        onChange={onChangeInput}
+        params={params}
+        name={'keyword'}
       />
 
       <LineHR />
@@ -39,7 +71,25 @@ const BusinessFilter = ({ params, setParams, jobConfig }) => {
         onChangeRadio={onChangeRadio}
         onChangeInput={onChangeInput}
         jobConfig={jobConfig}
+        cities={cities}
       />
+
+      <LineHR />
+
+      <ResetButton onClick={onResetValues} disabled={disabled}>
+        {disabled ? (
+          <img
+            src="/icons/24/reset-icon-disabled.svg"
+            alt=""
+            width={24}
+            height={24}
+          />
+        ) : (
+          <img src="/icons/24/reset-icon.svg" alt="" width={24} height={24} />
+        )}
+
+        <span>Đặt lại</span>
+      </ResetButton>
     </BusinessFilterWrapper>
   );
 };

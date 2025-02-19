@@ -1,22 +1,6 @@
-import React from 'react';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-
-const Input = styled.input.attrs(props => ({
-  type: 'text',
-  placeholder: props.placeholder
-}))`
-  width: 100%;
-  height: 40px;
-  outline: none;
-  padding: 0 16px;
-  border: 1px solid #dadcdf;
-  border-radius: 4px;
-  font-size: 14px;
-  color: var(--cement-dark);
-  font-weight: normal;
-  transition: all 0.1s;
-  line-height: 21px;
-`;
 
 const Title = styled.div`
   font-weight: 600;
@@ -29,15 +13,166 @@ const FilterInputWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  position: relative;
 `;
 
-const FilterInput = ({ title, placeholder, onChange }) => {
+const SuggestWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  left: 0;
+  top: 69px;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0px 1px 4px 0px #00537d1f;
+  height: auto;
+  max-height: 168px;
+  overflow-y: auto;
+  border-radius: 4px;
+
+  &::-webkit-scrollbar {
+    width: 0;
+  }
+`;
+
+const SuggestItem = styled.div`
+  position: relative;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 21px;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+`;
+
+const FilterInput = ({
+  title,
+  placeholder,
+  onChange,
+  suggestData = [],
+  params,
+  name
+}) => {
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggest, setShowSuggest] = useState(false);
+
+  const ref = useRef(null);
+
+  useOnClickOutside(ref, () => {
+    if (showSuggest) setShowSuggest(false);
+  });
+
+  // Xử lý tìm kiếm
+  const getSuggestions = value => {
+    const inputValue = value.trim().toLowerCase();
+
+    // Xử lý trường hợp đặc biệt cho TPHCM
+    if (inputValue === 'hồ' || inputValue === 'hcm') {
+      const findItem = suggestData.find(i => i.name === 'TP.HCM');
+      return [findItem];
+    }
+
+    if (!inputValue) return [];
+
+    return suggestData.filter(suggest => {
+      const suggestLower = suggest.name?.toLowerCase();
+      return (
+        suggestLower.startsWith(inputValue) ||
+        (suggest.name === 'TPHCM' &&
+          (inputValue.includes('hcm') || inputValue.includes('hồ')))
+      );
+    });
+  };
+
+  // Highlight chữ cái được match với danh sách gợi ý
+  const highlightText = (text, search) => {
+    if (text === 'TPHCM') return text;
+
+    const searchLength = search.length;
+    if (
+      searchLength > 0 &&
+      text.toLowerCase().startsWith(search.toLowerCase())
+    ) {
+      return (
+        <>
+          <strong>{text.slice(0, searchLength)}</strong>
+          {text.slice(searchLength)}
+        </>
+      );
+    }
+    return text;
+  };
+
+  const onChangeInput = e => {
+    onChange(name, e.target.value);
+    setSuggestions(getSuggestions(e.target.value));
+    setShowSuggest(true);
+  };
+
+  const onClickSuggest = item => {
+    console.log('item: ', item);
+    onChange(name, item.name);
+    setSuggestions(getSuggestions(item.name));
+    setShowSuggest(false);
+  };
+
   return (
     <FilterInputWrapper>
       <Title>{title}</Title>
-      <Input placeholder={placeholder} onChange={onChange} />
+      <Input
+        value={params[name]}
+        placeholder={placeholder}
+        onChange={onChangeInput}
+        onFocus={() => setShowSuggest(true)}
+      />
+
+      {showSuggest && params[name] && suggestions.length > 0 && (
+        <SuggestWrapper ref={ref}>
+          {suggestions.map(item => (
+            <SuggestItem key={item.id} onClick={() => onClickSuggest(item)}>
+              {highlightText(item.name, params[name])}
+            </SuggestItem>
+          ))}
+        </SuggestWrapper>
+      )}
     </FilterInputWrapper>
   );
 };
 
 export default FilterInput;
+
+const Input = styled.input.attrs(props => ({
+  type: 'text',
+  placeholder: props.placeholder
+}))`
+  width: 100%;
+  height: 40px;
+  outline: none;
+  padding: 0 16px;
+  border: 1px solid #dadcdf;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #212325;
+  font-weight: normal;
+  transition: all 0.1s;
+  line-height: 21px;
+  -webkit-transition: 0.3s;
+  transition: 0.3s;
+
+  &:focus {
+    border: 1px solid #084ab9;
+  }
+
+  ::placeholder {
+    color: var(--cement-dark);
+  }
+`;

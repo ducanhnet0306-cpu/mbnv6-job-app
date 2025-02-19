@@ -20,6 +20,19 @@ export const BusinessFilterWrapper = styled.div`
   `}
 `;
 
+export const ResetButton = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+
+  span {
+    font-size: 15px;
+    line-height: 22.5px;
+    color: ${props => (props.disabled ? '#00000026' : '#084ab9')};
+  }
+`;
+
 const FilterCommon = styled.div`
   display: flex;
   flex-direction: column;
@@ -29,8 +42,10 @@ const FilterCommon = styled.div`
 export const BusinessFilterCommon = ({
   onChangeCheckbox,
   onChangeRadio,
+  onChangeInput,
   params,
-  jobConfig
+  jobConfig,
+  cities
 }) => {
   const isActiveMulti = (option, name) => {
     return params[name].includes(option.id);
@@ -45,7 +60,10 @@ export const BusinessFilterCommon = ({
       <FilterInput
         title={'Địa điểm'}
         placeholder={'Nhập tỉnh thành'}
-        onChange={() => onChangeCheckbox('location')}
+        onChange={onChangeInput}
+        suggestData={cities}
+        params={params}
+        name={'location'}
       />
       <LineHR />
       <FilterCheckbox
