@@ -97,7 +97,7 @@ const CommonJobItemHome = ({
             <Link href={item.url}>{item.title}</Link>
           </JobHomeTitle>
 
-          <PartnerBadgeWrapper isPartner={item?.is_partner}>
+          <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
             {item.company_name && (
               <JobHomeCompanyName>{item.company_name}</JobHomeCompanyName>
             )}

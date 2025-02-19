@@ -335,7 +335,7 @@ export const JobItemPC = ({
 
               <PartnerBadgeWrapper
                 hiddenPartner={hiddenPartner}
-                isPartner={item?.is_partner}
+                isVerifiedPartner={item?.is_partner}
               >
                 {item.company_name && <span>{item.company_name}</span>}
               </PartnerBadgeWrapper>

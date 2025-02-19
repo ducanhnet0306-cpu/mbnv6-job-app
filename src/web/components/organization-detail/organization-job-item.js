@@ -96,7 +96,7 @@ const OrganizationJobItem = ({
                 <Link href={item.url}>{item.title}</Link>
               </JobTitle>
               <CompanyInfo isPartner={item?.is_partner}>
-                {item?.is_partner && <PartnerBadge isCheckSmall={true} />}
+                {item?.is_partner && <PartnerBadge isSmallSize={true} />}
                 <span className="company-name">{item.company_name}</span>
               </CompanyInfo>
             </JobTitleWrapper>

@@ -115,11 +115,11 @@ const PartnerData = {
 export const PartnerBadgeWrapper = ({
   children,
   hiddenPartner = false,
-  isPartner = false
+  isVerifiedPartner = false
 }) => {
   return (
     <BusinessInfoItem>
-      {!hiddenPartner && isPartner && (
+      {!hiddenPartner && isVerifiedPartner && (
         <div className="label-partner">Đối tác</div>
       )}
       {children}
@@ -147,9 +147,11 @@ export const PartnerDescriptionCard = ({ className }) => {
   );
 };
 
-export const PartnerBadge = ({ isCheckSmall = false }) => {
+export const PartnerBadge = ({ isSmallSize = false }) => {
   return (
-    <PartnerBadgeStyle className={`label-des ${isCheckSmall ? 'small' : ''}`}>
+    <PartnerBadgeStyle
+      className={`partner-badge-label ${isSmallSize ? 'small' : ''}`}
+    >
       Đối tác
     </PartnerBadgeStyle>
   );
