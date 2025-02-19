@@ -117,7 +117,7 @@ const TitleWrapper = styled.div`
     gap: 12px;
     flex-direction: column;
 
-    > span {
+    > span, .organization-name {
       font-size: 14px;
       line-height: 21px;
       color: #64646D;
@@ -136,7 +136,7 @@ const TitleWrapper = styled.div`
     gap: 4px;
     flex-direction: column;
 
-    > span {
+    > span, .organization-name {
       font-size: 12px;
       line-height: 18px;
       color: #64646D;
@@ -333,7 +333,9 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
           <TitleWrapper>
             <Title onClick={() => onClick(item)}>{item.title}</Title>
             <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
-              {item.org?.name && <span>{item.org?.name}</span>}
+              {item.org?.name && (
+                <span className="organization-name">{item.org?.name}</span>
+              )}
             </PartnerBadgeWrapper>
           </TitleWrapper>
 

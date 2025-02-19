@@ -246,7 +246,8 @@ const Title = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > span {
+  > span,
+  .company-name {
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
@@ -337,7 +338,9 @@ export const JobItemPC = ({
                 hiddenPartner={hiddenPartner}
                 isVerifiedPartner={item?.is_partner}
               >
-                {item.company_name && <span>{item.company_name}</span>}
+                {item.company_name && (
+                  <span className="company-name">{item.company_name}</span>
+                )}
               </PartnerBadgeWrapper>
             </Title>
 

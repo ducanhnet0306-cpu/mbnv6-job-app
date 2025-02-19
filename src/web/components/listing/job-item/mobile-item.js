@@ -242,7 +242,7 @@ const Title = styled.div`
     flex-direction: column;
     gap: 12px;
 
-    > span {
+    > span, .company-name {
       font-size: 14px;
       line-height: 21px;
       color: #64646d;
@@ -262,7 +262,7 @@ const Title = styled.div`
     flex-direction: column;
     gap: 4px;
 
-    > span {
+    > span, .company-name {
       font-size: 14px;
       line-height: 21px;
       color: #64646d;
@@ -273,15 +273,6 @@ const Title = styled.div`
       overflow: hidden;
       text-overflow: ellipsis;
       width: 100%;
-      overflow-wrap: break-word;
-    }
-
-   .company-name {
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
       overflow-wrap: break-word;
     }
   `}

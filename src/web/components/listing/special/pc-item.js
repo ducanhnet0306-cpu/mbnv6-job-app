@@ -55,7 +55,8 @@ const ShrinkTitleWrapper = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > span {
+  > span,
+  .organization-name {
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -141,7 +142,8 @@ const TitleWrapper = styled.div`
   gap: 12px;
   flex-direction: column;
 
-  > span {
+  > span,
+  .organization-name {
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -344,7 +346,9 @@ export const ShrinkSpecialJobItem = ({
                 {item.title}
               </ShrinkTitle>
               <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
-                {item.org?.name && <span>{item.org?.name}</span>}
+                {item.org?.name && (
+                  <span className="organization-name">{item.org?.name}</span>
+                )}
               </PartnerBadgeWrapper>
 
               {/* <FavoriteIconWrapper
@@ -468,7 +472,9 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
             </Title>
 
             <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
-              {item.org?.name && <span>{item.org?.name}</span>}
+              {item.org?.name && (
+                <span className="organization-name">{item.org?.name}</span>
+              )}
             </PartnerBadgeWrapper>
 
             {/* <FavoriteIconWrapper
