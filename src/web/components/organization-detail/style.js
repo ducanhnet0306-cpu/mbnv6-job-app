@@ -684,6 +684,8 @@ export const CompanyInfo = styled.div`
     padding-left: 44px;
     flex-direction: column;
     gap: 2px;
+    justify-content: flex-end;
+    height: 38px;
   `}
 
   .company-name {
@@ -702,15 +704,15 @@ export const CompanyInfo = styled.div`
       !props.isPartner &&
       css`
         ${device.down.md`
-         display: flex;
-         height: 38px;
-         align-items: center;
+         font-size: 12px;
+         display: -webkit-box;
+         -webkit-line-clamp: 1;
+         -webkit-box-orient: vertical;
+         overflow: hidden;
+         text-overflow: ellipsis;
+         width: 100%;
+         overflow-wrap: break-word; 
        `}
       `}
-
-    ${device.down.md`
-      font-size: 12px;
-      font-weight: 400;
-    `}
   }
 `;
