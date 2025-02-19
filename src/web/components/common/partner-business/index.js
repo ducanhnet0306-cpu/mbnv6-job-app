@@ -6,7 +6,7 @@ const BusinessInfoItem = styled.div`
   flex-direction: row;
   gap: 8px;
   align-items: center;
-  .label-partner {
+  .partner-badge {
     display: flex;
     align-items: center;
     width: 72px;
@@ -120,7 +120,7 @@ export const PartnerBadgeWrapper = ({
   return (
     <BusinessInfoItem>
       {!hidePartnerBadge && isVerifiedPartner && (
-        <div className="label-partner">Đối tác</div>
+        <div className="partner-badge">Đối tác</div>
       )}
       {children}
     </BusinessInfoItem>

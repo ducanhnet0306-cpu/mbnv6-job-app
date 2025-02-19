@@ -334,34 +334,6 @@ const JobInfo = styled.div`
   `}
 `;
 
-const InfoBusiness = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  align-items: flex-start;
-  .label-partner {
-    display: flex;
-    align-items: center;
-    width: 72px;
-    min-width: 72px;
-    height: 24px;
-    padding: 3px 16px;
-    background-color: #f26622;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
-    border-radius: 5.5px;
-
-    ${device.down.md`
-      width: 57px;
-      min-width: 57px;
-      padding: 0 8px;
-      height: 18px;
-    `}
-  }
-`;
-
 export const SpecialJobItem = ({
   item = {},
   onTrackingGA,
