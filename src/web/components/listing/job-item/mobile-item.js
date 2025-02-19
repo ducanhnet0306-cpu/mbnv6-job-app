@@ -1,6 +1,6 @@
 import {
   FavoriteClassifiedIcon,
-  LabelPartnerWrapper
+  PartnerBadgeWrapper
 } from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import { isPostingUrgent } from '@/utils/common';
@@ -322,12 +322,12 @@ export const JobItemMobile = ({
                 <span>{item.title}</span>
               </JobItemTitle>
 
-              <LabelPartnerWrapper
+              <PartnerBadgeWrapper
                 hiddenPartner={hiddenPartner}
                 isPartner={item?.is_partner}
               >
                 <span className="company-name">{item.company_name}</span>
-              </LabelPartnerWrapper>
+              </PartnerBadgeWrapper>
             </Title>
 
             <JobItemDescription className="pc-only">

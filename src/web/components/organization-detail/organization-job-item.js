@@ -20,7 +20,7 @@ import {
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
-import { LabelPartnerContent } from '../common';
+import { PartnerBadge } from '../common';
 
 const OrganizationJobItem = ({
   item,
@@ -96,9 +96,7 @@ const OrganizationJobItem = ({
                 <Link href={item.url}>{item.title}</Link>
               </JobTitle>
               <CompanyInfo isPartner={item?.is_partner}>
-                {item?.is_partner && (
-                  <LabelPartnerContent isCheckSmall={true} />
-                )}
+                {item?.is_partner && <PartnerBadge isCheckSmall={true} />}
                 <span className="company-name">{item.company_name}</span>
               </CompanyInfo>
             </JobTitleWrapper>

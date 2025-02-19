@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   FavoriteClassifiedIcon,
-  LabelPartnerWrapper
+  PartnerBadgeWrapper
 } from '@/components/common';
 import styled from 'styled-components';
 import { isPostingUrgent } from '@/utils/common';
@@ -333,12 +333,12 @@ export const JobItemPC = ({
                 </JobItemTitle>
               )}
 
-              <LabelPartnerWrapper
+              <PartnerBadgeWrapper
                 hiddenPartner={hiddenPartner}
                 isPartner={item?.is_partner}
               >
                 {item.company_name && <span>{item.company_name}</span>}
-              </LabelPartnerWrapper>
+              </PartnerBadgeWrapper>
             </Title>
 
             {!showDetail && (

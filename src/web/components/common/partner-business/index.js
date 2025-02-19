@@ -1,7 +1,7 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
-export const InfoBusinessItem = styled.div`
+const BusinessInfoItem = styled.div`
   display: flex;
   flex-direction: row;
   gap: 8px;
@@ -34,7 +34,7 @@ export const InfoBusinessItem = styled.div`
  `}
 `;
 
-export const BoxPartner = styled.div`
+export const PartnerCard = styled.div`
   display: flex;
   flex-direction: column;
   padding: 16px;
@@ -74,7 +74,7 @@ export const BoxPartner = styled.div`
   `}
 `;
 
-const LabelPartner = styled.span`
+const PartnerBadgeStyle = styled.span`
   width: 72px;
   min-width: 72px;
   padding: 3px 16px;
@@ -112,26 +112,26 @@ const PartnerData = {
   ]
 };
 
-export const LabelPartnerWrapper = ({
+export const PartnerBadgeWrapper = ({
   children,
   hiddenPartner = false,
   isPartner = false
 }) => {
   return (
-    <InfoBusinessItem>
+    <BusinessInfoItem>
       {!hiddenPartner && isPartner && (
         <div className="label-partner">Đối tác</div>
       )}
       {children}
-    </InfoBusinessItem>
+    </BusinessInfoItem>
   );
 };
 
-export const BoxPartnerDescription = ({ className }) => {
+export const PartnerDescriptionCard = ({ className }) => {
   return (
-    <BoxPartner className={className}>
+    <PartnerCard className={className}>
       <div className="top">
-        <LabelPartnerContent />
+        <PartnerBadge />
         <h3 className="title">{PartnerData.title}</h3>
       </div>
 
@@ -143,14 +143,14 @@ export const BoxPartnerDescription = ({ className }) => {
           </div>
         ))}
       </div>
-    </BoxPartner>
+    </PartnerCard>
   );
 };
 
-export const LabelPartnerContent = ({ isCheckSmall = false }) => {
+export const PartnerBadge = ({ isCheckSmall = false }) => {
   return (
-    <LabelPartner className={`label-des ${isCheckSmall ? 'small' : ''}`}>
+    <PartnerBadgeStyle className={`label-des ${isCheckSmall ? 'small' : ''}`}>
       Đối tác
-    </LabelPartner>
+    </PartnerBadgeStyle>
   );
 };

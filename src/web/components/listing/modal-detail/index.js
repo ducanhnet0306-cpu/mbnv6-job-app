@@ -40,7 +40,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { BoxPartnerDescription, SplitLine } from '@/components/common';
+import { PartnerDescriptionCard, SplitLine } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
@@ -464,7 +464,7 @@ export const ModalDetail = ({
 
           {detail?.is_partner && (
             <ContentBoxPartner>
-              <BoxPartnerDescription className="box-partner" />
+              <PartnerDescriptionCard className="box-partner" />
             </ContentBoxPartner>
           )}
         </>

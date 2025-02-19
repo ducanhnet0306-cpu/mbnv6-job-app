@@ -43,7 +43,7 @@ import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
-import { BoxPartnerDescription } from '@/components/common';
+import { PartnerDescriptionCard } from '@/components/common';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -450,7 +450,7 @@ export const SidebarDetail = ({
               jobConfig={jobConfig}
             />
           )}
-          {detail?.is_partner && <BoxPartnerDescription />}
+          {detail?.is_partner && <PartnerDescriptionCard />}
         </DetailBodyMain>
 
         {/* {detail.seo_meta?.footer && (

@@ -1,4 +1,4 @@
-import { LabelPartnerWrapper } from '@/components/common';
+import { PartnerBadgeWrapper } from '@/components/common';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -343,9 +343,9 @@ export const ShrinkSpecialJobItem = ({
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
-              <LabelPartnerWrapper isPartner={item?.is_partner}>
+              <PartnerBadgeWrapper isPartner={item?.is_partner}>
                 {item.org?.name && <span>{item.org?.name}</span>}
-              </LabelPartnerWrapper>
+              </PartnerBadgeWrapper>
 
               {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
@@ -467,9 +467,9 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
               </Link>
             </Title>
 
-            <LabelPartnerWrapper isPartner={item?.is_partner}>
+            <PartnerBadgeWrapper isPartner={item?.is_partner}>
               {item.org?.name && <span>{item.org?.name}</span>}
-            </LabelPartnerWrapper>
+            </PartnerBadgeWrapper>
 
             {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}

@@ -9,7 +9,7 @@ import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
 import PostDetailWarning from '../post-detail-warning';
 import OrganizationInfo from '../common/organization-info';
-import { BoxPartnerDescription } from '../common';
+import { PartnerDescriptionCard } from '../common';
 
 const PostSidebar = ({
   detail,
@@ -26,7 +26,7 @@ const PostSidebar = ({
         <>
           <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
           {detail?.is_partner && (
-            <BoxPartnerDescription className="box-partner" />
+            <PartnerDescriptionCard className="box-partner" />
           )}
         </>
       ) : (

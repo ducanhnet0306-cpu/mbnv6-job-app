@@ -1,6 +1,6 @@
 import {
   FavoriteClassifiedIcon,
-  LabelPartnerWrapper
+  PartnerBadgeWrapper
 } from '@/components/common';
 import { Constant } from '@/resources';
 import { device, size } from '@/styles/break-points';
@@ -403,9 +403,9 @@ export const SpecialJobItem = ({
                 <span>{item.title}</span>
               </Link>
             </JobTitle>
-            <LabelPartnerWrapper isPartner={item?.is_partner}>
+            <PartnerBadgeWrapper isPartner={item?.is_partner}>
               <span className="company-name">{item.org?.name}</span>
-            </LabelPartnerWrapper>
+            </PartnerBadgeWrapper>
           </JobInfo>
         </JobInfoWrapper>
 

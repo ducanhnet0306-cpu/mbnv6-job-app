@@ -30,7 +30,7 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { Button, ButtonVariant } from '../common/form';
-import { BoxPartnerDescription, Breadcrumb } from '../common';
+import { PartnerDescriptionCard, Breadcrumb } from '../common';
 import { BreadcrumbBusiness, CoverList } from './data';
 import Image from 'next/image';
 
@@ -263,7 +263,7 @@ const OrganizationDetail = ({
                   <ItemInfo title="Mã số thuế" value={data.tax_code ?? ''} />
                 </GeneralContent>
               </General>
-              {data?.is_partner && <BoxPartnerDescription />}
+              {data?.is_partner && <PartnerDescriptionCard />}
             </OrganizationGeneralInfo>
           </OrganizationContent>
         </OrganizationDetailInfo>
