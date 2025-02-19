@@ -26,13 +26,13 @@ export const stepApplyJobConfigAI = [
             },
             {
               id: 3,
-              label: 'Email',
+              label: 'Thêm email',
               input_type: 'email',
-              is_required: false,
+              is_required: true,
               name: 'email',
               max_length: '150',
               is_max_length: true,
-              placeholder: 'Thêm email'
+              placeholder: 'Email'
             }
           ]
         }
