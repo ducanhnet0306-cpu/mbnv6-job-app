@@ -3,6 +3,7 @@ import { validationsPostings } from '@/utils/validation';
 import { ErrorSpan } from './style';
 import { device } from '@/styles/break-points';
 import { useWatch } from 'react-hook-form';
+import { useEffect } from 'react';
 
 const EmailWrapper = styled.button`
   border-radius: 4px;
@@ -13,7 +14,7 @@ const EmailWrapper = styled.button`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid #dddde3;
+  border: 1px solid ${props => (props.error ? '#BF1D28' : '#dddde3')};
   cursor: pointer;
 
   ${device.down.lg`
@@ -60,15 +61,31 @@ const InputLabel = styled.div`
   }
 `;
 
+const Wrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
 /** Email cho Form tạo hồ sơ. */
 export const InputEmail = props => {
-  const { item, openValidate, register, errors, control } = props;
+  const { item, openValidate, register, errors, control, clearErrors } = props;
 
   const valueForm = useWatch({ name: item.name, control }) || '';
 
+  useEffect(() => {
+    if (valueForm) {
+      clearErrors(item.name);
+    }
+  }, [valueForm]);
+
   return (
-    <>
-      <EmailWrapper onClick={() => openValidate(item)} type="button">
+    <Wrapper>
+      <EmailWrapper
+        error={errors[item.name]}
+        onClick={() => openValidate(item)}
+        type="button"
+      >
         {!valueForm ? (
           <>
             <InputLabel focused={false}>
@@ -96,13 +113,13 @@ export const InputEmail = props => {
 
         <input
           {...register(item.name, {
-            ...validationsPostings(item, valueForm)
+            ...validationsPostings(item)
           })}
           type="hidden"
         />
       </EmailWrapper>
 
       {errors[item.name] && <ErrorSpan>{errors[item.name].message}</ErrorSpan>}
-    </>
+    </Wrapper>
   );
 };

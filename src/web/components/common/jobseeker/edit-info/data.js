@@ -253,8 +253,9 @@ export const editInfoConfig = [
         id: 3,
         label: 'Email',
         input_type: 'validate',
-        is_required: false,
+        is_required: true,
         name: 'email',
+        message: 'email để nhận thông báo từ nhà tuyển dụng.',
         max_length: '150',
         is_max_length: true,
         placeholder: 'Thêm email'
