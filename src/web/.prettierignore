@@ -35,7 +35,3 @@ yarn-error.log*
 
 # other config file
 .*
-
-# .prettierignore
-pages/dashboard/ung-vien/[...slug].js
-pages/dashboard/ung-vien/cv/[...slug].js
