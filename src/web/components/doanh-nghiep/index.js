@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
   BusinessListingWrapper,
   BusinessSubtitle,
-  BusinessTitle
+  BusinessTitle,
+  BusinessWrapper
 } from './style';
 import BusinessFilter from './filter';
 import { orgServices } from '@/services';
@@ -108,7 +109,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
   const emptyData = !loading && organizations.total == 0;
 
   return (
-    <>
+    <BusinessWrapper>
       <BusinessTitle>Khám phá danh sách doanh nghiệp nổi bật</BusinessTitle>
       {organizations.total > 0 && (
         <BusinessSubtitle className="pc-only">
@@ -144,7 +145,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
           />
         )}
       </BusinessListingWrapper>
-    </>
+    </BusinessWrapper>
   );
 };
 

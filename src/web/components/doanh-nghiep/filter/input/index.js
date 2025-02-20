@@ -58,13 +58,23 @@ const SuggestItem = styled.div`
   }
 `;
 
+const SuffixIcon = styled.div`
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+`;
+
 const FilterInput = ({
   title,
   placeholder,
   onChange,
   suggestData = [],
   params,
-  name
+  name,
+  suffixIcon = '',
+  isShowTitle = true
 }) => {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggest, setShowSuggest] = useState(false);
@@ -130,13 +140,20 @@ const FilterInput = ({
 
   return (
     <FilterInputWrapper>
-      <Title>{title}</Title>
+      {isShowTitle && <Title>{title}</Title>}
+
       <Input
         value={params[name]}
         placeholder={placeholder}
         onChange={onChangeInput}
         onFocus={() => setShowSuggest(true)}
       />
+
+      {suffixIcon && (
+        <SuffixIcon>
+          <img src={suffixIcon} alt="" width={32} height={32} />
+        </SuffixIcon>
+      )}
 
       {showSuggest && params[name] && suggestions.length > 0 && (
         <SuggestWrapper ref={ref}>
@@ -160,7 +177,7 @@ const Input = styled.input.attrs(props => ({
   width: 100%;
   height: 40px;
   outline: none;
-  padding: 0 16px;
+  padding: 0 40px 0 16px;
   border: 1px solid #dadcdf;
   border-radius: 4px;
   font-size: 14px;

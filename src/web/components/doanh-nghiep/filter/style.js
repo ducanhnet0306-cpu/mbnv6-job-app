@@ -17,6 +17,8 @@ export const BusinessFilterWrapper = styled.div`
 
   ${device.down.md`
     width: 100%;
+    border: none;
+    padding: 0;
   `}
 `;
 
@@ -45,7 +47,8 @@ export const BusinessFilterCommon = ({
   onChangeInput,
   params,
   jobConfig,
-  cities
+  cities,
+  showDevice = 'pc-only'
 }) => {
   const isActiveMulti = (option, name) => {
     return params[name].includes(option.id);
@@ -56,7 +59,7 @@ export const BusinessFilterCommon = ({
   };
 
   return (
-    <FilterCommon>
+    <FilterCommon className={showDevice}>
       <FilterInput
         title={'Địa điểm'}
         placeholder={'Nhập tỉnh thành'}

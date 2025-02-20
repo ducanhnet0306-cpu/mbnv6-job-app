@@ -6,6 +6,7 @@ import {
 } from './style';
 import FilterInput from './input';
 import { LineHR } from '@/components/common';
+import { useAppContext } from '@/context';
 
 const BusinessFilter = ({
   params,
@@ -15,6 +16,12 @@ const BusinessFilter = ({
   disabled,
   defaultValues
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [cities, setCities] = useState([]);
 
   //----------------------Effects-----------------------
@@ -61,9 +68,11 @@ const BusinessFilter = ({
         onChange={onChangeInput}
         params={params}
         name={'keyword'}
+        isShowTitle={!isMobile}
+        suffixIcon={isMobile && '/icons/32/search-icon.svg'}
       />
 
-      <LineHR />
+      <LineHR className="pc-only" />
 
       <BusinessFilterCommon
         params={params}
@@ -72,11 +81,16 @@ const BusinessFilter = ({
         onChangeInput={onChangeInput}
         jobConfig={jobConfig}
         cities={cities}
+        showDevice="pc-only"
       />
 
-      <LineHR />
+      <LineHR className="pc-only" />
 
-      <ResetButton onClick={onResetValues} disabled={disabled}>
+      <ResetButton
+        onClick={onResetValues}
+        disabled={disabled}
+        className="pc-only"
+      >
         {disabled ? (
           <img
             src="/icons/24/reset-icon-disabled.svg"
