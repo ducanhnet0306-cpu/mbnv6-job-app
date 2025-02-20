@@ -19,7 +19,38 @@ export const BusinessFilterWrapper = styled.div`
     width: 100%;
     border: none;
     padding: 0;
+    gap: 12px;
   `}
+`;
+
+export const ButtonFilterMobile = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #084ab9;
+  border-radius: 4px;
+  padding: 6px 0;
+  > span {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 21px;
+    color: #084ab9;
+  }
+
+  ${device.up.md`
+    display: none;
+  `}
+`;
+
+export const FooterWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  width: 100%;
+`;
+
+export const BusinessFilterMobileWrapper = styled.div`
+  padding: 12px 16px 34px 16px;
 `;
 
 export const ResetButton = styled.div`

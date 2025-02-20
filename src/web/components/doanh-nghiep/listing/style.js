@@ -72,6 +72,13 @@ export const BusinessName = styled(DisplayFlex)`
     height: 24px;
     width: 72px;
     flex: none;
+
+    ${device.down.md`
+      display: inline-block;
+      height: 18px;
+      width: 54px;
+      padding: 1px 0;
+    `}
   }
 `;
 
@@ -147,6 +154,12 @@ export const ContentNotFound = styled(DisplayFlex)`
   > span {
     font-size: 15px;
     line-height: 22.5px;
+
+    ${device.down.md`
+      font-size: 15px;
+      line-height: 22.5px;
+      text-align: center;
+    `}
   }
 
   .content {
@@ -154,5 +167,10 @@ export const ContentNotFound = styled(DisplayFlex)`
     font-size: 18px;
     line-height: 27px;
     color: #000000;
+
+    ${device.down.md`
+      font-size: 15px;
+      line-height: 22.5px;
+    `}
   }
 `;

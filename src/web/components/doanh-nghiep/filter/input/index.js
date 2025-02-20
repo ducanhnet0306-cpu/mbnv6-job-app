@@ -1,4 +1,5 @@
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { device } from '@/styles/break-points';
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
@@ -49,13 +50,15 @@ const SuggestItem = styled.div`
     z-index: 2;
   }
 
-  &:hover {
-    background-color: #dcf4fd;
-  }
-
   strong {
     font-weight: 600;
   }
+
+  ${device.up.md`
+    &:hover {
+      background-color: #dcf4fd;
+    }
+  `}
 `;
 
 const SuffixIcon = styled.div`
@@ -74,7 +77,8 @@ const FilterInput = ({
   params,
   name,
   suffixIcon = '',
-  isShowTitle = true
+  isShowTitle = true,
+  fetchData
 }) => {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggest, setShowSuggest] = useState(false);
@@ -98,7 +102,7 @@ const FilterInput = ({
     if (!inputValue) return [];
 
     return suggestData.filter(suggest => {
-      const suggestLower = suggest.name?.toLowerCase();
+      const suggestLower = suggest.toLowerCase();
       return (
         suggestLower.startsWith(inputValue) ||
         (suggest.name === 'TPHCM' &&
@@ -132,10 +136,24 @@ const FilterInput = ({
     setShowSuggest(true);
   };
 
-  const onClickSuggest = item => {
-    onChange(name, item.name);
-    setSuggestions(getSuggestions(item.name));
+  const onClickSuggest = (item, name) => {
+    onChange(name, item);
+    setSuggestions(getSuggestions(item));
+    if (name === 'keyword') {
+      fetchData({ ...params, [name]: item });
+    }
     setShowSuggest(false);
+  };
+
+  const onSearch = () => {
+    fetchData(params);
+  };
+
+  const handleKeyDown = e => {
+    if (name === 'keyword' && e.key === 'Enter') {
+      setShowSuggest(false);
+      fetchData(params);
+    }
   };
 
   return (
@@ -147,10 +165,11 @@ const FilterInput = ({
         placeholder={placeholder}
         onChange={onChangeInput}
         onFocus={() => setShowSuggest(true)}
+        onKeyDown={handleKeyDown}
       />
 
       {suffixIcon && (
-        <SuffixIcon>
+        <SuffixIcon onClick={onSearch}>
           <img src={suffixIcon} alt="" width={32} height={32} />
         </SuffixIcon>
       )}
@@ -158,8 +177,11 @@ const FilterInput = ({
       {showSuggest && params[name] && suggestions.length > 0 && (
         <SuggestWrapper ref={ref}>
           {suggestions.map(item => (
-            <SuggestItem key={item.id} onClick={() => onClickSuggest(item)}>
-              {highlightText(item.name, params[name])}
+            <SuggestItem
+              key={item.id}
+              onClick={() => onClickSuggest(item, name)}
+            >
+              {highlightText(item, params[name])}
             </SuggestItem>
           ))}
         </SuggestWrapper>

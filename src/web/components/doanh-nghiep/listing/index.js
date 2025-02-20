@@ -50,7 +50,10 @@ const BusinessListing = ({
   return (
     <>
       {total > 0 && (
-        <BusinessSubtitle className="mobile-only" style={{ margin: 0 }}>
+        <BusinessSubtitle
+          className="mobile-only"
+          style={{ margin: '0 0 -12px 0' }}
+        >
           Hiển thị{' '}
           <b>
             1-{total > params.limit ? params.limit : total} trên {total} kết quả
@@ -68,8 +71,13 @@ const BusinessListing = ({
 
                 <BusinessInfo>
                   <BusinessName>
-                    <span className="name">{item.name.toUpperCase()}</span>
-                    {item.is_partner && (
+                    <span className="name">
+                      {item.is_partner && isMobile && (
+                        <span className="partner">Đối tác</span>
+                      )}{' '}
+                      {item.name.toUpperCase()}
+                    </span>
+                    {item.is_partner && !isMobile && (
                       <span className="partner">Đối tác</span>
                     )}
                   </BusinessName>

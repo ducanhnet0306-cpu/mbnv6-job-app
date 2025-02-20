@@ -10,6 +10,7 @@ import { orgServices } from '@/services';
 import BusinessListing from './listing';
 import { toast } from 'react-toastify';
 import SkeletonListing from './skeleton';
+import { useAppContext } from '@/context';
 
 const limit = 10;
 const defaultPage = 1;
@@ -30,6 +31,12 @@ const defaultValues = {
 const excludedFields = ['limit', 'offset', 'page'];
 
 const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [params, setParams] = useState(defaultValues);
   const [loading, setLoading] = useState(false);
   const [organizations, setOrganizations] = useState([]);
@@ -39,8 +46,18 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
   });
 
   //-----------------------Effects-----------------------
+  // Gọi API lấy danh sách doanh nghiệp khi component được render lần đầu ở mobile
   useEffect(() => {
-    fetchOrganizations(params);
+    if (isMobile) {
+      fetchOrganizations(params);
+    }
+  }, []);
+
+  // Gọi API lấy danh sách doanh nghiệp khi params thay đổi ở desktop
+  useEffect(() => {
+    if (!isMobile) {
+      fetchOrganizations(params);
+    }
   }, [
     params.partner_types.length,
     params.org_type_ids.length,
@@ -115,8 +132,8 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
         <BusinessSubtitle className="pc-only">
           Hiển thị{' '}
           <b>
-            1-{organizations.total > limit ? limit : organizations.total} trên{' '}
-            {organizations.total} kết quả
+            {organizations.total > limit ? `1-${limit}` : organizations.total}{' '}
+            trên {organizations.total} kết quả
           </b>{' '}
           liên quan
         </BusinessSubtitle>
@@ -130,6 +147,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
           citiesConfig={citiesConfig}
           disabled={disabled}
           defaultValues={defaultValues}
+          fetchData={fetchOrganizations}
         />
 
         {loading ? (
