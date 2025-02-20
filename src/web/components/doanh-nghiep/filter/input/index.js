@@ -49,6 +49,10 @@ const SuggestItem = styled.div`
     z-index: 2;
   }
 
+  &:hover {
+    background-color: #dcf4fd;
+  }
+
   strong {
     font-weight: 600;
   }
@@ -119,7 +123,6 @@ const FilterInput = ({
   };
 
   const onClickSuggest = item => {
-    console.log('item: ', item);
     onChange(name, item.name);
     setSuggestions(getSuggestions(item.name));
     setShowSuggest(false);

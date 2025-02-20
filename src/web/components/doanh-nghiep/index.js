@@ -1,10 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BusinessListingWrapper,
   BusinessSubtitle,
   BusinessTitle
 } from './style';
 import BusinessFilter from './filter';
+import { orgServices } from '@/services';
+import BusinessListing from './listing';
+import { toast } from 'react-toastify';
+import SkeletonListing from './skeleton';
+
+const limit = 10;
+const defaultPage = 1;
 
 const defaultValues = {
   keyword: '',
@@ -13,17 +20,62 @@ const defaultValues = {
   org_type_ids: [],
   org_size_ids: [],
   sort_type: 0,
-  limit: 10,
-  offset: 0
+  limit: limit,
+  offset: 0,
+  page: defaultPage
 };
 
 // Danh sách các trường cần bỏ qua khi kiểm tra sự thay đổi của defaultValues
-const excludedFields = ['limit', 'offset'];
+const excludedFields = ['limit', 'offset', 'page'];
 
 const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
   const [params, setParams] = useState(defaultValues);
   const [loading, setLoading] = useState(false);
   const [organizations, setOrganizations] = useState([]);
+  const [pagination, setPagination] = useState({
+    rowPerPage: limit,
+    totalRows: 0
+  });
+
+  //-----------------------Effects-----------------------
+  useEffect(() => {
+    fetchOrganizations(params);
+  }, [
+    params.partner_types.length,
+    params.org_type_ids.length,
+    params.org_size_ids.length,
+    params.sort_type
+  ]);
+
+  //-----------------------Functions-----------------------
+  // Function lấy danh sách doanh nghiệp
+  const fetchOrganizations = async params => {
+    setLoading(true);
+    const newParams = {
+      ...params,
+      offset: (params.page - 1) * limit,
+      limit: limit
+    };
+    // Gọi API lấy danh sách doanh nghiệp
+    const resp = await orgServices.getOrganizationList(newParams);
+
+    if (resp.success) {
+      setOrganizations(resp.data);
+      setPagination({ ...pagination, totalRows: resp.data.total });
+    } else {
+      toast.error(resp.error?.message);
+    }
+    setLoading(false);
+  };
+
+  const onPageChange = async newPage => {
+    await fetchOrganizations({
+      ...params,
+      page: newPage
+    });
+
+    window.scroll(0, 0);
+  };
 
   // Function kiểm tra giá trị hiện tại có khác với giá trị mặc định không
   const isDefaultValuesChanged = currentValues => {
@@ -53,13 +105,22 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
   };
 
   const disabled = !isDefaultValuesChanged(params);
+  const emptyData = !loading && organizations.total == 0;
 
   return (
     <>
       <BusinessTitle>Khám phá danh sách doanh nghiệp nổi bật</BusinessTitle>
-      <BusinessSubtitle className="pc-only">
-        Hiển thị <b>1-10 trên 30 kết quả</b> liên quan
-      </BusinessSubtitle>
+      {organizations.total > 0 && (
+        <BusinessSubtitle className="pc-only">
+          Hiển thị{' '}
+          <b>
+            1-{organizations.total > limit ? limit : organizations.total} trên{' '}
+            {organizations.total} kết quả
+          </b>{' '}
+          liên quan
+        </BusinessSubtitle>
+      )}
+
       <BusinessListingWrapper>
         <BusinessFilter
           params={params}
@@ -69,6 +130,19 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
           disabled={disabled}
           defaultValues={defaultValues}
         />
+
+        {loading ? (
+          <SkeletonListing />
+        ) : (
+          <BusinessListing
+            data={organizations.items}
+            total={organizations.total}
+            emptyData={emptyData}
+            onPageChange={onPageChange}
+            pagination={pagination}
+            params={params}
+          />
+        )}
       </BusinessListingWrapper>
     </>
   );
