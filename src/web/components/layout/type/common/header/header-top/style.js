@@ -105,7 +105,7 @@ export const Logo = ({ config }) => {
   };
 
   // Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
-  const normalizeUrl = url => (url.endsWith('/') ? url : `${url}/`);
+  const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
 
   return (
     <>
