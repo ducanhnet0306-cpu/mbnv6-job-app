@@ -132,6 +132,7 @@ const WrapperBottom = styled.div`
   justify-content: space-between;
   .edit-info {
     text-decoration: underline;
+    text-underline-offset: 2px;
     cursor: pointer;
     color: #084ab9;
     font-size: 12px;
