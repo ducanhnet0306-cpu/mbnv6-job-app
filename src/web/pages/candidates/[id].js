@@ -8,6 +8,7 @@ import {
   getCommonConfig,
   jobseekerServices
 } from '@/services';
+import { capitalizeWords } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -47,7 +48,9 @@ const Candidate = props => {
 
       const gender = getJobConfigValue('gender', detail.gender);
       setTitle(
-        `${formatName(detail.full_name)} - ${gender} - ${detail.birth_year}`
+        `${capitalizeWords(detail.full_name)} - ${gender} - ${
+          detail.birth_year
+        }`
       );
     }
   }, [detail]);
@@ -59,23 +62,6 @@ const Candidate = props => {
     } else {
       toast.error(resp.error.message);
     }
-  };
-
-  const formatName = name => {
-    if (!name) return '';
-
-    // Chuyển thành chữ thường và tách các từ
-    return (
-      name
-        .toLowerCase()
-        .split(' ')
-        // Lọc bỏ khoảng trắng thừa
-        .filter(word => word.length > 0)
-        // Viết hoa chữ cái đầu của mỗi từ
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        // Nối lại thành chuỗi
-        .join(' ')
-    );
   };
 
   return (
