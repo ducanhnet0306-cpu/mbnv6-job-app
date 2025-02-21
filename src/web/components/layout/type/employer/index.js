@@ -62,20 +62,26 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
     }
   };
 
+  const isListing = config?.desktop?.isListing && !authorized;
+
   return (
     <div>
       <LayoutWrapper config={config}>
         <Header config={config} menuConfig={menuConfig} />
         <LayoutContent>
           {config.desktop.sidebar && (
-            <SidebarWrapper>
-              <Sidebar
-                data={self}
-                menuConfig={menuConfig}
-                authorized={authorized}
-                account={account}
-              />
-            </SidebarWrapper>
+            <>
+              {isListing ? null : (
+                <SidebarWrapper>
+                  <Sidebar
+                    data={self}
+                    menuConfig={menuConfig}
+                    authorized={authorized}
+                    account={account}
+                  />
+                </SidebarWrapper>
+              )}
+            </>
           )}
 
           <MainContent config={config}>
