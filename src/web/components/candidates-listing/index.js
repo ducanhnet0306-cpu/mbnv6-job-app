@@ -21,15 +21,18 @@ import {
   CandidatesContentWrapper,
   ListingContent,
   ListingMain,
+  ListingTitle,
   OptionsBuyView,
   OptionsItem
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
-import { CandidateTotalView } from './listing/style';
+import { CandidateTotalView, ListingTitleWrapper } from './listing/style';
 import { AccountNavigator } from '../account/style';
 import { toast } from 'react-toastify';
+import { SEODATA } from '../dashboard/candidate-listing/seo-data';
+import { Breadcrumb } from '../common';
 
 const defaultValue = {
   changed_at: 0,
@@ -76,7 +79,15 @@ const CandidatesListing = props => {
     dispatch
   } = useAppContext();
 
-  const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
+  const {
+    jobFilterConfig,
+    citiesConfig,
+    filterConfig,
+    jobConfig,
+    seo,
+    filterValues,
+    menuConfig
+  } = props;
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
   const [params, setParams] = useState(defaultValue);
@@ -96,6 +107,9 @@ const CandidatesListing = props => {
   // Location hash for paging.
   const hashPath = getHash(router.asPath);
   const hashPage = Math.max(1, parseInt(hashPath.page || 1));
+
+  const [seoData, setSeoData] = useState(seo);
+  const [currentFilterValues, setCurrentFilterValues] = useState(filterValues);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -158,13 +172,13 @@ const CandidatesListing = props => {
   useEffect(() => {
     if (!isMobile) {
       const hash = queryString.parse(location.hash, { parseNumbers: true });
-      if (!hash.user_id) {
-        if (jobSeekers?.items?.length > 0) {
-          setSelectedUserId(jobSeekers.items[0].user_id);
-        } else if (jobSeekers?.similars?.length > 0) {
-          setSelectedUserId(jobSeekers.similars[0].user_id);
-        }
-      }
+      // if (!hash.user_id) {
+      //   if (jobSeekers?.items?.length > 0) {
+      //     setSelectedUserId(jobSeekers.items[0].user_id);
+      //   } else if (jobSeekers?.similars?.length > 0) {
+      //     setSelectedUserId(jobSeekers.similars[0].user_id);
+      //   }
+      // }
     }
   }, [jobSeekers, isMobile]);
 
@@ -186,25 +200,25 @@ const CandidatesListing = props => {
     }
     setLoading(false);
 
-    if (fetchWhenMount) {
-      router.replace(
-        {
-          pathname: Resources.pages.candidates,
-          hash: queryString.stringify(data)
-        },
-        null,
-        { shallow: true }
-      );
-    } else {
-      router.push(
-        {
-          pathname: Resources.pages.candidates,
-          hash: queryString.stringify(data)
-        },
-        null,
-        { shallow: true }
-      );
-    }
+    // if (fetchWhenMount) {
+    //   router.replace(
+    //     {
+    //       pathname: Resources.pages.candidates,
+    //       hash: queryString.stringify(data)
+    //     },
+    //     null,
+    //     { shallow: true }
+    //   );
+    // } else {
+    //   router.push(
+    //     {
+    //       pathname: Resources.pages.candidates,
+    //       hash: queryString.stringify(data)
+    //     },
+    //     null,
+    //     { shallow: true }
+    //   );
+    // }
   };
 
   const getJobServices = async () => {
@@ -383,18 +397,26 @@ const CandidatesListing = props => {
 
   return (
     <>
-      <Meta title="Hồ sơ ứng viên" />
+      <Meta {...seoData} />
 
       <SlickStyle />
 
-      <AccountNavigator
+      {/* <AccountNavigator
         title="Tìm kiếm ứng viên"
         btnLeft={true}
         btnRight={() => {}}
         onPrev={onBack}
-      />
+      /> */}
 
       <CandidatesContentWrapper>
+        <Breadcrumb
+          data={currentFilterValues.breadcrumbs}
+          layoutStyle={Constant.layout.style.common}
+        />
+
+        <ListingTitle>
+          <h1>{seoData?.title || ''}</h1>
+        </ListingTitle>
         <CandidatesContent>
           <CandidatesFilter
             jobFilterConfig={jobFilterConfig}
@@ -405,7 +427,7 @@ const CandidatesListing = props => {
             filterConfig={filterConfig}
           />
 
-          <CandidateTotalViewWrapper>
+          {/* <CandidateTotalViewWrapper>
             <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
             <OptionsBuyView>
               {displayServices.map(item => (
@@ -418,7 +440,7 @@ const CandidatesListing = props => {
                 </OptionsItem>
               ))}
             </OptionsBuyView>
-          </CandidateTotalViewWrapper>
+          </CandidateTotalViewWrapper> */}
 
           <ListingContent>
             <ListingMain>

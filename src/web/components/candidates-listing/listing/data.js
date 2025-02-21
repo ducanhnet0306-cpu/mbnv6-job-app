@@ -1,0 +1,2 @@
+export const SKILL_DATA =
+  'Có bằng lái B2 được 3 năm. Tốt nghiệp 12/12. Từng làm trong lĩnh vực setup sự kiện event 5 năm. Muốn ứng tuyển vào vị trí lái xe hoặc lơ xe. Lorem isum Lorem isum Lorem isum Lorem isum Lorem isum Lorem isum Lore, Có bằng lái B2 được 3 năm. Tốt nghiệp 12/12. Từng làm trong lĩnh vực setup sự kiện event 5 năm. Muốn ứng tuyển vào vị trí lái xe hoặc lơ xe. Lorem isum Lorem isum Lorem isum Lorem isum Lorem isum Lorem isum Lore';

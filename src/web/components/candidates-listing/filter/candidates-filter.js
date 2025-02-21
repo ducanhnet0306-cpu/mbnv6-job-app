@@ -131,7 +131,6 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        icon="/icons/location-icon-fill-grey.svg"
         count={Array.isArray(params.district_id) && params.district_id.length}
       />
     );
@@ -237,9 +236,9 @@ const CandidatesFilter = props => {
   return (
     <>
       <CandidatesFilterContainer>
-        <FilterTitleWrapper>
+        {/* <FilterTitleWrapper>
           <span className="title">Tìm kiếm ứng viên phù hợp</span>
-        </FilterTitleWrapper>
+        </FilterTitleWrapper> */}
 
         <FilterWrapper isGap={selectedFilter.length > 0}>
           <FilterLeft>

@@ -252,8 +252,8 @@ export const getCandidateStatus = (is_ready, showAll = false) => {
   if (is_ready === true)
     return {
       id: 1,
-      name: 'Sẵn sàng đi làm ngay',
-      color: '#23A95D',
+      name: 'Đi làm ngay',
+      color: '#187741',
       icon: '/icons/candidate-status-already.svg'
     };
 
