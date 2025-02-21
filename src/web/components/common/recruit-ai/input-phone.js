@@ -72,7 +72,6 @@ const Verified = styled.span`
 `;
 
 const AboutPhoneNumber = styled.div`
-  background-color: #f4f3f6;
   border-radius: 4px;
   padding: 8px 16px;
   p {
