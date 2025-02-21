@@ -19,14 +19,17 @@ const StyledFontFilter = css`
 export const CandidatesFilterContainer = styled.div`
   background-color: var(--state-white);
 
-  border-radius: 4px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   overflow: hidden;
+  padding: 24px 20px 0px;
 
   ${device.down.lg`
-    padding: 8px;
+
+    padding: 16px 12px;
   `};
 `;
 

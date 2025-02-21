@@ -7,10 +7,7 @@ export const FilterWrapper = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
-
-  ${device.up.lg`
-    gap: 16px;
-  `}
+  gap: 12px;
 
   ${props =>
     props.isGap

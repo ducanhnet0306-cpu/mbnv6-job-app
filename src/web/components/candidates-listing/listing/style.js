@@ -8,10 +8,20 @@ import {
   numberWithDots,
   toVnDate
 } from '@/utils/common';
-import styled from 'styled-components';
-import { SKILL_DATA } from './data';
+import styled, { css } from 'styled-components';
 
-const notExperience = 601;
+export const notExperience = 601;
+
+const StyledFontSize = css`
+  font-size: 14px;
+  line-height: 21px;
+  color: #64646d;
+  font-weight: 400;
+  ${device.down.lg`
+    font-size: 13px;
+    line-height: 20px;
+  `}
+`;
 
 export const ListingTitleWrapper = styled.div`
   margin-bottom: 16px;
@@ -85,7 +95,13 @@ export const CandidateListWrapper = styled.div`
     gap: 8px;
     width: 100%;
   `}
+
   width: 100%;
+  ${props =>
+    props?.isOpenDetail &&
+    `
+    flex-basis: 361px;
+`}
 `;
 
 const TotalView = styled.div`
@@ -146,8 +162,8 @@ export const CandidateList = styled.div`
   ${device.down.lg`
     padding: 0;
     flex-direction: column;
-    gap: 0;
-    margin: 0px 12px 16px 12px;
+    gap: 12px;
+
   `}
 `;
 
@@ -162,23 +178,18 @@ const CandidateCardWrapper = styled.div`
   position: relative;
   cursor: pointer;
 
-  ${device.up.lg`
-    &.active {
-      border: solid 1px var(--default);
-      border-left-width: 2px;
-    }
-  `}
-
   &:hover {
     box-shadow: 1px 6px 6px 0px rgba(0, 0, 1, 0.1);
+    ${device.up.lg`
+    .quick-view {
+      opacity: 1;
+    }
+  `}
   }
 
-  ${device.down.lg`
-  flex-direction: column;
-    padding: 8px;
-    width: 100%;
-    margin: 16px 0 0 0;
-  `}
+  .quick-view {
+    opacity: 0;
+  }
 `;
 
 export const Cover = styled.div`
@@ -198,6 +209,7 @@ export const Cover = styled.div`
   ${device.down.lg`
     width: 80px;
     height: 80px;
+    position: absolute;
     img {
       border-radius: 4px;
       
@@ -213,7 +225,7 @@ const Content = styled.div`
   overflow: hidden;
 
   ${device.down.lg`
-    gap: 4px;
+   grid-row-start: 1;
   `}
 `;
 
@@ -254,8 +266,8 @@ const CandidateNameWrapper = styled.div`
 
   @media (max-width: ${size.lg}px) {
     span.full-name {
-      font-size: 14px;
-      line-height: 21px;
+      font-size: 15px;
+      line-height: 23px;
 
       &::after {
         inset: 0;
@@ -272,9 +284,8 @@ const FavoriteIconWrapper = styled.div`
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
   gap: 12px;
-
-  ${device.down.md`
-    flex-direction: column;
+  ${device.down.lg`
+     flex-direction: row;
   `}
 `;
 
@@ -284,17 +295,24 @@ const Item = styled.div`
   gap: 4px;
 
   span {
-    font-size: 14px;
-    line-height: 18px;
-    color: #64646d;
-    line-height: 21px;
+    ${StyledFontSize}
   }
+
+  ${device.down.lg`
+    max-width: 56%;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+  `}
 `;
 
 const JobName = styled.div`
   display: flex;
   gap: 4px;
-  align-items: center;
+
   .icon {
     min-width: 16px;
     height: 16px;
@@ -302,30 +320,34 @@ const JobName = styled.div`
   }
 
   .title {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #64646d;
-
     overflow: hidden;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    ${StyledFontSize}
   }
-
-  ${device.down.lg`
-    .title {
-      font-size: 12px;
-      line-height: 18px;
-    }
-  `}
 `;
 
 const DesktopWrapper = styled.div`
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 140px auto;
   gap: 24px;
-  flex: 1;
+
+  ${device.down.lg`
+      gap: 8px;
+      grid-template-columns: 100%;
+  `}
+
+  .top {
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    ${device.down.lg`
+       padding-left: 88px;
+   `}
+  }
 `;
 
 const GoodCandidateBadge = styled.div`
@@ -337,9 +359,7 @@ const GoodCandidateBadge = styled.div`
   left: 7px;
   border-radius: 8px;
   background: #5e89d1;
-
   bottom: 4px;
-
   span {
     font-size: 12px;
     line-height: 18px;
@@ -351,7 +371,6 @@ const GoodCandidateBadge = styled.div`
   }
 
   ${device.down.lg`
-    gap: 2px;
     padding: 1px 5px;
     left: 6px;
   `}
@@ -371,18 +390,12 @@ const JobStatus = styled.div`
   }
 
   .name {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-
+    ${StyledFontSize}
     color: ${props => props.color};
   }
 
   ${device.down.lg`
     height: 22px;
-    .name {
-      line-height: 18px;
-    }
   `}
 `;
 
@@ -412,16 +425,20 @@ const JobExperienceContent = styled.div`
   display: flex;
   flex-direction: row;
   gap: 24px;
+
+  ${device.down.lg`
+     flex-direction: column;
+     gap: 8px;
+  `}
 `;
 
 const SkillContent = styled.div`
   background-color: #f4f3f6;
   border-radius: 8px;
   padding: 8px;
+  margin-top: 4px;
   span {
-    font-size: 14px;
-    line-height: 21px;
-    color: #64646d;
+    ${StyledFontSize}
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -431,12 +448,45 @@ const SkillContent = styled.div`
   }
 `;
 
-export const UpdatedAndLocation = ({
-  updated,
-  citiesConfig,
-  locations,
-  isMobile
-}) => (
+const QuickViewWrapper = styled.div`
+  opacity: 1;
+  margin-left: auto;
+  transition: opacity 0.2s ease-in;
+  position: absolute;
+  right: 16px;
+  bottom: 42%;
+  z-index: 2;
+
+  ${device.down.lg`
+     display: none;
+ `}
+
+  > button {
+    height: 34px;
+    width: 133px;
+    border-radius: 8px;
+    border: solid 1px #084ab9;
+    color: #084ab9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+
+    span {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 23px;
+    }
+    &:hover {
+      span {
+        text-decoration: underline;
+        text-decoration-style: solid;
+      }
+    }
+  }
+`;
+export const UpdatedAndLocation = ({ updated, citiesConfig, locations }) => (
   <LocationAndUpdatedWrapper>
     <Item>
       <span>Khu vực: </span>
@@ -471,13 +521,8 @@ export const CandidateItem = ({
 
   const bgColor = getCoverBackgroundColor(item.user_id);
 
-  item.skills = SKILL_DATA;
-
   return (
-    <CandidateCardWrapper
-      className={selected ? 'active' : ''}
-      isOpenDetail={isOpenDetail}
-    >
+    <CandidateCardWrapper className={selected ? 'active' : ''}>
       <DesktopWrapper>
         <Cover>
           {item.avatar ? (
@@ -490,56 +535,58 @@ export const CandidateItem = ({
         </Cover>
 
         <Content>
-          <CandidateNameWrapper>
-            <span className="full-name" onClick={() => openDetail(item)}>
-              {item.full_name}{' '}
-              {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
-            </span>
-
-            <FavoriteIconWrapper>
-              <FavoriteCandidateIcon id={item.user_id} />
-            </FavoriteIconWrapper>
-          </CandidateNameWrapper>
-
-          <JobStatusContent>
-            {item.is_satisfied && (
-              <GoodCandidateBadge>
-                <img
-                  src="/icons/good-candidate.svg"
-                  width={16}
-                  height={16}
-                  alt=""
-                />
-                <span>Hồ sơ tốt</span>
-              </GoodCandidateBadge>
-            )}
-
-            {item.is_ready && (
-              <JobStatus
-                icon={candidateStatus.icon}
-                color={candidateStatus.color}
-              >
-                <span className="icon" />
-                <span className="name">{candidateStatus.name}</span>
-              </JobStatus>
-            )}
-          </JobStatusContent>
-
-          <JobExperienceContent>
-            <JobName icon="/icons/20/job-type-gray.svg">
-              <span className="icon" />
-              <span className="title">{jobsName}</span>
-            </JobName>
-
-            <JobName icon="/icons/20/clock-fill-gray.svg">
-              <span className="icon" />
-              <span className="title">
-                {item.experience !== notExperience
-                  ? `${getExperiences(item.experience)} kinh nghiệm`
-                  : getExperiences(item.experience)}
+          <div className="top">
+            <CandidateNameWrapper>
+              <span className="full-name" onClick={() => openDetail(item)}>
+                {item.full_name}
+                {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
               </span>
-            </JobName>
-          </JobExperienceContent>
+
+              <FavoriteIconWrapper>
+                <FavoriteCandidateIcon id={item.user_id} />
+              </FavoriteIconWrapper>
+            </CandidateNameWrapper>
+
+            <JobStatusContent>
+              {item.is_satisfied && (
+                <GoodCandidateBadge>
+                  <img
+                    src="/icons/good-candidate.svg"
+                    width={16}
+                    height={16}
+                    alt=""
+                  />
+                  <span>Hồ sơ tốt</span>
+                </GoodCandidateBadge>
+              )}
+
+              {item.is_ready && (
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
+              )}
+            </JobStatusContent>
+
+            <JobExperienceContent>
+              <JobName icon="/icons/20/job-type-gray.svg">
+                <span className="icon" />
+                <span className="title">{jobsName}</span>
+              </JobName>
+
+              <JobName icon="/icons/20/clock-fill-gray.svg">
+                <span className="icon" />
+                <span className="title">
+                  {item.experience !== notExperience
+                    ? `${getExperiences(item.experience)} kinh nghiệm`
+                    : getExperiences(item.experience)}
+                </span>
+              </JobName>
+            </JobExperienceContent>
+          </div>
 
           <UpdatedAndLocation
             updated={item.changed_at}
@@ -547,12 +594,29 @@ export const CandidateItem = ({
             locations={item.locations}
             isMobile={isMobile}
           />
-
-          <SkillContent>
-            <span>{item.skills}</span>
-          </SkillContent>
+          {item?.skills && (
+            <SkillContent>
+              <span>{item.skills}</span>
+            </SkillContent>
+          )}
         </Content>
       </DesktopWrapper>
+      {!isOpenDetail && (
+        <QuickViewWrapper
+          className="quick-view"
+          onClick={() => openDetail(item)}
+        >
+          <button>
+            <span>Xem nhanh</span>
+            <img
+              alt="quick view"
+              src="/icons/quick-view.svg"
+              width={20}
+              height={20}
+            />
+          </button>
+        </QuickViewWrapper>
+      )}
     </CandidateCardWrapper>
   );
 };

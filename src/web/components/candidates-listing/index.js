@@ -16,22 +16,18 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import {
-  CandidateTotalViewWrapper,
   CandidatesContent,
   CandidatesContentWrapper,
+  ContentSEO,
   ListingContent,
   ListingMain,
   ListingTitle,
-  OptionsBuyView,
-  OptionsItem
+  TopWrapper
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
-import { CandidateTotalView, ListingTitleWrapper } from './listing/style';
-import { AccountNavigator } from '../account/style';
 import { toast } from 'react-toastify';
-import { SEODATA } from '../dashboard/candidate-listing/seo-data';
 import { Breadcrumb } from '../common';
 
 const defaultValue = {
@@ -409,15 +405,18 @@ const CandidatesListing = props => {
       /> */}
 
       <CandidatesContentWrapper>
-        <Breadcrumb
-          data={currentFilterValues.breadcrumbs}
-          layoutStyle={Constant.layout.style.common}
-        />
+        <TopWrapper>
+          <ContentSEO>
+            <Breadcrumb
+              data={currentFilterValues.breadcrumbs}
+              layoutStyle={Constant.layout.style.common}
+            />
 
-        <ListingTitle>
-          <h1>{seoData?.title || ''}</h1>
-        </ListingTitle>
-        <CandidatesContent>
+            <ListingTitle>
+              <h1>{seoData?.title || ''}</h1>
+            </ListingTitle>
+          </ContentSEO>
+
           <CandidatesFilter
             jobFilterConfig={jobFilterConfig}
             jobConfig={jobConfig}
@@ -426,22 +425,9 @@ const CandidatesListing = props => {
             citiesConfig={citiesConfig}
             filterConfig={filterConfig}
           />
+        </TopWrapper>
 
-          {/* <CandidateTotalViewWrapper>
-            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
-            <OptionsBuyView>
-              {displayServices.map(item => (
-                <OptionsItem
-                  key={item.id}
-                  onClick={() => onBuyViewOption(item)}
-                >
-                  <span className="content-view">{`+${item.quantity_from} lượt xem`}</span>
-                  <span className="badge-discount">{`-${item.discount}%`}</span>
-                </OptionsItem>
-              ))}
-            </OptionsBuyView>
-          </CandidateTotalViewWrapper> */}
-
+        <CandidatesContent>
           <ListingContent>
             <ListingMain>
               <CandidateListing

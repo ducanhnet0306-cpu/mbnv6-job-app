@@ -17,6 +17,7 @@ import { useAppContext } from '@/context';
 import SidebarDetail from '../sidebar-detail';
 import CandidateNote from '../note';
 import CandidatesSkeleton from '../skeleton';
+import { CardSizeDetail } from './card-size-detail';
 
 const CandidateListing = ({
   authorized,
@@ -79,21 +80,37 @@ const CandidateListing = ({
 
       <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         <StyledCandidateListing>
-          <CandidateListWrapper>
+          <CandidateListWrapper isOpenDetail={isOpenDetail}>
             {!isEmpty && (
               <>
                 <CandidateList>
-                  {items?.map(item => (
-                    <CandidateItem
-                      key={item.user_id}
-                      item={item}
-                      citiesConfig={citiesConfig}
-                      jobConfig={jobFilterConfig}
-                      openDetail={onToggleOpenDetail}
-                      selected={item.user_id === selectedUserId}
-                      isMobile={isMobile}
-                    />
-                  ))}
+                  {items?.map(item => {
+                    return (
+                      <>
+                        {isOpenDetail ? (
+                          <CardSizeDetail
+                            key={item.user_id}
+                            item={item}
+                            citiesConfig={citiesConfig}
+                            jobConfig={jobFilterConfig}
+                            openDetail={onToggleOpenDetail}
+                            selected={item.user_id === selectedUserId}
+                            isMobile={isMobile}
+                          />
+                        ) : (
+                          <CandidateItem
+                            key={item.user_id}
+                            item={item}
+                            citiesConfig={citiesConfig}
+                            jobConfig={jobFilterConfig}
+                            openDetail={onToggleOpenDetail}
+                            selected={item.user_id === selectedUserId}
+                            isMobile={isMobile}
+                          />
+                        )}
+                      </>
+                    );
+                  })}
                 </CandidateList>
 
                 {nextTotal > 0 && (

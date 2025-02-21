@@ -19,18 +19,25 @@ export const ListingMain = styled.div`
 export const CandidatesContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
+
   ${device.down.lg`
     width: 100%;
+
   `}
 `;
 
 export const CandidatesContent = styled.div`
   display: flex;
   flex-direction: column;
-  border-radius: 8px;
+
   background: #fff;
   padding: 24px 20px;
   gap: 16px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  ${device.down.lg`
+     padding: 16px 16px 24px 16px ;
+  `}
 `;
 
 const SortWrapper = styled.div`
@@ -111,67 +118,11 @@ export const SortFilterCandidate = ({ flexDirection, params, setParams }) => {
   );
 };
 
-export const CandidateTotalViewWrapper = styled.div`
-  display: flex;
-  padding: 16px 24px;
-  background-color: var(--state-white);
-  border-radius: 4px;
-  gap: 16px;
-
-  ${device.down.md`
-    flex-direction: column;
-    padding: 16px 8px;
-  `}
-`;
-
-export const OptionsBuyView = styled.div`
-  display: flex;
-  gap: 16px;
-
-  ${device.down.md`
-    gap: 4px;
-  `}
-`;
-
-export const OptionsItem = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 6px;
-  background-color: #dcf4fd;
-  padding: 3px;
-  cursor: pointer;
-
-  .content-view {
-    font-family: Arial;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
-    color: #084ab9;
-    white-space: nowrap;
-
-    ${device.down.md`
-      font-size: 10px;
-      font-weight: 400;
-    `}
-  }
-
-  .badge-discount {
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 15px;
-    color: #ffffff;
-
-    background-color: #bf1d28;
-    border-radius: 8px;
-    padding: 0.5px 3px;
-  }
-`;
-
 export const ListingTitle = styled.div`
   margin-bottom: 25px;
   ${device.down.lg`
     padding: 0 8px;
+     margin-bottom: 16px;
   `}
 
   h1 {
@@ -195,4 +146,24 @@ export const ListingTitle = styled.div`
       white-space: unset;
     `}
   }
+`;
+
+export const ContentSEO = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+export const TopWrapper = styled.div`
+  display: grid;
+  grid-template-columns: 100%;
+
+  ${device.down.lg`
+      grid-template-columns: 100%;
+      grid-template-rows: auto;
+        & > :first-child {
+        order: 2;
+        }
+        & > :last-child {
+        order: 1;
+        }
+  `}
 `;
