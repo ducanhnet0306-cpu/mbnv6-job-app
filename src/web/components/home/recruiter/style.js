@@ -67,9 +67,8 @@ const RecruiterItemWrapper = styled.div`
   border: 1px solid #ecedef;
   border-radius: 8px;
   position: relative;
-  padding: 16px;
+  padding: 12px 12px 8px 12px;
   width: 362px;
-  height: 134px;
 
   ${device.down.md`
     width: 100%;
@@ -207,7 +206,7 @@ export const RecruiterItem = item => {
         <RecruiterNameWrapper>
           <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
           <RecruiterName>{capitalizeWords(item.name)}</RecruiterName>
-          <span className="field">Bán lẻ - Hàng tiêu dùng - FMCG</span>
+          <span className="field">{item.industries}</span>
         </RecruiterNameWrapper>
       </RecruiterItemName>
 
