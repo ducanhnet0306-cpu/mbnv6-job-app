@@ -653,7 +653,7 @@ const RightColumnWrapper = styled.div`
   width: calc(100% - 314px - 24px);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
   border-radius: 8px;
   border: solid 1px var(--gray30);
   background-color: #fff;
@@ -662,7 +662,7 @@ const RightColumnWrapper = styled.div`
   ${device.down.lg`
     width: 100%;
     margin-bottom: 85px;
-    gap: 24px;
+    gap: 12px;
     padding: 0;
     border: none;
   `}
@@ -674,10 +674,10 @@ const RightColumnContentWrapper = styled.div`
   gap: 8px;
 
   h3.title {
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
-    line-height: 23px;
-    color: #000;
+    line-height: 27px;
+    color: #000000;
   }
 `;
 
@@ -695,10 +695,6 @@ const Divider = styled.div`
   width: 100%;
   height: 1px;
   background-color: #ecedef;
-
-  ${device.down.lg`
-    display: none;
-  `}
 `;
 
 const Gender = styled.div`
@@ -707,7 +703,7 @@ const Gender = styled.div`
   column-gap: 24px;
 
   .item {
-    width: calc(50% - 24px);
+    width: calc(20% - 24px);
   }
 
   ${device.down.lg`
@@ -721,15 +717,14 @@ const Gender = styled.div`
 `;
 
 const TextDisplayWrapper = styled.div`
-  min-height: 45px;
+  min-height: 10px;
 
   .label {
     margin-bottom: 4px;
-
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    color: #212325;
   }
 
   .value {
@@ -738,9 +733,17 @@ const TextDisplayWrapper = styled.div`
     line-height: 21px;
   }
 
-  ${device.down.lg`
-    border-bottom: solid 1px #ECEDEF;
-  `}
+  .ul-value {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-top: 4px;
+  }
+
+  .ul-value li {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
 `;
 
 const TagDisplayWrapper = styled.div`
@@ -749,10 +752,10 @@ const TagDisplayWrapper = styled.div`
   .label {
     margin-bottom: 4px;
 
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #808089;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    color: #212325;
   }
 
   .value {
@@ -766,10 +769,62 @@ const TagDisplayWrapper = styled.div`
   }
 `;
 
-const TagItem = styled.div`
-  padding: 2px 8px;
-  border-radius: 4px;
-  background-color: #dcf4fd;
+export const TagItem = styled.span`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #000000;
+
+  &:not(:last-child)::after {
+    content: '/';
+    margin-left: 5px;
+  }
+`;
+
+const ValueContainer = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+`;
+
+const TimelineContainer = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 0 16px 0 0;
+  width: 555px;
+  min-height: 150px;
+  flex: none;
+  order: 4;
+  align-self: stretch;
+  flex-grow: 0;
+`;
+
+const TimelineWrapper = styled.div`
+  position: relative;
+  width: 5px; /* Width to accommodate the dot */
+  height: 100%;
+  min-height: inherit;
+`;
+
+const TimelineDot = styled.div`
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background-color: #e5e7eb;
+  border-radius: 50%;
+`;
+
+const TimelineLine = styled.div`
+  position: absolute;
+  top: 10px; /* Start after the dot */
+  left: 4px; /* Center the line with the dot */
+  width: 1px;
+  height: calc(100% - 30px);
+  background-color: #e5e7eb;
+  min-height: 142px; /* 150px - 8px (dot height) */
 `;
 
 const TextDisplay = ({ label, value }) => (
@@ -779,21 +834,43 @@ const TextDisplay = ({ label, value }) => (
   </TextDisplayWrapper>
 );
 
+const TaskDisplay = ({ label, value }) => (
+  <TextDisplayWrapper>
+    <span className="label">{label} </span>
+    <span className="value">{value}</span>
+  </TextDisplayWrapper>
+);
+
+const MainTaskDisplay = ({ label, value }) => (
+  <TextDisplayWrapper>
+    <div className="label">{label}</div>
+    <ul className="ul-value">
+      {Array.isArray(value) ? (
+        value.map((item, index) => (
+          <li key={index} className="font-normal">
+            {item}
+          </li>
+        ))
+      ) : (
+        <li className="font-normal">{value}</li>
+      )}
+    </ul>
+  </TextDisplayWrapper>
+);
+
 const TagDisplay = ({ label, values }) => (
   <TagDisplayWrapper>
     <div className="label">{label}</div>
-    <div className="value">
-      {values?.map(v => (
-        <Fragment key={v}>{v && <TagItem>{v}</TagItem>}</Fragment>
-      ))}
-    </div>
+    <ValueContainer>
+      {values?.map(v => v && <TagItem key={v}>{v}</TagItem>)}
+    </ValueContainer>
   </TagDisplayWrapper>
 );
 
 export const CompanyName = styled.div`
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 20px;
+  line-height: 22.5px;
 `;
 
 export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
@@ -839,7 +916,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
       <RightColumnContentWrapper>
         <h3 className="title">Thông tin cá nhân</h3>
 
-        <Divider />
+        {/* <Divider /> */}
 
         <RightColumnContent>
           <Gender>
@@ -868,9 +945,8 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
       {showBenefit && (
         <RightColumnContentWrapper>
-          <h3 className="title">Mong muốn về công việc của tôi</h3>
-
           <Divider />
+          <h3 className="title">Mong muốn về công việc của tôi</h3>
 
           <RightColumnContent>
             {constract_type && (
@@ -887,7 +963,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
             {benefits.length > 0 && (
               <TextDisplay
                 label="Quyền lợi mong muốn"
-                value={benefits.join(', ')}
+                value={benefits.join(' / ')}
               />
             )}
           </RightColumnContent>
@@ -896,9 +972,9 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
 
       {showExperience && (
         <RightColumnContentWrapper>
-          <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
-
           <Divider />
+
+          <h3 className="title">Kinh nghiệm làm việc</h3>
 
           <RightColumnContent>
             {experience && (
@@ -906,7 +982,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
             )}
 
             {detail.skills && (
-              <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+              <TextDisplay label="Giới thiệu bản thân" value={detail.skills} />
             )}
 
             {detail.has_experience && (
@@ -914,38 +990,43 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
                 {detail.experiences &&
                   detail.experiences.map((item, index) => (
                     <Fragment key={index}>
-                      {item.company_name && (
-                        <CompanyName>
-                          {index + 1}. {item.company_name}
-                        </CompanyName>
-                      )}
-
-                      {(item.start_date || item.end_date) && (
-                        <TextDisplay
-                          label="Thời gian làm việc"
-                          value={`${formatDate(
-                            item.start_date,
-                            'MM/yyyy'
-                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
-                        />
-                      )}
-
-                      {item.position && (
-                        <TextDisplay
-                          label="Chức vụ"
-                          value={getJobConfigValue(
-                            'jobseeker_position',
-                            item.position
+                      <TimelineContainer key={index}>
+                        <TimelineWrapper>
+                          <TimelineDot />
+                          <TimelineLine />
+                        </TimelineWrapper>
+                        <div className="flex flex-col gap-2">
+                          {item.company_name && (
+                            <CompanyName>{item.company_name}</CompanyName>
                           )}
-                        />
-                      )}
 
-                      {item.description && (
-                        <TextDisplay
-                          label="Công việc phụ trách chính"
-                          value={item.description}
-                        />
-                      )}
+                          {(item.start_date || item.end_date) && (
+                            <TextDisplay
+                              value={`${formatDate(
+                                item.start_date,
+                                'yyyy'
+                              )} - ${formatDate(item.end_date, 'yyyy')}`}
+                            />
+                          )}
+
+                          {item.position && (
+                            <TaskDisplay
+                              label="Chức vụ:"
+                              value={getJobConfigValue(
+                                'jobseeker_position',
+                                item.position
+                              )}
+                            />
+                          )}
+
+                          {item.description && (
+                            <MainTaskDisplay
+                              label="Công việc chính:"
+                              value={item.description}
+                            />
+                          )}
+                        </div>
+                      </TimelineContainer>
                     </Fragment>
                   ))}
               </>
