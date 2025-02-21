@@ -916,8 +916,6 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
       <RightColumnContentWrapper>
         <h3 className="title">Thông tin cá nhân</h3>
 
-        {/* <Divider /> */}
-
         <RightColumnContent>
           <Gender>
             {gender && (
