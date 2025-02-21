@@ -168,10 +168,10 @@ const PostDetail = ({
     if (!detail.is_anonymous && detail.user_id > 0) {
       const res = await classifiedServices.getProfile({ id: detail.user_id });
       if (res.success && res.data.post_hidden_microsite === false) {
+        res.data.full_name = contact.full_name;
         setUserInfo({
           ...contact,
-          ...res.response,
-          full_name: contact.full_name
+          ...res.data
         });
         return;
       }
