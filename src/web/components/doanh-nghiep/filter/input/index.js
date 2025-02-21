@@ -166,6 +166,7 @@ const FilterInput = ({
         onChange={onChangeInput}
         onFocus={() => setShowSuggest(true)}
         onKeyDown={handleKeyDown}
+        isHaveIcon={suffixIcon}
       />
 
       {suffixIcon && (
@@ -199,7 +200,7 @@ const Input = styled.input.attrs(props => ({
   width: 100%;
   height: 40px;
   outline: none;
-  padding: 0 40px 0 16px;
+  padding: ${props => (props.isHaveIcon ? '0 40px 0 16px' : '0 16px')};
   border: 1px solid #dadcdf;
   border-radius: 4px;
   font-size: 14px;
