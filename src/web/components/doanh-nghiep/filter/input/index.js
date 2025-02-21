@@ -1,3 +1,4 @@
+import { useAppContext } from '@/context';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { device } from '@/styles/break-points';
 import React, { useEffect, useRef, useState } from 'react';
@@ -83,6 +84,12 @@ const FilterInput = ({
   suffixIcon = '',
   fetchData
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggest, setShowSuggest] = useState(false);
 
@@ -139,10 +146,19 @@ const FilterInput = ({
     setShowSuggest(true);
   };
 
+  // Xử lý khi click vào gợi ý
+  // Nếu là Tỉnh thành và là mobile thì chỉ set giá trị
+  // Còn tất cả trường hợp còn lại thì set giá trị và fetch dữ liệu
   const onClickSuggest = (item, name) => {
-    onChange(name, item);
-    setSuggestions(getSuggestions(item));
-    fetchData({ ...params, [name]: item });
+    if (name === 'location' && isMobile) {
+      onChange(name, item);
+      setSuggestions(getSuggestions(item));
+    } else {
+      onChange(name, item);
+      setSuggestions(getSuggestions(item));
+      fetchData({ ...params, [name]: item });
+    }
+
     setShowSuggest(false);
   };
 
@@ -150,10 +166,17 @@ const FilterInput = ({
     fetchData(params);
   };
 
+  // Xử lý khi nhấn Enter
+  // Nếu là Tỉnh thành và là mobile thì chỉ ẩn gợi ý
+  // Còn tất cả trường hợp còn lại thì fetch dữ liệu và ẩn gợi ý
   const handleKeyDown = e => {
     if (e.key === 'Enter') {
-      setShowSuggest(false);
-      fetchData(params);
+      if (name === 'location' && isMobile) {
+        setShowSuggest(false);
+      } else {
+        fetchData(params);
+        setShowSuggest(false);
+      }
     }
   };
 
