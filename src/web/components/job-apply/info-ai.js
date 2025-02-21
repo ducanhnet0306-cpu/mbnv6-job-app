@@ -81,7 +81,7 @@ const JobApplyInfoAI = props => {
 
   const [dataAI, setDataAI] = useState('');
   const [verified, setVerified] = useState(false);
-  const [step, setStep] = useState(!!jobseeker ? STEP.INFO : STEP.AUTH);
+  const [step, setStep] = useState(STEP.AUTH);
   const [disabledItem, setDisabledItem] = useState({
     names: [],
     disable: false
