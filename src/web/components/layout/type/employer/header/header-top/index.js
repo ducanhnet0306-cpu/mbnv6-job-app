@@ -4,6 +4,8 @@ import { useRouter } from 'next/router';
 import { EmployerLogo } from '@/components/common/logo';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
+import HamburgerMenu from '../../../common/header/header-top/hamburger-menu';
+import { useState } from 'react';
 
 const HeaderTop = ({ config, menuConfig }) => {
   const {
@@ -12,6 +14,8 @@ const HeaderTop = ({ config, menuConfig }) => {
     }
   } = useAppContext();
   const router = useRouter();
+
+  const [showMenu, setShowMenu] = useState(false);
 
   const onBack = () => {
     if (history.length === 1) {
@@ -44,6 +48,11 @@ const HeaderTop = ({ config, menuConfig }) => {
 
       <span />
 
+      <HamburgerMenu
+        config={config}
+        menuConfig={menuConfig}
+        setShowMenu={() => {}}
+      />
       <HeadNavBlock menuConfig={menuConfig} config={config} />
     </HeaderTopWrapper>
   );

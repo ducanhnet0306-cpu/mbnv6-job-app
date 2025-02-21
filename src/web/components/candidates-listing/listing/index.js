@@ -18,6 +18,7 @@ import SidebarDetail from '../sidebar-detail';
 import CandidateNote from '../note';
 import CandidatesSkeleton from '../skeleton';
 import { CardSizeDetail } from './card-size-detail';
+import { useEffect } from 'react';
 
 const CandidateListing = ({
   authorized,
@@ -58,6 +59,14 @@ const CandidateListing = ({
 
   const nextTotal = total - items?.length;
   const isEmpty = !items || items.length === 0;
+
+  useEffect(() => {
+    console.log('items >>', items);
+  }, [items]);
+
+  useEffect(() => {
+    console.log('total >>>', total);
+  }, [items]);
 
   if (loading) {
     return (
@@ -112,13 +121,13 @@ const CandidateListing = ({
                     );
                   })}
                 </CandidateList>
-
+                {/* 
                 {nextTotal > 0 && (
                   <ViewMoreButton onClick={onViewMore}>
                     {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
                     <img src="/icons/arrow-right-green.svg" alt="" />
                   </ViewMoreButton>
-                )}
+                )} */}
               </>
             )}
 

@@ -38,6 +38,11 @@ export const CandidatesContent = styled.div`
   ${device.down.lg`
      padding: 16px 16px 24px 16px ;
   `}
+
+  .pagination-wrapper {
+    display: flex;
+    justify-content: center;
+  }
 `;
 
 const SortWrapper = styled.div`

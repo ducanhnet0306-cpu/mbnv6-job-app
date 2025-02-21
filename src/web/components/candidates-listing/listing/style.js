@@ -101,7 +101,7 @@ export const CandidateListWrapper = styled.div`
     props?.isOpenDetail &&
     `
     flex-basis: 361px;
-`}
+ `}
 `;
 
 const TotalView = styled.div`
@@ -454,7 +454,7 @@ const QuickViewWrapper = styled.div`
   transition: opacity 0.2s ease-in;
   position: absolute;
   right: 16px;
-  bottom: 42%;
+  top: 45%;
   z-index: 2;
 
   ${device.down.lg`

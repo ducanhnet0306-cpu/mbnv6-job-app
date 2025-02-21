@@ -36,11 +36,11 @@ PageListing.config = {
   },
   mobile: {
     header: {
-      main: false,
+      main: true,
       mobile: false,
       showSearch: false,
       showLogo: false,
-      showBack: false
+      showHamburgerMenu: true
     },
     footer: true,
     onTop: false

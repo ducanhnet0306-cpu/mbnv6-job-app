@@ -151,7 +151,7 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'checkbox', 'Tất cả ngành nghề')}
           value={jobTypeName.join(', ')}
-          defaultValue="Tất cả ngành nghề"
+          defaultValue="Ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
           count={Array.isArray(params.job_types) && params.job_types.length}
         />
@@ -170,7 +170,7 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'radio', 'Tất cả kinh nghiệm')}
           value={experienceName}
-          defaultValue="Tất cả kinh nghiệm"
+          defaultValue="Kinh nghiệm"
           icon="/icons/clock-fill-grey-2.svg"
         />
       );

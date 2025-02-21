@@ -28,7 +28,10 @@ import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import { getHash } from '@/utils/common';
 import { toast } from 'react-toastify';
-import { Breadcrumb } from '../common';
+import { Breadcrumb, SplitLine } from '../common';
+import SEO from '../common/seo';
+import ListingPagination from '../listing/pagination';
+import { Button, ButtonVariant } from '../common/form';
 
 const defaultValue = {
   changed_at: 0,
@@ -67,6 +70,8 @@ const convertArrayParam = (param, defaultValues = []) => {
 
 const CandidatesListing = props => {
   const router = useRouter();
+
+  const { query } = router;
   const {
     state: {
       common: { isMobile },
@@ -95,7 +100,7 @@ const CandidatesListing = props => {
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(query.page || 1);
   // displayServices là danh sách service có khuyến mãi.
   const [displayServices, setDisplayServices] = useState([]);
   const [quantity, setQuantity] = useState(1);
@@ -455,8 +460,23 @@ const CandidatesListing = props => {
               />
             </ListingMain>
           </ListingContent>
+
+          <ListingPagination
+            totalPage={Math.ceil(
+              jobSeekers?.total || 0 / Constant.pagination.limit
+            )}
+            activePage={currentPage}
+            onPageChange={() => {}}
+            wrapperClassName="pagination-wrapper"
+          />
         </CandidatesContent>
       </CandidatesContentWrapper>
+      <SplitLine heightMobile={16} heightDesktop={24} />
+      <SEO data={seoData} />
+
+      <Button variant={ButtonVariant.outlineGray} size="lg">
+        <span>Đăng nhập</span>
+      </Button>
     </>
   );
 };
