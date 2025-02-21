@@ -170,7 +170,8 @@ const PostDetail = ({
       if (res.success && res.data.post_hidden_microsite === false) {
         setUserInfo({
           ...contact,
-          post_hidden_microsite: false
+          ...res.response,
+          full_name: contact.full_name
         });
         return;
       }
