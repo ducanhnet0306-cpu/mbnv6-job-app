@@ -11,7 +11,8 @@ import {
   TabWrapper,
   TabItem,
   ButtonSale,
-  Badge
+  Badge,
+  WrapperButtonRight
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -257,15 +258,16 @@ const HeadNav = ({ menuConfig, config }) => {
       />
 
       <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
-
-      <Button
-        className="btn-switch"
-        variant={ButtonVariant.solidGreen}
-        onClick={redirectToManageListing}
-        size="small"
-      >
-        <span>Tạo hồ sơ miễn phí</span>
-      </Button>
+      <WrapperButtonRight>
+        <Button
+          className="btn-posting"
+          variant={ButtonVariant.solidGreen}
+          onClick={redirectToManageListing}
+          size="small"
+        >
+          <span>Tạo hồ sơ miễn phí</span>
+        </Button>
+      </WrapperButtonRight>
 
       <LineVertical color="#A3A3A3" />
 
