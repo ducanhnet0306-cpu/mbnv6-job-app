@@ -84,6 +84,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
       toast.error(resp.error?.message);
     }
     setLoading(false);
+    console.log('ninh');
   };
 
   const onPageChange = async newPage => {

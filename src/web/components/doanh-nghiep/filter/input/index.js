@@ -67,6 +67,10 @@ const SuffixIcon = styled.div`
   position: absolute;
   right: 4px;
   bottom: 4px;
+
+  ${device.up.md`
+    display: none;
+  `}
 `;
 
 const FilterInput = ({
@@ -77,7 +81,6 @@ const FilterInput = ({
   params,
   name,
   suffixIcon = '',
-  isShowTitle = true,
   fetchData
 }) => {
   const [suggestions, setSuggestions] = useState([]);
@@ -139,9 +142,7 @@ const FilterInput = ({
   const onClickSuggest = (item, name) => {
     onChange(name, item);
     setSuggestions(getSuggestions(item));
-    if (name === 'keyword') {
-      fetchData({ ...params, [name]: item });
-    }
+    fetchData({ ...params, [name]: item });
     setShowSuggest(false);
   };
 
@@ -150,7 +151,7 @@ const FilterInput = ({
   };
 
   const handleKeyDown = e => {
-    if (name === 'keyword' && e.key === 'Enter') {
+    if (e.key === 'Enter') {
       setShowSuggest(false);
       fetchData(params);
     }
@@ -158,7 +159,7 @@ const FilterInput = ({
 
   return (
     <FilterInputWrapper>
-      {isShowTitle && <Title>{title}</Title>}
+      <Title className={name === 'keyword' && 'pc-only'}>{title}</Title>
 
       <Input
         value={params[name]}
@@ -200,7 +201,7 @@ const Input = styled.input.attrs(props => ({
   width: 100%;
   height: 40px;
   outline: none;
-  padding: ${props => (props.isHaveIcon ? '0 40px 0 16px' : '0 16px')};
+  padding: 0 16px;
   border: 1px solid #dadcdf;
   border-radius: 4px;
   font-size: 14px;
@@ -218,4 +219,8 @@ const Input = styled.input.attrs(props => ({
   ::placeholder {
     color: var(--cement-dark);
   }
+
+  ${device.down.md`
+    padding: 0 40px 0 16px;
+  `}
 `;

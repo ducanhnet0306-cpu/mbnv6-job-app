@@ -87,8 +87,7 @@ const BusinessFilter = ({
         onChange={onChangeInput}
         params={params}
         name={'keyword'}
-        isShowTitle={!isMobile}
-        suffixIcon={isMobile && '/icons/32/search-icon.svg'}
+        suffixIcon={'/icons/32/search-icon.svg'}
         fetchData={fetchData}
       />
 
@@ -107,6 +106,7 @@ const BusinessFilter = ({
         jobConfig={jobConfig}
         cities={cities}
         showDevice="pc-only"
+        fetchData={fetchData}
       />
 
       <LineHR className="pc-only" />
@@ -147,6 +147,7 @@ const BusinessFilter = ({
                 jobConfig={jobConfig}
                 cities={cities}
                 showDevice="mobile-only"
+                fetchData={fetchData}
               />
             </BusinessFilterMobileWrapper>
           }
