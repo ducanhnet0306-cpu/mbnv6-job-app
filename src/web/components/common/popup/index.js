@@ -82,7 +82,7 @@ const Popup = ({
   }, [scrollConfig, open]);
 
   const getBackdropClass = () => {
-    const classNames = open ? ['open'] : [];
+    const classNames = open ? ['open opening'] : [];
 
     if (opening) {
       classNames.push('opening');
