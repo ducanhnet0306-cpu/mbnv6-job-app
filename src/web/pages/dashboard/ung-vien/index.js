@@ -1,8 +1,5 @@
 import CandidatesListing from '@/components/candidates-listing';
-import {
-  FILTER_DATA,
-  MenusUtilitiesEmployer
-} from '@/components/dashboard/candidate-listing/data';
+import { FILTER_DATA } from '@/components/dashboard/candidate-listing/data';
 import { SEODATA } from '@/components/dashboard/candidate-listing/seo-data';
 import { Constant } from '@/resources';
 import {
@@ -39,7 +36,7 @@ PageListing.config = {
       main: true,
       mobile: false,
       showSearch: false,
-      showLogo: false,
+      showLogo: true,
       showHamburgerMenu: true
     },
     footer: true,
@@ -74,13 +71,8 @@ PageListing.getInitialProps = async ({ res, query }) => {
       seoTask
     ]);
 
-  let menuConfig = {
-    ...commonConfig.config,
-    utilities_employer: MenusUtilitiesEmployer
-  };
-
   return {
-    menuConfig: menuConfig,
+    menuConfig: commonConfig.config,
     jobFilterConfig: jobFilterConfig || {},
     filterConfig: filterConfig,
     jobConfig: jobConfig,

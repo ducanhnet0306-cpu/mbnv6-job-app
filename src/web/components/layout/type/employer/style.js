@@ -21,7 +21,7 @@ export const SidebarWrapper = styled.div`
   padding: 16px 0;
   width: 232px;
   flex: none;
-  margin-top: 24px;
+  margin-top: 4px;
 
   ${device.down.lg`
     display: none;
@@ -40,7 +40,7 @@ export const LayoutContent = styled.div`
 `;
 
 export const MainContent = styled.div`
-  margin: 24px auto;
+  margin: 4px auto 24px auto;
   max-width: var(--employer-container-width);
   width: 100%;
 
@@ -54,6 +54,26 @@ export const MainContent = styled.div`
 
   ${device.down.lg`
     margin: 0;
+    max-width: 100vw;
+    
+  `}
+
+  ${props =>
+    props.config.desktop.isListing &&
+    `${device.down.lg`
+         padding-top: 57px;
+      `}
+    `}
+`;
+
+export const LoadingWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 75px);
+  width: 100%;
+
+  ${device.down.lg`
     max-width: 100vw;
   `}
 `;
