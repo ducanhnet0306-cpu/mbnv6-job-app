@@ -30,7 +30,7 @@ export const Resources = {
     rootUrl: rootUrl
   },
   pages: {
-    candidates: '/candidates',
+    candidates: '/dashboard/ung-vien',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
     listing: '/tim-viec-lam',
