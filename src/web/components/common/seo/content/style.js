@@ -1,12 +1,29 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { Container } from 'components/common';
 import { device } from 'styles/break-points';
-import { Resources } from 'resources';
 
 /* Content Styled */
 const ContentWrapper = styled(Container)`
   background-color: var(--state-white);
-  ${props => (props.more ? 'max-height: 848px;' : '')}
+  @media screen and (min-width: 992px) {
+    ${props =>
+      props.more
+        ? css`
+            max-height: ${props =>
+              props?.maxHeightDesktop ? props.maxHeightDesktop : '848'}px;
+          `
+        : ''}
+  }
+  @media screen and (max-width: 992px) {
+    ${props =>
+      props.more
+        ? css`
+            max-height: ${props =>
+              props?.maxHeightMobile ? props.maxHeightMobile : '848'}px;
+          `
+        : ''}
+  }
+
   padding: 16px;
   overflow: hidden;
   > div {
@@ -67,6 +84,7 @@ const ContentWrapper = styled(Container)`
   `}
   ${device.down.lg`
     padding: 16px 16px 34px 16px;
+    
   `}
 `;
 const ButtonContentWrapper = styled(Container)`
@@ -126,9 +144,13 @@ export const ButtonMoreWrapper = ({ more, setMore }) => {
     </ButtonContentWrapper>
   );
 };
-export const Content = ({ data, more }) => {
+export const Content = ({ data, more, maxHeightDesktop, maxHeightMobile }) => {
   return (
-    <ContentWrapper more={more}>
+    <ContentWrapper
+      more={more}
+      maxHeightDesktop={maxHeightDesktop}
+      maxHeightMobile={maxHeightMobile}
+    >
       <div dangerouslySetInnerHTML={{ __html: data.footer }} />
     </ContentWrapper>
   );
