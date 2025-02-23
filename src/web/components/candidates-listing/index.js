@@ -31,7 +31,6 @@ import { toast } from 'react-toastify';
 import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
 import ListingPagination from '../listing/pagination';
-import { Button, ButtonVariant } from '../common/form';
 
 const defaultValue = {
   changed_at: 0,
@@ -472,11 +471,7 @@ const CandidatesListing = props => {
         </CandidatesContent>
       </CandidatesContentWrapper>
       <SplitLine heightMobile={16} heightDesktop={24} />
-      <SEO data={seoData} />
-
-      <Button variant={ButtonVariant.outlineGray} size="lg">
-        <span>Đăng nhập</span>
-      </Button>
+      <SEO data={seoData} maxHeightDesktop={351} maxHeightMobile={450} />
     </>
   );
 };

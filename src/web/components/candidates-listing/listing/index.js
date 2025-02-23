@@ -60,14 +60,6 @@ const CandidateListing = ({
   const nextTotal = total - items?.length;
   const isEmpty = !items || items.length === 0;
 
-  useEffect(() => {
-    console.log('items >>', items);
-  }, [items]);
-
-  useEffect(() => {
-    console.log('total >>>', total);
-  }, [items]);
-
   if (loading) {
     return (
       <CandidateListingWrapper show={true}>

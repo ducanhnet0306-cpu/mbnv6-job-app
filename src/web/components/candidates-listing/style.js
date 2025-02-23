@@ -22,21 +22,21 @@ export const CandidatesContentWrapper = styled.div`
 
   ${device.down.lg`
     width: 100%;
-
+    
   `}
 `;
 
 export const CandidatesContent = styled.div`
   display: flex;
   flex-direction: column;
-
   background: #fff;
   padding: 24px 20px;
   gap: 16px;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
+  border-radius: 0px 0px 8px 8px;
+
   ${device.down.lg`
-     padding: 16px 16px 24px 16px ;
+    padding: 16px 16px 24px 16px ;
+    border-radius: 0px;
   `}
 
   .pagination-wrapper {
@@ -51,7 +51,7 @@ const SortWrapper = styled.div`
   gap: 16px;
 
   ${device.down.md`
-    gap: 8px;
+    gap: 10px;
   `}
 `;
 

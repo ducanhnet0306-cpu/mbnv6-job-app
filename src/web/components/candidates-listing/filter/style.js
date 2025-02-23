@@ -10,25 +10,24 @@ const StyledFontFilter = css`
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 190px;
-
+  color: rgba(33, 35, 37, 0.8);
   ${device.down.lg`
     max-width: 121px;
+    font-size: 14px;
+    line-height: 21px;
   `};
 `;
 
 export const CandidatesFilterContainer = styled.div`
   background-color: var(--state-white);
-
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  border-radius: 8px 8px 0px 0px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   overflow: hidden;
   padding: 24px 20px 0px;
-
   ${device.down.lg`
-
+    border-radius:0px;
     padding: 16px 12px;
   `};
 `;
@@ -45,9 +44,9 @@ const FilterSubWrapper = styled.div`
   border: 1px solid #dadcdf;
 
   ${device.down.md`
-    width: 130px;
+    max-width: 121px;
     height: 32px;
-    padding: 4px;
+    padding: 0 8px;
   `}
 
   ${device.up.lg`
@@ -74,6 +73,7 @@ const FilterSubContent = styled.div`
 
   ${device.down.md`
     gap: 4px;
+
   `}
 `;
 
