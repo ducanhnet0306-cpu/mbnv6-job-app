@@ -1,3 +1,11 @@
+import {
+  TagItem,
+  TimelineContainer,
+  TimelineDot,
+  TimelineLine,
+  TimelineWrapper,
+  ValueContainer
+} from '@/components/candidate-detail/style';
 import { device } from '@/styles/break-points';
 import { formatDate, readSalary } from '@/utils/common';
 import { Fragment, useEffect, useRef } from 'react';
@@ -263,7 +271,7 @@ const MainInfoBlock = styled.div`
 const Divider = styled.div`
   width: 100%;
   height: 1px;
-  background-color: #b1b3b5;
+  background-color: #ecedef;
   flex: none;
 `;
 
@@ -273,27 +281,39 @@ const Gender = styled.div`
   column-gap: 24px;
 
   .item {
-    width: calc(50% - 24px);
+    width: calc(30% - 24px);
   }
 `;
 
 const TextDisplayWrapper = styled.div`
-  min-height: 45px;
+  min-height: 10px;
 
   .label {
     margin-bottom: 4px;
 
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 21px;
+    line-height: 22.5px;
     color: #000000;
   }
 
   .value {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
-    line-height: 21px;
+    line-height: 22.5px;
     white-space: pre-wrap;
+  }
+
+  .ul-value {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-top: 4px;
+  }
+
+  .ul-value li {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 22.5px;
   }
 
   /* ${device.down.lg`
@@ -308,15 +328,39 @@ const TextDisplay = ({ label, value }) => (
   </TextDisplayWrapper>
 );
 
+const TaskDisplay = ({ label, value }) => (
+  <TextDisplayWrapper>
+    <span className="label">{label} </span>
+    <span className="value">{value}</span>
+  </TextDisplayWrapper>
+);
+
+const MainTaskDisplay = ({ label, value }) => (
+  <TextDisplayWrapper>
+    <div className="label">{label}</div>
+    <ul className="ul-value">
+      {Array.isArray(value) ? (
+        value.map((item, index) => (
+          <li key={index} className="font-normal">
+            {item}
+          </li>
+        ))
+      ) : (
+        <li className="font-normal">{value}</li>
+      )}
+    </ul>
+  </TextDisplayWrapper>
+);
+
 const TagDisplayWrapper = styled.div`
   min-height: 47px;
 
   .label {
     margin-bottom: 4px;
 
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 21px;
+    line-height: 22.5px;
     color: #000000;
   }
 
@@ -324,27 +368,25 @@ const TagDisplayWrapper = styled.div`
     display: flex;
     flex-flow: row wrap;
 
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
-    line-height: 21px;
+    line-height: 22.5px;
   }
 `;
-
-const TagItem = styled.div``;
 
 const TagDisplay = ({ label, values }) => (
   <TagDisplayWrapper>
     <div className="label">{label}</div>
-    <div className="value">
-      <TagItem>{values}</TagItem>
-    </div>
+    <ValueContainer>
+      {values?.map(v => v && <TagItem key={v}>{v}</TagItem>)}
+    </ValueContainer>
   </TagDisplayWrapper>
 );
 
 const CompanyName = styled.div`
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 20px;
+  line-height: 22.5px;
 `;
 
 export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
@@ -360,8 +402,10 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
     jobConfig[name]?.find(i => i.id === value)?.name || '';
 
   const jobTypes =
-    detail.job_types?.map(i => getJobConfigValue('job_types', i)).join(', ') ||
-    [];
+    detail.job_types?.map(i => getJobConfigValue('job_types', i)) || [];
+
+  const getLocation = id => citiesConfig[id]?.name || '';
+  const locations = detail.locations?.map(l => getLocation(l)) || [];
 
   const gender = getJobConfigValue('gender', detail.gender);
   const education = getJobConfigValue('education', detail.education);
@@ -370,25 +414,6 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
     'job_contract_type',
     detail.contract_type
   );
-
-  const getCandidateLocationDetail = (locations = [], citiesConfig) => {
-    let newArray = [...locations];
-    let values = [];
-    if (locations?.length > 1) {
-      const city = citiesConfig[locations[0]];
-      if (city?.parent == 0) {
-        newArray.shift();
-      }
-
-      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
-      values = newValues;
-    } else {
-      const newValues = newArray.map(v => citiesConfig[v]?.name).join(', ');
-      values = newValues;
-    }
-
-    return values;
-  };
 
   let benefits = [];
   if (Array.isArray(detail.benefit_ids)) {
@@ -430,10 +455,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
         )}
 
         {detail.locations?.length > 0 && (
-          <TagDisplay
-            label="Khu vực muốn làm việc"
-            values={getCandidateLocationDetail(detail.locations, citiesConfig)}
-          />
+          <TagDisplay label="Khu vực muốn làm việc" values={locations} />
         )}
 
         <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
@@ -459,7 +481,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
             {benefits.length > 0 && (
               <TextDisplay
                 label="Quyền lợi mong muốn"
-                value={benefits.join(', ')}
+                value={benefits.join(' / ')}
               />
             )}
           </MainInfoBlock>
@@ -470,14 +492,14 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
         <>
           <Divider />
           <MainInfoBlock>
-            <h3 className="title">Kinh nghiệm làm việc của tôi</h3>
+            <h3 className="title">Kinh nghiệm làm việc</h3>
 
             {experience && (
               <TextDisplay label="Tổng số năm kinh nghiệm" value={experience} />
             )}
 
             {detail.skills && (
-              <TextDisplay label="Mô tả năng lực" value={detail.skills} />
+              <TextDisplay label="Giới thiệu bản thân" value={detail.skills} />
             )}
 
             {detail.has_experience && (
@@ -485,38 +507,43 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
                 {detail.experiences &&
                   detail.experiences.map((item, index) => (
                     <Fragment key={index}>
-                      {item.company_name && (
-                        <CompanyName>
-                          {index + 1}. {item.company_name}
-                        </CompanyName>
-                      )}
-
-                      {(item.start_date || item.end_date) && (
-                        <TextDisplay
-                          label="Thời gian làm việc"
-                          value={`${formatDate(
-                            item.start_date,
-                            'MM/yyyy'
-                          )} - ${formatDate(item.end_date, 'MM/yyyy')}`}
-                        />
-                      )}
-
-                      {item.position && (
-                        <TextDisplay
-                          label="Chức vụ"
-                          value={getJobConfigValue(
-                            'jobseeker_position',
-                            item.position
+                      <TimelineContainer key={index}>
+                        <TimelineWrapper>
+                          <TimelineDot />
+                          <TimelineLine />
+                        </TimelineWrapper>
+                        <div className="flex flex-col gap-2">
+                          {item.company_name && (
+                            <CompanyName>{item.company_name}</CompanyName>
                           )}
-                        />
-                      )}
 
-                      {item.description && (
-                        <TextDisplay
-                          label="Công việc phụ trách chính"
-                          value={item.description}
-                        />
-                      )}
+                          {(item.start_date || item.end_date) && (
+                            <TextDisplay
+                              value={`${formatDate(
+                                item.start_date,
+                                'yyyy'
+                              )} - ${formatDate(item.end_date, 'yyyy')}`}
+                            />
+                          )}
+
+                          {item.position && (
+                            <TaskDisplay
+                              label="Chức vụ:"
+                              value={getJobConfigValue(
+                                'jobseeker_position',
+                                item.position
+                              )}
+                            />
+                          )}
+
+                          {item.description && (
+                            <MainTaskDisplay
+                              label="Công việc chính:"
+                              value={item.description}
+                            />
+                          )}
+                        </div>
+                      </TimelineContainer>
                     </Fragment>
                   ))}
               </>

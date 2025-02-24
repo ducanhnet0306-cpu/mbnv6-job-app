@@ -703,7 +703,7 @@ const Gender = styled.div`
   column-gap: 24px;
 
   .item {
-    width: calc(20% - 24px);
+    width: calc(25% - 24px);
   }
 
   ${device.down.lg`
@@ -728,9 +728,9 @@ const TextDisplayWrapper = styled.div`
   }
 
   .value {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
-    line-height: 21px;
+    line-height: 22.5px;
   }
 
   .ul-value {
@@ -740,9 +740,9 @@ const TextDisplayWrapper = styled.div`
   }
 
   .ul-value li {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
-    line-height: 21px;
+    line-height: 22.5px;
   }
 `;
 
@@ -781,14 +781,14 @@ export const TagItem = styled.span`
   }
 `;
 
-const ValueContainer = styled.div`
+export const ValueContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 `;
 
-const TimelineContainer = styled.div`
+export const TimelineContainer = styled.div`
   display: flex;
   gap: 16px;
   padding: 0 16px 0 0;
@@ -800,14 +800,14 @@ const TimelineContainer = styled.div`
   flex-grow: 0;
 `;
 
-const TimelineWrapper = styled.div`
+export const TimelineWrapper = styled.div`
   position: relative;
   width: 5px; /* Width to accommodate the dot */
   height: 100%;
   min-height: inherit;
 `;
 
-const TimelineDot = styled.div`
+export const TimelineDot = styled.div`
   position: absolute;
   top: 5px;
   left: 0;
@@ -817,7 +817,7 @@ const TimelineDot = styled.div`
   border-radius: 50%;
 `;
 
-const TimelineLine = styled.div`
+export const TimelineLine = styled.div`
   position: absolute;
   top: 10px; /* Start after the dot */
   left: 4px; /* Center the line with the dot */
