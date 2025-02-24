@@ -75,5 +75,20 @@ export const LoadingWrapper = styled.div`
 
   ${device.down.lg`
     max-width: 100vw;
+    height: calc(100vh - 57px);
+    img {
+       height: 20px;
+       width: 120px;
+     }
   `}
+
+  .content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    height: 88px;
+    height: auto;
+  }
 `;

@@ -10,9 +10,11 @@ import dynamic from 'next/dynamic';
 import Header from './header';
 import { useAppContext } from '@/context';
 import Sidebar from './sidebar';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
 import { userServices, walletServices } from '@/services';
+import Image from 'next/image';
+import { SpinnerLoading } from '@/components/common';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
@@ -119,7 +121,20 @@ export default EmployerLayout;
 const LoadingScreen = () => {
   return (
     <LoadingWrapper>
-      <div>Loading ......</div>
+      <span className="content">
+        <SpinnerLoading />
+
+        <Image
+          src={Resources.icon.logo}
+          alt="Việc làm"
+          title="Việc làm"
+          className="logo"
+          width={180}
+          height={30}
+          unoptimized={true}
+          priority={true}
+        />
+      </span>
     </LoadingWrapper>
   );
 };
