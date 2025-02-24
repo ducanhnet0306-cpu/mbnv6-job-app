@@ -9,9 +9,9 @@ import {
 } from './style';
 import FilterInput from './input';
 import { LineHR } from '@/components/common';
-import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
 import { Button, ButtonVariant } from '@/components/common/form';
+import { orgServices } from '@/services';
 
 const BusinessFilter = ({
   params,
@@ -22,20 +22,15 @@ const BusinessFilter = ({
   defaultValues,
   fetchData
 }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
   const [cities, setCities] = useState([]);
   const [openFilter, setOpenFilter] = useState(false);
+  const [suggestOrgName, setSuggestOrgName] = useState([]);
 
   const countLocation = params.location.length > 0 ? 1 : 0;
   const count =
-    +params.partner_types.length +
-    +params.org_type_ids.length +
-    +params.org_size_ids.length +
+    +params.org_sizes.length +
+    +params.org_industries.length +
+    +params.org_type_filter.length +
     countLocation;
 
   //----------------------Effects-----------------------
@@ -49,6 +44,17 @@ const BusinessFilter = ({
       setCities(city);
     }
   }, [citiesConfig]);
+
+  // Gọi API lấy danh sách gợi ý tên doanh nghiệp khi params.keyword thay đổi với độ trễ 500ms
+  useEffect(() => {
+    if (params.keyword) {
+      const debouncing = setTimeout(() => {
+        fetchSuggestOrgName(params.keyword);
+      }, 500);
+
+      return () => clearTimeout(debouncing);
+    }
+  }, [params.keyword]);
 
   //----------------------Functions-----------------------
   const onChangeCheckbox = (name, value) => {
@@ -79,6 +85,18 @@ const BusinessFilter = ({
     setOpenFilter(false);
   };
 
+  //Function lấy danh sách gợi ý tên doanh nghiệp
+  const fetchSuggestOrgName = async keyword => {
+    const resp = await orgServices.getOrganizationSuggestions({ q: keyword });
+    if (resp.success) {
+      setSuggestOrgName(resp.data);
+    } else {
+      toast.error(resp.error?.message);
+    }
+  };
+
+  console.log('suggestOrgName', suggestOrgName);
+
   return (
     <BusinessFilterWrapper>
       <FilterInput
@@ -89,6 +107,7 @@ const BusinessFilter = ({
         name={'keyword'}
         suffixIcon={'/icons/32/search-icon.svg'}
         fetchData={fetchData}
+        suggestData={suggestOrgName}
       />
 
       <ButtonFilterMobile onClick={() => setOpenFilter(true)}>

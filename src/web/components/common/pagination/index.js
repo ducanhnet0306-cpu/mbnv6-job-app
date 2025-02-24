@@ -85,6 +85,8 @@ const Pagination = ({
   const arrowLeft = '/icons/chevron-left.svg';
   const arrowRight = '/icons/chevron-right.svg';
 
+  console.log('page', page);
+
   return (
     <PaginationWrapper isChangeColor={isChangeColor}>
       <ButtonPrev

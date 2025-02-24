@@ -2,7 +2,6 @@ import { LineHR } from '@/components/common';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import FilterRadio from './radio';
-import { Constant } from '@/resources';
 import FilterInput from './input';
 import FilterCheckbox from './checkbox';
 
@@ -14,6 +13,7 @@ export const BusinessFilterWrapper = styled.div`
   border-radius: 8px;
   border: 1px solid #ecedef;
   width: 363px;
+  height: fit-content;
 
   ${device.down.md`
     width: 100%;
@@ -103,12 +103,12 @@ export const BusinessFilterCommon = ({
       />
       <LineHR />
       <FilterCheckbox
-        data={Constant.business_types}
+        data={jobConfig.org_type_filter}
         title={'Loại doanh nghiệp'}
         isActive={isActiveMulti}
         onChange={onChangeCheckbox}
         params={params}
-        name="partner_types"
+        name="org_type_filter"
       />
       <LineHR />
       <FilterCheckbox
@@ -117,7 +117,7 @@ export const BusinessFilterCommon = ({
         isActive={isActiveMulti}
         onChange={onChangeCheckbox}
         params={params}
-        name="org_type_ids"
+        name="org_industries"
         isCount={true}
         isShowMore={true}
         slice={5}
@@ -129,18 +129,18 @@ export const BusinessFilterCommon = ({
         isActive={isActiveMulti}
         onChange={onChangeCheckbox}
         params={params}
-        name="org_size_ids"
+        name="org_sizes"
         isCount={true}
         isShowMore={true}
         slice={4}
       />
       <LineHR />
       <FilterRadio
-        data={Constant.business_sort_types}
+        data={jobConfig.org_sort}
         title={'Sắp xếp theo'}
         isActive={isActive}
         onChange={onChangeRadio}
-        name="sort_type"
+        name="org_sort"
       />
     </FilterCommon>
   );

@@ -12,19 +12,19 @@ import { toast } from 'react-toastify';
 import SkeletonListing from './skeleton';
 import { useAppContext } from '@/context';
 
-const limit = 10;
-const defaultPage = 1;
+const LIMIT = 10;
+const DEFAULT_PAGE = 1;
 
-const defaultValues = {
+const DEFAULT_VALUES = {
   keyword: '',
   location: '',
-  partner_types: [],
-  org_type_ids: [],
-  org_size_ids: [],
-  sort_type: 0,
-  limit: limit,
+  org_type_filter: [],
+  org_industries: [],
+  org_sizes: [],
+  org_sort: 3003,
+  limit: LIMIT,
   offset: 0,
-  page: defaultPage
+  page: DEFAULT_PAGE
 };
 
 // Danh sách các trường cần bỏ qua khi kiểm tra sự thay đổi của defaultValues
@@ -37,11 +37,11 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
     }
   } = useAppContext();
 
-  const [params, setParams] = useState(defaultValues);
+  const [params, setParams] = useState(DEFAULT_VALUES);
   const [loading, setLoading] = useState(false);
-  const [organizations, setOrganizations] = useState([]);
+  const [organizations, setOrganizations] = useState({});
   const [pagination, setPagination] = useState({
-    rowPerPage: limit,
+    rowPerPage: LIMIT,
     totalRows: 0
   });
 
@@ -59,10 +59,10 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
       fetchOrganizations(params);
     }
   }, [
-    params.partner_types.length,
-    params.org_type_ids.length,
-    params.org_size_ids.length,
-    params.sort_type
+    params.org_sizes.length,
+    params.org_industries.length,
+    params.org_type_filter.length,
+    params.org_sort
   ]);
 
   //-----------------------Functions-----------------------
@@ -71,8 +71,8 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
     setLoading(true);
     const newParams = {
       ...params,
-      offset: (params.page - 1) * limit,
-      limit: limit
+      offset: (params.page - 1) * LIMIT,
+      limit: LIMIT
     };
     // Gọi API lấy danh sách doanh nghiệp
     const resp = await orgServices.getOrganizationList(newParams);
@@ -84,7 +84,6 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
       toast.error(resp.error?.message);
     }
     setLoading(false);
-    console.log('ninh');
   };
 
   const onPageChange = async newPage => {
@@ -92,6 +91,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
       ...params,
       page: newPage
     });
+    setParams({ ...params, page: newPage });
 
     window.scroll(0, 0);
   };
@@ -102,10 +102,10 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
     if (!currentValues) return false;
 
     // So sánh từng property, bỏ qua các trường trong excludedFields
-    return Object.keys(defaultValues)
+    return Object.keys(DEFAULT_VALUES)
       .filter(key => !excludedFields.includes(key)) // Lọc bỏ các trường không cần so sánh
       .some(key => {
-        const initialValue = defaultValues[key];
+        const initialValue = DEFAULT_VALUES[key];
         const currentValue = currentValues[key];
 
         // Xử lý trường hợp array
@@ -133,7 +133,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
         <BusinessSubtitle className="pc-only">
           Hiển thị{' '}
           <b>
-            {organizations.total > limit ? `1-${limit}` : organizations.total}{' '}
+            {organizations.total > LIMIT ? `1-${LIMIT}` : organizations.total}{' '}
             trên {organizations.total} kết quả
           </b>{' '}
           liên quan
@@ -147,7 +147,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
           jobConfig={jobConfig}
           citiesConfig={citiesConfig}
           disabled={disabled}
-          defaultValues={defaultValues}
+          defaultValues={DEFAULT_VALUES}
           fetchData={fetchOrganizations}
         />
 

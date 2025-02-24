@@ -16,6 +16,8 @@ import Pagination from '@/components/common/pagination';
 import { BusinessSubtitle } from '../style';
 import { useAppContext } from '@/context';
 
+const DEFAULT_LOGO = '/icons/default-logo-org.svg';
+
 const BusinessListing = ({
   data,
   total,
@@ -29,8 +31,6 @@ const BusinessListing = ({
       common: { isMobile }
     }
   } = useAppContext();
-
-  const defaultLogo = '/icons/default-logo-org.svg';
 
   if (emptyData) {
     return (
@@ -67,7 +67,7 @@ const BusinessListing = ({
           data.map(item => (
             <BusinessItemWrapper key={item.id}>
               <BusinessItemInfo>
-                <img src={data.logo || defaultLogo} alt="logo" />
+                <img src={data.logo || DEFAULT_LOGO} alt="logo" />
 
                 <BusinessInfo>
                   <BusinessName>
@@ -124,7 +124,9 @@ const BusinessListing = ({
               <BusinessItemBadge>
                 <BusinessBadge>
                   <img src="/icons/16/job.svg" alt="job" />
-                  <span>{item.jobs} Công việc</span>
+                  <span>
+                    {item.jobs ? `${item.jobs} Công việc` : 'Chưa có tin'}
+                  </span>
                 </BusinessBadge>
                 {item.industry_names &&
                   item.industry_names.map((industry, index) => (
