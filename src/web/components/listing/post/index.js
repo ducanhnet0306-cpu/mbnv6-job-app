@@ -320,7 +320,7 @@ const ListingPosting = ({
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...filters,
       offset: 0,
-      sort: sortId,
+      job_sort: sortId,
       limit: Constant.pagination.limit
     });
 
@@ -328,7 +328,7 @@ const ListingPosting = ({
       ...filters,
       offset: 0,
       limit: 3,
-      sort: sortId
+      job_sort: sortId
     });
 
     const [classified, specials] = await Promise.all([
