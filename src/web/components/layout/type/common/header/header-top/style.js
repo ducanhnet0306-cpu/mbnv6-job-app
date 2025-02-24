@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Resources } from 'resources';
 import { device, size } from 'styles/break-points';
 import Link from 'next/link';
+import { normalizeUrl } from '@/utils/common';
 
 const cssHeaderScrollUp = css`
   ${device.down.lg`
@@ -103,9 +104,6 @@ export const Logo = ({ config }) => {
       location.reload();
     }
   };
-
-  // Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
-  const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
 
   return (
     <>

@@ -686,3 +686,6 @@ export const hideInfoWithDate = (day, month, year) => {
 
   return currentDay > day && currentMonth + 1 === month && currentYear === year;
 };
+
+// Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
+export const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);

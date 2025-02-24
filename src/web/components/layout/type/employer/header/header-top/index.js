@@ -1,18 +1,17 @@
-import { BackIcon, HeaderTopWrapper, LogoWrapperEmployer } from './style';
+import { BackIcon, HeaderTopWrapper } from './style';
 import HeadNavBlock from './header-nav';
 import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import HamburgerMenu from '../../../common/header/header-top/hamburger-menu';
 import { useEffect, useState } from 'react';
-import { Logo } from '../../../common/header/header-top/style';
 import { Drawer } from '@/components/common';
 import PersonalMobile from '../../../common/personal-mobile';
+import { EmployerLogo } from '@/components/common/logo';
 
 const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
   const {
     state: {
-      common: { isMobile },
       user: { authorized, self, authType }
     }
   } = useAppContext();
@@ -60,29 +59,6 @@ const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
     } else {
       router.back();
     }
-  };
-
-  const EmployerLogo = ({ config }) => {
-    if (config.desktop.isListing) {
-      return <Logo config={config} />;
-    }
-
-    const onClick = () => {
-      if (!isMobile) {
-        if (location.pathname !== Resources.pages.manageListing) {
-          router.push(Resources.pages.manageListing);
-        } else {
-          window.location.reload();
-        }
-      }
-    };
-
-    return (
-      <LogoWrapperEmployer config={config} onClick={onClick}>
-        <img src="/logo/employer.svg" alt="logo-employer" />
-        <span className="title">Dành cho nhà tuyển dụng</span>
-      </LogoWrapperEmployer>
-    );
   };
 
   return (
