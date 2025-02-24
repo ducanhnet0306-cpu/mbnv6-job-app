@@ -503,45 +503,47 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
 
             {detail.has_experience && (
               <>
-                {detail.experiences.length > 0 &&
+                {detail.experiences?.length > 0 &&
                   detail.experiences.map((item, index) => (
                     <Fragment key={index}>
-                      <TimelineContainer key={index}>
-                        <TimelineWrapper>
-                          <TimelineDot />
-                        </TimelineWrapper>
-                        <div className="content">
-                          {item.company_name && (
-                            <CompanyName>{item.company_name}</CompanyName>
-                          )}
+                      {item?.company_name && (
+                        <TimelineContainer key={index}>
+                          <TimelineWrapper>
+                            <TimelineDot />
+                          </TimelineWrapper>
+                          <div className="content">
+                            {item.company_name && (
+                              <CompanyName>{item.company_name}</CompanyName>
+                            )}
 
-                          {(item.start_date || item.end_date) && (
-                            <TextDisplay
-                              value={`${formatDate(
-                                item.start_date,
-                                'yyyy'
-                              )} - ${formatDate(item.end_date, 'yyyy')}`}
-                            />
-                          )}
+                            {(item.start_date || item.end_date) && (
+                              <TextDisplay
+                                value={`${formatDate(
+                                  item.start_date,
+                                  'yyyy'
+                                )} - ${formatDate(item.end_date, 'yyyy')}`}
+                              />
+                            )}
 
-                          {item.position && (
-                            <TaskDisplay
-                              label="Chức vụ:"
-                              value={getJobConfigValue(
-                                'jobseeker_position',
-                                item.position
-                              )}
-                            />
-                          )}
+                            {item.position && (
+                              <TaskDisplay
+                                label="Chức vụ:"
+                                value={getJobConfigValue(
+                                  'jobseeker_position',
+                                  item.position
+                                )}
+                              />
+                            )}
 
-                          {item.description && (
-                            <MainTaskDisplay
-                              label="Công việc chính:"
-                              value={item.description}
-                            />
-                          )}
-                        </div>
-                      </TimelineContainer>
+                            {item.description && (
+                              <MainTaskDisplay
+                                label="Công việc chính:"
+                                value={item.description}
+                              />
+                            )}
+                          </div>
+                        </TimelineContainer>
+                      )}
                     </Fragment>
                   ))}
               </>
