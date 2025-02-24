@@ -212,7 +212,6 @@ export const Cover = styled.div`
     position: absolute;
     img {
       border-radius: 4px;
-      
     }
   `}
 `;
@@ -299,7 +298,7 @@ const Item = styled.div`
   }
 
   ${device.down.lg`
-    max-width: 56%;
+    max-width: 50%;
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;

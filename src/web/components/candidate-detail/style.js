@@ -792,12 +792,25 @@ export const TimelineContainer = styled.div`
   display: flex;
   gap: 16px;
   padding: 0 16px 0 0;
-  width: 555px;
-  min-height: 150px;
   flex: none;
   order: 4;
   align-self: stretch;
-  flex-grow: 0;
+  position: relative;
+
+  &::before {
+    content: ' ';
+    position: absolute;
+    top: 20px;
+    left: 4px;
+    width: 1px;
+    height: 90%;
+    background-color: #e5e7eb;
+  }
+  .content {
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+  }
 `;
 
 export const TimelineWrapper = styled.div`

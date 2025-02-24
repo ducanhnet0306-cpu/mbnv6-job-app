@@ -11,8 +11,8 @@ import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
 import { useAppContext } from '@/context';
-import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
-import { Cover, UpdatedAndLocation } from '../listing/style';
+
+import { UpdatedAndLocation } from '../listing/style';
 
 export const CandidateDetailWrapper = styled.div`
   margin: 0 0 24px;
@@ -74,11 +74,6 @@ const ProfileContent = styled.div`
   flex-direction: row;
   gap: 8px;
   align-items: center;
-
-  img.avatar {
-    width: 80px;
-    height: 80px;
-  }
 `;
 
 const ProfileDetail = styled.div`
@@ -86,7 +81,7 @@ const ProfileDetail = styled.div`
   flex-direction: column;
   gap: 4px;
   max-width: calc(100% - 88px);
-
+  width: calc(100% - 88px);
   h3.full-name {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -96,17 +91,6 @@ const ProfileDetail = styled.div`
     font-size: 15px;
     line-height: 21px;
     font-weight: 700;
-
-    span.verified {
-      padding: 4px;
-      height: 16px;
-      background-color: #078959;
-      border-radius: 4px;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 400;
-      line-height: 15px;
-    }
   }
 `;
 
@@ -178,6 +162,17 @@ const ContactContent = styled.div`
     line-height: 24px;
     color: #212325;
     display: block;
+  }
+  span.verified {
+    margin-left: 12px;
+    padding: 4px;
+    height: 16px;
+    background-color: #078959;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 15px;
   }
 `;
 
@@ -315,7 +310,7 @@ const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
   width: 100%;
   height: 100%;
-  border-radius: 4px;
+  border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -326,6 +321,61 @@ const AvatarBackground = styled.div`
     line-height: 42px;
     color: #ffffff;
   }
+`;
+
+const Cover = styled.div`
+  flex: none;
+  width: 140px;
+  height: 140px;
+  position: relative;
+  border-radius: 50%;
+
+  img.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border-radius: 50%;
+  }
+
+  ${device.down.lg`
+    width: 80px;
+    height: 80px;
+  `}
+`;
+
+const GoodCandidateBadge = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 1px 8px;
+  left: 7px;
+  border-radius: 8px;
+  background: #5e89d1;
+  bottom: 4px;
+  span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #fff;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
+
+  ${device.down.lg`
+    padding: 1px 5px;
+    left: 6px;
+  `}
+`;
+
+const JobStatusContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  position: relative;
 `;
 
 const Input = ({ locked, verified, label, value, onCopy, icon }) => {
@@ -389,31 +439,31 @@ export const LeftColumn = ({
                 <span>{getCandidateCoverLetter(detail?.full_name)}</span>
               </AvatarBackground>
             )}
-
-            {detail.is_satisfied && (
-              <GoodCandidateBadge>
-                <img src="/icons/good-candidate.svg" alt="" />
-                <span className="name">Hồ sơ tốt</span>
-              </GoodCandidateBadge>
-            )}
           </Cover>
 
           <ProfileDetail>
-            <h3 className="full-name">
-              {detail.full_name} <span className="verified">Đã xác thực</span>
-            </h3>
+            <h3 className="full-name">{detail.full_name}</h3>
 
-            {detail.is_ready && (
-              <BadgeWrapper>
-                <JobStatus
-                  icon={candidateStatus.icon}
-                  color={candidateStatus.color}
-                >
-                  <span className="icon" />
-                  <span className="name">{candidateStatus.name}</span>
-                </JobStatus>
-              </BadgeWrapper>
-            )}
+            <JobStatusContent>
+              {detail.is_satisfied && (
+                <GoodCandidateBadge>
+                  <img src="/icons/good-candidate.svg" alt="" />
+                  <span className="name">Hồ sơ tốt</span>
+                </GoodCandidateBadge>
+              )}
+
+              {detail.is_ready && (
+                <BadgeWrapper>
+                  <JobStatus
+                    icon={candidateStatus.icon}
+                    color={candidateStatus.color}
+                  >
+                    <span className="icon" />
+                    <span className="name">{candidateStatus.name}</span>
+                  </JobStatus>
+                </BadgeWrapper>
+              )}
+            </JobStatusContent>
 
             <UpdatedAndLocation
               updated={detail.changed_at}
@@ -427,7 +477,9 @@ export const LeftColumn = ({
 
       <ContactWrapper>
         <ContactContent>
-          <h3 className="contact-title">Liên hệ với tôi qua</h3>
+          <h3 className="contact-title">
+            Liên hệ với tôi qua <span className="verified">Đã xác thực</span>
+          </h3>
 
           {detail.is_paid ? (
             <>

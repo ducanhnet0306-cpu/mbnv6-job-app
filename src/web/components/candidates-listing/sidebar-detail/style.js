@@ -2,7 +2,6 @@ import {
   TagItem,
   TimelineContainer,
   TimelineDot,
-  TimelineLine,
   TimelineWrapper,
   ValueContainer
 } from '@/components/candidate-detail/style';
@@ -504,15 +503,14 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
 
             {detail.has_experience && (
               <>
-                {detail.experiences &&
+                {detail.experiences.length > 0 &&
                   detail.experiences.map((item, index) => (
                     <Fragment key={index}>
                       <TimelineContainer key={index}>
                         <TimelineWrapper>
                           <TimelineDot />
-                          <TimelineLine />
                         </TimelineWrapper>
-                        <div className="flex flex-col gap-2">
+                        <div className="content">
                           {item.company_name && (
                             <CompanyName>{item.company_name}</CompanyName>
                           )}
