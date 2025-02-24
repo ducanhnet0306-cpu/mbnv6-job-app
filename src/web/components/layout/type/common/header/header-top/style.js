@@ -149,3 +149,29 @@ export const MenuWrapper = styled.div`
     !props.config.mobile.header.showHamburgerMenu &&
     'display: none;'}
 `;
+
+export const LeftContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  ${device.down.lg`
+    gap: 12px;
+    max-width: 100%;
+  `}
+  max-width: calc(100% - 630px - 50px)
+`;
+
+export const RightContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  justify-content: flex-end;
+  align-items: center;
+
+  ${device.down.lg`
+   display: none;
+  `}
+`;

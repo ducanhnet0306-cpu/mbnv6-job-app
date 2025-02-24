@@ -4,7 +4,7 @@ import { device } from 'styles/break-points';
 
 export const SearchWrapper = styled.div`
   display: none;
-  width: 452px;
+  width: 100%;
 
   ${props => (props.showSearchPC ? displayPC : null)}
   ${props => (props.showSearchMobile ? displayMobile : null)}
@@ -17,6 +17,7 @@ export const SearchWrapper = styled.div`
 export const SearchInner = styled.div`
   display: flex;
   height: 40px;
+  width: 100%;
 `;
 
 export const SearchInput = styled.div`
