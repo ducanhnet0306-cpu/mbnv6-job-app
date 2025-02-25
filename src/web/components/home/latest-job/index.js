@@ -74,15 +74,11 @@ const LatestJob = ({
     setLoading(true);
 
     setPage(offset / limit + 1);
-
-    const resp = await classifiedServices.getLatestJobs({
-      offset,
-      limit
-    });
-
-    if (resp.success) {
-      setLatestJobItems([...resp.data.items]);
+    const { success, list } = await callListByTypeItem(typeItem, offset, limit);
+    if (success) {
+      setLatestJobItems(list);
     }
+
     setLoading(false);
   };
 
@@ -94,6 +90,33 @@ const LatestJob = ({
         return '/icons/48/business-latest-icon-home.svg';
       default:
         return '/icons/48/job-latest-icon-home.svg';
+    }
+  };
+
+  const callListByTypeItem = async (type, offset, limit) => {
+    switch (type) {
+      // Tin đăng từ doanh nghiệp
+      case TypeLatestItem.business: {
+        const resp = await classifiedServices.getLatestEnterprise({
+          offset,
+          limit
+        });
+        if (resp.success) {
+          return { success: resp.success, list: [...resp.data.items] };
+        }
+        return { success: false, list: [] };
+      }
+
+      default: {
+        const resp = await classifiedServices.getLatestJobs({
+          offset,
+          limit
+        });
+        if (resp.success) {
+          return { success: resp?.success, list: [...resp.data.items] };
+        }
+        return { success: false, list: [] };
+      }
     }
   };
 
