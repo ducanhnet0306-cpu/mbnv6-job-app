@@ -21,7 +21,7 @@ export const filterServices = {
 };
 
 const VALUES_CANDIDATE = {
-  url: '/dashboard/ung-vien',
+  url: '/ung-vien',
   sub_url: '',
   query: '',
   key: 'f57ebd8b8e2a7fb854cccd0e68a8de85',
