@@ -390,7 +390,7 @@ const CandidatesListing = props => {
     ) {
       setCurrentPage(1);
       const newUrl = getUrl(filterValuesResp);
-      router.push(`/dashboard/ung-vien/${newUrl}`, undefined, {
+      router.push(`/ung-vien/${newUrl}`, undefined, {
         shallow: false,
         scroll: true
       });
