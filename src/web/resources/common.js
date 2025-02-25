@@ -48,7 +48,7 @@ export const Resources = {
     contact: '',
     manageBusiness: '/dashboard/thong-tin-doanh-nghiep',
     organization: p => `/doanh-nghiep/${p.taxCode}?org_id=${p.orgId}`,
-    candidatesDetail: id => `/dashboard/ung-vien/cv/${id}`
+    candidatesDetail: id => `/ung-vien/cv/${id}`
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
