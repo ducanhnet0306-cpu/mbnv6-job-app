@@ -380,18 +380,21 @@ const CandidatesListing = props => {
       ...getParams
     });
     setSelectedUserId(null);
-
-    if (
-      filterValuesResp &&
-      filterValuesResp.key_query != currentFilterValues.key_query
-    ) {
-      setCurrentPage(1);
-      const newUrl = getUrl(filterValuesResp);
-      router.push(newUrl, undefined, {
-        shallow: false,
-        scroll: true
-      });
-    }
+    router.push('/ung-vien', undefined, {
+      shallow: false,
+      scroll: true
+    });
+    // if (
+    //   filterValuesResp &&
+    //   filterValuesResp.key_query != currentFilterValues.key_query
+    // ) {
+    //   setCurrentPage(1);
+    //   const newUrl = getUrl(filterValuesResp);
+    //   router.push(newUrl, undefined, {
+    //     shallow: false,
+    //     scroll: true
+    //   });
+    // }
   };
 
   const onToggleOpenDetail = item => {

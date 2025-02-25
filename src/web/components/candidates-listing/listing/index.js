@@ -20,6 +20,9 @@ import CandidatesSkeleton from '../skeleton';
 import { CardSizeDetail } from './card-size-detail';
 import { useEffect } from 'react';
 import useWindowSize from '@/hooks/use-window-size';
+import ResumeForm from '@/components/common/resume-form';
+
+const CREATE_JOBSEEKER_FORM = 'form-create-jobseeker';
 
 const CandidateListing = ({
   authorized,
@@ -53,6 +56,7 @@ const CandidateListing = ({
   } = useAppContext();
 
   const isOpenDetail = selectedUserId > 0;
+  let listCurrent = items;
 
   const onCloseDetail = () => {
     onToggleOpenDetail(null);
@@ -68,6 +72,22 @@ const CandidateListing = ({
   //     </CandidateListingWrapper>
   //   );
   // }
+
+  const isFormCreateJobseeker = true;
+
+  if (isFormCreateJobseeker) {
+    let indexInsert = 3;
+    let listTemp = items;
+    if (items.length <= 3) {
+      indexInsert = items.length - 1;
+    }
+    listTemp = [
+      ...items.slice(0, indexInsert),
+      { code: CREATE_JOBSEEKER_FORM },
+      ...items.slice(indexInsert)
+    ];
+    listCurrent = listTemp;
+  }
 
   return (
     <div>
@@ -86,7 +106,10 @@ const CandidateListing = ({
             {!isEmpty && (
               <>
                 <CandidateList>
-                  {items?.map(item => {
+                  {listCurrent?.map(item => {
+                    if (item?.code == CREATE_JOBSEEKER_FORM) {
+                      return <ResumeForm isListing={true} />;
+                    }
                     if (isOpenDetail) {
                       return (
                         <CardSizeDetail

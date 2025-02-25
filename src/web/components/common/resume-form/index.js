@@ -5,15 +5,76 @@ import {
   BoldText,
   FormElement,
   FormGroup,
-  StyledInput
+  StyledInput,
+  WrapperInput,
+  InputContent,
+  WrapperButton
 } from './style';
 import { Button, ButtonVariant } from '../form';
+import { Constant } from '@/resources';
+import { InputEmail, InputText } from '../recruit-ai';
+import { useForm } from 'react-hook-form';
+import { listInput } from './data';
+import { validationsPhone } from '@/utils/validation';
 
-const ResumeForm = () => {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    email: ''
+const fieldNames = {
+  name: 'name',
+  phone: 'phone',
+  email: 'email'
+};
+
+const FormFillJobseeker = 'form-fill-jobseeker';
+const InputRender = props => {
+  const { item } = props;
+
+  return (
+    <>
+      {
+        {
+          [Constant.input_type.text]: <InputText {...props} />,
+
+          [Constant.input_type.phone]: (
+            <InputText
+              {...props}
+              register={
+                fieldNames.phone === item.name
+                  ? {
+                      ...props.register(fieldNames.phone, {
+                        ...validationsPhone()
+                      })
+                    }
+                  : props.register
+              }
+            />
+          ),
+          [Constant.input_type.email]: <InputEmail {...props} />
+        }[item.input_type]
+      }
+    </>
+  );
+};
+
+const initialValues = {
+  name: '',
+  phone: '',
+  email: ''
+};
+
+const ResumeForm = ({ isListing = false }) => {
+  const {
+    handleSubmit,
+    setValue,
+    getValues,
+    clearErrors,
+    register,
+    control,
+    trigger,
+    watch,
+    setError,
+    formState: { errors }
+  } = useForm({
+    mode: 'onBlur',
+    defaultValues: initialValues
   });
 
   const handleChange = e => {
@@ -24,62 +85,53 @@ const ResumeForm = () => {
     }));
   };
 
-  const handleSubmit = e => {
-    e.preventDefault();
+  const onSubmit = async data => {
     // Xử lý logic gửi form
-    console.log('Form submitted:', formData);
+    console.log('Form submitted:', data);
   };
 
   return (
     <FormContainer>
       <FormTitle>
-        <p>
-          Tạo hồ sơ ngay tiếp cận hơn <BoldText>1000+</BoldText>
-        </p>
-        <p>
-          <BoldText>doanh nghiệp</BoldText> chất lượng!
-        </p>
+        Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
       </FormTitle>
 
-      <FormElement onSubmit={handleSubmit}>
-        <FormGroup>
-          <StyledInput
-            type="text"
-            name="fullName"
-            value={formData.fullName}
-            onChange={handleChange}
-            placeholder="Nhập họ tên"
-            required
-          />
-        </FormGroup>
-
-        <FormGroup>
-          <StyledInput
-            type="tel"
-            name="phone"
-            value={formData.phone}
-            onChange={handleChange}
-            placeholder="Số điện thoại"
-            required
-          />
-        </FormGroup>
-
-        <FormGroup>
-          <StyledInput
-            type="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            placeholder="Email"
-            required
-          />
-        </FormGroup>
-
-        <Button variant={ButtonVariant.solidGreen}>
-          {/* <img alt="" src="/icons/locked-white.svg" width={20} height={20} /> */}
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        autoComplete="off"
+        id={FormFillJobseeker}
+      >
+        <InputContent isListing={isListing}>
+          {listInput.map((item, index) => {
+            return (
+              <InputRender
+                key={item.id}
+                item={item}
+                errors={errors}
+                setValue={setValue}
+                getValues={getValues}
+                clearErrors={clearErrors}
+                register={register}
+                control={control}
+                watch={watch}
+                setError={setError}
+                setVerified={() => {}}
+                trigger={trigger}
+                isPhone={item.name === fieldNames.phone ?? false}
+              />
+            );
+          })}
+        </InputContent>
+      </form>
+      <WrapperButton isListing={isListing}>
+        <Button
+          type="submit"
+          form={FormFillJobseeker}
+          variant={ButtonVariant.solidGreen}
+        >
           <span>Tạo hồ sơ miễn phí</span>
         </Button>
-      </FormElement>
+      </WrapperButton>
     </FormContainer>
   );
 };
