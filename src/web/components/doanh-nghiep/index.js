@@ -27,9 +27,6 @@ const DEFAULT_VALUES = {
   page: DEFAULT_PAGE
 };
 
-// Danh sách các trường cần bỏ qua khi kiểm tra sự thay đổi của defaultValues
-const excludedFields = ['limit', 'offset', 'page'];
-
 const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
   const {
     state: {
@@ -81,6 +78,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
       setOrganizations(resp.data);
       setPagination({ ...pagination, totalRows: resp.data.total });
     } else {
+      setOrganizations({ items: [], total: 0 });
       toast.error(resp.error?.message);
     }
     setLoading(false);
@@ -96,14 +94,19 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
     window.scroll(0, 0);
   };
 
+  // Danh sách các trường cần bỏ qua khi kiểm tra sự thay đổi của defaultValues
+  const EXCLUDED_FIELDS = isMobile
+    ? ['limit', 'offset', 'page', 'keyword']
+    : ['limit', 'offset', 'page'];
+
   // Function kiểm tra giá trị hiện tại có khác với giá trị mặc định không
   const isDefaultValuesChanged = currentValues => {
     // Kiểm tra nếu currentValues không tồn tại
     if (!currentValues) return false;
 
-    // So sánh từng property, bỏ qua các trường trong excludedFields
+    // So sánh từng property, bỏ qua các trường trong EXCLUDED_FIELDS
     return Object.keys(DEFAULT_VALUES)
-      .filter(key => !excludedFields.includes(key)) // Lọc bỏ các trường không cần so sánh
+      .filter(key => !EXCLUDED_FIELDS.includes(key)) // Lọc bỏ các trường không cần so sánh
       .some(key => {
         const initialValue = DEFAULT_VALUES[key];
         const currentValue = currentValues[key];
@@ -149,6 +152,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
           disabled={disabled}
           defaultValues={DEFAULT_VALUES}
           fetchData={fetchOrganizations}
+          loading={loading}
         />
 
         {loading ? (

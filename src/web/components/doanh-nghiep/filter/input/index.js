@@ -1,7 +1,7 @@
 import { useAppContext } from '@/context';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { device } from '@/styles/break-points';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 
 const Title = styled.div`
@@ -81,7 +81,6 @@ const FilterInput = ({
   suggestData = [],
   params,
   name,
-  suffixIcon = '',
   fetchData
 }) => {
   const {
@@ -105,7 +104,7 @@ const FilterInput = ({
 
     // Xử lý trường hợp đặc biệt cho TPHCM
     if (inputValue === 'hồ' || inputValue === 'hcm') {
-      const findItem = suggestData.find(i => i.name === 'TP.HCM');
+      const findItem = suggestData.find(i => i === 'TP.HCM');
       return [findItem];
     }
 
@@ -115,14 +114,15 @@ const FilterInput = ({
       const suggestLower = suggest.toLowerCase();
       return (
         suggestLower.startsWith(inputValue) ||
-        (suggest.name === 'TPHCM' &&
+        (suggest === 'TPHCM' &&
           (inputValue.includes('hcm') || inputValue.includes('hồ')))
       );
     });
   };
 
-  // Highlight chữ cái được match với danh sách gợi ý
+  //Highlight chữ cái được match với danh sách gợi ý
   const highlightText = (text, search) => {
+    console.log('text: ', text);
     if (text === 'TPHCM') return text;
 
     const searchLength = search.length;
@@ -147,10 +147,8 @@ const FilterInput = ({
   };
 
   // Xử lý khi click vào gợi ý
-  // Nếu là Tỉnh thành và là mobile thì chỉ set giá trị
-  // Còn tất cả trường hợp còn lại thì set giá trị và fetch dữ liệu
   const onClickSuggest = (item, name) => {
-    if (name === 'location' && isMobile) {
+    if (isMobile) {
       onChange(name, item);
       setSuggestions(getSuggestions(item));
     } else {
@@ -162,16 +160,10 @@ const FilterInput = ({
     setShowSuggest(false);
   };
 
-  const onSearch = () => {
-    fetchData(params);
-  };
-
   // Xử lý khi nhấn Enter
-  // Nếu là Tỉnh thành và là mobile thì chỉ ẩn gợi ý
-  // Còn tất cả trường hợp còn lại thì fetch dữ liệu và ẩn gợi ý
   const handleKeyDown = e => {
     if (e.key === 'Enter') {
-      if (name === 'location' && isMobile) {
+      if (isMobile) {
         setShowSuggest(false);
       } else {
         fetchData(params);
@@ -179,6 +171,8 @@ const FilterInput = ({
       }
     }
   };
+
+  console.log('suggestions', suggestions);
 
   return (
     <FilterInputWrapper>
@@ -190,14 +184,7 @@ const FilterInput = ({
         onChange={onChangeInput}
         onFocus={() => setShowSuggest(true)}
         onKeyDown={handleKeyDown}
-        isHaveIcon={suffixIcon}
       />
-
-      {suffixIcon && (
-        <SuffixIcon onClick={onSearch}>
-          <img src={suffixIcon} alt="" width={32} height={32} />
-        </SuffixIcon>
-      )}
 
       {showSuggest && params[name] && suggestions.length > 0 && (
         <SuggestWrapper ref={ref}>
@@ -242,8 +229,4 @@ const Input = styled.input.attrs(props => ({
   ::placeholder {
     color: var(--cement-dark);
   }
-
-  ${device.down.md`
-    padding: 0 40px 0 16px;
-  `}
 `;

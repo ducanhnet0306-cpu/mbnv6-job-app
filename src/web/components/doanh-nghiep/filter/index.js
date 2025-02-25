@@ -12,6 +12,7 @@ import { LineHR } from '@/components/common';
 import Popup, { PopupType } from '@/components/common/popup';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { orgServices } from '@/services';
+import FilterInputLocation from './input-location';
 
 const BusinessFilter = ({
   params,
@@ -20,7 +21,8 @@ const BusinessFilter = ({
   citiesConfig,
   disabled,
   defaultValues,
-  fetchData
+  fetchData,
+  loading
 }) => {
   const [cities, setCities] = useState([]);
   const [openFilter, setOpenFilter] = useState(false);
@@ -58,26 +60,29 @@ const BusinessFilter = ({
 
   //----------------------Functions-----------------------
   const onChangeCheckbox = (name, value) => {
-    const existedValueRemoved = params[name].filter(i => i !== value);
-    if (params[name].includes(value)) {
-      setParams({ ...params, [name]: existedValueRemoved });
-    } else {
-      if (params[name].length < 3) {
-        setParams({ ...params, [name]: [...params[name], value] });
+    if (!loading) {
+      const existedValueRemoved = params[name].filter(i => i !== value);
+      if (params[name].includes(value)) {
+        setParams({ ...params, [name]: existedValueRemoved });
+      } else {
+        if (params[name].length < 3) {
+          setParams({ ...params, [name]: [...params[name], value] });
+        }
       }
     }
   };
 
   const onChangeRadio = (name, value) => {
-    setParams({ ...params, [name]: value });
+    if (!loading) setParams({ ...params, [name]: value });
   };
 
   const onChangeInput = (name, value) => {
-    setParams({ ...params, [name]: value });
+    if (!loading) setParams({ ...params, [name]: value });
   };
 
   const onResetValues = () => {
     setParams(defaultValues);
+    fetchData(defaultValues);
   };
 
   const onSubmit = () => {
@@ -95,11 +100,9 @@ const BusinessFilter = ({
     }
   };
 
-  console.log('suggestOrgName', suggestOrgName);
-
   return (
     <BusinessFilterWrapper>
-      <FilterInput
+      <FilterInputLocation
         title={'Tìm doanh nghiệp'}
         placeholder={'Nhập tên doanh nghiệp'}
         onChange={onChangeInput}

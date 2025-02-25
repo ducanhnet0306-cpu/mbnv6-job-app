@@ -9,6 +9,10 @@ export const BusinessWrapper = styled(DisplayFlex)`
   gap: 16px;
   flex-direction: column;
   width: 100%;
+
+  ${device.down.md`
+    gap: 12px;
+  `}
 `;
 
 export const BusinessItemWrapper = styled(DisplayFlex)`
@@ -76,7 +80,7 @@ export const BusinessName = styled(DisplayFlex)`
     ${device.down.md`
       display: inline-block;
       height: 18px;
-      width: 54px;
+      width: 57px;
       padding: 1px 0;
     `}
   }
