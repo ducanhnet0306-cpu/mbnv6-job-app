@@ -1,3 +1,4 @@
+import { PartnerBadgeWrapper } from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
@@ -116,7 +117,7 @@ const TitleWrapper = styled.div`
     gap: 12px;
     flex-direction: column;
 
-    > span {
+    > span, .organization-name {
       font-size: 14px;
       line-height: 21px;
       color: #64646D;
@@ -135,7 +136,7 @@ const TitleWrapper = styled.div`
     gap: 4px;
     flex-direction: column;
 
-    > span {
+    > span, .organization-name {
       font-size: 12px;
       line-height: 18px;
       color: #64646D;
@@ -331,7 +332,11 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
         <Info>
           <TitleWrapper>
             <Title onClick={() => onClick(item)}>{item.title}</Title>
-            {item.org?.name && <span>{item.org?.name}</span>}
+            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+              {item.org?.name && (
+                <span className="organization-name">{item.org?.name}</span>
+              )}
+            </PartnerBadgeWrapper>
           </TitleWrapper>
 
           <ExtraWrapper className="pc-only">

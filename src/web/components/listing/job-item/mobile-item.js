@@ -1,4 +1,7 @@
-import { FavoriteClassifiedIcon } from '@/components/common';
+import {
+  FavoriteClassifiedIcon,
+  PartnerBadgeWrapper
+} from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import { isPostingUrgent } from '@/utils/common';
 import styled from 'styled-components';
@@ -239,7 +242,7 @@ const Title = styled.div`
     flex-direction: column;
     gap: 12px;
 
-    > span {
+    > span, .company-name {
       font-size: 14px;
       line-height: 21px;
       color: #64646d;
@@ -259,7 +262,7 @@ const Title = styled.div`
     flex-direction: column;
     gap: 4px;
 
-    > span {
+    > span, .company-name {
       font-size: 14px;
       line-height: 21px;
       color: #64646d;
@@ -278,7 +281,12 @@ const Title = styled.div`
 /** Vì render theo `isMobile` (client-side) nên SSR luôn render Component này.
  * Do đó cần khởi tạo css cho phiên bản desktop (sử dụng media min-width lg) tránh layout-shift trên desktop.
  */
-export const JobItemMobile = ({ item, post_listing, onClick }) => {
+export const JobItemMobile = ({
+  item,
+  post_listing,
+  onClick,
+  hidePartnerBadge
+}) => {
   const isUrgent = isPostingUrgent(item);
   const defaultLogo = '/images/post/default-logo-business.png';
   return (
@@ -304,7 +312,13 @@ export const JobItemMobile = ({ item, post_listing, onClick }) => {
               <JobItemTitle onClick={() => onClick(item, post_listing)}>
                 <span>{item.title}</span>
               </JobItemTitle>
-              <span>{item.company_name}</span>
+
+              <PartnerBadgeWrapper
+                hidePartnerBadge={hidePartnerBadge}
+                isVerifiedPartner={item?.is_partner}
+              >
+                <span className="company-name">{item.company_name}</span>
+              </PartnerBadgeWrapper>
             </Title>
 
             <JobItemDescription className="pc-only">

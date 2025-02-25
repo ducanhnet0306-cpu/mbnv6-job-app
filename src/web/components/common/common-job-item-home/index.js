@@ -17,6 +17,7 @@ import {
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
+import { PartnerBadgeWrapper } from '../partner-business';
 
 const CommonJobItemHome = ({
   item,
@@ -96,9 +97,11 @@ const CommonJobItemHome = ({
             <Link href={item.url}>{item.title}</Link>
           </JobHomeTitle>
 
-          {item.company_name && (
-            <JobHomeCompanyName>{item.company_name}</JobHomeCompanyName>
-          )}
+          <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
+            {item.company_name && (
+              <JobHomeCompanyName>{item.company_name}</JobHomeCompanyName>
+            )}
+          </PartnerBadgeWrapper>
         </JobCardInfo>
       </JobCardInfoWrapper>
 

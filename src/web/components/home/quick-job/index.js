@@ -1,4 +1,4 @@
-import { Container } from '@/components/common';
+import { ContainerV2 } from '@/components/common';
 import {
   QuickJobContainer,
   QuickJobItemWrapper,
@@ -55,7 +55,7 @@ const QuickJob = ({ title, quickJobs = [] }) => {
   };
 
   return (
-    <Container>
+    <ContainerV2>
       <QuickJobContainer>
         <QuickJobTitle>
           <img src="/images/find-job-icon.png" width={36} height={36} alt="" />
@@ -88,7 +88,7 @@ const QuickJob = ({ title, quickJobs = [] }) => {
           body={<QuickJobsPopup data={listFind} search={search} />}
         />
       )}
-    </Container>
+    </ContainerV2>
   );
 };
 

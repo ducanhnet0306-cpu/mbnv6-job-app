@@ -686,7 +686,6 @@ export const hideInfoWithDate = (day, month, year) => {
 
   return currentDay > day && currentMonth + 1 === month && currentYear === year;
 };
-
 // Hàm viết hoa chữ đầu chuẩn tên tiếng Việt
 export const capitalizeWords = name => {
   if (!name) return '';

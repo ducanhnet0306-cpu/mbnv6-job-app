@@ -1,3 +1,4 @@
+import { PartnerBadgeWrapper } from '@/components/common';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -54,7 +55,8 @@ const ShrinkTitleWrapper = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > span {
+  > span,
+  .organization-name {
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -140,7 +142,8 @@ const TitleWrapper = styled.div`
   gap: 12px;
   flex-direction: column;
 
-  > span {
+  > span,
+  .organization-name {
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -342,8 +345,11 @@ export const ShrinkSpecialJobItem = ({
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
-
-              {item.org?.name && <span>{item.org?.name}</span>}
+              <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+                {item.org?.name && (
+                  <span className="organization-name">{item.org?.name}</span>
+                )}
+              </PartnerBadgeWrapper>
 
               {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
@@ -464,7 +470,12 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
                 {item.title}
               </Link>
             </Title>
-            {item.org?.name && <span>{item.org?.name}</span>}
+
+            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+              {item.org?.name && (
+                <span className="organization-name">{item.org?.name}</span>
+              )}
+            </PartnerBadgeWrapper>
 
             {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}

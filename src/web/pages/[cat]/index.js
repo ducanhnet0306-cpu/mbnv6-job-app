@@ -101,17 +101,20 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
     });
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
+
     const offset = Constant.pagination.limit * (pageNo - 1);
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...convertObjectToParam(objFilter),
       offset,
       sort: 0,
+      job_sort: query?.job_sort || Constant.sort_type_latest,
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
       offset: 0,
-      limit: 3
+      limit: 3,
+      job_sort: query?.job_sort || Constant.sort_type_latest
     });
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));

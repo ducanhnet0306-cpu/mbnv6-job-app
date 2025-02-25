@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import { FavoriteClassifiedIcon } from '@/components/common';
+import {
+  FavoriteClassifiedIcon,
+  PartnerBadgeWrapper
+} from '@/components/common';
 import styled from 'styled-components';
 import { isPostingUrgent } from '@/utils/common';
 import { device } from '@/styles/break-points';
@@ -243,7 +246,8 @@ const Title = styled.div`
   flex-direction: column;
   gap: 12px;
 
-  > span {
+  > span,
+  .company-name {
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
@@ -263,7 +267,8 @@ export const JobItemPC = ({
   post_listing,
   onClick,
   isActive,
-  showDetail
+  showDetail,
+  hidePartnerBadge
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
@@ -328,7 +333,15 @@ export const JobItemPC = ({
                   </Link>
                 </JobItemTitle>
               )}
-              {item.company_name && <span>{item.company_name}</span>}
+
+              <PartnerBadgeWrapper
+                hidePartnerBadge={hidePartnerBadge}
+                isVerifiedPartner={item?.is_partner}
+              >
+                {item.company_name && (
+                  <span className="company-name">{item.company_name}</span>
+                )}
+              </PartnerBadgeWrapper>
             </Title>
 
             {!showDetail && (

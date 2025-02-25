@@ -1,4 +1,7 @@
-import { FavoriteClassifiedIcon } from '@/components/common';
+import {
+  FavoriteClassifiedIcon,
+  PartnerBadgeWrapper
+} from '@/components/common';
 import { Constant } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import Link from 'next/link';
@@ -372,7 +375,9 @@ export const SpecialJobItem = ({
                 <span>{item.title}</span>
               </Link>
             </JobTitle>
-            <span className="company-name">{item.org?.name}</span>
+            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+              <span className="company-name">{item.org?.name}</span>
+            </PartnerBadgeWrapper>
           </JobInfo>
         </JobInfoWrapper>
 
