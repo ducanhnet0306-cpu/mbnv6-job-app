@@ -38,7 +38,7 @@ export const MenusUtilitiesEmployer = [
     ga_category: 'personal',
     ga_action: 'candidates',
     icon_url: '/icons/menus/candidates.svg',
-    url: '/dashboard/ung-vien',
+    url: '/ung-vien',
     action: 'link',
     auth_type: '',
     is_auth: false,
@@ -50,7 +50,7 @@ export const MenusUtilitiesEmployer = [
 ];
 
 export const FILTER_DATA = {
-  url: '/dashboard/ung-vien',
+  url: '/ung-vien',
   sub_url: '',
   query: '',
   key: 'f57ebd8b8e2a7fb854cccd0e68a8de85',

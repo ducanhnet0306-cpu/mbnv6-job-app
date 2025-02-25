@@ -124,9 +124,9 @@ const CandidateDetail = ({
         <Breadcrumb
           data={[
             { url: '/', name: 'Trang chủ' },
-            { url: '/dashboard/ung-vien', name: 'Ứng viên' },
+            { url: '/ung-vien', name: 'Ứng viên' },
             {
-              url: `/dashboard/ung-vien/cv/${router.query.id}`,
+              url: `/ung-vien/cv/${router.query.id}`,
               name: 'Chi tiết hồ sơ'
             }
           ]}
