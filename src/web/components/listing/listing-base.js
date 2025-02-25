@@ -45,7 +45,7 @@ const propTypes = {
   categoryConfig: PropTypes.object
 };
 
-const getUrl = f => {
+export const getUrl = f => {
   return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
@@ -103,6 +103,10 @@ const ListingBase = props => {
 
   const [detail, setDetail] = useState(null);
 
+  const [sortValue, setSortValue] = useState(
+    query?.job_sort || Constant.sort_type_latest
+  );
+
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
@@ -132,7 +136,6 @@ const ListingBase = props => {
       trackingSearch(filters);
       setFilters(filters);
       setCurrentFilterValues(filterValues);
-
       setDetail(null);
     }
   }, [props.id]);
@@ -179,7 +182,10 @@ const ListingBase = props => {
 
   const onPageChange = async page => {
     if (page > 0 && page !== currentPage) {
-      const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
+      const newUrl =
+        getUrl(currentFilterValues) +
+        `?page=${page}` +
+        `&job_sort=${sortValue}`;
       router.push(newUrl, undefined, { scroll: false });
       scrollToTopSmoothly(500);
     }
@@ -290,6 +296,12 @@ const ListingBase = props => {
               categoryConfig={categoryConfig}
               citiesConfig={citiesConfig}
               trackingIds={trackingIds}
+              setClassifiedList={setClassifiedList}
+              setSpecialList={setSpecialList}
+              filters={filters}
+              sortValue={sortValue}
+              setSortValue={setSortValue}
+              currentFilterValues={currentFilterValues}
             />
           </ListingMain>
 
