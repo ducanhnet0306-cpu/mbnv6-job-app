@@ -46,9 +46,9 @@ const Candidate = props => {
         jobConfig[name]?.find(i => i.id === value)?.name || '';
 
       const gender = getJobConfigValue('gender', detail.gender);
-      setTitle(
-        `${detail.full_name}, sinh năm ${detail.birth_year}, giới tính ${gender}`
-      );
+
+      const titleCurrent = `${detail.full_name}, sinh năm ${detail.birth_year}, giới tính ${gender}`;
+      setTitle(titleCurrent);
     }
   }, [detail]);
 

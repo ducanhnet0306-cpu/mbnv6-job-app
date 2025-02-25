@@ -19,6 +19,7 @@ import CandidateNote from '../note';
 import CandidatesSkeleton from '../skeleton';
 import { CardSizeDetail } from './card-size-detail';
 import { useEffect } from 'react';
+import useWindowSize from '@/hooks/use-window-size';
 
 const CandidateListing = ({
   authorized,
@@ -166,7 +167,7 @@ const CandidateListing = ({
         />
       )}
 
-      {isMobile && isOpenDetail && (
+      {/* {isMobile && isOpenDetail && (
         <ModalDetail
           citiesConfig={citiesConfig}
           jobConfig={jobConfig}
@@ -176,7 +177,7 @@ const CandidateListing = ({
           user_id={selectedUserId}
           onReload={onPaymentSuccess}
         />
-      )}
+      )} */}
     </div>
   );
 };

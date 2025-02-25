@@ -183,7 +183,7 @@ const SidebarDetail = ({
             <div className="contact-info">
               <div className="full-name">
                 <Link
-                  href={`${Resources.pages.candidates}/${detail.user_id}`}
+                  href={`${Resources.pages.candidatesDetail(detail.user_id)}`}
                   target="_blank"
                 >
                   {detail.full_name}

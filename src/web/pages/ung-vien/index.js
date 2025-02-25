@@ -1,7 +1,5 @@
 import CandidatesListing from '@/components/candidates-listing';
-import { defaultValueCandidate } from '@/components/candidates-listing/data';
 import { FILTER_DATA } from '@/components/dashboard/candidate-listing/data';
-import { SEODATA } from '@/components/dashboard/candidate-listing/seo-data';
 import { Constant } from '@/resources';
 import {
   commonServices,
@@ -11,7 +9,11 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import { objectToParams } from '@/utils/common';
+import {
+  convertObjectToObjectByID,
+  convertObjectToParam,
+  getSeoParamForCandidate
+} from '@/utils/common';
 import React from 'react';
 
 const PageListing = props => {
@@ -57,69 +59,74 @@ PageListing.getInitialProps = async ({ res, query }) => {
     null
   );
   const { page, ...queryParams } = query;
-  let filterValues = {};
 
-  let params = { ...defaultValueCandidate, ...query };
-  const path = `/`;
+  let path = '/dashboard/ung-vien';
 
-  const getFilterValuesResp = await filterServices.getFilterValuesCandidates({
-    path,
-    ...queryParams
-  });
+  const [jobFilterConfig, filterConfig, jobConfig, commonConfig] =
+    await Promise.all([
+      jobFilterConfigTask,
+      filterConfigTask,
+      jobConfigTask,
+      commonConfigTask
+    ]);
 
-  if (getFilterValuesResp.success) {
-    console.log('getFilterValuesResp >>>', getFilterValuesResp);
-    filterValues = getFilterValuesResp.data || {};
-  }
-
-  if (Object.keys(filterValues).length > 0) {
-    const filters = filterValues.filters;
-
-    params = {
-      ...params,
-      ...filters
-    };
-  }
-
-  const pageNo = Math.max(1, parseInt(query.page || 1));
-  const offset = Constant.pagination.limit * (pageNo - 1);
-
-  const objFilter = objectToParams({ ...params });
-  console.log('objFilter >>>', objFilter);
-
-  const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
-    ...objFilter,
-    offset
-  });
-
-  const seoTask = getApiResp(seoServices.getSeo, filterValues);
-
-  const [
-    jobFilterConfig,
-    commonConfig,
-    filterConfig,
-    jobConfig,
-    seo,
-    jobSeekerList
-  ] = await Promise.all([
-    jobFilterConfigTask,
-    commonConfigTask,
-    filterConfigTask,
-    jobConfigTask,
-    seoTask,
-    jobSeekersTask
-  ]);
-
-  return {
+  const commonData = {
     menuConfig: commonConfig.config,
     jobFilterConfig: jobFilterConfig || {},
     filterConfig: filterConfig,
     jobConfig: jobConfig,
     footer: commonConfig.footer,
-    seo: SEODATA,
-    filterValues: FILTER_DATA,
-    citiesConfig: commonConfig.cities,
-    jobSeekerList
+    citiesConfig: commonConfig.cities
+  };
+
+  const getFilterValuesResp = await filterServices.getFilterValues({
+    path,
+    ...queryParams
+  });
+
+  let filterValues = FILTER_DATA;
+
+  // seo listing
+  if (getFilterValuesResp.success) {
+    filterValues = getFilterValuesResp.data || {};
+  }
+
+  if (!filterValues.filters) {
+    return { ...commonData, notfound: true };
+  }
+
+  let listingConfig = {};
+
+  if (Object.keys(filterValues).length > 0) {
+    const filters = filterValues.filters;
+
+    const objFilter = convertObjectToObjectByID(filters);
+
+    const pageNo = Math.max(1, parseInt(query.page || 1));
+    const offset = Constant.pagination.limit * (pageNo - 1);
+
+    const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
+      ...convertObjectToParam(objFilter),
+      offset
+    });
+
+    const seoTask = getApiResp(
+      seoServices.getSeo,
+      getSeoParamForCandidate(objFilter)
+    );
+
+    const [seo, jobSeekerList] = await Promise.all([seoTask, jobSeekersTask]);
+
+    listingConfig = {
+      seo,
+      filterValues,
+      jobSeekerList
+    };
+  }
+
+  return {
+    ...commonData,
+    ...listingConfig
   };
 };
 

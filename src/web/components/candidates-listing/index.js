@@ -4,6 +4,7 @@ import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
 import { Constant, Resources } from '@/resources';
 import {
+  filterServices,
   getApiResp,
   invoiceServices,
   jobServices,
@@ -26,7 +27,11 @@ import {
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
-import { getHash, scrollToTopSmoothly } from '@/utils/common';
+import {
+  convertObjectToParam,
+  getHash,
+  scrollToTopSmoothly
+} from '@/utils/common';
 import { toast } from 'react-toastify';
 import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
@@ -78,9 +83,10 @@ const CandidatesListing = props => {
   } = props;
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
-  const [params, setParams] = useState(
-    filterValues?.filters || defaultValueCandidate
-  );
+  const [params, setParams] = useState({
+    ...defaultValueCandidate,
+    ...filterValues?.filters
+  });
   //---------//
   const [jobSeekers, setJobSeekers] = useState(
     jobSeekerList || { items: [], total: 0, similars: [] }
@@ -171,18 +177,18 @@ const CandidatesListing = props => {
     }
   }, [authorized]);
 
-  useEffect(() => {
-    if (!isMobile) {
-      const hash = queryString.parse(location.hash, { parseNumbers: true });
-      // if (!hash.user_id) {
-      //   if (jobSeekers?.items?.length > 0) {
-      //     setSelectedUserId(jobSeekers.items[0].user_id);
-      //   } else if (jobSeekers?.similars?.length > 0) {
-      //     setSelectedUserId(jobSeekers.similars[0].user_id);
-      //   }
-      // }
-    }
-  }, [jobSeekers, isMobile]);
+  // useEffect(() => {
+  //   if (!isMobile) {
+  //     const hash = queryString.parse(location.hash, { parseNumbers: true });
+  //     if (!hash.user_id) {
+  //       if (jobSeekers?.items?.length > 0) {
+  //         setSelectedUserId(jobSeekers.items[0].user_id);
+  //       } else if (jobSeekers?.similars?.length > 0) {
+  //         setSelectedUserId(jobSeekers.similars[0].user_id);
+  //       }
+  //     }
+  //   }
+  // }, [jobSeekers, isMobile]);
 
   useEffect(() => {
     if (authorized) {
@@ -190,38 +196,44 @@ const CandidatesListing = props => {
     }
   }, [authorized]);
 
-  const getJobSeekers = async (data, fetchWhenMount = false) => {
-    const resp = await jobseekerServices.getJobSeekers(data);
-
-    if (isUnmounted) return;
-
-    if (resp.success) {
-      setJobSeekers(resp.data);
-    } else {
-      toast.error(resp.error?.message);
+  useEffect(() => {
+    if (isMobile) {
+      setSelectedUserId(null);
     }
-    setLoading(false);
+  }, [isMobile]);
 
-    // if (fetchWhenMount) {
-    //   router.replace(
-    //     {
-    //       pathname: Resources.pages.candidates,
-    //       hash: queryString.stringify(data)
-    //     },
-    //     null,
-    //     { shallow: true }
-    //   );
-    // } else {
-    //   router.push(
-    //     {
-    //       pathname: Resources.pages.candidates,
-    //       hash: queryString.stringify(data)
-    //     },
-    //     null,
-    //     { shallow: true }
-    //   );
-    // }
-  };
+  // const getJobSeekers = async (data, fetchWhenMount = false) => {
+  //   const resp = await jobseekerServices.getJobSeekers(data);
+
+  //   if (isUnmounted) return;
+
+  //   if (resp.success) {
+  //     setJobSeekers(resp.data);
+  //   } else {
+  //     toast.error(resp.error?.message);
+  //   }
+  //   setLoading(false);
+
+  //   if (fetchWhenMount) {
+  //     router.replace(
+  //       {
+  //         pathname: Resources.pages.candidates,
+  //         hash: queryString.stringify(data)
+  //       },
+  //       null,
+  //       { shallow: true }
+  //     );
+  //   } else {
+  //     router.push(
+  //       {
+  //         pathname: Resources.pages.candidates,
+  //         hash: queryString.stringify(data)
+  //       },
+  //       null,
+  //       { shallow: true }
+  //     );
+  //   }
+  // };
 
   const getJobServices = async () => {
     const resp = await jobServices.getJobServices();
@@ -354,22 +366,35 @@ const CandidatesListing = props => {
     }
   };
 
-  const filter = data => {
+  const filter = async data => {
     // const { user_id, ...params } = data;
-    // let getParams = { ...params };
+    let getParams = { ...data };
 
-    // if (typeof params.sort_types == 'number') {
-    //   getParams = { ...params, sort_types: [params.sort_types] };
-    // }
+    if (typeof params.sort_types == 'number') {
+      getParams = { ...params, sort_types: [params.sort_types] };
+    }
+    console.log('getParams >>>', getParams);
 
-    setParams(data);
-    // getJobSeekers({ ...getParams, offset: 0, page: 1 });
-    // setSelectedUserId(null);
-    // call api getFilter Value
+    setParams(getParams);
 
-    setCurrentPage(1);
-    const newUrl = getUrl(currentFilterValues);
-    router.push(newUrl, undefined, { shallow: false, scroll: true });
+    const filterValuesResp = await getApiResp(
+      filterServices.getFilterValues,
+      convertObjectToParam(filter)
+    );
+
+    setSelectedUserId(null);
+
+    if (
+      filterValuesResp &&
+      filterValuesResp.key_query != currentFilterValues.key_query
+    ) {
+      setCurrentPage(1);
+      const newUrl = getUrl(filterValuesResp);
+      router.push(`/dashboard/ung-vien/${newUrl}`, undefined, {
+        shallow: false,
+        scroll: true
+      });
+    }
   };
 
   const onToggleOpenDetail = item => {
@@ -381,6 +406,15 @@ const CandidatesListing = props => {
     }
 
     const userId = item?.user_id;
+    // link page detail
+    if (isMobile && userId) {
+      const pathname = Resources.pages.candidatesDetail(userId);
+
+      router.push({ pathname }, null, { shallow: true });
+
+      return;
+    }
+
     setSelectedUserId(userId);
 
     if (!userId || userId !== selectedUserId) {
@@ -485,7 +519,7 @@ const CandidatesListing = props => {
         </CandidatesContent>
       </CandidatesContentWrapper>
       <SplitLine heightMobile={16} heightDesktop={24} />
-      <SEO data={seoData} maxHeightDesktop={351} maxHeightMobile={450} />
+      <SEO data={seoData} />
     </>
   );
 };
