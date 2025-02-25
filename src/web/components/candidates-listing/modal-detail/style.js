@@ -351,7 +351,7 @@ const GoodCandidateBadge = styled.div`
   gap: 4px;
   padding: 1px 8px;
   left: 7px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: #5e89d1;
   bottom: 4px;
   span {
