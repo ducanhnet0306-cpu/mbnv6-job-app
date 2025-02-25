@@ -282,9 +282,11 @@ const FavoriteIconWrapper = styled.div`
 
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
-  gap: 12px;
+  gap: 8px;
+  flex-direction: column;
+
   ${device.down.lg`
-     flex-direction: row;
+    flex-direction: column;
   `}
 `;
 

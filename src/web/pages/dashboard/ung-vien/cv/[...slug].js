@@ -98,7 +98,7 @@ Candidate.config = {
       mobile: false,
       showSearch: false
     },
-    footer: false,
+    footer: true,
     onTop: false
   },
   isBgr: true

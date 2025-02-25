@@ -28,14 +28,14 @@ export const ContactBlock = styled.div`
   gap: 16px;
 `;
 
-export const ContactContent = styled.div`
+export const ProfileContent = styled.div`
   display: flex;
   gap: 16px;
 
   .avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: 4px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
     position: relative;
 
     img.avatar {
@@ -77,17 +77,6 @@ export const ContactContent = styled.div`
         line-height: 20px;
         color: var(--gray70);
       }
-
-      span.verified {
-        padding: 0 4px;
-        height: 16px;
-        background-color: #078959;
-        border-radius: 4px;
-        color: #fff;
-        font-size: 10px;
-        font-weight: 400;
-        line-height: 15px;
-      }
     }
 
     .input {
@@ -97,26 +86,50 @@ export const ContactContent = styled.div`
   }
 `;
 
+export const ContactContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3.contact-title {
+    display: none;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #212325;
+    display: block;
+  }
+  span.verified {
+    margin-left: 12px;
+    padding: 4px;
+    height: 16px;
+    background-color: #078959;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 15px;
+  }
+`;
+
 export const GoodCandidateBadge = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  border-radius: 8px;
-  background: #084ab9a6;
-  padding: 1px 8px;
-
-  position: absolute;
-  left: 7px;
+  border-radius: 4px;
+  background: #5e89d1;
   bottom: 4px;
-
+  gap: 4px;
+  padding: 1px 7px;
+  left: 6px;
   span {
-    font-size: 12px;
-    line-height: 18px;
+    font-size: 14px;
+    line-height: 21px;
     color: #fff;
 
     ${device.down.md`
       font-size: 10px;
+      line-height: 15px;
     `}
   }
 
@@ -603,6 +616,13 @@ export const AvatarBackground = styled.div`
   }
 `;
 
+export const JobStatusContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+`;
+
 export const JobStatus = styled.div`
   height: 24px;
   display: flex;
@@ -611,15 +631,15 @@ export const JobStatus = styled.div`
   padding: 2px 0;
 
   .icon {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     background: url(${props => props.icon}) center no-repeat;
   }
 
   .name {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 21px;
 
     color: ${props => props.color};
   }
@@ -627,6 +647,7 @@ export const JobStatus = styled.div`
   ${device.down.lg`
     height: 22px;
     .name {
+      font-size: 12px;
       line-height: 18px;
     }
   `}

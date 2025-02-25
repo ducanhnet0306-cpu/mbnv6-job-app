@@ -124,15 +124,18 @@ const CandidateDetail = ({
         <Breadcrumb
           data={[
             { url: '/', name: 'Trang chủ' },
-            { url: '/candidates', name: 'Hồ sơ ứng viên' },
-            { url: `/candidates/${router.query.id}`, name: detail.full_name }
+            { url: '/dashboard/ung-vien', name: 'Ứng viên' },
+            {
+              url: `/dashboard/ung-vien/cv/${router.query.id}`,
+              name: 'Chi tiết hồ sơ'
+            }
           ]}
           layoutStyle={Constant.layout.style.common}
         />
       )}
 
       <CandidateDetailWrapper>
-        <MobileHeader title="Hồ sơ ứng viên" onBack={onBack} />
+        <MobileHeader title="Chi tiết hồ sơ" onBack={onBack} />
 
         <CandidateContent>
           <LeftColumn

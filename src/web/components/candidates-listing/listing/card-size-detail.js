@@ -313,11 +313,11 @@ const GoodCandidateBadge = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 4px;
   background: #5e89d1;
   bottom: 4px;
   gap: 4px;
-  padding: 1px 5px;
+  padding: 3px 13px;
   left: 6px;
   span {
     font-size: 10px;
