@@ -286,8 +286,9 @@ export const createJobseekerConfig = [
           id: 3,
           label: 'Thêm email',
           input_type: 'email',
-          is_required: false,
+          is_required: true,
           name: 'email',
+          message: 'để nhận thông báo từ nhà tuyển dụng.',
           max_length: '150',
           is_max_length: true
         }

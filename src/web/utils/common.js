@@ -686,20 +686,20 @@ export const hideInfoWithDate = (day, month, year) => {
 
   return currentDay > day && currentMonth + 1 === month && currentYear === year;
 };
+// Hàm viết hoa chữ đầu chuẩn tên tiếng Việt
+export const capitalizeWords = name => {
+  if (!name) return '';
 
-// Viết hoa chữ cái đầu của từng từ
-export const capitalizeWords = str => {
-  return str
-    .split(' ')
-    .map(word => {
-      // Kiểm tra nếu từ đầu tiên đã viết hoa
-      if (word.length === 0) return word;
-      if (word[0] === word[0].toUpperCase()) {
-        // Nếu đã viết hoa thì giữ nguyên
-        return word;
-      }
-      // Nếu chưa viết hoa thì viết hoa
-      return word[0].toUpperCase() + word.slice(1).toLowerCase();
-    })
-    .join(' ');
+  // Chuyển thành chữ thường và tách các từ
+  return (
+    name
+      .toLowerCase()
+      .split(' ')
+      // Lọc bỏ khoảng trắng thừa
+      .filter(word => word.length > 0)
+      // Viết hoa chữ cái đầu của mỗi từ
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      // Nối lại thành chuỗi
+      .join(' ')
+  );
 };
