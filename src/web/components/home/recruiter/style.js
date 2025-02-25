@@ -132,6 +132,12 @@ const RecruiterNameWrapper = styled.div`
     font-size: 12px;
     line-height: 18px;
     color: #64646d;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
   }
 `;
 
@@ -214,7 +220,11 @@ export const RecruiterItem = item => {
         <RecruiterItemJobs>
           <img src="/icons/16/job.svg" width={16} height={16} alt="" />
           <Link href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}>
-            <span>{numberWithDots(item.jobs)} công việc</span>
+            <span>
+              {item.jobs > 0
+                ? `${numberWithDots(item.jobs)} công việc`
+                : 'Chưa có tin'}
+            </span>
           </Link>
         </RecruiterItemJobs>
 
