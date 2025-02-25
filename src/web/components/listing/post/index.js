@@ -360,22 +360,23 @@ const ListingPosting = ({
           ))}
         </SortByRadioWrapper>
       </SortByWrapper> */}
-
-        <SpecialJob
-          specials={specials}
-          jobConfig={jobConfig}
-          onTrackingGA={onTrackingGA}
-          onClick={onClickSpecial}
-          showDetail={!!detail}
-          activeItem={detail}
-          categoryConfig={categoryConfig}
-          isSpecial={isDetailSpecial}
-          trackingIds={trackingIds}
-          isListingSpecial={isListingSpecial}
-          sortValue={sortValue}
-          setSortValue={setSortValue}
-          getListingBySort={getListingBySort}
-        />
+        {classifieds.length > 0 && (
+          <SpecialJob
+            specials={specials}
+            jobConfig={jobConfig}
+            onTrackingGA={onTrackingGA}
+            onClick={onClickSpecial}
+            showDetail={!!detail}
+            activeItem={detail}
+            categoryConfig={categoryConfig}
+            isSpecial={isDetailSpecial}
+            trackingIds={trackingIds}
+            isListingSpecial={isListingSpecial}
+            sortValue={sortValue}
+            setSortValue={setSortValue}
+            getListingBySort={getListingBySort}
+          />
+        )}
 
         {classifieds.length > 0 && (
           <JobListWrapper
