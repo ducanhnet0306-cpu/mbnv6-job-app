@@ -345,7 +345,7 @@ export const ShrinkSpecialJobItem = ({
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
-              <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
+              <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
                 {item.org?.name && (
                   <span className="organization-name">{item.org?.name}</span>
                 )}
@@ -471,7 +471,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
               </Link>
             </Title>
 
-            <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
+            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
               {item.org?.name && (
                 <span className="organization-name">{item.org?.name}</span>
               )}

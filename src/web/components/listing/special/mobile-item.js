@@ -332,7 +332,7 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
         <Info>
           <TitleWrapper>
             <Title onClick={() => onClick(item)}>{item.title}</Title>
-            <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
+            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
               {item.org?.name && (
                 <span className="organization-name">{item.org?.name}</span>
               )}

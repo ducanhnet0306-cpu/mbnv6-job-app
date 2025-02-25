@@ -375,7 +375,7 @@ export const SpecialJobItem = ({
                 <span>{item.title}</span>
               </Link>
             </JobTitle>
-            <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
+            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
               <span className="company-name">{item.org?.name}</span>
             </PartnerBadgeWrapper>
           </JobInfo>

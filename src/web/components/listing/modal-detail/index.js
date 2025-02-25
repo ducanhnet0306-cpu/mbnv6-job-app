@@ -462,7 +462,7 @@ export const ModalDetail = ({
         <>
           <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
 
-          {detail?.is_partner && (
+          {detail?.organization?.is_partner && (
             <ContentBoxPartner>
               <PartnerDescriptionCard className="box-partner" />
             </ContentBoxPartner>

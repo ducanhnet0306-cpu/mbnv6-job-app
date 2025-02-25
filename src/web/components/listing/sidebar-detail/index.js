@@ -450,7 +450,7 @@ export const SidebarDetail = ({
               jobConfig={jobConfig}
             />
           )}
-          {detail?.is_partner && <PartnerDescriptionCard />}
+          {detail?.organization?.is_partner && <PartnerDescriptionCard />}
         </DetailBodyMain>
 
         {/* {detail.seo_meta?.footer && (
