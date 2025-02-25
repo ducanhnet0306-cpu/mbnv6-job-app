@@ -30,6 +30,9 @@ const CandidatesFilter = props => {
 
     jobConfig
   } = props;
+  useEffect(() => {
+    console.log('params >>> CandidatesFilter', params);
+  }, [params]);
 
   const {
     handleSubmit,

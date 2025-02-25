@@ -50,13 +50,13 @@ export const MenusUtilitiesEmployer = [
 ];
 
 export const FILTER_DATA = {
-  url: '/dashboard/unng-vien',
+  url: '/dashboard/ung-vien',
   sub_url: '',
   query: '',
   key: 'f57ebd8b8e2a7fb854cccd0e68a8de85',
   key_query: 'f57ebd8b8e2a7fb854cccd0e68a8de85',
   key_breadcrumb: '5613e70170de49cd3d52be47ad9b91bf',
-  filters: {},
+  // filters: {},
   breadcrumbs: [
     {
       url: '/',

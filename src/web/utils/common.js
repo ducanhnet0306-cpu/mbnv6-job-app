@@ -689,3 +689,22 @@ export const hideInfoWithDate = (day, month, year) => {
 
 // Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
 export const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
+
+export const objectToParams = obj => {
+  return Object.entries(obj)
+    .filter(([_, value]) => value !== undefined && value !== null)
+    .map(([key, value]) => {
+      // Handle arrays
+      if (Array.isArray(value)) {
+        if (value.length === 0) {
+          return `${encodeURIComponent(key)}=`;
+        }
+        return value
+          .map(item => `${encodeURIComponent(key)}=${encodeURIComponent(item)}`)
+          .join('&');
+      }
+      // Handle other types
+      return `${encodeURIComponent(key)}=${encodeURIComponent(value)}`;
+    })
+    .join('&');
+};

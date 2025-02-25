@@ -26,27 +26,12 @@ import {
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
-import { getHash } from '@/utils/common';
+import { getHash, scrollToTopSmoothly } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
 import ListingPagination from '../listing/pagination';
-
-const defaultValue = {
-  changed_at: 0,
-  education: 0,
-  experience: 0,
-  gender: 0,
-  is_ready: 0,
-  is_satisfied: 0,
-  job_contract_type: 0,
-  job_types: 0,
-  city_id: 0,
-  district_id: [],
-  offset: 0,
-  sort_types: [802],
-  limit: 20
-};
+import { defaultValueCandidate } from './data';
 
 const defaultQuantity = 5;
 
@@ -67,6 +52,9 @@ const convertArrayParam = (param, defaultValues = []) => {
   return defaultValues;
 };
 
+const getUrl = f => {
+  return f.url + (f.query !== '' ? '?' + f.query : '');
+};
 const CandidatesListing = props => {
   const router = useRouter();
 
@@ -86,20 +74,24 @@ const CandidatesListing = props => {
     jobConfig,
     seo,
     filterValues,
-    menuConfig
+    jobSeekerList
   } = props;
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
-  const [params, setParams] = useState(defaultValue);
+  const [params, setParams] = useState(
+    filterValues?.filters || defaultValueCandidate
+  );
   //---------//
-  const [jobSeekers, setJobSeekers] = useState();
+  const [jobSeekers, setJobSeekers] = useState(
+    jobSeekerList || { items: [], total: 0, similars: [] }
+  );
   const [loading, setLoading] = useState(true);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
-  const [currentPage, setCurrentPage] = useState(query.page || 1);
+  const [currentPage, setCurrentPage] = useState(+query.page || 1);
   // displayServices là danh sách service có khuyến mãi.
   const [displayServices, setDisplayServices] = useState([]);
   const [quantity, setQuantity] = useState(1);
@@ -109,7 +101,15 @@ const CandidatesListing = props => {
   const hashPage = Math.max(1, parseInt(hashPath.page || 1));
 
   const [seoData, setSeoData] = useState(seo);
-  const [currentFilterValues, setCurrentFilterValues] = useState(filterValues);
+  const [currentFilterValues, setCurrentFilterValues] = useState(
+    filterValues || {
+      url: '',
+      query: '',
+      filters: {},
+      links: [],
+      breadcrumbs: []
+    }
+  );
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -121,30 +121,32 @@ const CandidatesListing = props => {
     });
   }, []);
 
-  useEffect(() => {
-    if (location.hash) {
-      const data = queryString.parse(location.hash, { parseNumbers: true });
-      if (data.invoice_id) {
-        setInvoiceId(data.invoice_id);
-        delete data.invoice_id;
-      }
+  // useEffect(() => {
+  //   if (location.hash) {
+  //     const data = queryString.parse(location.hash, { parseNumbers: true });
+  //     if (data.invoice_id) {
+  //       setInvoiceId(data.invoice_id);
+  //       delete data.invoice_id;
+  //     }
 
-      const job_types = convertArrayParam(data.job_types);
-      const district_id = convertArrayParam(data.district_id);
-      const sort_types = convertArrayParam(data.sort_types, [802]);
+  //     const job_types = convertArrayParam(data.job_types);
+  //     const district_id = convertArrayParam(data.district_id);
+  //     const sort_types = convertArrayParam(data.sort_types, [802]);
 
-      const hashParams = { ...data, sort_types, job_types, district_id };
+  //     const hashParams = { ...data, sort_types, job_types, district_id };
 
-      setSelectedUserId(hashParams?.user_id || null);
+  //     setSelectedUserId(hashParams?.user_id || null);
 
-      setParams(hashParams);
+  //     setParams(hashParams);
 
-      const pages = getPages(hashPage);
-      getJobseekersAtPage(pages, hashParams);
-    } else {
-      getJobSeekers(params, true);
-    }
-  }, []);
+  //     const pages = getPages(hashPage);
+  //     getJobseekersAtPage(pages, hashParams);
+  //   } else {
+  //     console.log('params >>>', params);
+
+  //     // getJobSeekers(params, true);
+  //   }
+  // }, []);
 
   useEffect(() => {
     isUnmounted = false;
@@ -353,17 +355,21 @@ const CandidatesListing = props => {
   };
 
   const filter = data => {
-    const { user_id, ...params } = data;
-    let getParams = { ...params };
+    // const { user_id, ...params } = data;
+    // let getParams = { ...params };
 
-    if (typeof params.sort_types == 'number') {
-      getParams = { ...params, sort_types: [params.sort_types] };
-    }
+    // if (typeof params.sort_types == 'number') {
+    //   getParams = { ...params, sort_types: [params.sort_types] };
+    // }
 
-    setParams({ ...getParams, offset: 0 });
-    getJobSeekers({ ...getParams, offset: 0, page: 1 });
+    setParams(data);
+    // getJobSeekers({ ...getParams, offset: 0, page: 1 });
+    // setSelectedUserId(null);
+    // call api getFilter Value
+
     setCurrentPage(1);
-    setSelectedUserId(null);
+    const newUrl = getUrl(currentFilterValues);
+    router.push(newUrl, undefined, { shallow: false, scroll: true });
   };
 
   const onToggleOpenDetail = item => {
@@ -393,6 +399,14 @@ const CandidatesListing = props => {
   const onBack = () => {
     // mobile về home employer.
     router.push(Resources.pages.employer);
+  };
+
+  const onPageChange = async page => {
+    if (page > 0 && page !== currentPage) {
+      const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
+      router.push(newUrl, undefined, { scroll: false });
+      scrollToTopSmoothly(500);
+    }
   };
 
   return (
@@ -465,7 +479,7 @@ const CandidatesListing = props => {
               jobSeekers?.total || 0 / Constant.pagination.limit
             )}
             activePage={currentPage}
-            onPageChange={() => {}}
+            onPageChange={onPageChange}
             wrapperClassName="pagination-wrapper"
           />
         </CandidatesContent>

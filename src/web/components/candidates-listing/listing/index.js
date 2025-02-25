@@ -60,13 +60,13 @@ const CandidateListing = ({
   const nextTotal = total - items?.length;
   const isEmpty = !items || items.length === 0;
 
-  if (loading) {
-    return (
-      <CandidateListingWrapper show={true}>
-        <CandidatesSkeleton />
-      </CandidateListingWrapper>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <CandidateListingWrapper show={true}>
+  //       <CandidatesSkeleton />
+  //     </CandidateListingWrapper>
+  //   );
+  // }
 
   return (
     <div>
@@ -86,30 +86,29 @@ const CandidateListing = ({
               <>
                 <CandidateList>
                   {items?.map(item => {
+                    if (isOpenDetail) {
+                      return (
+                        <CardSizeDetail
+                          key={item.user_id}
+                          item={item}
+                          citiesConfig={citiesConfig}
+                          jobConfig={jobFilterConfig}
+                          openDetail={onToggleOpenDetail}
+                          selected={item.user_id === selectedUserId}
+                          isMobile={isMobile}
+                        />
+                      );
+                    }
                     return (
-                      <>
-                        {isOpenDetail ? (
-                          <CardSizeDetail
-                            key={item.user_id}
-                            item={item}
-                            citiesConfig={citiesConfig}
-                            jobConfig={jobFilterConfig}
-                            openDetail={onToggleOpenDetail}
-                            selected={item.user_id === selectedUserId}
-                            isMobile={isMobile}
-                          />
-                        ) : (
-                          <CandidateItem
-                            key={item.user_id}
-                            item={item}
-                            citiesConfig={citiesConfig}
-                            jobConfig={jobFilterConfig}
-                            openDetail={onToggleOpenDetail}
-                            selected={item.user_id === selectedUserId}
-                            isMobile={isMobile}
-                          />
-                        )}
-                      </>
+                      <CandidateItem
+                        key={item.user_id}
+                        item={item}
+                        citiesConfig={citiesConfig}
+                        jobConfig={jobFilterConfig}
+                        openDetail={onToggleOpenDetail}
+                        selected={item.user_id === selectedUserId}
+                        isMobile={isMobile}
+                      />
                     );
                   })}
                 </CandidateList>
