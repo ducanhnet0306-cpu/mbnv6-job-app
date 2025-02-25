@@ -52,7 +52,7 @@ export const CandidateContent = styled.div`
 `;
 
 const LeftColumnWrapper = styled.div`
-  // width: 314px;
+  min-width: 368px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -614,7 +614,6 @@ const RightColumnWrapper = styled.div`
 
   ${device.down.lg`
     width: 100%;
-    margin-bottom: 85px;
     gap: 12px;
     padding: 0;
     border: none;
@@ -645,9 +644,11 @@ const RightColumnContent = styled.div`
 `;
 
 const Divider = styled.div`
-  width: 100%;
-  height: 1px;
-  background-color: #ecedef;
+  ${device.down.lg`
+   width: 100%;
+   height: 1px;
+   background-color: #ecedef;
+  `}
 `;
 
 const Gender = styled.div`
@@ -954,7 +955,6 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
                         <TimelineContainer key={index}>
                           <TimelineWrapper>
                             <TimelineDot />
-                            <TimelineLine />
                           </TimelineWrapper>
                           <div className="content">
                             {item.company_name && (
