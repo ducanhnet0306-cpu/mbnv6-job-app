@@ -367,21 +367,18 @@ const CandidatesListing = props => {
   };
 
   const filter = async data => {
-    // const { user_id, ...params } = data;
-    let getParams = { ...data };
+    const { user_id, ...params } = data;
+    let getParams = { ...params };
 
     if (typeof params.sort_types == 'number') {
       getParams = { ...params, sort_types: [params.sort_types] };
     }
-    console.log('getParams >>>', getParams);
 
     setParams(getParams);
 
-    const filterValuesResp = await getApiResp(
-      filterServices.getFilterValues,
-      convertObjectToParam(filter)
-    );
-
+    const filterValuesResp = await getApiResp(filterServices.getFilterValues, {
+      ...getParams
+    });
     setSelectedUserId(null);
 
     if (
@@ -390,7 +387,7 @@ const CandidatesListing = props => {
     ) {
       setCurrentPage(1);
       const newUrl = getUrl(filterValuesResp);
-      router.push(`/dashboard/ung-vien/${newUrl}`, undefined, {
+      router.push(newUrl, undefined, {
         shallow: false,
         scroll: true
       });

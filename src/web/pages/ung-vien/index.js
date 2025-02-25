@@ -106,7 +106,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
     const offset = Constant.pagination.limit * (pageNo - 1);
 
     const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
-      ...convertObjectToParam(objFilter),
+      ...objFilter,
       offset
     });
 
