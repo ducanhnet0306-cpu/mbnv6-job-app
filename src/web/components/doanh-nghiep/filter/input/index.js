@@ -122,7 +122,6 @@ const FilterInput = ({
 
   //Highlight chữ cái được match với danh sách gợi ý
   const highlightText = (text, search) => {
-    console.log('text: ', text);
     if (text === 'TPHCM') return text;
 
     const searchLength = search.length;
@@ -171,8 +170,6 @@ const FilterInput = ({
       }
     }
   };
-
-  console.log('suggestions', suggestions);
 
   return (
     <FilterInputWrapper>
