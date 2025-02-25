@@ -24,13 +24,12 @@ import { useEffect, useState } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
-import { hideInfoWithDate, isBrowser } from '@/utils/common';
+import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
-import BannerNewYear from '@/components/banner-newyear';
 
 const trackingIds = [];
 
@@ -52,7 +51,6 @@ const Home = props => {
 
   const [showBanner, setShowBanner] = useState(false);
   // hideBanner = true sẽ ẩn và ngược lại
-  const hideBanner = hideInfoWithDate(7, 2, 2025);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -99,7 +97,7 @@ const Home = props => {
         popularSearches={popularSearches}
       />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={12} />
 
       <QuickJob
         title="Tìm việc nhanh theo ngành nghề"
@@ -123,7 +121,7 @@ const Home = props => {
 
       {banners?.length > 0 && <Banner items={banners} />}
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <LatestJob
         title="Việc làm mới nhất"
@@ -133,21 +131,17 @@ const Home = props => {
         trackingIds={trackingIds}
       />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <CreateJobseekerHome />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <Category />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <SEO data={seo} />
-
-      {!hideBanner && showBanner && (
-        <BannerNewYear isShow={showBanner} setIsShow={setShowBanner} />
-      )}
     </>
   );
 };
