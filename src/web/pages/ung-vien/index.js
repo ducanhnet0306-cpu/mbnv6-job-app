@@ -60,7 +60,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
   );
   const { page, ...queryParams } = query;
 
-  let path = '/dashboard/ung-vien';
+  let path = '/ung-vien';
 
   const [jobFilterConfig, filterConfig, jobConfig, commonConfig] =
     await Promise.all([
