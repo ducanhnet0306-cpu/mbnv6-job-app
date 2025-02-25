@@ -1,31 +1,32 @@
-export const listInput = [
+export const LIST_INPUT = [
   {
-    id: 2,
+    id: 1,
     label: 'Họ và tên',
     input_type: 'text',
-    is_required: false,
-    name: 'contact_name',
+    is_required: true,
+    name: 'name',
     max_length: '150',
     is_max_length: true,
     message: 'họ và tên'
   },
   {
-    id: 3,
+    id: 2,
     label: 'Số điện thoại',
     input_type: 'text',
-    is_required: false,
+    is_required: true,
     name: 'phone',
     message: 'số điện thoại',
     max_length: '10',
     is_max_length: true
   },
   {
-    id: 4,
+    id: 3,
     label: 'Email',
-    input_type: 'email',
-    is_required: false,
+    input_type: 'text',
+    is_required: true,
     name: 'email',
     max_length: '150',
-    is_max_length: true
+    is_max_length: true,
+    message: 'email'
   }
 ];

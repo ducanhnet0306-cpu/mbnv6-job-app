@@ -600,7 +600,7 @@ export const LeftColumn = ({
           )}
         </div>
       </ContactWrapper>
-      {!isMobile && <ResumeForm></ResumeForm>}
+      {!isMobile && <ResumeForm />}
     </LeftColumnWrapper>
   );
 };

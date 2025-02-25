@@ -160,7 +160,7 @@ const CandidateDetail = ({
               jobConfig={jobConfig}
             />
           </CandidateContent>
-          {isMobile && <ResumeForm></ResumeForm>}
+          {isMobile && <ResumeForm />}
 
           <SplitLine heightMobile={16} heightDesktop={24} />
         </CandidateDetailWrapper>

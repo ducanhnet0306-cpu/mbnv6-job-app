@@ -26,33 +26,6 @@ export const FormTitle = styled.div`
   }
 `;
 
-// Text in đậm
-export const BoldText = styled.span`
-  font-weight: 700;
-`;
-
-// Form element
-export const FormElement = styled.form`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-`;
-
-// Nhóm input
-export const FormGroup = styled.div`
-  width: 100%;
-`;
-
-// Input tùy chỉnh
-export const StyledInput = styled.input`
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #dddddd;
-  border-radius: 4px;
-  font-size: 14px;
-  box-sizing: border-box;
-`;
-
 export const InputContent = styled.div`
   display: flex;
   flex-direction: column;
@@ -63,20 +36,20 @@ export const InputContent = styled.div`
     css`
       flex-direction: row;
       flex-wrap: wrap;
-      ${device.down.lg`
-       width: 100%;
-       max-width: 100%;
-       `}
     `}
 
   > div {
-    width: 336px;
-    max-width: 336px;
+    width: 100%;
+    max-width: 100%;
 
-    ${device.down.lg`
-      width: 100%;
-      max-width: 100%;
-   `}
+    ${props =>
+      props.isListing &&
+      css`
+        @media screen and (min-width: 1015px) {
+          width: 336px;
+          max-width: 336px;
+        }
+      `}
   }
 `;
 
@@ -86,11 +59,12 @@ export const WrapperButton = styled.div`
 
   ${props =>
     props.isListing &&
+    !props.isOpenDetail &&
     css`
-      ${device.up.lg`
-       position: absolute;
-       bottom: 24px;
-       right: 16px;v
-      `}
+      @media screen and (min-width: 1015px) {
+        position: absolute;
+        bottom: 24px;
+        right: 16px;
+      }
     `}
 `;

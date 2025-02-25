@@ -1,21 +1,14 @@
-import React, { useState } from 'react';
-import {
-  FormContainer,
-  FormTitle,
-  BoldText,
-  FormElement,
-  FormGroup,
-  StyledInput,
-  WrapperInput,
-  InputContent,
-  WrapperButton
-} from './style';
+import React, { useEffect, useState } from 'react';
+import { FormContainer, FormTitle, InputContent, WrapperButton } from './style';
 import { Button, ButtonVariant } from '../form';
-import { Constant } from '@/resources';
-import { InputEmail, InputText } from '../recruit-ai';
+import { Resources } from '@/resources';
+import { InputText } from '../recruit-ai';
 import { useForm } from 'react-hook-form';
-import { listInput } from './data';
-import { validationsPhone } from '@/utils/validation';
+import { LIST_INPUT } from './data';
+import { validationsEmail, validationsPhone } from '@/utils/validation';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/router';
 
 const fieldNames = {
   name: 'name',
@@ -27,40 +20,39 @@ const FormFillJobseeker = 'form-fill-jobseeker';
 const InputRender = props => {
   const { item } = props;
 
-  return (
-    <>
-      {
-        {
-          [Constant.input_type.text]: <InputText {...props} />,
+  const register =
+    fieldNames.phone === item.name
+      ? {
+          ...props.register(fieldNames.phone, {
+            ...validationsPhone()
+          })
+        }
+      : fieldNames.email === item.name
+      ? {
+          ...props.register(fieldNames.email, {
+            ...validationsEmail()
+          })
+        }
+      : props.register;
 
-          [Constant.input_type.phone]: (
-            <InputText
-              {...props}
-              register={
-                fieldNames.phone === item.name
-                  ? {
-                      ...props.register(fieldNames.phone, {
-                        ...validationsPhone()
-                      })
-                    }
-                  : props.register
-              }
-            />
-          ),
-          [Constant.input_type.email]: <InputEmail {...props} />
-        }[item.input_type]
-      }
-    </>
-  );
+  return <InputText {...props} showRequired={false} register={register} />;
 };
 
 const initialValues = {
-  name: '',
   phone: '',
+  name: '',
   email: ''
 };
 
-const ResumeForm = ({ isListing = false }) => {
+const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
+  const router = useRouter();
+  const {
+    state: {
+      user: { self, authorized, jobseeker }
+    },
+    dispatch
+  } = useAppContext();
+
   const {
     handleSubmit,
     setValue,
@@ -77,62 +69,86 @@ const ResumeForm = ({ isListing = false }) => {
     defaultValues: initialValues
   });
 
-  const handleChange = e => {
-    const { name, value } = e.target;
-    setFormData(prevState => ({
-      ...prevState,
-      [name]: value
-    }));
+  const onSubmit = async data => {
+    console.log('data >>>', data);
+
+    checkInfo();
   };
 
-  const onSubmit = async data => {
-    // Xử lý logic gửi form
-    console.log('Form submitted:', data);
+  const checkInfo = async () => {
+    // Chưa login
+    if (!authorized) {
+      // Điều hướng đến page Tạo hồ sơ
+      onClickCreateJobseeker();
+    } else {
+      // Đã có hồ sơ -> điều hướng đến page Quản lý hồ sơ
+      if (jobseeker) {
+        redirectToJobseeker();
+      } else {
+        // Điều hướng đến page Tạo hồ sơ
+        onClickCreateJobseeker();
+      }
+    }
+  };
+
+  const pushClickCreateProfileGA = () => {
+    dataLayer.push({
+      event: 'click_create_profile'
+    });
+  };
+
+  const onClickCreateJobseeker = () => {
+    pushClickCreateProfileGA();
+    router.push(Resources.pages.createJobseeker);
+  };
+
+  const redirectToJobseeker = () => {
+    router.push(Resources.pages.jobseeker);
   };
 
   return (
-    <FormContainer>
-      <FormTitle>
-        Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
-      </FormTitle>
+    <>
+      <FormContainer>
+        <FormTitle>
+          Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
+        </FormTitle>
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        autoComplete="off"
-        id={FormFillJobseeker}
-      >
-        <InputContent isListing={isListing}>
-          {listInput.map((item, index) => {
-            return (
-              <InputRender
-                key={item.id}
-                item={item}
-                errors={errors}
-                setValue={setValue}
-                getValues={getValues}
-                clearErrors={clearErrors}
-                register={register}
-                control={control}
-                watch={watch}
-                setError={setError}
-                setVerified={() => {}}
-                trigger={trigger}
-                isPhone={item.name === fieldNames.phone ?? false}
-              />
-            );
-          })}
-        </InputContent>
-      </form>
-      <WrapperButton isListing={isListing}>
-        <Button
-          type="submit"
-          form={FormFillJobseeker}
-          variant={ButtonVariant.solidGreen}
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          autoComplete="off"
+          id={FormFillJobseeker}
         >
-          <span>Tạo hồ sơ miễn phí</span>
-        </Button>
-      </WrapperButton>
-    </FormContainer>
+          <InputContent isListing={isListing}>
+            {LIST_INPUT.map(item => {
+              return (
+                <InputRender
+                  key={item.id}
+                  item={item}
+                  errors={errors}
+                  setValue={setValue}
+                  getValues={getValues}
+                  clearErrors={clearErrors}
+                  register={register}
+                  control={control}
+                  watch={watch}
+                  setError={setError}
+                  trigger={trigger}
+                />
+              );
+            })}
+          </InputContent>
+        </form>
+        <WrapperButton isListing={isListing} isOpenDetail={isOpenDetail}>
+          <Button
+            type="submit"
+            form={FormFillJobseeker}
+            variant={ButtonVariant.solidGreen}
+          >
+            <span>Tạo hồ sơ miễn phí</span>
+          </Button>
+        </WrapperButton>
+      </FormContainer>
+    </>
   );
 };
 

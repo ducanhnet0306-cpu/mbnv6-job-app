@@ -75,17 +75,19 @@ const CandidateListing = ({
 
   const isFormCreateJobseeker = true;
 
-  if (isFormCreateJobseeker) {
+  if (isFormCreateJobseeker && items.length > 0) {
+    const itemForm = { code: CREATE_JOBSEEKER_FORM };
     let indexInsert = 3;
-    let listTemp = items;
-    if (items.length <= 3) {
-      indexInsert = items.length - 1;
-    }
-    listTemp = [
-      ...items.slice(0, indexInsert),
-      { code: CREATE_JOBSEEKER_FORM },
-      ...items.slice(indexInsert)
-    ];
+
+    const listTemp =
+      items.length <= indexInsert
+        ? [...items, itemForm]
+        : [
+            ...items.slice(0, indexInsert),
+            itemForm,
+            ...items.slice(indexInsert)
+          ];
+
     listCurrent = listTemp;
   }
 
@@ -108,7 +110,12 @@ const CandidateListing = ({
                 <CandidateList>
                   {listCurrent?.map(item => {
                     if (item?.code == CREATE_JOBSEEKER_FORM) {
-                      return <ResumeForm isListing={true} />;
+                      return (
+                        <ResumeForm
+                          isListing={true}
+                          isOpenDetail={isOpenDetail}
+                        />
+                      );
                     }
                     if (isOpenDetail) {
                       return (
