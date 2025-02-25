@@ -18,6 +18,7 @@ import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
 import { getCandidateGA } from '@/utils/ga';
 import { AccountNavigator } from '../account/style';
+import ResumeForm from '../common/resume-form';
 
 const CandidateDetail = ({
   citiesConfig,
@@ -150,6 +151,7 @@ const CandidateDetail = ({
               citiesConfig={citiesConfig}
               onUnlockCandidate={onUnlockCandidate}
               totalView={availableQuantity}
+              isMobile={isMobile}
             />
 
             <RightColumn
@@ -158,6 +160,7 @@ const CandidateDetail = ({
               jobConfig={jobConfig}
             />
           </CandidateContent>
+          {isMobile && <ResumeForm></ResumeForm>}
 
           <SplitLine heightMobile={16} heightDesktop={24} />
         </CandidateDetailWrapper>

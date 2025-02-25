@@ -14,6 +14,7 @@ import { Button, ButtonVariant } from '../common/form';
 import { Fragment } from 'react';
 import { getCandidateGA } from '@/utils/ga';
 import { Resources } from '@/resources';
+import ResumeForm from '../common/resume-form';
 
 const StyledFontSize = css`
   font-size: 14px;
@@ -470,7 +471,8 @@ export const LeftColumn = ({
   detail,
   citiesConfig,
   onUnlockCandidate,
-  totalView
+  totalView,
+  isMobile
 }) => {
   const candidateStatus = getCandidateStatus(detail.is_ready);
 
@@ -598,6 +600,7 @@ export const LeftColumn = ({
           )}
         </div>
       </ContactWrapper>
+      {!isMobile && <ResumeForm></ResumeForm>}
     </LeftColumnWrapper>
   );
 };
