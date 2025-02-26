@@ -1,20 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { FormContainer, FormTitle, InputContent, WrapperButton } from './style';
 import { Button, ButtonVariant } from '../form';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { InputText } from '../recruit-ai';
 import { useForm } from 'react-hook-form';
 import { LIST_INPUT } from './data';
 import { validationsEmail, validationsPhone } from '@/utils/validation';
 import { useAppContext } from '@/context';
-import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/router';
-
-const fieldNames = {
-  name: 'name',
-  phone: 'phone',
-  email: 'email'
-};
+import { storage } from '@/browser/storage';
+import queryString from 'query-string';
 
 const FormFillJobseeker = 'form-fill-jobseeker';
 const InputRender = props => {
@@ -38,17 +33,23 @@ const InputRender = props => {
   return <InputText {...props} showRequired={false} register={register} />;
 };
 
+const fieldNames = {
+  name: 'full_name',
+  phone: 'phone',
+  email: 'email'
+};
+
 const initialValues = {
-  phone: '',
-  name: '',
-  email: ''
+  [fieldNames.name]: '',
+  [fieldNames.phone]: '',
+  [fieldNames.email]: ''
 };
 
 const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self, authorized, jobseeker }
+      user: { authorized, jobseeker }
     },
     dispatch
   } = useAppContext();
@@ -70,9 +71,12 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
   });
 
   const onSubmit = async data => {
-    console.log('data >>>', data);
-
-    checkInfo();
+    if (!jobseeker) {
+      storage.setCache(Constant.storageKey.jobseeker_data, {
+        record: data
+      });
+    }
+    await checkInfo();
   };
 
   const checkInfo = async () => {
@@ -81,12 +85,12 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
       // Điều hướng đến page Tạo hồ sơ
       onClickCreateJobseeker();
     } else {
-      // Đã có hồ sơ -> điều hướng đến page Quản lý hồ sơ
-      if (jobseeker) {
-        redirectToJobseeker();
-      } else {
+      if (!jobseeker) {
         // Điều hướng đến page Tạo hồ sơ
         onClickCreateJobseeker();
+      } else {
+        // Đã có hồ sơ -> điều hướng đến page Quản lý hồ sơs
+        redirectToJobseeker();
       }
     }
   };
@@ -99,7 +103,10 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
 
   const onClickCreateJobseeker = () => {
     pushClickCreateProfileGA();
-    router.push(Resources.pages.createJobseeker);
+    router.push({
+      pathname: Resources.pages.createJobseeker,
+      hash: queryString.stringify({ is_listing_candidate: true })
+    });
   };
 
   const redirectToJobseeker = () => {

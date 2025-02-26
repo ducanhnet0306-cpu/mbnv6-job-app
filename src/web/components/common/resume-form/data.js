@@ -4,7 +4,7 @@ export const LIST_INPUT = [
     label: 'Họ và tên',
     input_type: 'text',
     is_required: true,
-    name: 'name',
+    name: 'full_name',
     max_length: '150',
     is_max_length: true,
     message: 'họ và tên'

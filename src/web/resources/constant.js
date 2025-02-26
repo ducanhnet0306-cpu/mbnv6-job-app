@@ -38,7 +38,8 @@ export const Constant = {
     logoutMessage: 'logoutMessage',
     mbn_cid: 'mbn_cid',
     posting: 'posting_classified',
-    manage_business: 'manage_business'
+    manage_business: 'manage_business',
+    jobseeker_data: 'jobseeker_data'
   },
   pagination: {
     dots: '...',

@@ -270,7 +270,7 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
     storage.removeCache(Constant.storageKey.manage_business);
-
+    storage.removeCache(Constant.storageKey.jobseeker_data);
     // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,
     // config.auth != true --> về trang hiện tại.
