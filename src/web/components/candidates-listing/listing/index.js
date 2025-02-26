@@ -91,6 +91,7 @@ const CandidateListing = ({
                     if (item?.code == CREATE_JOBSEEKER_FORM) {
                       return (
                         <ResumeForm
+                          key={item.user_id}
                           isListing={true}
                           isOpenDetail={isOpenDetail}
                         />
