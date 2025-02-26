@@ -14,6 +14,7 @@ export const BusinessFilterWrapper = styled.div`
   border: 1px solid #ecedef;
   width: 363px;
   height: fit-content;
+  flex: none;
 
   ${device.down.md`
     width: 100%;
@@ -77,6 +78,7 @@ export const BusinessFilterCommon = ({
   onChangeRadio,
   onChangeInput,
   params,
+  setParams,
   jobConfig,
   cities,
   showDevice = 'pc-only',
@@ -98,6 +100,7 @@ export const BusinessFilterCommon = ({
         onChange={onChangeInput}
         suggestData={cities}
         params={params}
+        setParams={setParams}
         name={'location'}
         fetchData={fetchData}
       />

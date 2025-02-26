@@ -15,6 +15,7 @@ import {
 import Pagination from '@/components/common/pagination';
 import { BusinessSubtitle } from '../style';
 import { useAppContext } from '@/context';
+import Link from 'next/link';
 
 const DEFAULT_LOGO = '/icons/default-logo-org.svg';
 
@@ -31,6 +32,8 @@ const BusinessListing = ({
       common: { isMobile }
     }
   } = useAppContext();
+
+  const onClickCard = item => {};
 
   if (emptyData) {
     return (
@@ -65,22 +68,28 @@ const BusinessListing = ({
       <BusinessWrapper>
         {data &&
           data.map(item => (
-            <BusinessItemWrapper key={item.id}>
+            <BusinessItemWrapper
+              key={item.id}
+              onClick={() => onClickCard(item)}
+            >
               <BusinessItemInfo>
-                <img src={data.logo || DEFAULT_LOGO} alt="logo" />
+                <img src={item.logo || DEFAULT_LOGO} alt="logo" />
 
                 <BusinessInfo>
-                  <BusinessName>
-                    <span className="name">
-                      {item.is_partner && isMobile && (
+                  <Link href={`/doanh-nghiep/${item.tax_code}`}>
+                    <BusinessName>
+                      <span className="name">
+                        {item.is_partner && isMobile && (
+                          <span className="partner">Đối tác</span>
+                        )}{' '}
+                        {item.name.toUpperCase()}
+                      </span>
+                      {item.is_partner && !isMobile && (
                         <span className="partner">Đối tác</span>
-                      )}{' '}
-                      {item.name.toUpperCase()}
-                    </span>
-                    {item.is_partner && !isMobile && (
-                      <span className="partner">Đối tác</span>
-                    )}
-                  </BusinessName>
+                      )}
+                    </BusinessName>
+                  </Link>
+
                   <BusinessSubInfo className="pc-only">
                     <img
                       src="/icons/org-size-icon.svg"

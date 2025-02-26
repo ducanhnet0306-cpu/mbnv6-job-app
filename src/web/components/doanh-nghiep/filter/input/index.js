@@ -62,24 +62,13 @@ const SuggestItem = styled.div`
   `}
 `;
 
-const SuffixIcon = styled.div`
-  width: 32px;
-  height: 32px;
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-
-  ${device.up.md`
-    display: none;
-  `}
-`;
-
 const FilterInput = ({
   title,
   placeholder,
   onChange,
   suggestData = [],
   params,
+  setParams,
   name,
   fetchData
 }) => {
@@ -147,15 +136,15 @@ const FilterInput = ({
 
   // Xử lý khi click vào gợi ý
   const onClickSuggest = (item, name) => {
+    const newParams = { ...params, [name]: item, keyword: '', page: 1 };
     if (isMobile) {
-      onChange(name, item);
+      setParams(newParams);
       setSuggestions(getSuggestions(item));
     } else {
-      onChange(name, item);
+      setParams(newParams);
       setSuggestions(getSuggestions(item));
-      fetchData({ ...params, [name]: item });
+      fetchData(newParams);
     }
-
     setShowSuggest(false);
   };
 
@@ -165,7 +154,7 @@ const FilterInput = ({
       if (isMobile) {
         setShowSuggest(false);
       } else {
-        fetchData(params);
+        fetchData({ ...params, keyword: '', page: 1 });
         setShowSuggest(false);
       }
     }
@@ -173,7 +162,7 @@ const FilterInput = ({
 
   return (
     <FilterInputWrapper>
-      <Title className={name === 'keyword' && 'pc-only'}>{title}</Title>
+      <Title>{title}</Title>
 
       <Input
         value={params[name]}

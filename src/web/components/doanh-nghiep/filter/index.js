@@ -7,12 +7,11 @@ import {
   FooterWrapper,
   ResetButton
 } from './style';
-import FilterInput from './input';
 import { LineHR } from '@/components/common';
 import Popup, { PopupType } from '@/components/common/popup';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { orgServices } from '@/services';
-import FilterInputLocation from './input-location';
+import FilterInputCompanies from './input-companies';
 
 const BusinessFilter = ({
   params,
@@ -63,17 +62,27 @@ const BusinessFilter = ({
     if (!loading) {
       const existedValueRemoved = params[name].filter(i => i !== value);
       if (params[name].includes(value)) {
-        setParams({ ...params, [name]: existedValueRemoved });
+        setParams({
+          ...params,
+          [name]: existedValueRemoved,
+          keyword: '',
+          page: 1
+        });
       } else {
         if (params[name].length < 3) {
-          setParams({ ...params, [name]: [...params[name], value] });
+          setParams({
+            ...params,
+            [name]: [...params[name], value],
+            keyword: '',
+            page: 1
+          });
         }
       }
     }
   };
 
   const onChangeRadio = (name, value) => {
-    if (!loading) setParams({ ...params, [name]: value });
+    if (!loading) setParams({ ...params, [name]: value, keyword: '', page: 1 });
   };
 
   const onChangeInput = (name, value) => {
@@ -82,11 +91,18 @@ const BusinessFilter = ({
 
   const onResetValues = () => {
     setParams(defaultValues);
-    fetchData(defaultValues);
+    if (!disabled) {
+      fetchData(defaultValues);
+    }
   };
 
   const onSubmit = () => {
-    fetchData(params);
+    if (!disabled) {
+      fetchData({ ...params, keyword: '', page: 1 });
+      setParams({ ...params, keyword: '', page: 1 });
+    } else {
+      fetchData({ ...params, page: 1 });
+    }
     setOpenFilter(false);
   };
 
@@ -102,15 +118,17 @@ const BusinessFilter = ({
 
   return (
     <BusinessFilterWrapper>
-      <FilterInputLocation
+      <FilterInputCompanies
         title={'Tìm doanh nghiệp'}
         placeholder={'Nhập tên doanh nghiệp'}
         onChange={onChangeInput}
         params={params}
+        setParams={setParams}
         name={'keyword'}
         suffixIcon={'/icons/32/search-icon.svg'}
         fetchData={fetchData}
         suggestData={suggestOrgName}
+        defaultValues={defaultValues}
       />
 
       <ButtonFilterMobile onClick={() => setOpenFilter(true)}>
@@ -122,6 +140,7 @@ const BusinessFilter = ({
 
       <BusinessFilterCommon
         params={params}
+        setParams={setParams}
         onChangeCheckbox={onChangeCheckbox}
         onChangeRadio={onChangeRadio}
         onChangeInput={onChangeInput}
