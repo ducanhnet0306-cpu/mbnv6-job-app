@@ -136,20 +136,6 @@ const Home = props => {
         </>
       )}
 
-      {latestEnterprises?.items?.length > 0 && (
-        <>
-          <SplitLine heightMobile={16} heightDesktop={32} />
-          <LatestJob
-            title="Tin từ doanh nghiệp"
-            items={latestEnterprises?.items || []}
-            total={latestEnterprises?.total}
-            categoryConfig={categoryConfig}
-            trackingIds={trackingIds}
-            typeItem="business"
-          />
-        </>
-      )}
-
       <SplitLine heightMobile={16} heightDesktop={24} />
 
       <LatestJob

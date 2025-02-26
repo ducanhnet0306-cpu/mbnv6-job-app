@@ -121,10 +121,15 @@ const LatestJob = ({
   };
 
   const renderViewMore = () => {
+    let href = Resources.pages.listing;
+    // Sort listing by id: 3001
+    if (typeItem === TypeLatestItem.business) {
+      href = `${href}?job_sort=${Constant.sort_type_business}`;
+    }
     return (
       <ViewAllWrapper>
         <ViewMore>
-          <Link href={Resources.pages.listing}>Xem tất cả tin</Link>
+          <Link href={href}>Xem tất cả tin</Link>
         </ViewMore>
         <IconViewAll alt="" src="/icons/quick-view-blue.svg" />
       </ViewAllWrapper>
