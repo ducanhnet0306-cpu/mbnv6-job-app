@@ -176,7 +176,6 @@ const RecruiterBadge = styled.div`
   font-size: 12px;
   line-height: 18px;
   color: #ffffff;
-  z-index: 6;
 `;
 
 const TooltipWrapper = styled.div`
