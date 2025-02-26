@@ -4,6 +4,7 @@ import styled from 'styled-components';
 export const BusinessWrapper = styled.div`
   ${device.down.md`
     padding: 0 16px;
+    background-color: #ffffff;
   `}
 `;
 
@@ -16,7 +17,8 @@ export const BusinessTitle = styled.div`
   ${device.down.md`
     font-size: 18px;
     line-height: 27px;
-    margin: 16px 0 12px 0;
+    padding: 16px 0 12px 0;
+    margin: 0;
   `}
 `;
 

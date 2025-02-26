@@ -351,47 +351,15 @@ const PostDetail = ({
         <MainInfo>
           <JobHeaderWrapper>
             <JobHeaderInfo>
+              <PostTitle>{detail.title}</PostTitle>
+
               <DetailCompany>
-                {detail.is_verify && detail.organization ? (
-                  <>
-                    {detail.organization?.logo && (
-                      <img
-                        className="avatar"
-                        src={detail.organization.logo}
-                        alt="Company"
-                        width={48}
-                        height={48}
-                      />
-                    )}
-
-                    <span className="company-name">
-                      {detail.organization?.name}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    {detail.business && !detail.is_outdate && (
-                      <>
-                        {detail.business.image && (
-                          <img
-                            className="avatar"
-                            src={detail.business.image}
-                            alt="Company"
-                            width={48}
-                            height={48}
-                          />
-                        )}
-
-                        <span className="company-name">
-                          {detail.business.name}
-                        </span>
-                      </>
-                    )}
-                  </>
+                {detail?.organization?.name && (
+                  <span className="company-name">
+                    {detail.organization?.name}
+                  </span>
                 )}
               </DetailCompany>
-
-              <PostTitle>{detail.title}</PostTitle>
 
               <PostSalary>{detail.price_display}</PostSalary>
 

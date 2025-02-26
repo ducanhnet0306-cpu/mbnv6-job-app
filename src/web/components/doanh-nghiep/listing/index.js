@@ -33,8 +33,6 @@ const BusinessListing = ({
     }
   } = useAppContext();
 
-  const onClickCard = item => {};
-
   if (emptyData) {
     return (
       <NotfoundWrapper>
@@ -68,15 +66,14 @@ const BusinessListing = ({
       <BusinessWrapper>
         {data &&
           data.map(item => (
-            <BusinessItemWrapper
-              key={item.id}
-              onClick={() => onClickCard(item)}
-            >
+            <BusinessItemWrapper key={item.id}>
               <BusinessItemInfo>
                 <img src={item.logo || DEFAULT_LOGO} alt="logo" />
 
                 <BusinessInfo>
-                  <Link href={`/doanh-nghiep/${item.tax_code}`}>
+                  <Link
+                    href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}
+                  >
                     <BusinessName>
                       <span className="name">
                         {item.is_partner && isMobile && (

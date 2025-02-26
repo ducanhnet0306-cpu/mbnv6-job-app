@@ -7,7 +7,6 @@ const maxWidth = '1136px';
 export const OrganizationDetailWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  margin-bottom: 70px;
   width: 100%;
   display: flex;
   justify-content: center;
