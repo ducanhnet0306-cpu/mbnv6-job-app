@@ -342,5 +342,6 @@ export const Constant = {
   },
   tracking_contact_type: { call: 0, chat: 1, login: 2 },
   // Sort: Tin mới nhất
-  sort_type_latest: 3000
+  sort_type_latest: 3000,
+  sort_type_business: 3001
 };
