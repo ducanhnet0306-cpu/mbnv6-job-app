@@ -19,7 +19,8 @@ const SliderCustom = ({
   setIndex,
   total,
   limit,
-  rows
+  rows,
+  loading
 }) => {
   const hasMore = data.length < total;
   const [currentPage, setCurrentPage] = useState(0);
@@ -46,24 +47,26 @@ const SliderCustom = ({
   }, [autoPlay]);
 
   const next = async () => {
-    const newPage = currentPage + 1;
-    if (newPage >= totalPages && hasMore) {
-      await appendData();
-      if (width <= 1225) {
-        setTimeout(() => {
-          sliderRef.current.slickGoTo(index + slidesToShow);
-        }, 0);
+    if (!loading) {
+      const newPage = currentPage + 1;
+      if (newPage >= totalPages && hasMore) {
+        await appendData();
+        if (width <= 1225) {
+          setTimeout(() => {
+            sliderRef.current.slickGoTo(index + slidesToShow);
+          }, 0);
+        } else {
+          setTimeout(() => {
+            sliderRef.current.slickGoTo(index + slidesToShow);
+          }, 0);
+        }
       } else {
-        setTimeout(() => {
-          sliderRef.current.slickGoTo(index + slidesToShow);
-        }, 0);
-      }
-    } else {
-      // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
-      if (isLastPage) {
-        sliderRef.current.slickGoTo(0);
-      } else {
-        sliderRef.current.slickNext();
+        // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
+        if (isLastPage) {
+          sliderRef.current.slickGoTo(0);
+        } else {
+          sliderRef.current.slickNext();
+        }
       }
     }
   };

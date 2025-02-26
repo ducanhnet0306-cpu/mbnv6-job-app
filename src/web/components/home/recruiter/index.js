@@ -96,6 +96,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 total={total}
                 limit={currentLimit}
                 rows={isMobile ? 3 : 2}
+                loading={loading}
               >
                 {organizations?.map(item => (
                   <RecruiterItem key={item.id} {...item} />
