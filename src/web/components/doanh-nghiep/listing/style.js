@@ -111,6 +111,11 @@ export const BusinessSubInfo = styled.div`
     font-size: 12px;
     line-height: 18px;
     color: #64646d;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 `;
 

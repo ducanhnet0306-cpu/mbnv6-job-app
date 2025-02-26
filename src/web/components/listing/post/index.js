@@ -34,7 +34,7 @@ import ModalReportViolation from '@/components/post-detail/report-violation/moda
 import ListingPagination from '../pagination';
 import LoginModal from '@/components/login-modal';
 import SortListing from '../sort';
-import { getUrl } from '../listing-base';
+import { getUrlWithQuery } from '../listing-base';
 import { useRouter } from 'next/router';
 
 const Similar = ({
@@ -311,10 +311,10 @@ const ListingPosting = ({
   const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
 
   const getListingBySort = async sortId => {
-    const newUrl = getUrl(currentFilterValues);
-    router.push({ pathname: newUrl, query: { job_sort: sortId } }, undefined, {
-      scroll: false
-    });
+    const newUrl = getUrlWithQuery(currentFilterValues, sortId);
+
+    router.push(newUrl, undefined, { shallow: false, scroll: true });
+
     scrollToTopSmoothly(500);
 
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
