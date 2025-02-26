@@ -166,10 +166,6 @@ export const MenuItem = ({
     return null;
   }
 
-  if (item.auth_type && item.auth_type !== authType) {
-    return null;
-  }
-
   return (
     <MenuItemContentWrapper
       isSidebar={isSidebar}
