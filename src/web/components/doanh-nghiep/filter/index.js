@@ -26,6 +26,7 @@ const BusinessFilter = ({
   const [cities, setCities] = useState([]);
   const [openFilter, setOpenFilter] = useState(false);
   const [suggestOrgName, setSuggestOrgName] = useState([]);
+  const [valueInputCompanies, setValueInputCompanies] = useState('');
 
   const countLocation = params.location.length > 0 ? 1 : 0;
   const count =
@@ -48,14 +49,14 @@ const BusinessFilter = ({
 
   // Gọi API lấy danh sách gợi ý tên doanh nghiệp khi params.keyword thay đổi với độ trễ 500ms
   useEffect(() => {
-    if (params.keyword) {
+    if (valueInputCompanies) {
       const debouncing = setTimeout(() => {
-        fetchSuggestOrgName(params.keyword);
+        fetchSuggestOrgName(valueInputCompanies);
       }, 500);
 
       return () => clearTimeout(debouncing);
     }
-  }, [params.keyword]);
+  }, [valueInputCompanies]);
 
   //----------------------Functions-----------------------
   const onChangeCheckbox = (name, value) => {
@@ -100,6 +101,7 @@ const BusinessFilter = ({
     if (!disabled) {
       fetchData({ ...params, keyword: '', page: 1 });
       setParams({ ...params, keyword: '', page: 1 });
+      setValueInputCompanies('');
     } else {
       fetchData({ ...params, page: 1 });
     }
@@ -111,9 +113,13 @@ const BusinessFilter = ({
     const resp = await orgServices.getOrganizationSuggestions({ q: keyword });
     if (resp.success) {
       setSuggestOrgName(resp.data);
-    } else {
-      toast.error(resp.error?.message);
     }
+  };
+
+  const onCloseFilter = () => {
+    setOpenFilter(false);
+    setParams(defaultValues);
+    fetchData({ ...defaultValues, keyword: valueInputCompanies });
   };
 
   return (
@@ -121,7 +127,8 @@ const BusinessFilter = ({
       <FilterInputCompanies
         title={'Tìm doanh nghiệp'}
         placeholder={'Nhập tên doanh nghiệp'}
-        onChange={onChangeInput}
+        valueInput={valueInputCompanies}
+        setValue={setValueInputCompanies}
         params={params}
         setParams={setParams}
         name={'keyword'}
@@ -133,7 +140,7 @@ const BusinessFilter = ({
 
       <ButtonFilterMobile onClick={() => setOpenFilter(true)}>
         <img src="/icons/20/filter-icon.svg" alt="" width={20} height={20} />
-        <span>Lọc doanh nghiệp</span>
+        <span>Lọc doanh nghiệp {count > 0 && `(${Math.floor(count)})`}</span>
       </ButtonFilterMobile>
 
       <LineHR className="pc-only" />
@@ -175,13 +182,14 @@ const BusinessFilter = ({
         <Popup
           open
           scrollBody
-          onClose={() => setOpenFilter(false)}
+          onClose={onCloseFilter}
           type={PopupType.mobileFull}
           headerConfig={{ title: 'Lọc doanh nghiệp' }}
           body={
             <BusinessFilterMobileWrapper>
               <BusinessFilterCommon
                 params={params}
+                setParams={setParams}
                 onChangeCheckbox={onChangeCheckbox}
                 onChangeRadio={onChangeRadio}
                 onChangeInput={onChangeInput}

@@ -81,8 +81,9 @@ const SuffixIcon = styled.div`
 const FilterInputCompanies = ({
   title,
   placeholder,
-  onChange,
   suggestData = [],
+  valueInput,
+  setValue,
   params,
   setParams,
   name,
@@ -100,7 +101,7 @@ const FilterInputCompanies = ({
   });
 
   useEffect(() => {
-    setSuggestions(getSuggestions(params[name]));
+    setSuggestions(getSuggestions(valueInput));
     if (suggestions.length === 0) {
       setSuggestions(suggestData);
     }
@@ -149,7 +150,7 @@ const FilterInputCompanies = ({
   };
 
   const onChangeInput = e => {
-    onChange(name, e.target.value);
+    setValue(e.target.value);
     setSuggestions(getSuggestions(e.target.value));
     setShowSuggest(true);
   };
@@ -159,19 +160,21 @@ const FilterInputCompanies = ({
     const newParams = { ...defaultValues, [name]: item };
     setSuggestions(getSuggestions(item));
     setParams(newParams);
+    setValue(item);
     fetchData(newParams);
 
     setShowSuggest(false);
   };
 
   const onSearch = () => {
-    fetchData({ ...params, page: 1 });
+    setParams({ ...defaultValues, [name]: valueInput, page: 1 });
+    fetchData({ ...defaultValues, [name]: valueInput, page: 1 });
   };
 
   // Xử lý khi nhấn Enter
   const handleKeyDown = e => {
-    const newParams = { ...defaultValues, [name]: params[name] };
     if (e.key === 'Enter') {
+      const newParams = { ...defaultValues, [name]: valueInput };
       setParams(newParams);
       fetchData(newParams);
       setShowSuggest(false);
@@ -183,7 +186,7 @@ const FilterInputCompanies = ({
       <Title className={'pc-only'}>{title}</Title>
 
       <Input
-        value={params[name]}
+        value={valueInput}
         placeholder={placeholder}
         onChange={onChangeInput}
         onFocus={() => setShowSuggest(true)}
@@ -196,14 +199,14 @@ const FilterInputCompanies = ({
         </SuffixIcon>
       )}
 
-      {showSuggest && params[name] && suggestions.length > 0 && (
+      {showSuggest && valueInput && suggestions.length > 0 && (
         <SuggestWrapper ref={ref}>
           {suggestions.map(item => (
             <SuggestItem
               key={item.id}
               onClick={() => onClickSuggest(item, name)}
             >
-              {highlightText(item, params[name])}
+              {highlightText(item, valueInput)}
             </SuggestItem>
           ))}
         </SuggestWrapper>
