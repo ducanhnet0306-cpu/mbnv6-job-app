@@ -11,6 +11,7 @@ import BusinessListing from './listing';
 import { toast } from 'react-toastify';
 import SkeletonListing from './skeleton';
 import { useAppContext } from '@/context';
+import { scrollToTopSmoothly } from '@/utils/common';
 
 const LIMIT = 10;
 const DEFAULT_PAGE = 1;
@@ -91,7 +92,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
     });
     setParams({ ...params, page: newPage });
 
-    window.scroll(0, 0);
+    scrollToTopSmoothly(250);
   };
 
   // Danh sách các trường cần bỏ qua khi kiểm tra sự thay đổi của defaultValues
