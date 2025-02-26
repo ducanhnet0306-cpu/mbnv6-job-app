@@ -78,17 +78,19 @@ const SuffixIcon = styled.div`
   `}
 `;
 
-const FilterInputLocation = ({
+const FilterInputCompanies = ({
   title,
   placeholder,
   onChange,
   suggestData = [],
   params,
+  setParams,
   name,
   suffixIcon = '',
-  fetchData
+  fetchData,
+  defaultValues
 }) => {
-  const [suggestions, setSuggestions] = useState([]);
+  const [suggestions, setSuggestions] = useState(suggestData);
   const [showSuggest, setShowSuggest] = useState(false);
 
   const ref = useRef(null);
@@ -99,6 +101,9 @@ const FilterInputLocation = ({
 
   useEffect(() => {
     setSuggestions(getSuggestions(params[name]));
+    if (suggestions.length === 0) {
+      setSuggestions(suggestData);
+    }
   }, [suggestData]);
 
   // Lọc kết quả dựa trên từ khóa tìm kiếm
@@ -108,12 +113,8 @@ const FilterInputLocation = ({
     const lowerCaseSearchTerm = value.toLowerCase();
 
     return suggestData.filter(company => {
-      // Tách thành các từ riêng lẻ
-      const words = company.split(' ');
-      // Kiểm tra xem có từ nào bắt đầu bằng từ khóa tìm kiếm không
-      return words.some(word =>
-        word.toLowerCase().startsWith(lowerCaseSearchTerm)
-      );
+      // Kiểm tra nếu company chứa từ khóa tìm kiếm (không phân biệt hoa thường)
+      return company.toLowerCase().includes(lowerCaseSearchTerm);
     });
   };
 
@@ -121,38 +122,28 @@ const FilterInputLocation = ({
   const highlightText = (text, search) => {
     if (!search) return text;
 
+    const lowerCaseText = text.toLowerCase();
     const lowerCaseKeyword = search.toLowerCase();
-    // Tách thành các từ
-    const words = text.split(' ');
+
+    // Kiểm tra xem text có chứa keyword hay không
+    if (!lowerCaseText.includes(lowerCaseKeyword)) {
+      return text;
+    }
+
+    // Tìm vị trí của keyword trong text
+    const startIndex = lowerCaseText.indexOf(lowerCaseKeyword);
+    const endIndex = startIndex + search.length;
+
+    // Tách text thành 3 phần: phần trước, phần match, và phần sau
+    const beforeMatch = text.substring(0, startIndex);
+    const matchedPart = text.substring(startIndex, endIndex);
+    const afterMatch = text.substring(endIndex);
 
     return (
       <>
-        {words.map((word, index) => {
-          // Nếu từ này bắt đầu bằng từ khóa tìm kiếm
-          if (word.toLowerCase().startsWith(lowerCaseKeyword)) {
-            // Tách phần khớp và phần còn lại
-            const matchedPart = word.substring(0, search.length);
-            const restPart = word.substring(search.length);
-
-            return (
-              <span key={index}>
-                <strong className="font-bold text-blue-600">
-                  {matchedPart}
-                </strong>
-                {restPart}
-                {index < words.length - 1 ? ' ' : ''}
-              </span>
-            );
-          }
-
-          // Từ không khớp, hiển thị bình thường
-          return (
-            <span key={index}>
-              {word}
-              {index < words.length - 1 ? ' ' : ''}
-            </span>
-          );
-        })}
+        {beforeMatch}
+        <strong>{matchedPart}</strong>
+        {afterMatch}
       </>
     );
   };
@@ -165,21 +156,24 @@ const FilterInputLocation = ({
 
   // Xử lý khi click vào gợi ý
   const onClickSuggest = (item, name) => {
-    onChange(name, item);
+    const newParams = { ...defaultValues, [name]: item };
     setSuggestions(getSuggestions(item));
-    fetchData({ ...params, [name]: item });
+    setParams(newParams);
+    fetchData(newParams);
 
     setShowSuggest(false);
   };
 
   const onSearch = () => {
-    fetchData(params);
+    fetchData({ ...params, page: 1 });
   };
 
   // Xử lý khi nhấn Enter
   const handleKeyDown = e => {
+    const newParams = { ...defaultValues, [name]: params[name] };
     if (e.key === 'Enter') {
-      fetchData(params);
+      setParams(newParams);
+      fetchData(newParams);
       setShowSuggest(false);
     }
   };
@@ -218,7 +212,7 @@ const FilterInputLocation = ({
   );
 };
 
-export default FilterInputLocation;
+export default FilterInputCompanies;
 
 const Input = styled.input.attrs(props => ({
   type: 'text',

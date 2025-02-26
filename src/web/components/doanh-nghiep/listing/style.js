@@ -16,15 +16,24 @@ export const BusinessWrapper = styled(DisplayFlex)`
 `;
 
 export const BusinessItemWrapper = styled(DisplayFlex)`
+  position: relative;
   flex-direction: column;
   gap: 12px;
   padding: 12px 16px;
   border: 1px solid #ecedef;
   border-radius: 8px;
+  cursor: pointer;
+
+  ${device.up.md`
+    &:hover {
+      box-shadow: 1px 6px 6px 0px #0000011a;
+    }
+  `}
 `;
 
 export const BusinessItemInfo = styled(DisplayFlex)`
   gap: 12px;
+  align-items: center;
 
   > img {
     width: 80px;
@@ -41,6 +50,13 @@ export const BusinessInfo = styled(DisplayFlex)`
   flex-direction: column;
   gap: 8px;
   width: 100%;
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 `;
 
 export const BusinessName = styled(DisplayFlex)`
@@ -60,7 +76,7 @@ export const BusinessName = styled(DisplayFlex)`
     text-overflow: ellipsis;
 
     ${device.down.md`
-        -webkit-line-clamp: 3;
+      -webkit-line-clamp: 3;
     `}
   }
 

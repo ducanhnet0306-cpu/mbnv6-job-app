@@ -8,7 +8,6 @@ import {
 import BusinessFilter from './filter';
 import { orgServices } from '@/services';
 import BusinessListing from './listing';
-import { toast } from 'react-toastify';
 import SkeletonListing from './skeleton';
 import { useAppContext } from '@/context';
 
@@ -52,8 +51,8 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
 
   // Gọi API lấy danh sách doanh nghiệp khi params thay đổi ở desktop
   useEffect(() => {
-    if (!isMobile) {
-      fetchOrganizations(params);
+    if (!isMobile && !params.keyword) {
+      fetchOrganizations({ ...params, page: DEFAULT_PAGE });
     }
   }, [
     params.org_sizes.length,
@@ -79,7 +78,6 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
       setPagination({ ...pagination, totalRows: resp.data.total });
     } else {
       setOrganizations({ items: [], total: 0 });
-      toast.error(resp.error?.message);
     }
     setLoading(false);
   };

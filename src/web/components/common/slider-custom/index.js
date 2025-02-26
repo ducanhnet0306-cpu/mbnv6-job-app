@@ -71,7 +71,6 @@ const SliderCustom = ({
   const previous = () => {
     if (index !== 0) {
       sliderRef.current.slickPrev();
-      setCurrentPage(prev => prev - 1);
     }
   };
 
