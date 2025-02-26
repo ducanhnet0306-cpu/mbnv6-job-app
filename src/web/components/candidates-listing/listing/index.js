@@ -6,20 +6,14 @@ import {
   SimilarTitle,
   StyledCandidateListing
 } from './style';
-import { ViewMoreButton } from '@/components/common/form';
-import { numberWithDots } from '@/utils/common';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
 import CandidateSimilar from '../similar';
 import { loadFavoriteCandidates } from '@/utils/favorites';
-import ModalDetail from '../modal-detail';
 import { useAppContext } from '@/context';
 import SidebarDetail from '../sidebar-detail';
 import CandidateNote from '../note';
-import CandidatesSkeleton from '../skeleton';
 import { CardSizeDetail } from './card-size-detail';
-import { useEffect } from 'react';
-import useWindowSize from '@/hooks/use-window-size';
 import ResumeForm from '@/components/common/resume-form';
 
 const CREATE_JOBSEEKER_FORM = 'form-create-jobseeker';
@@ -31,7 +25,6 @@ const CandidateListing = ({
   citiesConfig,
   jobFilterConfig,
   jobConfig,
-  onViewMore,
   onBuyView,
   totalView,
   openPaidInvoiceSuccess,
@@ -44,8 +37,7 @@ const CandidateListing = ({
   onPaymentSuccess,
   quantity,
   setQuantity,
-  params,
-  loading
+  params
 }) => {
   loadFavoriteCandidates();
 
@@ -58,20 +50,7 @@ const CandidateListing = ({
   const isOpenDetail = selectedUserId > 0;
   let listCurrent = items;
 
-  const onCloseDetail = () => {
-    onToggleOpenDetail(null);
-  };
-
-  const nextTotal = total - items?.length;
   const isEmpty = !items || items.length === 0;
-
-  // if (loading) {
-  //   return (
-  //     <CandidateListingWrapper show={true}>
-  //       <CandidatesSkeleton />
-  //     </CandidateListingWrapper>
-  //   );
-  // }
 
   const isFormCreateJobseeker = true;
 
@@ -143,13 +122,6 @@ const CandidateListing = ({
                     );
                   })}
                 </CandidateList>
-                {/* 
-                {nextTotal > 0 && (
-                  <ViewMoreButton onClick={onViewMore}>
-                    {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
-                    <img src="/icons/arrow-right-green.svg" alt="" />
-                  </ViewMoreButton>
-                )} */}
               </>
             )}
 
@@ -162,6 +134,7 @@ const CandidateListing = ({
               openDetail={onToggleOpenDetail}
               selectedUserId={selectedUserId}
               isListingEmpty={isEmpty}
+              isOpenDetail={isOpenDetail}
             />
           </CandidateListWrapper>
 

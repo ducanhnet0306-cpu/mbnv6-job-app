@@ -375,18 +375,22 @@ const JobExperienceContent = styled.div`
 `;
 
 const SkillContent = styled.div`
-  background-color: #f4f3f6;
-  border-radius: 8px;
-  padding: 8px;
   margin-top: 4px;
-  span {
-    ${StyledFontSize}
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    overflow-wrap: break-word;
+  display: flex;
+  .skills-content {
+    display: flex;
+    background-color: #f4f3f6;
+    border-radius: 8px;
+    padding: 8px;
+    span {
+      ${StyledFontSize}
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      overflow-wrap: break-word;
+    }
   }
 `;
 
@@ -424,8 +428,7 @@ export const CardSizeDetail = ({
   jobConfig,
   openDetail,
   selected,
-  citiesConfig,
-  isMobile
+  citiesConfig
 }) => {
   const getJobName = id => jobConfig.job_types?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
@@ -508,11 +511,12 @@ export const CardSizeDetail = ({
             updated={item.changed_at}
             citiesConfig={citiesConfig}
             locations={item.locations}
-            isMobile={isMobile}
           />
           {item?.skills && (
             <SkillContent>
-              <span>{item.skills}</span>
+              <div className="skills-content">
+                <span>{item.skills}</span>
+              </div>
             </SkillContent>
           )}
         </Content>

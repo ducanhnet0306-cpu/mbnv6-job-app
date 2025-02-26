@@ -6,7 +6,6 @@ import isPropValid from '@emotion/is-prop-valid';
 import ErrorBoundary from '@/components/common/error-boundary';
 import GlobalStyle from '@/styles/global-style';
 import { Fragment } from 'react';
-import { MenusUtilitiesEmployer } from '@/components/dashboard/candidate-listing/data';
 
 const oneSignalAppId = process.env.NEXT_PUBLIC_ONESIGNAL_APPID;
 const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.push(function() {OneSignal.init({appId: "${oneSignalAppId}",safari_web_id: "web.onesignal.auto.27841aa0-90c9-472e-b116-e68b5f82c9c6",notifyButton: {enable: false },});});`;
@@ -21,11 +20,6 @@ function MyApp({ Component, pageProps }) {
   // Không xử lý type trong layout vì layout có các hook gọi api, nếu render Layout các hook sẽ active
   // dẫn đến dư các request api. (Có thể chặn được trong hook đó nhưng logic trở nên phức tạp).
   const RenderLayout = config.isError ? Fragment : Layout;
-
-  const hardDataMenuConfig = {
-    ...menuConfig,
-    utilities_employer: MenusUtilitiesEmployer
-  };
 
   return (
     <>
@@ -65,7 +59,7 @@ function MyApp({ Component, pageProps }) {
           <RenderLayout
             config={config}
             footer={footer}
-            menuConfig={hardDataMenuConfig || {}}
+            menuConfig={menuConfig || {}}
             filterValues={filterValues}
             jobConfig={jobConfig}
             citiesConfig={citiesConfig}

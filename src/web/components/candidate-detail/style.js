@@ -56,7 +56,7 @@ const LeftColumnWrapper = styled.div`
   min-width: 368px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 
   ${device.down.lg`
     width: 100%;

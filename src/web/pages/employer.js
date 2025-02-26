@@ -1,4 +1,3 @@
-import { MenusUtilitiesEmployer } from '@/components/dashboard/candidate-listing/data';
 import EmployerHome from '@/components/employer-home';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
@@ -39,7 +38,7 @@ Employer.getInitialProps = async () => {
   const menuConfig = commonConfig.config;
 
   return {
-    menuConfig: { ...menuConfig, utilities_employer: MenusUtilitiesEmployer },
+    menuConfig: menuConfig,
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities,
     categoryConfig: commonConfig.categories

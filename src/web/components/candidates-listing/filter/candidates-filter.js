@@ -5,7 +5,6 @@ import {
   FilterMainCandidate,
   FilterRight,
   FilterSub,
-  FilterTitleWrapper,
   SelectedFilter
 } from './style';
 import ModalCandidatesFilter from './modals';
@@ -30,9 +29,6 @@ const CandidatesFilter = props => {
 
     jobConfig
   } = props;
-  useEffect(() => {
-    console.log('params >>> CandidatesFilter', params);
-  }, [params]);
 
   const {
     handleSubmit,
@@ -239,10 +235,6 @@ const CandidatesFilter = props => {
   return (
     <>
       <CandidatesFilterContainer>
-        {/* <FilterTitleWrapper>
-          <span className="title">Tìm kiếm ứng viên phù hợp</span>
-        </FilterTitleWrapper> */}
-
         <FilterWrapper isGap={selectedFilter.length > 0}>
           <FilterLeft>
             <FilterMainCandidate handleClick={openModal} count={getCount()} />

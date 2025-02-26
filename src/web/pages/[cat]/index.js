@@ -1,4 +1,3 @@
-import { SEODATA } from '@/components/dashboard/candidate-listing/seo-data';
 import ListingBase from '@/components/listing/listing-base';
 import { Constant } from '@/resources';
 import {
@@ -65,8 +64,6 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
   let filterValues = {};
   const { cat, page, ...queryParams } = query;
   const path = `/${cat}`;
-  console.log('path >>>', path);
-  console.log('queryParams >>>', queryParams);
 
   const getFilterValuesResp = await filterServices.getFilterValues({
     path,
@@ -139,7 +136,7 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
       classified,
       quicklink,
       specials,
-      seo: SEODATA,
+      seo,
       filterValues,
       filterConfig,
       jobConfig

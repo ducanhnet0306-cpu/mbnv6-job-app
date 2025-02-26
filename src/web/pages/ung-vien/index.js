@@ -1,5 +1,4 @@
 import CandidatesListing from '@/components/candidates-listing';
-import { FILTER_DATA } from '@/components/dashboard/candidate-listing/data';
 import { Constant } from '@/resources';
 import {
   commonServices,
@@ -11,7 +10,6 @@ import {
 } from '@/services';
 import {
   convertObjectToObjectByID,
-  convertObjectToParam,
   getSeoParamForCandidate
 } from '@/utils/common';
 import React from 'react';
@@ -84,7 +82,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
     ...queryParams
   });
 
-  let filterValues = FILTER_DATA;
+  let filterValues = {};
 
   // seo listing
   if (getFilterValuesResp.success) {
