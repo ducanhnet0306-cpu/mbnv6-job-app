@@ -80,7 +80,7 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
     citiesConfig: commonConfig.cities
   };
 
-  const getFilterValuesResp = await filterServices.getFilterValues({
+  const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
     path,
     ...queryParams
   });

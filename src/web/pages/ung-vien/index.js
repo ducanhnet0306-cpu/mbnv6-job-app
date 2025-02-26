@@ -1,4 +1,5 @@
 import CandidatesListing from '@/components/candidates-listing';
+import { defaultValueCandidate } from '@/components/candidates-listing/data';
 import { Constant } from '@/resources';
 import {
   commonServices,
@@ -77,7 +78,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
     citiesConfig: commonConfig.cities
   };
 
-  const getFilterValuesResp = await filterServices.getFilterValues({
+  const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
     path,
     ...queryParams
   });
@@ -104,6 +105,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
     const offset = Constant.pagination.limit * (pageNo - 1);
 
     const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
+      ...defaultValueCandidate,
       ...objFilter,
       offset,
       limit: Constant.pagination.limit

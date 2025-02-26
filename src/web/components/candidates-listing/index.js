@@ -58,7 +58,11 @@ const convertArrayParam = (param, defaultValues = []) => {
 };
 
 const getUrl = f => {
-  return f.url + (f.query !== '' ? '?' + f.query : '');
+  return (
+    f.url +
+    ` ${f?.sub_url ? f?.sub_url : ''}` +
+    (f.query !== '' ? '?' + f.query : '')
+  );
 };
 const CandidatesListing = props => {
   const router = useRouter();
@@ -376,9 +380,12 @@ const CandidatesListing = props => {
 
     setParams(getParams);
 
-    const filterValuesResp = await getApiResp(filterServices.getFilterValues, {
-      ...getParams
-    });
+    const filterValuesResp = await getApiResp(
+      filterServices.getFilterCandidatesValues,
+      {
+        ...getParams
+      }
+    );
 
     setSelectedUserId(null);
     if (
