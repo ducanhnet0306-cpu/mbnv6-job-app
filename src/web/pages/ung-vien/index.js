@@ -105,7 +105,8 @@ PageListing.getInitialProps = async ({ res, query }) => {
 
     const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
       ...objFilter,
-      offset
+      offset,
+      limit: Constant.pagination.limit
     });
 
     const seoTask = getApiResp(
