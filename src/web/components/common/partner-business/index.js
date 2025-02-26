@@ -9,7 +9,6 @@ const BusinessInfoItem = styled.div`
   .partner-badge {
     display: flex;
     align-items: center;
-    width: 72px;
     min-width: 72px;
     height: 24px;
     padding: 3px 16px;
