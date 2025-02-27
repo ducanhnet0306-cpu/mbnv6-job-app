@@ -281,9 +281,13 @@ const JobName = styled.div`
   display: flex;
   gap: 4px;
 
-  ${device.up.lg`
+  ${props =>
+    props?.isOpenDetail &&
+    css`
+      ${device.up.lg`
      max-width: 50%;
   `}
+    `}
 
   .icon {
     min-width: 16px;
@@ -432,7 +436,8 @@ export const CardSizeDetail = ({
   jobConfig,
   openDetail,
   selected,
-  citiesConfig
+  citiesConfig,
+  isOpenDetail
 }) => {
   const getJobName = id => jobConfig.job_types?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
