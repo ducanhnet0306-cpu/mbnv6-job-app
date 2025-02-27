@@ -30,7 +30,7 @@ export const ContactBlock = styled.div`
 
 export const ProfileContent = styled.div`
   display: flex;
-  gap: 16px;
+  gap: 12px;
 
   .avatar {
     width: 140px;
@@ -601,8 +601,8 @@ export const CallButton = styled.button`
 
 export const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
-  width: 100%;
-  height: 100%;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   display: flex;
   justify-content: center;

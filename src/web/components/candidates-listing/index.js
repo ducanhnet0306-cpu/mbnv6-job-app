@@ -332,6 +332,7 @@ const CandidatesListing = props => {
         page,
         params.sort_types
       );
+      setSelectedUserId(null);
       router.push(newUrl, undefined, { scroll: false });
       scrollToTopSmoothly(500);
     }

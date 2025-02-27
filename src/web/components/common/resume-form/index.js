@@ -115,7 +115,7 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
 
   return (
     <>
-      <FormContainer>
+      <FormContainer isListing={isListing}>
         <FormTitle>
           Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
         </FormTitle>
