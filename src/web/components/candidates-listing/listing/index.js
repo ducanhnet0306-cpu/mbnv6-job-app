@@ -107,6 +107,7 @@ const CandidateListing = ({
                           openDetail={onToggleOpenDetail}
                           selected={item.user_id === selectedUserId}
                           isMobile={isMobile}
+                          isOpenDetail={isOpenDetail}
                         />
                       );
                     }
@@ -119,6 +120,7 @@ const CandidateListing = ({
                         openDetail={onToggleOpenDetail}
                         selected={item.user_id === selectedUserId}
                         isMobile={isMobile}
+                        isOpenDetail={isOpenDetail}
                       />
                     );
                   })}
@@ -170,18 +172,6 @@ const CandidateListing = ({
           isMobile={isMobile}
         />
       )}
-
-      {/* {isMobile && isOpenDetail && (
-        <ModalDetail
-          citiesConfig={citiesConfig}
-          jobConfig={jobConfig}
-          authorized={authorized}
-          onClose={onCloseDetail}
-          totalView={totalView}
-          user_id={selectedUserId}
-          onReload={onPaymentSuccess}
-        />
-      )} */}
     </div>
   );
 };

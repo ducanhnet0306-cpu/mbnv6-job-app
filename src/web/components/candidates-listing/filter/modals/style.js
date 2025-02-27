@@ -158,8 +158,6 @@ export const ModalLocationFilter = props => {
 
   //** Functions */
   const onSubmit = data => {
-    console.log('data >>> onSubmit', data);
-
     setParams({ ...params, ...data });
 
     setIsActive(false);

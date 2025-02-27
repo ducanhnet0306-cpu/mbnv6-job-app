@@ -44,7 +44,7 @@ export const CandidateDetailWrapper = styled.div`
 export const CandidateContent = styled.div`
   display: flex;
   gap: 20px;
-
+  align-items: start;
   ${device.down.lg`
     background-color: #fff;
     padding: 16px 12px;

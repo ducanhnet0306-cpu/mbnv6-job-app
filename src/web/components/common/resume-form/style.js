@@ -12,7 +12,15 @@ export const FormContainer = styled.div`
   background-color: var(--state-white);
   position: relative;
   ${device.down.lg`
-        margin-top:16px;
+   margin-top:16px;
+  `}
+
+  ${props =>
+    props?.isListing &&
+    css`
+      ${device.down.lg`
+        margin-top:0px;
+     `}
     `}
 `;
 
