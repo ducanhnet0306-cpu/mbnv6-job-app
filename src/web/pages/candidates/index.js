@@ -1,11 +1,12 @@
 import CandidatesListing from '@/components/candidates-listing';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   commonServices,
   filterServices,
   getApiResp,
   getCommonConfig
 } from '@/services';
+import { redirect } from 'next/dist/server/api-utils';
 import React from 'react';
 
 const Candidates = props => {
@@ -41,7 +42,18 @@ Candidates.config = {
   isBgr: true
 };
 
-Candidates.getInitialProps = async () => {
+Candidates.getInitialProps = async ({ res, query }) => {
+  if (res) {
+    redirect(res, 301, Resources.pages.candidates);
+    res.end();
+  } else {
+    window.location.href = Resources.pages.candidates;
+
+    await new Promise(resolve => {});
+
+    return { notFound: true };
+  }
+
   const jobFilterConfigTask = getApiResp(
     commonServices.getCandidateFilter,
     null
