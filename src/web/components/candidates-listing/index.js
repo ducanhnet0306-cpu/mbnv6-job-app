@@ -33,7 +33,7 @@ import {
   getHash,
   scrollToTopSmoothly
 } from '@/utils/common';
-import { toast } from 'react-toastify';
+
 import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
 import ListingPagination from '../listing/pagination';
@@ -48,28 +48,6 @@ const fieldCheckGetValues = [
   { one: 'district_id', any: 'districts', default: 'district_id' }
 ];
 
-const getPages = page => {
-  let arr = [];
-  for (let i = 1; i <= page; i++) {
-    arr.push(i);
-  }
-  return arr;
-};
-
-const convertArrayParam = (param, defaultValues = []) => {
-  if (param) {
-    return Array.isArray(param) ? param : [param];
-  }
-  return defaultValues;
-};
-
-const getUrl = f => {
-  return (
-    f.url +
-    ` ${f?.sub_url ? f?.sub_url : ''}` +
-    (f.query !== '' ? '?' + f.query : '')
-  );
-};
 const CandidatesListing = props => {
   const router = useRouter();
 
@@ -159,33 +137,6 @@ const CandidatesListing = props => {
     }
   }, [router]);
 
-  // useEffect(() => {
-  //   if (location.hash) {
-  //     const data = queryString.parse(location.hash, { parseNumbers: true });
-  //     if (data.invoice_id) {
-  //       setInvoiceId(data.invoice_id);
-  //       delete data.invoice_id;
-  //     }
-
-  //     const job_types = convertArrayParam(data.job_types);
-  //     const district_id = convertArrayParam(data.district_id);
-  //     const sort_types = convertArrayParam(data.sort_types, [802]);
-
-  //     const hashParams = { ...data, sort_types, job_types, district_id };
-
-  //     setSelectedUserId(hashParams?.user_id || null);
-
-  //     setParams(hashParams);
-
-  //     const pages = getPages(hashPage);
-  //     getJobseekersAtPage(pages, hashParams);
-  //   } else {
-  //     console.log('params >>>', params);
-
-  //     // getJobSeekers(params, true);
-  //   }
-  // }, []);
-
   useEffect(() => {
     isUnmounted = false;
 
@@ -209,19 +160,6 @@ const CandidatesListing = props => {
     }
   }, [authorized]);
 
-  // useEffect(() => {
-  //   if (!isMobile) {
-  //     const hash = queryString.parse(location.hash, { parseNumbers: true });
-  //     if (!hash.user_id) {
-  //       if (jobSeekers?.items?.length > 0) {
-  //         setSelectedUserId(jobSeekers.items[0].user_id);
-  //       } else if (jobSeekers?.similars?.length > 0) {
-  //         setSelectedUserId(jobSeekers.similars[0].user_id);
-  //       }
-  //     }
-  //   }
-  // }, [jobSeekers, isMobile]);
-
   useEffect(() => {
     if (authorized) {
       getJobServices();
@@ -233,39 +171,6 @@ const CandidatesListing = props => {
       setSelectedUserId(null);
     }
   }, [isMobile]);
-
-  // const getJobSeekers = async (data, fetchWhenMount = false) => {
-  //   const resp = await jobseekerServices.getJobSeekers(data);
-
-  //   if (isUnmounted) return;
-
-  //   if (resp.success) {
-  //     setJobSeekers(resp.data);
-  //   } else {
-  //     toast.error(resp.error?.message);
-  //   }
-  //   setLoading(false);
-
-  //   if (fetchWhenMount) {
-  //     router.replace(
-  //       {
-  //         pathname: Resources.pages.candidates,
-  //         hash: queryString.stringify(data)
-  //       },
-  //       null,
-  //       { shallow: true }
-  //     );
-  //   } else {
-  //     router.push(
-  //       {
-  //         pathname: Resources.pages.candidates,
-  //         hash: queryString.stringify(data)
-  //       },
-  //       null,
-  //       { shallow: true }
-  //     );
-  //   }
-  // };
 
   const getJobServices = async () => {
     const resp = await jobServices.getJobServices();
@@ -313,44 +218,6 @@ const CandidatesListing = props => {
     }
   };
 
-  // const getJobseekersAtPage = async (pages, data) => {
-  //   const items = [];
-  //   let total = 0;
-  //   const similars = [];
-
-  //   for (const page of pages) {
-  //     let resp = await jobseekerServices.getJobSeekers({
-  //       ...data,
-  //       offset: (page - 1) * Constant.pagination.limit,
-  //       limit: Constant.pagination.limit
-  //     });
-
-  //     if (resp.success) {
-  //       items.push(...resp.data.items);
-  //       if (resp.data.similars) {
-  //         similars.push(...resp.data.similars);
-  //       }
-  //       total = resp.data.total;
-  //     }
-  //   }
-
-  //   if (isUnmounted) return;
-
-  //   setLoading(false);
-
-  //   router.push(
-  //     {
-  //       pathname: Resources.pages.candidates,
-  //       hash: queryString.stringify(data)
-  //     },
-  //     null,
-  //     { shallow: true }
-  //   );
-
-  //   const results = { total, items, similars };
-  //   setJobSeekers(results);
-  // };
-
   const getTotalView = async () => {
     const resp = await recruiterServices.getAvailableQuantity();
     if (resp.success) {
@@ -388,15 +255,6 @@ const CandidatesListing = props => {
       window.location.href = Resources.mbnPages.login(router.asPath);
     }
   };
-
-  // const onBuyViewOption = item => {
-  //   if (authorized) {
-  //     setOpenBuyView(true);
-  //     setQuantity(item.quantity_from);
-  //   } else {
-  //     window.location.href = Resources.mbnPages.login(router.asPath);
-  //   }
-  // };
 
   const filter = async data => {
     const { user_id, ...params } = data;
@@ -564,7 +422,6 @@ const CandidatesListing = props => {
                 quantity={quantity}
                 setQuantity={setQuantity}
                 params={params}
-                // loading={loading}
               />
             </ListingMain>
           </ListingContent>
