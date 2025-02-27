@@ -86,7 +86,6 @@ const ListingBase = props => {
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
   const [currentPage, setCurrentPage] = useState(parseInt(query.page || 1));
-  console.log('filterValues >>> ListingBase', filterValues);
 
   /* Record filter */
   const [filters, setFilters] = useState(() =>

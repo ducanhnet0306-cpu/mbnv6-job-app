@@ -281,6 +281,10 @@ const JobName = styled.div`
   display: flex;
   gap: 4px;
 
+  ${device.up.lg`
+     max-width: 50%;
+  `}
+
   .icon {
     min-width: 16px;
     height: 16px;

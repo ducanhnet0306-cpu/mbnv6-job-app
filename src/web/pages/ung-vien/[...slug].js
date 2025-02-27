@@ -1,5 +1,6 @@
 import CandidatesListing from '@/components/candidates-listing';
-import { Constant } from '@/resources';
+import { defaultValueCandidate } from '@/components/candidates-listing/data';
+import { Constant, Resources } from '@/resources';
 import {
   commonServices,
   filterServices,
@@ -10,7 +11,6 @@ import {
 } from '@/services';
 import {
   convertObjectToObjectByID,
-  convertObjectToParam,
   getSeoParamForCandidate
 } from '@/utils/common';
 import React from 'react';
@@ -57,11 +57,11 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
     commonServices.getCandidateFilter,
     null
   );
-  const { slug, page, ...queryParams } = query;
+  const { slug, page, sort_types, ...queryParams } = query;
 
   const pathCurrent = slug.join('/');
 
-  let path = `/${pathCurrent}`;
+  let path = `${Resources.pages.candidates}/${pathCurrent}`;
 
   const [jobFilterConfig, filterConfig, jobConfig, commonConfig] =
     await Promise.all([
@@ -92,11 +92,11 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
     filterValues = getFilterValuesResp.data || {};
   }
 
+  let listingConfig = {};
+
   if (!filterValues.filters) {
     return { ...commonData, notfound: true };
   }
-
-  let listingConfig = {};
 
   if (Object.keys(filterValues).length > 0) {
     const filters = filterValues.filters;
@@ -107,8 +107,11 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
     const offset = Constant.pagination.limit * (pageNo - 1);
 
     const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
+      ...defaultValueCandidate,
       ...objFilter,
-      offset
+      offset,
+      limit: Constant.pagination.limit,
+      sort_types: sort_types || defaultValueCandidate.sort_types
     });
 
     const seoTask = getApiResp(

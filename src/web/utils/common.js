@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { format } from 'date-fns';
+import queryString from 'query-string';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from 'resources';
@@ -691,11 +692,70 @@ export const hideInfoWithDate = (day, month, year) => {
 export const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
 
 export const getSeoParamForCandidate = p => {
-  let s = '';
-  const arr = ['city_id', 'district_id', 'job_types'];
-  const keys = Object.keys(p);
-  arr.forEach(k => {
-    if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
+  let object = {};
+  const arrsParam = ['city_id', 'district_id', 'job_types'];
+
+  arrsParam.map(array => {
+    if (Array.isArray(p[array]) && p[array].length > 0) {
+      const fieldValue = p[array][0];
+
+      if (array === 'job_types') {
+        object.job_type = fieldValue;
+      } else {
+        object[array] = fieldValue;
+      }
+    } else {
+      object[array] = p[array];
+    }
   });
-  return s;
+
+  return queryString.stringify(object);
+};
+
+/**
+ *
+ * @param {*} object
+ * @param {*} fieldsArrayGet
+ * @returns
+ * newObject: converted to string
+ * fieldsObjectAray: field trong fieldsArrayGet lấy từ objects
+ *    - Nếu mảng có một item => return field name: one
+ *    - Ngược lạ => return field name: any
+ */
+export const convertArrayToStringFromObject = (object, fieldsArrayGet = []) => {
+  if (Object.keys(object) <= 0) {
+    return null;
+  }
+  let objectTemp = object;
+
+  Object.keys(object).map(ob => {
+    const fieldCurrent = fieldsArrayGet.find(word => word.default == ob);
+
+    if (
+      Array.isArray(object[ob]) &&
+      fieldCurrent &&
+      fieldsArrayGet.length > 0
+    ) {
+      const sortedArrayString = object[ob].sort();
+
+      const fieldName =
+        object[ob].length <= 1 ? fieldCurrent.one : fieldCurrent.any;
+
+      if (object[ob].length <= 1) {
+        objectTemp = {
+          ...objectTemp,
+          [fieldName]: sortedArrayString.toString()
+        };
+        objectTemp[fieldCurrent.any] && delete objectTemp[fieldCurrent.any];
+      } else {
+        objectTemp = {
+          ...objectTemp,
+          [fieldName]: sortedArrayString.toString(),
+          [fieldCurrent.one]: sortedArrayString[0].toString()
+        };
+      }
+    }
+  });
+
+  return { newObject: objectTemp };
 };

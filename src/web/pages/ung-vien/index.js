@@ -57,7 +57,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
     commonServices.getCandidateFilter,
     null
   );
-  const { page, ...queryParams } = query;
+  const { page, sort_types, ...queryParams } = query;
 
   let path = '/ung-vien';
 
@@ -97,7 +97,14 @@ PageListing.getInitialProps = async ({ res, query }) => {
   let listingConfig = {};
 
   if (Object.keys(filterValues).length > 0) {
-    const filters = filterValues.filters;
+    let filters = filterValues.filters;
+
+    if (filters.job_type) {
+      filters = {
+        ...filters,
+        job_types: { ...filters.job_type }
+      };
+    }
 
     const objFilter = convertObjectToObjectByID(filters);
 
@@ -108,7 +115,8 @@ PageListing.getInitialProps = async ({ res, query }) => {
       ...defaultValueCandidate,
       ...objFilter,
       offset,
-      limit: Constant.pagination.limit
+      limit: Constant.pagination.limit,
+      sort_types: sort_types || defaultValueCandidate.sort_types
     });
 
     const seoTask = getApiResp(

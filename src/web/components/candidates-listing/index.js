@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
@@ -28,6 +28,7 @@ import {
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import {
+  convertArrayToStringFromObject,
   convertObjectToObjectByID,
   getHash,
   scrollToTopSmoothly
@@ -41,6 +42,11 @@ import { defaultValueCandidate } from './data';
 const defaultQuantity = 5;
 
 let isUnmounted = false;
+
+const fieldCheckGetValues = [
+  { one: 'job_type', any: 'job_types', default: 'job_types' },
+  { one: 'district_id', any: 'districts', default: 'district_id' }
+];
 
 const getPages = page => {
   let arr = [];
@@ -86,10 +92,23 @@ const CandidatesListing = props => {
     jobSeekerList
   } = props;
 
+  const jobTypesQuery = useCallback(() =>
+    Array.isArray(query?.sort_types)
+      ? [...query?.sort_types].map(Number)
+      : [Number(query?.sort_types)]
+  );
+
+  const paramsInit = {
+    ...defaultValueCandidate,
+    ...convertObjectToObjectByID(filterValues?.filters),
+    sort_types: query?.sort_types
+      ? jobTypesQuery()
+      : defaultValueCandidate.sort_types
+  };
+
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
   const [params, setParams] = useState({
-    ...defaultValueCandidate,
-    ...convertObjectToObjectByID(filterValues?.filters)
+    ...paramsInit
   });
   //---------//
   const [jobSeekers, setJobSeekers] = useState(
@@ -130,6 +149,15 @@ const CandidatesListing = props => {
       page_category: 'Candidates'
     });
   }, []);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    setJobSeekers(jobSeekerList);
+    const page = Math.max(1, +query.page || 1);
+    if (page != currentPage) {
+      setCurrentPage(page);
+    }
+  }, [router]);
 
   // useEffect(() => {
   //   if (location.hash) {
@@ -380,11 +408,16 @@ const CandidatesListing = props => {
 
     setParams(getParams);
 
+    const { newObject } = convertArrayToStringFromObject(
+      getParams,
+      fieldCheckGetValues
+    );
+
+    delete newObject.sort_types;
+
     const filterValuesResp = await getApiResp(
       filterServices.getFilterCandidatesValues,
-      {
-        ...getParams
-      }
+      { ...newObject }
     );
 
     setSelectedUserId(null);
@@ -393,7 +426,7 @@ const CandidatesListing = props => {
       filterValuesResp.key_query != currentFilterValues.key_query
     ) {
       setCurrentPage(1);
-      const newUrl = getUrl(filterValuesResp);
+      const newUrl = getUrlWithFilters(filterValuesResp, params.sort_types);
       router.push(newUrl, undefined, {
         shallow: false,
         scroll: true
@@ -436,9 +469,42 @@ const CandidatesListing = props => {
 
   const onPageChange = async page => {
     if (page > 0 && page !== currentPage) {
-      const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
+      const newUrl = getUrlWithPageChange(
+        currentFilterValues,
+        page,
+        params.sort_types
+      );
       router.push(newUrl, undefined, { scroll: false });
       scrollToTopSmoothly(500);
+    }
+  };
+
+  const getUrlWithFilters = (filterValuesData, sortTypes) => {
+    let url = `${filterValuesData.url}`;
+    const sortValue = { sort_types: sortTypes };
+
+    if (filterValuesData?.sub_url) {
+      return (
+        `${url}${filterValuesData?.sub_url}` +
+        `&${queryString.stringify(sortValue)}`
+      );
+    } else {
+      return url + `?${queryString.stringify(sortValue)}`;
+    }
+  };
+
+  const getUrlWithPageChange = (filterValuesData, page, sortTypes) => {
+    const sortValue = { sort_types: sortTypes };
+    let url = `${filterValuesData.url}`;
+
+    if (filterValuesData?.sub_url) {
+      return (
+        `${url}${filterValuesData?.sub_url}` +
+        `&${queryString.stringify(sortValue)}` +
+        `&page=${page}`
+      );
+    } else {
+      return url + `?${queryString.stringify(sortValue)}` + `&page=${page}`;
     }
   };
 
@@ -502,15 +568,16 @@ const CandidatesListing = props => {
               />
             </ListingMain>
           </ListingContent>
-
-          <ListingPagination
-            totalPage={Math.ceil(
-              jobSeekers?.total || 0 / Constant.pagination.limit
-            )}
-            activePage={currentPage}
-            onPageChange={onPageChange}
-            wrapperClassName="pagination-wrapper"
-          />
+          {jobSeekers?.items?.length > 0 && (
+            <ListingPagination
+              totalPage={Math.ceil(
+                jobSeekers?.total / Constant.pagination.limit
+              )}
+              activePage={currentPage}
+              onPageChange={onPageChange}
+              wrapperClassName="pagination-wrapper"
+            />
+          )}
         </CandidatesContent>
       </CandidatesContentWrapper>
       <SplitLine heightMobile={16} heightDesktop={24} />
