@@ -10,5 +10,11 @@ export const filterServices = {
   getFilterValues: p => {
     const url = `/listing/v1/jobfilters/values?${queryString.stringify(p)}`;
     return getCache(url, () => publicApi(url));
+  },
+  getFilterCandidatesValues: p => {
+    const url = `/listing/v1/jobfilters/candidates-values?${queryString.stringify(
+      p
+    )}`;
+    return getCache(url, () => publicApi(url));
   }
 };

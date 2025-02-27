@@ -37,19 +37,12 @@ const HeaderWrapper = styled.div`
   gap: 8px;
   padding: 0 12px;
   border-bottom: solid 1px #ecedef;
-
-  .logo {
-    width: 115px;
-    height: 37px;
-  }
 `;
 
 const Header = ({ onClose }) => (
   <HeaderWrapper>
     <span />
-    <div className="logo">
-      <EmployerLogo />
-    </div>
+    <EmployerLogo isGoHome={false} />
     <img
       width={24}
       height={24}

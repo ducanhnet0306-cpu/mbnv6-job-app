@@ -254,7 +254,7 @@ const EmployerHome = ({ menuConfig }) => {
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
     storage.removeCache(Constant.storageKey.manage_business);
-
+    storage.removeCache(Constant.storageKey.jobseeker_data);
     router.push(Resources.mbnPages.logout(router.asPath));
   };
 

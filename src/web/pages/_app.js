@@ -12,7 +12,8 @@ const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.p
 
 function MyApp({ Component, pageProps }) {
   const config = Component.config || defaultLayout;
-  const { menuConfig, footer, filterValues } = pageProps;
+  const { menuConfig, footer, filterValues, jobConfig, citiesConfig } =
+    pageProps;
 
   // Layout-config được set mặc định cho từng page. Khi xảy ra lỗi 500 sẽ render `_error.js` page.
   // Lúc này không xác định được layout-type hiện tại của page bị lỗi nên không render layout.
@@ -60,6 +61,8 @@ function MyApp({ Component, pageProps }) {
             footer={footer}
             menuConfig={menuConfig || {}}
             filterValues={filterValues}
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
           >
             <ErrorBoundary>
               <Component {...pageProps} config={config} />

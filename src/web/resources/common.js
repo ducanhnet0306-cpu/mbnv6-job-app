@@ -30,7 +30,7 @@ export const Resources = {
     rootUrl: rootUrl
   },
   pages: {
-    candidates: '/candidates',
+    candidates: '/ung-vien',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
     listing: '/tim-viec-lam',
@@ -47,7 +47,8 @@ export const Resources = {
     postingFlow: '/dang-tin',
     contact: '',
     manageBusiness: '/dashboard/thong-tin-doanh-nghiep',
-    organization: p => `/doanh-nghiep/${p.taxCode}?org_id=${p.orgId}`
+    organization: p => `/doanh-nghiep/${p.taxCode}?org_id=${p.orgId}`,
+    candidatesDetail: id => `/ung-vien/cv/${id}`
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,

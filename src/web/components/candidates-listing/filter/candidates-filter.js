@@ -5,7 +5,6 @@ import {
   FilterMainCandidate,
   FilterRight,
   FilterSub,
-  FilterTitleWrapper,
   SelectedFilter
 } from './style';
 import ModalCandidatesFilter from './modals';
@@ -131,7 +130,6 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        icon="/icons/location-icon-fill-grey.svg"
         count={Array.isArray(params.district_id) && params.district_id.length}
       />
     );
@@ -152,7 +150,7 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'checkbox', 'Tất cả ngành nghề')}
           value={jobTypeName.join(', ')}
-          defaultValue="Tất cả ngành nghề"
+          defaultValue="Ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
           count={Array.isArray(params.job_types) && params.job_types.length}
         />
@@ -171,7 +169,7 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'radio', 'Tất cả kinh nghiệm')}
           value={experienceName}
-          defaultValue="Tất cả kinh nghiệm"
+          defaultValue="Kinh nghiệm"
           icon="/icons/clock-fill-grey-2.svg"
         />
       );
@@ -237,10 +235,6 @@ const CandidatesFilter = props => {
   return (
     <>
       <CandidatesFilterContainer>
-        <FilterTitleWrapper>
-          <span className="title">Tìm kiếm ứng viên phù hợp</span>
-        </FilterTitleWrapper>
-
         <FilterWrapper isGap={selectedFilter.length > 0}>
           <FilterLeft>
             <FilterMainCandidate handleClick={openModal} count={getCount()} />

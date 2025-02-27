@@ -154,6 +154,7 @@ const OrganizationDetail = ({
             className="bg"
             alt="background-organization"
             priority
+            quality={100}
           />
         </OrganizationDetailCover>
 

@@ -95,3 +95,19 @@ export const sortData = [
   { id: 802, label: 'Mới nhất' },
   { id: 801, label: 'Hồ sơ tốt' }
 ];
+
+export const defaultValueCandidate = {
+  changed_at: 0,
+  education: 0,
+  experience: 0,
+  gender: 0,
+  is_ready: 0,
+  is_satisfied: 0,
+  job_contract_type: 0,
+  job_types: 0,
+  city_id: 0,
+  district_id: [],
+  offset: 0,
+  sort_types: [802],
+  limit: 20
+};

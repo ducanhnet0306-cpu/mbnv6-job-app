@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import {
   LayoutContent,
   LayoutWrapper,
+  LoadingWrapper,
   MainContent,
   SidebarWrapper
 } from './style';
@@ -9,16 +10,25 @@ import dynamic from 'next/dynamic';
 import Header from './header';
 import { useAppContext } from '@/context';
 import Sidebar from './sidebar';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
 import { userServices, walletServices } from '@/services';
+import Image from 'next/image';
+import { SpinnerLoading } from '@/components/common';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
-const EmployerLayout = ({ children, config, footer, menuConfig }) => {
+const EmployerLayout = ({
+  children,
+  config,
+  footer,
+  menuConfig,
+  jobConfig,
+  citiesConfig
+}) => {
   const {
     state: {
-      user: { account, authorized, self }
+      user: { account, authorized, self, loadingAuthorized }
     },
     dispatch
   } = useAppContext();
@@ -62,31 +72,69 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
     }
   };
 
+  const isListing = config.desktop.isListing;
+
   return (
     <div>
       <LayoutWrapper config={config}>
-        <Header config={config} menuConfig={menuConfig} />
+        <Header
+          config={config}
+          menuConfig={menuConfig}
+          jobConfig={jobConfig}
+          citiesConfig={citiesConfig}
+        />
         <LayoutContent>
-          {config.desktop.sidebar && (
-            <SidebarWrapper>
-              <Sidebar
-                data={self}
-                menuConfig={menuConfig}
-                authorized={authorized}
-                account={account}
-              />
-            </SidebarWrapper>
+          {isListing && loadingAuthorized ? (
+            <LoadingScreen />
+          ) : (
+            <>
+              {config.desktop.sidebar && (
+                <>
+                  {isListing && !authorized ? null : (
+                    <SidebarWrapper>
+                      <Sidebar
+                        data={self}
+                        menuConfig={menuConfig}
+                        authorized={authorized}
+                        account={account}
+                      />
+                    </SidebarWrapper>
+                  )}
+                </>
+              )}
+              <MainContent config={config}>
+                {config.auth && !authorized ? null : children}
+              </MainContent>
+            </>
           )}
-
-          <MainContent config={config}>
-            {config.auth && !authorized ? null : children}
-          </MainContent>
         </LayoutContent>
       </LayoutWrapper>
-
-      {config.footer && memoizedFooter}
+      {isListing && loadingAuthorized ? null : (
+        <>{config.footer && memoizedFooter}</>
+      )}
     </div>
   );
 };
 
 export default EmployerLayout;
+
+const LoadingScreen = () => {
+  return (
+    <LoadingWrapper>
+      <span className="content">
+        <SpinnerLoading />
+
+        <Image
+          src={Resources.icon.logo}
+          alt="Việc làm"
+          title="Việc làm"
+          className="logo"
+          width={180}
+          height={30}
+          unoptimized={true}
+          priority={true}
+        />
+      </span>
+    </LoadingWrapper>
+  );
+};
