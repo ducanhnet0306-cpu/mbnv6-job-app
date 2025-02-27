@@ -11,7 +11,8 @@ import {
   TabWrapper,
   TabItem,
   ButtonSale,
-  Badge
+  Badge,
+  WrapperButtonRight
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -24,6 +25,7 @@ import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button, ButtonVariant } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
+import { UnderlineButton } from '../../../style';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -139,9 +141,7 @@ const TopbarUser = ({
   };
 
   return (
-    <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
-      Đăng nhập
-    </Button>
+    <UnderlineButton content="Đăng nhập" onClick={onLogin} color={'#000000'} />
   );
 };
 
@@ -223,6 +223,10 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  const redirectToManageListing = () => {
+    router.push(Resources.pages.createJobseeker);
+  };
+
   return (
     <MenuWrapper>
       {isChatSandbox && (
@@ -254,45 +258,38 @@ const HeadNav = ({ menuConfig, config }) => {
       />
 
       <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
+      <WrapperButtonRight>
+        <Button
+          className="btn-posting"
+          variant={ButtonVariant.solidGreen}
+          onClick={redirectToManageListing}
+          size="small"
+        >
+          <span>Tạo hồ sơ miễn phí</span>
+        </Button>
+      </WrapperButtonRight>
 
-      {!authorized && <LineVertical color="#A3A3A3" />}
+      <LineVertical color="#A3A3A3" />
 
-      <ButtonWrapper>
-        <TopbarUser
-          authorized={authorized}
-          self={self}
-          menuConfig={menuConfig}
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-          config={config}
-          authType={authType}
-        />
+      <TopbarUser
+        authorized={authorized}
+        self={self}
+        menuConfig={menuConfig}
+        jobConfig={jobConfig}
+        citiesConfig={citiesConfig}
+        config={config}
+        authType={authType}
+      />
 
-        {self?.has_deposit_reward && (
-          <ButtonSale onClick={onDeposit}>
-            <img src="/images/newyear/gold.png" alt="" />
-            <span>Nạp tiền</span>
-            <Badge>+30%</Badge>
-          </ButtonSale>
-        )}
+      {self?.has_deposit_reward && (
+        <ButtonSale onClick={onDeposit}>
+          <img src="/images/newyear/gold.png" alt="" />
+          <span>Nạp tiền</span>
+          <Badge>+30%</Badge>
+        </ButtonSale>
+      )}
 
-        <WrapperTooltip>
-          <Button
-            className="btn-switch"
-            variant={ButtonVariant.solidBlue}
-            onClick={onSwitch}
-          >
-            <span>Đến quản lý tin</span>
-          </Button>
-          {openTooltip && (
-            <Tooltip ref={refTooltip}>
-              <span>
-                Truy cập để đăng tin, quản lý tin và tìm kiếm ứng viên
-              </span>
-            </Tooltip>
-          )}
-        </WrapperTooltip>
-      </ButtonWrapper>
+      <UnderlineButton onClick={onSwitch} content="Dành cho nhà tuyển dụng" />
     </MenuWrapper>
   );
 };

@@ -451,7 +451,7 @@ export const JobItemPC = ({
             </JobItemExtra>
             {!showDetail && (
               <>
-                <QuickViewWrapper className="quick-view" isUrgent={isUrgent}>
+                <QuickViewWrapper className="quick-view">
                   <button>
                     <span>Xem nhanh</span>
                     {isUrgent ? (

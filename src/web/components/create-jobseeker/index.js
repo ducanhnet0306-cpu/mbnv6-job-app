@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
@@ -36,6 +36,7 @@ import styled from 'styled-components';
 import { InputRender } from '../common/recruit/input-render';
 import { UploadAvatar } from './upload-avatar';
 import SEO from '../common/seo';
+import queryString from 'query-string';
 
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
@@ -109,6 +110,10 @@ const STEP_COUNT = Object.keys(STEP).length;
 
 const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
   const router = useRouter();
+  const jobseekerDataStore = storage.getCache(
+    Constant.storageKey.jobseeker_data
+  );
+
   const {
     state: {
       user: { self, jobseeker },
@@ -145,6 +150,21 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
 
   const has_experience = watch('has_experience');
   const experience = watch('experience');
+
+  const hadFromRouter = useCallback(
+    () => queryString.parse(router?.asPath?.split('#')[1]) || null
+  );
+
+  useEffect(() => {
+    // Link từ Quản lý ứng viên với - is_listing_candidate: true
+    const hadRouterData = hadFromRouter();
+    if (hadRouterData?.is_listing_candidate && jobseekerDataStore?.record) {
+      const { full_name, phone, email } = jobseekerDataStore?.record;
+      setValue('full_name', full_name);
+      setValue('phone', phone);
+      setValue('email', email);
+    }
+  }, [jobseekerDataStore?.record, router?.asPath]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {

@@ -1,12 +1,19 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { Container } from 'components/common';
 import { device } from 'styles/break-points';
-import { Resources } from 'resources';
 
 /* Content Styled */
 const ContentWrapper = styled(Container)`
   background-color: var(--state-white);
-  ${props => (props.more ? 'max-height: 848px;' : '')}
+  ${props =>
+    props.more &&
+    css`
+      max-height: 400px;
+      ${device.down.lg`
+        max-height: 450px; 
+      `}
+    `}
+
   padding: 16px;
   overflow: hidden;
   > div {
@@ -50,13 +57,9 @@ const ContentWrapper = styled(Container)`
   &:after {
     content: '';
     width: 100%;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 1) 31.36%
-    );
+    background-color: var(--state-white);
     position: absolute;
-    height: 30px;
+    height: 40px;
     bottom: 0;
     ${props => (props.more ? '' : 'display:none;')};
   }
@@ -67,27 +70,18 @@ const ContentWrapper = styled(Container)`
   `}
   ${device.down.lg`
     padding: 16px 16px 34px 16px;
+    
   `}
 `;
 const ButtonContentWrapper = styled(Container)`
   width: 100%;
-  height: 30px;
+  height: 40px;
   display: flex;
   justify-content: center;
   position: relative;
-  top: -30px;
-  background-color: ${props =>
-    props.more ? 'rgba(251,251,254,0.7)' : 'var(--state-white)'};
-  ::after {
-    content: '';
-    width: 100%;
-    position: absolute;
-    display: ${props => (props.more ? 'unset' : 'none')};
-    height: 95px;
-    left: 0;
-    top: ${props => (props.more ? '-95px' : '0')};
-    background-color: rgba(251, 251, 254, 0.7);
-  }
+  top: -40px;
+  background-color: var(--state-white);
+  margin-top: 10px;
   ${device.up.lg`
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
@@ -97,12 +91,13 @@ const ButtonBlock = styled.div`
   cursor: pointer;
   display: flex;
   align-items: center;
-  width: 100px;
-
+  padding: 0 16px;
+  gap: 8px;
   span {
     color: var(--rug-default);
-    font-size: 14px;
+    font-size: 15px;
     padding: 0 8px;
+    font-weight: 700;
   }
   img.icon-close {
     transform: rotate(180deg);
@@ -114,13 +109,13 @@ export const ButtonMoreWrapper = ({ more, setMore }) => {
   return (
     <ButtonContentWrapper more={more}>
       <ButtonBlock onClick={() => setMore(!more)}>
-        <span>{more ? 'Mở rộng' : 'Thu nhỏ'}</span>
+        <span>{more ? 'Xem thêm' : 'Thu nhỏ'}</span>
         <img
           className={more ? '' : 'icon-close'}
-          src={'/icons/chevron-down.svg'}
+          src={'/icons/24/chevron-down-blue.svg'}
           alt=""
-          width={12}
-          height={12}
+          width={24}
+          height={24}
         />
       </ButtonBlock>
     </ButtonContentWrapper>

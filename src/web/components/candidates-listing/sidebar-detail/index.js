@@ -7,9 +7,11 @@ import {
   DetailWrapper,
   GoodCandidateBadge,
   JobStatus,
+  JobStatusContent,
   Loading,
   LockInput,
-  MainInfo
+  MainInfo,
+  ProfileContent
 } from './style';
 import { jobseekerServices, recruiterServices } from '@/services';
 import { storage } from '@/browser/storage';
@@ -165,7 +167,7 @@ const SidebarDetail = ({
     <>
       <DetailWrapper>
         <ContactBlock>
-          <ContactContent>
+          <ProfileContent>
             <div className="avatar">
               {detail.avatar ? (
                 <img className="avatar" src={detail.avatar} alt="avatar" />
@@ -176,33 +178,34 @@ const SidebarDetail = ({
                   <span>{getCandidateCoverLetter(detail?.full_name)}</span>
                 </AvatarBackground>
               )}
-              {detail.is_satisfied && (
-                <GoodCandidateBadge>
-                  <img src="/icons/good-candidate.svg" alt="" />
-                  <span>Hồ sơ tốt</span>
-                </GoodCandidateBadge>
-              )}
             </div>
 
             <div className="contact-info">
               <div className="full-name">
                 <Link
-                  href={`${Resources.pages.candidates}/${detail.user_id}`}
+                  href={`${Resources.pages.candidatesDetail(detail.user_id)}`}
                   target="_blank"
                 >
                   {detail.full_name}
                 </Link>
-
-                <span className="verified">Đã xác thực</span>
               </div>
 
-              <JobStatus
-                icon={candidateStatus.icon}
-                color={candidateStatus.color}
-              >
-                <span className="icon" />
-                <span className="name">{candidateStatus.name}</span>
-              </JobStatus>
+              <JobStatusContent>
+                {detail.is_satisfied && (
+                  <GoodCandidateBadge>
+                    <img src="/icons/good-candidate.svg" alt="" />
+                    <span>Hồ sơ tốt</span>
+                  </GoodCandidateBadge>
+                )}
+
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
+              </JobStatusContent>
 
               <UpdatedAndLocation
                 updated={detail?.changed_at}
@@ -210,32 +213,37 @@ const SidebarDetail = ({
                 locations={detail?.locations}
                 isMobile={isMobile}
               />
-
-              {detail.is_paid ? (
-                <div className="input">
-                  <LockInput
-                    label="Số điện thoại"
-                    value={detail.phone}
-                    locked={!detail.is_paid}
-                    verified
-                    onCopy={() =>
-                      onCopy(detail.phone, 'Đã sao chép số điện thoại')
-                    }
-                    icon="/icons/phone-black.svg"
-                  />
-
-                  <LockInput
-                    label="Email"
-                    value={detail.email}
-                    locked={!detail.is_paid}
-                    onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
-                    icon="/icons/email-black.svg"
-                  />
-                </div>
-              ) : (
-                <ContactButton>{renderButton()}</ContactButton>
-              )}
             </div>
+          </ProfileContent>
+          <ContactContent>
+            <h3 className="contact-title">
+              Liên hệ với tôi qua <span className="verified">Đã xác thực</span>
+            </h3>
+
+            {detail.is_paid ? (
+              <div className="input">
+                <LockInput
+                  label="Số điện thoại"
+                  value={detail.phone}
+                  locked={!detail.is_paid}
+                  verified
+                  onCopy={() =>
+                    onCopy(detail.phone, 'Đã sao chép số điện thoại')
+                  }
+                  icon="/icons/phone-black.svg"
+                />
+
+                <LockInput
+                  label="Email"
+                  value={detail.email}
+                  locked={!detail.is_paid}
+                  onCopy={() => onCopy(detail.email, 'Đã sao chép email')}
+                  icon="/icons/email-black.svg"
+                />
+              </div>
+            ) : (
+              <ContactButton>{renderButton()}</ContactButton>
+            )}
           </ContactContent>
         </ContactBlock>
 

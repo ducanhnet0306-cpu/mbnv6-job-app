@@ -13,3 +13,4 @@ export * from './mobile-header';
 export * from './popup';
 export * from './drawer';
 export * from './partner-business';
+export * from './resume-form';

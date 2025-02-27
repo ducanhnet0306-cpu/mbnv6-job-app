@@ -107,7 +107,7 @@ export const WrapperTooltip = styled.div`
   position: relative;
 
   .btn-switch {
-    width: 160px;
+    max-width: 171px;
     height: 40px;
 
     span {
@@ -237,4 +237,10 @@ export const Badge = styled.div`
   font-weight: 700;
   line-height: 14px;
   color: #ffffff;
+`;
+
+export const WrapperButtonRight = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
 `;

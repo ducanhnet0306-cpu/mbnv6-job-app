@@ -17,7 +17,8 @@ export const userInitialState = {
   authType: Constant.authType.jobseeker,
   account: null,
   unreadInbox: 0,
-  loyalty: null
+  loyalty: null,
+  loadingAuthorized: true
 };
 
 function userReducer(state = userInitialState, action) {
@@ -126,6 +127,14 @@ function userReducer(state = userInitialState, action) {
 
     case userAction.SET_LOGIN_INFO:
       return { ...state, loginInfo: payload.loginInfo };
+
+    case userAction.SET_LOADING_AUTHORIZED: {
+      return { ...state, loadingAuthorized: true };
+    }
+
+    case userAction.SET_LOADED_AUTHORIZED: {
+      return { ...state, loadingAuthorized: false };
+    }
 
     default:
       return state;

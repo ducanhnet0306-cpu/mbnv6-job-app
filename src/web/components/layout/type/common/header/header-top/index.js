@@ -2,8 +2,10 @@ import {
   BackIcon,
   HeaderTopWrapper,
   HeadNavWrapper,
+  LeftContent,
   Logo,
-  MenuWrapper
+  MenuWrapper,
+  RightContent
 } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
@@ -96,30 +98,33 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
   return (
     <>
       <HeaderTopWrapper config={config} isVisible={isVisible}>
-        <BackIcon
-          src="/icons/chevron-left.svg"
-          alt="back"
-          showBack={config.mobile.header.showBack}
-          onClick={onBack}
-        />
-
-        <Logo config={config} />
-
-        <HeaderSearch config={config} filterValues={filterValues} />
-
-        <MenuWrapper config={config}>
-          <OtherBtn config={config} />
-
-          <HamburgerMenu
-            config={config}
-            menuConfig={menuConfig}
-            setShowMenu={setShowMenu}
+        <LeftContent>
+          <BackIcon
+            src="/icons/chevron-left.svg"
+            alt="back"
+            showBack={config.mobile.header.showBack}
+            onClick={onBack}
           />
-        </MenuWrapper>
 
-        <HeadNavWrapper>
-          <HeadNavBlock menuConfig={menuConfig} config={config} />
-        </HeadNavWrapper>
+          <Logo config={config} />
+
+          <HeaderSearch config={config} filterValues={filterValues} />
+          <MenuWrapper config={config}>
+            <OtherBtn config={config} />
+
+            <HamburgerMenu
+              config={config}
+              menuConfig={menuConfig}
+              setShowMenu={setShowMenu}
+            />
+          </MenuWrapper>
+        </LeftContent>
+
+        <RightContent>
+          <HeadNavWrapper>
+            <HeadNavBlock menuConfig={menuConfig} config={config} />
+          </HeadNavWrapper>
+        </RightContent>
       </HeaderTopWrapper>
       <Drawer open={showMenu} onClose={() => setShowMenu(false)}>
         <PersonalMobile

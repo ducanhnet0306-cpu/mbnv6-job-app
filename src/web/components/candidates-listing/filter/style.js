@@ -1,37 +1,52 @@
 import { CountRecordStyle } from '@/components/listing/filter/style';
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+
+const StyledFontFilter = css`
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+  color: rgba(33, 35, 37, 0.8);
+  ${device.down.lg`
+    max-width: 121px;
+    font-size: 14px;
+    line-height: 21px;
+  `};
+`;
 
 export const CandidatesFilterContainer = styled.div`
   background-color: var(--state-white);
-  padding: 16px 24px;
-  border-radius: 4px;
+  border-radius: 8px 8px 0px 0px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   overflow: hidden;
-
+  padding: 24px 20px 0px;
   ${device.down.lg`
-    padding: 8px;
+    border-radius:0px;
+    padding: 16px 12px;
   `};
 `;
 
 const FilterSubWrapper = styled.div`
   position: relative;
-  width: 204px;
   height: 40px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   border-radius: 8px;
-  padding: 16px 8px;
+  padding: 8px 16px;
   cursor: pointer;
-  border: 1px solid #b1b3b5;
+  border: 1px solid #dadcdf;
 
   ${device.down.md`
-    width: 130px;
+    max-width: 121px;
     height: 32px;
-    padding: 4px;
+    padding: 0 8px;
   `}
 
   ${device.up.lg`
@@ -45,33 +60,21 @@ const FilterSubContent = styled.div`
   gap: 8px;
 
   .title {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 15px;
+    line-height: 23px;
+    font-weight: 400;
     color: #64646d;
     white-space: nowrap;
   }
 
   .content {
-    font-size: 14px;
-    line-height: 20px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    width: 65px;
-    ${device.up.lg`
-      width: 120px;
-    `}
+    ${StyledFontFilter}
   }
 
   ${device.down.md`
     gap: 4px;
-  `}
-`;
 
-const Icon = styled.div`
-  background: url(${props => props.icon}) center center no-repeat;
-  width: 24px;
-  height: 24px;
+  `}
 `;
 
 const ArrowDown = styled.div`
@@ -99,13 +102,12 @@ const Count = styled.div`
 `;
 
 export const FilterSub = props => {
-  const { handleCLick, value, defaultValue, icon, count = 0 } = props;
+  const { handleCLick, value, defaultValue, count = 0 } = props;
 
   return (
     <>
       <FilterSubWrapper onClick={handleCLick}>
         <FilterSubContent>
-          <Icon icon={icon} />
           <span className="content">{value ? value : defaultValue}</span>
         </FilterSubContent>
 
@@ -180,20 +182,11 @@ const FilterMainWrapper = styled.div`
   cursor: pointer;
   height: 40px;
   width: fit-content;
-  padding: 0 8px;
+  padding: 8px 16px;
 
   span {
-    font-size: 14px;
-    line-height: 20px;
+    ${StyledFontFilter}
   }
-
-  /* ${props =>
-    props.count &&
-    `
-    background: #EDF8FC;
-    color: #0C7699;
-    border: 1px solid #A1D6E7;
-  `} */
 
   ${device.down.md`
     height: 32px;
@@ -201,11 +194,7 @@ const FilterMainWrapper = styled.div`
 `;
 
 const FilterIcon = styled.div`
-  /* background: ${props =>
-    props.count
-      ? `url('/icons/filter-icon-blue.svg') center center no-repeat`
-      : `url('/icons/filter-icon.svg') center center no-repeat`}; */
-  background: url('/icons/filter-icon-fill-grey.svg') center center no-repeat;
+  background: url('/icons/20/filter-icon-gray.svg') center center no-repeat;
   width: 20px;
   height: 20px;
   padding: 10px;

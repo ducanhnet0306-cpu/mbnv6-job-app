@@ -14,7 +14,7 @@ const SEOContent = props => {
 
   return (
     <>
-      <Content data={data} more={more} />
+      <Content data={data} more={more} {...props} />
       {isMore ? <ButtonMoreWrapper more={more} setMore={setMore} /> : null}
     </>
   );
