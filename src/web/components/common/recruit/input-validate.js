@@ -17,6 +17,7 @@ const ValidateWrapper = styled.button`
   flex-direction: column;
   gap: 2px;
   justify-content: center;
+  align-items: flex-start;
   border: 1px solid #dddde3;
   cursor: pointer;
 

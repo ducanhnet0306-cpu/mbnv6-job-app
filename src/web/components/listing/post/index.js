@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
@@ -12,14 +12,15 @@ import { SplitLine } from '@/components/common';
 import {
   bodyOverflow,
   isShowTooltipApply,
-  numberWithDots
+  numberWithDots,
+  scrollToTopSmoothly
 } from '@/utils/common';
 import { ViewMoreButton } from '@/components/common/form';
 import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
-import { classifiedServices, jobServices } from '@/services';
+import { classifiedServices, getApiResp, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
@@ -32,8 +33,17 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
 import ListingPagination from '../pagination';
 import LoginModal from '@/components/login-modal';
+import SortListing from '../sort';
+import { getUrlWithQuery } from '../listing-base';
+import { useRouter } from 'next/router';
 
-const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
+const Similar = ({
+  similars = [],
+  onClickJob,
+  detail,
+  trackingIds,
+  hidePartnerBadge = false
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -59,6 +69,7 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
+                hidePartnerBadge={hidePartnerBadge}
               />
             ) : (
               <JobItemPC
@@ -67,6 +78,7 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
                 post_listing={Constant.ga.post_list_name.similar}
                 isActive={item.id === detail?.id}
                 showDetail={!!detail}
+                hidePartnerBadge={hidePartnerBadge}
               />
             )}
           </ImpressionTrackingWrapper>
@@ -89,7 +101,13 @@ const ListingPosting = ({
   detail,
   categoryConfig,
   citiesConfig,
-  trackingIds
+  trackingIds,
+  setClassifiedList,
+  setSpecialList,
+  filters,
+  sortValue,
+  setSortValue,
+  currentFilterValues
 }) => {
   const {
     state: {
@@ -98,6 +116,7 @@ const ListingPosting = ({
     }
   } = useAppContext();
 
+  const router = useRouter();
   // const [sorts, setSorts] = useState(SortItems);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [openApply, setOpenApply] = useState(false);
@@ -289,6 +308,38 @@ const ListingPosting = ({
 
   const emptySpecialList = specials.length === 0;
 
+  const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
+
+  const getListingBySort = async sortId => {
+    const newUrl = getUrlWithQuery(currentFilterValues, sortId);
+
+    router.push(newUrl, undefined, { shallow: false, scroll: true });
+
+    scrollToTopSmoothly(500);
+
+    const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
+      ...filters,
+      offset: 0,
+      job_sort: sortId,
+      limit: Constant.pagination.limit
+    });
+
+    const specialTask = getApiResp(classifiedServices.getSpecials, {
+      ...filters,
+      offset: 0,
+      limit: 3,
+      job_sort: sortId
+    });
+
+    const [classified, specials] = await Promise.all([
+      classifiedTask,
+      specialTask
+    ]);
+
+    setClassifiedList(classified || { total: 0, items: [] });
+    setSpecialList(specials || {});
+  };
+
   return (
     <JobListingContainer
       empty={classifieds.length === 0 && similars.length === 0}
@@ -309,24 +360,37 @@ const ListingPosting = ({
           ))}
         </SortByRadioWrapper>
       </SortByWrapper> */}
-
-        <SpecialJob
-          specials={specials}
-          jobConfig={jobConfig}
-          onTrackingGA={onTrackingGA}
-          onClick={onClickSpecial}
-          showDetail={!!detail}
-          activeItem={detail}
-          categoryConfig={categoryConfig}
-          isSpecial={isDetailSpecial}
-          trackingIds={trackingIds}
-        />
+        {classifieds.length > 0 && (
+          <SpecialJob
+            specials={specials}
+            jobConfig={jobConfig}
+            onTrackingGA={onTrackingGA}
+            onClick={onClickSpecial}
+            showDetail={!!detail}
+            activeItem={detail}
+            categoryConfig={categoryConfig}
+            isSpecial={isDetailSpecial}
+            trackingIds={trackingIds}
+            isListingSpecial={isListingSpecial}
+            sortValue={sortValue}
+            setSortValue={setSortValue}
+            getListingBySort={getListingBySort}
+          />
+        )}
 
         {classifieds.length > 0 && (
           <JobListWrapper
             emptySpecialList={emptySpecialList}
             hasMore={nextTotal > 0}
           >
+            {!isListingSpecial && (
+              <SortListing
+                sortList={jobConfig?.job_sort || []}
+                sortValue={sortValue}
+                setSortValue={setSortValue}
+                getListingBySort={getListingBySort}
+              />
+            )}
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}
@@ -369,6 +433,7 @@ const ListingPosting = ({
           onClickJob={onClickJob}
           detail={detail}
           trackingIds={trackingIds}
+          hidePartnerBadge={true}
         />
       </JobListing>
 

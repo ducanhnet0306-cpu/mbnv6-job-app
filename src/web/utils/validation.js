@@ -25,6 +25,8 @@ export const validationsPostings = (item, value) => {
         validation.validate = v =>
           v > 0 || `Vui lòng chọn ${item.message || item.label}`;
       }
+    } else if (item.input_type === Constant.input_type.email) {
+      validation.required = `Nhập email ${item?.message}`;
     } else {
       validation.required = `Vui lòng ${
         item.input_type == Constant.posting.list ||
@@ -140,7 +142,7 @@ export const validationsPhone = () => ({
 });
 
 export const validationsEmail = () => ({
-  required: 'Vui lòng nhập email',
+  required: 'Nhập email để nhận thông báo từ nhà tuyển dụng.',
   validate: value =>
     value.length == 0 ||
     /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(value) ||

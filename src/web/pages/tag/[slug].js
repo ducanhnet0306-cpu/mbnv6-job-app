@@ -106,12 +106,14 @@ Tags.getInitialProps = async ({ res, query }) => {
       ...convertObjectToParam(objFilter),
       offset,
       sort: 0,
+      job_sort: query?.job_sort || Constant.sort_type_latest,
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
       offset: 0,
-      limit: 3
+      limit: 3,
+      job_sort: query?.job_sort || Constant.sort_type_latest
     });
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
@@ -132,7 +134,7 @@ Tags.getInitialProps = async ({ res, query }) => {
 
     listingConfig = {
       id,
-      classified,
+      classified: { total: 0, items: [] },
       quicklink,
       specials,
       seo,

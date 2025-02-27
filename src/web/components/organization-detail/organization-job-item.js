@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import {
   CardInfo,
   CardInfoWrapper,
+  CompanyInfo,
   Content,
   CoverWrapper,
   DesktopWrapper,
@@ -11,6 +12,7 @@ import {
   JobOverview,
   JobTitle,
   JobTitleWrapper,
+  LabelPartner,
   Location,
   Salary,
   TitleUrgent
@@ -18,6 +20,7 @@ import {
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
+import { PartnerBadge } from '../common';
 
 const OrganizationJobItem = ({
   item,
@@ -92,7 +95,10 @@ const OrganizationJobItem = ({
               <JobTitle isUrgent={isUrgent}>
                 <Link href={item.url}>{item.title}</Link>
               </JobTitle>
-              <span className="company-name">{item.company_name}</span>
+              <CompanyInfo isPartner={item?.is_partner}>
+                {item?.is_partner && <PartnerBadge isSmallSize={true} />}
+                <span className="company-name">{item.company_name}</span>
+              </CompanyInfo>
             </JobTitleWrapper>
             <Content className="pc-only">
               <JobOverview>

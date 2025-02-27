@@ -77,7 +77,7 @@ const SpecialJob = ({
     <>
       {specialJobItems.length > 0 && (
         <>
-          <SplitLine heightMobile={16} heightDesktop={32} />
+          <SplitLine heightMobile={16} heightDesktop={24} />
           <ContainerV2>
             <SpecialJobContentWrapper>
               <SpecialJobTitleWrapper>

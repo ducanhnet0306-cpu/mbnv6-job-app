@@ -197,36 +197,23 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   return (
     <>
       {openNewForm && (
-        <>
-          <JobApplyInfoAI
-            onClose={() => setActive(false)}
-            successCallback={successCallback}
-            detail={detail}
-            jobConfig={jobConfig}
-            setDataAddPassword={setDataPassword}
-            dispatch={dispatch}
-            filterConfig={filterConfig}
-            pushApplySuccessGA={pushApplySuccessGA}
-            citiesConfig={citiesConfig}
-            setJobseekerStatus={setJobseekerStatus}
-            jobseekerStatus={jobseekerStatus}
-            onApplyExistInfo={data => {
-              onApplyJob(data);
-            }}
-            jobseeker={jobseeker}
-          />
-          {/* <JobApplyInfo
-              onClose={() => setActive(false)}
-              successCallback={successCallback}
-              detail={detail}
-              jobConfig={jobConfig}
-              setDataAddPassword={setDataPassword}
-              self={self}
-              dispatch={dispatch}
-              filterConfig={filterConfig}
-              pushApplySuccessGA={pushApplySuccessGA}
-            /> */}
-        </>
+        <JobApplyInfoAI
+          onClose={() => setActive(false)}
+          successCallback={successCallback}
+          detail={detail}
+          jobConfig={jobConfig}
+          setDataAddPassword={setDataPassword}
+          dispatch={dispatch}
+          filterConfig={filterConfig}
+          pushApplySuccessGA={pushApplySuccessGA}
+          citiesConfig={citiesConfig}
+          setJobseekerStatus={setJobseekerStatus}
+          jobseekerStatus={jobseekerStatus}
+          onApplyExistInfo={data => {
+            onApplyJob(data);
+          }}
+          jobseeker={jobseeker}
+        />
       )}
 
       {openApplyExistInfo && (

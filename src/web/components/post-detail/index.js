@@ -167,14 +167,16 @@ const PostDetail = ({
     };
     if (!detail.is_anonymous && detail.user_id > 0) {
       const res = await classifiedServices.getProfile({ id: detail.user_id });
-      if (res.success) {
-        setUserInfo({ ...contact, ...res.data });
-      } else {
-        setUserInfo({ ...contact });
+      if (res.success && res.data.post_hidden_microsite === false) {
+        res.data.full_name = contact.full_name;
+        setUserInfo({
+          ...contact,
+          ...res.data
+        });
+        return;
       }
-    } else {
-      setUserInfo({ ...contact });
     }
+    setUserInfo(contact);
   };
 
   const onReport = () => {
@@ -349,47 +351,15 @@ const PostDetail = ({
         <MainInfo>
           <JobHeaderWrapper>
             <JobHeaderInfo>
+              <PostTitle>{detail.title}</PostTitle>
+
               <DetailCompany>
-                {detail.is_verify && detail.organization ? (
-                  <>
-                    {detail.organization?.logo && (
-                      <img
-                        className="avatar"
-                        src={detail.organization.logo}
-                        alt="Company"
-                        width={48}
-                        height={48}
-                      />
-                    )}
-
-                    <span className="company-name">
-                      {detail.organization?.name}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    {detail.business && !detail.is_outdate && (
-                      <>
-                        {detail.business.image && (
-                          <img
-                            className="avatar"
-                            src={detail.business.image}
-                            alt="Company"
-                            width={48}
-                            height={48}
-                          />
-                        )}
-
-                        <span className="company-name">
-                          {detail.business.name}
-                        </span>
-                      </>
-                    )}
-                  </>
+                {detail?.organization?.name && (
+                  <span className="company-name">
+                    {detail.organization?.name}
+                  </span>
                 )}
               </DetailCompany>
-
-              <PostTitle>{detail.title}</PostTitle>
 
               <PostSalary>{detail.price_display}</PostSalary>
 

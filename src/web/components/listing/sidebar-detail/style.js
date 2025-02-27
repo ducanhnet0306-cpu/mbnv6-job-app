@@ -148,14 +148,14 @@ export const DetailBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 24px 16px;
+  padding: 24px 16px 16px;
   max-height: ${props => props.maxHeight};
 `;
 
 export const DetailBodyMain = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 `;
 
 export const NoteService = styled.div`
