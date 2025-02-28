@@ -7,6 +7,7 @@ import {
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { SplitLine } from '@/components/common';
+import { CardSizeDetail } from '../listing/card-size-detail';
 
 const CandidateListingSimilarWrapper = styled.div`
   display: flex;
@@ -41,7 +42,9 @@ const CandidateSimilar = ({
   jobConfig,
   openDetail,
   selectedUserId,
-  isListingEmpty
+  isListingEmpty,
+  isOpenDetail,
+  linkToPageDetail
 }) => {
   return (
     <>
@@ -55,16 +58,31 @@ const CandidateSimilar = ({
           )}
           <CandidateListWrapper>
             <CandidateList>
-              {similar?.map(item => (
-                <CandidateItem
-                  key={item.user_id}
-                  item={item}
-                  citiesConfig={citiesConfig}
-                  jobConfig={jobConfig}
-                  openDetail={openDetail}
-                  selected={selectedUserId === item.user_id}
-                />
-              ))}
+              {similar?.map(item => {
+                if (isOpenDetail) {
+                  return (
+                    <CardSizeDetail
+                      key={item.user_id}
+                      item={item}
+                      citiesConfig={citiesConfig}
+                      jobConfig={jobConfig}
+                      openDetail={openDetail}
+                      selected={selectedUserId === item.user_id}
+                    />
+                  );
+                }
+                return (
+                  <CandidateItem
+                    key={item.user_id}
+                    item={item}
+                    citiesConfig={citiesConfig}
+                    jobConfig={jobConfig}
+                    openDetail={openDetail}
+                    selected={selectedUserId === item.user_id}
+                    linkToPageDetail={linkToPageDetail}
+                  />
+                );
+              })}
             </CandidateList>
           </CandidateListWrapper>
         </CandidateListingSimilarWrapper>

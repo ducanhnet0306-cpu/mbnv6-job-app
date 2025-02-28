@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { format } from 'date-fns';
+import queryString from 'query-string';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from 'resources';
@@ -252,8 +253,8 @@ export const getCandidateStatus = (is_ready, showAll = false) => {
   if (is_ready === true)
     return {
       id: 1,
-      name: 'Sẵn sàng đi làm ngay',
-      color: '#23A95D',
+      name: 'Đi làm ngay',
+      color: '#187741',
       icon: '/icons/candidate-status-already.svg'
     };
 
@@ -686,7 +687,6 @@ export const hideInfoWithDate = (day, month, year) => {
 
   return currentDay > day && currentMonth + 1 === month && currentYear === year;
 };
-
 // Hàm viết hoa chữ đầu chuẩn tên tiếng Việt
 export const capitalizeWords = name => {
   if (!name) return '';
@@ -703,4 +703,61 @@ export const capitalizeWords = name => {
       // Nối lại thành chuỗi
       .join(' ')
   );
+};
+
+// Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
+export const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
+
+export const getSeoParamForCandidate = p => {
+  let object = {};
+  const arrsParam = ['city_id', 'district_id', 'job_types'];
+
+  arrsParam.forEach(array => {
+    const value = p[array];
+
+    const isArrayWithValues = Array.isArray(value) && value.length > 0;
+
+    const fieldValue = isArrayWithValues ? value[0] : value;
+    object[array === 'job_types' ? 'job_type' : array] = fieldValue;
+  });
+
+  return queryString.stringify(object);
+};
+
+/**
+ *
+ * @param {*} object
+ * @param {*} fieldsArrayGet
+ * @returns
+ * newObject: converted to string
+ */
+export const convertArrayToStringFromObject = (object, fieldsArrayGet = []) => {
+  if (Object.keys(object) <= 0) {
+    return null;
+  }
+
+  let objectTemp = object;
+
+  Object.keys(object).map(ob => {
+    const fieldCurrent = fieldsArrayGet.find(word => word.default == ob);
+
+    if (fieldCurrent) {
+      if (Array.isArray(object[ob]) && object[ob]?.length > 0) {
+        const sortedArrayString = object[ob].sort((a, b) => a - b);
+        objectTemp = {
+          ...objectTemp,
+          [fieldCurrent.any]: sortedArrayString.toString(),
+          [fieldCurrent.one]: sortedArrayString[0]
+        };
+      } else {
+        objectTemp = {
+          ...objectTemp,
+          [fieldCurrent.one]: object[ob],
+          [fieldCurrent.any]: []
+        };
+      }
+    }
+  });
+
+  return { newObject: objectTemp };
 };

@@ -6,17 +6,17 @@ import {
   SimilarTitle,
   StyledCandidateListing
 } from './style';
-import { ViewMoreButton } from '@/components/common/form';
-import { numberWithDots } from '@/utils/common';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { PaidInvoiceSuccessModal } from '@/components/view-candidate-payment/paid-invoice-success';
 import CandidateSimilar from '../similar';
 import { loadFavoriteCandidates } from '@/utils/favorites';
-import ModalDetail from '../modal-detail';
 import { useAppContext } from '@/context';
 import SidebarDetail from '../sidebar-detail';
 import CandidateNote from '../note';
-import CandidatesSkeleton from '../skeleton';
+import { CardSizeDetail } from './card-size-detail';
+import ResumeForm from '@/components/common/resume-form';
+
+const CREATE_JOBSEEKER_FORM = 'form-create-jobseeker';
 
 const CandidateListing = ({
   authorized,
@@ -25,7 +25,6 @@ const CandidateListing = ({
   citiesConfig,
   jobFilterConfig,
   jobConfig,
-  onViewMore,
   onBuyView,
   totalView,
   openPaidInvoiceSuccess,
@@ -39,7 +38,7 @@ const CandidateListing = ({
   quantity,
   setQuantity,
   params,
-  loading
+  linkToPageDetail
 }) => {
   loadFavoriteCandidates();
 
@@ -50,20 +49,26 @@ const CandidateListing = ({
   } = useAppContext();
 
   const isOpenDetail = selectedUserId > 0;
+  let listCurrent = items;
 
-  const onCloseDetail = () => {
-    onToggleOpenDetail(null);
-  };
-
-  const nextTotal = total - items?.length;
   const isEmpty = !items || items.length === 0;
 
-  if (loading) {
-    return (
-      <CandidateListingWrapper show={true}>
-        <CandidatesSkeleton />
-      </CandidateListingWrapper>
-    );
+  const isFormCreateJobseeker = true;
+
+  if (isFormCreateJobseeker && items.length > 0) {
+    const itemForm = { code: CREATE_JOBSEEKER_FORM };
+    let indexInsert = 3;
+
+    const listTemp =
+      items.length <= indexInsert
+        ? [...items, itemForm]
+        : [
+            ...items.slice(0, indexInsert),
+            itemForm,
+            ...items.slice(indexInsert)
+          ];
+
+    listCurrent = listTemp;
   }
 
   return (
@@ -79,29 +84,49 @@ const CandidateListing = ({
 
       <CandidateListingWrapper show={!isEmpty || similar?.length > 0}>
         <StyledCandidateListing>
-          <CandidateListWrapper>
+          <CandidateListWrapper isOpenDetail={isOpenDetail}>
             {!isEmpty && (
               <>
                 <CandidateList>
-                  {items?.map(item => (
-                    <CandidateItem
-                      key={item.user_id}
-                      item={item}
-                      citiesConfig={citiesConfig}
-                      jobConfig={jobFilterConfig}
-                      openDetail={onToggleOpenDetail}
-                      selected={item.user_id === selectedUserId}
-                      isMobile={isMobile}
-                    />
-                  ))}
+                  {listCurrent?.map(item => {
+                    if (item?.code == CREATE_JOBSEEKER_FORM) {
+                      return (
+                        <ResumeForm
+                          key={CREATE_JOBSEEKER_FORM}
+                          isListing={true}
+                          isOpenDetail={isOpenDetail}
+                        />
+                      );
+                    }
+                    if (isOpenDetail) {
+                      return (
+                        <CardSizeDetail
+                          key={item.user_id}
+                          item={item}
+                          citiesConfig={citiesConfig}
+                          jobConfig={jobFilterConfig}
+                          openDetail={onToggleOpenDetail}
+                          selected={item.user_id === selectedUserId}
+                          isMobile={isMobile}
+                          isOpenDetail={isOpenDetail}
+                        />
+                      );
+                    }
+                    return (
+                      <CandidateItem
+                        key={item.user_id}
+                        item={item}
+                        citiesConfig={citiesConfig}
+                        jobConfig={jobFilterConfig}
+                        openDetail={onToggleOpenDetail}
+                        selected={item.user_id === selectedUserId}
+                        isMobile={isMobile}
+                        isOpenDetail={isOpenDetail}
+                        linkToPageDetail={linkToPageDetail}
+                      />
+                    );
+                  })}
                 </CandidateList>
-
-                {nextTotal > 0 && (
-                  <ViewMoreButton onClick={onViewMore}>
-                    {`Xem thêm ${numberWithDots(nextTotal)} hồ sơ`}
-                    <img src="/icons/arrow-right-green.svg" alt="" />
-                  </ViewMoreButton>
-                )}
               </>
             )}
 
@@ -114,6 +139,8 @@ const CandidateListing = ({
               openDetail={onToggleOpenDetail}
               selectedUserId={selectedUserId}
               isListingEmpty={isEmpty}
+              isOpenDetail={isOpenDetail}
+              linkToPageDetail={linkToPageDetail}
             />
           </CandidateListWrapper>
 
@@ -146,18 +173,6 @@ const CandidateListing = ({
         <PaidInvoiceSuccessModal
           onClose={() => setOpenPaidInvoiceSuccess(false)}
           isMobile={isMobile}
-        />
-      )}
-
-      {isMobile && isOpenDetail && (
-        <ModalDetail
-          citiesConfig={citiesConfig}
-          jobConfig={jobConfig}
-          authorized={authorized}
-          onClose={onCloseDetail}
-          totalView={totalView}
-          user_id={selectedUserId}
-          onReload={onPaymentSuccess}
         />
       )}
     </div>

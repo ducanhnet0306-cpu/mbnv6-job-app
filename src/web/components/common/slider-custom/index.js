@@ -1,29 +1,78 @@
-import React from 'react';
-import { ArrowLeft, ArrowLRight, SliderContainer } from './style';
+import React, { useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  PageWrapper,
+  PaginationWrapper,
+  SliderContainer
+} from './style';
 import Slider from 'react-slick';
 
 const SliderCustom = ({
   children,
   slidesToShow,
-  slidesToScroll,
-  slidesToShowMobile,
-  slidesToScrollMobile,
   appendData,
   sliderRef,
   data,
-  index,
-  setIndex,
-  total
+  total,
+  limit,
+  rows,
+  loading
 }) => {
   const hasMore = data.length < total;
-  const next = () => {
-    const slideCount = data.length;
+  const [currentPage, setCurrentPage] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const slideCount = data.length;
 
-    if (index + slidesToShow >= slideCount && hasMore) {
-      appendData();
+  const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
+
+  const isLastPage = currentPage + 1 === totalPages;
+
+  // Gọi api sau 7s nếu còn data để hiển thị
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (hasMore) {
+        appendData();
+        setAutoPlay(!autoPlay);
+      }
+    }, 10000);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [autoPlay]);
+
+  // Biến theo dõi trạng thái API đang chạy
+  let isLoadingAPI = false;
+  const next = async () => {
+    // Nếu  API đang chạy, không làm gì cả
+    if (isLoadingAPI) return;
+    const newPage = currentPage + 1;
+
+    if (newPage >= totalPages && hasMore) {
+      // Việc làm này tránh cho vỡ layout khi api chưa gọi xong nhưng đã slide
+      try {
+        // Đánh dấu API đang chạy
+        isLoadingAPI = true;
+
+        // Đợi cho appendData() hoàn thành
+        await appendData();
+
+        // Đợi thêm một khoảng thời gian nhỏ để đảm bảo state đã được cập nhật
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
+        sliderRef.current.slickGoTo(index + slidesToShow);
+      } catch (error) {
+        console.error('Error loading more data:', error);
+      } finally {
+        // Đảm bảo reset trạng thái API, dù có lỗi hay không
+        isLoadingAPI = false;
+      }
     } else {
       // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
-      if (index + slidesToShow >= slideCount && !hasMore) {
+      if (isLastPage) {
         sliderRef.current.slickGoTo(0);
       } else {
         sliderRef.current.slickNext();
@@ -32,43 +81,43 @@ const SliderCustom = ({
   };
 
   const previous = () => {
-    if (index !== 0) {
+    if (currentPage !== 0) {
       sliderRef.current.slickPrev();
     }
   };
 
   const slideSettings = {
     dots: false,
-    infinite: false,
+    infinite: true,
     speed: 500,
     initialSlide: 0,
     slidesToShow: slidesToShow,
-    slidesToScroll: slidesToScroll,
+    slidesToScroll: slidesToShow,
+    rows: 2,
+    slidesPerRow: 1,
     lazyLoad: false,
-    autoplay: false,
+    autoplay: true,
+    autoplaySpeed: 10000,
     variableWidth: true,
     swipe: false,
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
       setIndex(next);
+      // Lấy trang hiện tại
+      const newPage = Math.ceil(next / slidesToShow);
+      setCurrentPage(newPage);
     },
     responsive: [
       {
         breakpoint: 1226,
         settings: {
           arrows: false,
-          swipe: true,
-          slidesToShow: slidesToShowMobile,
-          slidesToScroll: slidesToShowMobile,
-          dots: false,
-          afterChange: current => {
-            setIndex(current);
-
-            if (current + slidesToShowMobile >= data.length) {
-              appendData();
-            }
-          }
+          swipe: false,
+          slidesToShow: slidesToShow,
+          slidesToScroll: slidesToShow,
+          rows: 3,
+          slidesPerRow: 1
         }
       }
     ]
@@ -76,13 +125,20 @@ const SliderCustom = ({
 
   return (
     <SliderContainer>
-      {total > slidesToShow && (
-        <ArrowLeft disable={index === 0} onClick={previous} />
-      )}
       <Slider ref={sliderRef} {...slideSettings}>
         {children}
       </Slider>
-      {total > slidesToShow && <ArrowLRight onClick={next} />}
+
+      <PaginationWrapper>
+        <ArrowLeft onClick={previous} disabled={currentPage === 0} />
+        <PageWrapper>
+          <span>{currentPage + 1}</span>
+          <span>/</span>
+          <span>{Math.ceil(total / limit)}</span>
+          <span>Trang</span>
+        </PageWrapper>
+        <ArrowRight onClick={!loading ? next : () => {}} />
+      </PaginationWrapper>
     </SliderContainer>
   );
 };

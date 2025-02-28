@@ -20,7 +20,8 @@ import {
   DetailBodyMain,
   ParameterIcon,
   WarningContainer,
-  BodyWrapper
+  BodyWrapper,
+  ContentBoxPartner
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -39,7 +40,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { SplitLine } from '@/components/common';
+import { PartnerDescriptionCard, SplitLine } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
@@ -460,7 +461,15 @@ export const ModalDetail = ({
       <Divider />
 
       {detail.is_verify && detail.organization ? (
-        <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
+        <>
+          <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
+
+          {detail?.organization?.is_partner && (
+            <ContentBoxPartner>
+              <PartnerDescriptionCard className="box-partner" />
+            </ContentBoxPartner>
+          )}
+        </>
       ) : (
         <CreatorWrapper>
           {detail.business && !detail.is_outdate ? (

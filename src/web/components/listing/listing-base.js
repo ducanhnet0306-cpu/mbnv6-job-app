@@ -29,6 +29,7 @@ import { useAppContext } from '@/context';
 import { getSelectJobGA } from '@/utils/ga';
 import { trackingImpression } from '@/utils/listing';
 import ListingLinkV2 from './linkv2';
+import queryString from 'query-string';
 
 const trackingIds = [];
 
@@ -45,10 +46,22 @@ const propTypes = {
   categoryConfig: PropTypes.object
 };
 
-const getUrl = f => {
+export const getUrl = f => {
   return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
+export const getUrlWithQuery = (filtersData, sort) => {
+  let url = filtersData.url;
+
+  const filtersDataQuery = queryString.parse(filtersData?.query);
+
+  // query value
+  if (Object.keys(filtersDataQuery).length > 0) {
+    return url + `?${filtersData?.query}` + `&job_sort=${sort}`;
+  } else {
+    return url + `?job_sort=${sort}`;
+  }
+};
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
@@ -72,7 +85,7 @@ const ListingBase = props => {
     jobConfig
   } = props;
 
-  const { query } = router;
+  const { query, asPath } = router;
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
@@ -103,6 +116,10 @@ const ListingBase = props => {
 
   const [detail, setDetail] = useState(null);
 
+  const [sortValue, setSortValue] = useState(
+    +query?.job_sort || Constant.sort_type_latest
+  );
+
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
@@ -132,7 +149,6 @@ const ListingBase = props => {
       trackingSearch(filters);
       setFilters(filters);
       setCurrentFilterValues(filterValues);
-
       setDetail(null);
     }
   }, [props.id]);
@@ -179,7 +195,15 @@ const ListingBase = props => {
 
   const onPageChange = async page => {
     if (page > 0 && page !== currentPage) {
-      const newUrl = getUrl(currentFilterValues) + `?page=${page}`;
+      let newUrl = getUrl(currentFilterValues);
+      const asPathObject = queryString.parse(asPath?.split('?')[1]);
+
+      if (Object.keys(asPathObject).length > 0 && currentFilterValues?.query) {
+        newUrl = newUrl + `&page=${page}` + `&job_sort=${sortValue}`;
+      } else {
+        newUrl = newUrl + `?page=${page}` + `&job_sort=${sortValue}`;
+      }
+
       router.push(newUrl, undefined, { scroll: false });
       scrollToTopSmoothly(500);
     }
@@ -187,6 +211,7 @@ const ListingBase = props => {
 
   const onFilterChanged = async filter => {
     setDetail(null);
+
     setFilters(filter);
 
     if (filter.tag_id) {
@@ -203,7 +228,9 @@ const ListingBase = props => {
       filterValuesResp.key_query != currentFilterValues.key_query
     ) {
       setCurrentPage(1);
-      const newUrl = getUrl(filterValuesResp);
+
+      let newUrl = getUrlWithQuery(filterValuesResp, sortValue);
+
       router.push(newUrl, undefined, { shallow: false, scroll: true });
     }
   };
@@ -290,6 +317,12 @@ const ListingBase = props => {
               categoryConfig={categoryConfig}
               citiesConfig={citiesConfig}
               trackingIds={trackingIds}
+              setClassifiedList={setClassifiedList}
+              setSpecialList={setSpecialList}
+              filters={filters}
+              sortValue={sortValue}
+              setSortValue={setSortValue}
+              currentFilterValues={currentFilterValues}
             />
           </ListingMain>
 

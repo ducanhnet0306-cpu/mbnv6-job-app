@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BackWrapper,
+  BoxPartner,
   ContainerPage,
   EmptyBox,
   General,
@@ -16,7 +17,9 @@ import {
   OrganizationJobsHeader,
   OrganizationJobsList,
   OrganizationLogo,
+  WrapperBreadcrumb,
   WrapperButton,
+  WrapperLogo,
   WrapperTopLogo
 } from './style';
 import Link from 'next/link';
@@ -27,6 +30,9 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { Button, ButtonVariant } from '../common/form';
+import { PartnerDescriptionCard, Breadcrumb } from '../common';
+import { BreadcrumbBusiness, CoverList } from './data';
+import Image from 'next/image';
 
 const limit = 10;
 
@@ -34,9 +40,7 @@ const OrganizationDetail = ({
   data = {},
   jobs = {},
   categoryConfig,
-
-  jobConfig = {},
-  onBack
+  jobConfig = {}
 }) => {
   const {
     state: {
@@ -76,6 +80,16 @@ const OrganizationDetail = ({
       }
     }
   }, []);
+
+  const getRandomCover = coverList => {
+    const randomIndex = Math.floor(Math.random() * coverList.length);
+    return coverList[randomIndex];
+  };
+
+  const coverBusiness = useMemo(() => {
+    return getRandomCover(CoverList);
+  }, [CoverList]);
+
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -125,44 +139,65 @@ const OrganizationDetail = ({
 
   return (
     <ContainerPage>
+      <WrapperBreadcrumb>
+        <Breadcrumb
+          data={BreadcrumbBusiness}
+          layoutStyle={Constant.layout.style.common}
+        />
+      </WrapperBreadcrumb>
       <OrganizationDetailWrapper>
         <OrganizationDetailCover>
-          <img
+          <Image
+            src={coverBusiness}
+            width={1136}
+            height={315}
             className="bg"
-            src="/images/bg-organization-info.png"
             alt="background-organization"
+            priority
+            quality={100}
           />
-
-          {!isMobile && (
-            <BackWrapper>
-              <div className="content-top">
-                <div className="left" onClick={onBack}>
-                  <img
-                    src="/icons/20/arrow-left-white.svg"
-                    width={20}
-                    height={20}
-                    alt=""
-                  />
-                  <span>Về trang trước</span>
-                </div>
-              </div>
-            </BackWrapper>
-          )}
-
-          <WrapperTopLogo>
-            <div className="content-top">
-              <OrganizationLogo
-                src={data.logo || defaultLogo}
-                alt="logo-organization"
-              />
-              <h1 className="top-right">{data.name}</h1>
-            </div>
-          </WrapperTopLogo>
         </OrganizationDetailCover>
 
         <OrganizationDetailInfo>
+          <WrapperTopLogo>
+            <div className="content-top">
+              <WrapperLogo>
+                <div className="box">
+                  <div className="box-item"></div>
+                  <div className="box-item-bottom"></div>
+                </div>
+                <OrganizationLogo
+                  src={data.logo || defaultLogo}
+                  alt="logo-organization"
+                />
+              </WrapperLogo>
+              <div className="title-content">
+                <h1 className="top-right">{data.name.toLowerCase()}</h1>
+              </div>
+            </div>
+          </WrapperTopLogo>
           <OrganizationContent>
             <LeftContent>
+              <General>
+                <GeneralTitle>Giới thiệu công ty</GeneralTitle>
+                <span className="line"></span>
+                <span className="about">
+                  {data?.about ? (
+                    data.about
+                  ) : (
+                    <EmptyBox>
+                      <img
+                        src="/images/empty-organization.png"
+                        alt="about-organization"
+                        width={108}
+                        height={108}
+                      />
+                      <span>Thông tin công ty đang được chờ cập nhật</span>
+                    </EmptyBox>
+                  )}
+                </span>
+              </General>
+
               <OrganizationJobs>
                 <OrganizationJobsHeader>
                   <h3>Việc làm đang tuyển</h3>
@@ -186,6 +221,10 @@ const OrganizationDetail = ({
                             onClick={loadMore}
                           >
                             Xem thêm
+                            <img
+                              src="/icons/24/arrow-down-more.svg"
+                              alt="icon"
+                            />
                           </Button>
                         </WrapperButton>
                       )}
@@ -197,26 +236,6 @@ const OrganizationDetail = ({
                   )}
                 </OrganizationJobsList>
               </OrganizationJobs>
-
-              <General>
-                <GeneralTitle>Giới thiệu công ty</GeneralTitle>
-                <span className="line"></span>
-                <span className="about">
-                  {data.about ? (
-                    data.about
-                  ) : (
-                    <EmptyBox>
-                      <img
-                        src="/images/empty-organization.png"
-                        alt="about-organization"
-                        width={240}
-                        height={240}
-                      />
-                      <span>Đang chờ cập nhật giới thiệu công ty</span>
-                    </EmptyBox>
-                  )}
-                </span>
-              </General>
             </LeftContent>
 
             <OrganizationGeneralInfo>
@@ -245,6 +264,7 @@ const OrganizationDetail = ({
                   <ItemInfo title="Mã số thuế" value={data.tax_code ?? ''} />
                 </GeneralContent>
               </General>
+              {data?.is_partner && <PartnerDescriptionCard />}
             </OrganizationGeneralInfo>
           </OrganizationContent>
         </OrganizationDetailInfo>

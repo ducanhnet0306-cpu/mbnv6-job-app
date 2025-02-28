@@ -209,9 +209,8 @@ export const ModalDistricts = props => {
   }, [districts]);
 
   useEffect(() => {
-    const { city_id } = queryString.parse(location.hash, {
-      parseNumbers: true
-    });
+    const { city_id } = params;
+
     if (city_id == watch('city_id')) {
       const districts = [];
       const districtIds = citiesConfig[city_id]?.childs || [];

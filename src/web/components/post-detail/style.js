@@ -94,6 +94,11 @@ export const PostSidebarWrapper = styled.div`
     width: 100%;
     background: #ffffff;
   `}
+  .box-partner {
+    ${device.down.lg`
+      margin: 0 12px;
+    `}
+  }
 `;
 
 export const PostSidebarButtonWrapper = styled.div`

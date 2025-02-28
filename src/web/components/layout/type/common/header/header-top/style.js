@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Resources } from 'resources';
 import { device, size } from 'styles/break-points';
 import Link from 'next/link';
+import { normalizeUrl } from '@/utils/common';
 
 const cssHeaderScrollUp = css`
   ${device.down.lg`
@@ -49,7 +50,7 @@ export const HeaderTopWrapper = styled.div`
 // Lí do: Thanh search đang bị dịch chuyển vị trí ở CSR do head-nav k render ở server nên cần fix-content bọc head-nav.
 export const HeadNavWrapper = styled.div`
   width: 100%;
-  max-width: 594px;
+  /* max-width: 594px; */
 
   ${device.down.lg`
     display: none;
@@ -72,7 +73,7 @@ const LogoWrapper = styled.div`
   @media (max-width: ${size.lg}px) {
     a,
     img {
-      width: 123px;
+      width: 120px;
       height: 20px;
     }
 
@@ -103,9 +104,6 @@ export const Logo = ({ config }) => {
       location.reload();
     }
   };
-
-  // Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
-  const normalizeUrl = url => (url.endsWith('/') ? url : `${url}/`);
 
   return (
     <>
@@ -150,4 +148,30 @@ export const MenuWrapper = styled.div`
     !props.config.mobile.header.showOtherBtn &&
     !props.config.mobile.header.showHamburgerMenu &&
     'display: none;'}
+`;
+
+export const LeftContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  ${device.down.lg`
+    gap: 12px;
+    max-width: 100%;
+  `}
+  max-width: calc(100% - 630px - 50px)
+`;
+
+export const RightContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  justify-content: flex-end;
+  align-items: center;
+
+  ${device.down.lg`
+   display: none;
+  `}
 `;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
@@ -36,6 +36,7 @@ import styled from 'styled-components';
 import { InputRender } from '../common/recruit/input-render';
 import { UploadAvatar } from './upload-avatar';
 import SEO from '../common/seo';
+import queryString from 'query-string';
 
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
@@ -109,9 +110,13 @@ const STEP_COUNT = Object.keys(STEP).length;
 
 const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
   const router = useRouter();
+  const jobseekerDataStore = storage.getCache(
+    Constant.storageKey.jobseeker_data
+  );
+
   const {
     state: {
-      user: { self, jobseeker },
+      user: { self, jobseeker, authorized },
       common: { isMobile }
     },
     dispatch
@@ -145,6 +150,30 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
 
   const has_experience = watch('has_experience');
   const experience = watch('experience');
+
+  useEffect(() => {
+    router.events.on('routeChangeStart', onRouterChange);
+    return () => {
+      router.events.off('routeChangeStart', onRouterChange);
+    };
+  }, [jobseekerDataStore]);
+
+  // Rời page xóa thông formn từ Danh sách ứng viên
+  const onRouterChange = () => {
+    if (jobseekerDataStore?.record && authorized) {
+      storage.removeCache(Constant.storageKey.jobseeker_data);
+    }
+  };
+
+  useEffect(() => {
+    // Link từ Quản lý ứng viên với - is_listing_candidate: true
+    if (jobseekerDataStore?.record && router.isReady) {
+      const { full_name, phone, email } = jobseekerDataStore?.record;
+      setValue('full_name', full_name);
+      setValue('phone', phone);
+      setValue('email', email);
+    }
+  }, [jobseekerDataStore?.record, router]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {

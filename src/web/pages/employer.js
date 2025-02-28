@@ -38,7 +38,7 @@ Employer.getInitialProps = async () => {
   const menuConfig = commonConfig.config;
 
   return {
-    menuConfig,
+    menuConfig: menuConfig,
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities,
     categoryConfig: commonConfig.categories

@@ -34,7 +34,9 @@ export const defaultLayout = {
     },
     sidebar: true,
     footer: true,
-    onTop: false
+    onTop: false,
+    // Employer: listing
+    isListing: false
   },
   mobile: {
     header: {
@@ -83,6 +85,7 @@ const Layout = props => {
 
   useEffect(() => {
     if (router.isReady) {
+      dispatch({ type: userAction.SET_LOADING_AUTHORIZED, payload: {} });
       if (key) {
         checkLogin(key);
       } else if (!authorized) {
@@ -93,6 +96,7 @@ const Layout = props => {
           actionsIfNotLogin();
         }
       }
+      dispatch({ type: userAction.SET_LOADED_AUTHORIZED, payload: {} });
     }
   }, [config.auth, router.isReady]);
 

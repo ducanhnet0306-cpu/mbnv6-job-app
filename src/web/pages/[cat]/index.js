@@ -62,8 +62,9 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
 
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterValues = {};
-  const { cat, page, ...queryParams } = query;
+  const { cat, page, job_sort, ...queryParams } = query;
   const path = `/${cat}`;
+
   const getFilterValuesResp = await filterServices.getFilterValues({
     path,
     ...queryParams
@@ -101,17 +102,20 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
     });
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
+
     const offset = Constant.pagination.limit * (pageNo - 1);
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...convertObjectToParam(objFilter),
       offset,
       sort: 0,
+      job_sort: job_sort || Constant.sort_type_latest,
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
       offset: 0,
-      limit: 3
+      limit: 3,
+      job_sort: job_sort || Constant.sort_type_latest
     });
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));

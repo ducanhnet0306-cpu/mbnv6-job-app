@@ -5,7 +5,6 @@ import {
   FilterMainCandidate,
   FilterRight,
   FilterSub,
-  FilterTitleWrapper,
   SelectedFilter
 } from './style';
 import ModalCandidatesFilter from './modals';
@@ -131,16 +130,22 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        icon="/icons/location-icon-fill-grey.svg"
-        count={Array.isArray(params.district_id) && params.district_id.length}
+        count={params?.district_id?.length || (params?.district_id > 0 ? 1 : 0)}
       />
     );
   });
 
   const filterJobItem = candidatesFilter.map(ele => {
+    const jobTypeValue = params?.job_types
+      ? Array.isArray(params.job_types)
+        ? params.job_types
+        : [params.job_types]
+      : [];
+
     let jobTypeName = [];
-    if (params.job_types && Array.isArray(params.job_types)) {
-      jobTypeName = params?.job_types?.map(
+
+    if (jobTypeValue) {
+      jobTypeName = jobTypeValue?.map(
         i => jobConfig[ele.name].find(e => e.id == i)?.name
       );
     }
@@ -152,9 +157,9 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'checkbox', 'Tất cả ngành nghề')}
           value={jobTypeName.join(', ')}
-          defaultValue="Tất cả ngành nghề"
+          defaultValue="Ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
-          count={Array.isArray(params.job_types) && params.job_types.length}
+          count={params?.job_types?.length || (params?.job_types > 0 ? 1 : 0)}
         />
       );
     }
@@ -171,7 +176,7 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'radio', 'Tất cả kinh nghiệm')}
           value={experienceName}
-          defaultValue="Tất cả kinh nghiệm"
+          defaultValue="Kinh nghiệm"
           icon="/icons/clock-fill-grey-2.svg"
         />
       );
@@ -224,6 +229,10 @@ const CandidatesFilter = props => {
         key != 'sort_types'
       ) {
         count++;
+      } else {
+        if (find && key == 'job_types') {
+          count++;
+        }
       }
 
       if (find && key != 'job_types') {
@@ -237,10 +246,6 @@ const CandidatesFilter = props => {
   return (
     <>
       <CandidatesFilterContainer>
-        <FilterTitleWrapper>
-          <span className="title">Tìm kiếm ứng viên phù hợp</span>
-        </FilterTitleWrapper>
-
         <FilterWrapper isGap={selectedFilter.length > 0}>
           <FilterLeft>
             <FilterMainCandidate handleClick={openModal} count={getCount()} />

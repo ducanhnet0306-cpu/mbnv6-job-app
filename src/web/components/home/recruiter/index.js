@@ -1,10 +1,8 @@
-import { Container, SplitLine } from '@/components/common';
+import { ContainerV2, SplitLine } from '@/components/common';
 import {
-  LoadingCard,
-  LoadingWrapper,
+  Divider,
   RecruiterItem,
   RecruiterTitle,
-  RecruiterWrapper,
   RecrutierListWrapper,
   ViewAll
 } from './style';
@@ -12,11 +10,12 @@ import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
 import { orgServices } from '@/services';
 import { useAppContext } from '@/context';
-import useWindowSize from '@/hooks/use-window-size';
+import { useRouter } from 'next/router';
 
-const limit = 6;
-const slidesToShowPc = 6;
-const slidesToShowMobile = 2;
+const limitMobile = 3;
+const limitPC = 6;
+const slidesToShowPc = 3;
+const slidesToShowMobile = 1;
 
 const Recruiter = ({ title, items = [], total = 0 }) => {
   const {
@@ -25,17 +24,27 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     }
   } = useAppContext();
   const sliderRef = useRef(null);
-  const { width } = useWindowSize();
+  const router = useRouter();
 
-  const [organizations, setOrganization] = useState(items);
+  const currentLimit = isMobile ? limitMobile : limitPC;
+
+  const [organizations, setOrganization] = useState(() => {
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
+    }
+
+    return [];
+  });
   const [page, setPage] = useState(0);
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const fetchData = async page => {
     const resp = await orgServices.getOrganizations({
-      offset: page * limit,
-      limit
+      offset: page * limitPC,
+      limit: limitPC
     });
 
     if (resp.success) {
@@ -52,75 +61,43 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     if (newData.length > 0) {
       setOrganization([...organizations, ...newData]);
       setPage(nextPage);
-      // Đợi cho state cập nhật và re-render
-      if (width <= 1225) {
-        setTimeout(() => {
-          sliderRef.current.slickGoTo(currentIndex + slidesToShowMobile);
-        }, 0);
-      } else {
-        setTimeout(() => {
-          sliderRef.current.slickGoTo(currentIndex + slidesToShowPc);
-        }, 0);
-      }
     }
     setLoading(false);
-  };
-
-  const isShowLoading = () => {
-    if (loading && width <= 1225 && currentIndex + slidesToShowMobile < total) {
-      return true;
-    } else {
-      return false;
-    }
   };
 
   return (
     <>
       {organizations.length > 0 && (
         <>
-          <SplitLine heightMobile={16} heightDesktop={32} />
-          <Container>
+          <SplitLine heightMobile={16} heightDesktop={24} />
+          <ContainerV2>
             <RecrutierListWrapper>
               <RecruiterTitle>
                 <h2 className="title">{title}</h2>
-                <ViewAll>
+                <ViewAll onClick={() => router.push('/doanh-nghiep')}>
                   <span>Xem tất cả</span>
-                  <img
-                    src="/icons/quick-view-blue.svg"
-                    width={24}
-                    height={24}
-                  />
+                  <img src="/icons/quick-view-blue.svg" alt="" />
                 </ViewAll>
               </RecruiterTitle>
 
+              {!isMobile && <Divider />}
+
               <SliderCustom
-                slidesToShow={slidesToShowPc}
-                slidesToScroll={slidesToShowPc}
-                slidesToShowMobile={slidesToShowMobile}
-                slidesToScrollMobile={slidesToShowMobile}
+                slidesToShow={isMobile ? slidesToShowMobile : slidesToShowPc}
                 appendData={handleChangePage}
                 sliderRef={sliderRef}
                 data={organizations}
-                index={currentIndex}
-                setIndex={setCurrentIndex}
                 total={total}
+                limit={currentLimit}
+                rows={isMobile ? 3 : 2}
+                loading={loading}
               >
                 {organizations?.map(item => (
                   <RecruiterItem key={item.id} {...item} />
                 ))}
-
-                {isShowLoading() && (
-                  <LoadingWrapper>
-                    {Array(6)
-                      .fill(null)
-                      .map((_, index) => (
-                        <LoadingCard key={index} />
-                      ))}
-                  </LoadingWrapper>
-                )}
               </SliderCustom>
             </RecrutierListWrapper>
-          </Container>
+          </ContainerV2>
         </>
       )}
     </>

@@ -41,7 +41,7 @@ const ModalCandidateLocation = props => {
         params.district_id = [params.district_id];
       }
 
-      if (params.city_id == citiesConfig[params.city_id].id) {
+      if (params.city_id == citiesConfig[params.city_id]?.id) {
         setInputCity(citiesConfig[params.city_id]?.name);
       }
 

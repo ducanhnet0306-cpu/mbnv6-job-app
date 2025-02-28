@@ -38,7 +38,8 @@ export const Constant = {
     logoutMessage: 'logoutMessage',
     mbn_cid: 'mbn_cid',
     posting: 'posting_classified',
-    manage_business: 'manage_business'
+    manage_business: 'manage_business',
+    jobseeker_data: 'jobseeker_data'
   },
   pagination: {
     dots: '...',
@@ -340,5 +341,8 @@ export const Constant = {
     logo: 1,
     attachments: 2
   },
-  tracking_contact_type: { call: 0, chat: 1, login: 2 }
+  tracking_contact_type: { call: 0, chat: 1, login: 2 },
+  // Sort: Tin mới nhất
+  sort_type_latest: 3000,
+  sort_type_business: 3001
 };
