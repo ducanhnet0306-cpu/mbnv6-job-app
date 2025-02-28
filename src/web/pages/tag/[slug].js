@@ -134,7 +134,7 @@ Tags.getInitialProps = async ({ res, query }) => {
 
     listingConfig = {
       id,
-      classified: { total: 0, items: [] },
+      classified,
       quicklink,
       specials,
       seo,
