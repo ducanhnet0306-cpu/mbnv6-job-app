@@ -131,6 +131,19 @@ const CandidatesListing = props => {
   useEffect(() => {
     if (!router.isReady) return;
     setJobSeekers(jobSeekerList);
+    setSeoData(seo);
+    setCurrentFilterValues(
+      filterValues || {
+        url: '',
+        query: '',
+        filters: {},
+        links: [],
+        breadcrumbs: []
+      }
+    );
+    setParams({
+      ...paramsInit
+    });
     const page = Math.max(1, +query.page || 1);
     if (page != currentPage) {
       setCurrentPage(page);
@@ -375,19 +388,15 @@ const CandidatesListing = props => {
 
       <CandidatesContentWrapper>
         <TopWrapper>
-          {seoData ? (
-            <ContentSEO>
-              <Breadcrumb
-                data={currentFilterValues.breadcrumbs}
-                layoutStyle={Constant.layout.style.common}
-              />
-              <ListingTitle>
-                <h1>{seoData?.title || ''}</h1>
-              </ListingTitle>
-            </ContentSEO>
-          ) : (
-            <SplitLine heightMobile={16} heightDesktop={24} />
-          )}
+          <ContentSEO>
+            <Breadcrumb
+              data={currentFilterValues.breadcrumbs}
+              layoutStyle={Constant.layout.style.common}
+            />
+            <ListingTitle>
+              <h1>{seoData?.title || ''}</h1>
+            </ListingTitle>
+          </ContentSEO>
 
           <CandidatesFilter
             jobFilterConfig={jobFilterConfig}
