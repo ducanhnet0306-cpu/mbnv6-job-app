@@ -11,7 +11,7 @@ export const commonServices = {
     return getCache(url, () => publicApi(url));
   },
   getJobConfig: () => {
-    const url = '/job/v1/common/config';
+    const url = '/job/v1/common/config?v=20250228';
     return getCache(url, () => publicApi(url));
   },
   getCandidateFilter: () => {
