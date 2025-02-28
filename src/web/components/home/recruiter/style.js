@@ -70,6 +70,7 @@ const RecruiterItemWrapper = styled.div`
   padding: 12px 12px 8px 12px;
   width: 362px;
   height: 122px;
+  transition: all 0.2s ease-in-out;
 
   ${device.down.md`
     width: 100%;

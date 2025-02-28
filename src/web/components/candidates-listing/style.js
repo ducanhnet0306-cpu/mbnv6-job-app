@@ -1,7 +1,6 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { sortData } from './data';
-import { useState } from 'react';
 
 export const ListingContent = styled.div`
   display: flex;
@@ -86,13 +85,17 @@ export const SortFilterCandidate = ({ flexDirection, params, setParams }) => {
 
   const handleClickOption = item => {
     let newValues = [];
-    if (sort_types.includes(item.id)) {
-      newValues = sort_types.filter(i => i !== item.id);
+    const ids = sortData.map(i => i.id);
+
+    const includeValue = sort_types?.includes(item.id);
+
+    if (includeValue) {
+      newValues = ids.filter(i => i !== item.id);
     } else {
       newValues = [...sort_types, item.id];
     }
 
-    setParams({ ...params, sort_types: newValues });
+    setParams({ ...params, sort_types: [...newValues] });
   };
 
   return (

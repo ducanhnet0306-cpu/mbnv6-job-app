@@ -130,15 +130,22 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        count={Array.isArray(params.district_id) && params.district_id.length}
+        count={params?.district_id?.length || (params?.district_id > 0 ? 1 : 0)}
       />
     );
   });
 
   const filterJobItem = candidatesFilter.map(ele => {
+    const jobTypeValue = params?.job_types
+      ? Array.isArray(params.job_types)
+        ? params.job_types
+        : [params.job_types]
+      : [];
+
     let jobTypeName = [];
-    if (params.job_types && Array.isArray(params.job_types)) {
-      jobTypeName = params?.job_types?.map(
+
+    if (jobTypeValue) {
+      jobTypeName = jobTypeValue?.map(
         i => jobConfig[ele.name].find(e => e.id == i)?.name
       );
     }
@@ -152,7 +159,7 @@ const CandidatesFilter = props => {
           value={jobTypeName.join(', ')}
           defaultValue="Ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
-          count={Array.isArray(params.job_types) && params.job_types.length}
+          count={params?.job_types?.length || (params?.job_types > 0 ? 1 : 0)}
         />
       );
     }
