@@ -60,7 +60,7 @@ const SliderCustom = ({
         await appendData();
 
         // Đợi thêm một khoảng thời gian nhỏ để đảm bảo state đã được cập nhật
-        await new Promise(resolve => setTimeout(resolve, 50));
+        await new Promise(resolve => setTimeout(resolve, 300));
 
         // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
         sliderRef.current.slickGoTo(index + slidesToShow);
@@ -137,7 +137,7 @@ const SliderCustom = ({
           <span>{Math.ceil(total / limit)}</span>
           <span>Trang</span>
         </PageWrapper>
-        <ArrowRight onClick={next} />
+        <ArrowRight onClick={!loading ? next : () => {}} />
       </PaginationWrapper>
     </SliderContainer>
   );
