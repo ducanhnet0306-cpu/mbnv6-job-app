@@ -1,8 +1,6 @@
 import { ContainerV2, SplitLine } from '@/components/common';
 import {
   Divider,
-  LoadingCard,
-  LoadingWrapper,
   RecruiterItem,
   RecruiterTitle,
   RecrutierListWrapper,
@@ -18,7 +16,6 @@ const limitMobile = 3;
 const limitPC = 6;
 const slidesToShowPc = 3;
 const slidesToShowMobile = 1;
-const rows = 2;
 
 const Recruiter = ({ title, items = [], total = 0 }) => {
   const {

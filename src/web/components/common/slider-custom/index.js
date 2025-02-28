@@ -36,25 +36,40 @@ const SliderCustom = ({
         appendData();
         setAutoPlay(!autoPlay);
       }
-    }, 7000);
+    }, 10000);
 
     return () => {
       clearTimeout(timer);
     };
   }, [autoPlay]);
 
-  // Thêm biến để kiểm soát trạng thái
-  let isTransitioning = false;
+  // Biến theo dõi trạng thái API đang chạy
+  let isLoadingAPI = false;
   const next = async () => {
-    // Nếu đang trong quá trình chuyển slide, không làm gì cả
-    if (isTransitioning) return;
-
-    isTransitioning = true;
+    // Nếu  API đang chạy, không làm gì cả
+    if (isLoadingAPI) return;
     const newPage = currentPage + 1;
 
     if (newPage >= totalPages && hasMore) {
-      await appendData();
-      sliderRef.current.slickGoTo(index + slidesToShow);
+      // Việc làm này tránh cho vỡ layout khi api chưa gọi xong nhưng đã slide
+      try {
+        // Đánh dấu API đang chạy
+        isLoadingAPI = true;
+
+        // Đợi cho appendData() hoàn thành
+        await appendData();
+
+        // Đợi thêm một khoảng thời gian nhỏ để đảm bảo state đã được cập nhật
+        await new Promise(resolve => setTimeout(resolve, 50));
+
+        // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
+        sliderRef.current.slickGoTo(index + slidesToShow);
+      } catch (error) {
+        console.error('Error loading more data:', error);
+      } finally {
+        // Đảm bảo reset trạng thái API, dù có lỗi hay không
+        isLoadingAPI = false;
+      }
     } else {
       // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
       if (isLastPage) {
@@ -63,11 +78,6 @@ const SliderCustom = ({
         sliderRef.current.slickNext();
       }
     }
-
-    // Đặt timeout để đảm bảo animation kết thúc trước khi cho phép slide tiếp
-    setTimeout(() => {
-      isTransitioning = false;
-    }, 800);
   };
 
   const previous = () => {
