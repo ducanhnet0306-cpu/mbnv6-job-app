@@ -43,7 +43,7 @@ const ExpendWrapper = styled.div`
 `;
 
 const FilterCheckbox = ({
-  data,
+  data = [],
   title,
   isActive,
   onChange,

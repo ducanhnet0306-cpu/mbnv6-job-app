@@ -29,7 +29,7 @@ const FilterRadioItem = styled.div`
   }
 `;
 
-const FilterRadio = ({ data, title, isActive, name, onChange }) => {
+const FilterRadio = ({ data = [], title, isActive, name, onChange }) => {
   const onClickRadio = (name, value) => {
     onChange(name, value);
   };
