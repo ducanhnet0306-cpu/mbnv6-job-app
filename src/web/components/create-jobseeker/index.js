@@ -116,7 +116,7 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
 
   const {
     state: {
-      user: { self, jobseeker },
+      user: { self, jobseeker, authorized },
       common: { isMobile }
     },
     dispatch
@@ -151,20 +151,29 @@ const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
   const has_experience = watch('has_experience');
   const experience = watch('experience');
 
-  const hadFromRouter = useCallback(
-    () => queryString.parse(router?.asPath?.split('#')[1]) || null
-  );
+  useEffect(() => {
+    router.events.on('routeChangeStart', onRouterChange);
+    return () => {
+      router.events.off('routeChangeStart', onRouterChange);
+    };
+  }, [jobseekerDataStore]);
+
+  // Rời page xóa thông formn từ Danh sách ứng viên
+  const onRouterChange = () => {
+    if (jobseekerDataStore?.record && authorized) {
+      storage.removeCache(Constant.storageKey.jobseeker_data);
+    }
+  };
 
   useEffect(() => {
     // Link từ Quản lý ứng viên với - is_listing_candidate: true
-    const hadRouterData = hadFromRouter();
-    if (hadRouterData?.is_listing_candidate && jobseekerDataStore?.record) {
+    if (jobseekerDataStore?.record && router.isReady) {
       const { full_name, phone, email } = jobseekerDataStore?.record;
       setValue('full_name', full_name);
       setValue('phone', phone);
       setValue('email', email);
     }
-  }, [jobseekerDataStore?.record, router?.asPath]);
+  }, [jobseekerDataStore?.record, router]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {

@@ -9,7 +9,6 @@ import { validationsEmail, validationsPhone } from '@/utils/validation';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { storage } from '@/browser/storage';
-import queryString from 'query-string';
 
 const FormFillJobseeker = 'form-fill-jobseeker';
 const InputRender = props => {
@@ -103,10 +102,7 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
 
   const onClickCreateJobseeker = () => {
     pushClickCreateProfileGA();
-    router.push({
-      pathname: Resources.pages.createJobseeker,
-      hash: queryString.stringify({ is_listing_candidate: true })
-    });
+    router.push(Resources.pages.createJobseeker);
   };
 
   const redirectToJobseeker = () => {

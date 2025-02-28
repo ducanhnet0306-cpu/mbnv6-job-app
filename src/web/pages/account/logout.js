@@ -11,7 +11,6 @@ const Logout = () => {
 
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
-    storage.removeCache(Constant.storageKey.jobseeker_data);
 
     const timeout = setTimeout(() => {
       onLogoutSuccess();
