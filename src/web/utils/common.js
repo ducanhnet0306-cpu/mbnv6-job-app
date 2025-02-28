@@ -730,40 +730,30 @@ export const getSeoParamForCandidate = p => {
  * @param {*} fieldsArrayGet
  * @returns
  * newObject: converted to string
- * fieldsObjectAray: field trong fieldsArrayGet lấy từ objects
- *    - Nếu mảng có một item => return field name: one
- *    - Ngược lạ => return field name: any
  */
 export const convertArrayToStringFromObject = (object, fieldsArrayGet = []) => {
   if (Object.keys(object) <= 0) {
     return null;
   }
+
   let objectTemp = object;
 
   Object.keys(object).map(ob => {
     const fieldCurrent = fieldsArrayGet.find(word => word.default == ob);
 
-    if (
-      Array.isArray(object[ob]) &&
-      fieldCurrent &&
-      fieldsArrayGet.length > 0
-    ) {
-      const sortedArrayString = object[ob].sort((a, b) => a - b);
-
-      const fieldName =
-        object[ob].length <= 1 ? fieldCurrent.one : fieldCurrent.any;
-
-      if (object[ob].length <= 1) {
+    if (fieldCurrent) {
+      if (Array.isArray(object[ob]) && object[ob]?.length > 0) {
+        const sortedArrayString = object[ob].sort((a, b) => a - b);
         objectTemp = {
           ...objectTemp,
-          [fieldName]: sortedArrayString.toString()
+          [fieldCurrent.any]: sortedArrayString.toString(),
+          [fieldCurrent.one]: sortedArrayString[0]
         };
-        objectTemp[fieldCurrent.any] && delete objectTemp[fieldCurrent.any];
       } else {
         objectTemp = {
           ...objectTemp,
-          [fieldName]: sortedArrayString.toString(),
-          [fieldCurrent.one]: sortedArrayString[0].toString()
+          [fieldCurrent.one]: object[ob],
+          [fieldCurrent.any]: []
         };
       }
     }

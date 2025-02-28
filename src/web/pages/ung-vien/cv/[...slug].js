@@ -8,6 +8,7 @@ import {
   getCommonConfig,
   jobseekerServices
 } from '@/services';
+import { capitalizeWords } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -46,9 +47,11 @@ const Candidate = props => {
         jobConfig[name]?.find(i => i.id === value)?.name || '';
 
       const gender = getJobConfigValue('gender', detail.gender);
-
-      const titleCurrent = `${detail.full_name}, sinh năm ${detail.birth_year}, giới tính ${gender}`;
-      setTitle(titleCurrent);
+      setTitle(
+        `${capitalizeWords(detail.full_name)} - ${gender} - ${
+          detail.birth_year
+        }`
+      );
     }
   }, [detail]);
 
@@ -86,12 +89,12 @@ Candidate.config = {
       main: true,
       mobile: false,
       showSearch: true,
-      showLogo: true,
-      isListing: true
+      showLogo: true
     },
     sidebar: true,
     footer: true,
-    onTop: true
+    onTop: true,
+    isListing: true
   },
   mobile: {
     header: {

@@ -244,6 +244,6 @@ const Input = styled.input.attrs(props => ({
   }
 
   ${device.down.md`
-    padding: 0 40 0 16px;
+    padding: 0 40px 0 16px;
   `}
 `;

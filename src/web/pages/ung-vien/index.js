@@ -99,13 +99,6 @@ PageListing.getInitialProps = async ({ res, query }) => {
   if (Object.keys(filterValues).length > 0) {
     let filters = filterValues.filters;
 
-    if (filters.job_type) {
-      filters = {
-        ...filters,
-        job_types: { ...filters.job_type }
-      };
-    }
-
     const objFilter = convertObjectToObjectByID(filters);
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
