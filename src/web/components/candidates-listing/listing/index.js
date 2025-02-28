@@ -37,7 +37,8 @@ const CandidateListing = ({
   onPaymentSuccess,
   quantity,
   setQuantity,
-  params
+  params,
+  linkToPageDetail
 }) => {
   loadFavoriteCandidates();
 
@@ -121,6 +122,7 @@ const CandidateListing = ({
                         selected={item.user_id === selectedUserId}
                         isMobile={isMobile}
                         isOpenDetail={isOpenDetail}
+                        linkToPageDetail={linkToPageDetail}
                       />
                     );
                   })}
@@ -138,6 +140,7 @@ const CandidateListing = ({
               selectedUserId={selectedUserId}
               isListingEmpty={isEmpty}
               isOpenDetail={isOpenDetail}
+              linkToPageDetail={linkToPageDetail}
             />
           </CandidateListWrapper>
 

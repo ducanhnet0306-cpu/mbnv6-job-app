@@ -97,7 +97,6 @@ export const MenuItem = ({
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
     storage.removeCache(Constant.storageKey.manage_business);
-    storage.removeCache(Constant.storageKey.jobseeker_data);
 
     // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,

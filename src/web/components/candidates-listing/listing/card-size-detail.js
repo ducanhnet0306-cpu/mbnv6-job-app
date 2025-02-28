@@ -229,10 +229,6 @@ const CandidateNameWrapper = styled.div`
     overflow: hidden;
     white-space: nowrap;
 
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
     &::after {
       content: '';
       position: absolute;
@@ -242,6 +238,7 @@ const CandidateNameWrapper = styled.div`
   }
 
   span.age {
+    margin-left: 8px;
     color: #000;
     font-size: 13px;
     font-weight: 400;

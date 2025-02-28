@@ -188,7 +188,9 @@ const HeadNav = ({ menuConfig, config }) => {
   const redirectToPosting = () => {
     router.push(Resources.pages.postingFlow);
   };
-
+  const redirectToManageListing = () => {
+    router.push(Resources.pages.manageListing);
+  };
   return (
     <MenuWrapper>
       {allowChat && (
@@ -221,25 +223,35 @@ const HeadNav = ({ menuConfig, config }) => {
 
       <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
 
-      <Button
-        className="btn-switch"
-        variant={ButtonVariant.solidBlue}
-        onClick={redirectToPosting}
-      >
-        <span>Đăng tin miễn phí!</span>
-      </Button>
+      {config.desktop.header.showToManageListing ? (
+        <UnderlineButton
+          onClick={redirectToManageListing}
+          content="Về quản lý tin"
+        />
+      ) : (
+        <Button
+          className="btn-switch"
+          variant={ButtonVariant.solidBlue}
+          onClick={redirectToPosting}
+        >
+          <span>Đăng tin miễn phí!</span>
+        </Button>
+      )}
 
-      <LineVertical color="#A3A3A3" />
-
-      <TopbarUser
-        authorized={authorized}
-        self={self}
-        menuConfig={menuConfig}
-        jobConfig={jobConfig}
-        citiesConfig={citiesConfig}
-        config={config}
-        authType={authType}
-      />
+      {!config.desktop.header.showToManageListing && (
+        <>
+          <LineVertical color="#A3A3A3" />
+          <TopbarUser
+            authorized={authorized}
+            self={self}
+            menuConfig={menuConfig}
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            config={config}
+            authType={authType}
+          />
+        </>
+      )}
 
       {config.desktop.header.showToFindJob === false ? null : (
         <UnderlineButton onClick={onSwitch} content="Xem & Tìm kiếm tin đăng" />

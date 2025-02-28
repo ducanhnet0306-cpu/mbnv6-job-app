@@ -1,8 +1,6 @@
 import { ContainerV2, SplitLine } from '@/components/common';
 import {
   Divider,
-  LoadingCard,
-  LoadingWrapper,
   RecruiterItem,
   RecruiterTitle,
   RecrutierListWrapper,
@@ -18,7 +16,6 @@ const limitMobile = 3;
 const limitPC = 6;
 const slidesToShowPc = 3;
 const slidesToShowMobile = 1;
-const rows = 2;
 
 const Recruiter = ({ title, items = [], total = 0 }) => {
   const {
@@ -42,7 +39,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     return [];
   });
   const [page, setPage] = useState(0);
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const fetchData = async page => {
@@ -91,8 +87,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 appendData={handleChangePage}
                 sliderRef={sliderRef}
                 data={organizations}
-                index={currentIndex}
-                setIndex={setCurrentIndex}
                 total={total}
                 limit={currentLimit}
                 rows={isMobile ? 3 : 2}

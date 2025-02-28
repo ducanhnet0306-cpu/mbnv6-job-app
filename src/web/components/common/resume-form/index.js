@@ -9,7 +9,6 @@ import { validationsEmail, validationsPhone } from '@/utils/validation';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { storage } from '@/browser/storage';
-import queryString from 'query-string';
 
 const FormFillJobseeker = 'form-fill-jobseeker';
 const InputRender = props => {
@@ -103,10 +102,7 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
 
   const onClickCreateJobseeker = () => {
     pushClickCreateProfileGA();
-    router.push({
-      pathname: Resources.pages.createJobseeker,
-      hash: queryString.stringify({ is_listing_candidate: true })
-    });
+    router.push(Resources.pages.createJobseeker);
   };
 
   const redirectToJobseeker = () => {
@@ -114,48 +110,46 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
   };
 
   return (
-    <>
-      <FormContainer isListing={isListing}>
-        <FormTitle>
-          Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
-        </FormTitle>
+    <FormContainer isListing={isListing}>
+      <FormTitle>
+        Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
+      </FormTitle>
 
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          autoComplete="off"
-          id={FormFillJobseeker}
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        autoComplete="off"
+        id={FormFillJobseeker}
+      >
+        <InputContent isListing={isListing}>
+          {LIST_INPUT.map(item => {
+            return (
+              <InputRender
+                key={item.id}
+                item={item}
+                errors={errors}
+                setValue={setValue}
+                getValues={getValues}
+                clearErrors={clearErrors}
+                register={register}
+                control={control}
+                watch={watch}
+                setError={setError}
+                trigger={trigger}
+              />
+            );
+          })}
+        </InputContent>
+      </form>
+      <WrapperButton isListing={isListing} isOpenDetail={isOpenDetail}>
+        <Button
+          type="submit"
+          form={FormFillJobseeker}
+          variant={ButtonVariant.solidGreen}
         >
-          <InputContent isListing={isListing}>
-            {LIST_INPUT.map(item => {
-              return (
-                <InputRender
-                  key={item.id}
-                  item={item}
-                  errors={errors}
-                  setValue={setValue}
-                  getValues={getValues}
-                  clearErrors={clearErrors}
-                  register={register}
-                  control={control}
-                  watch={watch}
-                  setError={setError}
-                  trigger={trigger}
-                />
-              );
-            })}
-          </InputContent>
-        </form>
-        <WrapperButton isListing={isListing} isOpenDetail={isOpenDetail}>
-          <Button
-            type="submit"
-            form={FormFillJobseeker}
-            variant={ButtonVariant.solidGreen}
-          >
-            <span>Tạo hồ sơ miễn phí</span>
-          </Button>
-        </WrapperButton>
-      </FormContainer>
-    </>
+          <span>Tạo hồ sơ miễn phí</span>
+        </Button>
+      </WrapperButton>
+    </FormContainer>
   );
 };
 

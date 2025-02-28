@@ -60,6 +60,7 @@ export const MainContent = styled.div`
 
   ${props =>
     props.config.desktop.isListing &&
+    props.config.mobile.header.main &&
     `${device.down.lg`
          padding-top: 57px;
       `}

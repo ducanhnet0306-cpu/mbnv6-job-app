@@ -11,17 +11,23 @@ export const FormContainer = styled.div`
   border-radius: 8px;
   background-color: var(--state-white);
   position: relative;
+
   ${device.down.lg`
-   margin-top:16px;
+    margin-top:16px;
   `}
 
   ${props =>
-    props?.isListing &&
-    css`
-      ${device.down.lg`
-        margin-top:0px;
-     `}
-    `}
+    props?.isListing
+      ? css`
+          ${device.down.lg`
+          margin-top:0px;
+        `}
+        `
+      : css`
+          ${device.up.lg`
+           max-width:368px;
+         `}
+        `}
 `;
 
 // Phần tiêu đề của form
