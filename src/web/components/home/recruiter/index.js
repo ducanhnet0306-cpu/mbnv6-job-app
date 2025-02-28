@@ -42,7 +42,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     return [];
   });
   const [page, setPage] = useState(0);
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const fetchData = async page => {
@@ -91,8 +90,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 appendData={handleChangePage}
                 sliderRef={sliderRef}
                 data={organizations}
-                index={currentIndex}
-                setIndex={setCurrentIndex}
                 total={total}
                 limit={currentLimit}
                 rows={isMobile ? 3 : 2}

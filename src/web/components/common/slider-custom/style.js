@@ -1,21 +1,18 @@
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
-import { useEffect, useState } from 'react';
-import styled, { css } from 'styled-components';
-
-const disableBorder = 'rgba(218, 220, 223, 1)';
+import styled from 'styled-components';
 
 export const SliderContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
   background-color: #fff;
   border-radius: 16px;
   height: unset;
 
   .slick-list {
     margin: 0;
+    padding-bottom: 16px;
   }
 
   .slick-track {
