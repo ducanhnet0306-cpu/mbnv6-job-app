@@ -380,6 +380,9 @@ const CandidatesListing = props => {
     }
   };
 
+  const linkToPageDetail = item => {
+    window.open(Resources.pages.candidatesDetail(item.user_id));
+  };
   return (
     <>
       <Meta {...seoData} />
@@ -432,6 +435,7 @@ const CandidatesListing = props => {
                 quantity={quantity}
                 setQuantity={setQuantity}
                 params={params}
+                linkToPageDetail={linkToPageDetail}
               />
             </ListingMain>
           </ListingContent>

@@ -524,7 +524,8 @@ export const CandidateItem = ({
   selected,
   citiesConfig,
   isMobile,
-  isOpenDetail
+  isOpenDetail,
+  linkToPageDetail
 }) => {
   const getJobName = id => jobConfig.job_types?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
@@ -550,7 +551,10 @@ export const CandidateItem = ({
         <Content>
           <div className="top">
             <CandidateNameWrapper>
-              <span className="full-name" onClick={() => openDetail(item)}>
+              <span
+                className="full-name"
+                onClick={() => linkToPageDetail(item)}
+              >
                 {item.full_name}
                 {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
               </span>

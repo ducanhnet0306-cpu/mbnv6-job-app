@@ -43,7 +43,8 @@ const CandidateSimilar = ({
   openDetail,
   selectedUserId,
   isListingEmpty,
-  isOpenDetail
+  isOpenDetail,
+  linkToPageDetail
 }) => {
   return (
     <>
@@ -78,6 +79,7 @@ const CandidateSimilar = ({
                     jobConfig={jobConfig}
                     openDetail={openDetail}
                     selected={selectedUserId === item.user_id}
+                    linkToPageDetail={linkToPageDetail}
                   />
                 );
               })}
