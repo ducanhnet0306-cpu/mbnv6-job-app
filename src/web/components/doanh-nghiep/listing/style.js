@@ -23,6 +23,8 @@ export const BusinessItemWrapper = styled(DisplayFlex)`
   border: 1px solid #ecedef;
   border-radius: 8px;
   cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  overflow: hidden;
 
   ${device.up.md`
     &:hover {
