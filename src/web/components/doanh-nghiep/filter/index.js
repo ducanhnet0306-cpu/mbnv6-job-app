@@ -12,6 +12,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { orgServices } from '@/services';
 import FilterInputCompanies from './input-companies';
+import { useAppContext } from '@/context';
 
 const BusinessFilter = ({
   params,
@@ -21,19 +22,37 @@ const BusinessFilter = ({
   disabled,
   defaultValues,
   fetchData,
-  loading
+  loading,
+  getDisabled
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  // params này dùng để hiển thị giá trị khi ở mobile
+  const [displayParams, setDisplayParams] = useState(defaultValues);
   const [cities, setCities] = useState([]);
   const [openFilter, setOpenFilter] = useState(false);
   const [suggestOrgName, setSuggestOrgName] = useState([]);
   const [valueInputCompanies, setValueInputCompanies] = useState('');
 
+  // Đây sẽ là đếm số filter được áp dụng ở nút Lọc
   const countLocation = params.location.length > 0 ? 1 : 0;
   const count =
     +params.org_sizes.length +
     +params.org_industries.length +
     +params.org_type_filter.length +
     countLocation;
+
+  // Đây sẽ là đếm số filter được áp dụng ở trong popup (Nút Áp dụng).
+  const countLocationDisplay = displayParams.location.length > 0 ? 1 : 0;
+  const countDisplay =
+    +displayParams.org_sizes.length +
+    +displayParams.org_industries.length +
+    +displayParams.org_type_filter.length +
+    countLocationDisplay;
 
   //----------------------Effects-----------------------
   useEffect(() => {
@@ -58,40 +77,85 @@ const BusinessFilter = ({
     }
   }, [valueInputCompanies]);
 
+  useEffect(() => {
+    if (!disabled && openFilter) {
+      setDisplayParams(params);
+    }
+  }, [disabled, openFilter]);
+
   //----------------------Functions-----------------------
   const onChangeCheckbox = (name, value) => {
     if (!loading) {
-      const existedValueRemoved = params[name].filter(i => i !== value);
-      if (params[name].includes(value)) {
-        setParams({
-          ...params,
-          [name]: existedValueRemoved,
-          keyword: '',
-          page: 1
-        });
-      } else {
-        if (params[name].length < 3) {
-          setParams({
-            ...params,
-            [name]: [...params[name], value],
+      if (isMobile) {
+        const existedValueRemoved = displayParams[name].filter(
+          i => i !== value
+        );
+        if (displayParams[name].includes(value)) {
+          setDisplayParams({
+            ...displayParams,
+            [name]: existedValueRemoved,
             keyword: '',
             page: 1
           });
+        } else {
+          if (displayParams[name].length < 3) {
+            setDisplayParams({
+              ...displayParams,
+              [name]: [...displayParams[name], value],
+              keyword: '',
+              page: 1
+            });
+          }
         }
+        setValueInputCompanies('');
+      } else {
+        const existedValueRemoved = params[name].filter(i => i !== value);
+        if (params[name].includes(value)) {
+          setParams({
+            ...params,
+            [name]: existedValueRemoved,
+            keyword: '',
+            page: 1
+          });
+        } else {
+          if (params[name].length < 3) {
+            setParams({
+              ...params,
+              [name]: [...params[name], value],
+              keyword: '',
+              page: 1
+            });
+          }
+        }
+        setValueInputCompanies('');
       }
-      setValueInputCompanies('');
     }
   };
 
   const onChangeRadio = (name, value) => {
     if (!loading) {
-      setParams({ ...params, [name]: value, keyword: '', page: 1 });
-      setValueInputCompanies('');
+      if (isMobile) {
+        setDisplayParams({
+          ...displayParams,
+          [name]: value,
+          keyword: '',
+          page: 1
+        });
+      } else {
+        setParams({ ...params, [name]: value, keyword: '', page: 1 });
+        setValueInputCompanies('');
+      }
     }
   };
 
   const onChangeInput = (name, value) => {
-    if (!loading) setParams({ ...params, [name]: value });
+    if (!loading) {
+      if (isMobile) {
+        setDisplayParams({ ...displayParams, [name]: value });
+      } else {
+        setParams({ ...params, [name]: value });
+      }
+    }
   };
 
   const onResetValues = () => {
@@ -102,14 +166,14 @@ const BusinessFilter = ({
     }
   };
 
+  const onResetValueMobile = () => {
+    setDisplayParams(defaultValues);
+  };
+
   const onSubmit = () => {
-    if (!disabled) {
-      fetchData({ ...params, keyword: '', page: 1 });
-      setParams({ ...params, keyword: '', page: 1 });
-      setValueInputCompanies('');
-    } else {
-      fetchData({ ...params, page: 1 });
-    }
+    fetchData({ ...displayParams, keyword: '', page: 1 });
+    setParams({ ...displayParams, keyword: '', page: 1 });
+    setValueInputCompanies('');
     setOpenFilter(false);
   };
 
@@ -123,9 +187,10 @@ const BusinessFilter = ({
 
   const onCloseFilter = () => {
     setOpenFilter(false);
-    setParams(defaultValues);
-    fetchData({ ...defaultValues, keyword: valueInputCompanies });
+    setDisplayParams(defaultValues);
   };
+
+  const disabledDisplay = !getDisabled(displayParams);
 
   return (
     <BusinessFilterWrapper>
@@ -193,8 +258,8 @@ const BusinessFilter = ({
           body={
             <BusinessFilterMobileWrapper>
               <BusinessFilterCommon
-                params={params}
-                setParams={setParams}
+                params={displayParams}
+                setParams={setDisplayParams}
                 onChangeCheckbox={onChangeCheckbox}
                 onChangeRadio={onChangeRadio}
                 onChangeInput={onChangeInput}
@@ -209,8 +274,8 @@ const BusinessFilter = ({
             <FooterWrapper>
               <Button
                 variant={ButtonVariant.outline}
-                onClick={onResetValues}
-                disabled={disabled}
+                onClick={onResetValueMobile}
+                disabled={disabledDisplay}
               >
                 <img
                   src="/icons/24/reset-icon.svg"
@@ -221,7 +286,7 @@ const BusinessFilter = ({
                 Đặt lại
               </Button>
               <Button variant={ButtonVariant.solidBlue} onClick={onSubmit}>
-                Áp dụng {count > 0 && `(${Math.floor(count)})`}
+                Áp dụng {countDisplay > 0 && `(${Math.floor(countDisplay)})`}
               </Button>
             </FooterWrapper>
           }
