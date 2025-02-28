@@ -748,7 +748,7 @@ export const convertArrayToStringFromObject = (object, fieldsArrayGet = []) => {
       fieldCurrent &&
       fieldsArrayGet.length > 0
     ) {
-      const sortedArrayString = object[ob].sort();
+      const sortedArrayString = object[ob].sort((a, b) => a - b);
 
       const fieldName =
         object[ob].length <= 1 ? fieldCurrent.one : fieldCurrent.any;
