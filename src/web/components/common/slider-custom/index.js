@@ -23,8 +23,6 @@ const SliderCustom = ({
   const [currentPage, setCurrentPage] = useState(0);
   const [index, setIndex] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
-  // Sử dụng state để theo dõi trạng thái đang chuyển trang
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
@@ -45,11 +43,13 @@ const SliderCustom = ({
     };
   }, [autoPlay]);
 
+  // Thêm biến để kiểm soát trạng thái
+  let isTransitioning = false;
   const next = async () => {
     // Nếu đang trong quá trình chuyển slide, không làm gì cả
     if (isTransitioning) return;
 
-    setIsTransitioning(true);
+    isTransitioning = true;
     const newPage = currentPage + 1;
 
     if (newPage >= totalPages && hasMore) {
@@ -63,6 +63,11 @@ const SliderCustom = ({
         sliderRef.current.slickNext();
       }
     }
+
+    // Đặt timeout để đảm bảo animation kết thúc trước khi cho phép slide tiếp
+    setTimeout(() => {
+      isTransitioning = false;
+    }, 800);
   };
 
   const previous = () => {
@@ -83,7 +88,7 @@ const SliderCustom = ({
     lazyLoad: false,
     autoplay: true,
     autoplaySpeed: 10000,
-    waitForAnimate: true,
+    variableWidth: true,
     swipe: false,
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
@@ -92,12 +97,6 @@ const SliderCustom = ({
       // Lấy trang hiện tại
       const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
-    },
-    afterChange: () => {
-      // Cho phép chuyển trang lại sau khi hoàn tất animation
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 300);
     },
     responsive: [
       {
