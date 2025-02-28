@@ -31,7 +31,7 @@ import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { Button, ButtonVariant } from '../common/form';
 import { PartnerDescriptionCard, Breadcrumb } from '../common';
-import { BreadcrumbBusiness, CoverList } from './data';
+import { BreadcrumbBusiness } from './data';
 import Image from 'next/image';
 
 const limit = 10;
@@ -81,14 +81,14 @@ const OrganizationDetail = ({
     }
   }, []);
 
-  const getRandomCover = coverList => {
-    const randomIndex = Math.floor(Math.random() * coverList.length);
-    return coverList[randomIndex];
-  };
+  // const getRandomCover = coverList => {
+  //   const randomIndex = Math.floor(Math.random() * coverList.length);
+  //   return coverList[randomIndex];
+  // };
 
-  const coverBusiness = useMemo(() => {
-    return getRandomCover(CoverList);
-  }, [CoverList]);
+  // const coverBusiness = useMemo(() => {
+  //   return getRandomCover(CoverList);
+  // }, [CoverList]);
 
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
@@ -148,7 +148,7 @@ const OrganizationDetail = ({
       <OrganizationDetailWrapper>
         <OrganizationDetailCover>
           <Image
-            src={coverBusiness}
+            src={'/images/business-cover/bg.png'}
             width={1136}
             height={315}
             className="bg"
