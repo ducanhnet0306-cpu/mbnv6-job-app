@@ -79,11 +79,15 @@ const BusinessFilter = ({
           });
         }
       }
+      setValueInputCompanies('');
     }
   };
 
   const onChangeRadio = (name, value) => {
-    if (!loading) setParams({ ...params, [name]: value, keyword: '', page: 1 });
+    if (!loading) {
+      setParams({ ...params, [name]: value, keyword: '', page: 1 });
+      setValueInputCompanies('');
+    }
   };
 
   const onChangeInput = (name, value) => {
