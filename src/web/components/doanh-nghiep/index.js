@@ -36,8 +36,6 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
 
   // params này dùng để truyền vào api
   const [params, setParams] = useState(DEFAULT_VALUES);
-  // params này dùng để hiển thịthị
-  const [displayParams, setDisplayParams] = useState(DEFAULT_VALUES);
   const [loading, setLoading] = useState(false);
   const [organizations, setOrganizations] = useState({});
   const [pagination, setPagination] = useState({
