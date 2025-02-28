@@ -120,7 +120,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
     });
 
     const seoTask = getApiResp(
-      seoServices.getSeo,
+      seoServices.getSeoCandidate,
       getSeoParamForCandidate(objFilter)
     );
 

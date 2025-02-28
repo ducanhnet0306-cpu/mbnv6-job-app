@@ -99,7 +99,14 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
   }
 
   if (Object.keys(filterValues).length > 0) {
-    const filters = filterValues.filters;
+    let filters = filterValues.filters;
+
+    if (filters.job_type) {
+      filters = {
+        ...filters,
+        job_types: { ...filters.job_type }
+      };
+    }
 
     const objFilter = convertObjectToObjectByID(filters);
 
@@ -115,7 +122,7 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
     });
 
     const seoTask = getApiResp(
-      seoServices.getSeo,
+      seoServices.getSeoCandidate,
       getSeoParamForCandidate(objFilter)
     );
 

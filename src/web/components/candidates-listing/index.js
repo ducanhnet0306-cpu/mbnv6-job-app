@@ -141,9 +141,7 @@ const CandidatesListing = props => {
         breadcrumbs: []
       }
     );
-    setParams({
-      ...paramsInit
-    });
+
     const page = Math.max(1, +query.page || 1);
     if (page != currentPage) {
       setCurrentPage(page);

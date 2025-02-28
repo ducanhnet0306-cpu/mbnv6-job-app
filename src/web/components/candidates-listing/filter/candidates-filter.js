@@ -222,6 +222,10 @@ const CandidatesFilter = props => {
         key != 'sort_types'
       ) {
         count++;
+      } else {
+        if (find && key == 'job_types') {
+          count++;
+        }
       }
 
       if (find && key != 'job_types') {
