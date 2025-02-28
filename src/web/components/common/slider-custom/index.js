@@ -98,7 +98,6 @@ const SliderCustom = ({
     lazyLoad: false,
     autoplay: true,
     autoplaySpeed: 10000,
-    variableWidth: true,
     swipe: false,
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
