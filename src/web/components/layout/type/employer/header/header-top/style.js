@@ -26,7 +26,7 @@ export const HeaderTopWrapper = styled.div`
     props.config.desktop.isListing &&
     css`
       ${device.down.lg`
-        ${props => !props.isVisible && `transform: translateY(-100%);`}
+        
         background-color: #ffffff;
         position: fixed;
         top: 0;
@@ -37,6 +37,9 @@ export const HeaderTopWrapper = styled.div`
         z-index: 100;
       `}
     `}
+  @media (max-width: ${size.lg}px) {
+    ${props => !props.isVisible && `transform: translateY(-100%);`}
+  }
 `;
 
 export const BackIcon = styled.img`
