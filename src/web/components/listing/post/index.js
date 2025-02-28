@@ -314,30 +314,6 @@ const ListingPosting = ({
     const newUrl = getUrlWithQuery(currentFilterValues, sortId);
 
     router.push(newUrl, undefined, { shallow: false, scroll: true });
-
-    scrollToTopSmoothly(500);
-
-    const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
-      ...filters,
-      offset: 0,
-      job_sort: sortId,
-      limit: Constant.pagination.limit
-    });
-
-    const specialTask = getApiResp(classifiedServices.getSpecials, {
-      ...filters,
-      offset: 0,
-      limit: 3,
-      job_sort: sortId
-    });
-
-    const [classified, specials] = await Promise.all([
-      classifiedTask,
-      specialTask
-    ]);
-
-    setClassifiedList(classified || { total: 0, items: [] });
-    setSpecialList(specials || {});
   };
 
   return (
