@@ -20,7 +20,7 @@ import Link from 'next/link';
 const DEFAULT_LOGO = '/icons/default-logo-org.svg';
 
 const BusinessListing = ({
-  data,
+  data = [],
   total,
   emptyData,
   onPageChange,

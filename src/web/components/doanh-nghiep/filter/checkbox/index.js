@@ -62,9 +62,9 @@ const FilterCheckbox = ({
     <FilterCheckboxWrapper>
       <Title>
         {title}{' '}
-        {isCount && params[name].length > 0 && `(${params[name].length})`}
+        {isCount && params[name]?.length > 0 && `(${params[name]?.length})`}
       </Title>
-      {displayedData.length > 0 &&
+      {displayedData?.length > 0 &&
         displayedData.map(item => (
           <FilterCheckboxItemWrapper key={item.name}>
             <FilterCheckboxItem onClick={() => onClickCheckbox(name, item.id)}>
@@ -74,7 +74,7 @@ const FilterCheckbox = ({
                   width={20}
                   height={20}
                 />
-              ) : params[name].length >= 3 ? (
+              ) : params[name]?.length >= 3 ? (
                 <img
                   src="/icons/checkbox-icon-disable.svg"
                   width={20}

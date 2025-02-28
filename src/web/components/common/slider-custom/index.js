@@ -36,7 +36,7 @@ const SliderCustom = ({
         appendData();
         setAutoPlay(!autoPlay);
       }
-    }, 10000);
+    }, 6000);
 
     return () => {
       clearTimeout(timer);
