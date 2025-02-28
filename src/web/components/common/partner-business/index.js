@@ -21,7 +21,7 @@ const BusinessInfoItem = styled.div`
     cursor: pointer;
 
     ${device.down.md`
-      min-width: 57px;
+      min-width: 60px;
       padding: 0 8px;
       height: 18px;
     `}
