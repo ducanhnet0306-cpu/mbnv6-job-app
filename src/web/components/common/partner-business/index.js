@@ -45,6 +45,7 @@ export const PartnerCard = styled.div`
     display: flex;
     flex-direction: column;
     gap: 4px;
+    align-items: flex-start;
 
     .title {
       font-weight: 700;
@@ -73,7 +74,6 @@ export const PartnerCard = styled.div`
 `;
 
 const PartnerBadgeStyle = styled.span`
-  width: 72px;
   min-width: 72px;
   padding: 3px 16px;
   border-radius: 5.5px;
