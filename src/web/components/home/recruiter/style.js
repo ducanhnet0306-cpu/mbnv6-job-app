@@ -69,9 +69,11 @@ const RecruiterItemWrapper = styled.div`
   position: relative;
   padding: 12px 12px 8px 12px;
   width: 362px;
+  height: 122px;
 
   ${device.down.md`
     width: 100%;
+    min-width: 328px;
   `}
 
   ${device.up.md`

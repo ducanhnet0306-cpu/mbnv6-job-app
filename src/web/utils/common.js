@@ -712,18 +712,13 @@ export const getSeoParamForCandidate = p => {
   let object = {};
   const arrsParam = ['city_id', 'district_id', 'job_types'];
 
-  arrsParam.map(array => {
-    if (Array.isArray(p[array]) && p[array].length > 0) {
-      const fieldValue = p[array][0];
+  arrsParam.forEach(array => {
+    const value = p[array];
 
-      if (array === 'job_types') {
-        object.job_type = fieldValue;
-      } else {
-        object[array] = fieldValue;
-      }
-    } else {
-      object[array] = p[array];
-    }
+    const isArrayWithValues = Array.isArray(value) && value.length > 0;
+
+    const fieldValue = isArrayWithValues ? value[0] : value;
+    object[array === 'job_types' ? 'job_type' : array] = fieldValue;
   });
 
   return queryString.stringify(object);
@@ -753,7 +748,7 @@ export const convertArrayToStringFromObject = (object, fieldsArrayGet = []) => {
       fieldCurrent &&
       fieldsArrayGet.length > 0
     ) {
-      const sortedArrayString = object[ob].sort();
+      const sortedArrayString = object[ob].sort((a, b) => a - b);
 
       const fieldName =
         object[ob].length <= 1 ? fieldCurrent.one : fieldCurrent.any;

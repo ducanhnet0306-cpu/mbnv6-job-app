@@ -13,5 +13,9 @@ export const seoServices = {
   getJobSeekerSeo: () => {
     const url = '/seo/v1/seo/job-jobseeker';
     return getCache(url, () => publicApi(url));
+  },
+  getSeoCandidate: q => {
+    const url = `/v1/seo/job-candidate?${q}`;
+    return getCache(url, () => publicApi(url));
   }
 };

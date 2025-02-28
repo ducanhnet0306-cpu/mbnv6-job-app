@@ -92,7 +92,8 @@ const BusinessFilter = ({
 
   const onResetValues = () => {
     setParams(defaultValues);
-    if (!disabled) {
+    setValueInputCompanies('');
+    if (!disabled && params.keyword) {
       fetchData(defaultValues);
     }
   };

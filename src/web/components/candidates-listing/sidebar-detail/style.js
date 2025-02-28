@@ -8,7 +8,7 @@ import {
 import { device } from '@/styles/break-points';
 import { formatDate, readSalary } from '@/utils/common';
 import { Fragment, useEffect, useRef } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const DetailWrapper = styled.div`
   border-radius: 4px;
@@ -601,12 +601,19 @@ export const CallButton = styled.button`
 
 export const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
+  width: 80px;
+  height: 80px;
   display: flex;
   justify-content: center;
   align-items: center;
+  border-radius: 4px;
+  ${props =>
+    props?.isCandidateListing &&
+    css`
+      border-radius: 50%;
+      width: 140px;
+      height: 140px;
+    `}
 
   span {
     font-size: 28px;

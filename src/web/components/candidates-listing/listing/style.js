@@ -243,10 +243,6 @@ const CandidateNameWrapper = styled.div`
     overflow: hidden;
     white-space: nowrap;
 
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
     &::after {
       content: '';
       position: absolute;
@@ -257,7 +253,7 @@ const CandidateNameWrapper = styled.div`
 
   span.age {
     color: #000;
-
+    margin-left: 8px;
     font-size: 13px;
     font-weight: 400;
     line-height: 19.5px;
@@ -283,7 +279,7 @@ const FavoriteIconWrapper = styled.div`
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
   gap: 8px;
-  flex-direction: column;
+  flex-direction: ${props => (props.isListing ? 'row' : 'column')};
 
   ${device.down.lg`
     flex-direction: row;
@@ -463,13 +459,11 @@ const QuickViewWrapper = styled.div`
   transition: opacity 0.2s ease-in;
   position: absolute;
   right: 16px;
-  top: 45%;
   z-index: 2;
-
+  top: -14px;
   ${device.down.lg`
      display: none;
  `}
-
   > button {
     height: 34px;
     width: 133px;
@@ -481,7 +475,6 @@ const QuickViewWrapper = styled.div`
     align-items: center;
     gap: 8px;
     background-color: #fff;
-
     span {
       font-size: 15px;
       font-weight: 700;
@@ -495,8 +488,19 @@ const QuickViewWrapper = styled.div`
     }
   }
 `;
-export const UpdatedAndLocation = ({ updated, citiesConfig, locations }) => (
-  <LocationAndUpdatedWrapper>
+
+export const WrapperLocation = styled.div`
+  display: flex;
+  flex-direction: column;
+  position: relative;
+`;
+export const UpdatedAndLocation = ({
+  updated,
+  citiesConfig,
+  locations,
+  isListing = false
+}) => (
+  <LocationAndUpdatedWrapper isListing={isListing}>
     <Item>
       <span>Khu vực: </span>
       <span>
@@ -520,7 +524,8 @@ export const CandidateItem = ({
   selected,
   citiesConfig,
   isMobile,
-  isOpenDetail
+  isOpenDetail,
+  linkToPageDetail
 }) => {
   const getJobName = id => jobConfig.job_types?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
@@ -537,7 +542,7 @@ export const CandidateItem = ({
           {item.avatar ? (
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
-            <AvatarBackground bgColor={bgColor}>
+            <AvatarBackground bgColor={bgColor} isCandidateListing={true}>
               <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
@@ -546,7 +551,10 @@ export const CandidateItem = ({
         <Content>
           <div className="top">
             <CandidateNameWrapper>
-              <span className="full-name" onClick={() => openDetail(item)}>
+              <span
+                className="full-name"
+                onClick={() => linkToPageDetail(item)}
+              >
                 {item.full_name}
                 {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
               </span>
@@ -597,37 +605,39 @@ export const CandidateItem = ({
             </JobExperienceContent>
           </div>
 
-          <UpdatedAndLocation
-            updated={item.changed_at}
-            citiesConfig={citiesConfig}
-            locations={item.locations}
-            isMobile={isMobile}
-          />
-          {item?.skills && (
-            <SkillContent>
-              <div className="skills-content">
-                <span>{item.skills}</span>
-              </div>
-            </SkillContent>
-          )}
+          <WrapperLocation>
+            <UpdatedAndLocation
+              updated={item.changed_at}
+              citiesConfig={citiesConfig}
+              locations={item.locations}
+              isListing={true}
+            />
+            {item?.skills && (
+              <SkillContent>
+                <div className="skills-content">
+                  <span>{item.skills}</span>
+                </div>
+              </SkillContent>
+            )}
+            {!isOpenDetail && (
+              <QuickViewWrapper
+                className="quick-view"
+                onClick={() => openDetail(item)}
+              >
+                <button>
+                  <span>Xem nhanh</span>
+                  <img
+                    alt="quick view"
+                    src="/icons/quick-view.svg"
+                    width={20}
+                    height={20}
+                  />
+                </button>
+              </QuickViewWrapper>
+            )}
+          </WrapperLocation>
         </Content>
       </DesktopWrapper>
-      {!isOpenDetail && (
-        <QuickViewWrapper
-          className="quick-view"
-          onClick={() => openDetail(item)}
-        >
-          <button>
-            <span>Xem nhanh</span>
-            <img
-              alt="quick view"
-              src="/icons/quick-view.svg"
-              width={20}
-              height={20}
-            />
-          </button>
-        </QuickViewWrapper>
-      )}
     </CandidateCardWrapper>
   );
 };

@@ -173,6 +173,7 @@ const SidebarDetail = ({
                 <img className="avatar" src={detail.avatar} alt="avatar" />
               ) : (
                 <AvatarBackground
+                  isCandidateListing={true}
                   bgColor={getCoverBackgroundColor(detail.user_id)}
                 >
                   <span>{getCandidateCoverLetter(detail?.full_name)}</span>
