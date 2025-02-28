@@ -7,7 +7,6 @@ import {
   SliderContainer
 } from './style';
 import Slider from 'react-slick';
-import useWindowSize from '@/hooks/use-window-size';
 
 const SliderCustom = ({
   children,
@@ -15,8 +14,6 @@ const SliderCustom = ({
   appendData,
   sliderRef,
   data,
-  index,
-  setIndex,
   total,
   limit,
   rows,
@@ -24,8 +21,8 @@ const SliderCustom = ({
 }) => {
   const hasMore = data.length < total;
   const [currentPage, setCurrentPage] = useState(0);
+  const [index, setIndex] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
-  const { width } = useWindowSize();
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
@@ -47,32 +44,25 @@ const SliderCustom = ({
   }, [autoPlay]);
 
   const next = async () => {
-    if (!loading) {
-      const newPage = currentPage + 1;
-      if (newPage >= totalPages && hasMore) {
-        await appendData();
-        if (width <= 1225) {
-          setTimeout(() => {
-            sliderRef.current.slickGoTo(index + slidesToShow);
-          }, 0);
-        } else {
-          setTimeout(() => {
-            sliderRef.current.slickGoTo(index + slidesToShow);
-          }, 0);
-        }
+    const newPage = currentPage + 1;
+    const a = index + slidesToShow;
+    console.log('a', a);
+
+    if (newPage >= totalPages && hasMore) {
+      await appendData();
+      sliderRef.current.slickGoTo(index + slidesToShow);
+    } else {
+      // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
+      if (isLastPage) {
+        sliderRef.current.slickGoTo(0);
       } else {
-        // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
-        if (isLastPage) {
-          sliderRef.current.slickGoTo(0);
-        } else {
-          sliderRef.current.slickNext();
-        }
+        sliderRef.current.slickNext();
       }
     }
   };
 
   const previous = () => {
-    if (index !== 0) {
+    if (currentPage !== 0) {
       sliderRef.current.slickPrev();
     }
   };
@@ -108,10 +98,7 @@ const SliderCustom = ({
           slidesToShow: slidesToShow,
           slidesToScroll: slidesToShow,
           rows: 3,
-          slidesPerRow: 1,
-          dots: false,
-          autoplay: true,
-          autoplaySpeed: 10000
+          slidesPerRow: 1
         }
       }
     ]
@@ -124,7 +111,7 @@ const SliderCustom = ({
       </Slider>
 
       <PaginationWrapper>
-        <ArrowLeft onClick={previous} disabled={index === 0} />
+        <ArrowLeft onClick={previous} disabled={currentPage === 0} />
         <PageWrapper>
           <span>{currentPage + 1}</span>
           <span>/</span>
