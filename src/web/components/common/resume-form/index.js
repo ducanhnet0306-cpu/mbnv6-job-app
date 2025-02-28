@@ -110,48 +110,46 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
   };
 
   return (
-    <>
-      <FormContainer isListing={isListing}>
-        <FormTitle>
-          Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
-        </FormTitle>
+    <FormContainer isListing={isListing}>
+      <FormTitle>
+        Tạo hồ sơ ngay tiếp cận hơn <b>1000+ doanh nghiệp</b> chất lượng!
+      </FormTitle>
 
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          autoComplete="off"
-          id={FormFillJobseeker}
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        autoComplete="off"
+        id={FormFillJobseeker}
+      >
+        <InputContent isListing={isListing}>
+          {LIST_INPUT.map(item => {
+            return (
+              <InputRender
+                key={item.id}
+                item={item}
+                errors={errors}
+                setValue={setValue}
+                getValues={getValues}
+                clearErrors={clearErrors}
+                register={register}
+                control={control}
+                watch={watch}
+                setError={setError}
+                trigger={trigger}
+              />
+            );
+          })}
+        </InputContent>
+      </form>
+      <WrapperButton isListing={isListing} isOpenDetail={isOpenDetail}>
+        <Button
+          type="submit"
+          form={FormFillJobseeker}
+          variant={ButtonVariant.solidGreen}
         >
-          <InputContent isListing={isListing}>
-            {LIST_INPUT.map(item => {
-              return (
-                <InputRender
-                  key={item.id}
-                  item={item}
-                  errors={errors}
-                  setValue={setValue}
-                  getValues={getValues}
-                  clearErrors={clearErrors}
-                  register={register}
-                  control={control}
-                  watch={watch}
-                  setError={setError}
-                  trigger={trigger}
-                />
-              );
-            })}
-          </InputContent>
-        </form>
-        <WrapperButton isListing={isListing} isOpenDetail={isOpenDetail}>
-          <Button
-            type="submit"
-            form={FormFillJobseeker}
-            variant={ButtonVariant.solidGreen}
-          >
-            <span>Tạo hồ sơ miễn phí</span>
-          </Button>
-        </WrapperButton>
-      </FormContainer>
-    </>
+          <span>Tạo hồ sơ miễn phí</span>
+        </Button>
+      </WrapperButton>
+    </FormContainer>
   );
 };
 
