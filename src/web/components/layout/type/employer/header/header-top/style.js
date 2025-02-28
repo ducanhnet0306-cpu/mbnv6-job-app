@@ -25,9 +25,8 @@ export const HeaderTopWrapper = styled.div`
   ${props =>
     props.config.desktop.isListing &&
     css`
-      ${props => !props.isVisible && `transform: translateY(-100%);`}
-
       ${device.down.lg`
+        ${props => !props.isVisible && `transform: translateY(-100%);`}
         background-color: #ffffff;
         position: fixed;
         top: 0;
