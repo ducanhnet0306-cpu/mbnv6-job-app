@@ -460,7 +460,7 @@ const QuickViewWrapper = styled.div`
   position: absolute;
   right: 16px;
   z-index: 2;
-  top: -10px;
+  top: -14px;
   ${device.down.lg`
      display: none;
  `}
@@ -542,7 +542,7 @@ export const CandidateItem = ({
           {item.avatar ? (
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
-            <AvatarBackground bgColor={bgColor}>
+            <AvatarBackground bgColor={bgColor} isCandidateListing={true}>
               <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
           )}
