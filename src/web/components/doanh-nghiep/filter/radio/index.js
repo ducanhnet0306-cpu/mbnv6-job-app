@@ -29,7 +29,7 @@ const FilterRadioItem = styled.div`
   }
 `;
 
-const FilterRadio = ({ data, title, isActive, name, onChange }) => {
+const FilterRadio = ({ data = [], title, isActive, name, onChange }) => {
   const onClickRadio = (name, value) => {
     onChange(name, value);
   };
@@ -37,7 +37,7 @@ const FilterRadio = ({ data, title, isActive, name, onChange }) => {
   return (
     <FilterRadioWrapper>
       <Title>{title}</Title>
-      {data.length > 0 &&
+      {data?.length > 0 &&
         data.map(item => (
           <FilterRadioItemWrapper key={item.name}>
             <FilterRadioItem onClick={() => onClickRadio(name, item.id)}>
