@@ -30,7 +30,6 @@ const SliderCustom = ({
   const isLastPage = currentPage + 1 === totalPages;
   // Biến theo dõi trạng thái API đang chạy
   let isLoadingAPI = false;
-  let lastSlidePosition = 0;
 
   // Gọi api sau 6s nếu còn data để hiển thị
   useEffect(() => {
@@ -57,10 +56,8 @@ const SliderCustom = ({
         isLoadingAPI = true;
         // add thêm data
         await appendData();
-        // Lưu vị trí hiện tại trước khi chuyển slide
-        lastSlidePosition = index + slidesToShow;
         // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
-        sliderRef.current.slickGoTo(lastSlidePosition);
+        sliderRef.current.slickGoTo(index + slidesToShow);
       } catch (error) {
         console.error('Error loading more data:', error);
       } finally {
@@ -70,10 +67,8 @@ const SliderCustom = ({
     } else {
       // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
       if (isLastPage) {
-        lastSlidePosition = 0;
         sliderRef.current.slickGoTo(0);
       } else {
-        lastSlidePosition = currentPage + 1;
         sliderRef.current.slickNext();
       }
     }
@@ -105,10 +100,6 @@ const SliderCustom = ({
       // Lấy trang hiện tại
       const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
-    },
-    afterChange: current => {
-      // Cập nhật lại vị trí cuối cùng khi autoplay thay đổi slide
-      lastSlidePosition = current;
     },
     responsive: [
       {

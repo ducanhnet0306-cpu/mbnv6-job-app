@@ -676,19 +676,11 @@ export const scrollToTopSmoothly = (duration = 450) => {
   requestAnimationFrame(scroll);
 };
 
-// Get show info with date
-export const hideInfoWithDate = (day, month, year) => {
-  //Ngày hiện tại phải > ngày được truyền vào thì mới hiển hị thông tin
-  //Tháng trong javascript sẽ bắt đầu từ 0 nên khi check phải + thêm 1 để clear nghĩa của biến truyền vào
-  const now = new Date();
-  const currentDay = now.getDate();
-  const currentMonth = now.getMonth();
-  const currentYear = now.getFullYear();
-
-  return currentDay > day && currentMonth + 1 === month && currentYear === year;
-};
-// Hàm viết hoa chữ đầu chuẩn tên tiếng Việt
-export const capitalizeWords = name => {
+// Hàm viết hoa chữ đầu
+export const capitalizeWords = (
+  name,
+  excludedWords = ['TNHH', 'MTV', 'TMCP', 'TMDV', 'CPTM']
+) => {
   if (!name) return '';
 
   // Chuyển thành chữ thường và tách các từ
@@ -699,7 +691,22 @@ export const capitalizeWords = name => {
       // Lọc bỏ khoảng trắng thừa
       .filter(word => word.length > 0)
       // Viết hoa chữ cái đầu của mỗi từ
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .map(word => {
+        const originalWord = name
+          .split(' ')
+          .find(w => w.toLowerCase() === word);
+
+        // Kiểm tra nếu từ nằm trong danh sách loại trừ và đã viết hoa trong văn bản gốc
+        if (
+          excludedWords.includes(originalWord.toUpperCase()) ||
+          originalWord?.includes('&')
+        ) {
+          return originalWord.toUpperCase(); // Giữ nguyên từ đã viết hoa
+        }
+
+        // Viết hoa chữ cái đầu của mỗi từ
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      })
       // Nối lại thành chuỗi
       .join(' ')
   );
