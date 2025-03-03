@@ -56,7 +56,7 @@ const OrganizationDetail = ({
   const [listData, setListData] = useState(
     jobs?.items?.length > 0 ? jobs?.items : []
   );
-  const [newSiteUrl, setNewSiteUrl] = useState(data.site_url || '');
+  const [newSiteUrl, setNewSiteUrl] = useState(data?.site_url || '');
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -70,7 +70,7 @@ const OrganizationDetail = ({
 
   //-------------------------Effects-----------------------------
   useEffect(() => {
-    const trimUrl = data.site_url?.trim();
+    const trimUrl = data?.site_url?.trim();
 
     if (trimUrl) {
       if (!trimUrl.startsWith('https://') && !trimUrl.startsWith('http://')) {
@@ -141,7 +141,7 @@ const OrganizationDetail = ({
     <ContainerPage>
       <WrapperBreadcrumb>
         <Breadcrumb
-          data={BreadcrumbBusiness}
+          data={BreadcrumbBusiness(data?.tax_code || 0)}
           layoutStyle={Constant.layout.style.common}
         />
       </WrapperBreadcrumb>
