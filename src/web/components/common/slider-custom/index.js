@@ -31,14 +31,14 @@ const SliderCustom = ({
   // Biến theo dõi trạng thái API đang chạy
   let isLoadingAPI = false;
 
-  // Gọi api sau 1s nếu còn data để hiển thị
+  // Gọi api sau 0.5s nếu còn data để hiển thị
   useEffect(() => {
     const timer = setTimeout(() => {
       if (hasMore) {
         appendData();
         setAutoPlay(!autoPlay);
       }
-    }, 1000);
+    }, 500);
 
     return () => {
       clearTimeout(timer);
@@ -94,16 +94,10 @@ const SliderCustom = ({
     centerPadding: '0px',
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
-    // beforeChange: (current, next) => {
-    //   setIndex(next);
-    //   // Lấy trang hiện tại
-    //   const newPage = Math.ceil(next / slidesToShow);
-    //   setCurrentPage(newPage);
-    // },
-    afterChange: (current, next) => {
-      setIndex(current);
+    beforeChange: (current, next) => {
+      setIndex(next);
       // Lấy trang hiện tại
-      const newPage = Math.ceil(current / slidesToShow);
+      const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
     },
     responsive: [
