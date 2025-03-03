@@ -43,7 +43,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
   });
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [index, setIndex] = useState(0);
 
   const fetchData = async page => {
     const resp = await orgServices.getOrganizations({
@@ -57,7 +56,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     return [];
   };
 
-  const handleChangePage = async (isNextPage = false) => {
+  const handleChangePage = async () => {
     setLoading(true);
     const nextPage = page + 1;
     const newData = await fetchData(nextPage);
@@ -65,12 +64,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     if (newData.length > 0) {
       setOrganization([...organizations, ...newData]);
       setPage(nextPage);
-      if (isNextPage) {
-        const slideCount = isMobile ? slidesToShowMobile : slidesToShowPc;
-        setTimeout(() => {
-          sliderRef.current.slickGoTo(index + slideCount);
-        }, 0);
-      }
     }
     setLoading(false);
   };
@@ -101,7 +94,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 limit={currentLimit}
                 rows={isMobile ? 3 : 2}
                 loading={loading}
-                setIndex={setIndex}
               >
                 {organizations?.map(item => (
                   <RecruiterItem key={item.id} {...item} />

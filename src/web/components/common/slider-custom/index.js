@@ -17,51 +17,35 @@ const SliderCustom = ({
   total,
   limit,
   rows,
-  loading,
-  setIndex
+  loading
 }) => {
   const hasMore = data.length < total;
   const [currentPage, setCurrentPage] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
+  const [index, setIndex] = useState(0);
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
 
   const isLastPage = currentPage + 1 === totalPages;
-  // Biến theo dõi trạng thái API đang chạy
-  let isLoadingAPI = false;
-
-  // Gọi api sau 0.5s nếu còn data để hiển thị
+  // Gọi api sau 1s nếu còn data để hiển thị
   useEffect(() => {
     const timer = setTimeout(() => {
       if (hasMore) {
         appendData();
         setAutoPlay(!autoPlay);
       }
-    }, 500);
+    }, 1000);
 
     return () => {
       clearTimeout(timer);
     };
   }, [autoPlay]);
 
-  const next = () => {
-    // Nếu  API đang chạy, không làm gì cả
-    if (isLoadingAPI) return;
-
+  const next = async () => {
     if (hasMore) {
-      // Việc làm này tránh cho vỡ layout khi api chưa gọi xong nhưng đã slide
-      try {
-        // Đánh dấu API đang chạy
-        isLoadingAPI = true;
-        // add thêm data
-        appendData(true);
-      } catch (error) {
-        console.error('Error loading more data:', error);
-      } finally {
-        // Đảm bảo reset trạng thái API, dù có lỗi hay không
-        isLoadingAPI = false;
-      }
+      await appendData();
+      sliderRef.current.slickGoTo(index + slidesToShow);
     } else {
       // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
       if (isLastPage) {
