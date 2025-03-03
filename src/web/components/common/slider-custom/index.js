@@ -17,11 +17,11 @@ const SliderCustom = ({
   total,
   limit,
   rows,
-  loading
+  loading,
+  setIndex
 }) => {
   const hasMore = data.length < total;
   const [currentPage, setCurrentPage] = useState(0);
-  const [index, setIndex] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
   const slideCount = data.length;
 
@@ -31,14 +31,14 @@ const SliderCustom = ({
   // Biến theo dõi trạng thái API đang chạy
   let isLoadingAPI = false;
 
-  // Gọi api sau 6s nếu còn data để hiển thị
+  // Gọi api sau 1s nếu còn data để hiển thị
   useEffect(() => {
     const timer = setTimeout(() => {
       if (hasMore) {
         appendData();
         setAutoPlay(!autoPlay);
       }
-    }, 6000);
+    }, 1000);
 
     return () => {
       clearTimeout(timer);
@@ -56,7 +56,6 @@ const SliderCustom = ({
         isLoadingAPI = true;
         // add thêm data
         appendData(true);
-        // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
       } catch (error) {
         console.error('Error loading more data:', error);
       } finally {
@@ -95,10 +94,16 @@ const SliderCustom = ({
     centerPadding: '0px',
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
-    beforeChange: (current, next) => {
-      setIndex(next);
+    // beforeChange: (current, next) => {
+    //   setIndex(next);
+    //   // Lấy trang hiện tại
+    //   const newPage = Math.ceil(next / slidesToShow);
+    //   setCurrentPage(newPage);
+    // },
+    afterChange: (current, next) => {
+      setIndex(current);
       // Lấy trang hiện tại
-      const newPage = Math.ceil(next / slidesToShow);
+      const newPage = Math.ceil(current / slidesToShow);
       setCurrentPage(newPage);
     },
     responsive: [
