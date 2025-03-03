@@ -43,7 +43,8 @@ const SliderCustom = ({
   }, [autoPlay]);
 
   const next = async () => {
-    if (hasMore) {
+    const nextPage = currentPage + 1;
+    if (nextPage >= totalPages && hasMore) {
       await appendData();
       sliderRef.current.slickGoTo(index + slidesToShow);
     } else {
