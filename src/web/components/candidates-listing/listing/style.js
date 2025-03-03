@@ -612,13 +612,13 @@ export const CandidateItem = ({
               locations={item.locations}
               isListing={true}
             />
-            {item?.skills && (
-              <SkillContent>
-                <div className="skills-content">
-                  <span>{item.skills}</span>
-                </div>
-              </SkillContent>
-            )}
+            <SkillContent>
+              <div className="skills-content">
+                <span>
+                  {item?.skills ? item.skills : `Tôi muốn tìm việc ${jobsName}`}
+                </span>
+              </div>
+            </SkillContent>
             {!isOpenDetail && (
               <QuickViewWrapper
                 className="quick-view"
