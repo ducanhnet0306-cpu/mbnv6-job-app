@@ -49,20 +49,16 @@ const SliderCustom = ({
   const next = async () => {
     // Nếu  API đang chạy, không làm gì cả
     if (isLoadingAPI) return;
-    const newPage = currentPage + 1;
 
     if (hasMore) {
       // Việc làm này tránh cho vỡ layout khi api chưa gọi xong nhưng đã slide
       try {
         // Đánh dấu API đang chạy
         isLoadingAPI = true;
-
-        // Đợi cho appendData() hoàn thành
+        // add thêm data
         await appendData();
-
         // Lưu vị trí hiện tại trước khi chuyển slide
         lastSlidePosition = index + slidesToShow;
-
         // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
         sliderRef.current.slickGoTo(lastSlidePosition);
       } catch (error) {

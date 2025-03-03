@@ -70,7 +70,8 @@ const FilterInput = ({
   params,
   setParams,
   name,
-  fetchData
+  fetchData,
+  setValueCompanies
 }) => {
   const {
     state: {
@@ -145,6 +146,7 @@ const FilterInput = ({
       setSuggestions(getSuggestions(item));
       fetchData(newParams);
     }
+    setValueCompanies('');
     setShowSuggest(false);
   };
 
@@ -157,6 +159,7 @@ const FilterInput = ({
         fetchData({ ...params, keyword: '', page: 1 });
         setShowSuggest(false);
       }
+      setValueCompanies('');
     }
   };
 
