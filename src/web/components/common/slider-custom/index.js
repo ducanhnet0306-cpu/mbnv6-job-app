@@ -51,7 +51,7 @@ const SliderCustom = ({
     if (isLoadingAPI) return;
     const newPage = currentPage + 1;
 
-    if (newPage >= totalPages && hasMore) {
+    if (hasMore) {
       // Việc làm này tránh cho vỡ layout khi api chưa gọi xong nhưng đã slide
       try {
         // Đánh dấu API đang chạy
