@@ -45,7 +45,7 @@ const SliderCustom = ({
     };
   }, [autoPlay]);
 
-  const next = async () => {
+  const next = () => {
     // Nếu  API đang chạy, không làm gì cả
     if (isLoadingAPI) return;
 
@@ -55,9 +55,8 @@ const SliderCustom = ({
         // Đánh dấu API đang chạy
         isLoadingAPI = true;
         // add thêm data
-        await appendData();
+        appendData(true);
         // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
-        sliderRef.current.slickGoTo(index + slidesToShow);
       } catch (error) {
         console.error('Error loading more data:', error);
       } finally {
@@ -93,6 +92,7 @@ const SliderCustom = ({
     autoplay: true,
     autoplaySpeed: 10000,
     swipe: false,
+    centerPadding: '0px',
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {

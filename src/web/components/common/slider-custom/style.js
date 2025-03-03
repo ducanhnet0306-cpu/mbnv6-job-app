@@ -28,11 +28,7 @@ export const SliderContainer = styled.div`
     display: flex !important;
     flex-direction: column;
     gap: 16px;
-    padding-right: 24px;
-
-    ${device.down.md`
-      padding-right: 0px;
-    `}
+    box-sizing: border-box;
   }
 `;
 

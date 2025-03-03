@@ -56,7 +56,7 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     return [];
   };
 
-  const handleChangePage = async () => {
+  const handleChangePage = async (isNextPage = false) => {
     setLoading(true);
     const nextPage = page + 1;
     const newData = await fetchData(nextPage);
@@ -64,6 +64,9 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     if (newData.length > 0) {
       setOrganization([...organizations, ...newData]);
       setPage(nextPage);
+      if (isNextPage) {
+        sliderRef.current.slickNext();
+      }
     }
     setLoading(false);
   };
