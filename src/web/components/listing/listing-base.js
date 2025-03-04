@@ -166,7 +166,7 @@ const ListingBase = props => {
   }, [router]);
 
   useEffect(() => {
-    if (classifiedList.items.length === 0) {
+    if (classifiedList?.items?.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
         search_term: filters.q
@@ -258,7 +258,7 @@ const ListingBase = props => {
     dataLayer.push({ ...data, post_listing });
   };
 
-  const empty = classifiedList.items.length === 0;
+  const empty = classifiedList?.items?.length === 0;
 
   return (
     <>
