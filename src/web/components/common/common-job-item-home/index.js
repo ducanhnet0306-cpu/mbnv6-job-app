@@ -20,7 +20,7 @@ import { useEffect } from 'react';
 import { PartnerBadgeWrapper } from '../partner-business';
 
 const CommonJobItemHome = ({
-  item,
+  item = {},
   onTrackingGA,
   post_listing,
   trackingIds

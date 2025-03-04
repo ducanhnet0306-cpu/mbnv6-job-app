@@ -334,12 +334,7 @@ const JobInfo = styled.div`
   `}
 `;
 
-export const SpecialJobItem = ({
-  item = {},
-  onTrackingGA,
-  jobConfig,
-  trackingIds
-}) => {
+export const SpecialJobItem = ({ item = {}, onTrackingGA, trackingIds }) => {
   const { ref, inView } = useInView({
     threshold: 0,
     fallbackInView: true

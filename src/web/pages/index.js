@@ -40,7 +40,6 @@ const Home = props => {
     specialJobs,
     latestJobs,
     citiesConfig,
-    jobConfig,
     categoryConfig,
     seo,
     organizations,
@@ -49,9 +48,6 @@ const Home = props => {
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
-
-  const [showBanner, setShowBanner] = useState(false);
-  // hideBanner = true sẽ ẩn và ngược lại
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -78,14 +74,6 @@ const Home = props => {
       sessionStorage.removeItem(Constant.storageKey.logoutMessage);
     }
   }
-
-  useEffect(() => {
-    const time = setTimeout(() => {
-      setShowBanner(true);
-    }, 2000);
-
-    return () => clearTimeout(time);
-  }, []);
 
   return (
     <>
@@ -115,7 +103,6 @@ const Home = props => {
         title="Việc làm nổi bật"
         items={specialJobs?.items || []}
         categoryConfig={categoryConfig}
-        jobConfig={jobConfig}
         trackingIds={trackingIds}
         total={specialJobs?.total}
       />
@@ -212,7 +199,7 @@ Home.getInitialProps = async () => {
     offset: 0,
     limit: 18
   });
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
+
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
 
   const popularSearches = getPopularSearches();
@@ -231,7 +218,6 @@ Home.getInitialProps = async () => {
     banners,
     specialJobs,
     latestJobs,
-    jobConfig,
     seo,
     organizations,
     latestEnterprises
@@ -241,7 +227,6 @@ Home.getInitialProps = async () => {
     bannerTask,
     specialJobTask,
     latestJobTask,
-    jobConfigTask,
     seoTask,
     organizationsTask,
     latestEnterpriseTask
@@ -256,7 +241,6 @@ Home.getInitialProps = async () => {
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities,
     categoryConfig: commonConfig.categories,
-    jobConfig,
     quickJobs,
     banners,
     specialJobs,

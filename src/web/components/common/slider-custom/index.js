@@ -7,18 +7,24 @@ import {
   SliderContainer
 } from './style';
 import Slider from 'react-slick';
+import { useAppContext } from '@/context';
 
 const SliderCustom = ({
   children,
   slidesToShow,
   appendData,
   sliderRef,
-  data,
+  data = [],
   total,
   limit,
-  rows,
-  loading
+  rows
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const hasMore = data.length < total;
   const [currentPage, setCurrentPage] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
@@ -44,9 +50,14 @@ const SliderCustom = ({
 
   const next = async () => {
     const nextPage = currentPage + 1;
-    if (hasMore) {
+    if (nextPage > totalPages && hasMore) {
       await appendData();
-      sliderRef.current.slickGoTo(index + slidesToShow);
+      if (isMobile) {
+        sliderRef.current.slickNext();
+      } else {
+        const nextIndex = +index + +slidesToShow;
+        sliderRef.current.slickGoTo(nextIndex);
+      }
     } else {
       // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
       if (isLastPage) {
@@ -66,7 +77,7 @@ const SliderCustom = ({
   const slideSettings = {
     dots: false,
     infinite: true,
-    speed: 500,
+    speed: 1000,
     initialSlide: 0,
     slidesToShow: slidesToShow,
     slidesToScroll: slidesToShow,
@@ -76,17 +87,13 @@ const SliderCustom = ({
     autoplay: true,
     autoplaySpeed: 10000,
     swipe: false,
-    centerPadding: '0px',
+    waitForAnimate: true,
     arrows: false,
-    cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
       setIndex(next);
       // Lấy trang hiện tại
       const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
-    },
-    afterChange: (current, next) => {
-      sliderRef.current.slickGoTo(current + slidesToShow);
     },
     responsive: [
       {
@@ -117,7 +124,7 @@ const SliderCustom = ({
           <span>{Math.ceil(total / limit)}</span>
           <span>Trang</span>
         </PageWrapper>
-        <ArrowRight onClick={!loading ? next : () => {}} />
+        <ArrowRight onClick={next} />
       </PaginationWrapper>
     </SliderContainer>
   );
