@@ -8,7 +8,7 @@ import { InputSelect } from '@/components/common/form';
 import { InputItem } from '@/components/common/recruit';
 import { InputRender } from '@/components/common/recruit/input-render';
 
-const fieldRenderBox = ['job_types', 'job_contract_type', 'changed_at'];
+const fieldRenderBox = ['job_types', 'contract_type', 'changed_at'];
 const fieldRenderItem = [
   'education',
   'experience',

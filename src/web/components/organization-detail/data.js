@@ -1,4 +1,4 @@
-export const BreadcrumbBusiness = [
+export const BreadcrumbBusiness = id => [
   {
     url: '/',
     name: 'Trang chủ'
@@ -6,5 +6,9 @@ export const BreadcrumbBusiness = [
   {
     url: '/doanh-nghiep',
     name: 'Danh sách công ty'
+  },
+  {
+    url: `/doanh-nghiep/${id}`,
+    name: 'Chi tiết công ty'
   }
 ];

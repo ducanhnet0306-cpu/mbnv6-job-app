@@ -135,7 +135,7 @@ export const CandidatesSubFilter = ({
           const options = jobFilterConfig[itemActive.dataSources.name] || [];
           const optionsGroupBy = {};
 
-          jobConfig.job_type_groups.forEach(item => {
+          jobConfig?.job_type_groups?.forEach(item => {
             optionsGroupBy[+item.id] = options.filter(
               o => o.code === item.code
             );
