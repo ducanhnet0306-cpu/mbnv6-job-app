@@ -20,15 +20,8 @@ const fieldRenderJobTypes = ['job_types'];
 const fieldRenderExperience = ['experience'];
 
 const CandidatesFilter = props => {
-  const {
-    setParams,
-    jobFilterConfig,
-    params,
-    citiesConfig,
-    filterConfig,
-
-    jobConfig
-  } = props;
+  const { setParams, jobFilterConfig, params, citiesConfig, filterConfig } =
+    props;
 
   const {
     handleSubmit,
@@ -74,9 +67,9 @@ const CandidatesFilter = props => {
   //** Functions */
   const getLocationValue = () => {
     if (params && Object.keys(params).length > 0) {
-      const { city_id = 0, district_id = [] } = params;
-      if (district_id.length > 0) {
-        const v = district_id.map(v => citiesConfig[v]?.name || '');
+      const { city_id = 0, districts = [] } = params;
+      if (districts.length > 0) {
+        const v = districts.map(v => citiesConfig[v]?.name || '');
         return v.join(', ');
       }
 
@@ -130,7 +123,7 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        count={params?.district_id?.length || (params?.district_id > 0 ? 1 : 0)}
+        count={params?.districts?.length || 0}
       />
     );
   });
@@ -146,7 +139,7 @@ const CandidatesFilter = props => {
 
     if (jobTypeValue) {
       jobTypeName = jobTypeValue?.map(
-        i => jobConfig[ele.name].find(e => e.id == i)?.name
+        i => jobFilterConfig[ele.name].find(e => e.id == i)?.name
       );
     }
 
@@ -220,22 +213,13 @@ const CandidatesFilter = props => {
     delete newParams.job_types_group;
 
     Object.entries(newParams).forEach(([key, value]) => {
-      const find = jobFilterConfig[key]?.find(ele => ele.id == value);
+      const find = jobFilterConfig[key]?.find(
+        ele =>
+          ele.id ==
+          (Array.isArray(value) && value.length > 0 ? value[0] : value)
+      );
 
-      if (
-        Array.isArray(value) &&
-        value.length > 0 &&
-        key != 'district_id' &&
-        key != 'sort_types'
-      ) {
-        count++;
-      } else {
-        if (find && key == 'job_types') {
-          count++;
-        }
-      }
-
-      if (find && key != 'job_types') {
+      if (find) {
         count++;
       }
     });
@@ -243,6 +227,9 @@ const CandidatesFilter = props => {
     return count;
   };
 
+  useEffect(() => {
+    console.log('params >>', params);
+  }, [params]);
   return (
     <>
       <CandidatesFilterContainer>
@@ -281,7 +268,7 @@ const CandidatesFilter = props => {
           control={control}
           reset={reset}
           clearErrors={clearErrors}
-          jobConfig={jobConfig}
+          jobConfig={jobFilterConfig}
           isAll={isAll}
           setIsAll={setIsAll}
         />
@@ -318,7 +305,7 @@ const CandidatesFilter = props => {
           isMain={true}
           titleAll={optionAll}
           typeInput={typeInput}
-          jobConfig={jobConfig}
+          jobConfig={jobFilterConfig}
           control={control}
           reset={reset}
           isAll={isAll}

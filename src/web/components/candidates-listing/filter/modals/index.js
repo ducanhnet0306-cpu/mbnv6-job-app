@@ -12,7 +12,7 @@ const defaultValue = {
   gender: 0,
   is_ready: 0,
   is_satisfied: 0,
-  job_contract_type: 0,
+  contract_type: 0,
   job_types: [],
   job_types_group: []
 };
