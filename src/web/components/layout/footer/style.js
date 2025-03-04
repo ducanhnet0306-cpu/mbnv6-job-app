@@ -22,7 +22,7 @@ const FooterContentWrapper = styled.div`
   flex-direction: column;
   gap: 24px;
   padding: 32px 0 48px 0;
-
+  user-select: text;
   ul {
     list-style: none;
   }
