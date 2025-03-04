@@ -14,7 +14,7 @@ import React from 'react';
 
 const breadcrumb = [
   { url: '/', name: 'Trang chủ' },
-  { url: '', name: 'Danh sách công ty' }
+  { url: '/doanh-nghiep', name: 'Danh sách công ty' }
 ];
 
 const BusinessListing = ({ banners, jobConfig = {}, citiesConfig = {} }) => {

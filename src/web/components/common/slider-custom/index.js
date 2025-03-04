@@ -21,55 +21,32 @@ const SliderCustom = ({
 }) => {
   const hasMore = data.length < total;
   const [currentPage, setCurrentPage] = useState(0);
-  const [index, setIndex] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
+  const [index, setIndex] = useState(0);
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
 
   const isLastPage = currentPage + 1 === totalPages;
-
-  // Gọi api sau 7s nếu còn data để hiển thị
+  // Gọi api sau 1s nếu còn data để hiển thị
   useEffect(() => {
     const timer = setTimeout(() => {
       if (hasMore) {
         appendData();
         setAutoPlay(!autoPlay);
       }
-    }, 6000);
+    }, 1000);
 
     return () => {
       clearTimeout(timer);
     };
   }, [autoPlay]);
 
-  // Biến theo dõi trạng thái API đang chạy
-  let isLoadingAPI = false;
   const next = async () => {
-    // Nếu  API đang chạy, không làm gì cả
-    if (isLoadingAPI) return;
-    const newPage = currentPage + 1;
-
-    if (newPage >= totalPages && hasMore) {
-      // Việc làm này tránh cho vỡ layout khi api chưa gọi xong nhưng đã slide
-      try {
-        // Đánh dấu API đang chạy
-        isLoadingAPI = true;
-
-        // Đợi cho appendData() hoàn thành
-        await appendData();
-
-        // Đợi thêm một khoảng thời gian nhỏ để đảm bảo state đã được cập nhật
-        await new Promise(resolve => setTimeout(resolve, 300));
-
-        // Chỉ gọi slickNext sau khi hoàn toàn chắc chắn API đã xong
-        sliderRef.current.slickGoTo(index + slidesToShow);
-      } catch (error) {
-        console.error('Error loading more data:', error);
-      } finally {
-        // Đảm bảo reset trạng thái API, dù có lỗi hay không
-        isLoadingAPI = false;
-      }
+    const nextPage = currentPage + 1;
+    if (hasMore) {
+      await appendData();
+      sliderRef.current.slickGoTo(index + slidesToShow);
     } else {
       // Khi slide đến trang cuối cùng sẽ slide lại trang đầu tiên
       if (isLastPage) {
@@ -99,6 +76,7 @@ const SliderCustom = ({
     autoplay: true,
     autoplaySpeed: 10000,
     swipe: false,
+    centerPadding: '0px',
     arrows: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
@@ -106,6 +84,9 @@ const SliderCustom = ({
       // Lấy trang hiện tại
       const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
+    },
+    afterChange: (current, next) => {
+      sliderRef.current.slickGoTo(current + slidesToShow);
     },
     responsive: [
       {
