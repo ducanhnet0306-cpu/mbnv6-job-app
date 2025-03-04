@@ -31,7 +31,7 @@ export const FilterLeft = styled.div`
 
 export const FilterRight = styled.div`
   width: 100%;
-  max-width: 542px;
+  max-width: 846px;
 
   .slick-arrow {
     width: 32px !important;
