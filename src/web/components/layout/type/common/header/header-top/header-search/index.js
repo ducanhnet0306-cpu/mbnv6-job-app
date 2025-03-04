@@ -91,13 +91,15 @@ const HeaderSearch = ({ config, filterValues }) => {
       router.push(item.url);
     } else {
       let filters = convertObjectToObjectByID(filterValues?.filters);
-      const resp = await filterServices.getFilterCandidatesValues({
+
+      const resp = await filterServices.getFilterValues({
         ...filters,
         q: valueInput
       });
+
       if (resp.success) {
         const result = resp.data;
-        let url = Resources.pages.listing;
+        let url = result?.url || Resources.pages.listing;
         if (result.filters?.q) {
           url += '?' + `q=${result.filters.q.value}`;
         }
