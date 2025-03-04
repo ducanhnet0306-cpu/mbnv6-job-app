@@ -227,9 +227,6 @@ const CandidatesFilter = props => {
     return count;
   };
 
-  useEffect(() => {
-    console.log('params >>', params);
-  }, [params]);
   return (
     <>
       <CandidatesFilterContainer>

@@ -710,15 +710,21 @@ export const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
 
 export const getSeoParamForCandidate = p => {
   let object = {};
-  const arrsParam = ['city_id', 'district_id', 'job_types'];
+  const arrsParam = ['city_id', 'districts', 'job_types'];
+  const fieldNameMap = {
+    city_id: 'city_id',
+    districts: 'district_id',
+    job_types: 'job_type'
+  };
 
   arrsParam.forEach(array => {
     const value = p[array];
-
     const isArrayWithValues = Array.isArray(value) && value.length > 0;
+    const fieldValue = isArrayWithValues ? value[0] : +value;
 
-    const fieldValue = isArrayWithValues ? value[0] : value;
-    object[array === 'job_types' ? 'job_type' : array] = fieldValue;
+    if (!isNaN(fieldValue)) {
+      object[fieldNameMap[array]] = fieldValue;
+    }
   });
 
   return queryString.stringify(object);
@@ -727,37 +733,78 @@ export const getSeoParamForCandidate = p => {
 /**
  *
  * @param {*} object
- * @param {*} fieldsArrayGet
- * @returns
- * newObject: converted to string
+ * @param {*} fieldsKeep field không cần convert sang string - mặc định: sort_types
+ * @returns newObject: converted to string
  */
-export const convertArrayToStringFromObject = (object, fieldsArrayGet = []) => {
+export const convertArrayToStringFromObject = (
+  object,
+  fieldsKeep = ['sort_types']
+) => {
   if (Object.keys(object) <= 0) {
     return null;
   }
+  let objectTemp = { ...object };
 
-  let objectTemp = object;
+  Object.entries(object).map(([key, value]) => {
+    const isFieldsKeep = fieldsKeep.includes(key);
+    if (!isFieldsKeep) {
+      if (Array.isArray(object[key])) {
+        const sortedArrayString =
+          value.length <= 0 ? '' : value.sort((a, b) => a - b).toString();
 
-  Object.keys(object).map(ob => {
-    const fieldCurrent = fieldsArrayGet.find(word => word.default == ob);
-
-    if (fieldCurrent) {
-      if (Array.isArray(object[ob]) && object[ob]?.length > 0) {
-        const sortedArrayString = object[ob].sort((a, b) => a - b);
         objectTemp = {
           ...objectTemp,
-          [fieldCurrent.any]: sortedArrayString.toString(),
-          [fieldCurrent.one]: sortedArrayString[0]
+          [key]: sortedArrayString
         };
       } else {
         objectTemp = {
           ...objectTemp,
-          [fieldCurrent.one]: object[ob],
-          [fieldCurrent.any]: []
+          [key]: value
         };
       }
     }
   });
 
-  return { newObject: objectTemp };
+  return objectTemp;
+};
+/**
+ *
+ * @param {*} objects
+ * @param {*} filedsArray field cần convert sang mảng
+ * @returns object với mảng
+ */
+export const convertObjectToObjectorArrayByID = (
+  objects,
+  filedsArray = ['job_types', 'districts']
+) => {
+  if (Object.keys(objects)?.length <= 0) {
+    return {};
+  }
+
+  let objectTemp = objects;
+  Object.entries(objects).map(([key, value]) => {
+    let filed = {};
+    if (value?.ids) {
+      const ids = value.ids.split(',').map(Number);
+      filed = ids.sort((a, b) => a - b);
+    } else {
+      // field mảng có một phần tử
+      if (filedsArray.includes(key)) {
+        filed = [+value.id];
+      } else {
+        if (Object.hasOwn(value, 'max')) {
+          filed = { max: value.max, min: value.min };
+        } else {
+          filed = value.id;
+        }
+      }
+    }
+
+    objectTemp = {
+      ...objectTemp,
+      [key]: filed
+    };
+  });
+
+  return objectTemp;
 };

@@ -7,7 +7,6 @@ import {
   filterServices,
   getApiResp,
   invoiceServices,
-  jobServices,
   jobseekerServices,
   recruiterServices,
   userServices
@@ -29,8 +28,7 @@ import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import {
   convertArrayToStringFromObject,
-  convertObjectToObjectByID,
-  getHash,
+  convertObjectToObjectorArrayByID,
   scrollToTopSmoothly
 } from '@/utils/common';
 
@@ -42,11 +40,6 @@ import { defaultValueCandidate } from './data';
 const defaultQuantity = 5;
 
 let isUnmounted = false;
-
-const fieldCheckGetValues = [
-  { one: 'job_type', any: 'job_types', default: 'job_types' },
-  { one: 'district_id', any: 'districts', default: 'district_id' }
-];
 
 const CandidatesListing = props => {
   const router = useRouter();
@@ -78,16 +71,14 @@ const CandidatesListing = props => {
 
   const paramsInit = {
     ...defaultValueCandidate,
-    ...convertObjectToObjectByID(filterValues?.filters),
+    ...convertObjectToObjectorArrayByID(filterValues?.filters),
     sort_types: query?.sort_types
       ? jobTypesQuery()
       : defaultValueCandidate.sort_types
   };
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
-  const [params, setParams] = useState({
-    ...paramsInit
-  });
+  const [params, setParams] = useState(paramsInit);
   //---------//
   const [jobSeekers, setJobSeekers] = useState(
     jobSeekerList || { items: [], total: 0, similars: [] }
@@ -102,10 +93,6 @@ const CandidatesListing = props => {
   // displayServices là danh sách service có khuyến mãi.
   const [displayServices, setDisplayServices] = useState([]);
   const [quantity, setQuantity] = useState(1);
-
-  // Location hash for paging.
-  const hashPath = getHash(router.asPath);
-  const hashPage = Math.max(1, parseInt(hashPath.page || 1));
 
   const [seoData, setSeoData] = useState(seo || null);
   const [currentFilterValues, setCurrentFilterValues] = useState(
@@ -172,29 +159,10 @@ const CandidatesListing = props => {
   }, [authorized]);
 
   useEffect(() => {
-    if (authorized) {
-      getJobServices();
-    }
-  }, [authorized]);
-
-  useEffect(() => {
     if (isMobile) {
       setSelectedUserId(null);
     }
   }, [isMobile]);
-
-  const getJobServices = async () => {
-    const resp = await jobServices.getJobServices();
-    if (resp.success) {
-      // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
-      // cần điều chỉnh chỗ này.
-      const minService = resp.data[0];
-      if (minService) {
-        setQuantity(minService.quantity_from);
-      }
-      setDisplayServices(resp.data.filter(s => s.discount > 0));
-    }
-  };
 
   const onViewMore = async () => {
     const offset = currentPage * Constant.pagination.limit;
@@ -277,10 +245,7 @@ const CandidatesListing = props => {
 
     setParams(getParams);
 
-    const { newObject } = convertArrayToStringFromObject(
-      getParams,
-      fieldCheckGetValues
-    );
+    const newObject = convertArrayToStringFromObject(getParams);
 
     delete newObject.sort_types;
 
@@ -381,6 +346,7 @@ const CandidatesListing = props => {
   const linkToPageDetail = item => {
     window.open(Resources.pages.candidatesDetail(item.user_id));
   };
+
   return (
     <>
       <Meta {...seoData} />
@@ -401,7 +367,7 @@ const CandidatesListing = props => {
 
           <CandidatesFilter
             jobFilterConfig={jobFilterConfig}
-            jobConfig={jobConfig}
+            // jobConfig={jobConfig}
             setParams={filter}
             params={params}
             citiesConfig={citiesConfig}

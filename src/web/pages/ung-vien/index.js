@@ -10,6 +10,7 @@ import {
   seoServices
 } from '@/services';
 import {
+  convertArrayToStringFromObject,
   convertObjectToObjectByID,
   getSeoParamForCandidate
 } from '@/utils/common';
@@ -101,12 +102,16 @@ PageListing.getInitialProps = async ({ res, query }) => {
 
     const objFilter = convertObjectToObjectByID(filters);
 
+    const newObject = convertArrayToStringFromObject({
+      ...defaultValueCandidate,
+      ...objFilter
+    });
+
     const pageNo = Math.max(1, parseInt(query.page || 1));
     const offset = Constant.pagination.limit * (pageNo - 1);
 
     const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
-      ...defaultValueCandidate,
-      ...objFilter,
+      ...newObject,
       offset,
       limit: Constant.pagination.limit,
       sort_types: sort_types || defaultValueCandidate.sort_types
