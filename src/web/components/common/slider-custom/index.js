@@ -44,7 +44,7 @@ const SliderCustom = ({
 
   const next = async () => {
     const nextPage = currentPage + 1;
-    if (nextPage >= totalPages && hasMore) {
+    if (hasMore) {
       await appendData();
       sliderRef.current.slickGoTo(index + slidesToShow);
     } else {
@@ -84,6 +84,9 @@ const SliderCustom = ({
       // Lấy trang hiện tại
       const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
+    },
+    afterChange: (current, next) => {
+      sliderRef.current.slickGoTo(current + slidesToShow);
     },
     responsive: [
       {
