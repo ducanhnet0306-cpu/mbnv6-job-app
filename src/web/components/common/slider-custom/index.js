@@ -29,6 +29,7 @@ const SliderCustom = ({
   const [currentPage, setCurrentPage] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
   const [index, setIndex] = useState(0);
+  const [autoSpeed, setAutoSpeed] = useState(0);
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
@@ -50,6 +51,7 @@ const SliderCustom = ({
 
   const next = async () => {
     const nextPage = currentPage + 1;
+    setAutoSpeed(0);
     if (nextPage > totalPages && hasMore) {
       await appendData();
       if (isMobile) {
@@ -69,6 +71,7 @@ const SliderCustom = ({
   };
 
   const previous = () => {
+    setAutoSpeed(0);
     if (currentPage !== 0) {
       sliderRef.current.slickPrev();
     }
@@ -77,7 +80,7 @@ const SliderCustom = ({
   const slideSettings = {
     dots: false,
     infinite: true,
-    speed: 1000,
+    speed: autoSpeed,
     initialSlide: 0,
     slidesToShow: slidesToShow,
     slidesToScroll: slidesToShow,
@@ -94,6 +97,9 @@ const SliderCustom = ({
       // Lấy trang hiện tại
       const newPage = Math.ceil(next / slidesToShow);
       setCurrentPage(newPage);
+    },
+    afterChange: () => {
+      setAutoSpeed(1000);
     },
     responsive: [
       {
