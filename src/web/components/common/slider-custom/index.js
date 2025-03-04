@@ -14,7 +14,7 @@ const SliderCustom = ({
   slidesToShow,
   appendData,
   sliderRef,
-  data,
+  data = [],
   total,
   limit,
   rows
@@ -77,7 +77,7 @@ const SliderCustom = ({
   const slideSettings = {
     dots: false,
     infinite: true,
-    speed: 150,
+    speed: 1000,
     initialSlide: 0,
     slidesToShow: slidesToShow,
     slidesToScroll: slidesToShow,
@@ -89,7 +89,6 @@ const SliderCustom = ({
     swipe: false,
     waitForAnimate: true,
     arrows: false,
-    cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
     beforeChange: (current, next) => {
       setIndex(next);
       // Lấy trang hiện tại
