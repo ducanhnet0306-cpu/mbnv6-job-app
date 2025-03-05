@@ -44,7 +44,7 @@ const AccountContentMain = styled.div`
 const limit = 6;
 
 const Jobseeker = props => {
-  const { categoryConfig, citiesConfig, menuConfig, config } = props;
+  const { categoryConfig, citiesConfig = {}, menuConfig = {}, config } = props;
   const {
     state: {
       user: { authorized, self, jobseeker, authType, loadJobseekerError },

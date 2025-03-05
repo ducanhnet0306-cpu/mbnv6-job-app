@@ -5,7 +5,6 @@ import { Constant } from 'resources';
 import {
   bannerServices,
   classifiedServices,
-  commonServices,
   filterServices,
   getApiResp,
   getCommonConfig,
@@ -20,7 +19,7 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
