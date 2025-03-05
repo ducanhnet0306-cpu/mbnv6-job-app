@@ -741,8 +741,7 @@ export const convertArrayToStringFromObject = (
     const isFieldsKeep = fieldsKeep.includes(key);
     if (!isFieldsKeep) {
       if (Array.isArray(object[key])) {
-        const sortedArrayString =
-          value.length <= 0 ? '' : value.sort((a, b) => a - b).toString();
+        const sortedArrayString = value.length <= 0 ? '' : value.toString();
 
         objectTemp = {
           ...objectTemp,
