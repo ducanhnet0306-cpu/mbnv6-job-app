@@ -255,7 +255,7 @@ export const SidebarDetail = ({
               })}
               target="_blank"
             >
-              {detail.organization?.name}
+              {detail.organization?.name?.toUpperCase()}
             </Link>
           </span>
         )}

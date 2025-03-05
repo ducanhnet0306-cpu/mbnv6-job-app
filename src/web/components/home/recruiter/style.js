@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import { capitalizeWords, numberWithDots } from '@/utils/common';
+import { numberWithDots } from '@/utils/common';
 import Link from 'next/link';
 import { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
@@ -221,7 +221,7 @@ export const RecruiterItem = (item = {}) => {
 
         <RecruiterNameWrapper>
           <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
-          <RecruiterName>{capitalizeWords(item.name)}</RecruiterName>
+          <RecruiterName>{item.name.toUpperCase()}</RecruiterName>
           <span className="field">{item.industries}</span>
         </RecruiterNameWrapper>
       </RecruiterItemName>

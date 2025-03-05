@@ -137,6 +137,8 @@ const OrganizationDetail = ({
     );
   };
 
+  console.log('data: ', data);
+
   return (
     <ContainerPage>
       <WrapperBreadcrumb>
@@ -172,7 +174,7 @@ const OrganizationDetail = ({
                 />
               </WrapperLogo>
               <div className="title-content">
-                <h1 className="top-right">{data.name.toLowerCase()}</h1>
+                <h1 className="top-right">{data.name?.toUpperCase()}</h1>
               </div>
             </div>
           </WrapperTopLogo>

@@ -97,7 +97,9 @@ const OrganizationJobItem = ({
               </JobTitle>
               <CompanyInfo isPartner={item?.is_partner}>
                 {item?.is_partner && <PartnerBadge isSmallSize={true} />}
-                <span className="company-name">{item.company_name}</span>
+                <span className="company-name">
+                  {item.company_name?.toUpperCase()}
+                </span>
               </CompanyInfo>
             </JobTitleWrapper>
             <Content className="pc-only">

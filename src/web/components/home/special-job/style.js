@@ -371,7 +371,9 @@ export const SpecialJobItem = ({ item = {}, onTrackingGA, trackingIds }) => {
               </Link>
             </JobTitle>
             <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
-              <span className="company-name">{item.org?.name}</span>
+              <span className="company-name">
+                {item.org?.name?.toUpperCase()}
+              </span>
             </PartnerBadgeWrapper>
           </JobInfo>
         </JobInfoWrapper>

@@ -79,10 +79,10 @@ const ListingBase = props => {
     quicklink,
     specials,
     seo,
-    filterConfig,
-    categoryConfig,
-    citiesConfig,
-    jobConfig
+    filterConfig = {},
+    categoryConfig = {},
+    citiesConfig = {},
+    jobConfig = {}
   } = props;
 
   const { query, asPath } = router;
@@ -317,9 +317,6 @@ const ListingBase = props => {
               categoryConfig={categoryConfig}
               citiesConfig={citiesConfig}
               trackingIds={trackingIds}
-              setClassifiedList={setClassifiedList}
-              setSpecialList={setSpecialList}
-              filters={filters}
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}

@@ -71,23 +71,23 @@ export const IconJobTitle = styled.img`
 `;
 
 export const ViewAllWrapper = styled.div`
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 2px;
-
-  ${device.down.md`
-    margin-top: 16px;
-  `}
+  justify-content: center;
+  margin: 0 auto 24px;
+  padding: 8px 16px;
+  gap: 8px;
+  border: 1px solid #084ab9;
+  border-radius: 8px;
+  width: fit-content;
+  height: fit-content;
+  cursor: pointer;
 `;
 
 export const IconViewAll = styled.img`
   width: 24px;
   height: 24px;
-
-  ${device.down.md`
-    width: 16px;
-    height: 16px;
-  `}
 `;
 
 export const LatestJobSubTitle = styled.div`
@@ -105,7 +105,8 @@ export const LatestJobSubTitle = styled.div`
 export const LatestJobList = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(328px, 1fr));
-  gap: 24px;
+  row-gap: 16px;
+  column-gap: 24px;
   padding: 0 24px 0 24px;
 
   ${device.down.lg`
@@ -116,17 +117,17 @@ export const LatestJobList = styled.div`
 
 export const ViewMore = styled.div`
   a {
-    font-size: 18px;
     font-weight: 700;
-    line-height: 27px;
+    font-size: 15px;
+    line-height: 22.5px;
     color: #084ab9;
-    cursor: pointer;
+  }
 
-    ${device.down.lg`
-    font-size: 14px;
-    line-height: 21px;
-    font-weight: 400;
-  `}
+  a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    z-index: 2;
   }
 `;
 

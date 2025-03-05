@@ -99,7 +99,9 @@ const CommonJobItemHome = ({
 
           <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
             {item.company_name && (
-              <JobHomeCompanyName>{item.company_name}</JobHomeCompanyName>
+              <JobHomeCompanyName>
+                {item.company_name?.toUpperCase()}
+              </JobHomeCompanyName>
             )}
           </PartnerBadgeWrapper>
         </JobCardInfo>

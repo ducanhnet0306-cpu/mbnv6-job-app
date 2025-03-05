@@ -47,7 +47,7 @@ const getBgColor = index => {
   }
 };
 
-const ListingTag = ({ items }) => {
+const ListingTag = ({ items = [] }) => {
   const breakNameListingCat = name => {
     let nameArr = name.split(' ');
     if (nameArr.length > 3) {

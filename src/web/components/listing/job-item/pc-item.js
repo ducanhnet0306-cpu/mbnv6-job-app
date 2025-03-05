@@ -251,7 +251,6 @@ const Title = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
-
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -334,14 +333,18 @@ export const JobItemPC = ({
                 </JobItemTitle>
               )}
 
-              <PartnerBadgeWrapper
-                hidePartnerBadge={hidePartnerBadge}
-                isVerifiedPartner={item?.is_partner}
-              >
-                {item.company_name && (
-                  <span className="company-name">{item.company_name}</span>
-                )}
-              </PartnerBadgeWrapper>
+              {item?.is_partner && (
+                <PartnerBadgeWrapper
+                  hidePartnerBadge={hidePartnerBadge}
+                  isVerifiedPartner={item?.is_partner}
+                >
+                  {item.company_name && (
+                    <span className="company-name">
+                      {item.company_name?.toUpperCase()}
+                    </span>
+                  )}
+                </PartnerBadgeWrapper>
+              )}
             </Title>
 
             {!showDetail && (

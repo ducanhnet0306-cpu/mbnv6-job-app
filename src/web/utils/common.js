@@ -677,10 +677,7 @@ export const scrollToTopSmoothly = (duration = 450) => {
 };
 
 // Hàm viết hoa chữ đầu
-export const capitalizeWords = (
-  name,
-  excludedWords = ['TNHH', 'MTV', 'TMCP', 'TMDV', 'CPTM']
-) => {
+export const capitalizeWords = name => {
   if (!name) return '';
 
   // Chuyển thành chữ thường và tách các từ
@@ -692,18 +689,6 @@ export const capitalizeWords = (
       .filter(word => word.length > 0)
       // Viết hoa chữ cái đầu của mỗi từ
       .map(word => {
-        const originalWord = name
-          .split(' ')
-          .find(w => w.toLowerCase() === word);
-
-        // Kiểm tra nếu từ nằm trong danh sách loại trừ và đã viết hoa trong văn bản gốc
-        if (
-          excludedWords.includes(originalWord.toUpperCase()) ||
-          originalWord?.includes('&')
-        ) {
-          return originalWord.toUpperCase(); // Giữ nguyên từ đã viết hoa
-        }
-
         // Viết hoa chữ cái đầu của mỗi từ
         return word.charAt(0).toUpperCase() + word.slice(1);
       })

@@ -33,7 +33,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
           <img src={data.logo || defaultLogo} alt="" />
         </OrganizationLogo>
         <OrganizationName>
-          <span className="name">{data.name}</span>
+          <span className="name">{data.name?.toUpperCase()}</span>
           <span
             className="link"
             onClick={() =>
