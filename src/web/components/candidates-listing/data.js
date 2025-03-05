@@ -97,12 +97,9 @@ export const sortData = [
 ];
 
 export const defaultValueCandidate = {
-  changed_at: 0,
   education: 0,
   experience: 0,
   gender: 0,
-  is_ready: 0,
-  is_satisfied: 0,
   job_contract_type: 0,
   job_types: 0,
   city_id: 0,
