@@ -735,29 +735,16 @@ export const convertArrayToStringFromObject = (
   if (Object.keys(object) <= 0) {
     return null;
   }
-  let objectTemp = { ...object };
-
-  Object.entries(object).map(([key, value]) => {
-    const isFieldsKeep = fieldsKeep.includes(key);
-    if (!isFieldsKeep) {
-      if (Array.isArray(object[key])) {
-        const sortedArrayString = value.length <= 0 ? '' : value.toString();
-
-        objectTemp = {
-          ...objectTemp,
-          [key]: sortedArrayString
-        };
-      } else {
-        objectTemp = {
-          ...objectTemp,
-          [key]: value
-        };
-      }
+  return Object.entries(object).reduce((result, [key, value]) => {
+    if (fieldsKeep.includes(key) || !Array.isArray(value)) {
+      result[key] = value;
+    } else {
+      result[key] = value.length ? value.toString() : '';
     }
-  });
-
-  return objectTemp;
+    return result;
+  }, {});
 };
+
 /**
  *
  * @param {*} object object had value is array
