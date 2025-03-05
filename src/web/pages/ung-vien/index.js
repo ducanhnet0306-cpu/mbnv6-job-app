@@ -9,11 +9,7 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import {
-  convertArrayToStringFromObject,
-  convertObjectToObjectByID,
-  getSeoParamForCandidate
-} from '@/utils/common';
+import { getSeoParamForCandidate } from '@/utils/common';
 import React from 'react';
 
 const PageListing = props => {
@@ -93,20 +89,13 @@ PageListing.getInitialProps = async ({ res, query }) => {
   let listingConfig = {};
 
   if (Object.keys(filterValues).length > 0) {
-    let filters = filterValues.filters;
-
-    const objFilter = convertObjectToObjectByID(filters);
-
-    const newObject = convertArrayToStringFromObject({
-      ...defaultValueCandidate,
-      ...objFilter
-    });
+    const params = filterValues.filters;
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
     const offset = Constant.pagination.limit * (pageNo - 1);
 
     const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
-      ...newObject,
+      ...params,
       offset,
       limit: Constant.pagination.limit,
       sort_types: sort_types || defaultValueCandidate.sort_types
@@ -114,7 +103,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
 
     const seoTask = getApiResp(
       seoServices.getSeoCandidate,
-      getSeoParamForCandidate(objFilter)
+      getSeoParamForCandidate(params)
     );
 
     const [seo, jobSeekerList] = await Promise.all([seoTask, jobSeekersTask]);

@@ -761,42 +761,27 @@ export const convertArrayToStringFromObject = (
 };
 /**
  *
- * @param {*} objects
- * @param {*} filedsArray field cần convert sang mảng
- * @returns object với mảng
+ * @param {*} object object had value is array
+ * @param {*} fieldsKeep
+ * @returns
  */
-export const convertObjectToObjectorArrayByID = (
-  objects,
-  filedsArray = ['job_types', 'districts']
+export const convertArrayOneElementToNumber = (
+  object = {},
+  fieldsKeep = ['job_types', 'districts']
 ) => {
-  if (Object.keys(objects)?.length <= 0) {
-    return {};
+  if (Object.keys(object) <= 0) {
+    return null;
   }
-
-  let objectTemp = objects;
-  Object.entries(objects).map(([key, value]) => {
-    let filed = {};
-    if (value?.ids) {
-      const ids = value.ids.split(',').map(Number);
-      filed = ids.sort((a, b) => a - b);
-    } else {
-      // field mảng có một phần tử
-      if (filedsArray.includes(key)) {
-        filed = [+value.id];
-      } else {
-        if (Object.hasOwn(value, 'max')) {
-          filed = { max: value.max, min: value.min };
-        } else {
-          filed = value.id;
-        }
+  let obTemp = { ...object };
+  Object.entries(object).map(([key, value]) => {
+    if (!fieldsKeep.includes(key)) {
+      if (Array.isArray(value) && value.length == 1) {
+        obTemp = {
+          ...obTemp,
+          [key]: value[0]
+        };
       }
     }
-
-    objectTemp = {
-      ...objectTemp,
-      [key]: filed
-    };
   });
-
-  return objectTemp;
+  return obTemp;
 };

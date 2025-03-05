@@ -27,8 +27,8 @@ import {
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
 import {
+  convertArrayOneElementToNumber,
   convertArrayToStringFromObject,
-  convertObjectToObjectorArrayByID,
   scrollToTopSmoothly
 } from '@/utils/common';
 
@@ -70,7 +70,7 @@ const CandidatesListing = props => {
 
   const paramsInit = {
     ...defaultValueCandidate,
-    ...convertObjectToObjectorArrayByID(filterValues?.filters),
+    ...convertArrayOneElementToNumber(filterValues?.filters),
     sort_types: query?.sort_types
       ? jobTypesQuery()
       : defaultValueCandidate.sort_types
