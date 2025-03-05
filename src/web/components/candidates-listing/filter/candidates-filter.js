@@ -265,7 +265,6 @@ const CandidatesFilter = props => {
           control={control}
           reset={reset}
           clearErrors={clearErrors}
-          jobConfig={jobFilterConfig}
           isAll={isAll}
           setIsAll={setIsAll}
         />
@@ -292,7 +291,6 @@ const CandidatesFilter = props => {
         <CandidatesSubFilter
           active={activeSubModal}
           setActive={setActiveSubModal}
-          jobFilterConfig={jobFilterConfig}
           setValue={setValue}
           getValues={getValues}
           itemActive={currentItem}
@@ -302,7 +300,7 @@ const CandidatesFilter = props => {
           isMain={true}
           titleAll={optionAll}
           typeInput={typeInput}
-          jobConfig={jobFilterConfig}
+          jobFilterConfig={jobFilterConfig}
           control={control}
           reset={reset}
           isAll={isAll}

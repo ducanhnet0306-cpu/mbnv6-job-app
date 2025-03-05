@@ -54,7 +54,6 @@ const CandidatesListing = props => {
   } = useAppContext();
 
   const {
-    jobFilterConfig,
     citiesConfig,
     filterConfig,
     jobConfig,
@@ -364,7 +363,7 @@ const CandidatesListing = props => {
           </ContentSEO>
 
           <CandidatesFilter
-            jobFilterConfig={jobFilterConfig}
+            jobFilterConfig={jobConfig}
             setParams={filter}
             params={params}
             citiesConfig={citiesConfig}
@@ -379,8 +378,7 @@ const CandidatesListing = props => {
                 items={jobSeekers?.items}
                 total={jobSeekers?.total}
                 citiesConfig={citiesConfig}
-                jobFilterConfig={jobFilterConfig}
-                jobConfig={jobConfig}
+                jobFilterConfig={jobConfig}
                 onViewMore={onViewMore}
                 authorized={authorized}
                 onBuyView={onBuyView}

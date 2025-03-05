@@ -24,7 +24,6 @@ const CandidateListing = ({
   total,
   citiesConfig,
   jobFilterConfig,
-  jobConfig,
   onBuyView,
   totalView,
   openPaidInvoiceSuccess,
@@ -147,7 +146,7 @@ const CandidateListing = ({
           {!isMobile && isOpenDetail && (
             <SidebarDetail
               citiesConfig={citiesConfig}
-              jobConfig={jobConfig}
+              jobConfig={jobFilterConfig}
               authorized={authorized}
               totalView={totalView}
               user_id={selectedUserId}

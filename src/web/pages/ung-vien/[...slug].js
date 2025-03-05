@@ -54,29 +54,24 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
   const commonConfigTask = getCommonConfig();
   const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
   const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
-  const jobFilterConfigTask = getApiResp(
-    commonServices.getCandidateFilter,
-    null
-  );
+
   const { slug, page, sort_types, ...queryParams } = query;
 
   const pathCurrent = slug.join('/');
 
   let path = `${Resources.pages.candidates}/${pathCurrent}`;
 
-  const [jobFilterConfig, filterConfig, jobConfig, commonConfig] =
-    await Promise.all([
-      jobFilterConfigTask,
-      filterConfigTask,
-      jobConfigTask,
-      commonConfigTask
-    ]);
+  const [filterConfig, jobConfig, commonConfig] = await Promise.all([
+    filterConfigTask,
+    jobConfigTask,
+    commonConfigTask
+  ]);
 
   const commonData = {
     menuConfig: commonConfig.config,
-    jobFilterConfig: jobFilterConfig || {},
+
     filterConfig: filterConfig,
-    jobConfig: jobConfig,
+    jobConfig: jobConfig || {},
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities
   };

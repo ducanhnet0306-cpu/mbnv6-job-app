@@ -19,10 +19,10 @@ export const candidatesFilter = [
     id: 2,
     label: 'Loại hình công việc',
     input_type: 'option_api',
-    name: 'contract_type',
+    name: 'job_contract_type',
     dataSources: {
       from: Constant.dataSources.job_config,
-      name: 'contract_type'
+      name: 'job_contract_type'
     },
     is_pin: true,
     isShowFooter: false
@@ -103,7 +103,7 @@ export const defaultValueCandidate = {
   gender: 0,
   is_ready: 0,
   is_satisfied: 0,
-  contract_type: 0,
+  job_contract_type: 0,
   job_types: 0,
   city_id: 0,
   districts: [],
