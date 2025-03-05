@@ -123,7 +123,7 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        count={params?.districts?.length || 0}
+        count={params?.districts?.length}
       />
     );
   });
@@ -152,7 +152,7 @@ const CandidatesFilter = props => {
           value={jobTypeName.join(', ')}
           defaultValue="Ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
-          count={params?.job_types?.length || (params?.job_types > 0 ? 1 : 0)}
+          count={params?.job_types?.length}
         />
       );
     }

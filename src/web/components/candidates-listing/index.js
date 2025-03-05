@@ -90,8 +90,6 @@ const CandidatesListing = props => {
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [currentPage, setCurrentPage] = useState(+query.page || 1);
-  // displayServices là danh sách service có khuyến mãi.
-  const [displayServices, setDisplayServices] = useState([]);
   const [quantity, setQuantity] = useState(1);
 
   const [seoData, setSeoData] = useState(seo || null);
@@ -367,7 +365,6 @@ const CandidatesListing = props => {
 
           <CandidatesFilter
             jobFilterConfig={jobFilterConfig}
-            // jobConfig={jobConfig}
             setParams={filter}
             params={params}
             citiesConfig={citiesConfig}
