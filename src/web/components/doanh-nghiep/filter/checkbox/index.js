@@ -73,15 +73,22 @@ const FilterCheckbox = ({
                   src="/icons/checkbox-icon-active.svg"
                   width={20}
                   height={20}
+                  alt=""
                 />
               ) : params[name]?.length >= 3 ? (
                 <img
                   src="/icons/checkbox-icon-disable.svg"
                   width={20}
                   height={20}
+                  alt=""
                 />
               ) : (
-                <img src="/icons/checkbox-icon.svg" width={20} height={20} />
+                <img
+                  src="/icons/checkbox-icon.svg"
+                  width={20}
+                  height={20}
+                  alt=""
+                />
               )}
               <span>{item.name}</span>
             </FilterCheckboxItem>
@@ -96,12 +103,18 @@ const FilterCheckbox = ({
                 src="/icons/16/chevron-down-blue.svg"
                 width={16}
                 height={16}
+                alt=""
               />
               <span>Hiển thị tất cả</span>
             </ExpendWrapper>
           ) : (
             <ExpendWrapper>
-              <img src="/icons/16/chevron-up-blue.svg" width={16} height={16} />
+              <img
+                src="/icons/16/chevron-up-blue.svg"
+                width={16}
+                height={16}
+                alt=""
+              />
               <span>Thu gọn</span>
             </ExpendWrapper>
           )}
