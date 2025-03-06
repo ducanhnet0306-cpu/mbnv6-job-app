@@ -7,7 +7,6 @@ import {
   filterServices,
   getApiResp,
   invoiceServices,
-  jobseekerServices,
   recruiterServices,
   userServices
 } from '@/services';
@@ -160,39 +159,6 @@ const CandidatesListing = props => {
       setSelectedUserId(null);
     }
   }, [isMobile]);
-
-  const onViewMore = async () => {
-    const offset = currentPage * Constant.pagination.limit;
-    const newPage = currentPage + 1;
-    setCurrentPage(newPage);
-
-    const data = {
-      ...params,
-      offset: offset,
-      limit: Constant.pagination.limit,
-      page: newPage
-    };
-
-    const resp = await getApiResp(jobseekerServices.getJobSeekers, data);
-
-    if (isUnmounted) return;
-
-    if (resp?.items) {
-      setJobSeekers({
-        total: resp.total,
-        items: [...jobSeekers.items, ...resp.items]
-      });
-
-      router.push(
-        {
-          pathname: Resources.pages.candidates,
-          hash: queryString.stringify(data)
-        },
-        null,
-        { shallow: true }
-      );
-    }
-  };
 
   const getTotalView = async () => {
     const resp = await recruiterServices.getAvailableQuantity();
@@ -376,10 +342,8 @@ const CandidatesListing = props => {
             <ListingMain>
               <CandidateListing
                 items={jobSeekers?.items}
-                total={jobSeekers?.total}
                 citiesConfig={citiesConfig}
                 jobFilterConfig={jobConfig}
-                onViewMore={onViewMore}
                 authorized={authorized}
                 onBuyView={onBuyView}
                 totalView={totalView}

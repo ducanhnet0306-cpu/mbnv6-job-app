@@ -21,7 +21,6 @@ const CREATE_JOBSEEKER_FORM = 'form-create-jobseeker';
 const CandidateListing = ({
   authorized,
   items = [],
-  total,
   citiesConfig,
   jobFilterConfig,
   onBuyView,
