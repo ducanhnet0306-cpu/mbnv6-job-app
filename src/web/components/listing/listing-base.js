@@ -94,7 +94,7 @@ const ListingBase = props => {
   const [classifiedList, setClassifiedList] = useState(
     props.classified || { total: 0, items: [] }
   );
-  const [specialList, setSpecialList] = useState(specials || []);
+  const [specialList, setSpecialList] = useState(specials || {});
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
@@ -157,6 +157,7 @@ const ListingBase = props => {
     if (!router.isReady) return;
 
     setClassifiedList(props.classified);
+    setSpecialList(props.specials);
 
     const page = Math.max(1, parseInt(query.page || 1));
     if (page != currentPage) {
@@ -304,10 +305,10 @@ const ListingBase = props => {
             {empty && <ClassifiedNote status="empty" />}
 
             <ListingPosting
-              classifieds={classifiedList.items}
-              similars={classifiedList.similars}
+              classifieds={classifiedList?.items}
+              similars={classifiedList?.similars}
               total={classifiedList?.total}
-              specials={specialList.items}
+              specials={specialList?.items}
               activePage={currentPage}
               onPageChange={onPageChange}
               jobConfig={jobConfig}
