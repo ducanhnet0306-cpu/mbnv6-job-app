@@ -1,16 +1,9 @@
-import CandidatesListing from '@/components/candidates-listing';
 import { Constant, Resources } from '@/resources';
-import {
-  commonServices,
-  filterServices,
-  getApiResp,
-  getCommonConfig
-} from '@/services';
 import { redirect } from 'next/dist/server/api-utils';
 import React from 'react';
 
 const Candidates = props => {
-  return <CandidatesListing {...props} />;
+  return <></>;
 };
 
 Candidates.config = {
@@ -53,30 +46,6 @@ Candidates.getInitialProps = async ({ res, query }) => {
 
     return { notFound: true };
   }
-
-  const jobFilterConfigTask = getApiResp(
-    commonServices.getCandidateFilter,
-    null
-  );
-  const commonConfigTask = getCommonConfig();
-  const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
-
-  const [jobFilterConfig, commonConfig, filterConfig, jobConfig] =
-    await Promise.all([
-      jobFilterConfigTask,
-      commonConfigTask,
-      filterConfigTask,
-      jobConfigTask
-    ]);
-  return {
-    menuConfig: commonConfig.config,
-    jobFilterConfig: jobFilterConfig || {},
-    citiesConfig: commonConfig.cities,
-    filterConfig: filterConfig,
-    jobConfig: jobConfig,
-    footer: commonConfig.footer
-  };
 };
 
 export default Candidates;

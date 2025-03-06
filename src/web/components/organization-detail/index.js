@@ -31,7 +31,7 @@ import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { Button, ButtonVariant } from '../common/form';
 import { PartnerDescriptionCard, Breadcrumb } from '../common';
-import { BreadcrumbBusiness } from './data';
+import { BreadcrumbBusiness, CoverList } from './data';
 import Image from 'next/image';
 
 const limit = 10;
@@ -56,7 +56,7 @@ const OrganizationDetail = ({
   const [listData, setListData] = useState(
     jobs?.items?.length > 0 ? jobs?.items : []
   );
-  const [newSiteUrl, setNewSiteUrl] = useState(data.site_url || '');
+  const [newSiteUrl, setNewSiteUrl] = useState(data?.site_url || '');
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -70,7 +70,7 @@ const OrganizationDetail = ({
 
   //-------------------------Effects-----------------------------
   useEffect(() => {
-    const trimUrl = data.site_url?.trim();
+    const trimUrl = data?.site_url?.trim();
 
     if (trimUrl) {
       if (!trimUrl.startsWith('https://') && !trimUrl.startsWith('http://')) {
@@ -81,14 +81,14 @@ const OrganizationDetail = ({
     }
   }, []);
 
-  // const getRandomCover = coverList => {
-  //   const randomIndex = Math.floor(Math.random() * coverList.length);
-  //   return coverList[randomIndex];
-  // };
+  const getRandomCover = coverList => {
+    const randomIndex = Math.floor(Math.random() * coverList.length);
+    return coverList[randomIndex];
+  };
 
-  // const coverBusiness = useMemo(() => {
-  //   return getRandomCover(CoverList);
-  // }, [CoverList]);
+  const coverBusiness = useMemo(() => {
+    return getRandomCover(CoverList);
+  }, [CoverList]);
 
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
@@ -141,14 +141,14 @@ const OrganizationDetail = ({
     <ContainerPage>
       <WrapperBreadcrumb>
         <Breadcrumb
-          data={BreadcrumbBusiness}
+          data={BreadcrumbBusiness(data?.tax_code || 0)}
           layoutStyle={Constant.layout.style.common}
         />
       </WrapperBreadcrumb>
       <OrganizationDetailWrapper>
         <OrganizationDetailCover>
           <Image
-            src={'/images/business-cover/bg.png'}
+            src={coverBusiness}
             width={1136}
             height={315}
             className="bg"
@@ -172,7 +172,7 @@ const OrganizationDetail = ({
                 />
               </WrapperLogo>
               <div className="title-content">
-                <h1 className="top-right">{data.name.toLowerCase()}</h1>
+                <h1 className="top-right">{data.name?.toUpperCase()}</h1>
               </div>
             </div>
           </WrapperTopLogo>

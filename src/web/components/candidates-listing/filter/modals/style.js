@@ -83,6 +83,16 @@ export const ModalFilter = props => {
     }
 
     if (fieldRenderItem.includes(ele.name)) {
+      let jobFilterSrc = jobFilterConfig;
+
+      if (ele.name === 'gender') {
+        const allGender = [{ id: 200, name: 'Tất cả' }];
+        jobFilterSrc = {
+          ...jobFilterSrc,
+          gender: [...allGender, ...jobFilterSrc?.gender]
+        };
+      }
+
       return (
         <Fragment key={ele.id}>
           <InputItem
@@ -90,7 +100,7 @@ export const ModalFilter = props => {
             setValue={setValue}
             register={register}
             getValues={getValues}
-            jobConfig={jobFilterConfig}
+            jobConfig={jobFilterSrc}
             control={control}
           />
         </Fragment>

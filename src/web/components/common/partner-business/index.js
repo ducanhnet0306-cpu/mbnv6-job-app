@@ -7,8 +7,6 @@ const BusinessInfoItem = styled.div`
   gap: 8px;
   align-items: center;
   .partner-badge {
-    display: flex;
-    align-items: center;
     min-width: 72px;
     height: 24px;
     padding: 3px 16px;
@@ -18,6 +16,7 @@ const BusinessInfoItem = styled.div`
     font-weight: 700;
     line-height: 18px;
     border-radius: 5.5px;
+    text-align: center;
     cursor: pointer;
 
     ${device.down.md`

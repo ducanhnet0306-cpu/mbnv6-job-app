@@ -677,6 +677,7 @@ export const WrapperLogo = styled.div`
 export const CompanyInfo = styled.div`
   display: flex;
   flex-direction: row;
+  align-items: center;
   gap: 8px;
 
   ${device.down.md`

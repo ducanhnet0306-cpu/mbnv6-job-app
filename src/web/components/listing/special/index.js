@@ -60,7 +60,6 @@ const SpecialJob = ({
                       onTrackingGA={onTrackingGA}
                       onClick={onClick}
                       isActive={item.id === activeItem?.id && isSpecial}
-                      categoryConfig={categoryConfig}
                     />
                   ) : (
                     <SpecialJobItemPC

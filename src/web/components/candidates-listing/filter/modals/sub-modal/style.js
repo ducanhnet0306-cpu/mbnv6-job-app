@@ -150,7 +150,7 @@ export const ModalCities = props => {
     setValueDistrict('');
     setValue('city_id', item.id);
     setCityActive(item.id);
-    setValue('district_id', []);
+    setValue('districts', []);
     setActive(false);
   };
 
@@ -195,7 +195,7 @@ export const ModalDistricts = props => {
     reset
   } = props;
 
-  let formValue = useWatch({ name: 'district_id', control }) || [];
+  let formValue = useWatch({ name: 'districts', control }) || [];
 
   const [listing, setListing] = useState(districts);
   const [isShowAll, setIsShowAll] = useState(true);
@@ -285,7 +285,7 @@ export const ModalDistricts = props => {
       setValueDistrict('');
     }
 
-    setValue('district_id', districtIds);
+    setValue('districts', districtIds);
     setActive(false);
   };
 

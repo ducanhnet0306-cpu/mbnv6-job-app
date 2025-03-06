@@ -16,7 +16,7 @@ const SearchDetail = props => {
   const {
     setValueInput,
     historyListSearch,
-    keyListSearch,
+    keyListSearch = [],
     popularSearch = [],
     setCheck,
     isHaveInput,

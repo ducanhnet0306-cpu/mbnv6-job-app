@@ -28,11 +28,8 @@ export const SliderContainer = styled.div`
     display: flex !important;
     flex-direction: column;
     gap: 16px;
-    padding-right: 24px;
-
-    ${device.down.md`
-      padding-right: 0px;
-    `}
+    box-sizing: border-box;
+    padding: 0 12px;
   }
 `;
 
@@ -69,6 +66,7 @@ export const PaginationWrapper = styled.div`
   align-items: center;
   justify-content: center;
   gap: 12px;
+  padding-bottom: 24px;
 `;
 
 export const PageWrapper = styled.div`

@@ -57,7 +57,7 @@ const ButtonWatchMore = styled.button`
   }
 `;
 
-export const QuickLinkBlock = ({ item }) => {
+export const QuickLinkBlock = ({ item = {} }) => {
   const [wrap, setWrap] = useState(true);
   const max = wrap ? 6 : 100;
   return (

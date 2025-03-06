@@ -55,16 +55,24 @@ export const MainContent = styled.div`
   ${device.down.lg`
     margin: 0;
     max-width: 100vw;
-    
   `}
 
-  ${props =>
-    props.config.desktop.isListing &&
-    props.config.mobile.header.main &&
-    `${device.down.lg`
-         padding-top: 57px;
-      `}
-    `}
+
+   ${props => {
+    if (props.config.desktop.isListing && props.config.mobile.header.main) {
+      return `${device.down.lg`
+               padding-top: 57px;
+             `}
+         ${
+           props?.authorized &&
+           device.up.lg`
+              width: calc(100% - 236px - 4px);
+              `
+         }
+    `;
+    }
+    return ``;
+  }}
 `;
 
 export const LoadingWrapper = styled.div`

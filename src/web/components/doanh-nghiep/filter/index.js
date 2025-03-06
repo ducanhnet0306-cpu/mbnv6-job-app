@@ -225,6 +225,7 @@ const BusinessFilter = ({
         cities={cities}
         showDevice="pc-only"
         fetchData={fetchData}
+        setValueCompanies={setValueInputCompanies}
       />
 
       <LineHR className="pc-only" />
@@ -267,6 +268,7 @@ const BusinessFilter = ({
                 cities={cities}
                 showDevice="mobile-only"
                 fetchData={fetchData}
+                setValueCompanies={setValueInputCompanies}
               />
             </BusinessFilterMobileWrapper>
           }

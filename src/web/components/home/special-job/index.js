@@ -22,7 +22,6 @@ const SpecialJob = ({
   total = 0,
   title,
   categoryConfig = {},
-  jobConfig = {},
   trackingIds = []
 }) => {
   const {
@@ -95,7 +94,6 @@ const SpecialJob = ({
                       key={getKey(item)}
                       item={item}
                       onTrackingGA={onTrackingGA}
-                      jobConfig={jobConfig}
                       trackingIds={trackingIds}
                     />
                   ))}
