@@ -175,6 +175,27 @@ export const CountRecordStyle = styled.div`
   justify-content: center;
 `;
 
+export const WrapperSlideFilter = styled.div`
+  width: 100%;
+  max-width: 846px;
+
+  .slick-arrow {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .slick-track {
+    display: flex !important;
+    margin: 0 !important;
+  }
+
+  ${device.down.lg`
+    .slick-arrow {
+      display: none !important;
+    }
+  `}
+`;
+
 export const FilterMain = props => {
   const { handleClick, count } = props;
 
