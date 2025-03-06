@@ -86,12 +86,12 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
 
   let listingConfig = {};
 
-  if (!filterValues.filters) {
+  if (!filterValues.candidate_filters) {
     return { ...commonData, notfound: true };
   }
 
   if (Object.keys(filterValues).length > 0) {
-    const params = filterValues.filters;
+    const params = filterValues.candidate_filters;
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
     const offset = Constant.pagination.limit * (pageNo - 1);
