@@ -6,7 +6,8 @@ import {
   FilterRight,
   FilterSub,
   FilterWrapper,
-  SelectedFilter
+  SelectedFilter,
+  WrapperSlideFilter
 } from './style';
 import { Container } from '@/components/common';
 import { Constant } from '@/resources';
@@ -40,8 +41,8 @@ const settings = {
   dots: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 2,
-  slidesToScroll: 2,
+  slidesToShow: 4,
+  slidesToScroll: 5,
   variableWidth: true,
   arrows: true,
   swipe: true,
@@ -210,9 +211,9 @@ const Filter = props => {
               {filterItems}
             </FilterLeft>
 
-            <FilterRight>
+            <WrapperSlideFilter>
               <Slider {...settings}>{selectedFilters}</Slider>
-            </FilterRight>
+            </WrapperSlideFilter>
           </FilterWrapper>
         </Container>
       </FilterContainer>

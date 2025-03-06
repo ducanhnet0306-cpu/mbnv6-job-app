@@ -284,22 +284,23 @@ export const LoadingWrapper = styled.div`
   `}
 `;
 
-export const ViewAll = styled.div`
+export const ViewAll = styled.a`
   display: flex;
   gap: 4px;
   align-items: center;
+  margin: 6px auto 24px;
   cursor: pointer;
+  border: 1px solid #084ab9;
+  padding: 8px 8px 8px 16px;
+  border-radius: 8px;
+  width: fit-content;
+  height: 40px;
 
   span {
-    font-size: 18px;
     font-weight: 700;
-    line-height: 27px;
+    font-size: 15px;
+    line-height: 150%;
     color: #084ab9;
-
-    ${device.down.md`
-      font-size: 14px;
-      line-height: 21px;
-    `}
   }
 
   img {

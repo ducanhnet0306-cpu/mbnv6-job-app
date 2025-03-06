@@ -30,7 +30,6 @@ import {
   convertArrayToStringFromObject,
   scrollToTopSmoothly
 } from '@/utils/common';
-
 import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
 import ListingPagination from '../listing/pagination';
