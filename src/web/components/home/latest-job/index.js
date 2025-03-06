@@ -68,7 +68,7 @@ const LatestJob = ({
     // Sort listing by id: 3001
     if (typeItem === TypeLatestItem.business) {
       href = `${href}?job_sort=${Constant.sort_type_business}`;
-      title = `Xem thêm ${total} tin Doanh nghiệp`;
+      title = `Xem thêm ${total} tin doanh nghiệp`;
     }
 
     return (
