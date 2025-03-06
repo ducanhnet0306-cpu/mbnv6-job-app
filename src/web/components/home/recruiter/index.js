@@ -49,10 +49,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
             <RecrutierListWrapper>
               <RecruiterTitle>
                 <h2 className="title">{title}</h2>
-                <ViewAll onClick={() => router.push('/doanh-nghiep')}>
-                  <span>Xem tất cả</span>
-                  <img src="/icons/quick-view-blue.svg" alt="" />
-                </ViewAll>
               </RecruiterTitle>
 
               {!isMobile && <Divider />}
@@ -69,6 +65,11 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                   <RecruiterItem key={item.id} {...item} />
                 ))}
               </SliderCustom>
+
+              <ViewAll href="/doanh-nghiep">
+                <span>Xem tất cả doanh nghiệp</span>
+                <img src="/icons/24/arrow-right-blue.svg" alt="" />
+              </ViewAll>
             </RecrutierListWrapper>
           </ContainerV2>
         </>
