@@ -69,7 +69,7 @@ const CandidatesListing = props => {
 
   const paramsInit = {
     ...defaultValueCandidate,
-    ...convertArrayOneElementToNumber(filterValues?.filters),
+    ...convertArrayOneElementToNumber(filterValues?.candidate_filters),
     sort_types: query?.sort_types
       ? jobTypesQuery()
       : defaultValueCandidate.sort_types
@@ -95,8 +95,7 @@ const CandidatesListing = props => {
     filterValues || {
       url: '',
       query: '',
-      filters: {},
-      links: [],
+      candidate_filters: {},
       breadcrumbs: []
     }
   );
@@ -119,8 +118,7 @@ const CandidatesListing = props => {
       filterValues || {
         url: '',
         query: '',
-        filters: {},
-        links: [],
+        candidate_filters: {},
         breadcrumbs: []
       }
     );
