@@ -729,7 +729,7 @@ export const getSeoParamForCandidate = p => {
  * @returns newObject: converted to string
  */
 export const convertArrayToStringFromObject = (
-  object,
+  object = {},
   fieldsKeep = ['sort_types']
 ) => {
   if (Object.keys(object) <= 0) {
@@ -758,16 +758,12 @@ export const convertArrayOneElementToNumber = (
   if (Object.keys(object) <= 0) {
     return null;
   }
-  let obTemp = { ...object };
-  Object.entries(object).map(([key, value]) => {
-    if (!fieldsKeep.includes(key)) {
-      if (Array.isArray(value) && value.length == 1) {
-        obTemp = {
-          ...obTemp,
-          [key]: value[0]
-        };
-      }
-    }
-  });
-  return obTemp;
+  return Object.entries(object).reduce((result, [key, value]) => {
+    result[key] =
+      !fieldsKeep.includes(key) && Array.isArray(value) && value.length === 1
+        ? value[0]
+        : value;
+
+    return result;
+  }, {});
 };
