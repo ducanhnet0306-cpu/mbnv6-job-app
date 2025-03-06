@@ -133,7 +133,7 @@ const allDistrictOption = { id: 0, name: 'Tất cả quận/ huyện' };
 const DISTRICT_PREFIX = 'district_';
 const CITY_PREFIX = 'city_';
 
-export const Location = ({ citiesConfig, value, setValue }) => {
+export const Location = ({ citiesConfig = {}, value, setValue }) => {
   const [openLocation, setOpenLocation] = useState(false);
   const [cities, setCities] = useState([]);
   const [districts, setDistricts] = useState();

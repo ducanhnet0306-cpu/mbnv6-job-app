@@ -16,16 +16,11 @@ import {
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
-const CreateJobseeker = ({ citiesConfig, seo }) => {
+const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
   const router = useRouter();
-
-  const [jobConfig, setJobConfig] = useState({});
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
 
   useEffect(() => {
-    if (Object.keys(jobConfig).length == 0) {
-      getJobConfig();
-    }
     getJobseeker();
   }, []);
 
@@ -37,13 +32,6 @@ const CreateJobseeker = ({ citiesConfig, seo }) => {
       page_platform: 'Web'
     });
   }, []);
-
-  const getJobConfig = async () => {
-    const res = await commonServices.getJobConfig();
-    if (res.success) {
-      setJobConfig(res.data);
-    }
-  };
 
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();
@@ -103,16 +91,18 @@ CreateJobseeker.config = {
 
 CreateJobseeker.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
   const menuConfig = commonConfig.config;
   const seoTask = getApiResp(seoServices.getJobSeekerSeo, null);
 
-  const [seo] = await Promise.all([seoTask]);
+  const [seo, jobConfig] = await Promise.all([seoTask, jobConfigTask]);
 
   return {
     menuConfig,
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities,
-    seo
+    seo,
+    jobConfig
   };
 };
 

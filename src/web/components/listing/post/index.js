@@ -89,22 +89,19 @@ const Similar = ({
 };
 
 const ListingPosting = ({
-  classifieds,
-  similars,
+  classifieds = [],
+  similars = [],
   specials = [],
-  total,
+  total = 0,
   activePage,
   onPageChange,
   onTrackingGA,
-  jobConfig,
+  jobConfig = {},
   setDetail,
   detail,
-  categoryConfig,
-  citiesConfig,
+  categoryConfig = {},
+  citiesConfig = {},
   trackingIds,
-  setClassifiedList,
-  setSpecialList,
-  filters,
   sortValue,
   setSortValue,
   currentFilterValues

@@ -334,12 +334,7 @@ const JobInfo = styled.div`
   `}
 `;
 
-export const SpecialJobItem = ({
-  item = {},
-  onTrackingGA,
-  jobConfig,
-  trackingIds
-}) => {
+export const SpecialJobItem = ({ item = {}, onTrackingGA, trackingIds }) => {
   const { ref, inView } = useInView({
     threshold: 0,
     fallbackInView: true
@@ -376,7 +371,9 @@ export const SpecialJobItem = ({
               </Link>
             </JobTitle>
             <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
-              <span className="company-name">{item.org?.name}</span>
+              <span className="company-name">
+                {item.org?.name?.toUpperCase()}
+              </span>
             </PartnerBadgeWrapper>
           </JobInfo>
         </JobInfoWrapper>

@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import { capitalizeWords, numberWithDots } from '@/utils/common';
+import { numberWithDots } from '@/utils/common';
 import Link from 'next/link';
 import { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
@@ -19,10 +19,8 @@ export const RecrutierListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px;
 
   ${device.down.md`
-    padding: 24px 16px;
     border-radius: 0px;
   `}
 `;
@@ -36,6 +34,7 @@ export const RecruiterTitle = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 24px 24px 0 24px;
   .title {
     font-weight: 700;
     font-size: 24px;
@@ -46,6 +45,9 @@ export const RecruiterTitle = styled.div`
       line-height: 27px;
     `}
   }
+  ${device.down.md`
+    padding: 24px 16px 0 16px;
+  `}
 `;
 
 export const RecruiterList = styled.div`
@@ -68,7 +70,7 @@ const RecruiterItemWrapper = styled.div`
   border-radius: 8px;
   position: relative;
   padding: 12px 12px 8px 12px;
-  width: 362px;
+  min-width: 362px;
   height: 122px;
   transition: all 0.2s ease-in-out;
 
@@ -202,14 +204,14 @@ const TooltipWrapper = styled.div`
   }
 `;
 
-export const RecruiterItem = item => {
+export const RecruiterItem = (item = {}) => {
   const [openTooltip, setOpenTooltip] = useState(false);
 
   const onActionTooltip = () => {
     setOpenTooltip(!openTooltip);
   };
   return (
-    <RecruiterItemWrapper className={item.pcOnly ? 'up-lg-only' : ''}>
+    <RecruiterItemWrapper>
       <RecruiterItemName>
         <Avatar
           className="avatar"
@@ -219,7 +221,7 @@ export const RecruiterItem = item => {
 
         <RecruiterNameWrapper>
           <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
-          <RecruiterName>{capitalizeWords(item.name)}</RecruiterName>
+          <RecruiterName>{item.name.toUpperCase()}</RecruiterName>
           <span className="field">{item.industries}</span>
         </RecruiterNameWrapper>
       </RecruiterItemName>

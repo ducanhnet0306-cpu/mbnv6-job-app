@@ -108,7 +108,7 @@ const STEP = {
 };
 const STEP_COUNT = Object.keys(STEP).length;
 
-const CreateJobseekerStep = ({ jobConfig, citiesConfig, seo }) => {
+const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
   const router = useRouter();
   const jobseekerDataStore = storage.getCache(
     Constant.storageKey.jobseeker_data

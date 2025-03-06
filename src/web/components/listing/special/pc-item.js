@@ -305,12 +305,7 @@ const ShrinkLocationAndTime = styled.div`
 `;
 
 /** Special job item bị co lại (khi mở detail sidebar). */
-export const ShrinkSpecialJobItem = ({
-  item,
-  onClick,
-  isActive,
-  categoryConfig
-}) => {
+export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
   const defaultLogo = '/images/post/default-logo-business.png';
 
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
@@ -345,11 +340,15 @@ export const ShrinkSpecialJobItem = ({
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
-              <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
-                {item.org?.name && (
-                  <span className="organization-name">{item.org?.name}</span>
-                )}
-              </PartnerBadgeWrapper>
+              {item?.org?.is_partner && (
+                <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+                  {item.org?.name && (
+                    <span className="organization-name">
+                      {item.org?.name?.toUpperCase()}
+                    </span>
+                  )}
+                </PartnerBadgeWrapper>
+              )}
 
               {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
@@ -471,11 +470,15 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
               </Link>
             </Title>
 
-            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
-              {item.org?.name && (
-                <span className="organization-name">{item.org?.name}</span>
-              )}
-            </PartnerBadgeWrapper>
+            {item?.org?.is_partner && (
+              <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+                {item.org?.name && (
+                  <span className="organization-name">
+                    {item.org?.name?.toUpperCase()}
+                  </span>
+                )}
+              </PartnerBadgeWrapper>
+            )}
 
             {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}

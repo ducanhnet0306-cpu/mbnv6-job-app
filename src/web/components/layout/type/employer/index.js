@@ -102,7 +102,7 @@ const EmployerLayout = ({
                   )}
                 </>
               )}
-              <MainContent config={config}>
+              <MainContent config={config} authorized={authorized}>
                 {config.auth && !authorized ? null : children}
               </MainContent>
             </>

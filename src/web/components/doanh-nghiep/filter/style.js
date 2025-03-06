@@ -82,7 +82,8 @@ export const BusinessFilterCommon = ({
   jobConfig,
   cities,
   showDevice = 'pc-only',
-  fetchData
+  fetchData,
+  setValueCompanies
 }) => {
   const isActiveMulti = (option, name) => {
     return params[name].includes(option.id);
@@ -103,6 +104,7 @@ export const BusinessFilterCommon = ({
         setParams={setParams}
         name={'location'}
         fetchData={fetchData}
+        setValueCompanies={setValueCompanies}
       />
       <LineHR />
       <FilterCheckbox

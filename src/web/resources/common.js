@@ -33,7 +33,7 @@ export const Resources = {
     candidates: '/ung-vien',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
-    listing: '/tim-viec-lam',
+    listing: '/tuyen-dung',
     createJobseeker: '/create-jobseeker',
     manageCandidates: '/dashboard/candidates',
     personal: '/dashboard/personal',

@@ -317,7 +317,9 @@ export const JobItemMobile = ({
                 hidePartnerBadge={hidePartnerBadge}
                 isVerifiedPartner={item?.is_partner}
               >
-                <span className="company-name">{item.company_name}</span>
+                <span className="company-name">
+                  {item.company_name?.toUpperCase()}
+                </span>
               </PartnerBadgeWrapper>
             </Title>
 

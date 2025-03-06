@@ -26,7 +26,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
 
       <OrganizationInfoContent>
         <OrganizationName>
-          <span className="name">{data.name}</span>
+          <span className="name">{data.name?.toUpperCase()}</span>
           <span
             className="link"
             onClick={() =>

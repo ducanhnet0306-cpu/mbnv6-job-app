@@ -12,10 +12,13 @@ import { orgServices } from '@/services';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 
+// limit này dùng để hiển thị trong slider
 const limitMobile = 3;
 const limitPC = 6;
 const slidesToShowPc = 3;
 const slidesToShowMobile = 1;
+// limit này dùng để gọi api
+const limit = 18;
 
 const Recruiter = ({ title, items = [], total = 0 }) => {
   const {
@@ -43,8 +46,8 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
 
   const fetchData = async page => {
     const resp = await orgServices.getOrganizations({
-      offset: page * limitPC,
-      limit: limitPC
+      offset: page * limit,
+      limit: limit
     });
 
     if (resp.success) {
@@ -90,7 +93,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
                 total={total}
                 limit={currentLimit}
                 rows={isMobile ? 3 : 2}
-                loading={loading}
               >
                 {organizations?.map(item => (
                   <RecruiterItem key={item.id} {...item} />

@@ -90,7 +90,7 @@ export const CandidatesSubFilter = ({
   isMain = false,
   titleAll = 'Tất cả',
   typeInput = 'tick',
-  jobConfig,
+
   control,
   isAll,
   setIsAll
@@ -135,7 +135,7 @@ export const CandidatesSubFilter = ({
           const options = jobFilterConfig[itemActive.dataSources.name] || [];
           const optionsGroupBy = {};
 
-          jobConfig.job_type_groups.forEach(item => {
+          jobFilterConfig?.job_type_groups?.forEach(item => {
             optionsGroupBy[+item.id] = options.filter(
               o => o.code === item.code
             );
@@ -374,7 +374,7 @@ export const CandidatesSubFilter = ({
             titleAll={titleAll}
             optionsJobType={optionsJobType}
             onClickJobTypeAllGroup={onClickJobTypeAllGroup}
-            jobConfig={jobConfig}
+            jobConfig={jobFilterConfig}
             onClickJobType={onClickJobType}
           />
         );

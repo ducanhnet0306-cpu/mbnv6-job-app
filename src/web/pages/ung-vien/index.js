@@ -9,10 +9,7 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import {
-  convertObjectToObjectByID,
-  getSeoParamForCandidate
-} from '@/utils/common';
+import { getSeoParamForCandidate } from '@/utils/common';
 import React from 'react';
 
 const PageListing = props => {
@@ -53,27 +50,22 @@ PageListing.getInitialProps = async ({ res, query }) => {
   const commonConfigTask = getCommonConfig();
   const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
   const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
-  const jobFilterConfigTask = getApiResp(
-    commonServices.getCandidateFilter,
-    null
-  );
+
   const { page, sort_types, ...queryParams } = query;
 
   let path = '/ung-vien';
 
-  const [jobFilterConfig, filterConfig, jobConfig, commonConfig] =
-    await Promise.all([
-      jobFilterConfigTask,
-      filterConfigTask,
-      jobConfigTask,
-      commonConfigTask
-    ]);
+  const [filterConfig, jobConfig, commonConfig] = await Promise.all([
+    filterConfigTask,
+    jobConfigTask,
+    commonConfigTask
+  ]);
 
   const commonData = {
     menuConfig: commonConfig.config,
-    jobFilterConfig: jobFilterConfig || {},
+
     filterConfig: filterConfig,
-    jobConfig: jobConfig,
+    jobConfig: jobConfig || {},
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities
   };
@@ -97,16 +89,13 @@ PageListing.getInitialProps = async ({ res, query }) => {
   let listingConfig = {};
 
   if (Object.keys(filterValues).length > 0) {
-    let filters = filterValues.filters;
-
-    const objFilter = convertObjectToObjectByID(filters);
+    const params = filterValues.filters;
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
     const offset = Constant.pagination.limit * (pageNo - 1);
 
     const jobSeekersTask = getApiResp(jobseekerServices.getJobSeekers, {
-      ...defaultValueCandidate,
-      ...objFilter,
+      ...params,
       offset,
       limit: Constant.pagination.limit,
       sort_types: sort_types || defaultValueCandidate.sort_types
@@ -114,7 +103,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
 
     const seoTask = getApiResp(
       seoServices.getSeoCandidate,
-      getSeoParamForCandidate(objFilter)
+      getSeoParamForCandidate(params)
     );
 
     const [seo, jobSeekerList] = await Promise.all([seoTask, jobSeekersTask]);

@@ -79,10 +79,10 @@ const ListingBase = props => {
     quicklink,
     specials,
     seo,
-    filterConfig,
-    categoryConfig,
-    citiesConfig,
-    jobConfig
+    filterConfig = {},
+    categoryConfig = {},
+    citiesConfig = {},
+    jobConfig = {}
   } = props;
 
   const { query, asPath } = router;
@@ -94,7 +94,7 @@ const ListingBase = props => {
   const [classifiedList, setClassifiedList] = useState(
     props.classified || { total: 0, items: [] }
   );
-  const [specialList, setSpecialList] = useState(specials || []);
+  const [specialList, setSpecialList] = useState(specials || {});
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
@@ -157,6 +157,7 @@ const ListingBase = props => {
     if (!router.isReady) return;
 
     setClassifiedList(props.classified);
+    setSpecialList(props.specials);
 
     const page = Math.max(1, parseInt(query.page || 1));
     if (page != currentPage) {
@@ -166,7 +167,7 @@ const ListingBase = props => {
   }, [router]);
 
   useEffect(() => {
-    if (classifiedList.items.length === 0) {
+    if (classifiedList?.items?.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
         search_term: filters.q
@@ -258,7 +259,7 @@ const ListingBase = props => {
     dataLayer.push({ ...data, post_listing });
   };
 
-  const empty = classifiedList.items.length === 0;
+  const empty = classifiedList?.items?.length === 0;
 
   return (
     <>
@@ -304,10 +305,10 @@ const ListingBase = props => {
             {empty && <ClassifiedNote status="empty" />}
 
             <ListingPosting
-              classifieds={classifiedList.items}
-              similars={classifiedList.similars}
+              classifieds={classifiedList?.items}
+              similars={classifiedList?.similars}
               total={classifiedList?.total}
-              specials={specialList.items}
+              specials={specialList?.items}
               activePage={currentPage}
               onPageChange={onPageChange}
               jobConfig={jobConfig}
@@ -317,9 +318,6 @@ const ListingBase = props => {
               categoryConfig={categoryConfig}
               citiesConfig={citiesConfig}
               trackingIds={trackingIds}
-              setClassifiedList={setClassifiedList}
-              setSpecialList={setSpecialList}
-              filters={filters}
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}
