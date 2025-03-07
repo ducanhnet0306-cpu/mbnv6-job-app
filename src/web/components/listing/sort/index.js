@@ -40,7 +40,7 @@ const SortListing = ({
           <div className="name" onClick={() => setOpenList(!openList)}>
             {sortList.find(item => item.id == sortValue)?.name ||
               sortList[0].name}
-            <img src="/icons/20/arrow-down-blue.svg" />
+            <img src="/icons/20/arrow-down-blue.svg" alt="" />
           </div>
         </SortContent>
         {openList && (

@@ -12,11 +12,13 @@ import { orgServices } from '@/services';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 
+// limit này dùng để hiển thị trong slider
 const limitMobile = 3;
 const limitPC = 6;
 const slidesToShowPc = 3;
 const slidesToShowMobile = 1;
 
+// props total tạm thời chưa sử dụng
 const Recruiter = ({ title, items = [], total = 0 }) => {
   const {
     state: {
@@ -38,33 +40,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
 
     return [];
   });
-  const [page, setPage] = useState(0);
-  const [loading, setLoading] = useState(false);
-
-  const fetchData = async page => {
-    const resp = await orgServices.getOrganizations({
-      offset: page * limitPC,
-      limit: limitPC
-    });
-
-    if (resp.success) {
-      return resp.data.items;
-    }
-    return [];
-  };
-
-  const handleChangePage = async () => {
-    setLoading(true);
-    const nextPage = page + 1;
-    const newData = await fetchData(nextPage);
-
-    if (newData.length > 0) {
-      setOrganization([...organizations, ...newData]);
-      setPage(nextPage);
-    }
-    setLoading(false);
-  };
-
   return (
     <>
       {organizations.length > 0 && (
@@ -74,28 +49,27 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
             <RecrutierListWrapper>
               <RecruiterTitle>
                 <h2 className="title">{title}</h2>
-                <ViewAll onClick={() => router.push('/doanh-nghiep')}>
-                  <span>Xem tất cả</span>
-                  <img src="/icons/quick-view-blue.svg" alt="" />
-                </ViewAll>
               </RecruiterTitle>
 
               {!isMobile && <Divider />}
 
               <SliderCustom
                 slidesToShow={isMobile ? slidesToShowMobile : slidesToShowPc}
-                appendData={handleChangePage}
                 sliderRef={sliderRef}
                 data={organizations}
-                total={total}
+                total={organizations.length}
                 limit={currentLimit}
                 rows={isMobile ? 3 : 2}
-                loading={loading}
               >
                 {organizations?.map(item => (
                   <RecruiterItem key={item.id} {...item} />
                 ))}
               </SliderCustom>
+
+              <ViewAll href="/doanh-nghiep">
+                <span>Xem tất cả doanh nghiệp</span>
+                <img src="/icons/24/arrow-right-blue.svg" alt="" />
+              </ViewAll>
             </RecrutierListWrapper>
           </ContainerV2>
         </>

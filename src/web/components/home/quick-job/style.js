@@ -149,7 +149,7 @@ const BadgeJobs = styled.div`
   color: #ffffff;
 `;
 
-export const QuickJobsPopup = ({ data, search }) => {
+export const QuickJobsPopup = ({ data = [], search }) => {
   const router = useRouter();
   return (
     <>

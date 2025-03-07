@@ -66,8 +66,7 @@ export const Constant = {
       ward: 'ward_id',
       street: 'street_id',
       category_id: 'category_id',
-      subcategory_id: 'subcategory_id',
-      property_type: 'property_type'
+      subcategory_id: 'subcategory_id'
     },
     code: {
       city: 'city',
@@ -297,7 +296,7 @@ export const Constant = {
       code: 901
     }
   },
-  default_category_list: ['category_id', 'subcategory_id', 'property_type'],
+
   status_business: {
     field: 'organization_status',
     status_value: {

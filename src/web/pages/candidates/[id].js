@@ -1,82 +1,8 @@
-import CandidateDetail from '@/components/candidate-detail';
-import Meta from '@/components/common/seo/meta';
-import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
-import {
-  commonServices,
-  getApiResp,
-  getCommonConfig,
-  jobseekerServices
-} from '@/services';
-import { capitalizeWords } from '@/utils/common';
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
+import { Constant, Resources } from '@/resources';
+import { redirect } from 'next/dist/server/api-utils';
 
 const Candidate = props => {
-  const { citiesConfig, jobConfig } = props;
-  const router = useRouter();
-
-  const {
-    state: {
-      user: { authorized }
-    }
-  } = useAppContext();
-
-  const id = router.query.id;
-
-  const [detail, setDetail] = useState({});
-  const [title, setTitle] = useState('');
-
-  useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Candidate detail',
-      page_platform: 'Web'
-    });
-  }, []);
-
-  useEffect(() => {
-    getDetail(id);
-  }, [id]);
-
-  useEffect(() => {
-    if (detail) {
-      const getJobConfigValue = (name, value) =>
-        jobConfig[name]?.find(i => i.id === value)?.name || '';
-
-      const gender = getJobConfigValue('gender', detail.gender);
-      setTitle(
-        `${capitalizeWords(detail.full_name)} - ${gender} - ${
-          detail.birth_year
-        }`
-      );
-    }
-  }, [detail]);
-
-  const getDetail = async id => {
-    const resp = await jobseekerServices.getDetail({ id });
-    if (resp.success) {
-      setDetail(resp.data);
-    } else {
-      toast.error(resp.error.message);
-    }
-  };
-
-  return (
-    <>
-      <Meta title={title} onlyTitle={true} />
-
-      <CandidateDetail
-        citiesConfig={citiesConfig}
-        detail={detail}
-        jobConfig={jobConfig}
-        onReload={() => getDetail(id)}
-        authorized={authorized}
-      />
-    </>
-  );
+  return <></>;
 };
 
 Candidate.config = {
@@ -106,21 +32,18 @@ Candidate.config = {
   isBgr: true
 };
 
-Candidate.getInitialProps = async () => {
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
-  const commonConfigTask = getCommonConfig();
+Candidate.getInitialProps = async ({ res, query }) => {
+  const { id } = query;
+  if (res && id) {
+    redirect(res, 301, Resources.pages.candidatesDetail(id));
+    res.end();
+  } else {
+    window.location.href = Resources.pages.candidates;
 
-  const [jobConfig, commonConfig] = await Promise.all([
-    jobConfigTask,
-    commonConfigTask
-  ]);
+    await new Promise(resolve => {});
 
-  return {
-    menuConfig: commonConfig.config,
-    footer: commonConfig.footer,
-    jobConfig,
-    citiesConfig: commonConfig.cities
-  };
+    return { notFound: true };
+  }
 };
 
 export default Candidate;

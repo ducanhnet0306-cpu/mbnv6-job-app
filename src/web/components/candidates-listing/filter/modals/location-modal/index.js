@@ -37,8 +37,8 @@ const ModalCandidateLocation = props => {
 
   useEffect(() => {
     if (isActive) {
-      if (!Array.isArray(params.district_id)) {
-        params.district_id = [params.district_id];
+      if (!Array.isArray(params.districts)) {
+        params.districts = [params.districts];
       }
 
       if (params.city_id == citiesConfig[params.city_id]?.id) {
@@ -48,23 +48,23 @@ const ModalCandidateLocation = props => {
       if (params.city_id == 0) {
         setInputDistrict('');
         setInputCity('');
-      } else if (params.district_id.length > 0) {
+      } else if (params.districts.length > 0) {
         const valuesDistrict =
-          params.district_id.map(v => citiesConfig[v]?.name) || [];
+          params.districts.map(v => citiesConfig[v]?.name) || [];
         setInputDistrict(valuesDistrict.join(', '));
       }
 
-      if (params.district_id.length === 0 || params.district_id === 0) {
+      if (params.districts.length === 0 || params.districts === 0) {
         setInputDistrict('');
       }
     }
-  }, [params.city_id, params.district_id, isActive]);
+  }, [params.city_id, params.districts, isActive]);
 
   //** Functions */
   const onReset = () => {
     setInputCity('');
     setInputDistrict('');
-    reset({ ...params, city_id: 0, district_id: [] });
+    reset({ ...params, city_id: 0, districts: [] });
   };
 
   const renderFooter = () => (

@@ -1,4 +1,3 @@
-export * from './config';
 export * from './number';
 export * from './list';
 export * from './text';

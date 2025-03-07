@@ -12,7 +12,6 @@ export const SliderContainer = styled.div`
 
   .slick-list {
     margin: 0;
-    padding-bottom: 16px;
   }
 
   .slick-track {
@@ -28,51 +27,44 @@ export const SliderContainer = styled.div`
     display: flex !important;
     flex-direction: column;
     gap: 16px;
-    padding-right: 24px;
+    box-sizing: border-box;
+    padding: 0 12px;
 
     ${device.down.md`
-      padding-right: 0px;
+      padding: 0 16px;
     `}
   }
 `;
 
-const IconLeft = props => `${Resources.icon.staticUrl}/icons/32/arrow-left.svg`;
-const IconLeftDisabled = props =>
-  `${Resources.icon.staticUrl}/icons/32/arrow-left-disabled.svg`;
+const IconLeft = props => `${Resources.icon.staticUrl}/icons/36/arrow-left.svg`;
 
 const IconRight = props =>
-  `${Resources.icon.staticUrl}/icons/32/arrow-right.svg`;
-const IconRightDisabled = props =>
-  `${Resources.icon.staticUrl}/icons/32/arrow-right-disabled.svg`;
+  `${Resources.icon.staticUrl}/icons/36/arrow-right.svg`;
 
 export const ArrowButton = styled.button.attrs({ type: 'button' })`
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background-color: #dbeeff;
 `;
 
 export const ArrowLeft = styled(ArrowButton)`
-  background: url(${props =>
-      props.disabled ? IconLeftDisabled(props) : IconLeft(props)})
-    center no-repeat;
+  position: absolute;
+  top: 43%;
+  left: 0;
+  background: url(${props => IconLeft(props)}) center no-repeat;
+
+  ${device.down.md`
+    left: 4px;
+  `}
 `;
 
 export const ArrowRight = styled(ArrowButton)`
-  background: url(${props =>
-      props.disabled ? IconRightDisabled(props) : IconRight(props)})
-    center no-repeat;
-`;
+  position: absolute;
+  top: 43%;
+  right: 0;
+  background: url(${props => IconRight(props)}) center no-repeat;
 
-export const PaginationWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-`;
-
-export const PageWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  ${device.down.md`
+    right: 4px;
+  `}
 `;

@@ -676,18 +676,7 @@ export const scrollToTopSmoothly = (duration = 450) => {
   requestAnimationFrame(scroll);
 };
 
-// Get show info with date
-export const hideInfoWithDate = (day, month, year) => {
-  //Ngày hiện tại phải > ngày được truyền vào thì mới hiển hị thông tin
-  //Tháng trong javascript sẽ bắt đầu từ 0 nên khi check phải + thêm 1 để clear nghĩa của biến truyền vào
-  const now = new Date();
-  const currentDay = now.getDate();
-  const currentMonth = now.getMonth();
-  const currentYear = now.getFullYear();
-
-  return currentDay > day && currentMonth + 1 === month && currentYear === year;
-};
-// Hàm viết hoa chữ đầu chuẩn tên tiếng Việt
+// Hàm viết hoa chữ đầu
 export const capitalizeWords = name => {
   if (!name) return '';
 
@@ -699,7 +688,10 @@ export const capitalizeWords = name => {
       // Lọc bỏ khoảng trắng thừa
       .filter(word => word.length > 0)
       // Viết hoa chữ cái đầu của mỗi từ
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .map(word => {
+        // Viết hoa chữ cái đầu của mỗi từ
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      })
       // Nối lại thành chuỗi
       .join(' ')
   );
@@ -710,15 +702,21 @@ export const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
 
 export const getSeoParamForCandidate = p => {
   let object = {};
-  const arrsParam = ['city_id', 'district_id', 'job_types'];
+  const arrsParam = ['city_id', 'districts', 'job_types'];
+  const fieldNameMap = {
+    city_id: 'city_id',
+    districts: 'district_id',
+    job_types: 'job_type'
+  };
 
   arrsParam.forEach(array => {
     const value = p[array];
-
     const isArrayWithValues = Array.isArray(value) && value.length > 0;
+    const fieldValue = isArrayWithValues ? value[0] : +value;
 
-    const fieldValue = isArrayWithValues ? value[0] : value;
-    object[array === 'job_types' ? 'job_type' : array] = fieldValue;
+    if (!isNaN(fieldValue)) {
+      object[fieldNameMap[array]] = fieldValue;
+    }
   });
 
   return queryString.stringify(object);
@@ -727,37 +725,45 @@ export const getSeoParamForCandidate = p => {
 /**
  *
  * @param {*} object
- * @param {*} fieldsArrayGet
- * @returns
- * newObject: converted to string
+ * @param {*} fieldsKeep field không cần convert sang string - mặc định: sort_types
+ * @returns newObject: converted to string
  */
-export const convertArrayToStringFromObject = (object, fieldsArrayGet = []) => {
+export const convertArrayToStringFromObject = (
+  object = {},
+  fieldsKeep = ['sort_types']
+) => {
   if (Object.keys(object) <= 0) {
     return null;
   }
-
-  let objectTemp = object;
-
-  Object.keys(object).map(ob => {
-    const fieldCurrent = fieldsArrayGet.find(word => word.default == ob);
-
-    if (fieldCurrent) {
-      if (Array.isArray(object[ob]) && object[ob]?.length > 0) {
-        const sortedArrayString = object[ob].sort((a, b) => a - b);
-        objectTemp = {
-          ...objectTemp,
-          [fieldCurrent.any]: sortedArrayString.toString(),
-          [fieldCurrent.one]: sortedArrayString[0]
-        };
-      } else {
-        objectTemp = {
-          ...objectTemp,
-          [fieldCurrent.one]: object[ob],
-          [fieldCurrent.any]: []
-        };
-      }
+  return Object.entries(object).reduce((result, [key, value]) => {
+    if (fieldsKeep.includes(key) || !Array.isArray(value)) {
+      result[key] = value;
+    } else {
+      result[key] = value.length ? value.toString() : '';
     }
-  });
+    return result;
+  }, {});
+};
 
-  return { newObject: objectTemp };
+/**
+ *
+ * @param {*} object object had value is array
+ * @param {*} fieldsKeep
+ * @returns
+ */
+export const convertArrayOneElementToNumber = (
+  object = {},
+  fieldsKeep = ['job_types', 'districts']
+) => {
+  if (Object.keys(object) <= 0) {
+    return null;
+  }
+  return Object.entries(object).reduce((result, [key, value]) => {
+    result[key] =
+      !fieldsKeep.includes(key) && Array.isArray(value) && value.length === 1
+        ? value[0]
+        : value;
+
+    return result;
+  }, {});
 };

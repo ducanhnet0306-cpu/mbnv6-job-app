@@ -42,9 +42,19 @@ const FilterRadio = ({ data = [], title, isActive, name, onChange }) => {
           <FilterRadioItemWrapper key={item.name}>
             <FilterRadioItem onClick={() => onClickRadio(name, item.id)}>
               {isActive(item, name) ? (
-                <img src="/icons/radio-check.svg" width={20} height={20} />
+                <img
+                  src="/icons/radio-check.svg"
+                  width={20}
+                  height={20}
+                  alt=""
+                />
               ) : (
-                <img src="/icons/radio-uncheck.svg" width={20} height={20} />
+                <img
+                  src="/icons/radio-uncheck.svg"
+                  width={20}
+                  height={20}
+                  alt=""
+                />
               )}
               <span>{item.name}</span>
             </FilterRadioItem>
