@@ -12,7 +12,7 @@ const StyledFontFilter = css`
   max-width: 190px;
   color: rgba(33, 35, 37, 0.8);
   ${device.down.lg`
-    max-width: 121px;
+    max-width: 110px;
     font-size: 14px;
     line-height: 21px;
   `};
