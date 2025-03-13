@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useState } from 'react';
 import { Constant } from 'resources';
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { useAppContext } from '@/context';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import {
+  BlockInfoVerifyBusiness,
+  BlockInfoWaitingBusiness
+} from '@/components/posting/verify-business';
 
 const selectedColor = 'rgba(8, 74, 185, 1)';
 const borderColor = 'rgba(218, 220, 223, 1)';
@@ -13,7 +17,7 @@ const ShortListWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 24px;
   .label {
     font-size: 14px;
@@ -26,6 +30,12 @@ const ShortListWrapper = styled.div`
     font-size: 14px;
     font-weight: 400;
     color: #808089;
+  }
+  .error-business-type {
+    color: #c8152b;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
   }
 `;
 
@@ -78,14 +88,17 @@ const ItemOption = styled.div`
   }
 `;
 
+const ErrorJobBusiness =
+  'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
+
 export const InputShortListSpecial = props => {
   const {
     item,
     record,
     setRecord,
     actionSaveLocalStore,
-    setVerifyBusiness,
-    isEdit
+    isEdit,
+    errorBusinessRef
   } = props;
 
   let {
@@ -97,90 +110,104 @@ export const InputShortListSpecial = props => {
 
   const [options, setOptions] = useState([]);
   const [warningBusiness, setWarningBusiness] = useState(false);
+  const [verifyBusiness, setVerifyBusiness] = useState(false);
+
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!!record?.job_business_type) {
-      openModalVerifyBusiness(record?.job_business_type, self);
+    const idBusinessType = Constant.job_business_type.business.code;
+    if (!isEdit) {
+      const isFiled = Object.hasOwn(record, Constant.posting.job_business_type);
+      if (!isFiled) {
+        setRecord(prevState => ({
+          ...prevState,
+          job_business_type: idBusinessType
+        }));
+
+        actionSaveLocalStore();
+      }
+
+      const businessTypeToCheck = isFiled
+        ? record?.job_business_type
+        : idBusinessType;
+
+      checkInfoBusiness(businessTypeToCheck, self);
+    } else {
+      checkInfoBusiness(record?.job_business_type, self);
     }
-  }, []);
+  }, [record?.job_business_type, actionSaveLocalStore]);
 
-  useEffect(() => {
-    if (isEdit && !!record?.job_business_type) {
-      let recordTemp = { ...record };
-      recordTemp = {
-        ...recordTemp,
-        job_business_type: record.job_business_type
+  useImperativeHandle(
+    errorBusinessRef,
+    () => {
+      return {
+        setError() {
+          if (
+            self?.[Constant.status_business.field] ==
+              Constant.status_business.status_value.reject &&
+            record?.job_business_type ==
+              Constant.job_business_type.business.code
+          ) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setError(ErrorJobBusiness);
+            return { isErrorBusiness: true };
+          }
+          return { isErrorBusiness: false };
+        },
+        ClearError() {
+          setError('');
+        }
       };
-
-      setRecord(prevState => ({ ...prevState, ...recordTemp }));
-    }
-  }, [isEdit, record?.job_business_type]);
+    },
+    [self, record, self]
+  );
 
   useEffect(() => {
     if (item?.options?.length > 0) {
-      let list = item.options;
-      // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
-
-      if (isOnlyTypeBusiness(self)) {
-        if (isEdit && !record?.is_company) {
-          list = item.options;
-        } else {
-          list = item.options.filter(
+      let list = isOnlyTypeBusiness(self)
+        ? item.options.filter(
             item => item.id === Constant.job_business_type.business.code
-          );
-        }
-      }
+          )
+        : item.options;
+
       setOptions(list);
-    }
-  }, [item, self]);
-
-  useEffect(() => {
-    if (item?.options?.length > 0 && !record?.job_business_type) {
-      let optionId = Constant.job_business_type.personal.code;
-      // Trường hợp doanh nghiệp đã xác thực
-      if (isOnlyTypeBusiness(self)) {
-        optionId = Constant.job_business_type.business.code;
-      }
-      setRecord(prevState => ({
-        ...prevState,
-        job_business_type: optionId
-      }));
-
-      if (actionSaveLocalStore) {
-        actionSaveLocalStore();
+      // clear error
+      if (isOnlyTypeBusiness(self) && error) {
+        errorBusinessRef.current.ClearError();
       }
     }
-  }, [options, self, record]);
+  }, [item, self, error]);
 
   /**
    *
    * @param {*} info thông tin user
-   * @returns true: User đã có thông tin DN hoặc org_level >= 2
+   * @returns true: User đã có thông tin DN
    */
-  const isOnlyTypeBusiness = info =>
-    info?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.approved ||
-    info?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.is_business;
+  const isOnlyTypeBusiness = useCallback(info => {
+    return (
+      info?.[Constant.status_business.field] !=
+      Constant.status_business.status_value.reject
+    );
+  }, []);
 
   const changeBusiness = code => {
-    // if (record.is_anonymous) {
-    //   return;
-    // }
     if (code === record.job_business_type) {
       return;
     }
-    setWarningBusiness(false);
+    errorBusinessRef.current.ClearError();
+
     setRecord(prevState => ({
       ...prevState,
       job_business_type: code
     }));
 
-    if (actionSaveLocalStore) {
-      actionSaveLocalStore();
-    }
-    // Nếu chọn Doanh Nghiệp gọi lại thông tin của user
-    if (code === Constant.job_business_type.business.code) {
+    actionSaveLocalStore();
+
+    if (code == Constant.job_business_type.personal.code) {
+      setWarningBusiness(false);
+      setVerifyBusiness(false);
+    } else {
+      checkInfoBusiness(code, self);
       getSelf(code);
     }
   };
@@ -188,53 +215,53 @@ export const InputShortListSpecial = props => {
   /**
    *
    * @param {*} code type job_business_type
-   * @param {*} data user info
+   * @param {*} data  info
    * @returns
    */
-  const openModalVerifyBusiness = (code, data) => {
+  const checkInfoBusiness = useCallback((code, data) => {
     if (code === Constant.job_business_type.business.code) {
-      /**
-       * Doanh nghiệp đang chờ duyệt
-       */
-      if (
-        data?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.waiting
-      ) {
+      const businessStatus = data?.[Constant.status_business.field];
+
+      setWarningBusiness(false);
+      if (businessStatus == Constant.status_business.status_value.waiting) {
         setWarningBusiness(true);
         return;
       }
 
-      /**
-       * Doanh nghiệp  chưa được xác thực
-       */
+      // Công ty đã được duyệt (org_level >= 2)
+      const isBusinessApproved =
+        businessStatus == Constant.status_business.status_value.approved ||
+        businessStatus == Constant.status_business.status_value.is_business;
 
-      if (
-        data?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.reject
-      ) {
-        setVerifyBusiness(true);
-        return;
-      }
+      setVerifyBusiness(!isBusinessApproved);
     }
-  };
+  }, []);
 
   // Get thông tin user
   const getSelf = async code => {
     const resp = await userServices.getSelf();
-
+    const filedName = Constant.status_business.field;
     if (resp.success) {
       const data = {
         ...resp.data
       };
-
-      dispatch({
-        type: userAction.LOGIN,
-        payload: { self: { ...data } }
-      });
-      // Kiểm tra thông tin Doanh nghiệp của user
-      openModalVerifyBusiness(code, data);
+      if (data?.[filedName] != self?.[filedName]) {
+        dispatch({
+          type: userAction.LOGIN,
+          payload: { self: { ...data } }
+        });
+        // Kiểm tra thông tin Doanh nghiệp của user
+        checkInfoBusiness(code, data);
+      }
     }
   };
+
+  const actionReload = useCallback(() => {
+    if (record?.job_business_type) {
+      getSelf(record.job_business_type);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [record, getSelf]);
 
   return (
     <ShortListWrapper>
@@ -261,14 +288,15 @@ export const InputShortListSpecial = props => {
           );
         })}
       </ListOption>
-      {warningBusiness &&
-        self?.[Constant.status_business.field] ==
-          Constant.status_business.status_value.waiting && (
-          <span className="verified-business">
-            *Thông tin doanh nghiệp sẽ được hiển thị tại chi tiết tin sau khi
-            được xét duyệt.
-          </span>
-        )}
+      {error && <span className="error-business-type">{error}</span>}
+
+      {warningBusiness ? (
+        <BlockInfoWaitingBusiness />
+      ) : (
+        verifyBusiness && (
+          <BlockInfoVerifyBusiness actionReload={actionReload} />
+        )
+      )}
     </ShortListWrapper>
   );
 };

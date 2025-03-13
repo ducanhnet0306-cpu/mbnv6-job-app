@@ -292,7 +292,7 @@ export const Constant = {
       code: 900
     },
     business: {
-      name: 'Doanh nghiệp',
+      name: 'Công ty',
       code: 901
     }
   },

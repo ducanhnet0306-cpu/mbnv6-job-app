@@ -13,7 +13,6 @@ import { PageLoader } from '../common';
 import ModalContinue from './modal-continue';
 import UpdateName from './customer/update-name';
 import { AccountNavigator } from '../account/style';
-import VerifyBusinessModal from './verify-business';
 import { userAction } from '@/context/actions/user-action';
 // import CustomerInfor from './customer';
 
@@ -53,7 +52,6 @@ const PostingLayout = props => {
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [categoryConfig, setCategoryConfig] = useState({});
   const [postByStaff, setPostByStaff] = useState(false);
-  const [verifyBusiness, setVerifyBusiness] = useState(false);
 
   useEffect(() => {
     if (!isEdit && record && saveLocalStore) {
@@ -179,6 +177,8 @@ const PostingLayout = props => {
           item['status'] = Constant.upload.image.status.success;
         });
       }
+      result[Constant.posting.job_business_type] =
+        Constant.job_business_type.business.code;
       setRecord(result);
       setDisplayType(DISPLAY_TYPE.posting);
     } else {
@@ -292,7 +292,6 @@ const PostingLayout = props => {
                         userInfo={userInfo}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setSaveLocalStore={setSaveLocalStore}
-                        setVerifyBusiness={setVerifyBusiness}
                       />
                     ),
 
@@ -309,16 +308,6 @@ const PostingLayout = props => {
               </>
             )}
           </>
-
-          {verifyBusiness && (
-            <VerifyBusinessModal
-              setVerifyBusiness={setVerifyBusiness}
-              verifyBusiness={verifyBusiness}
-              record={record}
-              setRecord={setRecord}
-              actionSaveLocalStore={actionSaveLocalStore}
-            />
-          )}
         </PageContainer>
       )}
     </>

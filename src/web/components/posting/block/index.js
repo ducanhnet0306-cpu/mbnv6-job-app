@@ -10,6 +10,7 @@ import React, {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   useState
 } from 'react';
 import { useForm } from 'react-hook-form';
@@ -31,8 +32,7 @@ const BlockPosting = props => {
     user,
     userInfo,
     actionSaveLocalStore,
-    setSaveLocalStore,
-    setVerifyBusiness
+    setSaveLocalStore
   } = props;
 
   const haveDataConfig = useMemo(
@@ -51,6 +51,7 @@ const BlockPosting = props => {
   const [errorItem, setErrorItem] = useState('');
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
+  const errorBusinessRef = useRef(null);
 
   const router = useRouter();
   const {
@@ -161,7 +162,9 @@ const BlockPosting = props => {
       return;
     }
 
-    if (submitType == 'submit') {
+    const errorWithBusiness = checkInfoBusiness();
+
+    if (submitType == 'submit' && !errorWithBusiness) {
       setOpenPreview(false);
       setIsLoading(true);
 
@@ -212,10 +215,16 @@ const BlockPosting = props => {
         }
       }
     } else {
-      if (submitType == 'preview') {
+      if (submitType == 'preview' && !errorWithBusiness) {
         setOpenPreview(true);
       }
     }
+  };
+
+  const checkInfoBusiness = () => {
+    return filterArr.includes(Constant.posting.job_business_type)
+      ? errorBusinessRef.current.setError()?.isErrorBusiness || false
+      : false;
   };
 
   return (
@@ -258,7 +267,7 @@ const BlockPosting = props => {
                         setDataListAPI={setDataListAPI}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setIsLoading={setIsLoading}
-                        setVerifyBusiness={setVerifyBusiness}
+                        errorBusinessRef={errorBusinessRef}
                       />
                     </Fragment>
                   );

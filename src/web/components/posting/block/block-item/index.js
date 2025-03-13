@@ -44,7 +44,7 @@ const BlockItem = props => {
     dataListAPI,
     setDataListAPI,
     actionSaveLocalStore,
-    setVerifyBusiness
+    errorBusinessRef
   } = props;
 
   const [blockData, setBlockData] = useState({ fields: [] });
@@ -275,8 +275,8 @@ const BlockItem = props => {
                           record={record}
                           setRecord={setRecord}
                           actionSaveLocalStore={actionSaveLocalStore}
-                          setVerifyBusiness={setVerifyBusiness}
                           isEdit={isEdit}
+                          errorBusinessRef={errorBusinessRef}
                         />
                       )
                     }[config.items[id].input_type]
