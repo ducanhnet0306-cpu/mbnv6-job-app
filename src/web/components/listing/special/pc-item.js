@@ -340,15 +340,13 @@ export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
-              {item?.org?.is_partner && (
-                <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
-                  {item.org?.name && (
-                    <span className="organization-name">
-                      {item.org?.name?.toUpperCase()}
-                    </span>
-                  )}
-                </PartnerBadgeWrapper>
-              )}
+              <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+                {item.org?.name && (
+                  <span className="organization-name">
+                    {item.org?.name?.toUpperCase()}
+                  </span>
+                )}
+              </PartnerBadgeWrapper>
 
               {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
