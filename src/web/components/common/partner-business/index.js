@@ -9,7 +9,7 @@ const BusinessInfoItem = styled.div`
   .partner-badge {
     min-width: 72px;
     height: 24px;
-    padding: 3px 16px;
+    padding: 3px 0px;
     background-color: #f26622;
     color: #fff;
     font-size: 12px;
@@ -21,7 +21,7 @@ const BusinessInfoItem = styled.div`
 
     ${device.down.md`
       min-width: 60px;
-      padding: 0 8px;
+      padding: 0;
       height: 18px;
     `}
   }

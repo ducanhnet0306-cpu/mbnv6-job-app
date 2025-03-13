@@ -333,18 +333,16 @@ export const JobItemPC = ({
                 </JobItemTitle>
               )}
 
-              {item?.is_partner && (
-                <PartnerBadgeWrapper
-                  hidePartnerBadge={hidePartnerBadge}
-                  isVerifiedPartner={item?.is_partner}
-                >
-                  {item.company_name && (
-                    <span className="company-name">
-                      {item.company_name?.toUpperCase()}
-                    </span>
-                  )}
-                </PartnerBadgeWrapper>
-              )}
+              <PartnerBadgeWrapper
+                hidePartnerBadge={hidePartnerBadge}
+                isVerifiedPartner={item?.is_partner}
+              >
+                {item.company_name && (
+                  <span className="company-name">
+                    {item.company_name?.toUpperCase()}
+                  </span>
+                )}
+              </PartnerBadgeWrapper>
             </Title>
 
             {!showDetail && (

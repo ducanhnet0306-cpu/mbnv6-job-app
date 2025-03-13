@@ -19,9 +19,11 @@ export const RecrutierListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 24px;
 
   ${device.down.md`
     border-radius: 0px;
+    padding: 0px;
   `}
 `;
 
@@ -34,7 +36,6 @@ export const RecruiterTitle = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 24px 0 24px;
   .title {
     font-weight: 700;
     font-size: 24px;
@@ -288,7 +289,7 @@ export const ViewAll = styled.a`
   display: flex;
   gap: 4px;
   align-items: center;
-  margin: 6px auto 24px;
+  margin: 0px auto;
   cursor: pointer;
   border: 1px solid #084ab9;
   padding: 8px 8px 8px 16px;
@@ -312,4 +313,17 @@ export const ViewAll = styled.a`
       height: 16px;
     `}
   }
+
+  ${device.down.md`
+    margin-bottom: 24px;
+  `}
+`;
+
+export const ButtonWrapper = styled.div`
+  display: flex;
+  gap: 4px;
+
+  ${device.up.md`
+    display: none;
+  `}
 `;
