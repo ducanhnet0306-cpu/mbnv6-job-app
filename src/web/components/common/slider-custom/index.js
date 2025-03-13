@@ -7,17 +7,27 @@ import {
   SliderContainer
 } from './style';
 import Slider from 'react-slick';
+import { useAppContext } from '@/context';
 
 const SliderCustom = ({
   children,
   slidesToShow,
+  slidesToShowMobile,
   sliderRef,
   data = [],
   total,
   limit,
-  rows
+  rows,
+  index,
+  setIndex,
+  currentPage,
+  setCurrentPage
 }) => {
-  const [currentPage, setCurrentPage] = useState(0);
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
@@ -35,11 +45,11 @@ const SliderCustom = ({
   const slideSettings = {
     dots: false,
     infinite: true,
-    speed: 1000,
+    speed: 500,
     initialSlide: 0,
     slidesToShow: slidesToShow,
     slidesToScroll: slidesToShow,
-    rows: 2,
+    rows: rows,
     slidesPerRow: 1,
     lazyLoad: false,
     autoplay: true,
@@ -48,8 +58,15 @@ const SliderCustom = ({
     waitForAnimate: true,
     arrows: false,
     beforeChange: (current, next) => {
+      setIndex(next);
       // Lấy trang hiện tại
-      const newPage = Math.ceil(next / slidesToShow);
+      let newPage = 0;
+      if (isMobile) {
+        newPage = Math.ceil(next / slidesToShowMobile);
+      } else {
+        newPage = Math.ceil(next / slidesToShow);
+      }
+
       setCurrentPage(newPage);
     },
     responsive: [
@@ -57,9 +74,9 @@ const SliderCustom = ({
         breakpoint: 1226,
         settings: {
           swipe: false,
-          slidesToShow: slidesToShow,
-          slidesToScroll: slidesToShow,
-          rows: 3,
+          slidesToShow: slidesToShowMobile,
+          slidesToScroll: slidesToShowMobile,
+          rows: rows,
           slidesPerRow: 1
         }
       }
@@ -72,8 +89,13 @@ const SliderCustom = ({
         {children}
       </Slider>
 
-      <ArrowLeft onClick={previous} />
-      <ArrowRight onClick={next} />
+      {index !== 0 && !isMobile && (
+        <ArrowLeft onClick={previous} disabled={index === 0} />
+      )}
+
+      {!isLastPage && !isMobile && (
+        <ArrowRight onClick={next} disabled={isLastPage} />
+      )}
     </SliderContainer>
   );
 };
