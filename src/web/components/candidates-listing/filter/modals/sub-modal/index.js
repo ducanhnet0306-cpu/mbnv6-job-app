@@ -133,29 +133,14 @@ export const CandidatesSubFilter = ({
           setHasSearch(options.length > 10);
         } else {
           const options = jobFilterConfig[itemActive.dataSources.name] || [];
-          const jobTypesParams = params[itemActive.name];
           const optionsGroupBy = {};
-          let idsGroupBy = [];
 
           jobFilterConfig?.job_type_groups?.forEach(item => {
-            const optionsFilter = options.filter(o => o.code === item.code);
-
-            if (jobTypesParams.length > 0) {
-              const jobTypesParamsSet = new Set(jobTypesParams);
-
-              const allOptionsIncluded = optionsFilter.every(option =>
-                jobTypesParamsSet.has(option.id)
-              );
-
-              if (allOptionsIncluded) {
-                idsGroupBy.push(item.id);
-              }
-            }
-
-            optionsGroupBy[+item.id] = optionsFilter;
+            optionsGroupBy[+item.id] = options.filter(
+              o => o.code === item.code
+            );
           });
 
-          setJobTypeGroup(idsGroupBy);
           setOptionsJobType(optionsGroupBy);
         }
       }
