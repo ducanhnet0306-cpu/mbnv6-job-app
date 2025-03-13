@@ -123,6 +123,8 @@ const ListingPosting = ({
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
   const refTooltip = useRef(null);
   const [openTooltip, setOpenTooltip] = useState(true);
+  const phoneRef = useRef(null);
+  const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
 
   const [openFormReport, setOpenFormReport] = useState(false);
 
@@ -165,15 +167,18 @@ const ListingPosting = ({
       onTrackingGA(item, Constant.ga.post_list_name.special);
       showDetail(item.id);
       setIsDetailSpecial(true);
+      setIsShowPhoneTooltip(true);
 
       // Không áp dụng cuộn đối với tin nổi bật.
       setFirstOpenDetail(false);
+      console.log('ninh');
     } else {
       // chọn lại item show tooltip
       if (item.id === detail?.id) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
+        setIsShowPhoneTooltip(true);
       }
     }
   };
@@ -183,12 +188,14 @@ const ListingPosting = ({
       onTrackingGA(item, post_listing);
       showDetail(item.id);
       setIsDetailSpecial(false);
+      setIsShowPhoneTooltip(true);
     } else {
       // chọn lại item show tooltip
       if (item.id === detail?.id) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
+        setIsShowPhoneTooltip(true);
       }
     }
   };
@@ -299,6 +306,10 @@ const ListingPosting = ({
     setOpenTooltip(false);
   });
 
+  useOnClickOutside(phoneRef, () => {
+    setIsShowPhoneTooltip(false);
+  });
+
   //Handle form Báo cáo vi phạm
   const onCloseFormReport = () => setOpenFormReport(false);
   const onOpenFormReport = () => setOpenFormReport(true);
@@ -348,6 +359,7 @@ const ListingPosting = ({
             sortValue={sortValue}
             setSortValue={setSortValue}
             getListingBySort={getListingBySort}
+            setIsShowPhoneTooltip={setIsShowPhoneTooltip}
           />
         )}
 
@@ -426,6 +438,9 @@ const ListingPosting = ({
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
           setShowLogin={setShowLogin}
+          phoneRef={phoneRef}
+          isShowPhoneTooltip={isShowPhoneTooltip}
+          setIsShowPhoneTooltip={setIsShowPhoneTooltip}
         />
       )}
 

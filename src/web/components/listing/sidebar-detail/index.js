@@ -39,11 +39,12 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
-import { TooltipApply, WrapperTooltipApply } from '../style';
+import { TooltipApply, TooltipPhone, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import { PartnerDescriptionCard } from '@/components/common';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -68,7 +69,10 @@ export const SidebarDetail = ({
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  setShowLogin
+  setShowLogin,
+  isShowPhoneTooltip,
+  setIsShowPhoneTooltip,
+  phoneRef
 }) => {
   const {
     state: {
@@ -103,6 +107,9 @@ export const SidebarDetail = ({
   useEffect(() => {
     if (detail) {
       setLiked(favoriteClassifieds.includes(detail.id));
+      if (authorized) {
+        getPhoneDetail();
+      }
     }
   }, [detail, favoriteClassifieds]);
 
@@ -217,6 +224,11 @@ export const SidebarDetail = ({
     }
   };
 
+  const onCloseDetail = () => {
+    setIsShowPhoneTooltip(true);
+    onClose();
+  };
+
   if (loadingDetail) {
     return (
       <SidebarDetailWrapper>
@@ -241,7 +253,7 @@ export const SidebarDetail = ({
             </Link>
           </DetailTitle>
 
-          <button className="close" type="button" onClick={onClose}>
+          <button className="close" type="button" onClick={onCloseDetail}>
             <img src="/icons/x-button-gray.svg" alt="" />
           </button>
         </DetailCompany>
@@ -291,7 +303,7 @@ export const SidebarDetail = ({
             >
               Ứng tuyển ngay
             </Button>
-            {openTooltip && !jobseeker && (
+            {openTooltip && !jobseeker && !authorized && (
               <TooltipApply ref={refTooltip}>
                 <span>🌟 Tạo hồ sơ thông minh với AI</span>
               </TooltipApply>
@@ -311,7 +323,7 @@ export const SidebarDetail = ({
             </button>
           )}
 
-          <div>
+          <div style={{ position: 'relative' }}>
             <button
               className="default"
               onClick={() => {
@@ -322,6 +334,22 @@ export const SidebarDetail = ({
             >
               <img alt="Call" src="/icons/phone.svg" />
             </button>
+
+            {isShowPhoneTooltip && authorized && (
+              <TooltipPhone ref={phoneRef}>
+                <span>Số điện thoại: {phoneDetail}</span>
+                <img
+                  src="/icons/20/copy.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                  onClick={() => {
+                    pushCallGA();
+                    handleWithServiceEnd(onClickPhone);
+                  }}
+                />
+              </TooltipPhone>
+            )}
           </div>
 
           <div className="default">

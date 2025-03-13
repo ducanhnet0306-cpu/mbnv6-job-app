@@ -415,23 +415,38 @@ const QuickViewWrapper = styled.div`
   right: 12px;
   bottom: 48px;
 
+  &:hover {
+    span {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+
   > button {
-    height: 36px;
-    width: 132px;
-    border-radius: 4px;
+    width: 145px;
+    height: 40px;
+    border-radius: 8px;
     border: solid 1px var(--default);
     padding: 8px 0;
     color: var(--default);
     display: flex;
+    gap: 8px;
     justify-content: center;
     align-items: center;
     background-color: #fff;
 
     span {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 150%;
     }
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 15;
+    content: '';
+    inset: -1px;
   }
 `;
 
@@ -491,7 +506,7 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
           </TitleWrapper>
 
           <ExtraWrapper>
-            <Salary onClick={() => onClick(item)}>{item.price_display}</Salary>
+            <Salary>{item.price_display}</Salary>
             <LocationAndTimeWrapper>
               <LocationAndTimeItem>
                 <img
@@ -527,8 +542,8 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
           <img
             alt="quick view"
             src="/icons/quick-view.svg"
-            width={20}
-            height={20}
+            width={24}
+            height={24}
           />
         </button>
       </QuickViewWrapper>
