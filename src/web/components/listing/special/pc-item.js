@@ -170,9 +170,11 @@ const Title = styled.h2`
   width: 100%;
   overflow-wrap: break-word;
 
-  > a {
-    position: relative;
+  a::after {
+    position: absolute;
     z-index: 15;
+    content: '';
+    inset: -1px;
   }
 `;
 
