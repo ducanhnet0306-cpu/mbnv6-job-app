@@ -335,7 +335,7 @@ export const SidebarDetail = ({
               <img alt="Call" src="/icons/phone.svg" />
             </button>
 
-            {isShowPhoneTooltip && authorized && (
+            {isShowPhoneTooltip && authorized && phoneDetail && (
               <TooltipPhone ref={phoneRef}>
                 <span>Số điện thoại: {phoneDetail}</span>
                 <img
