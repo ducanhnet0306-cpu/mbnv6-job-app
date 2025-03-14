@@ -3,6 +3,7 @@ import { device, size } from '@/styles/break-points';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import styled from 'styled-components';
+import { getUrlWithQuery } from '../listing-base';
 
 export const ListingLinkWrapper = styled.div`
   border-radius: 8px 8px 2px 2px;
@@ -173,14 +174,14 @@ const BackgroundImage = styled.div`
   }}
 `;
 
-export const ListingLinkItem = ({ item, setOpenPopup }) => {
+export const ListingLinkItem = ({ item, setOpenPopup, sortValue }) => {
   const onViewAll = () => {
     setOpenPopup(true);
   };
   return (
     <Fragment key={item.id}>
       {item.id !== 0 ? (
-        <ListingLinkItemWrapper href={item.url}>
+        <ListingLinkItemWrapper href={getUrlWithQuery(item, sortValue)}>
           <BackgroundImage
             position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
           >

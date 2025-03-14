@@ -49,7 +49,7 @@ const SliderCustom = ({
     initialSlide: 0,
     slidesToShow: slidesToShow,
     slidesToScroll: slidesToShow,
-    rows: rows,
+    rows: 2,
     slidesPerRow: 1,
     lazyLoad: false,
     autoplay: true,
@@ -76,7 +76,7 @@ const SliderCustom = ({
           swipe: false,
           slidesToShow: slidesToShowMobile,
           slidesToScroll: slidesToShowMobile,
-          rows: rows,
+          rows: 3,
           slidesPerRow: 1
         }
       }
