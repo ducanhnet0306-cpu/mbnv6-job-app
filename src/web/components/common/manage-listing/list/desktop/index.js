@@ -131,6 +131,8 @@ const ManageListingListPC = ({
     );
   }
 
+  console.log('classifieds', classifieds);
+
   if (!loading && classifieds.length == 0) {
     return <ManageListingNotFound minHeight="559px" />;
   }

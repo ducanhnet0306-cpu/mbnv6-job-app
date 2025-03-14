@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components';
 import {
+  BoxError,
   ClassifiedBadges,
   ClassifiedPerformance,
   ClassifiedStatus,
@@ -211,11 +212,15 @@ export const ManageListingListPCItem = ({
 
         <LineVertical />
 
-        <ClassifiedPerformance
-          data={data}
-          item={item}
-          totalApplied={item.total_applies}
-        />
+        {item.error_message ? (
+          <BoxError message={item.error_message} item={item} />
+        ) : (
+          <ClassifiedPerformance
+            data={data}
+            item={item}
+            totalApplied={item.total_applies}
+          />
+        )}
       </InfoClassifiedWrapper>
     </ManageListingListPCItemWrapper>
   );
