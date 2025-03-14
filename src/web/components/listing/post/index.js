@@ -253,15 +253,15 @@ const ListingPosting = ({
 
     setLoadingApply(true);
 
-    const checkApplyResp = await jobServices.checkApplied({
+    const checkApplyResp = await jobServices.checkRead({
       recruiter_id: detail.user_id,
       classified_id: detail.id
     });
-    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+    if (checkApplyResp.success && !checkApplyResp.data.is_read) {
       setOpenApply(true);
     } else {
       const msg =
-        checkApplyResp.error.message ||
+        checkApplyResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
       toast.info(msg);
     }
