@@ -28,7 +28,7 @@ export const SliderContainer = styled.div`
     flex-direction: column;
     gap: 16px;
     box-sizing: border-box;
-    padding: 0 8px;
+    padding: 0 8px 8px;
 
     ${device.down.md`
       padding: 0 16px;
@@ -54,7 +54,7 @@ export const ArrowButton = styled.button.attrs({ type: 'button' })`
 
 export const ArrowLeft = styled(ArrowButton)`
   position: absolute;
-  top: 43%;
+  top: 42%;
   left: -16px;
   background: url(${props => IconLeft(props)}) center no-repeat;
 
@@ -71,7 +71,7 @@ export const ArrowLeft = styled(ArrowButton)`
 
 export const ArrowRight = styled(ArrowButton)`
   position: absolute;
-  top: 43%;
+  top: 42%;
   right: -16px;
   background: url(${props => IconRight(props)}) center no-repeat;
 
