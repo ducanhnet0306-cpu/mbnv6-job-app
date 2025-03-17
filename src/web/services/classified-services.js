@@ -69,6 +69,6 @@ export const classifiedServices = {
   showPhone: p => privateApi('/listing/v1/phone/show', method.post, p),
   getLatestEnterprise: p => {
     const url = `/job/v1/classifieds/enterprise?${query.stringify(p)}`;
-    return getCache(url, () => privateApi(url));
+    return privateApi(url);
   }
 };
