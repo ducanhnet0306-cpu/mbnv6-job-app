@@ -33,7 +33,6 @@ const BlockItem = props => {
     clearErrors,
     errors,
     register,
-    categoryConfig,
     isEdit,
     showRequiredUpload,
     files,
@@ -51,7 +50,6 @@ const BlockItem = props => {
   const [openConfirm, setOpenConfirm] = useState(false);
   const [modalLoading, setModalLoading] = useState(false);
   const [options, setOptions] = useState([]);
-  const haveDataConfig = Object.keys(config).length > 0;
 
   useEffect(() => {
     if (errorItem != '') {
@@ -71,11 +69,9 @@ const BlockItem = props => {
 
   useEffect(() => {
     setBlockData(
-      haveDataConfig
-        ? config.groups.find(element => element.code == item.code)
-        : { fields: [] }
+      config.groups.find(element => element.code == item.code) || { fields: [] }
     );
-  }, [haveDataConfig]);
+  }, [config]);
 
   const apiCodeGetData = {
     city: item => {

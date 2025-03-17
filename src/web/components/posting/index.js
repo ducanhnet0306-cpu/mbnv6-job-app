@@ -10,11 +10,11 @@ import { toast } from 'react-toastify';
 import { postingServices } from '@/services/posting-service';
 import BlockPosting from './block';
 import { PageLoader } from '../common';
-import ModalContinue from './modal-continue';
-import UpdateName from './customer/update-name';
 import { AccountNavigator } from '../account/style';
 import { userAction } from '@/context/actions/user-action';
-// import CustomerInfor from './customer';
+import dynamic from 'next/dynamic';
+const ModalContinue = dynamic(() => import('./modal-continue'));
+const UpdateName = dynamic(() => import('./customer/update-name'));
 
 export const DISPLAY_TYPE = {
   default: 0,
@@ -199,8 +199,6 @@ const PostingLayout = props => {
     let resp = await userServices.getUser(id);
     if (resp && resp.success) {
       setUser({ ...resp.data, is_staff: true });
-    } else {
-      setIsLoading(false);
     }
   };
 
@@ -233,7 +231,7 @@ const PostingLayout = props => {
         onPrev={onBack}
       />
       {isLoading && <PageLoader />}
-      {Object.keys(config).length > 0 && (
+      {config?.groups?.length > 0 && (
         <PageContainer>
           {!isMobile && (
             <TitlePost>
@@ -292,6 +290,8 @@ const PostingLayout = props => {
                         userInfo={userInfo}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setSaveLocalStore={setSaveLocalStore}
+                        isLoading={isLoading}
+                        setIsLoading={setIsLoading}
                       />
                     ),
 

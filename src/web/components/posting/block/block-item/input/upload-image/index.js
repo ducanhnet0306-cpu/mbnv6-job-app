@@ -14,7 +14,11 @@ const UploadImage = props => {
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
-    accept: 'image/jpeg,image/gif,image/png',
+    accept: {
+      'image/jpeg': [],
+      'image/png': [],
+      'image/gif': []
+    },
     maxFiles: filesLength < maxFile ? maxFile - filesLength : maxFile,
     maxSize: maxSize,
     noDrag: true
