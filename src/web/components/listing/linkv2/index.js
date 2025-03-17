@@ -6,7 +6,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { removeAccents } from '@/utils/common';
 
-const ListingLinkV2 = ({ items = [] }) => {
+const ListingLinkV2 = ({ items = [], sortValue, setSortValue }) => {
   const {
     state: {
       common: { isMobile }
@@ -61,6 +61,7 @@ const ListingLinkV2 = ({ items = [] }) => {
             key={item.id}
             item={item}
             setOpenPopup={setOpenPopup}
+            sortValue={sortValue}
           />
         ))}
       </ListingLinkWrapper>

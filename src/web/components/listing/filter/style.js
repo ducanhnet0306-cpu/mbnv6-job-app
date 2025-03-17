@@ -290,7 +290,8 @@ export const SelectedFilter = props => {
     recordFilter,
     setRecordFilter,
     resultsFilter,
-    filterConfig
+    filterConfig,
+    sortValue
   } = props;
 
   const label = useMemo(
