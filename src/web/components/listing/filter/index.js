@@ -59,7 +59,13 @@ const settings = {
 };
 
 const Filter = props => {
-  const { filterConfig, recordFilter, setRecordFilter, resultsFilter } = props;
+  const {
+    filterConfig,
+    recordFilter,
+    setRecordFilter,
+    resultsFilter,
+    sortValue
+  } = props;
 
   const [input, setInput] = useState();
   const [active, setActive] = useState(false);
@@ -140,6 +146,7 @@ const Filter = props => {
             filterConfig={filterConfig}
             recordFilter={recordFilter}
             setRecordFilter={setRecordFilter}
+            sortValue={sortValue}
           />
         );
       }

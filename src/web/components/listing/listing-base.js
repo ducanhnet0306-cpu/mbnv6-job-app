@@ -272,6 +272,7 @@ const ListingBase = props => {
         recordFilter={filters}
         setRecordFilter={onFilterChanged}
         resultsFilter={currentFilterValues}
+        sortValue={sortValue}
       />
 
       <Container>
@@ -288,7 +289,12 @@ const ListingBase = props => {
           <ListingMain showDetail={!!detail}>
             {showTags && <ListingTag items={currentFilterValues.tags} />}
 
-            {showLinks && <ListingLinkV2 items={currentFilterValues.links} />}
+            {showLinks && (
+              <ListingLinkV2
+                items={currentFilterValues.links}
+                sortValue={sortValue}
+              />
+            )}
 
             {isMobile && (
               <div className="mobile-only">

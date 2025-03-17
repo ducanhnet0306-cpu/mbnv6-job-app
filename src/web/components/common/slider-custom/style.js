@@ -1,6 +1,6 @@
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const SliderContainer = styled.div`
   position: relative;
@@ -28,7 +28,7 @@ export const SliderContainer = styled.div`
     flex-direction: column;
     gap: 16px;
     box-sizing: border-box;
-    padding: 0 12px;
+    padding: 0 8px 8px;
 
     ${device.down.md`
       padding: 0 16px;
@@ -36,10 +36,15 @@ export const SliderContainer = styled.div`
   }
 `;
 
-const IconLeft = props => `${Resources.icon.staticUrl}/icons/36/arrow-left.svg`;
+const IconLeft = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-left-white-bg.svg`;
+const IconLeftDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-left-white-bg-disabled.svg`;
 
 const IconRight = props =>
-  `${Resources.icon.staticUrl}/icons/36/arrow-right.svg`;
+  `${Resources.icon.staticUrl}/icons/32/arrow-right-white-bg.svg`;
+const IconRightDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-right-white-bg-disabled.svg`;
 
 export const ArrowButton = styled.button.attrs({ type: 'button' })`
   width: 36px;
@@ -49,9 +54,15 @@ export const ArrowButton = styled.button.attrs({ type: 'button' })`
 
 export const ArrowLeft = styled(ArrowButton)`
   position: absolute;
-  top: 43%;
-  left: 0;
+  top: 42%;
+  left: -16px;
   background: url(${props => IconLeft(props)}) center no-repeat;
+
+  ${props =>
+    props.disabled &&
+    css`
+      background: url(${props => IconLeftDisabled(props)}) center no-repeat;
+    `}
 
   ${device.down.md`
     left: 4px;
@@ -60,9 +71,15 @@ export const ArrowLeft = styled(ArrowButton)`
 
 export const ArrowRight = styled(ArrowButton)`
   position: absolute;
-  top: 43%;
-  right: 0;
+  top: 42%;
+  right: -16px;
   background: url(${props => IconRight(props)}) center no-repeat;
+
+  ${props =>
+    props.disabled &&
+    css`
+      background: url(${props => IconRightDisabled(props)}) center no-repeat;
+    `}
 
   ${device.down.md`
     right: 4px;
