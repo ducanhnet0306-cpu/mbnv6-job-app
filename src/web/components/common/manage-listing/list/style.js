@@ -1986,11 +1986,25 @@ const ButtonFooterWrapper = styled.div`
 export const BoxError = ({ message, item }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     }
   } = useAppContext();
   const router = useRouter();
   const [openErrorPopup, setOpenErrorPopup] = useState(false);
+  const [phone, setPhone] = useState('');
+
+  useEffect(() => {
+    if (openErrorPopup) {
+      let newPhone = '028 7300 1234 - 024 7300 1234';
+      if (self.manage_by > 0) {
+        newPhone = self.manage_mobile;
+      } else if (self.crm_lead_by > 0) {
+        newPhone = self.crm_lead_mobile;
+      }
+      setPhone(newPhone);
+    }
+  }, [openErrorPopup]);
 
   const handleClickButton = (item, type) => {
     if (type === 'edit') {
@@ -2069,7 +2083,7 @@ export const BoxError = ({ message, item }) => {
                 <li className="title">Thêm hình ảnh minh họa</li>
               </div>
               <span className="contact title">
-                *Liên hệ nhân viên chăm sóc: để được hỗ trợ
+                *Liên hệ nhân viên chăm sóc: {phone} để được hỗ trợ
               </span>
             </BodyErrorWrapper>
           }
