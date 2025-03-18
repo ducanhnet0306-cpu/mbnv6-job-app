@@ -4,7 +4,8 @@ export const commonInitialState = {
   isMobile: true,
   commonData: {
     categories: {},
-    cities: {}
+    cities: {},
+    jobConfig: {}
   }
 };
 
@@ -36,6 +37,15 @@ function commonReducer(state = commonInitialState, action) {
         commonData: {
           ...state.commonData,
           categories: payload
+        }
+      };
+    }
+    case commonAction.SET_JOBS_CONFIG: {
+      return {
+        ...state,
+        commonData: {
+          ...state.commonData,
+          jobConfig: payload
         }
       };
     }

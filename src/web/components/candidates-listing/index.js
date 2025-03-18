@@ -48,7 +48,7 @@ const CandidatesListing = props => {
     state: {
       common: {
         isMobile,
-        commonData: { cities }
+        commonData: { cities, jobConfig }
       },
       user: { authorized }
     },
@@ -56,8 +56,9 @@ const CandidatesListing = props => {
   } = useAppContext();
 
   useCommon(UseCommonType.Cities);
+  useCommon(UseCommonType.JobConfig);
 
-  const { filterConfig, jobConfig, seo, filterValues, jobSeekerList } = props;
+  const { filterConfig, seo, filterValues, jobSeekerList } = props;
 
   const jobTypesQuery = useCallback(() =>
     Array.isArray(query?.sort_types)

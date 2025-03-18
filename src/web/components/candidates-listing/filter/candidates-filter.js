@@ -7,14 +7,16 @@ import {
   FilterSub,
   SelectedFilter
 } from './style';
-import ModalCandidatesFilter from './modals';
-import ModalCandidateLocation from './modals/location-modal';
 import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
 import { useAppContext } from '@/context';
 import { CandidatesSubFilter } from './modals/sub-modal';
 import { bodyOverflow } from '@/utils/common';
 import { SortFilterCandidate } from '../style';
+import dynamic from 'next/dynamic';
+
+const ModalCandidatesFilter = dynamic(() => import('./modals'));
+const ModalCandidateLocation = dynamic(() => import('./modals/location-modal'));
 
 const fieldRenderJobTypes = ['job_types'];
 const fieldRenderExperience = ['experience'];
@@ -43,6 +45,10 @@ const CandidatesFilter = props => {
   } = useAppContext();
 
   const { experience } = params;
+
+  useEffect(() => {
+    console.log('filterConfig >>', filterConfig);
+  }, [filterConfig]);
 
   const [currentItem, setCurrentItem] = useState();
   const [itemLocation, setItemLocation] = useState();

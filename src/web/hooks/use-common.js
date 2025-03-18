@@ -1,19 +1,20 @@
 import { useAppContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
-import { categoryServices, locationServices } from '@/services';
+import { categoryServices, commonServices, locationServices } from '@/services';
 import { useEffect } from 'react';
 
 export const UseCommonType = {
   Cities: 'citys',
   Categories: 'categories',
-  All: 'all'
+  All: 'all',
+  JobConfig: 'jobConfig'
 };
 
 export const useCommon = async (type = UseCommonType.All) => {
   const {
     state: {
       common: {
-        commonData: { categories, cities }
+        commonData: { categories, cities, jobConfig }
       }
     },
     dispatch
@@ -33,6 +34,13 @@ export const useCommon = async (type = UseCommonType.All) => {
     ) {
       getCategories();
     }
+
+    if (
+      type === UseCommonType.JobConfig &&
+      Object.keys(jobConfig).length <= 0
+    ) {
+      getJobsConfig();
+    }
   }, [type]);
 
   const getCategories = async () => {
@@ -50,6 +58,13 @@ export const useCommon = async (type = UseCommonType.All) => {
     const { success, data } = await locationServices.getCities();
     if (success) {
       dispatch({ type: commonAction.SET_CITIES_CONFIG, payload: { ...data } });
+    }
+  };
+
+  const getJobsConfig = async () => {
+    const { success, data } = await commonServices.getJobConfig();
+    if (success) {
+      dispatch({ type: commonAction.SET_JOBS_CONFIG, payload: { ...data } });
     }
   };
 };
