@@ -238,8 +238,8 @@ Home.getInitialProps = async () => {
   return {
     menuConfig,
     footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities,
     categoryConfig: commonConfig.categories,
+    citiesConfig: commonConfig.cities,
     quickJobs,
     banners,
     specialJobs,
