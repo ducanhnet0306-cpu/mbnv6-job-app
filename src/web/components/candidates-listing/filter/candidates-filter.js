@@ -46,10 +46,6 @@ const CandidatesFilter = props => {
 
   const { experience } = params;
 
-  useEffect(() => {
-    console.log('filterConfig >>', filterConfig);
-  }, [filterConfig]);
-
   const [currentItem, setCurrentItem] = useState();
   const [itemLocation, setItemLocation] = useState();
   const [active, setActive] = useState(false);
