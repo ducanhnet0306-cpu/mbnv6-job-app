@@ -171,7 +171,6 @@ const ListingPosting = ({
 
       // Không áp dụng cuộn đối với tin nổi bật.
       setFirstOpenDetail(false);
-      console.log('ninh');
     } else {
       // chọn lại item show tooltip
       if (item.id === detail?.id) {
