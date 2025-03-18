@@ -4,8 +4,11 @@ import { categoryServices, commonServices, locationServices } from '@/services';
 import { useEffect } from 'react';
 
 export const UseCommonType = {
-  Cities: 'citys',
+  Cities: 'cities',
   Categories: 'categories',
+  /**
+   *Type for Cities and  Categories
+   */
   All: 'all',
   JobConfig: 'jobConfig'
 };

@@ -5,7 +5,7 @@ import { useAppContext } from '@/context';
 import { getHash } from '@/utils/common';
 import { storage } from '@/browser/storage';
 import { Constant, Resources } from '@/resources';
-import { categoryServices, classifiedServices, userServices } from '@/services';
+import { classifiedServices, userServices } from '@/services';
 import { toast } from 'react-toastify';
 import { postingServices } from '@/services/posting-service';
 import BlockPosting from './block';
@@ -13,6 +13,7 @@ import { PageLoader } from '../common';
 import { AccountNavigator } from '../account/style';
 import { userAction } from '@/context/actions/user-action';
 import dynamic from 'next/dynamic';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
 const ModalContinue = dynamic(() => import('./modal-continue'));
 const UpdateName = dynamic(() => import('./customer/update-name'));
 
@@ -24,15 +25,19 @@ export const DISPLAY_TYPE = {
 };
 
 const PostingLayout = props => {
-  const { cities } = props;
   const router = useRouter();
   const {
     state: {
-      common: { isMobile },
+      common: {
+        isMobile,
+        commonData: { cities, categories }
+      },
       user: { self, loginInfo }
     },
     dispatch
   } = useAppContext();
+
+  useCommon(UseCommonType.All);
 
   const hashPath = getHash(router.asPath);
   const recordStorage = storage.getCache(Constant.storageKey.posting);
@@ -50,7 +55,6 @@ const PostingLayout = props => {
   const [displayType, setDisplayType] = useState(DISPLAY_TYPE.default);
   const [config, setConfig] = useState({});
   const [saveLocalStore, setSaveLocalStore] = useState(false);
-  const [categoryConfig, setCategoryConfig] = useState({});
   const [postByStaff, setPostByStaff] = useState(false);
 
   useEffect(() => {
@@ -67,7 +71,7 @@ const PostingLayout = props => {
 
   useEffect(() => {
     getListingConfig();
-    getCategoryConfig();
+
     getSelf();
   }, []);
 
@@ -204,13 +208,6 @@ const PostingLayout = props => {
 
   const actionSaveLocalStore = () => !saveLocalStore && setSaveLocalStore(true);
 
-  const getCategoryConfig = async () => {
-    const resp = await categoryServices.getConfig();
-    if (resp.success) {
-      setCategoryConfig(resp.data);
-    }
-  };
-
   // Get thông tin user
   const getSelf = async () => {
     const resp = await userServices.getSelf();
@@ -285,7 +282,7 @@ const PostingLayout = props => {
                         config={config}
                         cities={cities}
                         isEdit={isEdit}
-                        categoryConfig={categoryConfig}
+                        categoryConfig={categories}
                         user={user}
                         userInfo={userInfo}
                         actionSaveLocalStore={actionSaveLocalStore}

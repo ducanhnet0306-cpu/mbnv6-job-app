@@ -1,7 +1,7 @@
 import Meta from '@/components/common/seo/meta';
 import PostingLayout from '@/components/posting';
 import { Constant } from '@/resources';
-import { getCommonConfig } from '@/services';
+import { getInitCommonConfig } from '@/services';
 
 const Posting = props => {
   return (
@@ -42,11 +42,10 @@ Posting.config = {
 };
 
 Posting.getInitialProps = async () => {
-  const commonConfig = await getCommonConfig();
+  const commonConfig = await getInitCommonConfig();
 
   return {
     menuConfig: commonConfig.config,
-    cities: commonConfig.cities,
     footer: commonConfig.footer
   };
 };
