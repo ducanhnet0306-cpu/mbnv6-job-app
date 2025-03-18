@@ -5,7 +5,12 @@ export const commonInitialState = {
   commonData: {
     categories: {},
     cities: {},
-    jobConfig: {}
+    jobConfig: {},
+    isLoadingCommon: {
+      cities: false,
+      categories: false,
+      jobConfig: false
+    }
   }
 };
 
@@ -31,6 +36,19 @@ function commonReducer(state = commonInitialState, action) {
         }
       };
     }
+
+    case commonAction.SET_LOADING_CITIES_CONFIG: {
+      return {
+        ...state,
+        commonData: {
+          ...state.commonData,
+          isLoadingCommon: {
+            ...state.commonData.isLoadingCommon,
+            cities: payload
+          }
+        }
+      };
+    }
     case commonAction.SET_CATEGORIES_CONFIG: {
       return {
         ...state,
@@ -40,12 +58,38 @@ function commonReducer(state = commonInitialState, action) {
         }
       };
     }
+
+    case commonAction.SET_lOADING_CATEGORIES_CONFIG: {
+      return {
+        ...state,
+        commonData: {
+          ...state.commonData,
+          isLoadingCommon: {
+            ...state.commonData.isLoadingCommon,
+            categories: payload
+          }
+        }
+      };
+    }
     case commonAction.SET_JOBS_CONFIG: {
       return {
         ...state,
         commonData: {
           ...state.commonData,
           jobConfig: payload
+        }
+      };
+    }
+
+    case commonAction.SET_LOADING_JOBS_CONFIG: {
+      return {
+        ...state,
+        commonData: {
+          ...state.commonData,
+          isLoadingCommon: {
+            ...state.commonData.isLoadingCommon,
+            jobConfig: payload
+          }
         }
       };
     }

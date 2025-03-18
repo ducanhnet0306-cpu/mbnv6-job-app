@@ -15,23 +15,23 @@ import { userAction } from '@/context/actions/user-action';
 import { userServices, walletServices } from '@/services';
 import Image from 'next/image';
 import { SpinnerLoading } from '@/components/common';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
-const EmployerLayout = ({
-  children,
-  config,
-  footer,
-  menuConfig,
-  jobConfig,
-  citiesConfig
-}) => {
+const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   const {
     state: {
-      user: { account, authorized, self, loadingAuthorized }
+      user: { account, authorized, self, loadingAuthorized },
+      common: {
+        commonData: { cities, jobConfig }
+      }
     },
     dispatch
   } = useAppContext();
+
+  useCommon(UseCommonType.Cities);
+  useCommon(UseCommonType.JobConfig);
 
   useEffect(() => {
     dispatch({
@@ -81,7 +81,7 @@ const EmployerLayout = ({
           config={config}
           menuConfig={menuConfig}
           jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
+          citiesConfig={cities}
         />
         <LayoutContent>
           {isListing && loadingAuthorized ? (

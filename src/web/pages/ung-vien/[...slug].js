@@ -57,7 +57,6 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
 
   const [filterConfig, commonConfig] = await Promise.all([
     filterConfigTask,
-
     commonConfigTask
   ]);
 
