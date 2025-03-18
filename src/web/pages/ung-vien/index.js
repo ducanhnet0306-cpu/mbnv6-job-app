@@ -5,7 +5,7 @@ import {
   commonServices,
   filterServices,
   getApiResp,
-  getCommonConfig,
+  getInitCommonConfig,
   jobseekerServices,
   seoServices
 } from '@/services';
@@ -47,7 +47,7 @@ PageListing.config = {
 };
 
 PageListing.getInitialProps = async ({ res, query }) => {
-  const commonConfigTask = getCommonConfig();
+  const commonConfigTask = getInitCommonConfig();
   const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
   const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
 
@@ -63,11 +63,9 @@ PageListing.getInitialProps = async ({ res, query }) => {
 
   const commonData = {
     menuConfig: commonConfig.config,
-
     filterConfig: filterConfig,
     jobConfig: jobConfig || {},
-    footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities
+    footer: commonConfig.footer
   };
 
   const getFilterValuesResp = await filterServices.getFilterCandidatesValues({

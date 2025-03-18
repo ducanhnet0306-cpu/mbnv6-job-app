@@ -34,6 +34,7 @@ import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
 import ListingPagination from '../listing/pagination';
 import { defaultValueCandidate } from './data';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
 
 const defaultQuantity = 5;
 
@@ -45,20 +46,18 @@ const CandidatesListing = props => {
   const { query } = router;
   const {
     state: {
-      common: { isMobile },
+      common: {
+        isMobile,
+        commonData: { cities }
+      },
       user: { authorized }
     },
     dispatch
   } = useAppContext();
 
-  const {
-    citiesConfig,
-    filterConfig,
-    jobConfig,
-    seo,
-    filterValues,
-    jobSeekerList
-  } = props;
+  useCommon(UseCommonType.Cities);
+
+  const { filterConfig, jobConfig, seo, filterValues, jobSeekerList } = props;
 
   const jobTypesQuery = useCallback(() =>
     Array.isArray(query?.sort_types)
@@ -232,7 +231,7 @@ const CandidatesListing = props => {
     if (item) {
       dataLayer.push({
         event: 'select_candidate',
-        ...getCandidateGA(item, citiesConfig)
+        ...getCandidateGA(item, cities)
       });
     }
 
@@ -329,7 +328,7 @@ const CandidatesListing = props => {
             jobFilterConfig={jobConfig}
             setParams={filter}
             params={params}
-            citiesConfig={citiesConfig}
+            citiesConfig={cities}
             filterConfig={filterConfig}
           />
         </TopWrapper>
@@ -337,9 +336,9 @@ const CandidatesListing = props => {
         <CandidatesContent>
           <ListingContent>
             <ListingMain>
-              <CandidateListing
+              {/* <CandidateListing
                 items={jobSeekers?.items}
-                citiesConfig={citiesConfig}
+                citiesConfig={cities}
                 jobFilterConfig={jobConfig}
                 authorized={authorized}
                 onBuyView={onBuyView}
@@ -356,7 +355,7 @@ const CandidatesListing = props => {
                 setQuantity={setQuantity}
                 params={params}
                 linkToPageDetail={linkToPageDetail}
-              />
+              /> */}
             </ListingMain>
           </ListingContent>
           {jobSeekers?.items?.length > 0 && (
