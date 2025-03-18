@@ -336,7 +336,7 @@ const CandidatesListing = props => {
         <CandidatesContent>
           <ListingContent>
             <ListingMain>
-              {/* <CandidateListing
+              <CandidateListing
                 items={jobSeekers?.items}
                 citiesConfig={cities}
                 jobFilterConfig={jobConfig}
@@ -355,7 +355,7 @@ const CandidatesListing = props => {
                 setQuantity={setQuantity}
                 params={params}
                 linkToPageDetail={linkToPageDetail}
-              /> */}
+              />
             </ListingMain>
           </ListingContent>
           {jobSeekers?.items?.length > 0 && (

@@ -76,7 +76,7 @@ const CandidateListing = ({
       {isEmpty && similar?.length > 0 && (
         <SimilarTitle>
           Gợi ý ứng viên có cùng ngành nghề tại{' '}
-          {citiesConfig[params.city_id].name}
+          {citiesConfig[params.city_id]?.name}
         </SimilarTitle>
       )}
 
