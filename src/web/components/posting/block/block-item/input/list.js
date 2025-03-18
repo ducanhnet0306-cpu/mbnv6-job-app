@@ -8,7 +8,8 @@ import {
   DescriptionField
 } from './style';
 import { validationsPostings } from 'utils/validation';
-import ModalList from '../modal/modal-list';
+import dynamic from 'next/dynamic';
+const ModalList = dynamic(() => import('../modal/modal-list'));
 
 export const ListInput = props => {
   const {
