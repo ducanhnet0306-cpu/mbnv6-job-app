@@ -29,7 +29,6 @@ import { trackingImpression } from '@/utils/listing';
 import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
-import { useAppContext } from '@/context';
 
 const trackingIds = [];
 
@@ -39,6 +38,8 @@ const Home = props => {
     banners,
     specialJobs,
     latestJobs,
+    citiesConfig,
+    categoryConfig,
     seo,
     organizations,
     popularSearches,
@@ -46,13 +47,6 @@ const Home = props => {
   } = props;
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
-  const {
-    state: {
-      common: {
-        commonData: { cities: citiesConfig, categories: categoryConfig }
-      }
-    }
-  } = useAppContext();
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -244,6 +238,8 @@ Home.getInitialProps = async () => {
   return {
     menuConfig,
     footer: commonConfig.footer,
+    categoryConfig: commonConfig.categories,
+    citiesConfig: commonConfig.cities,
     quickJobs,
     banners,
     specialJobs,
