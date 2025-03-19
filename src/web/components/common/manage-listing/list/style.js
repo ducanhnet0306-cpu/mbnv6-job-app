@@ -1940,10 +1940,6 @@ const BodyErrorWrapper = styled.div`
   gap: 12px;
   padding: 12px 16px;
 
-  li {
-    margin-left: 8px;
-  }
-
   .title {
     font-size: 14px;
     line-height: 20px;
@@ -1958,6 +1954,15 @@ const BodyErrorWrapper = styled.div`
     .error-text {
       color: #bf1d28;
       font-weight: 600;
+    }
+
+    .list {
+      li {
+        font-size: 14px;
+        line-height: 20px;
+        color: #001018;
+        margin-left: 8px;
+      }
     }
 
     > a {
@@ -2055,10 +2060,10 @@ export const BoxError = ({ message, item }) => {
                 <span className="error-text title">
                   Vi phạm quy định chung: Chứa nội dung không hợp lệ
                 </span>
-                <li className="title">
-                  Tin đăng chứa nội dung vi phạm pháp luật như: Động vật hoang
-                  dã, vi pham thuần phong mỹ tục, vũ khí, cờ bạc...
-                </li>
+                <div
+                  className="list"
+                  dangerouslySetInnerHTML={{ __html: message }}
+                />
                 <Link
                   className="title"
                   href="https://vieclam.net/blog/dieu-khoan-su-dung-21319/"
@@ -2069,7 +2074,7 @@ export const BoxError = ({ message, item }) => {
               <LineHR />
               <div>
                 <p className="title">
-                  Bạn có thể <b>sửa lỗi và nâng cao chất lượng</b> tin đang bằng
+                  Bạn có thể <b>sửa lỗi và nâng cao chất lượng</b> tin đăng bằng
                   cách
                 </p>
                 <li className="title">Xóa các nội dung vi phạm uy định</li>
