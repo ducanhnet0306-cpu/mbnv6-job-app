@@ -1920,6 +1920,18 @@ const BoxErrorContent = styled.div`
   > li {
     margin-left: 10px;
   }
+
+  .list {
+    li {
+      font-size: 14px;
+      line-height: 22px;
+      color: #001018;
+      margin-left: 10px;
+      ${device.down.md`
+        font-size: 12px;
+      `}
+    }
+  }
 `;
 
 const TextLink = styled.div`
@@ -2034,6 +2046,10 @@ export const BoxError = ({ message, item }) => {
           <span>Tin không được hiển thị</span>
         </BoxErrorTitle>
         <BoxErrorContent>
+          <div
+            className="list"
+            dangerouslySetInnerHTML={{ __html: item.first_error_message }}
+          />
           <li>Tin co noi dung hien thi sai</li>
           <span>Bạn có thể sửa tin để được duyệt lại và hiển thị</span>
         </BoxErrorContent>
