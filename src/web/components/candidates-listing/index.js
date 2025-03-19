@@ -34,7 +34,6 @@ import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
 import ListingPagination from '../listing/pagination';
 import { defaultValueCandidate } from './data';
-import { useCommon, UseCommonType } from '@/hooks/use-common';
 
 const defaultQuantity = 5;
 
@@ -46,19 +45,20 @@ const CandidatesListing = props => {
   const { query } = router;
   const {
     state: {
-      common: {
-        isMobile,
-        commonData: { cities, jobConfig }
-      },
+      common: { isMobile },
       user: { authorized }
     },
     dispatch
   } = useAppContext();
 
-  useCommon(UseCommonType.Cities);
-  useCommon(UseCommonType.JobConfig);
-
-  const { filterConfig, seo, filterValues, jobSeekerList } = props;
+  const {
+    citiesConfig,
+    jobConfig,
+    filterConfig,
+    seo,
+    filterValues,
+    jobSeekerList
+  } = props;
 
   const jobTypesQuery = useCallback(() =>
     Array.isArray(query?.sort_types)
@@ -232,7 +232,7 @@ const CandidatesListing = props => {
     if (item) {
       dataLayer.push({
         event: 'select_candidate',
-        ...getCandidateGA(item, cities)
+        ...getCandidateGA(item, citiesConfig)
       });
     }
 
@@ -329,7 +329,7 @@ const CandidatesListing = props => {
             jobFilterConfig={jobConfig}
             setParams={filter}
             params={params}
-            citiesConfig={cities}
+            citiesConfig={citiesConfig}
             filterConfig={filterConfig}
           />
         </TopWrapper>
@@ -339,7 +339,7 @@ const CandidatesListing = props => {
             <ListingMain>
               <CandidateListing
                 items={jobSeekers?.items}
-                citiesConfig={cities}
+                citiesConfig={citiesConfig}
                 jobFilterConfig={jobConfig}
                 authorized={authorized}
                 onBuyView={onBuyView}

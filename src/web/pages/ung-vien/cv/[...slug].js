@@ -1,28 +1,27 @@
 import CandidateDetail from '@/components/candidate-detail';
 import Meta from '@/components/common/seo/meta';
 import { useAppContext } from '@/context';
-import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { Constant } from '@/resources';
-import { getInitCommonConfig, jobseekerServices } from '@/services';
+import {
+  commonServices,
+  getApiResp,
+  getCommonConfig,
+  jobseekerServices
+} from '@/services';
 import { capitalizeWords } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const Candidate = props => {
+  const { citiesConfig, jobConfig } = props;
   const router = useRouter();
 
   const {
     state: {
-      user: { authorized },
-      common: {
-        commonData: { jobConfig, cities }
-      }
+      user: { authorized }
     }
   } = useAppContext();
-
-  useCommon(UseCommonType.Cities);
-  useCommon(UseCommonType.JobConfig);
 
   const id = router.query?.slug[0];
 
@@ -71,7 +70,7 @@ const Candidate = props => {
       <Meta title={title} onlyTitle={true} />
 
       <CandidateDetail
-        citiesConfig={cities}
+        citiesConfig={citiesConfig}
         detail={detail}
         jobConfig={jobConfig}
         onReload={() => getDetail(id)}
@@ -110,11 +109,19 @@ Candidate.config = {
 };
 
 Candidate.getInitialProps = async () => {
-  const commonConfig = await getInitCommonConfig();
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
+  const commonConfigTask = getCommonConfig();
+
+  const [jobConfig, commonConfig] = await Promise.all([
+    jobConfigTask,
+    commonConfigTask
+  ]);
 
   return {
     menuConfig: commonConfig.config,
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    jobConfig,
+    citiesConfig: commonConfig.cities
   };
 };
 

@@ -2,9 +2,10 @@ import CandidatesListing from '@/components/candidates-listing';
 import { defaultValueCandidate } from '@/components/candidates-listing/data';
 import { Constant } from '@/resources';
 import {
+  commonServices,
   filterServices,
   getApiResp,
-  getInitCommonConfig,
+  getCommonConfig,
   jobseekerServices,
   seoServices
 } from '@/services';
@@ -46,22 +47,26 @@ PageListing.config = {
 };
 
 PageListing.getInitialProps = async ({ res, query }) => {
-  const commonConfigTask = getInitCommonConfig();
+  const commonConfigTask = getCommonConfig();
   const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
 
   const { page, sort_types, ...queryParams } = query;
 
   let path = '/ung-vien';
 
-  const [filterConfig, commonConfig] = await Promise.all([
+  const [filterConfig, jobConfig, commonConfig] = await Promise.all([
     filterConfigTask,
+    jobConfigTask,
     commonConfigTask
   ]);
 
   const commonData = {
     menuConfig: commonConfig.config,
     filterConfig: filterConfig,
-    footer: commonConfig.footer
+    jobConfig: jobConfig || {},
+    footer: commonConfig.footer,
+    citiesConfig: commonConfig.cities
   };
 
   const getFilterValuesResp = await filterServices.getFilterCandidatesValues({

@@ -2,9 +2,10 @@ import CandidatesListing from '@/components/candidates-listing';
 import { defaultValueCandidate } from '@/components/candidates-listing/data';
 import { Constant, Resources } from '@/resources';
 import {
+  commonServices,
   filterServices,
   getApiResp,
-  getInitCommonConfig,
+  getCommonConfig,
   jobseekerServices,
   seoServices
 } from '@/services';
@@ -46,8 +47,9 @@ CandidateSlugPage.config = {
 };
 
 CandidateSlugPage.getInitialProps = async ({ res, query }) => {
-  const commonConfigTask = getInitCommonConfig();
+  const commonConfigTask = getCommonConfig();
   const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
 
   const { slug, page, sort_types, ...queryParams } = query;
 
@@ -55,14 +57,16 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
 
   let path = `${Resources.pages.candidates}/${pathCurrent}`;
 
-  const [filterConfig, commonConfig] = await Promise.all([
+  const [filterConfig, jobConfig, commonConfig] = await Promise.all([
     filterConfigTask,
+    jobConfigTask,
     commonConfigTask
   ]);
 
   const commonData = {
     menuConfig: commonConfig.config,
     filterConfig: filterConfig,
+    jobConfig: jobConfig || {},
     footer: commonConfig.footer,
     citiesConfig: commonConfig.cities
   };
