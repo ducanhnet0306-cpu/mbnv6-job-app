@@ -39,7 +39,7 @@ export const ProfileContent = styled.div`
     position: relative;
 
     img.avatar {
-      width: 100%;
+      min-width: 100%;
       height: 100%;
       object-fit: cover;
     }

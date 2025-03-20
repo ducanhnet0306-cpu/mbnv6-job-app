@@ -1,76 +1,88 @@
-import { Resources } from 'resources';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
-export const ContentModal = styled.div`
+const StyledWrapper = css`
   display: flex;
+  padding: 12px 16px;
   flex-direction: column;
-  padding: 16px;
-  gap: 16px;
-`;
-
-const IconVerify = `${Resources.images.staticUrl}/images/post/verify-bussiness.png`;
-export const Logo = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  gap: 4px;
+  background-color: #fffced;
+  border-radius: 8px;
+  border: 1px solid #ffe880;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
   width: 100%;
-
-  .logo {
-    background-image: url(${IconVerify});
-    background-size: contain;
-    width: 200px;
-    height: 200px;
-
-    ${device.down.lg`
-    width: 120px;
-    height: 120px;
+  ${device.down.lg`
+     padding: 8px;
   `}
+`;
+
+export const WrapperBlock = styled.div`
+  ${StyledWrapper}
+
+  .title {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 700;
+  }
+
+  ul {
+    margin-left: 20px;
+    li b {
+      color: #078959;
+      font-weight: 700;
+    }
   }
 `;
 
-export const Content = styled.div`
+export const ButtonContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  .title {
-    font-size: 14px;
-    color: #000000;
-  }
-`;
-
-const IconVerified = `${Resources.images.staticUrl}/images/post/verified-business.svg`;
-export const ItemContent = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  align-items: flex-start;
-
-  span {
-    width: 24px;
-    height: 24px;
-    background: url(${IconVerified}) no-repeat center;
-  }
-  .content {
-    font-size: 14px;
-    color: #000000;
-  }
-`;
-
-export const WrapperButton = styled.div`
-  width: 100%;
-  margin: 8px 0px;
-  display: flex;
   align-items: center;
+  gap: 4px;
   justify-content: center;
-  button {
-    max-width: 480px;
-    background-color: #02296a;
+
+  .btn-create {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 8px;
-    padding: 9px 59px;
-    font-weight: 700;
+    width: 98px;
+    height: 40px;
+    padding: 8px 16px;
     font-size: 15px;
-    line-height: 22px;
-    color: #ffffff;
+    line-height: 21px;
+    font-weight: 700;
+    background-color: #02296a;
+    color: var(--state-white);
+    cursor: pointer;
   }
+  .btn-reload {
+    color: #003a9b;
+    text-decoration: underline;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+`;
+
+export const WaitingWrapper = styled.div`
+  ${StyledWrapper}
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  img {
+    width: 48px;
+    height: 48px;
+  }
+  > span {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  ${device.down.lg`
+     padding: 12px 16px;
+  `}
 `;

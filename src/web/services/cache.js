@@ -63,3 +63,21 @@ export async function getCommonConfig() {
     cities: cities.data
   };
 }
+
+export async function getInitCommonConfig() {
+  const configTask = getCache(
+    'commonServices.getMenuConfig',
+    commonServices.getMenuConfig
+  );
+  const footerTask = getCache(
+    'commonServices.getFooter',
+    commonServices.getFooter
+  );
+
+  const [config, footer] = await Promise.all([configTask, footerTask]);
+
+  return {
+    config: config.data,
+    footer: footer.data
+  };
+}

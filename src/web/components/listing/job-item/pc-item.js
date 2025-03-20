@@ -4,7 +4,7 @@ import {
   FavoriteClassifiedIcon,
   PartnerBadgeWrapper
 } from '@/components/common';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { isPostingUrgent } from '@/utils/common';
 import { device } from '@/styles/break-points';
 
@@ -112,9 +112,11 @@ const JobItemTitle = styled.h2`
   width: 100%;
   overflow-wrap: break-word;
 
-  > a {
-    position: relative;
+  a::after {
+    position: absolute;
     z-index: 15;
+    content: '';
+    inset: -1px;
   }
 `;
 
@@ -127,12 +129,16 @@ const JobItemSalary = styled.div`
     line-height: 27px;
     color: #bf1d28;
 
-    &::after {
-      position: absolute;
-      z-index: 10;
-      content: '';
-      inset: -1px;
-    }
+    ${props =>
+      props.isShowDetail &&
+      css`
+        &::after {
+          position: absolute;
+          z-index: 20;
+          content: '';
+          inset: -1px;
+        }
+      `}
   }
 `;
 
@@ -205,24 +211,39 @@ const QuickViewWrapper = styled.div`
   right: 12px;
   bottom: 48px;
 
+  &:hover {
+    span {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+
   > button {
-    height: 36px;
-    width: 132px;
-    border-radius: 4px;
+    width: 145px;
+    height: 40px;
+    border-radius: 8px;
     border: solid 1px
       ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
-    padding: 8px 0;
+    padding: 8px 0px;
     color: ${props => (props.isUrgent ? '#23A95D' : 'var(--default)')};
     display: flex;
+    gap: 8px;
     justify-content: center;
     align-items: center;
     background-color: #fff;
 
     span {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 150%;
     }
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 20;
+    content: '';
+    inset: -1px;
   }
 `;
 
@@ -347,10 +368,7 @@ export const JobItemPC = ({
 
             {!showDetail && (
               <JobItemDescription>
-                <JobItemSalary
-                  onClick={() => onClick(item, post_listing)}
-                  isMarginLeft={false}
-                >
+                <JobItemSalary isMarginLeft={false}>
                   <span className="salary">{item.price_display}</span>
                 </JobItemSalary>
 
@@ -381,6 +399,7 @@ export const JobItemPC = ({
                 {!showDetail && (
                   <>
                     <QuickViewWrapper
+                      onClick={() => onClick(item, post_listing)}
                       className="quick-view"
                       isUrgent={isUrgent}
                     >
@@ -390,15 +409,15 @@ export const JobItemPC = ({
                           <img
                             alt="quick view"
                             src="/icons/quick-view-urgent.svg"
-                            width={20}
-                            height={20}
+                            width={24}
+                            height={24}
                           />
                         ) : (
                           <img
                             alt="quick view"
                             src="/icons/quick-view.svg"
-                            width={20}
-                            height={20}
+                            width={24}
+                            height={24}
                           />
                         )}
                       </button>
@@ -422,6 +441,7 @@ export const JobItemPC = ({
             <JobItemSalary
               onClick={() => onClick(item, post_listing)}
               isMarginLeft={false}
+              isShowDetail={true}
             >
               <span className="salary">{item.price_display}</span>
             </JobItemSalary>

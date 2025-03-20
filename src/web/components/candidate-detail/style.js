@@ -239,7 +239,7 @@ const UpdatedAndLocation = ({ updated, citiesConfig, locations }) => (
     <Item>
       <span>Khu vực: </span>
       <span>
-        {locations && locations.length > 0 && citiesConfig[locations[0]].name}
+        {locations && locations.length > 0 && citiesConfig[locations[0]]?.name}
       </span>
     </Item>
 

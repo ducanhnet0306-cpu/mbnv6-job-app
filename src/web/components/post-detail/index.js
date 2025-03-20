@@ -45,10 +45,15 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
-import { TooltipApply, WrapperTooltipApply } from '../listing/style';
+import {
+  TooltipApply,
+  TooltipPhone,
+  WrapperTooltipApply
+} from '../listing/style';
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -92,8 +97,10 @@ const PostDetail = ({
   const [showLogin, setShowLogin] = useState(false);
 
   const [phoneDetail, setPhoneDetail] = useState('');
+  const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
 
   const pinnedRef = useRef();
+  const phoneRef = useRef();
 
   const [leftParams, rightParams] = useMemo(() => {
     if (detail?.parameters) {
@@ -114,6 +121,10 @@ const PostDetail = ({
     return [[], []];
   }, [detail?.parameters]);
 
+  useOnClickOutside(phoneRef, () => {
+    setIsShowPhoneTooltip(false);
+  });
+
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
   }, [detail, favoriteClassifieds]);
@@ -123,6 +134,12 @@ const PostDetail = ({
       getDetailUser();
     }
   }, [detail]);
+
+  useEffect(() => {
+    if (detail && authorized && !phoneDetail) {
+      getPhoneDetail();
+    }
+  }, [detail, authorized, phoneDetail]);
 
   useEffect(() => {
     const onScroll = event => {
@@ -265,15 +282,15 @@ const PostDetail = ({
 
     setLoadingApply(true);
 
-    const checkApplyResp = await jobServices.checkApplied({
+    const checkReadResp = await jobServices.checkRead({
       recruiter_id: detail.user_id,
       classified_id: detail.id
     });
-    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+    if (checkReadResp.success && !checkReadResp.data.is_read) {
       setOpenApply(true);
     } else {
       const msg =
-        checkApplyResp.error.message ||
+        checkReadResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
       toast.info(msg);
     }
@@ -417,7 +434,7 @@ const PostDetail = ({
                 </button>
               )}
 
-              <div>
+              <div style={{ position: 'relative' }}>
                 <button
                   className="default"
                   onClick={() => {
@@ -428,6 +445,22 @@ const PostDetail = ({
                 >
                   <img alt="Call" src="/icons/phone.svg" />
                 </button>
+
+                {isShowPhoneTooltip && authorized && phoneDetail && (
+                  <TooltipPhone ref={phoneRef}>
+                    <span>Số điện thoại: {phoneDetail}</span>
+                    <img
+                      src="/icons/20/copy.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                      onClick={() => {
+                        pushCallGA();
+                        handleWithServiceEnd(onClickPhone);
+                      }}
+                    />
+                  </TooltipPhone>
+                )}
               </div>
 
               <div className="default">

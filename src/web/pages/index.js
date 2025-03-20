@@ -7,7 +7,7 @@ import {
   classifiedServices,
   filterServices,
   getApiResp,
-  getCommonConfig,
+  getInitCommonConfig,
   orgServices,
   seoServices
 } from 'services';
@@ -29,6 +29,8 @@ import { trackingImpression } from '@/utils/listing';
 import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
+import { useAppContext } from '@/context';
 
 const trackingIds = [];
 
@@ -38,15 +40,25 @@ const Home = props => {
     banners,
     specialJobs,
     latestJobs,
-    citiesConfig,
-    categoryConfig,
+
     seo,
     organizations,
     popularSearches,
     latestEnterprises
   } = props;
+
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
+
+  const {
+    state: {
+      common: {
+        commonData: { cities, categories }
+      }
+    }
+  } = useAppContext();
+
+  useCommon(UseCommonType.All);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -80,10 +92,7 @@ const Home = props => {
 
       <SlickStyle />
 
-      <HomeSearch
-        citiesConfig={citiesConfig}
-        popularSearches={popularSearches}
-      />
+      <HomeSearch citiesConfig={cities} popularSearches={popularSearches} />
 
       <SplitLine heightMobile={16} heightDesktop={12} />
 
@@ -101,7 +110,7 @@ const Home = props => {
       <SpecialJob
         title="Việc làm nổi bật"
         items={specialJobs?.items || []}
-        categoryConfig={categoryConfig}
+        categoryConfig={categories}
         trackingIds={trackingIds}
         total={specialJobs?.total}
       />
@@ -115,7 +124,7 @@ const Home = props => {
             title="Tin từ doanh nghiệp"
             items={latestEnterprises?.items || []}
             total={latestEnterprises?.total}
-            categoryConfig={categoryConfig}
+            categoryConfig={categories}
             trackingIds={trackingIds}
             typeItem="business"
           />
@@ -128,7 +137,7 @@ const Home = props => {
         title="Việc làm mới nhất"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
-        categoryConfig={categoryConfig}
+        categoryConfig={categories}
         trackingIds={trackingIds}
       />
 
@@ -175,7 +184,7 @@ Home.config = {
 };
 
 Home.getInitialProps = async () => {
-  const commonConfigTask = getCommonConfig();
+  const commonConfigTask = getInitCommonConfig();
   const filterValuesTask = getApiResp(filterServices.getFilterValues, {
     category_id: 2,
     subcategory_id: 3
@@ -238,8 +247,7 @@ Home.getInitialProps = async () => {
   return {
     menuConfig,
     footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities,
-    categoryConfig: commonConfig.categories,
+
     quickJobs,
     banners,
     specialJobs,

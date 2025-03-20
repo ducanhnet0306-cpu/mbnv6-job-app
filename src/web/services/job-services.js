@@ -4,6 +4,10 @@ import { method, privateApi } from './api';
 export const jobServices = {
   checkApplied: p =>
     privateApi(`/job/v1/candidates/check-apply?${queryString.stringify(p)}`),
+  checkRead: p =>
+    privateApi(
+      `/job/v1/candidates/check-recruiter-read?${queryString.stringify(p)}`
+    ),
   jobApply: p => privateApi('/job/v1/candidates/apply', method.post, p),
   getUnread: () => privateApi('/job/v1/candidates/recruiter-unread'),
   getCandidateFilter: () =>
