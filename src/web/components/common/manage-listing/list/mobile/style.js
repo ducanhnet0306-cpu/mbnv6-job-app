@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import {
+  BoxError,
   ClassifiedBadges,
   ClassifiedPerformance,
   ClassifiedStatus,
@@ -131,11 +132,15 @@ export const ManageListingListMobileItem = ({
       <ClassifiedStatus item={item} />
 
       <InfoClassified item={item} />
-      <ClassifiedPerformance
-        data={data}
-        item={item}
-        totalApplied={item.total_applies}
-      />
+      {item.error_message && item.error_message?.includes('<li>') ? (
+        <BoxError item={item} message={item.error_message} />
+      ) : (
+        <ClassifiedPerformance
+          data={data}
+          item={item}
+          totalApplied={item.total_applies}
+        />
+      )}
 
       <ButtonsAction isBetween={item.source_id === Constant.sourceId.mbn}>
         {item.source_id === Constant.sourceId.mbn ? (

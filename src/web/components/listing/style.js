@@ -74,7 +74,7 @@ export const WrapperTooltipApply = styled.div`
 `;
 
 export const TooltipApply = styled.div`
-  background: #454749;
+  background: #001018;
   padding: 4px;
   border-radius: 4px;
   padding: 6px;
@@ -108,7 +108,7 @@ export const TooltipApply = styled.div`
     content: ' ';
     width: 9px;
     height: 9px;
-    background-color: var(--cement-darker);
+    background-color: #001018;
     border: solid transparent;
     position: absolute;
     clip-path: polygon(50% 85%, 100% 0, 0 0);
@@ -122,4 +122,66 @@ export const TooltipApply = styled.div`
         clip-path: polygon(50% 0, 100% 100%, 0 100%);
       `}
   }
+`;
+
+export const TooltipPhone = styled.div`
+  background: #001018;
+  padding: 4px;
+  border-radius: 4px;
+  padding: 10px 12px;
+  position: absolute;
+  min-width: 251px;
+  height: 40px;
+  left: 50%;
+  top: 52px;
+  width: 177px;
+  z-index: 1;
+  transform: translate(-50%, 0);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  ${props =>
+    props.positionBottom &&
+    css`
+      top: 50px;
+    `}
+  .bottom {
+    top: 0px;
+    bottom: -38px;
+  }
+
+  img {
+    cursor: pointer;
+  }
+
+  span {
+    font-size: 16px;
+    color: #ffffff;
+    line-height: 20px;
+  }
+
+  &::before {
+    content: ' ';
+    width: 9px;
+    height: 9px;
+    background-color: #001018;
+    border: solid transparent;
+    position: absolute;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    top: -10px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    ${props =>
+      props.positionBottom &&
+      css`
+        top: -11px;
+        bottom: 0px;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      `}
+  }
+
+  ${device.down.md`
+    display: none;
+  `}
 `;
