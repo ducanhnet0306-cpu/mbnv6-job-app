@@ -72,16 +72,6 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       setOpenWarnInvalidProfile(true);
       setOpenNewForm(false);
     } else {
-      await checkApplied(jobseeker);
-    }
-  };
-
-  const checkApplied = async jobseeker => {
-    const checkApplyResp = await jobServices.checkApplied({
-      recruiter_id: detail.user_id,
-      classified_id: detail.id
-    });
-    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
       // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
       // Bổ sung thêm file check hiện form sau khi xác thực số điện thoại
       if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
@@ -91,12 +81,6 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       } else {
         setOpenNewForm(true);
       }
-    } else {
-      const msg =
-        checkApplyResp.error.message ||
-        'Bạn đã ứng tuyển tin đăng này trước đó';
-      toast.info(msg);
-      setActive(false);
     }
   };
 
