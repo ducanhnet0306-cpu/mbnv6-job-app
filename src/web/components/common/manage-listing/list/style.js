@@ -1971,6 +1971,7 @@ const BodyErrorWrapper = styled.div`
     .list {
       li {
         font-size: 14px;
+        font-weight: 400;
         line-height: 20px;
         color: #001018;
         margin-left: 8px;
@@ -2050,7 +2051,6 @@ export const BoxError = ({ message, item }) => {
             className="list"
             dangerouslySetInnerHTML={{ __html: item.first_error_message }}
           />
-          <li>Tin co noi dung hien thi sai</li>
           <span>Bạn có thể sửa tin để được duyệt lại và hiển thị</span>
         </BoxErrorContent>
         <TextLink onClick={() => setOpenErrorPopup(true)}>
