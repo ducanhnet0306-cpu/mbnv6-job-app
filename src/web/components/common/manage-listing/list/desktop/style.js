@@ -212,7 +212,7 @@ export const ManageListingListPCItem = ({
 
         <LineVertical />
 
-        {item.error_message ? (
+        {item.error_message && item.error_message?.includes('<li>') ? (
           <BoxError message={item.error_message} item={item} />
         ) : (
           <ClassifiedPerformance

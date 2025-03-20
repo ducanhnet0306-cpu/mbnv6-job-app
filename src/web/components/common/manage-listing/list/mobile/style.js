@@ -132,7 +132,7 @@ export const ManageListingListMobileItem = ({
       <ClassifiedStatus item={item} />
 
       <InfoClassified item={item} />
-      {item.error_message ? (
+      {item.error_message && item.error_message?.includes('<li>') ? (
         <BoxError item={item} message={item.error_message} />
       ) : (
         <ClassifiedPerformance
