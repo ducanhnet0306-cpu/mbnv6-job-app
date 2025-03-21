@@ -1962,7 +1962,7 @@ const BodyErrorWrapper = styled.div`
     display: flex;
     flex-direction: column;
     gap: 4px;
-
+    font-size: 14px;
     .error-text {
       color: #bf1d28;
       font-weight: 600;
@@ -2073,9 +2073,6 @@ export const BoxError = ({ message, item }) => {
                 chối hiển thị với các tin đăng vi phạm quy định
               </span>
               <div className="content">
-                <span className="error-text title">
-                  Vi phạm quy định chung: Chứa nội dung không hợp lệ
-                </span>
                 <div
                   className="list"
                   dangerouslySetInnerHTML={{ __html: message }}
