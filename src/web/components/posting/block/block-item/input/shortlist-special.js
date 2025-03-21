@@ -232,15 +232,17 @@ export const InputShortListSpecial = props => {
       const businessStatus = data?.[Constant.status_business.field];
 
       setWarningBusiness(false);
-      if (businessStatus == Constant.status_business.status_value.waiting) {
+      if (
+        businessStatus == Constant.status_business.status_value.waiting ||
+        businessStatus == Constant.status_business.status_value.is_business
+      ) {
         setWarningBusiness(true);
         return;
       }
 
       // Công ty đã được duyệt (org_level >= 2)
       const isBusinessApproved =
-        businessStatus == Constant.status_business.status_value.approved ||
-        businessStatus == Constant.status_business.status_value.is_business;
+        businessStatus == Constant.status_business.status_value.approved;
 
       setVerifyBusiness(!isBusinessApproved);
     }
