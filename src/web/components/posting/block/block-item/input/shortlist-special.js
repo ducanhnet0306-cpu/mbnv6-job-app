@@ -91,6 +91,17 @@ const ItemOption = styled.div`
 const ErrorJobBusiness =
   'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
 
+const businessTypes = [
+  {
+    id: Constant.job_business_type.business.code,
+    name: Constant.job_business_type.business.name
+  },
+  {
+    id: Constant.job_business_type.personal.code,
+    name: Constant.job_business_type.personal.name
+  }
+];
+
 export const InputShortListSpecial = props => {
   const {
     item,
@@ -163,18 +174,16 @@ export const InputShortListSpecial = props => {
   );
 
   useEffect(() => {
-    if (item?.options?.length > 0) {
-      let list = isOnlyTypeBusiness(self)
-        ? item.options.filter(
-            item => item.id === Constant.job_business_type.business.code
-          )
-        : item.options;
+    let list = isOnlyTypeBusiness(self)
+      ? businessTypes.filter(
+          item => item.id === Constant.job_business_type.business.code
+        )
+      : businessTypes;
 
-      setOptions(list);
-      // clear error
-      if (isOnlyTypeBusiness(self) && error) {
-        errorBusinessRef.current.ClearError();
-      }
+    setOptions(list);
+    // clear error
+    if (isOnlyTypeBusiness(self) && error) {
+      errorBusinessRef.current.ClearError();
     }
   }, [item, self, error]);
 
