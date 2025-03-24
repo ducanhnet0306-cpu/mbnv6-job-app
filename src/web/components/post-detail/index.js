@@ -360,7 +360,7 @@ const PostDetail = ({
   };
 
   const checkAllowOpenApplyTooltip = () =>
-    openTooltip && !loadingJobseeker && !jobseeker;
+    openTooltip && !loadingJobseeker && !jobseeker && !authorized;
 
   return (
     <Container>
