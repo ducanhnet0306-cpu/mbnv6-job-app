@@ -1,5 +1,4 @@
 import { storage } from '@/browser/storage';
-import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import { classifiedServices } from '@/services';
 import { compareArr } from '@/utils/common';
@@ -8,8 +7,8 @@ import React, {
   Fragment,
   useCallback,
   useEffect,
-  useMemo,
   useReducer,
+  useRef,
   useState
 } from 'react';
 import { useForm } from 'react-hook-form';
@@ -17,8 +16,10 @@ import { BlockFooter, BlockWrapper, WrapperItem } from './styled';
 import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
-import ModalPreview from './modal-preview';
 import { toast } from 'react-toastify';
+import dynamic from 'next/dynamic';
+
+const ModalPreview = dynamic(() => import('./modal-preview'));
 
 const BlockPosting = props => {
   const {
@@ -32,25 +33,17 @@ const BlockPosting = props => {
     userInfo,
     actionSaveLocalStore,
     setSaveLocalStore,
-    setVerifyBusiness
+    setIsLoading
   } = props;
 
-  const haveDataConfig = useMemo(
-    () => Object.keys(config).length > 0,
-    [config]
-  );
-
-  // Danh sách input
-  const listRender = useMemo(() => config.groups ?? [], [config?.groups]);
-
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [files, setFiles] = useState(record[Constant.posting.images] ?? []);
   const [finalFiles, setFinalFiles] = useState([]);
   const [openPreview, setOpenPreview] = useState(false);
   const [errorItem, setErrorItem] = useState('');
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
+  const errorBusinessRef = useRef(null);
 
   const router = useRouter();
   const {
@@ -91,15 +84,11 @@ const BlockPosting = props => {
   }, [isDirty, actionSaveLocalStore]);
 
   useEffect(() => {
-    if (haveDataConfig) {
-      const filterData = config.groups.flatMap(item =>
-        item.fields.map(id => config.items[id].name)
-      );
-      setFilterArr(filterData);
-    } else {
-      setFiles([]);
-    }
-  }, [haveDataConfig, config]);
+    const filterData = config.groups.flatMap(item =>
+      item.fields.map(id => config.items[id].name)
+    );
+    setFilterArr(filterData);
+  }, [config]);
 
   useEffect(() => {
     const allFilesSuccess = files?.every(
@@ -114,9 +103,7 @@ const BlockPosting = props => {
   }, [files, setFinalFiles, showRequiredUpload]);
 
   const onSubmit = async () => {
-    if (haveDataConfig) {
-      submitWithData();
-    }
+    submitWithData();
   };
 
   const onError = useCallback(
@@ -132,12 +119,10 @@ const BlockPosting = props => {
       let data = filterArr.filter(name =>
         Object.keys(errors).find(errorName => name == errorName)
       );
-      if (haveDataConfig) {
-        let item = data[0];
-        setErrorItem(item);
-      }
+      let item = data[0];
+      setErrorItem(item);
     },
-    [config?.items, files, filterArr, haveDataConfig]
+    [config?.items, files, filterArr]
   );
 
   const checkConfig = async () => {
@@ -161,7 +146,9 @@ const BlockPosting = props => {
       return;
     }
 
-    if (submitType == 'submit') {
+    const errorWithBusiness = checkInfoBusiness();
+
+    if (submitType == 'submit' && !errorWithBusiness) {
       setOpenPreview(false);
       setIsLoading(true);
 
@@ -212,97 +199,98 @@ const BlockPosting = props => {
         }
       }
     } else {
-      if (submitType == 'preview') {
+      if (submitType == 'preview' && !errorWithBusiness) {
         setOpenPreview(true);
       }
     }
   };
 
+  const checkInfoBusiness = () => {
+    return filterArr.includes(Constant.posting.job_business_type)
+      ? errorBusinessRef.current.setError()?.isErrorBusiness || false
+      : false;
+  };
+
   return (
     <>
-      {isLoading && <PageLoader />}
-      {listRender?.length > 0 && (
-        <BlockWrapper>
-          <WrapperItem>
-            <form
-              onSubmit={handleSubmit(onSubmit, onError)}
-              id="my-form"
-              autoComplete="off"
-            >
-              <div className="input-wrapper">
-                {listRender.map(item => {
-                  return (
-                    <Fragment key={item.id}>
-                      <BlockItem
-                        config={config}
-                        item={item}
-                        key={item.id}
-                        cities={cities}
-                        record={record}
-                        setRecord={setRecord}
-                        user={user}
-                        userInfo={userInfo}
-                        setValue={setValue}
-                        clearErrors={clearErrors}
-                        categoryConfig={categoryConfig}
-                        errors={errors}
-                        register={register}
-                        isEdit={isEdit}
-                        showRequiredUpload={showRequiredUpload}
-                        files={files}
-                        setFiles={setFiles}
-                        setFinalFiles={setFinalFiles}
-                        errorItem={errorItem}
-                        setErrorItem={setErrorItem}
-                        dataListAPI={dataListAPI}
-                        setDataListAPI={setDataListAPI}
-                        actionSaveLocalStore={actionSaveLocalStore}
-                        setIsLoading={setIsLoading}
-                        setVerifyBusiness={setVerifyBusiness}
-                      />
-                    </Fragment>
-                  );
-                })}
-              </div>
-              <BlockFooter>
-                <Button
-                  variant={ButtonVariant.outline}
-                  type="submit"
-                  onClick={() => setSubmitType('preview')}
-                >
-                  Xem trước
-                </Button>
-                <Button
-                  variant={ButtonVariant.solidBlue}
-                  type="submit"
-                  onClick={checkConfig}
-                >
-                  <span>{isEdit ? 'Lưu chỉnh sửa' : 'Tiếp tục'}</span>
-                  <img
-                    alt=""
-                    src="/icons/arrow-right-white.svg"
-                    width={20}
-                    height={20}
-                  />
-                </Button>
-              </BlockFooter>
-            </form>
-          </WrapperItem>
-          {openPreview && (
-            <ModalPreview
-              detail={record}
-              onClose={() => {
-                setOpenPreview(false);
-                setSubmitType('submit');
-              }}
-              cityConfig={cities}
-              categoryConfig={config}
-              postingConfig={config}
-              setSubmitType={setSubmitType}
-            />
-          )}
-        </BlockWrapper>
-      )}
+      <BlockWrapper>
+        <WrapperItem>
+          <form
+            onSubmit={handleSubmit(onSubmit, onError)}
+            id="my-form"
+            autoComplete="off"
+          >
+            <div className="input-wrapper">
+              {config.groups.map(item => {
+                return (
+                  <Fragment key={item.id}>
+                    <BlockItem
+                      config={config}
+                      item={item}
+                      key={item.id}
+                      cities={cities}
+                      record={record}
+                      setRecord={setRecord}
+                      user={user}
+                      userInfo={userInfo}
+                      setValue={setValue}
+                      clearErrors={clearErrors}
+                      errors={errors}
+                      register={register}
+                      isEdit={isEdit}
+                      showRequiredUpload={showRequiredUpload}
+                      files={files}
+                      setFiles={setFiles}
+                      setFinalFiles={setFinalFiles}
+                      errorItem={errorItem}
+                      setErrorItem={setErrorItem}
+                      dataListAPI={dataListAPI}
+                      setDataListAPI={setDataListAPI}
+                      actionSaveLocalStore={actionSaveLocalStore}
+                      setIsLoading={setIsLoading}
+                      errorBusinessRef={errorBusinessRef}
+                    />
+                  </Fragment>
+                );
+              })}
+            </div>
+            <BlockFooter>
+              <Button
+                variant={ButtonVariant.outline}
+                type="submit"
+                onClick={() => setSubmitType('preview')}
+              >
+                Xem trước
+              </Button>
+              <Button
+                variant={ButtonVariant.solidBlue}
+                type="submit"
+                onClick={checkConfig}
+              >
+                <span>{isEdit ? 'Lưu chỉnh sửa' : 'Tiếp tục'}</span>
+                <img
+                  alt=""
+                  src="/icons/arrow-right-white.svg"
+                  width={20}
+                  height={20}
+                />
+              </Button>
+            </BlockFooter>
+          </form>
+        </WrapperItem>
+        {openPreview && (
+          <ModalPreview
+            detail={record}
+            onClose={() => {
+              setOpenPreview(false);
+              setSubmitType('submit');
+            }}
+            cityConfig={cities}
+            postingConfig={config}
+            setSubmitType={setSubmitType}
+          />
+        )}
+      </BlockWrapper>
     </>
   );
 };

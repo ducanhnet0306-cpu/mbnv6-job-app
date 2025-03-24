@@ -63,7 +63,6 @@ PageListing.getInitialProps = async ({ res, query }) => {
 
   const commonData = {
     menuConfig: commonConfig.config,
-
     filterConfig: filterConfig,
     jobConfig: jobConfig || {},
     footer: commonConfig.footer,

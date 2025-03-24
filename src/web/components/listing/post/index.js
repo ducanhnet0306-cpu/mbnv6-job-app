@@ -123,6 +123,8 @@ const ListingPosting = ({
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
   const refTooltip = useRef(null);
   const [openTooltip, setOpenTooltip] = useState(true);
+  const phoneRef = useRef(null);
+  const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
 
   const [openFormReport, setOpenFormReport] = useState(false);
 
@@ -165,6 +167,7 @@ const ListingPosting = ({
       onTrackingGA(item, Constant.ga.post_list_name.special);
       showDetail(item.id);
       setIsDetailSpecial(true);
+      setIsShowPhoneTooltip(true);
 
       // Không áp dụng cuộn đối với tin nổi bật.
       setFirstOpenDetail(false);
@@ -174,6 +177,7 @@ const ListingPosting = ({
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
+        setIsShowPhoneTooltip(true);
       }
     }
   };
@@ -183,12 +187,14 @@ const ListingPosting = ({
       onTrackingGA(item, post_listing);
       showDetail(item.id);
       setIsDetailSpecial(false);
+      setIsShowPhoneTooltip(true);
     } else {
       // chọn lại item show tooltip
       if (item.id === detail?.id) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
+        setIsShowPhoneTooltip(true);
       }
     }
   };
@@ -246,15 +252,15 @@ const ListingPosting = ({
 
     setLoadingApply(true);
 
-    const checkApplyResp = await jobServices.checkApplied({
+    const checkApplyResp = await jobServices.checkRead({
       recruiter_id: detail.user_id,
       classified_id: detail.id
     });
-    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+    if (checkApplyResp.success && !checkApplyResp.data.is_read) {
       setOpenApply(true);
     } else {
       const msg =
-        checkApplyResp.error.message ||
+        checkApplyResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
       toast.info(msg);
     }
@@ -297,6 +303,10 @@ const ListingPosting = ({
 
   useOnClickOutside(refTooltip, () => {
     setOpenTooltip(false);
+  });
+
+  useOnClickOutside(phoneRef, () => {
+    setIsShowPhoneTooltip(false);
   });
 
   //Handle form Báo cáo vi phạm
@@ -348,6 +358,7 @@ const ListingPosting = ({
             sortValue={sortValue}
             setSortValue={setSortValue}
             getListingBySort={getListingBySort}
+            setIsShowPhoneTooltip={setIsShowPhoneTooltip}
           />
         )}
 
@@ -426,6 +437,9 @@ const ListingPosting = ({
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
           setShowLogin={setShowLogin}
+          phoneRef={phoneRef}
+          isShowPhoneTooltip={isShowPhoneTooltip}
+          setIsShowPhoneTooltip={setIsShowPhoneTooltip}
         />
       )}
 

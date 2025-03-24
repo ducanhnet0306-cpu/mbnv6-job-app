@@ -53,8 +53,8 @@ const CandidatesListing = props => {
 
   const {
     citiesConfig,
-    filterConfig,
     jobConfig,
+    filterConfig,
     seo,
     filterValues,
     jobSeekerList
