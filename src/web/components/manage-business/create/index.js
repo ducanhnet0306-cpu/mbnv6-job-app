@@ -144,6 +144,7 @@ const InfoBusiness = ({
   );
 
   const isSaveStore = !isEdit && storageOrgValues;
+  const logoData = useMemo(() => data?.org?.logo || '', [data]);
 
   // options input
   const [itemActive, setItemActive] = useState('');
@@ -372,8 +373,6 @@ const InfoBusiness = ({
 
   const onSubmit = async data => {
     setLoading(true);
-
-    const logoData = data?.org?.logo || '';
 
     if (step != StepsType.VERIFY_EMAIL) {
       handleStepForm(true);

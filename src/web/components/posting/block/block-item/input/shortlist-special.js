@@ -91,6 +91,17 @@ const ItemOption = styled.div`
 const ErrorJobBusiness =
   'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
 
+const businessTypes = [
+  {
+    id: Constant.job_business_type.business.code,
+    name: Constant.job_business_type.business.name
+  },
+  {
+    id: Constant.job_business_type.personal.code,
+    name: Constant.job_business_type.personal.name
+  }
+];
+
 export const InputShortListSpecial = props => {
   const {
     item,
@@ -163,18 +174,16 @@ export const InputShortListSpecial = props => {
   );
 
   useEffect(() => {
-    if (item?.options?.length > 0) {
-      let list = isOnlyTypeBusiness(self)
-        ? item.options.filter(
-            item => item.id === Constant.job_business_type.business.code
-          )
-        : item.options;
+    let list = isOnlyTypeBusiness(self)
+      ? businessTypes.filter(
+          item => item.id === Constant.job_business_type.business.code
+        )
+      : businessTypes;
 
-      setOptions(list);
-      // clear error
-      if (isOnlyTypeBusiness(self) && error) {
-        errorBusinessRef.current.ClearError();
-      }
+    setOptions(list);
+    // clear error
+    if (isOnlyTypeBusiness(self) && error) {
+      errorBusinessRef.current.ClearError();
     }
   }, [item, self, error]);
 
@@ -223,15 +232,17 @@ export const InputShortListSpecial = props => {
       const businessStatus = data?.[Constant.status_business.field];
 
       setWarningBusiness(false);
-      if (businessStatus == Constant.status_business.status_value.waiting) {
+      if (
+        businessStatus == Constant.status_business.status_value.waiting ||
+        businessStatus == Constant.status_business.status_value.is_business
+      ) {
         setWarningBusiness(true);
         return;
       }
 
       // Công ty đã được duyệt (org_level >= 2)
       const isBusinessApproved =
-        businessStatus == Constant.status_business.status_value.approved ||
-        businessStatus == Constant.status_business.status_value.is_business;
+        businessStatus == Constant.status_business.status_value.approved;
 
       setVerifyBusiness(!isBusinessApproved);
     }

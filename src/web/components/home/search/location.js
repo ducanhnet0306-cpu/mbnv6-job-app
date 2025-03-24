@@ -215,7 +215,7 @@ export const Location = ({ citiesConfig = {}, value, setValue }) => {
 
   const getInputValue = () => {
     if (!citiesConfig || Object.keys(citiesConfig).length === 0) {
-      return '';
+      return 'Toàn quốc';
     }
 
     if (value.city_id === 0) {
