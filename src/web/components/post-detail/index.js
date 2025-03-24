@@ -136,7 +136,7 @@ const PostDetail = ({
   }, [detail]);
 
   useEffect(() => {
-    if (detail && authorized && !phoneDetail) {
+    if (detail && authorized) {
       getPhoneDetail();
     }
   }, [detail, authorized, phoneDetail]);
@@ -163,6 +163,7 @@ const PostDetail = ({
       detail.phone ||
       (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
     setPhoneDetail(phone);
+    setIsShowPhoneTooltip(true);
 
     return phone;
   };
