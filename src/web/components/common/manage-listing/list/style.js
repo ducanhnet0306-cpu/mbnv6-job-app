@@ -2077,12 +2077,13 @@ export const BoxError = ({ message, item }) => {
                   className="list"
                   dangerouslySetInnerHTML={{ __html: message }}
                 />
-                <Link
+                <a
                   className="title"
                   href="https://vieclam.net/blog/dieu-khoan-su-dung-21319/"
+                  target="_blank"
                 >
                   Xem chi tiết quy định
-                </Link>
+                </a>
               </div>
               <LineHR />
               <div>
