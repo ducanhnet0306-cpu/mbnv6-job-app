@@ -1,21 +1,23 @@
 import { getCache } from './cache';
 import { publicApi } from './api';
 
+const version = process.env.NEXT_PUBLIC_VERSION;
+
 export const commonServices = {
   getFooter: () => {
-    const url = '/job/v1/common/footer?v=20250228';
+    const url = `/job/v1/common/footer?v=${version}`;
     return getCache(url, () => publicApi(url));
   },
   getMenuConfig: () => {
-    const url = '/listing/v1/common/config?v=20250228&site_id=3';
+    const url = `/listing/v1/common/config?v=${version}&site_id=3`;
     return getCache(url, () => publicApi(url));
   },
   getJobConfig: () => {
-    const url = '/job/v1/common/config?v=20250228';
+    const url = `/job/v1/common/config?v=${version}`;
     return getCache(url, () => publicApi(url));
   },
   getCandidateFilter: () => {
-    const url = '/job/v1/common/candidate-filter?v=20250228';
+    const url = `/job/v1/common/candidate-filter?v=${version}`;
     return getCache(url, () => publicApi(url));
   }
 };
