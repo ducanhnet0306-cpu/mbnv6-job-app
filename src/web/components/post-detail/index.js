@@ -139,7 +139,7 @@ const PostDetail = ({
     if (detail && authorized) {
       getPhoneDetail();
     }
-  }, [detail, authorized, phoneDetail]);
+  }, [detail, authorized]);
 
   useEffect(() => {
     const onScroll = event => {
