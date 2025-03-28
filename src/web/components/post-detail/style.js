@@ -411,6 +411,10 @@ export const Buttons = styled.div`
   right: 16px;
   bottom: 24px;
 
+  ${device.down.md`
+    gap: 6px;
+  `}
+
   .default {
     flex: none;
     width: 40px;
@@ -808,4 +812,50 @@ export const BadgeLoyal = styled.div`
 export const MobileWarningWrapper = styled.div`
   margin-top: 6px;
   background-color: #fff;
+`;
+
+export const MoreOptions = styled.div`
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  box-shadow: 0px 2px 6px 2px #00000026;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+
+  ${props =>
+    props.scrollOver
+      ? css`
+          bottom: 76px;
+          right: 16px;
+        `
+      : css`
+          right: 16px;
+          top: 195px;
+        `}
+
+  ${device.up.lg`
+      right: 0px;
+      top: 50px;
+  `}
+`;
+
+export const Option = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+
+  span {
+    font-size: 14px;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  ${device.up.lg`
+    &:hover {
+      background-color: #effff4;
+    }
+  `}
 `;

@@ -121,7 +121,7 @@ export const TimeAndLocation = styled.div`
 export const Buttons = styled.div`
   position: static;
   display: flex;
-  gap: 16px;
+  gap: 6px;
   margin-top: 16px;
 
   ${props =>
@@ -452,4 +452,45 @@ export const ContentBoxPartner = styled.div`
      margin: 12px;
     `}
   }
+`;
+
+export const MoreOptions = styled.div`
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  box-shadow: 0px 2px 6px 2px #00000026;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+
+  ${props =>
+    props.scrollOver
+      ? css`
+          bottom: 76px;
+          right: 16px;
+        `
+      : css`
+          right: 16px;
+          top: 190px;
+        `}
+`;
+
+export const Option = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+
+  span {
+    font-size: 14px;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  ${device.up.lg`
+    &:hover {
+      background-color: #effff4;
+    }
+  `}
 `;

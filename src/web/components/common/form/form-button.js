@@ -228,12 +228,12 @@ const GhostButtonBlueColor = styled(StyledButton)`
 `;
 
 const RoundedButton = styled(StyledButton)`
-  border-radius: 50%;
+  border-radius: 50% !important;
   width: 40px !important;
 `;
 
 const BlueRoundedButton = styled(RoundedButton)`
-  border-color: var(--default);
+  border-color: var(--default) !important;
   background-color: #fff;
 `;
 
@@ -267,6 +267,23 @@ const OutlineDarkerButton = styled(StyledButton)`
   }
 `;
 
+const OutlineGreenButton = styled(StyledButton)`
+  background-color: #effff4;
+  color: #078959;
+  border: 1px solid #078959 !important;
+  &:hover {
+    background-color: var(--cement-lightest);
+  }
+  &:disabled {
+    background-color: var(--cement-lighter) !important;
+    border: none;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
+`;
+
 export const ButtonVariant = {
   default: 'default',
   outline: 'outline',
@@ -279,7 +296,8 @@ export const ButtonVariant = {
   rounded: 'rounded',
   blueRounded: 'blueRounded',
   solidDarker: 'solidDarker',
-  outlineDarker: 'outlineDarker'
+  outlineDarker: 'outlineDarker',
+  outlineGreen: 'outlineGreen'
 };
 
 const Buttons = {
@@ -294,7 +312,8 @@ const Buttons = {
   [ButtonVariant.rounded]: RoundedButton,
   [ButtonVariant.blueRounded]: BlueRoundedButton,
   [ButtonVariant.solidDarker]: SolidDarkerButton,
-  [ButtonVariant.outlineDarker]: OutlineDarkerButton
+  [ButtonVariant.outlineDarker]: OutlineDarkerButton,
+  [ButtonVariant.outlineGreen]: OutlineGreenButton
 };
 
 export const Button = props => {

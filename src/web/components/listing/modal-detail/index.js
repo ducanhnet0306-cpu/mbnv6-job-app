@@ -21,7 +21,9 @@ import {
   ParameterIcon,
   WarningContainer,
   BodyWrapper,
-  ContentBoxPartner
+  ContentBoxPartner,
+  MoreOptions,
+  Option
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -50,6 +52,7 @@ import { TooltipApply, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from '@/components/common/organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -91,13 +94,20 @@ export const ModalDetail = ({
   const [scrollOver, setScrollOver] = useState(false);
 
   const [phoneDetail, setPhoneDetail] = useState('');
+  const [expand, setExpand] = useState(false);
+  const [showShareMethod, setShowShareMethod] = useState(false);
 
   const pinnedRef = useRef();
+  const expandRef = useRef();
 
   useEffect(() => {
     bodyOverflow(true);
     return () => bodyOverflow(false);
   }, []);
+
+  useOnClickOutside(expandRef, () => {
+    setExpand(false);
+  });
 
   useEffect(() => {
     if (detail) {
@@ -222,11 +232,13 @@ export const ModalDetail = ({
       return;
     }
 
-    trackingContact(
-      detail.id,
-      detail.user_id,
-      Constant.tracking_contact_type.call
-    );
+    if (!phoneDetail) {
+      trackingContact(
+        detail.id,
+        detail.user_id,
+        Constant.tracking_contact_type.call
+      );
+    }
 
     let phone = phoneDetail;
     if (!phone) {
@@ -307,7 +319,7 @@ export const ModalDetail = ({
               }}
               disabled={loadingApply}
             >
-              Ứng tuyển ngay
+              Ứng tuyển
             </Button>
             {openTooltip && !jobseeker && (
               <TooltipApply
@@ -319,35 +331,70 @@ export const ModalDetail = ({
             )}
           </WrapperTooltipApply>
 
-          {!detail.is_anonymous && allowChat && (
-            <button
-              className="default"
-              onClick={() => {
-                pushChatGA();
-                handleWithServiceEnd(onChat);
-              }}
-              type="button"
-            >
-              <img alt="Chat" src="/icons/chat.svg" />
-            </button>
+          <Button
+            variant={ButtonVariant.outlineGreen}
+            onClick={() => {
+              pushApplyGA();
+              handleWithServiceEnd(onClickPhone);
+            }}
+          >
+            <img
+              alt="Call"
+              src="/icons/24/phone-green.svg"
+              width={24}
+              height={24}
+            />
+            {!phoneDetail ? detail.phone_display : phoneDetail}
+          </Button>
+
+          <Button
+            variant={ButtonVariant.default}
+            style={{ border: 'none', width: 40, height: 40 }}
+            onClick={() => setExpand(!expand)}
+          >
+            <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+          </Button>
+
+          {expand && (
+            <MoreOptions scrollOver={scrollOver} ref={expandRef}>
+              <Option
+                onClick={() => {
+                  pushChatGA();
+                  handleWithServiceEnd(onChat);
+                }}
+              >
+                <img
+                  alt="chat"
+                  src="/icons/16/chat-icon-square.svg"
+                  width={16}
+                  height={16}
+                />
+                <span>Chat</span>
+              </Option>
+
+              <Option
+                onClick={() => {
+                  setShowShareMethod(!showShareMethod);
+                  setExpand(false);
+                }}
+              >
+                <img
+                  alt="share"
+                  src="/icons/16/share-icon.svg"
+                  width={16}
+                  height={16}
+                />
+                <span>Chia sẻ</span>
+              </Option>
+            </MoreOptions>
           )}
 
-          <div>
-            <button
-              className="default"
-              onClick={() => {
-                pushCallGA();
-                handleWithServiceEnd(onClickPhone);
-              }}
-              type="button"
-            >
-              <img alt="Call" src="/icons/phone.svg" />
-            </button>
-          </div>
-
-          <div className="default">
-            <ShareButton turnOffOverflowWhenClose={false} detail={detail} />
-          </div>
+          <ShareButton
+            detail={detail}
+            showShareMethod={showShareMethod}
+            setShowShareMethod={setShowShareMethod}
+            turnOffOverflowWhenClose={false}
+          />
         </Buttons>
 
         <div ref={pinnedRef} />
