@@ -13,7 +13,6 @@ import {
   JobDescription,
   JobDescriptionContent,
   ParameterListWrapper,
-  NoteService,
   PostTitle,
   PostSalary,
   Buttons,
@@ -25,13 +24,16 @@ import {
   JobBodyMain,
   ParameterIcon,
   MoreOptions,
-  Option
+  Option,
+  NoteService,
+  ImageWrapper,
+  ContentWrapper,
+  NoteServiceWrapper
 } from './style';
 import {
   bodyOverflow,
   copyToClipboard,
   dateServiceEndExpired,
-  formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
@@ -395,6 +397,8 @@ const PostDetail = ({
     }
   };
 
+  console.log('detail: ', detail);
+
   const checkAllowOpenApplyTooltip = () =>
     openTooltip && !loadingJobseeker && !jobseeker && !authorized;
 
@@ -556,34 +560,6 @@ const PostDetail = ({
 
           <JobBodyWrapper>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
-            {detail.message && (
-              <NoteService>
-                <div className="desktop-wrapper">
-                  <img src="/images/timetable.png" alt="" />
-                  <div>
-                    <p className="title">
-                      Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
-                      <span className="service-end">
-                        {formatDate(
-                          detail.service_end,
-                          Constant.dateFormat.serviceExpired
-                        )}
-                        .
-                      </span>
-                    </p>
-
-                    <p className="sub-title pc-only">
-                      Có thể việc làm này đã không còn tuyển dụng.
-                    </p>
-                  </div>
-                </div>
-
-                <p className="sub-title mobile-only">
-                  Có thể việc làm này đã không còn tuyển dụng.
-                </p>
-              </NoteService>
-            )}
-
             <JobBodyMain>
               <ParameterWrapper>
                 <h2>Thông tin cơ bản</h2>
@@ -671,6 +647,27 @@ const PostDetail = ({
               <ReportViolation detail={detail || {}} />
             </JobBodyMain>
           </JobBodyWrapper>
+
+          {detail.message && (
+            <>
+              <SplitLine heightDesktop={38} heightMobile={0} />
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops.png" alt="" />
+
+                  <ContentWrapper>
+                    <div className="content title">
+                      Tin đăng này đã hết hạn dịch vụ!!!
+                    </div>
+                    <div className="content">
+                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
+                      chọn tin hết hạn quá lâu bạn nhé!
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+            </>
+          )}
 
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 
