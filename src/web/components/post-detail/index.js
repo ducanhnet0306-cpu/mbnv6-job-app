@@ -397,8 +397,6 @@ const PostDetail = ({
     }
   };
 
-  console.log('detail: ', detail);
-
   const checkAllowOpenApplyTooltip = () =>
     openTooltip && !loadingJobseeker && !jobseeker && !authorized;
 
