@@ -39,7 +39,7 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
-import { TooltipApply, WrapperTooltipApply } from '../style';
+import { TooltipApply, TooltipCopy, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
@@ -89,6 +89,7 @@ export const SidebarDetail = ({
   const [phoneDetail, setPhoneDetail] = useState('');
   const [expand, setExpand] = useState(false);
   const [showShareMethod, setShowShareMethod] = useState(false);
+  const [showTooltipCopy, setShowTooltipCopy] = useState(false);
 
   const headerRef = useRef(null);
   const expandRef = useRef();
@@ -117,11 +118,27 @@ export const SidebarDetail = ({
   useEffect(() => {
     if (detail) {
       setLiked(favoriteClassifieds.includes(detail.id));
-      // if (authorized) {
-      //   getPhoneDetail();
-      // }
     }
   }, [detail, favoriteClassifieds]);
+
+  useEffect(() => {
+    setPhoneDetail('');
+    setShowTooltipCopy(false);
+  }, [detail]);
+
+  useEffect(() => {
+    let timer = null;
+    if (showTooltipCopy) {
+      timer = setTimeout(() => {
+        setShowTooltipCopy(false);
+      }, 4000);
+    }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [showTooltipCopy]);
 
   const getPhoneDetail = async () => {
     const phone =
@@ -204,18 +221,15 @@ export const SidebarDetail = ({
         detail.user_id,
         Constant.tracking_contact_type.call
       );
-
-      let phone = phoneDetail;
-      if (!phone) {
-        phone = await getPhoneDetail();
-      }
-
-      copyToClipboard(phone);
-      toast.success('Đã sao chép số điện thoại');
-    } else {
-      copyToClipboard(phoneDetail);
-      toast.success('Đã sao chép số điện thoại');
     }
+
+    let phone = phoneDetail;
+    if (!phone) {
+      phone = await getPhoneDetail();
+    }
+
+    copyToClipboard(phone);
+    setShowTooltipCopy(true);
   };
 
   const onLike = () => {
@@ -325,21 +339,29 @@ export const SidebarDetail = ({
             )}
           </WrapperTooltipApply>
 
-          <Button
-            variant={ButtonVariant.outlineGreen}
-            onClick={() => {
-              pushApplyGA();
-              handleWithServiceEnd(onClickPhone);
-            }}
-          >
-            <img
-              alt="Call"
-              src="/icons/24/phone-green.svg"
-              width={24}
-              height={24}
-            />
-            {!phoneDetail ? detail.phone_display : phoneDetail}
-          </Button>
+          <WrapperTooltipApply>
+            <Button
+              variant={ButtonVariant.outlineGreen}
+              onClick={() => {
+                pushApplyGA();
+                handleWithServiceEnd(onClickPhone);
+              }}
+            >
+              <img
+                alt="Call"
+                src="/icons/24/phone-green.svg"
+                width={24}
+                height={24}
+              />
+              {!phoneDetail ? detail.phone_display : phoneDetail}
+            </Button>
+
+            {showTooltipCopy && (
+              <TooltipCopy>
+                <span>Đã sao chép</span>
+              </TooltipCopy>
+            )}
+          </WrapperTooltipApply>
 
           <Button
             variant={ButtonVariant.default}

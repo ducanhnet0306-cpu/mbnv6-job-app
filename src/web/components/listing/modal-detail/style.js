@@ -472,7 +472,7 @@ export const MoreOptions = styled.div`
         `
       : css`
           right: 16px;
-          top: 190px;
+          top: 215px;
         `}
 `;
 

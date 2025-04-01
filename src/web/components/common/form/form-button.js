@@ -272,7 +272,7 @@ const OutlineGreenButton = styled(StyledButton)`
   color: #078959;
   border: 1px solid #078959 !important;
   &:hover {
-    background-color: var(--cement-lightest);
+    background-color: #d7fae0;
   }
   &:disabled {
     background-color: var(--cement-lighter) !important;

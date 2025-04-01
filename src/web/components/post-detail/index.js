@@ -48,12 +48,16 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
-import { TooltipApply, WrapperTooltipApply } from '../listing/style';
+import {
+  TooltipApply,
+  TooltipCopy,
+  WrapperTooltipApply
+} from '../listing/style';
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import useWindowSize from '@/hooks/use-window-size';
+import { useRouter } from 'next/router';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -85,6 +89,7 @@ const PostDetail = ({
       common: { isMobile }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [liked, setLiked] = useState(false);
   const [userInfo, setUserInfo] = useState({});
@@ -100,6 +105,7 @@ const PostDetail = ({
   const [phoneDetail, setPhoneDetail] = useState('');
   const [expand, setExpand] = useState(false);
   const [showShareMethod, setShowShareMethod] = useState(false);
+  const [showTooltipCopy, setShowTooltipCopy] = useState(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -124,7 +130,9 @@ const PostDetail = ({
   }, [detail?.parameters]);
 
   useOnClickOutside(expandRef, () => {
-    setExpand(false);
+    if (expand) {
+      setExpand(false);
+    }
   });
 
   useEffect(() => {
@@ -160,6 +168,27 @@ const PostDetail = ({
 
     return () => window.removeEventListener('scroll', onscroll);
   }, []);
+
+  useEffect(() => {
+    let timer = null;
+    if (showTooltipCopy) {
+      timer = setTimeout(() => {
+        setShowTooltipCopy(false);
+      }, 4000);
+    }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [showTooltipCopy]);
+
+  useEffect(() => {
+    if (router.asPath) {
+      setPhoneDetail('');
+      setShowTooltipCopy(false);
+    }
+  }, [router.asPath]);
 
   const getPhoneDetail = async () => {
     const phone =
@@ -351,7 +380,7 @@ const PostDetail = ({
     }
 
     copyToClipboard(phone);
-    toast.success('Đã sao chép số điện thoại');
+    setShowTooltipCopy(true);
 
     if (isMobile) {
       window.location.href = `tel:${phone}`;
@@ -441,21 +470,31 @@ const PostDetail = ({
                 )}
               </WrapperTooltipApply>
 
-              <Button
-                variant={ButtonVariant.outlineGreen}
-                onClick={() => {
-                  pushApplyGA();
-                  handleWithServiceEnd(onClickPhone);
-                }}
-              >
-                <img
-                  alt="Call"
-                  src="/icons/24/phone-green.svg"
-                  width={24}
-                  height={24}
-                />
-                {!phoneDetail ? detail.phone_display : phoneDetail}
-              </Button>
+              <WrapperTooltipApply>
+                <Button
+                  variant={ButtonVariant.outlineGreen}
+                  onClick={() => {
+                    pushApplyGA();
+                    handleWithServiceEnd(onClickPhone);
+                  }}
+                >
+                  <img
+                    alt="Call"
+                    src="/icons/24/phone-green.svg"
+                    width={24}
+                    height={24}
+                  />
+                  {!phoneDetail && detail.phone_display
+                    ? detail.phone_display
+                    : phoneDetail}
+                </Button>
+
+                {showTooltipCopy && (
+                  <TooltipCopy>
+                    <span>Đã sao chép</span>
+                  </TooltipCopy>
+                )}
+              </WrapperTooltipApply>
 
               <Button
                 variant={ButtonVariant.default}

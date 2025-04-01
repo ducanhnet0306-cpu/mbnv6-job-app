@@ -123,3 +123,38 @@ export const TooltipApply = styled.div`
       `}
   }
 `;
+
+export const TooltipCopy = styled.div`
+  background: #ecf6fe;
+  padding: 3px 5px;
+  border-radius: 8px;
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  width: fit-content;
+  z-index: 1;
+  transform: translateX(-50%);
+
+  span {
+    font-family: Arial;
+    font-size: 13px;
+    color: #000000;
+    font-weight: 400;
+    line-height: 150%;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  &::before {
+    content: ' ';
+    width: 9px;
+    height: 9px;
+    background-color: #ecf6fe;
+    border: solid transparent;
+    position: absolute;
+    clip-path: polygon(50% 85%, 100% 0, 0 0);
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+`;
