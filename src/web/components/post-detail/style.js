@@ -824,7 +824,7 @@ export const NoteService = styled.div`
 `;
 
 export const ContentWrapper = styled.div`
-  padding: 20px 16px 20px 116px;
+  padding: 20px 160px 20px 116px;
   display: flex;
   flex-direction: column;
   gap: 4px;
