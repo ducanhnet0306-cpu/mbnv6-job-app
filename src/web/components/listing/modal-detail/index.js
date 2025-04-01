@@ -76,7 +76,7 @@ export const ModalDetail = ({
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  setShowLogin
+  onShowContact
 }) => {
   const {
     state: {
@@ -158,8 +158,9 @@ export const ModalDetail = ({
 
   const showPhoneHandle = child => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     child.querySelectorAll('span').forEach(async item => {
@@ -218,8 +219,9 @@ export const ModalDetail = ({
 
   const onClickPhone = async () => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     trackingContact(

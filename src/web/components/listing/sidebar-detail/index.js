@@ -69,10 +69,10 @@ export const SidebarDetail = ({
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  setShowLogin,
   isShowPhoneTooltip,
   setIsShowPhoneTooltip,
-  phoneRef
+  phoneRef,
+  onShowContact
 }) => {
   const {
     state: {
@@ -124,8 +124,9 @@ export const SidebarDetail = ({
 
   const showPhoneHandle = child => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     child.querySelectorAll('span').forEach(async item => {
@@ -184,8 +185,9 @@ export const SidebarDetail = ({
 
   const onClickPhone = async () => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     trackingContact(
