@@ -43,7 +43,7 @@ import {
   deleteFavoriteClassified
 } from '@/utils/favorites';
 import { getDetailListingGA } from '@/utils/ga';
-import { classifiedServices, jobServices } from '@/services';
+import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 import { Constant, Resources } from '@/resources';
@@ -236,8 +236,9 @@ const PostDetail = ({
 
   const showPhoneHandle = child => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     child.querySelectorAll('span').forEach(async item => {
@@ -305,8 +306,9 @@ const PostDetail = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     if (jobseeker?.allow_apply === false) {
@@ -342,8 +344,9 @@ const PostDetail = ({
 
   const onClickChat = () => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     trackingContact(
@@ -364,8 +367,9 @@ const PostDetail = ({
 
   const onClickPhone = async () => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     if (!phoneDetail) {
@@ -399,6 +403,12 @@ const PostDetail = ({
 
   const checkAllowOpenApplyTooltip = () =>
     openTooltip && !loadingJobseeker && !jobseeker && !authorized;
+
+  const onShowContact = () => {
+    const v = allowShowContact(detail.id);
+    setShowLogin(!v);
+    return v;
+  };
 
   return (
     <Container>

@@ -20,7 +20,12 @@ import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
-import { classifiedServices, getApiResp, jobServices } from '@/services';
+import {
+  allowShowContact,
+  classifiedServices,
+  getApiResp,
+  jobServices
+} from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
@@ -241,8 +246,9 @@ const ListingPosting = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     if (jobseeker?.allow_apply === false) {
@@ -278,8 +284,9 @@ const ListingPosting = ({
 
   const onClickChat = () => {
     if (!authorized) {
-      setShowLogin(true);
-      return;
+      if (!onShowContact()) {
+        return;
+      }
     }
 
     openChat();
@@ -321,6 +328,12 @@ const ListingPosting = ({
     const newUrl = getUrlWithQuery(currentFilterValues, sortId);
 
     router.push(newUrl, undefined, { shallow: false, scroll: true });
+  };
+
+  const onShowContact = () => {
+    const v = allowShowContact(detail.id);
+    setShowLogin(!v);
+    return v;
   };
 
   return (
@@ -436,10 +449,10 @@ const ListingPosting = ({
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
-          setShowLogin={setShowLogin}
           phoneRef={phoneRef}
           isShowPhoneTooltip={isShowPhoneTooltip}
           setIsShowPhoneTooltip={setIsShowPhoneTooltip}
+          onShowContact={onShowContact}
         />
       )}
 
@@ -460,7 +473,7 @@ const ListingPosting = ({
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
-          setShowLogin={setShowLogin}
+          onShowContact={onShowContact}
         />
       )}
 
