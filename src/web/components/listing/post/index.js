@@ -246,9 +246,8 @@ const ListingPosting = ({
 
   const onApply = async () => {
     if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
+      setShowLogin(true);
+      return;
     }
 
     if (jobseeker?.allow_apply === false) {
