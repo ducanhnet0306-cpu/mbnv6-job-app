@@ -176,7 +176,7 @@ export const ModalDetail = ({
         const phone = await getEncryptedPhone(
           detail.id,
           item.dataset.phoneEnc,
-          self.id
+          self?.id
         );
         if (phone) {
           item.innerText = phone;

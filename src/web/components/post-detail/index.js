@@ -161,7 +161,7 @@ const PostDetail = ({
   const getPhoneDetail = async () => {
     const phone =
       detail.phone ||
-      (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self?.id));
     setPhoneDetail(phone);
     setIsShowPhoneTooltip(true);
 
