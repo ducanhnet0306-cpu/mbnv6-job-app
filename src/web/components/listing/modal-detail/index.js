@@ -267,7 +267,7 @@ export const ModalDetail = ({
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   const handleWithServiceEnd = nextFunction => {
-    if (dateServiceEndExpired(detail.service_end)) {
+    if (detail.is_service_expired) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
