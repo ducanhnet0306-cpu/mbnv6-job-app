@@ -116,7 +116,7 @@ export const SidebarDetail = ({
   const getPhoneDetail = async () => {
     const phone =
       detail.phone ||
-      (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self?.id));
     setPhoneDetail(phone);
 
     return phone;
@@ -142,7 +142,7 @@ export const SidebarDetail = ({
         const phone = await getEncryptedPhone(
           detail.id,
           item.dataset.phoneEnc,
-          self.id
+          self?.id
         );
         if (phone) {
           item.innerText = phone;
