@@ -29,8 +29,6 @@ export const JobseekerBox = ({
 }) => {
   const router = useRouter();
 
-  console.log('jobseeker', jobseeker);
-
   const defaultAvatar = '/images/default-avatar.png';
   const avatar = jobseeker?.avatar || defaultAvatar;
 

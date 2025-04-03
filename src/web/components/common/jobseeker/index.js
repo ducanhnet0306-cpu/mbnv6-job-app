@@ -26,6 +26,7 @@ import { userAction } from '@/context/actions/user-action';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import queryString from 'query-string';
+import PerformanceAndAutoApply from './performance-and-auto-apply';
 
 const AccountContentMain = styled.div`
   display: flex;
@@ -195,7 +196,7 @@ const Jobseeker = props => {
 
   return (
     <>
-      <AccountWrapper bgMobileWhite={true}>
+      <AccountWrapper bgMobileWhite={false}>
         <AccountContainer paddingMobileZero={true}>
           <AccountContentWrapper>
             <AccountInfoSidebar
@@ -271,6 +272,12 @@ const Jobseeker = props => {
                   />
                 )}
               </PageContainer>
+
+              <PerformanceAndAutoApply
+                jobseeker={jobseeker}
+                totalApplied={totalApplied}
+                onView={() => setOpenView(true)}
+              />
 
               {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
               <Applied setTotalApplied={setTotalApplied} />

@@ -8,10 +8,6 @@ import { useEffect } from 'react';
 export const ViewMoreWrapper = styled.div`
   align-self: center;
   margin-bottom: 16px;
-
-  ${device.down.lg`
-    margin-bottom: 48px;
-  `}
 `;
 
 export const JobListingContainer = styled.div`
