@@ -20,6 +20,7 @@ const CardTitle = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 12px;
 
   > a {
     display: flex;
@@ -59,7 +60,7 @@ export const Jobseeker = ({
         <span>Tạo hồ sơ mới</span>
       </Link>
       <NoProfile>
-        Bạn chưa có hồ sơ - Tạo ngay hồ sơ để "săn" việc xịn
+        Bạn chưa có hồ sơ - Tạo ngay hồ sơ để &ldquo;săn&rdquo; việc xịn
       </NoProfile>
     </CardTitle>
   );
