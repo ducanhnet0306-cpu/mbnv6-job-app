@@ -43,6 +43,7 @@ export const Content = styled.div`
   background-color: #fff;
   border-radius: 8px;
   padding: 12px;
+  box-shadow: 0px 2px 4px 0px #00000029;
   cursor: pointer;
   min-height: 87px;
 
