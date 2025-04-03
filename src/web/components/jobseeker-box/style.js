@@ -42,8 +42,7 @@ export const GoodCandidate = styled.div`
 export const Content = styled.div`
   background-color: #fff;
   border-radius: 8px;
-  padding: 8px 16px;
-  box-shadow: 0px 2px 4px 0px #00000029;
+  padding: 12px;
   cursor: pointer;
   min-height: 87px;
 
