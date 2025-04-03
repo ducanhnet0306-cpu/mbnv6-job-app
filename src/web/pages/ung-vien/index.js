@@ -1,6 +1,6 @@
 import CandidatesListing from '@/components/candidates-listing';
 import { defaultValueCandidate } from '@/components/candidates-listing/data';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   commonServices,
   filterServices,
@@ -13,7 +13,7 @@ import { getSeoParamForCandidate } from '@/utils/common';
 import React from 'react';
 
 const PageListing = props => {
-  return <CandidatesListing {...props} />;
+  return <CandidatesListing {...props} setCache={PageListing.setCache} />;
 };
 
 PageListing.config = {
@@ -46,39 +46,61 @@ PageListing.config = {
   isBgr: true
 };
 
-PageListing.getInitialProps = async ({ res, query }) => {
-  const commonConfigTask = getCommonConfig();
-  const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
+// cache router
+PageListing.caches = {};
+PageListing.setCache = (key, values) => {
+  PageListing.caches[key] = values;
+};
+PageListing.getCache = key => {
+  return PageListing.caches[key] || null;
+};
 
+PageListing.getInitialProps = async ({ res, query, asPath }) => {
   const { page, sort_types, ...queryParams } = query;
 
-  let path = '/ung-vien';
+  const path = Resources.pages.candidates;
 
-  const [filterConfig, jobConfig, commonConfig] = await Promise.all([
-    filterConfigTask,
-    jobConfigTask,
-    commonConfigTask
-  ]);
-
-  const commonData = {
-    menuConfig: commonConfig.config,
-    filterConfig: filterConfig,
-    jobConfig: jobConfig || {},
-    footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities
-  };
-
-  const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
-    path,
-    ...queryParams
-  });
-
+  let commonData = {};
   let filterValues = {};
+  let isServer = !!res;
 
-  // seo listing
-  if (getFilterValuesResp.success) {
-    filterValues = getFilterValuesResp.data || {};
+  if (!res) {
+    if (Object.prototype.hasOwnProperty.call(PageListing.caches, asPath)) {
+      const cache = PageListing.getCache(asPath);
+      return { ...cache, isServer };
+    }
+  }
+
+  // call api
+  // server first load
+  if (!!res || Object.keys(commonData).length === 0) {
+    const commonConfigTask = getCommonConfig();
+    const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+    const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
+
+    const [filterConfig, jobConfig, commonConfig] = await Promise.all([
+      filterConfigTask,
+      jobConfigTask,
+      commonConfigTask
+    ]);
+
+    commonData = {
+      menuConfig: commonConfig.config,
+      filterConfig: filterConfig,
+      jobConfig: jobConfig || {},
+      footer: commonConfig.footer,
+      citiesConfig: commonConfig.cities
+    };
+
+    const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
+      path,
+      ...queryParams
+    });
+
+    // seo listing
+    if (getFilterValuesResp.success) {
+      filterValues = getFilterValuesResp.data || {};
+    }
   }
 
   if (!filterValues.candidate_filters) {
@@ -88,6 +110,7 @@ PageListing.getInitialProps = async ({ res, query }) => {
   let listingConfig = {};
 
   if (Object.keys(filterValues).length > 0) {
+    const id = filterValues.key_query;
     const params = filterValues.candidate_filters;
 
     const pageNo = Math.max(1, parseInt(query.page || 1));
@@ -110,13 +133,15 @@ PageListing.getInitialProps = async ({ res, query }) => {
     listingConfig = {
       seo,
       filterValues,
-      jobSeekerList
+      jobSeekerList,
+      id
     };
   }
 
   return {
     ...commonData,
-    ...listingConfig
+    ...listingConfig,
+    isServer
   };
 };
 
