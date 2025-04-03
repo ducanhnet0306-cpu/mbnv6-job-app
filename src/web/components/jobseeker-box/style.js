@@ -42,10 +42,9 @@ export const GoodCandidate = styled.div`
 export const Content = styled.div`
   background-color: #fff;
   border-radius: 8px;
-  padding: 12px;
   box-shadow: 0px 2px 4px 0px #00000029;
-  cursor: pointer;
   min-height: 87px;
+  overflow: hidden;
 
   ${props => props.css}
 `;
@@ -197,6 +196,7 @@ export const CardTitle = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 12px 12px 8px 12px;
 
   .title {
     font-size: 14px;
@@ -233,5 +233,70 @@ export const RowItem = styled.span`
 
     text-overflow: ellipsis;
     overflow: hidden;
+  }
+`;
+
+export const CardInfoWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 12px;
+
+  > img {
+    border-radius: 50%;
+  }
+`;
+
+export const CardInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+`;
+
+export const CardJobTypes = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    font-size: 12px;
+    line-height: 150%;
+    color: #64646d;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+`;
+
+export const AutoApplyJobWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #fbfbfd;
+  border-top: 1px solid #ecedef;
+`;
+
+export const AutoApplyTitle = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+
+  > span {
+    font-size: 12px;
+    line-height: 150%;
+    color: #000000;
   }
 `;

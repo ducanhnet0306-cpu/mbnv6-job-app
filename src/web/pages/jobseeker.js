@@ -45,7 +45,6 @@ JobseekerPage.getInitialProps = async () => {
   return {
     menuConfig,
     footer: commonConfig.footer,
-    categoryConfig: commonConfig.categories,
     citiesConfig: commonConfig.cities
   };
 };

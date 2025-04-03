@@ -1,5 +1,10 @@
 import { getCandidatesLocation, numberWithDots } from '@/utils/common';
 import {
+  AutoApplyJobWrapper,
+  AutoApplyTitle,
+  CardInfo,
+  CardInfoWrapper,
+  CardJobTypes,
   CardTitle,
   Content,
   Profile,
@@ -9,10 +14,12 @@ import {
 } from './style';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
+import { LineHR } from '../common';
+import { Switch } from '../common/form';
 
 export const JobseekerBox = ({
   authorized,
-  jobseeker,
+  jobseeker = {},
   jobConfig = {},
   citiesConfig = {},
   unauthorizedContent,
@@ -21,6 +28,11 @@ export const JobseekerBox = ({
   isMenu
 }) => {
   const router = useRouter();
+
+  console.log('jobseeker', jobseeker);
+
+  const defaultAvatar = '/images/default-avatar.png';
+  const avatar = jobseeker?.avatar || defaultAvatar;
 
   const onClickCard = () => {
     const redirect =
@@ -37,23 +49,41 @@ export const JobseekerBox = ({
 
   const renderHasJobseeker = () => (
     <>
-      <CardTitle>
-        <div className="title">
-          {isMenu ? `${jobseeker.full_name}` : 'Hồ sơ của tôi'}
-        </div>
-        <span className="view-button" />
-      </CardTitle>
+      <div onClick={onClickCard} style={{ cursor: 'pointer' }}>
+        <CardTitle>
+          <div className="title">Hồ sơ xin việc</div>
+          <span className="view-button" />
+        </CardTitle>
 
-      <ProfileStatus jobseeker={jobseeker} />
+        {/* <ProfileStatus jobseeker={jobseeker} /> */}
 
-      <Row>
-        <RowItem>
-          <img alt="" src="/icons/job-icon-grey.svg" />
-          <span className="title">{jobTypes.join(', ')}</span>
-        </RowItem>
-      </Row>
+        <CardInfoWrapper>
+          <img src={avatar} alt="" width={48} height={48} />
+          <CardInfo>
+            <span className="title">{jobseeker?.full_name}</span>
+            <CardJobTypes>
+              <img alt="" src="/icons/job-icon-grey.svg" />
+              <span className="job-types">{jobTypes.join(', ')}</span>
+            </CardJobTypes>
+          </CardInfo>
+        </CardInfoWrapper>
+      </div>
 
-      <Row>
+      <AutoApplyJobWrapper>
+        <AutoApplyTitle>
+          <img src="/icons/24/i-blue.svg" alt="" width={24} height={24} />
+          <span>Tự động ứng tuyển</span>
+        </AutoApplyTitle>
+
+        <Switch
+          checked={false}
+          isSmall
+          onChange={() => {}}
+          isAutoApply={true}
+        />
+      </AutoApplyJobWrapper>
+
+      {/* <Row>
         <RowItem>
           <img
             alt=""
@@ -72,7 +102,7 @@ export const JobseekerBox = ({
             {numberWithDots(jobseeker.view || 0)} lượt xem
           </span>
         </RowItem>
-      </Row>
+      </Row> */}
     </>
   );
 
@@ -85,7 +115,7 @@ export const JobseekerBox = ({
   };
 
   return (
-    <Content onClick={onClickCard} style={contentStyle}>
+    <Content style={contentStyle}>
       <Profile>{renderContent()}</Profile>
     </Content>
   );
