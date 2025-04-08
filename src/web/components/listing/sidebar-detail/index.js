@@ -248,7 +248,7 @@ export const SidebarDetail = ({
   };
 
   const handleWithServiceEnd = nextFunction => {
-    if (detail.is_service_expired) {
+    if (detail.allow_apply) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
