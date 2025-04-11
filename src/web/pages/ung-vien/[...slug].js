@@ -10,10 +10,17 @@ import {
   seoServices
 } from '@/services';
 import { getSeoParamForCandidate } from '@/utils/common';
+
 import React from 'react';
 
 const CandidateSlugPage = props => {
-  return <CandidatesListing {...props} />;
+  return (
+    <CandidatesListing
+      {...props}
+      setCache={CandidateSlugPage.setCache}
+      onFilterChanged={CandidateSlugPage.onFilterChanged}
+    />
+  );
 };
 
 CandidateSlugPage.config = {
@@ -45,53 +52,101 @@ CandidateSlugPage.config = {
   },
   isBgr: true
 };
+// cache router
+CandidateSlugPage.caches = {};
+CandidateSlugPage.setCache = (key, values) => {
+  CandidateSlugPage.caches[key] = values;
+};
+CandidateSlugPage.getCache = key => {
+  return CandidateSlugPage.caches[key] || null;
+};
 
-CandidateSlugPage.getInitialProps = async ({ res, query }) => {
-  const commonConfigTask = getCommonConfig();
-  const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
+// save filter
+CandidateSlugPage.record = {};
+CandidateSlugPage.onFilterChanged = async (props, filterResult) => {
+  CandidateSlugPage.record = { props, filterResult };
+};
 
+CandidateSlugPage.getInitialProps = async ({ res, query, asPath }) => {
   const { slug, page, sort_types, ...queryParams } = query;
 
   const pathCurrent = slug.join('/');
+  const path = `${Resources.pages.candidates}/${pathCurrent}`;
 
-  let path = `${Resources.pages.candidates}/${pathCurrent}`;
-
-  const [filterConfig, jobConfig, commonConfig] = await Promise.all([
-    filterConfigTask,
-    jobConfigTask,
-    commonConfigTask
-  ]);
-
-  const commonData = {
-    menuConfig: commonConfig.config,
-    filterConfig: filterConfig,
-    jobConfig: jobConfig || {},
-    footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities
-  };
-
-  const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
-    path,
-    ...queryParams
-  });
-
+  let commonData = {};
   let filterValues = {};
+  let isServer = !!res;
 
-  // seo listing
-  if (getFilterValuesResp.success) {
-    filterValues = getFilterValuesResp.data || {};
+  if (!res) {
+    if (
+      Object.prototype.hasOwnProperty.call(CandidateSlugPage.caches, asPath)
+    ) {
+      const cache = CandidateSlugPage.getCache(asPath);
+
+      CandidateSlugPage.caches[asPath] = null;
+      return { ...cache, isServer };
+    } else {
+      if (
+        Object.prototype.hasOwnProperty.call(
+          CandidateSlugPage.record,
+          'filterResult'
+        )
+      ) {
+        const { props, filterResult } = CandidateSlugPage.record;
+
+        if (filterResult?.url == path) {
+          CandidateSlugPage.record = {};
+          filterValues = filterResult;
+          commonData = {
+            menuConfig: props.menuConfig,
+            filterConfig: props.filterConfig,
+            jobConfig: props.jobConfig,
+            footer: props.footer,
+            citiesConfig: props.citiesConfig
+          };
+        }
+      }
+    }
+  }
+
+  if (!!res || Object.keys(commonData).length === 0) {
+    const commonConfigTask = getCommonConfig();
+    const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+    const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
+
+    const [filterConfig, jobConfig, commonConfig] = await Promise.all([
+      filterConfigTask,
+      jobConfigTask,
+      commonConfigTask
+    ]);
+
+    commonData = {
+      menuConfig: commonConfig.config,
+      filterConfig: filterConfig,
+      jobConfig: jobConfig || {},
+      footer: commonConfig.footer,
+      citiesConfig: commonConfig.cities
+    };
+    const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
+      path,
+      ...queryParams
+    });
+
+    // seo listing
+    if (getFilterValuesResp.success) {
+      filterValues = getFilterValuesResp.data || {};
+    }
   }
 
   let listingConfig = {};
 
-  if (!filterValues.candidate_filters) {
+  if (!filterValues?.candidate_filters) {
     return { ...commonData, notfound: true };
   }
 
   if (Object.keys(filterValues).length > 0) {
     const params = filterValues.candidate_filters;
-
+    const id = filterValues.key_query;
     const pageNo = Math.max(1, parseInt(query.page || 1));
     const offset = Constant.pagination.limit * (pageNo - 1);
 
@@ -112,13 +167,15 @@ CandidateSlugPage.getInitialProps = async ({ res, query }) => {
     listingConfig = {
       seo,
       filterValues,
-      jobSeekerList
+      jobSeekerList,
+      id
     };
   }
 
   return {
     ...commonData,
-    ...listingConfig
+    ...listingConfig,
+    isServer
   };
 };
 

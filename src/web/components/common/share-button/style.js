@@ -2,7 +2,11 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const ShareButtonWrapper = styled.div`
-  position: relative;
+  position: absolute;
+  ${device.up.lg`
+    top: 0;
+    right: 0;
+  `}
 `;
 
 export const ShareMethodWrapper = styled.div`
@@ -15,6 +19,11 @@ export const ShareMethodWrapper = styled.div`
   z-index: 200;
 
   display: ${props => (props.show ? 'block' : 'none')};
+
+  ${device.up.lg`
+    top: 40px;
+    right: -16px;
+  `}
 
   ${device.down.lg`
     position: fixed;

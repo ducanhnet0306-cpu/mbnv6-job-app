@@ -11,7 +11,7 @@ export const UnreadCount = styled.span`
   line-height: 15px;
   font-weight: 700;
   text-align: center;
-  background-color: #ff424f;
+  background-color: #bf1d28;
   border-radius: 8px;
   border: 1px solid #ffffff;
 `;

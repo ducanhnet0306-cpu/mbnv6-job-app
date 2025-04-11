@@ -723,67 +723,6 @@ export const ButtonWrapper = styled.div`
   `}
 `;
 
-export const NoteService = styled.div`
-  width: 100%;
-  background-color: #ecedef;
-  padding: 12px;
-
-  .desktop-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    img {
-      width: 64px;
-      height: 64px;
-
-      ${device.down.lg`
-        width: 40px;
-        height: 40px;
-      `}
-    }
-
-    > div {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-
-      p.title {
-        color: #000000;
-        font-size: 14px;
-        line-height: 21px;
-        font-weight: 700;
-
-        .service-end {
-          color: #b31312;
-        }
-      }
-
-      ${device.down.lg`
-        p.title {
-          line-height: 18px;
-          font-size: 12px;
-        }
-      `}
-    }
-  }
-
-  .sub-title {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #000000;
-
-    &.mobile-only {
-      margin-top: 4px;
-    }
-  }
-
-  ${device.down.md`
-    border-radius: 8px;
-  `}
-`;
-
 export const NameWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -808,4 +747,107 @@ export const BadgeLoyal = styled.div`
 export const MobileWarningWrapper = styled.div`
   margin-top: 6px;
   background-color: #fff;
+`;
+
+export const MoreOptions = styled.div`
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  box-shadow: 0px 2px 6px 2px #00000026;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+
+  ${props =>
+    props.scrollOver
+      ? css`
+          bottom: 76px;
+          right: 16px;
+        `
+      : css`
+          right: 16px;
+          top: 195px;
+        `}
+
+  ${device.up.lg`
+      right: 0px;
+      top: 50px;
+  `}
+`;
+
+export const Option = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+
+  span {
+    font-size: 14px;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  ${device.up.lg`
+    &:hover {
+      background-color: #effff4;
+    }
+  `}
+`;
+
+export const NoteServiceWrapper = styled.div`
+  ${device.down.md`
+    background-color: #ffffff;
+  `}
+`;
+
+export const NoteService = styled.div`
+  background-color: #dbeeff;
+  border-radius: 16px;
+  position: relative;
+  height: 107px;
+
+  > img {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+
+    ${device.down.md`
+      width: 176px;
+      height: 107px
+    `}
+  }
+
+  ${device.down.md`
+    margin: 0 16px;
+  `}
+`;
+
+export const ContentWrapper = styled.div`
+  padding: 20px 160px 20px 116px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .title {
+    font-weight: 600;
+    color: #02296a !important;
+    ${device.down.md`
+      font-size: 12px !important;
+    `}
+  }
+
+  .content {
+    font-size: 14px;
+    line-height: 150%;
+    color: #212325;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
+
+  ${device.down.md`
+    padding: 40px 0px 16px 84px;
+  `}
 `;
