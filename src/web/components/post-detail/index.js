@@ -394,7 +394,7 @@ const PostDetail = ({
   };
 
   const handleWithServiceEnd = nextFunction => {
-    if (detail.allow_apply) {
+    if (!detail.allow_apply) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
