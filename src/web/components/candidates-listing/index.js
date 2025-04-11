@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
@@ -37,8 +37,6 @@ import { defaultValueCandidate } from './data';
 
 const defaultQuantity = 5;
 
-let isUnmounted = false;
-
 const CandidatesListing = props => {
   const router = useRouter();
 
@@ -60,19 +58,18 @@ const CandidatesListing = props => {
     jobSeekerList
   } = props;
 
-  const jobTypesQuery = useCallback(() =>
-    Array.isArray(query?.sort_types)
-      ? [...query?.sort_types].map(Number)
-      : [Number(query?.sort_types)]
+  const { asPath } = router;
+
+  const paramsInit = useMemo(
+    () => ({
+      ...defaultValueCandidate,
+      ...convertArrayOneElementToNumber(filterValues?.candidate_filters)
+    }),
+    [filterValues]
   );
 
-  const paramsInit = {
-    ...defaultValueCandidate,
-    ...convertArrayOneElementToNumber(filterValues?.candidate_filters),
-    sort_types: query?.sort_types
-      ? jobTypesQuery()
-      : defaultValueCandidate.sort_types
-  };
+  // query key
+  const [currentId, setCurrentId] = useState(props?.id);
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
   const [params, setParams] = useState(paramsInit);
@@ -95,7 +92,8 @@ const CandidatesListing = props => {
       url: '',
       query: '',
       candidate_filters: {},
-      breadcrumbs: []
+      breadcrumbs: [],
+      key_query: ''
     }
   );
 
@@ -110,31 +108,29 @@ const CandidatesListing = props => {
   }, []);
 
   useEffect(() => {
-    if (!router.isReady) return;
-    setJobSeekers(jobSeekerList);
-    setSeoData(seo);
-    setCurrentFilterValues(
-      filterValues || {
-        url: '',
-        query: '',
-        candidate_filters: {},
-        breadcrumbs: []
-      }
-    );
+    if (props.id === currentId) {
+      return;
+    }
+
+    setCurrentId(props.id);
+    setJobSeekers(props.jobSeekerList);
+    setSeoData(props.seo);
+    setCurrentFilterValues(props.filterValues);
     setParams({ ...paramsInit });
+  }, [props.id]);
+
+  useEffect(() => {
     const page = Math.max(1, +query.page || 1);
     if (page != currentPage) {
       setCurrentPage(page);
     }
+
+    setJobSeekers(jobSeekerList);
+
+    if (props?.isServer) {
+      props?.setCache?.(asPath, props);
+    }
   }, [router]);
-
-  useEffect(() => {
-    isUnmounted = false;
-
-    return () => {
-      isUnmounted = true;
-    };
-  }, []);
 
   useEffect(() => {
     // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
@@ -156,6 +152,20 @@ const CandidatesListing = props => {
       setSelectedUserId(null);
     }
   }, [isMobile]);
+
+  // sort_types không có trong filter config
+  useEffect(() => {
+    const sortTypeValues = Array.isArray(query?.sort_types)
+      ? [...query?.sort_types].map(Number)
+      : [Number(query?.sort_types)];
+
+    setParams(prevState => ({
+      ...prevState,
+      sort_types: query?.sort_types
+        ? sortTypeValues
+        : defaultValueCandidate.sort_types
+    }));
+  }, [query.sort_types]);
 
   const getTotalView = async () => {
     const resp = await recruiterServices.getAvailableQuantity();
@@ -215,12 +225,14 @@ const CandidatesListing = props => {
     );
 
     setSelectedUserId(null);
-    if (
-      filterValuesResp &&
-      filterValuesResp.key_query != currentFilterValues.key_query
-    ) {
+
+    if (filterValuesResp) {
       setCurrentPage(1);
       const newUrl = getUrlWithFilters(filterValuesResp, params.sort_types);
+      const { filterValues, ...otherProps } = props;
+      props?.onFilterChanged?.({ ...otherProps }, { ...filterValuesResp });
+      setCurrentFilterValues({ ...filterValuesResp });
+
       router.push(newUrl, undefined, {
         shallow: false,
         scroll: true
