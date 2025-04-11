@@ -17,6 +17,7 @@ import CommonJobItemHome from '@/components/common/common-job-item-home';
 import { useState } from 'react';
 
 import Link from 'next/link';
+import { numberWithDots } from '@/utils/common';
 
 const limitMobile = 6;
 
@@ -64,11 +65,11 @@ const LatestJob = ({
 
   const renderViewMore = () => {
     let href = Resources.pages.listing;
-    let title = `Xem thêm ${total} tin tuyển dụng`;
+    let title = `Xem thêm ${numberWithDots(total)} tin tuyển dụng`;
     // Sort listing by id: 3001
     if (typeItem === TypeLatestItem.business) {
       href = `${href}?job_sort=${Constant.sort_type_business}`;
-      title = `Xem thêm ${total} tin doanh nghiệp`;
+      title = `Xem thêm ${numberWithDots(total)} tin doanh nghiệp`;
     }
 
     return (

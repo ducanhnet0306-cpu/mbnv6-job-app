@@ -39,12 +39,13 @@ import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
-import { TooltipApply, TooltipPhone, WrapperTooltipApply } from '../style';
+import { TooltipApply, TooltipCopy, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import { PartnerDescriptionCard } from '@/components/common';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { MoreOptions, Option } from '../post/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -86,8 +87,18 @@ export const SidebarDetail = ({
   const [liked, setLiked] = useState(false);
 
   const [phoneDetail, setPhoneDetail] = useState('');
+  const [expand, setExpand] = useState(false);
+  const [showShareMethod, setShowShareMethod] = useState(false);
+  const [showTooltipCopy, setShowTooltipCopy] = useState(false);
 
   const headerRef = useRef(null);
+  const expandRef = useRef();
+
+  useOnClickOutside(expandRef, () => {
+    if (expand) {
+      setExpand(false);
+    }
+  });
 
   useEffect(() => {
     if (detail) {
@@ -107,11 +118,27 @@ export const SidebarDetail = ({
   useEffect(() => {
     if (detail) {
       setLiked(favoriteClassifieds.includes(detail.id));
-      if (authorized) {
-        getPhoneDetail();
-      }
     }
   }, [detail, favoriteClassifieds]);
+
+  useEffect(() => {
+    setPhoneDetail('');
+    setShowTooltipCopy(false);
+  }, [detail]);
+
+  useEffect(() => {
+    let timer = null;
+    if (showTooltipCopy) {
+      timer = setTimeout(() => {
+        setShowTooltipCopy(false);
+      }, 4000);
+    }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [showTooltipCopy]);
 
   const getPhoneDetail = async () => {
     const phone =
@@ -190,11 +217,13 @@ export const SidebarDetail = ({
       }
     }
 
-    trackingContact(
-      detail.id,
-      detail.user_id,
-      Constant.tracking_contact_type.call
-    );
+    if (!phoneDetail) {
+      trackingContact(
+        detail.id,
+        detail.user_id,
+        Constant.tracking_contact_type.call
+      );
+    }
 
     let phone = phoneDetail;
     if (!phone) {
@@ -202,7 +231,7 @@ export const SidebarDetail = ({
     }
 
     copyToClipboard(phone);
-    toast.success('Đã sao chép số điện thoại');
+    setShowTooltipCopy(true);
   };
 
   const onLike = () => {
@@ -219,7 +248,7 @@ export const SidebarDetail = ({
   };
 
   const handleWithServiceEnd = nextFunction => {
-    if (dateServiceEndExpired(detail.service_end)) {
+    if (!detail.allow_apply) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
@@ -312,51 +341,77 @@ export const SidebarDetail = ({
             )}
           </WrapperTooltipApply>
 
-          {!detail.is_anonymous && allowChat && (
-            <button
-              className="default"
+          <WrapperTooltipApply>
+            <Button
+              variant={ButtonVariant.outlineGreen}
               onClick={() => {
-                pushChatGA();
-                handleWithServiceEnd(onChat);
-              }}
-              type="button"
-            >
-              <img alt="Chat" src="/icons/chat.svg" />
-            </button>
-          )}
-
-          <div style={{ position: 'relative' }}>
-            <button
-              className="default"
-              onClick={() => {
-                pushCallGA();
+                pushApplyGA();
                 handleWithServiceEnd(onClickPhone);
               }}
-              type="button"
             >
-              <img alt="Call" src="/icons/phone.svg" />
-            </button>
+              <img
+                alt="Call"
+                src="/icons/24/phone-green.svg"
+                width={24}
+                height={24}
+              />
+              {!phoneDetail ? detail.phone_display : phoneDetail}
+            </Button>
 
-            {isShowPhoneTooltip && authorized && phoneDetail && (
-              <TooltipPhone ref={phoneRef}>
-                <span>Số điện thoại: {phoneDetail}</span>
-                <img
-                  src="/icons/20/copy.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  onClick={() => {
-                    pushCallGA();
-                    handleWithServiceEnd(onClickPhone);
-                  }}
-                />
-              </TooltipPhone>
+            {showTooltipCopy && (
+              <TooltipCopy>
+                <span>Đã sao chép</span>
+              </TooltipCopy>
             )}
-          </div>
+          </WrapperTooltipApply>
 
-          <div className="default">
-            <ShareButton detail={detail} />
-          </div>
+          <Button
+            variant={ButtonVariant.default}
+            style={{ border: 'none', width: 40, height: 40 }}
+            onClick={() => setExpand(!expand)}
+          >
+            <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+          </Button>
+
+          {expand && (
+            <MoreOptions ref={expandRef}>
+              <Option
+                onClick={() => {
+                  pushChatGA();
+                  handleWithServiceEnd(onChat);
+                }}
+              >
+                <img
+                  alt="chat"
+                  src="/icons/16/chat-icon-square.svg"
+                  width={16}
+                  height={16}
+                />
+                <span>Chat</span>
+              </Option>
+
+              <Option
+                onClick={() => {
+                  setShowShareMethod(!showShareMethod);
+                  setExpand(false);
+                }}
+              >
+                <img
+                  alt="share"
+                  src="/icons/16/share-icon.svg"
+                  width={16}
+                  height={16}
+                />
+                <span>Chia sẻ</span>
+              </Option>
+            </MoreOptions>
+          )}
+
+          <ShareButton
+            detail={detail}
+            showShareMethod={showShareMethod}
+            setShowShareMethod={setShowShareMethod}
+          />
         </Buttons>
       </DetailHeader>
 

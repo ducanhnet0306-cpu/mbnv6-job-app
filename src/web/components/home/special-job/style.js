@@ -73,7 +73,7 @@ export const IconSpecialJob = styled.img`
 
 export const SpecialJobList = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(calc(50% - 48px), auto));
   gap: 24px;
   background-color: #ffffff;
   padding: 24px;
@@ -85,7 +85,7 @@ export const SpecialJobList = styled.div`
     padding: 24px 16px;
     border-top-right-radius: 0px;
     border-top-left-radius: 0px;
-    grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: repeat(1, minmax(calc(100% - 32px), auto));
   `};
 `;
 

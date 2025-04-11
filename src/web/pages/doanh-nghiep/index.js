@@ -2,6 +2,8 @@ import { Breadcrumb, Container } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import BusinessListingComponent from '@/components/doanh-nghiep';
 import Banner from '@/components/doanh-nghiep/banner';
+import { useAppContext } from '@/context';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { Constant } from '@/resources';
 import {
   bannerServices,
@@ -17,7 +19,17 @@ const breadcrumb = [
   { url: '/doanh-nghiep', name: 'Danh sách công ty' }
 ];
 
-const BusinessListing = ({ banners, jobConfig = {}, citiesConfig = {} }) => {
+const BusinessListing = ({ banners, jobConfig = {} }) => {
+  const {
+    state: {
+      common: {
+        commonData: { cities }
+      }
+    }
+  } = useAppContext();
+
+  useCommon(UseCommonType.Cities);
+
   return (
     <>
       <Meta title="Doanh nghiệp" />
@@ -30,10 +42,7 @@ const BusinessListing = ({ banners, jobConfig = {}, citiesConfig = {} }) => {
 
         {banners?.length > 0 && <Banner items={banners} />}
 
-        <BusinessListingComponent
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-        />
+        <BusinessListingComponent jobConfig={jobConfig} citiesConfig={cities} />
       </Container>
     </>
   );
