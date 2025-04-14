@@ -851,7 +851,7 @@ const DiscountPercentWrapper = styled.div`
 `;
 
 const PushAuto = ({
-  option,
+  option = {},
   onMinus,
   onPlus,
   countDays,
@@ -866,7 +866,7 @@ const PushAuto = ({
   setOpenPushHistoryExpected,
   setOpenPriceTable,
   getUpOption,
-  upTimes,
+  upTimes = {},
   getNextDate
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -1086,7 +1086,7 @@ const PushAuto = ({
         <AmountItemWrapper>
           <AMountItem>
             <span className="amount">Tổng số lượt đẩy</span>
-            <span className="amount">{upQuantity} lượt</span>
+            <span className="amount">{upQuantity || 0} lượt</span>
           </AMountItem>
 
           <AMountItem>

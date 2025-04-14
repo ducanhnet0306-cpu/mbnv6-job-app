@@ -122,12 +122,12 @@ const TitlePush = styled.div`
 const PopupDescribe = ({
   activeDescribe,
   setActiveDescribe,
-  dataDescribe,
-  classified,
+  dataDescribe = {},
+  classified = {},
   updateDataTracking,
   setIsBuySucceed,
   setActiveTab,
-  categoryConfig
+  categoryConfig = {}
 }) => {
   const {
     state: {
