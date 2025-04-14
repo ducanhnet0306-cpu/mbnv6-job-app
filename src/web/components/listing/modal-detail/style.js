@@ -463,16 +463,17 @@ export const MoreOptions = styled.div`
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
+  width: max-content;
 
   ${props =>
     props.scrollOver
       ? css`
-          bottom: 76px;
-          right: 16px;
+          bottom: 48px;
+          right: 0px;
         `
       : css`
-          right: 16px;
-          top: 215px;
+          right: 0px;
+          top: 48px;
         `}
 `;
 
