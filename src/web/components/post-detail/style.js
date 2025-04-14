@@ -429,6 +429,7 @@ export const Buttons = styled.div`
   @media (max-width: ${size.lg}px) {
     margin-top: 16px;
     position: static;
+    gap: 8px;
 
     ${props =>
       props.isFixed &&
