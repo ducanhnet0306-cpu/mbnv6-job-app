@@ -488,6 +488,7 @@ const PostDetail = ({
                     pushApplyGA();
                     handleWithServiceEnd(onClickPhone);
                   }}
+                  style={{ width: '156px', height: '40px' }}
                 >
                   <img
                     alt="Call"
@@ -520,20 +521,22 @@ const PostDetail = ({
                   scrollOver={isMobile && scrollOver}
                   ref={expandRef}
                 >
-                  <Option
-                    onClick={() => {
-                      pushChatGA();
-                      handleWithServiceEnd(onClickChat);
-                    }}
-                  >
-                    <img
-                      alt="chat"
-                      src="/icons/16/chat-icon-square.svg"
-                      width={16}
-                      height={16}
-                    />
-                    <span>Chat</span>
-                  </Option>
+                  {!detail.is_anonymous && allowChat && (
+                    <Option
+                      onClick={() => {
+                        pushChatGA();
+                        handleWithServiceEnd(onClickChat);
+                      }}
+                    >
+                      <img
+                        alt="chat"
+                        src="/icons/16/chat-icon-square.svg"
+                        width={16}
+                        height={16}
+                      />
+                      <span>Chat</span>
+                    </Option>
+                  )}
 
                   <Option
                     onClick={() => {
@@ -655,7 +658,7 @@ const PostDetail = ({
             </JobBodyMain>
           </JobBodyWrapper>
 
-          {detail.message && (
+          {!detail.allow_apply && (
             <>
               <SplitLine heightDesktop={38} heightMobile={0} />
               <NoteServiceWrapper>
