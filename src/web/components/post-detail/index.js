@@ -26,14 +26,12 @@ import {
   MoreOptions,
   Option,
   NoteService,
-  ImageWrapper,
   ContentWrapper,
   NoteServiceWrapper
 } from './style';
 import {
   bodyOverflow,
   copyToClipboard,
-  dateServiceEndExpired,
   toastUnimplementFeature
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
@@ -235,11 +233,11 @@ const PostDetail = ({
   };
 
   const showPhoneHandle = child => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -365,11 +363,11 @@ const PostDetail = ({
   };
 
   const onClickPhone = async () => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     if (!phoneDetail) {
       trackingContact(
