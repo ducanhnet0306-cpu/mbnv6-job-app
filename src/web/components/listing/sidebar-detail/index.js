@@ -343,7 +343,7 @@ export const SidebarDetail = ({
             <Button
               variant={ButtonVariant.outlineGreen}
               onClick={() => {
-                pushApplyGA();
+                pushCallGA();
                 handleWithServiceEnd(onClickPhone);
               }}
               style={{ width: '156px', height: '40px' }}
