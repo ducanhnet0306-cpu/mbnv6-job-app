@@ -184,7 +184,7 @@ export const SortByRadioWrapper = styled.div`
 
 export const MoreOptions = styled.div`
   position: absolute;
-  right: -16px;
+  right: 0px;
   top: 48px;
   display: flex;
   flex-direction: column;
@@ -193,6 +193,7 @@ export const MoreOptions = styled.div`
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
+  width: max-content;
 `;
 
 export const Option = styled.div`
