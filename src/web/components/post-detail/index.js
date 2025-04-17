@@ -26,14 +26,12 @@ import {
   MoreOptions,
   Option,
   NoteService,
-  ImageWrapper,
   ContentWrapper,
   NoteServiceWrapper
 } from './style';
 import {
   bodyOverflow,
   copyToClipboard,
-  dateServiceEndExpired,
   toastUnimplementFeature
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
@@ -58,8 +56,8 @@ import {
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
-import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { useRouter } from 'next/router';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -235,11 +233,11 @@ const PostDetail = ({
   };
 
   const showPhoneHandle = child => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -365,11 +363,11 @@ const PostDetail = ({
   };
 
   const onClickPhone = async () => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     if (!phoneDetail) {
       trackingContact(
@@ -446,7 +444,7 @@ const PostDetail = ({
             </JobHeaderInfo>
 
             <Buttons isFixed={scrollOver}>
-              <WrapperTooltipApply>
+              <WrapperTooltipApply style={{ width: '100%' }}>
                 <Button
                   variant={ButtonVariant.solidGreen}
                   onClick={() => {
@@ -467,6 +465,7 @@ const PostDetail = ({
                   }}
                   disabled={loadingApply}
                   className="mobile-only"
+                  style={{ width: '100%', height: '40px' }}
                 >
                   Ứng tuyển
                 </Button>
@@ -481,13 +480,14 @@ const PostDetail = ({
                 )}
               </WrapperTooltipApply>
 
-              <WrapperTooltipApply>
+              <WrapperTooltipApply style={{ width: '100%' }}>
                 <Button
                   variant={ButtonVariant.outlineGreen}
                   onClick={() => {
-                    pushApplyGA();
+                    pushCallGA();
                     handleWithServiceEnd(onClickPhone);
                   }}
+                  style={{ width: '100%', height: '40px' }}
                 >
                   <img
                     alt="Call"
@@ -507,50 +507,56 @@ const PostDetail = ({
                 )}
               </WrapperTooltipApply>
 
-              <Button
-                variant={ButtonVariant.default}
-                style={{ border: 'none', width: 40, height: 40 }}
-                onClick={() => setExpand(!expand)}
-              >
-                <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
-              </Button>
-
-              {expand && (
-                <MoreOptions
-                  scrollOver={isMobile && scrollOver}
-                  ref={expandRef}
+              <div style={{ position: 'relative' }} ref={expandRef}>
+                <Button
+                  variant={ButtonVariant.default}
+                  style={{ border: 'none', width: 40, height: 40 }}
+                  onClick={() => setExpand(!expand)}
                 >
-                  <Option
-                    onClick={() => {
-                      pushChatGA();
-                      handleWithServiceEnd(onClickChat);
-                    }}
-                  >
-                    <img
-                      alt="chat"
-                      src="/icons/16/chat-icon-square.svg"
-                      width={16}
-                      height={16}
-                    />
-                    <span>Chat</span>
-                  </Option>
+                  <img
+                    alt="more"
+                    src="/icons/3-dot.svg"
+                    width={32}
+                    height={32}
+                  />
+                </Button>
 
-                  <Option
-                    onClick={() => {
-                      setShowShareMethod(!showShareMethod);
-                      setExpand(false);
-                    }}
-                  >
-                    <img
-                      alt="share"
-                      src="/icons/16/share-icon.svg"
-                      width={16}
-                      height={16}
-                    />
-                    <span>Chia sẻ</span>
-                  </Option>
-                </MoreOptions>
-              )}
+                {expand && (
+                  <MoreOptions scrollOver={isMobile && scrollOver}>
+                    {!detail.is_anonymous && allowChat && (
+                      <Option
+                        onClick={() => {
+                          pushChatGA();
+                          handleWithServiceEnd(onClickChat);
+                        }}
+                      >
+                        <img
+                          alt="chat"
+                          src="/icons/16/chat-icon-square.svg"
+                          width={16}
+                          height={16}
+                        />
+                        <span>Chat</span>
+                      </Option>
+                    )}
+
+                    <Option
+                      onClick={() => {
+                        setShowShareMethod(!showShareMethod);
+                        setExpand(false);
+                      }}
+                    >
+                      <img
+                        alt="share"
+                        src="/icons/16/share-icon.svg"
+                        width={16}
+                        height={16}
+                      />
+                      <span>Chia sẻ</span>
+                    </Option>
+                  </MoreOptions>
+                )}
+              </div>
 
               <ShareButton
                 detail={detail}
@@ -655,7 +661,7 @@ const PostDetail = ({
             </JobBodyMain>
           </JobBodyWrapper>
 
-          {detail.message && (
+          {!detail.allow_apply && (
             <>
               <SplitLine heightDesktop={38} heightMobile={0} />
               <NoteServiceWrapper>

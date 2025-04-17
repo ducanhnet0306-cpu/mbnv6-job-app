@@ -11,7 +11,6 @@ import {
   Divider,
   JobDescription,
   Loading,
-  NoteService,
   ParameterItem,
   ParameterList,
   ParameterListWrapper,
@@ -19,13 +18,7 @@ import {
   TimeAndLocation
 } from './style';
 import { useEffect, useRef, useState } from 'react';
-import { classifiedServices } from '@/services';
-import {
-  copyToClipboard,
-  dateServiceEndExpired,
-  formatDate,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { copyToClipboard, toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';
@@ -43,9 +36,14 @@ import { TooltipApply, TooltipCopy, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
-import { PartnerDescriptionCard } from '@/components/common';
+import { PartnerDescriptionCard, SplitLine } from '@/components/common';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { MoreOptions, Option } from '../post/style';
+import {
+  ContentWrapper,
+  NoteService,
+  NoteServiceWrapper
+} from '@/components/post-detail/style';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -150,11 +148,11 @@ export const SidebarDetail = ({
   };
 
   const showPhoneHandle = child => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -211,11 +209,11 @@ export const SidebarDetail = ({
   };
 
   const onClickPhone = async () => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     if (!phoneDetail) {
       trackingContact(
@@ -345,9 +343,10 @@ export const SidebarDetail = ({
             <Button
               variant={ButtonVariant.outlineGreen}
               onClick={() => {
-                pushApplyGA();
+                pushCallGA();
                 handleWithServiceEnd(onClickPhone);
               }}
+              style={{ width: '156px', height: '40px' }}
             >
               <img
                 alt="Call"
@@ -365,47 +364,51 @@ export const SidebarDetail = ({
             )}
           </WrapperTooltipApply>
 
-          <Button
-            variant={ButtonVariant.default}
-            style={{ border: 'none', width: 40, height: 40 }}
-            onClick={() => setExpand(!expand)}
-          >
-            <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
-          </Button>
+          <div style={{ position: 'relative' }} ref={expandRef}>
+            <Button
+              variant={ButtonVariant.default}
+              style={{ border: 'none', width: 40, height: 40 }}
+              onClick={() => setExpand(!expand)}
+            >
+              <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+            </Button>
 
-          {expand && (
-            <MoreOptions ref={expandRef}>
-              <Option
-                onClick={() => {
-                  pushChatGA();
-                  handleWithServiceEnd(onChat);
-                }}
-              >
-                <img
-                  alt="chat"
-                  src="/icons/16/chat-icon-square.svg"
-                  width={16}
-                  height={16}
-                />
-                <span>Chat</span>
-              </Option>
+            {expand && (
+              <MoreOptions>
+                {!detail.is_anonymous && allowChat && (
+                  <Option
+                    onClick={() => {
+                      pushChatGA();
+                      handleWithServiceEnd(onChat);
+                    }}
+                  >
+                    <img
+                      alt="chat"
+                      src="/icons/16/chat-icon-square.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>Chat</span>
+                  </Option>
+                )}
 
-              <Option
-                onClick={() => {
-                  setShowShareMethod(!showShareMethod);
-                  setExpand(false);
-                }}
-              >
-                <img
-                  alt="share"
-                  src="/icons/16/share-icon.svg"
-                  width={16}
-                  height={16}
-                />
-                <span>Chia sẻ</span>
-              </Option>
-            </MoreOptions>
-          )}
+                <Option
+                  onClick={() => {
+                    setShowShareMethod(!showShareMethod);
+                    setExpand(false);
+                  }}
+                >
+                  <img
+                    alt="share"
+                    src="/icons/16/share-icon.svg"
+                    width={16}
+                    height={16}
+                  />
+                  <span>Chia sẻ</span>
+                </Option>
+              </MoreOptions>
+            )}
+          </div>
 
           <ShareButton
             detail={detail}
@@ -417,33 +420,6 @@ export const SidebarDetail = ({
 
       <DetailBody className="mb-scroll-y" maxHeight={bodyMaxHeight}>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
-        {detail.message && (
-          <NoteService>
-            <div className="desktop-wrapper">
-              <img src="/images/timetable.png" alt="" />
-              <div>
-                <p className="title">
-                  Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
-                  <span className="service-end">
-                    {formatDate(
-                      detail.service_end,
-                      Constant.dateFormat.serviceExpired
-                    )}
-                    .
-                  </span>
-                </p>
-
-                <p className="sub-title pc-only">
-                  Có thể việc làm này đã không còn tuyển dụng.
-                </p>
-              </div>
-            </div>
-
-            <p className="sub-title mobile-only">
-              Có thể việc làm này đã không còn tuyển dụng.
-            </p>
-          </NoteService>
-        )}
         <DetailBodyMain>
           <DetailBlock>
             <h3>Thông tin cơ bản</h3>
@@ -510,6 +486,26 @@ export const SidebarDetail = ({
                 <h4>Mô tả nơi làm việc</h4>
                 <ImageSlider images={detail.images} />
               </DetailBlock>
+            </>
+          )}
+          {!detail.allow_apply && (
+            <>
+              <SplitLine heightDesktop={8} heightMobile={0} />
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops.png" alt="" />
+
+                  <ContentWrapper style={{ padding: '20px 100px 20px 116px' }}>
+                    <div className="content title">
+                      Tin đăng này đã hết hạn dịch vụ!!!
+                    </div>
+                    <div className="content">
+                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
+                      chọn tin hết hạn quá lâu bạn nhé!
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
             </>
           )}
           {/* <ButtonWrapper>

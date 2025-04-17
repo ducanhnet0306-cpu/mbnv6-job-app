@@ -429,6 +429,7 @@ export const Buttons = styled.div`
   @media (max-width: ${size.lg}px) {
     margin-top: 16px;
     position: static;
+    gap: 8px;
 
     ${props =>
       props.isFixed &&
@@ -758,16 +759,17 @@ export const MoreOptions = styled.div`
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
+  width: max-content;
 
   ${props =>
     props.scrollOver
       ? css`
-          bottom: 76px;
-          right: 16px;
+          bottom: 48px;
+          right: 0px;
         `
       : css`
-          right: 16px;
-          top: 195px;
+          right: 0px;
+          top: 48px;
         `}
 
   ${device.up.lg`
