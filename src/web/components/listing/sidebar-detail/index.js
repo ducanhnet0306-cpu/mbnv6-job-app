@@ -364,49 +364,51 @@ export const SidebarDetail = ({
             )}
           </WrapperTooltipApply>
 
-          <Button
-            variant={ButtonVariant.default}
-            style={{ border: 'none', width: 40, height: 40 }}
-            onClick={() => setExpand(!expand)}
-          >
-            <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
-          </Button>
+          <div style={{ position: 'relative' }} ref={expandRef}>
+            <Button
+              variant={ButtonVariant.default}
+              style={{ border: 'none', width: 40, height: 40 }}
+              onClick={() => setExpand(!expand)}
+            >
+              <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+            </Button>
 
-          {expand && (
-            <MoreOptions ref={expandRef}>
-              {!detail.is_anonymous && allowChat && (
+            {expand && (
+              <MoreOptions>
+                {!detail.is_anonymous && allowChat && (
+                  <Option
+                    onClick={() => {
+                      pushChatGA();
+                      handleWithServiceEnd(onChat);
+                    }}
+                  >
+                    <img
+                      alt="chat"
+                      src="/icons/16/chat-icon-square.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>Chat</span>
+                  </Option>
+                )}
+
                 <Option
                   onClick={() => {
-                    pushChatGA();
-                    handleWithServiceEnd(onChat);
+                    setShowShareMethod(!showShareMethod);
+                    setExpand(false);
                   }}
                 >
                   <img
-                    alt="chat"
-                    src="/icons/16/chat-icon-square.svg"
+                    alt="share"
+                    src="/icons/16/share-icon.svg"
                     width={16}
                     height={16}
                   />
-                  <span>Chat</span>
+                  <span>Chia sẻ</span>
                 </Option>
-              )}
-
-              <Option
-                onClick={() => {
-                  setShowShareMethod(!showShareMethod);
-                  setExpand(false);
-                }}
-              >
-                <img
-                  alt="share"
-                  src="/icons/16/share-icon.svg"
-                  width={16}
-                  height={16}
-                />
-                <span>Chia sẻ</span>
-              </Option>
-            </MoreOptions>
-          )}
+              </MoreOptions>
+            )}
+          </div>
 
           <ShareButton
             detail={detail}

@@ -89,8 +89,7 @@ export const ModalDetail = ({
   const {
     state: {
       user: { authorized, favoriteClassifieds, jobseeker, self }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const [userInfo, setUserInfo] = useState({});
@@ -112,7 +111,9 @@ export const ModalDetail = ({
   }, []);
 
   useOnClickOutside(expandRef, () => {
-    setExpand(false);
+    if (expand) {
+      setExpand(false);
+    }
   });
 
   useEffect(() => {
@@ -332,7 +333,7 @@ export const ModalDetail = ({
         </DetailOverview>
 
         <Buttons isFixed={scrollOver}>
-          <WrapperTooltipApply positionBottom>
+          <WrapperTooltipApply style={{ width: '100%' }}>
             <Button
               variant={ButtonVariant.solidGreen}
               onClick={() => {
@@ -340,6 +341,7 @@ export const ModalDetail = ({
                 handleWithServiceEnd(onApply);
               }}
               disabled={loadingApply}
+              style={{ width: '100%', height: '40px' }}
             >
               Ứng tuyển
             </Button>
@@ -353,14 +355,14 @@ export const ModalDetail = ({
             )}
           </WrapperTooltipApply>
 
-          <WrapperTooltipApply>
+          <WrapperTooltipApply style={{ width: '100%' }}>
             <Button
               variant={ButtonVariant.outlineGreen}
               onClick={() => {
                 pushCallGA();
                 handleWithServiceEnd(onClickPhone);
               }}
-              style={{ width: '156px', height: '40px' }}
+              style={{ width: '100%', height: '40px' }}
             >
               <img
                 alt="Call"
@@ -378,7 +380,7 @@ export const ModalDetail = ({
             )}
           </WrapperTooltipApply>
 
-          <div style={{ position: 'relative' }}>
+          <div style={{ position: 'relative' }} ref={expandRef}>
             <Button
               variant={ButtonVariant.default}
               style={{ border: 'none', width: 40, height: 40 }}
@@ -388,7 +390,7 @@ export const ModalDetail = ({
             </Button>
 
             {expand && (
-              <MoreOptions scrollOver={scrollOver} ref={expandRef}>
+              <MoreOptions scrollOver={scrollOver}>
                 {!detail.is_anonymous && allowChat && (
                   <Option
                     onClick={() => {
