@@ -23,8 +23,9 @@ const TopLogo = styled.div`
   height: 200px;
   display: flex;
   position: relative;
-  .slogan-mobile {
-  }
+  ${device.down.lg`
+    height: 198px;
+  `}
 `;
 
 const Main = styled.main`
@@ -34,10 +35,6 @@ const Main = styled.main`
   justify-content: space-between;
 `;
 
-const MainContent = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
 const LeftImag = styled.div`
   display: flex;
   flex-direction: column;
@@ -52,6 +49,15 @@ const RightImg = styled.div`
   position: relative;
   height: 477px;
   ${HiddenMobile}
+`;
+
+const MainContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  gap: 16px;
+  border-radius: 16px;
+  background-color: var(--state-white);
 `;
 
 const title = 'Gợi ý việc làm phù hợp';
@@ -89,7 +95,9 @@ const SuggestSuitableJobs = () => {
               className="left-logo"
             />
           </LeftImag>
-          <MainContent>main</MainContent>
+          <MainContent>
+            <Description></Description>
+          </MainContent>
           <RightImg>
             <Image
               src={`${Resources.images.staticUrl}/images/suitable-jobs/logo-right.webp`}
