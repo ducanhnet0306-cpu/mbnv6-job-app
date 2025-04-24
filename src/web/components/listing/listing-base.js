@@ -30,11 +30,6 @@ import { getSelectJobGA } from '@/utils/ga';
 import { trackingImpression } from '@/utils/listing';
 import ListingLinkV2 from './linkv2';
 import queryString from 'query-string';
-import dynamic from 'next/dynamic';
-
-const AutoApply = dynamic(() => import('../common/auto-apply'), {
-  ssr: true
-});
 
 const trackingIds = [];
 
@@ -104,7 +99,6 @@ const ListingBase = props => {
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
   const [currentPage, setCurrentPage] = useState(parseInt(query.page || 1));
-  const [isOpenAutoApply, setIsOpenAutoApply] = useState(true);
 
   /* Record filter */
   const [filters, setFilters] = useState(() =>
@@ -356,10 +350,6 @@ const ListingBase = props => {
         <SEO data={seoData} />
 
         <SplitLine heightMobile={14} heightDesktop={30} />
-
-        {isOpenAutoApply && jobseeker && (
-          <AutoApply onClose={() => setIsOpenAutoApply(false)} />
-        )}
       </Container>
     </>
   );

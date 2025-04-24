@@ -44,7 +44,6 @@ export const Content = styled.div`
   border-radius: 8px;
   box-shadow: 0px 2px 4px 0px #00000029;
   min-height: 87px;
-  overflow: hidden;
 
   ${props => props.css}
 `;
@@ -213,12 +212,6 @@ export const CardTitle = styled.div`
   }
 `;
 
-export const Row = styled.div`
-  display: flex;
-  gap: 32px;
-  overflow: hidden;
-`;
-
 export const RowItem = styled.span`
   display: flex;
   gap: 4px;
@@ -240,7 +233,7 @@ export const CardInfoWrapper = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 12px 8px 12px;
 
   > img {
     border-radius: 50%;
@@ -286,17 +279,26 @@ export const AutoApplyJobWrapper = styled.div`
   padding: 12px;
   background-color: #fbfbfd;
   border-top: 1px solid #ecedef;
+  position: relative;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
 `;
 
 export const AutoApplyTitle = styled.div`
   display: flex;
   gap: 4px;
-  align-items: center;
+  align-items: flex-start;
   cursor: pointer;
 
-  > span {
+  .title {
     font-size: 12px;
     line-height: 150%;
     color: #000000;
+    margin-top: 3px;
+  }
+  .sub-title {
+    font-size: 10px;
+    line-height: 150%;
+    color: #64646d;
   }
 `;

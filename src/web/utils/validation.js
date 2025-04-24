@@ -141,8 +141,10 @@ export const validationsPhone = () => ({
     /^0\d{9}$/.test(value) || 'Số điện thoại phải đủ 10 số và bắt đầu bằng số 0'
 });
 
-export const validationsEmail = () => ({
-  required: 'Nhập email để nhận thông báo từ nhà tuyển dụng.',
+export const validationsEmail = (
+  message = 'Nhập email để nhận thông báo từ nhà tuyển dụng.'
+) => ({
+  required: message,
   validate: value =>
     value.length == 0 ||
     /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(value) ||

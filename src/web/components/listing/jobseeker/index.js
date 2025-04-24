@@ -74,6 +74,7 @@ export const Jobseeker = ({
         authorized={authorized}
         unauthorizedContent={renderNoneJobseeker()}
         noneJobseekerContent={renderNoneJobseeker()}
+        isListing={true}
       />
     </JobseekerBoxWrapper>
   );
