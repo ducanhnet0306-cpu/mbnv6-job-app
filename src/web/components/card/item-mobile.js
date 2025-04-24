@@ -281,16 +281,18 @@ const Title = styled.div`
 /** Vì render theo `isMobile` (client-side) nên SSR luôn render Component này.
  * Do đó cần khởi tạo css cho phiên bản desktop (sử dụng media min-width lg) tránh layout-shift trên desktop.
  */
-export const JobItemMobile = ({
+export const CardItemMobile = ({
   item,
   post_listing,
   onClick,
-  hidePartnerBadge
+  hidePartnerBadge,
+  isListing = true,
+  className = ''
 }) => {
-  const isUrgent = isPostingUrgent(item);
+  const isUrgent = isListing && isPostingUrgent(item);
   const defaultLogo = '/images/post/default-logo-business.png';
   return (
-    <JobItemWrapper id={item.id} isUrgent={isUrgent}>
+    <JobItemWrapper id={item.id} isUrgent={isUrgent} className={className}>
       <JobItemContent>
         {isUrgent && (
           <JobItemUrgentBadge>
@@ -309,7 +311,10 @@ export const JobItemMobile = ({
 
           <TitleWrapper>
             <Title>
-              <JobItemTitle onClick={() => onClick(item, post_listing)}>
+              <JobItemTitle
+                onClick={() => onClick(item, post_listing)}
+                className={`${isListing ? '' : ' handle-mobile'}`}
+              >
                 <span>{item.title}</span>
               </JobItemTitle>
 

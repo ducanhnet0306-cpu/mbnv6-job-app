@@ -282,17 +282,18 @@ const Title = styled.div`
   }
 `;
 
-export const JobItemPC = ({
+export const CardItem = ({
   item,
   post_listing,
   onClick,
   isActive,
   showDetail,
-  hidePartnerBadge
+  hidePartnerBadge,
+  isListing = true
 }) => {
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
-  const isUrgent = isPostingUrgent(item);
+  const isUrgent = isListing && isPostingUrgent(item);
 
   const defaultLogo = '/images/post/default-logo-business.png';
 
@@ -307,6 +308,9 @@ export const JobItemPC = ({
       classNames.push('has-hover-effect');
     }
 
+    if (!isListing) {
+      classNames.push('item-handle');
+    }
     return classNames.join(' ');
   };
 
@@ -342,7 +346,7 @@ export const JobItemPC = ({
                   {item.title}
                 </ShrinkTitle>
               ) : (
-                <JobItemTitle>
+                <JobItemTitle className={`${isListing ? '' : ' handle'}`}>
                   <Link
                     href={item.url}
                     target="_blank"
@@ -398,30 +402,32 @@ export const JobItemPC = ({
                 </JobItemExtra>
                 {!showDetail && (
                   <>
-                    <QuickViewWrapper
-                      onClick={() => onClick(item, post_listing)}
-                      className="quick-view"
-                      isUrgent={isUrgent}
-                    >
-                      <button>
-                        <span>Xem nhanh</span>
-                        {isUrgent ? (
-                          <img
-                            alt="quick view"
-                            src="/icons/quick-view-urgent.svg"
-                            width={24}
-                            height={24}
-                          />
-                        ) : (
-                          <img
-                            alt="quick view"
-                            src="/icons/quick-view.svg"
-                            width={24}
-                            height={24}
-                          />
-                        )}
-                      </button>
-                    </QuickViewWrapper>
+                    {isListing && (
+                      <QuickViewWrapper
+                        onClick={() => onClick(item, post_listing)}
+                        className="quick-view"
+                        isUrgent={isUrgent}
+                      >
+                        <button>
+                          <span>Xem nhanh</span>
+                          {isUrgent ? (
+                            <img
+                              alt="quick view"
+                              src="/icons/quick-view-urgent.svg"
+                              width={24}
+                              height={24}
+                            />
+                          ) : (
+                            <img
+                              alt="quick view"
+                              src="/icons/quick-view.svg"
+                              width={24}
+                              height={24}
+                            />
+                          )}
+                        </button>
+                      </QuickViewWrapper>
+                    )}
                   </>
                 )}
               </JobItemDescription>
@@ -472,26 +478,28 @@ export const JobItemPC = ({
             </JobItemExtra>
             {!showDetail && (
               <>
-                <QuickViewWrapper className="quick-view">
-                  <button>
-                    <span>Xem nhanh</span>
-                    {isUrgent ? (
-                      <img
-                        alt="quick view"
-                        src="/icons/quick-view-urgent.svg"
-                        width={20}
-                        height={20}
-                      />
-                    ) : (
-                      <img
-                        alt="quick view"
-                        src="/icons/quick-view.svg"
-                        width={20}
-                        height={20}
-                      />
-                    )}
-                  </button>
-                </QuickViewWrapper>
+                {isListing && (
+                  <QuickViewWrapper className="quick-view">
+                    <button>
+                      <span>Xem nhanh</span>
+                      {isUrgent ? (
+                        <img
+                          alt="quick view"
+                          src="/icons/quick-view-urgent.svg"
+                          width={20}
+                          height={20}
+                        />
+                      ) : (
+                        <img
+                          alt="quick view"
+                          src="/icons/quick-view.svg"
+                          width={20}
+                          height={20}
+                        />
+                      )}
+                    </button>
+                  </QuickViewWrapper>
+                )}
               </>
             )}
           </JobItemDescription>
