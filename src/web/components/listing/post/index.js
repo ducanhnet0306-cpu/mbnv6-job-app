@@ -31,8 +31,7 @@ import JobApply from '@/components/job-apply';
 import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
 import SpecialJob from '../special';
-import { JobItemPC } from '../job-item/pc-item';
-import { JobItemMobile } from '../job-item/mobile-item';
+
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
@@ -41,7 +40,16 @@ import LoginModal from '@/components/login-modal';
 import SortListing from '../sort';
 import { getUrlWithQuery } from '../listing-base';
 import { useRouter } from 'next/router';
+import { CardItem } from '@/components/card/item';
+import { CardItemMobile } from '@/components/card/item-mobile';
+import dynamic from 'next/dynamic';
 
+const InfoAutoApplyPopup = dynamic(
+  () => import('@/components/common/auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
 const Similar = ({
   similars = [],
   onClickJob,
@@ -70,14 +78,14 @@ const Similar = ({
             trackingIds={trackingIds}
           >
             {isMobile ? (
-              <JobItemMobile
+              <CardItemMobile
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
                 hidePartnerBadge={hidePartnerBadge}
               />
             ) : (
-              <JobItemPC
+              <CardItem
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
@@ -130,9 +138,8 @@ const ListingPosting = ({
   const [openTooltip, setOpenTooltip] = useState(true);
   const phoneRef = useRef(null);
   const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
-
+  const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [openFormReport, setOpenFormReport] = useState(false);
-
   const [showLogin, setShowLogin] = useState(false);
 
   // useEffect(() => {
@@ -394,13 +401,13 @@ const ListingPosting = ({
                 trackingIds={trackingIds}
               >
                 {isMobile ? (
-                  <JobItemMobile
+                  <CardItemMobile
                     item={item}
                     onClick={onClickJob}
                     post_listing={Constant.ga.post_list_name.listing}
                   />
                 ) : (
-                  <JobItemPC
+                  <CardItem
                     item={item}
                     onClick={onClickJob}
                     post_listing={Constant.ga.post_list_name.listing}
@@ -482,6 +489,14 @@ const ListingPosting = ({
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+          onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+        />
+      )}
+
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
+        <InfoAutoApplyPopup
+          onClose={() => setIsOpenInfoAutoApply(false)}
+          jobseeker={jobseeker}
         />
       )}
 

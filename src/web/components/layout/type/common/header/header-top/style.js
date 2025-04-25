@@ -161,7 +161,8 @@ export const LeftContent = styled.div`
     gap: 12px;
     max-width: 100%;
   `}
-  max-width: calc(100% - 630px - 50px)
+  max-width: calc(100% - 630px - 50px);
+  ${props => props?.hiddenRightIcon && `max-width: calc(100% - 320px)`}
 `;
 
 export const RightContent = styled.div`

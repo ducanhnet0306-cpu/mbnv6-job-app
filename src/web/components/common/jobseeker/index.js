@@ -26,6 +26,18 @@ import { userAction } from '@/context/actions/user-action';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import queryString from 'query-string';
+import PerformanceAndAutoApply from './performance-and-auto-apply';
+import dynamic from 'next/dynamic';
+
+const InfoAutoApplyPopup = dynamic(
+  () => import('../auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
+const TurnOffPopup = dynamic(() => import('../auto-apply/turn-off-popup'), {
+  ssr: false
+});
 
 const AccountContentMain = styled.div`
   display: flex;
@@ -44,7 +56,7 @@ const AccountContentMain = styled.div`
 const limit = 6;
 
 const Jobseeker = props => {
-  const { categoryConfig, citiesConfig = {}, menuConfig = {}, config } = props;
+  const { citiesConfig = {}, menuConfig = {}, config } = props;
   const {
     state: {
       user: { authorized, self, jobseeker, authType, loadJobseekerError },
@@ -63,6 +75,8 @@ const Jobseeker = props => {
   const [jobConfig, setJobConfig] = useState({});
   const [totalApplied, setTotalApplied] = useState(0);
   const [returnUrl, setReturnUrl] = useState('');
+  const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
+  const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -195,7 +209,7 @@ const Jobseeker = props => {
 
   return (
     <>
-      <AccountWrapper bgMobileWhite={true}>
+      <AccountWrapper bgMobileWhite={false}>
         <AccountContainer paddingMobileZero={true}>
           <AccountContentWrapper>
             <AccountInfoSidebar
@@ -271,6 +285,27 @@ const Jobseeker = props => {
                   />
                 )}
               </PageContainer>
+
+              <PerformanceAndAutoApply
+                jobseeker={jobseeker}
+                totalApplied={totalApplied}
+                onView={() => setOpenView(true)}
+                onOpenMail={() => setIsOpenEmailPopup(true)}
+                onViewOffPopup={() => setIsOpenTurnOffPopup(true)}
+              />
+
+              {isOpenEmailPopup && !jobseeker?.apply_auto && (
+                <InfoAutoApplyPopup
+                  onClose={() => setIsOpenEmailPopup(false)}
+                  jobseeker={jobseeker}
+                />
+              )}
+              {isOpenTurnOffPopup && (
+                <TurnOffPopup
+                  onClose={() => setIsOpenTurnOffPopup(false)}
+                  jobseeker={jobseeker}
+                />
+              )}
 
               {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
               <Applied setTotalApplied={setTotalApplied} />

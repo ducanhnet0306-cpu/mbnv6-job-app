@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
+import {
+  SearchButton,
+  SearchInner,
+  SearchInput,
+  SearchWrapper,
+  SearIcon
+} from './style';
 import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
@@ -123,7 +129,7 @@ const HeaderSearch = ({ config, filterValues }) => {
       showSearchPC={config?.desktop?.header?.showSearch}
       showSearchMobile={config?.mobile?.header?.showSearch}
     >
-      <SearchInner>
+      <SearchInner iconSearch={config.mobile.header.iconSearch}>
         <SearchInput>
           <img
             src="/icons/search.svg"
@@ -160,11 +166,18 @@ const HeaderSearch = ({ config, filterValues }) => {
             </>
           )}
         </SearchInput>
-
         <SearchButton onClick={selectFindingItem}>
           <span>Tìm việc</span>
         </SearchButton>
       </SearchInner>
+
+      {config.mobile.header.iconSearch && (
+        <SearIcon onClick={onFocusInput}>
+          <span>
+            <img src="/icons/20/search.svg" alt="search" />
+          </span>
+        </SearIcon>
+      )}
 
       {isMobile && (
         <>
