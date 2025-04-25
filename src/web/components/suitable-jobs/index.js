@@ -609,6 +609,7 @@ const SuggestSuitableJobs = props => {
   const onApply = async () => {
     setLoadingButton(true);
     if (itemChecked.length <= 0) {
+      setLoadingButton(false);
       toast.error('Vui lòng chọn tối thiểu 1 tin');
       return;
     }

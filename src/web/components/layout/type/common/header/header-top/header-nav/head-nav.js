@@ -289,7 +289,14 @@ const HeadNav = ({ menuConfig, config }) => {
         </ButtonSale>
       )}
 
-      <UnderlineButton onClick={onSwitch} content="Dành cho nhà tuyển dụng" />
+      {config.desktop.header.showToFindJob ? (
+        <UnderlineButton
+          onClick={() => router.push('/')}
+          content="Xem & Tìm kiếm tin đăng"
+        />
+      ) : (
+        <UnderlineButton onClick={onSwitch} content="Dành cho nhà tuyển dụng" />
+      )}
     </MenuWrapper>
   );
 };
