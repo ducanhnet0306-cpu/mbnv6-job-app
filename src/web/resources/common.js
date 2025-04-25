@@ -1,7 +1,7 @@
 import queryString from 'query-string';
 
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
-const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
+export const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 const rootUrl = process.env.NEXT_PUBLIC_ROOT;
 
 export const Resources = {

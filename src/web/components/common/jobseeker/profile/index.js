@@ -235,6 +235,7 @@ const JobseekerProfile = ({
                     checked={jobseeker.publish || false}
                     isSmall
                     onChange={onChangePublish}
+                    isAutoApply={true}
                   />
 
                   {openTooltip && (

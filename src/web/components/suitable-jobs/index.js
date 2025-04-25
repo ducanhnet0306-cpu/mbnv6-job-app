@@ -1,17 +1,21 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import Meta from 'components/common/seo/meta';
 import styled, { css } from 'styled-components';
-import { Resources } from '@/resources';
+import { MBNUrl, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
-import { Container } from '../common';
-import { JOBDATA } from './data';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button, ButtonVariant, Switch } from '@/components/common/form';
 import { CardItem } from '../card/item';
 import { useAppContext } from '@/context';
 import { CardItemMobile } from '../card/item-mobile';
+import { jobseekerServices } from '@/services';
+import { toast } from 'react-toastify';
+import { useRouter } from 'next/router';
+import { PageLoader } from 'components/common';
+import { typeList } from '@/pages/suitjobs';
 
 const ImgSrc = `${Resources.images.staticUrl}/images/suitable-jobs/`;
 const activeColor = '#23A95D';
+const disableColor = '#00000026';
 
 const Wrapper = styled.div`
   width: 100%;
@@ -72,6 +76,9 @@ const LeftImag = styled.div`
   position: relative;
   height: 420px;
   ${HiddenMobile}
+  @media (max-width: 1290px) {
+    width: 250px;
+  }
 `;
 
 const RightImg = styled.div`
@@ -82,6 +89,9 @@ const RightImg = styled.div`
   width: 316px;
   top: -69px;
   ${HiddenMobile}
+  @media (max-width: 1290px) {
+    width: 250px;
+  }
 `;
 
 const MainContent = styled.div`
@@ -93,11 +103,14 @@ const MainContent = styled.div`
   background-color: var(--state-white);
   margin-bottom: 32px;
   ${device.down.lg`
-    border-radius: 16px 16px 0 0 ;
+ margin-bottom: 16px;
   `}
-
   .bottom {
     margin-top: 24px;
+    border-radius: 16px;
+  }
+  &.success {
+    margin-bottom: 0px;
   }
 `;
 
@@ -105,10 +118,11 @@ const Description = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-
+  padding-right: 12px;
   ${device.down.lg`
      flex-direction: column;
      gap: 24px;
+     padding-right: 0px;
   `}
   .left {
     display: flex;
@@ -178,7 +192,7 @@ const WrapperButton = styled.div`
   align-items: center;
   gap: 24px;
   bottom: 0px;
-
+  padding-bottom: 20px;
   .wrapper {
     width: 640px;
     display: flex;
@@ -186,32 +200,47 @@ const WrapperButton = styled.div`
     gap: 24px;
     .button-cancel {
       background-color: var(--state-white);
+      &:hover {
+        background-color: #d7fae0;
+      }
     }
+    ${device.down.lg`
+      width: 100%;
+   `}
   }
+  ${device.down.lg`
+        padding: 10px 10px 26px 10px;
+   `}
 `;
 const WrapperCheckBox = styled.div`
   display: flex;
   position: absolute;
   z-index: 16;
-  border-radius: 4px;
-  background: none;
   top: 12px;
   right: 12px;
   cursor: pointer;
-  span {
-    width: 32px;
-    height: 32px;
+  width: 32px;
+  height: 32px;
+  ${device.down.lg`
+      width: 24px;
+      height: 24px;
+  `}
+  > span {
+    width: 100%;
+    height: 100%;
     border-radius: 4px;
     border: 1px solid #dadcdf;
+    &.disable {
+      background: url(${ImgSrc}check-active.svg) center center no-repeat;
+      background-color: ${disableColor};
+    }
     &.checked {
       background: url(${ImgSrc}check-active.svg) center center no-repeat;
-      background-color: #23a95d;
+      background-color: ${activeColor};
     }
-
-    ${device.down.lg`
-        width: 24px;
-        height: 24px;
-      `}
+    &:hover {
+      opacity: 0.9;
+    }
   }
 `;
 
@@ -223,14 +252,26 @@ const WrapperItem = styled.div`
   position: relative;
   .item-handle {
     width: 100%;
+    ${device.down.lg`
+      display: none;
+     `}
+    &.active {
+      outline: solid 1px #23a95d;
+    }
     .handle {
       width: calc(100% - 32px);
     }
   }
   .item-handle-mobile {
+    ${device.up.lg`
+      display: none;
+    `}
     width: 100%;
     .handle-mobile {
       width: calc(100% - 32px);
+    }
+    &.active {
+      outline: solid 1px #23a95d;
     }
   }
 `;
@@ -239,17 +280,26 @@ const CheckAll = styled.div`
   width: 32px;
   height: 32px;
   z-index: 16;
-  border-radius: 4px;
-  border: 1px solid #dadcdf;
   cursor: pointer;
-  &.checked-all {
-    background: url(${ImgSrc}check-active.svg) center center no-repeat;
-    background-color: #23a95d;
-  }
+  display: flex;
   ${device.down.lg`
         width: 24px;
         height: 24px;
   `}
+  > span {
+    border-radius: 4px;
+    border: 1px solid #dadcdf;
+    width: 100%;
+    height: 100%;
+    &.disable {
+      background: url(${ImgSrc}check-active.svg) center center no-repeat;
+      background-color: ${disableColor};
+    }
+    &.checked-all {
+      background: url(${ImgSrc}check-active.svg) center center no-repeat;
+      background-color: ${activeColor};
+    }
+  }
 `;
 
 const ListContent = styled.div`
@@ -257,47 +307,397 @@ const ListContent = styled.div`
   flex-direction: column;
 `;
 
+const ContentApplyAll = styled.div`
+  width: 100%;
+  flex-direction: column;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  img {
+    width: 280px;
+    height: 200px;
+  }
+  .description {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+    color: #078959;
+  }
+  .button {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+
+    .left {
+      background-color: var(--state-white);
+      &:hover {
+        background-color: #d7fae0;
+      }
+    }
+  }
+
+  ${device.down.lg`
+   .description{
+    font-size: 15px;
+    line-height: 23px;
+    text-align: center;
+   }
+  `}
+`;
+
+const LogoMBN = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  height: 18px;
+  position: absolute;
+  top: 25px;
+  left: 27px;
+  align-items: center;
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+  img {
+    width: 107px;
+    height: 16px;
+    ${device.down.lg`
+        width: 67px;
+        height: 10px;
+   `}
+  }
+
+  ${device.down.lg`
+    top: 7px;
+    left: 14px;
+    span {
+      font-size: 9px;
+    }
+  `}
+`;
+const BoxAutoApply = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  border-radius: 8px;
+  border: 1px solid #aca2dc;
+  background: #f3f1fe;
+  padding: 12px;
+  justify-content: space-between;
+  .left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+    .description {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+  }
+`;
 const title = 'Gợi ý việc làm phù hợp';
 
-const SuggestSuitableJobs = () => {
-  const [jobsSuggest, setJobsSuggest] = useState(JOBDATA.items);
-  const [similars, setSimilars] = useState(JOBDATA.similars);
-  const [checkAll, setCheckAll] = useState(false);
-  const [checkAllSimilar, setCheckAllSimilar] = useState(false);
-  const hadSimilar = similars.length > 0;
-  const [itemChecked, setItemChecked] = useState([]);
+const fieldApply = 'is_apply';
 
-  useEffect(() => {
-    if (jobsSuggest.every(i => i.is_apply == true)) {
-      setCheckAll(true);
-    }
-  }, []);
-
+const SuggestSuitableJobs = props => {
+  const router = useRouter();
   const {
     state: {
-      user: { authorized, jobseeker, self },
-      common: { isMobile }
+      user: { self }
     }
   } = useAppContext();
 
-  const onClickCheckBoxItem = useCallback(item => {
-    console.log('item >>>', item.id);
+  const { listJos, loading, setLoading } = props;
 
-    const data = {
-      user_id: self.self.id,
-      recruiter_id: user_id,
-      job_id: id
+  useEffect(() => {
+    setTimeout(() => {
+      if (listJos?.msg && !loading) {
+        router.replace(listJos.redirect_url);
+        toast.error(listJos?.msg);
+      }
+      setLoading(false);
+    }, 100);
+  }, [listJos, loading]);
+
+  const hasJobMatchings = useMemo(
+    () => listJos[typeList.jobMatchings].length > 0,
+    [listJos]
+  );
+  const hasJobInterests = useMemo(
+    () => listJos[typeList.jobInterests].length > 0,
+    [listJos]
+  );
+
+  const [listMatchings, setListMatchings] = useState([]);
+  const [listInterests, SetListInterests] = useState([]);
+
+  const [checkAll, setCheckAll] = useState(true);
+  const [checkAllInterests, setCheckAllInterests] = useState(false);
+
+  const [itemChecked, setItemChecked] = useState([]);
+  const [idsApplySuccess, setIdsApplySuccess] = useState([]);
+  const [applyAllSuccess, setApplyAllSuccess] = useState(false);
+
+  useEffect(() => {
+    if (idsApplySuccess.length > 0) {
+      const isAll =
+        idsApplySuccess.length ==
+        listJos[typeList.jobMatchings].length + listJos[typeList.jobInterests];
+      setApplyAllSuccess(isAll);
+    }
+  }, [listJos, idsApplySuccess, listMatchings, listInterests]);
+
+  useEffect(() => {
+    setListMatchings(
+      hasJobMatchings
+        ? listJos[typeList.jobMatchings].map(i => ({
+            ...i,
+            [fieldApply]: true
+          }))
+        : []
+    );
+  }, [hasJobMatchings]);
+
+  useEffect(() => {
+    SetListInterests(hasJobInterests ? listJos[typeList.jobInterests] : []);
+  }, [hasJobInterests]);
+
+  useEffect(() => {
+    if (hasJobMatchings) {
+      let ids = [];
+      const checkItems = [];
+      listJos[typeList.jobMatchings].map(i => {
+        if (i[fieldApply]) {
+          ids = [...ids, i.id];
+        } else {
+          const data = {
+            user_id: self.id,
+            recruiter_id: i.user_id,
+            job_id: i.id
+          };
+          checkItems.push(data);
+        }
+      });
+      const idsCurrent = new Set(ids);
+      setIdsApplySuccess([...idsCurrent]);
+      setItemChecked(checkItems);
+    }
+  }, [hasJobMatchings]);
+
+  // handle checkbox item
+  const onClickCheckBoxItem = (item, type, index) => {
+    let listTemp = itemChecked;
+    const checkValue = !item[fieldApply];
+    const idExit =
+      itemChecked.length > 0 && itemChecked.find(i => i.job_id == item.id);
+
+    if (!checkValue || idExit) {
+      listTemp = itemChecked.filter(i => i.job_id != item.id);
+    } else {
+      const data = {
+        user_id: self.id,
+        recruiter_id: item.user_id,
+        job_id: item.id
+      };
+      listTemp = [...itemChecked, ...[data]];
+    }
+
+    setItemChecked(listTemp);
+
+    const newValue = {
+      ...item,
+      [fieldApply]: checkValue
     };
-    console.log('data >>', data);
+    updateWithStatus(index, newValue, type);
+  };
 
+  //update list
+  const updateWithStatus = (index, newItem, type) => {
+    const listByType =
+      type == typeList.jobMatchings ? listMatchings : listInterests;
+    listByType[index] = newItem;
+    if (type == typeList.jobMatchings) {
+      setListMatchings(listByType);
+      setCheckAll(listByType.every(i => i[fieldApply] == true));
+    } else {
+      SetListInterests(listByType);
+      setCheckAllInterests(listByType.every(i => i[fieldApply] == true));
+    }
+  };
+
+  //handle checkbox all
+  const onCheckAll = type => {
+    const listTemp =
+      type == typeList.jobMatchings ? listMatchings : listInterests;
+    const checkValue =
+      type == typeList.jobMatchings ? checkAll : checkAllInterests;
+
+    const newValue = !checkValue;
+
+    const listNew = listTemp.map(item => ({
+      ...item,
+      [fieldApply]: !checkValue
+    }));
+
+    let ids = itemChecked;
+    //checked
+    if (newValue) {
+      listTemp.map(i => {
+        if (
+          !ids.includes(i.id) &&
+          !i[fieldApply] &&
+          !idsApplySuccess.includes(i.id)
+        ) {
+          const data = {
+            user_id: self.id,
+            recruiter_id: i.user_id,
+            job_id: i.id
+          };
+          ids.push(data);
+        }
+      });
+
+      setItemChecked([...ids]);
+    } else {
+      let items = [];
+      // cập nhât giữ nguyên itemChecked cho list còn lại
+      const listCheckApplySuccess =
+        type == typeList.jobMatchings ? listInterests : listMatchings;
+      listCheckApplySuccess.map(i => {
+        if (i[fieldApply] && !idsApplySuccess.includes(i.id)) {
+          const data = {
+            user_id: self.id,
+            recruiter_id: i.user_id,
+            job_id: i.id
+          };
+          items.push(data);
+        }
+      });
+
+      setItemChecked(items);
+    }
+
+    if (type == typeList.jobMatchings) {
+      setListMatchings(listNew);
+      setCheckAll(newValue);
+    } else {
+      SetListInterests(listNew);
+      setCheckAllInterests(newValue);
+    }
+  };
+
+  const onApply = async () => {
+    const params = itemChecked;
+    const listID = itemChecked.map(i => i.job_id) || [];
+
+    const resp = await jobseekerServices.applyJobSuggest(params);
+
+    if (resp.success) {
+      const idsCurrent = new Set([...idsApplySuccess, ...listID]);
+      setIdsApplySuccess(idsCurrent);
+      toast.success(resp.message);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const onCancel = () => {
+    //list gợi ý
+    let listTemp = listMatchings.map(i => {
+      if (i[fieldApply] && !idsApplySuccess.includes(i.id)) {
+        return {
+          ...i,
+          [fieldApply]: false
+        };
+      } else {
+        return i;
+      }
+    });
+    setListMatchings(listTemp);
+    setCheckAll(false);
+
+    //list phù hợp
+    let listInterestsTemp = listInterests.map(i => {
+      if (i[fieldApply] && !idsApplySuccess.includes(i.id)) {
+        return {
+          ...i,
+          [fieldApply]: false
+        };
+      } else {
+        return i;
+      }
+    });
+    SetListInterests(listInterestsTemp);
+    setCheckAllInterests(false);
     setItemChecked([]);
-  }, []);
+  };
 
-  const renderCheckBox = item => {
+  const RenderCheckBox = ({ item, type, index }) => {
+    const disable = idsApplySuccess.includes(item.id);
     return (
-      <WrapperCheckBox onClick={() => onClickCheckBoxItem(item)}>
-        <span className={item?.is_apply ? 'checked' : ''}></span>
+      <WrapperCheckBox onClick={() => onClickCheckBoxItem(item, type, index)}>
+        <span
+          className={disable ? 'disable' : item[fieldApply] ? 'checked' : ''}
+        />
       </WrapperCheckBox>
+    );
+  };
+
+  const checkBoxMatchings = () => {
+    let disable = false;
+    if (listMatchings.every(i => i[fieldApply])) {
+      let all = true;
+      listMatchings.map(list => {
+        if (!idsApplySuccess.includes(list.id)) {
+          all = false;
+        }
+      });
+      disable = all;
+    }
+    return (
+      <CheckBox>
+        <span className="label">Chọn tất cả</span>
+        <CheckAll onClick={() => onCheckAll(typeList.jobMatchings)}>
+          <span
+            className={disable ? 'disable' : checkAll ? 'checked-all' : ''}
+          />
+        </CheckAll>
+      </CheckBox>
+    );
+  };
+
+  const checkBoxInterests = () => {
+    let disable = false;
+    if (listInterests.every(i => i[fieldApply])) {
+      let all = true;
+      listInterests.map(list => {
+        if (!idsApplySuccess.includes(list.id)) {
+          all = false;
+        }
+      });
+      disable = all;
+    }
+    return (
+      <CheckBox onClick={() => onCheckAll(typeList.jobInterests)}>
+        <span className="label">Chọn tất cả</span>
+        <CheckAll>
+          <span
+            className={
+              disable ? 'disable' : checkAllInterests ? 'checked-all' : ''
+            }
+          />
+        </CheckAll>
+      </CheckBox>
     );
   };
 
@@ -305,95 +705,196 @@ const SuggestSuitableJobs = () => {
     <>
       <Meta title={title} />
 
-      <Wrapper>
-        <TopLogo>
-          <span className="slogan-logo" />
-          <span className="blur"></span>
-        </TopLogo>
+      {loading ? (
+        <PageLoader />
+      ) : (
+        <Wrapper>
+          <TopLogo>
+            <LogoMBN>
+              <span>Một sản phẩm của</span>
+              <a href={MBNUrl} target="_blank">
+                <img src="/images/logo-mbn.png" alt="logo MBN" />
+              </a>
+            </LogoMBN>
+            <span className="slogan-logo" />
+            <span className="blur"></span>
+          </TopLogo>
 
-        <Main>
-          <LeftImag>
-            <img src={`${ImgSrc}logo-left.webp`} />
-          </LeftImag>
-          <ListContent>
-            <MainContent hadSimilar={hadSimilar}>
-              <Description>
-                <div className="left">Top job gợi ý – Đãi ngộ chất!</div>
-                <CheckBox>
-                  <span className="label">Chọn tất cả</span>
-                  <CheckAll className={checkAll ? 'checked-all' : ''} />
-                </CheckBox>
-              </Description>
+          <Main id="main-content">
+            <LeftImag>
+              <img src={`${ImgSrc}logo-left.webp`} alt="" />
+            </LeftImag>
 
-              <WrapperList>
-                {jobsSuggest.map(item => {
-                  return (
-                    <WrapperItem>
-                      {isMobile ? (
-                        <CardItemMobile
-                          item={item}
-                          className="item-handle-mobile"
-                          isListing={false}
-                        />
-                      ) : (
-                        <CardItem item={item} isListing={false} />
-                      )}
-                      {renderCheckBox(item)}
-                    </WrapperItem>
-                  );
-                })}
-              </WrapperList>
-            </MainContent>
+            <ListContent>
+              {applyAllSuccess ? (
+                <MainContent className="success">
+                  <Description>
+                    <div className="left">Top job gợi ý – Đãi ngộ chất!</div>
+                  </Description>
+                  <ContentApplyAll>
+                    <span className="description">
+                      Quá cháy! Bạn đã ứng tuyển hết tất cả tin đăng rồi nè!
+                    </span>
+                    <img src={`${ImgSrc}applied-all.webp`} alt="" />
 
-            <MainContent className="bottom">
-              <Description>
-                <div className="left">Công việc phù hợp khác</div>
-                <CheckBox>
-                  <span className="label">Chọn tất cả</span>
-                  <CheckAll
-                    className={checkAll ? 'checked-all' : ''}
-                  ></CheckAll>
-                </CheckBox>
-              </Description>
+                    <div className="button">
+                      <Button
+                        variant={ButtonVariant.outlineGreen}
+                        onClick={() =>
+                          router.push(Resources.pages.manageListing)
+                        }
+                        className="left"
+                      >
+                        Quản lý hồ sơ
+                      </Button>
+                      <Button
+                        variant={ButtonVariant.solidGreen}
+                        onClick={() => router.push(listJos.redirect_url)}
+                      >
+                        Xem các tin đăng khác
+                      </Button>
+                    </div>
+                  </ContentApplyAll>
+                </MainContent>
+              ) : (
+                <>
+                  {hasJobMatchings ? (
+                    <MainContent hasJobInterests={hasJobInterests}>
+                      <Description>
+                        <div className="left">
+                          Top job gợi ý – Đãi ngộ chất!
+                        </div>
+                        {checkBoxMatchings()}
+                      </Description>
 
-              <WrapperList>
-                {similars.map(item => {
-                  return (
-                    <WrapperItem>
-                      {isMobile ? (
-                        <CardItemMobile
-                          item={item}
-                          className="item-handle-mobile"
-                          isListing={false}
-                        />
-                      ) : (
-                        <CardItem item={item} isListing={false} />
-                      )}
-                      {renderCheckBox(item)}
-                    </WrapperItem>
-                  );
-                })}
-              </WrapperList>
-            </MainContent>
-          </ListContent>
+                      <WrapperList>
+                        {listMatchings.map((item, index) => {
+                          const active =
+                            item[fieldApply] &&
+                            !idsApplySuccess.includes(item.id);
 
-          <RightImg>
-            <img src={`${ImgSrc}logo-right.webp`} />
-          </RightImg>
-        </Main>
+                          return (
+                            <Fragment key={item.id}>
+                              <WrapperItem>
+                                <CardItemMobile
+                                  item={item}
+                                  className={`item-handle-mobile ${
+                                    active ? 'active' : ''
+                                  } `}
+                                  isListing={false}
+                                  onClick={() => {}}
+                                />
+                                <CardItem
+                                  item={item}
+                                  isListing={false}
+                                  onClick={() => {}}
+                                  isActive={active}
+                                />
+                                <RenderCheckBox
+                                  item={item}
+                                  type={typeList.jobMatchings}
+                                  index={index}
+                                />
+                              </WrapperItem>
 
-        <WrapperButton>
-          <div className="wrapper">
-            <Button
-              className="button-cancel"
-              variant={ButtonVariant.outlineGreen}
-            >
-              Bỏ chọn
-            </Button>
-            <Button variant={ButtonVariant.solidGreen}>Ứng tuyển ngay</Button>
-          </div>
-        </WrapperButton>
-      </Wrapper>
+                              {((listMatchings.length > 1 && index == 1) ||
+                                listMatchings.length <= 1) && (
+                                <BoxAutoApply>
+                                  <div className="left">
+                                    <span className="title">
+                                      🔥 Ứng tuyển tự động
+                                    </span>
+                                    <span className="description">
+                                      Tìm được việc mới{' '}
+                                      <b>chỉ trong 3 ngày!!!.</b> Ứng tuyển tự
+                                      động mọi công việc phù hợp và hoàn toàn
+                                      miễn phí.
+                                    </span>
+                                  </div>
+
+                                  <div>
+                                    <Switch
+                                      checked={false}
+                                      isSmall
+                                      onChange={() => {}}
+                                      isAutoApply={true}
+                                    />
+                                  </div>
+                                </BoxAutoApply>
+                              )}
+                            </Fragment>
+                          );
+                        })}
+                      </WrapperList>
+                    </MainContent>
+                  ) : null}
+
+                  {hasJobInterests ? (
+                    <MainContent className="bottom">
+                      <Description>
+                        <div className="left">Công việc phù hợp khác</div>
+
+                        {checkBoxInterests()}
+                      </Description>
+
+                      <WrapperList>
+                        {listInterests.map((item, index) => {
+                          const active =
+                            item[fieldApply] &&
+                            !idsApplySuccess.includes(item.id);
+                          return (
+                            <WrapperItem key={item.id}>
+                              <CardItemMobile
+                                item={item}
+                                className={`item-handle-mobile ${
+                                  active ? 'active' : ''
+                                } `}
+                                isListing={false}
+                                onClick={() => {}}
+                              />
+                              <CardItem
+                                item={item}
+                                isListing={false}
+                                onClick={() => {}}
+                                isActive={active}
+                              />
+                              <RenderCheckBox
+                                item={item}
+                                type={typeList.jobInterests}
+                                index={index}
+                              />
+                            </WrapperItem>
+                          );
+                        })}
+                      </WrapperList>
+                    </MainContent>
+                  ) : null}
+                </>
+              )}
+            </ListContent>
+
+            <RightImg>
+              <img src={`${ImgSrc}logo-right.webp`} alt="" />
+            </RightImg>
+          </Main>
+          {!applyAllSuccess && (
+            <WrapperButton>
+              <div className="wrapper">
+                <Button
+                  className="button-cancel"
+                  variant={ButtonVariant.outlineGreen}
+                  onClick={onCancel}
+                >
+                  Bỏ chọn
+                </Button>
+                <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
+                  {`Ứng tuyển tin đăng (${itemChecked.length})`}
+                </Button>
+              </div>
+            </WrapperButton>
+          )}
+        </Wrapper>
+      )}
     </>
   );
 };
