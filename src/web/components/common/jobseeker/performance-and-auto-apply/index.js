@@ -3,34 +3,30 @@ import React, { useEffect, useState } from 'react';
 import {
   ActionWrapper,
   AutoApplyWrapper,
-  Content,
   PerformanceAndAutoApplyWrapper,
   SubInfo,
-  SubInfoWrapper,
-  Times,
-  TitleWrapper
+  SubInfoWrapper
 } from './style';
 import { bodyOverflow, numberWithDots, toVnDate } from '@/utils/common';
-import { Switch } from '../../form';
-import RecommendAutoApply from '../../auto-apply/recommend-auto-apply';
-import { toast } from 'react-toastify';
-import { jobseekerServices } from '@/services';
-import { userAction } from '@/context/actions/user-action';
+import AutoApply from '../../auto-apply';
+import styled from 'styled-components';
+
+const Content = styled.div`
+  font-size: 13px;
+  line-height: 150%;
+`;
 
 const PerformanceAndAutoApply = ({
   jobseeker = {},
   totalApplied,
   onView,
   onOpenMail,
-  onViewOffPopup,
-  isShowTooltip = false,
-  renderContent
+  onViewOffPopup
 }) => {
   const {
     state: {
       common: { isMobile }
-    },
-    dispatch
+    }
   } = useAppContext();
   const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(false);
 
@@ -78,40 +74,6 @@ const PerformanceAndAutoApply = ({
     }
   };
 
-  const handleAutoApply = async email => {
-    if (!jobseeker?.apply_auto) {
-      const res = await jobseekerServices.autoApply({
-        apply_auto: true,
-        email: email,
-        off_reason: ''
-      });
-
-      if (res.success) {
-        await reloadJobseeker();
-        toast.success('Bật tính năng tự động ứng tuyển thành công');
-      } else {
-        if (res?.error?.code == 'email_is_required') {
-          onOpenMail();
-        } else {
-          toast.error(res?.error?.message);
-        }
-      }
-    } else {
-      // bật popup chọn lý do tắt tự động ứng tuyển
-      onViewOffPopup();
-    }
-  };
-
-  const reloadJobseeker = async () => {
-    const resp = await jobseekerServices.getSelf();
-    if (resp.success && resp.data) {
-      dispatch({
-        type: userAction.SET_JOBSEEKER,
-        payload: { data: { ...resp.data } }
-      });
-    }
-  };
-
   return (
     <PerformanceAndAutoApplyWrapper>
       <ActionWrapper>
@@ -135,56 +97,40 @@ const PerformanceAndAutoApply = ({
           </SubInfo>
         </SubInfoWrapper>
 
-        <AutoApplyWrapper id="auto-apply-box" className="mobile-only">
-          <TitleWrapper>
-            <span>🔥 Ứng tuyển tự động</span>
-            <Switch
-              checked={jobseeker?.apply_auto}
-              isSmall
-              onChange={() => handleAutoApply(jobseeker?.email)}
-              isAutoApply={true}
-            />
-          </TitleWrapper>
-          {renderContent && renderContent()}
-          {jobseeker && jobseeker?.apply_auto && jobseeker?.expired_msg && (
-            <Times>{jobseeker?.expired_msg}</Times>
-          )}
-          {jobseeker &&
-            !jobseeker?.apply_auto &&
-            isRecommendAutoApply &&
-            isShowTooltip && (
-              <RecommendAutoApply
-                top="54px"
-                right="5px"
-                active={isRecommendAutoApply}
-                setActive={setIsRecommendAutoApply}
-              />
+        <div id="auto-apply-box">
+          <AutoApply
+            className="mobile-only"
+            jobseeker={jobseeker}
+            active={isRecommendAutoApply}
+            setActive={setIsRecommendAutoApply}
+            isShowTooltip={true}
+            renderContent={() => (
+              <Content>
+                Gia tăng tối đa khả năng tìm việc bằng tính năng ứng tuyển tự
+                động, hoàn toàn miễn phí
+              </Content>
             )}
-        </AutoApplyWrapper>
+            onOpenMail={onOpenMail}
+            onViewOffPopup={onViewOffPopup}
+          />
+        </div>
       </ActionWrapper>
 
-      <AutoApplyWrapper className="pc-only">
-        <TitleWrapper>
-          <span>🔥 Ứng tuyển tự động</span>
-          <Switch
-            checked={jobseeker?.apply_auto}
-            isSmall
-            onChange={() => handleAutoApply(jobseeker?.email)}
-            isAutoApply={true}
-          />
-        </TitleWrapper>
-        {renderContent && renderContent()}
-        {jobseeker && jobseeker?.apply_auto && jobseeker?.expired_message && (
-          <Times>{jobseeker?.expired_message}</Times>
+      <AutoApply
+        className="pc-only"
+        jobseeker={jobseeker}
+        active={isRecommendAutoApply}
+        setActive={setIsRecommendAutoApply}
+        isShowTooltip={true}
+        renderContent={() => (
+          <Content>
+            Gia tăng tối đa khả năng tìm việc bằng tính năng ứng tuyển tự động,
+            hoàn toàn miễn phí
+          </Content>
         )}
-        {jobseeker && !jobseeker?.apply_auto && isRecommendAutoApply && (
-          <RecommendAutoApply
-            top="58px"
-            right="12px"
-            setActive={setIsRecommendAutoApply}
-          />
-        )}
-      </AutoApplyWrapper>
+        onOpenMail={onOpenMail}
+        onViewOffPopup={onViewOffPopup}
+      />
     </PerformanceAndAutoApplyWrapper>
   );
 };

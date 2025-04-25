@@ -53,11 +53,6 @@ const AccountContentMain = styled.div`
   `}
 `;
 
-const Content = styled.div`
-  font-size: 13px;
-  line-height: 150%;
-`;
-
 const limit = 6;
 
 const Jobseeker = props => {
@@ -297,13 +292,6 @@ const Jobseeker = props => {
                 onView={() => setOpenView(true)}
                 onOpenMail={() => setIsOpenEmailPopup(true)}
                 onViewOffPopup={() => setIsOpenTurnOffPopup(true)}
-                isShowTooltip={true}
-                renderContent={() => (
-                  <Content>
-                    Gia tăng tối đa khả năng tìm việc bằng tính năng ứng tuyển
-                    tự động, hoàn toàn miễn phí
-                  </Content>
-                )}
               />
 
               {isOpenEmailPopup && !jobseeker?.apply_auto && (
