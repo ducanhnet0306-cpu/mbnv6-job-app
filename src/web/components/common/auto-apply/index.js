@@ -115,3 +115,13 @@ const AutoApply = ({
 };
 
 export default AutoApply;
+
+AutoApply.defaultProps = {
+  jobseeker: {},
+  active: false,
+  setActive: () => void 0,
+  isShowTooltip: false,
+  onOpenMail: () => void 0,
+  onViewOffPopup: () => void 0,
+  className: ''
+};
