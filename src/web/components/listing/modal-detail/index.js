@@ -16,12 +16,13 @@ import {
   DetailOverview,
   CloseButton,
   CreatorWrapper,
-  NoteService,
   DetailBodyMain,
   ParameterIcon,
   WarningContainer,
   BodyWrapper,
-  ContentBoxPartner
+  ContentBoxPartner,
+  MoreOptions,
+  Option
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -45,11 +46,18 @@ import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
 import { trackingContact } from '@/utils/listing';
-import { BadgeLoyal, NameWrapper } from '@/components/post-detail/style';
-import { TooltipApply, WrapperTooltipApply } from '../style';
+import {
+  BadgeLoyal,
+  ContentWrapper,
+  NameWrapper,
+  NoteService,
+  NoteServiceWrapper
+} from '@/components/post-detail/style';
+import { TooltipApply, TooltipCopy, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from '@/components/common/organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -81,8 +89,7 @@ export const ModalDetail = ({
   const {
     state: {
       user: { authorized, favoriteClassifieds, jobseeker, self }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const [userInfo, setUserInfo] = useState({});
@@ -91,13 +98,23 @@ export const ModalDetail = ({
   const [scrollOver, setScrollOver] = useState(false);
 
   const [phoneDetail, setPhoneDetail] = useState('');
+  const [expand, setExpand] = useState(false);
+  const [showShareMethod, setShowShareMethod] = useState(false);
+  const [showTooltipCopy, setShowTooltipCopy] = useState(false);
 
   const pinnedRef = useRef();
+  const expandRef = useRef();
 
   useEffect(() => {
     bodyOverflow(true);
     return () => bodyOverflow(false);
   }, []);
+
+  useOnClickOutside(expandRef, () => {
+    if (expand) {
+      setExpand(false);
+    }
+  });
 
   useEffect(() => {
     if (detail) {
@@ -118,10 +135,24 @@ export const ModalDetail = ({
     }
   }, [detail, favoriteClassifieds]);
 
+  useEffect(() => {
+    let timer = null;
+    if (showTooltipCopy) {
+      timer = setTimeout(() => {
+        setShowTooltipCopy(false);
+      }, 4000);
+    }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [showTooltipCopy]);
+
   const getPhoneDetail = async () => {
     const phone =
       detail.phone ||
-      (await getEncryptedPhone(detail.id, detail.phone_enc, self.id));
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self?.id));
     setPhoneDetail(phone);
 
     return phone;
@@ -157,11 +188,11 @@ export const ModalDetail = ({
   };
 
   const showPhoneHandle = child => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -218,17 +249,19 @@ export const ModalDetail = ({
   };
 
   const onClickPhone = async () => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
-    trackingContact(
-      detail.id,
-      detail.user_id,
-      Constant.tracking_contact_type.call
-    );
+    if (!phoneDetail) {
+      trackingContact(
+        detail.id,
+        detail.user_id,
+        Constant.tracking_contact_type.call
+      );
+    }
 
     let phone = phoneDetail;
     if (!phone) {
@@ -236,7 +269,7 @@ export const ModalDetail = ({
     }
 
     copyToClipboard(phone);
-    toast.success('Đã sao chép số điện thoại');
+    setShowTooltipCopy(true);
 
     window.location.href = `tel:${phone}`;
   };
@@ -257,7 +290,7 @@ export const ModalDetail = ({
   const avatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   const handleWithServiceEnd = nextFunction => {
-    if (dateServiceEndExpired(detail.service_end)) {
+    if (!detail.allow_apply) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
@@ -300,7 +333,7 @@ export const ModalDetail = ({
         </DetailOverview>
 
         <Buttons isFixed={scrollOver}>
-          <WrapperTooltipApply positionBottom>
+          <WrapperTooltipApply style={{ width: '100%' }}>
             <Button
               variant={ButtonVariant.solidGreen}
               onClick={() => {
@@ -308,8 +341,9 @@ export const ModalDetail = ({
                 handleWithServiceEnd(onApply);
               }}
               disabled={loadingApply}
+              style={{ width: '100%', height: '40px' }}
             >
-              Ứng tuyển ngay
+              Ứng tuyển
             </Button>
             {openTooltip && !jobseeker && (
               <TooltipApply
@@ -321,35 +355,83 @@ export const ModalDetail = ({
             )}
           </WrapperTooltipApply>
 
-          {!detail.is_anonymous && allowChat && (
-            <button
-              className="default"
-              onClick={() => {
-                pushChatGA();
-                handleWithServiceEnd(onChat);
-              }}
-              type="button"
-            >
-              <img alt="Chat" src="/icons/chat.svg" />
-            </button>
-          )}
-
-          <div>
-            <button
-              className="default"
+          <WrapperTooltipApply style={{ width: '100%' }}>
+            <Button
+              variant={ButtonVariant.outlineGreen}
               onClick={() => {
                 pushCallGA();
                 handleWithServiceEnd(onClickPhone);
               }}
-              type="button"
+              style={{ width: '100%', height: '40px' }}
             >
-              <img alt="Call" src="/icons/phone.svg" />
-            </button>
+              <img
+                alt="Call"
+                src="/icons/24/phone-green.svg"
+                width={24}
+                height={24}
+              />
+              {!phoneDetail ? detail.phone_display : phoneDetail}
+            </Button>
+
+            {showTooltipCopy && (
+              <TooltipCopy>
+                <span>Đã sao chép</span>
+              </TooltipCopy>
+            )}
+          </WrapperTooltipApply>
+
+          <div style={{ position: 'relative' }} ref={expandRef}>
+            <Button
+              variant={ButtonVariant.default}
+              style={{ border: 'none', width: 40, height: 40 }}
+              onClick={() => setExpand(!expand)}
+            >
+              <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+            </Button>
+
+            {expand && (
+              <MoreOptions scrollOver={scrollOver}>
+                {!detail.is_anonymous && allowChat && (
+                  <Option
+                    onClick={() => {
+                      pushChatGA();
+                      handleWithServiceEnd(onChat);
+                    }}
+                  >
+                    <img
+                      alt="chat"
+                      src="/icons/16/chat-icon-square.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>Chat</span>
+                  </Option>
+                )}
+
+                <Option
+                  onClick={() => {
+                    setShowShareMethod(!showShareMethod);
+                    setExpand(false);
+                  }}
+                >
+                  <img
+                    alt="share"
+                    src="/icons/16/share-icon.svg"
+                    width={16}
+                    height={16}
+                  />
+                  <span>Chia sẻ</span>
+                </Option>
+              </MoreOptions>
+            )}
           </div>
 
-          <div className="default">
-            <ShareButton turnOffOverflowWhenClose={false} detail={detail} />
-          </div>
+          <ShareButton
+            detail={detail}
+            showShareMethod={showShareMethod}
+            setShowShareMethod={setShowShareMethod}
+            turnOffOverflowWhenClose={false}
+          />
         </Buttons>
 
         <div ref={pinnedRef} />
@@ -357,34 +439,6 @@ export const ModalDetail = ({
       <SplitLine heightDesktop={0} heightMobile={16} bgrcolor="transparent" />
       <DetailBody>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
-        {detail.message && (
-          <NoteService>
-            <div className="desktop-wrapper">
-              <img src="/images/timetable.png" alt="" />
-              <div>
-                <p className="title">
-                  Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
-                  <span className="service-end">
-                    {formatDate(
-                      detail.service_end,
-                      Constant.dateFormat.serviceExpired
-                    )}
-                    .
-                  </span>
-                </p>
-
-                <p className="sub-title pc-only">
-                  Có thể việc làm này đã không còn tuyển dụng.
-                </p>
-              </div>
-            </div>
-
-            <p className="sub-title mobile-only">
-              Có thể việc làm này đã không còn tuyển dụng.
-            </p>
-          </NoteService>
-        )}
-
         <DetailBodyMain>
           <DetailBlock>
             <h3>Thông tin cơ bản</h3>
@@ -460,6 +514,27 @@ export const ModalDetail = ({
           </ButtonWrapper> */}
         </DetailBodyMain>
       </DetailBody>
+
+      {!detail.allow_apply && (
+        <>
+          <NoteServiceWrapper style={{ paddingBottom: '16px' }}>
+            <NoteService>
+              <img src="/images/oops.png" alt="" />
+
+              <ContentWrapper>
+                <div className="content title">
+                  Tin đăng này đã hết hạn dịch vụ!!!
+                </div>
+                <div className="content">
+                  Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
+                  chọn tin hết hạn quá lâu bạn nhé!
+                </div>
+              </ContentWrapper>
+            </NoteService>
+          </NoteServiceWrapper>
+        </>
+      )}
+
       <Divider />
 
       {detail.is_verify && detail.organization ? (

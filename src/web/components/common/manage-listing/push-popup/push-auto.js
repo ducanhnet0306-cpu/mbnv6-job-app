@@ -851,7 +851,7 @@ const DiscountPercentWrapper = styled.div`
 `;
 
 const PushAuto = ({
-  option,
+  option = {},
   onMinus,
   onPlus,
   countDays,
@@ -866,7 +866,7 @@ const PushAuto = ({
   setOpenPushHistoryExpected,
   setOpenPriceTable,
   getUpOption,
-  upTimes,
+  upTimes = [],
   getNextDate
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -881,8 +881,8 @@ const PushAuto = ({
   }, [showTooltip]);
 
   useEffect(() => {
-    if (countDays > option.max_up_days) {
-      setCountDays(option.max_up_days);
+    if (countDays > option?.max_up_days) {
+      setCountDays(option?.max_up_days);
     }
   }, [countDays]);
 
@@ -936,8 +936,8 @@ const PushAuto = ({
         <span className="tooltip">Số lượt đẩy trong 1 ngày?</span>
         <TurnPush>
           {option &&
-            option.up_counts &&
-            option.up_counts.map(item => (
+            option?.up_counts &&
+            option?.up_counts.map(item => (
               <TurnPushItem
                 key={item}
                 onClick={() => onSelected(item)}
@@ -975,7 +975,7 @@ const PushAuto = ({
             maxLength={3}
           />
 
-          {countDays >= option.max_up_days ? (
+          {countDays >= option?.max_up_days ? (
             <TooltipWrapper onClick={onShowTooltip}>
               <img
                 src="/icons/plus-disable.png"
@@ -1027,9 +1027,9 @@ const PushAuto = ({
         </TurnPushWrapperRow>
 
         <PushClassifiedWrapper>
-          {upTimes.length > 0 && (
+          {upTimes?.length > 0 && (
             <>
-              {upTimes.length > 1 || quantity > 1 ? (
+              {upTimes?.length > 1 || quantity > 1 ? (
                 <>
                   <li>
                     Lần đẩy tin đầu tiên vào{' '}
@@ -1043,19 +1043,19 @@ const PushAuto = ({
                     Lần đẩy tin cuối cùng vào{' '}
                     {`${
                       getUpOption(
-                        upTimes[upTimes.length - 1][
-                          upTimes[upTimes.length - 1].length - 1
+                        upTimes[upTimes?.length - 1][
+                          upTimes[upTimes?.length - 1].length - 1
                         ]
                       )?.start
                     }h - ${
                       getUpOption(
-                        upTimes[upTimes.length - 1][
-                          upTimes[upTimes.length - 1].length - 1
+                        upTimes[upTimes?.length - 1][
+                          upTimes[upTimes?.length - 1].length - 1
                         ]
                       )?.end
                     }h`}{' '}
                     ngày{' '}
-                    {formatDate(getNextDate(upTimes.length - 1), 'dd/MM/yyyy')}
+                    {formatDate(getNextDate(upTimes?.length - 1), 'dd/MM/yyyy')}
                   </li>
                 </>
               ) : (
@@ -1086,14 +1086,14 @@ const PushAuto = ({
         <AmountItemWrapper>
           <AMountItem>
             <span className="amount">Tổng số lượt đẩy</span>
-            <span className="amount">{upQuantity} lượt</span>
+            <span className="amount">{upQuantity || 0} lượt</span>
           </AMountItem>
 
           <AMountItem>
             <span className="amount">Đơn giá</span>
             <Discount>
               <span className="amount">
-                {toVND(option.service_prices[0].amount)}
+                {toVND(option?.service_prices[0].amount)}
               </span>
             </Discount>
           </AMountItem>

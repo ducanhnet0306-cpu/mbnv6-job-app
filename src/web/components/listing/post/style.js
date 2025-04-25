@@ -178,6 +178,37 @@ export const SortByRadioWrapper = styled.div`
   `}
 `;
 
+export const MoreOptions = styled.div`
+  position: absolute;
+  right: 0px;
+  top: 48px;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  box-shadow: 0px 2px 6px 2px #00000026;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  width: max-content;
+`;
+
+export const Option = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+
+  span {
+    font-size: 14px;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  &:hover {
+    background-color: #effff4;
+  }
+`;
+
 const RadioWrapper = styled.label`
   display: flex;
   gap: 8px;

@@ -85,7 +85,7 @@ export const ModalFilter = props => {
     if (fieldRenderItem.includes(ele.name)) {
       let jobFilterSrc = jobFilterConfig;
 
-      if (ele.name === 'gender') {
+      if (ele.name === 'gender' && Object.hasOwn(jobFilterConfig, 'gender')) {
         const allGender = [{ id: 200, name: 'Tất cả' }];
         jobFilterSrc = {
           ...jobFilterSrc,

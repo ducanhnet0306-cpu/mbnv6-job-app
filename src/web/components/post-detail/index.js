@@ -13,7 +13,6 @@ import {
   JobDescription,
   JobDescriptionContent,
   ParameterListWrapper,
-  NoteService,
   PostTitle,
   PostSalary,
   Buttons,
@@ -23,12 +22,16 @@ import {
   DetailCompany,
   JobHeaderInfo,
   JobBodyMain,
-  ParameterIcon
+  ParameterIcon,
+  MoreOptions,
+  Option,
+  NoteService,
+  ContentWrapper,
+  NoteServiceWrapper
 } from './style';
 import {
+  bodyOverflow,
   copyToClipboard,
-  dateServiceEndExpired,
-  formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
@@ -47,12 +50,13 @@ import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
 import {
   TooltipApply,
-  TooltipPhone,
+  TooltipCopy,
   WrapperTooltipApply
 } from '../listing/style';
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
+import { useRouter } from 'next/router';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import dynamic from 'next/dynamic';
 
@@ -89,9 +93,11 @@ const PostDetail = ({
         jobseeker,
         loadingJobseeker,
         self
-      }
+      },
+      common: { isMobile }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [liked, setLiked] = useState(false);
   const [userInfo, setUserInfo] = useState({});
@@ -102,11 +108,13 @@ const PostDetail = ({
   const [scrollOver, setScrollOver] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [phoneDetail, setPhoneDetail] = useState('');
-  const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
+  const [expand, setExpand] = useState(false);
+  const [showShareMethod, setShowShareMethod] = useState(false);
+  const [showTooltipCopy, setShowTooltipCopy] = useState(false);
 
   const pinnedRef = useRef();
-  const phoneRef = useRef();
+  const expandRef = useRef();
 
   const [leftParams, rightParams] = useMemo(() => {
     if (detail?.parameters) {
@@ -127,8 +135,10 @@ const PostDetail = ({
     return [[], []];
   }, [detail?.parameters]);
 
-  useOnClickOutside(phoneRef, () => {
-    setIsShowPhoneTooltip(false);
+  useOnClickOutside(expandRef, () => {
+    if (expand) {
+      setExpand(false);
+    }
   });
 
   useEffect(() => {
@@ -142,10 +152,11 @@ const PostDetail = ({
   }, [detail]);
 
   useEffect(() => {
-    if (detail && authorized) {
-      getPhoneDetail();
+    if (showShareMethod && isMobile) {
+      bodyOverflow(true);
+      return () => bodyOverflow(false);
     }
-  }, [detail, authorized, phoneDetail]);
+  }, [showShareMethod]);
 
   useEffect(() => {
     const onScroll = event => {
@@ -164,12 +175,32 @@ const PostDetail = ({
     return () => window.removeEventListener('scroll', onscroll);
   }, []);
 
+  useEffect(() => {
+    let timer = null;
+    if (showTooltipCopy) {
+      timer = setTimeout(() => {
+        setShowTooltipCopy(false);
+      }, 4000);
+    }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [showTooltipCopy]);
+
+  useEffect(() => {
+    if (router.asPath) {
+      setPhoneDetail('');
+      setShowTooltipCopy(false);
+    }
+  }, [router.asPath]);
+
   const getPhoneDetail = async () => {
     const phone =
       detail.phone ||
       (await getEncryptedPhone(detail.id, detail.phone_enc, self?.id));
     setPhoneDetail(phone);
-    setIsShowPhoneTooltip(true);
 
     return phone;
   };
@@ -208,11 +239,11 @@ const PostDetail = ({
   };
 
   const showPhoneHandle = child => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -338,17 +369,19 @@ const PostDetail = ({
   };
 
   const onClickPhone = async () => {
-    if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-    }
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
-    trackingContact(
-      detail.id,
-      detail.user_id,
-      Constant.tracking_contact_type.call
-    );
+    if (!phoneDetail) {
+      trackingContact(
+        detail.id,
+        detail.user_id,
+        Constant.tracking_contact_type.call
+      );
+    }
 
     let phone = phoneDetail;
     if (!phone) {
@@ -356,13 +389,15 @@ const PostDetail = ({
     }
 
     copyToClipboard(phone);
-    toast.success('Đã sao chép số điện thoại');
+    setShowTooltipCopy(true);
 
-    window.location.href = `tel:${phone}`;
+    if (isMobile) {
+      window.location.href = `tel:${phone}`;
+    }
   };
 
   const handleWithServiceEnd = nextFunction => {
-    if (dateServiceEndExpired(detail.service_end)) {
+    if (!detail.allow_apply) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
@@ -415,7 +450,7 @@ const PostDetail = ({
             </JobHeaderInfo>
 
             <Buttons isFixed={scrollOver}>
-              <WrapperTooltipApply>
+              <WrapperTooltipApply style={{ width: '100%' }}>
                 <Button
                   variant={ButtonVariant.solidGreen}
                   onClick={() => {
@@ -423,8 +458,22 @@ const PostDetail = ({
                     handleWithServiceEnd(onApply);
                   }}
                   disabled={loadingApply}
+                  className="pc-only"
                 >
                   Ứng tuyển ngay
+                </Button>
+
+                <Button
+                  variant={ButtonVariant.solidGreen}
+                  onClick={() => {
+                    pushApplyGA();
+                    handleWithServiceEnd(onApply);
+                  }}
+                  disabled={loadingApply}
+                  className="mobile-only"
+                  style={{ width: '100%', height: '40px' }}
+                >
+                  Ứng tuyển
                 </Button>
 
                 {checkAllowOpenApplyTooltip() && (
@@ -437,51 +486,90 @@ const PostDetail = ({
                 )}
               </WrapperTooltipApply>
 
-              {!detail.is_anonymous && allowChat && (
-                <button
-                  className="default"
-                  onClick={() => {
-                    pushChatGA();
-                    handleWithServiceEnd(onClickChat);
-                  }}
-                  type="button"
-                >
-                  <img alt="Chat" src="/icons/chat.svg" />
-                </button>
-              )}
-
-              <div style={{ position: 'relative' }}>
-                <button
-                  className="default"
+              <WrapperTooltipApply style={{ width: '100%' }}>
+                <Button
+                  variant={ButtonVariant.outlineGreen}
                   onClick={() => {
                     pushCallGA();
                     handleWithServiceEnd(onClickPhone);
                   }}
-                  type="button"
+                  style={{ width: '100%', height: '40px' }}
                 >
-                  <img alt="Call" src="/icons/phone.svg" />
-                </button>
+                  <img
+                    alt="Call"
+                    src="/icons/24/phone-green.svg"
+                    width={24}
+                    height={24}
+                  />
+                  {!phoneDetail && detail.phone_display
+                    ? detail.phone_display
+                    : phoneDetail}
+                </Button>
 
-                {isShowPhoneTooltip && authorized && phoneDetail && (
-                  <TooltipPhone ref={phoneRef}>
-                    <span>Số điện thoại: {phoneDetail}</span>
-                    <img
-                      src="/icons/20/copy.svg"
-                      alt=""
-                      width={20}
-                      height={20}
+                {showTooltipCopy && (
+                  <TooltipCopy>
+                    <span>Đã sao chép</span>
+                  </TooltipCopy>
+                )}
+              </WrapperTooltipApply>
+
+              <div style={{ position: 'relative' }} ref={expandRef}>
+                <Button
+                  variant={ButtonVariant.default}
+                  style={{ border: 'none', width: 40, height: 40 }}
+                  onClick={() => setExpand(!expand)}
+                >
+                  <img
+                    alt="more"
+                    src="/icons/3-dot.svg"
+                    width={32}
+                    height={32}
+                  />
+                </Button>
+
+                {expand && (
+                  <MoreOptions scrollOver={isMobile && scrollOver}>
+                    {!detail.is_anonymous && allowChat && (
+                      <Option
+                        onClick={() => {
+                          pushChatGA();
+                          handleWithServiceEnd(onClickChat);
+                        }}
+                      >
+                        <img
+                          alt="chat"
+                          src="/icons/16/chat-icon-square.svg"
+                          width={16}
+                          height={16}
+                        />
+                        <span>Chat</span>
+                      </Option>
+                    )}
+
+                    <Option
                       onClick={() => {
-                        pushCallGA();
-                        handleWithServiceEnd(onClickPhone);
+                        setShowShareMethod(!showShareMethod);
+                        setExpand(false);
                       }}
-                    />
-                  </TooltipPhone>
+                    >
+                      <img
+                        alt="share"
+                        src="/icons/16/share-icon.svg"
+                        width={16}
+                        height={16}
+                      />
+                      <span>Chia sẻ</span>
+                    </Option>
+                  </MoreOptions>
                 )}
               </div>
 
-              <div className="default">
-                <ShareButton detail={detail} />
-              </div>
+              <ShareButton
+                detail={detail}
+                showShareMethod={showShareMethod}
+                setShowShareMethod={setShowShareMethod}
+                turnOffOverflowWhenClose={false}
+              />
             </Buttons>
 
             <div ref={pinnedRef} />
@@ -491,34 +579,6 @@ const PostDetail = ({
 
           <JobBodyWrapper>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
-            {detail.message && (
-              <NoteService>
-                <div className="desktop-wrapper">
-                  <img src="/images/timetable.png" alt="" />
-                  <div>
-                    <p className="title">
-                      Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
-                      <span className="service-end">
-                        {formatDate(
-                          detail.service_end,
-                          Constant.dateFormat.serviceExpired
-                        )}
-                        .
-                      </span>
-                    </p>
-
-                    <p className="sub-title pc-only">
-                      Có thể việc làm này đã không còn tuyển dụng.
-                    </p>
-                  </div>
-                </div>
-
-                <p className="sub-title mobile-only">
-                  Có thể việc làm này đã không còn tuyển dụng.
-                </p>
-              </NoteService>
-            )}
-
             <JobBodyMain>
               <ParameterWrapper>
                 <h2>Thông tin cơ bản</h2>
@@ -606,6 +666,27 @@ const PostDetail = ({
               <ReportViolation detail={detail || {}} />
             </JobBodyMain>
           </JobBodyWrapper>
+
+          {!detail.allow_apply && (
+            <>
+              <SplitLine heightDesktop={38} heightMobile={0} />
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops.png" alt="" />
+
+                  <ContentWrapper>
+                    <div className="content title">
+                      Tin đăng này đã hết hạn dịch vụ!!!
+                    </div>
+                    <div className="content">
+                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
+                      chọn tin hết hạn quá lâu bạn nhé!
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+            </>
+          )}
 
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 

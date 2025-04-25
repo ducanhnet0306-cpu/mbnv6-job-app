@@ -3,22 +3,16 @@ import {
   QuickJobContainer,
   QuickJobItemWrapper,
   QuickJobSplitLine,
-  QuickJobsPopup,
   QuickJobTitle
 } from './style';
 import { useMemo, useState } from 'react';
-import Popup, { PopupType } from '@/components/common/popup';
-import { useAppContext } from '@/context';
 import { removeAccents } from '@/utils/common';
 import { QuickJobItem } from './job-item';
+import dynamic from 'next/dynamic';
+
+const PopupJobs = dynamic(() => import('./popup-jobs'), { ssr: false });
 
 const QuickJob = ({ title, quickJobs = [] }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
   const [openJobs, setOpenJobs] = useState(false);
   const [listFind, setListFind] = useState(quickJobs);
 
@@ -76,17 +70,7 @@ const QuickJob = ({ title, quickJobs = [] }) => {
       </QuickJobContainer>
 
       {openJobs && (
-        <Popup
-          open
-          scrollBody
-          width="522px"
-          height={!isMobile ? '620px' : null}
-          onClose={onClose}
-          type={isMobile ? PopupType.mobileFull : PopupType.center}
-          closeWhenClickOutside
-          headerConfig={{ title: 'Tất cả ngành nghề' }}
-          body={<QuickJobsPopup data={listFind} search={search} />}
-        />
+        <PopupJobs data={listFind} search={search} onClose={onClose} />
       )}
     </ContainerV2>
   );

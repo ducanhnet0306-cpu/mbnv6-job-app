@@ -124,64 +124,37 @@ export const TooltipApply = styled.div`
   }
 `;
 
-export const TooltipPhone = styled.div`
-  background: #001018;
-  padding: 4px;
-  border-radius: 4px;
-  padding: 10px 12px;
+export const TooltipCopy = styled.div`
+  background: #ecf6fe;
+  padding: 3px 5px;
+  border-radius: 8px;
   position: absolute;
-  min-width: 251px;
-  height: 40px;
   left: 50%;
-  top: 52px;
-  width: 177px;
+  bottom: 54px;
+  width: fit-content;
   z-index: 1;
-  transform: translate(-50%, 0);
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  ${props =>
-    props.positionBottom &&
-    css`
-      top: 50px;
-    `}
-  .bottom {
-    top: 0px;
-    bottom: -38px;
-  }
-
-  img {
-    cursor: pointer;
-  }
+  transform: translateX(-50%);
 
   span {
-    font-size: 16px;
-    color: #ffffff;
-    line-height: 20px;
+    font-family: Arial;
+    font-size: 13px;
+    color: #000000;
+    font-weight: 400;
+    line-height: 150%;
+    text-align: center;
+    white-space: nowrap;
   }
 
   &::before {
     content: ' ';
     width: 9px;
     height: 9px;
-    background-color: #001018;
+    background-color: #ecf6fe;
     border: solid transparent;
     position: absolute;
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    top: -10px;
+    clip-path: polygon(50% 85%, 100% 0, 0 0);
+    bottom: -12px;
     left: 50%;
-    transform: translate(-50%, 0);
-    ${props =>
-      props.positionBottom &&
-      css`
-        top: -11px;
-        bottom: 0px;
-        clip-path: polygon(50% 0, 100% 100%, 0 100%);
-      `}
+    transform: translateX(-50%);
   }
-
-  ${device.down.md`
-    display: none;
-  `}
 `;
