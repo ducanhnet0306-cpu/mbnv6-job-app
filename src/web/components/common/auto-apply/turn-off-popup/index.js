@@ -7,6 +7,7 @@ import { Button, ButtonVariant } from '../../form';
 import { InputPlaceholder, InputTextSub } from '../../recruit/style';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import { toast } from 'react-toastify';
 
 const DATA_REASON = [
   { id: 1, name: 'Đã tìm được việc' },
@@ -128,7 +129,7 @@ const TextAreaWrapper = styled(StyledInput)`
   }
 `;
 
-const TurnOffPopup = ({ onClose }) => {
+const TurnOffPopup = ({ onClose, jobseeker }) => {
   const {
     state: {
       common: { isMobile }
@@ -168,6 +169,19 @@ const TurnOffPopup = ({ onClose }) => {
       .join(', ');
 
     // Gọi api ứng tuyển tự động
+    const res = await jobseekerServices.autoApply({
+      apply_auto: false,
+      email: jobseeker?.email,
+      off_reason: newStringReason
+    });
+
+    if (res.success) {
+      await reloadJobseeker();
+      toast.success('Tắt tính năng tự động ứng tuyển thành công');
+      onClose();
+    } else {
+      toast.error(res?.error?.message);
+    }
   };
 
   const reloadJobseeker = async () => {

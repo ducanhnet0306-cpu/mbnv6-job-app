@@ -1,4 +1,5 @@
-import React from 'react';
+import { bodyOverflow } from '@/utils/common';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 
 const RecommendAutoApplyWrapper = styled.div`
@@ -82,7 +83,19 @@ const ContentItem = styled.div`
   }
 `;
 
-const RecommendAutoApply = ({ top, right, bottom, left, setActive }) => {
+const RecommendAutoApply = ({
+  top,
+  right,
+  bottom,
+  left,
+  active,
+  setActive
+}) => {
+  useEffect(() => {
+    bodyOverflow(active);
+
+    return () => bodyOverflow(false);
+  }, []);
   return (
     <>
       <BackDropBg onClick={() => setActive(false)} />

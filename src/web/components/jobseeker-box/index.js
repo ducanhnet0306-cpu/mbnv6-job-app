@@ -47,8 +47,7 @@ export const JobseekerBox = ({
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
   const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
-  const [email, setEmail] = useState('');
-  const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(true);
+  const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(false);
   const router = useRouter();
 
   const defaultAvatar = '/images/default-avatar.png';
@@ -65,13 +64,17 @@ export const JobseekerBox = ({
     if (
       isMobile &&
       jobseeker &&
-      !jobseeker?.auto_apply &&
+      !jobseeker?.apply_auto &&
       isRecommendAutoApply &&
       isListing
     ) {
       scrollToId();
     }
-  }, [isMobile, jobseeker, jobseeker?.auto_apply]);
+  }, [isMobile, jobseeker, jobseeker?.apply_auto]);
+
+  useEffect(() => {
+    setIsRecommendAutoApply(true);
+  }, []);
 
   const scrollToId = () => {
     const targetElement = document.getElementById('jobseeker-box');
@@ -97,9 +100,9 @@ export const JobseekerBox = ({
     ) || [];
 
   const handleAutoApply = async email => {
-    if (jobseeker?.auto_apply) {
-      const res = await otpServices.send({
-        auto_apply: true,
+    if (!jobseeker?.apply_auto) {
+      const res = await jobseekerServices.autoApply({
+        apply_auto: true,
         email: email,
         off_reason: ''
       });
@@ -159,27 +162,32 @@ export const JobseekerBox = ({
             alt=""
             width={24}
             height={24}
-            onClick={() => setIsOpenInfoAutoApply(!isOpenInfoAutoApply)}
+            onClick={() => setIsOpenInfoAutoApply(true)}
           />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span className="title">Tự động ứng tuyển</span>
-            <span className="sub-title">Cần bật lại sau 7 ngày ()</span>
+            {jobseeker &&
+              jobseeker?.apply_auto &&
+              jobseeker?.expired_message && (
+                <span className="sub-title">{jobseeker?.expired_message}</span>
+              )}
           </div>
         </AutoApplyTitle>
 
         <Switch
-          checked={jobseeker?.auto_apply}
+          checked={jobseeker?.apply_auto}
           isSmall
-          onChange={() => handleAutoApply(email)}
+          onChange={() => handleAutoApply(jobseeker?.email)}
           isAutoApply={true}
         />
         {jobseeker &&
-          !jobseeker?.auto_apply &&
+          !jobseeker?.apply_auto &&
           isRecommendAutoApply &&
           isListing && (
             <RecommendAutoApply
-              top="64px"
+              top="54px"
               right="12px"
+              active={isRecommendAutoApply}
               setActive={setIsRecommendAutoApply}
             />
           )}
@@ -198,20 +206,23 @@ export const JobseekerBox = ({
   return (
     <Content style={contentStyle}>
       <Profile id="jobseeker-box">{renderContent()}</Profile>
-      {isOpenInfoAutoApply && (
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}
         />
       )}
       {isOpenEmailPopup && (
-        <EmailPopup
-          onClose={() => setIsOpenEmailPopup(false)}
-          setEmail={setEmail}
-        />
+        <EmailPopup onClose={() => setIsOpenEmailPopup(false)} />
       )}
       {isOpenTurnOffPopup && (
-        <TurnOffPopup onClose={() => setIsOpenTurnOffPopup(false)} />
+        <TurnOffPopup
+          onClose={() => {
+            setIsOpenTurnOffPopup(false);
+            setIsRecommendAutoApply(false);
+          }}
+          jobseeker={jobseeker}
+        />
       )}
     </Content>
   );

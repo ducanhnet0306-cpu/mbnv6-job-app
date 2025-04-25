@@ -493,7 +493,7 @@ const ListingPosting = ({
         />
       )}
 
-      {isOpenInfoAutoApply && (
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}

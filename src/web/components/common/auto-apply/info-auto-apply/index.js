@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
-import { Button, ButtonVariant, Input } from '../../form';
+import { Button, ButtonVariant } from '../../form';
 import { useForm } from 'react-hook-form';
 import { validationsEmail } from '@/utils/validation';
 import { toast } from 'react-toastify';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import { InputPlaceholder } from '../../recruit/style';
+import { device } from '@/styles/break-points';
 
 const BodyWrapper = styled.div`
   position: relative;
@@ -22,6 +24,42 @@ const BodyWrapper = styled.div`
   > img {
     aspect-ratio: 15/9;
   }
+`;
+
+const Input = styled.input`
+  width: 100%;
+  height: 51px;
+  box-sizing: border-box;
+  outline: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+
+  &::placeholder {
+    color: #b1b3b5;
+    font-size: inherit;
+  }
+
+  &:disabled {
+    color: #b1b3b5;
+    background-color: var(--cement-lightest);
+    cursor: not-allowed;
+  }
+  &:read-only {
+    background-color: var(--cement-lightest);
+    cursor: not-allowed;
+  }
+  &:focus {
+    border: 1px solid var(--rug-light);
+  }
+  border: 1px solid #dddde3;
+  &[aria-invalid='true'],
+  &[aria-valid='false'] {
+    border: 1px solid var(--state-negative);
+  }
+  ${device.down.lg`
+    font-size: 14px;
+  `}
 `;
 
 const Title = styled.div`
@@ -87,18 +125,21 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { email: '' } });
 
-  const onSubmit = async data => {
-    const resp = await handleAutoApply(true, data.email, '');
+  const [focused, setFocused] = useState(false);
 
-    if (resp.success) {
-      await reloadJobseeker();
-      toast.success('Bật tính năng tự động ứng tuyển thành công');
-    } else {
-      toast.error(resp?.error?.message);
-    }
+  const onFocus = () => setFocused(true);
+  const onBlur = () => setFocused(false);
+
+  const onSubmit = async data => {
+    handleAutoApply(true, data.email, '');
+  };
+
+  const onAutoApplyWithEmail = async () => {
+    handleAutoApply(true, jobseeker.email, '');
   };
 
   const reloadJobseeker = async () => {
@@ -112,13 +153,19 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
   };
 
   const handleAutoApply = async (autoApply, email, offReason) => {
-    const res = await otpServices.send({
-      auto_apply: autoApply,
+    const resp = await jobseekerServices.autoApply({
+      apply_auto: autoApply,
       email: email,
       off_reason: offReason
     });
 
-    return res;
+    if (resp.success) {
+      await reloadJobseeker();
+      toast.success('Bật tính năng tự động ứng tuyển thành công');
+      onClose();
+    } else {
+      toast.error(resp?.error?.message);
+    }
   };
 
   return (
@@ -180,7 +227,12 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
                 onSubmit={handleSubmit(onSubmit)}
                 autoComplete="off"
               >
-                <div>
+                <div style={{ position: 'relative' }}>
+                  <InputPlaceholder
+                    isShow={focused || watch('email').length > 0}
+                  >
+                    Email <span>*</span>
+                  </InputPlaceholder>
                   <Input
                     {...register('email', {
                       ...validationsEmail('Nhập email để bật tính năng này'),
@@ -192,8 +244,9 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
                         setValue('email', e.target.value);
                       }
                     })}
-                    placeholder="Email"
                     aria-invalid={!!errors['email']}
+                    onFocus={onFocus}
+                    onBlur={onBlur}
                   />
                   {errors['email'] && (
                     <ErrorSpan>{errors['email'].message}</ErrorSpan>
@@ -205,14 +258,26 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
         </BodyWrapper>
       }
       footer={
-        <Button
-          type="submit"
-          variant={ButtonVariant.solidBlue}
-          style={{ width: '100%' }}
-          form="email"
-        >
-          Bật tính năng
-        </Button>
+        <>
+          {jobseeker && !jobseeker?.email ? (
+            <Button
+              type="submit"
+              variant={ButtonVariant.solidBlue}
+              style={{ width: '100%' }}
+              form="email"
+            >
+              Bật tính năng
+            </Button>
+          ) : (
+            <Button
+              variant={ButtonVariant.solidBlue}
+              style={{ width: '100%' }}
+              onClick={onAutoApplyWithEmail}
+            >
+              Bật tính năng
+            </Button>
+          )}
+        </>
       }
     />
   );
