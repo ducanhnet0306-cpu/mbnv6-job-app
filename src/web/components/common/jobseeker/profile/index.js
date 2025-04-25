@@ -12,8 +12,6 @@ import {
 } from './style';
 import { getMissingFields } from '@/utils/common';
 import { Button, ButtonVariant, Switch } from '../../form';
-import styled from 'styled-components';
-import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
@@ -91,24 +89,6 @@ const JobseekerProfile = ({
                   <div className="satisfied-wrapper">
                     <ProfileStatus jobseeker={jobseeker} />
                   </div>
-
-                  {/* {jobseeker.publish ? (
-                    <JobStatus
-                      icon={candidateStatus.icon}
-                      color={candidateStatus.color}
-                    >
-                      <span className="icon" />
-                      <span className="name">{candidateStatus.name}</span>
-                    </JobStatus>
-                  ) : (
-                    <JobStatus
-                      icon="/icons/candidate-not-publish.svg"
-                      color="#BF1D28"
-                    >
-                      <span className="icon" />
-                      <span className="name">Chưa muốn tìm việc</span>
-                    </JobStatus>
-                  )} */}
                 </BadgeWrapper>
               </ProfileBadgeWrapper>
 
