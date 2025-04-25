@@ -14,9 +14,10 @@ import { Switch } from '../common/form';
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
-import styled from 'styled-components';
 import RecommendAutoApply from '../common/auto-apply/recommend-auto-apply';
 import { useAppContext } from '@/context';
+import { jobseekerServices } from '@/services';
+import { userAction } from '@/context/actions/user-action';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -27,18 +28,12 @@ const InfoAutoApplyPopup = dynamic(
 const EmailPopup = dynamic(() => import('../common/auto-apply/email-popup'), {
   ssr: false
 });
-
-const ErrorSpan = styled.span`
-  font-size: 12px;
-  color: var(--state-negative);
-
-  .link {
-    color: #084ab9;
-    text-decoration: underline;
-    cursor: pointer;
+const TurnOffPopup = dynamic(
+  () => import('../common/auto-apply/turn-off-popup'),
+  {
+    ssr: false
   }
-`;
-
+);
 export const JobseekerBox = ({
   authorized,
   jobseeker = {},
@@ -51,10 +46,9 @@ export const JobseekerBox = ({
 }) => {
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
+  const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
   const [email, setEmail] = useState('');
-  const [isAutoApply, setIsAutoApply] = useState(jobseeker?.auto_apply);
   const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(true);
-  const [hasScrolled, setHasScrolled] = useState(false);
   const router = useRouter();
 
   const defaultAvatar = '/images/default-avatar.png';
@@ -63,14 +57,9 @@ export const JobseekerBox = ({
   const {
     state: {
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
-
-  useEffect(() => {
-    if (jobseeker?.auto_apply) {
-      setIsAutoApply(jobseeker?.auto_apply);
-    }
-  }, [jobseeker]);
 
   useEffect(() => {
     if (
@@ -108,7 +97,7 @@ export const JobseekerBox = ({
     ) || [];
 
   const handleAutoApply = async email => {
-    if (!jobseeker?.auto_apply) {
+    if (jobseeker?.auto_apply) {
       const res = await otpServices.send({
         auto_apply: true,
         email: email,
@@ -116,6 +105,7 @@ export const JobseekerBox = ({
       });
 
       if (res.success) {
+        await reloadJobseeker();
         toast.success('Bật tính năng tự động ứng tuyển thành công');
       } else {
         if (res?.error?.code == 'email_invalid') {
@@ -126,6 +116,17 @@ export const JobseekerBox = ({
       }
     } else {
       // bật popup chọn lý do tắt tự động ứng tuyển
+      setIsOpenTurnOffPopup(true);
+    }
+  };
+
+  const reloadJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
     }
   };
 
@@ -167,7 +168,7 @@ export const JobseekerBox = ({
         </AutoApplyTitle>
 
         <Switch
-          checked={false}
+          checked={jobseeker?.auto_apply}
           isSmall
           onChange={() => handleAutoApply(email)}
           isAutoApply={true}
@@ -208,6 +209,9 @@ export const JobseekerBox = ({
           onClose={() => setIsOpenEmailPopup(false)}
           setEmail={setEmail}
         />
+      )}
+      {isOpenTurnOffPopup && (
+        <TurnOffPopup onClose={() => setIsOpenTurnOffPopup(false)} />
       )}
     </Content>
   );

@@ -5,6 +5,9 @@ import styled from 'styled-components';
 import { Button, ButtonVariant, Input } from '../../form';
 import { useForm } from 'react-hook-form';
 import { validationsEmail } from '@/utils/validation';
+import { toast } from 'react-toastify';
+import { jobseekerServices } from '@/services';
+import { userAction } from '@/context/actions/user-action';
 
 const BodyWrapper = styled.div`
   position: relative;
@@ -76,7 +79,8 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
   const {
     state: {
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const {
@@ -86,7 +90,36 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { email: '' } });
 
-  const onSubmit = async data => {};
+  const onSubmit = async data => {
+    const resp = await handleAutoApply(true, data.email, '');
+
+    if (resp.success) {
+      await reloadJobseeker();
+      toast.success('Bật tính năng tự động ứng tuyển thành công');
+    } else {
+      toast.error(resp?.error?.message);
+    }
+  };
+
+  const reloadJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
+    }
+  };
+
+  const handleAutoApply = async (autoApply, email, offReason) => {
+    const res = await otpServices.send({
+      auto_apply: autoApply,
+      email: email,
+      off_reason: offReason
+    });
+
+    return res;
+  };
 
   return (
     <Popup
@@ -140,7 +173,7 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
             </ContentItem>
           </Content>
 
-          {jobseeker && jobseeker.email && (
+          {jobseeker && !jobseeker.email && (
             <EmailWrapper>
               <form
                 id="email"

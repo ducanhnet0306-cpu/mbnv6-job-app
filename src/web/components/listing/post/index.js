@@ -41,6 +41,14 @@ import LoginModal from '@/components/login-modal';
 import SortListing from '../sort';
 import { getUrlWithQuery } from '../listing-base';
 import { useRouter } from 'next/router';
+import dynamic from 'next/dynamic';
+
+const InfoAutoApplyPopup = dynamic(
+  () => import('@/components/common/auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
 
 const Similar = ({
   similars = [],
@@ -130,9 +138,8 @@ const ListingPosting = ({
   const [openTooltip, setOpenTooltip] = useState(true);
   const phoneRef = useRef(null);
   const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
-
+  const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [openFormReport, setOpenFormReport] = useState(false);
-
   const [showLogin, setShowLogin] = useState(false);
 
   // useEffect(() => {
@@ -482,6 +489,14 @@ const ListingPosting = ({
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+          onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+        />
+      )}
+
+      {isOpenInfoAutoApply && (
+        <InfoAutoApplyPopup
+          onClose={() => setIsOpenInfoAutoApply(false)}
+          jobseeker={jobseeker}
         />
       )}
 

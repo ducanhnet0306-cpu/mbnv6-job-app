@@ -1,5 +1,5 @@
 import { useAppContext } from '@/context';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActionWrapper,
   AutoApplyWrapper,
@@ -12,13 +12,33 @@ import {
 } from './style';
 import { numberWithDots, toVnDate } from '@/utils/common';
 import { Switch } from '../../form';
+import RecommendAutoApply from '../../auto-apply/recommend-auto-apply';
+import { toast } from 'react-toastify';
 
-const PerformanceAndAutoApply = ({ jobseeker = {}, totalApplied, onView }) => {
+const PerformanceAndAutoApply = ({
+  jobseeker = {},
+  totalApplied,
+  onView,
+  onOpenMail,
+  onViewOffPopup
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+  const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(true);
+
+  useEffect(() => {
+    if (
+      isMobile &&
+      jobseeker &&
+      !jobseeker?.auto_apply &&
+      isRecommendAutoApply
+    ) {
+      scrollToId();
+    }
+  }, [isMobile, jobseeker, jobseeker?.auto_apply]);
 
   const onClickCard = (e, isClickCard = false) => {
     const notTriggerViewTypes = ['checkbox'];
@@ -30,6 +50,39 @@ const PerformanceAndAutoApply = ({ jobseeker = {}, totalApplied, onView }) => {
       } else {
         onView();
       }
+    }
+  };
+
+  const scrollToId = () => {
+    const targetElement = document.getElementById('auto-apply-box');
+    if (targetElement) {
+      window.scrollTo({
+        top: 220,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  const handleAutoApply = async (email = '') => {
+    if (jobseeker?.auto_apply) {
+      const res = await otpServices.send({
+        auto_apply: true,
+        email: email,
+        off_reason: ''
+      });
+
+      if (res.success) {
+        toast.success('Bật tính năng tự động ứng tuyển thành công');
+      } else {
+        if (res?.error?.code == 'email_invalid') {
+          onOpenMail();
+        } else {
+          toast.error(res?.error?.message);
+        }
+      }
+    } else {
+      // bật popup chọn lý do tắt tự động ứng tuyển
+      onViewOffPopup();
     }
   };
 
@@ -56,13 +109,13 @@ const PerformanceAndAutoApply = ({ jobseeker = {}, totalApplied, onView }) => {
           </SubInfo>
         </SubInfoWrapper>
 
-        <AutoApplyWrapper className="mobile-only">
+        <AutoApplyWrapper id="auto-apply-box" className="mobile-only">
           <TitleWrapper>
             <span>🔥 Ứng tuyển tự động</span>
             <Switch
-              checked={false}
+              checked={jobseeker?.auto_apply}
               isSmall
-              onChange={() => {}}
+              onChange={handleAutoApply}
               isAutoApply={true}
             />
           </TitleWrapper>
@@ -71,7 +124,16 @@ const PerformanceAndAutoApply = ({ jobseeker = {}, totalApplied, onView }) => {
             hoàn toàn miễn phí
           </Content>
 
-          <Times>Cần bật lại sau 7 ngày (23/03/2025)</Times>
+          {jobseeker && jobseeker?.auto_apply && jobseeker?.expired_msg && (
+            <Times>{jobseeker?.expired_msg}</Times>
+          )}
+          {jobseeker && !jobseeker?.auto_apply && isRecommendAutoApply && (
+            <RecommendAutoApply
+              top="54px"
+              right="5px"
+              setActive={setIsRecommendAutoApply}
+            />
+          )}
         </AutoApplyWrapper>
       </ActionWrapper>
 
@@ -79,9 +141,9 @@ const PerformanceAndAutoApply = ({ jobseeker = {}, totalApplied, onView }) => {
         <TitleWrapper>
           <span>🔥 Ứng tuyển tự động</span>
           <Switch
-            checked={false}
+            checked={jobseeker?.auto_apply}
             isSmall
-            onChange={() => {}}
+            onChange={handleAutoApply}
             isAutoApply={true}
           />
         </TitleWrapper>
@@ -90,7 +152,16 @@ const PerformanceAndAutoApply = ({ jobseeker = {}, totalApplied, onView }) => {
           hoàn toàn miễn phí
         </Content>
 
-        <Times>Cần bật lại sau 7 ngày (23/03/2025)</Times>
+        {jobseeker && jobseeker?.auto_apply && jobseeker?.expired_msg && (
+          <Times>{jobseeker?.expired_msg}</Times>
+        )}
+        {jobseeker && !jobseeker?.auto_apply && isRecommendAutoApply && (
+          <RecommendAutoApply
+            top="58px"
+            right="12px"
+            setActive={setIsRecommendAutoApply}
+          />
+        )}
       </AutoApplyWrapper>
     </PerformanceAndAutoApplyWrapper>
   );

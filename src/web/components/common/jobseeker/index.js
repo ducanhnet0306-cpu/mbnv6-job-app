@@ -27,6 +27,17 @@ import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import queryString from 'query-string';
 import PerformanceAndAutoApply from './performance-and-auto-apply';
+import dynamic from 'next/dynamic';
+
+const InfoAutoApplyPopup = dynamic(
+  () => import('../auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
+const TurnOffPopup = dynamic(() => import('../auto-apply/turn-off-popup'), {
+  ssr: false
+});
 
 const AccountContentMain = styled.div`
   display: flex;
@@ -64,6 +75,8 @@ const Jobseeker = props => {
   const [jobConfig, setJobConfig] = useState({});
   const [totalApplied, setTotalApplied] = useState(0);
   const [returnUrl, setReturnUrl] = useState('');
+  const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
+  const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -277,7 +290,19 @@ const Jobseeker = props => {
                 jobseeker={jobseeker}
                 totalApplied={totalApplied}
                 onView={() => setOpenView(true)}
+                onOpenMail={() => setIsOpenEmailPopup(true)}
+                onViewOffPopup={() => setIsOpenTurnOffPopup(true)}
               />
+
+              {isOpenEmailPopup && (
+                <InfoAutoApplyPopup
+                  onClose={() => setIsOpenEmailPopup(false)}
+                  jobseeker={jobseeker}
+                />
+              )}
+              {isOpenTurnOffPopup && (
+                <TurnOffPopup onClose={() => setIsOpenTurnOffPopup(false)} />
+              )}
 
               {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
               <Applied setTotalApplied={setTotalApplied} />

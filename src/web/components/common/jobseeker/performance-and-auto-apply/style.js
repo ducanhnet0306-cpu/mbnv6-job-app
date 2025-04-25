@@ -88,6 +88,7 @@ export const AutoApplyWrapper = styled.div`
   border-radius: 8px;
   padding: 12px;
   width: 30%;
+  position: relative;
 
   ${device.down.md`
     width: 100%;

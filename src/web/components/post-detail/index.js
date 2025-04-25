@@ -54,6 +54,14 @@ import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import dynamic from 'next/dynamic';
+
+const InfoAutoApplyPopup = dynamic(
+  () => import('../common/auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -91,13 +99,11 @@ const PostDetail = ({
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
-
   const [scrollOver, setScrollOver] = useState(false);
-
   const [showLogin, setShowLogin] = useState(false);
-
   const [phoneDetail, setPhoneDetail] = useState('');
   const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
+  const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
 
   const pinnedRef = useRef();
   const phoneRef = useRef();
@@ -625,6 +631,14 @@ const PostDetail = ({
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+          onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+        />
+      )}
+
+      {isOpenInfoAutoApply && (
+        <InfoAutoApplyPopup
+          onClose={() => setIsOpenInfoAutoApply(false)}
+          jobseeker={jobseeker}
         />
       )}
 

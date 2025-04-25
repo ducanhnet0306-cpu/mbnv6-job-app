@@ -5,6 +5,8 @@ import styled from 'styled-components';
 import { validationsEmail } from '@/utils/validation';
 import { Button, ButtonVariant, Input } from '../../form';
 import { useForm } from 'react-hook-form';
+import { jobseekerServices } from '@/services';
+import { userAction } from '@/context/actions/user-action';
 
 const BodyWrapper = styled.div`
   display: flex;
@@ -28,7 +30,8 @@ const EmailPopup = ({ onClose, setEmail }) => {
   const {
     state: {
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
   const {
     register,
@@ -38,6 +41,16 @@ const EmailPopup = ({ onClose, setEmail }) => {
   } = useForm({ mode: 'onBlur', defaultValues: { email: '' } });
 
   const onSubmit = async data => {};
+
+  const reloadJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
+    }
+  };
 
   return (
     <Popup
