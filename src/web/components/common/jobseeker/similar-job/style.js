@@ -11,7 +11,7 @@ export const SimilarJobWrapper = styled.div`
   padding: 16px;
 
   ${device.down.md`
-    margin: 0;
+    margin: 8px 0 0 0;
     border-radius: 0px;
     padding: 0;
   `}

@@ -211,24 +211,6 @@ export const DateItem = styled.div`
   }
 `;
 
-export const ActionWrapper = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 16px;
-
-  .button {
-    width: fit-content;
-  }
-
-  ${device.down.md`
-    flex-direction: column;
-    gap: 8px;
-    align-items: center;
-  `}
-`;
-
 export const UpdateStatus = styled.div`
   display: flex;
   gap: 16px;
@@ -291,54 +273,10 @@ export const ProfileBadgeWrapper = styled.div`
 export const ButtonWrapper = styled.div`
   display: flex;
   gap: 24px;
+  margin-top: 16px;
 
   ${device.down.md`
     justify-content: space-between;
     width: 100%;
-  `}
-`;
-
-export const SubInfoWrapper = styled.div`
-  display: flex;
-  gap: 24px;
-
-  ${device.down.md`
-    gap: 8px;
-  `}
-`;
-
-export const SubInfo = styled.div`
-  background-color: #ecedef;
-  padding: 8px 16px;
-  width: 180px;
-  border-radius: 8px;
-
-  .title {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    color: #808089;
-
-    ${device.down.md`
-      font-size: 12px;
-      line-height: 18px;
-    `}
-  }
-
-  .content {
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    color: #000000;
-
-    ${device.down.md`
-      font-size: 14px;
-      line-height: 21px;
-    `}
-  }
-
-  ${device.down.md`
-    width: 104px;
-    padding: 8px;
   `}
 `;

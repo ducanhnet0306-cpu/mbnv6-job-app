@@ -58,6 +58,14 @@ import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
 import { useRouter } from 'next/router';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import dynamic from 'next/dynamic';
+
+const InfoAutoApplyPopup = dynamic(
+  () => import('../common/auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -97,12 +105,10 @@ const PostDetail = ({
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
-
   const [scrollOver, setScrollOver] = useState(false);
-
   const [showLogin, setShowLogin] = useState(false);
-
   const [phoneDetail, setPhoneDetail] = useState('');
+  const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [expand, setExpand] = useState(false);
   const [showShareMethod, setShowShareMethod] = useState(false);
   const [showTooltipCopy, setShowTooltipCopy] = useState(false);
@@ -706,6 +712,14 @@ const PostDetail = ({
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+          onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+        />
+      )}
+
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
+        <InfoAutoApplyPopup
+          onClose={() => setIsOpenInfoAutoApply(false)}
+          jobseeker={jobseeker}
         />
       )}
 

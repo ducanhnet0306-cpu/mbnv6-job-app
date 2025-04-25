@@ -95,7 +95,6 @@ export const JobseekerCard = ({
             citiesConfig={citiesConfig}
             authorized={authorized}
             contentStyle={authorized ? null : { borderRadius: 0 }}
-            isMenu={isMenu}
             noneJobseekerContent={
               <>
                 <CardTitle>

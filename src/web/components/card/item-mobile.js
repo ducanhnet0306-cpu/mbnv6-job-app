@@ -4,6 +4,7 @@ import {
 } from '@/components/common';
 import { device, size } from '@/styles/break-points';
 import { isPostingUrgent } from '@/utils/common';
+import Link from 'next/link';
 import styled from 'styled-components';
 
 const JobItemWrapper = styled.div`
@@ -278,19 +279,43 @@ const Title = styled.div`
   `}
 `;
 
+const JobTitle = styled.h2`
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #000;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  overflow-wrap: break-word;
+
+  a::after {
+    position: absolute;
+    z-index: 15;
+    content: '';
+    inset: -1px;
+  }
+`;
+
 /** Vì render theo `isMobile` (client-side) nên SSR luôn render Component này.
  * Do đó cần khởi tạo css cho phiên bản desktop (sử dụng media min-width lg) tránh layout-shift trên desktop.
  */
-export const JobItemMobile = ({
+export const CardItemMobile = ({
   item,
   post_listing,
   onClick,
-  hidePartnerBadge
+  hidePartnerBadge,
+  isListing = true,
+  className = ''
 }) => {
-  const isUrgent = isPostingUrgent(item);
+  const isUrgent = isListing && isPostingUrgent(item);
   const defaultLogo = '/images/post/default-logo-business.png';
   return (
-    <JobItemWrapper id={item.id} isUrgent={isUrgent}>
+    <JobItemWrapper id={item.id} isUrgent={isUrgent} className={className}>
       <JobItemContent>
         {isUrgent && (
           <JobItemUrgentBadge>
@@ -309,9 +334,17 @@ export const JobItemMobile = ({
 
           <TitleWrapper>
             <Title>
-              <JobItemTitle onClick={() => onClick(item, post_listing)}>
-                <span>{item.title}</span>
-              </JobItemTitle>
+              {isListing ? (
+                <JobItemTitle onClick={() => onClick(item, post_listing)}>
+                  <span>{item.title}</span>
+                </JobItemTitle>
+              ) : (
+                <JobTitle className={`${isListing ? '' : ' handle-mobile'}`}>
+                  <Link href={item.url} target="_blank">
+                    {item.title}
+                  </Link>
+                </JobTitle>
+              )}
 
               <PartnerBadgeWrapper
                 hidePartnerBadge={hidePartnerBadge}
