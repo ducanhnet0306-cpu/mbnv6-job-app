@@ -24,5 +24,5 @@ export const jobseekerServices = {
   autoApply: p => privateApi('/job/v1/jobseekers/auto-apply', method.put, p),
   applyJobSuggest: p =>
     privateApi('/job/v1/jobseekers/multi-applyy', method.post, p),
-  getJobsMatching: p => privateApi(`/job/v1/jobseekers/${p.id}/jobs-matching`)
+  getJobsMatching: () => privateApi('/job/v1/jobseekers/jobs-matching')
 };

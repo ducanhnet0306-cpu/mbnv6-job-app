@@ -3,7 +3,7 @@ import Meta from 'components/common/seo/meta';
 import styled, { css } from 'styled-components';
 import { MBNUrl, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
-import { Button, ButtonVariant, Switch } from '@/components/common/form';
+import { Button, ButtonVariant } from '@/components/common/form';
 import { CardItem } from '../card/item';
 import { useAppContext } from '@/context';
 import { CardItemMobile } from '../card/item-mobile';
@@ -12,6 +12,8 @@ import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { PageLoader } from 'components/common';
 import { typeList } from '@/pages/suitjobs';
+import AutoApply from '../common/auto-apply';
+import TurnOffPopup from '../common/auto-apply/turn-off-popup';
 
 const ImgSrc = `${Resources.images.staticUrl}/images/suitable-jobs/`;
 const activeColor = '#23A95D';
@@ -206,6 +208,7 @@ const WrapperButton = styled.div`
     }
     ${device.down.lg`
       width: 100%;
+      gap: 16px;
    `}
   }
   ${device.down.lg`
@@ -382,26 +385,17 @@ const LogoMBN = styled.div`
 `;
 const BoxAutoApply = styled.div`
   display: flex;
-  flex-direction: row;
-  gap: 16px;
-  border-radius: 8px;
-  border: 1px solid #aca2dc;
-  background: #f3f1fe;
-  padding: 12px;
-  justify-content: space-between;
-  .left {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    .title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 24px;
-    }
+  width: 100%;
+  .content {
+    width: 100%;
     .description {
       font-size: 13px;
       font-weight: 400;
       line-height: 20px;
+      width: 90%;
+      ${device.down.lg`
+           width: 78%;
+      `}
     }
   }
 `;
@@ -413,10 +407,9 @@ const SuggestSuitableJobs = props => {
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
-
   const { listJos, loading, setLoading } = props;
 
   useEffect(() => {
@@ -447,6 +440,8 @@ const SuggestSuitableJobs = props => {
   const [itemChecked, setItemChecked] = useState([]);
   const [idsApplySuccess, setIdsApplySuccess] = useState([]);
   const [applyAllSuccess, setApplyAllSuccess] = useState(false);
+
+  const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
 
   useEffect(() => {
     if (idsApplySuccess.length > 0) {
@@ -597,11 +592,13 @@ const SuggestSuitableJobs = props => {
   };
 
   const onApply = async () => {
+    if (itemChecked.length <= 0) {
+      toast.error('Vui lòng chọn tối thiểu 1 tin');
+      return;
+    }
     const params = itemChecked;
     const listID = itemChecked.map(i => i.job_id) || [];
-
     const resp = await jobseekerServices.applyJobSuggest(params);
-
     if (resp.success) {
       const idsCurrent = new Set([...idsApplySuccess, ...listID]);
       setIdsApplySuccess(idsCurrent);
@@ -612,6 +609,9 @@ const SuggestSuitableJobs = props => {
   };
 
   const onCancel = () => {
+    if (itemChecked.length <= 0) {
+      return;
+    }
     //list gợi ý
     let listTemp = listMatchings.map(i => {
       if (i[fieldApply] && !idsApplySuccess.includes(i.id)) {
@@ -800,7 +800,24 @@ const SuggestSuitableJobs = props => {
                               {((listMatchings.length > 1 && index == 1) ||
                                 listMatchings.length <= 1) && (
                                 <BoxAutoApply>
-                                  <div className="left">
+                                  <AutoApply
+                                    className="content"
+                                    jobseeker={jobseeker}
+                                    active={false}
+                                    setActive={() => {}}
+                                    renderContent={() => (
+                                      <span className="description">
+                                        Tìm được việc mới{' '}
+                                        <b>chỉ trong 3 ngày!!!.</b> Ứng tuyển tự
+                                        động mọi công việc phù hợp và hoàn toàn
+                                        miễn phí.
+                                      </span>
+                                    )}
+                                    onViewOffPopup={() =>
+                                      setIsOpenTurnOffPopup(true)
+                                    }
+                                  />
+                                  {/* <div className="left">
                                     <span className="title">
                                       🔥 Ứng tuyển tự động
                                     </span>
@@ -819,7 +836,7 @@ const SuggestSuitableJobs = props => {
                                       onChange={() => {}}
                                       isAutoApply={true}
                                     />
-                                  </div>
+                                  </div> */}
                                 </BoxAutoApply>
                               )}
                             </Fragment>
@@ -894,6 +911,13 @@ const SuggestSuitableJobs = props => {
             </WrapperButton>
           )}
         </Wrapper>
+      )}
+
+      {isOpenTurnOffPopup && (
+        <TurnOffPopup
+          onClose={() => setIsOpenTurnOffPopup(false)}
+          jobseeker={jobseeker}
+        />
       )}
     </>
   );

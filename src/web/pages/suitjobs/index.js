@@ -1,7 +1,7 @@
 import SuggestSuitableJobs from '@/components/suitable-jobs';
 import { JOBDATA } from '@/components/suitable-jobs/data';
 import { useAppContext } from '@/context';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import { getInitCommonConfig, jobseekerServices } from '@/services';
 
 import React, { useEffect, useState } from 'react';
@@ -25,18 +25,19 @@ const SuitableJobs = props => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (authorized && self?.id) {
-      getList(self?.id);
+    if (authorized) {
+      getList();
     }
   }, [authorized, self]);
 
-  const getList = async id => {
-    const resp = await jobseekerServices.getJobsMatching({ id });
+  const getList = async () => {
+    const resp = await jobseekerServices.getJobsMatching();
     if (resp.success) {
       setListJos(resp.data);
     } else {
-      window.location.href = Resources.pages.listing;
+      // window.location.href = Resources.pages.listing;
     }
+    setListJos(JOBDATA);
   };
 
   return (
@@ -57,7 +58,8 @@ SuitableJobs.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: true
+      showSearch: true,
+      showToFindJob: true
     },
     footer: true,
     onTop: true

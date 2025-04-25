@@ -1,5 +1,5 @@
 export const JOBDATA = {
-  job_matchings: [
+  matching_items: [
     {
       id: 3963,
       user_id: 14761,
@@ -111,7 +111,7 @@ export const JOBDATA = {
       is_apply: true
     }
   ],
-  job_interests: [
+  similar_items: [
     {
       id: 3592,
       user_id: 15005,
