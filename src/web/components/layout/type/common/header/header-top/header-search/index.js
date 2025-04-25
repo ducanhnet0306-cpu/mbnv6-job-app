@@ -174,7 +174,7 @@ const HeaderSearch = ({ config, filterValues }) => {
       {config.mobile.header.iconSearch && (
         <SearIcon onClick={onFocusInput}>
           <span>
-            <img src="/icons/20/search.svg" />
+            <img src="/icons/20/search.svg" alt="search" />
           </span>
         </SearIcon>
       )}
