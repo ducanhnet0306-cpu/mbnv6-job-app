@@ -1,5 +1,4 @@
 import SuggestSuitableJobs from '@/components/suitable-jobs';
-import { JOBDATA } from '@/components/suitable-jobs/data';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
 import { getInitCommonConfig, jobseekerServices } from '@/services';
@@ -7,7 +6,7 @@ import { getInitCommonConfig, jobseekerServices } from '@/services';
 import React, { useEffect, useState } from 'react';
 export const typeList = {
   jobMatchings: 'matching_items',
-  jobInterests: 'similar_items'
+  jobSimilars: 'similar_items'
 };
 const SuitableJobs = props => {
   const {
@@ -18,11 +17,10 @@ const SuitableJobs = props => {
 
   const [listJos, setListJos] = useState({
     [typeList.jobMatchings]: [],
-    [typeList.jobInterests]: [],
+    [typeList.jobSimilars]: [],
     msg: '',
     redirect_url: ''
   });
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (authorized) {
@@ -33,21 +31,22 @@ const SuitableJobs = props => {
   const getList = async () => {
     const resp = await jobseekerServices.getJobsMatching();
     if (resp.success) {
-      setListJos(resp.data);
+      let data = resp.data;
+      if (data?.msg) {
+        data = {
+          ...data,
+          [typeList.jobMatchings]: [],
+          [typeList.jobSimilars]: []
+        };
+      }
+
+      setListJos(data);
     } else {
-      // window.location.href = Resources.pages.listing;
+      window.location.href = Resources.pages.listing;
     }
-    setListJos(JOBDATA);
   };
 
-  return (
-    <SuggestSuitableJobs
-      {...props}
-      loading={loading}
-      listJos={listJos}
-      setLoading={setLoading}
-    />
-  );
+  return <SuggestSuitableJobs {...props} listJos={listJos} />;
 };
 
 SuitableJobs.config = {
@@ -59,7 +58,8 @@ SuitableJobs.config = {
       main: true,
       mobile: false,
       showSearch: true,
-      showToFindJob: true
+      showToFindJob: true,
+      hiddenRightIcon: true
     },
     footer: true,
     onTop: true
@@ -68,10 +68,11 @@ SuitableJobs.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false,
+      showSearch: true,
       showLogo: true,
       showBack: false,
-      showHamburgerMenu: true
+      showHamburgerMenu: true,
+      iconSearch: true
     },
     footer: true,
     onTop: false

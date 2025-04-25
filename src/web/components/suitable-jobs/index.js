@@ -11,9 +11,16 @@ import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { PageLoader } from 'components/common';
-import { typeList } from '@/pages/suitjobs';
 import AutoApply from '../common/auto-apply';
-import TurnOffPopup from '../common/auto-apply/turn-off-popup';
+import { typeList } from '@/pages/cong-viec-phu-hop';
+import dynamic from 'next/dynamic';
+
+const TurnOffPopup = dynamic(
+  () => import('../common/auto-apply/turn-off-popup'),
+  {
+    ssr: false
+  }
+);
 
 const ImgSrc = `${Resources.images.staticUrl}/images/suitable-jobs/`;
 const activeColor = '#23A95D';
@@ -67,6 +74,7 @@ const Main = styled.main`
   display: grid;
   grid-template-columns: auto minmax(auto, 700px) auto;
   justify-content: center;
+  position: relative;
   ${device.down.lg`
     grid-template-columns: 1fr;
   `}
@@ -410,29 +418,39 @@ const SuggestSuitableJobs = props => {
       user: { self, jobseeker }
     }
   } = useAppContext();
-  const { listJos, loading, setLoading } = props;
+  const { listJos } = props;
+
+  const [loading, setLoading] = useState(true);
+  const [loadingButton, setLoadingButton] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => {
-      if (listJos?.msg && !loading) {
-        router.replace(listJos.redirect_url);
-        toast.error(listJos?.msg);
+    if (listJos?.msg) {
+      router.replace(listJos.redirect_url);
+      toast.error(listJos?.msg);
+    } else {
+      if (
+        listJos[typeList.jobMatchings].length > 0 ||
+        listJos[typeList.jobSimilars].length > 0
+      ) {
+        setLoading(false);
       }
-      setLoading(false);
-    }, 100);
+    }
   }, [listJos, loading]);
 
   const hasJobMatchings = useMemo(
-    () => listJos[typeList.jobMatchings].length > 0,
+    () =>
+      listJos[typeList.jobMatchings] &&
+      listJos[typeList.jobMatchings].length > 0,
     [listJos]
   );
   const hasJobInterests = useMemo(
-    () => listJos[typeList.jobInterests].length > 0,
+    () =>
+      listJos[typeList.jobSimilars] && listJos[typeList.jobSimilars].length > 0,
     [listJos]
   );
 
   const [listMatchings, setListMatchings] = useState([]);
-  const [listInterests, SetListInterests] = useState([]);
+  const [listSimilar, SetListSimilar] = useState([]);
 
   const [checkAll, setCheckAll] = useState(true);
   const [checkAllInterests, setCheckAllInterests] = useState(false);
@@ -442,15 +460,6 @@ const SuggestSuitableJobs = props => {
   const [applyAllSuccess, setApplyAllSuccess] = useState(false);
 
   const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
-
-  useEffect(() => {
-    if (idsApplySuccess.length > 0) {
-      const isAll =
-        idsApplySuccess.length ==
-        listJos[typeList.jobMatchings].length + listJos[typeList.jobInterests];
-      setApplyAllSuccess(isAll);
-    }
-  }, [listJos, idsApplySuccess, listMatchings, listInterests]);
 
   useEffect(() => {
     setListMatchings(
@@ -464,7 +473,7 @@ const SuggestSuitableJobs = props => {
   }, [hasJobMatchings]);
 
   useEffect(() => {
-    SetListInterests(hasJobInterests ? listJos[typeList.jobInterests] : []);
+    SetListSimilar(hasJobInterests ? listJos[typeList.jobSimilars] : []);
   }, [hasJobInterests]);
 
   useEffect(() => {
@@ -476,7 +485,6 @@ const SuggestSuitableJobs = props => {
           ids = [...ids, i.id];
         } else {
           const data = {
-            user_id: self.id,
             recruiter_id: i.user_id,
             job_id: i.id
           };
@@ -489,6 +497,16 @@ const SuggestSuitableJobs = props => {
     }
   }, [hasJobMatchings]);
 
+  useEffect(() => {
+    if (idsApplySuccess.length > 0) {
+      const total =
+        listJos[typeList.jobMatchings].length +
+        listJos[typeList.jobSimilars].length;
+      const isAll = idsApplySuccess.length == total;
+      setApplyAllSuccess(isAll);
+    }
+  }, [listJos, idsApplySuccess, listMatchings, listSimilar]);
+
   // handle checkbox item
   const onClickCheckBoxItem = (item, type, index) => {
     let listTemp = itemChecked;
@@ -500,7 +518,6 @@ const SuggestSuitableJobs = props => {
       listTemp = itemChecked.filter(i => i.job_id != item.id);
     } else {
       const data = {
-        user_id: self.id,
         recruiter_id: item.user_id,
         job_id: item.id
       };
@@ -519,13 +536,13 @@ const SuggestSuitableJobs = props => {
   //update list
   const updateWithStatus = (index, newItem, type) => {
     const listByType =
-      type == typeList.jobMatchings ? listMatchings : listInterests;
+      type == typeList.jobMatchings ? listMatchings : listSimilar;
     listByType[index] = newItem;
     if (type == typeList.jobMatchings) {
       setListMatchings(listByType);
       setCheckAll(listByType.every(i => i[fieldApply] == true));
     } else {
-      SetListInterests(listByType);
+      SetListSimilar(listByType);
       setCheckAllInterests(listByType.every(i => i[fieldApply] == true));
     }
   };
@@ -533,7 +550,7 @@ const SuggestSuitableJobs = props => {
   //handle checkbox all
   const onCheckAll = type => {
     const listTemp =
-      type == typeList.jobMatchings ? listMatchings : listInterests;
+      type == typeList.jobMatchings ? listMatchings : listSimilar;
     const checkValue =
       type == typeList.jobMatchings ? checkAll : checkAllInterests;
 
@@ -554,7 +571,6 @@ const SuggestSuitableJobs = props => {
           !idsApplySuccess.includes(i.id)
         ) {
           const data = {
-            user_id: self.id,
             recruiter_id: i.user_id,
             job_id: i.id
           };
@@ -567,11 +583,10 @@ const SuggestSuitableJobs = props => {
       let items = [];
       // cập nhât giữ nguyên itemChecked cho list còn lại
       const listCheckApplySuccess =
-        type == typeList.jobMatchings ? listInterests : listMatchings;
+        type == typeList.jobMatchings ? listSimilar : listMatchings;
       listCheckApplySuccess.map(i => {
         if (i[fieldApply] && !idsApplySuccess.includes(i.id)) {
           const data = {
-            user_id: self.id,
             recruiter_id: i.user_id,
             job_id: i.id
           };
@@ -586,26 +601,30 @@ const SuggestSuitableJobs = props => {
       setListMatchings(listNew);
       setCheckAll(newValue);
     } else {
-      SetListInterests(listNew);
+      SetListSimilar(listNew);
       setCheckAllInterests(newValue);
     }
   };
 
   const onApply = async () => {
+    setLoadingButton(true);
     if (itemChecked.length <= 0) {
       toast.error('Vui lòng chọn tối thiểu 1 tin');
       return;
     }
-    const params = itemChecked;
+    const params = { multi_apply_items: itemChecked };
     const listID = itemChecked.map(i => i.job_id) || [];
     const resp = await jobseekerServices.applyJobSuggest(params);
     if (resp.success) {
-      const idsCurrent = new Set([...idsApplySuccess, ...listID]);
-      setIdsApplySuccess(idsCurrent);
-      toast.success(resp.message);
+      const listId = [...idsApplySuccess, ...listID];
+      const idsCurrent = new Set(listId);
+      setIdsApplySuccess([...idsCurrent]);
+      toast.success(resp.data.message);
+      setItemChecked([]);
     } else {
       toast.error(resp.error.message);
     }
+    setLoadingButton(false);
   };
 
   const onCancel = () => {
@@ -627,7 +646,7 @@ const SuggestSuitableJobs = props => {
     setCheckAll(false);
 
     //list phù hợp
-    let listInterestsTemp = listInterests.map(i => {
+    let listInterestsTemp = listSimilar.map(i => {
       if (i[fieldApply] && !idsApplySuccess.includes(i.id)) {
         return {
           ...i,
@@ -637,7 +656,7 @@ const SuggestSuitableJobs = props => {
         return i;
       }
     });
-    SetListInterests(listInterestsTemp);
+    SetListSimilar(listInterestsTemp);
     setCheckAllInterests(false);
     setItemChecked([]);
   };
@@ -678,9 +697,9 @@ const SuggestSuitableJobs = props => {
 
   const checkBoxInterests = () => {
     let disable = false;
-    if (listInterests.every(i => i[fieldApply])) {
+    if (listSimilar.every(i => i[fieldApply])) {
       let all = true;
-      listInterests.map(list => {
+      listSimilar.map(list => {
         if (!idsApplySuccess.includes(list.id)) {
           all = false;
         }
@@ -688,7 +707,7 @@ const SuggestSuitableJobs = props => {
       disable = all;
     }
     return (
-      <CheckBox onClick={() => onCheckAll(typeList.jobInterests)}>
+      <CheckBox onClick={() => onCheckAll(typeList.jobSimilars)}>
         <span className="label">Chọn tất cả</span>
         <CheckAll>
           <span
@@ -855,7 +874,7 @@ const SuggestSuitableJobs = props => {
                       </Description>
 
                       <WrapperList>
-                        {listInterests.map((item, index) => {
+                        {listSimilar.map((item, index) => {
                           const active =
                             item[fieldApply] &&
                             !idsApplySuccess.includes(item.id);
@@ -877,7 +896,7 @@ const SuggestSuitableJobs = props => {
                               />
                               <RenderCheckBox
                                 item={item}
-                                type={typeList.jobInterests}
+                                type={typeList.jobSimilars}
                                 index={index}
                               />
                             </WrapperItem>
@@ -904,7 +923,11 @@ const SuggestSuitableJobs = props => {
                 >
                   Bỏ chọn
                 </Button>
-                <Button variant={ButtonVariant.solidGreen} onClick={onApply}>
+                <Button
+                  variant={ButtonVariant.solidGreen}
+                  onClick={onApply}
+                  spinner={loadingButton}
+                >
                   {`Ứng tuyển tin đăng (${itemChecked.length})`}
                 </Button>
               </div>

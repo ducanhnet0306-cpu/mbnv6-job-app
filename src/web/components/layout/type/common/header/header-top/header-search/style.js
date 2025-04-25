@@ -1,5 +1,5 @@
 import { displayMobile, displayPC } from 'components/common';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const SearchWrapper = styled.div`
@@ -18,6 +18,14 @@ export const SearchInner = styled.div`
   display: flex;
   height: 40px;
   width: 100%;
+
+  ${props =>
+    props?.iconSearch &&
+    css`
+      ${device.down.lg`
+        display: none;
+    `}
+    `}
 `;
 
 export const SearchInput = styled.div`
@@ -81,6 +89,25 @@ export const SearchButton = styled.button`
   }
 
   ${device.down.md`
+    display: none;
+  `}
+`;
+
+export const SearIcon = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  > span {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: flex-end;
+    justify-content: center;
+    border-radius: 16px;
+    background: #ecedef;
+    padding: 6px;
+  }
+
+  ${device.up.md`
     display: none;
   `}
 `;

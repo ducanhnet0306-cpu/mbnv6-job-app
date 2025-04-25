@@ -229,48 +229,48 @@ const HeadNav = ({ menuConfig, config }) => {
 
   return (
     <MenuWrapper>
-      {isChatSandbox && (
-        <DropdownWrapper>
+      {config.desktop.header.hiddenRightIcon ? null : (
+        <>
+          {isChatSandbox && (
+            <DropdownWrapper>
+              <RightTopbarIcon
+                icon={
+                  <img
+                    src="/icons/message.svg"
+                    width="20px"
+                    height="20px"
+                    alt="chat"
+                  />
+                }
+                onClick={chatHandler}
+              />
+              <ChatNotification />
+            </DropdownWrapper>
+          )}
           <RightTopbarIcon
             icon={
               <img
-                src="/icons/message.svg"
+                src="/icons/heart.svg"
                 width="20px"
                 height="20px"
-                alt="chat"
+                alt="favorite"
               />
             }
-            onClick={chatHandler}
           />
-          <ChatNotification />
-        </DropdownWrapper>
+          <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
+          <WrapperButtonRight>
+            <Button
+              className="btn-posting"
+              variant={ButtonVariant.solidGreen}
+              onClick={redirectToManageListing}
+              size="small"
+            >
+              <span>Tạo hồ sơ miễn phí</span>
+            </Button>
+          </WrapperButtonRight>
+          <LineVertical color="#A3A3A3" />
+        </>
       )}
-
-      <RightTopbarIcon
-        icon={
-          <img
-            src="/icons/heart.svg"
-            width="20px"
-            height="20px"
-            alt="favorite"
-          />
-        }
-      />
-
-      <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
-      <WrapperButtonRight>
-        <Button
-          className="btn-posting"
-          variant={ButtonVariant.solidGreen}
-          onClick={redirectToManageListing}
-          size="small"
-        >
-          <span>Tạo hồ sơ miễn phí</span>
-        </Button>
-      </WrapperButtonRight>
-
-      <LineVertical color="#A3A3A3" />
-
       <TopbarUser
         authorized={authorized}
         self={self}
