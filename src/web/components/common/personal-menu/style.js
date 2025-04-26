@@ -373,28 +373,36 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
 
 export const CardTitle = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
 
-  span.title {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #000;
-  }
+  > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid #084ab9;
+    border-style: dashed;
+    border-radius: 4px;
+    background-color: #ecf6fe;
+    padding: 14px 0;
 
-  span.view-button {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+    > span {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 150%;
+      color: #084ab9;
+    }
   }
 `;
 
 export const NoProfile = styled.p`
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  color: var(--default);
+  font-size: 14px;
+  line-height: 150%;
+  color: #000000;
+`;
+
+export const TitleNoProfile = styled(NoProfile)`
+  font-weight: 700;
 `;
