@@ -1,6 +1,6 @@
 import { jobseekerServices } from '@/services';
 import { device } from '@/styles/break-points';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import { Switch } from '../form';
@@ -57,6 +57,11 @@ const AutoApply = ({
   className = ''
 }) => {
   const { dispatch } = useAppContext();
+  const [isHideAutoApply, setIsHideAutoApply] = useState(false);
+
+  useEffect(() => {
+    setIsHideAutoApply(sessionStorage.getItem('isHideAutoApply'));
+  }, []);
 
   const handleAutoApply = async email => {
     if (!jobseeker?.apply_auto) {
@@ -107,9 +112,13 @@ const AutoApply = ({
       {jobseeker && jobseeker?.apply_auto && jobseeker?.expired_message && (
         <Times>{jobseeker?.expired_message}</Times>
       )}
-      {jobseeker && !jobseeker?.apply_auto && active && isShowTooltip && (
-        <RecommendAutoApply top="58px" right="12px" setActive={setActive} />
-      )}
+      {jobseeker &&
+        !jobseeker?.apply_auto &&
+        active &&
+        !isHideAutoApply &&
+        isShowTooltip && (
+          <RecommendAutoApply top="58px" right="12px" setActive={setActive} />
+        )}
     </AutoApplyWrapper>
   );
 };

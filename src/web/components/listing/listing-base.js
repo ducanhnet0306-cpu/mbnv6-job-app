@@ -175,6 +175,14 @@ const ListingBase = props => {
     }
   }, [classifiedList]);
 
+  // Cờ này để tắt popup giới thiệu ứng tuyển tự động
+  // Chỉ hiện 1 lần trong phiên đăng nhập của user
+  useEffect(() => {
+    return () => {
+      sessionStorage.setItem('isHideAutoApply', true);
+    };
+  }, []);
+
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList?.total > 0;
 

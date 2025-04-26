@@ -129,6 +129,7 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { email: '' } });
 
+  const [loading, setLoading] = useState(false);
   const [focused, setFocused] = useState(false);
 
   const onFocus = () => setFocused(true);
@@ -153,6 +154,7 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
   };
 
   const handleAutoApply = async (autoApply, email, offReason) => {
+    setLoading(true);
     const resp = await jobseekerServices.autoApply({
       apply_auto: autoApply,
       email: email,
@@ -166,18 +168,19 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
     } else {
       toast.error(resp?.error?.message);
     }
+    setLoading(false);
   };
 
   return (
     <Popup
       open
       width="400px"
-      height={!isMobile ? '610px' : null}
-      onClose={onClose}
-      closeWhenClickOutside={true}
+      onClose={!loading ? onClose : () => {}}
+      closeWhenClickOutside={loading ? false : true}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="66px"
       headerConfig={{ title: 'Ứng tuyển tự động' }}
+      footerStyle={{ border: 'none' }}
       body={
         <BodyWrapper>
           <img src="/images/auto-apply/bg-1.png" alt="" />
@@ -259,23 +262,29 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
       }
       footer={
         <>
-          {jobseeker && !jobseeker?.email ? (
-            <Button
-              type="submit"
-              variant={ButtonVariant.solidBlue}
-              style={{ width: '100%' }}
-              form="email"
-            >
-              Bật tính năng
-            </Button>
-          ) : (
-            <Button
-              variant={ButtonVariant.solidBlue}
-              style={{ width: '100%' }}
-              onClick={onAutoApplyWithEmail}
-            >
-              Bật tính năng
-            </Button>
+          {!jobseeker?.apply_auto && (
+            <>
+              {jobseeker && !jobseeker?.email ? (
+                <Button
+                  type="submit"
+                  variant={ButtonVariant.solidBlue}
+                  style={{ width: '100%' }}
+                  form="email"
+                  disabled={loading}
+                >
+                  Bật tính năng
+                </Button>
+              ) : (
+                <Button
+                  variant={ButtonVariant.solidBlue}
+                  style={{ width: '100%' }}
+                  onClick={onAutoApplyWithEmail}
+                  disabled={loading}
+                >
+                  Bật tính năng
+                </Button>
+              )}
+            </>
           )}
         </>
       }

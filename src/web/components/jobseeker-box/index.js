@@ -48,6 +48,7 @@ export const JobseekerBox = ({
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
   const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
   const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(false);
+  const [isHideAutoApply, setIsHideAutoApply] = useState(false);
   const router = useRouter();
 
   const defaultAvatar = '/images/default-avatar.png';
@@ -70,9 +71,10 @@ export const JobseekerBox = ({
     ) {
       scrollToId();
     }
-  }, [isMobile, jobseeker, jobseeker?.apply_auto]);
+  }, [isMobile, jobseeker, jobseeker?.apply_auto, isRecommendAutoApply]);
 
   useEffect(() => {
+    setIsHideAutoApply(sessionStorage.getItem('isHideAutoApply'));
     setIsRecommendAutoApply(true);
   }, []);
 
@@ -111,7 +113,7 @@ export const JobseekerBox = ({
         await reloadJobseeker();
         toast.success('Bật tính năng tự động ứng tuyển thành công');
       } else {
-        if (res?.error?.code == 'email_invalid') {
+        if (res?.error?.code == 'email_is_required') {
           setIsOpenEmailPopup(true);
         } else {
           toast.error(res?.error?.message);
@@ -183,6 +185,7 @@ export const JobseekerBox = ({
         {jobseeker &&
           !jobseeker?.apply_auto &&
           isRecommendAutoApply &&
+          !isHideAutoApply &&
           isListing && (
             <RecommendAutoApply
               top="54px"
@@ -206,7 +209,7 @@ export const JobseekerBox = ({
   return (
     <Content style={contentStyle}>
       <Profile id="jobseeker-box">{renderContent()}</Profile>
-      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
+      {isOpenInfoAutoApply && (
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}

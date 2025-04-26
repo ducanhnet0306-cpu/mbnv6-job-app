@@ -233,7 +233,6 @@ const JobApply = ({
           jobConfig={jobConfig}
           detail={detail}
           onApply={data => {
-            setOpenApplyExistInfo(false);
             onApplyJob(data);
           }}
           jobseeker={jobseeker}

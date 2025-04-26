@@ -96,9 +96,14 @@ const RecommendAutoApply = ({
 
     return () => bodyOverflow(false);
   }, []);
+
+  const onClickBackdrop = () => {
+    sessionStorage.setItem('isHideAutoApply', true);
+    setActive(false);
+  };
   return (
     <>
-      <BackDropBg onClick={() => setActive(false)} />
+      <BackDropBg onClick={onClickBackdrop} />
       <RecommendAutoApplyWrapper
         top={top}
         right={right}
