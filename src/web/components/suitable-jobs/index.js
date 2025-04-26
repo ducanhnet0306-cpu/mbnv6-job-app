@@ -13,14 +13,7 @@ import { useRouter } from 'next/router';
 import { PageLoader } from 'components/common';
 import AutoApply from '../common/auto-apply';
 import { typeList } from '@/pages/cong-viec-phu-hop';
-import dynamic from 'next/dynamic';
-
-const TurnOffPopup = dynamic(
-  () => import('../common/auto-apply/turn-off-popup'),
-  {
-    ssr: false
-  }
-);
+import { userAction } from '@/context/actions/user-action';
 
 const ImgSrc = `${Resources.images.staticUrl}/images/suitable-jobs/`;
 const activeColor = '#23A95D';
@@ -83,8 +76,10 @@ const Main = styled.main`
 const LeftImag = styled.div`
   display: flex;
   flex-direction: column;
-  position: relative;
   height: 420px;
+  position: sticky;
+  align-self: start;
+  top: 42%;
   ${HiddenMobile}
   @media (max-width: 1290px) {
     width: 250px;
@@ -94,10 +89,13 @@ const LeftImag = styled.div`
 const RightImg = styled.div`
   display: flex;
   flex-direction: column;
-  position: relative;
+  position: sticky;
+  align-self: start;
   height: 477px;
   width: 316px;
-  top: -69px;
+  margin-top: -69px;
+  top: 31%;
+  margin-bottom: 30px;
   ${HiddenMobile}
   @media (max-width: 1290px) {
     width: 250px;
@@ -415,8 +413,9 @@ const SuggestSuitableJobs = props => {
   const router = useRouter();
   const {
     state: {
-      user: { self, jobseeker }
-    }
+      user: { jobseeker }
+    },
+    dispatch
   } = useAppContext();
   const { listJos } = props;
 
@@ -721,6 +720,30 @@ const SuggestSuitableJobs = props => {
     );
   };
 
+  const onViewOffPopup = async () => {
+    const { email } = jobseeker;
+    const res = await jobseekerServices.autoApply({
+      apply_auto: false,
+      email
+    });
+    if (res.success) {
+      reloadJobseeker();
+      toast.success(res.data.message);
+    } else {
+      toast.error(res?.error?.message);
+    }
+  };
+
+  const reloadJobseeker = async () => {
+    const resp = await jobseekerServices.getSelf();
+    if (resp.success && resp.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...resp.data } }
+      });
+    }
+  };
+
   return (
     <>
       <Meta title={title} />
@@ -824,7 +847,6 @@ const SuggestSuitableJobs = props => {
                                     className="content"
                                     jobseeker={jobseeker}
                                     active={false}
-                                    setActive={() => {}}
                                     renderContent={() => (
                                       <span className="description">
                                         Tìm được việc mới{' '}
@@ -833,30 +855,8 @@ const SuggestSuitableJobs = props => {
                                         miễn phí.
                                       </span>
                                     )}
-                                    onViewOffPopup={() =>
-                                      setIsOpenTurnOffPopup(true)
-                                    }
+                                    onViewOffPopup={onViewOffPopup}
                                   />
-                                  {/* <div className="left">
-                                    <span className="title">
-                                      🔥 Ứng tuyển tự động
-                                    </span>
-                                    <span className="description">
-                                      Tìm được việc mới{' '}
-                                      <b>chỉ trong 3 ngày!!!.</b> Ứng tuyển tự
-                                      động mọi công việc phù hợp và hoàn toàn
-                                      miễn phí.
-                                    </span>
-                                  </div>
-
-                                  <div>
-                                    <Switch
-                                      checked={false}
-                                      isSmall
-                                      onChange={() => {}}
-                                      isAutoApply={true}
-                                    />
-                                  </div> */}
                                 </BoxAutoApply>
                               )}
                             </Fragment>
@@ -935,13 +935,6 @@ const SuggestSuitableJobs = props => {
             </WrapperButton>
           )}
         </Wrapper>
-      )}
-
-      {isOpenTurnOffPopup && (
-        <TurnOffPopup
-          onClose={() => setIsOpenTurnOffPopup(false)}
-          jobseeker={jobseeker}
-        />
       )}
     </>
   );
