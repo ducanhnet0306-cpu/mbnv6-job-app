@@ -7,6 +7,7 @@ import { Switch } from '../form';
 import RecommendAutoApply from './recommend-auto-apply';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
+import { Constant } from '@/resources';
 
 const AutoApplyWrapper = styled.div`
   display: flex;
@@ -66,7 +67,9 @@ const AutoApply = ({
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setIsHideAutoApply(sessionStorage.getItem('isHideAutoApply'));
+    setIsHideAutoApply(
+      sessionStorage.getItem(Constant.storageKey.hidden_auto_apply)
+    );
   }, []);
   const handleAutoApply = async email => {
     setLoading(true);

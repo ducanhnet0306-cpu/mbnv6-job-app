@@ -8,7 +8,7 @@ import {
   Content,
   Profile
 } from './style';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { Switch } from '../common/form';
 import { useEffect, useState } from 'react';
@@ -74,7 +74,9 @@ export const JobseekerBox = ({
   }, [isMobile, jobseeker, jobseeker?.apply_auto, isRecommendAutoApply]);
 
   useEffect(() => {
-    setIsHideAutoApply(sessionStorage.getItem('isHideAutoApply'));
+    setIsHideAutoApply(
+      sessionStorage.getItem(Constant.storageKey.hidden_auto_apply)
+    );
     setIsRecommendAutoApply(true);
   }, []);
 

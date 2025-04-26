@@ -109,7 +109,7 @@ const Jobseeker = props => {
   // Chỉ hiện 1 lần trong phiên đăng nhập của user
   useEffect(() => {
     return () => {
-      sessionStorage.setItem('isHideAutoApply', true);
+      sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, true);
     };
   }, []);
 
