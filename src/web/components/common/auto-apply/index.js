@@ -1,6 +1,6 @@
 import { jobseekerServices } from '@/services';
 import { device } from '@/styles/break-points';
-import React from 'react';
+import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import { Switch } from '../form';
@@ -34,6 +34,11 @@ const TitleWrapper = styled.div`
     font-size: 16px;
     line-height: 150%;
   }
+  .switch {
+    &.disabled {
+      opacity: 0.5;
+    }
+  }
 `;
 
 const Times = styled.div`
@@ -57,8 +62,10 @@ const AutoApply = ({
   className = ''
 }) => {
   const { dispatch } = useAppContext();
+  const [loading, setLoading] = useState(false);
 
   const handleAutoApply = async email => {
+    setLoading(true);
     if (!jobseeker?.apply_auto) {
       const res = await jobseekerServices.autoApply({
         apply_auto: true,
@@ -80,6 +87,7 @@ const AutoApply = ({
       // bật popup chọn lý do tắt tự động ứng tuyển
       onViewOffPopup();
     }
+    setLoading(false);
   };
 
   const reloadJobseeker = async () => {
@@ -99,8 +107,9 @@ const AutoApply = ({
         <Switch
           checked={jobseeker?.apply_auto}
           isSmall
-          onChange={() => handleAutoApply(jobseeker?.email)}
+          onChange={() => !loading && handleAutoApply(jobseeker?.email)}
           isAutoApply={true}
+          className={`switch ${loading ? 'disable' : ''}`}
         />
       </TitleWrapper>
       {renderContent && renderContent()}
