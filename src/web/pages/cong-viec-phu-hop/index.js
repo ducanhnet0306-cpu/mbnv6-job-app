@@ -31,16 +31,7 @@ const SuitableJobs = props => {
   const getList = async () => {
     const resp = await jobseekerServices.getJobsMatching();
     if (resp.success) {
-      let data = resp.data;
-      if (data?.msg) {
-        data = {
-          ...data,
-          [typeList.jobMatchings]: [],
-          [typeList.jobSimilars]: []
-        };
-      }
-
-      setListJos(data);
+      setListJos(resp.data);
     } else {
       window.location.href = Resources.pages.listing;
     }
