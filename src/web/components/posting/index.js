@@ -37,7 +37,8 @@ const PostingLayout = props => {
     dispatch
   } = useAppContext();
 
-  useCommon(UseCommonType.All);
+  useCommon(UseCommonType.Cities);
+  useCommon(UseCommonType.Categories);
 
   const hashPath = getHash(router.asPath);
   const recordStorage = storage.getCache(Constant.storageKey.posting);
