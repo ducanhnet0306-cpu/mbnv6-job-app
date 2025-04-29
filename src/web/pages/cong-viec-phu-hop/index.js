@@ -1,6 +1,6 @@
 import SuggestSuitableJobs from '@/components/suitable-jobs';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { getInitCommonConfig, jobseekerServices } from '@/services';
 
 import React, { useEffect, useState } from 'react';
