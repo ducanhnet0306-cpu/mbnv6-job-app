@@ -180,7 +180,7 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="66px"
       headerConfig={{ title: 'Ứng tuyển tự động' }}
-      footerStyle={{ border: 'none' }}
+      footerStyle={jobseeker?.apply_auto ? { border: 'none' } : null}
       body={
         <BodyWrapper>
           <img src="/images/auto-apply/bg-1.png" alt="" />
