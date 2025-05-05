@@ -58,7 +58,8 @@ const Home = props => {
     }
   } = useAppContext();
 
-  useCommon(UseCommonType.All);
+  useCommon(UseCommonType.Categories);
+  useCommon(UseCommonType.Cities);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];

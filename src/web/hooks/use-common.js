@@ -6,14 +6,10 @@ import { useEffect } from 'react';
 export const UseCommonType = {
   Cities: 'cities',
   Categories: 'categories',
-  /**
-   *Type for Cities and  Categories
-   */
-  All: 'all',
   JobConfig: 'jobConfig'
 };
 
-export const useCommon = async (type = UseCommonType.All) => {
+export const useCommon = async type => {
   const {
     state: {
       common: {
@@ -26,7 +22,7 @@ export const useCommon = async (type = UseCommonType.All) => {
   useEffect(() => {
     const loadData = async () => {
       if (
-        (type === UseCommonType.Cities || type === UseCommonType.All) &&
+        type === UseCommonType.Cities &&
         Object.keys(cities).length <= 0 &&
         !isLoadingCommon.cities
       ) {
@@ -36,7 +32,7 @@ export const useCommon = async (type = UseCommonType.All) => {
       }
 
       if (
-        (type === UseCommonType.Categories || type === UseCommonType.All) &&
+        type === UseCommonType.Categories &&
         Object.keys(categories).length <= 0 &&
         !isLoadingCommon.categories
       ) {

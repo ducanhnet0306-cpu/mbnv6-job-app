@@ -105,6 +105,14 @@ const Jobseeker = props => {
     }
   }, [authorized]);
 
+  // Cờ này để tắt popup giới thiệu ứng tuyển tự động
+  // Chỉ hiện 1 lần trong phiên đăng nhập của user
+  useEffect(() => {
+    return () => {
+      sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, true);
+    };
+  }, []);
+
   useEffect(() => {
     if (self) {
       const dataResetPassword = storage.getCache(
@@ -200,7 +208,7 @@ const Jobseeker = props => {
   };
 
   const onPress = () => {
-    if (history.length === 1) {
+    if (history.length >= 1) {
       router.push('/');
     } else {
       router.back();

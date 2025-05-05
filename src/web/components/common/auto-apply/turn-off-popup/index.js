@@ -149,10 +149,14 @@ const TurnOffPopup = ({ onClose, jobseeker }) => {
   });
 
   const [focused, setFocused] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (watch('reason').length > 0) {
       clearErrors('reason');
+    }
+    if (!watch('reason').includes(otherReasonId)) {
+      clearErrors('other_reason');
     }
   }, [watch('reason')]);
 
@@ -160,6 +164,7 @@ const TurnOffPopup = ({ onClose, jobseeker }) => {
   const onBlur = () => setFocused(false);
 
   const onSubmit = async data => {
+    setLoading(true);
     const newStringReason = data.reason
       .map(id => {
         const item = DATA_REASON.find(v => v.id === id);
@@ -182,6 +187,7 @@ const TurnOffPopup = ({ onClose, jobseeker }) => {
     } else {
       toast.error(res?.error?.message);
     }
+    setLoading(false);
   };
 
   const reloadJobseeker = async () => {
@@ -195,13 +201,15 @@ const TurnOffPopup = ({ onClose, jobseeker }) => {
   };
 
   const onSelect = item => {
-    let newValue = [];
-    if (watch('reason').includes(item.id)) {
-      newValue = watch('reason').filter(i => i !== item.id);
-    } else {
-      newValue = [...watch('reason'), item.id];
+    if (!loading) {
+      let newValue = [];
+      if (watch('reason').includes(item.id)) {
+        newValue = watch('reason').filter(i => i !== item.id);
+      } else {
+        newValue = [...watch('reason'), item.id];
+      }
+      setValue('reason', newValue);
     }
-    setValue('reason', newValue);
   };
 
   const isActive = id => {
@@ -228,8 +236,8 @@ const TurnOffPopup = ({ onClose, jobseeker }) => {
       open
       width="400px"
       height={!isMobile ? '610px' : null}
-      onClose={onClose}
-      closeWhenClickOutside={true}
+      onClose={!loading ? onClose : () => {}}
+      closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="66px"
       headerConfig={{ title: 'Tắt tính năng' }}
@@ -318,13 +326,18 @@ const TurnOffPopup = ({ onClose, jobseeker }) => {
       }
       footer={
         <ButtonWrapper>
-          <Button variant={ButtonVariant.outline} onClick={onClose}>
+          <Button
+            variant={ButtonVariant.outline}
+            onClick={onClose}
+            disabled={loading}
+          >
             Bỏ qua
           </Button>
           <Button
             variant={ButtonVariant.solidBlue}
             type="submit"
             form="turn-off-form"
+            disabled={loading}
           >
             Xác nhận
           </Button>

@@ -60,7 +60,7 @@ export const Jobseeker = ({
         <span>Tạo hồ sơ mới</span>
       </Link>
       <NoProfile>
-        Bạn chưa có hồ sơ - Tạo ngay hồ sơ để &ldquo;săn&rdquo; việc xịn
+        Bạn hiện chưa có hồ sơ - Tạo ngay hồ sơ để &ldquo;săn&rdquo; việc xịn
       </NoProfile>
     </CardTitle>
   );
