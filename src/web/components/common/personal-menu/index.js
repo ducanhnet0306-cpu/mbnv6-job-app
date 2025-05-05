@@ -97,6 +97,7 @@ export const JobseekerCard = ({
             citiesConfig={citiesConfig}
             authorized={authorized}
             contentStyle={authorized ? null : { borderRadius: 0 }}
+            isMenuMobile={true}
             noneJobseekerContent={
               <CardTitle>
                 <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
