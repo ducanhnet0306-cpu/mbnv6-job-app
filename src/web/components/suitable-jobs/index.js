@@ -69,7 +69,7 @@ const Main = styled.main`
   justify-content: center;
   position: relative;
   ${device.down.lg`
-    grid-template-columns: 1fr;
+    grid-template-columns: 100%;
   `}
 `;
 
