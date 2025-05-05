@@ -84,23 +84,21 @@ const PerformanceAndAutoApply = ({
           </SubInfo>
         </SubInfoWrapper>
 
-        <div id="auto-apply-box">
-          <AutoApply
-            className="mobile-only"
-            jobseeker={jobseeker}
-            active={isRecommendAutoApply}
-            setActive={setIsRecommendAutoApply}
-            isShowTooltip={true}
-            renderContent={() => (
-              <Content>
-                Gia tăng tối đa khả năng tìm việc bằng tính năng ứng tuyển tự
-                động, hoàn toàn miễn phí
-              </Content>
-            )}
-            onOpenMail={onOpenMail}
-            onViewOffPopup={onViewOffPopup}
-          />
-        </div>
+        <AutoApply
+          className="mobile-only"
+          jobseeker={jobseeker}
+          active={isRecommendAutoApply}
+          setActive={setIsRecommendAutoApply}
+          isShowTooltip={true}
+          renderContent={() => (
+            <Content>
+              Gia tăng tối đa khả năng tìm việc bằng tính năng ứng tuyển tự
+              động, hoàn toàn miễn phí
+            </Content>
+          )}
+          onOpenMail={onOpenMail}
+          onViewOffPopup={onViewOffPopup}
+        />
       </ActionWrapper>
 
       <AutoApply
