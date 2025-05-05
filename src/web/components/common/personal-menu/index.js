@@ -5,13 +5,15 @@ import {
   JobseekerMenuItem,
   JobseekerUserInfo,
   JobseekerWrapper,
-  NoProfile
+  NoProfile,
+  TitleNoProfile
 } from './style';
 import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
 import GroupMenu from '../group-menu';
+import Link from 'next/link';
 
 export const JobseekerCard = ({
   authorized,
@@ -96,13 +98,22 @@ export const JobseekerCard = ({
             authorized={authorized}
             contentStyle={authorized ? null : { borderRadius: 0 }}
             noneJobseekerContent={
-              <>
-                <CardTitle>
-                  <span className="title">Hồ sơ của tôi</span>
-                  <span className="view-button" />
-                </CardTitle>
-                <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
-              </>
+              <CardTitle>
+                <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
+                <Link href={Resources.pages.createJobseeker} passHref>
+                  <img
+                    src="/icons/plus-blue.svg"
+                    alt=""
+                    width={20}
+                    height={20}
+                  />
+                  <span>Tạo hồ sơ mới</span>
+                </Link>
+                <NoProfile>
+                  Bạn hiện chưa có hồ sơ - Tạo ngay hồ sơ để &ldquo;săn&rdquo;
+                  việc xịn
+                </NoProfile>
+              </CardTitle>
             }
           />
         </>

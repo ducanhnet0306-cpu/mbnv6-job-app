@@ -1,6 +1,6 @@
 import SuggestSuitableJobs from '@/components/suitable-jobs';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { getInitCommonConfig, jobseekerServices } from '@/services';
 
 import React, { useEffect, useState } from 'react';
@@ -31,16 +31,7 @@ const SuitableJobs = props => {
   const getList = async () => {
     const resp = await jobseekerServices.getJobsMatching();
     if (resp.success) {
-      let data = resp.data;
-      if (data?.msg) {
-        data = {
-          ...data,
-          [typeList.jobMatchings]: [],
-          [typeList.jobSimilars]: []
-        };
-      }
-
-      setListJos(data);
+      setListJos(resp.data);
     } else {
       window.location.href = Resources.pages.listing;
     }

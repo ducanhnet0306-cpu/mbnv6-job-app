@@ -344,7 +344,7 @@ export const editExistInfoConfig = [
         id: 3,
         label: 'Email',
         input_type: 'text',
-        is_required: false,
+        is_required: true,
         name: 'email',
         max_length: '150',
         is_max_length: true,

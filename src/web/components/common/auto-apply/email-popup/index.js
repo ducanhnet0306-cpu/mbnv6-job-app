@@ -80,12 +80,14 @@ const EmailPopup = ({ onClose }) => {
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { email: '' } });
 
+  const [loading, setLoading] = useState(false);
   const [focused, setFocused] = useState(false);
 
   const onFocus = () => setFocused(true);
   const onBlur = () => setFocused(false);
 
   const onSubmit = async data => {
+    setLoading(true);
     const res = await jobseekerServices.autoApply({
       apply_auto: true,
       email: data.email,
@@ -99,6 +101,7 @@ const EmailPopup = ({ onClose }) => {
     } else {
       toast.error(res?.error?.message);
     }
+    setLoading(false);
   };
 
   const reloadJobseeker = async () => {
@@ -115,8 +118,8 @@ const EmailPopup = ({ onClose }) => {
     <Popup
       open
       width="400px"
-      onClose={onClose}
-      closeWhenClickOutside={true}
+      onClose={!loading ? onClose : () => {}}
+      closeWhenClickOutside={loading ? false : true}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="306px"
       footerStyle={{ border: 'none' }}
@@ -166,6 +169,7 @@ const EmailPopup = ({ onClose }) => {
           variant={ButtonVariant.solidBlue}
           style={{ width: '100%' }}
           form="email"
+          disabled={loading}
         >
           Bật tính năng
         </Button>
