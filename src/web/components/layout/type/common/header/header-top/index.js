@@ -98,7 +98,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
   return (
     <>
       <HeaderTopWrapper config={config} isVisible={isVisible}>
-        <LeftContent>
+        <LeftContent hiddenRightIcon={config.desktop.header.hiddenRightIcon}>
           <BackIcon
             src="/icons/chevron-left.svg"
             alt="back"

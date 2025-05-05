@@ -42,9 +42,7 @@ export const GoodCandidate = styled.div`
 export const Content = styled.div`
   background-color: #fff;
   border-radius: 8px;
-  padding: 8px 16px;
   box-shadow: 0px 2px 4px 0px #00000029;
-  cursor: pointer;
   min-height: 87px;
 
   ${props => props.css}
@@ -197,6 +195,7 @@ export const CardTitle = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 12px 12px 8px 12px;
 
   .title {
     font-size: 14px;
@@ -213,12 +212,6 @@ export const CardTitle = styled.div`
   }
 `;
 
-export const Row = styled.div`
-  display: flex;
-  gap: 32px;
-  overflow: hidden;
-`;
-
 export const RowItem = styled.span`
   display: flex;
   gap: 4px;
@@ -233,5 +226,79 @@ export const RowItem = styled.span`
 
     text-overflow: ellipsis;
     overflow: hidden;
+  }
+`;
+
+export const CardInfoWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 12px 8px 12px;
+
+  > img {
+    border-radius: 50%;
+  }
+`;
+
+export const CardInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    color: #000;
+  }
+`;
+
+export const CardJobTypes = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    font-size: 12px;
+    line-height: 150%;
+    color: #64646d;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+`;
+
+export const AutoApplyJobWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #fbfbfd;
+  border-top: 1px solid #ecedef;
+  position: relative;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+`;
+
+export const AutoApplyTitle = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  cursor: pointer;
+
+  .title {
+    font-size: 12px;
+    line-height: 150%;
+    color: #000000;
+    margin-top: 3px;
+  }
+  .sub-title {
+    font-size: 10px;
+    line-height: 150%;
+    color: #64646d;
   }
 `;

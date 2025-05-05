@@ -1,7 +1,7 @@
 import queryString from 'query-string';
 
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
-const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
+export const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 const rootUrl = process.env.NEXT_PUBLIC_ROOT;
 
 export const Resources = {
@@ -48,7 +48,9 @@ export const Resources = {
     contact: '',
     manageBusiness: '/dashboard/thong-tin-doanh-nghiep',
     organization: p => `/doanh-nghiep/${p.taxCode}?org_id=${p.orgId}`,
-    candidatesDetail: id => `/ung-vien/cv/${id}`
+    candidatesDetail: id => `/ung-vien/cv/${id}`,
+    suggestJDs: '/cong-viec-phu-hop',
+    cvDetail: id => `/dashboard/candidates/${id}`
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,

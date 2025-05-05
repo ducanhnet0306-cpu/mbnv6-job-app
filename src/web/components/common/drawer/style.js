@@ -4,7 +4,7 @@ export const DrawerBackdrop = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9998;
+  z-index: 8888;
   width: 100vw;
   height: 100vh;
   background-color: #000;
@@ -34,7 +34,7 @@ export const DrawerContainer = styled.div`
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 9999;
+  z-index: 8889;
   display: none;
   overflow-x: hidden;
   overflow-y: auto;

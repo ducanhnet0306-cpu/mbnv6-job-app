@@ -17,7 +17,13 @@ import { JobApplyInfoAI } from './info-ai';
 import { getDetailListingGA } from '@/utils/ga';
 import { Constant } from '@/resources';
 
-const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
+const JobApply = ({
+  setActive,
+  detail,
+  categoryConfig,
+  citiesConfig,
+  onOpenAutoApply
+}) => {
   const {
     state: {
       user: { self }
@@ -131,6 +137,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
 
   const onApplyJob = async data => {
     setLoading(true);
+    const jobseeker = await getJobSeeker();
 
     let applyParams = {
       ...data,
@@ -145,6 +152,9 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       toast.success(resp.data.message);
       await reloadJobseeker();
       setActive(false);
+      if (!jobseeker.auto_apply) {
+        onOpenAutoApply();
+      }
     } else {
       toast.error(resp.error.message);
     }
@@ -223,7 +233,6 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
           jobConfig={jobConfig}
           detail={detail}
           onApply={data => {
-            setOpenApplyExistInfo(false);
             onApplyJob(data);
           }}
           jobseeker={jobseeker}

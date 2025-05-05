@@ -1,36 +1,49 @@
 import { JobseekerBox } from '@/components/jobseeker-box';
+import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
+import Link from 'next/link';
 import styled from 'styled-components';
 
 const NoProfile = styled.div`
-  display: flex;
-  gap: 8px;
   font-size: 14px;
-  font-weight: 400;
-  line-height: 18px;
-  color: var(--default);
+  line-height: 150%;
+  color: #000000;
 `;
 
 const JobseekerBoxWrapper = styled.div`
   ${device.down.lg`
     padding: 16px 12px;
-    background-color: #fff;
   `}
 `;
 
 const CardTitle = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
+  padding: 12px;
 
-  .view-button {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+  > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid #084ab9;
+    border-style: dashed;
+    border-radius: 4px;
+    background-color: #ecf6fe;
+    padding: 14px 0;
+
+    > span {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 150%;
+      color: #084ab9;
+    }
   }
+`;
+
+const TitleNoProfile = styled(NoProfile)`
+  font-weight: 700;
 `;
 
 export const Jobseeker = ({
@@ -41,8 +54,14 @@ export const Jobseeker = ({
 }) => {
   const renderNoneJobseeker = () => (
     <CardTitle>
-      <NoProfile>Bạn chưa có hồ sơ - Tạo ngay để tìm việc nhanh nhất</NoProfile>
-      <span className="view-button" />
+      <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
+      <Link href={Resources.pages.createJobseeker} passHref>
+        <img src="/icons/plus-blue.svg" alt="" width={20} height={20} />
+        <span>Tạo hồ sơ mới</span>
+      </Link>
+      <NoProfile>
+        Bạn hiện chưa có hồ sơ - Tạo ngay hồ sơ để &ldquo;săn&rdquo; việc xịn
+      </NoProfile>
     </CardTitle>
   );
 
@@ -55,6 +74,7 @@ export const Jobseeker = ({
         authorized={authorized}
         unauthorizedContent={renderNoneJobseeker()}
         noneJobseekerContent={renderNoneJobseeker()}
+        isListing={true}
       />
     </JobseekerBoxWrapper>
   );

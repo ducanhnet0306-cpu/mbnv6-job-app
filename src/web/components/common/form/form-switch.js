@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 const InputCheck = styled.input`
   cursor: pointer;
@@ -13,7 +13,14 @@ const InputCheck = styled.input`
   transition: 0.3s;
 
   &:checked {
-    background: var(--default);
+    ${props =>
+      props.isAutoApply
+        ? css`
+            background: #078959;
+          `
+        : css`
+            background: var(--default);
+          `};
   }
 
   &:before {
@@ -37,7 +44,14 @@ const InputCheck = styled.input`
 `;
 
 const Switch = props => {
-  return <InputCheck isSmall={props.isSmall} type="checkbox" {...props} />;
+  return (
+    <InputCheck
+      isSmall={props.isSmall}
+      type="checkbox"
+      isAutoApply={props.isAutoApply || false}
+      {...props}
+    />
+  );
 };
 
 Switch.defaultProps = {
