@@ -10,6 +10,7 @@ import {
 import { bodyOverflow, numberWithDots, toVnDate } from '@/utils/common';
 import AutoApply from '../../auto-apply';
 import styled from 'styled-components';
+import { Constant } from '@/resources';
 
 const Content = styled.div`
   font-size: 13px;
@@ -31,25 +32,21 @@ const PerformanceAndAutoApply = ({
   const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(false);
 
   useEffect(() => {
-    bodyOverflow(isRecommendAutoApply);
+    if (isRecommendAutoApply) {
+      bodyOverflow(isRecommendAutoApply);
 
-    return () => bodyOverflow(false);
+      return () => bodyOverflow(false);
+    }
   }, [isRecommendAutoApply, jobseeker]);
 
   useEffect(() => {
-    setIsRecommendAutoApply(true);
-  }, []);
-
-  useEffect(() => {
-    if (
-      isMobile &&
-      jobseeker &&
-      !jobseeker?.apply_auto &&
-      isRecommendAutoApply
-    ) {
-      scrollToId();
+    const isHideAutoApplyInfo = sessionStorage.getItem(
+      Constant.storageKey.hidden_auto_apply
+    );
+    if (!isHideAutoApplyInfo) {
+      setIsRecommendAutoApply(true);
     }
-  }, [isMobile, jobseeker, jobseeker?.apply_auto]);
+  }, []);
 
   const onClickCard = (e, isClickCard = false) => {
     const notTriggerViewTypes = ['checkbox'];
@@ -61,16 +58,6 @@ const PerformanceAndAutoApply = ({
       } else {
         onView();
       }
-    }
-  };
-
-  const scrollToId = () => {
-    const targetElement = document.getElementById('auto-apply-box');
-    if (targetElement) {
-      window.scrollTo({
-        top: 220,
-        behavior: 'smooth'
-      });
     }
   };
 
@@ -97,23 +84,21 @@ const PerformanceAndAutoApply = ({
           </SubInfo>
         </SubInfoWrapper>
 
-        <div id="auto-apply-box">
-          <AutoApply
-            className="mobile-only"
-            jobseeker={jobseeker}
-            active={isRecommendAutoApply}
-            setActive={setIsRecommendAutoApply}
-            isShowTooltip={true}
-            renderContent={() => (
-              <Content>
-                Gia tăng tối đa khả năng tìm việc bằng tính năng ứng tuyển tự
-                động, hoàn toàn miễn phí
-              </Content>
-            )}
-            onOpenMail={onOpenMail}
-            onViewOffPopup={onViewOffPopup}
-          />
-        </div>
+        <AutoApply
+          className="mobile-only"
+          jobseeker={jobseeker}
+          active={isRecommendAutoApply}
+          setActive={setIsRecommendAutoApply}
+          isShowTooltip={true}
+          renderContent={() => (
+            <Content>
+              Gia tăng tối đa khả năng tìm việc bằng tính năng ứng tuyển tự
+              động, hoàn toàn miễn phí
+            </Content>
+          )}
+          onOpenMail={onOpenMail}
+          onViewOffPopup={onViewOffPopup}
+        />
       </ActionWrapper>
 
       <AutoApply

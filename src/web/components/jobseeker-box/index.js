@@ -42,7 +42,8 @@ export const JobseekerBox = ({
   unauthorizedContent,
   noneJobseekerContent,
   contentStyle,
-  isListing = false
+  isListing = false,
+  isMenuMobile = false
 }) => {
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
@@ -67,11 +68,18 @@ export const JobseekerBox = ({
       jobseeker &&
       !jobseeker?.apply_auto &&
       isRecommendAutoApply &&
-      isListing
+      isListing &&
+      !isHideAutoApply
     ) {
       scrollToId();
     }
-  }, [isMobile, jobseeker, jobseeker?.apply_auto, isRecommendAutoApply]);
+  }, [
+    isMobile,
+    jobseeker,
+    jobseeker?.apply_auto,
+    isRecommendAutoApply,
+    isHideAutoApply
+  ]);
 
   useEffect(() => {
     setIsHideAutoApply(
@@ -159,44 +167,48 @@ export const JobseekerBox = ({
         </CardInfoWrapper>
       </div>
 
-      <AutoApplyJobWrapper>
-        <AutoApplyTitle>
-          <img
-            src="/icons/24/i-blue.svg"
-            alt=""
-            width={24}
-            height={24}
-            onClick={() => setIsOpenInfoAutoApply(true)}
-          />
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span className="title">Tự động ứng tuyển</span>
-            {jobseeker &&
-              jobseeker?.apply_auto &&
-              jobseeker?.expired_message && (
-                <span className="sub-title">{jobseeker?.expired_message}</span>
-              )}
-          </div>
-        </AutoApplyTitle>
-
-        <Switch
-          checked={jobseeker?.apply_auto}
-          isSmall
-          onChange={() => handleAutoApply(jobseeker?.email)}
-          isAutoApply={true}
-        />
-        {jobseeker &&
-          !jobseeker?.apply_auto &&
-          isRecommendAutoApply &&
-          !isHideAutoApply &&
-          isListing && (
-            <RecommendAutoApply
-              top="54px"
-              right="12px"
-              active={isRecommendAutoApply}
-              setActive={setIsRecommendAutoApply}
+      {!isMenuMobile && (
+        <AutoApplyJobWrapper>
+          <AutoApplyTitle>
+            <img
+              src="/icons/24/i-blue.svg"
+              alt=""
+              width={24}
+              height={24}
+              onClick={() => setIsOpenInfoAutoApply(true)}
             />
-          )}
-      </AutoApplyJobWrapper>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <span className="title">Tự động ứng tuyển</span>
+              {jobseeker &&
+                jobseeker?.apply_auto &&
+                jobseeker?.expired_message && (
+                  <span className="sub-title">
+                    {jobseeker?.expired_message}
+                  </span>
+                )}
+            </div>
+          </AutoApplyTitle>
+
+          <Switch
+            checked={jobseeker?.apply_auto}
+            isSmall
+            onChange={() => handleAutoApply(jobseeker?.email)}
+            isAutoApply={true}
+          />
+          {jobseeker &&
+            !jobseeker?.apply_auto &&
+            isRecommendAutoApply &&
+            !isHideAutoApply &&
+            isListing && (
+              <RecommendAutoApply
+                top="54px"
+                right="12px"
+                active={isRecommendAutoApply}
+                setActive={setIsRecommendAutoApply}
+              />
+            )}
+        </AutoApplyJobWrapper>
+      )}
     </div>
   );
 

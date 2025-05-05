@@ -1,5 +1,5 @@
 import { Constant, Resources } from '@/resources';
-import { getCommonConfig, userServices } from '@/services';
+import { getInitCommonConfig, userServices } from '@/services';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 import { toast } from 'react-toastify';
@@ -57,7 +57,7 @@ const EmailVerifyAll = () => {
           break;
 
         default:
-          location.href = Resources.pages.home;
+          location.href = '/';
           break;
       }
     } else {
@@ -101,7 +101,7 @@ EmailVerifyAll.config = {
 };
 
 EmailVerifyAll.getInitialProps = async () => {
-  const commonConfig = await getCommonConfig();
+  const commonConfig = await getInitCommonConfig();
 
   return {
     menuConfig: commonConfig.config,
