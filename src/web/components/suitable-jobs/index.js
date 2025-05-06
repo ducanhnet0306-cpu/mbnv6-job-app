@@ -648,7 +648,9 @@ const SuggestSuitableJobs = props => {
   const RenderCheckBox = ({ item, type, index }) => {
     const disable = idsApplySuccess.includes(item.id);
     return (
-      <WrapperCheckBox onClick={() => onClickCheckBoxItem(item, type, index)}>
+      <WrapperCheckBox
+        onClick={() => !disable && onClickCheckBoxItem(item, type, index)}
+      >
         <span
           className={disable ? 'disable' : item[fieldApply] ? 'checked' : ''}
         />
