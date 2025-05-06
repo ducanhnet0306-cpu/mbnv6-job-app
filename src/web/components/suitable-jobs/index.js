@@ -532,7 +532,7 @@ const SuggestSuitableJobs = props => {
       setCheckAll(listByType.every(i => i[fieldApply] == true));
     }
 
-    if (type == typeList.listSimilar) {
+    if (type == typeList.jobSimilars) {
       SetListSimilar(listByType);
       setCheckAllInterests(listByType.every(i => i[fieldApply] == true));
     }
