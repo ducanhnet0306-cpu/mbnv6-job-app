@@ -483,9 +483,9 @@ const SuggestSuitableJobs = props => {
   }, [listJos]);
 
   useEffect(() => {
-    if (idsApplySuccess.length > 0) {
+    if (idsApplySuccess?.length > 0) {
       const total =
-        (listJos[typeList.jobMatchings].length || 0) +
+        (listJos[typeList.jobMatchings]?.length || 0) +
         (listJos[typeList.jobSimilars]?.length || 0);
       const isAll = idsApplySuccess.length == total;
       setApplyAllSuccess(isAll);
@@ -532,7 +532,7 @@ const SuggestSuitableJobs = props => {
       setCheckAll(listByType.every(i => i[fieldApply] == true));
     }
 
-    if (type == typeList.listSimilar) {
+    if (type == typeList.jobSimilars) {
       SetListSimilar(listByType);
       setCheckAllInterests(listByType.every(i => i[fieldApply] == true));
     }
@@ -648,7 +648,9 @@ const SuggestSuitableJobs = props => {
   const RenderCheckBox = ({ item, type, index }) => {
     const disable = idsApplySuccess.includes(item.id);
     return (
-      <WrapperCheckBox onClick={() => onClickCheckBoxItem(item, type, index)}>
+      <WrapperCheckBox
+        onClick={() => !disable && onClickCheckBoxItem(item, type, index)}
+      >
         <span
           className={disable ? 'disable' : item[fieldApply] ? 'checked' : ''}
         />
