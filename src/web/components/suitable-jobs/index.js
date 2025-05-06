@@ -483,9 +483,9 @@ const SuggestSuitableJobs = props => {
   }, [listJos]);
 
   useEffect(() => {
-    if (idsApplySuccess.length > 0) {
+    if (idsApplySuccess?.length > 0) {
       const total =
-        (listJos[typeList.jobMatchings].length || 0) +
+        (listJos[typeList.jobMatchings]?.length || 0) +
         (listJos[typeList.jobSimilars]?.length || 0);
       const isAll = idsApplySuccess.length == total;
       setApplyAllSuccess(isAll);
