@@ -156,7 +156,8 @@ export const Constant = {
   },
   notify: {
     code: {
-      candidate_apply: 'ung-vien-ung-tuyen'
+      candidate_apply: 'ung-vien-ung-tuyen',
+      business_view_profile: 'doanh-nghiep-xem-ho-so'
     },
     action: {
       popup: 'popup',
