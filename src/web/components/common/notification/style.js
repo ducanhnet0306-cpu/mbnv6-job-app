@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
+import { useMemo } from 'react';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
@@ -106,6 +107,11 @@ const NotifyIcon = styled.div`
     height: 48px;
     margin: 0;
   }
+  &.icon-url {
+    img {
+      border-radius: 50%;
+    }
+  }
 `;
 
 const NotifyInfo = styled.div`
@@ -153,6 +159,8 @@ const NotifyItem = ({
   onReload
 }) => {
   const router = useRouter();
+
+  const isIconUrl = item?.code == Constant.notify.code.business_view_profile;
 
   const onClickNotiItem = async inbox => {
     if (item.is_read_only) {
@@ -227,16 +235,22 @@ const NotifyItem = ({
     }
   };
 
-  const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
-  const icon = `/images/inbox/${iconName}.png`;
+  const iconSrc = useMemo(() => {
+    if (isIconUrl) {
+      return item.contact_content || '';
+    } else {
+      const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
+      return `/images/inbox/${iconName}.png`;
+    }
+  }, [item, isIconUrl]);
 
   return (
     <NotifyItemWrapper read={item.is_read}>
       <div className="flex-middle">
         <NotifyItemMain onClick={() => onClickNotiItem(item)}>
           <NotifyIconWrapper>
-            <NotifyIcon>
-              <img src={icon} alt="" />
+            <NotifyIcon className={isIconUrl ? 'icon-url' : ''}>
+              <img src={iconSrc} alt="" />
             </NotifyIcon>
           </NotifyIconWrapper>
           <NotifyInfo>
