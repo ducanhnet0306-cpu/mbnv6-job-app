@@ -150,34 +150,6 @@ export const SilimarList = styled.div`
   `}
 `;
 
-export const SortByWrapper = styled.div`
-  padding: 16px;
-  display: flex;
-  flex-flow: row wrap;
-  column-gap: 16px;
-  row-gap: 8px;
-  align-items: center;
-  border-radius: 2px 2px 0 0;
-
-  font-size: 15px;
-  line-height: 22.5px;
-  background-color: #fff;
-
-  ${device.down.lg`
-    padding: 12px 8px;
-  `}
-`;
-
-export const SortByRadioWrapper = styled.div`
-  display: flex;
-  gap: 40px;
-  align-items: center;
-
-  ${device.down.lg`
-    gap: 16px;
-  `}
-`;
-
 export const MoreOptions = styled.div`
   position: absolute;
   right: 0px;

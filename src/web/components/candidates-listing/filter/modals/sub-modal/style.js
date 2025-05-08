@@ -2,7 +2,6 @@ import { LineHR, PopupType } from '@/components/common';
 import Popup from '@/components/common/popup';
 import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
 import { removeAccents } from '@/utils/common';
-import queryString from 'query-string';
 import { Fragment, useEffect, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import styled from 'styled-components';
@@ -45,17 +44,6 @@ const ButtonSearch = styled.button`
   top: 29px;
   left: 36px;
   cursor: pointer;
-`;
-
-const City = styled.div`
-  margin: 16px;
-  background-color: var(--state-white);
-  border-radius: 0 0 16px 16px;
-  cursor: pointer;
-
-  &.active {
-    color: #084ab9;
-  }
 `;
 
 const Content = styled.div`

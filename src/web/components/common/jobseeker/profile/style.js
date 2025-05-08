@@ -30,12 +30,6 @@ export const Content = styled.div`
   `}
 `;
 
-export const Divider = styled.div`
-  width: 100%;
-  height: 1px;
-  background-color: #dadcdf;
-`;
-
 export const ContentProfile = styled.div`
   display: flex;
   gap: 2px;
@@ -68,26 +62,6 @@ export const Profile = styled.div`
   ${device.down.md`
     flex-direction: column;
   `}
-`;
-
-export const EditImage = styled.div`
-  position: absolute;
-  bottom: 4px;
-  right: 2px;
-  z-index: 2;
-  background-color: #ffffff;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  padding: 3px;
-  cursor: pointer;
-  box-shadow: 0px 1px 4px 0px #00000033;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 `;
 
 export const ProfileInfo = styled.div`
@@ -148,92 +122,6 @@ export const JobStatus = styled.div`
     .name {
       line-height: 18px;
     }
-  `}
-`;
-
-export const GoodCandidate = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/jobseeker-good-profile.svg') center no-repeat;
-  }
-
-  .name {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-
-    color: var(--default);
-  }
-
-  ${device.down.lg`
-    height: 22px;
-    .name {
-      line-height: 18px;
-    }
-  `}
-`;
-
-export const DateWrapper = styled.div`
-  display: flex;
-  gap: 24px;
-`;
-
-export const DateItem = styled.div`
-  display: flex;
-  gap: 4px;
-  align-items: center;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-  }
-
-  .title {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: var(--gray70);
-  }
-
-  &.updated .icon {
-    background: url('/icons/clock.svg') center no-repeat;
-  }
-
-  &.view .icon {
-    background: url('/icons/jobseeker-eye.svg') center no-repeat;
-  }
-`;
-
-export const UpdateStatus = styled.div`
-  display: flex;
-  gap: 16px;
-  position: relative;
-
-  span {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    color: #000000;
-  }
-
-  .flex {
-    display: flex;
-    gap: 4px;
-
-    > img {
-      cursor: pointer;
-    }
-  }
-
-  ${device.down.md`
-    gap: 8px;
   `}
 `;
 

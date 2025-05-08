@@ -1,5 +1,6 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { useAppContext } from '@/context';
+import { sysCodesConst } from '@/resources/constants/constant-jobseeker';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateCoverLetter,
@@ -10,8 +11,6 @@ import {
 } from '@/utils/common';
 import styled, { css } from 'styled-components';
 
-export const notExperience = 601;
-
 const StyledFontSize = css`
   font-size: 14px;
   line-height: 21px;
@@ -21,28 +20,6 @@ const StyledFontSize = css`
     font-size: 13px;
     line-height: 20px;
   `}
-`;
-
-export const ListingTitleWrapper = styled.div`
-  margin-bottom: 16px;
-  display: flex;
-  justify-content: space-between;
-  flex-flow: row wrap;
-  gap: 6px;
-
-  ${device.down.lg`
-    padding: 0 8px;
-  `}
-
-  h2 {
-    font-size: 18px;
-    line-height: 27px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    font-weight: 700;
-    color: var(--cement-darkest);
-  }
 `;
 
 export const CandidateListingWrapper = styled.div`
@@ -147,13 +124,6 @@ const TotalView = styled.div`
   }
 `;
 
-export const TitleCandidate = styled.div`
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 32px;
-  color: #212325;
-`;
-
 export const CandidateList = styled.div`
   display: flex;
   flex-direction: column;
@@ -192,7 +162,7 @@ const CandidateCardWrapper = styled.div`
   }
 `;
 
-export const Cover = styled.div`
+const Cover = styled.div`
   flex: none;
   width: 140px;
   height: 140px;
@@ -489,7 +459,7 @@ const QuickViewWrapper = styled.div`
   }
 `;
 
-export const WrapperLocation = styled.div`
+const WrapperLocation = styled.div`
   display: flex;
   flex-direction: column;
   position: relative;
@@ -597,7 +567,7 @@ export const CandidateItem = ({
               <JobName icon="/icons/20/clock-fill-gray.svg">
                 <span className="icon" />
                 <span className="title">
-                  {item.experience !== notExperience
+                  {item.experience !== sysCodesConst.noExperienceId
                     ? `${getExperiences(item.experience)} kinh nghiệm`
                     : getExperiences(item.experience)}
                 </span>
@@ -675,18 +645,3 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
     </TotalView>
   );
 };
-
-export const ListingCandidateImage = styled.div`
-  flex: 1;
-  position: sticky;
-  top: 112px;
-  height: fit-content;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 112px;
-
-  ${device.down.lg`
-    display: none;
-  `}
-`;

@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import { Resources } from 'resources';
 
 export const DivImgCropped = styled.div`
   width: 96px;

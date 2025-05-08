@@ -1,11 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  PageWrapper,
-  PaginationWrapper,
-  SliderContainer
-} from './style';
+import React from 'react';
+import { ArrowLeft, ArrowRight, SliderContainer } from './style';
 import Slider from 'react-slick';
 import { useAppContext } from '@/context';
 

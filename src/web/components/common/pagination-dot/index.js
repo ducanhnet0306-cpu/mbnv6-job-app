@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowLRight,
-  ShapeCircleItem,
-  SpecialContainer,
-  WrapperDot
-} from './style';
+import { ArrowLeft, ArrowLRight, SpecialContainer, WrapperDot } from './style';
 
 const maxPages = 80;
 

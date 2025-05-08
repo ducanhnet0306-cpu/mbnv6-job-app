@@ -115,18 +115,6 @@ export const SearchButton = styled.button`
   `}
 `;
 
-export const DropdownSearch = styled.div`
-  width: 100%;
-  background-color: white;
-  top: 50px;
-  left: 0;
-  position: absolute;
-  padding: 5px 16px;
-  border-radius: 8px;
-  border: 1px solid;
-  z-index: 100;
-`;
-
 export const Input = styled.input.attrs(props => ({
   type: 'text',
   placeholder: props.placeholder

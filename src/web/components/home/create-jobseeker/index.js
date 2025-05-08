@@ -10,15 +10,9 @@ import {
   CreateJobseekerHomeWrapper
 } from './style';
 import { dataContentCreateJobseekerHome } from './data';
-import { useAppContext } from '@/context';
 
 const CreateJobseekerHome = () => {
   const router = useRouter();
-  const {
-    state: {
-      user: { authorized }
-    }
-  } = useAppContext();
 
   const pushClickCreateProfileGA = () => {
     dataLayer.push({

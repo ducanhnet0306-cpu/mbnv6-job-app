@@ -39,17 +39,6 @@ const ColumnWrapper = styled.div`
   gap: 8px;
 `;
 
-const AppAndConnectionList = styled.ul`
-  display: flex;
-  gap: 13px;
-
-  ${device.down.lg`
-    .img-qr {
-      display: none;
-    }
-  `}
-`;
-
 const FooterRightMenuItemWrapper = styled.li`
   a {
     font-size: 14px;
@@ -95,11 +84,6 @@ const FooterMenuList = ({ items }) => (
     {items.map(item => FooterMenuItem(item))}
   </FooterMenuListWrapper>
 );
-
-const DMCAAndRegister = styled.ul`
-  display: flex;
-  gap: 8px;
-`;
 
 const FooterLogoWrapper = styled.div`
   display: flex;

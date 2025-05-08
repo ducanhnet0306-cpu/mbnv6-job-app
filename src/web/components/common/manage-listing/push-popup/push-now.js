@@ -9,7 +9,7 @@ import { Button, ButtonVariant } from '../../form';
 import Popup, { PopupType } from '../../popup';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
-import { RankInfo, getServiceName, toCommas, toVND } from '@/utils/common';
+import { RankInfo, getServiceName, toVND } from '@/utils/common';
 import { LineGrey } from '../../jobseeker/style';
 import { toast } from 'react-toastify';
 import { NotEnoughMoney } from '.';
@@ -282,14 +282,6 @@ const PopupDescribe = ({
                 <AMountItem>
                   <span className="amount">Tổng số lượt đẩy</span>
                   <span className="amount">{dataDescribe.quantity} lượt</span>
-                  {/* <Discount>
-                    <span className="amount discount">
-                      {toCommas(dataDescribe.amount)} đ
-                    </span>
-                    <span className="amount-total">
-                      {toCommas(dataDescribe.final_amount)} đ
-                    </span>
-                  </Discount> */}
                 </AMountItem>
 
                 <AMountItem>

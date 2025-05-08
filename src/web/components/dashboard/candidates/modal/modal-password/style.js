@@ -33,27 +33,6 @@ export const CloseIcon = styled.button`
   height: 24px;
 `;
 
-export const SubModalWrapper = styled.div`
-  position: fixed;
-  left: 0;
-  z-index: 9002;
-  visibility: visible;
-  opacity: 1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  outline: 0;
-  ${props => {
-    if (props.isSearch) {
-      return device.down.lg(`top: 50px;`);
-    }
-    return device.down.lg(`top: 30%;`);
-  }}
-  ${device.up.lg`
-    top: 0;
-  `}
-`;
-
 export const SubModalContent = styled.div`
   /* width: 4px; */
   background-color: var(--state-white);
@@ -136,41 +115,6 @@ export const RegisterPasswordContent = styled.div`
   }
 `;
 
-export const InputWrap = styled.div`
-  ${device.down.lg`
-    width: 340px;
-  `}
-  width: 400px;
-  position: relative;
-  display: flex;
-  margin-bottom: 16px;
-  margin: 0 auto;
-  input {
-    width: 100%;
-    height: 40px;
-    font-size: 24px;
-    outline: none;
-    background: transparent;
-    position: absolute;
-    inset: 0px 0px 0px 15px;
-    letter-spacing: 45.5px;
-    font-family: courier;
-    z-index: 1;
-    padding-left: 28.4px;
-    ${device.down.lg`
-      letter-spacing: 37.4px;
-      padding-left: 21.5px;
-      inset: 0px 0px 0px 10px;
-    `}
-  }
-`;
-
-export const InputIconRightWrapper = styled.span`
-  top: 15px;
-  right: 8px;
-  position: absolute;
-`;
-
 export const LabelError = styled.div`
   text-align: left;
   margin-top: 4px;
@@ -185,25 +129,6 @@ export const ButtonWapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-`;
-
-export const InputStyled = styled.div`
-  display: flex;
-  margin: 0 auto;
-  width: 340px;
-  ${device.down.lg`
-    width: 300px;
-  `}
-  position: relative;
-  box-sizing: border-box;
-  justify-content: space-between;
-  div {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    font-size: 24px;
-    border: 1px solid var(--cement-light);
-  }
 `;
 
 export const OTPcountdown = styled.div`

@@ -193,40 +193,6 @@ export const Location = styled(ExtraItem)`
   }
 `;
 
-export const FavoriteIconWrapper = styled.div`
-  position: relative;
-  z-index: 2;
-  margin-left: auto;
-`;
-
-export const FlexStyle = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-`;
-
-export const ReadWrapper = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 12px;
-  align-items: center;
-  margin-top: 8px;
-`;
-
-export const Circle = styled.div`
-  background-color: ${props => (props.isRead ? '#078959' : '#BF1D28')};
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-`;
-
-export const Title = styled.div`
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
-  color: ${props => (props.isRead ? '#078959' : '#BF1D28')};
-`;
-
 export const TitleUrgent = styled.div`
   position: relative;
   display: flex;

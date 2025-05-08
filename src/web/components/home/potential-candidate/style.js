@@ -146,16 +146,6 @@ const DesktopWrapper = styled.div`
   `}
 `;
 
-const Divider = styled.div`
-  height: 1px;
-  width: 100%;
-  background-color: #e5e5e5;
-
-  ${device.up.lg`
-    display: none;
-  `}
-`;
-
 const Content = styled.div`
   display: flex;
   flex-direction: column;

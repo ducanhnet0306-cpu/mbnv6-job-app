@@ -11,7 +11,6 @@ import {
   PaymentDetailWrapper,
   PaymentWrapper
 } from './style';
-import { Constant } from '@/resources';
 
 const Payment = ({
   onPayment,

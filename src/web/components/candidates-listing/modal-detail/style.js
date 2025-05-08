@@ -14,14 +14,6 @@ import { useAppContext } from '@/context';
 
 import { UpdatedAndLocation } from '../listing/style';
 
-export const CandidateDetailWrapper = styled.div`
-  margin: 0 0 24px;
-
-  ${device.down.lg`
-    margin: 0;
-  `}
-`;
-
 export const CandidateContent = styled.div`
   display: flex;
   gap: 16px;

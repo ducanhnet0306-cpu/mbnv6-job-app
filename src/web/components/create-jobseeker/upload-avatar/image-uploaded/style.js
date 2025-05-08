@@ -76,22 +76,6 @@ export const ButtonRemove = styled.div`
   }
 `;
 
-export const ButtonMove = styled(ButtonRemove)`
-  left: 6px;
-
-  &::before {
-    content: '';
-    width: 16px;
-    height: 16px;
-    background-size: 24px;
-    background: url('/images/move.png') no-repeat center;
-    position: absolute;
-    right: 7px;
-    top: 7px;
-    opacity: 0.8;
-  }
-`;
-
 export const IconError = styled.div`
   height: 20px;
   width: 20px;

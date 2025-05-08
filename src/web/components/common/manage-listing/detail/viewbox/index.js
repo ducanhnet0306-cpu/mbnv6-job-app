@@ -1,7 +1,6 @@
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { device } from '@/styles/break-points';
-import { bodyOverflow } from '@/utils/common';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 
 const ViewClassified = styled.div`
