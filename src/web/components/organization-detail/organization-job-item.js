@@ -12,7 +12,6 @@ import {
   JobOverview,
   JobTitle,
   JobTitleWrapper,
-  LabelPartner,
   Location,
   Salary,
   TitleUrgent

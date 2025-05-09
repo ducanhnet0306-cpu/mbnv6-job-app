@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   AttachmentItem,
   AttachmentsWrapper,
   Badge,
+  BadgeStatus,
   BadgeWrapper,
-  BoxInfo,
   ContentVerifyItem,
   ContentVerifyTitle,
   ContentVerifyWrapper,
@@ -13,30 +13,26 @@ import {
   DescriptionInfoWrapper,
   DescriptionWrapper,
   EditWrapper,
-  ImageWrapper,
   InfoContent,
   InfoContentWrapper,
   InfoWrapper,
+  Input,
   LogoOrg,
   OrgAddress,
   OrgName,
   ResendEmail,
   SuggestionBox,
   Title,
-  Tooltip,
   VerifyOrgWrapper,
   VerifyTitle,
   VerifyTitleWrapper,
   VerifyWrapper
 } from './style';
 import Image from 'next/image';
-import BenefitPopup from './benefit-popup';
-import VerifyComponent from './verify';
-import { recruiterServices, uploadService } from '@/services';
-import VerifySuccessPopup from './verify-success-popup';
-import { toast } from 'react-toastify';
-import { Constant } from '@/resources';
+import { recruiterServices } from '@/services';
+import { toast } from '@/components/common/toast';
 import { BadgeStatus, Input } from './verify/style';
+import { Constant } from '@/resources';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
@@ -44,7 +40,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import ActionPopup from './action-popup';
 import Link from 'next/link';
 import AlertPopup from './alert-popup';
-import { PageLoader } from '@/components/common';
+import { PageLoader } from '@/components/common/loader';
 
 const LineHR = styled.div`
   border-bottom: 1px solid #ecedef;

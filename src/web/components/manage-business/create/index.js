@@ -82,16 +82,6 @@ const FieldsError = {
 
 export const NoneLevel = 0;
 
-/**
- * Danh sách input required - Step 1
- */
-const fieldsRequired = [
-  inputs.name,
-  inputs.org_size,
-  inputs.industry_ids,
-  inputs.address
-];
-
 const InfoBusiness = ({
   topTitle,
   jobConfig,

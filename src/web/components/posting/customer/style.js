@@ -72,20 +72,6 @@ export const CustomerContentWrapper = styled.div`
     margin-left: 4px;
   }
 `;
-export const SubmitButton = styled.button.attrs(props => ({
-  type: props.type
-}))`
-  border-radius: 24px;
-  background: var(--rug-default);
-  text-align: center;
-  width: 100%;
-  color: var(--state-white);
-  font-weight: bold;
-  font-size: 16px;
-  padding: 13px;
-  cursor: pointer;
-`;
-
 export const ErrorSpan = styled.span`
   font-size: 12px;
   color: var(--state-negative);

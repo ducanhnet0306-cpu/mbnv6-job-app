@@ -1,5 +1,4 @@
 import React from 'react';
-import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import Image from 'next/image';
 import { device } from '@/styles/break-points';
@@ -46,12 +45,6 @@ const VerifySuccessContentWrapper = styled.div`
 `;
 
 const VerifySuccessPopup = ({ onClose }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
   const body = (
     <VerifySuccessWrapper>
       <VerifySuccessImage>

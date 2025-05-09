@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { validationsPostings } from 'utils/validation';
-
 import {
   DescriptionField,
   ErrorSpan,

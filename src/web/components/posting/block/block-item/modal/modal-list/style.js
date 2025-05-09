@@ -70,12 +70,12 @@ const EmptyWrapper = styled.div`
 `;
 
 /* Input Search */
-export const InputWrapper = styled.div`
+const InputWrapper = styled.div`
   position: relative;
   width: 100%;
   padding: 24px 16px;
 `;
-export const Input = styled.input.attrs(props => ({
+const Input = styled.input.attrs(props => ({
   type: 'text',
   placeholder: props.placeholder
 }))`
@@ -93,7 +93,7 @@ export const Input = styled.input.attrs(props => ({
   padding-right: 30px;
   line-height: 21px;
 `;
-export const ButtonSearch = styled.button`
+const ButtonSearch = styled.button`
   background: url('/icons/search-icon.svg') no-repeat;
   width: 30px;
   height: 30px;
@@ -127,65 +127,6 @@ const TitleStreet = styled.p`
   font-weight: 700;
   line-height: 24px;
   margin-top: 24px;
-`;
-
-const AddStreetWrapper = styled.div`
-  width: 100%;
-  padding: 16px;
-  box-shadow: 0px -2px 8px rgba(182, 182, 182, 0.18);
-  position: ${props => (props.fixedBottom ? 'absolute' : 'unset')};
-  bottom: ${props => (props.fixedBottom ? '0' : 'unset')};
-  background-color: var(--state-white);
-  span {
-    font-size: 15px;
-  }
-  ${device.down.md`
-    padding: 8px;
-    position: unset;
-    bottom: unset;
-  `}
-`;
-
-const AddStreetContent = styled.div`
-  p {
-    font-size: 15px;
-    font-weight: 400;
-    color: #000000;
-    word-break: break-word;
-    &:first-child {
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    &:last-child {
-      font-size: 13px;
-      color: #bf1d28;
-      ${device.down.md`
-        font-size: 12px;
-      `}
-    }
-  }
-`;
-
-const ButtonAddWrapper = styled.span`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  background: #ecf6fe;
-  border-radius: 8px;
-  cursor: pointer;
-  color: #0671ca;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 22px;
-  margin: 16px auto;
-  width: 343px;
-  height: 40px;
-  padding: 8px 16px;
-  ${device.down.md`
-    width: 100%;
-    padding: 8px;
-  `}
 `;
 
 export const Loading = styled.div`

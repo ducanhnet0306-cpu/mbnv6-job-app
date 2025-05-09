@@ -171,7 +171,7 @@ export const Input = styled.input`
   }
 `;
 
-export const InputSelectWrapper = styled.div`
+const InputSelectWrapper = styled.div`
   padding: 30px 0 13px 13px;
   display: flex;
   justify-content: space-between;
