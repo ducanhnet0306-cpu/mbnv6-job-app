@@ -1,5 +1,5 @@
 import queryString from 'query-string';
-import { method, privateApi } from './api';
+import { privateApi } from './api';
 import { getCache } from './cache';
 
 export const orgServices = {
