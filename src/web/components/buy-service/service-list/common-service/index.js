@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import React from 'react';
 import { UnitPrice } from '../display-service/style';
 import { Button, ButtonVariant } from '@/components/common/form';
 import {

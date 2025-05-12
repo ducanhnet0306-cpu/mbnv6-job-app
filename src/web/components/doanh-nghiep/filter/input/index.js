@@ -1,7 +1,7 @@
 import { useAppContext } from '@/context';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { device } from '@/styles/break-points';
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import styled from 'styled-components';
 
 const Title = styled.div`

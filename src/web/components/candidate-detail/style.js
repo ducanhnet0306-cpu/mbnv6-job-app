@@ -416,14 +416,6 @@ const ContactInput = styled.div`
   }
 `;
 
-const TotalView = styled.div`
-  font-size: 12px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 18px;
-  color: #084ab9;
-`;
-
 const InputDivider = styled.div`
   width: 100%;
   height: 1px;
@@ -780,16 +772,6 @@ export const TimelineDot = styled.div`
   height: 9px;
   background-color: #e5e7eb;
   border-radius: 50%;
-`;
-
-export const TimelineLine = styled.div`
-  position: absolute;
-  top: 10px; /* Start after the dot */
-  left: 4px; /* Center the line with the dot */
-  width: 1px;
-  height: calc(100% - 30px);
-  background-color: #e5e7eb;
-  min-height: 132px; /* 150px - 8px (dot height) */
 `;
 
 const TextDisplay = ({ label, value }) => (

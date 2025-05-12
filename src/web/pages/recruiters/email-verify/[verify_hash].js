@@ -1,7 +1,7 @@
 import { Constant, Resources } from '@/resources';
 import { getCommonConfig, recruiterServices } from '@/services';
 import { useRouter } from 'next/router';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
 

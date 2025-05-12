@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
-
 import { InputPlaceholder, InputWrapper, Input, InputSelect } from './style';
-
 import { validationsPostings } from 'utils/validation';
-import { Constant } from 'resources';
 import ModalMultiCheckBox from '../modal/modal-multicheckbox';
 
 export const InputMultiCheckbox = props => {

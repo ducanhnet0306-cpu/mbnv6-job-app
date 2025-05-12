@@ -1,5 +1,4 @@
 import { formatDate } from '@/utils/common';
-import React from 'react';
 import styled from 'styled-components';
 
 export const CellTypes = {

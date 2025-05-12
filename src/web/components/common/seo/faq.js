@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
-import { Resources } from 'resources';
 
 const FAQTitle = styled.h2`
   margin-bottom: 10px;

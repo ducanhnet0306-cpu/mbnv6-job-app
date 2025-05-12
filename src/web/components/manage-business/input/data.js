@@ -1,5 +1,3 @@
-import { Constant } from '@/resources';
-
 /**
  * Các bước ở Thông tin doanh nghiệp
  *

@@ -1,4 +1,3 @@
-import React from 'react';
 import UploadContainer from './upload-container';
 import { InputText } from '@/components/common/recruit-ai';
 

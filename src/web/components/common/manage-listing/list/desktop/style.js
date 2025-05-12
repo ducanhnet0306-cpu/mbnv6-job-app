@@ -12,7 +12,6 @@ import {
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
 import { Constant, Resources } from '@/resources';
-import Image from 'next/image';
 import { getClassifiedServiceIds } from '@/utils/common';
 import { useAppContext } from '@/context';
 
@@ -166,7 +165,7 @@ export const ManageListingListPCItem = ({
               <ClassifiedFromMBNWrapper>
                 <span>
                   Tin từ{' '}
-                  <Image
+                  <img
                     src="/images/logo-mbn.png"
                     width={80}
                     height={12}

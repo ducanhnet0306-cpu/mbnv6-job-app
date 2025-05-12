@@ -11,7 +11,7 @@ import {
   ProfileWrapper
 } from './style';
 import { getMissingFields } from '@/utils/common';
-import { Button, ButtonVariant, Switch } from '../../form';
+import { Button, ButtonVariant } from '../../form';
 import { useAppContext } from '@/context';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';

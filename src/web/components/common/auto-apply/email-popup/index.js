@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';

@@ -1,8 +1,6 @@
-import React from 'react';
 import { device } from '@/styles/break-points';
 import styled, { keyframes } from 'styled-components';
 import {
-  BusinessBadge,
   BusinessInfo,
   BusinessItemBadge,
   BusinessItemInfo,

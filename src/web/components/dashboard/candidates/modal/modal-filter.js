@@ -1,6 +1,5 @@
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
-import React from 'react';
 import styled from 'styled-components';
 
 const SubModalBackDrop = styled.div`

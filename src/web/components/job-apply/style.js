@@ -25,34 +25,6 @@ export const ModalHeader = styled.div`
   }
 `;
 
-export const IconWrapper = styled.button`
-  border: 0;
-  cursor: pointer;
-  ${props =>
-    props.smaller ? 'width: 28px; height: 28px;' : 'width: 40px; height: 40px;'}
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  span {
-    pointer-events: none;
-    font-size: 15px;
-    &.icon-arrow-left {
-      font-size: 22px;
-      ${device.down.lg`
-        font-size: 20px;
-      `}
-    }
-    &.icon-close {
-      font-size: 22px;
-      ${device.down.lg`
-        font-size: 20px;
-      `}
-    }
-  }
-  ${props => (props.isReadOnly ? 'pointer-events: none; opacity: 0.15;' : '')}
-`;
-
 export const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
   width: 24px;
@@ -92,9 +64,6 @@ export const MessageWrapper = styled.div`
   }
 `;
 
-export const WrapperStack = styled(Stack)`
-  gap: 24px;
-`;
 export const WrapperItem = styled(Stack)`
   gap: 16px;
   .content-item {

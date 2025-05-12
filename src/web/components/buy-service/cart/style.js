@@ -2,7 +2,6 @@ import styled, { css } from 'styled-components';
 import DisplayDropdown from '../common/display-dropdown';
 import { getServiceUnitDisplay, toVND } from '@/utils/common';
 import { device } from '@/styles/break-points';
-import { Constant } from '@/resources';
 
 export const CartWrapper = styled.div`
   display: flex;

@@ -1,4 +1,3 @@
-import React from 'react';
 import UploadContainer from './upload-container';
 import UploadFiles from './files';
 import { toast } from 'react-toastify';
@@ -13,7 +12,6 @@ const UploadFile = props => {
     watch,
     setValue,
     setError,
-    clearErrors,
     register,
     files,
     setFiles,

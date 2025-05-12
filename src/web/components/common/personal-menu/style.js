@@ -7,14 +7,6 @@ import { Button, ButtonVariant } from '../form';
 import { userServices } from '@/services';
 import { storage } from '@/browser/storage';
 
-export const PersonalInfoDefaultWapper = styled.div`
-  display: flex;
-  padding: 16px;
-  color: #fff;
-  gap: 10px;
-  align-items: center;
-`;
-
 export const JobseekerWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -29,16 +21,6 @@ export const JobseekerWrapper = styled.div`
       : css`
           box-shadow: 0px 4px 4px 0px #00000014;
         `}
-`;
-
-export const JobseekerContent = styled.div`
-  display: flex;
-  cursor: pointer;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 8px;
-  border: solid 1px #e4e8ea;
-  box-shadow: 0px 2px 4px 0px #00000029;
 `;
 
 export const JobseekerUserInfo = styled.div`
@@ -58,57 +40,6 @@ export const Avatar = styled.img`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-`;
-
-export const Info = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-width: 224px;
-  height: fit-content;
-
-  span.full-name {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-  }
-`;
-
-export const GoodCandidate = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/jobseeker-good-profile.svg') center no-repeat;
-  }
-
-  .title {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 18px;
-
-    color: var(--default);
-  }
-`;
-
-export const CreateJobseekerLink = styled(Link)`
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  color: var(--default);
-`;
-
-export const JobseekerArrowButton = styled.button`
-  margin-left: auto;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: url('/icons/personal/arrow-button.svg') center no-repeat;
 `;
 
 const InfoWrapper = styled.div`
@@ -242,21 +173,6 @@ const PersonalMenuTitle = styled.div`
       font-weight: 700;
     }
   }
-`;
-
-const NotiNum = styled.div`
-  display: flex;
-  height: 16px;
-  background-color: #bf1d28;
-  color: #fff;
-  border-radius: 8px;
-  padding: 0.5px 4px;
-  justify-content: center;
-  align-items: center;
-
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 15px;
 `;
 
 const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];

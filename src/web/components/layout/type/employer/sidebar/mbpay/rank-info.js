@@ -1,4 +1,3 @@
-import React from 'react';
 import { PayRankItems, PayRankMore, SidebarPay, TypeRankInfo } from '../style';
 import { Resources } from '@/resources';
 import { useAppContext } from '@/context';

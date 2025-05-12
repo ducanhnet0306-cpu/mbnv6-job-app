@@ -29,32 +29,6 @@ export const FilterLeft = styled.div`
   `}
 `;
 
-export const FilterRight = styled.div`
-  width: 100%;
-  max-width: 846px;
-
-  .slick-arrow {
-    width: 32px !important;
-    height: 32px !important;
-  }
-
-  .slick-track {
-    display: flex !important;
-    margin: 0 !important;
-  }
-
-  ${device.down.lg`
-    .slick-arrow {
-      display: none !important;
-    }
-  `}
-`;
-
-export const FilterItemAccess = styled.div`
-  display: flex;
-  align-items: center;
-`;
-
 const FilterMainWrapper = styled.div`
   position: relative;
   display: flex;

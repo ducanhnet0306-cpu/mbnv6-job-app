@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { CaptionError, ErrorItem, WrapperError } from './styled';
 
 const ErrorContent = ({ error, key }) => {

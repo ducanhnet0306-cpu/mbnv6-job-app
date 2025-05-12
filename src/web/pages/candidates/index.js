@@ -1,6 +1,5 @@
 import { Constant, Resources } from '@/resources';
 import { redirect } from 'next/dist/server/api-utils';
-import React from 'react';
 
 const Candidates = props => {
   return <></>;

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Caption, SuggestItem, ViewMore, WrapperSuggest } from './styled';
 
 const Suggestion = ({ suggest }) => {

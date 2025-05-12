@@ -3,7 +3,7 @@ import { Constant, Resources } from '@/resources';
 import { classifiedServices } from '@/services';
 import { compareArr } from '@/utils/common';
 import { useRouter } from 'next/router';
-import React, {
+import {
   Fragment,
   useCallback,
   useEffect,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { InputPlaceholder, InputWrapper, ModalFooter } from '../style';
 import styled from 'styled-components';
 import { InputSelect } from '@/components/common/form';

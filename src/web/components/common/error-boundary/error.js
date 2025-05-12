@@ -1,6 +1,5 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import { device } from '@/styles/break-points';
-import React from 'react';
 import styled from 'styled-components';
 
 const ErrorWrapper = styled.div`

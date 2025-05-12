@@ -1,6 +1,5 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
-import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 import { ContentUnlink, PopupWrapper } from './style';
@@ -61,12 +60,6 @@ const ConfirmPopup = ({
   titleUnConfirm,
   popupUnlinkOrg = false
 }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
   const body = (
     <Content popupUnlinkOrg={popupUnlinkOrg}>
       {popupUnlinkOrg ? (

@@ -1,5 +1,4 @@
-import React, { memo } from 'react';
-import { numberWithDots } from '@/utils/common';
+import { memo } from 'react';
 import styled, { css } from 'styled-components';
 import { device } from '@/styles/break-points';
 

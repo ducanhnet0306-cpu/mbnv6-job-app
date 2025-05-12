@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import {
   CardInfo,
   CardInfoWrapper,
@@ -12,7 +12,6 @@ import {
   JobOverview,
   JobTitle,
   JobTitleWrapper,
-  LabelPartner,
   Location,
   Salary,
   TitleUrgent

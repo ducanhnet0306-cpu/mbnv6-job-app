@@ -2,7 +2,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Constant } from '@/resources';
 import RenderTypeClick from '../../types/click';

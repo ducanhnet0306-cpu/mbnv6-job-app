@@ -112,19 +112,6 @@ const StyledButton = styled.button`
       transform: rotate(1turn);
     }
   }
-
-  /* ${device.down.lg`
-    height: 32px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    padding: 6px 12px;
-
-    img {
-      width: 16.67px;
-      height: 16.67px;
-    }
-  `} */
 `;
 
 const OutlineButton = styled(StyledButton)`

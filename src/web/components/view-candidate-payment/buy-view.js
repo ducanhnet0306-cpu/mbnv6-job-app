@@ -7,7 +7,6 @@ import { toast } from 'react-toastify';
 import styled, { css } from 'styled-components';
 import { useRouter } from 'next/router';
 import { device } from '@/styles/break-points';
-import { useAppContext } from '@/context';
 import Popup, { PopupType } from '../common/popup';
 
 const CloseIcon = styled.button`
@@ -254,12 +253,6 @@ export const BuyViewModal = ({
   quantity = 5,
   setQuantity
 }) => {
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
   const router = useRouter();
 
   const [services, setServices] = useState([]);

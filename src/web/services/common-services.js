@@ -15,9 +15,5 @@ export const commonServices = {
   getJobConfig: () => {
     const url = `/job/v1/common/config?v=${version}`;
     return getCache(url, () => publicApi(url));
-  },
-  getCandidateFilter: () => {
-    const url = `/job/v1/common/candidate-filter?v=${version}`;
-    return getCache(url, () => publicApi(url));
   }
 };

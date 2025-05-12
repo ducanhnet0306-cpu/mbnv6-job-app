@@ -1,6 +1,6 @@
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import React, { forwardRef } from 'react';
+import  { forwardRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
 import styled, { css, keyframes } from 'styled-components';

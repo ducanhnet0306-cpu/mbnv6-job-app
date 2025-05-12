@@ -1,4 +1,3 @@
-import React from 'react';
 import { ButtonContent, WaitingWrapper, WrapperBlock } from './style';
 import { Resources } from '@/resources';
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
@@ -217,8 +217,8 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
                 height={20}
               />
               <span>
-                Tính năng sẽ tự động tắt sau 7 ngày. Vui lòng bật lại nết vẫn
-                còn như cầu tìm việc.
+                Tính năng sẽ tự động tắt sau 7 ngày. Vui lòng bật lại nếu vẫn
+                còn nhu cầu tìm việc.
               </span>
             </ContentItem>
           </Content>

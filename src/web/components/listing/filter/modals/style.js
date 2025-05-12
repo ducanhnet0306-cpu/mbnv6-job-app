@@ -128,7 +128,7 @@ export const InputPlaceholder = styled.span`
 `;
 
 /** Modal footer */
-export const FooterWrapper = styled.div`
+const FooterWrapper = styled.div`
   display: flex;
   width: 100%;
   justify-content: space-between;

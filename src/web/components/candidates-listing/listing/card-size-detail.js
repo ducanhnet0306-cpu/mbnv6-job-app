@@ -1,4 +1,5 @@
 import { FavoriteCandidateIcon } from '@/components/common';
+import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import {
   getCandidateCoverLetter,
@@ -7,157 +8,12 @@ import {
   toVnDate
 } from '@/utils/common';
 import styled, { css } from 'styled-components';
-import { notExperience } from './style';
 
 const StyledFontSize = css`
   font-size: 13px;
   line-height: 20px;
   color: #64646d;
   font-weight: 400;
-`;
-
-export const ListingTitleWrapper = styled.div`
-  margin-bottom: 16px;
-  display: flex;
-  justify-content: space-between;
-  flex-flow: row wrap;
-  gap: 6px;
-
-  ${device.down.lg`
-    padding: 0 8px;
-  `}
-
-  h2 {
-    font-size: 18px;
-    line-height: 27px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    font-weight: 700;
-    color: var(--cement-darkest);
-  }
-`;
-
-export const CandidateListingWrapper = styled.div`
-  background-color: #fff;
-  border-radius: 4px;
-
-  display: ${props => (props.show ? 'block' : 'none')};
-
-  ${device.down.lg`
-    padding: 0;
-    padding-bottom: 8px;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  `}
-`;
-
-export const StyledCandidateListing = styled.div`
-  display: flex;
-  gap: 24px;
-  position: relative;
-
-  ${device.down.lg`
-    gap: 8px;
-  `}
-`;
-
-export const SimilarTitle = styled.div`
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 21px;
-  color: #000;
-  margin-bottom: 16px;
-  margin-top: 36px;
-
-  ${device.down.lg`
-    padding: 0 12px 16px 12px;
-    margin-bottom: 0;
-    font-size: 14px;
-    margin-top: 24px;
-  `}
-`;
-
-export const CandidateListWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-  ${device.down.lg`
-    gap: 8px;
-    width: 100%;
-  `}
-
-  width: 100%;
-  ${props =>
-    props?.isOpenDetail &&
-    `
-    flex-basis: 361px;
-`}
-`;
-
-const TotalView = styled.div`
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 400;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-
-  .buy-view {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #d93843;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 2px;
-  }
-
-  .available {
-    display: flex;
-    gap: 8px;
-  }
-
-  .need-buy {
-    display: flex;
-    gap: 8px;
-
-    .title {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 21px;
-    }
-  }
-
-  .title-view {
-    font-family: Arial;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-  }
-`;
-
-export const TitleCandidate = styled.div`
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 32px;
-  color: #212325;
-`;
-
-export const CandidateList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-  ${device.down.lg`
-    padding: 0;
-    flex-direction: column;
-    gap: 12px;
-
-  `}
 `;
 
 const CandidateCardWrapper = styled.div`
@@ -183,7 +39,7 @@ const CandidateCardWrapper = styled.div`
   }
 `;
 
-export const Cover = styled.div`
+const Cover = styled.div`
   flex: none;
   width: 140px;
   height: 140px;
@@ -505,7 +361,7 @@ export const CardSizeDetail = ({
               <JobName icon="/icons/20/clock-fill-gray.svg">
                 <span className="icon" />
                 <span className="title">
-                  {item.experience !== notExperience
+                  {item.experience !== Constant.syscodes.noExperienceId
                     ? `${getExperiences(item.experience)} kinh nghiệm`
                     : getExperiences(item.experience)}
                 </span>

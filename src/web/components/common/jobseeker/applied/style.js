@@ -39,3 +39,8 @@ export const AppliedList = styled.div`
     grid-template-columns: repeat(1, minmax(0, 1fr));
   `}
 `;
+
+export const ViewMoreWrapper = styled.div`
+  align-self: center;
+  margin-bottom: 16px;
+`;
