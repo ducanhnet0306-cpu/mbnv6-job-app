@@ -31,7 +31,7 @@ const BusinessInfoItem = styled.div`
  `}
 `;
 
-export const PartnerCard = styled.div`
+const PartnerCard = styled.div`
   display: flex;
   flex-direction: column;
   padding: 16px;

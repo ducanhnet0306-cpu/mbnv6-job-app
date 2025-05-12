@@ -89,32 +89,6 @@ export const SpecialJobList = styled.div`
   `};
 `;
 
-const disableButton = css`
-  background-color: var(--bg-disabled);
-  color: var(--text-disabled);
-  cursor: not-allowed;
-`;
-
-export const SpecialJobViewMore = styled.button`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  width: 250px;
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background-color: var(--default);
-  color: #fff;
-  align-self: center;
-
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-
-  ${props => props.disabled && disableButton};
-`;
-
 const JobCardWrapper = styled.div`
   border-radius: 8px;
   border: solid 1px #dadcdf;
@@ -159,11 +133,6 @@ const SpecialBadge = styled.span`
     line-height: 20px;
     color: #ffffff;
   }
-`;
-
-const FavoriteIconWrapper = styled.div`
-  position: relative;
-  z-index: 5;
 `;
 
 const Content = styled.div`

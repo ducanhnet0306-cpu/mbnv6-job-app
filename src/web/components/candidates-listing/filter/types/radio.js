@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import { Fragment } from 'react';
 import { OptionsContent, OptionsWrapper } from './style';
 import { LineHR } from '@/components/common';
 import { RadioItemWrapper } from '../modals/sub-modal/style';

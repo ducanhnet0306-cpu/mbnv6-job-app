@@ -1,5 +1,5 @@
 import { bodyOverflow } from '@/utils/common';
-import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import {
   BackIcon,

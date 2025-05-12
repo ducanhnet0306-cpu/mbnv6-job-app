@@ -18,43 +18,6 @@ export const OrganizationDetailWrapper = styled.div`
   `}
 `;
 
-export const BackWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  color: var(--state-white);
-  top: 14px;
-
-  .content-top {
-    width: 100%;
-    max-width: ${maxWidth};
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-
-    > div {
-      gap: 2px;
-      display: flex;
-      align-items: flex-start;
-      cursor: pointer;
-      > span {
-        font-family: Arial;
-        font-size: 14px;
-        line-height: 20px;
-      }
-    }
-
-    ${device.down.md`
-     max-width: 100%;
-     left: 12px;
-     padding: 0px;
-    `}
-  }
-`;
-
 export const OrganizationDetailCover = styled.div`
   position: relative;
   width: 100%;
@@ -277,30 +240,6 @@ export const OrganizationJobsList = styled.div`
   width: 100%;
   .job-item {
     width: 100%;
-  }
-`;
-
-export const ArrowButtons = styled.div`
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-
-  > button {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    padding: 4px;
-    background-color: var(--gray30);
-
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.6;
-    }
-
-    img {
-      width: 24px;
-      height: 24px;
-    }
   }
 `;
 

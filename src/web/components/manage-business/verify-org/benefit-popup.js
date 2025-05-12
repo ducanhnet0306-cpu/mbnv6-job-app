@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import Image from 'next/image';

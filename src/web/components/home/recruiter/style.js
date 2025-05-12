@@ -4,15 +4,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 
-export const RecruiterWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-`;
-
 export const RecrutierListWrapper = styled.div`
   background-color: #fff;
   border-radius: 16px;
@@ -48,18 +39,6 @@ export const RecruiterTitle = styled.div`
   }
   ${device.down.md`
     padding: 24px 16px 0 16px;
-  `}
-`;
-
-export const RecruiterList = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 170px));
-
-  gap: 24px;
-  width: 100%;
-
-  ${device.up.lg`
-    grid-auto-flow: column;
   `}
 `;
 
@@ -190,21 +169,6 @@ const RecruiterBadge = styled.div`
   color: #ffffff;
 `;
 
-const TooltipWrapper = styled.div`
-  background-color: #001018;
-  border-radius: 4px;
-  padding: 8px;
-  position: absolute;
-  width: 225px;
-
-  span {
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 24px;
-    color: #ffffff;
-  }
-`;
-
 export const RecruiterItem = (item = {}) => {
   const [openTooltip, setOpenTooltip] = useState(false);
 
@@ -254,35 +218,6 @@ const shimmer = keyframes`
   100% {
     background-position: 200% 0;
   }
-`;
-
-const SkeletonBase = styled.div`
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: ${shimmer} 1.5s infinite;
-  border-radius: 8px;
-`;
-
-export const LoadingCard = styled(SkeletonBase)`
-  width: 169px !important;
-  display: block !important;
-  height: 198px;
-  border: 1px solid #ecedef;
-  border-radius: 8px;
-
-  ${device.down.md`
-    width: 140px;
-    height: 172px;
-  `}
-`;
-
-export const LoadingWrapper = styled.div`
-  display: flex !important;
-  gap: 24px;
-
-  ${device.down.md`
-    gap: 16px;
-  `}
 `;
 
 export const ViewAll = styled.a`

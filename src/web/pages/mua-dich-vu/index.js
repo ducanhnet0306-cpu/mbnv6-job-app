@@ -1,7 +1,6 @@
 import BuyService from '@/components/buy-service';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
-import React from 'react';
 
 const BuyServicePage = () => {
   return <BuyService />;

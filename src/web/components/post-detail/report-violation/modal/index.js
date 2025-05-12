@@ -1,6 +1,6 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ContentModal,
   BlockDescription,

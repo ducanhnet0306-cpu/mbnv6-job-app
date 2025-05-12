@@ -1653,7 +1653,7 @@ const ServiceHistoryContentMobile = styled.div`
 
 const IconVerify = `${Resources.icon.staticUrl}/images/buy-service/verified-business.svg`;
 
-export const VerifiedBox = styled.div`
+const VerifiedBox = styled.div`
   border: 1px solid var(--cement-light);
   border-radius: 4px;
   display: flex;

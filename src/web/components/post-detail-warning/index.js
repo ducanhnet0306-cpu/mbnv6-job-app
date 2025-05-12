@@ -1,4 +1,3 @@
-import React from 'react';
 import { WarningContainer, WarningContent } from './style';
 
 const PostDetailWarning = ({ data }) => {

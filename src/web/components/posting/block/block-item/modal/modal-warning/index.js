@@ -1,6 +1,4 @@
-import { Constant } from 'resources';
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
 
 const ModalDescriptionWrapper = styled.div`
   position: fixed;
@@ -15,7 +13,7 @@ const ModalDescriptionWrapper = styled.div`
   outline: 0;
 `;
 
-export const SubModalDialog = styled.div`
+const SubModalDialog = styled.div`
   position: relative;
   width: auto;
   margin: 60px auto;

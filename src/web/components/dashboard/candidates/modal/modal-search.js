@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import styled from 'styled-components';
 import queryString from 'query-string';
 import { EmployerLogo } from '@/components/common/logo';

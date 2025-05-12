@@ -1,5 +1,4 @@
 import { PopupType } from '@/components/common';
-import React from 'react';
 import { QuickJobsPopup } from './style';
 import Popup from '@/components/common/popup';
 import { useAppContext } from '@/context';

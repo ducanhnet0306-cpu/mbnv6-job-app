@@ -46,7 +46,7 @@ const IconRight = props =>
 const IconRightDisabled = props =>
   `${Resources.icon.staticUrl}/icons/32/arrow-right-white-bg-disabled.svg`;
 
-export const ArrowButton = styled.button.attrs({ type: 'button' })`
+const ArrowButton = styled.button.attrs({ type: 'button' })`
   width: 36px;
   height: 36px;
   border-radius: 50%;

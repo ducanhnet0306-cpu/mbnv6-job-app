@@ -2,7 +2,6 @@ import { InputPlaceholder } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { candidatesFilter } from '../../data';
-import { BlockDetail } from '@/components/job-apply/info';
 import { Fragment, useEffect } from 'react';
 import { InputSelect } from '@/components/common/form';
 import { InputItem } from '@/components/common/recruit';
@@ -27,6 +26,16 @@ const Stack = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+`;
+
+const BlockDetail = styled.div`
+  .label {
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 150%;
+    margin-bottom: 16px;
+  }
 `;
 
 export const ModalFilter = props => {

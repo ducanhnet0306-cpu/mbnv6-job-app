@@ -1,13 +1,10 @@
 import {
   MenuWrapper,
   TopbarIcon,
-  ButtonWrapper,
   UserMenuItem,
   UserMenuWrapper,
   DropdownWrapper,
   LineVertical,
-  Tooltip,
-  WrapperTooltip,
   TabWrapper,
   TabItem,
   ButtonSale,

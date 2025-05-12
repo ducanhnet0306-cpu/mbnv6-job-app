@@ -1,4 +1,3 @@
-import React from 'react';
 import { Constant } from '@/resources';
 import { InputArea, InputText } from '@/components/common/recruit-ai';
 import UploadLogoBusiness from './upload-logo';

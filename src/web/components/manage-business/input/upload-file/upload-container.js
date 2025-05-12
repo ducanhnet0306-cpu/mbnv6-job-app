@@ -1,4 +1,3 @@
-import React from 'react';
 import { TitleUpload, WrapperUpload } from './styled';
 import Suggestion from '../../suggestion/suggest';
 

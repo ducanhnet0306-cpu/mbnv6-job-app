@@ -241,20 +241,3 @@ export const FilterRight = styled.div`
     max-width: 542px;
   `}
 `;
-
-export const FilterTitleWrapper = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  .title {
-    font-family: Arial;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 30px;
-  }
-
-  ${device.down.lg`
-    display: none !important;
-  `}
-`;

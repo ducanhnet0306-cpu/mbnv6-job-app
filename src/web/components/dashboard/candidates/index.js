@@ -1,6 +1,5 @@
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
-import React from 'react';
 import {
   CandidatesContentTitle,
   CandidatesContentWrapper,

@@ -12,8 +12,6 @@ import Tooltip from '../tooltip';
 import { useEffect, useState } from 'react';
 import { Constant } from '@/resources';
 
-const experienceId = 601;
-
 export const OptionApi = props => {
   const {
     item,

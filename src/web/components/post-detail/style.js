@@ -101,146 +101,6 @@ export const PostSidebarWrapper = styled.div`
   }
 `;
 
-export const PostSidebarButtonWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  ${device.down.lg`
-    display: none;
-  `}
-`;
-
-const groupedButtonWrapperCss = css`
-  width: 100%;
-  padding: 0;
-  gap: 0;
-  height: 67px;
-
-  button {
-    flex-direction: column;
-    gap: 4px;
-    border: none;
-    height: 100%;
-    border-radius: 0;
-  }
-`;
-
-export const PostSidebarMobileWrapper = styled.div`
-  position: fixed;
-  bottom: 0;
-  z-index: 100;
-  display: flex;
-  gap: 8px;
-  padding: 8px;
-  width: 100%;
-  height: 76px;
-  background-color: var(--state-white);
-  box-shadow: 0px 1px 4px 0px #00000033;
-
-  ${device.up.lg`
-    display: none;
-  `}
-
-  ${props => props.grouped && groupedButtonWrapperCss};
-`;
-
-const MobileButton = styled.button`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  flex: 1;
-  padding: 8px 16px;
-  border: solid 1px currentColor;
-  border-radius: 8px;
-  height: 40px;
-  justify-content: center;
-  align-items: center;
-`;
-
-export const MessageButton = styled(MobileButton)`
-  background-color: var(--state-white);
-  order: ${props => props.order};
-  position: relative;
-  border-color: var(--default);
-
-  a {
-    color: var(--default);
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 23px;
-  }
-
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  &::before {
-    content: url('/icons/chat.svg');
-  }
-`;
-
-export const ApplyButton = styled(MobileButton)`
-  color: var(--state-white);
-  background-color: var(--green-default);
-  order: 2;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-
-  &::before {
-    content: url('/icons/apply.svg');
-  }
-
-  &:disabled {
-    opacity: 0.5;
-  }
-`;
-
-export const CallButton = styled(MobileButton)`
-  background-color: var(--state-white);
-  order: ${props => props.order};
-  position: relative;
-  border-color: var(--default);
-
-  a {
-    color: var(--default);
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 23px;
-  }
-
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  &::before {
-    content: url('/icons/phone.svg');
-  }
-`;
-
-export const UserInfoWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  img {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-  }
-
-  span {
-    line-height: 24px;
-  }
-`;
-
 export const SliderWrapper = styled.div`
   .slick-slider {
     .slick-arrow {
@@ -280,51 +140,6 @@ export const ImageItemWrapper = styled.div`
     height: 100%;
     object-fit: cover;
   }
-`;
-
-export const ImageReaction = styled.div`
-  display: flex;
-  gap: 10px;
-  position: absolute;
-  top: 16px;
-  right: 12px;
-`;
-
-const RoundedButton = styled.button`
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #dadcdfb2;
-  background-repeat: no-repeat;
-  background-position: center;
-
-  ${device.up.lg`
-    &:hover {
-      background-color: #dadcdf;
-    }
-  `}
-`;
-
-export const LikeButton = styled(RoundedButton)`
-  background-image: url('/icons/heart-white.svg');
-  background-color: ${props => (props.liked ? '#FF641E' : '#dadcdfb2')};
-
-  @media (min-width: ${size.lg}px) {
-    &:hover {
-      background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
-    }
-  }
-`;
-
-export const ImageCount = styled.div`
-  position: absolute;
-  right: 0;
-  bottom: 14px;
-  border-radius: 40% 0 0 40%;
-  background-color: #dadcdfb2;
-  padding: 6px 11px;
-  font-size: 13px;
-  line-height: 19.5px;
 `;
 
 export const JobHeaderWrapper = styled.div`
@@ -704,26 +519,6 @@ export const JobDescriptionContent = styled.div`
   font-size: 15px;
 `;
 
-export const ButtonWrapper = styled.div`
-  display: flex;
-  gap: 8px;
-  padding-top: 8px;
-  justify-content: space-between;
-
-  ${device.down.lg`
-    gap: 12px;
-
-    button {
-      padding: 6px 8px !important;
-      
-      span {
-        font-weight: 400 !important;
-        white-space: pre;
-      }
-    }
-  `}
-`;
-
 export const NameWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -743,11 +538,6 @@ export const BadgeLoyal = styled.div`
     line-height: 18px;
     color: #ffffff !important;
   }
-`;
-
-export const MobileWarningWrapper = styled.div`
-  margin-top: 6px;
-  background-color: #fff;
 `;
 
 export const MoreOptions = styled.div`

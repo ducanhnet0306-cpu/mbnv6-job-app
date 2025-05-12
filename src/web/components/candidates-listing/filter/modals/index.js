@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ModalFilter } from './style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';

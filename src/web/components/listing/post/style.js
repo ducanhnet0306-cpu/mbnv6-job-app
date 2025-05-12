@@ -5,11 +5,6 @@ import { Resources } from '@/resources';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
 
-export const ViewMoreWrapper = styled.div`
-  align-self: center;
-  margin-bottom: 16px;
-`;
-
 export const JobListingContainer = styled.div`
   display: flex;
   gap: 16px;
@@ -147,34 +142,6 @@ export const SilimarList = styled.div`
 
   ${device.down.lg`
     gap: 8px;
-  `}
-`;
-
-export const SortByWrapper = styled.div`
-  padding: 16px;
-  display: flex;
-  flex-flow: row wrap;
-  column-gap: 16px;
-  row-gap: 8px;
-  align-items: center;
-  border-radius: 2px 2px 0 0;
-
-  font-size: 15px;
-  line-height: 22.5px;
-  background-color: #fff;
-
-  ${device.down.lg`
-    padding: 12px 8px;
-  `}
-`;
-
-export const SortByRadioWrapper = styled.div`
-  display: flex;
-  gap: 40px;
-  align-items: center;
-
-  ${device.down.lg`
-    gap: 16px;
   `}
 `;
 

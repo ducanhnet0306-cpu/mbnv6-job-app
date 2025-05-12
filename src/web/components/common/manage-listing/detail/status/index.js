@@ -1,5 +1,4 @@
 import { device } from '@/styles/break-points';
-import React from 'react';
 import styled from 'styled-components';
 
 const StatusCandidateWrapper = styled.div`

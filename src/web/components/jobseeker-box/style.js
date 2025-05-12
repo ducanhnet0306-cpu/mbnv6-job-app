@@ -8,7 +8,7 @@ export const Profile = styled.div`
   gap: 8px;
 `;
 
-export const GoodCandidate = styled.div`
+const GoodCandidate = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
@@ -62,13 +62,13 @@ const ProgressbarWrapper = styled.div`
     width: ${props => props.percentage + '%'};
   }
 `;
-export const Progressbar = ({ percentage = 0 }) => (
+const Progressbar = ({ percentage = 0 }) => (
   <ProgressbarWrapper percentage={percentage * 100}>
     <div className="actived"></div>
   </ProgressbarWrapper>
 );
 
-export const SatisfiedStatus = ({ jobseeker }) => (
+const SatisfiedStatus = ({ jobseeker }) => (
   <>
     {jobseeker.is_satisfied ? (
       <GoodCandidate>

@@ -1,6 +1,6 @@
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 const borderBgDot = 'rgba(161, 214, 231, 1)';
 const disableBorder = 'rgba(218, 220, 223, 1)';
@@ -39,41 +39,11 @@ export const WrapperDot = styled.div`
   }
 `;
 
-export const ArrowButton = styled.button.attrs({ type: 'button' })`
+const ArrowButton = styled.button.attrs({ type: 'button' })`
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background-color: #dbeeff;
-`;
-
-export const ShapeCircleItem = styled.button.attrs({ type: 'button' })`
-  width: 16px;
-  height: 16px;
-  border: 1px solid ${borderBgDot};
-  border-radius: 50%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #fff;
-
-  .active {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    padding: 2px;
-    border-radius: 50%;
-    background-color: ${borderBgDot};
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    border-color: ${disableBorder};
-
-    .active {
-      background-color: ${disableBorder};
-    }
-  }
 `;
 
 const IconLeft = props => `${Resources.icon.staticUrl}/icons/32/arrow-left.svg`;

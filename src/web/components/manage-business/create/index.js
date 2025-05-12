@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import {
   ContainerPage,
   ContentListInput,
@@ -18,13 +18,12 @@ import { AddPhonVerifiedBusiness } from '../validate-phone';
 import InputsBusiness from '../input';
 import { InputSteps, StepsType } from '../input/data';
 import { bodyOverflow } from '@/utils/common';
-import { orgServices, recruiterServices, uploadService } from '@/services';
+import { recruiterServices, uploadService } from '@/services';
 import OnboardView from '../onboard';
 import ErrorContent from '../suggestion/error';
 import { storage } from '@/browser/storage';
 import { useRouter } from 'next/router';
 import ConfirmPopup from './confirm-popup';
-import { STEP_BUSINESS } from '..';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -81,16 +80,6 @@ const FieldsError = {
 };
 
 export const NoneLevel = 0;
-
-/**
- * Danh sách input required - Step 1
- */
-const fieldsRequired = [
-  inputs.name,
-  inputs.org_size,
-  inputs.industry_ids,
-  inputs.address
-];
 
 const InfoBusiness = ({
   topTitle,

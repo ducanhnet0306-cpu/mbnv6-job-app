@@ -1,6 +1,6 @@
 import { Constant } from '@/resources';
 import { bodyOverflow } from '@/utils/common';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 const RecommendAutoApplyWrapper = styled.div`

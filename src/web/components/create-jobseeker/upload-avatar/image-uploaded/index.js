@@ -1,8 +1,6 @@
 import { Constant } from '@/resources';
-import React from 'react';
 import {
   ButtonEdit,
-  ButtonMove,
   ButtonRemove,
   IconError,
   ImageUploadedBlock,

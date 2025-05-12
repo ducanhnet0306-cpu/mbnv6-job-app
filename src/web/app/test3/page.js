@@ -53,7 +53,6 @@ export default async function Home(props) {
 async function getData(p) {
   let q = p ? `?v=${p.v}` : '';
   q = '';
-  //const data = await fetcher({url:'http://localhost:3000/api/categories'+q});
 
   const res = await fetch('http://localhost:3000/api/categories' + q, {
     next: { revalidate: 60 }

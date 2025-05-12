@@ -2,8 +2,7 @@ import SuggestSuitableJobs from '@/components/suitable-jobs';
 import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import { getInitCommonConfig, jobseekerServices } from '@/services';
-
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 export const typeList = {
   jobMatchings: 'matching_items',
   jobSimilars: 'similar_items'
