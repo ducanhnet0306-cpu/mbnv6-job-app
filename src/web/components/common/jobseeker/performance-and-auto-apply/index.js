@@ -1,8 +1,7 @@
 import { useAppContext } from '@/context';
-import  { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActionWrapper,
-  AutoApplyWrapper,
   PerformanceAndAutoApplyWrapper,
   SubInfo,
   SubInfoWrapper

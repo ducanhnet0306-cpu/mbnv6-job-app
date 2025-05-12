@@ -1,6 +1,6 @@
 import { device, size } from '@/styles/break-points';
 import queryString from 'query-string';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import styled from 'styled-components';
 
 export const CandidatesFilterWrapper = styled.div`

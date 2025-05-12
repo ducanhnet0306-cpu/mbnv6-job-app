@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createJobseekerConfig } from './data';
 import {
   Content,
@@ -36,7 +36,6 @@ import styled from 'styled-components';
 import { InputRender } from '../common/recruit/input-render';
 import { UploadAvatar } from './upload-avatar';
 import SEO from '../common/seo';
-import queryString from 'query-string';
 
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];

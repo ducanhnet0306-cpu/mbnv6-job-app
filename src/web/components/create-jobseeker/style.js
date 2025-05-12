@@ -1,6 +1,5 @@
 import { device, size } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
-import { StyledInput } from '../common/recruit-ai/style';
 
 export const StepWrapper = styled.div`
   display: flex;

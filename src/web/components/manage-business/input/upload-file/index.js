@@ -12,7 +12,6 @@ const UploadFile = props => {
     watch,
     setValue,
     setError,
-    clearErrors,
     register,
     files,
     setFiles,

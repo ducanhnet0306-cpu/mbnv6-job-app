@@ -5,11 +5,6 @@ import { Resources } from '@/resources';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
 
-export const ViewMoreWrapper = styled.div`
-  align-self: center;
-  margin-bottom: 16px;
-`;
-
 export const JobListingContainer = styled.div`
   display: flex;
   gap: 16px;

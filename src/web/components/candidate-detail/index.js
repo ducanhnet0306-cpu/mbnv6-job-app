@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Breadcrumb, MobileHeader, SplitLine } from '../common';
+import { Breadcrumb, SplitLine } from '../common';
 import {
   CandidateContent,
   CandidateDetailContainer,
