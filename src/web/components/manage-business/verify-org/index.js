@@ -31,7 +31,6 @@ import {
 import Image from 'next/image';
 import { recruiterServices } from '@/services';
 import { toast } from '@/components/common/toast';
-import { BadgeStatus, Input } from './verify/style';
 import { Constant } from '@/resources';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
