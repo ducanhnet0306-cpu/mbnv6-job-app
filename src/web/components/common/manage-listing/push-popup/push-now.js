@@ -259,7 +259,7 @@ const PopupDescribe = ({
         onClose={() => setActiveDescribe(false)}
         closeWhenClickOutside={false}
         type={isMobile ? PopupType.pinBottom70Percent : PopupType.center}
-        height={!isMobile ? '540px' : '100%'}
+        height={!isMobile ? '680px' : '100%'}
         width="480px"
         headerConfig={{ title: 'Đẩy tin ngay', hasClose: true }}
         footer={renderFooter()}
