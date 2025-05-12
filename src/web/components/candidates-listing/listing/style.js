@@ -1,6 +1,6 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { useAppContext } from '@/context';
-import { sysCodesConst } from '@/resources/constants/constant-jobseeker';
+import { Constant } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateCoverLetter,
@@ -567,7 +567,7 @@ export const CandidateItem = ({
               <JobName icon="/icons/20/clock-fill-gray.svg">
                 <span className="icon" />
                 <span className="title">
-                  {item.experience !== sysCodesConst.noExperienceId
+                  {item.experience !== Constant.syscodes.noExperienceId
                     ? `${getExperiences(item.experience)} kinh nghiệm`
                     : getExperiences(item.experience)}
                 </span>

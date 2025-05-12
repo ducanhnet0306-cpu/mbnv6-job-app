@@ -1,4 +1,5 @@
 import { FavoriteCandidateIcon } from '@/components/common';
+import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import {
   getCandidateCoverLetter,
@@ -7,7 +8,6 @@ import {
   toVnDate
 } from '@/utils/common';
 import styled, { css } from 'styled-components';
-import { sysCodesConst } from '@/resources/constants/constant-jobseeker';
 
 const StyledFontSize = css`
   font-size: 13px;
@@ -361,7 +361,7 @@ export const CardSizeDetail = ({
               <JobName icon="/icons/20/clock-fill-gray.svg">
                 <span className="icon" />
                 <span className="title">
-                  {item.experience !== sysCodesConst.noExperienceId
+                  {item.experience !== Constant.syscodes.noExperienceId
                     ? `${getExperiences(item.experience)} kinh nghiệm`
                     : getExperiences(item.experience)}
                 </span>
