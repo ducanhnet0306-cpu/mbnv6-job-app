@@ -1,5 +1,4 @@
 import { useAppContext } from '@/context';
-import React from 'react';
 import { NotiNum, OtherBtnWrapper } from './style';
 import Image from 'next/image';
 import { useRouter } from 'next/router';

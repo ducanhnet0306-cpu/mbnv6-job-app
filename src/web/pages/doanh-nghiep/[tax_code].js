@@ -10,7 +10,6 @@ import {
   orgServices
 } from '@/services';
 import { useRouter } from 'next/router';
-import React from 'react';
 
 const Organization = ({ categoryConfig, detail, jobs, jobConfig }) => {
   const router = useRouter();

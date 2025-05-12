@@ -1,6 +1,6 @@
 import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
-import React, { Fragment, useEffect, useState } from 'react';
+import  { Fragment, useEffect, useState } from 'react';
 import {
   CallButton,
   CandidateDetailWrapper,

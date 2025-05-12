@@ -2,7 +2,6 @@ import { Container } from '@/components/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
-import React from 'react';
 import {
   CreateJobseekerHomeContentBox,
   CreateJobseekerHomeContentTitle,

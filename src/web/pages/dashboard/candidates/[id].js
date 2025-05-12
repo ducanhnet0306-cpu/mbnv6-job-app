@@ -7,7 +7,7 @@ import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig } from '@/services';
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const Candidates = ({ citiesConfig, menuConfig, config }) => {
   const router = useRouter();

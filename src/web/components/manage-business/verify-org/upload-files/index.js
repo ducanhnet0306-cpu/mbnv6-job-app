@@ -1,7 +1,7 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
-import React, { Fragment, useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { FileItemWrapper, Spinner, UploadFilesWrapper } from '../style';
 import { Constant } from '@/resources';
 

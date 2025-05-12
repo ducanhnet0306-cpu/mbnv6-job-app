@@ -1,7 +1,6 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
-import React from 'react';
 import styled from 'styled-components';
 
 const FooterWrapper = styled.div`

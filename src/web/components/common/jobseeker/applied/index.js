@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { AppliedHeader, AppliedList, AppliedWrapper } from './style';
 import CommonJobItem from '../../common-job-item';
 import { ViewMoreWrapper } from '@/components/listing/post/style';

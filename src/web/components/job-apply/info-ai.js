@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';

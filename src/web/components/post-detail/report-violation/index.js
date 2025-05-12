@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Description, LogoWarning, WrapperReport } from './styled';
 import ModalReportViolation from './modal';
 import PropTypes from 'prop-types';

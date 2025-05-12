@@ -1,5 +1,5 @@
 import { manageServices } from '@/services/manage-services';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ManageListingListMobileContainer,
   ManageListingListMobileItem,

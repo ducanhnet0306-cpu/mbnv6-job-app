@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import React from 'react';
 import Slider from 'react-slick';
 import { BannerItem, SlideWrapper } from './style';
 

@@ -1,6 +1,6 @@
 import { jobseekerServices } from '@/services';
 import { device } from '@/styles/break-points';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import { Switch } from '../form';

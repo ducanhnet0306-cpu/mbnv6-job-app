@@ -1,4 +1,3 @@
-import React from 'react';
 import { ModalInputSearch } from './style';
 import Popup, { PopupType } from '@/components/common/popup';
 

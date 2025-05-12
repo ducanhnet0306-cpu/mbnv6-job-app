@@ -5,7 +5,7 @@ import { Tooltip } from '@/components/common/recruit/style';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import React, { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 const OptionsContent = styled.div`

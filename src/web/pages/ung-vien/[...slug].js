@@ -11,8 +11,6 @@ import {
 } from '@/services';
 import { getSeoParamForCandidate } from '@/utils/common';
 
-import React from 'react';
-
 const CandidateSlugPage = props => {
   return (
     <CandidatesListing

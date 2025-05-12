@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import  { useState, useEffect, useRef } from 'react';
 import { CheckBox, ItemOption, WrapperInput, WrapperOption } from './styled';
 import { OptionApi } from '@/components/common/recruit-ai';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
