@@ -40,7 +40,8 @@ export const Constant = {
     posting: 'posting_classified',
     manage_business: 'manage_business',
     jobseeker_data: 'jobseeker_data',
-    hidden_auto_apply: 'hidden_auto_apply'
+    hidden_auto_apply: 'hidden_auto_apply',
+    suggestJobs: 'suggest_jobs'
   },
   pagination: {
     dots: '...',
