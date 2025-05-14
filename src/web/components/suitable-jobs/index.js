@@ -753,14 +753,6 @@ const SuggestSuitableJobs = props => {
       disable = all;
     }
 
-    // listSimilar.map(i => {
-    //   if (!idsApplySuccess.includes(i.id)) {
-    //     disable = false;
-    //   } else {
-    //     disable = true;
-    //   }
-    // });
-
     return (
       <CheckBox onClick={() => !disable && onCheckAll(typeList.jobSimilars)}>
         <span className="label">Chọn tất cả</span>
