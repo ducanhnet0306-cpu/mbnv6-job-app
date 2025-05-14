@@ -16,12 +16,7 @@ import {
 } from './style';
 
 /** Danh sách filter active không render vì đã thể hiện ở component khác (location, sort). */
-const SelectedFiltersNotRender = [
-  'category_id',
-  'subcategory_id',
-  'sort',
-  'city_id'
-];
+const FILTERS_NOT_RENDER = ['category_id', 'subcategory_id', 'sort', 'city_id'];
 
 const getCountRecord = (listFilter = {}, recordFilter) => {
   if (!listFilter.ids.length > 0) return 0;
@@ -134,7 +129,7 @@ const Filter = props => {
       const item = filterConfig.filters[id];
       if (
         recordFilter[item.field] !== undefined &&
-        !SelectedFiltersNotRender.includes(item.field)
+        !FILTERS_NOT_RENDER.includes(item.field)
       ) {
         results.push(
           <SelectedFilter
