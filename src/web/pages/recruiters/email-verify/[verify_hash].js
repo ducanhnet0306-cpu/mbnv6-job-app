@@ -1,9 +1,9 @@
-import { Constant, Resources } from '@/resources';
-import { getCommonConfig, recruiterServices } from '@/services';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
+import { Constant, Resources } from '@/resources';
+import { getCommonConfig, recruiterServices } from '@/services';
 
 const PageLoadingWrapper = styled.div`
   position: fixed;

@@ -1,6 +1,6 @@
 import { Resources } from '@/resources';
 
-export const promoContentTopData = [
+export const PROMO_CONTENT_TOP_DATA = [
   {
     id: 1,
     title: 'Đăng tin & quản lý tin đăng',
@@ -27,7 +27,7 @@ export const promoContentTopData = [
   }
 ];
 
-export const promoBenefitData = [
+export const PROMO_BENEFIT_DATA = [
   { id: 1, title: 'Công cụ hỗ trợ mạnh mẽ.', icon: '/icons/tick-bg-green.svg' },
   { id: 2, title: 'Đa dạng ngành nghề. ', icon: '/icons/tick-bg-green.svg' },
   {
@@ -37,7 +37,7 @@ export const promoBenefitData = [
   }
 ];
 
-export const PromoJobseekerSourceData = [
+export const PROMO_JOBSEEKER_SOURCE_DATA = [
   {
     id: 1,
     title: 'Bể ứng viên với đa dạng ngành nghề',

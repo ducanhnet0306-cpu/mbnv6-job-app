@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-import {
-  BusinessListingWrapper,
-  BusinessSubtitle,
-  BusinessTitle,
-  BusinessWrapper
-} from './style';
 import BusinessFilter from './filter';
 import { orgServices } from '@/services';
 import BusinessListing from './listing';
 import SkeletonListing from './skeleton';
 import { useAppContext } from '@/context';
 import { scrollToTopSmoothly } from '@/utils/common';
+import {
+  BusinessListingWrapper,
+  BusinessSubtitle,
+  BusinessTitle,
+  BusinessWrapper
+} from './style';
 
 const LIMIT = 10;
 const DEFAULT_PAGE = 1;

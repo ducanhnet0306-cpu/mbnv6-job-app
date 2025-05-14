@@ -1,4 +1,10 @@
+import { useRouter } from 'next/navigation';
 import { Resources } from '@/resources';
+import {
+  PROMO_BENEFIT_DATA,
+  PROMO_CONTENT_TOP_DATA,
+  PROMO_JOBSEEKER_SOURCE_DATA
+} from './data';
 import {
   ButtonPromo,
   PromoBenefitBG,
@@ -30,12 +36,6 @@ import {
   PromoTopContentWrapper,
   PromoWrapper
 } from './style';
-import { useRouter } from 'next/navigation';
-import {
-  PromoJobseekerSourceData,
-  promoBenefitData,
-  promoContentTopData
-} from './data';
 
 const PromoComponent = () => {
   const router = useRouter();
@@ -64,7 +64,7 @@ const PromoComponent = () => {
               </PromoContentTitleWrapper>
 
               <PromoContent>
-                {promoContentTopData.map(item => (
+                {PROMO_CONTENT_TOP_DATA.map(item => (
                   <PromoContentItem
                     key={item.id}
                     onClick={() => router.push(item.url)}
@@ -94,7 +94,7 @@ const PromoComponent = () => {
               </PromoBenefitTitle>
 
               <PromoBenefitContent>
-                {promoBenefitData.map(item => (
+                {PROMO_BENEFIT_DATA.map(item => (
                   <PromoBenefitContentItem key={item.id}>
                     <img src={item.icon} alt="" />
                     <span>{item.title}</span>
@@ -125,7 +125,7 @@ const PromoComponent = () => {
             </PromoJobseekerSourceTitle>
 
             <PromoJobseekerSourceContent>
-              {PromoJobseekerSourceData.map(item => (
+              {PROMO_JOBSEEKER_SOURCE_DATA.map(item => (
                 <PromoJobseekerSourceContentItem key={item.id}>
                   <PromoJobseekerSourceContentTitle>
                     <div></div>
