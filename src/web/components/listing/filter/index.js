@@ -1,23 +1,22 @@
+import Slider from 'react-slick';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Container } from '@/components/common';
+import { Constant } from '@/resources';
+import { bodyOverflow } from '@/utils/common';
+import { categoryServices, locationServices } from '@/services';
+import { FilterModal } from './modals';
 import {
   FilterContainer,
   FilterLeft,
   FilterMain,
-  FilterRight,
   FilterSub,
   FilterWrapper,
   SelectedFilter,
   WrapperSlideFilter
 } from './style';
-import { Container } from '@/components/common';
-import { Constant } from '@/resources';
-import { categoryServices, locationServices } from '@/services';
-import Slider from 'react-slick';
-import { FilterModal } from './modals';
-import { bodyOverflow } from '@/utils/common';
 
 /** Danh sách filter active không render vì đã thể hiện ở component khác (location, sort). */
-const selectedFiltersNotRender = [
+const SelectedFiltersNotRender = [
   'category_id',
   'subcategory_id',
   'sort',
@@ -135,7 +134,7 @@ const Filter = props => {
       const item = filterConfig.filters[id];
       if (
         recordFilter[item.field] !== undefined &&
-        !selectedFiltersNotRender.includes(item.field)
+        !SelectedFiltersNotRender.includes(item.field)
       ) {
         results.push(
           <SelectedFilter

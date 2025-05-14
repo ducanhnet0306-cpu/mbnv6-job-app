@@ -1,5 +1,10 @@
-import ListingBase from '@/components/listing/listing-base';
+import { redirect } from 'next/dist/server/api-utils';
 import { Constant } from '@/resources';
+import {
+  convertObjectToObjectByID,
+  convertFilterValues,
+  convertObjectToParam
+} from '@/utils/common';
 import {
   classifiedServices,
   commonServices,
@@ -8,17 +13,11 @@ import {
   getCommonConfig,
   seoServices
 } from '@/services';
-import {
-  convertObjectToObjectByID,
-  convertFilterValues,
-  convertObjectToParam
-} from '@/utils/common';
-import { redirect } from 'next/dist/server/api-utils';
+import ListingBase from '@/components/listing/listing-base';
 
 const getSeoParam = p => {
   let s = '';
   const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
-  const keys = Object.keys(p);
   arr.forEach(k => {
     if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
   });
