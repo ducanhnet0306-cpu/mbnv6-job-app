@@ -394,9 +394,9 @@ const BuyService = () => {
     setOpenCart(true);
   };
 
-  const hasCoupon = coupons?.some(c => !c.is_disabled);
+  const HAS_COUPON = coupons?.some(c => !c.is_disabled);
 
-  const disabledPayment =
+  const DISABLED_PAYMENT =
     cart.items.length === 0 || invalidServiceIds.length > 0;
 
   const renderLoadingConfig = () => (
@@ -460,10 +460,10 @@ const BuyService = () => {
           onOpenServiceDetail={onShowDetail}
           onOpenPayment={onOpenPayment}
           onRemoveFromCart={onRemoveFromCart}
-          hasCoupon={hasCoupon}
+          hasCoupon={HAS_COUPON}
           classified={classified}
           invalidServiceIds={invalidServiceIds}
-          disabledPayment={disabledPayment}
+          disabledPayment={DISABLED_PAYMENT}
         />
       )}
 
@@ -472,7 +472,7 @@ const BuyService = () => {
         onClickCart={onClickCart}
         cart={cart}
         loading={loadingPayment}
-        disabledPayment={disabledPayment}
+        disabledPayment={DISABLED_PAYMENT}
       />
 
       {openPayment && (
@@ -481,7 +481,7 @@ const BuyService = () => {
           onPayment={onPayment}
           onClose={() => setOpenPayment(false)}
           onOpenPopupCoupon={() => setOpenCoupon(true)}
-          hasCoupon={hasCoupon}
+          hasCoupon={HAS_COUPON}
           services={services}
           loading={loadingPayment}
         />

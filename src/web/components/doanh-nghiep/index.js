@@ -126,8 +126,8 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
       });
   };
 
-  const disabled = !isDefaultValuesChanged(params);
-  const emptyData = !loading && organizations.total == 0;
+  const DISABLED = !isDefaultValuesChanged(params);
+  const EMPTY_DATA = !loading && organizations.total == 0;
 
   return (
     <BusinessWrapper>
@@ -149,7 +149,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
           setParams={setParams}
           jobConfig={jobConfig}
           citiesConfig={citiesConfig}
-          disabled={disabled}
+          disabled={DISABLED}
           defaultValues={DEFAULT_VALUES}
           fetchData={fetchOrganizations}
           loading={loading}
@@ -162,7 +162,7 @@ const BusinessListingComponent = ({ jobConfig, citiesConfig }) => {
           <BusinessListing
             data={organizations.items}
             total={organizations.total}
-            emptyData={emptyData}
+            emptyData={EMPTY_DATA}
             onPageChange={onPageChange}
             pagination={pagination}
             params={params}

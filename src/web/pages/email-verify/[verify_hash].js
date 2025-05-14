@@ -18,7 +18,7 @@ const PageLoadingWrapper = styled.div`
   justify-content: center;
 `;
 
-const codesPage = {
+const CODES_PAGE = {
   jobseeker: 'jobseeker',
   suggestJDs: 'suggest_jds',
   cvDetail: 'cv_detail',
@@ -43,16 +43,16 @@ const EmailVerifyAll = () => {
         JSON.stringify(resp.data.access_token)
       );
       switch (resp.data.code) {
-        case codesPage.jobseeker:
+        case CODES_PAGE.jobseeker:
           location.href = Resources.pages.jobseeker;
           break;
-        case codesPage.suggestJDs:
+        case CODES_PAGE.suggestJDs:
           location.href = Resources.pages.suggestJDs;
           break;
-        case codesPage.cvDetail:
+        case CODES_PAGE.cvDetail:
           location.href = Resources.pages.cvDetail(resp.data.id);
           break;
-        case codesPage.candidates:
+        case CODES_PAGE.candidates:
           location.href = Resources.pages.candidates;
           break;
 
