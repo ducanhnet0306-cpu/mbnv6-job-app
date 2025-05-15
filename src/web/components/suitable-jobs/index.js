@@ -830,9 +830,7 @@ const SuggestSuitableJobs = props => {
                     <div className="button">
                       <Button
                         variant={ButtonVariant.outlineGreen}
-                        onClick={() =>
-                          router.push(Resources.pages.manageListing)
-                        }
+                        onClick={() => router.push(Resources.pages.jobseeker)}
                         className="left"
                       >
                         Quản lý hồ sơ
