@@ -45,7 +45,7 @@ const PerformanceAndAutoApply = ({
     if (!isHideAutoApplyInfo && !jobseeker?.apply_auto) {
       setIsRecommendAutoApply(true);
     }
-  }, []);
+  }, [jobseeker]);
 
   const onClickCard = (e, isClickCard = false) => {
     const notTriggerViewTypes = ['checkbox'];
