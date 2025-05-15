@@ -50,6 +50,7 @@ export const JobseekerBox = ({
   const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
   const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(false);
   const [isHideAutoApply, setIsHideAutoApply] = useState(false);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const defaultAvatar = '/images/default-avatar.png';
@@ -112,6 +113,7 @@ export const JobseekerBox = ({
     ) || [];
 
   const handleAutoApply = async email => {
+    setLoading(true);
     if (!jobseeker?.apply_auto) {
       const res = await jobseekerServices.autoApply({
         apply_auto: true,
@@ -133,6 +135,7 @@ export const JobseekerBox = ({
       // bật popup chọn lý do tắt tự động ứng tuyển
       setIsOpenTurnOffPopup(true);
     }
+    setLoading(false);
   };
 
   const reloadJobseeker = async () => {
@@ -192,7 +195,7 @@ export const JobseekerBox = ({
           <Switch
             checked={jobseeker?.apply_auto}
             isSmall
-            onChange={() => handleAutoApply(jobseeker?.email)}
+            onChange={() => !loading && handleAutoApply(jobseeker?.email)}
             isAutoApply={true}
           />
           {jobseeker &&
