@@ -65,7 +65,7 @@ const ErrorSpan = styled.span`
   color: var(--state-negative);
 `;
 
-const EmailPopup = ({ onClose }) => {
+const EmailPopup = ({ onClose, sourceCode = '' }) => {
   const {
     state: {
       common: { isMobile }
@@ -91,7 +91,8 @@ const EmailPopup = ({ onClose }) => {
     const res = await jobseekerServices.autoApply({
       apply_auto: true,
       email: data.email,
-      off_reason: ''
+      off_reason: '',
+      source_code: sourceCode
     });
 
     if (res.success) {

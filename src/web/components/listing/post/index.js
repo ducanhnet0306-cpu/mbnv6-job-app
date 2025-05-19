@@ -485,6 +485,7 @@ const ListingPosting = ({
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}
+          sourceCode="vln-listing"
         />
       )}
 

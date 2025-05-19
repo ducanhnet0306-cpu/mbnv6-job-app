@@ -43,7 +43,8 @@ export const JobseekerBox = ({
   noneJobseekerContent,
   contentStyle,
   isListing = false,
-  isMenuMobile = false
+  isMenuMobile = false,
+  sourceCode
 }) => {
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
@@ -116,7 +117,8 @@ export const JobseekerBox = ({
       const res = await jobseekerServices.autoApply({
         apply_auto: true,
         email: email,
-        off_reason: ''
+        off_reason: '',
+        source_code: sourceCode
       });
 
       if (res.success) {
@@ -227,10 +229,14 @@ export const JobseekerBox = ({
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}
+          sourceCode={sourceCode}
         />
       )}
       {isOpenEmailPopup && (
-        <EmailPopup onClose={() => setIsOpenEmailPopup(false)} />
+        <EmailPopup
+          onClose={() => setIsOpenEmailPopup(false)}
+          sourceCode={sourceCode}
+        />
       )}
       {isOpenTurnOffPopup && (
         <TurnOffPopup
@@ -239,6 +245,7 @@ export const JobseekerBox = ({
             setIsRecommendAutoApply(false);
           }}
           jobseeker={jobseeker}
+          sourceCode={sourceCode}
         />
       )}
     </Content>

@@ -306,12 +306,14 @@ const Jobseeker = props => {
                 <InfoAutoApplyPopup
                   onClose={() => setIsOpenEmailPopup(false)}
                   jobseeker={jobseeker}
+                  sourceCode="vln-cv-detail"
                 />
               )}
               {isOpenTurnOffPopup && (
                 <TurnOffPopup
                   onClose={() => setIsOpenTurnOffPopup(false)}
                   jobseeker={jobseeker}
+                  sourceCode="vln-cv-detail"
                 />
               )}
 
