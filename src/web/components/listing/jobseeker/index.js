@@ -50,7 +50,8 @@ export const Jobseeker = ({
   jobseeker,
   authorized,
   citiesConfig,
-  jobConfig
+  jobConfig,
+  sourceCode = ''
 }) => {
   const renderNoneJobseeker = () => (
     <CardTitle>
@@ -75,6 +76,7 @@ export const Jobseeker = ({
         unauthorizedContent={renderNoneJobseeker()}
         noneJobseekerContent={renderNoneJobseeker()}
         isListing={true}
+        sourceCode={sourceCode}
       />
     </JobseekerBoxWrapper>
   );

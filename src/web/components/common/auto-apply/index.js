@@ -60,7 +60,8 @@ const AutoApply = ({
   isShowTooltip,
   onOpenMail,
   onViewOffPopup,
-  className = ''
+  className = '',
+  sourceCode
 }) => {
   const { dispatch } = useAppContext();
   const [isHideAutoApply, setIsHideAutoApply] = useState(false);
@@ -77,7 +78,8 @@ const AutoApply = ({
       const res = await jobseekerServices.autoApply({
         apply_auto: true,
         email: email,
-        off_reason: ''
+        off_reason: '',
+        source_code: sourceCode
       });
 
       if (res.success) {

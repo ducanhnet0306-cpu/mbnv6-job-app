@@ -97,6 +97,7 @@ const PerformanceAndAutoApply = ({
           )}
           onOpenMail={onOpenMail}
           onViewOffPopup={onViewOffPopup}
+          sourceCode="vln-cv-detail"
         />
       </ActionWrapper>
 
@@ -114,6 +115,7 @@ const PerformanceAndAutoApply = ({
         )}
         onOpenMail={onOpenMail}
         onViewOffPopup={onViewOffPopup}
+        sourceCode="vln-cv-detail"
       />
     </PerformanceAndAutoApplyWrapper>
   );
