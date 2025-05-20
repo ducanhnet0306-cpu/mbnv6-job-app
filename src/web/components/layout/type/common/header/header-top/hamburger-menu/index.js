@@ -2,20 +2,17 @@ import { useEffect, useState } from 'react';
 import { BadgeHot, HamburgerMenuWrapper, NotiNum } from './style';
 import { useAppContext } from '@/context';
 import Image from 'next/image';
-import { storage } from '@/browser/storage';
-import { Constant } from '@/resources';
-import { useRouter } from 'next/router';
 
 const maxBadge = 99;
 
 const HamburgerMenu = ({ config, setShowMenu }) => {
   const {
     state: {
-      user: { unreadInbox, self, lastInboxId },
+      user: { unreadInbox, self, hasNewInbox },
       chat: { notification }
     }
   } = useAppContext();
-  const router = useRouter();
+
   const [badgeCount, setBadgeCount] = useState(+unreadInbox + +notification);
 
   useEffect(() => {
@@ -25,24 +22,8 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
   const [hasNewNotify, setHasNewNotify] = useState(false);
 
   useEffect(() => {
-    const getStore = async () => {
-      if (unreadInbox > 0) {
-        let isDifferentId = false;
-        const isLast = await storage.getCache(
-          Constant.storageKey.inboxesLatestId
-        );
-        if (isLast) {
-          isDifferentId = isLast != lastInboxId;
-        } else {
-          isDifferentId = true;
-        }
-        setHasNewNotify(isDifferentId);
-      } else {
-        setHasNewNotify(false);
-      }
-    };
-    getStore();
-  }, [unreadInbox, router]);
+    setHasNewNotify(hasNewInbox);
+  }, [hasNewInbox, unreadInbox]);
 
   if (!config.mobile.header.showHamburgerMenu) {
     return null;

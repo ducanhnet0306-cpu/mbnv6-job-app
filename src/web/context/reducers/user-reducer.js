@@ -19,7 +19,8 @@ export const userInitialState = {
   unreadInbox: 0,
   loyalty: null,
   loadingAuthorized: true,
-  lastItemNotifyId: null
+  hasNewInbox: false,
+  inboxes: null
 };
 
 function userReducer(state = userInitialState, action) {
@@ -122,8 +123,6 @@ function userReducer(state = userInitialState, action) {
 
     case userAction.SET_UNREAD_INBOX:
       return { ...state, unreadInbox: payload.unread };
-    case userAction.SET_LAST_INBOX_ID:
-      return { ...state, lastInboxId: payload.id };
 
     case userAction.SET_LOYALTY:
       return { ...state, loyalty: payload.loyalty };
@@ -138,6 +137,11 @@ function userReducer(state = userInitialState, action) {
     case userAction.SET_LOADED_AUTHORIZED: {
       return { ...state, loadingAuthorized: false };
     }
+    case userAction.SET_HAS_NEW_INBOX:
+      return { ...state, hasNewInbox: payload.hasNewInbox };
+
+    case userAction.SET_INBOXES:
+      return { ...state, inboxes: payload };
 
     default:
       return state;

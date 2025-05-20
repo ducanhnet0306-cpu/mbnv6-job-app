@@ -63,7 +63,14 @@ const Unread = styled.span`
   line-height: 15px;
 `;
 
-export const TabItem = ({ activeTab, id, title, onSelect, unread }) => {
+export const TabItem = ({
+  activeTab,
+  id,
+  title,
+  onSelect,
+  unread,
+  has_new
+}) => {
   return (
     <TabItemWrapper
       role="tab"
@@ -71,7 +78,7 @@ export const TabItem = ({ activeTab, id, title, onSelect, unread }) => {
       onClick={() => onSelect(id)}
     >
       <span className="title">{title}</span>
-      {unread > 0 && <Unread>{unread}</Unread>}
+      {has_new && unread > 0 && <Unread>{unread}</Unread>}
     </TabItemWrapper>
   );
 };

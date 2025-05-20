@@ -159,7 +159,9 @@ const Layout = props => {
 
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total_unreads);
-      onSaveNotify(resp.data || {});
+
+      actionUpdateInbox(resp.data);
+      dispatchSetInboxes(resp.data);
     }
   };
 
@@ -177,31 +179,22 @@ const Layout = props => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total);
-      onSaveNotifyUnAuthorized(resp.items || []);
+      const hasNew = resp?.data?.has_new || false;
+      dispatch({
+        type: userAction.SET_HAS_NEW_INBOX,
+        payload: { hasNewInbox: hasNew }
+      });
+      dispatchSetInboxes(resp.data);
     }
   };
 
-  const onSaveNotify = items => {
-    console.log('onSaveNotify >>>');
-    console.log('items >>>', items);
-
+  const actionUpdateInbox = items => {
     const { candidate, common } = items;
-    if (common?.items?.length > 0 || candidate?.items?.length > 0) {
-      let lastId = null;
-      if (common?.items?.length > 0) {
-        lastId = common?.items?.slice(-1)[0].id;
-        console.log('lastId >>', lastId);
-      } else {
-        lastId = candidate?.items?.slice(-1)[0].id;
-      }
-      dispatch({ type: userAction.SET_LAST_INBOX_ID, payload: { id: lastId } });
-    }
-  };
-
-  const onSaveNotifyUnAuthorized = items => {
-    if (items?.length <= 0) return;
-    lastId = items?.slice(-1)[0].id;
-    dispatch({ type: userAction.SET_LAST_INBOX_ID, payload: { id: lastId } });
+    const hasNew = common?.has_new || candidate?.has_new || false;
+    dispatch({
+      type: userAction.SET_HAS_NEW_INBOX,
+      payload: { hasNewInbox: hasNew }
+    });
   };
 
   const connectChatSocket = self => {
@@ -221,6 +214,10 @@ const Layout = props => {
     } else {
       dispatch({ type: userAction.GET_JOBSEEKER_ERROR, payload: {} });
     }
+  };
+
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
   const renderLayout = () => {

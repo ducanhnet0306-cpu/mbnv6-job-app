@@ -223,6 +223,7 @@ const Notification = () => {
           id={TabIds.common}
           onSelect={onSelectTab}
           unread={latestPrivateInboxes?.common?.total}
+          has_new={latestPrivateInboxes?.common?.has_new || false}
         />
         <TabItem
           title="Ứng viên"
@@ -230,6 +231,7 @@ const Notification = () => {
           id={TabIds.candidate}
           onSelect={onSelectTab}
           unread={latestPrivateInboxes?.candidate?.total}
+          has_new={latestPrivateInboxes?.candidate?.has_new || false}
         />
       </TabWrapper>
 

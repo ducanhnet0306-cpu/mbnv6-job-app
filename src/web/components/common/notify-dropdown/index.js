@@ -8,8 +8,7 @@ import {
   TopbarIcon
 } from './style';
 import { useAppContext } from '@/context';
-import { storage } from '@/browser/storage';
-import { Constant } from '@/resources';
+import { userAction } from '@/context/actions/user-action';
 
 const RightTopbarIcon = ({ icon, onClick }) => (
   <TopbarIcon onClick={onClick}>{icon}</TopbarIcon>
@@ -18,33 +17,19 @@ const RightTopbarIcon = ({ icon, onClick }) => (
 export const NotifyDropDown = ({ badgeCount, maxBadge }) => {
   const {
     state: {
-      user: { lastInboxId }
-    }
+      user: { hasNewInbox }
+    },
+    dispatch
   } = useAppContext();
+
   const [showMenu, setShowMenu] = useState(false);
   const ref = useRef();
 
-  const [hasNewNotify, setHasNewNotify] = useState(false);
+  const [hasNewNotify, setHasNewNotify] = useState(hasNewInbox || false);
 
   useEffect(() => {
-    const getStore = async () => {
-      if (badgeCount > 0) {
-        let isDifferentId = false;
-        const isLast = await storage.getCache(
-          Constant.storageKey.inboxesLatestId
-        );
-        if (isLast) {
-          isDifferentId = isLast != lastInboxId;
-        } else {
-          isDifferentId = true;
-        }
-        setHasNewNotify(isDifferentId);
-      } else {
-        setHasNewNotify(false);
-      }
-    };
-    getStore();
-  }, [badgeCount, showMenu]);
+    setHasNewNotify(hasNewInbox);
+  }, [hasNewInbox, badgeCount]);
 
   useOnClickOutside(ref, () => {
     if (showMenu) {
@@ -53,14 +38,12 @@ export const NotifyDropDown = ({ badgeCount, maxBadge }) => {
   });
 
   const handleNotification = () => {
+    dispatch({
+      type: userAction.SET_HAS_NEW_INBOX,
+      payload: { hasNewInbox: false }
+    });
+    setHasNewNotify(false);
     setShowMenu(!showMenu);
-    onSaveNotify();
-  };
-
-  const onSaveNotify = () => {
-    if (lastInboxId) {
-      storage.setCache(Constant.storageKey.inboxesLatestId, lastInboxId);
-    }
   };
 
   return (
@@ -78,7 +61,11 @@ export const NotifyDropDown = ({ badgeCount, maxBadge }) => {
 
       {showMenu ? (
         <NotifyWrapper show={showMenu}>
-          <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
+          <Notification
+            showMenu={showMenu}
+            setShowMenu={setShowMenu}
+            isDropdown={true}
+          />
         </NotifyWrapper>
       ) : null}
     </DropdownWrapper>
