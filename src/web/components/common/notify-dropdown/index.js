@@ -61,11 +61,7 @@ export const NotifyDropDown = ({ badgeCount, maxBadge }) => {
 
       {showMenu ? (
         <NotifyWrapper show={showMenu}>
-          <Notification
-            showMenu={showMenu}
-            setShowMenu={setShowMenu}
-            isDropdown={true}
-          />
+          <Notification showMenu={showMenu} setShowMenu={setShowMenu} />
         </NotifyWrapper>
       ) : null}
     </DropdownWrapper>

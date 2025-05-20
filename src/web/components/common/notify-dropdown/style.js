@@ -137,7 +137,7 @@ export const Notification = ({ showMenu, setShowMenu }) => {
         setCommonInbox(inboxes);
       }
     }
-  }, [authorized, showMenu]);
+  }, [authorized, showMenu, router]);
 
   /** Functions */
   const dispatchUnreadInbox = unread => {
@@ -147,30 +147,12 @@ export const Notification = ({ showMenu, setShowMenu }) => {
   const getPrivateInboxes = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success && resp.data) {
-      resp.data = {
-        ...resp.data,
-        candidate: {
-          ...resp.data.candidate,
-          has_new: true
-        },
-        common: {
-          ...resp.data.common,
-          has_new: false
-        }
-      };
       const { common, candidate } = resp.data;
 
       setCommonInbox(common || defaultInbox);
       setCandidateInbox(candidate || defaultInbox);
       dispatchUnreadInbox(resp.data.total_unreads);
-    }
-  };
-
-  const getPublicInboxes = async () => {
-    const resp = await inboxServices.getLatestPublicInboxes();
-    if (resp.success) {
-      setCommonInbox(resp.data);
-      dispatchUnreadInbox(resp.data.total);
+      dispatchSetInboxes(resp.data);
     }
   };
 
@@ -195,6 +177,9 @@ export const Notification = ({ showMenu, setShowMenu }) => {
     setShowMenu(false);
   };
 
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
+  };
   return (
     <>
       <NotifyContainer>
