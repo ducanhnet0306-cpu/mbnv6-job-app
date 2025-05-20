@@ -105,6 +105,7 @@ const Notification = () => {
     if (resp.success) {
       setCommonInbox(resp.data);
       dispatchUnreadInbox(resp.data.total);
+      dispatchSetInboxes(resp.data);
     }
   };
 
@@ -132,10 +133,16 @@ const Notification = () => {
 
   const getLatestPrivateInboxes = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
+
     if (resp.success) {
       setLatestPrivateInboxes(resp.data);
       dispatchUnreadInbox(resp.data.total_unreads);
+      dispatchSetInboxes(resp.data);
     }
+  };
+
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
   const getHiddenModalStorage = () => {
