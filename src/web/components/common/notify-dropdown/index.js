@@ -55,7 +55,7 @@ export const NotifyDropDown = ({ badgeCount, maxBadge }) => {
         }
       />
 
-      {hasNewNotify && (
+      {hasNewNotify && badgeCount > 0 && (
         <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
       )}
 

@@ -35,7 +35,7 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
         <BadgeHot>HOT</BadgeHot>
       ) : badgeCount > 0 ? (
         <NotiNum>
-          {hasNewNotify
+          {hasNewNotify && badgeCount > 0
             ? badgeCount > maxBadge
               ? maxBadge
               : badgeCount

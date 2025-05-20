@@ -289,6 +289,10 @@ const TabContentWrapper = styled.div`
       border-bottom-right-radius: 8px;
   }  
   `}
+  .img-action-view {
+    width: 1px;
+    height: 1px;
+  }
 `;
 
 const EmptyWrapper = styled.div`
@@ -398,6 +402,12 @@ export const TabContent = ({
 
   return (
     <TabContentWrapper active={id === activeTab}>
+      {id === activeTab && data?.action_view && (
+        <div
+          dangerouslySetInnerHTML={{ __html: data.action_view }}
+          className="img-action-view"
+        />
+      )}
       {authorized ? (
         <>
           {isEmpty ? (

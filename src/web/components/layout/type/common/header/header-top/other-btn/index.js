@@ -47,7 +47,7 @@ const OtherBtn = ({ config }) => {
   return (
     <>
       <OtherBtnWrapper config={config} onClick={redirectNotifyPage}>
-        {hasNewNotify && (
+        {hasNewNotify && unreadInbox > 0 && (
           <NotiNum>{unreadInbox > maxBadge ? maxBadge : unreadInbox}</NotiNum>
         )}
         <Image width={16} height={16} alt="Menu" src="/icons/bell.svg" />
