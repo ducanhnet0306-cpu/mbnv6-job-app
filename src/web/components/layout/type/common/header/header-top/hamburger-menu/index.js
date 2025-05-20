@@ -31,8 +31,10 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
         const isLast = await storage.getCache(
           Constant.storageKey.inboxesLatestId
         );
-        if (!isLast) {
+        if (isLast) {
           isDifferentId = isLast != lastInboxId;
+        } else {
+          isDifferentId = true;
         }
         setHasNewNotify(isDifferentId);
       } else {

@@ -182,11 +182,15 @@ const Layout = props => {
   };
 
   const onSaveNotify = items => {
+    console.log('onSaveNotify >>>');
+    console.log('items >>>', items);
+
     const { candidate, common } = items;
     if (common?.items?.length > 0 || candidate?.items?.length > 0) {
       let lastId = null;
       if (common?.items?.length > 0) {
         lastId = common?.items?.slice(-1)[0].id;
+        console.log('lastId >>', lastId);
       } else {
         lastId = candidate?.items?.slice(-1)[0].id;
       }
