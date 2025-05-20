@@ -156,8 +156,10 @@ const Layout = props => {
 
   const getUnreadInboxesAuthorized = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
+
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total_unreads);
+      onSaveNotify(resp.data || {});
     }
   };
 
@@ -175,7 +177,27 @@ const Layout = props => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total);
+      onSaveNotifyUnAuthorized(resp.items || []);
     }
+  };
+
+  const onSaveNotify = items => {
+    const { candidate, common } = items;
+    if (common?.items?.length > 0 || candidate?.items?.length > 0) {
+      let lastId = null;
+      if (common?.items?.length > 0) {
+        lastId = common?.items?.slice(-1)[0].id;
+      } else {
+        lastId = candidate?.items?.slice(-1)[0].id;
+      }
+      dispatch({ type: userAction.SET_LAST_INBOX_ID, payload: { id: lastId } });
+    }
+  };
+
+  const onSaveNotifyUnAuthorized = items => {
+    if (items?.length <= 0) return;
+    lastId = items?.slice(-1)[0].id;
+    dispatch({ type: userAction.SET_LAST_INBOX_ID, payload: { id: lastId } });
   };
 
   const connectChatSocket = self => {

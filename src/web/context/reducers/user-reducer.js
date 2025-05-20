@@ -18,7 +18,8 @@ export const userInitialState = {
   account: null,
   unreadInbox: 0,
   loyalty: null,
-  loadingAuthorized: true
+  loadingAuthorized: true,
+  lastItemNotifyId: null
 };
 
 function userReducer(state = userInitialState, action) {
@@ -121,6 +122,8 @@ function userReducer(state = userInitialState, action) {
 
     case userAction.SET_UNREAD_INBOX:
       return { ...state, unreadInbox: payload.unread };
+    case userAction.SET_LAST_INBOX_ID:
+      return { ...state, lastInboxId: payload.id };
 
     case userAction.SET_LOYALTY:
       return { ...state, loyalty: payload.loyalty };

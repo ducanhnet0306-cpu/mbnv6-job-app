@@ -2,7 +2,9 @@ import { useAppContext } from '@/context';
 import { NotiNum, OtherBtnWrapper } from './style';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
+import { useEffect, useState } from 'react';
+import { storage } from '@/browser/storage';
 
 const maxBadge = 99;
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
@@ -10,12 +12,31 @@ const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const OtherBtn = ({ config }) => {
   const {
     state: {
-      user: { unreadInbox, authorized },
+      user: { unreadInbox, authorized, lastInboxId },
       chat: { notification }
     }
   } = useAppContext();
 
   const router = useRouter();
+  const [hasNewNotify, setHasNewNotify] = useState(false);
+
+  useEffect(() => {
+    const getStore = async () => {
+      if (unreadInbox > 0) {
+        let isDifferentId = false;
+        const isLast = await storage.getCache(
+          Constant.storageKey.inboxesLatestId
+        );
+        if (!isLast) {
+          isDifferentId = isLast != lastInboxId;
+        }
+        setHasNewNotify(isDifferentId);
+      } else {
+        setHasNewNotify(false);
+      }
+    };
+    getStore();
+  }, [unreadInbox, router]);
 
   const chatHandler = () => {
     if (allowChat) {
@@ -31,6 +52,10 @@ const OtherBtn = ({ config }) => {
     } else {
       router.push(Resources.pages.notify);
     }
+
+    if (lastInboxId) {
+      storage.setCache(Constant.storageKey.inboxesLatestId, lastInboxId);
+    }
   };
 
   if (!config.mobile.header.showOtherBtn) {
@@ -40,7 +65,7 @@ const OtherBtn = ({ config }) => {
   return (
     <>
       <OtherBtnWrapper config={config} onClick={redirectNotifyPage}>
-        {unreadInbox > 0 && (
+        {hasNewNotify && (
           <NotiNum>{unreadInbox > maxBadge ? maxBadge : unreadInbox}</NotiNum>
         )}
         <Image width={16} height={16} alt="Menu" src="/icons/bell.svg" />

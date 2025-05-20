@@ -88,7 +88,7 @@ export const MenuItem = ({
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self, lastInboxId }
     }
   } = useAppContext();
 
@@ -114,6 +114,12 @@ export const MenuItem = ({
   };
 
   const onClickMenuItem = item => {
+    if ((item.code = 'notify')) {
+      if (lastInboxId) {
+        storage.setCache(Constant.storageKey.inboxesLatestId, lastInboxId);
+      }
+    }
+
     if (UNIMPLEMENT_MENUS.includes(item.code)) {
       toastUnimplementFeature();
       return;
