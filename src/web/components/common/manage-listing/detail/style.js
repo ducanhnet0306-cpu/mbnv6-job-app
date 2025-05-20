@@ -20,6 +20,12 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const status = [
   {
+    id: 0,
+    code: 'new',
+    name: 'Mới',
+    bgr: '#bf1d28'
+  },
+  {
     id: 1,
     code: 'new',
     name: 'Mới',
@@ -46,7 +52,7 @@ const status = [
 ];
 
 let statusArray = [...status];
-statusArray.shift();
+statusArray.splice(0, 2);
 
 export const FlexRow = styled.div`
   display: flex;
