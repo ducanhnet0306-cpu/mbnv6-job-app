@@ -114,7 +114,7 @@ export const MenuItem = ({
   };
 
   const onClickMenuItem = item => {
-    if ((item.code = 'notify')) {
+    if (item.code == 'notify') {
       if (lastInboxId) {
         storage.setCache(Constant.storageKey.inboxesLatestId, lastInboxId);
       }
