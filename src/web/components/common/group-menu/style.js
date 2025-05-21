@@ -1,5 +1,6 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
@@ -89,7 +90,8 @@ export const MenuItem = ({
   const {
     state: {
       user: { self }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const onLogout = async () => {
@@ -153,6 +155,12 @@ export const MenuItem = ({
         if (isOpenNewTab) {
           window.open(item.url, '_blank');
         } else {
+          if (item.code === 'notify') {
+            dispatch({
+              type: userAction.SET_HAS_NEW_INBOX,
+              payload: { hasNewInbox: false }
+            });
+          }
           router.push(item.url);
         }
       } else {

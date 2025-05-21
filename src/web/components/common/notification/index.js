@@ -105,6 +105,7 @@ const Notification = () => {
     if (resp.success) {
       setCommonInbox(resp.data);
       dispatchUnreadInbox(resp.data.total);
+      dispatchSetInboxes(resp.data);
     }
   };
 
@@ -132,10 +133,16 @@ const Notification = () => {
 
   const getLatestPrivateInboxes = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
+
     if (resp.success) {
       setLatestPrivateInboxes(resp.data);
       dispatchUnreadInbox(resp.data.total_unreads);
+      dispatchSetInboxes(resp.data);
     }
+  };
+
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
   const getHiddenModalStorage = () => {
@@ -223,6 +230,7 @@ const Notification = () => {
           id={TabIds.common}
           onSelect={onSelectTab}
           unread={latestPrivateInboxes?.common?.total}
+          has_new={latestPrivateInboxes?.common?.has_new || false}
         />
         <TabItem
           title="Ứng viên"
@@ -230,6 +238,7 @@ const Notification = () => {
           id={TabIds.candidate}
           onSelect={onSelectTab}
           unread={latestPrivateInboxes?.candidate?.total}
+          has_new={latestPrivateInboxes?.candidate?.has_new || false}
         />
       </TabWrapper>
 
@@ -242,7 +251,10 @@ const Notification = () => {
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
         onReload={onReloadCommon}
-        data={commonInbox}
+        data={{
+          ...commonInbox,
+          action_view: latestPrivateInboxes?.common?.action_view || ''
+        }}
       />
 
       <TabContent
@@ -254,7 +266,10 @@ const Notification = () => {
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
         onReload={onReloadCandidate}
-        data={candidateInbox}
+        data={{
+          ...candidateInbox,
+          action_view: latestPrivateInboxes?.candidate?.action_view || ''
+        }}
       />
 
       {activeTab === TabIds.common && commonInbox.total > Limit && (
