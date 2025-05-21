@@ -251,7 +251,10 @@ const Notification = () => {
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
         onReload={onReloadCommon}
-        data={commonInbox}
+        data={{
+          ...commonInbox,
+          action_view: latestPrivateInboxes?.common?.action_view || ''
+        }}
       />
 
       <TabContent
@@ -263,7 +266,10 @@ const Notification = () => {
         setActiveModalRemove={setActiveModalRemove}
         setItemRemove={setItemRemove}
         onReload={onReloadCandidate}
-        data={candidateInbox}
+        data={{
+          ...candidateInbox,
+          action_view: latestPrivateInboxes?.candidate?.action_view || ''
+        }}
       />
 
       {activeTab === TabIds.common && commonInbox.total > Limit && (
