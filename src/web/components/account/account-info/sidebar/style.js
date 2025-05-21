@@ -212,6 +212,7 @@ export const JobseekerInfo = ({
                 <NoProfile>Bạn chưa có hồ sơ - Tạo ngay</NoProfile>
               </>
             }
+            sourceCode="vln-cv-detail"
           />
         </>
       )}

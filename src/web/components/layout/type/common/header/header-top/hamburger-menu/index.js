@@ -8,7 +8,7 @@ const maxBadge = 99;
 const HamburgerMenu = ({ config, setShowMenu }) => {
   const {
     state: {
-      user: { unreadInbox, self },
+      user: { unreadInbox, self, hasNewInbox },
       chat: { notification }
     }
   } = useAppContext();
@@ -19,6 +19,12 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
     setBadgeCount(+unreadInbox + +notification);
   }, [badgeCount, unreadInbox, notification]);
 
+  const [hasNewNotify, setHasNewNotify] = useState(false);
+
+  useEffect(() => {
+    setHasNewNotify(hasNewInbox);
+  }, [hasNewInbox, unreadInbox]);
+
   if (!config.mobile.header.showHamburgerMenu) {
     return null;
   }
@@ -28,7 +34,13 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
       {self?.has_deposit_reward ? (
         <BadgeHot>HOT</BadgeHot>
       ) : badgeCount > 0 ? (
-        <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
+        <NotiNum>
+          {hasNewNotify
+            ? badgeCount > maxBadge
+              ? maxBadge
+              : badgeCount
+            : notification || ''}
+        </NotiNum>
       ) : (
         ''
       )}
