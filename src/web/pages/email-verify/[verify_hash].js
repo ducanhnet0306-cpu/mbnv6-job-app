@@ -60,7 +60,7 @@ const EmailVerifyAll = () => {
           }
           break;
         case codesPage.candidates:
-          location.href = Resources.pages.candidates;
+          location.href = Resources.pages.manageCandidates;
           break;
 
         default:
