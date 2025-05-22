@@ -53,7 +53,11 @@ const EmailVerifyAll = () => {
           location.href = Resources.pages.suggestJDs;
           break;
         case codesPage.cvDetail:
-          location.href = Resources.pages.cvDetail(code[1]);
+          if (code.length < 2) {
+            location.href = '/';
+          } else {
+            location.href = Resources.pages.cvDetail(code[1]);
+          }
           break;
         case codesPage.candidates:
           location.href = Resources.pages.candidates;
