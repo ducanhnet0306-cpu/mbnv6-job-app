@@ -42,7 +42,10 @@ const EmailVerifyAll = () => {
         Constant.storageKey.token,
         JSON.stringify(resp.data.access_token)
       );
-      switch (resp.data.code) {
+
+      const code = resp.data.code.split('-');
+
+      switch (code[0]) {
         case codesPage.jobseeker:
           location.href = Resources.pages.jobseeker;
           break;
@@ -50,7 +53,7 @@ const EmailVerifyAll = () => {
           location.href = Resources.pages.suggestJDs;
           break;
         case codesPage.cvDetail:
-          location.href = Resources.pages.cvDetail(resp.data.id);
+          location.href = Resources.pages.cvDetail(code[1]);
           break;
         case codesPage.candidates:
           location.href = Resources.pages.candidates;
