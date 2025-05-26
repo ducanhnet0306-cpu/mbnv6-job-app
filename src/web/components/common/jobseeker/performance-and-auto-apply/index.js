@@ -42,7 +42,7 @@ const PerformanceAndAutoApply = ({
     const isHideAutoApplyInfo = sessionStorage.getItem(
       Constant.storageKey.hidden_auto_apply
     );
-    if (!isHideAutoApplyInfo) {
+    if (!isHideAutoApplyInfo && !jobseeker?.apply_auto) {
       setIsRecommendAutoApply(true);
     }
   }, []);
