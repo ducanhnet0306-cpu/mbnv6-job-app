@@ -1,3 +1,4 @@
+import { friendlyOrgUrl } from '@/utils/organization';
 import {
   OrganizationInfoContent,
   OrganizationInformation,
@@ -17,6 +18,11 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
 
+  const handleToOrganizationDetail = () => {
+    const url = friendlyOrgUrl(data.name, data.id);
+    window.open(url);
+  };
+
   return (
     <OrganizationInfoWrapper>
       <OrganizationLogo>
@@ -26,12 +32,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
       <OrganizationInfoContent>
         <OrganizationName>
           <span className="name">{data.name?.toUpperCase()}</span>
-          <span
-            className="link"
-            onClick={() =>
-              window.open(`/doanh-nghiep/${data.tax_code}?org_id=${data.id}`)
-            }
-          >
+          <span className="link" onClick={handleToOrganizationDetail}>
             <span>Xem công ty</span>
             <img
               src="/icons/16/arrow-right-blue.svg"

@@ -150,7 +150,7 @@ export const General = styled.div`
   }
 `;
 
-export const GeneralTitle = styled.div`
+export const GeneralTitle = styled.h2`
   font-family: Arial;
   font-size: 20px;
   font-weight: 700;
@@ -220,7 +220,7 @@ export const OrganizationJobsHeader = styled.div`
   gap: 12px;
   margin-bottom: 16px;
 
-  > h3 {
+  > h2 {
     font-size: 20px;
     font-weight: 700;
     line-height: 30px;
@@ -228,8 +228,8 @@ export const OrganizationJobsHeader = styled.div`
   }
 
   ${device.down.lg`
-    font-size: 18px;
-    line-height: 27px;
+     font-size: 18px;
+     line-height: 27px;
   `}
 `;
 
@@ -373,7 +373,7 @@ export const JobOverview = styled.div`
 `;
 
 export const JobTitle = styled.span`
-  a {
+  h3 {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
@@ -389,8 +389,8 @@ export const JobTitle = styled.span`
     inset: -1px;
 
     ${device.down.md`
-    font-size: 14px;
-    line-height: 21px;
+     font-size: 14px;
+     line-height: 21px;
     `}
   }
 
@@ -402,7 +402,9 @@ export const JobTitle = styled.span`
   }
 
   :hover {
-    color: ${props => (props.isUrgent ? '#079449' : 'var(--default)')};
+    h3 {
+      color: ${props => (props.isUrgent ? '#079449' : 'var(--default)')};
+    }
   }
 
   ${device.down.md`
