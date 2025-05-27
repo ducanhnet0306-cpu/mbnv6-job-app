@@ -177,8 +177,6 @@ export const RecruiterItem = (item = {}) => {
     setOpenTooltip(!openTooltip);
   };
 
-  const urlLinkOrganization = friendlyOrgUrl(item.name, item.id);
-
   return (
     <RecruiterItemWrapper>
       <RecruiterItemName>
@@ -198,7 +196,7 @@ export const RecruiterItem = (item = {}) => {
       <RecruiterItemFooter>
         <RecruiterItemJobs>
           <img src="/icons/16/job.svg" width={16} height={16} alt="" />
-          <Link href={urlLinkOrganization}>
+          <Link href={friendlyOrgUrl(item.name, item.id)}>
             <span>
               {item.jobs > 0
                 ? `${numberWithDots(item.jobs)} công việc`
