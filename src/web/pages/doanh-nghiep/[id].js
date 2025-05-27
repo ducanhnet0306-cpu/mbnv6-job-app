@@ -9,7 +9,8 @@ import {
   getCommonConfig,
   orgServices
 } from '@/services';
-import { getOrganizationId, seoOrganization } from '@/utils/organization';
+import { getIdFromUrl } from '@/utils/common';
+import { seoOrganization } from '@/utils/organization';
 import { useRouter } from 'next/router';
 
 const Organization = ({ categoryConfig, detail, jobs, jobConfig, seo }) => {
@@ -71,7 +72,8 @@ Organization.config = {
 };
 
 Organization.getInitialProps = async ({ query }) => {
-  const orgId = getOrganizationId(query.id);
+  const { org_id } = query;
+  const orgId = org_id ? org_id : getIdFromUrl(query.id);
 
   const commonConfig = await getCommonConfig();
   const getOrganizationDetail = getApiResp(orgServices.getOrganizationDetail, {
@@ -94,7 +96,7 @@ Organization.getInitialProps = async ({ query }) => {
 
   let seo = {};
   if (detail?.name) {
-    seo = seoOrganization(detail.name.trim());
+    seo = seoOrganization(detail.name.trim(), detail.id);
   }
 
   return {
