@@ -19,8 +19,8 @@ import { Button, ButtonVariant } from '../../form';
 import Table from '../../table';
 import queryString from 'query-string';
 import Image from 'next/image';
-import Link from 'next/link';
 import { LineHR } from '@/components/layout/type/common/header/header-top/header-search/search-detail/style';
+import { classifiedServices } from '@/services';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -2024,7 +2024,7 @@ export const BoxError = ({ message, item }) => {
     }
   }, [openErrorPopup]);
 
-  const handleClickButton = (item, type) => {
+  const handleClickButton = async (item, type) => {
     if (type === 'edit') {
       let newUrl = '';
       if (item.source_id == Constant.sourceId.mbn) {
@@ -2035,7 +2035,15 @@ export const BoxError = ({ message, item }) => {
 
       window.location.href = newUrl;
     } else {
-      router.push(Resources.pages.postingFlow);
+      const resp = await classifiedServices.postingCheckBlock();
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(
+          resp.error?.message ||
+            'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+        );
+      }
     }
   };
 
