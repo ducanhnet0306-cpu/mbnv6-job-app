@@ -42,7 +42,8 @@ const PerformanceAndAutoApply = ({
     const isHideAutoApplyInfo = sessionStorage.getItem(
       Constant.storageKey.hidden_auto_apply
     );
-    if (!isHideAutoApplyInfo && !jobseeker.apply_auto) {
+    
+    if (!isHideAutoApplyInfo && !jobseeker?.apply_auto) {
       setIsRecommendAutoApply(true);
     }
   }, [jobseeker]);
@@ -97,6 +98,7 @@ const PerformanceAndAutoApply = ({
           )}
           onOpenMail={onOpenMail}
           onViewOffPopup={onViewOffPopup}
+          sourceCode="vln-cv-detail"
         />
       </ActionWrapper>
 
@@ -114,6 +116,7 @@ const PerformanceAndAutoApply = ({
         )}
         onOpenMail={onOpenMail}
         onViewOffPopup={onViewOffPopup}
+        sourceCode="vln-cv-detail"
       />
     </PerformanceAndAutoApplyWrapper>
   );
