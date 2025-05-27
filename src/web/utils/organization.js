@@ -1,7 +1,18 @@
 import { formatDate } from './common';
 
+const toPascalCaseWithSpaces = str => {
+  return str
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+};
+
 export const seoOrganization = name => {
   const now = new Date();
+  name = toPascalCaseWithSpaces(name);
   const dayTime = formatDate(now, 'MM/yyyy');
   return {
     title: `Tuyển dụng việc làm tại ${name} mới nhất ${dayTime}`,
