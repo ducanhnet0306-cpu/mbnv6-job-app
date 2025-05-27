@@ -10,13 +10,15 @@ const toPascalCaseWithSpaces = str => {
     .join(' ');
 };
 
-export const seoOrganization = name => {
+export const seoOrganization = (name, id) => {
   const now = new Date();
   name = toPascalCaseWithSpaces(name);
   const dayTime = formatDate(now, 'MM/yyyy');
+
   return {
     title: `Tuyển dụng việc làm tại ${name} mới nhất ${dayTime}`,
-    description: `${name} tuyển dụng việc làm với nhiều vị trí hấp dẫn. Ứng tuyển việc làm ${name} ngay trên Vieclam.net nhanh chóng tại đây!`
+    description: `${name} tuyển dụng việc làm với nhiều vị trí hấp dẫn. Ứng tuyển việc làm ${name} ngay trên Vieclam.net nhanh chóng tại đây!`,
+    canonical: friendlyOrgUrl(name, id)
   };
 };
 
@@ -32,8 +34,3 @@ const friendlyStr = name => {
 
 export const friendlyOrgUrl = (str = '', id) =>
   '/doanh-nghiep/' + friendlyStr(str) + '-id' + id;
-
-export const getOrganizationId = url => {
-  const match = url.match(/-id(\d+)$/);
-  return match ? match[1] : null;
-};
