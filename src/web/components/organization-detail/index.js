@@ -29,7 +29,7 @@ import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { Button, ButtonVariant } from '../common/form';
 import { PartnerDescriptionCard, Breadcrumb } from '../common';
-import { BreadcrumbBusiness, CoverList, DATA } from './data';
+import { BreadcrumbBusiness, CoverList } from './data';
 
 const limit = 10;
 
