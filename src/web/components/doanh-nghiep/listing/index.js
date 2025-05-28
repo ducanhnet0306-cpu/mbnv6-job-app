@@ -15,6 +15,7 @@ import Pagination from '@/components/common/pagination';
 import { BusinessSubtitle } from '../style';
 import { useAppContext } from '@/context';
 import Link from 'next/link';
+import { friendlyOrgUrl } from '@/utils/organization';
 
 const DEFAULT_LOGO = '/icons/default-logo-org.svg';
 
@@ -68,11 +69,8 @@ const BusinessListing = ({
             <BusinessItemWrapper key={item.id}>
               <BusinessItemInfo>
                 <img src={item.logo || DEFAULT_LOGO} alt="logo" />
-
                 <BusinessInfo>
-                  <Link
-                    href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}
-                  >
+                  <Link href={friendlyOrgUrl(item.name, item.id)}>
                     <BusinessName>
                       <span className="name">
                         {item.is_partner && isMobile && (

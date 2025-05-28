@@ -17,7 +17,7 @@ import {
   SidebarDetailWrapper,
   TimeAndLocation
 } from './style';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { copyToClipboard, toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
@@ -44,6 +44,7 @@ import {
   NoteService,
   NoteServiceWrapper
 } from '@/components/post-detail/style';
+import { friendlyOrgUrl } from '@/utils/organization';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -258,6 +259,10 @@ export const SidebarDetail = ({
     onClose();
   };
 
+  const urlLinkOrganization = useMemo(() => {
+    return friendlyOrgUrl(detail?.organization?.name, detail?.organization?.id);
+  }, [detail]);
+
   if (loadingDetail) {
     return (
       <SidebarDetailWrapper>
@@ -289,13 +294,7 @@ export const SidebarDetail = ({
 
         {detail.organization?.name && (
           <span className="company-name">
-            <Link
-              href={Resources.pages.organization({
-                taxCode: detail.organization?.tax_code,
-                orgId: detail.organization?.id
-              })}
-              target="_blank"
-            >
+            <Link href={urlLinkOrganization} target="_blank">
               {detail.organization?.name?.toUpperCase()}
             </Link>
           </span>
