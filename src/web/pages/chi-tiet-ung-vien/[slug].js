@@ -9,26 +9,24 @@ import {
   jobseekerServices
 } from '@/services';
 import {
+  friendlyCandidateUrl,
   getJobValueSEOCandidateDetail,
   getLocationSeoCandidateDetail
 } from '@/utils/candidate';
 import { getIdFromUrl, toPascalCaseWithSpaces } from '@/utils/common';
 import { redirect } from 'next/dist/server/api-utils';
-import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const Candidate = props => {
   const { citiesConfig, jobConfig, detail, seo } = props;
-  const router = useRouter();
+
   const [detailData, setDetailData] = useState(detail || {});
   const {
     state: {
       user: { authorized }
     }
   } = useAppContext();
-
-  const id = router.query?.slug[0];
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -111,7 +109,7 @@ Candidate.getInitialProps = async ({ res, query }) => {
     }
   }
 
-  const { full_name, job_types, locations } = detail;
+  const { full_name, job_types, locations, user_id } = detail;
   let seo = {};
 
   if (Object.keys(jobConfig).length > 0) {
@@ -128,7 +126,7 @@ Candidate.getInitialProps = async ({ res, query }) => {
     const fullName = toPascalCaseWithSpaces(full_name);
     seo.title = `${fullName} ứng tuyển ${jobValues} tại ${locationName}`;
     seo.description = `Xem hồ sơ ứng viên ${fullName} ứng tuyển  ${jobValues} tại ${locationName}. Nhà tuyển dụng dễ dàng tìm kiếm và liên hệ ngay tại Vieclam.net.`;
-    seo.canonical = `/chi-tiet-ung-vien/${slug}`;
+    seo.canonical = friendlyCandidateUrl(full_name, user_id);
   }
 
   return {
