@@ -9,9 +9,11 @@ import {
   getCommonConfig,
   orgServices
 } from '@/services';
+import { getIdFromUrl } from '@/utils/common';
+import { seoOrganization } from '@/utils/organization';
 import { useRouter } from 'next/router';
 
-const Organization = ({ categoryConfig, detail, jobs, jobConfig }) => {
+const Organization = ({ categoryConfig, detail, jobs, jobConfig, seo }) => {
   const router = useRouter();
 
   //-----------------------Functions--------------------
@@ -25,7 +27,7 @@ const Organization = ({ categoryConfig, detail, jobs, jobConfig }) => {
 
   return (
     <>
-      <Meta title="Thông tin công ty" />
+      <Meta {...seo} onlyTitle={true} />
       <AccountNavigator
         title="Thông tin công ty"
         btnLeft
@@ -70,13 +72,17 @@ Organization.config = {
 };
 
 Organization.getInitialProps = async ({ query }) => {
+  const { org_id } = query;
+  const orgId = org_id ? org_id : getIdFromUrl(query.id);
+
   const commonConfig = await getCommonConfig();
   const getOrganizationDetail = getApiResp(orgServices.getOrganizationDetail, {
-    tax_code: query.tax_code
+    org_id: orgId
   });
+
   const getClassifiedsRecruiting = getApiResp(
     classifiedServices.getClassifiedsRecruiting,
-    { org_id: query.org_id, limit: 10, offset: 0 }
+    { org_id: orgId, limit: 10, offset: 0 }
   );
   const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
 
@@ -88,13 +94,19 @@ Organization.getInitialProps = async ({ query }) => {
 
   const menuConfig = commonConfig.config;
 
+  let seo = {};
+  if (detail?.name) {
+    seo = seoOrganization(detail.name.trim(), detail.id);
+  }
+
   return {
     menuConfig,
     categoryConfig: commonConfig.categories,
     footer: commonConfig.footer,
     detail,
     jobs: jobs || {},
-    jobConfig
+    jobConfig,
+    seo
   };
 };
 

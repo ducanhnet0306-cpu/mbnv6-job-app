@@ -767,3 +767,8 @@ export const convertArrayOneElementToNumber = (
     return result;
   }, {});
 };
+
+export const getIdFromUrl = url => {
+  const match = url.match(/-id(\d+)$/);
+  return match ? match[1] : null;
+};
