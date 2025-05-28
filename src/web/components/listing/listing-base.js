@@ -357,7 +357,7 @@ const ListingBase = props => {
 
         <SplitLine heightMobile={12} heightDesktop={22} />
 
-        <SEO data={seoData} />
+        {router.query?.page < 2 && <SEO data={seoData} />}
 
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>
