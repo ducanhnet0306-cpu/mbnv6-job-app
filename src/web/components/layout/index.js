@@ -156,8 +156,12 @@ const Layout = props => {
 
   const getUnreadInboxesAuthorized = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
+
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total_unreads);
+
+      actionUpdateInbox(resp.data);
+      dispatchSetInboxes(resp.data);
     }
   };
 
@@ -175,7 +179,22 @@ const Layout = props => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total);
+      const hasNew = resp?.data?.has_new || false;
+      dispatch({
+        type: userAction.SET_HAS_NEW_INBOX,
+        payload: { hasNewInbox: hasNew }
+      });
+      dispatchSetInboxes(resp.data);
     }
+  };
+
+  const actionUpdateInbox = items => {
+    const { candidate, common } = items;
+    const hasNew = common?.has_new || candidate?.has_new || false;
+    dispatch({
+      type: userAction.SET_HAS_NEW_INBOX,
+      payload: { hasNewInbox: hasNew }
+    });
   };
 
   const connectChatSocket = self => {
@@ -195,6 +214,10 @@ const Layout = props => {
     } else {
       dispatch({ type: userAction.GET_JOBSEEKER_ERROR, payload: {} });
     }
+  };
+
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
   const renderLayout = () => {

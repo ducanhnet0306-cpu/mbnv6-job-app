@@ -15,10 +15,16 @@ import { WrapperNotFound } from '../style';
 import { ManageListingNotFound } from '../list/style';
 import { Button, ButtonVariant } from '../../form';
 import { FavoriteWrapper } from '../../favorite-icon/style';
-import { Fragment, useMemo, useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const status = [
+  {
+    id: 0,
+    code: 'new',
+    name: 'Mới',
+    bgr: '#bf1d28'
+  },
   {
     id: 1,
     code: 'new',
@@ -46,13 +52,13 @@ const status = [
 ];
 
 let statusArray = [...status];
-statusArray.shift();
+statusArray.splice(0, 2);
 
 export const FlexRow = styled.div`
   display: flex;
 `;
 
-export const FlexColumn = styled.div`
+const FlexColumn = styled.div`
   display: flex;
   flex-direction: column;
 `;
@@ -288,7 +294,7 @@ const CandidatesListWrapper = styled.div`
   `}
 `;
 
-export const CandidatesInfoWrapper = styled.div`
+const CandidatesInfoWrapper = styled.div`
   display: flex;
   gap: 8px;
   width: 320px;
@@ -299,7 +305,7 @@ export const CandidatesInfoWrapper = styled.div`
   `}
 `;
 
-export const ImageWrapper = styled.div`
+const ImageWrapper = styled.div`
   width: 80px;
   height: 80px;
   position: relative;
@@ -327,7 +333,7 @@ export const ImageWrapper = styled.div`
     `}
 `;
 
-export const AvatarBackground = styled.div`
+const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
   width: 100%;
   height: 100%;
@@ -350,7 +356,7 @@ export const AvatarBackground = styled.div`
     `}
 `;
 
-export const CandidateInfo = styled.div`
+const CandidateInfo = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -451,7 +457,6 @@ const StatusCandidates = styled.div`
   max-width: 148px;
   border-radius: 8px;
   height: fit-content;
-  /* z-index: 2; */
 
   ${device.down.lg`
     width: 100%;
@@ -548,7 +553,7 @@ const LocationItem = styled.div`
   }
 `;
 
-export const DateItem = styled.div`
+const DateItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
@@ -576,7 +581,7 @@ export const Loading = styled.div`
   transform: translate(-50%, -50%);
 `;
 
-export const ViewJob = styled.div`
+const ViewJob = styled.div`
   display: flex;
   gap: 32px;
 
@@ -627,7 +632,7 @@ const ContentLevel = styled.div`
   font-size: 14px;
 `;
 
-export const InfoTop = styled.div`
+const InfoTop = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-between;

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { SortContent, SortItem, SortListContent, WrapperSort } from './styled';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 

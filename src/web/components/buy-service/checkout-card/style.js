@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 export const PurchasePaymentWrapper = styled.div`
   position: fixed;

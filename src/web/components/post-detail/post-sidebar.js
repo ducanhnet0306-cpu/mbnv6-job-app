@@ -1,13 +1,11 @@
 import {
   BadgeLoyal,
   JobCompanyWrapper,
-  MobileWarningWrapper,
   NameWrapper,
   PostSidebarWrapper
 } from './style';
 import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
-import PostDetailWarning from '../post-detail-warning';
 import OrganizationInfo from '../common/organization-info';
 import { PartnerDescriptionCard } from '../common';
 
@@ -71,13 +69,6 @@ const PostSidebar = ({
           )}
         </>
       )}
-
-      {/* {detail.seo_meta?.footer && (
-          <MobileWarningWrapper className="mobile-only">
-            <PostDetailWarning data={detail.seo_meta.footer} />
-          </MobileWarningWrapper>
-        )} */}
-
       {similars?.length > 0 && (
         <SimilarPost items={similars} categoryConfig={categoryConfig} />
       )}

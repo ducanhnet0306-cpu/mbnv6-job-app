@@ -90,18 +90,6 @@ export const IconViewAll = styled.img`
   height: 24px;
 `;
 
-export const LatestJobSubTitle = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  color: #000;
-
-  ${device.down.md`
-    font-size: 14px;
-    line-height: 21px;
-  `}
-`;
-
 export const LatestJobList = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(328px, 1fr));

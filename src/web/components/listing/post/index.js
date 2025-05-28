@@ -2,30 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
-  ViewMoreWrapper,
   JobListingContainer,
   JobListing,
   SilimarList,
   ImpressionTrackingWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
-import {
-  bodyOverflow,
-  isShowTooltipApply,
-  numberWithDots,
-  scrollToTopSmoothly
-} from '@/utils/common';
-import { ViewMoreButton } from '@/components/common/form';
+import { bodyOverflow, isShowTooltipApply } from '@/utils/common';
 import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
-import {
-  allowShowContact,
-  classifiedServices,
-  getApiResp,
-  jobServices
-} from '@/services';
+import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
@@ -497,6 +485,7 @@ const ListingPosting = ({
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}
+          sourceCode="vln-listing"
         />
       )}
 

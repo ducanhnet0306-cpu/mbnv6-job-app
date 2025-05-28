@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import { useForm } from 'react-hook-form';
@@ -129,7 +129,7 @@ const TextAreaWrapper = styled(StyledInput)`
   }
 `;
 
-const TurnOffPopup = ({ onClose, jobseeker }) => {
+const TurnOffPopup = ({ onClose, jobseeker, sourceCode = '' }) => {
   const {
     state: {
       common: { isMobile }
@@ -177,7 +177,8 @@ const TurnOffPopup = ({ onClose, jobseeker }) => {
     const res = await jobseekerServices.autoApply({
       apply_auto: false,
       email: jobseeker?.email,
-      off_reason: newStringReason
+      off_reason: newStringReason,
+      source_code: sourceCode
     });
 
     if (res.success) {

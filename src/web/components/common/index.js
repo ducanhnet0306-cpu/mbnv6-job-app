@@ -9,7 +9,6 @@ export * from './favorite-icon';
 export * from './tooltip';
 export * from './listing-cover';
 export * from './loader';
-export * from './mobile-header';
 export * from './popup';
 export * from './drawer';
 export * from './partner-business';

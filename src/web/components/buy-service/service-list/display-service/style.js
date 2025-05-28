@@ -75,20 +75,6 @@ export const OptionsWrapper = styled.div`
   align-items: center;
 `;
 
-export const UnitPriceWrapper = styled.div`
-  display: flex;
-  gap: 4px;
-  > span {
-    font-size: 14px;
-    line-height: 21px;
-
-    ${device.down.md`
-      font-size: 12px;
-      line-height: 18px;
-    `}
-  }
-`;
-
 export const UnitPrice = styled.div`
   color: #084ab9;
   font-size: 15px;

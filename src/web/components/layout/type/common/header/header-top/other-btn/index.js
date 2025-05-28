@@ -1,9 +1,9 @@
 import { useAppContext } from '@/context';
-import React from 'react';
 import { NotiNum, OtherBtnWrapper } from './style';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
+import { useEffect, useState } from 'react';
 
 const maxBadge = 99;
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
@@ -11,12 +11,18 @@ const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const OtherBtn = ({ config }) => {
   const {
     state: {
-      user: { unreadInbox, authorized },
+      user: { unreadInbox, authorized, hasNewInbox },
       chat: { notification }
     }
   } = useAppContext();
 
   const router = useRouter();
+
+  const [hasNewNotify, setHasNewNotify] = useState(false);
+
+  useEffect(() => {
+    setHasNewNotify(hasNewInbox);
+  }, [hasNewInbox, unreadInbox]);
 
   const chatHandler = () => {
     if (allowChat) {
@@ -41,7 +47,7 @@ const OtherBtn = ({ config }) => {
   return (
     <>
       <OtherBtnWrapper config={config} onClick={redirectNotifyPage}>
-        {unreadInbox > 0 && (
+        {hasNewNotify && unreadInbox > 0 && (
           <NotiNum>{unreadInbox > maxBadge ? maxBadge : unreadInbox}</NotiNum>
         )}
         <Image width={16} height={16} alt="Menu" src="/icons/bell.svg" />

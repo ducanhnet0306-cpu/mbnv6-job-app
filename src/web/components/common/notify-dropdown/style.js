@@ -112,7 +112,7 @@ const TabIds = Constant.notify.tabId;
 export const Notification = ({ showMenu, setShowMenu }) => {
   const {
     state: {
-      user: { authorized }
+      user: { authorized, inboxes }
     },
     dispatch
   } = useAppContext();
@@ -130,13 +130,14 @@ export const Notification = ({ showMenu, setShowMenu }) => {
   useEffect(() => {
     if (showMenu) {
       if (authorized) {
-        getPrivateInboxes();
+        setCommonInbox(inboxes?.common || defaultInbox);
+        setCandidateInbox(inboxes?.candidate || defaultInbox);
         getHiddenModalStorage();
       } else {
-        getPublicInboxes();
+        setCommonInbox(inboxes);
       }
     }
-  }, [authorized, showMenu]);
+  }, [authorized, showMenu, router]);
 
   /** Functions */
   const dispatchUnreadInbox = unread => {
@@ -147,17 +148,11 @@ export const Notification = ({ showMenu, setShowMenu }) => {
     const resp = await inboxServices.getLatestPrivateInboxes();
     if (resp.success && resp.data) {
       const { common, candidate } = resp.data;
+
       setCommonInbox(common || defaultInbox);
       setCandidateInbox(candidate || defaultInbox);
       dispatchUnreadInbox(resp.data.total_unreads);
-    }
-  };
-
-  const getPublicInboxes = async () => {
-    const resp = await inboxServices.getLatestPublicInboxes();
-    if (resp.success) {
-      setCommonInbox(resp.data);
-      dispatchUnreadInbox(resp.data.total);
+      dispatchSetInboxes(resp.data);
     }
   };
 
@@ -182,6 +177,9 @@ export const Notification = ({ showMenu, setShowMenu }) => {
     setShowMenu(false);
   };
 
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
+  };
   return (
     <>
       <NotifyContainer>
@@ -192,6 +190,7 @@ export const Notification = ({ showMenu, setShowMenu }) => {
             id={TabIds.common}
             onSelect={onSelectTab}
             unread={commonInbox.total}
+            has_new={commonInbox?.has_new || false}
           />
           <TabItem
             title="Ứng viên"
@@ -199,6 +198,7 @@ export const Notification = ({ showMenu, setShowMenu }) => {
             id={TabIds.candidate}
             onSelect={onSelectTab}
             unread={candidateInbox.total}
+            has_new={candidateInbox?.has_new || false}
           />
         </TabWrapper>
 

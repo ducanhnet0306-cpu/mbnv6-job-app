@@ -1,8 +1,7 @@
 import { useAppContext } from '@/context';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActionWrapper,
-  AutoApplyWrapper,
   PerformanceAndAutoApplyWrapper,
   SubInfo,
   SubInfoWrapper
@@ -98,6 +97,7 @@ const PerformanceAndAutoApply = ({
           )}
           onOpenMail={onOpenMail}
           onViewOffPopup={onViewOffPopup}
+          sourceCode="vln-cv-detail"
         />
       </ActionWrapper>
 
@@ -115,6 +115,7 @@ const PerformanceAndAutoApply = ({
         )}
         onOpenMail={onOpenMail}
         onViewOffPopup={onViewOffPopup}
+        sourceCode="vln-cv-detail"
       />
     </PerformanceAndAutoApplyWrapper>
   );

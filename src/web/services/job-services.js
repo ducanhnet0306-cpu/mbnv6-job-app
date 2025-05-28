@@ -2,8 +2,6 @@ import queryString from 'query-string';
 import { method, privateApi } from './api';
 
 export const jobServices = {
-  checkApplied: p =>
-    privateApi(`/job/v1/candidates/check-apply?${queryString.stringify(p)}`),
   checkRead: p =>
     privateApi(
       `/job/v1/candidates/check-recruiter-read?${queryString.stringify(p)}`

@@ -29,8 +29,6 @@ import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
   copyToClipboard,
-  dateServiceEndExpired,
-  formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';

@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
-import { Resources } from 'resources';
 
 export const KeywordTopWrapper = styled.div`
   padding: 30px 0px 20px 0px;

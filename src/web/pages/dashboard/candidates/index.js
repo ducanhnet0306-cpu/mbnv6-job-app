@@ -7,7 +7,7 @@ import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const PAGE_LIMIT = 10;

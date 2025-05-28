@@ -12,7 +12,6 @@ import {
   getCommonConfig
 } from '@/services';
 import SlickStyle from '@/styles/slick';
-import React from 'react';
 
 const breadcrumb = [
   { url: '/', name: 'Trang chủ' },

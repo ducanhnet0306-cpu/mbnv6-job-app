@@ -1,5 +1,5 @@
 import { FilterLeft, FilterWrapper } from '@/components/listing/filter/style';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CandidatesFilterContainer,
   FilterMainCandidate,

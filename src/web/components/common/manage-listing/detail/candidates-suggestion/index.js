@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import  { Fragment, useEffect, useState } from 'react';
 import {
   CandidatesSuggestionItem,
   CandidatesTabsWrapper,
@@ -14,7 +14,6 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
 import SuggestionCandidateInfo from './popup';
-import ModalDetail from '@/components/candidates-listing/modal-detail';
 import { recruiterServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 

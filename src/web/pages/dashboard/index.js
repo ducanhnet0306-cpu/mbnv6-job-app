@@ -1,7 +1,6 @@
 import { Container } from '@/components/common';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
-import React from 'react';
 
 const Dashboard = () => {
   return <Container>Dashboard</Container>;

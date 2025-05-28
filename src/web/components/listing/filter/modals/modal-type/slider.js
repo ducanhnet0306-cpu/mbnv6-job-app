@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import  { Fragment, useEffect, useState } from 'react';
 import { ModalFooter } from '../style';
 import styled from 'styled-components';
 import { Constant } from '@/resources';

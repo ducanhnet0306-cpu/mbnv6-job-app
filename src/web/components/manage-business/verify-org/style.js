@@ -100,16 +100,6 @@ export const BadgeWrapper = styled.div`
   }
 `;
 
-export const ImageWrapper = styled.div`
-  position: relative;
-  width: 20px;
-  height: 20px;
-
-  img {
-    cursor: pointer;
-  }
-`;
-
 export const Badge = styled.div`
   color: #ffffff;
   background-color: ${props => (props.isVerify ? '#00AB56' : '#B1B3B5')};
@@ -423,3 +413,49 @@ export const SuggestionBox = ({ title, content }) => {
     </SuggestionBoxWrapper>
   );
 };
+
+export const BadgeStatus = styled.div`
+  background-color: ${props => props.bgColor};
+  border-radius: 16px;
+  padding: 4px 8px;
+  width: fit-content;
+  font-size: 12px;
+  line-height: 18px;
+`;
+
+export const Input = styled.input`
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  outline: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+
+  &::placeholder {
+    color: #b1b3b5;
+    font-size: inherit;
+  }
+
+  &:disabled {
+    color: #212325;
+    background-color: #ecedef;
+    cursor: not-allowed;
+    border: 1px solid #dadcdf;
+  }
+  &:read-only {
+    background-color: var(--cement-lightest);
+    cursor: not-allowed;
+  }
+  &:focus {
+    border: 1px solid var(--rug-light);
+  }
+  border: 1px solid #dddde3;
+  &[aria-invalid='true'],
+  &[aria-valid='false'] {
+    border: 1px solid var(--state-negative);
+  }
+  ${device.down.lg`
+    font-size: 14px;
+  `}
+`;

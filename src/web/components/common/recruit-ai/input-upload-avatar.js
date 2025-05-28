@@ -1,5 +1,5 @@
 import { Constant } from '@/resources';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import {

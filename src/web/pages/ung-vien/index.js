@@ -10,7 +10,6 @@ import {
   seoServices
 } from '@/services';
 import { getSeoParamForCandidate } from '@/utils/common';
-import React from 'react';
 
 const PageListing = props => {
   return <CandidatesListing {...props} setCache={PageListing.setCache} />;

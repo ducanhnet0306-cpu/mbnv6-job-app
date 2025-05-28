@@ -1,4 +1,3 @@
-import React from 'react';
 import { SelectPopupWrapper } from '../select-popup';
 import { numberOnly } from '@/utils/common';
 

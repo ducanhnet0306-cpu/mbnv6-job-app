@@ -1,14 +1,8 @@
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
-import React, { useEffect, useState } from 'react';
+import  { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import ViewBoxClassified from '../viewbox';
-import { convertObjectToParam } from '@/utils/common';
-import { filterServices } from '@/services';
-import { useRouter } from 'next/router';
-import { toast } from 'react-toastify';
-import { Resources } from '@/resources';
-import queryString from 'query-string';
 
 const PositionClassifiedTitle = styled.div`
   display: flex;
@@ -164,7 +158,6 @@ const PositionClassified = ({
       common: { isMobile }
     }
   } = useAppContext();
-  const router = useRouter();
 
   const [isColor, setColor] = useState('');
   const [isLoading, setIsLoading] = useState(true);

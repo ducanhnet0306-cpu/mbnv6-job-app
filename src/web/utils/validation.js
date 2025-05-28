@@ -163,30 +163,3 @@ export const validationsFullName = () => ({
     /^[a-zA-Z\s\u00C0-\u1EF9]+$/.test(value) ||
     'Không được nhập số hoặc ký tự đặc biệt vào họ tên'
 });
-
-export const validationsPostingsBlock = (item, value) => {
-  if (item.is_min_length && value.length < item.min_length) {
-    return false;
-  }
-
-  if (item.is_max_length && value.length > item.max_length) {
-    return false;
-  }
-
-  if (item.is_max_value && value > item.max_value) {
-    return false;
-  }
-
-  if (item.is_min_value && value < item.min_value) {
-    return false;
-  }
-  return true;
-};
-
-export const validationsBusiness = {
-  required: 'Vui lòng nhập tên doanh nghiệp',
-  maxLength: {
-    value: 100,
-    message: 'Tên doanh nghiệp phải ít hơn 100 ký tự.'
-  }
-};

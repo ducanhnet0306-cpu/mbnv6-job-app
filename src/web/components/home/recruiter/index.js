@@ -10,7 +10,6 @@ import {
 import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
 import { useAppContext } from '@/context';
-import { useRouter } from 'next/router';
 
 // limit này dùng để hiển thị trong slider
 const limitMobile = 3;
@@ -26,7 +25,6 @@ const Recruiter = ({ title, items = [], total = 0 }) => {
     }
   } = useAppContext();
   const sliderRef = useRef(null);
-  const router = useRouter();
 
   const currentLimit = isMobile ? limitMobile : limitPC;
 

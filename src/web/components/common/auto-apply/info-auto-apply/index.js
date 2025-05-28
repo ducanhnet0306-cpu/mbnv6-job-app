@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
@@ -113,7 +113,7 @@ const EmailWrapper = styled.div`
   margin-top: 12px;
 `;
 
-const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
+const InfoAutoApplyPopup = ({ onClose, jobseeker = {}, sourceCode = '' }) => {
   const {
     state: {
       common: { isMobile }
@@ -158,7 +158,8 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
     const resp = await jobseekerServices.autoApply({
       apply_auto: autoApply,
       email: email,
-      off_reason: offReason
+      off_reason: offReason,
+      source_code: sourceCode
     });
 
     if (resp.success) {
@@ -217,8 +218,8 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {} }) => {
                 height={20}
               />
               <span>
-                Tính năng sẽ tự động tắt sau 7 ngày. Vui lòng bật lại nết vẫn
-                còn như cầu tìm việc.
+                Tính năng sẽ tự động tắt sau 7 ngày. Vui lòng bật lại nếu vẫn
+                còn nhu cầu tìm việc.
               </span>
             </ContentItem>
           </Content>

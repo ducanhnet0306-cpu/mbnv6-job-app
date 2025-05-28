@@ -6,21 +6,6 @@ export const PromoWrapper = styled.div`
   width: 100%;
 `;
 
-export const PromoHeaderLogoWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-
-  img {
-    width: 100%;
-    height: 100%;
-  }
-
-  .title {
-    font-size: 10px;
-    line-height: 15px;
-  }
-`;
-
 export const PromoContainer = styled.div`
   width: 100%;
   margin: 0 auto;

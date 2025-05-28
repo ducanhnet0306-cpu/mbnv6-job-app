@@ -1,6 +1,5 @@
-import React from 'react';
 import { FilterTabsMobile, ManageListingFilterContainerMobile } from './style';
-import { FilterInputs, FilterTabs } from '../desktop/style';
+import { FilterInputs } from '../desktop/style';
 import SelectPopup from '../select-popup';
 import InputFilter from '../input-filter';
 import Slider from 'react-slick';

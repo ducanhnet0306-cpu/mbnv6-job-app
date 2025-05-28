@@ -1,11 +1,5 @@
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
-export const BlockTitle = styled.div`
-  display: flex;
-  align-items: center;
-  font-size: 28px;
-  font-weight: 700px;
-`;
 
 export const BlockWrapper = styled.div`
   margin: 0 auto;

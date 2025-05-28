@@ -1,4 +1,3 @@
-import React from 'react';
 import { FormContainer, FormTitle, InputContent, WrapperButton } from './style';
 import { Button, ButtonVariant } from '../form';
 import { Constant, Resources } from '@/resources';

@@ -1,17 +1,6 @@
 import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
-export const WrapperContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 16px 24px;
-  background-color: var(--state-white);
-  border-radius: 4px;
-  ${device.down.lg`
-    height: 100%;  
-  `}
-`;
-
 export const WrapperContentMain = styled.div`
   display: flex;
   flex-direction: column;

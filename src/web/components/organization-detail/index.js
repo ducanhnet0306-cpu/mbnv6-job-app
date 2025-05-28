@@ -1,7 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  BackWrapper,
-  BoxPartner,
   ContainerPage,
   EmptyBox,
   General,
@@ -32,7 +30,6 @@ import { classifiedServices } from '@/services';
 import { Button, ButtonVariant } from '../common/form';
 import { PartnerDescriptionCard, Breadcrumb } from '../common';
 import { BreadcrumbBusiness, CoverList } from './data';
-import Image from 'next/image';
 
 const limit = 10;
 
@@ -147,14 +144,12 @@ const OrganizationDetail = ({
       </WrapperBreadcrumb>
       <OrganizationDetailWrapper>
         <OrganizationDetailCover>
-          <Image
+          <img
             src={coverBusiness}
             width={1136}
             height={315}
             className="bg"
             alt="background-organization"
-            priority
-            quality={100}
           />
         </OrganizationDetailCover>
 

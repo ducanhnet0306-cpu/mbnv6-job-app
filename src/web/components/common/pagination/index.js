@@ -1,5 +1,5 @@
 import { useAppContext } from '@/context';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ButtonIndex,
   ButtonNext,

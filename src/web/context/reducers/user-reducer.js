@@ -18,7 +18,9 @@ export const userInitialState = {
   account: null,
   unreadInbox: 0,
   loyalty: null,
-  loadingAuthorized: true
+  loadingAuthorized: true,
+  hasNewInbox: false,
+  inboxes: null
 };
 
 function userReducer(state = userInitialState, action) {
@@ -135,6 +137,11 @@ function userReducer(state = userInitialState, action) {
     case userAction.SET_LOADED_AUTHORIZED: {
       return { ...state, loadingAuthorized: false };
     }
+    case userAction.SET_HAS_NEW_INBOX:
+      return { ...state, hasNewInbox: payload.hasNewInbox };
+
+    case userAction.SET_INBOXES:
+      return { ...state, inboxes: payload };
 
     default:
       return state;
