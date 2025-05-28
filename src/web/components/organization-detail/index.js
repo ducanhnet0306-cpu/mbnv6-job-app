@@ -195,7 +195,7 @@ const OrganizationDetail = ({
 
               <OrganizationJobs>
                 <OrganizationJobsHeader>
-                  <h3>Việc làm đang tuyển</h3>
+                  <h2>Việc làm đang tuyển</h2>
                 </OrganizationJobsHeader>
                 <OrganizationJobsList>
                   {listData.length > 0 ? (
@@ -247,7 +247,7 @@ const OrganizationDetail = ({
                     <br />
                     <span className="value">
                       {data.site_url ? (
-                        <Link href={newSiteUrl} target="_blank">
+                        <Link href={newSiteUrl} target="_blank" rel="nofollow">
                           {data.site_url}
                         </Link>
                       ) : (
