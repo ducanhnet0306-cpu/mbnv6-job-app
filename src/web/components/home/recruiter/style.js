@@ -1,5 +1,6 @@
 import { device } from '@/styles/break-points';
 import { numberWithDots } from '@/utils/common';
+import { friendlyOrgUrl } from '@/utils/organization';
 import Link from 'next/link';
 import { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
@@ -175,6 +176,7 @@ export const RecruiterItem = (item = {}) => {
   const onActionTooltip = () => {
     setOpenTooltip(!openTooltip);
   };
+
   return (
     <RecruiterItemWrapper>
       <RecruiterItemName>
@@ -194,7 +196,7 @@ export const RecruiterItem = (item = {}) => {
       <RecruiterItemFooter>
         <RecruiterItemJobs>
           <img src="/icons/16/job.svg" width={16} height={16} alt="" />
-          <Link href={`/doanh-nghiep/${item.tax_code}?org_id=${item.id}`}>
+          <Link href={friendlyOrgUrl(item.name, item.id)}>
             <span>
               {item.jobs > 0
                 ? `${numberWithDots(item.jobs)} công việc`

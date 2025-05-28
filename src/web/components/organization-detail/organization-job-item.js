@@ -92,7 +92,9 @@ const OrganizationJobItem = ({
           <CardInfo>
             <JobTitleWrapper>
               <JobTitle isUrgent={isUrgent}>
-                <Link href={item.url}>{item.title}</Link>
+                <Link href={item.url}>
+                  <h3 className="title">{item.title}</h3>
+                </Link>
               </JobTitle>
               <CompanyInfo isPartner={item?.is_partner}>
                 {item?.is_partner && <PartnerBadge isSmallSize={true} />}
