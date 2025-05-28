@@ -19,6 +19,7 @@ import { useAppContext } from '@/context';
 import { getCandidateGA } from '@/utils/ga';
 import { AccountNavigator } from '../account/style';
 import ResumeForm from '../common/resume-form';
+import { friendlyCandidateUrl } from '@/utils/candidate';
 
 const CandidateDetail = ({
   citiesConfig,
@@ -136,8 +137,9 @@ const CandidateDetail = ({
               { url: '/', name: 'Trang chủ' },
               { url: Resources.pages.candidates, name: 'Ứng viên' },
               {
-                url: `${Resources.pages.candidatesDetail(
-                  `${router.query.id}`
+                url: `${friendlyCandidateUrl(
+                  detail.full_name,
+                  detail.user_id
                 )}`,
                 name: 'Chi tiết hồ sơ'
               }

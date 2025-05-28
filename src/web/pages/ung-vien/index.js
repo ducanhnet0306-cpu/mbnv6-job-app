@@ -9,6 +9,7 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
+import { newObjectsFormQueryToParams } from '@/utils/candidate';
 import { getSeoParamForCandidate } from '@/utils/common';
 
 const PageListing = props => {
@@ -57,6 +58,10 @@ PageListing.getCache = key => {
 PageListing.getInitialProps = async ({ res, query, asPath }) => {
   const { page, sort_types, ...queryParams } = query;
 
+  const queryParamsRenew = queryParams
+    ? newObjectsFormQueryToParams(queryParams)
+    : '';
+
   const path = Resources.pages.candidates;
 
   let commonData = {};
@@ -93,7 +98,7 @@ PageListing.getInitialProps = async ({ res, query, asPath }) => {
 
     const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
       path,
-      ...queryParams
+      ...queryParamsRenew
     });
 
     // seo listing

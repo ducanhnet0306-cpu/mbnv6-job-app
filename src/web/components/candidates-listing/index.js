@@ -34,6 +34,10 @@ import { Breadcrumb, SplitLine } from '../common';
 import SEO from '../common/seo';
 import ListingPagination from '../listing/pagination';
 import { defaultValueCandidate } from './data';
+import {
+  friendlyCandidateUrl,
+  updateQueryStringCandidate
+} from '@/utils/candidate';
 
 const defaultQuantity = 5;
 
@@ -251,7 +255,7 @@ const CandidatesListing = props => {
     const userId = item?.user_id;
     // link page detail
     if (isMobile && userId) {
-      const pathname = Resources.pages.candidatesDetail(userId);
+      const pathname = friendlyCandidateUrl(item.full_name, item.user_id);
 
       router.push({ pathname }, null, { shallow: true });
 
@@ -291,10 +295,8 @@ const CandidatesListing = props => {
     const sortValue = { sort_types: sortTypes };
 
     if (filterValuesData?.sub_url) {
-      return (
-        `${url}${filterValuesData?.sub_url}` +
-        `&${queryString.stringify(sortValue)}`
-      );
+      const reNewQuery = updateQueryStringCandidate(filterValuesData.sub_url);
+      return `${url}${reNewQuery}` + `&${queryString.stringify(sortValue)}`;
     } else {
       return url + `?${queryString.stringify(sortValue)}`;
     }
@@ -305,8 +307,9 @@ const CandidatesListing = props => {
     let url = `${filterValuesData.url}`;
 
     if (filterValuesData?.sub_url) {
+      const reNewQuery = updateQueryStringCandidate(filterValuesData.sub_url);
       return (
-        `${url}${filterValuesData?.sub_url}` +
+        `${url}${reNewQuery}` +
         `&${queryString.stringify(sortValue)}` +
         `&page=${page}`
       );
@@ -316,12 +319,12 @@ const CandidatesListing = props => {
   };
 
   const linkToPageDetail = item => {
-    window.open(Resources.pages.candidatesDetail(item.user_id));
+    window.open(friendlyCandidateUrl(item.full_name, item.user_id));
   };
 
   return (
     <>
-      <Meta {...seoData} />
+      <Meta {...seoData} onlyTitle={true} />
 
       <SlickStyle />
 

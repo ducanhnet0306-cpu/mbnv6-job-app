@@ -9,6 +9,7 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
+import { newObjectsFormQueryToParams } from '@/utils/candidate';
 import { getSeoParamForCandidate } from '@/utils/common';
 
 const CandidateSlugPage = props => {
@@ -68,14 +69,18 @@ CandidateSlugPage.onFilterChanged = async (props, filterResult) => {
 CandidateSlugPage.getInitialProps = async ({ res, query, asPath }) => {
   const { slug, page, sort_types, ...queryParams } = query;
 
+  const queryParamsRenew = queryParams
+    ? newObjectsFormQueryToParams(queryParams)
+    : '';
+
   const pathCurrent = slug.join('/');
   const path = `${Resources.pages.candidates}/${pathCurrent}`;
 
   let commonData = {};
   let filterValues = {};
-  let isServer = !!res;
+  const isServer = !!res;
 
-  if (!res) {
+  if (!isServer) {
     if (
       Object.prototype.hasOwnProperty.call(CandidateSlugPage.caches, asPath)
     ) {
@@ -107,7 +112,7 @@ CandidateSlugPage.getInitialProps = async ({ res, query, asPath }) => {
     }
   }
 
-  if (!!res || Object.keys(commonData).length === 0) {
+  if (isServer || Object.keys(commonData).length === 0) {
     const commonConfigTask = getCommonConfig();
     const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
     const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
@@ -127,7 +132,7 @@ CandidateSlugPage.getInitialProps = async ({ res, query, asPath }) => {
     };
     const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
       path,
-      ...queryParams
+      ...queryParamsRenew
     });
 
     // seo listing

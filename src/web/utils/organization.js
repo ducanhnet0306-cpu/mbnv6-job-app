@@ -1,14 +1,4 @@
-import { formatDate } from './common';
-
-const toPascalCaseWithSpaces = str => {
-  return str
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim()
-    .split(' ')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-};
+import { formatDate, friendlyStr, toPascalCaseWithSpaces } from './common';
 
 export const seoOrganization = (name, id) => {
   const now = new Date();
@@ -16,20 +6,10 @@ export const seoOrganization = (name, id) => {
   const dayTime = formatDate(now, 'MM/yyyy');
 
   return {
-    title: `Tuyển dụng việc làm tại ${name} mới nhất ${dayTime}`,
+    title: `Tuyển dụng việc làm tại ${name} mới nhất T${dayTime}`,
     description: `${name} tuyển dụng việc làm với nhiều vị trí hấp dẫn. Ứng tuyển việc làm ${name} ngay trên Vieclam.net nhanh chóng tại đây!`,
-    canonical: friendlyOrgUrl(name, id)
+    canonical: friendlyStr(name, id)
   };
-};
-
-const friendlyStr = name => {
-  let slug = name.toLowerCase();
-  slug = slug.replace(/\([^)]*\)/g, '');
-  slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  slug = slug.replace(/[^a-z0-9\s-]/g, '');
-  slug = slug.trim().replace(/\s+/g, '-');
-  slug = slug.replace(/-+/g, '-');
-  return slug;
 };
 
 export const friendlyOrgUrl = (str = '', id) =>
