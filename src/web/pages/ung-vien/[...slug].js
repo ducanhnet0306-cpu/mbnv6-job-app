@@ -1,5 +1,4 @@
 import CandidatesListing from '@/components/candidates-listing';
-import { defaultValueCandidate } from '@/components/candidates-listing/data';
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,

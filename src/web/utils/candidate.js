@@ -47,16 +47,6 @@ const changeKeyParamsValue = {
   gender: 'gt'
 };
 
-export const newObjectPushParams = object => {
-  const updatedObject = Object.entries(object).reduce((acc, [key, value]) => {
-    const newKey = changeKeyParamsValue[key] || key;
-    acc[newKey] = value;
-    return acc;
-  }, {});
-
-  return updatedObject;
-};
-
 /**
  * experience -> kn form changeKeyParamsValue
  */
@@ -97,6 +87,9 @@ export const updateQueryStringCandidate = queryString => {
   return updatedQueryString;
 };
 
+/**
+ * value: 1 -> [802,801], 2 ->  [801], default: 0 ([802])
+ */
 export const sortData = [
   // { id: 800, label: 'Tất cả' },
   { id: 802, label: 'Mới nhất', value: 0 },
