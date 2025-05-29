@@ -23,10 +23,11 @@ import { EmployerLogo } from '../common/logo';
 import { Button, ButtonVariant } from '../common/form';
 import { MBN_VLN_MAPPINGS, numberWithDots } from '@/utils/common';
 import { Constant, Resources } from '@/resources';
-import { jobServices, userServices } from '@/services';
+import { classifiedServices, jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { PageLoader, SplitLine } from '../common';
 import { storage } from '@/browser/storage';
+import { toast } from 'react-toastify';
 
 const UtilityConfig = {
   candidates: { bgImg: '/images/menus/candidates.png' },
@@ -108,8 +109,16 @@ const EmployerHome = ({ menuConfig }) => {
     router.push(Resources.mbnPages.login(router.asPath));
   };
 
-  const onAddPosting = () => {
-    router.push(Resources.pages.postingFlow);
+  const onAddPosting = async () => {
+    const resp = await classifiedServices.postingCheckBlock();
+    if (resp.success) {
+      router.push(Resources.pages.postingFlow);
+    } else {
+      toast.error(
+        resp.error?.message ||
+          'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+      );
+    }
   };
 
   const onClickMenuItem = item => {
