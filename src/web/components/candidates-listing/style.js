@@ -1,6 +1,6 @@
 import { device } from '@/styles/break-points';
+import { getSortValues, sortData } from '@/utils/candidate';
 import styled from 'styled-components';
-import { sortData } from './data';
 
 export const ListingContent = styled.div`
   display: flex;
@@ -81,23 +81,25 @@ const SortItem = styled.div`
 `;
 
 export const SortFilterCandidate = ({ flexDirection, params, setParams }) => {
-  const { sort_types } = params;
+  const sortValue = getSortValues(params?.sort || 0);
 
   const handleClickOption = item => {
-    let newValues = [];
-    const ids = sortData.map(i => i.id);
-
-    const includeValue = sort_types?.includes(item.id);
-
-    if (includeValue) {
-      newValues = ids.filter(i => i !== item.id);
-    } else {
-      newValues = [...sort_types, item.id];
-    }
-
-    setParams({ ...params, sort_types: [...newValues] });
+    let value = item.value;
+    const isActive = sortValue.includes(item.id);
+    value = isActive ? valueChange(item.value) : 1;
+    setParams({ ...params, sort: value });
   };
 
+  const valueChange = value => {
+    switch (value) {
+      case 0:
+        return 2;
+      case 2:
+        return 0;
+      default:
+        return 0;
+    }
+  };
   return (
     <SortWrapper flexDirection={flexDirection}>
       <SortItem>
@@ -105,14 +107,14 @@ export const SortFilterCandidate = ({ flexDirection, params, setParams }) => {
       </SortItem>
 
       {sortData.map(item => {
-        const disabled = sort_types?.length == 1 && sort_types[0] == item.id;
+        const disabled = sortValue?.length == 1 && sortValue[0] == item.id;
         return (
           <SortItem
             key={item.id}
             onClick={() => !disabled && handleClickOption(item)}
             aria-disabled={disabled}
           >
-            {sort_types?.includes(item.id) ? (
+            {sortValue?.includes(item.id) ? (
               <img src="/icons/checkbox-icon-active.svg" alt="" />
             ) : (
               <img src="/icons/checkbox-icon.svg" alt="" />
