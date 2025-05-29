@@ -18,7 +18,12 @@ import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import GroupMenu from '@/components/common/group-menu';
 import { useEffect, useRef, useState } from 'react';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { commonServices, locationServices } from '@/services';
+import {
+  classifiedServices,
+  commonServices,
+  locationServices
+} from '@/services';
+import { toast } from 'react-toastify';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -185,8 +190,17 @@ const HeadNav = ({ menuConfig, config }) => {
     router.push('/');
   };
 
-  const redirectToPosting = () => {
-    router.push(Resources.pages.postingFlow);
+  const redirectToPosting = async () => {
+    const resp = await classifiedServices.postingCheckBlock();
+
+    if (resp.success) {
+      router.push(Resources.pages.postingFlow);
+    } else {
+      toast.error(
+        resp.error?.message ||
+          'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+      );
+    }
   };
   const redirectToManageListing = () => {
     router.push(Resources.pages.manageListing);
