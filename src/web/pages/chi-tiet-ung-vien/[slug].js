@@ -93,7 +93,7 @@ Candidate.config = {
 Candidate.getInitialProps = async ({ res, query }) => {
   const { slug } = query;
 
-  const id = getIdFromUrl(slug) || slug;
+  const id = getIdFromUrl(slug);
 
   const jobConfig = await getApiResp(commonServices.getJobConfig, {});
   const commonConfig = await getCommonConfig();
@@ -134,7 +134,7 @@ Candidate.getInitialProps = async ({ res, query }) => {
     footer: commonConfig.footer,
     jobConfig,
     citiesConfig: commonConfig.cities,
-    detail: detail || null,
+    detail,
     seo
   };
 };
