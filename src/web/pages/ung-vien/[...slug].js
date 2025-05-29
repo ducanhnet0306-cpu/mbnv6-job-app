@@ -8,7 +8,11 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import { getSortValues, newObjectsFormQueryToParams } from '@/utils/candidate';
+import {
+  getSortValues,
+  modifySeoCandidateListing,
+  newObjectsFormQueryToParams
+} from '@/utils/candidate';
 import { getSeoParamForCandidate } from '@/utils/common';
 
 const CandidateSlugPage = props => {
@@ -166,8 +170,15 @@ CandidateSlugPage.getInitialProps = async ({ res, query, asPath }) => {
 
     const [seo, jobSeekerList] = await Promise.all([seoTask, jobSeekersTask]);
 
-    listingConfig = {
+    const seoCustom = modifySeoCandidateListing(
       seo,
+      commonData?.jobConfig?.job_types,
+      commonData?.citiesConfig,
+      params
+    );
+
+    listingConfig = {
+      seo: seoCustom,
       filterValues,
       jobSeekerList,
       id
