@@ -725,12 +725,12 @@ export const getSeoParamForCandidate = p => {
 /**
  *
  * @param {*} object
- * @param {*} fieldsKeep field không cần convert sang string - mặc định: sort_types
+ * @param {*} fieldsKeep field không cần convert sang string - mặc định: sort
  * @returns newObject: converted to string
  */
 export const convertArrayToStringFromObject = (
   object = {},
-  fieldsKeep = ['sort_types']
+  fieldsKeep = ['sort']
 ) => {
   if (Object.keys(object) <= 0) {
     return null;

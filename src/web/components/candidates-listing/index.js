@@ -67,7 +67,8 @@ const CandidatesListing = props => {
   const paramsInit = useMemo(
     () => ({
       ...defaultValueCandidate,
-      ...convertArrayOneElementToNumber(filterValues?.candidate_filters)
+      ...convertArrayOneElementToNumber(filterValues?.candidate_filters),
+      sort: query?.sort
     }),
     [filterValues]
   );
@@ -157,19 +158,13 @@ const CandidatesListing = props => {
     }
   }, [isMobile]);
 
-  // sort_types không có trong filter config
+  // sort không có trong filter config
   useEffect(() => {
-    const sortTypeValues = Array.isArray(query?.sort_types)
-      ? [...query?.sort_types].map(Number)
-      : [Number(query?.sort_types)];
-
     setParams(prevState => ({
       ...prevState,
-      sort_types: query?.sort_types
-        ? sortTypeValues
-        : defaultValueCandidate.sort_types
+      sort: query?.sort
     }));
-  }, [query.sort_types]);
+  }, [query.sort]);
 
   const getTotalView = async () => {
     const resp = await recruiterServices.getAvailableQuantity();
@@ -212,16 +207,10 @@ const CandidatesListing = props => {
   const filter = async data => {
     const { user_id, ...params } = data;
     let getParams = { ...params };
-
-    if (typeof params.sort_types == 'number') {
-      getParams = { ...params, sort_types: [params.sort_types] };
-    }
-
     setParams(getParams);
-
     const newObject = convertArrayToStringFromObject(getParams);
 
-    delete newObject.sort_types;
+    delete newObject.sort;
 
     const filterValuesResp = await getApiResp(
       filterServices.getFilterCandidatesValues,
@@ -232,7 +221,7 @@ const CandidatesListing = props => {
 
     if (filterValuesResp) {
       setCurrentPage(1);
-      const newUrl = getUrlWithFilters(filterValuesResp, params.sort_types);
+      const newUrl = getUrlWithFilters(filterValuesResp, params.sort);
       const { filterValues, ...otherProps } = props;
       props?.onFilterChanged?.({ ...otherProps }, { ...filterValuesResp });
       setCurrentFilterValues({ ...filterValuesResp });
@@ -282,7 +271,7 @@ const CandidatesListing = props => {
       const newUrl = getUrlWithPageChange(
         currentFilterValues,
         page,
-        params.sort_types
+        params.sort
       );
       setSelectedUserId(null);
       router.push(newUrl, undefined, { scroll: false });
@@ -292,7 +281,7 @@ const CandidatesListing = props => {
 
   const getUrlWithFilters = (filterValuesData, sortTypes) => {
     let url = `${filterValuesData.url}`;
-    const sortValue = { sort_types: sortTypes };
+    const sortValue = { sort: sortTypes };
 
     if (filterValuesData?.sub_url) {
       const reNewQuery = updateQueryStringCandidate(filterValuesData.sub_url);
@@ -303,7 +292,7 @@ const CandidatesListing = props => {
   };
 
   const getUrlWithPageChange = (filterValuesData, page, sortTypes) => {
-    const sortValue = { sort_types: sortTypes };
+    const sortValue = { sort: sortTypes };
     let url = `${filterValuesData.url}`;
 
     if (filterValuesData?.sub_url) {

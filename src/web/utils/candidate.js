@@ -96,3 +96,20 @@ export const updateQueryStringCandidate = queryString => {
 
   return updatedQueryString;
 };
+
+export const sortData = [
+  // { id: 800, label: 'Tất cả' },
+  { id: 802, label: 'Mới nhất', value: 0 },
+  { id: 801, label: 'Hồ sơ tốt', value: 2 }
+];
+
+/**
+ *
+ * @param {*} sort
+ * @returns
+ * sort = 1 -> [802,801], sort = 2 ->  [801]
+ */
+export const getSortValues = sort => {
+  sort = +sort;
+  return sort ? (sort === 1 ? [802, 801] : [801]) : [802];
+};

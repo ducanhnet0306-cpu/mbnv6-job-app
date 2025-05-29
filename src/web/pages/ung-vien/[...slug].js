@@ -9,7 +9,7 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
-import { newObjectsFormQueryToParams } from '@/utils/candidate';
+import { getSortValues, newObjectsFormQueryToParams } from '@/utils/candidate';
 import { getSeoParamForCandidate } from '@/utils/common';
 
 const CandidateSlugPage = props => {
@@ -67,7 +67,7 @@ CandidateSlugPage.onFilterChanged = async (props, filterResult) => {
 };
 
 CandidateSlugPage.getInitialProps = async ({ res, query, asPath }) => {
-  const { slug, page, sort_types, ...queryParams } = query;
+  const { slug, page, sort, ...queryParams } = query;
 
   const queryParamsRenew = queryParams
     ? newObjectsFormQueryToParams(queryParams)
@@ -157,7 +157,7 @@ CandidateSlugPage.getInitialProps = async ({ res, query, asPath }) => {
       ...params,
       offset,
       limit: Constant.pagination.limit,
-      sort_types: sort_types || defaultValueCandidate.sort_types
+      sort_types: getSortValues(sort)
     });
 
     const seoTask = getApiResp(
