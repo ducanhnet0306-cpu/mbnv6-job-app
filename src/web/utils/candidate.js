@@ -3,7 +3,7 @@ import { friendlyStr } from './common';
 export const getLocationSeoCandidateDetail = (object = {}, values) => {
   const city = Array.isArray(values) ? object?.[values[0]]?.name : null;
   const district =
-    city && values?.length > 1 ? object?.[values[1]]?.name : null;
+    city && values?.length === 2 ? object?.[values[1]]?.name : null;
   return `${district ?? ''} ${city ?? ''}`;
 };
 
@@ -87,4 +87,45 @@ export const sortData = [
 export const getSortValues = sort => {
   sort = +sort;
   return sort ? (sort === 1 ? [802, 801] : [801]) : [802];
+};
+
+/**
+ *
+ * @param {*} data
+ * @param {*} jobConfig
+ * @param {*} cityConfig
+ * @param {*} params với các filter: city_id, districts, job_types
+ * @returns
+ */
+export const modifySeoCandidateListing = (
+  data,
+  jobConfig = [],
+  cityConfig = {},
+  params
+) => {
+  const jobValue = params?.job_types
+    ? jobConfig.find(i => i.id === params?.job_types?.[0])?.name
+    : '';
+
+  const cityVale = params?.city_id
+    ? cityConfig?.[params?.city_id[0]]?.name
+    : null;
+
+  const districtVale = params?.districts
+    ? cityConfig?.[params?.districts[0]]?.name
+    : null;
+
+  const location =
+    districtVale || cityVale
+      ? `tại ${districtVale ?? ''} ${cityVale ?? ''}`
+      : '';
+
+  const titleCustom = `Danh sách ứng viên ${jobValue} ${location} mới nhất`;
+
+  const descriptionCustom = `Tìm hồ sơ ứng viên ${jobValue} ${location} nhanh chóng. Nhà tuyển dụng dễ dàng tìm kiếm danh sách CV mới nhất, đa dạng kinh nghiệm ngay tại Vieclam.net.`;
+  return {
+    ...data,
+    titleCustom,
+    descriptionCustom
+  };
 };
