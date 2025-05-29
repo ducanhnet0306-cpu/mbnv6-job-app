@@ -14,7 +14,7 @@ import {
   getLocationSeoCandidateDetail
 } from '@/utils/candidate';
 import { getIdFromUrl, toPascalCaseWithSpaces } from '@/utils/common';
-import { redirect } from 'next/dist/server/api-utils';
+import { handleRedirect } from '@/utils/redirect';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -95,22 +95,19 @@ Candidate.getInitialProps = async ({ res, query }) => {
 
   const id = getIdFromUrl(slug);
 
-  const jobConfig = await getApiResp(commonServices.getJobConfig, {});
-  const commonConfig = await getCommonConfig();
-
-  const detail = await getApiResp(jobseekerServices.getDetail, { id });
+  const [jobConfig, commonConfig, detail] = await Promise.all([
+    getApiResp(commonServices.getJobConfig, {}),
+    getCommonConfig(),
+    getApiResp(jobseekerServices.getDetail, { id })
+  ]);
 
   if (!detail) {
-    if (res) {
-      redirect(res, 302, Resources.pages.candidates);
-      res.end();
-    } else {
-      window.location.replace(Resources.pages.candidates);
-    }
+    return handleRedirect(res, 302, Resources.pages.candidates);
   }
 
-  const { full_name, job_types, locations, user_id } = detail;
   let seo = {};
+
+  const { full_name, job_types, locations, user_id } = detail;
 
   if (Object.keys(jobConfig).length > 0) {
     const jobValues = getJobValueSEOCandidateDetail(
@@ -124,6 +121,7 @@ Candidate.getInitialProps = async ({ res, query }) => {
     );
 
     const fullName = toPascalCaseWithSpaces(full_name);
+
     seo.title = `${fullName} ứng tuyển ${jobValues} tại ${locationName}`;
     seo.description = `Xem hồ sơ ứng viên ${fullName} ứng tuyển  ${jobValues} tại ${locationName}. Nhà tuyển dụng dễ dàng tìm kiếm và liên hệ ngay tại Vieclam.net.`;
     seo.canonical = friendlyCandidateUrl(full_name, user_id);

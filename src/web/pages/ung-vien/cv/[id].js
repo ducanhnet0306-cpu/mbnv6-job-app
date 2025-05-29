@@ -13,10 +13,10 @@ import {
   getLocationSeoCandidateDetail
 } from '@/utils/candidate';
 import { toPascalCaseWithSpaces } from '@/utils/common';
-import { redirect } from 'next/dist/server/api-utils';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import CandidateDetail from '@/components/candidate-detail';
+import { handleRedirect } from '@/utils/redirect';
 
 const Candidate = props => {
   const { citiesConfig, jobConfig, detail, seo } = props;
@@ -93,21 +93,20 @@ Candidate.config = {
 
 Candidate.getInitialProps = async ({ res, query }) => {
   const { id } = query;
-  const jobConfig = await getApiResp(commonServices.getJobConfig, {});
-  const commonConfig = await getCommonConfig();
-  const detail = await getApiResp(jobseekerServices.getDetail, { id });
+
+  const [jobConfig, commonConfig, detail] = await Promise.all([
+    getApiResp(commonServices.getJobConfig, {}),
+    getCommonConfig(),
+    getApiResp(jobseekerServices.getDetail, { id })
+  ]);
 
   if (!detail) {
-    if (res) {
-      redirect(res, 302, Resources.pages.candidates);
-      res.end();
-    } else {
-      window.location.replace(Resources.pages.candidates);
-    }
+    return handleRedirect(res, 302, Resources.pages.candidates);
   }
 
-  const { full_name, job_types, locations, user_id } = detail;
   let seo = {};
+
+  const { full_name, job_types, locations, user_id } = detail;
 
   if (Object.keys(jobConfig).length > 0) {
     const jobValues = getJobValueSEOCandidateDetail(
