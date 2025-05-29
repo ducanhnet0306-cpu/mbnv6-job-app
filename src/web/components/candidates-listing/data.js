@@ -90,12 +90,6 @@ export const candidatesFilter = [
   // }
 ];
 
-export const sortData = [
-  // { id: 800, label: 'Tất cả' },
-  { id: 802, label: 'Mới nhất' },
-  { id: 801, label: 'Hồ sơ tốt' }
-];
-
 export const defaultValueCandidate = {
   education: 0,
   experience: 0,
@@ -105,6 +99,5 @@ export const defaultValueCandidate = {
   city_id: 0,
   districts: [],
   offset: 0,
-  sort_types: [802],
   limit: 20
 };
