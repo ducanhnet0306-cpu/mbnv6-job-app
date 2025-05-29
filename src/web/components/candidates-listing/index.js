@@ -313,7 +313,12 @@ const CandidatesListing = props => {
 
   return (
     <>
-      <Meta {...seoData} onlyTitle={true} />
+      <Meta
+        {...seoData}
+        onlyTitle={true}
+        title={seoData?.titleCustom}
+        description={seoData?.descriptionCustom}
+      />
 
       <SlickStyle />
 
