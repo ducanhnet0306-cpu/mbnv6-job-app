@@ -38,12 +38,12 @@ export const friendlyCandidateUrl = (str = '', id) =>
 
 /**
  * kn -> experience
- * tđ-> education
+ * td-> education
  * gt -> gender
  */
 const changeKeyParamsValue = {
   experience: 'kn',
-  education: 'tđ',
+  education: 'td',
   gender: 'gt'
 };
 
@@ -71,7 +71,7 @@ export const newObjectsFormQueryToParams = object => {
 /**
  *
  * @param {*} ?experience=602&education=512
- * @returns experience -> ?kn=602&tđ=512
+ * @returns experience -> ?kn=602&td=512
  */
 export const updateQueryStringCandidate = queryString => {
   const queryParams = queryString.slice(1).split('&');
