@@ -1961,7 +1961,7 @@ const BodyErrorWrapper = styled.div`
   .content {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     font-size: 14px;
     .error-text {
       color: #bf1d28;
@@ -1981,6 +1981,24 @@ const BodyErrorWrapper = styled.div`
     > a {
       text-decoration: underline;
       color: #003a9b;
+    }
+
+    .error-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 8px;
+      .title {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 16px;
+        color: #222222;
+      }
+      .subtitle {
+        font-size: 12px;
+        line-height: 16px;
+        color: #222222;
+      }
     }
   }
 
@@ -2085,6 +2103,12 @@ export const BoxError = ({ message, item }) => {
                   className="list"
                   dangerouslySetInnerHTML={{ __html: message }}
                 />
+                {item.error_detail && (
+                  <div className="error-detail">
+                    <span className="title">Mô tả chi tiết các lỗi trên</span>
+                    <span className="subtitle">{item.error_detail}</span>
+                  </div>
+                )}
                 <a
                   className="title"
                   href="https://vieclam.net/blog/dieu-khoan-su-dung-21319/"
