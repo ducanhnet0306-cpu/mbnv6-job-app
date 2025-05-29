@@ -56,7 +56,7 @@ const Candidate = props => {
         citiesConfig={citiesConfig}
         detail={detailData}
         jobConfig={jobConfig}
-        onReload={() => getDetail(id)}
+        onReload={() => getDetail(detail.user_id)}
         authorized={authorized}
       />
     </>

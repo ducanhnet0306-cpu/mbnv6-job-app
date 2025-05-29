@@ -4,7 +4,9 @@ export const getLocationSeoCandidateDetail = (object = {}, values) => {
   const city = Array.isArray(values) ? object?.[values[0]]?.name : null;
   const district =
     city && values?.length > 1 ? object?.[values[1]]?.name : null;
-  return `${district ?? ''} ${city ?? ''}`;
+  return values?.length > 2
+    ? `${city ?? ''}`
+    : `${district ?? ''} ${city ?? ''}`;
 };
 
 export const getJobValueSEOCandidateDetail = (array = [], values) => {
