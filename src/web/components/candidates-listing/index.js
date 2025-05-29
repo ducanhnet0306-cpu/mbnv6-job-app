@@ -271,7 +271,7 @@ const CandidatesListing = props => {
       const newUrl = getUrlWithPageChange(
         currentFilterValues,
         page,
-        params.sort
+        params?.sort
       );
       setSelectedUserId(null);
       router.push(newUrl, undefined, { scroll: false });
@@ -279,7 +279,7 @@ const CandidatesListing = props => {
     }
   };
 
-  const getUrlWithFilters = (filterValuesData, sortTypes) => {
+  const getUrlWithFilters = (filterValuesData, sortTypes = '') => {
     let url = `${filterValuesData.url}`;
     const sortValue = sortTypes ? `sort=${sortTypes}` : '';
 
@@ -291,7 +291,7 @@ const CandidatesListing = props => {
     }
   };
 
-  const getUrlWithPageChange = (filterValuesData, page, sortTypes) => {
+  const getUrlWithPageChange = (filterValuesData, page, sortTypes = '') => {
     const sortValue = sortTypes ? `sort=${sortTypes}` : '';
     let url = `${filterValuesData.url}`;
 
@@ -303,7 +303,9 @@ const CandidatesListing = props => {
         `&page=${page}`
       );
     } else {
-      return url + `${sortTypes ? `?${sortValue}` : ''}` + `&page=${page}`;
+      return (
+        url + `${sortTypes ? `?${sortValue}&page=${page}` : `?page=${page}`}`
+      );
     }
   };
 
