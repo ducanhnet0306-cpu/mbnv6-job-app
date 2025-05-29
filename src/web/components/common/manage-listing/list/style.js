@@ -2025,16 +2025,7 @@ export const BoxError = ({ message, item }) => {
   }, [openErrorPopup]);
 
   const handleClickButton = async (item, type) => {
-    if (type === 'edit') {
-      let newUrl = '';
-      if (item.source_id == Constant.sourceId.mbn) {
-        newUrl = `${Resources.mbnPages.addPost}#id=${item.id}`;
-      } else {
-        newUrl = `${Resources.pages.postingFlow}#id=${item.id}`;
-      }
-
-      window.location.href = newUrl;
-    } else {
+    if (type === 'new') {
       const resp = await classifiedServices.postingCheckBlock();
       if (resp.success) {
         router.push(Resources.pages.postingFlow);
@@ -2044,6 +2035,15 @@ export const BoxError = ({ message, item }) => {
             'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
         );
       }
+    } else {
+      let newUrl = '';
+      if (item.source_id == Constant.sourceId.mbn) {
+        newUrl = `${Resources.mbnPages.addPost}#id=${item.id}`;
+      } else {
+        newUrl = `${Resources.pages.postingFlow}#id=${item.id}`;
+      }
+
+      window.location.href = newUrl;
     }
   };
 
