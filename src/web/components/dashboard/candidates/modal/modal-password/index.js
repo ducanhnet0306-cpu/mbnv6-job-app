@@ -13,7 +13,7 @@ import {
 import { useCountdown } from '@/hooks/use-countdown';
 import { Resources } from 'resources';
 import { PageLoader } from 'components/common';
-import { otpServices, userServices } from '@/services';
+import { classifiedServices, otpServices, userServices } from '@/services';
 import {
   BackIcon,
   ButtonWapper,
@@ -31,7 +31,6 @@ import {
 } from './style';
 import { useAppContext } from '@/context';
 import OTPInput from '@/components/common/otp-input';
-import Link from 'next/link';
 import Popup, { PopupType } from '@/components/common/popup';
 
 const STEPS = {
@@ -170,6 +169,19 @@ export const ModalPassword = ({ onClose }) => {
     }
   };
 
+  const handlePosting = async () => {
+    const resp = await classifiedServices.postingCheckBlock();
+
+    if (resp.success) {
+      window.open(Resources.pages.postingFlow);
+    } else {
+      toast.error(
+        resp.error?.message ||
+          'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+      );
+    }
+  };
+
   const renderModalContent = () => (
     <SubModalContent>
       {loading && <PageLoader />}
@@ -297,11 +309,9 @@ export const ModalPassword = ({ onClose }) => {
             </Button>
 
             {step.name === STEPS.success.name && (
-              <Link href={Resources.pages.postingFlow} target="_blank">
-                <Button variant={ButtonVariant.ghost}>
-                  Đăng tin ngay với mã thưởng
-                </Button>
-              </Link>
+              <Button variant={ButtonVariant.ghost} onClick={handlePosting}>
+                Đăng tin ngay với mã thưởng
+              </Button>
             )}
             {step.name === STEPS.password.name && (
               <Button

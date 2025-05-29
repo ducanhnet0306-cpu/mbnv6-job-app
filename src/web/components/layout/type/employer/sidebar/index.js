@@ -13,6 +13,8 @@ import Personal from './personal';
 import { Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS } from '@/utils/common';
 import { useRouter } from 'next/router';
+import { classifiedServices } from '@/services';
+import { toast } from 'react-toastify';
 
 const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const router = useRouter();
@@ -46,8 +48,17 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
     }
   };
 
-  const onAddPosting = () => {
-    router.push(Resources.pages.postingFlow);
+  const onAddPosting = async () => {
+    const resp = await classifiedServices.postingCheckBlock();
+
+    if (resp.success) {
+      router.push(Resources.pages.postingFlow);
+    } else {
+      toast.error(
+        resp.error?.message ||
+          'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+      );
+    }
   };
 
   const getMenuData = menus => {

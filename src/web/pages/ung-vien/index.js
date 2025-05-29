@@ -1,5 +1,5 @@
 import CandidatesListing from '@/components/candidates-listing';
-import { defaultValueCandidate } from '@/components/candidates-listing/data';
+
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,
@@ -9,6 +9,11 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
+import {
+  getSortValues,
+  modifySeoCandidateListing,
+  newObjectsFormQueryToParams
+} from '@/utils/candidate';
 import { getSeoParamForCandidate } from '@/utils/common';
 
 const PageListing = props => {
@@ -55,15 +60,19 @@ PageListing.getCache = key => {
 };
 
 PageListing.getInitialProps = async ({ res, query, asPath }) => {
-  const { page, sort_types, ...queryParams } = query;
+  const { page, sort, ...queryParams } = query;
+
+  const queryParamsRenew = queryParams
+    ? newObjectsFormQueryToParams(queryParams)
+    : '';
 
   const path = Resources.pages.candidates;
 
   let commonData = {};
   let filterValues = {};
-  let isServer = !!res;
+  const isServer = !!res;
 
-  if (!res) {
+  if (!isServer) {
     if (Object.prototype.hasOwnProperty.call(PageListing.caches, asPath)) {
       const cache = PageListing.getCache(asPath);
       return { ...cache, isServer };
@@ -72,7 +81,7 @@ PageListing.getInitialProps = async ({ res, query, asPath }) => {
 
   // call api
   // server first load
-  if (!!res || Object.keys(commonData).length === 0) {
+  if (isServer || Object.keys(commonData).length === 0) {
     const commonConfigTask = getCommonConfig();
     const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
     const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
@@ -93,7 +102,7 @@ PageListing.getInitialProps = async ({ res, query, asPath }) => {
 
     const getFilterValuesResp = await filterServices.getFilterCandidatesValues({
       path,
-      ...queryParams
+      ...queryParamsRenew
     });
 
     // seo listing
@@ -119,7 +128,7 @@ PageListing.getInitialProps = async ({ res, query, asPath }) => {
       ...params,
       offset,
       limit: Constant.pagination.limit,
-      sort_types: sort_types || defaultValueCandidate.sort_types
+      sort_types: getSortValues(sort)
     });
 
     const seoTask = getApiResp(
@@ -129,8 +138,15 @@ PageListing.getInitialProps = async ({ res, query, asPath }) => {
 
     const [seo, jobSeekerList] = await Promise.all([seoTask, jobSeekersTask]);
 
-    listingConfig = {
+    const seoCustom = modifySeoCandidateListing(
       seo,
+      commonData?.jobConfig?.job_types,
+      commonData?.citiesConfig,
+      params
+    );
+
+    listingConfig = {
+      seo: seoCustom,
       filterValues,
       jobSeekerList,
       id

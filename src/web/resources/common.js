@@ -47,7 +47,7 @@ export const Resources = {
     postingFlow: '/dang-tin',
     contact: '',
     manageBusiness: '/dashboard/thong-tin-doanh-nghiep',
-    candidatesDetail: id => `/ung-vien/cv/${id}`,
+    candidatesDetail: id => `/chi-tiet-ung-vien/${id}`,
     suggestJDs: '/cong-viec-phu-hop',
     cvDetail: id => `/dashboard/candidates/${id}`
   },
