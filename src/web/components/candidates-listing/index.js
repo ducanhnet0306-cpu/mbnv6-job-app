@@ -281,29 +281,29 @@ const CandidatesListing = props => {
 
   const getUrlWithFilters = (filterValuesData, sortTypes) => {
     let url = `${filterValuesData.url}`;
-    const sortValue = { sort: sortTypes };
+    const sortValue = sortTypes ? `sort=${sortTypes}` : '';
 
     if (filterValuesData?.sub_url) {
       const reNewQuery = updateQueryStringCandidate(filterValuesData.sub_url);
-      return `${url}${reNewQuery}` + `&${queryString.stringify(sortValue)}`;
+      return `${url}${reNewQuery}` + `${sortTypes ? `&${sortValue}` : ''}`;
     } else {
-      return url + `?${queryString.stringify(sortValue)}`;
+      return url + `${sortTypes ? `?${sortValue}` : ''}`;
     }
   };
 
   const getUrlWithPageChange = (filterValuesData, page, sortTypes) => {
-    const sortValue = { sort: sortTypes };
+    const sortValue = sortTypes ? `sort=${sortTypes}` : '';
     let url = `${filterValuesData.url}`;
 
     if (filterValuesData?.sub_url) {
       const reNewQuery = updateQueryStringCandidate(filterValuesData.sub_url);
       return (
         `${url}${reNewQuery}` +
-        `&${queryString.stringify(sortValue)}` +
+        `${sortTypes ? `&${sortValue}` : ''}` +
         `&page=${page}`
       );
     } else {
-      return url + `?${queryString.stringify(sortValue)}` + `&page=${page}`;
+      return url + `${sortTypes ? `?${sortValue}` : ''}` + `&page=${page}`;
     }
   };
 

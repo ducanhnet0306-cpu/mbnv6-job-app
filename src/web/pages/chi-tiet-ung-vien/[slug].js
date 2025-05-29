@@ -111,8 +111,7 @@ Candidate.getInitialProps = async ({ res, query }) => {
 
   if (Object.keys(jobConfig).length > 0) {
     const jobValues = getJobValueSEOCandidateDetail(
-      jobConfig,
-      'job_types',
+      jobConfig?.['job_types'],
       job_types
     );
     const locationName = getLocationSeoCandidateDetail(

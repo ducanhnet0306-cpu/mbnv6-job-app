@@ -1,36 +1,18 @@
-import { friendlyStr, getValuesWithObjectName } from './common';
+import { friendlyStr } from './common';
 
 export const getLocationSeoCandidateDetail = (object = {}, values) => {
-  if (Object.keys(object).length <= 0) return null;
-  //  nếu chọn nhiều quận huyện thì set mỗi "tỉnh thành": tỉnh thành > quận/huyện
-  if (values.length > 2) {
-    values.length = 2;
-  }
-
-  let arrayTemp = [];
-  values.map(v => {
-    const value = object?.[v]?.name;
-    if (value) {
-      arrayTemp.unshift(value);
-    }
-  });
-
-  return arrayTemp.join(' ');
+  const city = Array.isArray(values) ? object?.[values[0]]?.name : null;
+  const district =
+    city && values?.length > 1 ? object?.[values[1]]?.name : null;
+  return `${district ?? ''} ${city ?? ''}`;
 };
 
-export const getJobValueSEOCandidateDetail = (object, name, values) => {
-  const jobValues = getValuesWithObjectName(object, name, values);
-  if (jobValues.length === 0) {
-    return '';
-  }
-  if (jobValues.length === 1) {
-    const firstJobValue = Array.isArray(jobValues[0])
-      ? jobValues[0].join(' ')
-      : jobValues[0];
-    return firstJobValue;
-  }
-  //  values > 2: mặc định là "Đa ngành nghề"
-  return 'Đa ngành nghề';
+export const getJobValueSEOCandidateDetail = (array = [], values) => {
+  let jobType = Array.isArray(values)
+    ? array?.find(x => x.id === values[0])?.name
+    : null;
+  jobType = jobType && values?.length > 1 ? 'Đa ngành nghề' : jobType;
+  return jobType ?? '';
 };
 
 export const friendlyCandidateUrl = (str = '', id) =>

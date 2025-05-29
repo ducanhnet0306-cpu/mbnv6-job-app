@@ -772,17 +772,6 @@ export const getIdFromUrl = url => {
   const match = url.match(/-id(\d+)$/);
   return match ? match[1] : null;
 };
-export const getValuesWithObjectName = (object = {}, name = '', values) => {
-  if (object?.[name]?.length <= 0) return null;
-  let arrayTemp = [];
-  values.map(v => {
-    const value = object?.[name]?.find(ob => ob.id === v);
-    if (value?.name) {
-      arrayTemp.push(value?.name);
-    }
-  });
-  return arrayTemp;
-};
 
 export const friendlyStr = name => {
   let slug = name.toLowerCase();
