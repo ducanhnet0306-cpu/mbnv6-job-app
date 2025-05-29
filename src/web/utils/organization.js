@@ -13,7 +13,7 @@ export const seoOrganization = (name, id) => {
   return {
     title: `Tuyển dụng việc làm tại ${name} mới nhất T${dayTime}`,
     description: `${name} tuyển dụng việc làm với nhiều vị trí hấp dẫn. Ứng tuyển việc làm ${name} ngay trên Vieclam.net nhanh chóng tại đây!`,
-    canonical: friendlyStr(name, id)
+    canonical: friendlyOrgUrl(name, id)
   };
 };
 
