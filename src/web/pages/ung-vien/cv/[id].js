@@ -1,0 +1,137 @@
+import Meta from '@/components/common/seo/meta';
+import { useAppContext } from '@/context';
+import { Constant, Resources } from '@/resources';
+import {
+  commonServices,
+  getApiResp,
+  getCommonConfig,
+  jobseekerServices
+} from '@/services';
+import {
+  friendlyCandidateUrl,
+  getJobValueSEOCandidateDetail,
+  getLocationSeoCandidateDetail
+} from '@/utils/candidate';
+import { toPascalCaseWithSpaces } from '@/utils/common';
+import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import CandidateDetail from '@/components/candidate-detail';
+import { handleRedirect } from '@/utils/redirect';
+
+const Candidate = props => {
+  const { citiesConfig, jobConfig, detail, seo } = props;
+
+  const [detailData, setDetailData] = useState(detail || {});
+
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
+
+  useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'page_view',
+      page_type: 'Candidate detail',
+      page_platform: 'Web'
+    });
+  }, []);
+
+  const getDetail = async id => {
+    const resp = await jobseekerServices.getDetail({ id });
+
+    if (resp.success) {
+      setDetailData(resp.data);
+    } else {
+      toast.error(resp.error?.message);
+    }
+  };
+
+  return (
+    <>
+      <Meta {...seo} />
+
+      <CandidateDetail
+        citiesConfig={citiesConfig}
+        detail={detailData}
+        jobConfig={jobConfig}
+        onReload={() => getDetail(id)}
+        authorized={authorized}
+      />
+    </>
+  );
+};
+
+Candidate.config = {
+  auth: false,
+  layout: Constant.layout.style.employer,
+  footer: true,
+  desktop: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: false,
+      showLogo: true
+    },
+    sidebar: true,
+    footer: true,
+    onTop: true,
+    isListing: true
+  },
+  mobile: {
+    header: {
+      main: false,
+      mobile: false,
+      showSearch: false
+    },
+    footer: true,
+    onTop: false
+  },
+  isBgr: true
+};
+
+Candidate.getInitialProps = async ({ res, query }) => {
+  const { id } = query;
+
+  const [jobConfig, commonConfig, detail] = await Promise.all([
+    getApiResp(commonServices.getJobConfig, {}),
+    getCommonConfig(),
+    getApiResp(jobseekerServices.getDetail, { id })
+  ]);
+
+  if (!detail) {
+    return handleRedirect(res, 302, Resources.pages.candidates);
+  }
+
+  let seo = {};
+
+  const { full_name, job_types, locations, user_id } = detail;
+
+  if (Object.keys(jobConfig).length > 0) {
+    const jobValues = getJobValueSEOCandidateDetail(
+      jobConfig?.['job_types'],
+      job_types
+    );
+    const locationName = getLocationSeoCandidateDetail(
+      commonConfig?.cities,
+      locations
+    );
+
+    const fullName = toPascalCaseWithSpaces(full_name);
+    seo.title = `${fullName} ứng tuyển ${jobValues} tại ${locationName}`;
+    seo.description = `Xem hồ sơ ứng viên ${fullName} ứng tuyển  ${jobValues} tại ${locationName}. Nhà tuyển dụng dễ dàng tìm kiếm và liên hệ ngay tại Vieclam.net.`;
+    seo.canonical = friendlyCandidateUrl(full_name, user_id);
+  }
+
+  return {
+    menuConfig: commonConfig.config,
+    footer: commonConfig.footer,
+    jobConfig,
+    citiesConfig: commonConfig.cities,
+    detail,
+    seo
+  };
+};
+
+export default Candidate;
