@@ -1970,14 +1970,17 @@ const BodyErrorWrapper = styled.div`
     }
 
     .list {
-      li {
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 20px;
-        color: #001018;
-        margin-left: 8px;
-        margin-bottom: 8px;
+      ul {
+        margin-left: 24px;
+        li {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          color: #001018;
+          margin-bottom: 8px;
+        }
       }
+
       p {
         line-height: 20px;
       }
