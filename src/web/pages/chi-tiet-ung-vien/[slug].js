@@ -10,13 +10,13 @@ import {
 } from '@/services';
 import { seoCandidateDetail } from '@/utils/candidate';
 import { getIdFromUrl } from '@/utils/common';
-
+import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const Candidate = props => {
-  const { citiesConfig, jobConfig, id } = props;
-
+  const { citiesConfig, jobConfig, id, asPath } = props;
+  const route = useRouter();
   const {
     state: {
       user: { authorized }
@@ -29,17 +29,21 @@ const Candidate = props => {
   useEffect(() => {
     const getDetailInfo = async () => {
       const detail = await getDetail(id, true);
-      if (detail?.user_id) {
+      if (detail) {
         const seo = seoCandidateDetail(
           detail,
           jobConfig?.job_types,
           citiesConfig
         );
         setSeoData(seo);
+        if (asPath !== seo.canonical) {
+          route.replace(seo.canonical);
+        }
       } else {
-        window.location.href = Resources.pages.candidates;
+        route.replace(Resources.pages.candidates);
       }
     };
+
     getDetailInfo();
   }, []);
 
@@ -107,7 +111,7 @@ Candidate.config = {
   isBgr: true
 };
 
-Candidate.getInitialProps = async ({ query }) => {
+Candidate.getInitialProps = async ({ query, asPath }) => {
   const { slug } = query;
 
   const id = getIdFromUrl(slug);
@@ -122,7 +126,8 @@ Candidate.getInitialProps = async ({ query }) => {
     footer: commonConfig.footer,
     jobConfig,
     citiesConfig: commonConfig.cities,
-    id
+    id,
+    asPath
   };
 };
 

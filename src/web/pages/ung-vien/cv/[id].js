@@ -12,10 +12,11 @@ import { seoCandidateDetail } from '@/utils/candidate';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import CandidateDetail from '@/components/candidate-detail';
+import { useRouter } from 'next/router';
 
 const Candidate = props => {
   const { citiesConfig, jobConfig, id } = props;
-
+  const route = useRouter();
   const {
     state: {
       user: { authorized }
@@ -27,15 +28,18 @@ const Candidate = props => {
   useEffect(() => {
     const getDetailInfo = async () => {
       const detail = await getDetail(id, true);
-      if (detail?.user_id) {
+      if (detail) {
         const seo = seoCandidateDetail(
           detail,
           jobConfig?.job_types,
           citiesConfig
         );
         setSeoData(seo);
+        if (asPath !== seo.canonical) {
+          route.replace(seo.canonical);
+        }
       } else {
-        window.location.href = Resources.pages.candidates;
+        route.replace(Resources.pages.candidates);
       }
     };
     getDetailInfo();
@@ -120,7 +124,8 @@ Candidate.getInitialProps = async ({ query }) => {
     footer: commonConfig.footer,
     jobConfig,
     citiesConfig: commonConfig.cities,
-    id
+    id,
+    asPath
   };
 };
 
