@@ -1940,6 +1940,7 @@ const TextLink = styled.div`
   text-decoration: underline;
   text-decoration-style: solid;
   color: #003a9b;
+  width: fit-content;
   cursor: pointer;
   ${device.down.md`
       font-size: 12px;
@@ -1975,12 +1976,17 @@ const BodyErrorWrapper = styled.div`
         line-height: 20px;
         color: #001018;
         margin-left: 8px;
+        margin-bottom: 8px;
+      }
+      p {
+        line-height: 20px;
       }
     }
 
     > a {
       text-decoration: underline;
       color: #003a9b;
+      width: fit-content;
     }
 
     .error-detail {
@@ -2103,12 +2109,6 @@ export const BoxError = ({ message, item }) => {
                   className="list"
                   dangerouslySetInnerHTML={{ __html: message }}
                 />
-                {item.error_detail && (
-                  <div className="error-detail">
-                    <span className="title">Mô tả chi tiết các lỗi trên</span>
-                    <span className="subtitle">{item.error_detail}</span>
-                  </div>
-                )}
                 <a
                   className="title"
                   href="https://vieclam.net/blog/dieu-khoan-su-dung-21319/"
