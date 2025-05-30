@@ -141,8 +141,8 @@ export const seoCandidateDetail = (
   const locationName = getLocationSeoCandidateDetail(cityConfig, locations);
   const fullName = toPascalCaseWithSpaces(full_name);
   return {
-    title: `${fullName} ứng tuyển ${jobValues} tại ${locationName}`,
-    description: `Xem hồ sơ ứng viên ${fullName} ứng tuyển ${jobValues} tại ${locationName}. Nhà tuyển dụng dễ dàng tìm kiếm và liên hệ ngay tại Vieclam.net.`,
+    title: `${fullName} ứng tuyển ${jobValues} ${locationName}`,
+    description: `Xem hồ sơ ứng viên ${fullName} ứng tuyển ${jobValues} ${locationName}. Nhà tuyển dụng dễ dàng tìm kiếm và liên hệ ngay tại Vieclam.net.`,
     canonical: friendlyCandidateUrl(full_name, user_id)
   };
 };
