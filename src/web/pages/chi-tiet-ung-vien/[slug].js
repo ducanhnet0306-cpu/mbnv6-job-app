@@ -8,25 +8,40 @@ import {
   getCommonConfig,
   jobseekerServices
 } from '@/services';
-import {
-  friendlyCandidateUrl,
-  getJobValueSEOCandidateDetail,
-  getLocationSeoCandidateDetail
-} from '@/utils/candidate';
-import { getIdFromUrl, toPascalCaseWithSpaces } from '@/utils/common';
-import { handleRedirect } from '@/utils/redirect';
+import { seoCandidateDetail } from '@/utils/candidate';
+import { getIdFromUrl } from '@/utils/common';
+
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const Candidate = props => {
-  const { citiesConfig, jobConfig, detail, seo } = props;
+  const { citiesConfig, jobConfig, id } = props;
 
-  const [detailData, setDetailData] = useState(detail || {});
   const {
     state: {
       user: { authorized }
     }
   } = useAppContext();
+
+  const [detailData, setDetailData] = useState({});
+  const [seoData, setSeoData] = useState({});
+
+  useEffect(() => {
+    const getDetailInfo = async () => {
+      const detail = await getDetail(id, true);
+      if (detail?.user_id) {
+        const seo = seoCandidateDetail(
+          detail,
+          jobConfig?.job_types,
+          citiesConfig
+        );
+        setSeoData(seo);
+      } else {
+        window.location.href = Resources.pages.candidates;
+      }
+    };
+    getDetailInfo();
+  }, []);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -37,25 +52,27 @@ const Candidate = props => {
     });
   }, []);
 
-  const getDetail = async id => {
+  const getDetail = async (id, returnData) => {
     const resp = await jobseekerServices.getDetail({ id });
-
     if (resp.success) {
       setDetailData(resp.data);
     } else {
       toast.error(resp.error?.message);
     }
+    if (returnData) {
+      return resp?.data || null;
+    }
   };
 
   return (
     <>
-      <Meta {...seo} />
+      <Meta {...seoData} />
 
       <CandidateDetail
         citiesConfig={citiesConfig}
         detail={detailData}
         jobConfig={jobConfig}
-        onReload={() => getDetail(detail.user_id)}
+        onReload={() => getDetail(detailData.user_id)}
         authorized={authorized}
       />
     </>
@@ -90,49 +107,22 @@ Candidate.config = {
   isBgr: true
 };
 
-Candidate.getInitialProps = async ({ res, query }) => {
+Candidate.getInitialProps = async ({ query }) => {
   const { slug } = query;
 
   const id = getIdFromUrl(slug);
 
-  const [jobConfig, commonConfig, detail] = await Promise.all([
+  const [jobConfig, commonConfig] = await Promise.all([
     getApiResp(commonServices.getJobConfig, {}),
-    getCommonConfig(),
-    getApiResp(jobseekerServices.getDetail, { id })
+    getCommonConfig()
   ]);
-
-  if (!detail) {
-    return handleRedirect(res, 302, Resources.pages.candidates);
-  }
-
-  let seo = {};
-
-  const { full_name, job_types, locations, user_id } = detail;
-
-  if (Object.keys(jobConfig).length > 0) {
-    const jobValues = getJobValueSEOCandidateDetail(
-      jobConfig?.['job_types'],
-      job_types
-    );
-    const locationName = getLocationSeoCandidateDetail(
-      commonConfig?.cities,
-      locations
-    );
-
-    const fullName = toPascalCaseWithSpaces(full_name);
-
-    seo.title = `${fullName} ứng tuyển ${jobValues} tại ${locationName}`;
-    seo.description = `Xem hồ sơ ứng viên ${fullName} ứng tuyển  ${jobValues} tại ${locationName}. Nhà tuyển dụng dễ dàng tìm kiếm và liên hệ ngay tại Vieclam.net.`;
-    seo.canonical = friendlyCandidateUrl(full_name, user_id);
-  }
 
   return {
     menuConfig: commonConfig.config,
     footer: commonConfig.footer,
     jobConfig,
     citiesConfig: commonConfig.cities,
-    detail,
-    seo
+    id
   };
 };
 

@@ -1,10 +1,10 @@
-import { friendlyStr } from './common';
+import { friendlyStr, toPascalCaseWithSpaces } from './common';
 
 export const getLocationSeoCandidateDetail = (object = {}, values) => {
   const city = Array.isArray(values) ? object?.[values[0]]?.name : null;
   const district =
     city && values?.length === 2 ? object?.[values[1]]?.name : null;
-  return `${district ?? ''} ${city ?? ''}`;
+  return district || city ? `tại ${district ?? ''} ${city ?? ''}` : '';
 };
 
 export const getJobValueSEOCandidateDetail = (array = [], values) => {
@@ -127,5 +127,22 @@ export const modifySeoCandidateListing = (
     ...data,
     titleCustom,
     descriptionCustom
+  };
+};
+
+export const seoCandidateDetail = (
+  detail,
+  jobTypeConfig = [],
+  cityConfig = {}
+) => {
+  const { full_name, job_types, locations, user_id } = detail;
+
+  const jobValues = getJobValueSEOCandidateDetail(jobTypeConfig, job_types);
+  const locationName = getLocationSeoCandidateDetail(cityConfig, locations);
+  const fullName = toPascalCaseWithSpaces(full_name);
+  return {
+    title: `${fullName} ứng tuyển ${jobValues} tại ${locationName}`,
+    description: `Xem hồ sơ ứng viên ${fullName} ứng tuyển ${jobValues} tại ${locationName}. Nhà tuyển dụng dễ dàng tìm kiếm và liên hệ ngay tại Vieclam.net.`,
+    canonical: friendlyCandidateUrl(full_name, user_id)
   };
 };
