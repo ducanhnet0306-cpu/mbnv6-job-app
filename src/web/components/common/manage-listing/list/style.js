@@ -1988,24 +1988,6 @@ const BodyErrorWrapper = styled.div`
       color: #003a9b;
       width: fit-content;
     }
-
-    .error-detail {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-bottom: 8px;
-      .title {
-        font-weight: 600;
-        font-size: 12px;
-        line-height: 16px;
-        color: #222222;
-      }
-      .subtitle {
-        font-size: 12px;
-        line-height: 16px;
-        color: #222222;
-      }
-    }
   }
 
   .contact {
