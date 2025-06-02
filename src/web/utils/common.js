@@ -776,6 +776,7 @@ export const getIdFromUrl = url => {
 export const friendlyStr = name => {
   let slug = name.toLowerCase();
   slug = slug.replace(/\([^)]*\)/g, '');
+  slug = slug.replace(/đ/g, 'd');
   slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   slug = slug.replace(/[^a-z0-9\s-]/g, '');
   slug = slug.trim().replace(/\s+/g, '-');
