@@ -1,5 +1,5 @@
 import { Constant, Resources } from '@/resources';
-import { redirect } from 'next/dist/server/api-utils';
+import { handleRedirect } from '@/utils/redirect';
 
 const Candidate = props => {
   return <></>;
@@ -34,16 +34,7 @@ Candidate.config = {
 
 Candidate.getInitialProps = async ({ res, query }) => {
   const { id } = query;
-  if (res && id) {
-    redirect(res, 301, Resources.pages.candidatesDetail(id));
-    res.end();
-  } else {
-    window.location.href = Resources.pages.candidates;
-
-    await new Promise(resolve => {});
-
-    return { notFound: true };
-  }
+  handleRedirect(res, 301, Resources.pages.candidatesDetail(id));
 };
 
 export default Candidate;

@@ -85,8 +85,7 @@ ListingLevel1.getInitialProps = async ({ res, query }) => {
         res.end();
       } else {
         window.location.href = filterValues.url;
-        await new Promise(resolve => {});
-        return { notfound: true };
+        return;
       }
     }
   }
