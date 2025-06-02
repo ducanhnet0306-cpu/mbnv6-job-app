@@ -1940,6 +1940,7 @@ const TextLink = styled.div`
   text-decoration: underline;
   text-decoration-style: solid;
   color: #003a9b;
+  width: fit-content;
   cursor: pointer;
   ${device.down.md`
       font-size: 12px;
@@ -1961,7 +1962,7 @@ const BodyErrorWrapper = styled.div`
   .content {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     font-size: 14px;
     .error-text {
       color: #bf1d28;
@@ -1969,18 +1970,26 @@ const BodyErrorWrapper = styled.div`
     }
 
     .list {
-      li {
-        font-size: 14px;
-        font-weight: 400;
+      ul {
+        margin-left: 24px;
+        li {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          color: #001018;
+          margin-bottom: 8px;
+        }
+      }
+
+      p {
         line-height: 20px;
-        color: #001018;
-        margin-left: 8px;
       }
     }
 
     > a {
       text-decoration: underline;
       color: #003a9b;
+      width: fit-content;
     }
   }
 
