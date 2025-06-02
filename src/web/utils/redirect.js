@@ -1,20 +1,15 @@
-export const handleRedirect = (res, statusCode = 302, redirectPath) => {
+export const handleRedirect = async (res, statusCode = 301, redirectPath) => {
   if (res) {
     res.writeHead(statusCode, {
       Location: redirectPath
     });
     res.end();
-    return {
-      redirect: true,
-      redirectPath
-    };
+    return;
   } else {
     if (typeof window !== 'undefined') {
+      //to remove fail url from history
       window.location.replace(redirectPath);
+      return;
     }
-    return {
-      redirect: true,
-      redirectPath
-    };
   }
 };

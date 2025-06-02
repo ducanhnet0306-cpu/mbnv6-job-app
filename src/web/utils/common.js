@@ -769,13 +769,14 @@ export const convertArrayOneElementToNumber = (
 };
 
 export const getIdFromUrl = url => {
-  const match = url.match(/-id(\d+)$/);
-  return match ? match[1] : null;
+  var m = url.match(/\d+$/g);
+  return m ? parseInt(m[0], 10) : 0;
 };
 
 export const friendlyStr = name => {
   let slug = name.toLowerCase();
   slug = slug.replace(/\([^)]*\)/g, '');
+  slug = slug.replace(/đ/g, 'd');
   slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   slug = slug.replace(/[^a-z0-9\s-]/g, '');
   slug = slug.trim().replace(/\s+/g, '-');
