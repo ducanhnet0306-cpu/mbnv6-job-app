@@ -96,7 +96,7 @@ Organization.getInitialProps = async ({ res, query, asPath }) => {
   const menuConfig = commonConfig.config;
 
   if (!detail) {
-    handleRedirect(res, 301, '/doanh-nghiep');
+    handleRedirect(res, 302, '/doanh-nghiep');
   }
 
   const pathDetail = friendlyOrgUrl(detail?.name, detail?.id);
