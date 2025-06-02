@@ -310,7 +310,9 @@ export const Constant = {
       //  Đã duyệt
       approved: 3,
       // org_level >= 2
-      is_business: 4
+      is_business: 4,
+      // TT DN vi phạm
+      org_rejected: 5
     }
   },
   organization_types: [
