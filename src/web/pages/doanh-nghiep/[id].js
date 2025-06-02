@@ -10,7 +10,8 @@ import {
   orgServices
 } from '@/services';
 import { getIdFromUrl } from '@/utils/common';
-import { seoOrganization } from '@/utils/organization';
+import { friendlyOrgUrl, seoOrganization } from '@/utils/organization';
+import { handleRedirect } from '@/utils/redirect';
 import { useRouter } from 'next/router';
 
 const Organization = ({ categoryConfig, detail, jobs, jobConfig, seo }) => {
@@ -71,7 +72,7 @@ Organization.config = {
   isBgr: true
 };
 
-Organization.getInitialProps = async ({ query }) => {
+Organization.getInitialProps = async ({ res, query, asPath }) => {
   const { org_id } = query;
   const orgId = org_id ? org_id : getIdFromUrl(query.id);
 
@@ -94,9 +95,18 @@ Organization.getInitialProps = async ({ query }) => {
 
   const menuConfig = commonConfig.config;
 
+  if (!detail) {
+    handleRedirect(res, 302, '/doanh-nghiep');
+  }
+
+  const pathDetail = friendlyOrgUrl(detail?.name, detail?.id);
+  if (asPath !== pathDetail) {
+    handleRedirect(res, 301, pathDetail);
+  }
+
   let seo = {};
   if (detail?.name) {
-    seo = seoOrganization(detail.name.trim(), detail.id);
+    seo = seoOrganization(detail.name, detail.id);
   }
 
   return {
