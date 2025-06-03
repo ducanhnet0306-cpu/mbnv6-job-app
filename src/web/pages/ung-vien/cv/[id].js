@@ -35,9 +35,6 @@ const Candidate = props => {
           citiesConfig
         );
         setSeoData(seo);
-        if (asPath !== seo.canonical) {
-          route.replace(seo.canonical);
-        }
       } else {
         route.replace(Resources.pages.candidates);
       }
@@ -124,8 +121,7 @@ Candidate.getInitialProps = async ({ query }) => {
     footer: commonConfig.footer,
     jobConfig,
     citiesConfig: commonConfig.cities,
-    id,
-    asPath
+    id
   };
 };
 
