@@ -15,7 +15,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const Candidate = props => {
-  const { citiesConfig, jobConfig, id, asPath } = props;
+  const { citiesConfig, jobConfig, id, pathCurrent } = props;
   const route = useRouter();
   const {
     state: {
@@ -36,7 +36,7 @@ const Candidate = props => {
           citiesConfig
         );
         setSeoData(seo);
-        if (asPath !== seo.canonical) {
+        if (pathCurrent !== seo.canonical) {
           route.replace(seo.canonical);
         }
       } else {
@@ -111,8 +111,10 @@ Candidate.config = {
   isBgr: true
 };
 
-Candidate.getInitialProps = async ({ query, asPath }) => {
+Candidate.getInitialProps = async ({ query }) => {
   const { slug } = query;
+
+  const pathCurrent = `/chi-tiet-ung-vien/${slug}`;
 
   const id = getIdFromUrl(slug);
 
@@ -127,7 +129,7 @@ Candidate.getInitialProps = async ({ query, asPath }) => {
     jobConfig,
     citiesConfig: commonConfig.cities,
     id,
-    asPath
+    pathCurrent
   };
 };
 
