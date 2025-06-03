@@ -72,8 +72,9 @@ Organization.config = {
   isBgr: true
 };
 
-Organization.getInitialProps = async ({ res, query, asPath }) => {
+Organization.getInitialProps = async ({ res, query }) => {
   const { org_id } = query;
+  const pathCurrent = `/doanh-nghiep/${query.id}`;
   const orgId = org_id ? org_id : getIdFromUrl(query.id);
 
   const commonConfig = await getCommonConfig();
@@ -100,7 +101,7 @@ Organization.getInitialProps = async ({ res, query, asPath }) => {
   }
 
   const pathDetail = friendlyOrgUrl(detail?.name, detail?.id);
-  if (asPath !== pathDetail) {
+  if (pathCurrent !== pathDetail) {
     handleRedirect(res, 301, pathDetail);
   }
 
