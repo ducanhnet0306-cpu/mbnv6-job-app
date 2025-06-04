@@ -56,7 +56,10 @@ export const Jobseeker = ({
   const renderNoneJobseeker = () => (
     <CardTitle>
       <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
-      <Link href={Resources.pages.createJobseeker} passHref>
+      <Link
+        href={`${Resources.pages.createJobseeker}?code=vln_listing`}
+        passHref
+      >
         <img src="/icons/plus-blue.svg" alt="" width={20} height={20} />
         <span>Tạo hồ sơ mới</span>
       </Link>

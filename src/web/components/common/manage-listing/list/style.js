@@ -2106,15 +2106,19 @@ export const BoxError = ({ message, item }) => {
               <div>
                 <p className="title">
                   Bạn có thể <b>sửa lỗi và nâng cao chất lượng</b> tin đăng bằng
-                  cách
+                  cách:
                 </p>
-                <li className="title">Xóa các nội dung vi phạm uy định</li>
-                <li className="title">Tin đang phải đúng chính tả, cú pháp</li>
-                <li className="title">
-                  Điều chỉnh / tạo thông tin doanh nghiệp
-                </li>
+                <li className="title">Xóa các nội dung vi phạm quy định</li>
+                <li className="title">Tin đăng phải đúng chính tả, cú pháp</li>
                 <li className="title">
                   Không đăng tải nội dung sai sự thật, không có thật
+                </li>
+                <li className="title">
+                  Điều chỉnh / tạo thông tin doanh nghiệp nếu là tin tuyển dụng
+                </li>
+                <li className="title">
+                  Thêm các nội dung mô tả cụ thể về bất động sản, công việc, món
+                  hàng muốn giao dịch
                 </li>
                 <li className="title">Thêm hình ảnh minh họa</li>
               </div>
