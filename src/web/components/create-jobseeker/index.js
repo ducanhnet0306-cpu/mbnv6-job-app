@@ -37,6 +37,12 @@ import { InputRender } from '../common/recruit/input-render';
 import { UploadAvatar } from './upload-avatar';
 import SEO from '../common/seo';
 
+const codeRedirect = {
+  mbn_listing: 'mbn_listing',
+  vln_listing: 'vln_listing',
+  jobseeker: 'jobseeker'
+};
+
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
   const avatar = watch(uploadInput.name, '');
@@ -298,7 +304,24 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
   };
 
   const redirectJobseeker = () => {
-    location.replace(Resources.pages.jobseeker);
+    const { code = '' } = router.query;
+    switch (code) {
+      case codeRedirect.mbn_listing:
+        location.replace(Resources.mbnPages.listingJob);
+        break;
+
+      case codeRedirect.vln_listing:
+        location.replace(Resources.pages.listing);
+        break;
+
+      case codeRedirect.jobseeker:
+        location.replace(Resources.pages.jobseeker);
+        break;
+
+      default:
+        location.replace(Resources.pages.jobseeker);
+        break;
+    }
   };
 
   if (addSuccess && counter === 0) {
