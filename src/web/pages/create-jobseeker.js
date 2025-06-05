@@ -64,7 +64,7 @@ const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
 };
 
 CreateJobseeker.config = {
-  auth: false,
+  auth: true,
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {
