@@ -307,19 +307,19 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
     const { code = '' } = router.query;
     switch (code) {
       case codeRedirect.mbn_listing:
-        location.replace(Resources.mbnPages.listingJob);
+        window.location.replace(Resources.mbnPages.listingJob);
         break;
 
       case codeRedirect.vln_listing:
-        location.replace(Resources.pages.listing);
+        window.location.replace(Resources.pages.listing);
         break;
 
       case codeRedirect.jobseeker:
-        location.replace(Resources.pages.jobseeker);
+        window.location.replace(Resources.pages.jobseeker);
         break;
 
       default:
-        location.replace(Resources.pages.jobseeker);
+        window.location.replace(Resources.pages.jobseeker);
         break;
     }
   };
