@@ -11,8 +11,7 @@ export const ImageUploadedBlock = styled.div`
   align-items: center;
   position: relative;
   overflow: hidden;
-  margin-bottom: 10px;
-  margin-right: 6px;
+
   z-index: 1;
   background-color: ${props =>
     props.status == Constant.upload.image.status.error

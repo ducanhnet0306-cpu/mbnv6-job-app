@@ -14,23 +14,21 @@ import { UploadBase } from '../upload-base';
 const UploadImageWrapper = styled.div`
   width: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  gap: 16px;
+  align-items: flex-end;
   ${device.down.lg`
     width: 100%
   `}
 `;
-
 const ImageWrapper = styled.div`
-  width: 100%;
   display: flex;
   flex-wrap: wrap;
-
   > div {
     width: 100%;
     display: flex;
     flex-wrap: wrap;
   }
-
   ${device.down.md`
     margin-left: 4px;
   `}
@@ -141,11 +139,6 @@ const UploadAvatar = props => {
     }
   }, [modalCropImage]);
 
-  const handleEditImage = (item, e) => {
-    e.stopPropagation();
-    handleModalUpload();
-  };
-
   const handleModalUpload = () => {
     setModalCropImage(!modalCropImage);
   };
@@ -159,7 +152,6 @@ const UploadAvatar = props => {
             <div>
               <ImageUploadedApply
                 data={file}
-                editImage={handleEditImage}
                 removeImage={handleRemoveImage}
                 disableBtn={disableBtn}
               />
@@ -171,7 +163,6 @@ const UploadAvatar = props => {
           maxFiles={1}
           ref={uploadRef}
           wrapper={UploadWrapper}
-          wrapperStyle={{ display: file ? 'none' : 'block' }}
           files={file ? [file] : []}
           setFiles={setFiles}
           modalUpload={modalCropImage}
@@ -179,8 +170,7 @@ const UploadAvatar = props => {
           fileUrl={fileUrl}
         >
           <ContentUpload
-            onClick={handleModalUpload}
-            title="Tải lên ảnh đại diện"
+            title={file ? 'Tải lên ảnh khác' : 'Tải lên ảnh đại diện'}
           />
         </UploadBase>
       </UploadImageWrapper>

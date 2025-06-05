@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useState } from 'react';
+import { forwardRef, useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components';
 import ImageUploaded from './image-uploaded';
 import { UploadBase } from '@/components/common/upload-base';
@@ -11,8 +11,9 @@ const UploadImageWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 16px 0px;
-
+  padding: 16px 0px 24px 0;
+  position: relative;
+  align-items: center;
   ${device.down.lg`
     width: 100%
   `}
@@ -47,22 +48,57 @@ const ImageWrapper = styled.div`
   ${device.down.md`
     margin-left: 4px;
   `}
+
+  ${props =>
+    props?.hasFile &&
+    `
+    width: 108px;
+  `}
 `;
 
-const UploadWrapper = styled.div`
+const UploadWrapper = ({ hasFile }) => styled.div`
   height: 148px;
+  width: 100%;
   border: 1px solid #ecedef;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
+
+  ${hasFile &&
+  `  width: 108px;
+    height: 108px;
+     border: none;
+     background-color: transparent;
+   
+    `}
 `;
 
 const IconCamera = styled.div`
   width: 100px;
   height: 100px;
   background: url('/images/camera.png') no-repeat center;
+`;
+
+const Action = styled.div`
+  padding: 4px;
+  background-color: var(--state-white);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+
+  img {
+    cursor: pointer;
+  }
+`;
+
+const EditButton = styled(Action)`
+  position: absolute;
+  cursor: pointer;
+  bottom: 6px;
+  right: 6px;
+  z-index: 2;
 `;
 
 export const UploadAvatar = forwardRef((props, ref) => {
@@ -128,18 +164,22 @@ export const UploadAvatar = forwardRef((props, ref) => {
     f => f.status === Constant.upload.image.status.waiting
   );
 
+  const getStyled = useMemo(
+    () => (file ? { position: 'absolute', bottom: '24px' } : {}),
+    [file]
+  );
+
   return (
     <UploadImageWrapper>
       {label && <Label>{label}</Label>}
       {tip && <Tips>{tip}</Tips>}
 
       {file && (
-        <ImageWrapper>
+        <ImageWrapper hasFile={file ? true : false}>
           <div>
             <ImageUploaded
               data={file}
               removeImage={handleRemoveImage}
-              editImage={handleEditImage}
               disableBtn={disableBtn}
             />
           </div>
@@ -149,15 +189,21 @@ export const UploadAvatar = forwardRef((props, ref) => {
       <UploadBase
         maxFiles={1}
         ref={ref}
-        wrapper={UploadWrapper}
-        wrapperStyle={{ display: files.length > 0 ? 'none' : 'flex' }}
+        wrapper={UploadWrapper({ hasFile: file ? true : false })}
         files={files}
+        wrapperStyle={getStyled}
         setFiles={setFiles}
         modalUpload={modalCropAvatar}
         handleModalUpload={handleModalUpload}
         fileUrl={value}
+        isEdit={true}
+        editContent={
+          <EditButton>
+            <img alt="" src="/icons/edit-icon.svg" width={16} height={16} />
+          </EditButton>
+        }
       >
-        <IconCamera onClick={handleModalUpload} />
+        {!file && <IconCamera />}
       </UploadBase>
     </UploadImageWrapper>
   );
