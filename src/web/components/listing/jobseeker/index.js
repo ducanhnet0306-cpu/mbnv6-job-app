@@ -57,7 +57,7 @@ export const Jobseeker = ({
     <CardTitle>
       <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
       <Link
-        href={`${Resources.pages.createJobseeker}?code=vln_listing`}
+        href={`${Resources.pages.createJobseeker}?code=vln_listing&is_reader=true`}
         passHref
       >
         <img src="/icons/plus-blue.svg" alt="" width={20} height={20} />
