@@ -25,6 +25,12 @@ export const ModalBackDrop = styled.div`
   &.closing {
     opacity: 0;
   }
+  &.sub-backdrop {
+    @media (min-width: ${size.lg}px) {
+      border-radius: 16px;
+      box-shadow: #000 0px 0px 1px;
+    }
+  }
 `;
 
 export const ModalWrapper = styled.div`

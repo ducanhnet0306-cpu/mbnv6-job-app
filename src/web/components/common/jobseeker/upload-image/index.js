@@ -79,6 +79,16 @@ const UploadImageWrapper = styled.div`
   ${device.down.lg`
     width: 100%
   `}
+
+  .content {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+
+    ${device.down.lg`
+    width: 80px;
+   `}
+  }
 `;
 
 const ImageWrapper = styled.div`
@@ -91,6 +101,14 @@ const ImageWrapper = styled.div`
     display: flex;
     flex-wrap: wrap;
   }
+`;
+
+const WrapperUploadBase = styled.div`
+  position: absolute;
+
+  height: 100%;
+
+  width: 100%;
 `;
 
 const UploadAvatar = props => {
@@ -126,11 +144,10 @@ const UploadAvatar = props => {
     }
   };
 
-  const handleEditImage = (item, e) => {
+  const handleEditImage = (e, nextFn) => {
     e.stopPropagation();
-
     if (recordDefinition()) {
-      handleModalUpload();
+      nextFn();
     } else {
       const msg =
         'Vui lòng vào Sửa hồ sơ để cập nhật thông tin khi hồ sơ vi phạm hoặc đang chờ xét duyệt';
@@ -154,23 +171,24 @@ const UploadAvatar = props => {
         {file && (
           <ImageWrapper>
             <div>
-              <ImageUploaded data={file} editImage={handleEditImage} />
+              <ImageUploaded data={file} />
             </div>
           </ImageWrapper>
         )}
-
-        <div onClick={onClickUploadWrapper}>
+        <div className="content" onClick={onClickUploadWrapper}>
           <UploadBase
             maxFiles={1}
             ref={uploadRef}
-            wrapper={ImageUploadedBlock}
-            wrapperStyle={{ display: 'none' }}
+            wrapper={WrapperUploadBase}
+            wrapperStyle={{ display: 'block' }}
             files={file ? [file] : []}
             setFiles={setFiles}
             modalUpload={modalCropAvatar}
             handleModalUpload={handleModalUpload}
             fileUrl={fileUrl}
             allowClick={recordDefinition}
+            isEdit={true}
+            handleEditImage={handleEditImage}
           />
         </div>
       </UploadImageWrapper>
@@ -268,7 +286,7 @@ const EditButton = styled.div`
   }
 `;
 
-const ImageUploaded = ({ data, editImage }) => {
+const ImageUploaded = ({ data }) => {
   const status = data.id ? Constant.upload.image.status.success : data.status;
 
   return (
@@ -293,14 +311,6 @@ const ImageUploaded = ({ data, editImage }) => {
         } else {
           return (
             <>
-              <EditButton onClick={e => editImage(data, e)}>
-                <img
-                  alt=""
-                  src="/icons/camera-fill-black.svg"
-                  width={16}
-                  height={16}
-                />
-              </EditButton>
               <img src={data.url} alt="" className="image-ondrag" />
             </>
           );
