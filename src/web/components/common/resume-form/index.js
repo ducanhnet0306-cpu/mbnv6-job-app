@@ -101,7 +101,7 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
 
   const onClickCreateJobseeker = () => {
     pushClickCreateProfileGA();
-    router.push(Resources.pages.createJobseeker);
+    router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
   };
 
   const redirectToJobseeker = () => {

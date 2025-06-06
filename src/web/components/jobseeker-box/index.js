@@ -104,7 +104,7 @@ export const JobseekerBox = ({
     const redirect =
       authorized && jobseeker
         ? Resources.pages.jobseeker
-        : Resources.pages.createJobseeker;
+        : `${Resources.pages.createJobseeker}?is_reader=true`;
     router.push(redirect);
   };
 

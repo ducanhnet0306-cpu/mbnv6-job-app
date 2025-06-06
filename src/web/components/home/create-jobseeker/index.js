@@ -21,7 +21,7 @@ const CreateJobseekerHome = () => {
 
   const onClickCreateJobseeker = () => {
     pushClickCreateProfileGA();
-    router.push(Resources.pages.createJobseeker);
+    router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
   };
 
   return (
