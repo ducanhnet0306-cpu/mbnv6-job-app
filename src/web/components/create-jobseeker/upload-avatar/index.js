@@ -109,7 +109,8 @@ export const UploadAvatar = forwardRef((props, ref) => {
     setValue,
     control,
     handleModalUpload,
-    modalCropAvatar
+    modalCropAvatar,
+    dropzoneRef
   } = props;
 
   const [files, setFiles] = useState([]);
@@ -155,11 +156,6 @@ export const UploadAvatar = forwardRef((props, ref) => {
     setFiles(currentFile => currentFile.filter(file => file != item));
   };
 
-  const handleEditImage = (item, e) => {
-    e.stopPropagation();
-    handleModalUpload();
-  };
-
   const disableBtn = files.some(
     f => f.status === Constant.upload.image.status.waiting
   );
@@ -202,6 +198,7 @@ export const UploadAvatar = forwardRef((props, ref) => {
             <img alt="" src="/icons/edit-icon.svg" width={16} height={16} />
           </EditButton>
         }
+        dropzoneRef={dropzoneRef}
       >
         {!file && <IconCamera />}
       </UploadBase>

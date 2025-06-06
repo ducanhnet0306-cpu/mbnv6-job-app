@@ -2,7 +2,14 @@ import dynamic from 'next/dynamic';
 import { Constant } from '@/resources';
 import { uploadAWSService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
-import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState
+} from 'react';
 import { useDropzone } from 'react-dropzone';
 import { PopupType } from '../popup';
 import { Button, ButtonVariant } from '../form';
@@ -103,7 +110,8 @@ export const UploadBase = forwardRef((props, ref) => {
       allowClick,
       isEdit,
       editContent,
-      handleEditImage
+      handleEditImage,
+      dropzoneRef
     } = props;
 
     const cropperRef = useRef(null);
@@ -189,6 +197,18 @@ export const UploadBase = forwardRef((props, ref) => {
         }
       }
     };
+
+    useImperativeHandle(
+      dropzoneRef,
+      () => {
+        return {
+          openUpload() {
+            open();
+          }
+        };
+      },
+      [dropzoneRef, open]
+    );
 
     const uploadSuccess = (data, index, filesUpdate) => {
       filesUpdate[index] = {
@@ -298,6 +318,7 @@ export const UploadBase = forwardRef((props, ref) => {
         <Wrapper
           style={wrapperStyle}
           {...getRootProps({ className: 'dropzone' })}
+          ref={dropzoneRef}
         >
           {children}
 
@@ -358,5 +379,6 @@ UploadBase.defaultProps = {
   allowClick: () => true,
   isEdit: false,
   editContent: null,
-  handleEditImage: null
+  handleEditImage: null,
+  dropzoneRef: null
 };
