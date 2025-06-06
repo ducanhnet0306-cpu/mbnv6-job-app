@@ -1,13 +1,91 @@
+import dynamic from 'next/dynamic';
 import { Constant } from '@/resources';
 import { uploadAWSService } from '@/services';
 import { dataURItoBlob } from '@/utils/common';
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import Popup, { PopupType } from '../popup';
+import { PopupType } from '../popup';
 import { Button, ButtonVariant } from '../form';
 import { Cropper } from 'react-cropper';
-import { WrapCropImage, WrapperButton } from './style';
 import 'cropperjs/dist/cropper.css';
+
+const Popup = dynamic(() => import('../popup'), {
+  ssr: false
+});
+
+import styled from 'styled-components';
+
+const WrapCropImage = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+
+  .cropper-crop-box,
+  .cropper-view-box {
+    border-radius: 50%;
+  }
+
+  .cropper-view-box {
+    box-shadow: 0 0 0 1px #39f;
+    outline: 0;
+  }
+
+  .cropper-face {
+    background-color: inherit !important;
+  }
+
+  .cropper-dashed,
+  .cropper-point.point-se,
+  .cropper-point.point-sw,
+  .cropper-point.point-nw,
+  .cropper-point.point-ne,
+  .cropper-line {
+    display: none !important;
+  }
+
+  .cropper-view-box {
+    outline: inherit !important;
+  }
+`;
+
+const WrapperButton = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2;
+  gap: 2%;
+  width: 100%;
+  padding: 2%;
+  padding-bottom: 0;
+`;
+
+const EditContent = styled.div`
+  position: absolute;
+  width: 100%;
+  height: 100%;
+`;
+
+const Action = styled.div`
+  padding: 4px;
+  background-color: var(--state-white);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+
+  img {
+    cursor: pointer;
+  }
+`;
+const EditButton = styled(Action)`
+  position: absolute;
+  cursor: pointer;
+  bottom: 6px;
+  right: 6px;
+  z-index: 2;
+`;
 
 const maxSize = 30 * 1024 * 1024; // 30MB.
 
@@ -22,7 +100,10 @@ export const UploadBase = forwardRef((props, ref) => {
       setFiles,
       modalUpload,
       handleModalUpload,
-      allowClick
+      allowClick,
+      isEdit,
+      editContent,
+      handleEditImage
     } = props;
 
     const cropperRef = useRef(null);
@@ -61,6 +142,7 @@ export const UploadBase = forwardRef((props, ref) => {
           image.src = theFile.target.result;
           image.onload = () => {
             setImageUpload(reader.result);
+            handleModalUpload();
           };
         };
 
@@ -84,13 +166,15 @@ export const UploadBase = forwardRef((props, ref) => {
       }
     });
 
-    const { getRootProps, getInputProps } = useDropzone({
+    const { getRootProps, getInputProps, open } = useDropzone({
       onDrop,
       accept: { 'image/jpeg': [], 'image/gif': [], 'image/png': [] },
       maxFiles: maxFiles,
       maxSize: maxSize,
       noDrag: true,
-      multiple: maxFiles > 1
+      multiple: maxFiles > 1,
+      noKeyboard: true,
+      noClick: isEdit && handleEditImage ? true : false
     });
 
     const uploadAWS = async (fileImage, index, filesUpdate) => {
@@ -211,11 +295,32 @@ export const UploadBase = forwardRef((props, ref) => {
 
     return (
       <>
-        <Wrapper style={wrapperStyle}>{children}</Wrapper>
+        <Wrapper
+          style={wrapperStyle}
+          {...getRootProps({ className: 'dropzone' })}
+        >
+          {children}
 
-        <div {...getRootProps()}>
-          <input {...getInputProps()} ref={ref} />
-        </div>
+          {files?.length > 0 && isEdit ? (
+            <EditContent>
+              <input {...getInputProps()} />
+              {editContent ? (
+                <>{editContent}</>
+              ) : (
+                <EditButton onClick={e => handleEditImage(e, open)}>
+                  <img
+                    alt=""
+                    src="/icons/camera-fill-black.svg"
+                    width={16}
+                    height={16}
+                  />
+                </EditButton>
+              )}
+            </EditContent>
+          ) : (
+            <input {...getInputProps()} />
+          )}
+        </Wrapper>
 
         {modalUpload && (
           <>
@@ -235,6 +340,7 @@ export const UploadBase = forwardRef((props, ref) => {
               body={cropContent}
               footer={cropFooter}
               scrollConfig={{ scrollable: scrollBodyToMiddle, offset: 210 }}
+              subBackdrop={true}
             />
           </>
         )}
@@ -249,5 +355,8 @@ UploadBase.defaultProps = {
   files: [],
   setFiles: () => void 0,
   handleModalUpload: () => void 0,
-  allowClick: () => true
+  allowClick: () => true,
+  isEdit: false,
+  editContent: null,
+  handleEditImage: null
 };
