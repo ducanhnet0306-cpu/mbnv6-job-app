@@ -221,7 +221,9 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const redirectToManageListing = () => {
-    router.push(`${Resources.pages.createJobseeker}?code=jobseeker`);
+    router.push(
+      `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
+    );
   };
 
   return (

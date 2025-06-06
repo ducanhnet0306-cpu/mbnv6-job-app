@@ -70,7 +70,9 @@ export const JobseekerCard = ({
             variant={ButtonVariant.outlineGray}
             onClick={() => {
               router.push(
-                Resources.mbnPages.login(Resources.pages.createJobseeker)
+                Resources.mbnPages.login(
+                  `${Resources.pages.createJobseeker}?is_reader=true`
+                )
               );
             }}
           >
@@ -101,7 +103,10 @@ export const JobseekerCard = ({
             noneJobseekerContent={
               <CardTitle>
                 <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
-                <Link href={Resources.pages.createJobseeker} passHref>
+                <Link
+                  href={`${Resources.pages.createJobseeker}?is_reader=true`}
+                  passHref
+                >
                   <img
                     src="/icons/plus-blue.svg"
                     alt=""
