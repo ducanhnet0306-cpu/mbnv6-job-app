@@ -48,7 +48,7 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const avatar = watch(uploadInput.name, '');
 
   const ref = useRef();
-
+  const dropzoneRef = useRef();
   const [modalCropAvatar, setModalCropAvatar] = useState(false);
 
   const onIgnore = () => {
@@ -58,6 +58,10 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
   const handleModalUpload = () => {
     setModalCropAvatar(!modalCropAvatar);
+  };
+
+  const handleOpenParent = () => {
+    dropzoneRef?.current?.openUpload();
   };
 
   return (
@@ -73,6 +77,7 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
           control={control}
           modalCropAvatar={modalCropAvatar}
           handleModalUpload={handleModalUpload}
+          dropzoneRef={dropzoneRef}
         />
       </Content>
 
@@ -84,7 +89,7 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
             Tiếp tục
           </Button>
         ) : (
-          <Button onClick={handleModalUpload} variant={ButtonVariant.solidBlue}>
+          <Button onClick={handleOpenParent} variant={ButtonVariant.solidBlue}>
             Thêm ảnh đại diện
           </Button>
         )}
