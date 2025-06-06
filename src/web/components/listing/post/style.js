@@ -103,7 +103,7 @@ export const QuickLinkCreateCV = () => {
       <p>Tạo hồ sơ ứng viên để tiếp cận được với hàng triệu nhà tuyển dụng.</p>
       <CreateCVButton
         onClick={() => {
-          router.push(Resources.pages.createJobseeker);
+          router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
         }}
       >
         Tạo hồ sơ

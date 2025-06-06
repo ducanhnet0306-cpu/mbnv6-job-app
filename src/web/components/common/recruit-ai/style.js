@@ -1,6 +1,6 @@
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import  { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
 import styled, { css, keyframes } from 'styled-components';
@@ -674,10 +674,6 @@ export const ImageUploadedApply = ({
               {data.url && (
                 <div className="image-content">
                   <img src={data.url} alt="" className="image-ondrag" />
-                  <ContentUpload
-                    onClick={e => editImage(data, e)}
-                    title="Tải lên ảnh khác"
-                  />
                 </div>
               )}
             </>
