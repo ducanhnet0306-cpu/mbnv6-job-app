@@ -85,8 +85,10 @@ const ItemOption = styled.div`
   }
 `;
 
-const ErrorJobBusiness =
-  'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
+const ErrorJobBusiness = isReject =>
+  isReject
+    ? 'Bạn cần sửa lỗi vi phạm doanh nghiệp trước hoặc chuyển qua cá nhân'
+    : 'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
 
 const businessTypes = [
   {
@@ -149,6 +151,11 @@ export const InputShortListSpecial = props => {
       return {
         setError() {
           const hasBusinessInfo = isOnlyTypeBusiness(self);
+
+          const isOrgRejected =
+            self?.[Constant.status_business.field] ==
+            Constant.status_business.status_value.org_rejected;
+
           //submit lỗi khi chưa có TTDN hoặc TTDN bị vi phạm
           if (
             !hasBusinessInfo &&
@@ -156,7 +163,7 @@ export const InputShortListSpecial = props => {
               Constant.job_business_type.business.code
           ) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setError(ErrorJobBusiness);
+            setError(ErrorJobBusiness(isOrgRejected));
             return { isErrorBusiness: true };
           }
           return { isErrorBusiness: false };
@@ -170,18 +177,21 @@ export const InputShortListSpecial = props => {
   );
 
   useEffect(() => {
-    let list = isOnlyTypeBusiness(self)
-      ? businessTypes.filter(
-          item => item.id === Constant.job_business_type.business.code
-        )
-      : businessTypes;
+    let list =
+      isEdit && !record?.is_company
+        ? businessTypes
+        : isOnlyTypeBusiness(self)
+        ? businessTypes.filter(
+            item => item.id === Constant.job_business_type.business.code
+          )
+        : businessTypes;
 
     setOptions(list);
     // clear error
     if (isOnlyTypeBusiness(self) && error) {
       errorBusinessRef.current.ClearError();
     }
-  }, [item, self, error]);
+  }, [item, self, error, isEdit]);
 
   /**
    *
@@ -258,12 +268,7 @@ export const InputShortListSpecial = props => {
         })}
       </ListOption>
 
-      {/*Chỉ hiển thị lỗi khi chưa có TTDN  - status: 1*/}
-      {error &&
-        self?.[Constant.status_business.field] !=
-          Constant.status_business.status_value.org_rejected && (
-          <span className="error-business-type">{error}</span>
-        )}
+      {error && <span className="error-business-type">{error}</span>}
 
       {record?.job_business_type === idBusinessType && (
         <RenderBusinessInfo
