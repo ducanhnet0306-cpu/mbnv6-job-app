@@ -1,5 +1,5 @@
-import { filterServices } from '@/services';
 import styled, { css } from 'styled-components';
+import { filterServices } from '@/services';
 import { device } from 'styles/break-points';
 
 export const ListingContent = styled.div`
