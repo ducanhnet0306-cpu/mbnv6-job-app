@@ -1,7 +1,28 @@
+import queryString from 'query-string';
+import PropTypes from 'prop-types';
+import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
+import {
+  convertObjectToObjectByID,
+  convertObjectToParam,
+  scrollToTopSmoothly
+} from '@/utils/common';
 import { loadFavoriteClassifieds } from '@/utils/favorites';
-import { Breadcrumb, Container, SplitLine } from '../common';
+import { getSelectJobGA } from '@/utils/ga';
+import { trackingImpression } from '@/utils/listing';
+import { filterServices, getApiResp } from '@/services';
 import Meta from '../common/seo/meta';
+import ClassifiedNote from './note';
+import ListingPosting from './post';
+import ListingQuickLink from './quicklink';
+import SEO from '../common/seo';
+import ListingTag from './tag';
+import Filter from './filter';
+import { Jobseeker } from './jobseeker';
+import ListingLinkV2 from './linkv2';
+import { Breadcrumb, Container, SplitLine } from '../common';
 import SlickStyle from '@/styles/slick';
 import {
   ListingContent,
@@ -9,27 +30,6 @@ import {
   ListingSidebar,
   ListingTitleWrapper
 } from './style';
-import { Constant } from '@/resources';
-import ClassifiedNote from './note';
-import ListingPosting from './post';
-import ListingQuickLink from './quicklink';
-import SEO from '../common/seo';
-import ListingTag from './tag';
-import Filter from './filter';
-import { filterServices, getApiResp } from '@/services';
-import {
-  convertObjectToObjectByID,
-  convertObjectToParam,
-  scrollToTopSmoothly
-} from '@/utils/common';
-import { useRouter } from 'next/router';
-import PropTypes from 'prop-types';
-import { Jobseeker } from './jobseeker';
-import { useAppContext } from '@/context';
-import { getSelectJobGA } from '@/utils/ga';
-import { trackingImpression } from '@/utils/listing';
-import ListingLinkV2 from './linkv2';
-import queryString from 'query-string';
 
 const trackingIds = [];
 
@@ -186,11 +186,11 @@ const ListingBase = props => {
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList?.total > 0;
 
-  const showTags = hasClassified && currentFilterValues.tags?.length > 0;
+  const hasShowTags = hasClassified && currentFilterValues.tags?.length > 0;
 
-  const showLinks =
+  const isShowLinks =
     hasClassified &&
-    !showTags &&
+    !hasShowTags &&
     tagId == 0 &&
     currentFilterValues.links?.length > 0;
 
@@ -267,7 +267,7 @@ const ListingBase = props => {
     dataLayer.push({ ...data, post_listing });
   };
 
-  const empty = classifiedList?.items?.length === 0;
+  const isEmpty = classifiedList?.items?.length === 0;
 
   return (
     <>
@@ -295,9 +295,9 @@ const ListingBase = props => {
 
         <ListingContent>
           <ListingMain showDetail={!!detail}>
-            {showTags && <ListingTag items={currentFilterValues.tags} />}
+            {hasShowTags && <ListingTag items={currentFilterValues.tags} />}
 
-            {showLinks && (
+            {isShowLinks && (
               <ListingLinkV2
                 items={currentFilterValues.links}
                 sortValue={sortValue}
@@ -317,7 +317,7 @@ const ListingBase = props => {
               </div>
             )}
 
-            {empty && <ClassifiedNote status="empty" />}
+            {isEmpty && <ClassifiedNote status="empty" />}
 
             <ListingPosting
               classifieds={classifiedList?.items}
