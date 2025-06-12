@@ -18,7 +18,7 @@ const PageLoadingWrapper = styled.div`
   justify-content: center;
 `;
 
-const codesPage = {
+const CODES_PAGE = {
   jobseeker: 'jobseeker',
   suggestJDs: 'suggest_jds',
   cvDetail: 'cv_detail',
@@ -46,20 +46,20 @@ const EmailVerifyAll = () => {
       const code = resp.data.code.split('-');
 
       switch (code[0]) {
-        case codesPage.jobseeker:
+        case CODES_PAGE.jobseeker:
           location.href = Resources.pages.jobseeker;
           break;
-        case codesPage.suggestJDs:
+        case CODES_PAGE.suggestJDs:
           location.href = Resources.pages.suggestJDs;
           break;
-        case codesPage.cvDetail:
+        case CODES_PAGE.cvDetail:
           if (code.length < 2) {
             location.href = '/';
           } else {
             location.href = Resources.pages.cvDetail(code[1]);
           }
           break;
-        case codesPage.candidates:
+        case CODES_PAGE.candidates:
           location.href = Resources.pages.manageCandidates;
           break;
 
