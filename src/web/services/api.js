@@ -77,7 +77,7 @@ export const privateApi = async (path, method, body = null) => {
   return await callApi(path, method, headers, body);
 };
 
-const UploadBase = process.env.NEXT_PUBLIC_CDN_URL;
+const UploadBase = process.env.NEXT_PUBLIC_CDN_UPLOAD_URL;
 export const uploadApi = async (prefix, body = null) => {
   const headers = {};
   const url = UploadBase + prefix;
@@ -96,7 +96,7 @@ export const getQueryString = p => {
     .join('&');
 };
 
-const UploadOrgs = process.env.NEXT_PUBLIC_CDN_URL;
+const UploadOrgs = process.env.NEXT_PUBLIC_CDN_UPLOAD_URL;
 export const uploadApiOrgs = async (prefix, header, body) => {
   const { time, mac, key } = header;
   let headersRequest = {};
