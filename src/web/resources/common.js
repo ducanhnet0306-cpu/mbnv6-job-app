@@ -47,8 +47,7 @@ export const Resources = {
     postingFlow: '/dang-tin',
     contact: '',
     manageBusiness: '/dashboard/thong-tin-doanh-nghiep',
-    organization: p => `/doanh-nghiep/${p.taxCode}?org_id=${p.orgId}`,
-    candidatesDetail: id => `/ung-vien/cv/${id}`,
+    candidatesDetail: id => `/chi-tiet-ung-vien/${id}`,
     suggestJDs: '/cong-viec-phu-hop',
     cvDetail: id => `/dashboard/candidates/${id}`
   },
@@ -73,7 +72,8 @@ export const Resources = {
     },
     manageListing: `${MBNUrl}/dashboard/manage-listing`,
     mbpay: `${MBNUrl}/dashboard/mbpay`,
-    buyServiceJob: `${MBNUrl}/mua-dich-vu-viec-lam`
+    buyServiceJob: `${MBNUrl}/mua-dich-vu-viec-lam`,
+    listingJob: `${MBNUrl}/viec-lam/viec-tim-nguoi`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

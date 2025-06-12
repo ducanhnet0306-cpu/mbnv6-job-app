@@ -63,7 +63,14 @@ const Unread = styled.span`
   line-height: 15px;
 `;
 
-export const TabItem = ({ activeTab, id, title, onSelect, unread }) => {
+export const TabItem = ({
+  activeTab,
+  id,
+  title,
+  onSelect,
+  unread,
+  has_new
+}) => {
   return (
     <TabItemWrapper
       role="tab"
@@ -71,7 +78,7 @@ export const TabItem = ({ activeTab, id, title, onSelect, unread }) => {
       onClick={() => onSelect(id)}
     >
       <span className="title">{title}</span>
-      {unread > 0 && <Unread>{unread}</Unread>}
+      {has_new && unread > 0 && <Unread>{unread}</Unread>}
     </TabItemWrapper>
   );
 };
@@ -282,6 +289,10 @@ const TabContentWrapper = styled.div`
       border-bottom-right-radius: 8px;
   }  
   `}
+  .img-action-view {
+    width: 1px;
+    height: 1px;
+  }
 `;
 
 const EmptyWrapper = styled.div`
@@ -391,6 +402,12 @@ export const TabContent = ({
 
   return (
     <TabContentWrapper active={id === activeTab}>
+      {id === activeTab && data?.action_view && (
+        <div
+          dangerouslySetInnerHTML={{ __html: data.action_view }}
+          className="img-action-view"
+        />
+      )}
       {authorized ? (
         <>
           {isEmpty ? (

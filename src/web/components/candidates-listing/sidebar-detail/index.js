@@ -31,6 +31,7 @@ import Link from 'next/link';
 import { getCandidateGA } from '@/utils/ga';
 import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 import { UpdatedAndLocation } from '../listing/style';
+import { friendlyCandidateUrl } from '@/utils/candidate';
 
 const SidebarDetail = ({
   user_id,
@@ -184,7 +185,10 @@ const SidebarDetail = ({
             <div className="contact-info">
               <div className="full-name">
                 <Link
-                  href={`${Resources.pages.candidatesDetail(detail.user_id)}`}
+                  href={`${friendlyCandidateUrl(
+                    detail.full_name,
+                    detail.user_id
+                  )}`}
                   target="_blank"
                 >
                   {detail.full_name}

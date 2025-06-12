@@ -1,32 +1,46 @@
-import CandidateDetail from '@/components/candidate-detail';
 import Meta from '@/components/common/seo/meta';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   commonServices,
   getApiResp,
   getCommonConfig,
   jobseekerServices
 } from '@/services';
-import { capitalizeWords } from '@/utils/common';
-import { useRouter } from 'next/router';
+import { seoCandidateDetail } from '@/utils/candidate';
+
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import CandidateDetail from '@/components/candidate-detail';
+import { useRouter } from 'next/router';
 
 const Candidate = props => {
-  const { citiesConfig, jobConfig } = props;
-  const router = useRouter();
-
+  const { citiesConfig, jobConfig, id } = props;
+  const route = useRouter();
   const {
     state: {
       user: { authorized }
     }
   } = useAppContext();
+  const [detailData, setDetailData] = useState({});
+  const [seoData, setSeoData] = useState({});
 
-  const id = router.query?.slug[0];
-
-  const [detail, setDetail] = useState({});
-  const [title, setTitle] = useState('');
+  useEffect(() => {
+    const getDetailInfo = async () => {
+      const detail = await getDetail(id, true);
+      if (detail) {
+        const seo = seoCandidateDetail(
+          detail,
+          jobConfig?.job_types,
+          citiesConfig
+        );
+        setSeoData(seo);
+      } else {
+        route.replace(Resources.pages.candidates);
+      }
+    };
+    getDetailInfo();
+  }, []);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -37,43 +51,29 @@ const Candidate = props => {
     });
   }, []);
 
-  useEffect(() => {
-    getDetail(id);
-  }, [id]);
-
-  useEffect(() => {
-    if (detail) {
-      const getJobConfigValue = (name, value) =>
-        jobConfig[name]?.find(i => i.id === value)?.name || '';
-
-      const gender = getJobConfigValue('gender', detail.gender);
-      setTitle(
-        `${capitalizeWords(detail.full_name)} - ${gender} - ${
-          detail.birth_year
-        }`
-      );
-    }
-  }, [detail]);
-
-  const getDetail = async id => {
+  const getDetail = async (id, returnData) => {
     const resp = await jobseekerServices.getDetail({ id });
 
     if (resp.success) {
-      setDetail(resp.data);
+      setDetailData(resp.data);
     } else {
       toast.error(resp.error?.message);
+    }
+
+    if (returnData) {
+      return resp?.data || null;
     }
   };
 
   return (
     <>
-      <Meta title={title} onlyTitle={true} />
+      <Meta {...seoData} />
 
       <CandidateDetail
         citiesConfig={citiesConfig}
-        detail={detail}
+        detail={detailData}
         jobConfig={jobConfig}
-        onReload={() => getDetail(id)}
+        onReload={() => getDetail(detailData.user_id)}
         authorized={authorized}
       />
     </>
@@ -108,20 +108,20 @@ Candidate.config = {
   isBgr: true
 };
 
-Candidate.getInitialProps = async () => {
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
-  const commonConfigTask = getCommonConfig();
+Candidate.getInitialProps = async ({ query }) => {
+  const { id } = query;
 
   const [jobConfig, commonConfig] = await Promise.all([
-    jobConfigTask,
-    commonConfigTask
+    getApiResp(commonServices.getJobConfig, {}),
+    getCommonConfig()
   ]);
 
   return {
     menuConfig: commonConfig.config,
     footer: commonConfig.footer,
     jobConfig,
-    citiesConfig: commonConfig.cities
+    citiesConfig: commonConfig.cities,
+    id
   };
 };
 

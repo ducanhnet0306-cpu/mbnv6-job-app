@@ -19,8 +19,8 @@ import { Button, ButtonVariant } from '../../form';
 import Table from '../../table';
 import queryString from 'query-string';
 import Image from 'next/image';
-import Link from 'next/link';
 import { LineHR } from '@/components/layout/type/common/header/header-top/header-search/search-detail/style';
+import { classifiedServices } from '@/services';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -1940,6 +1940,7 @@ const TextLink = styled.div`
   text-decoration: underline;
   text-decoration-style: solid;
   color: #003a9b;
+  width: fit-content;
   cursor: pointer;
   ${device.down.md`
       font-size: 12px;
@@ -1961,7 +1962,7 @@ const BodyErrorWrapper = styled.div`
   .content {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     font-size: 14px;
     .error-text {
       color: #bf1d28;
@@ -1969,18 +1970,26 @@ const BodyErrorWrapper = styled.div`
     }
 
     .list {
-      li {
-        font-size: 14px;
-        font-weight: 400;
+      ul {
+        margin-left: 24px;
+        li {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          color: #001018;
+          margin-bottom: 8px;
+        }
+      }
+
+      p {
         line-height: 20px;
-        color: #001018;
-        margin-left: 8px;
       }
     }
 
     > a {
       text-decoration: underline;
       color: #003a9b;
+      width: fit-content;
     }
   }
 
@@ -2024,8 +2033,18 @@ export const BoxError = ({ message, item }) => {
     }
   }, [openErrorPopup]);
 
-  const handleClickButton = (item, type) => {
-    if (type === 'edit') {
+  const handleClickButton = async (item, type) => {
+    if (type === 'new') {
+      const resp = await classifiedServices.postingCheckBlock();
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(
+          resp.error?.message ||
+            'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+        );
+      }
+    } else {
       let newUrl = '';
       if (item.source_id == Constant.sourceId.mbn) {
         newUrl = `${Resources.mbnPages.addPost}#id=${item.id}`;
@@ -2034,8 +2053,6 @@ export const BoxError = ({ message, item }) => {
       }
 
       window.location.href = newUrl;
-    } else {
-      router.push(Resources.pages.postingFlow);
     }
   };
 
@@ -2089,15 +2106,19 @@ export const BoxError = ({ message, item }) => {
               <div>
                 <p className="title">
                   Bạn có thể <b>sửa lỗi và nâng cao chất lượng</b> tin đăng bằng
-                  cách
+                  cách:
                 </p>
-                <li className="title">Xóa các nội dung vi phạm uy định</li>
-                <li className="title">Tin đang phải đúng chính tả, cú pháp</li>
-                <li className="title">
-                  Điều chỉnh / tạo thông tin doanh nghiệp
-                </li>
+                <li className="title">Xóa các nội dung vi phạm quy định</li>
+                <li className="title">Tin đăng phải đúng chính tả, cú pháp</li>
                 <li className="title">
                   Không đăng tải nội dung sai sự thật, không có thật
+                </li>
+                <li className="title">
+                  Điều chỉnh / tạo thông tin doanh nghiệp nếu là tin tuyển dụng
+                </li>
+                <li className="title">
+                  Thêm các nội dung mô tả cụ thể về bất động sản, công việc, món
+                  hàng muốn giao dịch
                 </li>
                 <li className="title">Thêm hình ảnh minh họa</li>
               </div>

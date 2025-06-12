@@ -312,6 +312,7 @@ const ListingBase = props => {
                   self={self}
                   citiesConfig={citiesConfig}
                   jobConfig={jobConfig}
+                  sourceCode="vln-listing"
                 />
               </div>
             )}
@@ -346,6 +347,7 @@ const ListingBase = props => {
                 self={self}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
+                sourceCode="vln-listing"
               />
 
               <ListingQuickLink quicklink={quickLinks} />
@@ -355,7 +357,9 @@ const ListingBase = props => {
 
         <SplitLine heightMobile={12} heightDesktop={22} />
 
-        <SEO data={seoData} />
+        {!router.query?.page || router.query?.page < 2 ? (
+          <SEO data={seoData} />
+        ) : null}
 
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>

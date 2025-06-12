@@ -50,12 +50,16 @@ export const Jobseeker = ({
   jobseeker,
   authorized,
   citiesConfig,
-  jobConfig
+  jobConfig,
+  sourceCode = ''
 }) => {
   const renderNoneJobseeker = () => (
     <CardTitle>
       <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
-      <Link href={Resources.pages.createJobseeker} passHref>
+      <Link
+        href={`${Resources.pages.createJobseeker}?code=vln_listing&is_reader=true`}
+        passHref
+      >
         <img src="/icons/plus-blue.svg" alt="" width={20} height={20} />
         <span>Tạo hồ sơ mới</span>
       </Link>
@@ -75,6 +79,7 @@ export const Jobseeker = ({
         unauthorizedContent={renderNoneJobseeker()}
         noneJobseekerContent={renderNoneJobseeker()}
         isListing={true}
+        sourceCode={sourceCode}
       />
     </JobseekerBoxWrapper>
   );

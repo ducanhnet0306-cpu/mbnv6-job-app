@@ -37,12 +37,18 @@ import { InputRender } from '../common/recruit/input-render';
 import { UploadAvatar } from './upload-avatar';
 import SEO from '../common/seo';
 
+const codeRedirect = {
+  mbn_listing: 'mbn_listing',
+  vln_listing: 'vln_listing',
+  jobseeker: 'jobseeker'
+};
+
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
   const avatar = watch(uploadInput.name, '');
 
   const ref = useRef();
-
+  const dropzoneRef = useRef();
   const [modalCropAvatar, setModalCropAvatar] = useState(false);
 
   const onIgnore = () => {
@@ -52,6 +58,10 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
   const handleModalUpload = () => {
     setModalCropAvatar(!modalCropAvatar);
+  };
+
+  const handleOpenParent = () => {
+    dropzoneRef?.current?.openUpload();
   };
 
   return (
@@ -67,6 +77,7 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
           control={control}
           modalCropAvatar={modalCropAvatar}
           handleModalUpload={handleModalUpload}
+          dropzoneRef={dropzoneRef}
         />
       </Content>
 
@@ -78,7 +89,7 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
             Tiếp tục
           </Button>
         ) : (
-          <Button onClick={handleModalUpload} variant={ButtonVariant.solidBlue}>
+          <Button onClick={handleOpenParent} variant={ButtonVariant.solidBlue}>
             Thêm ảnh đại diện
           </Button>
         )}
@@ -298,7 +309,24 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
   };
 
   const redirectJobseeker = () => {
-    location.replace(Resources.pages.jobseeker);
+    const { code = '' } = router.query;
+    switch (code) {
+      case codeRedirect.mbn_listing:
+        window.location.replace(Resources.mbnPages.listingJob);
+        break;
+
+      case codeRedirect.vln_listing:
+        window.location.replace(Resources.pages.listing);
+        break;
+
+      case codeRedirect.jobseeker:
+        window.location.replace(Resources.pages.jobseeker);
+        break;
+
+      default:
+        window.location.replace(Resources.pages.jobseeker);
+        break;
+    }
   };
 
   if (addSuccess && counter === 0) {

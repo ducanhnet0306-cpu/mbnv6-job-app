@@ -44,7 +44,10 @@ const Meta = props => {
       <meta property="og:type" content="website" />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={og_image} />
-      <meta property="og:title" content={`${title} - Vieclam.net`} />
+      <meta
+        property="og:title"
+        content={onlyTitle ? `${title}` : `${title} - Vieclam.net`}
+      />
       <meta property="og:description" content={description} />
       <meta property="fb:app_id" content={Resources.config.FB_APP_ID} />
       <link rel="canonical" href={canonical} />

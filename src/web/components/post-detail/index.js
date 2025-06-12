@@ -720,6 +720,7 @@ const PostDetail = ({
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}
+          sourceCode="vln-detail"
         />
       )}
 

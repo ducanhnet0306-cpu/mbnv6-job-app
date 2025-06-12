@@ -44,7 +44,8 @@ const Popup = ({
   scrollConfig,
   pinMarginTop,
   hasAnimation,
-  callbackRef
+  callbackRef,
+  subBackdrop
 }) => {
   const {
     state: {
@@ -90,6 +91,9 @@ const Popup = ({
 
     if (closing) classNames.push('closing');
 
+    if (subBackdrop) {
+      classNames.push('sub-backdrop');
+    }
     return classNames.join(' ');
   };
 
@@ -265,7 +269,8 @@ Popup.propTypes = {
    * Chỉ hoạt động khi `type === pin_bottom`. Ví dụ: `100px` */
   pinMarginTop: PropTypes.string,
   /** footerStyle. */
-  footerStyle: PropTypes.object
+  footerStyle: PropTypes.object,
+  subBackdrop: PropTypes.bool
 };
 
 Popup.defaultProps = {
@@ -278,7 +283,8 @@ Popup.defaultProps = {
   height: '',
   onScrollBody: () => void 0,
   scrollConfig: { scrollable: false },
-  footerStyle: null
+  footerStyle: null,
+  subBackdrop: false
 };
 
 export default Popup;

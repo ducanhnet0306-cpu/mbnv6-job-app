@@ -42,7 +42,10 @@ const EmailVerifyAll = () => {
         Constant.storageKey.token,
         JSON.stringify(resp.data.access_token)
       );
-      switch (resp.data.code) {
+
+      const code = resp.data.code.split('-');
+
+      switch (code[0]) {
         case CODES_PAGE.jobseeker:
           location.href = Resources.pages.jobseeker;
           break;
@@ -50,10 +53,14 @@ const EmailVerifyAll = () => {
           location.href = Resources.pages.suggestJDs;
           break;
         case CODES_PAGE.cvDetail:
-          location.href = Resources.pages.cvDetail(resp.data.id);
+          if (code.length < 2) {
+            location.href = '/';
+          } else {
+            location.href = Resources.pages.cvDetail(code[1]);
+          }
           break;
         case CODES_PAGE.candidates:
-          location.href = Resources.pages.candidates;
+          location.href = Resources.pages.manageCandidates;
           break;
 
         default:

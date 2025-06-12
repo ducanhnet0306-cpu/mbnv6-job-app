@@ -725,12 +725,12 @@ export const getSeoParamForCandidate = p => {
 /**
  *
  * @param {*} object
- * @param {*} fieldsKeep field không cần convert sang string - mặc định: sort_types
+ * @param {*} fieldsKeep field không cần convert sang string - mặc định: sort
  * @returns newObject: converted to string
  */
 export const convertArrayToStringFromObject = (
   object = {},
-  fieldsKeep = ['sort_types']
+  fieldsKeep = ['sort']
 ) => {
   if (Object.keys(object) <= 0) {
     return null;
@@ -766,4 +766,30 @@ export const convertArrayOneElementToNumber = (
 
     return result;
   }, {});
+};
+
+export const getIdFromUrl = url => {
+  var m = url.match(/\d+$/g);
+  return m ? parseInt(m[0], 10) : 0;
+};
+
+export const friendlyStr = name => {
+  let slug = name.toLowerCase();
+  slug = slug.replace(/\([^)]*\)/g, '');
+  slug = slug.replace(/đ/g, 'd');
+  slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  slug = slug.replace(/[^a-z0-9\s-]/g, '');
+  slug = slug.trim().replace(/\s+/g, '-');
+  slug = slug.replace(/-+/g, '-');
+  return slug;
+};
+
+export const toPascalCaseWithSpaces = str => {
+  return str
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 };

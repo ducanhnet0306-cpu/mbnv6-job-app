@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import Meta from 'components/common/seo/meta';
 import styled, { css } from 'styled-components';
-import { MBNUrl, Resources } from '@/resources';
+import { Constant, MBNUrl, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { CardItem } from '../card/item';
@@ -14,6 +14,7 @@ import { PageLoader } from 'components/common';
 import AutoApply from '../common/auto-apply';
 import { typeList } from '@/pages/cong-viec-phu-hop';
 import { userAction } from '@/context/actions/user-action';
+import { storage } from '@/browser/storage';
 
 const ImgSrc = `${Resources.images.staticUrl}/images/suitable-jobs/`;
 const activeColor = '#23A95D';
@@ -421,6 +422,7 @@ const SuggestSuitableJobs = props => {
     dispatch
   } = useAppContext();
   const { listJos } = props;
+  const storeLocal = storage.getCache(Constant.storageKey.suggestJobs) || {};
 
   const [loading, setLoading] = useState(true);
   const [loadingButton, setLoadingButton] = useState(false);
@@ -457,6 +459,13 @@ const SuggestSuitableJobs = props => {
     const hasSimilar = listJos[typeList.jobSimilars]?.length > 0;
 
     if (hasMatchings || hasSimilar) {
+      let idsStore = [];
+      const storeIdsApplySuccess = getLocalStore(jobseeker?.user_id || 0) || [];
+      if (storeIdsApplySuccess?.length > 0) {
+        idsStore = storeIdsApplySuccess;
+        setIdsApplySuccess(storeIdsApplySuccess);
+      }
+
       const matchings = hasMatchings
         ? listJos[typeList.jobMatchings].map(i => ({
             ...i,
@@ -465,22 +474,33 @@ const SuggestSuitableJobs = props => {
         : [];
       setListMatchings(matchings);
 
-      const similar = hasSimilar ? listJos[typeList.jobSimilars] : [];
+      const similar = hasSimilar
+        ? listJos[typeList.jobSimilars].map(i => ({
+            ...i,
+            [fieldApply]: false
+          }))
+        : [];
+
       SetListSimilar(similar);
 
       // Select tất cả item Công việc gợi ý
       if (hasMatchings) {
-        const initialSelected = listJos[typeList.jobMatchings].map(i => ({
-          recruiter_id: i.user_id,
-          job_id: i.id
-        }));
+        let listTemp = [];
+        listJos[typeList.jobMatchings].map(i => {
+          if (!idsStore.includes(i.id)) {
+            listTemp.push({
+              recruiter_id: i.user_id,
+              job_id: i.id
+            });
+          }
+        });
 
-        setSelectedJobs(initialSelected);
+        setSelectedJobs(listTemp);
       }
 
       setLoading(false);
     }
-  }, [listJos]);
+  }, [listJos, jobseeker]);
 
   useEffect(() => {
     if (idsApplySuccess?.length > 0) {
@@ -614,6 +634,8 @@ const SuggestSuitableJobs = props => {
 
       const idsCurrent = new Set(listId);
       setIdsApplySuccess([...idsCurrent]);
+
+      saveLocalStore([...idsCurrent]);
       toast.success(resp.data.message);
       setSelectedJobs([]);
     } else {
@@ -643,6 +665,43 @@ const SuggestSuitableJobs = props => {
     setCheckAllInterests(false);
 
     setSelectedJobs([]);
+  };
+
+  const saveLocalStore = ids => {
+    const now = new Date();
+    const expire = now.getTime() + 86400000;
+
+    const item = {
+      ids,
+      expired_at: expire
+    };
+
+    const { user_id } = jobseeker;
+
+    const save = {
+      ...storeLocal,
+      [user_id]: item
+    };
+
+    storage.setCache(Constant.storageKey.suggestJobs, save);
+  };
+
+  const getLocalStore = userID => {
+    const values = storeLocal;
+
+    if (!values?.[userID]) {
+      return null;
+    }
+
+    const now = new Date();
+
+    if (now.getTime() > values[userID].expired_at) {
+      delete values[userID];
+      storage.setCache(Constant.storageKey.suggestJobs, values);
+      return null;
+    } else {
+      return values[userID].ids;
+    }
   };
 
   const RenderCheckBox = ({ item, type, index }) => {
@@ -693,6 +752,7 @@ const SuggestSuitableJobs = props => {
       });
       disable = all;
     }
+
     return (
       <CheckBox onClick={() => !disable && onCheckAll(typeList.jobSimilars)}>
         <span className="label">Chọn tất cả</span>
@@ -770,9 +830,7 @@ const SuggestSuitableJobs = props => {
                     <div className="button">
                       <Button
                         variant={ButtonVariant.outlineGreen}
-                        onClick={() =>
-                          router.push(Resources.pages.manageListing)
-                        }
+                        onClick={() => router.push(Resources.pages.jobseeker)}
                         className="left"
                       >
                         Quản lý hồ sơ
@@ -843,6 +901,7 @@ const SuggestSuitableJobs = props => {
                                       </span>
                                     )}
                                     onViewOffPopup={onViewOffPopup}
+                                    sourceCode="vln-listing-matching"
                                   />
                                 </BoxAutoApply>
                               )}

@@ -40,7 +40,8 @@ export const Constant = {
     posting: 'posting_classified',
     manage_business: 'manage_business',
     jobseeker_data: 'jobseeker_data',
-    hidden_auto_apply: 'hidden_auto_apply'
+    hidden_auto_apply: 'hidden_auto_apply',
+    suggestJobs: 'suggest_jobs'
   },
   pagination: {
     dots: '...',
@@ -309,7 +310,9 @@ export const Constant = {
       //  Đã duyệt
       approved: 3,
       // org_level >= 2
-      is_business: 4
+      is_business: 4,
+      // TT DN vi phạm
+      org_rejected: 5
     }
   },
   organization_types: [

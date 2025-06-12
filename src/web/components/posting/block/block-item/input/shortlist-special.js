@@ -5,10 +5,7 @@ import { device } from 'styles/break-points';
 import { useAppContext } from '@/context';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
-import {
-  BlockInfoVerifyBusiness,
-  BlockInfoWaitingBusiness
-} from '@/components/posting/verify-business';
+import RenderBusinessInfo from '@/components/posting/verify-business';
 
 const selectedColor = 'rgba(8, 74, 185, 1)';
 const borderColor = 'rgba(218, 220, 223, 1)';
@@ -88,8 +85,10 @@ const ItemOption = styled.div`
   }
 `;
 
-const ErrorJobBusiness =
-  'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
+const ErrorJobBusiness = isReject =>
+  isReject
+    ? 'Bạn cần sửa lỗi vi phạm doanh nghiệp trước hoặc chuyển qua cá nhân'
+    : 'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
 
 const businessTypes = [
   {
@@ -100,6 +99,17 @@ const businessTypes = [
     id: Constant.job_business_type.personal.code,
     name: Constant.job_business_type.personal.name
   }
+];
+
+const idBusinessType = Constant.job_business_type.business.code;
+
+/**
+ * Những trạng thái user: Đã có TTDN và đang chờ duyệt
+ */
+const orgStatus = [
+  Constant.status_business.status_value.waiting,
+  Constant.status_business.status_value.approved,
+  Constant.status_business.status_value.is_business
 ];
 
 export const InputShortListSpecial = props => {
@@ -120,31 +130,18 @@ export const InputShortListSpecial = props => {
   } = useAppContext();
 
   const [options, setOptions] = useState([]);
-  const [warningBusiness, setWarningBusiness] = useState(false);
-  const [verifyBusiness, setVerifyBusiness] = useState(false);
 
   const [error, setError] = useState('');
 
   useEffect(() => {
-    const idBusinessType = Constant.job_business_type.business.code;
-    if (!isEdit) {
-      const isFiled = Object.hasOwn(record, Constant.posting.job_business_type);
-      if (!isFiled) {
-        setRecord(prevState => ({
-          ...prevState,
-          job_business_type: idBusinessType
-        }));
+    const isFiled = Object.hasOwn(record, Constant.posting.job_business_type);
+    if (!isFiled) {
+      setRecord(prevState => ({
+        ...prevState,
+        job_business_type: idBusinessType
+      }));
 
-        actionSaveLocalStore();
-      }
-
-      const businessTypeToCheck = isFiled
-        ? record?.job_business_type
-        : idBusinessType;
-
-      checkInfoBusiness(businessTypeToCheck, self);
-    } else {
-      checkInfoBusiness(record?.job_business_type, self);
+      actionSaveLocalStore();
     }
   }, [record?.job_business_type, actionSaveLocalStore]);
 
@@ -153,14 +150,20 @@ export const InputShortListSpecial = props => {
     () => {
       return {
         setError() {
-          if (
+          const hasBusinessInfo = isOnlyTypeBusiness(self);
+
+          const isOrgRejected =
             self?.[Constant.status_business.field] ==
-              Constant.status_business.status_value.reject &&
+            Constant.status_business.status_value.org_rejected;
+
+          //submit lỗi khi chưa có TTDN hoặc TTDN bị vi phạm
+          if (
+            !hasBusinessInfo &&
             record?.job_business_type ==
               Constant.job_business_type.business.code
           ) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setError(ErrorJobBusiness);
+            setError(ErrorJobBusiness(isOrgRejected));
             return { isErrorBusiness: true };
           }
           return { isErrorBusiness: false };
@@ -174,18 +177,21 @@ export const InputShortListSpecial = props => {
   );
 
   useEffect(() => {
-    let list = isOnlyTypeBusiness(self)
-      ? businessTypes.filter(
-          item => item.id === Constant.job_business_type.business.code
-        )
-      : businessTypes;
+    let list =
+      isEdit && !record?.is_company
+        ? businessTypes
+        : isOnlyTypeBusiness(self)
+        ? businessTypes.filter(
+            item => item.id === Constant.job_business_type.business.code
+          )
+        : businessTypes;
 
     setOptions(list);
     // clear error
     if (isOnlyTypeBusiness(self) && error) {
       errorBusinessRef.current.ClearError();
     }
-  }, [item, self, error]);
+  }, [item, self, error, isEdit]);
 
   /**
    *
@@ -193,10 +199,7 @@ export const InputShortListSpecial = props => {
    * @returns true: User đã có thông tin DN
    */
   const isOnlyTypeBusiness = useCallback(info => {
-    return (
-      info?.[Constant.status_business.field] !=
-      Constant.status_business.status_value.reject
-    );
+    return orgStatus.includes(info?.[Constant.status_business.field]);
   }, []);
 
   const changeBusiness = code => {
@@ -212,44 +215,13 @@ export const InputShortListSpecial = props => {
 
     actionSaveLocalStore();
 
-    if (code == Constant.job_business_type.personal.code) {
-      setWarningBusiness(false);
-      setVerifyBusiness(false);
-    } else {
-      checkInfoBusiness(code, self);
-      getSelf(code);
+    if (code == Constant.job_business_type.business.code) {
+      getSelf();
     }
   };
 
-  /**
-   *
-   * @param {*} code type job_business_type
-   * @param {*} data  info
-   * @returns
-   */
-  const checkInfoBusiness = useCallback((code, data) => {
-    if (code === Constant.job_business_type.business.code) {
-      const businessStatus = data?.[Constant.status_business.field];
-
-      setWarningBusiness(false);
-      if (
-        businessStatus == Constant.status_business.status_value.waiting ||
-        businessStatus == Constant.status_business.status_value.is_business
-      ) {
-        setWarningBusiness(true);
-        return;
-      }
-
-      // Công ty đã được duyệt (org_level >= 2)
-      const isBusinessApproved =
-        businessStatus == Constant.status_business.status_value.approved;
-
-      setVerifyBusiness(!isBusinessApproved);
-    }
-  }, []);
-
   // Get thông tin user
-  const getSelf = async code => {
+  const getSelf = async () => {
     const resp = await userServices.getSelf();
     const filedName = Constant.status_business.field;
     if (resp.success) {
@@ -261,18 +233,14 @@ export const InputShortListSpecial = props => {
           type: userAction.LOGIN,
           payload: { self: { ...data } }
         });
-        // Kiểm tra thông tin Doanh nghiệp của user
-        checkInfoBusiness(code, data);
       }
     }
   };
 
   const actionReload = useCallback(() => {
-    if (record?.job_business_type) {
-      getSelf(record.job_business_type);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, [record, getSelf]);
+    getSelf();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [getSelf]);
 
   return (
     <ShortListWrapper>
@@ -299,14 +267,15 @@ export const InputShortListSpecial = props => {
           );
         })}
       </ListOption>
+
       {error && <span className="error-business-type">{error}</span>}
 
-      {warningBusiness ? (
-        <BlockInfoWaitingBusiness />
-      ) : (
-        verifyBusiness && (
-          <BlockInfoVerifyBusiness actionReload={actionReload} />
-        )
+      {record?.job_business_type === idBusinessType && (
+        <RenderBusinessInfo
+          status={self?.[Constant.status_business.field]}
+          actionReload={actionReload}
+          recordBusinessType={record?.job_business_type}
+        />
       )}
     </ShortListWrapper>
   );

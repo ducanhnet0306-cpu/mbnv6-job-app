@@ -182,8 +182,15 @@ const PostingLayout = props => {
           item['status'] = Constant.upload.image.status.success;
         });
       }
-      result[Constant.posting.job_business_type] =
-        Constant.job_business_type.business.code;
+
+      if (!result?.is_company) {
+        result[Constant.posting.job_business_type] =
+          Constant.job_business_type.personal.code;
+      } else {
+        result[Constant.posting.job_business_type] =
+          Constant.job_business_type.business.code;
+      }
+
       setRecord(result);
       setDisplayType(DISPLAY_TYPE.posting);
     } else {

@@ -70,5 +70,7 @@ export const classifiedServices = {
   getLatestEnterprise: p => {
     const url = `/job/v1/classifieds/enterprise?${query.stringify(p)}`;
     return getCache(url, () => publicApi(url));
-  }
+  },
+  postingCheckBlock: () =>
+    privateApi(`/listing/v1/classifieds/posting-check-block`, method.post)
 };
