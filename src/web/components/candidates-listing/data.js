@@ -90,8 +90,14 @@ export const candidatesFilter = [
   // }
 ];
 
-export const sortData = [
-  { id: 800, label: 'Tất cả' },
-  { id: 801, label: 'Hồ sơ tốt' },
-  { id: 802, label: 'Mới nhất' }
-];
+export const defaultValueCandidate = {
+  education: 0,
+  experience: 0,
+  gender: 0,
+  job_contract_type: 0,
+  job_types: 0,
+  city_id: 0,
+  districts: [],
+  offset: 0,
+  limit: 20
+};

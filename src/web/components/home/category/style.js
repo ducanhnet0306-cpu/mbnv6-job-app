@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const CategoryWrapper = styled.div`
@@ -27,13 +27,14 @@ export const CardCategory = styled.div`
   border-radius: 12px;
   position: relative;
   border: 1px solid #dadcdf;
+  transition: all 0.25s ease-out;
 
   ${device.down.md`
     width: 100%;
   `}
   ${device.up.lg`
    &:hover {
-        box-shadow: 0px 1px 8px 0px #262de652;
+        box-shadow: 0px 6px 6px 0px #00537d1a;
       }
   `}
 `;

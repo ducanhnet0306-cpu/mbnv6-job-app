@@ -2,7 +2,7 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import { removeAccents } from '@/utils/common';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Constant } from '@/resources';
 import RenderTypeClick from '../../types/click';
@@ -90,7 +90,7 @@ export const CandidatesSubFilter = ({
   isMain = false,
   titleAll = 'Tất cả',
   typeInput = 'tick',
-  jobConfig,
+
   control,
   isAll,
   setIsAll
@@ -133,14 +133,29 @@ export const CandidatesSubFilter = ({
           setHasSearch(options.length > 10);
         } else {
           const options = jobFilterConfig[itemActive.dataSources.name] || [];
+          const jobTypesParams = params[itemActive.name];
           const optionsGroupBy = {};
+          let idsGroupBy = [];
 
-          jobConfig.job_type_groups.forEach(item => {
-            optionsGroupBy[+item.id] = options.filter(
-              o => o.code === item.code
-            );
+          jobFilterConfig?.job_type_groups?.forEach(item => {
+            const optionsFilter = options.filter(o => o.code === item.code);
+
+            if (jobTypesParams.length > 0) {
+              const jobTypesParamsSet = new Set(jobTypesParams);
+
+              const allOptionsIncluded = optionsFilter.every(option =>
+                jobTypesParamsSet.has(option.id)
+              );
+
+              if (allOptionsIncluded) {
+                idsGroupBy.push(item.id);
+              }
+            }
+
+            optionsGroupBy[+item.id] = optionsFilter;
           });
 
+          setJobTypeGroup(idsGroupBy);
           setOptionsJobType(optionsGroupBy);
         }
       }
@@ -374,7 +389,7 @@ export const CandidatesSubFilter = ({
             titleAll={titleAll}
             optionsJobType={optionsJobType}
             onClickJobTypeAllGroup={onClickJobTypeAllGroup}
-            jobConfig={jobConfig}
+            jobConfig={jobFilterConfig}
             onClickJobType={onClickJobType}
           />
         );

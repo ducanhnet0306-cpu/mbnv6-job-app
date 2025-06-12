@@ -39,11 +39,17 @@ export const classifiedServices = {
     privateApi(`/job/v1/classifieds/applied-listing?${query.stringify(p)}`),
   getProfile: p => publicApi(`/listing/v1/users/${p.id}/profile`),
   addTrackingView: p =>
-    privateApi(`/listing/v1/classifieds/tracking-view`, method.post, p),
+    privateApi(`/listing/v1/classifieds/tracking-view`, method.post, {
+      ...p,
+      site_id: 3
+    }),
   addTrackingImpression: p =>
     privateApi(`/listing/v1/classifieds/tracking-impression`, method.post, p),
   addTrackingContact: p =>
-    privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, p),
+    privateApi(`/listing/v1/classifieds/tracking-contact`, method.post, {
+      ...p,
+      site_id: 3
+    }),
   getBuyService: p =>
     privateApi(`/listing/v1/jobclassifieds/${p.id}/buy-service`, method.get),
   putClassified: p =>
@@ -59,5 +65,12 @@ export const classifiedServices = {
   getClassifiedsRecruiting: p =>
     privateApi(
       `/job/v1/classifieds/organization-recruiting?${query.stringify(p)}`
-    )
+    ),
+  showPhone: p => privateApi('/listing/v1/phone/show', method.post, p),
+  getLatestEnterprise: p => {
+    const url = `/job/v1/classifieds/enterprise?${query.stringify(p)}`;
+    return getCache(url, () => publicApi(url));
+  },
+  postingCheckBlock: () =>
+    privateApi(`/listing/v1/classifieds/posting-check-block`, method.post)
 };

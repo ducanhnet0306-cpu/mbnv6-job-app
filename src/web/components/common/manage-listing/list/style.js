@@ -19,6 +19,8 @@ import { Button, ButtonVariant } from '../../form';
 import Table from '../../table';
 import queryString from 'query-string';
 import Image from 'next/image';
+import { LineHR } from '@/components/layout/type/common/header/header-top/header-search/search-detail/style';
+import { classifiedServices } from '@/services';
 
 const keyCode = {
   upFree: 'up_free_now',
@@ -1407,31 +1409,30 @@ const ClassifiedPerformanceDetail = styled.div`
   gap: 4px;
   align-items: center;
   justify-content: flex-end;
-  cursor: pointer;
 
-  span {
-    font-family: Arial;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
+  > div {
+    width: fit-content;
     display: flex;
-    gap: 4px;
     align-items: center;
-  }
+    gap: 4px;
+    cursor: pointer;
+    span {
+      font-family: Arial;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
 
-  ::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-  }
+    .img {
+      background: url('/icons/quick-view-black.svg') center center no-repeat;
+      width: 16px;
+      height: 16px;
+    }
 
-  .img {
-    background: url('/icons/quick-view-black.svg') center center no-repeat;
-    width: 16px;
-    height: 16px;
-  }
-
-  ${device.up.lg`
+    ${device.up.lg`
     &:hover {
     span {
       color: #084ab9;
@@ -1444,6 +1445,7 @@ const ClassifiedPerformanceDetail = styled.div`
     }
   }
   `}
+  }
 `;
 
 const DropClassified = styled.div`
@@ -1519,9 +1521,11 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>
 
-      <ClassifiedPerformanceDetail onClick={handleClick}>
-        <span>Xem thống kê chi tiết</span>
-        <span className="img"></span>
+      <ClassifiedPerformanceDetail>
+        <div onClick={handleClick}>
+          <span>Xem thống kê chi tiết</span>
+          <span className="img"></span>
+        </div>
       </ClassifiedPerformanceDetail>
     </ClassifiedPerformanceWrapper>
   );
@@ -1649,7 +1653,7 @@ const ServiceHistoryContentMobile = styled.div`
 
 const IconVerify = `${Resources.icon.staticUrl}/images/buy-service/verified-business.svg`;
 
-export const VerifiedBox = styled.div`
+const VerifiedBox = styled.div`
   border: 1px solid var(--cement-light);
   border-radius: 4px;
   display: flex;
@@ -1868,6 +1872,291 @@ export const ViewBoxVerifyBusiness = () => {
           <span>Tặng đến x35 lượt mở khoá hồ sơ</span>
         </VerifiedContent>
       </VerifiedBox>
+    </>
+  );
+};
+
+const BoxErrorWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background-color: #fafafa;
+  border-radius: 8px;
+  width: 100%;
+`;
+
+const BoxErrorTitle = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  > span {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 150%;
+    color: #bf1d28;
+
+    ${device.down.md`
+      font-size: 12px;
+    `}
+  }
+`;
+
+const BoxErrorContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  > span,
+  li {
+    font-size: 14px;
+    line-height: 22px;
+    ${device.down.md`
+      font-size: 12px;
+    `}
+  }
+
+  > li {
+    margin-left: 10px;
+  }
+
+  .list {
+    li {
+      font-size: 14px;
+      line-height: 22px;
+      color: #001018;
+      margin-left: 10px;
+      ${device.down.md`
+        font-size: 12px;
+      `}
+    }
+  }
+`;
+
+const TextLink = styled.div`
+  font-size: 14px;
+  line-height: 150%;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  color: #003a9b;
+  width: fit-content;
+  cursor: pointer;
+  ${device.down.md`
+      font-size: 12px;
+    `}
+`;
+
+const BodyErrorWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+
+  .title {
+    font-size: 14px;
+    line-height: 20px;
+    color: #001018;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    .error-text {
+      color: #bf1d28;
+      font-weight: 600;
+    }
+
+    .list {
+      ul {
+        margin-left: 24px;
+        li {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          color: #001018;
+          margin-bottom: 8px;
+        }
+      }
+
+      p {
+        line-height: 20px;
+      }
+    }
+
+    > a {
+      text-decoration: underline;
+      color: #003a9b;
+      width: fit-content;
+    }
+  }
+
+  .contact {
+    font-style: italic;
+  }
+
+  ${device.down.md`
+    padding: 16px;
+  `}
+`;
+
+const ButtonFooterWrapper = styled.div`
+  display: flex;
+  gap: 10px;
+  ${device.down.md`
+    width: 100%;
+  `}
+`;
+
+export const BoxError = ({ message, item }) => {
+  const {
+    state: {
+      common: { isMobile },
+      user: { self }
+    }
+  } = useAppContext();
+  const router = useRouter();
+  const [openErrorPopup, setOpenErrorPopup] = useState(false);
+  const [phone, setPhone] = useState('');
+
+  useEffect(() => {
+    if (openErrorPopup) {
+      let newPhone = '028 7300 1234 - 024 7300 1234';
+      if (self.manage_by > 0) {
+        newPhone = self.manage_mobile;
+      } else if (self.crm_lead_by > 0) {
+        newPhone = self.crm_lead_mobile;
+      }
+      setPhone(newPhone);
+    }
+  }, [openErrorPopup]);
+
+  const handleClickButton = async (item, type) => {
+    if (type === 'new') {
+      const resp = await classifiedServices.postingCheckBlock();
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(
+          resp.error?.message ||
+            'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+        );
+      }
+    } else {
+      let newUrl = '';
+      if (item.source_id == Constant.sourceId.mbn) {
+        newUrl = `${Resources.mbnPages.addPost}#id=${item.id}`;
+      } else {
+        newUrl = `${Resources.pages.postingFlow}#id=${item.id}`;
+      }
+
+      window.location.href = newUrl;
+    }
+  };
+
+  return (
+    <>
+      <BoxErrorWrapper>
+        <BoxErrorTitle>
+          <img src="/icons/error-icon.svg" alt="" width={24} height={24} />
+          <span>Tin không được hiển thị</span>
+        </BoxErrorTitle>
+        <BoxErrorContent>
+          <div
+            className="list"
+            dangerouslySetInnerHTML={{ __html: item.first_error_message }}
+          />
+          <span>Bạn có thể sửa tin để được duyệt lại và hiển thị</span>
+        </BoxErrorContent>
+        <TextLink onClick={() => setOpenErrorPopup(true)}>
+          Xem chi tiết lỗi vi phạm
+        </TextLink>
+      </BoxErrorWrapper>
+
+      {openErrorPopup && (
+        <Popup
+          open
+          onClose={() => setOpenErrorPopup(false)}
+          width="600px"
+          type={isMobile ? PopupType.pinBottom : PopupType.center}
+          pinMarginTop="50px"
+          headerConfig={{ title: 'Chi tiết lỗi vi phạm' }}
+          body={
+            <BodyErrorWrapper>
+              <span className="title">
+                Để đảm bảo chất lượng tin đăng tốt cho người dùng, chúng tôi từ
+                chối hiển thị với các tin đăng vi phạm quy định
+              </span>
+              <div className="content">
+                <div
+                  className="list"
+                  dangerouslySetInnerHTML={{ __html: message }}
+                />
+                <a
+                  className="title"
+                  href="https://vieclam.net/blog/dieu-khoan-su-dung-21319/"
+                  target="_blank"
+                >
+                  Xem chi tiết quy định
+                </a>
+              </div>
+              <LineHR />
+              <div>
+                <p className="title">
+                  Bạn có thể <b>sửa lỗi và nâng cao chất lượng</b> tin đăng bằng
+                  cách:
+                </p>
+                <li className="title">Xóa các nội dung vi phạm quy định</li>
+                <li className="title">Tin đăng phải đúng chính tả, cú pháp</li>
+                <li className="title">
+                  Không đăng tải nội dung sai sự thật, không có thật
+                </li>
+                <li className="title">
+                  Điều chỉnh / tạo thông tin doanh nghiệp nếu là tin tuyển dụng
+                </li>
+                <li className="title">
+                  Thêm các nội dung mô tả cụ thể về bất động sản, công việc, món
+                  hàng muốn giao dịch
+                </li>
+                <li className="title">Thêm hình ảnh minh họa</li>
+              </div>
+              <span className="contact title">
+                *Liên hệ nhân viên chăm sóc: {phone} để được hỗ trợ
+              </span>
+            </BodyErrorWrapper>
+          }
+          footerStyle={
+            !isMobile
+              ? {
+                  borderTop: 'none',
+                  padding: '0',
+                  justifyContent: 'flex-end',
+                  padding: '0 16px 16px 0'
+                }
+              : { justifyContent: 'center' }
+          }
+          footer={
+            <ButtonFooterWrapper>
+              <Button
+                variant={ButtonVariant.outlineDarker}
+                style={{ width: isMobile && '100%' }}
+                onClick={() => handleClickButton(item, 'new')}
+              >
+                Đăng tin mới
+              </Button>
+              <Button
+                variant={ButtonVariant.solidDarker}
+                style={{ width: '100%' }}
+                onClick={() => handleClickButton(item, 'edit')}
+              >
+                Sửa tin
+              </Button>
+            </ButtonFooterWrapper>
+          }
+        />
+      )}
     </>
   );
 };

@@ -1,6 +1,6 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Ability, FilterItem, ModalFooter, Sort } from '../style';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { getResultFilter } from '@/components/listing/style';
 import { convertObjectToParam } from '@/utils/common';
 import { SortItems } from '@/utils/listing';

@@ -7,14 +7,6 @@ import { Button, ButtonVariant } from '../form';
 import { userServices } from '@/services';
 import { storage } from '@/browser/storage';
 
-export const PersonalInfoDefaultWapper = styled.div`
-  display: flex;
-  padding: 16px;
-  color: #fff;
-  gap: 10px;
-  align-items: center;
-`;
-
 export const JobseekerWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -29,16 +21,6 @@ export const JobseekerWrapper = styled.div`
       : css`
           box-shadow: 0px 4px 4px 0px #00000014;
         `}
-`;
-
-export const JobseekerContent = styled.div`
-  display: flex;
-  cursor: pointer;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 8px;
-  border: solid 1px #e4e8ea;
-  box-shadow: 0px 2px 4px 0px #00000029;
 `;
 
 export const JobseekerUserInfo = styled.div`
@@ -58,57 +40,6 @@ export const Avatar = styled.img`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-`;
-
-export const Info = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-width: 224px;
-  height: fit-content;
-
-  span.full-name {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-  }
-`;
-
-export const GoodCandidate = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/jobseeker-good-profile.svg') center no-repeat;
-  }
-
-  .title {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 18px;
-
-    color: var(--default);
-  }
-`;
-
-export const CreateJobseekerLink = styled(Link)`
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  color: var(--default);
-`;
-
-export const JobseekerArrowButton = styled.button`
-  margin-left: auto;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: url('/icons/personal/arrow-button.svg') center no-repeat;
 `;
 
 const InfoWrapper = styled.div`
@@ -244,21 +175,6 @@ const PersonalMenuTitle = styled.div`
   }
 `;
 
-const NotiNum = styled.div`
-  display: flex;
-  height: 16px;
-  background-color: #bf1d28;
-  color: #fff;
-  border-radius: 8px;
-  padding: 0.5px 4px;
-  justify-content: center;
-  align-items: center;
-
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 15px;
-`;
-
 const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -269,6 +185,7 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
+    storage.removeCache(Constant.storageKey.manage_business);
 
     // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,
@@ -372,28 +289,36 @@ export const JobseekerMenuItem = ({ menu, authorized, authType, config }) => {
 
 export const CardTitle = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
 
-  h2.title {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 21px;
-    color: #000;
-  }
+  > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid #084ab9;
+    border-style: dashed;
+    border-radius: 4px;
+    background-color: #ecf6fe;
+    padding: 14px 0;
 
-  .view-button {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: url('/icons/personal/arrow-button.svg') center no-repeat;
+    > span {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 150%;
+      color: #084ab9;
+    }
   }
 `;
 
 export const NoProfile = styled.p`
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  color: var(--default);
+  font-size: 14px;
+  line-height: 150%;
+  color: #000000;
+`;
+
+export const TitleNoProfile = styled(NoProfile)`
+  font-weight: 700;
 `;

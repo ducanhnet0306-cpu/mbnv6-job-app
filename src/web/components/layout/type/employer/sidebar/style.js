@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 export const SidebarWrapper = styled.div`
   ${device.down.lg`
@@ -221,4 +221,24 @@ export const PayRankMore = styled.div`
     font-weight: 400;
     line-height: 18px;
   }
+`;
+
+export const SidebarOptions = styled.div`
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+`;
+
+export const Badge = styled.div`
+  border-radius: 16px;
+  padding: 0 8px;
+  text-align: center;
+  background-color: #bf1d28;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #ffffff;
+  margin-right: 8px;
 `;

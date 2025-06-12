@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react';
-import { SearchButton, SearchInner, SearchInput, SearchWrapper } from './style';
+import {
+  SearchButton,
+  SearchInner,
+  SearchInput,
+  SearchWrapper,
+  SearIcon
+} from './style';
 import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
 import { useRouter } from 'next/router';
-import { getPopularSearchs } from '@/components/home/search/data';
+import { getPopularSearches } from '@/components/home/search/data';
 import { Resources } from '@/resources';
 
 const limit = 5;
@@ -53,7 +59,7 @@ const HeaderSearch = ({ config, filterValues }) => {
   }, [filterValues]);
 
   useEffect(() => {
-    const popular = getPopularSearchs(limitForPopular);
+    const popular = getPopularSearches(limitForPopular);
     setPopularSearch(popular);
   }, [isMobile]);
 
@@ -91,13 +97,15 @@ const HeaderSearch = ({ config, filterValues }) => {
       router.push(item.url);
     } else {
       let filters = convertObjectToObjectByID(filterValues?.filters);
+
       const resp = await filterServices.getFilterValues({
         ...filters,
         q: valueInput
       });
+
       if (resp.success) {
         const result = resp.data;
-        let url = Resources.pages.listing;
+        let url = result?.url || Resources.pages.listing;
         if (result.filters?.q) {
           url += '?' + `q=${result.filters.q.value}`;
         }
@@ -121,7 +129,7 @@ const HeaderSearch = ({ config, filterValues }) => {
       showSearchPC={config?.desktop?.header?.showSearch}
       showSearchMobile={config?.mobile?.header?.showSearch}
     >
-      <SearchInner>
+      <SearchInner iconSearch={config.mobile.header.iconSearch}>
         <SearchInput>
           <img
             src="/icons/search.svg"
@@ -158,19 +166,18 @@ const HeaderSearch = ({ config, filterValues }) => {
             </>
           )}
         </SearchInput>
-        {!isMobile && (
-          <SearchButton onClick={selectFindingItem}>
-            <span>Tìm việc</span>
-            <img
-              src="/icons/search-white.svg"
-              className="mobile-search-icon"
-              width="20px"
-              height="20px"
-              alt="search"
-            />
-          </SearchButton>
-        )}
+        <SearchButton onClick={selectFindingItem}>
+          <span>Tìm việc</span>
+        </SearchButton>
       </SearchInner>
+
+      {config.mobile.header.iconSearch && (
+        <SearIcon onClick={onFocusInput}>
+          <span>
+            <img src="/icons/20/search.svg" alt="search" />
+          </span>
+        </SearIcon>
+      )}
 
       {isMobile && (
         <>

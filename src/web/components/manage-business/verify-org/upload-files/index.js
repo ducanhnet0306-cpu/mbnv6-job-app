@@ -1,7 +1,7 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
-import React, { Fragment, useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { FileItemWrapper, Spinner, UploadFilesWrapper } from '../style';
 import { Constant } from '@/resources';
 
@@ -16,6 +16,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
 
   const handleOpenUpload = () => {
     uploadRef.current.click();
+    setError('');
   };
 
   /**
@@ -23,7 +24,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
    *  + số file hiện tại phải < 5
    *  + trạng thái của giấy phép phải khác Đang chờ duyệt và Đã được duyệt (license_status != 1 và 2)
    */
-  const isCanEdit = () => {
+  const isCanUpload = () => {
     if (
       orgData.license_status != Constant.verify_status_ids.waiting_approved &&
       orgData.license_status != Constant.verify_status_ids.approved
@@ -47,7 +48,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
               ) : (
                 <FileItemWrapper>
                   <span className="name">{file.title}</span>
-                  {isCanEdit() && (
+                  {isCanUpload() && (
                     <Image
                       src="/icons/20/close-icon.svg"
                       alt="remove"
@@ -60,7 +61,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
               )}
             </Fragment>
           ))}
-        {files.length < 5 && isCanEdit() && (
+        {files.length < 5 && isCanUpload() && (
           <Button
             variant={ButtonVariant.outline}
             onClick={handleOpenUpload}
@@ -79,7 +80,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
 
       <UploadMultiType
         maxFiles={5}
-        size={5}
+        size={4}
         files={files}
         setFiles={setFiles}
         ref={uploadRef}

@@ -4,8 +4,13 @@ import styled, { css } from 'styled-components';
 const mobileCss = css`
   margin-bottom: 74px;
 `;
+const mobileHeaderMainCss = css`
+  padding-top: 57px;
+`;
 export const LayoutWrapper = styled.div`
   @media (max-width: ${size.lg}px) {
+    ${props => (props.config.mobile.header.main ? mobileHeaderMainCss : null)}
+
     ${props =>
       props.config.mobile.header.mobile && !props.config.mobile.footer
         ? mobileCss
@@ -18,7 +23,8 @@ const ButtonWrapper = styled.div`
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
-  color: var(--default);
+  color: ${props =>
+    props.color || 'var(--default)'}; // Thêm prop color với giá trị mặc định
   font-family: Arial;
   font-size: 15px;
   font-weight: 700;
@@ -30,6 +36,10 @@ const ButtonWrapper = styled.div`
   height: 40px;
 `;
 
-export const UnderlineButton = ({ content, onClick }) => {
-  return <ButtonWrapper onClick={onClick}>{content}</ButtonWrapper>;
+export const UnderlineButton = ({ content, onClick, color }) => {
+  return (
+    <ButtonWrapper onClick={onClick} color={color}>
+      {content}
+    </ButtonWrapper>
+  );
 };

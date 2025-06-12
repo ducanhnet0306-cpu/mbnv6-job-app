@@ -12,7 +12,7 @@ import {
   readSalary
 } from '@/utils/common';
 import { Fragment, useState } from 'react';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 const status = [
   {

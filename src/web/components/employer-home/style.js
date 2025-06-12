@@ -217,6 +217,16 @@ export const MBPayMenu = styled.div`
       color: #000;
       text-align: center;
     }
+
+    .sale {
+      background-color: #bf1d28;
+      border-radius: 16px;
+      padding: 0 8px;
+      color: #fff;
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+    }
   }
 `;
 

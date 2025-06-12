@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
+import { useMemo } from 'react';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
@@ -62,7 +63,14 @@ const Unread = styled.span`
   line-height: 15px;
 `;
 
-export const TabItem = ({ activeTab, id, title, onSelect, unread }) => {
+export const TabItem = ({
+  activeTab,
+  id,
+  title,
+  onSelect,
+  unread,
+  has_new
+}) => {
   return (
     <TabItemWrapper
       role="tab"
@@ -70,7 +78,7 @@ export const TabItem = ({ activeTab, id, title, onSelect, unread }) => {
       onClick={() => onSelect(id)}
     >
       <span className="title">{title}</span>
-      {unread > 0 && <Unread>{unread}</Unread>}
+      {has_new && unread > 0 && <Unread>{unread}</Unread>}
     </TabItemWrapper>
   );
 };
@@ -105,6 +113,11 @@ const NotifyIcon = styled.div`
     width: 48px;
     height: 48px;
     margin: 0;
+  }
+  &.icon-url {
+    img {
+      border-radius: 50%;
+    }
   }
 `;
 
@@ -153,6 +166,8 @@ const NotifyItem = ({
   onReload
 }) => {
   const router = useRouter();
+
+  const isIconUrl = item?.code == Constant.notify.code.business_view_profile;
 
   const onClickNotiItem = async inbox => {
     if (item.is_read_only) {
@@ -227,16 +242,22 @@ const NotifyItem = ({
     }
   };
 
-  const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
-  const icon = `/images/inbox/${iconName}.png`;
+  const iconSrc = useMemo(() => {
+    if (isIconUrl) {
+      return item.contact_content || '';
+    } else {
+      const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
+      return `/images/inbox/${iconName}.png`;
+    }
+  }, [item, isIconUrl]);
 
   return (
     <NotifyItemWrapper read={item.is_read}>
       <div className="flex-middle">
         <NotifyItemMain onClick={() => onClickNotiItem(item)}>
           <NotifyIconWrapper>
-            <NotifyIcon>
-              <img src={icon} alt="" />
+            <NotifyIcon className={isIconUrl ? 'icon-url' : ''}>
+              <img src={iconSrc} alt="" />
             </NotifyIcon>
           </NotifyIconWrapper>
           <NotifyInfo>
@@ -268,6 +289,10 @@ const TabContentWrapper = styled.div`
       border-bottom-right-radius: 8px;
   }  
   `}
+  .img-action-view {
+    width: 1px;
+    height: 1px;
+  }
 `;
 
 const EmptyWrapper = styled.div`
@@ -377,6 +402,12 @@ export const TabContent = ({
 
   return (
     <TabContentWrapper active={id === activeTab}>
+      {id === activeTab && data?.action_view && (
+        <div
+          dangerouslySetInnerHTML={{ __html: data.action_view }}
+          className="img-action-view"
+        />
+      )}
       {authorized ? (
         <>
           {isEmpty ? (

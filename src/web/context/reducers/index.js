@@ -1,5 +1,5 @@
 import chatReducer, { chatInitialState } from './chat-reducer';
-import commmonReducer, { commonInitialState } from './common-reducer';
+import commonReducer, { commonInitialState } from './common-reducer';
 import userReducer, { userInitialState } from './user-reducer';
 
 const combineReducers =
@@ -28,7 +28,7 @@ export const appInitialState = {
 };
 
 export const rootReducer = combineReducers({
-  common: commmonReducer,
+  common: commonReducer,
   user: userReducer,
   chat: chatReducer
 });

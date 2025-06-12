@@ -1,68 +1,76 @@
-import React from 'react';
-import { ArrowLeft, ArrowLRight, SliderContainer } from './style';
+import { ArrowLeft, ArrowRight, SliderContainer } from './style';
 import Slider from 'react-slick';
+import { useAppContext } from '@/context';
 
 const SliderCustom = ({
   children,
   slidesToShow,
-  slidesToScroll,
   slidesToShowMobile,
-  slidesToScrollMobile,
-  appendData,
   sliderRef,
-  data,
+  data = [],
+  total,
+  limit,
+  rows,
   index,
   setIndex,
-  total
+  currentPage,
+  setCurrentPage
 }) => {
-  const hasMore = data.length < total;
-  const next = () => {
-    const slideCount = data.length;
-
-    if (index + slidesToShow >= slideCount && hasMore) {
-      appendData();
-    } else {
-      sliderRef.current.slickNext();
+  const {
+    state: {
+      common: { isMobile }
     }
+  } = useAppContext();
+  const slideCount = data.length;
+
+  const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
+
+  const isLastPage = currentPage + 1 === totalPages;
+
+  const next = async () => {
+    sliderRef.current.slickNext();
   };
 
   const previous = () => {
-    if (index !== 0) {
-      sliderRef.current.slickPrev();
-    }
+    sliderRef.current.slickPrev();
   };
 
   const slideSettings = {
     dots: false,
-    infinite: false,
+    infinite: true,
     speed: 500,
     initialSlide: 0,
     slidesToShow: slidesToShow,
-    slidesToScroll: slidesToScroll,
+    slidesToScroll: slidesToShow,
+    rows: 2,
+    slidesPerRow: 1,
     lazyLoad: false,
-    autoplay: false,
-    variableWidth: true,
+    autoplay: true,
+    autoplaySpeed: 10000,
     swipe: false,
+    waitForAnimate: true,
     arrows: false,
     beforeChange: (current, next) => {
       setIndex(next);
+      // Lấy trang hiện tại
+      let newPage = 0;
+      if (isMobile) {
+        newPage = Math.ceil(next / slidesToShowMobile);
+      } else {
+        newPage = Math.ceil(next / slidesToShow);
+      }
+
+      setCurrentPage(newPage);
     },
     responsive: [
       {
-        breakpoint: 992,
+        breakpoint: 1226,
         settings: {
-          arrows: false,
-          swipe: true,
+          swipe: false,
           slidesToShow: slidesToShowMobile,
-          slidesToScroll: slidesToScrollMobile,
-          dots: false,
-          beforeChange: (current, next) => {
-            setIndex(next);
-
-            if (next >= data.length - slidesToScrollMobile) {
-              appendData();
-            }
-          }
+          slidesToScroll: slidesToShowMobile,
+          rows: 3,
+          slidesPerRow: 1
         }
       }
     ]
@@ -70,22 +78,16 @@ const SliderCustom = ({
 
   return (
     <SliderContainer>
-      {total > slidesToShow && (
-        <ArrowLeft
-          disable={index === 0}
-          onClick={previous}
-          className="pc-only"
-        />
-      )}
       <Slider ref={sliderRef} {...slideSettings}>
         {children}
       </Slider>
-      {total > slidesToShow && (
-        <ArrowLRight
-          disable={!hasMore && index + slidesToShow >= data.length}
-          onClick={next}
-          className="pc-only"
-        />
+
+      {index !== 0 && !isMobile && (
+        <ArrowLeft onClick={previous} disabled={index === 0} />
+      )}
+
+      {!isLastPage && !isMobile && (
+        <ArrowRight onClick={next} disabled={isLastPage} />
       )}
     </SliderContainer>
   );

@@ -1,4 +1,3 @@
-import React from 'react';
 import { ModalContent } from './style';
 import Popup, { PopupType } from '../../popup';
 

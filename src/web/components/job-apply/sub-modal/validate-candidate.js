@@ -37,7 +37,7 @@ const SubModalWrapper = styled.div`
   `}
 `;
 
-export const SubModalDialog = styled.div`
+const SubModalDialog = styled.div`
   position: relative;
   width: auto;
   display: flex;
@@ -52,7 +52,7 @@ export const SubModalDialog = styled.div`
   `}
 `;
 
-export const SubModalContent = styled.div`
+const SubModalContent = styled.div`
   padding-bottom: 24px;
   width: 490px;
   background-color: var(--state-white);

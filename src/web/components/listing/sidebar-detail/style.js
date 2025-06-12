@@ -1,16 +1,14 @@
-import { device } from '@/styles/break-points';
-import Link from 'next/link';
 import styled from 'styled-components';
 
 export const SidebarDetailWrapper = styled.div`
-  max-width: 692px;
+  max-width: 661px;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 16px;
   border: solid 1px var(--gray30);
   position: sticky;
   top: 10px;
   height: fit-content;
-  margin-bottom: 12px;
+  background-color: #ffffff;
 `;
 
 export const DetailHeader = styled.div`
@@ -18,8 +16,25 @@ export const DetailHeader = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0px 1px 4px 0px #00000033;
+  box-shadow: 0px 2px 4px -1px #00000033;
   position: relative;
+  border-top-right-radius: 16px;
+  border-top-left-radius: 16px;
+
+  span.company-name {
+    font-size: 14px;
+    line-height: 21px;
+
+    cursor: pointer;
+
+    > a {
+      color: #64646d;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 `;
 
 export const DetailCompany = styled.div`
@@ -30,14 +45,6 @@ export const DetailCompany = styled.div`
   img.avatar {
     border: solid 1px #ecedef;
     border-radius: 50%;
-  }
-
-  span.company-name {
-    font-family: system-ui;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 18px;
-    color: #212325;
   }
 
   button.close {
@@ -62,6 +69,11 @@ export const DetailTitle = styled.h2`
   font-weight: 700;
   line-height: 27px;
   color: #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   &:hover {
     text-decoration: underline;
@@ -81,6 +93,7 @@ export const Loading = styled.div`
   height: calc(100vh - 20px);
   background-color: #fff;
   position: relative;
+  border-radius: 16px;
 
   > * {
     margin: auto;
@@ -89,7 +102,8 @@ export const Loading = styled.div`
 
 export const TimeAndLocation = styled.div`
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
 
   .item {
     display: flex;
@@ -132,75 +146,14 @@ export const DetailBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 24px 16px;
+  padding: 24px 16px 16px;
   max-height: ${props => props.maxHeight};
 `;
 
 export const DetailBodyMain = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 24px;
-`;
-
-export const NoteService = styled.div`
-  width: 100%;
-  background-color: #ecedef;
-  padding: 12px;
-
-  .desktop-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    img {
-      width: 64px;
-      height: 64px;
-
-      ${device.down.lg`
-        width: 40px;
-        height: 40px;
-      `}
-    }
-
-    > div {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-
-      p.title {
-        color: #000000;
-        font-size: 14px;
-        line-height: 21px;
-        font-weight: 700;
-
-        .service-end {
-          color: #b31312;
-        }
-      }
-
-      ${device.down.lg`
-        p.title {
-          line-height: 18px;
-          font-size: 12px;
-        }
-      `}
-    }
-  }
-
-  .sub-title {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #000000;
-
-    &.mobile-only {
-      margin-top: 4px;
-    }
-  }
-
-  ${device.down.md`
-    border-radius: 8px;
-  `}
+  gap: 16px;
 `;
 
 export const Divider = styled.div`
@@ -252,9 +205,7 @@ export const ParameterItem = styled.div`
 
   span.label {
     font-size: 14px;
-    font-weight: 700;
     line-height: 21px;
-    color: #808089;
 
     &:after {
       content: ':';
@@ -364,24 +315,6 @@ export const JobDescription = styled.div`
   }
 `;
 
-export const JobDescriptionContent = styled.div`
-  overflow-wrap: break-word;
-  word-break: break-word;
-  text-align: justify;
-  white-space: pre-line;
-  font-size: 15px;
-`;
-
-export const ButtonWrapper = styled.div`
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-`;
-
-export const WarningWrapper = styled.div`
-  margin-top: 16px;
-`;
-
 export const OrganizationInfoWrapper = styled.div`
   display: flex;
   align-items: flex-start;
@@ -393,7 +326,6 @@ export const OrganizationInfoWrapper = styled.div`
 `;
 
 export const OrganizationLogo = styled.div`
-  position: relative;
   width: 80px;
   height: 80px;
   box-shadow: 0px 1px 8px 0px #00000014;
@@ -403,6 +335,8 @@ export const OrganizationLogo = styled.div`
   img {
     border-radius: 8px;
     padding: 8px;
+    width: 100%;
+    height: 100%;
   }
 `;
 

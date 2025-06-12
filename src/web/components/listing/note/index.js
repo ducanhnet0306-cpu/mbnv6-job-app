@@ -3,7 +3,7 @@ import { ContentClassifiedEmpty, EmptyText, ExpireText } from './style';
 
 const ClassifiedNote = ({ status }) => {
   return (
-    <ContentClassifiedEmpty isEmpty={status == 'empty'}>
+    <ContentClassifiedEmpty isNotFound={status == '404'}>
       <img src={`${Resources.icon.staticUrl}/images/error.png`} alt="error" />
       {status == '404' ? (
         <EmptyText>
@@ -16,10 +16,7 @@ const ClassifiedNote = ({ status }) => {
       ) : status == 'empty' ? (
         <EmptyText>
           <h3>Không tìm thấy kết quả phù hợp.</h3>
-          <span>
-            Bạn hãy thử chọn bộ lọc khác. Hoặc có thể tham khảo gợi ý hồ sơ bên
-            dưới.
-          </span>
+          <span>Bạn hãy thử từ khoá tìm kiếm hoặc chọn bộ lọc khác</span>
         </EmptyText>
       ) : (
         <ExpireText>

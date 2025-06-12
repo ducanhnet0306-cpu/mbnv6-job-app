@@ -5,11 +5,9 @@ import { Constant } from 'resources';
 import {
   bannerServices,
   classifiedServices,
-  commonServices,
   filterServices,
   getApiResp,
-  getCommonConfig,
-  jobseekerServices,
+  getInitCommonConfig,
   orgServices,
   seoServices
 } from 'services';
@@ -17,7 +15,6 @@ import SlickStyle from '@/styles/slick';
 import Banner from '@/components/home/banner';
 import SpecialJob from '@/components/home/special-job';
 import LatestJob from '@/components/home/latest-job';
-import PotentialCandidate from '@/components/home/potential-candidate';
 import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
@@ -29,8 +26,11 @@ import CreateJobseekerHome from '@/components/home/create-jobseeker';
 import { isBrowser } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
-import QuickJobV2 from '@/components/home/quick-job-v2';
+import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
+import { getPopularSearches } from '@/components/home/search/data';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
+import { useAppContext } from '@/context';
 
 const trackingIds = [];
 
@@ -40,19 +40,26 @@ const Home = props => {
     banners,
     specialJobs,
     latestJobs,
-    potentialCandidates,
-    citiesConfig,
-    jobConfig,
-    categoryConfig,
+
     seo,
-    organizations
+    organizations,
+    popularSearches,
+    latestEnterprises
   } = props;
+
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const {
+    state: {
+      common: {
+        commonData: { cities, categories }
+      }
+    }
+  } = useAppContext();
+
+  useCommon(UseCommonType.Categories);
+  useCommon(UseCommonType.Cities);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -86,22 +93,13 @@ const Home = props => {
 
       <SlickStyle />
 
-      <HomeSearch
-        cover="/images/bg-search-desktop.png"
-        coverMobile="/images/bg-search-mobile.png"
-        citiesConfig={citiesConfig}
-      />
+      <HomeSearch citiesConfig={cities} popularSearches={popularSearches} />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={12} />
 
-      {/* <QuickJob title="Tìm việc nhanh theo ngành nghề" items={newQuickJobs} /> */}
-
-      {/**
-       * Type của ngành nghề sẽ là open popup
-       */}
-      <QuickJobV2
+      <QuickJob
         title="Tìm việc nhanh theo ngành nghề"
-        quickJobs={quickJobs}
+        quickJobs={quickJobs || []}
       />
 
       <Recruiter
@@ -112,43 +110,47 @@ const Home = props => {
 
       <SpecialJob
         title="Việc làm nổi bật"
-        data={specialJobs}
-        categoryConfig={categoryConfig}
-        jobConfig={jobConfig}
+        items={specialJobs?.items || []}
+        categoryConfig={categories}
         trackingIds={trackingIds}
+        total={specialJobs?.total}
       />
 
       {banners?.length > 0 && <Banner items={banners} />}
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      {latestEnterprises?.items?.length > 0 && (
+        <>
+          <SplitLine heightMobile={16} heightDesktop={32} />
+          <LatestJob
+            title="Tin từ doanh nghiệp"
+            items={latestEnterprises?.items || []}
+            total={latestEnterprises?.total}
+            categoryConfig={categories}
+            trackingIds={trackingIds}
+            typeItem="business"
+          />
+        </>
+      )}
+
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <LatestJob
         title="Việc làm mới nhất"
         items={latestJobs?.items || []}
         total={latestJobs?.total}
-        categoryConfig={categoryConfig}
+        categoryConfig={categories}
         trackingIds={trackingIds}
       />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <CreateJobseekerHome />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <Category />
 
-      <SplitLine heightMobile={16} heightDesktop={32} />
-
-      {/* <PotentialCandidate
-        title="Ứng viên tiềm năng"
-        items={potentialCandidates?.items || []}
-        total={potentialCandidates?.total}
-        citiesConfig={citiesConfig}
-        jobConfig={jobConfig}
-      /> */}
-
-      {/* <SplitLine heightMobile={16} heightDesktop={32} /> */}
+      <SplitLine heightMobile={16} heightDesktop={24} />
 
       <SEO data={seo} />
     </>
@@ -171,9 +173,10 @@ Home.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
+      mobile: false,
       showSearch: false,
-      showHamburgerMenu: true
+      showHamburgerMenu: true,
+      showOtherBtn: true
     },
     footer: true,
     onTop: false
@@ -182,7 +185,7 @@ Home.config = {
 };
 
 Home.getInitialProps = async () => {
-  const commonConfigTask = getCommonConfig();
+  const commonConfigTask = getInitCommonConfig();
   const filterValuesTask = getApiResp(filterServices.getFilterValues, {
     category_id: 2,
     subcategory_id: 3
@@ -200,16 +203,23 @@ Home.getInitialProps = async () => {
     offset: 0,
     limit: 9
   });
-  const potentialCandidateTask = getApiResp(
-    jobseekerServices.getPotentialCandidates,
-    null
-  );
+
   const organizationsTask = getApiResp(orgServices.getOrganizations, {
     offset: 0,
-    limit: 6
+    limit: 18
   });
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
+
   const seoTask = getApiResp(seoServices.getHomeSeo, null);
+
+  const popularSearches = getPopularSearches();
+
+  const latestEnterpriseTask = getApiResp(
+    classifiedServices.getLatestEnterprise,
+    {
+      offset: 0,
+      limit: 9
+    }
+  );
 
   const [
     commonConfig,
@@ -217,20 +227,18 @@ Home.getInitialProps = async () => {
     banners,
     specialJobs,
     latestJobs,
-    potentialCandidates,
-    jobConfig,
     seo,
-    organizations
+    organizations,
+    latestEnterprises
   ] = await Promise.all([
     commonConfigTask,
     filterValuesTask,
     bannerTask,
     specialJobTask,
     latestJobTask,
-    potentialCandidateTask,
-    jobConfigTask,
     seoTask,
-    organizationsTask
+    organizationsTask,
+    latestEnterpriseTask
   ]);
 
   const menuConfig = commonConfig.config;
@@ -240,16 +248,15 @@ Home.getInitialProps = async () => {
   return {
     menuConfig,
     footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities,
-    categoryConfig: commonConfig.categories,
-    jobConfig,
+
     quickJobs,
     banners,
     specialJobs,
     latestJobs,
-    potentialCandidates,
     seo,
-    organizations
+    organizations,
+    popularSearches,
+    latestEnterprises
   };
 };
 

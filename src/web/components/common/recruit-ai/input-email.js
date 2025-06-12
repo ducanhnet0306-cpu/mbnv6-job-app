@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   ErrorSpan,
   Input,
@@ -56,8 +56,7 @@ const InputEmail = props => {
         name={item.name}
         defaultValue=""
         rules={{
-          ...validationsEmail(),
-          required: item.is_required
+          ...validationsEmail()
         }}
         render={({ field }) => (
           <InputWrapper>
@@ -73,6 +72,7 @@ const InputEmail = props => {
                 {showPlaceholder(field.value)
                   ? item.placeholder || item.label
                   : item.label}
+                {item.is_required && <span className="required">*</span>}
                 {showRequired}
               </InputPlaceholder>
               <Input

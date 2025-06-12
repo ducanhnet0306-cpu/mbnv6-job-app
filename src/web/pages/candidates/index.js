@@ -1,15 +1,8 @@
-import CandidatesListing from '@/components/candidates-listing';
-import { Constant } from '@/resources';
-import {
-  commonServices,
-  filterServices,
-  getApiResp,
-  getCommonConfig
-} from '@/services';
-import React from 'react';
+import { Constant, Resources } from '@/resources';
+import { handleRedirect } from '@/utils/redirect';
 
 const Candidates = props => {
-  return <CandidatesListing {...props} />;
+  return <></>;
 };
 
 Candidates.config = {
@@ -41,30 +34,8 @@ Candidates.config = {
   isBgr: true
 };
 
-Candidates.getInitialProps = async () => {
-  const jobFilterConfigTask = getApiResp(
-    commonServices.getCandidateFilter,
-    null
-  );
-  const commonConfigTask = getCommonConfig();
-  const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
-
-  const [jobFilterConfig, commonConfig, filterConfig, jobConfig] =
-    await Promise.all([
-      jobFilterConfigTask,
-      commonConfigTask,
-      filterConfigTask,
-      jobConfigTask
-    ]);
-  return {
-    menuConfig: commonConfig.config,
-    jobFilterConfig: jobFilterConfig || {},
-    citiesConfig: commonConfig.cities,
-    filterConfig: filterConfig,
-    jobConfig: jobConfig,
-    footer: commonConfig.footer
-  };
+Candidates.getInitialProps = async ({ res, query }) => {
+  handleRedirect(res, 301, Resources.pages.candidates);
 };
 
 export default Candidates;

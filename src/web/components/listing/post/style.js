@@ -1,46 +1,54 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
 
-export const ViewMoreWrapper = styled.div`
-  align-self: center;
-  margin-bottom: 16px;
-
-  ${device.down.lg`
-    margin-bottom: 48px;
-  `}
-`;
-
 export const JobListingContainer = styled.div`
-  background-color: #fff;
   display: flex;
-  padding-top: 8px;
+  gap: 16px;
 `;
 
 export const JobListing = styled.div`
   width: 100%;
-  max-width: ${props => (props.showDetail ? '428px' : '100%')};
+  max-width: ${props => (props.showDetail ? '459px' : '100%')};
 
   ${device.down.lg`
     max-width: 100vw;
   `}
 `;
 
+const cssEmptySpecialList = css`
+  padding: 16px;
+  border-radius: 16px;
+`;
+
+const cssNotEmptySpecialList = css`
+  padding: 0 16px;
+  border-radius: 0 0 16px 16px;
+`;
+
+const cssHasMore = css`
+  padding: 0 16px 16px 16px;
+`;
+
 export const JobListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border-radius: 2px;
-  background-color: #fff;
-  padding: 0 16px;
+  background-color: #ffffff;
+  ${props =>
+    props.emptySpecialList ? cssEmptySpecialList : cssNotEmptySpecialList};
+
+  ${props => !props.hasMore && !props.emptySpecialList && cssHasMore}
+
+  .pagination-wrapper {
+    margin: 8px auto 24px;
+  }
 
   ${device.down.lg`
     border: none;
-    border-radius: 0;
-    padding: 24px 16px;
   `}
 `;
 
@@ -95,7 +103,7 @@ export const QuickLinkCreateCV = () => {
       <p>Tạo hồ sơ ứng viên để tiếp cận được với hàng triệu nhà tuyển dụng.</p>
       <CreateCVButton
         onClick={() => {
-          router.push(Resources.pages.createJobseeker);
+          router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
         }}
       >
         Tạo hồ sơ
@@ -106,7 +114,8 @@ export const QuickLinkCreateCV = () => {
 
 export const SimilarWrapper = styled.div`
   background-color: var(--state-white);
-  border-radius: 2px;
+  border-radius: 16px;
+  padding: 16px 0;
 
   h2.panel-title {
     padding: 0 16px 8px;
@@ -136,32 +145,35 @@ export const SilimarList = styled.div`
   `}
 `;
 
-export const SortByWrapper = styled.div`
-  padding: 16px;
+export const MoreOptions = styled.div`
+  position: absolute;
+  right: 0px;
+  top: 48px;
   display: flex;
-  flex-flow: row wrap;
-  column-gap: 16px;
-  row-gap: 8px;
-  align-items: center;
-  border-radius: 2px 2px 0 0;
-
-  font-size: 15px;
-  line-height: 22.5px;
+  flex-direction: column;
   background-color: #fff;
-
-  ${device.down.lg`
-    padding: 12px 8px;
-  `}
+  box-shadow: 0px 2px 6px 2px #00000026;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  width: max-content;
 `;
 
-export const SortByRadioWrapper = styled.div`
+export const Option = styled.div`
   display: flex;
-  gap: 40px;
+  gap: 8px;
   align-items: center;
+  padding: 8px 16px;
 
-  ${device.down.lg`
-    gap: 16px;
-  `}
+  span {
+    font-size: 14px;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  &:hover {
+    background-color: #effff4;
+  }
 `;
 
 const RadioWrapper = styled.label`

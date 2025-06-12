@@ -41,15 +41,6 @@ export const ItemOption = styled.div`
     `}
 `;
 
-export const ContentList = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  > label {
-    cursor: pointer;
-  }
-`;
-
 const IconCheck = multiple =>
   `${Resources.icon.staticUrl}/icons/${
     multiple ? 'warning-report-checked' : 'tick-blue'

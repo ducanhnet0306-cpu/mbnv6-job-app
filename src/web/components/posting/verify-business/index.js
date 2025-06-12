@@ -1,140 +1,214 @@
-import React, { useEffect } from 'react';
-import {
-  Content,
-  ContentModal,
-  ItemContent,
-  Logo,
-  WrapperButton
-} from './style';
-import { Constant, Resources } from 'resources';
-import PropTypes from 'prop-types';
-import { useRouter } from 'next/router';
-import Popup, { PopupType } from '@/components/common/popup';
-import { useAppContext } from '@/context';
-import { bodyOverflow } from '@/utils/common';
+import styled, { css } from 'styled-components';
+import { device } from 'styles/break-points';
+import { Resources } from '@/resources';
 
-const contentData = {
-  title:
-    'Bạn cần xác thực doanh nghiệp/hộ kinh doanh trước khi gia hạn. Nhận thêm các quyền lợi:',
-  items: [
-    {
-      id: 1,
-      title: `Hiển thị tin đăng dưới dạng <b>doanh nghiệp/ hộ kinh doanh</b>`
-    },
-    {
-      id: 2,
-      title: `Tặng tới <b>30 lượt mua hồ sơ</b> ứng viên từ kho hồ sơ sẵn có`
-    },
-    {
-      id: 3,
-      title: `<b>Trang thông tin doanh nghiệp</b> chuyên nghiệp`
-    },
-    {
-      id: 4,
-      title: `Hiển thị <b>Logo công ty</b> tại trang chủ`
+const StyledWrapper = css`
+  display: flex;
+  padding: 12px 16px;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #fffced;
+  border-radius: 8px;
+  border: 1px solid #ffe880;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  width: 100%;
+  ${device.down.lg`
+     padding: 8px;
+  `}
+`;
+
+export const WrapperBlock = styled.div`
+  ${StyledWrapper}
+
+  .title {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 700;
+  }
+
+  ul {
+    margin-left: 20px;
+    li b {
+      color: #078959;
+      font-weight: 700;
     }
-  ]
-};
+  }
+`;
 
-const VerifyBusinessModal = ({
-  setVerifyBusiness,
-  verifyBusiness,
-  record,
-  setRecord,
-  actionCloseModal,
-  actionSaveLocalStore
-}) => {
-  const router = useRouter();
+export const ButtonContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
 
-  const {
-    state: {
-      common: { isMobile }
-    },
-    dispatch
-  } = useAppContext();
+  .btn-create {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    width: 98px;
+    height: 40px;
+    padding: 8px 16px;
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 700;
+    background-color: #02296a;
+    color: var(--state-white);
+    cursor: pointer;
+  }
+  .btn-reload {
+    color: #003a9b;
+    text-decoration: underline;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+`;
 
-  useEffect(() => {
-    bodyOverflow(verifyBusiness);
-    return () => bodyOverflow(false);
-  }, [verifyBusiness]);
+export const WaitingWrapper = styled.div`
+  ${StyledWrapper}
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  img {
+    width: 48px;
+    height: 48px;
+  }
+  > span {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  ${device.down.lg`
+     padding: 12px 16px;
+  `}
+`;
 
-  const handleModal = () => {
-    router.push(Resources.pages.manageBusiness);
-    setVerifyBusiness(false);
-  };
+const RejectWrapper = styled.div`
+  ${StyledWrapper}
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  img {
+    width: 48px;
+    height: 48px;
+  }
 
-  const handleClose = hasChangeType => {
-    if (hasChangeType) {
-      // Đóng modal reset job_business_type là Cá nhân
-      let temp = { ...record };
-      temp.job_business_type = Constant.job_business_type.personal.code;
-      setRecord(temp);
+  .left-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 400;
 
-      if (actionSaveLocalStore) {
-        actionSaveLocalStore();
-      }
+    .view-more {
+      color: #003a9b;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 13px;
     }
-    setVerifyBusiness(false);
-    if (actionCloseModal) {
-      actionCloseModal();
+
+    .reject {
+      color: #bf1d28;
+      font-weight: 700;
+      font-size: 13px;
     }
-  };
 
-  const ModalContent = () => {
-    return (
-      <>
-        <ContentModal>
-          <Logo>
-            <div className="logo"></div>
-          </Logo>
+    ${device.down.lg`
+     padding: 0;
+     gap: 4px;
+    `}
+  }
+`;
 
-          <Content>
-            <p className="title"> {contentData.title}</p>
-            {contentData.items.map((content, index) => (
-              <ItemContent key={content.id || title}>
-                <span className="icon"></span>
-                <div
-                  className="content"
-                  dangerouslySetInnerHTML={{ __html: content.title }}
-                ></div>
-              </ItemContent>
-            ))}
-          </Content>
-
-          <WrapperButton>
-            <button onClick={handleModal}>Xác thực ngay</button>
-          </WrapperButton>
-        </ContentModal>
-      </>
-    );
+const BlockInfoVerifyBusiness = ({ actionReload }) => {
+  const actionCreate = () => {
+    window.open(Resources.pages.manageBusiness);
   };
 
   return (
-    <Popup
-      open={verifyBusiness}
-      onClose={handleClose}
-      scrollBody={false}
-      type={PopupType.center}
-      width={isMobile ? '95%' : '480px'}
-      closeWhenClickOutside={false}
-      onScrollBody={false}
-      isSubModal={true}
-      headerConfig={{
-        title: 'Cần xác thực doanh nghiệp'
-      }}
-      body={ModalContent()}
-      footerStyle={{ padding: '12px 12px 16px' }}
-    />
+    <WrapperBlock>
+      <span className="title">Chưa có thông tin doanh nghiệp</span>
+      <span className="sub-title">
+        Tạo thông tin nhanh chỉ với 3 bước và mở khóa rất nhiều quyền lợi:
+      </span>
+      <ul>
+        <li>Hiển thị tin đăng với tư cách doanh nghiệp</li>
+        <li>
+          Tặng tới 35 hồ sơ ứng viên <b>trị giá 700k</b>
+        </li>
+      </ul>
+      <ButtonContent>
+        <span className="btn-create" onClick={actionCreate}>
+          Tạo ngay
+        </span>
+
+        <span className="btn-reload" onClick={actionReload}>
+          Tải lại nếu bạn đã tạo thông tin thành công
+        </span>
+      </ButtonContent>
+    </WrapperBlock>
   );
 };
 
-VerifyBusinessModal.propTypes = {
-  hasChangeType: PropTypes.bool,
-  actionCloseModal: PropTypes.func
-};
-VerifyBusinessModal.defaultProps = {
-  hasChangeType: false,
-  actionCloseModal: null
+const BlockInfoWaitingBusiness = () => {
+  return (
+    <WaitingWrapper>
+      <img src={`/images/post/waiting-approve-business.png`} alt="" />
+      <span>
+        Đã tạo thành công thông tin doanh nghiệp và sẽ hiển thị sau khi được
+        duyệt, bạn có thể tiếp tục đăng tin.
+      </span>
+    </WaitingWrapper>
+  );
 };
 
-export default VerifyBusinessModal;
+const BlockInfoRejectBusiness = () => {
+  return (
+    <RejectWrapper>
+      <img src={`/images/post/org-rejected.png`} alt="" />
+      <div className="left-content">
+        <span className="reject">Có lỗi vi phạm!</span>
+        <span>
+          Thông tin doanh nghiệp không được duyệt. Bạn vui lòng xác minh lại để
+          được đăng tin với tư cách doanh nghiệp.
+        </span>
+        <span
+          className="view-more"
+          onClick={() => window.open(Resources.pages.manageBusiness)}
+        >
+          Xem chi tiết lỗi
+        </span>
+      </div>
+    </RejectWrapper>
+  );
+};
+
+const RenderBusinessInfo = ({ status = '', actionReload }) => {
+  switch (status) {
+    case 1: {
+      return <BlockInfoVerifyBusiness actionReload={actionReload} />;
+    }
+    case 2: {
+      return <BlockInfoWaitingBusiness />;
+    }
+    case 3: {
+      return null;
+    }
+    case 4: {
+      return <BlockInfoWaitingBusiness />;
+    }
+    case 5: {
+      return <BlockInfoRejectBusiness />;
+    }
+    default:
+      return null;
+  }
+};
+
+export default RenderBusinessInfo;

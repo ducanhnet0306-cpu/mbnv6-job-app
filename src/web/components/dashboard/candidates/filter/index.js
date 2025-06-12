@@ -1,5 +1,5 @@
 import { bodyOverflow } from '@/utils/common';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CandidateFilterQuick,
   CandidatesFilterAdvance,

@@ -1,7 +1,6 @@
 import { method, privateApi, publicApi } from './api';
 
 export const userServices = {
-  getUserProfile: p => publicApi(`/identity/v1/users/${p.id}/profile`),
   getFavoriteClassifieds: p =>
     privateApi(`/tracking/v1/favorites?offset=${p.offset}`),
   addFavoriteClassified: p =>
@@ -31,5 +30,8 @@ export const userServices = {
   getLoginInfo: id =>
     privateApi(`/identity/v1/users/login-info` + (id ? `?user_id=${id}` : '')),
   getUser: id => privateApi(`/identity/v1/users/self?user_id=${id}`),
-  updateUsername: p => privateApi(`/identity/v1/users/full-name`, method.put, p)
+  updateUsername: p =>
+    privateApi(`/identity/v1/users/full-name`, method.put, p),
+  emailVerify: p =>
+    publicApi(`/identity/v1/user-email/verify/login`, method.post, p)
 };

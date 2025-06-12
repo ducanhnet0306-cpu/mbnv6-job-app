@@ -17,7 +17,13 @@ import { JobApplyInfoAI } from './info-ai';
 import { getDetailListingGA } from '@/utils/ga';
 import { Constant } from '@/resources';
 
-const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
+const JobApply = ({
+  setActive,
+  detail,
+  categoryConfig,
+  citiesConfig,
+  onOpenAutoApply
+}) => {
   const {
     state: {
       user: { self }
@@ -72,16 +78,6 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       setOpenWarnInvalidProfile(true);
       setOpenNewForm(false);
     } else {
-      await checkApplied(jobseeker);
-    }
-  };
-
-  const checkApplied = async jobseeker => {
-    const checkApplyResp = await jobServices.checkApplied({
-      recruiter_id: detail.user_id,
-      classified_id: detail.id
-    });
-    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
       // Đã đăng nhập và có hồ sơ -> mở form xác nhận dùng hồ sơ đã có.
       // Bổ sung thêm file check hiện form sau khi xác thực số điện thoại
       if (jobseeker && jobseekerStatus === Constant.status_cv.new) {
@@ -91,12 +87,6 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       } else {
         setOpenNewForm(true);
       }
-    } else {
-      const msg =
-        checkApplyResp.error.message ||
-        'Bạn đã ứng tuyển tin đăng này trước đó';
-      toast.info(msg);
-      setActive(false);
     }
   };
 
@@ -147,6 +137,7 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
 
   const onApplyJob = async data => {
     setLoading(true);
+    const jobseeker = await getJobSeeker();
 
     let applyParams = {
       ...data,
@@ -161,6 +152,9 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
       toast.success(resp.data.message);
       await reloadJobseeker();
       setActive(false);
+      if (!jobseeker.auto_apply) {
+        onOpenAutoApply();
+      }
     } else {
       toast.error(resp.error.message);
     }
@@ -197,36 +191,23 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
   return (
     <>
       {openNewForm && (
-        <>
-          <JobApplyInfoAI
-            onClose={() => setActive(false)}
-            successCallback={successCallback}
-            detail={detail}
-            jobConfig={jobConfig}
-            setDataAddPassword={setDataPassword}
-            dispatch={dispatch}
-            filterConfig={filterConfig}
-            pushApplySuccessGA={pushApplySuccessGA}
-            citiesConfig={citiesConfig}
-            setJobseekerStatus={setJobseekerStatus}
-            jobseekerStatus={jobseekerStatus}
-            onApplyExistInfo={data => {
-              onApplyJob(data);
-            }}
-            jobseeker={jobseeker}
-          />
-          {/* <JobApplyInfo
-              onClose={() => setActive(false)}
-              successCallback={successCallback}
-              detail={detail}
-              jobConfig={jobConfig}
-              setDataAddPassword={setDataPassword}
-              self={self}
-              dispatch={dispatch}
-              filterConfig={filterConfig}
-              pushApplySuccessGA={pushApplySuccessGA}
-            /> */}
-        </>
+        <JobApplyInfoAI
+          onClose={() => setActive(false)}
+          successCallback={successCallback}
+          detail={detail}
+          jobConfig={jobConfig}
+          setDataAddPassword={setDataPassword}
+          dispatch={dispatch}
+          filterConfig={filterConfig}
+          pushApplySuccessGA={pushApplySuccessGA}
+          citiesConfig={citiesConfig}
+          setJobseekerStatus={setJobseekerStatus}
+          jobseekerStatus={jobseekerStatus}
+          onApplyExistInfo={data => {
+            onApplyJob(data);
+          }}
+          jobseeker={jobseeker}
+        />
       )}
 
       {openApplyExistInfo && (
@@ -252,7 +233,6 @@ const JobApply = ({ setActive, detail, categoryConfig, citiesConfig }) => {
           jobConfig={jobConfig}
           detail={detail}
           onApply={data => {
-            setOpenApplyExistInfo(false);
             onApplyJob(data);
           }}
           jobseeker={jobseeker}

@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { format } from 'date-fns';
+import queryString from 'query-string';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from 'resources';
@@ -8,16 +9,32 @@ export const isBrowser = typeof window !== 'undefined';
 
 export const numberOnly = value => value.replace(/[^0-9]/g, '');
 
+let scrollbarWidth = 0;
 export const bodyOverflow = active => {
   if (active) {
+    // Phải tính scrollbarWidth trước khi set overflow hidden vì lúc đó k còn scrollbar.
+    if (scrollbarWidth === 0) {
+      scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    }
+
     document.body.style.setProperty('overflow', 'hidden');
     if (
       window.innerWidth > Constant.layout.width.lg &&
       document.body.scrollHeight > document.documentElement.clientHeight
     ) {
-      document.body.style.setProperty('padding-right', '18px');
+      const scrollbarWidthAsString = `${scrollbarWidth}px`;
+      document.body.style.setProperty('padding-right', scrollbarWidthAsString);
+      document.documentElement.style.setProperty(
+        '--missing-scrollbar-width',
+        scrollbarWidthAsString
+      );
     }
   } else {
+    scrollbarWidth = 0;
+    document.documentElement.style.setProperty(
+      '--missing-scrollbar-width',
+      '0px'
+    );
     document.body.removeAttribute('style');
   }
 };
@@ -89,6 +106,7 @@ export const convertFilterValues = p => {
   return resp;
 };
 
+/** Format số. VD `1234` -> `1.234` */
 export const numberWithDots = x => {
   if (x === null || x === undefined) {
     return '';
@@ -235,8 +253,8 @@ export const getCandidateStatus = (is_ready, showAll = false) => {
   if (is_ready === true)
     return {
       id: 1,
-      name: 'Sẵn sàng đi làm ngay',
-      color: '#23A95D',
+      name: 'Đi làm ngay',
+      color: '#187741',
       icon: '/icons/candidate-status-already.svg'
     };
 
@@ -631,3 +649,147 @@ export const getServiceUnitDisplay = service_id =>
 
 export const getDisplayServiceType = service =>
   service.is_free ? 'free' : 'display';
+
+const easeInOutQuad = t => {
+  return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+};
+
+/** Scroll top smooth, k dùng built-in vì có thể tắt ở cài đặt của trình duyệt. */
+export const scrollToTopSmoothly = (duration = 450) => {
+  const start = window.pageYOffset;
+  const startTime =
+    'now' in window.performance ? performance.now() : new Date().getTime();
+
+  const scroll = () => {
+    const now =
+      'now' in window.performance ? performance.now() : new Date().getTime();
+    const time = Math.min(1, (now - startTime) / duration);
+    const timeFunction = easeInOutQuad(time);
+
+    window.scrollTo(0, Math.ceil((1 - timeFunction) * start));
+
+    if (time < 1) {
+      requestAnimationFrame(scroll);
+    }
+  };
+
+  requestAnimationFrame(scroll);
+};
+
+// Hàm viết hoa chữ đầu
+export const capitalizeWords = name => {
+  if (!name) return '';
+
+  // Chuyển thành chữ thường và tách các từ
+  return (
+    name
+      .toLowerCase()
+      .split(' ')
+      // Lọc bỏ khoảng trắng thừa
+      .filter(word => word.length > 0)
+      // Viết hoa chữ cái đầu của mỗi từ
+      .map(word => {
+        // Viết hoa chữ cái đầu của mỗi từ
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      })
+      // Nối lại thành chuỗi
+      .join(' ')
+  );
+};
+
+// Client tự động thêm "/" ở cuối nên xảy ra lỗi mismatch hydrated.
+export const normalizeUrl = url => (url?.endsWith('/') ? url : `${url}/`);
+
+export const getSeoParamForCandidate = p => {
+  let object = {};
+  const arrsParam = ['city_id', 'districts', 'job_types'];
+  const fieldNameMap = {
+    city_id: 'city_id',
+    districts: 'district_id',
+    job_types: 'job_type'
+  };
+
+  arrsParam.forEach(array => {
+    const value = p[array];
+    const isArrayWithValues = Array.isArray(value) && value.length > 0;
+    const fieldValue = isArrayWithValues ? value[0] : +value;
+
+    if (!isNaN(fieldValue)) {
+      object[fieldNameMap[array]] = fieldValue;
+    }
+  });
+
+  return queryString.stringify(object);
+};
+
+/**
+ *
+ * @param {*} object
+ * @param {*} fieldsKeep field không cần convert sang string - mặc định: sort
+ * @returns newObject: converted to string
+ */
+export const convertArrayToStringFromObject = (
+  object = {},
+  fieldsKeep = ['sort']
+) => {
+  if (Object.keys(object) <= 0) {
+    return null;
+  }
+  return Object.entries(object).reduce((result, [key, value]) => {
+    if (fieldsKeep.includes(key) || !Array.isArray(value)) {
+      result[key] = value;
+    } else {
+      result[key] = value.length ? value.toString() : '';
+    }
+    return result;
+  }, {});
+};
+
+/**
+ *
+ * @param {*} object object had value is array
+ * @param {*} fieldsKeep
+ * @returns
+ */
+export const convertArrayOneElementToNumber = (
+  object = {},
+  fieldsKeep = ['job_types', 'districts']
+) => {
+  if (Object.keys(object) <= 0) {
+    return null;
+  }
+  return Object.entries(object).reduce((result, [key, value]) => {
+    result[key] =
+      !fieldsKeep.includes(key) && Array.isArray(value) && value.length === 1
+        ? value[0]
+        : value;
+
+    return result;
+  }, {});
+};
+
+export const getIdFromUrl = url => {
+  var m = url.match(/\d+$/g);
+  return m ? parseInt(m[0], 10) : 0;
+};
+
+export const friendlyStr = name => {
+  let slug = name.toLowerCase();
+  slug = slug.replace(/\([^)]*\)/g, '');
+  slug = slug.replace(/đ/g, 'd');
+  slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  slug = slug.replace(/[^a-z0-9\s-]/g, '');
+  slug = slug.trim().replace(/\s+/g, '-');
+  slug = slug.replace(/-+/g, '-');
+  return slug;
+};
+
+export const toPascalCaseWithSpaces = str => {
+  return str
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+};

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ContentOrg,
   ContentOrgTop,
@@ -9,12 +9,15 @@ import {
   InputPlaceholder,
   InputWrapper,
   StyledInput,
+  UnLinkBusiness,
+  WrapperCloseButton,
   WrapperTaxInput
 } from './styled';
-import { commonValidations } from '@/utils/validation';
 import { Controller } from 'react-hook-form';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { orgServices } from '@/services';
+import { initialValues, inputs } from '../../create';
+import { storage } from '@/browser/storage';
 
 const textWarning =
   'Doanh nghiệp bạn tạo đang có sẵn. Vui lòng chọn doanh nghiệp để tiếp tục';
@@ -35,54 +38,146 @@ const TaxCodeInput = props => {
     handleSelectOrganization,
     isEdit,
     data,
-    disableSelected
+    disableSelected,
+    isOrgByTaxCode,
+    setIsOrgByTaxCode,
+    isEditOrgExist,
+    reset,
+    setIsUnlinkOrg,
+    isFirstStoreTaxCode,
+    setIsFirstStoreTaxCode,
+    setImageSrc,
+    setFiles
   } = props;
   const showPlaceholder = value => value !== '' || focused;
+  const storageOrg =
+    storage.getCache(Constant.storageKey.manage_business) || {};
 
+  const storageOrgValues = Object.hasOwn(
+    storageOrg,
+    Constant.storageKey.manage_business
+  );
+
+  const isSaveStore = !isEdit && storageOrgValues;
   const [focused, setFocused] = useState(false);
-  const [taxCodeValue, setTaxCodeValue] = useState('');
+  const [taxCodeValue, setTaxCodeValue] = useState(
+    data?.org?.[inputs.tax_code] || ''
+  );
+
+  useEffect(() => {
+    // Kiểm tra TTDN  đã có trong Org list chưa từ store - flow tạo
+    if (isSaveStore && isFirstStoreTaxCode) {
+      const value = storageOrg.manage_business[`${item.name}`];
+      if (value) {
+        getInfoOrganization(value, true);
+        setTaxCodeValue(value);
+      }
+    }
+  }, []);
 
   const onChange = e => {
+    const value = e.target.value;
     clearErrors(item.name);
-    setValue(item.name, e.target.value);
+    setValue(item.name, value);
     trigger(item.name);
+    setOrgData({});
+    setIsOrgByTaxCode(false);
+    setTaxCodeValue('');
+    // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
+    clearDataWithOrgFormList(value, false);
   };
 
-  const getRules = () => commonValidations(item);
+  const getRules = () => {
+    const validation = { required: `Vui lòng nhập ${item.message}` };
+    return validation;
+  };
 
   useEffect(() => {
     if (watch(item.name) === '') {
       setOrgData({});
-      setTaxCodeValue('');
     }
   }, [watch(item.name)]);
 
-  const onBlurInput = e => {
-    setFocused(false);
-    if (e.target.value === '') return;
-    if (isEdit) {
-      const { tax_code } = data.org;
-      if (e.target.value === tax_code) {
-        setOrgData({});
+  const onBlurInput = async e => {
+    if (Object.entries(orgData).length <= 0) {
+      setFocused(false);
+      setTaxCodeValue(e.target.value);
+      if (e.target.value === '') return;
+      if (taxCodeValue == e.target.value) {
         return;
       }
+      getInfoOrganization(e.target.value);
     }
-    getInfoOrganization(e.target.value);
   };
 
   /**
    * Lấy thông tin doanh nghiệp
    */
-  const getInfoOrganization = async value => {
-    if (value === taxCodeValue) return;
-    setTaxCodeValue(value);
+  const getInfoOrganization = async (value, isOrgFormList) => {
     const resp = await orgServices.getOrganizationByCode({ tax_code: value });
     if (resp.success) {
       setOrgData(resp.data);
+      if (isFirstStoreTaxCode && isOrgFormList) {
+        clearErrors(item.name);
+        setIsFirstStoreTaxCode(false);
+        setIsOrgByTaxCode(true);
+        return;
+      }
       setError(item.name, { type: 'custom', message: textWarning });
     } else {
       setOrgData({});
       clearErrors(item.name);
+      if (isOrgFormList && isFirstStoreTaxCode) {
+        setIsOrgByTaxCode(false);
+      }
+    }
+  };
+
+  const getDisabled = value => {
+    let disabled = false;
+    if (item.disabledWhenHasValue && value) {
+      disabled = true;
+    }
+    return disabled;
+  };
+
+  const onClose = () => {
+    if (!getDisabled(item.name)) {
+      setIsOrgByTaxCode(false);
+      setValue(item.name, '');
+      setOrgData({});
+      clearErrors(item.name);
+      clearDataWithOrgFormList('', true);
+    }
+  };
+
+  const handleUnLinkBusiness = () => {
+    setIsUnlinkOrg(true);
+  };
+
+  const clearDataWithOrgFormList = (value, clearValue) => {
+    let itemValue = value;
+    // Mã số thuế thay đổi thì reset thông tin liên quan đến DN
+    if (isOrgByTaxCode) {
+      if (clearValue) {
+        itemValue = '';
+      }
+      reset({ ...initialValues, [`${item.name}`]: itemValue });
+      setImageSrc('');
+    }
+    // Chỉnh sửa với DN đã có trong org list và chưa được duyệt
+    const isEditWithOrgNone =
+      isEdit &&
+      data?.org?.is_from_list &&
+      data?.org?.[inputs.name] == watch(inputs.name);
+
+    if (isEditWithOrgNone) {
+      if (clearValue) {
+        itemValue = '';
+      }
+      reset({ ...initialValues, [`${item.name}`]: itemValue });
+      setFiles([]);
+      setImageSrc('');
     }
   };
 
@@ -134,8 +229,38 @@ const TaxCodeInput = props => {
                 maxLength={item.max_length}
                 name={item.name}
                 onChange={e => onChange(e)}
+                disabled={getDisabled(field.value)}
               />
+
+              {item?.icon_close &&
+                watch(item.name) != '' &&
+                !getDisabled(field.value) && (
+                  <WrapperCloseButton aria-disabled={getDisabled(field.value)}>
+                    <div
+                      className="button-close"
+                      onClick={onClose}
+                      aria-disabled={getDisabled(field.value)}
+                    >
+                      <img
+                        src="/icons/24/x-button.svg"
+                        alt="close"
+                        width={24}
+                        height={24}
+                      />
+                    </div>
+                  </WrapperCloseButton>
+                )}
             </StyledInput>
+
+            {isEditOrgExist && (
+              <UnLinkBusiness>
+                {`*Mã số thuế không thể thay đổi. Bạn có thể `}
+                <span onClick={handleUnLinkBusiness}>
+                  huỷ liên kết doanh nghiệp
+                </span>
+                {` và tạo lại thông tin mới.`}
+              </UnLinkBusiness>
+            )}
 
             {errors[item.name] && (
               <ErrorSpan>{errors[item.name].message}</ErrorSpan>
@@ -144,39 +269,42 @@ const TaxCodeInput = props => {
         )}
       />
 
-      {Object.entries(orgData).length > 0 && watch(item.name) != '' && (
-        <ContentOrg>
-          <ContentOrgTop disable={disableSelected}>
-            <div className="left-content">
-              <img
-                src={
-                  orgData?.logo
-                    ? orgData?.logo
-                    : `${Resources.images.staticUrl}/images/post/default-logo-business.png`
+      {Object.entries(orgData).length > 0 &&
+        watch(item.name) != '' &&
+        !isOrgByTaxCode && (
+          <ContentOrg>
+            <ContentOrgTop disable={disableSelected}>
+              <div className="left-content">
+                <img
+                  alt=""
+                  src={
+                    orgData?.logo
+                      ? orgData?.logo
+                      : `${Resources.images.staticUrl}/images/post/default-logo-business.png`
+                  }
+                />
+                <Info>
+                  <div className="label">{orgData.name}</div>
+                  <div className="description">
+                    Mã số thuế: {orgData.tax_code}
+                  </div>
+                  <div className="description sub">{orgData.address}</div>
+                </Info>
+              </div>
+
+              <span
+                className="right-button"
+                onClick={() =>
+                  !disableSelected && handleSelectOrganization(orgData)
                 }
-              />
-              <Info>
-                <div className="label">{orgData.name}</div>
-                <div className="description">
-                  Mã số thuế: {orgData.tax_code}
-                </div>
-                <div className="description sub">{orgData.address}</div>
-              </Info>
-            </div>
+              >
+                Chọn
+              </span>
+            </ContentOrgTop>
 
-            <span
-              className="right-button"
-              onClick={() =>
-                !disableSelected && handleSelectOrganization(orgData)
-              }
-            >
-              Chọn
-            </span>
-          </ContentOrgTop>
-
-          {BoxIndustryContent()}
-        </ContentOrg>
-      )}
+            {BoxIndustryContent()}
+          </ContentOrg>
+        )}
     </WrapperTaxInput>
   );
 };

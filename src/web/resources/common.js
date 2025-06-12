@@ -1,7 +1,7 @@
 import queryString from 'query-string';
 
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
-const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
+export const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 const rootUrl = process.env.NEXT_PUBLIC_ROOT;
 
 export const Resources = {
@@ -30,10 +30,10 @@ export const Resources = {
     rootUrl: rootUrl
   },
   pages: {
-    candidates: '/candidates',
+    candidates: '/ung-vien',
     jobseeker: '/jobseeker',
     recruiters: '/recruiters',
-    listing: '/tim-viec-lam',
+    listing: '/tuyen-dung',
     createJobseeker: '/create-jobseeker',
     manageCandidates: '/dashboard/candidates',
     personal: '/dashboard/personal',
@@ -46,7 +46,10 @@ export const Resources = {
     addPhone: '/dashboard/profile/phones/add',
     postingFlow: '/dang-tin',
     contact: '',
-    manageBusiness: '/dashboard/thong-tin-doanh-nghiep'
+    manageBusiness: '/dashboard/thong-tin-doanh-nghiep',
+    candidatesDetail: id => `/chi-tiet-ung-vien/${id}`,
+    suggestJDs: '/cong-viec-phu-hop',
+    cvDetail: id => `/dashboard/candidates/${id}`
   },
   mbnPages: {
     deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
@@ -69,7 +72,8 @@ export const Resources = {
     },
     manageListing: `${MBNUrl}/dashboard/manage-listing`,
     mbpay: `${MBNUrl}/dashboard/mbpay`,
-    buyServiceJob: `${MBNUrl}/mua-dich-vu-viec-lam`
+    buyServiceJob: `${MBNUrl}/mua-dich-vu-viec-lam`,
+    listingJob: `${MBNUrl}/viec-lam/viec-tim-nguoi`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

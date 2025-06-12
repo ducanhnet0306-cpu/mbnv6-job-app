@@ -2,7 +2,6 @@ import { LineHR, PopupType } from '@/components/common';
 import Popup from '@/components/common/popup';
 import { BtnReset, BtnSubmit } from '@/components/listing/filter/modals/style';
 import { removeAccents } from '@/utils/common';
-import queryString from 'query-string';
 import { Fragment, useEffect, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import styled from 'styled-components';
@@ -45,17 +44,6 @@ const ButtonSearch = styled.button`
   top: 29px;
   left: 36px;
   cursor: pointer;
-`;
-
-const City = styled.div`
-  margin: 16px;
-  background-color: var(--state-white);
-  border-radius: 0 0 16px 16px;
-  cursor: pointer;
-
-  &.active {
-    color: #084ab9;
-  }
 `;
 
 const Content = styled.div`
@@ -150,7 +138,7 @@ export const ModalCities = props => {
     setValueDistrict('');
     setValue('city_id', item.id);
     setCityActive(item.id);
-    setValue('district_id', []);
+    setValue('districts', []);
     setActive(false);
   };
 
@@ -195,7 +183,7 @@ export const ModalDistricts = props => {
     reset
   } = props;
 
-  let formValue = useWatch({ name: 'district_id', control }) || [];
+  let formValue = useWatch({ name: 'districts', control }) || [];
 
   const [listing, setListing] = useState(districts);
   const [isShowAll, setIsShowAll] = useState(true);
@@ -209,9 +197,8 @@ export const ModalDistricts = props => {
   }, [districts]);
 
   useEffect(() => {
-    const { city_id } = queryString.parse(location.hash, {
-      parseNumbers: true
-    });
+    const { city_id } = params;
+
     if (city_id == watch('city_id')) {
       const districts = [];
       const districtIds = citiesConfig[city_id]?.childs || [];
@@ -286,7 +273,7 @@ export const ModalDistricts = props => {
       setValueDistrict('');
     }
 
-    setValue('district_id', districtIds);
+    setValue('districts', districtIds);
     setActive(false);
   };
 

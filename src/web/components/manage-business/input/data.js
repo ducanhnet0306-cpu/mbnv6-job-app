@@ -1,119 +1,163 @@
-import { Constant } from '@/resources';
+/**
+ * Các bước ở Thông tin doanh nghiệp
+ *
+ * Bước 1: Thông tin Doanh nghiệp
+ * Bước 2: Xác minh giấy phép kinh doanh
+ * Bước 3: Xác minh email
+ */
+export const StepsType = {
+  INFO: 'info',
+  VERIFY_FILE: 'upload_file',
+  VERIFY_EMAIL: 'email'
+};
 
-export const listInputBusiness = org_type => [
-  {
+export const InputSteps = {
+  info: {
     id: 1,
-    label: 'Bạn là',
-    input_type: 'radio',
-    is_required: true,
-    name: 'org_type',
-    max_length: '150',
-    is_max_length: true,
-    message: '',
-    options: Constant.organization_types
-  },
+    description: 'Nhập thông tin mô tả',
+    items: [
+      {
+        id: 2,
+        label: 'Mã số thuế doanh nghiệp',
+        input_type: 'custom',
+        is_required: true,
+        name: 'tax_code',
+        max_length: '20',
+        is_max_length: true,
+        message: 'mã số thuế doanh nghiệp',
+        icon_close: true
+      },
 
-  {
+      {
+        id: 3,
+        label: 'Tên doanh nghiệp',
+        input_type: 'text',
+        is_required: true,
+        name: 'name',
+        max_length: '256',
+        is_max_length: true,
+        message: 'tên doanh nghiệp',
+        capitalize: true,
+        icon_close: true
+      },
+
+      {
+        id: 4,
+        label: 'Quy mô',
+        input_type: 'option',
+        is_required: true,
+        name: 'org_size',
+        max_length: '150',
+        is_max_length: true,
+        message: 'quy mô',
+        show_required: true,
+        multiple: false,
+        dataSources: { from: 'job_config', name: 'org_sizes' },
+        maxOptions: 1,
+        onlyOne: true
+      },
+      {
+        id: 5,
+        label: 'Lĩnh vực kinh doanh',
+        input_type: 'option',
+        is_required: true,
+        name: 'industry_ids',
+        max_length: '150',
+        is_max_length: true,
+        message: 'lĩnh vực kinh doanh',
+        show_required: true,
+        dataSources: { from: 'job_config', name: 'org_industries' },
+        multiple: true,
+        maxOptions: 3
+      },
+      {
+        id: 6,
+        label: 'Địa chỉ công ty/ cửa hàng',
+        input_type: 'text',
+        is_required: true,
+        name: 'address',
+        max_length: '256',
+        is_max_length: true,
+        message: 'địa chỉ công ty/ cửa hàng',
+        icon_close: true
+      },
+      {
+        id: 7,
+        label: 'Website',
+        input_type: 'text',
+        is_required: false,
+        name: 'site_url',
+        max_length: '256',
+        is_max_length: true,
+        message: '',
+        icon_close: true
+      },
+      {
+        id: 9,
+        label: 'Giới thiệu về công ty/ cửa hàng của bạn',
+        input_type: 'textarea',
+        is_required: false,
+        name: 'about',
+        is_max_length: false,
+        message:
+          'Thông tin mô tả không được vượt quá 2000 ký tự. Vui lòng thử lại',
+        length: 2000,
+        hidden_length: true
+      },
+      {
+        id: 10,
+        label: 'Logo công ty/ cửa hàng',
+        input_type: 'upload',
+        is_required: false,
+        name: 'logo'
+      }
+    ]
+  },
+  upload_file: {
     id: 2,
-    label:
-      org_type === Constant.organization_types[0].id
-        ? `Mã số thuế doanh nghiệp`
-        : `Mã số thuế của cá nhân sở hữu`,
-    input_type: 'custom',
-    is_required: true,
-    name: 'tax_code',
-    max_length: '20',
-    is_max_length: true,
-    message:
-      org_type === Constant.organization_types[0].id
-        ? `mã số thuế doanh nghiệp`
-        : `mã số thuế của cá nhân sở hữu`
+    description: 'Xác minh Giấy phép kinh doanh',
+    items: [
+      {
+        id: 11,
+        label: 'Giấy phép kinh doanh',
+        input_type: 'upload_files',
+        is_required: true,
+        name: 'attachments',
+        message: 'Vui lòng tải lên Giấy tờ xác minh doanh nghiệp',
+        capitalize: true,
+        description:
+          'Chấp nhận định dạng pdf, jpeg, png và dung lượng <10mb. Upload tối đa 5 file',
+        suggest: {
+          caption: 'Mẹo cho bạn: Giấy phép hợp lệ là?',
+          suggest_items: [
+            'Cần đầy đủ các mặt và con dấu, không chỉnh sửa, che, cắt.',
+            'Bản photo cần công chứng và không quá 6 tháng tính tới hiện tại.',
+            'Chấp nhận các giấy tờ hợp pháp chứng minh được việc thành lập cơ quan/ tổ chức.'
+          ],
+          url: 'https://vieclam.net/blog/huong-dan-xac-minh-doanh-nghiep-23594/',
+          url_description: 'Xem hướng dẫn chi tiết'
+        }
+      }
+    ]
   },
-
-  {
+  email: {
     id: 3,
-    label:
-      org_type === Constant.organization_types[0].id
-        ? `Tên doanh nghiệp`
-        : `Tên hộ kinh doanh`,
-    input_type: 'text',
-    is_required: true,
-    name: 'name',
-    max_length: '256',
-    is_max_length: true,
-    message:
-      org_type === Constant.organization_types[0].id
-        ? `tên doanh nghiệp`
-        : `tên hộ kinh doanh`
-  },
-
-  {
-    id: 4,
-    label: 'Quy mô',
-    input_type: 'option',
-    is_required: true,
-    name: 'org_size',
-    max_length: '150',
-    is_max_length: true,
-    message: 'quy mô',
-    show_required: true,
-    multiple: false,
-    dataSources: { from: 'job_config', name: 'org_sizes' },
-    maxOptions: 1,
-    onlyOne: true
-  },
-  {
-    id: 5,
-    label: 'Lĩnh vực kinh doanh',
-    input_type: 'option',
-    is_required: true,
-    name: 'industry_ids',
-    max_length: '150',
-    is_max_length: true,
-    message: 'lĩnh vực kinh doanh',
-    show_required: true,
-    dataSources: { from: 'job_config', name: 'org_industries' },
-    multiple: true,
-    maxOptions: 3
-  },
-  {
-    id: 6,
-    label: 'Địa chỉ',
-    input_type: 'text',
-    is_required: true,
-    name: 'address',
-    max_length: '256',
-    is_max_length: true,
-    message: 'địa chỉ'
-  },
-  {
-    id: 7,
-    label: 'Website',
-    input_type: 'text',
-    is_required: false,
-    name: 'site_url',
-    max_length: '256',
-    is_max_length: true,
-    message: ''
-  },
-  {
-    id: 9,
-    label:
-      org_type === Constant.organization_types[0].id
-        ? `Mô tả thêm về doanh nghiệp của bạn`
-        : `Mô tả thêm về hộ kinh doanh của bạn`,
-    input_type: 'textarea',
-    is_required: false,
-    name: 'about',
-    max_length: '2000',
-    is_max_length: true,
-    message: ''
-  },
-  {
-    id: 10,
-    label: 'Logo',
-    input_type: 'upload',
-    is_required: false,
-    name: 'logo'
+    description: 'Xác minh email',
+    items: [
+      {
+        id: 12,
+        label: 'Nhập email cá nhân/công ty',
+        input_type: 'email_org',
+        is_required: true,
+        name: 'org_email',
+        message: 'email cá nhân/công ty',
+        suggest: {
+          caption: 'Mẹo cho bạn: Nên nhập loại email nào là tốt nhất?',
+          suggest_items: [
+            `<b>Email công ty là điều kiện </b> để tài khoản doanh nghiệp có thể nâng lên cấp 3. Tặng thêm 30 lượt mở khoá hồ sơ, hiển thị logo tại trang chủ và rất nhiều đặc quyền khác.`
+          ]
+        }
+      }
+    ]
   }
-];
+};

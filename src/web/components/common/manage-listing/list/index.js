@@ -1,5 +1,5 @@
 import { useAppContext } from '@/context';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import ManageListingListMobile from './mobile';
 import ManageListingListPC from './desktop';
 import queryString from 'query-string';

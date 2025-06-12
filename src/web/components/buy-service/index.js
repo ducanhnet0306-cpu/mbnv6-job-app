@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react';
-import {
-  LoadingWrapper,
-  PurchaseServiceContainer,
-  PurchaseTitle
-} from './style';
-import Meta from '../common/seo/meta';
+import { toast } from 'react-toastify';
+import queryString from 'query-string';
 import { useRouter } from 'next/router';
+import Meta from '../common/seo/meta';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
-import queryString from 'query-string';
 import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
 import ServiceDetail from './service-detail';
@@ -21,14 +17,18 @@ import {
   serviceServices,
   userServices
 } from '@/services';
-import { toast } from 'react-toastify';
 import PopupCoupon from './common/popup-coupon';
 import Cart from './cart';
 import ConfirmExitPopup from './confirm-exit-popup';
 import ExpiredServicePopup from './expired-service-popup';
 import { userAction } from '@/context/actions/user-action';
+import {
+  LoadingWrapper,
+  PurchaseServiceContainer,
+  PurchaseTitle
+} from './style';
 
-const defaultCart = {
+const DEFAULT_CART = {
   // Giá gốc chưa khuyến mãi.
   amount: 0,
   // Tổng giảm giá bao gồm coupon, chiết khấu lượt mua.
@@ -43,7 +43,7 @@ const defaultCart = {
   items: []
 };
 
-const UrlWhiteList = ['deposit#invoice_id'];
+const URL_WHITE_LIST = ['deposit#invoice_id'];
 
 const BuyService = () => {
   const router = useRouter();
@@ -58,7 +58,7 @@ const BuyService = () => {
   const [classified, setClassified] = useState({});
   const [loadingClassified, setLoadingClassified] = useState(true);
 
-  const [cart, setCart] = useState(defaultCart);
+  const [cart, setCart] = useState(DEFAULT_CART);
   const [openCart, setOpenCart] = useState(false);
 
   const [openExpiredService, setOpenExpiredService] = useState(false);
@@ -135,7 +135,7 @@ const BuyService = () => {
     }
   }, [allowChangeUrl, urlToChange]);
 
-  const validateUrl = url => UrlWhiteList.some(u => u.indexOf(url) >= 0);
+  const validateUrl = url => URL_WHITE_LIST.some(u => u.indexOf(url) >= 0);
 
   const onRouterChange = url => {
     if (!validateUrl(url)) {
@@ -324,7 +324,7 @@ const BuyService = () => {
       if (resp.data?.is_paid) {
         getAccount();
         setBuySuccess(true);
-        setCart(defaultCart);
+        setCart(DEFAULT_CART);
       } else {
         await processBuyServiceError(resp.data);
       }
@@ -394,9 +394,9 @@ const BuyService = () => {
     setOpenCart(true);
   };
 
-  const hasCoupon = coupons?.some(c => !c.is_disabled);
+  const HAS_COUPON = coupons?.some(c => !c.is_disabled);
 
-  const disabledPayment =
+  const DISABLED_PAYMENT =
     cart.items.length === 0 || invalidServiceIds.length > 0;
 
   const renderLoadingConfig = () => (
@@ -460,10 +460,10 @@ const BuyService = () => {
           onOpenServiceDetail={onShowDetail}
           onOpenPayment={onOpenPayment}
           onRemoveFromCart={onRemoveFromCart}
-          hasCoupon={hasCoupon}
+          hasCoupon={HAS_COUPON}
           classified={classified}
           invalidServiceIds={invalidServiceIds}
-          disabledPayment={disabledPayment}
+          disabledPayment={DISABLED_PAYMENT}
         />
       )}
 
@@ -472,7 +472,7 @@ const BuyService = () => {
         onClickCart={onClickCart}
         cart={cart}
         loading={loadingPayment}
-        disabledPayment={disabledPayment}
+        disabledPayment={DISABLED_PAYMENT}
       />
 
       {openPayment && (
@@ -481,7 +481,7 @@ const BuyService = () => {
           onPayment={onPayment}
           onClose={() => setOpenPayment(false)}
           onOpenPopupCoupon={() => setOpenCoupon(true)}
-          hasCoupon={hasCoupon}
+          hasCoupon={HAS_COUPON}
           services={services}
           loading={loadingPayment}
         />

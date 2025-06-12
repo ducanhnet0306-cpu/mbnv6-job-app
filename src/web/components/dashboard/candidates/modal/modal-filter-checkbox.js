@@ -3,7 +3,7 @@ import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import { IconActive } from '@/components/job-apply/sub-modal/option-recruit';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
 
 const SubModalBackDrop = styled.div`

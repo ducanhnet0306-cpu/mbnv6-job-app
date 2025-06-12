@@ -32,10 +32,7 @@ export const InputWrapper = styled.div`
   border-radius: 3px;
   position: relative;
   transition: all 0.2s;
-  &:last-child {
-    ${props =>
-      props.isCurrency ? 'margin-bottom: 24px;' : 'margin-bottom: 0;'}
-  }
+
   ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
   ${props =>
     props.error ? 'border-color: #C8152B; margin-bottom: 20px !important;' : ''}
@@ -174,7 +171,7 @@ export const Input = styled.input`
   }
 `;
 
-export const InputSelectWrapper = styled.div`
+const InputSelectWrapper = styled.div`
   padding: 30px 0 13px 13px;
   display: flex;
   justify-content: space-between;

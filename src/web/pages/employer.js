@@ -1,6 +1,6 @@
 import EmployerHome from '@/components/employer-home';
 import { Constant } from '@/resources';
-import { getCommonConfig } from '@/services';
+import { getInitCommonConfig } from '@/services';
 
 const Employer = props => {
   return <EmployerHome {...props} />;
@@ -22,7 +22,7 @@ Employer.config = {
   mobile: {
     header: {
       main: false,
-      mobile: true,
+      mobile: false,
       showSearch: false,
       showLogo: false
     },
@@ -33,15 +33,12 @@ Employer.config = {
 };
 
 Employer.getInitialProps = async () => {
-  const commonConfig = await getCommonConfig();
-
+  const commonConfig = await getInitCommonConfig();
   const menuConfig = commonConfig.config;
 
   return {
-    menuConfig,
-    footer: commonConfig.footer,
-    citiesConfig: commonConfig.cities,
-    categoryConfig: commonConfig.categories
+    menuConfig: menuConfig,
+    footer: commonConfig.footer
   };
 };
 

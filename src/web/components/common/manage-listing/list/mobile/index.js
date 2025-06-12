@@ -1,5 +1,5 @@
 import { manageServices } from '@/services/manage-services';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ManageListingListMobileContainer,
   ManageListingListMobileItem,
@@ -15,6 +15,7 @@ import {
 } from '../style';
 import { Constant } from '@/resources';
 import { PopupDescribe, PopupPushAuto } from '../../push-popup';
+import ClassifiedCardSkeleton from '../../skeleton';
 
 const ManageListingListMobile = ({
   classifieds,
@@ -39,7 +40,8 @@ const ManageListingListMobile = ({
   setIsOpenConfirmBox,
   infoConfirmBox,
   setInfoConfirmBox,
-  categoryConfig
+  categoryConfig,
+  loading
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -117,7 +119,19 @@ const ManageListingListMobile = ({
     }, 3000);
   };
 
-  if (classifieds.length == 0) {
+  if (loading) {
+    return (
+      <ManageListingListMobileContainer>
+        {Array(5)
+          .fill(null)
+          .map((_, index) => (
+            <ClassifiedCardSkeleton key={index} />
+          ))}
+      </ManageListingListMobileContainer>
+    );
+  }
+
+  if (!loading && classifieds.length == 0) {
     return <ManageListingNotFound minHeight="calc(559px + 150px)" />;
   }
 

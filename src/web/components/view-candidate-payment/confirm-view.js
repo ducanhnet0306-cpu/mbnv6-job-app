@@ -36,12 +36,6 @@ const Content = styled.div`
   }
 `;
 
-const CloseIcon = styled.button`
-  background: url('/icons/x-button.svg') center no-repeat;
-  width: 24px;
-  height: 24px;
-`;
-
 const CheckboxWrapper = styled.div`
   display: flex;
   align-items: center;

@@ -1,12 +1,12 @@
 import { LinkJobsPopup, ListingLinkWrapper } from './style';
 import { Container } from '@/components/common';
 import { ListingLinkItem } from '../link/style';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { removeAccents } from '@/utils/common';
 
-const ListingLinkV2 = ({ items, quickJobs }) => {
+const ListingLinkV2 = ({ items = [], sortValue, setSortValue }) => {
   const {
     state: {
       common: { isMobile }
@@ -17,10 +17,10 @@ const ListingLinkV2 = ({ items, quickJobs }) => {
   const [listFind, setListFind] = useState([]);
 
   useEffect(() => {
-    if (quickJobs) {
-      setListFind(quickJobs);
+    if (items) {
+      setListFind(items);
     }
-  }, [quickJobs]);
+  }, [items]);
 
   const onClose = () => {
     setOpenPopup(false);
@@ -28,21 +28,40 @@ const ListingLinkV2 = ({ items, quickJobs }) => {
 
   const search = e => {
     const keyword = removeAccents(e.target.value);
-    let listFinding = quickJobs.filter(e => {
+    let listFinding = items.filter(e => {
       const name = removeAccents(e.name);
       return name.includes(keyword);
     });
     setListFind(listFinding);
   };
 
+  const topItems = useMemo(() => {
+    const results = [];
+    if (items?.length > 0) {
+      results.push(...items.slice(0, 5));
+
+      if (items.length > results.length) {
+        results.push({
+          id: 0,
+          name: 'Tất cả ngành nghề',
+          icon_pos: { x: '74', y: '2986' },
+          url: ''
+        });
+      }
+    }
+
+    return results;
+  }, [items]);
+
   return (
     <Container>
       <ListingLinkWrapper>
-        {items.map(item => (
+        {topItems.map(item => (
           <ListingLinkItem
             key={item.id}
             item={item}
             setOpenPopup={setOpenPopup}
+            sortValue={sortValue}
           />
         ))}
       </ListingLinkWrapper>

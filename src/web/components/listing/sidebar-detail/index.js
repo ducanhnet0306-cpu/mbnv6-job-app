@@ -1,6 +1,5 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import {
-  ButtonWrapper,
   Buttons,
   DetailBodyMain,
   DetailBlock,
@@ -12,22 +11,14 @@ import {
   Divider,
   JobDescription,
   Loading,
-  NoteService,
   ParameterItem,
   ParameterList,
   ParameterListWrapper,
   SidebarDetailWrapper,
-  TimeAndLocation,
-  WarningWrapper
+  TimeAndLocation
 } from './style';
-import { useEffect, useRef, useState } from 'react';
-import { classifiedServices } from '@/services';
-import {
-  copyToClipboard,
-  dateServiceEndExpired,
-  formatDate,
-  toastUnimplementFeature
-} from '@/utils/common';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { copyToClipboard, toastUnimplementFeature } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';
@@ -36,15 +27,24 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
 import { ParameterIcon } from '../modal-detail/style';
-import PostDetailWarning from '@/components/post-detail-warning';
-import { TooltipApply, WrapperTooltipApply } from '../style';
+import { TooltipApply, TooltipCopy, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
+import { getEncryptedPhone } from '@/utils/detail';
+import { PartnerDescriptionCard, SplitLine } from '@/components/common';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { MoreOptions, Option } from '../post/style';
+import {
+  ContentWrapper,
+  NoteService,
+  NoteServiceWrapper
+} from '@/components/post-detail/style';
+import { friendlyOrgUrl } from '@/utils/organization';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -68,26 +68,39 @@ export const SidebarDetail = ({
   refTooltip,
   openTooltip,
   onOpenFormReport,
-  jobConfig
+  jobConfig,
+  isShowPhoneTooltip,
+  setIsShowPhoneTooltip,
+  phoneRef,
+  onShowContact
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds, jobseeker }
+      user: { authorized, favoriteClassifieds, jobseeker, self }
     },
     dispatch
   } = useAppContext();
 
-  const [userInfo, setUserInfo] = useState({});
   const [leftParams, setLeftParams] = useState([]);
   const [rightParams, setRightParams] = useState([]);
   const [liked, setLiked] = useState(false);
 
+  const [phoneDetail, setPhoneDetail] = useState('');
+  const [expand, setExpand] = useState(false);
+  const [showShareMethod, setShowShareMethod] = useState(false);
+  const [showTooltipCopy, setShowTooltipCopy] = useState(false);
+
   const headerRef = useRef(null);
+  const expandRef = useRef();
+
+  useOnClickOutside(expandRef, () => {
+    if (expand) {
+      setExpand(false);
+    }
+  });
 
   useEffect(() => {
     if (detail) {
-      getDetailUser();
-
       if (detail.parameters) {
         const params = detail.parameters?.filter(
           p => notRenderParams.includes(p.label) === false
@@ -107,29 +120,65 @@ export const SidebarDetail = ({
     }
   }, [detail, favoriteClassifieds]);
 
-  const getDetailUser = async () => {
-    const contact = {
-      full_name: detail.contact_name,
-      phone: detail.phone,
-      post_hidden_microsite: true
-    };
-    if (!detail.is_anonymous && detail.user_id > 0) {
-      const res = await classifiedServices.getProfile({ id: detail.user_id });
-      if (res.success && detail.phone == res.data.phone) {
-        setUserInfo({ ...contact, ...res.data });
-      } else {
-        setUserInfo({ ...contact });
-      }
-    } else {
-      setUserInfo({ ...contact });
+  useEffect(() => {
+    setPhoneDetail('');
+    setShowTooltipCopy(false);
+  }, [detail]);
+
+  useEffect(() => {
+    let timer = null;
+    if (showTooltipCopy) {
+      timer = setTimeout(() => {
+        setShowTooltipCopy(false);
+      }, 4000);
     }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [showTooltipCopy]);
+
+  const getPhoneDetail = async () => {
+    const phone =
+      detail.phone ||
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self?.id));
+    setPhoneDetail(phone);
+
+    return phone;
   };
 
   const showPhoneHandle = child => {
-    child.querySelectorAll('span').forEach(item => {
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
+
+    child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyToClipboard(item.textContent);
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
+      } else if (item.dataset.phoneEnc) {
+        const phone = await getEncryptedPhone(
+          detail.id,
+          item.dataset.phoneEnc,
+          self?.id
+        );
+        if (phone) {
+          item.innerText = phone;
+          copyToClipboard(item.textContent);
+        }
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -145,7 +194,7 @@ export const SidebarDetail = ({
     if (!el) return f;
     el.querySelectorAll('div.phone-wrapper').forEach(child => {
       child.onclick = () => {
-        showPhoneHandle(child);
+        handleWithServiceEnd(() => showPhoneHandle(child));
       };
       f = true;
     });
@@ -160,10 +209,28 @@ export const SidebarDetail = ({
     dataLayer.push(data);
   };
 
-  const onCopyPhone = () => {
-    trackingContact(detail.id);
-    copyToClipboard(userInfo.phone);
-    toast.success('Đã sao chép số điện thoại');
+  const onClickPhone = async () => {
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
+
+    if (!phoneDetail) {
+      trackingContact(
+        detail.id,
+        detail.user_id,
+        Constant.tracking_contact_type.call
+      );
+    }
+
+    let phone = phoneDetail;
+    if (!phone) {
+      phone = await getPhoneDetail();
+    }
+
+    copyToClipboard(phone);
+    setShowTooltipCopy(true);
   };
 
   const onLike = () => {
@@ -180,12 +247,21 @@ export const SidebarDetail = ({
   };
 
   const handleWithServiceEnd = nextFunction => {
-    if (dateServiceEndExpired(detail.service_end)) {
+    if (!detail.allow_apply) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
     }
   };
+
+  const onCloseDetail = () => {
+    setIsShowPhoneTooltip(true);
+    onClose();
+  };
+
+  const urlLinkOrganization = useMemo(() => {
+    return friendlyOrgUrl(detail?.organization?.name, detail?.organization?.id);
+  }, [detail]);
 
   if (loadingDetail) {
     return (
@@ -205,52 +281,25 @@ export const SidebarDetail = ({
     <SidebarDetailWrapper>
       <DetailHeader ref={headerRef}>
         <DetailCompany>
-          {detail.is_verify && detail.organization ? (
-            <>
-              {detail.organization.logo && (
-                <img
-                  className="avatar"
-                  src={detail.organization.logo}
-                  alt="Company"
-                  width={32}
-                  height={32}
-                />
-              )}
-              <span className="company-name">{detail.organization.name}</span>
-            </>
-          ) : (
-            <>
-              {detail.business && !detail.is_outdate ? (
-                <>
-                  {detail.business.image && (
-                    <img
-                      className="avatar"
-                      src={detail.business.image}
-                      alt="Company"
-                      width={32}
-                      height={32}
-                    />
-                  )}
-                  <span className="company-name">{detail.business.name}</span>
-                </>
-              ) : (
-                <span className="company-name">Nhà tuyển dụng cá nhân</span>
-              )}
-            </>
-          )}
-
-          <button className="close" type="button" onClick={onClose}>
-            <img src="/icons/x-button-gray.svg" alt="" />
-          </button>
-        </DetailCompany>
-
-        <div>
           <DetailTitle>
             <Link href={detail.url} target="_blank">
               {detail.title}
             </Link>
           </DetailTitle>
-        </div>
+
+          <button className="close" type="button" onClick={onCloseDetail}>
+            <img src="/icons/x-button-gray.svg" alt="" />
+          </button>
+        </DetailCompany>
+
+        {detail.organization?.name && (
+          <span className="company-name">
+            <Link href={urlLinkOrganization} target="_blank">
+              {detail.organization?.name?.toUpperCase()}
+            </Link>
+          </span>
+        )}
+
         <DetailSalary>{detail.price_display}</DetailSalary>
 
         <TimeAndLocation>
@@ -282,80 +331,94 @@ export const SidebarDetail = ({
             >
               Ứng tuyển ngay
             </Button>
-            {openTooltip && !jobseeker && (
+            {openTooltip && !jobseeker && !authorized && (
               <TooltipApply ref={refTooltip}>
                 <span>🌟 Tạo hồ sơ thông minh với AI</span>
               </TooltipApply>
             )}
           </WrapperTooltipApply>
 
-          {!detail.is_anonymous && allowChat && (
-            <button
-              className="default"
-              onClick={() => {
-                pushChatGA();
-                handleWithServiceEnd(onChat);
-              }}
-              type="button"
-            >
-              <img alt="Chat" src="/icons/chat.svg" />
-            </button>
-          )}
-
-          <a
-            href={
-              dateServiceEndExpired(detail.service_end)
-                ? 'javascript:;'
-                : `tel:${userInfo.phone}`
-            }
-          >
-            <button
-              className="default"
+          <WrapperTooltipApply>
+            <Button
+              variant={ButtonVariant.outlineGreen}
               onClick={() => {
                 pushCallGA();
-                handleWithServiceEnd(onCopyPhone);
+                handleWithServiceEnd(onClickPhone);
               }}
-              type="button"
+              style={{ width: '156px', height: '40px' }}
             >
-              <img alt="Call" src="/icons/phone.svg" />
-            </button>
-          </a>
+              <img
+                alt="Call"
+                src="/icons/24/phone-green.svg"
+                width={24}
+                height={24}
+              />
+              {!phoneDetail ? detail.phone_display : phoneDetail}
+            </Button>
 
-          <div className="default">
-            <ShareButton detail={detail} />
+            {showTooltipCopy && (
+              <TooltipCopy>
+                <span>Đã sao chép</span>
+              </TooltipCopy>
+            )}
+          </WrapperTooltipApply>
+
+          <div style={{ position: 'relative' }} ref={expandRef}>
+            <Button
+              variant={ButtonVariant.default}
+              style={{ border: 'none', width: 40, height: 40 }}
+              onClick={() => setExpand(!expand)}
+            >
+              <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+            </Button>
+
+            {expand && (
+              <MoreOptions>
+                {!detail.is_anonymous && allowChat && (
+                  <Option
+                    onClick={() => {
+                      pushChatGA();
+                      handleWithServiceEnd(onChat);
+                    }}
+                  >
+                    <img
+                      alt="chat"
+                      src="/icons/16/chat-icon-square.svg"
+                      width={16}
+                      height={16}
+                    />
+                    <span>Chat</span>
+                  </Option>
+                )}
+
+                <Option
+                  onClick={() => {
+                    setShowShareMethod(!showShareMethod);
+                    setExpand(false);
+                  }}
+                >
+                  <img
+                    alt="share"
+                    src="/icons/16/share-icon.svg"
+                    width={16}
+                    height={16}
+                  />
+                  <span>Chia sẻ</span>
+                </Option>
+              </MoreOptions>
+            )}
           </div>
+
+          <ShareButton
+            detail={detail}
+            showShareMethod={showShareMethod}
+            setShowShareMethod={setShowShareMethod}
+          />
         </Buttons>
       </DetailHeader>
 
       <DetailBody className="mb-scroll-y" maxHeight={bodyMaxHeight}>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
-        {detail.message && (
-          <NoteService>
-            <div className="desktop-wrapper">
-              <img src="/images/timetable.png" alt="" />
-              <div>
-                <p className="title">
-                  Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
-                  <span className="service-end">
-                    {formatDate(
-                      detail.service_end,
-                      Constant.dateFormat.serviceExpired
-                    )}
-                    .
-                  </span>
-                </p>
-
-                <p className="sub-title pc-only">
-                  Có thể việc làm này đã không còn tuyển dụng.
-                </p>
-              </div>
-            </div>
-
-            <p className="sub-title mobile-only">
-              Có thể việc làm này đã không còn tuyển dụng.
-            </p>
-          </NoteService>
-        )}
         <DetailBodyMain>
           <DetailBlock>
             <h3>Thông tin cơ bản</h3>
@@ -424,6 +487,26 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
+          {!detail.allow_apply && (
+            <>
+              <SplitLine heightDesktop={8} heightMobile={0} />
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops.png" alt="" />
+
+                  <ContentWrapper style={{ padding: '20px 100px 20px 116px' }}>
+                    <div className="content title">
+                      Tin đăng này đã hết hạn dịch vụ!!!
+                    </div>
+                    <div className="content">
+                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
+                      chọn tin hết hạn quá lâu bạn nhé!
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+            </>
+          )}
           {/* <ButtonWrapper>
             <Button onClick={onLike} mobileSize="medium">
               <img alt="save" src="/icons/favorite.svg" />
@@ -447,6 +530,7 @@ export const SidebarDetail = ({
               jobConfig={jobConfig}
             />
           )}
+          {detail?.organization?.is_partner && <PartnerDescriptionCard />}
         </DetailBodyMain>
 
         {/* {detail.seo_meta?.footer && (

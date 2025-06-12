@@ -1,5 +1,6 @@
 import styled, { css } from 'styled-components';
 import {
+  BoxError,
   ClassifiedBadges,
   ClassifiedPerformance,
   ClassifiedStatus,
@@ -11,7 +12,6 @@ import {
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
 import { Constant, Resources } from '@/resources';
-import Image from 'next/image';
 import { getClassifiedServiceIds } from '@/utils/common';
 import { useAppContext } from '@/context';
 
@@ -146,7 +146,9 @@ export const ManageListingListPCItem = ({
   //Kiểm tra xác thực Doanh nghiệp của user
   const isVerifiedBusiness =
     self?.[Constant.status_business.field] ==
-    Constant.status_business.status_value.approved;
+      Constant.status_business.status_value.approved ||
+    self?.[Constant.status_business.field] ==
+      Constant.status_business.status_value.is_business;
 
   return (
     <ManageListingListPCItemWrapper key={item.id}>
@@ -163,7 +165,7 @@ export const ManageListingListPCItem = ({
               <ClassifiedFromMBNWrapper>
                 <span>
                   Tin từ{' '}
-                  <Image
+                  <img
                     src="/images/logo-mbn.png"
                     width={80}
                     height={12}
@@ -209,11 +211,15 @@ export const ManageListingListPCItem = ({
 
         <LineVertical />
 
-        <ClassifiedPerformance
-          data={data}
-          item={item}
-          totalApplied={item.total_applies}
-        />
+        {item.error_message && item.error_message?.includes('<li>') ? (
+          <BoxError message={item.error_message} item={item} />
+        ) : (
+          <ClassifiedPerformance
+            data={data}
+            item={item}
+            totalApplied={item.total_applies}
+          />
+        )}
       </InfoClassifiedWrapper>
     </ManageListingListPCItemWrapper>
   );

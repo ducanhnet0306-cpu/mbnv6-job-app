@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ErrorSpan,
   Input,
@@ -6,7 +6,8 @@ import {
   StyledInput,
   SpecialLabel,
   InputWrapper,
-  SatisfiedRequired
+  SatisfiedRequired,
+  WrapperCloseButton
 } from './style';
 import { commonValidations, validationsFullName } from '@/utils/validation';
 import PropTypes from 'prop-types';
@@ -45,7 +46,8 @@ const InputText = props => {
     setValue,
     clearErrors,
     trigger,
-    isPhone
+    isPhone,
+    validations
   } = props;
 
   const [focused, setFocused] = useState(false);
@@ -55,16 +57,23 @@ const InputText = props => {
 
   const getDisabled = value => {
     let disabled = false;
-    if (item.disabledWhenHasValue && value) {
+    if (
+      (item.disabledWhenHasValue && value) ||
+      (item.disabledWhenHasValue && item?.valueEmpty)
+    ) {
       disabled = true;
     }
     return disabled;
   };
 
-  const getRules = () =>
-    item.name === Constant.posting.full_name
+  const getRules = () => {
+    if (validations) {
+      return typeof validations === 'function' ? validations() : validations;
+    }
+    return item.name === Constant.posting.full_name
       ? validationsFullName()
       : commonValidations(item);
+  };
 
   const RenderErrorGroup = () => {
     const fieldError = getErrorsInputGroup(errors, itemWithGroup);
@@ -79,6 +88,10 @@ const InputText = props => {
     }
     clearErrors(item.name);
     trigger(item.name);
+  };
+
+  const onClose = () => {
+    setValue(item.name, '');
   };
 
   return (
@@ -115,7 +128,23 @@ const InputText = props => {
                 onKeyDown={onKeyDown}
                 name={item.name}
                 onChange={e => onChange(e)}
+                capitalize={item?.capitalize}
               />
+
+              {item?.icon_close &&
+                watch(item.name) != '' &&
+                !getDisabled(field.value) && (
+                  <WrapperCloseButton>
+                    <div className="button-close" onClick={onClose}>
+                      <img
+                        src="/icons/24/x-button.svg"
+                        alt="close"
+                        width={24}
+                        height={24}
+                      />
+                    </div>
+                  </WrapperCloseButton>
+                )}
             </StyledInput>
 
             {!watch(item.name) && item.satisfiedRequired && (

@@ -1,85 +1,52 @@
-import { Drawer } from '@/components/common';
 import { useEffect, useState } from 'react';
-import { HamburgerMenuWrapper, NotiNum } from './style';
+import { BadgeHot, HamburgerMenuWrapper, NotiNum } from './style';
 import { useAppContext } from '@/context';
-import { commonServices, locationServices } from '@/services';
-import { useRouter } from 'next/router';
-import PersonalMobile from '../../../personal-mobile';
+import Image from 'next/image';
 
 const maxBadge = 99;
 
-const HamburgerMenu = ({ config, menuConfig }) => {
-  const router = useRouter();
-
+const HamburgerMenu = ({ config, setShowMenu }) => {
   const {
     state: {
-      user: { authorized, self, authType, unreadInbox },
+      user: { unreadInbox, self, hasNewInbox },
       chat: { notification }
     }
   } = useAppContext();
 
-  const [showMenu, setShowMenu] = useState(false);
-  const [jobConfig, setJobConfig] = useState({});
-  const [citiesConfig, setCitiesConfig] = useState({});
   const [badgeCount, setBadgeCount] = useState(+unreadInbox + +notification);
-
-  useEffect(() => {
-    if (showMenu && Object.keys(jobConfig).length === 0) {
-      getJobConfig();
-    }
-    if (showMenu && Object.keys(citiesConfig).length === 0) {
-      getCitiesConfig();
-    }
-  }, [showMenu]);
-
-  useEffect(() => {
-    setShowMenu(false);
-  }, [router.pathname]);
 
   useEffect(() => {
     setBadgeCount(+unreadInbox + +notification);
   }, [badgeCount, unreadInbox, notification]);
 
-  const getJobConfig = async () => {
-    const resp = await commonServices.getJobConfig();
-    if (resp.success) {
-      setJobConfig(resp.data);
-    }
-  };
+  const [hasNewNotify, setHasNewNotify] = useState(false);
 
-  const getCitiesConfig = async () => {
-    const resp = await locationServices.getCities();
-    if (resp.success) {
-      setCitiesConfig(resp.data);
-    }
-  };
+  useEffect(() => {
+    setHasNewNotify(hasNewInbox);
+  }, [hasNewInbox, unreadInbox]);
 
   if (!config.mobile.header.showHamburgerMenu) {
     return null;
   }
 
   return (
-    <>
-      <HamburgerMenuWrapper config={config} onClick={() => setShowMenu(true)}>
-        {badgeCount > 0 && (
-          <NotiNum>{badgeCount > maxBadge ? maxBadge : badgeCount}</NotiNum>
-        )}
-        <img alt="Menu" src="/icons/hamburger.svg" />
-      </HamburgerMenuWrapper>
+    <HamburgerMenuWrapper config={config} onClick={() => setShowMenu(true)}>
+      {self?.has_deposit_reward ? (
+        <BadgeHot>HOT</BadgeHot>
+      ) : badgeCount > 0 ? (
+        <NotiNum>
+          {hasNewNotify
+            ? badgeCount > maxBadge
+              ? maxBadge
+              : badgeCount
+            : notification || ''}
+        </NotiNum>
+      ) : (
+        ''
+      )}
 
-      <Drawer open={showMenu} onClose={() => setShowMenu(false)}>
-        <PersonalMobile
-          authorized={authorized}
-          citiesConfig={citiesConfig}
-          config={config}
-          jobConfig={jobConfig}
-          menuConfig={menuConfig}
-          self={self}
-          showPersonal={showMenu}
-          authType={authType}
-        />
-      </Drawer>
-    </>
+      <Image width={16} height={16} alt="Menu" src="/icons/hamburger.svg" />
+    </HamburgerMenuWrapper>
   );
 };
 

@@ -16,7 +16,7 @@ const renderPreloads = items => {
   });
 };
 const Meta = props => {
-  const { description, keyword, preloads, fontCss } = props;
+  const { description, keyword, preloads, fontCss, onlyTitle } = props;
   const title = props.title || 'Vieclam.net';
   const robots = props.robots || 'index,follow';
   const og_image = props.og_image || Resources.images.og_image;
@@ -25,7 +25,7 @@ const Meta = props => {
     (canonical.startsWith('http') ? '' : Resources.url.rootUrl) + canonical;
   return (
     <Head>
-      <title>{title} - Vieclam.net</title>
+      <title>{onlyTitle ? `${title}` : `${title} - Vieclam.net`} </title>
       {description && <meta name="description" content={description} />}
       {keyword && <meta name="keywords" content={keyword} />}
       <meta name="robots" content={robots} />
@@ -44,7 +44,10 @@ const Meta = props => {
       <meta property="og:type" content="website" />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={og_image} />
-      <meta property="og:title" content={`${title} - Vieclam.net`} />
+      <meta
+        property="og:title"
+        content={onlyTitle ? `${title}` : `${title} - Vieclam.net`}
+      />
       <meta property="og:description" content={description} />
       <meta property="fb:app_id" content={Resources.config.FB_APP_ID} />
       <link rel="canonical" href={canonical} />

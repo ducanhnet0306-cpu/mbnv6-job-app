@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, ButtonVariant } from '../form';
 import { CopyAlertContent, ShareButtonWrapper } from './style';
 import { bodyOverflow } from '@/utils/common';
 import { useAppContext } from '@/context';
@@ -10,14 +9,18 @@ const ContentPopup = dynamic(() =>
   import('components/common/share-button/content-popup')
 );
 
-const ShareButton = ({ turnOffOverflowWhenClose, detail }) => {
+const ShareButton = ({
+  turnOffOverflowWhenClose,
+  detail,
+  showShareMethod,
+  setShowShareMethod
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const [showShareMethod, setShowShareMethod] = useState(false);
   const [showCopyAlert, setShowCopyAlert] = useState(false);
 
   const shareRef = useRef(null);
@@ -36,29 +39,20 @@ const ShareButton = ({ turnOffOverflowWhenClose, detail }) => {
   }, [showShareMethod]);
 
   return (
-    <>
-      <ShareButtonWrapper ref={shareRef}>
-        <Button
-          variant={ButtonVariant.blueRounded}
-          onClick={() => setShowShareMethod(!showShareMethod)}
-        >
-          <img alt="share" src="/icons/share-green.svg" />
-        </Button>
+    <ShareButtonWrapper ref={shareRef}>
+      {showShareMethod && (
+        <ContentPopup
+          show={showShareMethod}
+          setActive={setShowShareMethod}
+          setShowCopyAlert={setShowCopyAlert}
+          detail={detail}
+        />
+      )}
 
-        {showShareMethod && (
-          <ContentPopup
-            show={showShareMethod}
-            setActive={setShowShareMethod}
-            setShowCopyAlert={setShowCopyAlert}
-            detail={detail}
-          />
-        )}
-
-        <CopyAlertContent show={showCopyAlert}>
-          Đã sao chép liên kết
-        </CopyAlertContent>
-      </ShareButtonWrapper>
-    </>
+      <CopyAlertContent show={showCopyAlert}>
+        Đã sao chép liên kết
+      </CopyAlertContent>
+    </ShareButtonWrapper>
   );
 };
 

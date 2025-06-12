@@ -1,40 +1,50 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   JobListWrapper,
   SimilarWrapper,
-  SortByWrapper,
-  SortByRadioWrapper,
-  Radio,
-  ViewMoreWrapper,
   JobListingContainer,
   JobListing,
   SilimarList,
   ImpressionTrackingWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
-import {
-  bodyOverflow,
-  isShowTooltipApply,
-  numberWithDots
-} from '@/utils/common';
-import { ViewMoreButton } from '@/components/common/form';
-import { SortItems, trackingContact, trackingView } from '@/utils/listing';
+import { bodyOverflow, isShowTooltipApply } from '@/utils/common';
+import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { SidebarDetail } from '../sidebar-detail';
-import { classifiedServices, jobServices } from '@/services';
+import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
 import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
 import SpecialJob from '../special';
-import { JobItemPC } from '../job-item/pc-item';
-import { JobItemMobile } from '../job-item/mobile-item';
+
 import WarningInvalidInfoModal from '@/components/post-detail/warning-invalid-info-modal';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
+import ListingPagination from '../pagination';
+import LoginModal from '@/components/login-modal';
+import SortListing from '../sort';
+import { getUrlWithQuery } from '../listing-base';
+import { useRouter } from 'next/router';
+import { CardItem } from '@/components/card/item';
+import { CardItemMobile } from '@/components/card/item-mobile';
+import dynamic from 'next/dynamic';
 
-const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
+const InfoAutoApplyPopup = dynamic(
+  () => import('@/components/common/auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
+const Similar = ({
+  similars = [],
+  onClickJob,
+  detail,
+  trackingIds,
+  hidePartnerBadge = false
+}) => {
   const {
     state: {
       common: { isMobile }
@@ -56,18 +66,20 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
             trackingIds={trackingIds}
           >
             {isMobile ? (
-              <JobItemMobile
+              <CardItemMobile
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
+                hidePartnerBadge={hidePartnerBadge}
               />
             ) : (
-              <JobItemPC
+              <CardItem
                 item={item}
                 onClick={onClickJob}
                 post_listing={Constant.ga.post_list_name.similar}
                 isActive={item.id === detail?.id}
                 showDetail={!!detail}
+                hidePartnerBadge={hidePartnerBadge}
               />
             )}
           </ImpressionTrackingWrapper>
@@ -78,22 +90,22 @@ const Similar = ({ similars = [], onClickJob, detail, trackingIds }) => {
 };
 
 const ListingPosting = ({
-  classifieds,
-  similars,
-  specials,
-  total,
-  onViewMore,
-  getMoreLoading,
-  filterConfig,
-  sortBy,
-  onChangeSort,
+  classifieds = [],
+  similars = [],
+  specials = [],
+  total = 0,
+  activePage,
+  onPageChange,
   onTrackingGA,
-  jobConfig,
+  jobConfig = {},
   setDetail,
   detail,
-  categoryConfig,
-  citiesConfig,
-  trackingIds
+  categoryConfig = {},
+  citiesConfig = {},
+  trackingIds,
+  sortValue,
+  setSortValue,
+  currentFilterValues
 }) => {
   const {
     state: {
@@ -102,6 +114,7 @@ const ListingPosting = ({
     }
   } = useAppContext();
 
+  const router = useRouter();
   // const [sorts, setSorts] = useState(SortItems);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [openApply, setOpenApply] = useState(false);
@@ -111,8 +124,11 @@ const ListingPosting = ({
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
   const refTooltip = useRef(null);
   const [openTooltip, setOpenTooltip] = useState(true);
-
+  const phoneRef = useRef(null);
+  const [isShowPhoneTooltip, setIsShowPhoneTooltip] = useState(true);
+  const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [openFormReport, setOpenFormReport] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -151,6 +167,7 @@ const ListingPosting = ({
       onTrackingGA(item, Constant.ga.post_list_name.special);
       showDetail(item.id);
       setIsDetailSpecial(true);
+      setIsShowPhoneTooltip(true);
 
       // Không áp dụng cuộn đối với tin nổi bật.
       setFirstOpenDetail(false);
@@ -160,6 +177,7 @@ const ListingPosting = ({
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
+        setIsShowPhoneTooltip(true);
       }
     }
   };
@@ -169,12 +187,14 @@ const ListingPosting = ({
       onTrackingGA(item, post_listing);
       showDetail(item.id);
       setIsDetailSpecial(false);
+      setIsShowPhoneTooltip(true);
     } else {
       // chọn lại item show tooltip
       if (item.id === detail?.id) {
         setOpenTooltip(
           isShowTooltipApply(detail.service_end, detail.subcategory_id)
         );
+        setIsShowPhoneTooltip(true);
       }
     }
   };
@@ -190,7 +210,7 @@ const ListingPosting = ({
     const resp = await classifiedServices.getDetail({ id });
     if (resp.success) {
       setDetail(resp.data);
-      trackingView(id);
+      trackingView(id, resp.data?.user_id);
       viewJobGA(resp.data);
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
@@ -221,7 +241,7 @@ const ListingPosting = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setOpenApply(true);
+      setShowLogin(true);
       return;
     }
 
@@ -232,15 +252,15 @@ const ListingPosting = ({
 
     setLoadingApply(true);
 
-    const checkApplyResp = await jobServices.checkApplied({
+    const checkApplyResp = await jobServices.checkRead({
       recruiter_id: detail.user_id,
       classified_id: detail.id
     });
-    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+    if (checkApplyResp.success && !checkApplyResp.data.is_read) {
       setOpenApply(true);
     } else {
       const msg =
-        checkApplyResp.error.message ||
+        checkApplyResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
       toast.info(msg);
     }
@@ -257,8 +277,18 @@ const ListingPosting = ({
   };
 
   const onClickChat = () => {
+    if (!authorized) {
+      if (!onShowContact()) {
+        return;
+      }
+    }
+
     openChat();
-    trackingContact(detail.id);
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.chat
+    );
   };
 
   const openChat = () => {
@@ -276,12 +306,34 @@ const ListingPosting = ({
     setOpenTooltip(false);
   });
 
+  useOnClickOutside(phoneRef, () => {
+    setIsShowPhoneTooltip(false);
+  });
+
   //Handle form Báo cáo vi phạm
   const onCloseFormReport = () => setOpenFormReport(false);
   const onOpenFormReport = () => setOpenFormReport(true);
 
+  const emptySpecialList = specials.length === 0;
+
+  const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
+
+  const getListingBySort = async sortId => {
+    const newUrl = getUrlWithQuery(currentFilterValues, sortId);
+
+    router.push(newUrl, undefined, { shallow: false, scroll: true });
+  };
+
+  const onShowContact = () => {
+    const v = allowShowContact(detail.id);
+    setShowLogin(!v);
+    return v;
+  };
+
   return (
-    <JobListingContainer>
+    <JobListingContainer
+      empty={classifieds.length === 0 && similars.length === 0}
+    >
       <JobListing showDetail={!!detail}>
         {/* <SortByWrapper>
         <span>Lọc tin theo:</span>
@@ -298,21 +350,38 @@ const ListingPosting = ({
           ))}
         </SortByRadioWrapper>
       </SortByWrapper> */}
-
-        <SpecialJob
-          specials={specials}
-          jobConfig={jobConfig}
-          onTrackingGA={onTrackingGA}
-          onClick={onClickSpecial}
-          showDetail={!!detail}
-          activeItem={detail}
-          categoryConfig={categoryConfig}
-          isSpecial={isDetailSpecial}
-          trackingIds={trackingIds}
-        />
+        {classifieds.length > 0 && (
+          <SpecialJob
+            specials={specials}
+            jobConfig={jobConfig}
+            onTrackingGA={onTrackingGA}
+            onClick={onClickSpecial}
+            showDetail={!!detail}
+            activeItem={detail}
+            categoryConfig={categoryConfig}
+            isSpecial={isDetailSpecial}
+            trackingIds={trackingIds}
+            isListingSpecial={isListingSpecial}
+            sortValue={sortValue}
+            setSortValue={setSortValue}
+            getListingBySort={getListingBySort}
+            setIsShowPhoneTooltip={setIsShowPhoneTooltip}
+          />
+        )}
 
         {classifieds.length > 0 && (
-          <JobListWrapper>
+          <JobListWrapper
+            emptySpecialList={emptySpecialList}
+            hasMore={nextTotal > 0}
+          >
+            {!isListingSpecial && (
+              <SortListing
+                sortList={jobConfig?.job_sort || []}
+                sortValue={sortValue}
+                setSortValue={setSortValue}
+                getListingBySort={getListingBySort}
+              />
+            )}
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}
@@ -320,13 +389,13 @@ const ListingPosting = ({
                 trackingIds={trackingIds}
               >
                 {isMobile ? (
-                  <JobItemMobile
+                  <CardItemMobile
                     item={item}
                     onClick={onClickJob}
                     post_listing={Constant.ga.post_list_name.listing}
                   />
                 ) : (
-                  <JobItemPC
+                  <CardItem
                     item={item}
                     onClick={onClickJob}
                     post_listing={Constant.ga.post_list_name.listing}
@@ -337,21 +406,12 @@ const ListingPosting = ({
               </ImpressionTrackingWrapper>
             ))}
 
-            {nextTotal > 0 && (
-              <ViewMoreWrapper>
-                <ViewMoreButton onClick={onViewMore} disabled={getMoreLoading}>
-                  {`Xem thêm ${numberWithDots(nextTotal)} tin`}
-                  {!getMoreLoading && (
-                    <img
-                      src="/icons/arrow-down-blue.svg"
-                      width={20}
-                      height={20}
-                      alt="more"
-                    />
-                  )}
-                </ViewMoreButton>
-              </ViewMoreWrapper>
-            )}
+            <ListingPagination
+              totalPage={Math.ceil(total / Constant.pagination.limit)}
+              activePage={activePage}
+              onPageChange={onPageChange}
+              wrapperClassName="pagination-wrapper"
+            />
           </JobListWrapper>
         )}
 
@@ -364,6 +424,7 @@ const ListingPosting = ({
           onClickJob={onClickJob}
           detail={detail}
           trackingIds={trackingIds}
+          hidePartnerBadge={true}
         />
       </JobListing>
 
@@ -382,6 +443,10 @@ const ListingPosting = ({
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
+          phoneRef={phoneRef}
+          isShowPhoneTooltip={isShowPhoneTooltip}
+          setIsShowPhoneTooltip={setIsShowPhoneTooltip}
+          onShowContact={onShowContact}
         />
       )}
 
@@ -402,6 +467,7 @@ const ListingPosting = ({
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
+          onShowContact={onShowContact}
         />
       )}
 
@@ -411,6 +477,15 @@ const ListingPosting = ({
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+          onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+        />
+      )}
+
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
+        <InfoAutoApplyPopup
+          onClose={() => setIsOpenInfoAutoApply(false)}
+          jobseeker={jobseeker}
+          sourceCode="vln-listing"
         />
       )}
 
@@ -425,6 +500,14 @@ const ListingPosting = ({
           onClose={onCloseFormReport}
           detail={detail}
           open={openFormReport}
+        />
+      )}
+
+      {showLogin && (
+        <LoginModal
+          onClose={() => setShowLogin(false)}
+          isSubModal={isMobile}
+          detail={detail}
         />
       )}
     </JobListingContainer>

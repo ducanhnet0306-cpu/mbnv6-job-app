@@ -1,14 +1,15 @@
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
-import { css, keyframes, styled } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 export const InputWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  position: relative;
 `;
 
 //---------Input--------------
@@ -544,7 +545,7 @@ export const UploadImage = forwardRef((props, ref) => {
 
 UploadImage.displayName = 'UploadImage';
 
-export const ImageUploaded = ({ data, editImage, removeImage, disableBtn }) => {
+export const ImageUploaded = ({ data, removeImage, disableBtn }) => {
   const status = data.id ? Constant.upload.image.status.success : data.status;
 
   return (
@@ -575,9 +576,6 @@ export const ImageUploaded = ({ data, editImage, removeImage, disableBtn }) => {
         } else {
           return (
             <>
-              <EditButton onClick={e => editImage(data, e)}>
-                <img alt="" src="/icons/edit-icon.svg" width={16} height={16} />
-              </EditButton>
               <img src={data.url} alt="" className="image-ondrag" />
             </>
           );

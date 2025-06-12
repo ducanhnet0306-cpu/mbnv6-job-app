@@ -1,9 +1,8 @@
-import styled from 'styled-components';
-import Link from 'next/link';
-import { device, size } from '@/styles/break-points';
-import { numberWithDots } from '@/utils/common';
+import { LineHR } from '@/components/common';
+import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
 import { Fragment } from 'react';
+import styled from 'styled-components';
 
 export const QuickJobContainer = styled.div`
   display: flex;
@@ -73,180 +72,106 @@ export const QuickJobSplitLine = styled.div`
   `}
 `;
 
-const JobItemWrapper = styled(Link)`
+export const QuickJobItemWrapper = styled.div`
   display: flex;
-  flex-direction: column;
   gap: 8px;
-  align-items: center;
-  padding: 16px 0;
-  width: 150px;
-  position: relative;
-  border-radius: 8px;
-
-  &:hover {
-    span.title {
-      color: var(--default);
-    }
-  }
-
-  img {
-    width: 56px;
-    height: 56px;
-  }
+  justify-content: space-around;
 
   ${device.down.md`
-    width: 100px;
-    justify-self: center;
-
-    img {
-      width: 48px;
-      height: 48px;
-    }
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
   `}
 `;
 
-const JobItemViewAllWrapper = styled.div`
+const QuickJobsWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  align-items: center;
-  padding: 16px 0;
-  width: 150px;
+`;
+
+const InputWrapper = styled.div`
   position: relative;
+  width: 100%;
+  padding: 16px;
+`;
+
+const Input = styled.input`
+  width: 100%;
+  height: 40px;
+  outline: none;
+  padding-left: 45px;
+  background-color: #ffffff;
+  border: 1px solid var(--cement-light);
   border-radius: 8px;
+  font-size: 14px;
+  color: var(--cement-dark);
+  font-weight: normal;
+  transition: all 0.1s;
+  padding-right: 30px;
+  line-height: 21px;
+`;
+
+const ButtonSearch = styled.button`
+  background: url('/icons/search-icon.svg') no-repeat;
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  top: 25px;
+  left: 30px;
   cursor: pointer;
-
-  &:hover {
-    span.title {
-      color: var(--default);
-    }
-  }
-
-  img {
-    width: 56px;
-    height: 56px;
-  }
-
-  ${device.down.md`
-    width: 100px;
-    justify-self: center;
-
-    img {
-      width: 48px;
-      height: 48px;
-    }
-  `}
 `;
 
-const JobDescription = styled.div`
+const QuickJobsContent = styled.div`
+  cursor: pointer;
+`;
+
+const QuickJobsItem = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  justify-content: center;
-  text-align: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  align-items: center;
 
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-`;
-
-const JobItemTitle = styled.span`
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-
-  ${device.down.lg`
+  p {
+    font-family: Arial;
     font-size: 14px;
     line-height: 21px;
-    color: #000;
-  `}
+  }
 `;
 
-const JobItemCount = styled.span`
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
+const BadgeJobs = styled.div`
+  background-color: #bf1d28;
+  height: 18px;
+  padding: 0 8px;
   text-align: center;
-
-  ${device.down.lg`
-    font-size: 12px;
-    line-height: 18px;
-    color: #000;
-  `}
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #ffffff;
 `;
 
-const BackgroundImage = styled.div`
-  width: 62px;
-  height: 62px;
-  background-image: url('/images/category-desktop.png');
-  background-position: ${props => props.position};
-
-  > .hot {
-    position: absolute;
-    top: 2px;
-    left: 85px;
-    padding: 0 6px;
-    border-radius: 16px;
-
-    font-weight: 700;
-    color: #fff;
-    background-color: #c8152b;
-    font-size: 11px;
-    line-height: 16px;
-  }
-
-  @media (max-width: ${size.lg}px) {
-    width: 42px;
-    height: 42px;
-    background-image: url('/images/category-mobile.png');
-
-    > .hot {
-      left: 50px;
-    }
-  }
-`;
-
-export const QuickJobItem = ({ item, setOpenJobs }) => {
+export const QuickJobsPopup = ({ data = [], search }) => {
   const router = useRouter();
-
-  const onViewAll = () => {
-    setOpenJobs(true);
-  };
   return (
-    <Fragment key={item.id}>
-      {item.id !== 0 ? (
-        <JobItemWrapper href={item.url}>
-          <BackgroundImage
-            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-          >
-            {item.hot && <span className="hot">HOT</span>}
-          </BackgroundImage>
+    <>
+      <InputWrapper>
+        <Input type="text" placeholder="Tìm ngành nghề" onChange={search} />
+        <ButtonSearch type="button" />
+      </InputWrapper>
 
-          <JobDescription>
-            <JobItemTitle className="title">{item.name}</JobItemTitle>
-            {item.total > 0 && (
-              <JobItemCount>
-                {numberWithDots(item.total || 0)} công việc
-              </JobItemCount>
-            )}
-          </JobDescription>
-        </JobItemWrapper>
-      ) : (
-        <JobItemViewAllWrapper onClick={onViewAll}>
-          <BackgroundImage
-            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-          >
-            {item.hot && <span className="hot">HOT</span>}
-          </BackgroundImage>
+      <QuickJobsWrapper>
+        {data.map(item => (
+          <Fragment key={item.id}>
+            <QuickJobsContent onClick={() => router.push(item.url)}>
+              <QuickJobsItem>
+                <p>{item.name}</p>
 
-          <JobDescription>
-            <JobItemTitle className="title">{item.name}</JobItemTitle>
-          </JobDescription>
-        </JobItemViewAllWrapper>
-      )}
-    </Fragment>
+                {item.is_hot && <BadgeJobs>HOT</BadgeJobs>}
+              </QuickJobsItem>
+            </QuickJobsContent>
+            <LineHR />
+          </Fragment>
+        ))}
+      </QuickJobsWrapper>
+    </>
   );
 };

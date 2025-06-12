@@ -1,7 +1,7 @@
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { jobServices } from '@/services';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getCandidateGA } from '@/utils/ga';
 import { BodyPopupCandidateApplied, ButtonWrapper, CallButton } from './style';
 import { Resources } from '@/resources';

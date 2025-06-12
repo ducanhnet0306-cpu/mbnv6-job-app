@@ -2,9 +2,9 @@ import { Input } from '@/components/home/search/style';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { useEffect, useState } from 'react';
 import SearchDetail from '../search-detail';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 import { useAppContext } from '@/context';
-import { getPopularSearchs } from '@/components/home/search/data';
+import { getPopularSearches } from '@/components/home/search/data';
 
 const SearchWrapper = styled.div`
   padding: 16px 12px;
@@ -61,7 +61,7 @@ export const ModalInputSearch = props => {
 
   //** Effect */
   useEffect(() => {
-    const popular = getPopularSearchs();
+    const popular = getPopularSearches();
     setPopularSearch(popular);
   }, [isMobile]);
 

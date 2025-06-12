@@ -1,5 +1,5 @@
 import { size } from '@/styles/break-points';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const ModalBackDrop = styled.div`
   position: fixed;
@@ -11,19 +11,24 @@ export const ModalBackDrop = styled.div`
   background-color: #000;
   display: none;
 
+  opacity: 0;
+  transition: opacity 0.4s ease-in;
+
   &.open {
     display: block;
+  }
+
+  &.opening {
     opacity: 0.3;
   }
 
-  animation: fadeIn 1s;
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 0.3;
+  &.closing {
+    opacity: 0;
+  }
+  &.sub-backdrop {
+    @media (min-width: ${size.lg}px) {
+      border-radius: 16px;
+      box-shadow: #000 0px 0px 1px;
     }
   }
 `;
@@ -43,7 +48,6 @@ export const ModalDialog = styled.div`
   transform: translate(-50%, -50%);
   max-width: ${props => props.width};
   width: 100%;
-  margin: 25px auto;
   display: flex;
   pointer-events: none;
   height: calc(100% - 50px);
@@ -88,9 +92,13 @@ export const ModalDialog = styled.div`
     }
 
     &.dialog-sub-modal {
-      margin: 50px auto 0;
+      margin-top: 50px;
       height: calc(100% - 50px);
       max-width: 100%;
+
+      top: 0;
+      left: 0;
+      transform: none;
 
       > .modal-content {
         border-bottom-left-radius: 0;
@@ -137,6 +145,21 @@ export const ModalContent = styled.div`
   border-radius: 16px;
   outline: 0;
   height: ${props => props.height} !important;
+
+  ${props =>
+    props.hasAnimation &&
+    css`
+      transform: translateY(100%);
+      transition: transform 0.4s ease-in;
+
+      &.opening {
+        transform: translateY(0);
+      }
+
+      &.closing {
+        transform: translateY(100%);
+      }
+    `}
 `;
 
 export const ModalHeader = styled.div`

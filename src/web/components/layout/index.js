@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import GlobalStyle from 'styles/global-style';
 import { Constant, Resources } from 'resources';
 import ChatSupport from './footer/chat-support';
 import { useAppContext, useSocketContext } from '@/context';
@@ -31,11 +30,14 @@ export const defaultLayout = {
       // Employer: Hiển thị button đến quản lý tin.
       showToManageListing: false,
       // Employer: Hiển thị button Switch phiên làm việc jobseeker.
-      showToFindJob: true
+      showToFindJob: true,
+      hiddenRightIcon: false
     },
     sidebar: true,
     footer: true,
-    onTop: false
+    onTop: false,
+    // Employer: listing
+    isListing: false
   },
   mobile: {
     header: {
@@ -43,7 +45,8 @@ export const defaultLayout = {
       mobile: false,
       showSearch: false,
       showLogo: true,
-      showHamburgerMenu: false
+      showHamburgerMenu: false,
+      iconSearch: false
     },
     footer: false,
     onTop: false
@@ -84,11 +87,18 @@ const Layout = props => {
 
   useEffect(() => {
     if (router.isReady) {
+      dispatch({ type: userAction.SET_LOADING_AUTHORIZED, payload: {} });
       if (key) {
         checkLogin(key);
       } else if (!authorized) {
-        validToken();
+        const token = storage.getCache(Constant.storageKey.token);
+        if (token) {
+          validToken();
+        } else {
+          actionsIfNotLogin();
+        }
       }
+      dispatch({ type: userAction.SET_LOADED_AUTHORIZED, payload: {} });
     }
   }, [config.auth, router.isReady]);
 
@@ -118,12 +128,18 @@ const Layout = props => {
 
       actionsAfterLoginSuccess(resp.data);
     } else {
-      if (config.auth) {
-        const returnUrl = router.asPath;
-        router.push(Resources.mbnPages.login(returnUrl));
-      } else {
-        getUnreadInboxesUnAuthorized();
-      }
+      actionsIfNotLogin();
+    }
+  };
+
+  const actionsIfNotLogin = () => {
+    if (config.auth) {
+      const returnUrl = router.asPath;
+      window.location.href = Resources.mbnPages.login(returnUrl);
+    } else {
+      getUnreadInboxesUnAuthorized();
+      // Set jobseeker = null và loadingJobseeker = false.
+      dispatch({ type: userAction.SET_JOBSEEKER, payload: { data: null } });
     }
   };
 
@@ -140,8 +156,12 @@ const Layout = props => {
 
   const getUnreadInboxesAuthorized = async () => {
     const resp = await inboxServices.getLatestPrivateInboxes();
+
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total_unreads);
+
+      actionUpdateInbox(resp.data);
+      dispatchSetInboxes(resp.data);
     }
   };
 
@@ -159,7 +179,22 @@ const Layout = props => {
     const resp = await inboxServices.getLatestPublicInboxes();
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total);
+      const hasNew = resp?.data?.has_new || false;
+      dispatch({
+        type: userAction.SET_HAS_NEW_INBOX,
+        payload: { hasNewInbox: hasNew }
+      });
+      dispatchSetInboxes(resp.data);
     }
+  };
+
+  const actionUpdateInbox = items => {
+    const { candidate, common } = items;
+    const hasNew = common?.has_new || candidate?.has_new || false;
+    dispatch({
+      type: userAction.SET_HAS_NEW_INBOX,
+      payload: { hasNewInbox: hasNew }
+    });
   };
 
   const connectChatSocket = self => {
@@ -168,6 +203,8 @@ const Layout = props => {
   };
 
   const getJobSeeker = async () => {
+    dispatch({ type: userAction.SET_LOADING_JOBSEEKER, payload: {} });
+
     const resp = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
       dispatch({
@@ -177,6 +214,10 @@ const Layout = props => {
     } else {
       dispatch({ type: userAction.GET_JOBSEEKER_ERROR, payload: {} });
     }
+  };
+
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
   const renderLayout = () => {
@@ -194,8 +235,6 @@ const Layout = props => {
 
   return (
     <>
-      <GlobalStyle isBgr={config.isBgr} />
-
       {renderLayout()}
 
       <Toast />

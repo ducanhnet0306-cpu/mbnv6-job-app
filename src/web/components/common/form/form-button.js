@@ -112,19 +112,6 @@ const StyledButton = styled.button`
       transform: rotate(1turn);
     }
   }
-
-  /* ${device.down.lg`
-    height: 32px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    padding: 6px 12px;
-
-    img {
-      width: 16.67px;
-      height: 16.67px;
-    }
-  `} */
 `;
 
 const OutlineButton = styled(StyledButton)`
@@ -228,12 +215,12 @@ const GhostButtonBlueColor = styled(StyledButton)`
 `;
 
 const RoundedButton = styled(StyledButton)`
-  border-radius: 50%;
+  border-radius: 50% !important;
   width: 40px !important;
 `;
 
 const BlueRoundedButton = styled(RoundedButton)`
-  border-color: var(--default);
+  border-color: var(--default) !important;
   background-color: #fff;
 `;
 
@@ -267,6 +254,23 @@ const OutlineDarkerButton = styled(StyledButton)`
   }
 `;
 
+const OutlineGreenButton = styled(StyledButton)`
+  background-color: #effff4;
+  color: #078959;
+  border: 1px solid #078959 !important;
+  &:hover {
+    background-color: #d7fae0;
+  }
+  &:disabled {
+    background-color: var(--cement-lighter) !important;
+    border: none;
+    cursor: not-allowed;
+    img {
+      opacity: 0.5;
+    }
+  }
+`;
+
 export const ButtonVariant = {
   default: 'default',
   outline: 'outline',
@@ -279,7 +283,8 @@ export const ButtonVariant = {
   rounded: 'rounded',
   blueRounded: 'blueRounded',
   solidDarker: 'solidDarker',
-  outlineDarker: 'outlineDarker'
+  outlineDarker: 'outlineDarker',
+  outlineGreen: 'outlineGreen'
 };
 
 const Buttons = {
@@ -294,7 +299,8 @@ const Buttons = {
   [ButtonVariant.rounded]: RoundedButton,
   [ButtonVariant.blueRounded]: BlueRoundedButton,
   [ButtonVariant.solidDarker]: SolidDarkerButton,
-  [ButtonVariant.outlineDarker]: OutlineDarkerButton
+  [ButtonVariant.outlineDarker]: OutlineDarkerButton,
+  [ButtonVariant.outlineGreen]: OutlineGreenButton
 };
 
 export const Button = props => {

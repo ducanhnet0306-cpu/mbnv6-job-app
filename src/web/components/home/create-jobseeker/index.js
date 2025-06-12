@@ -2,7 +2,6 @@ import { Container } from '@/components/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
-import React from 'react';
 import {
   CreateJobseekerHomeContentBox,
   CreateJobseekerHomeContentTitle,
@@ -10,15 +9,9 @@ import {
   CreateJobseekerHomeWrapper
 } from './style';
 import { dataContentCreateJobseekerHome } from './data';
-import { useAppContext } from '@/context';
 
 const CreateJobseekerHome = () => {
   const router = useRouter();
-  const {
-    state: {
-      user: { authorized }
-    }
-  } = useAppContext();
 
   const pushClickCreateProfileGA = () => {
     dataLayer.push({
@@ -28,7 +21,7 @@ const CreateJobseekerHome = () => {
 
   const onClickCreateJobseeker = () => {
     pushClickCreateProfileGA();
-    router.push(Resources.pages.createJobseeker);
+    router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
   };
 
   return (

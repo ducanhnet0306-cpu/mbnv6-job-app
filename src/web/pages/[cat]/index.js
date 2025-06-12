@@ -1,5 +1,10 @@
-import ListingBase from '@/components/listing/listing-base';
+import { redirect } from 'next/dist/server/api-utils';
 import { Constant } from '@/resources';
+import {
+  convertObjectToObjectByID,
+  convertFilterValues,
+  convertObjectToParam
+} from '@/utils/common';
 import {
   classifiedServices,
   commonServices,
@@ -8,16 +13,11 @@ import {
   getCommonConfig,
   seoServices
 } from '@/services';
-import {
-  convertObjectToObjectByID,
-  convertFilterValues,
-  convertObjectToParam
-} from '@/utils/common';
+import ListingBase from '@/components/listing/listing-base';
 
 const getSeoParam = p => {
   let s = '';
   const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
-  const keys = Object.keys(p);
   arr.forEach(k => {
     if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
   });
@@ -42,7 +42,7 @@ ListingLevel1.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
+      mobile: false,
       showSearch: true,
       showLogo: false,
       showBack: true,
@@ -54,16 +54,18 @@ ListingLevel1.config = {
   isBgr: true
 };
 
-ListingLevel1.getInitialProps = async ({ query }) => {
+ListingLevel1.getInitialProps = async ({ res, query }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterValues = {};
-  const { cat, ...queryParams } = query;
+  const { cat, page, job_sort, ...queryParams } = query;
+  const path = `/${cat}`;
+
   const getFilterValuesResp = await filterServices.getFilterValues({
-    path: `/${cat}`,
+    path,
     ...queryParams
   });
   if (getFilterValuesResp.success) {
@@ -72,6 +74,19 @@ ListingLevel1.getInitialProps = async ({ query }) => {
 
   if (!filterValues.filters) {
     return { menuConfig, footer: commonConfig.footer, notfound: true };
+  }
+
+  // Check redirect.
+  if (filterValues.redirect > 0 && filterValues.url) {
+    if (path !== filterValues.url) {
+      if (res) {
+        redirect(res, filterValues.redirect, filterValues.url);
+        res.end();
+      } else {
+        window.location.href = filterValues.url;
+        return;
+      }
+    }
   }
 
   let listingConfig = {};
@@ -83,16 +98,22 @@ ListingLevel1.getInitialProps = async ({ query }) => {
     const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
       ...objFilter
     });
+
+    const pageNo = Math.max(1, parseInt(query.page || 1));
+
+    const offset = Constant.pagination.limit * (pageNo - 1);
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...convertObjectToParam(objFilter),
-      offset: 0,
+      offset,
       sort: 0,
+      job_sort: job_sort || Constant.sort_type_latest,
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
       offset: 0,
-      limit: 3
+      limit: 3,
+      job_sort: job_sort || Constant.sort_type_latest
     });
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
@@ -121,6 +142,13 @@ ListingLevel1.getInitialProps = async ({ query }) => {
       filterConfig,
       jobConfig
     };
+
+    if (res) {
+      res?.setHeader(
+        'Cache-Control',
+        process.env.NEXT_PUBLIC_CACHE_LISTING || 'public, max-age=30'
+      );
+    }
   }
 
   return {

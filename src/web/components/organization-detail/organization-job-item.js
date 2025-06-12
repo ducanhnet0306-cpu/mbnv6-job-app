@@ -1,23 +1,25 @@
-import React, { useEffect } from 'react';
-import { FavoriteClassifiedIcon } from '../common';
+import { useEffect } from 'react';
 import {
+  CardInfo,
+  CardInfoWrapper,
+  CompanyInfo,
   Content,
   CoverWrapper,
   DesktopWrapper,
   ExtraItem,
-  FavoriteIconWrapper,
   JobCardWrapper,
   JobItemExtra,
   JobOverview,
   JobTitle,
+  JobTitleWrapper,
   Location,
   Salary,
   TitleUrgent
 } from './style';
-import Image from 'next/image';
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
+import { PartnerBadge } from '../common';
 
 const OrganizationJobItem = ({
   item,
@@ -43,8 +45,8 @@ const OrganizationJobItem = ({
   const RenderExtend = ({ item }) => (
     <JobItemExtra>
       <Location>
-        <Image
-          src="/icons/location.svg"
+        <img
+          src="/icons/16/location-black.svg"
           width={16}
           height={16}
           alt="location"
@@ -53,13 +55,18 @@ const OrganizationJobItem = ({
       </Location>
 
       <ExtraItem>
-        <Image src="/icons/clock.svg" width={16} height={16} alt="clock" />
+        <img
+          src="/icons/16/clock-black.svg"
+          width={16}
+          height={16}
+          alt="clock"
+        />
         <span>{item.publish_display}</span>
       </ExtraItem>
 
-      <FavoriteIconWrapper>
+      {/* <FavoriteIconWrapper>
         <FavoriteClassifiedIcon id={item.id} />
-      </FavoriteIconWrapper>
+      </FavoriteIconWrapper> */}
     </JobItemExtra>
   );
   return (
@@ -72,30 +79,43 @@ const OrganizationJobItem = ({
       <DesktopWrapper>
         {isUrgent && (
           <TitleUrgent>
-            <img src="/icons/urgent.svg" alt="" />
+            <span>Tuyển gấp</span>
+
+            <img src="/icons/urgent-job-v2.svg" width={14} height={16} alt="" />
           </TitleUrgent>
         )}
-        <CoverWrapper isUrgent={isUrgent}>
-          {item.company_name ? (
-            <>
-              <Image
-                src={item.company_image || defaultLogo}
-                width={32}
-                height={32}
-                alt=""
-              />
+        <CardInfoWrapper>
+          <CoverWrapper isUrgent={isUrgent}>
+            <img src={item.company_image || defaultLogo} alt="" />
+          </CoverWrapper>
 
-              <span>{item.company_name}</span>
-            </>
-          ) : (
-            <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
-          )}
-        </CoverWrapper>
-        <Content>
+          <CardInfo>
+            <JobTitleWrapper>
+              <JobTitle isUrgent={isUrgent}>
+                <Link href={item.url}>
+                  <h3 className="title">{item.title}</h3>
+                </Link>
+              </JobTitle>
+              <CompanyInfo isPartner={item?.is_partner}>
+                {item?.is_partner && <PartnerBadge isSmallSize={true} />}
+                <span className="company-name">
+                  {item.company_name?.toUpperCase()}
+                </span>
+              </CompanyInfo>
+            </JobTitleWrapper>
+            <Content className="pc-only">
+              <JobOverview>
+                <Salary isUrgent={isUrgent}>
+                  {item.price_display ? item.price_display : 'Thỏa thuận'}
+                </Salary>
+              </JobOverview>
+              <RenderExtend item={item} />
+            </Content>
+          </CardInfo>
+        </CardInfoWrapper>
+
+        <Content className="mobile-only">
           <JobOverview>
-            <JobTitle isUrgent={isUrgent}>
-              <Link href={item.url}>{item.title}</Link>
-            </JobTitle>
             <Salary isUrgent={isUrgent}>
               {item.price_display ? item.price_display : 'Thỏa thuận'}
             </Salary>

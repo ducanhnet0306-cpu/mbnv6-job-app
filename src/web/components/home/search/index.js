@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   HomeSearchContent,
@@ -6,24 +6,22 @@ import {
   FilterWrapper,
   Input,
   SearchButton,
-  Sologan,
   InputWrapper,
   TitleHome,
   ComboInput,
   Popular,
   PopularWrapper,
   ItemPopularWrapper,
-  ItemPopular
+  ItemPopular,
+  BackgroundCover
 } from './style';
 import { filterServices, searchServices } from '@/services';
-import { useAppContext } from '@/context';
-import { getPopularSearchs } from './data';
 import Slider from 'react-slick';
 import SearchDetail from '@/components/layout/type/common/header/header-top/header-search/search-detail';
 import { Location } from './location';
+import Link from 'next/link';
 
 const limit = 5;
-const limitForPopularPC = 10;
 
 const slideSettings = {
   dots: false,
@@ -48,20 +46,13 @@ const slideSettings = {
   ]
 };
 
-const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
+const HomeSearch = ({ citiesConfig = {}, popularSearches = [] }) => {
   const router = useRouter();
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
 
   const [input, setInput] = useState('');
   const [focusSearchText, setFocusSearchText] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
   const [location, setLocation] = useState({ city_id: 0, district_id: 0 });
-  const [popularSearch, setPopularSearch] = useState([]);
-  const [popularItem, setPopularItem] = useState([]);
   const [loading, setLoading] = useState(false);
 
   //** Effect */
@@ -73,21 +64,6 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
     return () => clearTimeout(debouncing);
   }, [input]);
-
-  useEffect(() => {
-    const popular = getPopularSearchs(isMobile ? limit : limitForPopularPC);
-    setPopularSearch(popular);
-  }, [isMobile]);
-
-  useEffect(() => {
-    if (popularSearch.length > 0) {
-      if (popularSearch.length > limit) {
-        setPopularItem(popularSearch.slice(0, limit));
-      } else {
-        setPopularItem(popularSearch);
-      }
-    }
-  }, [popularSearch]);
 
   //** Function */
   const onFocusInput = () => {
@@ -142,85 +118,9 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
 
   return (
     <div>
-      <HomeSearchWrapper cover={cover} coverMobile={coverMobile}>
-        {!isMobile && (
-          <HomeSearchContent>
-            <TitleHome>
-              <h1 className="sub-title">
-                Việc tìm đúng người <br />
-                <span className="title">Người tìm đúng việc</span>
-              </h1>
-            </TitleHome>
-            <FilterWrapper>
-              <ComboInput>
-                <InputWrapper>
-                  <img
-                    src="/icons/search-blue.svg"
-                    width={20}
-                    height={20}
-                    alt="search-icon"
-                  />
-                  <Input
-                    placeholder="Nhập tên công việc, công ty..."
-                    value={input}
-                    onChange={e => handleChangeInput(e)}
-                    onFocus={onFocusInput}
-                    onBlur={onBlur}
-                  />
+      <HomeSearchWrapper>
+        <BackgroundCover />
 
-                  {focusSearchText && (
-                    <>
-                      <SearchDetail
-                        setValueInput={setInput}
-                        historyListSearch={history}
-                        keyListSearch={listKeyword}
-                        popularSearch={popularSearch}
-                        setCheck={setFocusSearchText}
-                        isHaveInput={input.length > 0}
-                        isListing={false}
-                        selectFindingItem={handleSearch}
-                        setActive={() => {}}
-                      />
-                    </>
-                  )}
-                </InputWrapper>
-
-                <Location
-                  citiesConfig={citiesConfig}
-                  value={location}
-                  setValue={setLocation}
-                />
-
-                <SearchButton onClick={handleSearch} disabled={loading}>
-                  Tìm ngay
-                </SearchButton>
-              </ComboInput>
-
-              <Popular>
-                <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
-
-                {popularItem.length > 0 && (
-                  <PopularWrapper>
-                    <Slider {...slideSettings}>
-                      {popularItem.map((item, index) => (
-                        <ItemPopularWrapper
-                          key={index}
-                          onClick={() => router.push(item.url)}
-                        >
-                          <img src="/icons/dash-icon.svg" alt="" />
-                          <ItemPopular>{item.name}</ItemPopular>
-                        </ItemPopularWrapper>
-                      ))}
-                    </Slider>
-                  </PopularWrapper>
-                )}
-              </Popular>
-            </FilterWrapper>
-          </HomeSearchContent>
-        )}
-      </HomeSearchWrapper>
-
-      {isMobile && (
         <HomeSearchContent>
           <TitleHome>
             <h1 className="sub-title">
@@ -228,6 +128,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
               <span className="title">Người tìm đúng việc</span>
             </h1>
           </TitleHome>
+
           <FilterWrapper>
             <ComboInput>
               <InputWrapper>
@@ -251,7 +152,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
                       setValueInput={setInput}
                       historyListSearch={history}
                       keyListSearch={listKeyword}
-                      popularSearch={popularSearch}
+                      popularSearch={popularSearches}
                       setCheck={setFocusSearchText}
                       isHaveInput={input.length > 0}
                       isListing={false}
@@ -276,17 +177,23 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
             <Popular>
               <span className="title">Tìm kiếm nhiều nhất hôm nay:</span>
 
-              {popularItem.length > 0 && (
+              {popularSearches.length > 0 && (
                 <PopularWrapper>
                   <Slider {...slideSettings}>
-                    {popularItem.map((item, index) => (
-                      <ItemPopularWrapper
-                        key={index}
-                        onClick={() => router.push(item.url)}
-                      >
-                        <img src="/icons/dash-icon.svg" alt="" />
-                        <ItemPopular>{item.name}</ItemPopular>
-                      </ItemPopularWrapper>
+                    {popularSearches.map((item, index) => (
+                      <Fragment key={index}>
+                        <Link href={item.url}>
+                          <ItemPopularWrapper>
+                            <img
+                              src="/icons/dash-icon.svg"
+                              alt=""
+                              width={14}
+                              height={19}
+                            />
+                            <ItemPopular>{item.name}</ItemPopular>
+                          </ItemPopularWrapper>
+                        </Link>
+                      </Fragment>
                     ))}
                   </Slider>
                 </PopularWrapper>
@@ -294,7 +201,7 @@ const HomeSearch = ({ cover, coverMobile, citiesConfig }) => {
             </Popular>
           </FilterWrapper>
         </HomeSearchContent>
-      )}
+      </HomeSearchWrapper>
     </div>
   );
 };

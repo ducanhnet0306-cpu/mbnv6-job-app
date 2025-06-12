@@ -1,60 +1,50 @@
-import { Container, LineHR } from '@/components/common';
+import { ContainerV2 } from '@/components/common';
 import {
   LatestJobListWrapper,
   LatestJobList,
   LatestJobTitle,
   LatestJobWrapper,
-  LatestJobSubTitle,
   LatestJobTitleWrapper,
-  ViewMore
+  ViewMore,
+  IconJobTitle,
+  ViewAllWrapper,
+  IconViewAll,
+  LineTop
 } from './style';
-
-import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
-
 import { getSelectJobGA } from '@/utils/ga';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
-import { useAppContext } from '@/context';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
-import PaginationDot from '@/components/common/pagination-dot';
-import { classifiedServices } from '@/services';
+import Link from 'next/link';
+import { numberWithDots } from '@/utils/common';
 
 const limitMobile = 6;
-const limitPC = 9;
+
+const TypeLatestItem = {
+  job: 'job',
+  // Tin đăng từ doanh nghiệp
+  business: 'business'
+};
 
 const LatestJob = ({
   title,
-  items,
-  total,
-  categoryConfig,
-  subTitle,
-  trackingIds
+  items = [],
+  total = 0,
+  categoryConfig = {},
+  trackingIds = [],
+  typeItem = ''
 }) => {
-  const router = useRouter();
-
-  const {
-    state: {
-      common: { isMobile }
+  const [latestJobItems, setLatestJobItems] = useState(() => {
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
     }
-  } = useAppContext();
 
-  const [latestJobItems, setLatestJobItems] = useState([]);
-  const [loading, setLoading] = useState(false);
-
-  const viewMore = total - latestJobItems.length;
-
-  useEffect(() => {
-    if (isMobile) {
-      setLatestJobItems(items.slice(0, limitMobile));
-    } else {
-      setLatestJobItems(items.slice(0, limitPC));
-    }
-  }, [isMobile]);
-
-  const onViewMore = () => {
-    router.push(Resources.pages.listing);
-  };
+    return [];
+  });
 
   const onClickItem = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -64,38 +54,48 @@ const LatestJob = ({
     });
   };
 
-  const onChangePage = async (offset, limit) => {
-    setLoading(true);
-    const resp = await classifiedServices.getLatestJobs({
-      offset,
-      limit
-    });
-
-    if (resp.success) {
-      setLatestJobItems([...resp.data.items]);
+  const IconSrc = type => {
+    switch (type) {
+      case TypeLatestItem.business:
+        return '/icons/48/business-latest-icon-home.svg';
+      default:
+        return '/icons/48/job-latest-icon-home.svg';
     }
-    setLoading(false);
   };
 
+  const renderViewMore = () => {
+    let href = Resources.pages.listing;
+    let title = `Xem thêm ${numberWithDots(total)} tin tuyển dụng`;
+    // Sort listing by id: 3001
+    if (typeItem === TypeLatestItem.business) {
+      href = `${href}?job_sort=${Constant.sort_type_business}`;
+      title = `Xem thêm ${numberWithDots(total)} tin doanh nghiệp`;
+    }
+
+    return (
+      <ViewAllWrapper>
+        <ViewMore>
+          <Link href={href}>{title}</Link>
+        </ViewMore>
+        <IconViewAll alt="" src="/icons/24/arrow-right-blue.svg" />
+      </ViewAllWrapper>
+    );
+  };
   return (
-    <Container>
+    <ContainerV2>
       <LatestJobWrapper>
         <LatestJobListWrapper>
           <LatestJobTitleWrapper>
             <div className="title-content">
               <LatestJobTitle>
-                <h2 className="title">{title}</h2>
-                <img src="/icons/lightning.svg" alt="" />
-              </LatestJobTitle>
-              {subTitle && <LatestJobSubTitle>{subTitle}</LatestJobSubTitle>}
-            </div>
+                <IconJobTitle src={IconSrc(typeItem)} alt="" />
 
-            {viewMore > 0 && (
-              <ViewMore onClick={onViewMore}> Xem thêm </ViewMore>
-            )}
+                <h2 className="title">{title}</h2>
+              </LatestJobTitle>
+            </div>
           </LatestJobTitleWrapper>
 
-          {!isMobile && <LineHR />}
+          <LineTop />
 
           <LatestJobList>
             {latestJobItems.map(item => (
@@ -110,14 +110,9 @@ const LatestJob = ({
           </LatestJobList>
         </LatestJobListWrapper>
 
-        <PaginationDot
-          total={total}
-          limit={isMobile ? limitMobile : limitPC}
-          onViewMore={onChangePage}
-          loading={loading}
-        />
+        {renderViewMore()}
       </LatestJobWrapper>
-    </Container>
+    </ContainerV2>
   );
 };
 

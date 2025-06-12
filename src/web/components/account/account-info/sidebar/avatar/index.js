@@ -1,4 +1,3 @@
-import { Resources } from 'resources';
 // import ModalAvatar from '../modal-avatar';
 import { DivImgCropped } from './style';
 

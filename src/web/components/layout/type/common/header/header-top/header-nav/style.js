@@ -7,7 +7,7 @@ export const UserMenuWrapper = styled.div`
   position: absolute;
   right: 0;
   margin-top: 6px;
-  z-index: 10;
+  z-index: 20;
   background-color: #fff;
   box-shadow: 0px 1px 4px 0px #00000033;
   width: 300px;
@@ -49,12 +49,6 @@ export const MenuWrapper = styled.div`
     display: none;
     flex: 0;
   `};
-`;
-
-export const ButtonWrapper = styled.div`
-  display: flex;
-  gap: 16px;
-  height: 100%;
 `;
 
 export const TopbarWrapper = styled.div`
@@ -102,54 +96,8 @@ export const LineVertical = styled.div`
   background-color: ${props => props.color};
 `;
 
-export const WrapperTooltip = styled.div`
-  display: flex;
-  position: relative;
-
-  .btn-switch {
-    width: 160px;
-    height: 40px;
-
-    span {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 22.5px;
-    }
-  }
-`;
-
-export const Tooltip = styled.div`
-  background: #454749;
-  padding: 6px;
-  border-radius: 4px;
-  position: absolute;
-  bottom: -52px;
-  right: 12px;
-  width: 177px;
-  z-index: 5;
-  line-height: 13.8px;
-  text-align: center;
-  span {
-    font-family: Arial;
-    font-size: 12px;
-    color: #ffffff;
-    font-weight: 400;
-  }
-
-  &::before {
-    content: ' ';
-    width: 6px;
-    height: 8px;
-    background-color: var(--cement-darker);
-    border: solid transparent;
-    position: absolute;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    right: 30px;
-    top: -11px;
-  }
-`;
-
 export const TabWrapper = styled.div`
+  position: relative;
   display: flex;
   width: 100%;
 
@@ -174,6 +122,22 @@ export const TabWrapper = styled.div`
   }
 `;
 
+export const BadgeHot = styled.div`
+  position: absolute;
+  top: 0px;
+  right: 0px;
+
+  font-size: 10px;
+  color: #ffffff;
+  line-height: 15px;
+  font-weight: 700;
+
+  padding: 0px 4px;
+  background-color: #bf1d28;
+  border-radius: 8px;
+  border: 1px solid white;
+`;
+
 export const TabItem = styled.div`
   width: 50%;
   text-align: center;
@@ -185,4 +149,45 @@ export const TabItem = styled.div`
   color: #b1b3b5;
   cursor: pointer;
   transition: all ease-in 0.25;
+`;
+
+export const ButtonSale = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid #d14200;
+  padding: 8px 12px;
+  cursor: pointer;
+  flex: none;
+
+  > span {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22.5px;
+    color: #d14200;
+    white-space: nowrap;
+  }
+
+  > img {
+    width: 100%;
+    height: 100%;
+  }
+`;
+
+export const Badge = styled.div`
+  background-color: #b63013;
+  border-radius: 40px;
+  padding: 0px 2px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  color: #ffffff;
+`;
+
+export const WrapperButtonRight = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
 `;

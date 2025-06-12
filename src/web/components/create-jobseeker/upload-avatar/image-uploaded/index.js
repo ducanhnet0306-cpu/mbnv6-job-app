@@ -1,8 +1,6 @@
 import { Constant } from '@/resources';
-import React from 'react';
 import {
   ButtonEdit,
-  ButtonMove,
   ButtonRemove,
   IconError,
   ImageUploadedBlock,
@@ -11,7 +9,7 @@ import {
 } from './style';
 
 const ImageUploaded = props => {
-  const { data, removeImage, editImage, disableBtn } = props;
+  const { data, removeImage, disableBtn } = props;
   const status = data.id ? Constant.upload.image.status.success : data.status;
 
   return (
@@ -39,7 +37,6 @@ const ImageUploaded = props => {
         } else {
           return (
             <>
-              <ButtonEdit onClick={e => editImage(data, e)} />
               <img src={data.url} alt="" className="image-ondrag" />
             </>
           );

@@ -11,7 +11,7 @@ export const AppliedWrapper = styled.div`
   padding: 16px;
 
   ${device.down.md`
-    margin: 0;
+    margin: 8px 0 0 0;
     border-radius: 0;
     padding: 0;
   `}
@@ -24,16 +24,23 @@ export const AppliedHeader = styled.div`
 
   ${device.down.md`
     padding-left: 12px;
+    padding-top: 16px;
   `}
 `;
 
 export const AppliedList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   background-color: var(--state-white);
 
   ${device.down.md`
     padding: 0 12px;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
   `}
+`;
+
+export const ViewMoreWrapper = styled.div`
+  align-self: center;
+  margin-bottom: 16px;
 `;

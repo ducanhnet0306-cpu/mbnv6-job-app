@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Container, SplitLine } from '../common';
 import ImageSlide from './image-slide';
 import PostSidebar from './post-sidebar';
@@ -12,9 +12,7 @@ import {
   ParameterWrapper,
   JobDescription,
   JobDescriptionContent,
-  ButtonWrapper,
   ParameterListWrapper,
-  NoteService,
   PostTitle,
   PostSalary,
   Buttons,
@@ -24,12 +22,16 @@ import {
   DetailCompany,
   JobHeaderInfo,
   JobBodyMain,
-  ParameterIcon
+  ParameterIcon,
+  MoreOptions,
+  Option,
+  NoteService,
+  ContentWrapper,
+  NoteServiceWrapper
 } from './style';
 import {
+  bodyOverflow,
   copyToClipboard,
-  dateServiceEndExpired,
-  formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
@@ -39,16 +41,31 @@ import {
   deleteFavoriteClassified
 } from '@/utils/favorites';
 import { getDetailListingGA } from '@/utils/ga';
-import { classifiedServices, jobServices } from '@/services';
+import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
 import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
-import PostDetailWarning from '../post-detail-warning';
-import { TooltipApply, WrapperTooltipApply } from '../listing/style';
+import {
+  TooltipApply,
+  TooltipCopy,
+  WrapperTooltipApply
+} from '../listing/style';
 import ReportViolation from './report-violation';
+import LoginModal from '../login-modal';
+import { getEncryptedPhone } from '@/utils/detail';
+import { useRouter } from 'next/router';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
+import dynamic from 'next/dynamic';
+
+const InfoAutoApplyPopup = dynamic(
+  () => import('../common/auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -70,22 +87,59 @@ const PostDetail = ({
 }) => {
   const {
     state: {
-      user: { authorized, favoriteClassifieds, jobseeker }
+      user: {
+        authorized,
+        favoriteClassifieds,
+        jobseeker,
+        loadingJobseeker,
+        self
+      },
+      common: { isMobile }
     }
   } = useAppContext();
+  const router = useRouter();
 
   const [liked, setLiked] = useState(false);
-  const [leftParams, setLeftParams] = useState([]);
-  const [rightParams, setRightParams] = useState([]);
   const [userInfo, setUserInfo] = useState({});
 
   const [openApply, setOpenApply] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
-
   const [scrollOver, setScrollOver] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+  const [phoneDetail, setPhoneDetail] = useState('');
+  const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
+  const [expand, setExpand] = useState(false);
+  const [showShareMethod, setShowShareMethod] = useState(false);
+  const [showTooltipCopy, setShowTooltipCopy] = useState(false);
 
   const pinnedRef = useRef();
+  const expandRef = useRef();
+
+  const [leftParams, rightParams] = useMemo(() => {
+    if (detail?.parameters) {
+      // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
+      const params =
+        detail.parameters?.filter(
+          p => notRenderParams.includes(p.label) === false
+        ) || [];
+
+      const length = params.length;
+      const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
+      const left = params.slice(0, sliceIndex);
+      const right = params.slice(sliceIndex);
+
+      return [left, right];
+    }
+
+    return [[], []];
+  }, [detail?.parameters]);
+
+  useOnClickOutside(expandRef, () => {
+    if (expand) {
+      setExpand(false);
+    }
+  });
 
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
@@ -98,18 +152,11 @@ const PostDetail = ({
   }, [detail]);
 
   useEffect(() => {
-    if (detail?.parameters) {
-      // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
-      const params = detail.parameters?.filter(
-        p => notRenderParams.includes(p.label) === false
-      );
-
-      const length = params.length;
-      const sliceIndex = length % 2 === 0 ? length / 2 : length / 2 + 1;
-      setLeftParams(params.slice(0, sliceIndex));
-      setRightParams(params.slice(sliceIndex));
+    if (showShareMethod && isMobile) {
+      bodyOverflow(true);
+      return () => bodyOverflow(false);
     }
-  }, [detail?.parameters]);
+  }, [showShareMethod]);
 
   useEffect(() => {
     const onScroll = event => {
@@ -128,6 +175,36 @@ const PostDetail = ({
     return () => window.removeEventListener('scroll', onscroll);
   }, []);
 
+  useEffect(() => {
+    let timer = null;
+    if (showTooltipCopy) {
+      timer = setTimeout(() => {
+        setShowTooltipCopy(false);
+      }, 4000);
+    }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [showTooltipCopy]);
+
+  useEffect(() => {
+    if (router.asPath) {
+      setPhoneDetail('');
+      setShowTooltipCopy(false);
+    }
+  }, [router.asPath]);
+
+  const getPhoneDetail = async () => {
+    const phone =
+      detail.phone ||
+      (await getEncryptedPhone(detail.id, detail.phone_enc, self?.id));
+    setPhoneDetail(phone);
+
+    return phone;
+  };
+
   const onLike = () => {
     // Tạm thời đóng chức năng 'Thích Tin'.
     // liked
@@ -145,14 +222,16 @@ const PostDetail = ({
     };
     if (!detail.is_anonymous && detail.user_id > 0) {
       const res = await classifiedServices.getProfile({ id: detail.user_id });
-      if (res.success && detail.phone == res.data.phone) {
-        setUserInfo({ ...contact, ...res.data });
-      } else {
-        setUserInfo({ ...contact });
+      if (res.success && res.data.post_hidden_microsite === false) {
+        res.data.full_name = contact.full_name;
+        setUserInfo({
+          ...contact,
+          ...res.data
+        });
+        return;
       }
-    } else {
-      setUserInfo({ ...contact });
     }
+    setUserInfo(contact);
   };
 
   const onReport = () => {
@@ -160,10 +239,36 @@ const PostDetail = ({
   };
 
   const showPhoneHandle = child => {
-    child.querySelectorAll('span').forEach(item => {
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
+
+    child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
         item.innerText = item.dataset.phone;
         copyToClipboard(item.textContent);
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
+      } else if (item.dataset.phoneEnc) {
+        const phone = await getEncryptedPhone(
+          detail.id,
+          item.dataset.phoneEnc,
+          self.id
+        );
+        if (phone) {
+          item.innerText = phone;
+          copyToClipboard(item.textContent);
+        }
+        trackingContact(
+          detail.id,
+          detail.user_id,
+          Constant.tracking_contact_type.call
+        );
       }
       if (item.classList.value == 'tool-tips') {
         item.classList.add('show');
@@ -179,7 +284,7 @@ const PostDetail = ({
     if (!el) return f;
     el.querySelectorAll('div.phone-wrapper').forEach(child => {
       child.onclick = () => {
-        showPhoneHandle(child);
+        handleWithServiceEnd(() => showPhoneHandle(child));
       };
       f = true;
     });
@@ -205,7 +310,7 @@ const PostDetail = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setOpenApply(true);
+      setShowLogin(true);
       return;
     }
 
@@ -216,15 +321,15 @@ const PostDetail = ({
 
     setLoadingApply(true);
 
-    const checkApplyResp = await jobServices.checkApplied({
+    const checkReadResp = await jobServices.checkRead({
       recruiter_id: detail.user_id,
       classified_id: detail.id
     });
-    if (checkApplyResp.success && !checkApplyResp.data.is_applied) {
+    if (checkReadResp.success && !checkReadResp.data.is_read) {
       setOpenApply(true);
     } else {
       const msg =
-        checkApplyResp.error.message ||
+        checkReadResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
       toast.info(msg);
     }
@@ -241,7 +346,17 @@ const PostDetail = ({
   };
 
   const onClickChat = () => {
-    trackingContact(detail.id);
+    if (!authorized) {
+      if (!onShowContact()) {
+        return;
+      }
+    }
+
+    trackingContact(
+      detail.id,
+      detail.user_id,
+      Constant.tracking_contact_type.chat
+    );
     openChat();
   };
 
@@ -253,19 +368,49 @@ const PostDetail = ({
     dataLayer.push(data);
   };
 
-  const onCopyPhone = () => {
-    trackingContact(detail.id);
+  const onClickPhone = async () => {
+    // if (!authorized) {
+    //   if (!onShowContact()) {
+    //     return;
+    //   }
+    // }
 
-    copyToClipboard(userInfo.phone);
-    toast.success('Đã sao chép số điện thoại');
+    if (!phoneDetail) {
+      trackingContact(
+        detail.id,
+        detail.user_id,
+        Constant.tracking_contact_type.call
+      );
+    }
+
+    let phone = phoneDetail;
+    if (!phone) {
+      phone = await getPhoneDetail();
+    }
+
+    copyToClipboard(phone);
+    setShowTooltipCopy(true);
+
+    if (isMobile) {
+      window.location.href = `tel:${phone}`;
+    }
   };
 
   const handleWithServiceEnd = nextFunction => {
-    if (dateServiceEndExpired(detail.service_end)) {
+    if (!detail.allow_apply) {
       toast.warning(Constant.post_detail.service_end);
     } else {
       nextFunction();
     }
+  };
+
+  const checkAllowOpenApplyTooltip = () =>
+    openTooltip && !loadingJobseeker && !jobseeker && !authorized;
+
+  const onShowContact = () => {
+    const v = allowShowContact(detail.id);
+    setShowLogin(!v);
+    return v;
   };
 
   return (
@@ -274,51 +419,15 @@ const PostDetail = ({
         <MainInfo>
           <JobHeaderWrapper>
             <JobHeaderInfo>
+              <PostTitle>{detail.title}</PostTitle>
+
               <DetailCompany>
-                {detail.is_verify && detail.organization ? (
-                  <>
-                    {detail.organization?.logo && (
-                      <img
-                        className="avatar"
-                        src={detail.organization.logo}
-                        alt="Company"
-                        width={48}
-                        height={48}
-                      />
-                    )}
-
-                    <span className="company-name">
-                      {detail.organization?.name}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    {detail.business && !detail.is_outdate ? (
-                      <>
-                        {detail.business.image && (
-                          <img
-                            className="avatar"
-                            src={detail.business.image}
-                            alt="Company"
-                            width={48}
-                            height={48}
-                          />
-                        )}
-
-                        <span className="company-name">
-                          {detail.business.name}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="company-name">
-                        Nhà tuyển dụng cá nhân
-                      </span>
-                    )}
-                  </>
+                {detail?.organization?.name && (
+                  <span className="company-name">
+                    {detail.organization?.name}
+                  </span>
                 )}
               </DetailCompany>
-
-              <PostTitle>{detail.title}</PostTitle>
 
               <PostSalary>{detail.price_display}</PostSalary>
 
@@ -341,7 +450,7 @@ const PostDetail = ({
             </JobHeaderInfo>
 
             <Buttons isFixed={scrollOver}>
-              <WrapperTooltipApply>
+              <WrapperTooltipApply style={{ width: '100%' }}>
                 <Button
                   variant={ButtonVariant.solidGreen}
                   onClick={() => {
@@ -349,11 +458,25 @@ const PostDetail = ({
                     handleWithServiceEnd(onApply);
                   }}
                   disabled={loadingApply}
+                  className="pc-only"
                 >
                   Ứng tuyển ngay
                 </Button>
 
-                {openTooltip && !jobseeker && (
+                <Button
+                  variant={ButtonVariant.solidGreen}
+                  onClick={() => {
+                    pushApplyGA();
+                    handleWithServiceEnd(onApply);
+                  }}
+                  disabled={loadingApply}
+                  className="mobile-only"
+                  style={{ width: '100%', height: '40px' }}
+                >
+                  Ứng tuyển
+                </Button>
+
+                {checkAllowOpenApplyTooltip() && (
                   <TooltipApply
                     ref={refTooltip}
                     positionBottom={!scrollOver ?? true}
@@ -363,41 +486,90 @@ const PostDetail = ({
                 )}
               </WrapperTooltipApply>
 
-              {!detail.is_anonymous && allowChat && (
-                <button
-                  className="default"
-                  onClick={() => {
-                    pushChatGA();
-                    handleWithServiceEnd(onClickChat);
-                  }}
-                  type="button"
-                >
-                  <img alt="Chat" src="/icons/chat.svg" />
-                </button>
-              )}
-
-              <a
-                href={
-                  dateServiceEndExpired(detail.service_end)
-                    ? 'javascript:;'
-                    : `tel:${userInfo.phone}`
-                }
-              >
-                <button
-                  className="default"
+              <WrapperTooltipApply style={{ width: '100%' }}>
+                <Button
+                  variant={ButtonVariant.outlineGreen}
                   onClick={() => {
                     pushCallGA();
-                    handleWithServiceEnd(onCopyPhone);
+                    handleWithServiceEnd(onClickPhone);
                   }}
-                  type="button"
+                  style={{ width: '100%', height: '40px' }}
                 >
-                  <img alt="Call" src="/icons/phone.svg" />
-                </button>
-              </a>
+                  <img
+                    alt="Call"
+                    src="/icons/24/phone-green.svg"
+                    width={24}
+                    height={24}
+                  />
+                  {!phoneDetail && detail.phone_display
+                    ? detail.phone_display
+                    : phoneDetail}
+                </Button>
 
-              <div className="default">
-                <ShareButton detail={detail} />
+                {showTooltipCopy && (
+                  <TooltipCopy>
+                    <span>Đã sao chép</span>
+                  </TooltipCopy>
+                )}
+              </WrapperTooltipApply>
+
+              <div style={{ position: 'relative' }} ref={expandRef}>
+                <Button
+                  variant={ButtonVariant.default}
+                  style={{ border: 'none', width: 40, height: 40 }}
+                  onClick={() => setExpand(!expand)}
+                >
+                  <img
+                    alt="more"
+                    src="/icons/3-dot.svg"
+                    width={32}
+                    height={32}
+                  />
+                </Button>
+
+                {expand && (
+                  <MoreOptions scrollOver={isMobile && scrollOver}>
+                    {!detail.is_anonymous && allowChat && (
+                      <Option
+                        onClick={() => {
+                          pushChatGA();
+                          handleWithServiceEnd(onClickChat);
+                        }}
+                      >
+                        <img
+                          alt="chat"
+                          src="/icons/16/chat-icon-square.svg"
+                          width={16}
+                          height={16}
+                        />
+                        <span>Chat</span>
+                      </Option>
+                    )}
+
+                    <Option
+                      onClick={() => {
+                        setShowShareMethod(!showShareMethod);
+                        setExpand(false);
+                      }}
+                    >
+                      <img
+                        alt="share"
+                        src="/icons/16/share-icon.svg"
+                        width={16}
+                        height={16}
+                      />
+                      <span>Chia sẻ</span>
+                    </Option>
+                  </MoreOptions>
+                )}
               </div>
+
+              <ShareButton
+                detail={detail}
+                showShareMethod={showShareMethod}
+                setShowShareMethod={setShowShareMethod}
+                turnOffOverflowWhenClose={false}
+              />
             </Buttons>
 
             <div ref={pinnedRef} />
@@ -407,34 +579,6 @@ const PostDetail = ({
 
           <JobBodyWrapper>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
-            {detail.message && (
-              <NoteService>
-                <div className="desktop-wrapper">
-                  <img src="/images/timetable.png" alt="" />
-                  <div>
-                    <p className="title">
-                      Tin bạn đang xem đã hết hạn dịch vụ từ{' '}
-                      <span className="service-end">
-                        {formatDate(
-                          detail.service_end,
-                          Constant.dateFormat.serviceExpired
-                        )}
-                        .
-                      </span>
-                    </p>
-
-                    <p className="sub-title pc-only">
-                      Có thể việc làm này đã không còn tuyển dụng.
-                    </p>
-                  </div>
-                </div>
-
-                <p className="sub-title mobile-only">
-                  Có thể việc làm này đã không còn tuyển dụng.
-                </p>
-              </NoteService>
-            )}
-
             <JobBodyMain>
               <ParameterWrapper>
                 <h2>Thông tin cơ bản</h2>
@@ -523,6 +667,27 @@ const PostDetail = ({
             </JobBodyMain>
           </JobBodyWrapper>
 
+          {!detail.allow_apply && (
+            <>
+              <SplitLine heightDesktop={38} heightMobile={0} />
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops.png" alt="" />
+
+                  <ContentWrapper>
+                    <div className="content title">
+                      Tin đăng này đã hết hạn dịch vụ!!!
+                    </div>
+                    <div className="content">
+                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
+                      chọn tin hết hạn quá lâu bạn nhé!
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+            </>
+          )}
+
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 
           {/* {detail.seo_meta?.footer && (
@@ -547,6 +712,15 @@ const PostDetail = ({
           detail={detail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
+          onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+        />
+      )}
+
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
+        <InfoAutoApplyPopup
+          onClose={() => setIsOpenInfoAutoApply(false)}
+          jobseeker={jobseeker}
+          sourceCode="vln-detail"
         />
       )}
 
@@ -554,6 +728,10 @@ const PostDetail = ({
         <WarningInvalidInfoModal
           onClose={() => setOpenWarnInvalidProfile(false)}
         />
+      )}
+
+      {showLogin && (
+        <LoginModal onClose={() => setShowLogin(false)} detail={detail} />
       )}
     </Container>
   );

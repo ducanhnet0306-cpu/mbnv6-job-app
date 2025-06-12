@@ -2,7 +2,8 @@ import { Resources } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import Link from 'next/link';
 import { Fragment } from 'react';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
+import { getUrlWithQuery } from '../listing-base';
 
 export const ListingLinkWrapper = styled.div`
   border-radius: 8px 8px 2px 2px;
@@ -140,14 +141,15 @@ const BackgroundImage = styled.div`
 
   > .hot {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: -4px;
+    right: -9px;
     padding: 0 5px;
-    border-radius: 8px;
-
+    border-radius: 4px;
+    width: 32px;
     color: #fff;
     background-color: rgb(200, 21, 43);
-    font-size: 11px;
+    font-size: 9px;
+    font-weight: 700;
     line-height: 14px;
   }
 
@@ -172,14 +174,14 @@ const BackgroundImage = styled.div`
   }}
 `;
 
-export const ListingLinkItem = ({ item, setOpenPopup }) => {
+export const ListingLinkItem = ({ item, setOpenPopup, sortValue }) => {
   const onViewAll = () => {
     setOpenPopup(true);
   };
   return (
     <Fragment key={item.id}>
       {item.id !== 0 ? (
-        <ListingLinkItemWrapper href={item.url}>
+        <ListingLinkItemWrapper href={getUrlWithQuery(item, sortValue)}>
           <BackgroundImage
             position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
           >

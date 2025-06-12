@@ -2,67 +2,61 @@ import { device, size } from 'styles/break-points';
 import styled from 'styled-components';
 
 export const HomeSearchWrapper = styled.div`
-  display: flex;
+  position: relative;
+`;
+
+export const BackgroundCover = styled.div`
   min-height: 460px;
-  background: url('/images/bg-search-desktop-1920.png') no-repeat center;
+  background: url('/images/home-search/bg-1920.png') no-repeat center;
   background-size: cover;
   position: relative;
+  z-index: 1;
+
+  @media (max-width: 1549px) {
+    background-image: url('/images/home-search/bg-1366.png');
+  }
+
+  @media (max-width: ${size.lg}px) {
+    background-image: url('/images/home-search/bg-768.png');
+  }
+
+  @media (max-width: ${size.sm}px) {
+    min-height: 178px;
+    background-image: url('/images/home-search/bg-500.png');
+  }
 
   @media (max-width: 400px) {
-    min-height: 178px;
-    background: url('/images/bg-search-mobile-400.png') no-repeat center;
-    background-size: cover;
-  }
-
-  @media (max-width: 500px) and (min-width: 401px) {
-    min-height: 178px;
-    background: url('/images/bg-search-mobile-500.png') no-repeat center;
-    background-size: cover;
-  }
-
-  @media (max-width: 768px) and (min-width: 701px) {
-    min-height: 460px;
-    background: url('/images/bg-search-desktop-768.png') no-repeat center;
-    background-size: cover;
-  }
-
-  @media (max-width: 1549px) and (min-width: 769px) {
-    min-height: 460px;
-    background: url(${props => props.cover}) no-repeat center;
-    background-size: cover;
-  }
-
-  @media (max-width: 1920px) and (min-width: 1550px) {
-    min-height: 460px;
-    background: url('/images/bg-search-desktop-1920.png') no-repeat center;
-    background-size: cover;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0px;
-    z-index: 1;
-    cursor: pointer;
+    background-image: url('/images/home-search/bg-400.png');
   }
 `;
 
 export const HomeSearchContent = styled.div`
-  position: relative;
+  position: absolute;
+  margin-top: 183px;
+  inset: 0;
+  width: 752px;
+  left: 50%;
+  transform: translateX(-50%);
+
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 183px auto auto;
-  padding: 8px;
   z-index: 6;
 
-  ${device.down.lg`
-    margin: -22px auto auto;
+  @media (max-width: ${size.lg}px) {
+    position: relative;
+    margin-top: -22px;
+    width: 100%;
+
+    left: 0;
+    transform: translateX(0);
+
+    gap: 24px;
     background-color: #ffffff;
     padding: 24px 12px;
     border-top-left-radius: 24px;
     border-top-right-radius: 24px;
-  `}
+  }
 `;
 
 export const FilterWrapper = styled.div`
@@ -72,29 +66,10 @@ export const FilterWrapper = styled.div`
   background: #ffffffcc;
   padding: 16px;
   border-radius: 8px;
-  max-width: 752px;
-
-  ${device.down.md`
-    padding: 0;
-  `}
-`;
-
-export const Sologan = styled.div`
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  color: #ffffff;
-
-  .slogan {
-    font-weight: 700;
-    text-decoration: underline;
-    color: #ffffff;
-  }
 
   ${device.down.lg`
-    .only-pc {
-      display: none;
-    }
+    padding: 0;
+    background: #fff;
   `}
 `;
 
@@ -138,18 +113,6 @@ export const SearchButton = styled.button`
   ${device.down.md`
     max-width: 100%;
   `}
-`;
-
-export const DropdownSearch = styled.div`
-  width: 100%;
-  background-color: white;
-  top: 50px;
-  left: 0;
-  position: absolute;
-  padding: 5px 16px;
-  border-radius: 8px;
-  border: 1px solid;
-  z-index: 100;
 `;
 
 export const Input = styled.input.attrs(props => ({
@@ -220,20 +183,20 @@ export const Popular = styled.div`
 `;
 
 export const PopularWrapper = styled.div`
-  display: flex;
-  gap: 12px;
-
   .slick-track {
     display: flex;
-    gap: 12px;
 
     ${device.down.md`
       margin-left: 2px;
     `}
+
+    >div:not(:first-child) {
+      margin-left: 12px;
+    }
   }
 `;
 
-export const ItemPopularWrapper = styled.div`
+export const ItemPopularWrapper = styled.span`
   display: flex !important;
   gap: 3px;
   align-items: center;

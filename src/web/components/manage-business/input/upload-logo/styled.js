@@ -44,13 +44,13 @@ export const UploadImageWrapper = styled.div`
   width: 97px;
   height: 32px;
   cursor: pointer;
-  border: 1px solid var(--default);
+  border: 1px dashed var(--default);
   border-radius: 4px;
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-
+  background-color: #ecf6fe;
   .title {
     color: ${props => (props.isError ? '#BF1D28' : 'var(--default)')};
     font-size: 17px;
@@ -75,4 +75,8 @@ export const ButtonRemove = styled.button`
   background-repeat: no-repeat;
   width: 24px;
   height: 24px;
+  ${props =>
+    props.disableBtn
+      ? 'pointer-events: none; opacity: 0.5; background-image:none;'
+      : null}
 `;

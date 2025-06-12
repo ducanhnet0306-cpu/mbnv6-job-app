@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { Constant, Resources } from '@/resources';
+import { Resources } from '@/resources';
 import {
   CalculateAge,
   copyToClipboard,
@@ -10,17 +10,8 @@ import {
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment } from 'react';
 import { GoodCandidateBadge } from '@/components/home/potential-candidate/style';
-import { Controller } from 'react-hook-form';
-
-export const CandidateDetailWrapper = styled.div`
-  margin: 0 0 24px;
-
-  ${device.down.lg`
-    margin: 0;
-  `}
-`;
 
 export const CandidateContent = styled.div`
   display: flex;
@@ -153,35 +144,6 @@ const JobStatus = styled.div`
   `}
 `;
 
-const GoodCandidate = styled.div`
-  height: 24px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: 2px 0;
-
-  .icon {
-    width: 16px;
-    height: 16px;
-    background: url('/icons/jobseeker-good-profile.svg') center no-repeat;
-  }
-
-  .name {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-
-    color: var(--default);
-  }
-
-  ${device.down.lg`
-    height: 22px;
-    .name {
-      line-height: 18px;
-    }
-  `}
-`;
-
 const ContactWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -229,14 +191,6 @@ const labelUnlockedCss = css`
     line-height: 20px;
     color: #808089;
   `}
-`;
-
-const TotalView = styled.div`
-  font-size: 12px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 18px;
-  color: #084ab9;
 `;
 
 const ContactInput = styled.div`
@@ -307,37 +261,6 @@ const ContactInput = styled.div`
         cursor: pointer;
       }
     }
-  }
-`;
-
-export const CallButton = styled.button`
-  width: 100%;
-  height: 40px;
-  background-color: #084ab9;
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-
-  a {
-    text-align: center;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 23px;
-  }
-
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  &::before {
-    content: url('/icons/phone-white.svg');
   }
 `;
 
@@ -587,123 +510,6 @@ export const InputWrapper = styled.div`
   flex-direction: column;
   gap: 4px;
   margin-bottom: 24px;
-`;
-
-const LabelContent = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 12px;
-  .content-label {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    .label-about {
-      margin-bottom: 4px;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 21px;
-      color: #000000;
-    }
-    .button-about {
-      text-decoration: underline;
-      cursor: pointer;
-      color: #084ab9;
-      font-size: 13px;
-      font-weight: 400;
-    }
-  }
-
-  .value-about {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    flex-wrap: wrap;
-    width: 100%;
-    word-wrap: break-word;
-  }
-`;
-const StyledInput = styled.div`
-  width: 100%;
-  cursor: pointer;
-  height: ${props => (props.isArea ? '120px' : '51px')};
-  border: ${props => (props.focused ? '1px solid #dadcdf' : 'none')};
-  border-radius: ${props => (props.focused ? '4px' : '0')};
-  position: relative;
-  background: #fff;
-  transition: all 0.2s;
-  position: relative;
-
-  &[aria-invalid='true'] {
-    border: 1px solid var(--state-negative);
-    opacity: 1 !important;
-  }
-
-  > input.hidden-input {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    opacity: 0;
-    pointer-events: none;
-    width: 100%;
-  }
-
-  &.disable {
-    cursor: not-allowed;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    background: #f4f3f6;
-  }
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  input:-webkit-autofill:active {
-    transition: background-color 5000s ease-in-out 0s;
-  }
-
-  ${props => (props.focused ? 'border-color: #52ABF4;' : '')}
-  ${props => (props.error ? 'border-color: #C8152B;' : '')}
-`;
-
-const TextAreaWrapper = styled(StyledInput)`
-  textarea {
-    padding: 14px 0px 0px 16px;
-    display: block;
-    min-width: 0px;
-    width: 100%;
-    border: 0px;
-    background: transparent;
-    font-family: Arial;
-    resize: none;
-    font-size: 14px;
-    color: #000;
-    font-weight: 400;
-    line-height: 150%;
-    margin-top: 8px;
-  }
-`;
-
-const InputTextSub = styled.span`
-  position: absolute;
-  right: 20px;
-  top: 0;
-  padding: 0 10px;
-  background: #fff;
-  border-radius: 4px;
-  font-size: 12px;
-  color: #b1b3b5;
-  transform: translate(14px, -12px);
-  transform-origin: left top;
-  transition:
-    color 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
-    transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms,
-    max-width 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
-  z-index: 1;
-  pointer-events: none;
-  user-select: none;
-  transition: all 0.2s;
-  ${props => (props.focused ? 'color: #52ABF4;' : '')}
-  ${props => (props.error ? 'color: #C8152B;' : '')}
 `;
 
 const TextDisplay = ({ label, value, isSkills = false }) => (

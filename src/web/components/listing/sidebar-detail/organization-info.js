@@ -1,4 +1,4 @@
-import React from 'react';
+import { friendlyOrgUrl } from '@/utils/organization';
 import {
   OrganizationInfoContent,
   OrganizationInformation,
@@ -6,7 +6,6 @@ import {
   OrganizationLogo,
   OrganizationName
 } from './style';
-import Image from 'next/image';
 
 const OrganizationInfo = ({ data = {}, jobConfig }) => {
   const getJobConfigValue = (name, value) =>
@@ -19,23 +18,23 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
 
+  const handleToOrganizationDetail = () => {
+    const url = friendlyOrgUrl(data.name, data.id);
+    window.open(url);
+  };
+
   return (
     <OrganizationInfoWrapper>
       <OrganizationLogo>
-        <Image src={data.logo || defaultLogo} layout="fill" alt="logo" />
+        <img src={data.logo || defaultLogo} alt="logo" />
       </OrganizationLogo>
 
       <OrganizationInfoContent>
         <OrganizationName>
-          <span className="name">{data.name}</span>
-          <span
-            className="link"
-            onClick={() =>
-              window.open(`/doanh-nghiep/${data.tax_code}?org_id=${data.id}`)
-            }
-          >
+          <span className="name">{data.name?.toUpperCase()}</span>
+          <span className="link" onClick={handleToOrganizationDetail}>
             <span>Xem công ty</span>
-            <Image
+            <img
               src="/icons/16/arrow-right-blue.svg"
               width={16}
               height={16}

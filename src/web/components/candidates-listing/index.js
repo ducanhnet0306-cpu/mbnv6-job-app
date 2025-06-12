@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Meta from '../common/seo/meta';
 import SlickStyle from '@/styles/slick';
 import CandidatesFilter from './filter/candidates-filter';
 import { Constant, Resources } from '@/resources';
 import {
+  filterServices,
   getApiResp,
   invoiceServices,
-  jobServices,
-  jobseekerServices,
   recruiterServices,
   userServices
 } from '@/services';
@@ -16,50 +15,36 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import {
-  CandidateTotalViewWrapper,
   CandidatesContent,
   CandidatesContentWrapper,
+  ContentSEO,
   ListingContent,
   ListingMain,
-  OptionsBuyView,
-  OptionsItem
+  ListingTitle,
+  TopWrapper
 } from './style';
 import { getCandidateGA } from '@/utils/ga';
 import { userAction } from '@/context/actions/user-action';
-import { getHash } from '@/utils/common';
-import { CandidateTotalView } from './listing/style';
-import { AccountNavigator } from '../account/style';
-
-const defaultValue = {
-  changed_at: 0,
-  education: 0,
-  experience: 0,
-  gender: 0,
-  is_ready: 0,
-  is_satisfied: 0,
-  job_contract_type: 0,
-  job_types: 0,
-  city_id: 0,
-  district_id: [],
-  offset: 0,
-  sort_types: [801],
-  limit: 20
-};
-
-const sortAll = 800;
+import {
+  convertArrayOneElementToNumber,
+  convertArrayToStringFromObject,
+  scrollToTopSmoothly
+} from '@/utils/common';
+import { Breadcrumb, SplitLine } from '../common';
+import SEO from '../common/seo';
+import ListingPagination from '../listing/pagination';
+import { defaultValueCandidate } from './data';
+import {
+  friendlyCandidateUrl,
+  updateQueryStringCandidate
+} from '@/utils/candidate';
 
 const defaultQuantity = 5;
 
-const getPages = page => {
-  let arr = [];
-  for (let i = 1; i <= page; i++) {
-    arr.push(i);
-  }
-  return arr;
-};
-
 const CandidatesListing = props => {
   const router = useRouter();
+
+  const { query } = router;
   const {
     state: {
       common: { isMobile },
@@ -68,25 +53,54 @@ const CandidatesListing = props => {
     dispatch
   } = useAppContext();
 
-  const { jobFilterConfig, citiesConfig, filterConfig, jobConfig } = props;
+  const {
+    citiesConfig,
+    jobConfig,
+    filterConfig,
+    seo,
+    filterValues,
+    jobSeekerList
+  } = props;
+
+  const { asPath } = router;
+
+  const paramsInit = useMemo(
+    () => ({
+      ...defaultValueCandidate,
+      ...convertArrayOneElementToNumber(filterValues?.candidate_filters),
+      sort: query?.sort
+    }),
+    [filterValues]
+  );
+
+  // query key
+  const [currentId, setCurrentId] = useState(props?.id);
 
   //** Nên setParams trong onSubmit ở những component được truyền setParams để tránh lỗi ngoài ý muốn */
-  const [params, setParams] = useState(defaultValue);
+  const [params, setParams] = useState(paramsInit);
   //---------//
-  const [jobSeekers, setJobSeekers] = useState();
+  const [jobSeekers, setJobSeekers] = useState(
+    jobSeekerList || { items: [], total: 0, similars: [] }
+  );
+  // const [loading, setLoading] = useState(true);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [totalView, setTotalView] = useState(0);
   const [openBuyView, setOpenBuyView] = useState(false);
   const [invoiceId, setInvoiceId] = useState(0);
   const [selectedUserId, setSelectedUserId] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  // displayServices là danh sách service có khuyến mãi.
-  const [displayServices, setDisplayServices] = useState([]);
+  const [currentPage, setCurrentPage] = useState(+query.page || 1);
   const [quantity, setQuantity] = useState(1);
 
-  // Location hash for paging.
-  const hashPath = getHash(router.asPath);
-  const hashPage = Math.max(1, parseInt(hashPath.page || 1));
+  const [seoData, setSeoData] = useState(seo || null);
+  const [currentFilterValues, setCurrentFilterValues] = useState(
+    filterValues || {
+      url: '',
+      query: '',
+      candidate_filters: {},
+      breadcrumbs: [],
+      key_query: ''
+    }
+  );
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -99,33 +113,29 @@ const CandidatesListing = props => {
   }, []);
 
   useEffect(() => {
-    if (location.hash) {
-      const data = queryString.parse(location.hash, { parseNumbers: true });
-      if (data.invoice_id) {
-        setInvoiceId(data.invoice_id);
-        delete data.invoice_id;
-      }
-
-      let p = { ...data, sort_types: [801] };
-
-      if (!data.job_types) {
-        p = { ...p, job_types: 0 };
-      }
-
-      if (!data.district_id) {
-        p = { ...p, district_id: 0 };
-      }
-
-      setSelectedUserId(p?.user_id || null);
-
-      setParams({ ...p });
-
-      const pages = getPages(hashPage);
-      getJobseekersAtPage(pages, p);
-    } else {
-      getJobSeekers(params, true);
+    if (props.id === currentId) {
+      return;
     }
-  }, []);
+
+    setCurrentId(props.id);
+    setJobSeekers(props.jobSeekerList);
+    setSeoData(props.seo);
+    setCurrentFilterValues(props.filterValues);
+    setParams({ ...paramsInit });
+  }, [props.id]);
+
+  useEffect(() => {
+    const page = Math.max(1, +query.page || 1);
+    if (page != currentPage) {
+      setCurrentPage(page);
+    }
+
+    setJobSeekers(jobSeekerList);
+
+    if (props?.isServer) {
+      props?.setCache?.(asPath, props);
+    }
+  }, [router]);
 
   useEffect(() => {
     // Đã đăng nhập và có mã hóa đơn thì cần check thanh toán và set invoice = 0 để k
@@ -143,126 +153,18 @@ const CandidatesListing = props => {
   }, [authorized]);
 
   useEffect(() => {
-    if (!isMobile) {
-      if (jobSeekers && jobSeekers.items.length > 0) {
-        setSelectedUserId(jobSeekers.items[0].user_id);
-      } else {
-        if (jobSeekers?.similars?.length > 0) {
-          setSelectedUserId(jobSeekers.similars[0].user_id);
-        }
-      }
+    if (isMobile) {
+      setSelectedUserId(null);
     }
-  }, [jobSeekers, isMobile]);
+  }, [isMobile]);
 
+  // sort không có trong filter config
   useEffect(() => {
-    if (authorized) {
-      getJobServices();
-    }
-  }, [authorized]);
-
-  const getJobSeekers = async (data, fetchWhenMount = false) => {
-    const resp = await jobseekerServices.getJobSeekers(data);
-    if (resp.success) {
-      setJobSeekers(resp.data);
-    }
-
-    if (fetchWhenMount) {
-      router.replace(
-        {
-          pathname: Resources.pages.candidates,
-          hash: queryString.stringify(data)
-        },
-        null,
-        { shallow: true }
-      );
-    } else {
-      router.push(
-        {
-          pathname: Resources.pages.candidates,
-          hash: queryString.stringify(data)
-        },
-        null,
-        { shallow: true }
-      );
-    }
-  };
-
-  const getJobServices = async () => {
-    const resp = await jobServices.getJobServices();
-    if (resp.success) {
-      // TODO: Filter service có khuyến mãi ở client. Logic đổi phía service
-      // cần điều chỉnh chỗ này.
-      const minService = resp.data[0];
-      if (minService) {
-        setQuantity(minService.quantity_from);
-      }
-      setDisplayServices(resp.data.filter(s => s.discount > 0));
-    }
-  };
-
-  const onViewMore = async () => {
-    const offset = currentPage * Constant.pagination.limit;
-    const newPage = currentPage + 1;
-    setCurrentPage(newPage);
-
-    const data = {
-      ...params,
-      offset: offset,
-      limit: Constant.pagination.limit,
-      page: newPage
-    };
-
-    const resp = await getApiResp(jobseekerServices.getJobSeekers, data);
-    if (resp?.items) {
-      setJobSeekers({
-        total: resp.total,
-        items: [...jobSeekers.items, ...resp.items]
-      });
-
-      router.push(
-        {
-          pathname: Resources.pages.candidates,
-          hash: queryString.stringify(data)
-        },
-        null,
-        { shallow: true }
-      );
-    }
-  };
-
-  const getJobseekersAtPage = async (pages, data) => {
-    const items = [];
-    let total = 0;
-    const similars = [];
-
-    for (const page of pages) {
-      let resp = await jobseekerServices.getJobSeekers({
-        ...data,
-        offset: (page - 1) * Constant.pagination.limit,
-        limit: Constant.pagination.limit
-      });
-
-      if (resp.success) {
-        items.push(...resp.data.items);
-        if (resp.data.similars) {
-          similars.push(...resp.data.similars);
-        }
-        total = resp.data.total;
-      }
-    }
-
-    router.push(
-      {
-        pathname: Resources.pages.candidates,
-        hash: queryString.stringify(data)
-      },
-      null,
-      { shallow: true }
-    );
-
-    const results = { total, items, similars };
-    setJobSeekers(results);
-  };
+    setParams(prevState => ({
+      ...prevState,
+      sort: query?.sort
+    }));
+  }, [query.sort]);
 
   const getTotalView = async () => {
     const resp = await recruiterServices.getAvailableQuantity();
@@ -298,38 +200,37 @@ const CandidatesListing = props => {
       setOpenBuyView(true);
       setQuantity(defaultQuantity);
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      window.location.href = Resources.mbnPages.login(router.asPath);
     }
   };
 
-  const onBuyViewOption = item => {
-    if (authorized) {
-      setOpenBuyView(true);
-      setQuantity(item.quantity_from);
-    } else {
-      router.push(Resources.mbnPages.login(router.asPath));
-    }
-  };
-
-  const filter = data => {
+  const filter = async data => {
     const { user_id, ...params } = data;
     let getParams = { ...params };
+    setParams(getParams);
+    const newObject = convertArrayToStringFromObject(getParams);
 
-    if (
-      params.sort_types?.length >= 2 &&
-      !params.sort_types.includes(sortAll)
-    ) {
-      getParams = { ...params, sort_types: [sortAll] };
-    }
+    delete newObject.sort;
 
-    if (typeof params.sort_types == 'number') {
-      getParams = { ...params, sort_types: [params.sort_types] };
-    }
+    const filterValuesResp = await getApiResp(
+      filterServices.getFilterCandidatesValues,
+      { ...newObject }
+    );
 
-    setParams({ ...getParams, offset: 0 });
-    getJobSeekers({ ...getParams, offset: 0, page: 1 });
-    setCurrentPage(1);
     setSelectedUserId(null);
+
+    if (filterValuesResp) {
+      setCurrentPage(1);
+      const newUrl = getUrlWithFilters(filterValuesResp, params.sort);
+      const { filterValues, ...otherProps } = props;
+      props?.onFilterChanged?.({ ...otherProps }, { ...filterValuesResp });
+      setCurrentFilterValues({ ...filterValuesResp });
+
+      router.push(newUrl, undefined, {
+        shallow: false,
+        scroll: true
+      });
+    }
   };
 
   const onToggleOpenDetail = item => {
@@ -341,9 +242,18 @@ const CandidatesListing = props => {
     }
 
     const userId = item?.user_id;
+    // link page detail
+    if (isMobile && userId) {
+      const pathname = friendlyCandidateUrl(item.full_name, item.user_id);
+
+      router.push({ pathname }, null, { shallow: true });
+
+      return;
+    }
+
     setSelectedUserId(userId);
 
-    if (!userId) {
+    if (!userId || userId !== selectedUserId) {
       const data = queryString.parse(location.hash, { parseNumbers: true });
       if (data.user_id) {
         delete data.user_id;
@@ -356,60 +266,92 @@ const CandidatesListing = props => {
     }
   };
 
-  const onBack = () => {
-    // mobile về home employer.
-    router.push(Resources.pages.employer);
+  const onPageChange = async page => {
+    if (page > 0 && page !== currentPage) {
+      const newUrl = getUrlWithPageChange(
+        currentFilterValues,
+        page,
+        params?.sort
+      );
+      setSelectedUserId(null);
+      router.push(newUrl, undefined, { scroll: false });
+      scrollToTopSmoothly(500);
+    }
+  };
+
+  const getUrlWithFilters = (filterValuesData, sortTypes = '') => {
+    let url = `${filterValuesData.url}`;
+    const sortValue = sortTypes ? `sort=${sortTypes}` : '';
+
+    if (filterValuesData?.sub_url) {
+      const reNewQuery = updateQueryStringCandidate(filterValuesData.sub_url);
+      return `${url}${reNewQuery}` + `${sortTypes ? `&${sortValue}` : ''}`;
+    } else {
+      return url + `${sortTypes ? `?${sortValue}` : ''}`;
+    }
+  };
+
+  const getUrlWithPageChange = (filterValuesData, page, sortTypes = '') => {
+    const sortValue = sortTypes ? `sort=${sortTypes}` : '';
+    let url = `${filterValuesData.url}`;
+
+    if (filterValuesData?.sub_url) {
+      const reNewQuery = updateQueryStringCandidate(filterValuesData.sub_url);
+      return (
+        `${url}${reNewQuery}` +
+        `${sortTypes ? `&${sortValue}` : ''}` +
+        `&page=${page}`
+      );
+    } else {
+      return (
+        url + `${sortTypes ? `?${sortValue}&page=${page}` : `?page=${page}`}`
+      );
+    }
+  };
+
+  const linkToPageDetail = item => {
+    window.open(friendlyCandidateUrl(item.full_name, item.user_id));
   };
 
   return (
     <>
-      <Meta title="Hồ sơ ứng viên" />
+      <Meta
+        {...seoData}
+        onlyTitle={true}
+        title={seoData?.titleCustom}
+        description={seoData?.descriptionCustom}
+      />
 
       <SlickStyle />
 
-      <AccountNavigator
-        title="Tìm kiếm ứng viên"
-        btnLeft={true}
-        btnRight={() => {}}
-        onPrev={onBack}
-      />
-
       <CandidatesContentWrapper>
-        <CandidatesContent>
+        <TopWrapper>
+          <ContentSEO>
+            <Breadcrumb
+              data={currentFilterValues.breadcrumbs}
+              layoutStyle={Constant.layout.style.common}
+            />
+            <ListingTitle>
+              <h1>{seoData?.title || ''}</h1>
+            </ListingTitle>
+          </ContentSEO>
+
           <CandidatesFilter
-            jobFilterConfig={jobFilterConfig}
-            jobConfig={jobConfig}
+            jobFilterConfig={jobConfig}
             setParams={filter}
             params={params}
             citiesConfig={citiesConfig}
             filterConfig={filterConfig}
-            sortAll={sortAll}
           />
+        </TopWrapper>
 
-          <CandidateTotalViewWrapper>
-            <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
-            <OptionsBuyView>
-              {displayServices.map(item => (
-                <OptionsItem
-                  key={item.id}
-                  onClick={() => onBuyViewOption(item)}
-                >
-                  <span className="content-view">{`+${item.quantity_from} lượt xem`}</span>
-                  <span className="badge-discount">{`-${item.discount}%`}</span>
-                </OptionsItem>
-              ))}
-            </OptionsBuyView>
-          </CandidateTotalViewWrapper>
-
+        <CandidatesContent>
           <ListingContent>
             <ListingMain>
               <CandidateListing
                 items={jobSeekers?.items}
-                total={jobSeekers?.total}
                 citiesConfig={citiesConfig}
-                jobFilterConfig={jobFilterConfig}
-                jobConfig={jobConfig}
-                onViewMore={onViewMore}
+                jobFilterConfig={jobConfig}
                 authorized={authorized}
                 onBuyView={onBuyView}
                 totalView={totalView}
@@ -424,11 +366,24 @@ const CandidatesListing = props => {
                 quantity={quantity}
                 setQuantity={setQuantity}
                 params={params}
+                linkToPageDetail={linkToPageDetail}
               />
             </ListingMain>
           </ListingContent>
+          {jobSeekers?.items?.length > 0 && (
+            <ListingPagination
+              totalPage={Math.ceil(
+                jobSeekers?.total / Constant.pagination.limit
+              )}
+              activePage={currentPage}
+              onPageChange={onPageChange}
+              wrapperClassName="pagination-wrapper"
+            />
+          )}
         </CandidatesContent>
       </CandidatesContentWrapper>
+      <SplitLine heightMobile={16} heightDesktop={24} />
+      <SEO data={seoData} />
     </>
   );
 };

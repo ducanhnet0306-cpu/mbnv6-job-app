@@ -1,7 +1,6 @@
 import PromoComponent from '@/components/promo';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
-import React from 'react';
 
 const Promo = () => {
   return <PromoComponent />;
@@ -26,7 +25,7 @@ Promo.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
+      mobile: false,
       showSearch: false
     },
     footer: true,

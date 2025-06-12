@@ -1,6 +1,6 @@
 import Popup, { PopupType } from '@/components/common/popup';
 import { jobseekerServices, recruiterServices } from '@/services';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { ButtonWrapper, CallButton, CandidateContent, Loading } from './style';
 import { useAppContext } from '@/context';

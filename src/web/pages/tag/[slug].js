@@ -13,6 +13,7 @@ import {
   convertFilterValues,
   convertObjectToParam
 } from '@/utils/common';
+import { redirect } from 'next/dist/server/api-utils';
 
 const getSeoParam = p => {
   let s = '';
@@ -42,8 +43,11 @@ Tags.config = {
   mobile: {
     header: {
       main: true,
-      mobile: true,
-      showSearch: true
+      mobile: false,
+      showSearch: true,
+      showLogo: false,
+      showBack: true,
+      showHamburgerMenu: true
     },
     footer: true,
     onTop: false
@@ -51,16 +55,17 @@ Tags.config = {
   isBgr: true
 };
 
-Tags.getInitialProps = async ({ query }) => {
+Tags.getInitialProps = async ({ res, query }) => {
   // Get common configs.
   const commonConfig = await getCommonConfig();
   const menuConfig = commonConfig.config;
 
   // Load specific configs for listing page (classified, quicklink, seo, ...).
   let filterValues = {};
-  const { slug, ...queryParams } = query;
+  const { slug, page, ...queryParams } = query;
+  const path = `/tag/${slug}`;
   const getFilterValuesResp = await filterServices.getFilterValues({
-    path: `/tag/${slug}`,
+    path,
     ...queryParams
   });
   if (getFilterValuesResp.success) {
@@ -69,6 +74,19 @@ Tags.getInitialProps = async ({ query }) => {
 
   if (!filterValues.filters) {
     return { menuConfig, footer: commonConfig.footer, notfound: true };
+  }
+
+  // Check redirect.
+  if (filterValues.redirect > 0 && filterValues.url) {
+    if (path !== filterValues.url) {
+      if (res) {
+        redirect(res, filterValues.redirect, filterValues.url);
+        res.end();
+      } else {
+        window.location.href = filterValues.url;
+        return;
+      }
+    }
   }
 
   let listingConfig = {};
@@ -80,16 +98,21 @@ Tags.getInitialProps = async ({ query }) => {
     const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
       ...objFilter
     });
+
+    const pageNo = Math.max(1, parseInt(query.page || 1));
+    const offset = Constant.pagination.limit * (pageNo - 1);
     const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
       ...convertObjectToParam(objFilter),
-      offset: 0,
+      offset,
       sort: 0,
+      job_sort: query?.job_sort || Constant.sort_type_latest,
       limit: Constant.pagination.limit
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
       offset: 0,
-      limit: 3
+      limit: 3,
+      job_sort: query?.job_sort || Constant.sort_type_latest
     });
 
     const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));

@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import {
+  BoxError,
   ClassifiedBadges,
   ClassifiedPerformance,
   ClassifiedStatus,
@@ -10,7 +11,6 @@ import {
 } from '../style';
 import { useEffect, useState } from 'react';
 import { Constant, Resources } from '@/resources';
-import Image from 'next/image';
 import { getClassifiedServiceIds } from '@/utils/common';
 import { useAppContext } from '@/context';
 
@@ -63,6 +63,8 @@ const ClassifiedFromMBNWrapper = styled.div`
     text-decoration: underline;
     text-underline-offset: 3px;
     color: var(--default);
+    z-index: 5;
+    width: fit-content;
   }
 `;
 
@@ -119,7 +121,9 @@ export const ManageListingListMobileItem = ({
   //Kiểm tra xác thực Doanh nghiệp của user
   const isVerifiedBusiness =
     self?.[Constant.status_business.field] ==
-    Constant.status_business.status_value.approved;
+      Constant.status_business.status_value.approved ||
+    self?.[Constant.status_business.field] ==
+      Constant.status_business.status_value.is_business;
 
   return (
     <ManageListingListMobileItemWrapper key={item.id}>
@@ -127,18 +131,22 @@ export const ManageListingListMobileItem = ({
       <ClassifiedStatus item={item} />
 
       <InfoClassified item={item} />
-      <ClassifiedPerformance
-        data={data}
-        item={item}
-        totalApplied={item.total_applies}
-      />
+      {item.error_message && item.error_message?.includes('<li>') ? (
+        <BoxError item={item} message={item.error_message} />
+      ) : (
+        <ClassifiedPerformance
+          data={data}
+          item={item}
+          totalApplied={item.total_applies}
+        />
+      )}
 
       <ButtonsAction isBetween={item.source_id === Constant.sourceId.mbn}>
         {item.source_id === Constant.sourceId.mbn ? (
           <ClassifiedFromMBNWrapper>
             <span>
               Tin từ{' '}
-              <Image
+              <img
                 src="/images/logo-mbn.png"
                 width={80}
                 height={12}

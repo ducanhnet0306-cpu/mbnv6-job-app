@@ -1,9 +1,9 @@
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { NumericFormat } from 'react-number-format';
-import { css, keyframes, styled } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 export const InputWrapper = styled.div`
   display: flex;
@@ -11,7 +11,7 @@ export const InputWrapper = styled.div`
   gap: 4px;
   width: ${props => (props.width ? `${props.width}` : '')};
   ${device.down.lg`
-width: 100%;
+    width: 100%;
 
   `}
 `;
@@ -155,6 +155,11 @@ export const Input = styled.input`
   ${device.down.lg`
     font-size: 14px;
   `}
+  ${props =>
+    props?.capitalize &&
+    css`
+      text-transform: capitalize;
+    `}
 `;
 
 export const ErrorSpan = styled.span`
@@ -254,6 +259,7 @@ export const InputTextSub = styled.span`
   transition: all 0.2s;
   ${props => (props.focused ? 'color: #52ABF4;' : '')}
   ${props => (props.error ? 'color: #C8152B;' : '')}
+  ${props => props?.hiddenLength && `display: none;`}
 `;
 
 export const SpecialLabel = styled.div`
@@ -531,6 +537,27 @@ const ProgressBarWrapperApply = styled.div`
   background-color: var(--state-base);
 `;
 
+export const WrapperCloseButton = styled.div`
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  align-items: center;
+  z-index: 1;
+  padding: 0 8px;
+  cursor: text;
+  .button-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+`;
+
 export const UploadImage = forwardRef((props, ref) => {
   {
     const { onDrop, maxFiles, maxSize, sizeMin, title, hidden } = props;
@@ -647,10 +674,6 @@ export const ImageUploadedApply = ({
               {data.url && (
                 <div className="image-content">
                   <img src={data.url} alt="" className="image-ondrag" />
-                  <ContentUpload
-                    onClick={e => editImage(data, e)}
-                    title="Tải lên ảnh khác"
-                  />
                 </div>
               )}
             </>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Breadcrumb, MobileHeader } from '../common';
+import { Breadcrumb, SplitLine } from '../common';
 import {
   CandidateContent,
   CandidateDetailContainer,
@@ -17,6 +17,9 @@ import { PaidInvoiceSuccessModal } from '../view-candidate-payment/paid-invoice-
 import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
 import { getCandidateGA } from '@/utils/ga';
+import { AccountNavigator } from '../account/style';
+import ResumeForm from '../common/resume-form';
+import { friendlyCandidateUrl } from '@/utils/candidate';
 
 const CandidateDetail = ({
   citiesConfig,
@@ -119,64 +122,79 @@ const CandidateDetail = ({
   };
 
   return (
-    <CandidateDetailContainer>
-      {!isMobile && (
-        <Breadcrumb
-          data={[
-            { url: '/', name: 'Trang chủ' },
-            { url: '/candidates', name: 'Hồ sơ ứng viên' },
-            { url: `/candidates/${router.query.id}`, name: detail.full_name }
-          ]}
-          layoutStyle={Constant.layout.style.common}
-        />
-      )}
+    <>
+      <AccountNavigator
+        title="Chi tiết hồ sơ"
+        btnLeft={true}
+        btnRight={() => <></>}
+        onPrev={onBack}
+      />
 
-      <CandidateDetailWrapper>
-        <MobileHeader title="Hồ sơ ứng viên" onBack={onBack} />
+      <CandidateDetailContainer>
+        <CandidateDetailWrapper>
+          <Breadcrumb
+            data={[
+              { url: '/', name: 'Trang chủ' },
+              { url: Resources.pages.candidates, name: 'Ứng viên' },
+              {
+                url: `${friendlyCandidateUrl(
+                  detail.full_name,
+                  detail.user_id
+                )}`,
+                name: 'Chi tiết hồ sơ'
+              }
+            ]}
+            layoutStyle={Constant.layout.style.common}
+          />
 
-        <CandidateContent>
-          <LeftColumn
-            detail={detail}
-            citiesConfig={citiesConfig}
-            onUnlockCandidate={onUnlockCandidate}
+          <CandidateContent>
+            <LeftColumn
+              detail={detail}
+              citiesConfig={citiesConfig}
+              onUnlockCandidate={onUnlockCandidate}
+              totalView={availableQuantity}
+              isMobile={isMobile}
+            />
+
+            <RightColumn
+              detail={detail}
+              citiesConfig={citiesConfig}
+              jobConfig={jobConfig}
+            />
+          </CandidateContent>
+          {isMobile && <ResumeForm />}
+
+          <SplitLine heightMobile={16} heightDesktop={24} />
+        </CandidateDetailWrapper>
+
+        {openBuyView && (
+          <BuyViewModal
+            onClose={() => setOpenBuyView(false)}
+            backButtonTitle="Quay lại hồ sơ"
             totalView={availableQuantity}
+            successCallback={getAvailableQuantity}
+            quantity={quantity}
+            setQuantity={setQuantity}
           />
+        )}
 
-          <RightColumn
-            detail={detail}
-            citiesConfig={citiesConfig}
-            jobConfig={jobConfig}
+        {openConfirmView && (
+          <ConfirmViewModal
+            quantity={availableQuantity}
+            onConfirm={unlockCandidate}
+            onClose={() => setOpenConfirmView(false)}
+            openConfirmView={openConfirmView}
           />
-        </CandidateContent>
-      </CandidateDetailWrapper>
+        )}
 
-      {openBuyView && (
-        <BuyViewModal
-          onClose={() => setOpenBuyView(false)}
-          backButtonTitle="Quay lại hồ sơ"
-          totalView={availableQuantity}
-          successCallback={getAvailableQuantity}
-          quantity={quantity}
-          setQuantity={setQuantity}
-        />
-      )}
-
-      {openConfirmView && (
-        <ConfirmViewModal
-          quantity={availableQuantity}
-          onConfirm={unlockCandidate}
-          onClose={() => setOpenConfirmView(false)}
-          openConfirmView={openConfirmView}
-        />
-      )}
-
-      {openPaidInvoiceSuccess && (
-        <PaidInvoiceSuccessModal
-          onClose={() => setOpenPaidInvoiceSuccess(false)}
-          isMobile={isMobile}
-        />
-      )}
-    </CandidateDetailContainer>
+        {openPaidInvoiceSuccess && (
+          <PaidInvoiceSuccessModal
+            onClose={() => setOpenPaidInvoiceSuccess(false)}
+            isMobile={isMobile}
+          />
+        )}
+      </CandidateDetailContainer>
+    </>
   );
 };
 

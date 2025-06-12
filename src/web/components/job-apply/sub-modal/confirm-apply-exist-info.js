@@ -111,20 +111,6 @@ const Status = styled.div`
   }
 `;
 
-const EditBadge = styled.span`
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background-color: #bf1d28;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-
 const WrapperBottom = styled.div`
   display: flex;
   flex-direction: row;
@@ -132,6 +118,7 @@ const WrapperBottom = styled.div`
   justify-content: space-between;
   .edit-info {
     text-decoration: underline;
+    text-underline-offset: 2px;
     cursor: pointer;
     color: #084ab9;
     font-size: 12px;

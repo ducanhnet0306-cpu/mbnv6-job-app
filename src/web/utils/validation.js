@@ -25,6 +25,8 @@ export const validationsPostings = (item, value) => {
         validation.validate = v =>
           v > 0 || `Vui lòng chọn ${item.message || item.label}`;
       }
+    } else if (item.input_type === Constant.input_type.email) {
+      validation.required = `Nhập email ${item?.message}`;
     } else {
       validation.required = `Vui lòng ${
         item.input_type == Constant.posting.list ||
@@ -86,7 +88,8 @@ export const commonValidations = item => {
         ? 'chọn'
         : item.input_type == Constant.posting.phone ||
           item.input_type == Constant.input_type.text ||
-          Constant.input_type.text_validate === item.input_type
+          Constant.input_type.text_validate === item.input_type ||
+          item.input_type == Constant.input_type.email_org
         ? 'nhập'
         : 'thêm'
     } ${item.message || item.label}`;
@@ -138,8 +141,10 @@ export const validationsPhone = () => ({
     /^0\d{9}$/.test(value) || 'Số điện thoại phải đủ 10 số và bắt đầu bằng số 0'
 });
 
-export const validationsEmail = () => ({
-  required: 'Vui lòng nhập email',
+export const validationsEmail = (
+  message = 'Nhập email để nhận thông báo từ nhà tuyển dụng.'
+) => ({
+  required: message,
   validate: value =>
     value.length == 0 ||
     /^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(value) ||
@@ -152,33 +157,9 @@ export const validationsPassword = () => ({
 });
 
 export const validationsFullName = () => ({
-  required: 'Vui lòng nhập họ và tên',
-  validate: value => /^\D*$/.test(value) || 'Chỉ cho phép nhập chữ'
+  required: 'Vui lòng nhập họ tên',
+  maxLength: { value: 150, message: 'Tối đa 150 ký tự' },
+  validate: value =>
+    /^[a-zA-Z\s\u00C0-\u1EF9]+$/.test(value) ||
+    'Không được nhập số hoặc ký tự đặc biệt vào họ tên'
 });
-
-export const validationsPostingsBlock = (item, value) => {
-  if (item.is_min_length && value.length < item.min_length) {
-    return false;
-  }
-
-  if (item.is_max_length && value.length > item.max_length) {
-    return false;
-  }
-
-  if (item.is_max_value && value > item.max_value) {
-    return false;
-  }
-
-  if (item.is_min_value && value < item.min_value) {
-    return false;
-  }
-  return true;
-};
-
-export const validationsBusiness = {
-  required: 'Vui lòng nhập tên doanh nghiệp',
-  maxLength: {
-    value: 100,
-    message: 'Tên doanh nghiệp phải ít hơn 100 ký tự.'
-  }
-};

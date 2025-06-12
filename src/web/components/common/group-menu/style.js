@@ -1,4 +1,6 @@
 import { storage } from '@/browser/storage';
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
@@ -58,6 +60,19 @@ const ContentRight = styled.div`
   display: flex;
 `;
 
+const SaleWrapper = styled.div`
+  background-color: #bf1d28;
+  border-radius: 16px;
+  padding: 0 8px;
+  text-align: center;
+
+  > span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #ffffff;
+  }
+`;
+
 const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -72,11 +87,18 @@ export const MenuItem = ({
   isSidebar
 }) => {
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    },
+    dispatch
+  } = useAppContext();
 
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
     storage.removeCache(Constant.storageKey.posting);
+    storage.removeCache(Constant.storageKey.manage_business);
 
     // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,
@@ -133,6 +155,12 @@ export const MenuItem = ({
         if (isOpenNewTab) {
           window.open(item.url, '_blank');
         } else {
+          if (item.code === 'notify') {
+            dispatch({
+              type: userAction.SET_HAS_NEW_INBOX,
+              payload: { hasNewInbox: false }
+            });
+          }
           router.push(item.url);
         }
       } else {
@@ -142,10 +170,6 @@ export const MenuItem = ({
   };
 
   if (item.is_auth && !authorized) {
-    return null;
-  }
-
-  if (item.auth_type && item.auth_type !== authType) {
     return null;
   }
 
@@ -164,6 +188,12 @@ export const MenuItem = ({
         <ContentRight>
           <img src={suffixIcon} alt="" />
         </ContentRight>
+      )}
+
+      {item.code === 'deposit' && self?.has_deposit_reward && (
+        <SaleWrapper>
+          <span>Tặng 30%</span>
+        </SaleWrapper>
       )}
     </MenuItemContentWrapper>
   );

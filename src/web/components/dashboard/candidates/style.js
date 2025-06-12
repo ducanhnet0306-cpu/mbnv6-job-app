@@ -4,7 +4,6 @@ import { getCandidateStatus, toVnDate } from '@/utils/common';
 import styled from 'styled-components';
 
 export const CandidatesWrapper = styled.div`
-  width: var(--employer-container-width);
   border-radius: 4px;
 
   ${device.down.lg`
@@ -244,18 +243,18 @@ export const FullName = styled.div`
   text-overflow: ellipsis;
 `;
 
-export const BadgeWrapper = styled.div`
+const BadgeWrapper = styled.div`
   display: flex;
   gap: 16px;
   white-space: nowrap;
 `;
 
-export const DateWrapper = styled.div`
+const DateWrapper = styled.div`
   display: flex;
   gap: 16px;
 `;
 
-export const LocationItem = styled.div`
+const LocationItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
@@ -276,7 +275,7 @@ export const LocationItem = styled.div`
   }
 `;
 
-export const DateItem = styled.div`
+const DateItem = styled.div`
   display: flex;
   gap: 4px;
   align-items: center;
@@ -377,12 +376,12 @@ export const JobWrapper = styled.div`
   }
 `;
 
-export const StatusWrapper = styled.div`
+const StatusWrapper = styled.div`
   width: 100%;
   max-width: 132px;
 `;
 
-export const StatusContent = styled.div`
+const StatusContent = styled.div`
   position: relative;
   &.circle {
     padding: 2px 12px 2px 24px;

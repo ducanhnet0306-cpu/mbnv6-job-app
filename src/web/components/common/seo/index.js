@@ -3,7 +3,8 @@ import SEOKeyword from './keyword';
 import { SplitLine } from 'components/common';
 import SEOFAQ from './faq';
 
-const SEO = ({ data }) => {
+const SEO = props => {
+  const { data = {} } = props;
   if (!data) return <></>;
   const hasLink = data.links && data.links.length > 0;
   const hasFooter = data.footer && data.footer.length > 200;
@@ -11,7 +12,7 @@ const SEO = ({ data }) => {
   return (
     <>
       <SEOFAQ data={data} />
-      <SEOContent data={data} />
+      <SEOContent data={data} {...props} />
       {hasLink && (
         <>
           <SplitLine heightMobile={8} heightDesktop={24} />

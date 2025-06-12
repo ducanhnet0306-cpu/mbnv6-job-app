@@ -1,17 +1,9 @@
-import { styled } from 'styled-components';
-import { device, size } from '@/styles/break-points';
+import styled from 'styled-components';
+import { device } from '@/styles/break-points';
 import { Fragment, useEffect, useState } from 'react';
 import { updateLabel } from '../style';
 import { InputSelect } from '@/components/common/form';
-import Link from 'next/link';
-import Image from 'next/image';
-import { EmployerLogo } from '@/components/common/logo';
 import { Logo } from '@/components/layout/type/common/header/header-top/style';
-
-export const ModalWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
 
 //** Modal header */
 const TitleWrapper = styled.div`
@@ -46,15 +38,26 @@ const BackButton = styled.button`
   height: 24px;
 `;
 
+const FakeIcon = styled.div`
+  width: 24px;
+  height: 24px;
+`;
+
 export const ModalHeader = props => {
   const { label, onClose, isAll } = props;
   return (
     <>
       <TitleWrapper>
-        <div>{!isAll && <BackButton onClick={onClose} />}</div>
-        {label ? <div className="label">{label}</div> : <Logo />}
+        {isAll ? <FakeIcon /> : <BackButton onClick={onClose} />}
+        {label ? (
+          <div className="label">{label}</div>
+        ) : (
+          <div>
+            <Logo />
+          </div>
+        )}
 
-        <div>{isAll && <CloseButton onClick={onClose} />}</div>
+        <>{isAll ? <CloseButton onClick={onClose} /> : <FakeIcon />}</>
       </TitleWrapper>
     </>
   );
@@ -125,7 +128,7 @@ export const InputPlaceholder = styled.span`
 `;
 
 /** Modal footer */
-export const FooterWrapper = styled.div`
+const FooterWrapper = styled.div`
   display: flex;
   width: 100%;
   justify-content: space-between;

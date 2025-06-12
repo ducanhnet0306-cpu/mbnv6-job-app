@@ -1,4 +1,5 @@
 export * from './container';
+export * from './containerV2';
 export * from './display';
 export * from './split-line';
 export * from './toast';
@@ -8,6 +9,7 @@ export * from './favorite-icon';
 export * from './tooltip';
 export * from './listing-cover';
 export * from './loader';
-export * from './mobile-header';
 export * from './popup';
 export * from './drawer';
+export * from './partner-business';
+export * from './resume-form';

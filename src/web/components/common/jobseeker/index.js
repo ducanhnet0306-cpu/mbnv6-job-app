@@ -26,6 +26,18 @@ import { userAction } from '@/context/actions/user-action';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import queryString from 'query-string';
+import PerformanceAndAutoApply from './performance-and-auto-apply';
+import dynamic from 'next/dynamic';
+
+const InfoAutoApplyPopup = dynamic(
+  () => import('../auto-apply/info-auto-apply'),
+  {
+    ssr: false
+  }
+);
+const TurnOffPopup = dynamic(() => import('../auto-apply/turn-off-popup'), {
+  ssr: false
+});
 
 const AccountContentMain = styled.div`
   display: flex;
@@ -44,7 +56,7 @@ const AccountContentMain = styled.div`
 const limit = 6;
 
 const Jobseeker = props => {
-  const { categoryConfig, citiesConfig, menuConfig, config } = props;
+  const { citiesConfig = {}, menuConfig = {}, config } = props;
   const {
     state: {
       user: { authorized, self, jobseeker, authType, loadJobseekerError },
@@ -63,6 +75,8 @@ const Jobseeker = props => {
   const [jobConfig, setJobConfig] = useState({});
   const [totalApplied, setTotalApplied] = useState(0);
   const [returnUrl, setReturnUrl] = useState('');
+  const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
+  const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -81,7 +95,7 @@ const Jobseeker = props => {
 
   useEffect(() => {
     if (loadJobseekerError) {
-      router.replace(Resources.pages.createJobseeker);
+      router.replace(`${Resources.pages.createJobseeker}?is_reader=true`);
     }
   }, [loadJobseekerError]);
 
@@ -90,6 +104,14 @@ const Jobseeker = props => {
       getJobConfig();
     }
   }, [authorized]);
+
+  // Cờ này để tắt popup giới thiệu ứng tuyển tự động
+  // Chỉ hiện 1 lần trong phiên đăng nhập của user
+  useEffect(() => {
+    return () => {
+      sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, true);
+    };
+  }, []);
 
   useEffect(() => {
     if (self) {
@@ -186,7 +208,7 @@ const Jobseeker = props => {
   };
 
   const onPress = () => {
-    if (history.length === 1) {
+    if (history.length >= 1) {
       router.push('/');
     } else {
       router.back();
@@ -195,7 +217,7 @@ const Jobseeker = props => {
 
   return (
     <>
-      <AccountWrapper bgMobileWhite={true}>
+      <AccountWrapper bgMobileWhite={false}>
         <AccountContainer paddingMobileZero={true}>
           <AccountContentWrapper>
             <AccountInfoSidebar
@@ -272,18 +294,33 @@ const Jobseeker = props => {
                 )}
               </PageContainer>
 
-              {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
-              <Applied
-                categoryConfig={categoryConfig}
-                setTotalApplied={setTotalApplied}
+              <PerformanceAndAutoApply
+                jobseeker={jobseeker}
+                totalApplied={totalApplied}
+                onView={() => setOpenView(true)}
+                onOpenMail={() => setIsOpenEmailPopup(true)}
+                onViewOffPopup={() => setIsOpenTurnOffPopup(true)}
               />
 
-              {similar?.items && (
-                <SimilarJob
-                  items={similar?.items}
-                  categoryConfig={categoryConfig}
+              {isOpenEmailPopup && !jobseeker?.apply_auto && (
+                <InfoAutoApplyPopup
+                  onClose={() => setIsOpenEmailPopup(false)}
+                  jobseeker={jobseeker}
+                  sourceCode="vln-cv-detail"
                 />
               )}
+              {isOpenTurnOffPopup && (
+                <TurnOffPopup
+                  onClose={() => setIsOpenTurnOffPopup(false)}
+                  jobseeker={jobseeker}
+                  sourceCode="vln-cv-detail"
+                />
+              )}
+
+              {/* Tin đăng đã ứng tuyển + Việc làm phù hợp. */}
+              <Applied setTotalApplied={setTotalApplied} />
+
+              {similar?.items && <SimilarJob items={similar?.items} />}
             </AccountContentMain>
           </AccountContentWrapper>
         </AccountContainer>

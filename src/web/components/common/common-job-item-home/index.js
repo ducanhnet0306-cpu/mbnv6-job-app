@@ -2,30 +2,31 @@ import Link from 'next/link';
 import {
   Content,
   CoverWrapper,
-  DesktopWrapper,
   ExtraItem,
-  FavoriteIconWrapper,
+  ExtraWrapper,
   JobCardHomeWrapper,
-  JobHomeOverview,
+  JobCardInfo,
+  JobCardInfoWrapper,
+  JobHomeCompanyName,
   JobHomeTitle,
   JobItemExtra,
   Location,
-  RecruiterName,
   Salary,
   TitleUrgent
 } from './style';
-import { FavoriteClassifiedIcon } from '../favorite-icon';
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import { useEffect } from 'react';
+import { PartnerBadgeWrapper } from '../partner-business';
 
 const CommonJobItemHome = ({
-  item,
+  item = {},
   onTrackingGA,
   post_listing,
   trackingIds
 }) => {
   const isUrgent = isPostingUrgent(item);
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   const { ref, inView } = useInView({
     threshold: 0,
@@ -39,68 +40,79 @@ const CommonJobItemHome = ({
     }
   }, [inView]);
 
-  const RenderExtend = ({ item, className }) => (
+  const RenderExtend = ({ item, className, isUrgent }) => (
     <JobItemExtra className={className}>
       <Location>
-        <img src="/icons/location.svg" width={16} height={16} alt="location" />
+        <img
+          src="/icons/16/location-black.svg"
+          width={16}
+          height={16}
+          alt="location"
+        />
         <span>{item.location}</span>
       </Location>
 
-      <ExtraItem>
-        <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
-        <span>{item.publish_display}</span>
-      </ExtraItem>
+      <ExtraWrapper>
+        <ExtraItem>
+          <img
+            src="/icons/16/clock-black.svg"
+            width={16}
+            height={16}
+            alt="clock"
+          />
+          <span>{item.publish_display}</span>
+        </ExtraItem>
 
-      <FavoriteIconWrapper>
+        {isUrgent && (
+          <TitleUrgent>
+            <span>Tuyển gấp</span>
+
+            <img src="/icons/urgent-job-v2.svg" width={14} height={16} alt="" />
+          </TitleUrgent>
+        )}
+      </ExtraWrapper>
+
+      {/* <FavoriteIconWrapper>
         <FavoriteClassifiedIcon id={item.id} />
-      </FavoriteIconWrapper>
+      </FavoriteIconWrapper> */}
     </JobItemExtra>
   );
 
+  const className = `job-item ${item.pcOnly ? 'up-lg-only' : ''}`;
+
   return (
     <JobCardHomeWrapper
-      className="job-item"
+      className={className}
       onClick={() => onTrackingGA(item, post_listing)}
       isUrgent={isUrgent}
       ref={ref}
     >
-      <DesktopWrapper>
-        {isUrgent && (
-          <TitleUrgent>
-            <img src="/icons/urgent.svg" alt="" />
-          </TitleUrgent>
-        )}
+      <JobCardInfoWrapper>
         <CoverWrapper isUrgent={isUrgent}>
-          {item.company_name ? (
-            <>
-              {item.company_image && (
-                <img src={item.company_image} width={32} height={32} alt="" />
-              )}
-
-              <span>{item.company_name}</span>
-            </>
-          ) : (
-            <span className="personal-jobseeker">Nhà tuyển dụng cá nhân</span>
-          )}
+          <img src={item.company_image || defaultLogo} alt="" />
         </CoverWrapper>
-        <Content>
-          <JobHomeOverview>
-            <JobHomeTitle isUrgent={isUrgent}>
-              <Link href={item.url}>{item.title}</Link>
-            </JobHomeTitle>
-            {/* <RecruiterName>
-                {item.recruiter_verified && (
-                  <img src="/icons/check-blue.svg" width={16} height={16} alt="" />
-                )}
-                <span>{item.recruiter_name}</span>
-              </RecruiterName> */}
-            <Salary isUrgent={isUrgent}>
-              {item.price_display ? item.price_display : 'Thỏa thuận'}
-            </Salary>
-          </JobHomeOverview>
-          <RenderExtend item={item} />
-        </Content>
-      </DesktopWrapper>
+
+        <JobCardInfo>
+          <JobHomeTitle isUrgent={isUrgent}>
+            <Link href={item.url}>{item.title}</Link>
+          </JobHomeTitle>
+
+          <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
+            {item.company_name && (
+              <JobHomeCompanyName>
+                {item.company_name?.toUpperCase()}
+              </JobHomeCompanyName>
+            )}
+          </PartnerBadgeWrapper>
+        </JobCardInfo>
+      </JobCardInfoWrapper>
+
+      <Content>
+        <Salary>
+          {item.price_display ? item.price_display : 'Thỏa thuận'}
+        </Salary>
+        <RenderExtend item={item} isUrgent={isUrgent} />
+      </Content>
     </JobCardHomeWrapper>
   );
 };

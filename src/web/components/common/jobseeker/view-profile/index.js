@@ -22,13 +22,7 @@ import { Fragment } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 
-const ViewProfile = ({
-  jobseeker,
-  onClose,
-  jobConfig,
-  citiesConfig,
-  onEditProfile
-}) => {
+const ViewProfile = ({ jobseeker, jobConfig, citiesConfig }) => {
   const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
   const avatar = jobseeker.avatar || Resources.images.defaultAvatar;
 
@@ -315,10 +309,8 @@ export const ViewProfileModal = ({
       body={
         <ViewProfile
           jobseeker={jobseeker}
-          onClose={onClose}
           jobConfig={jobConfig}
           citiesConfig={citiesConfig}
-          onEditProfile={onEditProfile}
         />
       }
       footer={renderFooter()}

@@ -23,6 +23,7 @@ export const userAction = {
   DELETE_FAVORITE_CANDIDATE: ActionType.Success(
     PREFIX + 'DELETE_FAVORITE_CANDIDATE'
   ),
+  SET_LOADING_JOBSEEKER: ActionType.Success(PREFIX + 'SET_LOADING_JOBSEEKER'),
   SET_JOBSEEKER: ActionType.Success(PREFIX + 'LOAD_JOBSEEKER'),
   GET_JOBSEEKER_ERROR: ActionType.Success(PREFIX + 'GET_JOBSEEKER_ERROR'),
   SET_UNREAD: ActionType.Success(PREFIX + 'SET_UNREAD'),
@@ -30,5 +31,9 @@ export const userAction = {
   SET_ACCOUNT: ActionType.Success(PREFIX + 'SET_ACCOUNT'),
   SET_UNREAD_INBOX: ActionType.Success(PREFIX + 'SET_UNREAD_INBOX'),
   SET_LOYALTY: ActionType.Success(PREFIX + 'SET_LOYALTY'),
-  SET_LOGIN_INFO: ActionType.Success(PREFIX + 'SET_LOGIN_INFO')
+  SET_LOGIN_INFO: ActionType.Success(PREFIX + 'SET_LOGIN_INFO'),
+  SET_LOADING_AUTHORIZED: ActionType.Success(PREFIX + 'SET_LOADING_AUTHORIZED'),
+  SET_LOADED_AUTHORIZED: ActionType.Success(PREFIX + 'SET_LOADED_AUTHORIZED'),
+  SET_HAS_NEW_INBOX: ActionType.Success(PREFIX + 'SET_HAS_NEW_INBOX'),
+  SET_INBOXES: ActionType.Success(PREFIX + 'SET_INBOXES')
 };

@@ -3,6 +3,7 @@ import { SpecialWrapper } from './style';
 import { ShrinkSpecialJobItem, SpecialJobItemPC } from './pc-item';
 import { SpecialJobItemMobile } from './mobile-item';
 import { ImpressionTrackingWrapper } from '../post/style';
+import SortListing from '../sort';
 
 const SpecialJob = ({
   specials,
@@ -13,7 +14,12 @@ const SpecialJob = ({
   activeItem,
   categoryConfig,
   isSpecial,
-  trackingIds
+  trackingIds,
+  isListingSpecial,
+  sortValue,
+  setSortValue,
+  getListingBySort,
+  isClassifieds
 }) => {
   const {
     state: {
@@ -25,8 +31,16 @@ const SpecialJob = ({
     <>
       {specials?.length > 0 && (
         <>
-          <SpecialWrapper>
+          <SpecialWrapper isClassifieds={isClassifieds}>
             <>
+              {isListingSpecial && (
+                <SortListing
+                  sortList={jobConfig?.job_sort || []}
+                  sortValue={sortValue}
+                  setSortValue={setSortValue}
+                  getListingBySort={getListingBySort}
+                />
+              )}
               {specials.map(item => (
                 <ImpressionTrackingWrapper
                   key={item.id}
@@ -46,7 +60,6 @@ const SpecialJob = ({
                       onTrackingGA={onTrackingGA}
                       onClick={onClick}
                       isActive={item.id === activeItem?.id && isSpecial}
-                      categoryConfig={categoryConfig}
                     />
                   ) : (
                     <SpecialJobItemPC

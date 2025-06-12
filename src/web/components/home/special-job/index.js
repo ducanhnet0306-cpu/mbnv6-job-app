@@ -1,17 +1,16 @@
 import {
+  IconSpecialJob,
   SpecialJobContentWrapper,
   SpecialJobItem,
   SpecialJobList,
   SpecialJobTitle,
-  SpecialJobTitleWrapper,
-  SpecialJobWrapper
+  SpecialJobTitleWrapper
 } from './style';
-
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
-import { Container, SplitLine } from '@/components/common';
+import { ContainerV2, SplitLine } from '@/components/common';
 import { useAppContext } from '@/context';
 import PaginationDot from '@/components/common/pagination-dot';
 
@@ -19,11 +18,11 @@ const limitMobile = 3;
 const limitPC = 6;
 
 const SpecialJob = ({
-  data,
+  items = [],
+  total = 0,
   title,
-  categoryConfig,
-  jobConfig,
-  trackingIds
+  categoryConfig = {},
+  trackingIds = []
 }) => {
   const {
     state: {
@@ -31,24 +30,26 @@ const SpecialJob = ({
     }
   } = useAppContext();
 
+  /** page: dùng để tạo id cho tin nổi bật. Không dùng trực tiếp item.id vì có thể xảy ra trùng key do cơ chế
+   * xoay vòng của tin nổi bật gây ra trùng id.
+   */
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [specialJobs, setSpecialJobs] = useState(
-    data || { items: [], total: 0 }
-  );
-  const [specialJobItems, setSpecialJobItems] = useState([]);
-
-  const { items, total } = specialJobs;
-
-  useEffect(() => {
-    if (isMobile) {
-      setSpecialJobItems(items.slice(0, limitMobile));
-    } else {
-      setSpecialJobItems(items.slice(0, limitPC));
+  const [specialJobItems, setSpecialJobItems] = useState(() => {
+    if (items?.length > 0) {
+      return items.map((item, index) => ({
+        ...item,
+        pcOnly: index >= limitMobile
+      }));
     }
-  }, [isMobile]);
 
-  const onViewMore = async (offset, limit) => {
+    return [];
+  });
+
+  const onPageChange = async (offset, limit) => {
     setLoading(true);
+
+    setPage(offset / limit + 1);
 
     const resp = await classifiedServices.getSpecials({
       offset,
@@ -69,33 +70,30 @@ const SpecialJob = ({
     dataLayer.push({ ...data, post_listing });
   };
 
+  const getKey = item => `${page}_${item.id}`;
+
   return (
     <>
       {specialJobItems.length > 0 && (
         <>
-          <SplitLine heightMobile={16} heightDesktop={32} />
-          <SpecialJobWrapper>
-            <Container>
-              <SpecialJobContentWrapper>
-                <SpecialJobTitleWrapper>
-                  <SpecialJobTitle>
-                    <h2 className="title">{title}</h2>
-                    <img
-                      src="/icons/special-job.svg"
-                      width={24}
-                      height={24}
-                      alt=""
-                    />
-                  </SpecialJobTitle>
-                </SpecialJobTitleWrapper>
+          <SplitLine heightMobile={16} heightDesktop={24} />
+          <ContainerV2>
+            <SpecialJobContentWrapper>
+              <SpecialJobTitleWrapper>
+                <SpecialJobTitle>
+                  <IconSpecialJob src="/icons/special-job.svg" alt="" />
 
+                  <h2 className="title">{title}</h2>
+                </SpecialJobTitle>
+              </SpecialJobTitleWrapper>
+
+              <div style={{ backgroundColor: '#ffffff', borderRadius: '12px' }}>
                 <SpecialJobList>
                   {specialJobItems.map(item => (
                     <SpecialJobItem
-                      key={item.id}
+                      key={getKey(item)}
                       item={item}
                       onTrackingGA={onTrackingGA}
-                      jobConfig={jobConfig}
                       trackingIds={trackingIds}
                     />
                   ))}
@@ -104,12 +102,12 @@ const SpecialJob = ({
                 <PaginationDot
                   total={total}
                   limit={isMobile ? limitMobile : limitPC}
-                  onViewMore={onViewMore}
+                  onPageChange={onPageChange}
                   loading={loading}
                 />
-              </SpecialJobContentWrapper>
-            </Container>
-          </SpecialJobWrapper>
+              </div>
+            </SpecialJobContentWrapper>
+          </ContainerV2>
         </>
       )}
     </>

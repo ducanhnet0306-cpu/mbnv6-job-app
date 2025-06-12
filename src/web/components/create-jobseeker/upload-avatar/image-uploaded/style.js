@@ -11,8 +11,7 @@ export const ImageUploadedBlock = styled.div`
   align-items: center;
   position: relative;
   overflow: hidden;
-  margin-bottom: 10px;
-  margin-right: 6px;
+
   z-index: 1;
   background-color: ${props =>
     props.status == Constant.upload.image.status.error
@@ -73,22 +72,6 @@ export const ButtonRemove = styled.div`
     top: 4px;
     border-radius: 50%;
     z-index: 2;
-  }
-`;
-
-export const ButtonMove = styled(ButtonRemove)`
-  left: 6px;
-
-  &::before {
-    content: '';
-    width: 16px;
-    height: 16px;
-    background-size: 24px;
-    background: url('/images/move.png') no-repeat center;
-    position: absolute;
-    right: 7px;
-    top: 7px;
-    opacity: 0.8;
   }
 `;
 

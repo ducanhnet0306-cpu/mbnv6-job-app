@@ -121,6 +121,10 @@ const InputLocationWrapper = styled.div`
   align-items: center;
   cursor: pointer;
   gap: 8px;
+
+  > img {
+    flex: none;
+  }
 `;
 
 const allCityOption = { id: 0, name: 'Toàn quốc' };
@@ -129,7 +133,7 @@ const allDistrictOption = { id: 0, name: 'Tất cả quận/ huyện' };
 const DISTRICT_PREFIX = 'district_';
 const CITY_PREFIX = 'city_';
 
-export const Location = ({ citiesConfig, value, setValue }) => {
+export const Location = ({ citiesConfig = {}, value, setValue }) => {
   const [openLocation, setOpenLocation] = useState(false);
   const [cities, setCities] = useState([]);
   const [districts, setDistricts] = useState();
@@ -211,7 +215,7 @@ export const Location = ({ citiesConfig, value, setValue }) => {
 
   const getInputValue = () => {
     if (!citiesConfig || Object.keys(citiesConfig).length === 0) {
-      return '';
+      return 'Toàn quốc';
     }
 
     if (value.city_id === 0) {

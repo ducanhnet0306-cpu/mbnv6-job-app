@@ -11,14 +11,17 @@ import CommonJobItemHome from '../common/common-job-item-home';
 
 const OFFSET = 4;
 const SimilarPost = ({ items = [], categoryConfig }) => {
-  const [similars, setSimilars] = useState([]);
+  const getTotalPage = () => {
+    const delta = Math.floor(items.length / OFFSET);
+    return items.length % OFFSET === 0 ? delta : delta + 1;
+  };
+
+  const [similars, setSimilars] = useState(items.slice(0, OFFSET));
   const [page, setPage] = useState(1);
-  const [totalPage, setTotalPage] = useState(0);
+  const [totalPage, setTotalPage] = useState(() => getTotalPage());
 
   useEffect(() => {
-    const delta = Math.floor(items.length / OFFSET);
-    const totalPage = items.length % OFFSET === 0 ? delta : delta + 1;
-    setTotalPage(totalPage);
+    setTotalPage(getTotalPage());
     setSimilars(items.slice(0, OFFSET));
     setPage(1);
   }, [items]);

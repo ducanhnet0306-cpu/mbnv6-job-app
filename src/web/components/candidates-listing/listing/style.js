@@ -1,5 +1,6 @@
 import { FavoriteCandidateIcon } from '@/components/common';
 import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateCoverLetter,
@@ -8,34 +9,20 @@ import {
   numberWithDots,
   toVnDate
 } from '@/utils/common';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
-const notExperience = 601;
-
-export const ListingTitleWrapper = styled.div`
-  margin-bottom: 16px;
-  display: flex;
-  justify-content: space-between;
-  flex-flow: row wrap;
-  gap: 6px;
-
+const StyledFontSize = css`
+  font-size: 14px;
+  line-height: 21px;
+  color: #64646d;
+  font-weight: 400;
   ${device.down.lg`
-    padding: 0 8px;
+    font-size: 13px;
+    line-height: 20px;
   `}
-
-  h2 {
-    font-size: 18px;
-    line-height: 27px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    font-weight: 700;
-    color: var(--cement-darkest);
-  }
 `;
 
 export const CandidateListingWrapper = styled.div`
-  padding: 16px 24px;
   background-color: #fff;
   border-radius: 4px;
 
@@ -85,6 +72,13 @@ export const CandidateListWrapper = styled.div`
     gap: 8px;
     width: 100%;
   `}
+
+  width: 100%;
+  ${props =>
+    props?.isOpenDetail &&
+    `
+    flex-basis: 361px;
+ `}
 `;
 
 const TotalView = styled.div`
@@ -130,13 +124,6 @@ const TotalView = styled.div`
   }
 `;
 
-export const TitleCandidate = styled.div`
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 32px;
-  color: #212325;
-`;
-
 export const CandidateList = styled.div`
   display: flex;
   flex-direction: column;
@@ -145,8 +132,8 @@ export const CandidateList = styled.div`
   ${device.down.lg`
     padding: 0;
     flex-direction: column;
-    gap: 0;
-    margin: 0px 12px 16px 12px;
+    gap: 12px;
+
   `}
 `;
 
@@ -154,48 +141,45 @@ const CandidateCardWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 451px;
-  padding: 12px;
-  border: solid 1px #dadcdf;
-  border-radius: 4px;
+  width: 100%;
+  padding: 16px;
+  border: solid 1px #ecedef;
+  border-radius: 8px;
   position: relative;
   cursor: pointer;
 
-  ${device.up.lg`
-    &.active {
-      border: solid 1px var(--default);
-      border-left-width: 2px;
+  &:hover {
+    box-shadow: 1px 6px 6px 0px rgba(0, 0, 1, 0.1);
+    ${device.up.lg`
+    .quick-view {
+      opacity: 1;
     }
   `}
-
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 7px 0px;
   }
 
-  ${device.down.lg`
-  flex-direction: column;
-    padding: 8px;
-    width: 100%;
-    margin: 16px 0 0 0;
-  `}
+  .quick-view {
+    opacity: 0;
+  }
 `;
 
-export const Cover = styled.div`
+const Cover = styled.div`
   flex: none;
-  width: 100px;
-  height: 100px;
+  width: 140px;
+  height: 140px;
   position: relative;
-
+  border-radius: 50%;
   img.avatar {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 8px;
+    border-radius: 50%;
   }
 
   ${device.down.lg`
     width: 80px;
     height: 80px;
+    position: absolute;
     img {
       border-radius: 4px;
     }
@@ -205,12 +189,12 @@ export const Cover = styled.div`
 const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   flex: 1;
   overflow: hidden;
 
   ${device.down.lg`
-    gap: 4px;
+   grid-row-start: 1;
   `}
 `;
 
@@ -219,9 +203,9 @@ const CandidateNameWrapper = styled.div`
   justify-content: space-between;
 
   span.full-name {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
-    line-height: 23px;
+    line-height: 24px;
     color: #000;
 
     width: 100%;
@@ -239,7 +223,7 @@ const CandidateNameWrapper = styled.div`
 
   span.age {
     color: #000;
-
+    margin-left: 8px;
     font-size: 13px;
     font-weight: 400;
     line-height: 19.5px;
@@ -247,8 +231,8 @@ const CandidateNameWrapper = styled.div`
 
   @media (max-width: ${size.lg}px) {
     span.full-name {
-      font-size: 14px;
-      line-height: 21px;
+      font-size: 15px;
+      line-height: 23px;
 
       &::after {
         inset: 0;
@@ -265,9 +249,10 @@ const FavoriteIconWrapper = styled.div`
 const LocationAndUpdatedWrapper = styled.div`
   display: flex;
   gap: 8px;
+  flex-direction: ${props => (props.isListing ? 'row' : 'column')};
 
-  ${device.down.md`
-    flex-direction: column;
+  ${device.down.lg`
+    flex-direction: row;
   `}
 `;
 
@@ -277,15 +262,27 @@ const Item = styled.div`
   gap: 4px;
 
   span {
-    font-size: 12px;
-    line-height: 18px;
-    color: #717171;
+    ${StyledFontSize}
   }
+
+  ${device.down.lg`
+    max-width: 50%;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+  `}
 `;
 
 const JobName = styled.div`
   display: flex;
   gap: 4px;
+
+  ${device.up.lg`
+     max-width: 50%;
+  `}
 
   .icon {
     min-width: 16px;
@@ -294,30 +291,34 @@ const JobName = styled.div`
   }
 
   .title {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #000;
-
     overflow: hidden;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    ${StyledFontSize}
   }
-
-  ${device.down.lg`
-    .title {
-      font-size: 12px;
-      line-height: 18px;
-    }
-  `}
 `;
 
 const DesktopWrapper = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  flex: 1;
+  display: grid;
+  grid-template-columns: 140px auto;
+  gap: 24px;
+
+  ${device.down.lg`
+      gap: 8px;
+      grid-template-columns: 100%;
+  `}
+
+  .top {
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    ${device.down.lg`
+       padding-left: 88px;
+   `}
+  }
 `;
 
 const GoodCandidateBadge = styled.div`
@@ -328,10 +329,8 @@ const GoodCandidateBadge = styled.div`
   padding: 1px 8px;
   left: 7px;
   border-radius: 8px;
-  background: #084ab9a6;
-  position: absolute;
+  background: #5e89d1;
   bottom: 4px;
-
   span {
     font-size: 12px;
     line-height: 18px;
@@ -343,7 +342,6 @@ const GoodCandidateBadge = styled.div`
   }
 
   ${device.down.lg`
-    gap: 2px;
     padding: 1px 5px;
     left: 6px;
   `}
@@ -363,18 +361,12 @@ const JobStatus = styled.div`
   }
 
   .name {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-
+    ${StyledFontSize}
     color: ${props => props.color};
   }
 
   ${device.down.lg`
     height: 22px;
-    .name {
-      line-height: 18px;
-    }
   `}
 `;
 
@@ -382,11 +374,10 @@ const AvatarBackground = styled.div`
   background-color: ${props => props.bgColor};
   width: 100%;
   height: 100%;
-  border-radius: 4px;
   display: flex;
   justify-content: center;
   align-items: center;
-
+  border-radius: 50%;
   span {
     font-size: 28px;
     font-weight: 700;
@@ -395,25 +386,101 @@ const AvatarBackground = styled.div`
   }
 `;
 
+const JobStatusContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+`;
+const JobExperienceContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+
+  ${device.down.lg`
+     flex-direction: column;
+     gap: 8px;
+  `}
+`;
+
+const SkillContent = styled.div`
+  margin-top: 4px;
+  display: flex;
+  .skills-content {
+    display: flex;
+    background-color: #f4f3f6;
+    border-radius: 8px;
+    padding: 8px;
+    span {
+      ${StyledFontSize}
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      overflow-wrap: break-word;
+    }
+  }
+`;
+
+const QuickViewWrapper = styled.div`
+  opacity: 1;
+  margin-left: auto;
+  transition: opacity 0.2s ease-in;
+  position: absolute;
+  right: 16px;
+  z-index: 2;
+  top: -14px;
+  ${device.down.lg`
+     display: none;
+ `}
+  > button {
+    height: 34px;
+    width: 133px;
+    border-radius: 8px;
+    border: solid 1px #084ab9;
+    color: #084ab9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+    span {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 23px;
+    }
+    &:hover {
+      span {
+        text-decoration: underline;
+        text-decoration-style: solid;
+      }
+    }
+  }
+`;
+
+const WrapperLocation = styled.div`
+  display: flex;
+  flex-direction: column;
+  position: relative;
+`;
 export const UpdatedAndLocation = ({
   updated,
   citiesConfig,
   locations,
-  isMobile
+  isListing = false
 }) => (
-  <LocationAndUpdatedWrapper>
+  <LocationAndUpdatedWrapper isListing={isListing}>
     <Item>
       <span>Khu vực: </span>
       <span>
-        {locations && locations.length > 0 && citiesConfig[locations[0]].name}
+        {locations && locations.length > 0 && citiesConfig[locations[0]]?.name}
       </span>
     </Item>
 
-    {!isMobile && <div>.</div>}
-
     {updated && (
       <Item>
-        <span>Thời gian cập nhật: </span>
+        <span>Cập nhật: </span>
         <span>{toVnDate(updated)}</span>
       </Item>
     )}
@@ -426,7 +493,9 @@ export const CandidateItem = ({
   openDetail,
   selected,
   citiesConfig,
-  isMobile
+  isMobile,
+  isOpenDetail,
+  linkToPageDetail
 }) => {
   const getJobName = id => jobConfig.job_types?.find(ele => ele.id == id)?.name;
   const jobsName = item.job_types?.map(i => getJobName(i)).join(', ');
@@ -443,68 +512,102 @@ export const CandidateItem = ({
           {item.avatar ? (
             <img className="avatar" src={item.avatar} alt="avatar" />
           ) : (
-            <AvatarBackground bgColor={bgColor}>
+            <AvatarBackground bgColor={bgColor} isCandidateListing={true}>
               <span>{getCandidateCoverLetter(item.full_name)}</span>
             </AvatarBackground>
-          )}
-
-          {item.is_satisfied && (
-            <GoodCandidateBadge>
-              <img
-                src="/icons/good-candidate.svg"
-                width={16}
-                height={16}
-                alt=""
-              />
-              <span>Hồ sơ tốt</span>
-            </GoodCandidateBadge>
           )}
         </Cover>
 
         <Content>
-          <CandidateNameWrapper>
-            <span className="full-name" onClick={() => openDetail(item)}>
-              {item.full_name}{' '}
-              {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
-            </span>
+          <div className="top">
+            <CandidateNameWrapper>
+              <span
+                className="full-name"
+                onClick={() => linkToPageDetail(item)}
+              >
+                {item.full_name}
+                {item.age > 0 && <span className="age">({item.age} tuổi)</span>}
+              </span>
 
-            <FavoriteIconWrapper>
-              <FavoriteCandidateIcon id={item.user_id} />
-            </FavoriteIconWrapper>
-          </CandidateNameWrapper>
+              <FavoriteIconWrapper>
+                <FavoriteCandidateIcon id={item.user_id} />
+              </FavoriteIconWrapper>
+            </CandidateNameWrapper>
 
-          {item.is_ready && (
-            <JobStatus
-              icon={candidateStatus.icon}
-              color={candidateStatus.color}
-            >
-              <span className="icon" />
-              <span className="name">{candidateStatus.name}</span>
-            </JobStatus>
-          )}
+            <JobStatusContent>
+              {item.is_satisfied && (
+                <GoodCandidateBadge>
+                  <img
+                    src="/icons/good-candidate.svg"
+                    width={16}
+                    height={16}
+                    alt=""
+                  />
+                  <span>Hồ sơ tốt</span>
+                </GoodCandidateBadge>
+              )}
 
-          <JobName icon="/icons/job-icon.svg">
-            <span className="icon" />
-            <span className="title">{jobsName}</span>
-          </JobName>
+              {item.is_ready && (
+                <JobStatus
+                  icon={candidateStatus.icon}
+                  color={candidateStatus.color}
+                >
+                  <span className="icon" />
+                  <span className="name">{candidateStatus.name}</span>
+                </JobStatus>
+              )}
+            </JobStatusContent>
 
-          <JobName icon="/icons/clock-fill-black.svg">
-            <span className="icon" />
-            <span className="title">
-              {item.experience !== notExperience
-                ? `${getExperiences(item.experience)} kinh nghiệm`
-                : getExperiences(item.experience)}
-            </span>
-          </JobName>
+            <JobExperienceContent>
+              <JobName icon="/icons/20/job-type-gray.svg">
+                <span className="icon" />
+                <span className="title">{jobsName}</span>
+              </JobName>
+
+              <JobName icon="/icons/20/clock-fill-gray.svg">
+                <span className="icon" />
+                <span className="title">
+                  {item.experience !== Constant.syscodes.noExperienceId
+                    ? `${getExperiences(item.experience)} kinh nghiệm`
+                    : getExperiences(item.experience)}
+                </span>
+              </JobName>
+            </JobExperienceContent>
+          </div>
+
+          <WrapperLocation>
+            <UpdatedAndLocation
+              updated={item.changed_at}
+              citiesConfig={citiesConfig}
+              locations={item.locations}
+              isListing={true}
+            />
+            <SkillContent>
+              <div className="skills-content">
+                <span>
+                  {item?.skills ? item.skills : `Tôi muốn tìm việc ${jobsName}`}
+                </span>
+              </div>
+            </SkillContent>
+            {!isOpenDetail && (
+              <QuickViewWrapper
+                className="quick-view"
+                onClick={() => openDetail(item)}
+              >
+                <button>
+                  <span>Xem nhanh</span>
+                  <img
+                    alt="quick view"
+                    src="/icons/quick-view.svg"
+                    width={20}
+                    height={20}
+                  />
+                </button>
+              </QuickViewWrapper>
+            )}
+          </WrapperLocation>
         </Content>
       </DesktopWrapper>
-
-      <UpdatedAndLocation
-        updated={item.changed_at}
-        citiesConfig={citiesConfig}
-        locations={item.locations}
-        isMobile={isMobile}
-      />
     </CandidateCardWrapper>
   );
 };
@@ -542,18 +645,3 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
     </TotalView>
   );
 };
-
-export const ListingCandidateImage = styled.div`
-  flex: 1;
-  position: sticky;
-  top: 112px;
-  height: fit-content;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 112px;
-
-  ${device.down.lg`
-    display: none;
-  `}
-`;

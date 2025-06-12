@@ -1,14 +1,14 @@
 import { storage } from '@/browser/storage';
-import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
-import { classifiedServices, userServices } from '@/services';
+import { classifiedServices } from '@/services';
 import { compareArr } from '@/utils/common';
 import { useRouter } from 'next/router';
-import React, {
+import {
   Fragment,
   useCallback,
   useEffect,
   useReducer,
+  useRef,
   useState
 } from 'react';
 import { useForm } from 'react-hook-form';
@@ -16,11 +16,10 @@ import { BlockFooter, BlockWrapper, WrapperItem } from './styled';
 import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { getCategoryList } from '@/utils/ga';
-import ModalPreview from './modal-preview';
-import { useAppContext } from '@/context';
-import { postingServices } from '@/services/posting-service';
 import { toast } from 'react-toastify';
-import { userAction } from '@/context/actions/user-action';
+import dynamic from 'next/dynamic';
+
+const ModalPreview = dynamic(() => import('./modal-preview'));
 
 const BlockPosting = props => {
   const {
@@ -34,26 +33,18 @@ const BlockPosting = props => {
     userInfo,
     actionSaveLocalStore,
     setSaveLocalStore,
-    setVerifyBusiness
+    setIsLoading
   } = props;
 
-  const {
-    state: {
-      user: { self }
-    },
-    dispatch
-  } = useAppContext();
-
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [files, setFiles] = useState(record[Constant.posting.images] ?? []);
   const [finalFiles, setFinalFiles] = useState([]);
   const [openPreview, setOpenPreview] = useState(false);
   const [errorItem, setErrorItem] = useState('');
   const [submitType, setSubmitType] = useState('submit');
   const [filterArr, setFilterArr] = useState([]);
+  const errorBusinessRef = useRef(null);
 
-  const haveDataConfig = Object.keys(config).length > 0;
   const router = useRouter();
   const {
     register,
@@ -67,7 +58,7 @@ const BlockPosting = props => {
   useEffect(() => {
     reset();
     setShowRequiredUpload(false);
-  }, [config]);
+  }, [config, reset]);
 
   const [dataListAPI, setDataListAPI] = useReducer(
     (state, newState) => ({ ...state, ...newState }),
@@ -84,85 +75,59 @@ const BlockPosting = props => {
       delete temp['images'];
     }
     setRecord(temp);
-  }, [finalFiles]);
+  }, [finalFiles, setRecord]);
 
   useEffect(() => {
     if (isDirty && actionSaveLocalStore) {
       actionSaveLocalStore();
     }
-  }, [isDirty]);
+  }, [isDirty, actionSaveLocalStore]);
 
   useEffect(() => {
-    if (haveDataConfig) {
-      let filterData = [];
-      config.groups.forEach(item => {
-        item.fields.forEach(id => {
-          filterData.push(config.items[id].name);
-        });
-      });
-      setFilterArr(filterData);
-    } else {
-      setFiles([]);
-    }
-  }, [haveDataConfig]);
+    const filterData = config.groups.flatMap(item =>
+      item.fields.map(id => config.items[id].name)
+    );
+    setFilterArr(filterData);
+  }, [config]);
 
   useEffect(() => {
-    if (
-      files.length > 0 &&
-      !compareArr(files, finalFiles) &&
-      files.every(item => item.status == Constant.upload.image.status.success)
-    ) {
+    const allFilesSuccess = files?.every(
+      item => item.status == Constant.upload.image.status.success
+    );
+    if (files.length > 0 && !compareArr(files, finalFiles) && allFilesSuccess) {
       setFinalFiles(files);
     }
     if (files.length > 0 && showRequiredUpload) {
       setShowRequiredUpload(false);
     }
-  }, [files]);
+  }, [files, setFinalFiles, showRequiredUpload]);
 
   const onSubmit = async () => {
-    if (haveDataConfig) {
-      if (isCheckBusiness() && submitType == 'submit') {
-        if (self.has_business) {
-          submitWithData();
-        } else {
-          onSubmitWithBusiness();
-        }
-      } else {
-        submitWithData();
-      }
-    }
+    submitWithData();
   };
 
-  const onError = async errors => {
-    let mediaItem = Object.keys(config.items).find(
-      ele => config.items[ele].name == Constant.posting.images
-    );
-    if (config.items[mediaItem].is_required && files.length == 0) {
-      setShowRequiredUpload(true);
-    }
-    let data = filterArr.filter(name =>
-      Object.keys(errors).find(errorName => name == errorName)
-    );
-    if (haveDataConfig) {
+  const onError = useCallback(
+    errors => {
+      let mediaItem = Object.keys(config.items).find(
+        ele => config.items[ele].name == Constant.posting.images
+      );
+
+      if (config.items[mediaItem].is_required && files.length == 0) {
+        setShowRequiredUpload(true);
+      }
+
+      let data = filterArr.filter(name =>
+        Object.keys(errors).find(errorName => name == errorName)
+      );
       let item = data[0];
       setErrorItem(item);
-    }
-  };
+    },
+    [config?.items, files, filterArr]
+  );
 
   const checkConfig = async () => {
     setSubmitType('submit');
   };
-
-  const listRender = config.groups ?? [];
-
-  /**
-   *  Kiểm tra Loại tin đăng: nếu là Doanh nghiệp thuộc Việc tìm người
-   */
-  const isCheckBusiness = useCallback(() => {
-    return (
-      record?.job_business_type === Constant.job_business_type.business.code
-    );
-  }, [record]);
 
   const submitWithData = async () => {
     let recordTemp = {
@@ -181,17 +146,11 @@ const BlockPosting = props => {
       return;
     }
 
-    if (submitType == 'submit') {
+    const errorWithBusiness = checkInfoBusiness();
+
+    if (submitType == 'submit' && !errorWithBusiness) {
       setOpenPreview(false);
       setIsLoading(true);
-
-      // xóa thông tin Doanh nghiệp
-      if (!!recordTemp[Constant.posting.business_name]) {
-        delete recordTemp[Constant.posting.business_name];
-      }
-      if (!!recordTemp[Constant.posting.business_image]) {
-        delete recordTemp[Constant.posting.business_image];
-      }
 
       if (isEdit) {
         let res = await classifiedServices.putClassified(recordTemp);
@@ -240,121 +199,98 @@ const BlockPosting = props => {
         }
       }
     } else {
-      if (submitType == 'preview') {
+      if (submitType == 'preview' && !errorWithBusiness) {
         setOpenPreview(true);
       }
     }
   };
 
-  const onSubmitWithBusiness = async () => {
-    const image = record?.[Constant.posting.business_image] ?? '';
-    const name = record?.[Constant.posting.business_name] ?? '';
-
-    const params = {
-      name,
-      image
-    };
-
-    const res = await postingServices.postBusiness(params);
-    if (res.success) {
-      const resp = await userServices.getSelf();
-      if (resp.success) {
-        submitWithData();
-        dispatch({
-          type: userAction.LOGIN,
-          payload: { self: { ...resp.data } }
-        });
-      }
-    } else {
-      toast.error(res.error.message);
-    }
+  const checkInfoBusiness = () => {
+    return filterArr.includes(Constant.posting.job_business_type)
+      ? errorBusinessRef.current.setError()?.isErrorBusiness || false
+      : false;
   };
 
   return (
     <>
-      {isLoading && <PageLoader />}
-      {listRender?.length > 0 && (
-        <BlockWrapper>
-          <WrapperItem>
-            <form
-              onSubmit={handleSubmit(onSubmit, onError)}
-              id="my-form"
-              autoComplete="off"
-            >
-              <div className="input-wrapper">
-                {listRender.map(item => {
-                  return (
-                    <Fragment key={item.id}>
-                      <BlockItem
-                        config={config}
-                        item={item}
-                        key={item.id}
-                        cities={cities}
-                        record={record}
-                        setRecord={setRecord}
-                        user={user}
-                        userInfo={userInfo}
-                        setValue={setValue}
-                        clearErrors={clearErrors}
-                        categoryConfig={categoryConfig}
-                        errors={errors}
-                        register={register}
-                        isEdit={isEdit}
-                        showRequiredUpload={showRequiredUpload}
-                        files={files}
-                        setFiles={setFiles}
-                        setFinalFiles={setFinalFiles}
-                        errorItem={errorItem}
-                        setErrorItem={setErrorItem}
-                        dataListAPI={dataListAPI}
-                        setDataListAPI={setDataListAPI}
-                        actionSaveLocalStore={actionSaveLocalStore}
-                        setIsLoading={setIsLoading}
-                        setVerifyBusiness={setVerifyBusiness}
-                      />
-                    </Fragment>
-                  );
-                })}
-              </div>
-              <BlockFooter>
-                <Button
-                  variant={ButtonVariant.outline}
-                  type="submit"
-                  onClick={() => setSubmitType('preview')}
-                >
-                  Xem trước
-                </Button>
-                <Button
-                  variant={ButtonVariant.solidBlue}
-                  type="submit"
-                  onClick={checkConfig}
-                >
-                  <span>{isEdit ? 'Lưu chỉnh sửa' : 'Tiếp tục'}</span>
-                  <img
-                    alt=""
-                    src="/icons/arrow-right-white.svg"
-                    width={20}
-                    height={20}
-                  />
-                </Button>
-              </BlockFooter>
-            </form>
-          </WrapperItem>
-          {openPreview && (
-            <ModalPreview
-              detail={record}
-              onClose={() => {
-                setOpenPreview(false);
-                setSubmitType('submit');
-              }}
-              cityConfig={cities}
-              categoryConfig={config}
-              postingConfig={config}
-              setSubmitType={setSubmitType}
-            />
-          )}
-        </BlockWrapper>
-      )}
+      <BlockWrapper>
+        <WrapperItem>
+          <form
+            onSubmit={handleSubmit(onSubmit, onError)}
+            id="my-form"
+            autoComplete="off"
+          >
+            <div className="input-wrapper">
+              {config.groups.map(item => {
+                return (
+                  <Fragment key={item.id}>
+                    <BlockItem
+                      config={config}
+                      item={item}
+                      key={item.id}
+                      cities={cities}
+                      record={record}
+                      setRecord={setRecord}
+                      user={user}
+                      userInfo={userInfo}
+                      setValue={setValue}
+                      clearErrors={clearErrors}
+                      errors={errors}
+                      register={register}
+                      isEdit={isEdit}
+                      showRequiredUpload={showRequiredUpload}
+                      files={files}
+                      setFiles={setFiles}
+                      setFinalFiles={setFinalFiles}
+                      errorItem={errorItem}
+                      setErrorItem={setErrorItem}
+                      dataListAPI={dataListAPI}
+                      setDataListAPI={setDataListAPI}
+                      actionSaveLocalStore={actionSaveLocalStore}
+                      setIsLoading={setIsLoading}
+                      errorBusinessRef={errorBusinessRef}
+                    />
+                  </Fragment>
+                );
+              })}
+            </div>
+            <BlockFooter>
+              <Button
+                variant={ButtonVariant.outline}
+                type="submit"
+                onClick={() => setSubmitType('preview')}
+              >
+                Xem trước
+              </Button>
+              <Button
+                variant={ButtonVariant.solidBlue}
+                type="submit"
+                onClick={checkConfig}
+              >
+                <span>{isEdit ? 'Lưu chỉnh sửa' : 'Tiếp tục'}</span>
+                <img
+                  alt=""
+                  src="/icons/arrow-right-white.svg"
+                  width={20}
+                  height={20}
+                />
+              </Button>
+            </BlockFooter>
+          </form>
+        </WrapperItem>
+        {openPreview && (
+          <ModalPreview
+            detail={record}
+            onClose={() => {
+              setOpenPreview(false);
+              setSubmitType('submit');
+            }}
+            cityConfig={cities}
+            postingConfig={config}
+            setSubmitType={setSubmitType}
+          />
+        )}
+      </BlockWrapper>
     </>
   );
 };

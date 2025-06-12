@@ -1,20 +1,17 @@
-import { FavoriteClassifiedIcon } from '@/components/common';
-import {
-  getCoverBackgroundColor,
-  getSpecialListingDefaultCover
-} from '@/utils/common';
+import { PartnerBadgeWrapper } from '@/components/common';
+import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { useState } from 'react';
 import styled from 'styled-components';
 
 const ShrinkItemWrapper = styled.div`
-  border-radius: 4px;
-  border: solid 1px #a1d6e7;
+  border-radius: 12px;
+  outline: solid 1px #dadcdf;
   position: relative;
-  background-color: #fff;
+  padding: 12px;
 
   &.active {
-    border: solid 1px var(--default);
+    outline: solid 2px #bf1d28;
   }
 
   &:hover:not(.active) {
@@ -29,87 +26,68 @@ const ShrinkItemWrapper = styled.div`
   }
 `;
 
-const ShrinkDescription = styled.div`
+const ShrinkDescriptionWrapper = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 12px;
+`;
+
+const ShrinkDescription = styled.div`
+  display: flex;
   gap: 8px;
-  padding: 16px;
+  width: 100%;
+  flex: none;
 `;
 
 const ShrinkMainContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: calc(100% - 96px);
+
+  ${device.down.md`
+    width: calc(100% - 72px);
+  `}
 `;
 
 const ShrinkTitleWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: center;
-`;
 
-const ShrinkSpecialCovers = styled.div`
-  display: flex;
-  gap: 12px;
-  padding: 16px;
-`;
-
-const DefaultShrinkCover = styled.div`
-  width: 113px;
-  height: 64px;
-  background-color: #ecedef;
-  border-radius: 8px;
-  display: flex;
-`;
-
-const DefaultCoverImg = styled.img`
-  margin: auto;
-  width: 64px;
-  height: 64px;
-  object-fit: none;
-  content: url('/images/thumbnail-mobile.png');
-  object-position: ${props =>
-    `-${props.position?.x}px -${props.position?.y}px`};
-`;
-
-const ShrinkCover = styled.img`
-  width: 113.33px;
-  height: 63.75px;
-  object-fit: cover;
-  border-radius: 2px;
-`;
-
-const AvailableImageCount = styled.span`
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
-  color: #000;
-  margin: auto;
+  > span,
+  .organization-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    overflow-wrap: break-word;
+    font-size: 14px;
+    line-height: 21px;
+    color: #64646d;
+  }
 `;
 
 const ItemWrapper = styled.div`
   position: relative;
   background-color: #fff;
-  border-radius: 4px;
+  border-radius: 8px;
   border: solid 1px var(--gray30);
   overflow: hidden;
   display: flex;
-  align-items: center;
   gap: 16px;
-  height: 146px;
+  padding: 12px;
 
   &:hover {
     cursor: pointer;
-    box-shadow: 0px 4px 8px 0px #00000029;
+    box-shadow: 0px 6px 6px 0px #00537d1a;
   }
 
   &.has-hover-effect:hover {
-    .salary {
-      display: none;
-    }
-
     .quick-view {
-      transform: translateX(0) !important;
+      opacity: 1 !important;
     }
 
     .classified-title {
@@ -120,51 +98,63 @@ const ItemWrapper = styled.div`
 
 const SpecialBadge = styled.div`
   position: absolute;
-  right: 0;
-  top: 0;
   z-index: 10;
+  bottom: 0px;
+  right: 0px;
+  width: 111px;
+  height: 42px;
   display: flex;
+  gap: 4px;
   align-items: center;
-  gap: 2px;
-  padding: 2px 6px;
-  width: 75px;
-  height: 22px;
-  background-image: url('/images/listing-special-bg.png');
-  background-repeat: no-repeat;
+  justify-content: center;
+  padding: 16px 0 0 12px;
+  background: url('/images/special-home-bg-v2.png') center center no-repeat;
+  border-bottom-right-radius: 8px;
 
   span {
     font-size: 12px;
     font-weight: 700;
-    line-height: 14px;
-    color: #fff;
-    white-space: nowrap;
-  }
-`;
-
-const CoverContainer = styled.div`
-  width: 259px;
-  height: 146px;
-  flex: none;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    line-height: 20px;
+    color: #ffffff;
   }
 `;
 
 const Description = styled.div`
-  padding-right: 12px;
-  max-width: 442px;
+  display: flex;
+  gap: 12px;
   width: 100%;
   flex: none;
 `;
 
+const Info = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: calc(100% - 96px);
+
+  ${device.down.md`
+      width: calc(100% - 72px);
+  `}
+`;
+
 const TitleWrapper = styled.div`
-  margin-top: 8px;
   display: flex;
   gap: 12px;
-  align-items: center;
+  flex-direction: column;
+
+  > span,
+  .organization-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    overflow-wrap: break-word;
+    font-size: 14px;
+    line-height: 21px;
+    color: #64646d;
+  }
 `;
 
 const Title = styled.h2`
@@ -172,46 +162,55 @@ const Title = styled.h2`
   font-weight: 700;
   line-height: 24px;
   color: #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  width: 100%;
+  overflow-wrap: break-word;
 
-  position: relative;
-  z-index: 15;
+  a::after {
+    position: absolute;
+    z-index: 15;
+    content: '';
+    inset: -1px;
+  }
 `;
 
 const ShrinkTitle = styled.div`
   font-size: 16px;
   font-weight: 700;
-  line-height: 21px;
+  line-height: 24px;
   color: #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  width: 100%;
 `;
 
-const Company = styled.div`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-family: system-ui;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  color: #212325;
-  height: 32px;
+const Company = styled.img`
+  width: 88px;
+  height: 88px;
+  flex: none;
 
-  img {
-    border: solid 1px #ecedef;
-    border-radius: 50%;
-  }
+  border: solid 1px #ecedef;
+  padding: 4px;
+  border-radius: 4px;
 
-  span {
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 332px;
-    text-overflow: ellipsis;
-  }
+  ${device.down.md`
+    width: 64px;
+    height: 64px;
+  `}
+`;
+
+const Salary = styled.span`
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+  color: #bf1d28;
 
   &::after {
     position: absolute;
@@ -221,22 +220,11 @@ const Company = styled.div`
   }
 `;
 
-const Salary = styled.span`
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 23px;
-  color: #bf1d28;
-
-  white-space: nowrap;
-  max-width: 125px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-`;
-
 const ShrinkSalary = styled.span`
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 23px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+
   color: #bf1d28;
 
   &::after {
@@ -248,20 +236,22 @@ const ShrinkSalary = styled.span`
 `;
 
 const ExtraWrapper = styled.div`
-  margin-top: 12px;
   display: flex;
-  position: relative;
+  flex-direction: column;
+  gap: 16px;
   justify-content: space-between;
 `;
 
 const LocationAndTimeWrapper = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 12px;
+  flex-direction: column;
 `;
 
 const LocationAndTimeItem = styled.div`
   display: flex;
   gap: 4px;
+  align-items: center;
 
   .label {
     font-size: 12px;
@@ -271,38 +261,30 @@ const LocationAndTimeItem = styled.div`
   }
 
   .title {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 150px;
+    width: 100%;
 
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 21px;
     font-weight: 400;
-    color: var(--gray70);
+    color: #000000;
   }
-`;
-
-const FavoriteIconWrapper = styled.div`
-  position: relative;
-  z-index: 20;
-  margin-left: auto;
-`;
-
-const Divider = styled.div`
-  width: 100%;
-  height: 1px;
-  background-color: #ecedef;
 `;
 
 const ShrinkLocationAndTimeWrapper = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 12px;
+  flex-direction: column;
 `;
 
 const ShrinkLocationAndTime = styled.div`
   display: flex;
   gap: 4px;
+  align-items: center;
 
   .label {
     font-size: 12px;
@@ -317,21 +299,16 @@ const ShrinkLocationAndTime = styled.div`
     white-space: nowrap;
     max-width: 220px;
 
-    font-size: 13px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 21px;
     font-weight: 400;
-    color: var(--gray70);
+    color: #000000;
   }
 `;
 
 /** Special job item bị co lại (khi mở detail sidebar). */
-export const ShrinkSpecialJobItem = ({
-  item,
-  onClick,
-  isActive,
-  categoryConfig
-}) => {
-  const covers = item.covers || [];
+export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
+  const defaultLogo = '/images/post/default-logo-business.png';
 
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
 
@@ -351,196 +328,123 @@ export const ShrinkSpecialJobItem = ({
 
   return (
     <ShrinkItemWrapper className={getWrapperClasses()}>
-      {isActive && <ActiveBorder />}
-
       <SpecialBadge>
-        <img src="/icons/special-job.svg" width={18} height={18} alt="" />
+        <img src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
 
-      <div>
+      <ShrinkDescriptionWrapper>
         <ShrinkDescription>
-          <Company>
-            {item.company_name ? (
-              <>
-                {item.company_image && (
-                  <img
-                    src={item.company_image}
-                    alt="Company avatar"
-                    width={32}
-                    height={32}
-                  />
-                )}
-                <span>{item.company_name}</span>
-              </>
-            ) : (
-              <span>Nhà tuyển dụng cá nhân</span>
-            )}
-          </Company>
+          <Company src={item.org?.logo || defaultLogo} alt="Company avatar" />
 
           <ShrinkMainContent>
             <ShrinkTitleWrapper>
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
+              <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+                {item.org?.name && (
+                  <span className="organization-name">
+                    {item.org?.name?.toUpperCase()}
+                  </span>
+                )}
+              </PartnerBadgeWrapper>
 
-              <FavoriteIconWrapper
+              {/* <FavoriteIconWrapper
                 onMouseOver={() => setHasHoverEffect(false)}
                 onMouseLeave={() => setHasHoverEffect(true)}
               >
                 <FavoriteClassifiedIcon id={item.id} />
-              </FavoriteIconWrapper>
+              </FavoriteIconWrapper> */}
             </ShrinkTitleWrapper>
-
-            <ShrinkSalary onClick={() => onClick(item)}>
-              {item.price_display}
-            </ShrinkSalary>
-
-            <ShrinkLocationAndTimeWrapper>
-              <ShrinkLocationAndTime>
-                <img src="/icons/location.svg" width={16} height={16} alt="" />
-                <div>
-                  <div className="label">Địa điểm làm việc</div>
-                  <div className="title">{item.location}</div>
-                </div>
-              </ShrinkLocationAndTime>
-
-              <LocationAndTimeItem>
-                <img src="/icons/clock.svg" width={16} height={16} alt="" />{' '}
-                <div>
-                  <div className="label">Ngày đăng tin</div>
-                  <div className="title">{item.publish_display}</div>
-                </div>
-              </LocationAndTimeItem>
-            </ShrinkLocationAndTimeWrapper>
           </ShrinkMainContent>
         </ShrinkDescription>
-      </div>
 
-      <Divider />
-
-      <ShrinkSpecialCovers>
-        {covers.length > 0 ? (
-          <>
-            <ShrinkCover src={covers[0]} alt="" />
-
-            {item.total_images > 1 && (
-              <DefaultShrinkCover>
-                <AvailableImageCount>
-                  +{item.total_images - 1}
-                </AvailableImageCount>
-              </DefaultShrinkCover>
-            )}
-          </>
-        ) : (
-          <DefaultShrinkCover>
-            <DefaultCoverImg
-              alt="Cover"
-              position={getSpecialListingDefaultCover(item, categoryConfig)}
+        <ShrinkSalary onClick={() => onClick(item)}>
+          {item.price_display}
+        </ShrinkSalary>
+        <ShrinkLocationAndTimeWrapper>
+          <ShrinkLocationAndTime>
+            <img
+              src="/icons/16/location-black.svg"
+              width={16}
+              height={16}
+              alt=""
             />
-          </DefaultShrinkCover>
-        )}
-      </ShrinkSpecialCovers>
+            <div>
+              <div className="title">{item.location}</div>
+            </div>
+          </ShrinkLocationAndTime>
 
+          <LocationAndTimeItem>
+            <img
+              src="/icons/16/clock-black.svg"
+              width={16}
+              height={16}
+              alt=""
+            />
+            <div>
+              <div className="title">{item.publish_display}</div>
+            </div>
+          </LocationAndTimeItem>
+        </ShrinkLocationAndTimeWrapper>
+      </ShrinkDescriptionWrapper>
       {isActive && <ActiveRectangle />}
     </ShrinkItemWrapper>
   );
 };
 
-const DefaultCoverWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-  padding: 16px 12px;
-  background-color: ${props => props.bgColor};
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-
-  .job-types {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 20px;
-  }
-
-  .company {
-    font-size: 10px;
-    font-weight: 400;
-    line-height: 15px;
-  }
-
-  .cover-salary {
-    margin-top: auto;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 24px;
-  }
-`;
-
-const DefaultCover = ({ item, jobConfig, bgColor }) => {
-  const getJobNames = (job_types = []) =>
-    job_types.map(id => getJobName(id)).join(', ');
-
-  const getJobName = id =>
-    jobConfig?.job_types?.find(i => i.id === id)?.name || '';
-
-  return (
-    <DefaultCoverWrapper bgColor={bgColor}>
-      <span className="job-types">{getJobNames(item.job_types)}</span>
-      {item.company_name && (
-        <span className="company">{item.company_name}</span>
-      )}
-      <span className="cover-salary">{item.price_display}</span>
-    </DefaultCoverWrapper>
-  );
-};
-
-const ActiveBorder = styled.div`
-  left: 0;
-  top: 4px;
-  position: absolute;
-  width: 4px;
-  height: calc(100% - 8px);
-  background-color: var(--default);
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
-`;
-
 const ActiveRectangle = styled.div`
   position: absolute;
   right: -10px;
-  top: calc(50% - 5px);
+  top: calc(50% - 10px);
   width: 0;
   height: 0;
-  border-top: 5px solid transparent;
-  border-left: 10px solid var(--default);
-  border-bottom: 5px solid transparent;
+  border-top: 10px solid transparent;
+  border-left: 10px solid #bf1d28;
+  border-bottom: 10px solid transparent;
 `;
 
 const QuickViewWrapper = styled.div`
   margin-left: auto;
-  transform: translateX(150%);
-  transition: transform 0.5s;
+  opacity: 0;
+  transition: opacity 0.2s ease-in;
   position: absolute;
-  right: 0;
+  right: 12px;
+  bottom: 48px;
+
+  &:hover {
+    span {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
 
   > button {
-    height: 36px;
-    width: 132px;
-    border-radius: 4px;
+    width: 145px;
+    height: 40px;
+    border-radius: 8px;
     border: solid 1px var(--default);
     padding: 8px 0;
     color: var(--default);
     display: flex;
+    gap: 8px;
     justify-content: center;
     align-items: center;
     background-color: #fff;
 
     span {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 150%;
     }
+  }
+
+  &::after {
+    position: absolute;
+    z-index: 15;
+    content: '';
+    inset: -1px;
   }
 `;
 
@@ -557,104 +461,88 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
     return classNames.join(' ');
   };
 
+  const defaultLogo = '/images/post/default-logo-business.png';
+
   return (
     <ItemWrapper className={getWrapperClasses()}>
       <SpecialBadge>
-        <img src="/icons/special-job.svg" width={18} height={18} alt="" />
+        <img src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>
       </SpecialBadge>
-
-      <CoverContainer>
-        {item.covers?.length > 0 ? (
-          <img src={item.covers[0]} alt={item.title} />
-        ) : (
-          <DefaultCover
-            item={item}
-            jobConfig={jobConfig}
-            bgColor={getCoverBackgroundColor(item.id)}
-          />
-        )}
-      </CoverContainer>
-
       <Description>
-        <Company onClick={() => onClick(item)}>
-          {item.company_name ? (
-            <>
-              {item.company_image && (
-                <img
-                  src={item.company_image}
-                  alt="Company avatar"
-                  width={34}
-                  height={34}
-                />
+        <Company src={item.org?.logo || defaultLogo} alt="Company avatar" />
+
+        <Info>
+          <TitleWrapper>
+            <Title>
+              <Link
+                href={item.url}
+                target="_blank"
+                onMouseLeave={() => setHasHoverEffect(true)}
+                className="classified-title"
+              >
+                {item.title}
+              </Link>
+            </Title>
+
+            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+              {item.org?.name && (
+                <span className="organization-name">
+                  {item.org?.name?.toUpperCase()}
+                </span>
               )}
-              <span>{item.company_name}</span>
-            </>
-          ) : (
-            <span>Nhà tuyển dụng cá nhân</span>
-          )}
-        </Company>
+            </PartnerBadgeWrapper>
 
-        <TitleWrapper>
-          <Title>
-            <Link
-              href={item.url}
-              target="_blank"
-              onMouseOver={() => setHasHoverEffect(false)}
-              onMouseLeave={() => setHasHoverEffect(true)}
-              className="classified-title"
-            >
-              {item.title}
-            </Link>
-          </Title>
-
-          <FavoriteIconWrapper
+            {/* <FavoriteIconWrapper
             onMouseOver={() => setHasHoverEffect(false)}
             onMouseLeave={() => setHasHoverEffect(true)}
           >
             <FavoriteClassifiedIcon id={item.id} />
-          </FavoriteIconWrapper>
-        </TitleWrapper>
+          </FavoriteIconWrapper> */}
+          </TitleWrapper>
 
-        <ExtraWrapper>
-          <LocationAndTimeWrapper>
-            <LocationAndTimeItem>
-              <img
-                src="/icons/location-gray.svg"
-                width={16}
-                height={16}
-                alt=""
-              />
-              <div>
-                <div className="label">Địa điểm làm việc</div>
-                <div className="title">{item.location}</div>
-              </div>
-            </LocationAndTimeItem>
+          <ExtraWrapper>
+            <Salary>{item.price_display}</Salary>
+            <LocationAndTimeWrapper>
+              <LocationAndTimeItem>
+                <img
+                  src="/icons/16/location-black.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />
+                <div>
+                  <div className="title">{item.location}</div>
+                </div>
+              </LocationAndTimeItem>
 
-            <LocationAndTimeItem>
-              <img src="/icons/clock-gray.svg" width={16} height={16} alt="" />{' '}
-              <div>
-                <div className="label">Ngày đăng tin</div>
-                <div className="title">{item.publish_display}</div>
-              </div>
-            </LocationAndTimeItem>
-          </LocationAndTimeWrapper>
-
-          <Salary className="salary">{item.price_display}</Salary>
-
-          <QuickViewWrapper className="quick-view">
-            <button>
-              <span>Xem nhanh</span>
-              <img
-                alt="quick view"
-                src="/icons/quick-view.svg"
-                width={20}
-                height={20}
-              />
-            </button>
-          </QuickViewWrapper>
-        </ExtraWrapper>
+              <LocationAndTimeItem>
+                <img
+                  src="/icons/16/clock-black.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                />{' '}
+                <div>
+                  <div className="title">{item.publish_display}</div>
+                </div>
+              </LocationAndTimeItem>
+            </LocationAndTimeWrapper>
+          </ExtraWrapper>
+        </Info>
       </Description>
+
+      <QuickViewWrapper onClick={() => onClick(item)} className="quick-view">
+        <button>
+          <span>Xem nhanh</span>
+          <img
+            alt="quick view"
+            src="/icons/quick-view.svg"
+            width={24}
+            height={24}
+          />
+        </button>
+      </QuickViewWrapper>
     </ItemWrapper>
   );
 };

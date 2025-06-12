@@ -1,5 +1,6 @@
 import { Resources } from '@/resources';
-import styled, { css } from 'styled-components';
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
 
 const borderBgDot = 'rgba(161, 214, 231, 1)';
 const disableBorder = 'rgba(218, 220, 223, 1)';
@@ -10,6 +11,15 @@ export const SpecialContainer = styled.div`
   align-items: center;
   width: max-content;
   width: 100%;
+  background-color: #ffffff;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  padding-bottom: 24px;
+
+  ${device.down.md`
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  `}
 `;
 
 export const WrapperDot = styled.div`
@@ -18,91 +28,41 @@ export const WrapperDot = styled.div`
   align-items: center;
   width: max-content;
   gap: 16px;
-  .content-dots {
+  .content {
     display: flex;
     justify-items: center;
     flex-direction: row;
     width: max-content;
     gap: 12px;
+    font-size: 14px;
+    line-height: 21px;
   }
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-    `}
 `;
 
-export const ShapeCircle = styled.div`
-  width: 24px;
-  height: 24px;
-  border: 1px solid rgba(8, 74, 185, 1);
+const ArrowButton = styled.button.attrs({ type: 'button' })`
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  cursor: pointer;
+  background-color: #dbeeff;
 `;
 
-export const ShapeCircleItem = styled.div`
-  width: 16px;
-  height: 16px;
-  border: 1px solid ${borderBgDot};
-  border-radius: 50%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  .active {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    padding: 2px;
-    border-radius: 50%;
-    background-color: ${borderBgDot};
-  }
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-    `}
-`;
+const IconLeft = props => `${Resources.icon.staticUrl}/icons/32/arrow-left.svg`;
+const IconLeftDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-left-disabled.svg`;
 
-const IconLeft = props =>
-  `${Resources.icon.staticUrl}/icons/${
-    props.disable ? 'arrow-left-dot-disable' : 'arrow-left-dot'
-  }.svg`;
-
-export const ArrowLeft = styled(ShapeCircle)`
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url(${props => IconLeft(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-      border: 1px solid ${disableBorder};
-    `}
+export const ArrowLeft = styled(ArrowButton)`
+  background: url(${props =>
+      props.disabled ? IconLeftDisabled(props) : IconLeft(props)})
+    center no-repeat;
 `;
 
 const IconRight = props =>
-  `${Resources.icon.staticUrl}/icons/${
-    props.disable ? 'arrow-right-dot-disable' : 'arrow-right-dot'
-  }.svg`;
+  `${Resources.icon.staticUrl}/icons/32/arrow-right.svg`;
+const IconRightDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-right-disabled.svg`;
 
-export const ArrowLRight = styled(ShapeCircle)`
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url(${props => IconRight(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
-      border: 1px solid ${disableBorder};
-    `}
+export const ArrowLRight = styled(ArrowButton)`
+  background: url(${props =>
+      props.disabled ? IconRightDisabled(props) : IconRight(props)})
+    center no-repeat;
 `;

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Constant } from '@/resources';
 import { ModalOptionRecruit } from './sub-modal/option-recruit';
@@ -81,7 +81,7 @@ const JobApplyInfoAI = props => {
 
   const [dataAI, setDataAI] = useState('');
   const [verified, setVerified] = useState(false);
-  const [step, setStep] = useState(!!jobseeker ? STEP.INFO : STEP.AUTH);
+  const [step, setStep] = useState(STEP.AUTH);
   const [disabledItem, setDisabledItem] = useState({
     names: [],
     disable: false
@@ -242,11 +242,18 @@ const JobApplyInfoAI = props => {
     setDisableButton(false);
   };
 
-  const setStepCount = id => {
-    const shouldSetStep = step !== id && (step !== STEP.AUTH || isAuthorized());
+  const setStepCount = async id => {
+    const shouldSetStep =
+      step !== id &&
+      (step !== STEP.AUTH || (isAuthorized() && (await isValidEmail())));
     if (shouldSetStep) {
       setStep(id);
     }
+  };
+
+  const isValidEmail = async () => {
+    const isValid = await trigger('email', { shouldFocus: true });
+    return isValid;
   };
 
   const applyDataAI = value => {

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useState } from 'react';
 import { Constant } from 'resources';
 import styled from 'styled-components';
 import { device } from 'styles/break-points';
 import { useAppContext } from '@/context';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import RenderBusinessInfo from '@/components/posting/verify-business';
 
 const selectedColor = 'rgba(8, 74, 185, 1)';
 const borderColor = 'rgba(218, 220, 223, 1)';
@@ -13,7 +14,7 @@ const ShortListWrapper = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 24px;
   .label {
     font-size: 14px;
@@ -26,6 +27,12 @@ const ShortListWrapper = styled.div`
     font-size: 14px;
     font-weight: 400;
     color: #808089;
+  }
+  .error-business-type {
+    color: #c8152b;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
   }
 `;
 
@@ -78,9 +85,42 @@ const ItemOption = styled.div`
   }
 `;
 
+const ErrorJobBusiness = isReject =>
+  isReject
+    ? 'Bạn cần sửa lỗi vi phạm doanh nghiệp trước hoặc chuyển qua cá nhân'
+    : 'Không thể đăng tin với tư cách Công ty khi chưa có thông tin doanh nghiệp';
+
+const businessTypes = [
+  {
+    id: Constant.job_business_type.business.code,
+    name: Constant.job_business_type.business.name
+  },
+  {
+    id: Constant.job_business_type.personal.code,
+    name: Constant.job_business_type.personal.name
+  }
+];
+
+const idBusinessType = Constant.job_business_type.business.code;
+
+/**
+ * Những trạng thái user: Đã có TTDN và đang chờ duyệt
+ */
+const orgStatus = [
+  Constant.status_business.status_value.waiting,
+  Constant.status_business.status_value.approved,
+  Constant.status_business.status_value.is_business
+];
+
 export const InputShortListSpecial = props => {
-  const { item, record, setRecord, actionSaveLocalStore, setVerifyBusiness } =
-    props;
+  const {
+    item,
+    record,
+    setRecord,
+    actionSaveLocalStore,
+    isEdit,
+    errorBusinessRef
+  } = props;
 
   let {
     state: {
@@ -90,123 +130,117 @@ export const InputShortListSpecial = props => {
   } = useAppContext();
 
   const [options, setOptions] = useState([]);
-  const [warningBusiness, setWarningBusiness] = useState(false);
+
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!!record?.job_business_type) {
-      openModalVerifyBusiness(record?.job_business_type, self);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (item?.options?.length > 0) {
-      let list = item.options;
-      // Doanh nghiệp đã xác thực - Chỉ có Doanh nghiệp
-      if (
-        self?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.approved
-      ) {
-        list = item.options.filter(
-          item => item.id === Constant.job_business_type.business.code
-        );
-      }
-      setOptions(list);
-    }
-  }, [item, self]);
-
-  useEffect(() => {
-    if (item?.options?.length > 0 && !record?.job_business_type) {
-      let optionId = item.options[0].id;
-      // Trường hợp doanh nghiệp đã xác thực
-      if (
-        self?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.approved
-      ) {
-        optionId = item.options[1].id;
-      }
+    const isFiled = Object.hasOwn(record, Constant.posting.job_business_type);
+    if (!isFiled) {
       setRecord(prevState => ({
         ...prevState,
-        job_business_type: optionId
+        job_business_type: idBusinessType
       }));
 
-      if (actionSaveLocalStore) {
-        actionSaveLocalStore();
-      }
+      actionSaveLocalStore();
     }
-  }, [options, self, record]);
+  }, [record?.job_business_type, actionSaveLocalStore]);
+
+  useImperativeHandle(
+    errorBusinessRef,
+    () => {
+      return {
+        setError() {
+          const hasBusinessInfo = isOnlyTypeBusiness(self);
+
+          const isOrgRejected =
+            self?.[Constant.status_business.field] ==
+            Constant.status_business.status_value.org_rejected;
+
+          //submit lỗi khi chưa có TTDN hoặc TTDN bị vi phạm
+          if (
+            !hasBusinessInfo &&
+            record?.job_business_type ==
+              Constant.job_business_type.business.code
+          ) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setError(ErrorJobBusiness(isOrgRejected));
+            return { isErrorBusiness: true };
+          }
+          return { isErrorBusiness: false };
+        },
+        ClearError() {
+          setError('');
+        }
+      };
+    },
+    [self, record, self]
+  );
+
+  useEffect(() => {
+    let list =
+      isEdit && !record?.is_company
+        ? businessTypes
+        : isOnlyTypeBusiness(self)
+        ? businessTypes.filter(
+            item => item.id === Constant.job_business_type.business.code
+          )
+        : businessTypes;
+
+    setOptions(list);
+    // clear error
+    if (isOnlyTypeBusiness(self) && error) {
+      errorBusinessRef.current.ClearError();
+    }
+  }, [item, self, error, isEdit]);
+
+  /**
+   *
+   * @param {*} info thông tin user
+   * @returns true: User đã có thông tin DN
+   */
+  const isOnlyTypeBusiness = useCallback(info => {
+    return orgStatus.includes(info?.[Constant.status_business.field]);
+  }, []);
 
   const changeBusiness = code => {
-    // if (record.is_anonymous) {
-    //   return;
-    // }
     if (code === record.job_business_type) {
       return;
     }
-    setWarningBusiness(false);
+    errorBusinessRef.current.ClearError();
+
     setRecord(prevState => ({
       ...prevState,
       job_business_type: code
     }));
 
-    if (actionSaveLocalStore) {
-      actionSaveLocalStore();
-    }
-    // Nếu chọn Doanh Nghiệp gọi lại thông tin của user
-    if (code === Constant.job_business_type.business.code) {
-      getSelf(code);
-    }
-  };
+    actionSaveLocalStore();
 
-  /**
-   *
-   * @param {*} code type job_business_type
-   * @param {*} data user info
-   * @returns
-   */
-  const openModalVerifyBusiness = (code, data) => {
-    if (code === Constant.job_business_type.business.code) {
-      /**
-       * Doanh nghiệp đang chờ duyệt
-       */
-      if (
-        data?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.waiting
-      ) {
-        setWarningBusiness(true);
-        return;
-      }
-
-      /**
-       * Doanh nghiệp  chưa được xác thực
-       */
-
-      if (
-        data?.[Constant.status_business.field] ==
-        Constant.status_business.status_value.reject
-      ) {
-        setVerifyBusiness(true);
-        return;
-      }
+    if (code == Constant.job_business_type.business.code) {
+      getSelf();
     }
   };
 
   // Get thông tin user
-  const getSelf = async code => {
+  const getSelf = async () => {
     const resp = await userServices.getSelf();
-
+    const filedName = Constant.status_business.field;
     if (resp.success) {
       const data = {
         ...resp.data
       };
-
-      dispatch({
-        type: userAction.LOGIN,
-        payload: { self: { ...data } }
-      });
-      // Kiểm tra thông tin Doanh nghiệp của user
-      openModalVerifyBusiness(code, data);
+      if (data?.[filedName] != self?.[filedName]) {
+        dispatch({
+          type: userAction.LOGIN,
+          payload: { self: { ...data } }
+        });
+      }
     }
   };
+
+  const actionReload = useCallback(() => {
+    getSelf();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [getSelf]);
 
   return (
     <ShortListWrapper>
@@ -233,14 +267,16 @@ export const InputShortListSpecial = props => {
           );
         })}
       </ListOption>
-      {warningBusiness &&
-        self?.[Constant.status_business.field] ==
-          Constant.status_business.status_value.waiting && (
-          <span className="verified-business">
-            *Thông tin doanh nghiệp sẽ được hiển thị tại chi tiết tin sau khi
-            được xét duyệt.
-          </span>
-        )}
+
+      {error && <span className="error-business-type">{error}</span>}
+
+      {record?.job_business_type === idBusinessType && (
+        <RenderBusinessInfo
+          status={self?.[Constant.status_business.field]}
+          actionReload={actionReload}
+          recordBusinessType={record?.job_business_type}
+        />
+      )}
     </ShortListWrapper>
   );
 };

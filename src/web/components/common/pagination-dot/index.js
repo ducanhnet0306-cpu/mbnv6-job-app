@@ -1,77 +1,75 @@
-import React, { useEffect, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowLRight,
-  ShapeCircleItem,
-  SpecialContainer,
-  WrapperDot
-} from './style';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowLRight, SpecialContainer, WrapperDot } from './style';
 
-const PaginationDot = ({ total, limit, onViewMore, maxDotAllow, loading }) => {
-  // Số dots phân trang
-  const [paginationNumber, setPaginationNumber] = useState(0);
+const maxPages = 80;
+
+const PaginationDot = ({ total = 0, limit = 1, onPageChange }) => {
+  // Số trang
+  const [paginationNumber, setPaginationNumber] = useState(() =>
+    Math.floor(total / limit)
+  );
+  const [page, setPage] = useState(1);
 
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const pagination = Math.min(Math.floor(total / limit), maxDotAllow);
+    const pagination = Math.floor(total / limit);
     setPaginationNumber(pagination);
-  }, [total, limit, maxDotAllow]);
+  }, [total, limit]);
 
   const handleChangePagination = index => {
     if (index !== activeIndex) {
       setActiveIndex(index);
       const offset = index * limit;
-      onViewMore(offset, limit);
+      onPageChange(offset, limit);
     }
   };
 
-  const handleArrowPagination = next => {
-    const newIndex = next ? activeIndex + 1 : activeIndex - 1;
+  const handleNextPagination = () => {
+    const newIndex = activeIndex + 1;
+
+    if (newIndex >= 0 && newIndex < paginationNumber && page < maxPages) {
+      setActiveIndex(newIndex);
+      setPage(newIndex + 1);
+      const offset = newIndex * limit;
+      onPageChange(offset, limit);
+    }
+  };
+
+  const handlePrevPagination = () => {
+    const newIndex = activeIndex - 1;
+
     if (newIndex >= 0 && newIndex < paginationNumber) {
       setActiveIndex(newIndex);
+      setPage(prev => prev - 1);
       const offset = newIndex * limit;
-      onViewMore(offset, limit);
+      onPageChange(offset, limit);
     }
   };
-
-  if (paginationNumber <= 1) {
-    return <></>;
-  }
 
   return (
     <>
-      <SpecialContainer loading={loading}>
+      <SpecialContainer>
         <WrapperDot>
-          <ArrowLeft
-            disable={activeIndex <= 0}
-            onClick={() => handleArrowPagination()}
-          />
-          <div className="content-dots">
-            {[...Array(paginationNumber)].map((_, index) => (
-              <ShapeCircleItem
-                key={index}
-                onClick={() => handleChangePagination(index)}
-                disable={activeIndex == index}
-              >
-                <div className={activeIndex == index && 'active'}></div>
-              </ShapeCircleItem>
-            ))}
+          <ArrowLeft onClick={handlePrevPagination} disabled={page == 1} />
+
+          <div className="content">
+            {page > 0 ? page : 1}/
+            {paginationNumber > maxPages ? maxPages : paginationNumber} Trang
           </div>
 
           <ArrowLRight
-            disable={activeIndex >= paginationNumber - 1}
-            onClick={() => handleArrowPagination(true)}
+            onClick={handleNextPagination}
+            disabled={
+              paginationNumber > maxPages
+                ? page == maxPages
+                : page == paginationNumber
+            }
           />
         </WrapperDot>
       </SpecialContainer>
     </>
   );
-};
-
-PaginationDot.defaultProps = {
-  //Hiển thị tối đa
-  maxDotAllow: 8
 };
 
 export default PaginationDot;

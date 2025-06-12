@@ -1,6 +1,5 @@
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
-import React from 'react';
 import {
   CandidatesContentTitle,
   CandidatesContentWrapper,
@@ -29,7 +28,6 @@ const CandidatesContent = ({
   params,
   setParams,
   listRecruiter,
-  setListRecruiter,
   pagination,
   onPageChange,
   candidateFilterConfig,
@@ -38,7 +36,7 @@ const CandidatesContent = ({
   searchValue,
   setSearchValue,
   citiesConfig,
-  categoryConfig
+  loading
 }) => {
   const {
     state: {
@@ -118,6 +116,7 @@ const CandidatesContent = ({
                 citiesConfig={citiesConfig}
                 trackingClassified={trackingClassified}
                 trackingSelectCandidate={trackingSelectCandidate}
+                loading={loading}
               />
             </>
           ) : (
@@ -129,6 +128,7 @@ const CandidatesContent = ({
                 citiesConfig={citiesConfig}
                 trackingClassified={trackingClassified}
                 trackingSelectCandidate={trackingSelectCandidate}
+                loading={loading}
               />
             </>
           )}

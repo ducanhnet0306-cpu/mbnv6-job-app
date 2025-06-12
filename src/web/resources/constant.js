@@ -5,7 +5,7 @@ export const Constant = {
       employer: 'employer'
     },
     width: {
-      lg: 992
+      lg: 990
     }
   },
   menu: {
@@ -37,7 +37,11 @@ export const Constant = {
     hiddenConfirmViewCandidate: 'hidden_confirm_view_candidate',
     logoutMessage: 'logoutMessage',
     mbn_cid: 'mbn_cid',
-    posting: 'posting_classified'
+    posting: 'posting_classified',
+    manage_business: 'manage_business',
+    jobseeker_data: 'jobseeker_data',
+    hidden_auto_apply: 'hidden_auto_apply',
+    suggestJobs: 'suggest_jobs'
   },
   pagination: {
     dots: '...',
@@ -64,8 +68,7 @@ export const Constant = {
       ward: 'ward_id',
       street: 'street_id',
       category_id: 'category_id',
-      subcategory_id: 'subcategory_id',
-      property_type: 'property_type'
+      subcategory_id: 'subcategory_id'
     },
     code: {
       city: 'city',
@@ -98,9 +101,7 @@ export const Constant = {
       decima: 'decimal'
     },
     full_name: 'full_name',
-    job_business_type: 'job_business_type',
-    business_name: 'business_name',
-    business_image: 'business_image'
+    job_business_type: 'job_business_type'
   },
   input_type: {
     select: 'select',
@@ -122,7 +123,9 @@ export const Constant = {
     upload: 'upload',
     upload_avatar: 'upload_avatar',
     text_validate: 'text_validate',
-    custom: 'custom'
+    custom: 'custom',
+    upload_files: 'upload_files',
+    email_org: 'email_org'
   },
   input_name: {
     birth_year: 'birth_year',
@@ -154,7 +157,8 @@ export const Constant = {
   },
   notify: {
     code: {
-      candidate_apply: 'ung-vien-ung-tuyen'
+      candidate_apply: 'ung-vien-ung-tuyen',
+      business_view_profile: 'doanh-nghiep-xem-ho-so'
     },
     action: {
       popup: 'popup',
@@ -291,11 +295,11 @@ export const Constant = {
       code: 900
     },
     business: {
-      name: 'Doanh nghiệp',
+      name: 'Công ty',
       code: 901
     }
   },
-  default_category_list: ['category_id', 'subcategory_id', 'property_type'],
+
   status_business: {
     field: 'organization_status',
     status_value: {
@@ -304,7 +308,11 @@ export const Constant = {
       // Chờ duyệt
       waiting: 2,
       //  Đã duyệt
-      approved: 3
+      approved: 3,
+      // org_level >= 2
+      is_business: 4,
+      // TT DN vi phạm
+      org_rejected: 5
     }
   },
   organization_types: [
@@ -320,11 +328,11 @@ export const Constant = {
     }
   ],
   verify_status: [
-    { id: 1, name: 'Đang chờ duyệt', bgColor: '#FFE880' },
-    { id: 2, name: 'Đã được duyệt', bgColor: '#B7EFC3' },
-    { id: 3, name: 'Đang chờ xác thực', bgColor: '#FFE880' },
-    { id: 5, name: 'Đã xác thực', bgColor: '#B7EFC3' },
-    { id: 4, name: '', bgColor: '#FFFFFF' }
+    { id: 1, name: '', bgColor: 'none' },
+    { id: 2, name: '', bgColor: 'none' },
+    { id: 5, name: '', bgColor: 'none' },
+    { id: 4, name: '', bgColor: 'none' },
+    { id: 3, name: 'Cần xác thực', bgColor: '#FFE880' }
   ],
   verify_status_ids: {
     waiting_approved: 1,
@@ -336,5 +344,9 @@ export const Constant = {
   refer_type: {
     logo: 1,
     attachments: 2
-  }
+  },
+  tracking_contact_type: { call: 0, chat: 1, login: 2 },
+  // Sort: Tin mới nhất
+  sort_type_latest: 3000,
+  sort_type_business: 3001
 };

@@ -1,7 +1,28 @@
+import queryString from 'query-string';
+import PropTypes from 'prop-types';
+import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import { useAppContext } from '@/context';
+import { Constant } from '@/resources';
+import {
+  convertObjectToObjectByID,
+  convertObjectToParam,
+  scrollToTopSmoothly
+} from '@/utils/common';
 import { loadFavoriteClassifieds } from '@/utils/favorites';
-import { Breadcrumb, Container, SplitLine } from '../common';
+import { getSelectJobGA } from '@/utils/ga';
+import { trackingImpression } from '@/utils/listing';
+import { filterServices, getApiResp } from '@/services';
 import Meta from '../common/seo/meta';
+import ClassifiedNote from './note';
+import ListingPosting from './post';
+import ListingQuickLink from './quicklink';
+import SEO from '../common/seo';
+import ListingTag from './tag';
+import Filter from './filter';
+import { Jobseeker } from './jobseeker';
+import ListingLinkV2 from './linkv2';
+import { Breadcrumb, Container, SplitLine } from '../common';
 import SlickStyle from '@/styles/slick';
 import {
   ListingContent,
@@ -9,27 +30,6 @@ import {
   ListingSidebar,
   ListingTitleWrapper
 } from './style';
-import { Constant } from '@/resources';
-import ClassifiedNote from './note';
-import ListingPosting from './post';
-import ListingQuickLink from './quicklink';
-import SEO from '../common/seo';
-import ListingTag from './tag';
-import ListingLink from './link';
-import Filter from './filter';
-import { classifiedServices, filterServices, getApiResp } from '@/services';
-import {
-  convertObjectToObjectByID,
-  convertObjectToParam,
-  getHash
-} from '@/utils/common';
-import { useRouter } from 'next/router';
-import PropTypes from 'prop-types';
-import { Jobseeker } from './jobseeker';
-import { useAppContext } from '@/context';
-import { getSelectJobGA } from '@/utils/ga';
-import { trackingImpression } from '@/utils/listing';
-import ListingLinkV2 from './linkv2';
 
 const trackingIds = [];
 
@@ -46,25 +46,22 @@ const propTypes = {
   categoryConfig: PropTypes.object
 };
 
-/** Cached classifieds. */
-const _classifieds = {};
-
-const getUrl = f => {
+export const getUrl = f => {
   return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
-const getPages = page => {
-  let arr = [];
-  for (let i = 1; i <= page; i++) {
-    arr.push(i);
+export const getUrlWithQuery = (filtersData, sort) => {
+  let url = filtersData.url;
+
+  const filtersDataQuery = queryString.parse(filtersData?.query);
+
+  // query value
+  if (Object.keys(filtersDataQuery).length > 0) {
+    return url + `?${filtersData?.query}` + `&job_sort=${sort}`;
+  } else {
+    return url + `?job_sort=${sort}`;
   }
-  return arr;
 };
-
-const convertURLtoID = url => {
-  return url.replace(/[^a-zA-Z0-9]/g, '');
-};
-
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
@@ -82,40 +79,29 @@ const ListingBase = props => {
     quicklink,
     specials,
     seo,
-    filterConfig,
-    categoryConfig,
-    citiesConfig,
-    jobConfig
+    filterConfig = {},
+    categoryConfig = {},
+    citiesConfig = {},
+    jobConfig = {}
   } = props;
 
-  // Location hash for paging.
-  const hashID = convertURLtoID(router.asPath);
-  const hashPath = getHash(router.asPath);
-  const hashPage = Math.max(1, parseInt(hashPath.page || 1));
-  const hashFocusId = parseInt(hashPath.focus_id || 0);
+  const { query, asPath } = router;
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
 
   /* Classified */
-  const [classifiedList, setClassifiedList] = useState(() => {
-    if (hashPage > 1) {
-      const data = _classifieds[hashID];
-      if (data) {
-        return data;
-      }
-    }
-    return props.classified;
-  });
-  const [specialList, setSpecialList] = useState(specials || []);
+  const [classifiedList, setClassifiedList] = useState(
+    props.classified || { total: 0, items: [] }
+  );
+  const [specialList, setSpecialList] = useState(specials || {});
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [newQuickJobs, setNewQuickJobs] = useState([]);
+  const [currentPage, setCurrentPage] = useState(parseInt(query.page || 1));
 
   /* Record filter */
-  const [filters, setFilters] = useState(
+  const [filters, setFilters] = useState(() =>
     convertObjectToObjectByID(filterValues?.filters)
   );
   const [currentFilterValues, setCurrentFilterValues] = useState(
@@ -128,9 +114,11 @@ const ListingBase = props => {
     }
   );
 
-  const [loading, setLoading] = useState(false);
   const [detail, setDetail] = useState(null);
-  const [loadMultiPageDone, setLoadMultiPageDone] = useState(false);
+
+  const [sortValue, setSortValue] = useState(
+    +query?.job_sort || Constant.sort_type_latest
+  );
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -161,7 +149,6 @@ const ListingBase = props => {
       trackingSearch(filters);
       setFilters(filters);
       setCurrentFilterValues(filterValues);
-
       setDetail(null);
     }
   }, [props.id]);
@@ -169,38 +156,18 @@ const ListingBase = props => {
   useEffect(() => {
     if (!router.isReady) return;
 
-    const data = _classifieds[hashID];
-    if (hashPage > 1) {
-      if (data) {
-        setClassifiedList(data);
-      } else {
-        const pages = getPages(hashPage);
-        getClassifiedsAtPage(pages);
-      }
-    } else {
-      if (!data) _classifieds[hashID] = props.classified;
-      setClassifiedList(props.classified);
-    }
+    setClassifiedList(props.classified);
+    setSpecialList(props.specials);
 
-    if (hashPage != currentPage) {
-      setCurrentPage(hashPage);
+    const page = Math.max(1, parseInt(query.page || 1));
+    if (page != currentPage) {
+      setDetail(null);
+      setCurrentPage(page);
     }
   }, [router]);
 
   useEffect(() => {
-    if (!router.isReady) return;
-
-    const getDataDone = hashPage === 1 || (hashPage > 1 && loadMultiPageDone);
-    if (hashFocusId > 0 && getDataDone) {
-      const element = document.getElementById(hashFocusId);
-      if (element) {
-        element.scrollIntoView({ block: 'center' });
-      }
-    }
-  }, [router, loadMultiPageDone]);
-
-  useEffect(() => {
-    if (classifiedList.items.length === 0) {
+    if (classifiedList?.items?.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
         search_term: filters.q
@@ -208,51 +175,22 @@ const ListingBase = props => {
     }
   }, [classifiedList]);
 
+  // Cờ này để tắt popup giới thiệu ứng tuyển tự động
+  // Chỉ hiện 1 lần trong phiên đăng nhập của user
   useEffect(() => {
-    if (currentFilterValues?.links) {
-      const getQuickJobs = currentFilterValues.links.slice(0, 5);
-
-      setNewQuickJobs([
-        ...getQuickJobs,
-        {
-          id: 0,
-          name: 'Tất cả ngành nghề',
-          icon_pos: { x: '74', y: '2986' },
-          url: ''
-        }
-      ]);
-    }
-  }, [currentFilterValues?.links]);
+    return () => {
+      sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, true);
+    };
+  }, []);
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList?.total > 0;
 
-  const showTags = hasClassified && currentFilterValues.tags?.length > 0;
+  const hasShowTags = hasClassified && currentFilterValues.tags?.length > 0;
 
-  const getClassifiedsAtPage = async pages => {
-    let newItems = [];
-    let total = 0;
-    setLoadMultiPageDone(false);
-    for (const page of pages) {
-      let resp = await classifiedServices.getClassifieds({
-        ...filters,
-        offset: (page - 1) * Constant.pagination.limit,
-        limit: Constant.pagination.limit
-      });
-      if (resp.success) {
-        newItems = newItems.concat(resp.data.items);
-        total = resp.data.total;
-      }
-    }
-    const data = { total, items: newItems };
-    _classifieds[hashID] = data;
-    setClassifiedList(data);
-    setLoadMultiPageDone(true);
-  };
-
-  const showLinks =
+  const isShowLinks =
     hasClassified &&
-    !showTags &&
+    !hasShowTags &&
     tagId == 0 &&
     currentFilterValues.links?.length > 0;
 
@@ -264,32 +202,25 @@ const ListingBase = props => {
     );
   }
 
-  const onViewMore = async () => {
-    setLoading(true);
+  const onPageChange = async page => {
+    if (page > 0 && page !== currentPage) {
+      let newUrl = getUrl(currentFilterValues);
+      const asPathObject = queryString.parse(asPath?.split('?')[1]);
 
-    const offset = currentPage * Constant.pagination.limit;
-    const obj = { ...filters, offset, limit: Constant.pagination.limit };
-    const params = convertObjectToParam(obj);
-    const resp = await getApiResp(classifiedServices.getClassifieds, params);
-    if (resp?.items) {
-      const newPage = currentPage + 1;
-      setCurrentPage(newPage);
-      const newUrl = getUrl(currentFilterValues) + `#page=${newPage}`;
-      const data = {
-        total: resp.total,
-        items: [...classifiedList.items, ...resp.items]
-      };
-      const urlID = convertURLtoID(newUrl);
-      setClassifiedList(data);
-      _classifieds[urlID] = data;
+      if (Object.keys(asPathObject).length > 0 && currentFilterValues?.query) {
+        newUrl = newUrl + `&page=${page}` + `&job_sort=${sortValue}`;
+      } else {
+        newUrl = newUrl + `?page=${page}` + `&job_sort=${sortValue}`;
+      }
 
-      router.push(newUrl, undefined, { shallow: true });
+      router.push(newUrl, undefined, { scroll: false });
+      scrollToTopSmoothly(500);
     }
-    setLoading(false);
   };
 
   const onFilterChanged = async filter => {
     setDetail(null);
+
     setFilters(filter);
 
     if (filter.tag_id) {
@@ -306,7 +237,9 @@ const ListingBase = props => {
       filterValuesResp.key_query != currentFilterValues.key_query
     ) {
       setCurrentPage(1);
-      const newUrl = getUrl(filterValuesResp);
+
+      let newUrl = getUrlWithQuery(filterValuesResp, sortValue);
+
       router.push(newUrl, undefined, { shallow: false, scroll: true });
     }
   };
@@ -329,16 +262,12 @@ const ListingBase = props => {
     }
   };
 
-  const onChangeSort = sortBy => {
-    onFilterChanged({ ...filters, sort: sortBy });
-  };
-
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({ ...data, post_listing });
   };
 
-  const empty = classifiedList.items.length === 0;
+  const isEmpty = classifiedList?.items?.length === 0;
 
   return (
     <>
@@ -351,6 +280,7 @@ const ListingBase = props => {
         recordFilter={filters}
         setRecordFilter={onFilterChanged}
         resultsFilter={currentFilterValues}
+        sortValue={sortValue}
       />
 
       <Container>
@@ -365,14 +295,12 @@ const ListingBase = props => {
 
         <ListingContent>
           <ListingMain showDetail={!!detail}>
-            {showTags && <ListingTag items={currentFilterValues.tags} />}
+            {hasShowTags && <ListingTag items={currentFilterValues.tags} />}
 
-            {/* {showLinks && <ListingLink items={currentFilterValues.links} />} */}
-
-            {showLinks && (
+            {isShowLinks && (
               <ListingLinkV2
-                items={newQuickJobs}
-                quickJobs={currentFilterValues.links}
+                items={currentFilterValues.links}
+                sortValue={sortValue}
               />
             )}
 
@@ -384,24 +312,20 @@ const ListingBase = props => {
                   self={self}
                   citiesConfig={citiesConfig}
                   jobConfig={jobConfig}
+                  sourceCode="vln-listing"
                 />
               </div>
             )}
 
-            {empty && <ClassifiedNote status="empty" />}
+            {isEmpty && <ClassifiedNote status="empty" />}
 
             <ListingPosting
-              classifieds={classifiedList.items}
-              similars={classifiedList.similars}
+              classifieds={classifiedList?.items}
+              similars={classifiedList?.similars}
               total={classifiedList?.total}
-              specials={specialList.items}
-              onViewMore={onViewMore}
-              getMoreLoading={loading}
-              sortBy={
-                currentFilterValues?.filters[Constant.filters.field.sort] || 0
-              }
-              filterConfig={filterConfig}
-              onChangeSort={onChangeSort}
+              specials={specialList?.items}
+              activePage={currentPage}
+              onPageChange={onPageChange}
               jobConfig={jobConfig}
               onTrackingGA={onTrackingGA}
               detail={detail}
@@ -409,6 +333,9 @@ const ListingBase = props => {
               categoryConfig={categoryConfig}
               citiesConfig={citiesConfig}
               trackingIds={trackingIds}
+              sortValue={sortValue}
+              setSortValue={setSortValue}
+              currentFilterValues={currentFilterValues}
             />
           </ListingMain>
 
@@ -420,6 +347,7 @@ const ListingBase = props => {
                 self={self}
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
+                sourceCode="vln-listing"
               />
 
               <ListingQuickLink quicklink={quickLinks} />
@@ -429,7 +357,9 @@ const ListingBase = props => {
 
         <SplitLine heightMobile={12} heightDesktop={22} />
 
-        <SEO data={seoData} />
+        {!router.query?.page || router.query?.page < 2 ? (
+          <SEO data={seoData} />
+        ) : null}
 
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>

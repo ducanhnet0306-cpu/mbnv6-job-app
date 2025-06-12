@@ -1,4 +1,5 @@
 import { device } from '@/styles/break-points';
+import Image from 'next/image';
 import styled from 'styled-components';
 
 const FlexGap16 = styled.div`
@@ -6,7 +7,6 @@ const FlexGap16 = styled.div`
   gap: 16px;
   flex-direction: column;
   background-color: #ffffff;
-  padding: 16px 24px;
   border-radius: 4px;
 `;
 
@@ -15,7 +15,6 @@ const FlexGap24 = styled.div`
   flex-direction: column;
   gap: 24px;
   background-color: #ffffff;
-  padding: 16px 24px;
   border-radius: 4px;
 `;
 
@@ -24,40 +23,34 @@ export const VerifyOrgWrapper = styled.div`
   display: flex;
   gap: 16px;
   flex-direction: column;
+  background-color: #ffffff;
+  padding: 24px 32px;
+  border-radius: 4px;
 
-  ${device.up.lg`
-    min-width: var(--employer-container-width);
+  ${device.down.md`
+    background-color: unset;
+    padding: 0;
+    gap: 8px;
   `}
 `;
 
 export const InfoWrapper = styled(FlexGap16)`
   ${device.down.md`
-    padding: 24px 12px 16px 12px;
+    padding: 16px 12px;
   `}
 `;
 
 export const DescriptionWrapper = styled(FlexGap24)`
   ${device.down.md`
     padding: 16px 12px;
+    gap: 16px;
   `}
 `;
 
 export const VerifyWrapper = styled(FlexGap24)`
-  padding: 0;
-  .title-wrapper {
-    padding: 16px 24px 0 24px;
-    .benefit {
-      font-size: 14px;
-      line-height: 21px;
-      cursor: pointer;
-      color: var(--default);
-      margin-left: 8px;
-    }
-
-    ${device.down.md`
-        padding: 16px 12px 0 12px;
+  ${device.down.md`
+    padding: 16px 12px;
   `}
-  }
 `;
 
 export const VerifyTitle = styled.span`
@@ -67,12 +60,12 @@ export const VerifyTitle = styled.span`
   color: #212325;
   cursor: default;
 
-  ${props => props.isHide && `${device.down.md`display: none;`}`}
+  ${props => props.isHide && `${device.down.lg`display: none;`}`}
 
   ${device.down.md`
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 27px;
+    line-height: 22.5px;
   `}
 `;
 
@@ -107,16 +100,6 @@ export const BadgeWrapper = styled.div`
   }
 `;
 
-export const ImageWrapper = styled.div`
-  position: relative;
-  width: 20px;
-  height: 20px;
-
-  img {
-    cursor: pointer;
-  }
-`;
-
 export const Badge = styled.div`
   color: #ffffff;
   background-color: ${props => (props.isVerify ? '#00AB56' : '#B1B3B5')};
@@ -142,28 +125,28 @@ export const OrgAddress = styled.div`
   line-height: 21px;
   color: #64646d;
   cursor: default;
-  ${device.down.md`
-    max-width: 248px;
-  `}
 `;
 
 export const DescriptionInfoWrapper = styled.div`
   display: flex;
-  gap: 56px;
+  gap: 24px;
   width: 100%;
 
-  .website {
-    max-width: 350px;
+  :last-child {
+    width: unset;
+    flex: 1;
   }
 
   ${device.down.md`
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 16px;
   `}
 `;
 
 export const DescriptionBlock = styled.div`
+  width: 160px;
+  flex: none;
   .title {
     font-size: 14px;
     line-height: 21px;
@@ -176,12 +159,36 @@ export const DescriptionBlock = styled.div`
     line-height: 24px;
     color: #000000;
     white-space: nowrap;
+
+    ${device.down.md`
+      font-size: 14px;
+      line-height: 21px;
+    `}
   }
 
-  .last-child,
-  .site {
+  .last-child {
     white-space: normal;
   }
+
+  .site {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    ${device.down.md`
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: unset;
+    `}
+  }
+
+  ${device.down.md`
+    width: 100%;
+  `}
 `;
 
 export const VerifyTitleWrapper = styled.div`
@@ -190,18 +197,9 @@ export const VerifyTitleWrapper = styled.div`
   align-items: center;
   gap: ${props => props.gap};
   flex-direction: ${props => props.flexDirection};
-
-  .edit {
-    text-decoration: underline;
-    cursor: pointer;
-    color: var(--default);
-    font-size: 14px;
-    line-height: 21px;
-  }
 `;
 
 export const Description = styled.div`
-  max-width: 720px;
   font-size: 14px;
   line-height: 21px;
   color: #000000;
@@ -252,54 +250,212 @@ export const Spinner = styled.div`
   align-items: center;
 `;
 
-const TooltipWrapper = styled.div`
-  background-color: #454749;
-  padding: 6px;
-  border-radius: 4px;
-  position: absolute;
-  bottom: 27px;
-  left: -20px;
-  width: fit-content;
-  text-align: center;
-  width: 177px;
+export const ContentVerifyWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 540px;
+`;
 
-  &::before {
-    content: ' ';
-    left: 32px;
-    border: solid transparent;
-    height: 0;
-    width: 0;
-    position: absolute;
-    pointer-events: none;
-    border-width: 8px;
-    margin-left: calc(9px * -1);
-    top: 100%;
-    border-top-color: #454749;
-    ${device.down.md`
-      display: none;
-    `}
+export const ContentVerifyItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+export const ContentVerifyTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+export const Title = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  .title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 19.5px;
+
+    .required {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+      color: #bf1d28;
+    }
   }
+`;
+
+export const ResendEmail = styled.div`
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--default);
+  cursor: pointer;
 
   ${device.down.md`
-    bottom: -83px;
-    left: -154px;
+    margin-top: -8px;
   `}
 `;
 
-const TooltipContent = styled.div`
-  span {
-    font-size: 12px;
-    line-height: 13.8px;
-    color: #ffffff;
+export const EditWrapper = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  .edit {
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--default);
+    font-size: 14px;
+    line-height: 21px;
+    white-space: nowrap;
   }
 `;
 
-export const Tooltip = ({ title }) => {
+export const AttachmentsWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+`;
+
+const AttachmentItemWrapper = styled.a`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  border-radius: 4px;
+  outline: 1px solid var(--default);
+  padding: 5.5px 12px;
+  width: 124px;
+  cursor: pointer;
+  > span {
+    color: var(--default);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+`;
+
+export const AttachmentItem = ({ item }) => {
   return (
-    <TooltipWrapper>
-      <TooltipContent>
-        <span>{title}</span>
-      </TooltipContent>
-    </TooltipWrapper>
+    <AttachmentItemWrapper href={item.url} target="_blank">
+      <span>{item.title}</span>
+    </AttachmentItemWrapper>
   );
 };
+
+const SuggestionBoxWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background-color: #fffced;
+  border: 1px solid #ffe880;
+  border-radius: 8px;
+`;
+
+const SuggestionBoxTitle = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 19.5px;
+    color: #078959;
+  }
+`;
+
+const SuggestionBoxContent = styled.div`
+  > li {
+    font-size: 13px;
+    line-height: 1.5;
+    list-style: none;
+    margin-left: 0;
+    position: relative;
+    padding-left: 20px;
+
+    &::before {
+      content: '•'; /* bullet point */
+      position: absolute;
+      left: 4px;
+      color: #000;
+      font-size: 16px; /* Tăng kích thước bullet point */
+      line-height: 1.2; /* Điều chỉnh để căn giữa với text */
+    }
+
+    a {
+      color: #084ab9;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+`;
+
+export const SuggestionBox = ({ title, content }) => {
+  return (
+    <SuggestionBoxWrapper>
+      <SuggestionBoxTitle>
+        <Image
+          src="/images/manage-organization/suggest-icon.svg"
+          width={24}
+          height={24}
+          alt=""
+        />
+        <span>{title}</span>
+      </SuggestionBoxTitle>
+      <SuggestionBoxContent>{content}</SuggestionBoxContent>
+    </SuggestionBoxWrapper>
+  );
+};
+
+export const BadgeStatus = styled.div`
+  background-color: ${props => props.bgColor};
+  border-radius: 16px;
+  padding: 4px 8px;
+  width: fit-content;
+  font-size: 12px;
+  line-height: 18px;
+`;
+
+export const Input = styled.input`
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  outline: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+
+  &::placeholder {
+    color: #b1b3b5;
+    font-size: inherit;
+  }
+
+  &:disabled {
+    color: #212325;
+    background-color: #ecedef;
+    cursor: not-allowed;
+    border: 1px solid #dadcdf;
+  }
+  &:read-only {
+    background-color: var(--cement-lightest);
+    cursor: not-allowed;
+  }
+  &:focus {
+    border: 1px solid var(--rug-light);
+  }
+  border: 1px solid #dddde3;
+  &[aria-invalid='true'],
+  &[aria-valid='false'] {
+    border: 1px solid var(--state-negative);
+  }
+  ${device.down.lg`
+    font-size: 14px;
+  `}
+`;

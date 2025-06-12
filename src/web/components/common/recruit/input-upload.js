@@ -1,5 +1,5 @@
 import { Constant } from '@/resources';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { ImageUploaded, InputWrapper, SatisfiedRequired } from './style';
@@ -39,7 +39,7 @@ const Label = styled.div`
   line-height: 21px;
 `;
 
-const UploadWrapper = styled.div`
+const UploadWrapper = ({ hasFile }) => styled.div`
   > div {
     width: 109px;
     height: 109px;
@@ -59,6 +59,12 @@ const UploadWrapper = styled.div`
       line-height: 16px;
       color: #ff9362;
     }
+
+    ${hasFile &&
+    `
+     border: none;
+     background-color: transparent;
+    `}
   }
 `;
 
@@ -66,6 +72,26 @@ const IconCamera = styled.div`
   width: 48px;
   height: 48px;
   background: url('/images/camera-fill-orange.png') no-repeat center;
+`;
+
+const Action = styled.div`
+  padding: 4px;
+  background-color: var(--state-white);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+
+  img {
+    cursor: pointer;
+  }
+`;
+
+const EditButton = styled(Action)`
+  position: absolute;
+  cursor: pointer;
+  bottom: 6px;
+  right: 6px;
+  z-index: 2;
 `;
 
 export const InputUpload = props => {
@@ -166,6 +192,11 @@ const UploadAvatar = props => {
     setModalCropImage(!modalCropImage);
   };
 
+  const getStyled = useMemo(
+    () => (file ? { position: 'absolute', marginTop: '30px' } : {}),
+    [file]
+  );
+
   return (
     <>
       <UploadImageWrapper>
@@ -175,7 +206,6 @@ const UploadAvatar = props => {
             <div>
               <ImageUploaded
                 data={file}
-                editImage={handleEditImage}
                 removeImage={handleRemoveImage}
                 disableBtn={disableBtn}
               />
@@ -186,18 +216,26 @@ const UploadAvatar = props => {
         <UploadBase
           maxFiles={1}
           ref={uploadRef}
-          wrapper={UploadWrapper}
-          wrapperStyle={{ display: file ? 'none' : 'block' }}
+          wrapper={UploadWrapper({ hasFile: file ? true : false })}
           files={file ? [file] : []}
           setFiles={setFiles}
+          wrapperStyle={getStyled}
           modalUpload={modalCropImage}
           handleModalUpload={handleModalUpload}
           fileUrl={fileUrl}
+          isEdit={true}
+          editContent={
+            <EditButton>
+              <img alt="" src="/icons/edit-icon.svg" width={16} height={16} />
+            </EditButton>
+          }
         >
-          <div onClick={handleModalUpload}>
-            <IconCamera />
-            <p>Tải ảnh lên</p>
-          </div>
+          {!file && (
+            <div>
+              <IconCamera />
+              <p>Tải ảnh lên</p>
+            </div>
+          )}
         </UploadBase>
       </UploadImageWrapper>
     </>

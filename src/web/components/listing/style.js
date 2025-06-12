@@ -1,10 +1,9 @@
-import { filterServices } from '@/services';
 import styled, { css } from 'styled-components';
+import { filterServices } from '@/services';
 import { device } from 'styles/break-points';
 
 export const ListingContent = styled.div`
   display: flex;
-  flex-wrap: wrap;
   gap: 24px;
 `;
 
@@ -12,7 +11,7 @@ export const ListingMain = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: ${props => (props.showDetail ? '100%' : '749px')};
+  max-width: ${props => (props.showDetail ? '100%' : '846px')};
   width: 100%;
 
   ${device.down.lg`
@@ -21,7 +20,7 @@ export const ListingMain = styled.div`
 `;
 
 export const ListingSidebar = styled.div`
-  width: 300px;
+  width: 266px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -38,13 +37,25 @@ export const ListingTitleWrapper = styled.div`
   `}
 
   h1 {
-    font-size: 18px;
-    line-height: 40px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 36px;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    font-weight: 700;
     color: var(--cement-darkest);
+
+    ${device.down.md`
+      font-size: 18px;
+      line-height: 27px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      white-space: unset;
+    `}
   }
 `;
 
@@ -63,7 +74,7 @@ export const WrapperTooltipApply = styled.div`
 `;
 
 export const TooltipApply = styled.div`
-  background: #454749;
+  background: #001018;
   padding: 4px;
   border-radius: 4px;
   padding: 6px;
@@ -97,7 +108,7 @@ export const TooltipApply = styled.div`
     content: ' ';
     width: 9px;
     height: 9px;
-    background-color: var(--cement-darker);
+    background-color: #001018;
     border: solid transparent;
     position: absolute;
     clip-path: polygon(50% 85%, 100% 0, 0 0);
@@ -110,5 +121,40 @@ export const TooltipApply = styled.div`
         bottom: 0px;
         clip-path: polygon(50% 0, 100% 100%, 0 100%);
       `}
+  }
+`;
+
+export const TooltipCopy = styled.div`
+  background: #ecf6fe;
+  padding: 3px 5px;
+  border-radius: 8px;
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  width: fit-content;
+  z-index: 1;
+  transform: translateX(-50%);
+
+  span {
+    font-family: Arial;
+    font-size: 13px;
+    color: #000000;
+    font-weight: 400;
+    line-height: 150%;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  &::before {
+    content: ' ';
+    width: 9px;
+    height: 9px;
+    background-color: #ecf6fe;
+    border: solid transparent;
+    position: absolute;
+    clip-path: polygon(50% 85%, 100% 0, 0 0);
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 `;

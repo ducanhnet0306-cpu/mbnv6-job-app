@@ -1,5 +1,5 @@
 import { device, size } from '@/styles/break-points';
-import { css, styled } from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const PostInfoWrapper = styled.div`
   display: flex;
@@ -94,145 +94,10 @@ export const PostSidebarWrapper = styled.div`
     width: 100%;
     background: #ffffff;
   `}
-`;
-
-export const PostSidebarButtonWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  ${device.down.lg`
-    display: none;
-  `}
-`;
-
-const groupedButtonWrapperCss = css`
-  width: 100%;
-  padding: 0;
-  gap: 0;
-  height: 67px;
-
-  button {
-    flex-direction: column;
-    gap: 4px;
-    border: none;
-    height: 100%;
-    border-radius: 0;
-  }
-`;
-
-export const PostSidebarMobileWrapper = styled.div`
-  position: fixed;
-  bottom: 0;
-  z-index: 100;
-  display: flex;
-  gap: 8px;
-  padding: 8px;
-  width: 100%;
-  height: 76px;
-  background-color: var(--state-white);
-  box-shadow: 0px 1px 4px 0px #00000033;
-
-  ${device.up.lg`
-    display: none;
-  `}
-
-  ${props => props.grouped && groupedButtonWrapperCss};
-`;
-
-const MobileButton = styled.button`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  flex: 1;
-  padding: 8px 16px;
-  border: solid 1px currentColor;
-  border-radius: 8px;
-  height: 40px;
-  justify-content: center;
-  align-items: center;
-`;
-
-export const MessageButton = styled(MobileButton)`
-  background-color: var(--state-white);
-  order: ${props => props.order};
-  position: relative;
-  border-color: var(--default);
-
-  a {
-    color: var(--default);
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 23px;
-  }
-
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  &::before {
-    content: url('/icons/chat.svg');
-  }
-`;
-
-export const ApplyButton = styled(MobileButton)`
-  color: var(--state-white);
-  background-color: var(--green-default);
-  order: 2;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 23px;
-
-  &::before {
-    content: url('/icons/apply.svg');
-  }
-
-  &:disabled {
-    opacity: 0.5;
-  }
-`;
-
-export const CallButton = styled(MobileButton)`
-  background-color: var(--state-white);
-  order: ${props => props.order};
-  position: relative;
-  border-color: var(--default);
-
-  a {
-    color: var(--default);
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 23px;
-  }
-
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  &::before {
-    content: url('/icons/phone.svg');
-  }
-`;
-
-export const UserInfoWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  img {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-  }
-
-  span {
-    line-height: 24px;
+  .box-partner {
+    ${device.down.lg`
+      margin: 0 12px;
+    `}
   }
 `;
 
@@ -275,51 +140,6 @@ export const ImageItemWrapper = styled.div`
     height: 100%;
     object-fit: cover;
   }
-`;
-
-export const ImageReaction = styled.div`
-  display: flex;
-  gap: 10px;
-  position: absolute;
-  top: 16px;
-  right: 12px;
-`;
-
-const RoundedButton = styled.button`
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #dadcdfb2;
-  background-repeat: no-repeat;
-  background-position: center;
-
-  ${device.up.lg`
-    &:hover {
-      background-color: #dadcdf;
-    }
-  `}
-`;
-
-export const LikeButton = styled(RoundedButton)`
-  background-image: url('/icons/heart-white.svg');
-  background-color: ${props => (props.liked ? '#FF641E' : '#dadcdfb2')};
-
-  @media (min-width: ${size.lg}px) {
-    &:hover {
-      background-color: ${props => (props.liked ? '#f99d75' : '#dadcdf')};
-    }
-  }
-`;
-
-export const ImageCount = styled.div`
-  position: absolute;
-  right: 0;
-  bottom: 14px;
-  border-radius: 40% 0 0 40%;
-  background-color: #dadcdfb2;
-  padding: 6px 11px;
-  font-size: 13px;
-  line-height: 19.5px;
 `;
 
 export const JobHeaderWrapper = styled.div`
@@ -424,6 +244,7 @@ export const Buttons = styled.div`
   @media (max-width: ${size.lg}px) {
     margin-top: 16px;
     position: static;
+    gap: 8px;
 
     ${props =>
       props.isFixed &&
@@ -698,87 +519,6 @@ export const JobDescriptionContent = styled.div`
   font-size: 15px;
 `;
 
-export const ButtonWrapper = styled.div`
-  display: flex;
-  gap: 8px;
-  padding-top: 8px;
-  justify-content: space-between;
-
-  ${device.down.lg`
-    gap: 12px;
-
-    button {
-      padding: 6px 8px !important;
-      
-      span {
-        font-weight: 400 !important;
-        white-space: pre;
-      }
-    }
-  `}
-`;
-
-export const NoteService = styled.div`
-  width: 100%;
-  background-color: #ecedef;
-  padding: 12px;
-
-  .desktop-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    img {
-      width: 64px;
-      height: 64px;
-
-      ${device.down.lg`
-        width: 40px;
-        height: 40px;
-      `}
-    }
-
-    > div {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-
-      p.title {
-        color: #000000;
-        font-size: 14px;
-        line-height: 21px;
-        font-weight: 700;
-
-        .service-end {
-          color: #b31312;
-        }
-      }
-
-      ${device.down.lg`
-        p.title {
-          line-height: 18px;
-          font-size: 12px;
-        }
-      `}
-    }
-  }
-
-  .sub-title {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #000000;
-
-    &.mobile-only {
-      margin-top: 4px;
-    }
-  }
-
-  ${device.down.md`
-    border-radius: 8px;
-  `}
-`;
-
 export const NameWrapper = styled.div`
   display: flex;
   flex-direction: column;
@@ -800,7 +540,106 @@ export const BadgeLoyal = styled.div`
   }
 `;
 
-export const MobileWarningWrapper = styled.div`
-  margin-top: 6px;
+export const MoreOptions = styled.div`
+  position: absolute;
+  display: flex;
+  flex-direction: column;
   background-color: #fff;
+  box-shadow: 0px 2px 6px 2px #00000026;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  width: max-content;
+
+  ${props =>
+    props.scrollOver
+      ? css`
+          bottom: 48px;
+          right: 0px;
+        `
+      : css`
+          right: 0px;
+          top: 48px;
+        `}
+
+  ${device.up.lg`
+      right: 0px;
+      top: 50px;
+  `}
+`;
+
+export const Option = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+
+  span {
+    font-size: 14px;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  ${device.up.lg`
+    &:hover {
+      background-color: #effff4;
+    }
+  `}
+`;
+
+export const NoteServiceWrapper = styled.div`
+  ${device.down.md`
+    background-color: #ffffff;
+  `}
+`;
+
+export const NoteService = styled.div`
+  background-color: #dbeeff;
+  border-radius: 16px;
+  position: relative;
+  height: 107px;
+
+  > img {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+
+    ${device.down.md`
+      width: 176px;
+      height: 107px
+    `}
+  }
+
+  ${device.down.md`
+    margin: 0 16px;
+  `}
+`;
+
+export const ContentWrapper = styled.div`
+  padding: 20px 160px 20px 116px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .title {
+    font-weight: 600;
+    color: #02296a !important;
+    ${device.down.md`
+      font-size: 12px !important;
+    `}
+  }
+
+  .content {
+    font-size: 14px;
+    line-height: 150%;
+    color: #212325;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
+
+  ${device.down.md`
+    padding: 40px 0px 16px 84px;
+  `}
 `;

@@ -1,7 +1,6 @@
 import { device } from '@/styles/break-points';
+import { getSortValues, sortData } from '@/utils/candidate';
 import styled from 'styled-components';
-import { sortData } from './data';
-import { useState } from 'react';
 
 export const ListingContent = styled.div`
   display: flex;
@@ -19,18 +18,30 @@ export const ListingMain = styled.div`
 export const CandidatesContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: var(--employer-container-width);
 
   ${device.down.lg`
     width: 100%;
+    
   `}
 `;
 
 export const CandidatesContent = styled.div`
   display: flex;
   flex-direction: column;
+  background: #fff;
+  padding: 24px 20px;
   gap: 16px;
+  border-radius: 0px 0px 8px 8px;
+
+  ${device.down.lg`
+    padding: 16px 16px 24px 16px ;
+    border-radius: 0px;
+  `}
+
+  .pagination-wrapper {
+    display: flex;
+    justify-content: center;
+  }
 `;
 
 const SortWrapper = styled.div`
@@ -39,7 +50,7 @@ const SortWrapper = styled.div`
   gap: 16px;
 
   ${device.down.md`
-    gap: 8px;
+    gap: 10px;
   `}
 `;
 
@@ -51,10 +62,16 @@ const SortItem = styled.div`
   line-height: 21px;
   font-weight: 400;
   cursor: pointer;
-  pointer-events: ${props => props.isPointEvent && 'none'};
-
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
   .sort-title {
     font-weight: 700;
+  }
+
+  > img {
+    width: 20px;
+    height: 20px;
   }
 
   ${device.down.md`
@@ -63,109 +80,100 @@ const SortItem = styled.div`
   `}
 `;
 
-export const SortFilterCandidate = ({
-  flexDirection,
-  params,
-  setParams,
-  sortAll
-}) => {
-  const { sort_types } = params;
+export const SortFilterCandidate = ({ flexDirection, params, setParams }) => {
+  const sortValue = getSortValues(params?.sort || 0);
 
   const handleClickOption = item => {
-    let newValues = [];
-    if (sort_types.includes(item.id)) {
-      newValues = sort_types.filter(i => i !== item.id);
-    } else {
-      newValues = [...sort_types, item.id];
+    let value = item.value;
+    const isActive = sortValue.includes(item.id);
+    value = isActive ? valueChange(item.value) : 1;
+    setParams({ ...params, sort: value });
+  };
+
+  const valueChange = value => {
+    switch (value) {
+      case 0:
+        return 2;
+      case 2:
+        return 0;
+      default:
+        return 0;
     }
-
-    setParams({ ...params, sort_types: newValues });
   };
-
-  const isActive = item => {
-    return sort_types?.includes(item.id);
-  };
-
   return (
     <SortWrapper flexDirection={flexDirection}>
       <SortItem>
         <span className="sort-title">Sắp xếp theo:</span>
       </SortItem>
 
-      {sortData.map(item => (
-        <SortItem
-          key={item.id}
-          onClick={() => handleClickOption(item)}
-          isPointEvent={sort_types?.includes(sortAll) && item.id !== sortAll}
-        >
-          {sort_types?.includes(sortAll) && item.id !== sortAll ? (
-            <img src="/icons/checkbox-icon-active-disable.svg" alt="" />
-          ) : isActive(item) ? (
-            <img src="/icons/checkbox-icon-active.svg" alt="" />
-          ) : (
-            <img src="/icons/checkbox-icon.svg" alt="" />
-          )}
+      {sortData.map(item => {
+        const disabled = sortValue?.length == 1 && sortValue[0] == item.id;
+        return (
+          <SortItem
+            key={item.id}
+            onClick={() => !disabled && handleClickOption(item)}
+            aria-disabled={disabled}
+          >
+            {sortValue?.includes(item.id) ? (
+              <img src="/icons/checkbox-icon-active.svg" alt="" />
+            ) : (
+              <img src="/icons/checkbox-icon.svg" alt="" />
+            )}
 
-          <span className="sort-content">{item.label}</span>
-        </SortItem>
-      ))}
+            <span className="sort-content">{item.label}</span>
+          </SortItem>
+        );
+      })}
     </SortWrapper>
   );
 };
 
-export const CandidateTotalViewWrapper = styled.div`
-  display: flex;
-  padding: 16px 24px;
-  background-color: var(--state-white);
-  border-radius: 4px;
-  gap: 16px;
-
-  ${device.down.md`
-    flex-direction: column;
-    padding: 16px 8px;
+export const ListingTitle = styled.div`
+  margin-bottom: 25px;
+  ${device.down.lg`
+    padding: 0 8px;
+     margin-bottom: 16px;
   `}
-`;
 
-export const OptionsBuyView = styled.div`
-  display: flex;
-  gap: 16px;
-
-  ${device.down.md`
-    gap: 4px;
-  `}
-`;
-
-export const OptionsItem = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 6px;
-  background-color: #dcf4fd;
-  padding: 3px;
-  cursor: pointer;
-
-  .content-view {
-    font-family: Arial;
-    font-size: 12px;
+  h1 {
+    font-size: 24px;
     font-weight: 700;
-    line-height: 18px;
-    color: #084ab9;
+    line-height: 36px;
     white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    color: var(--cement-darkest);
 
     ${device.down.md`
-      font-size: 10px;
-      font-weight: 400;
+      font-size: 18px;
+      line-height: 27px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      white-space: unset;
     `}
   }
+`;
 
-  .badge-discount {
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 15px;
-    color: #ffffff;
+export const ContentSEO = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+export const TopWrapper = styled.div`
+  display: grid;
+  grid-template-columns: 100%;
 
-    background-color: #bf1d28;
-    border-radius: 8px;
-    padding: 0.5px 3px;
-  }
+  ${device.down.lg`
+      grid-template-columns: 100%;
+      grid-template-rows: auto;
+        & > :first-child {
+        order: 2;
+        }
+        & > :last-child {
+        order: 1;
+        }
+  `}
 `;

@@ -13,7 +13,7 @@ const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const MenuBottom = ({ menuConfig, config }) => {
   const router = useRouter();
 
-  const { menu_bottom } = menuConfig;
+  const { menu_bottom = [] } = menuConfig;
 
   const {
     state: {
@@ -57,19 +57,20 @@ const MenuBottom = ({ menuConfig, config }) => {
   if (!config.mobile.header.mobile) return <></>;
 
   return (
-    <MenuMobileWrapper config={config}>
-      <MenuMobileListWrapper>
-        {menu_bottom.map(item => (
-          <MenuMobileItem
-            key={item.id}
-            item={item}
-            authType={authType}
-            badgeCount={getBadge(item)}
-            onClickMenuItem={onClickMenuItem}
-          />
-        ))}
-      </MenuMobileListWrapper>
-    </MenuMobileWrapper>
+    // <MenuMobileWrapper config={config}>
+    //   <MenuMobileListWrapper>
+    //     {menu_bottom.map(item => (
+    //       <MenuMobileItem
+    //         key={item.id}
+    //         item={item}
+    //         authType={authType}
+    //         badgeCount={getBadge(item)}
+    //         onClickMenuItem={onClickMenuItem}
+    //       />
+    //     ))}
+    //   </MenuMobileListWrapper>
+    // </MenuMobileWrapper>
+    <></>
   );
 };
 

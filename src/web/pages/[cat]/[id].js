@@ -12,15 +12,15 @@ import { useRouter } from 'next/router';
 import {
   classifiedServices,
   commonServices,
-  getApiResp,
   getCommonConfig
 } from '@/services';
-import { redirect } from 'next/dist/server/api-utils';
+
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { getViewJobGA } from '@/utils/ga';
+import { handleRedirect } from '@/utils/redirect';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -54,7 +54,7 @@ const Detail = props => {
     if (Object.keys(detail).length > 0) {
       viewJobGA(detail);
 
-      trackingView(detail.id);
+      trackingView(detail.id, detail.user_id);
     }
   }, [detail]);
 
@@ -226,6 +226,13 @@ Detail.getInitialProps = async ({ res, query }) => {
   const resp = await classifiedServices.getDetail({ id: classified_id });
   if (resp.success) {
     const detail = resp.data;
+
+    // Nếu url từ browser khác detail.url -> redirect đến detail.url.
+    const queryUrl = `/${query.cat}/${query.id}`;
+    if (queryUrl !== detail.url) {
+      handleRedirect(res, 301, detail.url);
+    }
+
     let similar = {};
     const similarParams = getClassifiedProperties(detail, []);
     const similarResp = await classifiedServices.getSimilars({
@@ -253,7 +260,7 @@ Detail.getInitialProps = async ({ res, query }) => {
     if (res) {
       res?.setHeader(
         'Cache-Control',
-        process.env.NEXT_PUBLIC_CACHE_DETAIL || 'no-cache'
+        process.env.NEXT_PUBLIC_CACHE_DETAIL || 'public, max-age=30'
       );
     }
 
@@ -271,13 +278,7 @@ Detail.getInitialProps = async ({ res, query }) => {
   }
 
   // Error redirect
-  if (res) {
-    redirect(res, 302, redirectUrl);
-    res.end();
-  } else {
-    window.location.replace(redirectUrl);
-    return { notFound: true };
-  }
+  handleRedirect(res, 302, redirectUrl);
 };
 
 export default Detail;

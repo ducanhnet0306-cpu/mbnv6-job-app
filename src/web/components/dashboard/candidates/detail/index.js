@@ -1,6 +1,6 @@
 import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
-import React, { Fragment, useEffect, useState } from 'react';
+import  { Fragment, useEffect, useState } from 'react';
 import {
   CallButton,
   CandidateDetailWrapper,
@@ -80,6 +80,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const [candidateDetail, setCandidateDetail] = useState({});
   const [isDisable, setIsDisable] = useState(false);
   const [activeCopyPhone, setActiveCopyPhone] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const location = getCandidatesLocation(
     candidateDetail.jobseeker?.locations,
@@ -119,6 +120,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
     } else {
       toast.error(resp.error?.message);
     }
+    setLoading(false);
   };
 
   const trackingViewCandidate = detail => {
@@ -212,6 +214,10 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   };
 
   const bgColor = getCoverBackgroundColor(candidateDetail?.jobseeker?.user_id);
+
+  if (loading) {
+    return <div className="block-spinner"></div>;
+  }
 
   let benefits = [];
   if (Array.isArray(candidateDetail.jobseeker?.benefit_ids)) {

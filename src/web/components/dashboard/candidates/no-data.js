@@ -1,4 +1,3 @@
-import React from 'react';
 import { ButtonMore, ImageNoDataWrapper, NoDataWrapper } from './style';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';

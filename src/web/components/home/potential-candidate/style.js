@@ -9,7 +9,7 @@ import {
   toVnDate
 } from '@/utils/common';
 import Link from 'next/link';
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const PotentialCandidateWrapper = styled.div`
   display: flex;
@@ -143,16 +143,6 @@ const DesktopWrapper = styled.div`
 
   ${device.down.lg`
     max-height: 80px;
-  `}
-`;
-
-const Divider = styled.div`
-  height: 1px;
-  width: 100%;
-  background-color: #e5e5e5;
-
-  ${device.up.lg`
-    display: none;
   `}
 `;
 

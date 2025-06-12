@@ -3,15 +3,12 @@ import styled from 'styled-components';
 import loadImage from 'blueimp-load-image';
 import { toast } from 'react-toastify';
 import { ReactSortable } from 'react-sortablejs';
-
-import { Constant, Resources } from 'resources';
-
+import { Constant } from 'resources';
 import { dataURItoBlob } from 'utils/common';
 import { device } from 'styles/break-points';
 import UploadImage from './upload-image';
 import ImageUpload from './upload-image/image-upload';
 import ModalEditImage from './upload-image/modal-edit-image';
-
 import { mediaServices, uploadAWSService } from '@/services';
 
 const StepUploadImgWrapper = styled.div`

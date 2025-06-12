@@ -1,6 +1,6 @@
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 const bgWhite = `
   ${device.down.lg`
@@ -23,17 +23,6 @@ export const AccountContainer = styled.div`
   padding-bottom: ${props => (props.isBuyservice ? '24px' : '30px')};
 `;
 
-export const AccountContentMain = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin-top: 16px;
-
-  ${device.down.md`
-    margin-top: 0;
-  `}
-`;
-
 export const AccountContentWrapper = styled.div`
   position: relative;
   ${device.up.md`
@@ -52,20 +41,6 @@ export const AccountWrapper = styled.div`
   ${props => (props.bgMobileWhite ? bgWhite : null)};
 `;
 
-export const PageSectionGap = styled.div`
-  display: flex;
-  flex-flow: column wrap;
-  align-items: center;
-  > *:not(:last-child) {
-    margin-bottom: 16px;
-  }
-  ${device.down.md`
-    > *:not(:last-child) {
-      margin-bottom: 0px;
-    }
-  `}
-`;
-
 const AccountNavigatorWrapper = styled.div`
   display: flex;
   background-color: #fff;
@@ -74,7 +49,7 @@ const AccountNavigatorWrapper = styled.div`
   padding: 10px 15px;
   border-bottom: 1px solid var(--cement-light);
   height: 50px;
-  ${device.up.md`
+  ${device.up.lg`
     display: none;
   `}
 

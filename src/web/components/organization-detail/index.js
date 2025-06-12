@@ -1,42 +1,43 @@
-import React, { useEffect, useState } from 'react';
-import { Container, LineHR } from '../common';
-import Image from 'next/image';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowButtons,
-  BackWrapper,
+  ContainerPage,
+  EmptyBox,
   General,
   GeneralContent,
   GeneralTitle,
-  Icon,
+  LeftContent,
   OrganizationContent,
   OrganizationDetailCover,
   OrganizationDetailInfo,
-  OrganizationDetailName,
   OrganizationDetailWrapper,
   OrganizationGeneralInfo,
-  OrganizationHead,
   OrganizationJobs,
   OrganizationJobsHeader,
   OrganizationJobsList,
-  OrganizationLogo
+  OrganizationLogo,
+  WrapperBreadcrumb,
+  WrapperButton,
+  WrapperLogo,
+  WrapperTopLogo
 } from './style';
 import Link from 'next/link';
 import OrganizationJobItem from './organization-job-item';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import { getSelectJobGA } from '@/utils/ga';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
+import { Button, ButtonVariant } from '../common/form';
+import { PartnerDescriptionCard, Breadcrumb } from '../common';
+import { BreadcrumbBusiness, CoverList } from './data';
 
-const limit = 3;
+const limit = 10;
 
 const OrganizationDetail = ({
   data = {},
   jobs = {},
   categoryConfig,
-  totalJobs = 0,
-  jobConfig = {},
-  onBack
+  jobConfig = {}
 }) => {
   const {
     state: {
@@ -44,8 +45,15 @@ const OrganizationDetail = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const [page, setPage] = useState(1);
-  const [sliceJobs, setSliceJobs] = useState(jobs.items || []);
+
+  const [offset, setOffset] = useState(0);
+
+  const total = jobs?.total ?? 0;
+
+  const [listData, setListData] = useState(
+    jobs?.items?.length > 0 ? jobs?.items : []
+  );
+  const [newSiteUrl, setNewSiteUrl] = useState(data?.site_url || '');
 
   const getJobConfigValue = (name, value) =>
     jobConfig[name]?.find(i => i.id === value)?.name || '';
@@ -56,10 +64,29 @@ const OrganizationDetail = ({
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
-  const delta = Math.floor(totalJobs / limit);
-  const totalPage = totalJobs % limit === 0 ? delta : delta + 1;
 
   //-------------------------Effects-----------------------------
+  useEffect(() => {
+    const trimUrl = data?.site_url?.trim();
+
+    if (trimUrl) {
+      if (!trimUrl.startsWith('https://') && !trimUrl.startsWith('http://')) {
+        setNewSiteUrl('https://' + trimUrl);
+      } else {
+        setNewSiteUrl(trimUrl);
+      }
+    }
+  }, []);
+
+  const getRandomCover = coverList => {
+    const randomIndex = Math.floor(Math.random() * coverList.length);
+    return coverList[randomIndex];
+  };
+
+  const coverBusiness = useMemo(() => {
+    return getRandomCover(CoverList);
+  }, [CoverList]);
+
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
@@ -69,132 +96,158 @@ const OrganizationDetail = ({
     });
   };
 
-  const fetchJobs = async page => {
+  const fetchJobs = async offsetCurrent => {
     const resp = await classifiedServices.getClassifiedsRecruiting({
-      offset: (page - 1) * limit,
+      offset: offsetCurrent,
       limit,
       org_id: router.query.org_id
     });
 
     if (resp.success) {
-      return resp.data.items;
-    }
-    return [];
-  };
-
-  const handleChangePage = async page => {
-    const newData = await fetchJobs(page);
-
-    if (newData.length > 0) {
-      setSliceJobs(newData);
+      if (resp.data.items.length > 0)
+        setListData(prevState => [...prevState, ...resp.data.items]);
     }
   };
 
-  const onGetPrevs = () => {
-    if (page > 1) {
-      const newPage = page - 1;
-      setPage(newPage);
-      handleChangePage(newPage);
-    }
-  };
-
-  const onGetNexts = () => {
-    if (page < totalPage) {
-      const newPage = page + 1;
-      setPage(newPage);
-      handleChangePage(newPage);
-    }
-  };
+  const isLoadMore = useCallback(() => {
+    let isLoad = listData.length > 0 && listData.length < total;
+    return isLoad;
+  }, [listData]);
 
   if (!data) {
     return <></>;
   }
 
-  return (
-    <Container>
-      <OrganizationDetailWrapper>
-        {!isMobile && (
-          <BackWrapper onClick={onBack}>
-            <Image
-              src="/icons/chevron-left.svg"
-              width={20}
-              height={20}
-              quality={100}
-              alt=""
-            />
-            <span>Về trang trước</span>
-          </BackWrapper>
-        )}
+  const loadMore = () => {
+    const offsetCurrent = offset + limit;
+    setOffset(offsetCurrent);
+    fetchJobs(offsetCurrent);
+  };
 
+  const ItemInfo = ({ title, value }) => {
+    return (
+      <div className="content">
+        <span>{title}:</span>
+        <br />
+        <span className="value">{value}</span>
+      </div>
+    );
+  };
+
+  return (
+    <ContainerPage>
+      <WrapperBreadcrumb>
+        <Breadcrumb
+          data={BreadcrumbBusiness(data?.tax_code || 0)}
+          layoutStyle={Constant.layout.style.common}
+        />
+      </WrapperBreadcrumb>
+      <OrganizationDetailWrapper>
         <OrganizationDetailCover>
-          <Image
-            src="/images/bg-organization.png"
-            layout="fill"
-            quality={100}
-            alt=""
+          <img
+            src={coverBusiness}
+            width={1136}
+            height={315}
+            className="bg"
+            alt="background-organization"
           />
         </OrganizationDetailCover>
 
         <OrganizationDetailInfo>
-          <OrganizationHead>
-            <OrganizationLogo>
-              <Image
-                src={data.logo || defaultLogo}
-                layout="fill"
-                alt="logo"
-                quality={100}
-              />
-            </OrganizationLogo>
-            <OrganizationDetailName>
-              <span className="name">{data.name}</span>
-              <div className="location-wrapper">
-                <div className="value">
-                  <Icon>
-                    <Image
-                      src="/icons/location-icon.svg"
-                      layout="fill"
-                      alt=""
-                      quality={100}
-                    />
-                  </Icon>
-                  <span className="content">{data.address}</span>
+          <WrapperTopLogo>
+            <div className="content-top">
+              <WrapperLogo>
+                <div className="box">
+                  <div className="box-item"></div>
+                  <div className="box-item-bottom"></div>
                 </div>
-
-                <div className="value">
-                  <Icon>
-                    <Image
-                      src="/icons/20/job.svg"
-                      layout="fill"
-                      alt=""
-                      quality={100}
-                    />
-                  </Icon>
-
-                  <span className="content">
-                    {totalJobs} việc làm đang tuyển dụng
-                  </span>
-                </div>
+                <OrganizationLogo
+                  src={data.logo || defaultLogo}
+                  alt="logo-organization"
+                />
+              </WrapperLogo>
+              <div className="title-content">
+                <h1 className="top-right">{data.name?.toUpperCase()}</h1>
               </div>
-            </OrganizationDetailName>
-          </OrganizationHead>
-
+            </div>
+          </WrapperTopLogo>
           <OrganizationContent>
+            <LeftContent>
+              <General>
+                <GeneralTitle>Giới thiệu công ty</GeneralTitle>
+                <span className="line"></span>
+                <span className="about">
+                  {data?.about ? (
+                    data.about
+                  ) : (
+                    <EmptyBox>
+                      <img
+                        src="/images/empty-organization.png"
+                        alt="about-organization"
+                        width={108}
+                        height={108}
+                      />
+                      <span>Thông tin công ty đang được chờ cập nhật</span>
+                    </EmptyBox>
+                  )}
+                </span>
+              </General>
+
+              <OrganizationJobs>
+                <OrganizationJobsHeader>
+                  <h2>Việc làm đang tuyển</h2>
+                </OrganizationJobsHeader>
+                <OrganizationJobsList>
+                  {listData.length > 0 ? (
+                    <>
+                      {listData.map((item, index) => (
+                        <OrganizationJobItem
+                          item={item}
+                          key={item.id}
+                          post_listing={Constant.ga.post_list_name.similar}
+                          onTrackingGA={onTrackingGA}
+                          // ref={index === listData.length - 1 ? lastElement : null}
+                        />
+                      ))}
+                      {isLoadMore() && (
+                        <WrapperButton>
+                          <Button
+                            variant={ButtonVariant.solidAqua}
+                            onClick={loadMore}
+                          >
+                            Xem thêm
+                            <img
+                              src="/icons/24/arrow-down-more.svg"
+                              alt="icon"
+                            />
+                          </Button>
+                        </WrapperButton>
+                      )}
+                    </>
+                  ) : (
+                    <span className="notify">
+                      Doanh nghiệp hiện đang không có tin đăng tuyển dụng nào
+                    </span>
+                  )}
+                </OrganizationJobsList>
+              </OrganizationJobs>
+            </LeftContent>
+
             <OrganizationGeneralInfo>
               <General>
                 <GeneralTitle>Thông tin chung</GeneralTitle>
-
+                <span className="line"></span>
                 <GeneralContent>
-                  <div className="content">
-                    <span>Mã số thuế:</span>
-                    <br />
-                    <span className="value">{data.tax_code}</span>
-                  </div>
+                  <ItemInfo title={'Địa chỉ'} value={data?.address ?? ''} />
+                  <ItemInfo title="Lĩnh vực" value={industry ?? ''} />
+                  <ItemInfo title="Quy mô" value={org_size ?? ''} />
+
                   <div className="content">
                     <span>Website:</span>
                     <br />
                     <span className="value">
                       {data.site_url ? (
-                        <Link href={data.site_url} target="_blank">
+                        <Link href={newSiteUrl} target="_blank" rel="nofollow">
                           {data.site_url}
                         </Link>
                       ) : (
@@ -202,70 +255,16 @@ const OrganizationDetail = ({
                       )}
                     </span>
                   </div>
-                  <div className="content">
-                    <span>Lĩnh vực:</span>
-                    <br />
-                    <span className="value">{industry}</span>
-                  </div>
-                  <div className="content">
-                    <span>Quy mô:</span>
-                    <br />
-                    <span className="value">{org_size}</span>
-                  </div>
+
+                  <ItemInfo title="Mã số thuế" value={data.tax_code ?? ''} />
                 </GeneralContent>
               </General>
-              <General>
-                <GeneralTitle>Giới thiệu công ty</GeneralTitle>
-                <span className="about">
-                  {data.about ? data.about : 'Chưa có mô tả'}
-                </span>
-              </General>
+              {data?.is_partner && <PartnerDescriptionCard />}
             </OrganizationGeneralInfo>
-
-            <OrganizationJobs>
-              <OrganizationJobsHeader>
-                <h3>Việc làm đang tuyển</h3>
-
-                {sliceJobs.length > 0 && (
-                  <ArrowButtons>
-                    <button
-                      type="button"
-                      onClick={onGetPrevs}
-                      disabled={page < 2}
-                    >
-                      <img alt="" src="/icons/similar-arrow-left.svg" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={onGetNexts}
-                      disabled={page === totalPage}
-                    >
-                      <img alt="" src="/icons/similar-arrow-right.svg" />
-                    </button>
-                  </ArrowButtons>
-                )}
-              </OrganizationJobsHeader>
-              <OrganizationJobsList>
-                {sliceJobs.length > 0 ? (
-                  sliceJobs.map(item => (
-                    <OrganizationJobItem
-                      item={item}
-                      key={item.id}
-                      post_listing={Constant.ga.post_list_name.similar}
-                      onTrackingGA={onTrackingGA}
-                    />
-                  ))
-                ) : (
-                  <span className="notify">
-                    Doanh nghiệp hiện đang không có tin đăng tuyển dụng nào
-                  </span>
-                )}
-              </OrganizationJobsList>
-            </OrganizationJobs>
           </OrganizationContent>
         </OrganizationDetailInfo>
       </OrganizationDetailWrapper>
-    </Container>
+    </ContainerPage>
   );
 };
 

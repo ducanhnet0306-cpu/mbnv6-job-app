@@ -2,12 +2,10 @@ import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
-const disableBorder = 'rgba(218, 220, 223, 1)';
-
 export const SliderContainer = styled.div`
   position: relative;
   display: flex;
-  gap: 16px;
+  flex-direction: column;
   background-color: #fff;
   border-radius: 16px;
   height: unset;
@@ -17,65 +15,73 @@ export const SliderContainer = styled.div`
   }
 
   .slick-track {
-    display: flex;
-    gap: 24px;
-
-    ${device.down.md`
-      gap: 16px;
-    `}
+    display: flex !important;
 
     &::before,
     &::after {
       display: none;
     }
   }
-`;
 
-const ShapeCircle = styled.div`
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-`;
+  .slick-slide {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 0 8px 8px;
 
-const IconLeft = props => `${Resources.icon.staticUrl}/icons/32/arrow-left.svg`;
-
-export const ArrowLeft = styled(ShapeCircle)`
-  position: absolute;
-  top: 50%;
-  left: -44px;
-  transform: translate(0, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url(${props => IconLeft(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  flex: none;
-  ${props =>
-    props.disable &&
-    css`
-      cursor: not-allowed;
+    ${device.down.md`
+      padding: 0 16px;
     `}
+  }
 `;
+
+const IconLeft = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-left-white-bg.svg`;
+const IconLeftDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-left-white-bg-disabled.svg`;
 
 const IconRight = props =>
-  `${Resources.icon.staticUrl}/icons/32/arrow-right.svg`;
+  `${Resources.icon.staticUrl}/icons/32/arrow-right-white-bg.svg`;
+const IconRightDisabled = props =>
+  `${Resources.icon.staticUrl}/icons/32/arrow-right-white-bg-disabled.svg`;
 
-export const ArrowLRight = styled(ShapeCircle)`
+const ArrowButton = styled.button.attrs({ type: 'button' })`
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+`;
+
+export const ArrowLeft = styled(ArrowButton)`
   position: absolute;
-  top: 50%;
-  right: -44px;
-  transform: translate(0, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: url(${props => IconRight(props)});
-  background-position: center;
-  background-repeat: no-repeat;
-  flex: none;
+  top: 42%;
+  left: -16px;
+  background: url(${props => IconLeft(props)}) center no-repeat;
+
   ${props =>
-    props.disable &&
+    props.disabled &&
     css`
-      cursor: not-allowed;
+      background: url(${props => IconLeftDisabled(props)}) center no-repeat;
     `}
+
+  ${device.down.md`
+    left: 4px;
+  `}
+`;
+
+export const ArrowRight = styled(ArrowButton)`
+  position: absolute;
+  top: 42%;
+  right: -16px;
+  background: url(${props => IconRight(props)}) center no-repeat;
+
+  ${props =>
+    props.disabled &&
+    css`
+      background: url(${props => IconRightDisabled(props)}) center no-repeat;
+    `}
+
+  ${device.down.md`
+    right: 4px;
+  `}
 `;

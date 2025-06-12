@@ -2,7 +2,6 @@ import { InputPlaceholder } from '@/components/listing/filter/modals/style';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { candidatesFilter } from '../../data';
-import { BlockDetail } from '@/components/job-apply/info';
 import { Fragment, useEffect } from 'react';
 import { InputSelect } from '@/components/common/form';
 import { InputItem } from '@/components/common/recruit';
@@ -27,6 +26,16 @@ const Stack = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+`;
+
+const BlockDetail = styled.div`
+  .label {
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 150%;
+    margin-bottom: 16px;
+  }
 `;
 
 export const ModalFilter = props => {
@@ -83,6 +92,16 @@ export const ModalFilter = props => {
     }
 
     if (fieldRenderItem.includes(ele.name)) {
+      let jobFilterSrc = jobFilterConfig;
+
+      if (ele.name === 'gender' && Object.hasOwn(jobFilterConfig, 'gender')) {
+        const allGender = [{ id: 200, name: 'Tất cả' }];
+        jobFilterSrc = {
+          ...jobFilterSrc,
+          gender: [...allGender, ...jobFilterSrc?.gender]
+        };
+      }
+
       return (
         <Fragment key={ele.id}>
           <InputItem
@@ -90,7 +109,7 @@ export const ModalFilter = props => {
             setValue={setValue}
             register={register}
             getValues={getValues}
-            jobConfig={jobFilterConfig}
+            jobConfig={jobFilterSrc}
             control={control}
           />
         </Fragment>
@@ -149,7 +168,6 @@ export const ModalLocationFilter = props => {
     setIsActive,
     setParams,
     params,
-    setValueInputLocation,
     handleSubmit,
     inputCity,
     inputDistrict,
@@ -160,11 +178,6 @@ export const ModalLocationFilter = props => {
   //** Functions */
   const onSubmit = data => {
     setParams({ ...params, ...data });
-    if (inputCity && inputDistrict) {
-      setValueInputLocation(inputDistrict);
-    } else {
-      setValueInputLocation(inputCity);
-    }
 
     setIsActive(false);
   };

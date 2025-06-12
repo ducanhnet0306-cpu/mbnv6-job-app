@@ -1,5 +1,4 @@
 import { useAppContext } from '@/context';
-import React from 'react';
 import ManageListingFilterMobile from './mobile';
 import ManageListingFilterPC from './desktop';
 import { VLNServices } from '@/utils/common';

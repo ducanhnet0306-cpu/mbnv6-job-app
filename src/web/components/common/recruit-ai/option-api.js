@@ -12,8 +12,6 @@ import Tooltip from '../tooltip';
 import { useEffect, useState } from 'react';
 import { Constant } from '@/resources';
 
-const experienceId = 601;
-
 export const OptionApi = props => {
   const {
     item,
@@ -32,7 +30,7 @@ export const OptionApi = props => {
 
   useEffect(() => {
     if (item.dataSources?.from === Constant.dataSources.job_config) {
-      const options = jobConfig[item.dataSources.name] || [];
+      const options = jobConfig?.[item.dataSources.name] || [];
       if (item.multiple) {
         if (Array.isArray(formValue)) {
           const values =

@@ -1,66 +1,8 @@
-import CandidateDetail from '@/components/candidate-detail';
-import Meta from '@/components/common/seo/meta';
-import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
-import {
-  commonServices,
-  getApiResp,
-  getCommonConfig,
-  jobseekerServices
-} from '@/services';
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
+import { Constant, Resources } from '@/resources';
+import { handleRedirect } from '@/utils/redirect';
 
 const Candidate = props => {
-  const { citiesConfig, jobConfig } = props;
-  const router = useRouter();
-
-  const {
-    state: {
-      user: { authorized }
-    }
-  } = useAppContext();
-
-  const id = router.query.id;
-
-  const [detail, setDetail] = useState({});
-
-  useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Candidate detail',
-      page_platform: 'Web'
-    });
-  }, []);
-
-  useEffect(() => {
-    getDetail(id);
-  }, [id]);
-
-  const getDetail = async id => {
-    const resp = await jobseekerServices.getDetail({ id });
-    if (resp.success) {
-      setDetail(resp.data);
-    } else {
-      toast.error(resp.error.message);
-    }
-  };
-
-  return (
-    <>
-      <Meta title="Chi tiết ứng viên" />
-
-      <CandidateDetail
-        citiesConfig={citiesConfig}
-        detail={detail}
-        jobConfig={jobConfig}
-        onReload={() => getDetail(id)}
-        authorized={authorized}
-      />
-    </>
-  );
+  return <></>;
 };
 
 Candidate.config = {
@@ -90,21 +32,9 @@ Candidate.config = {
   isBgr: true
 };
 
-Candidate.getInitialProps = async () => {
-  const jobConfigTask = getApiResp(commonServices.getJobConfig, {});
-  const commonConfigTask = getCommonConfig();
-
-  const [jobConfig, commonConfig] = await Promise.all([
-    jobConfigTask,
-    commonConfigTask
-  ]);
-
-  return {
-    menuConfig: commonConfig.config,
-    footer: commonConfig.footer,
-    jobConfig,
-    citiesConfig: commonConfig.cities
-  };
+Candidate.getInitialProps = async ({ res, query }) => {
+  const { id } = query;
+  handleRedirect(res, 301, Resources.pages.candidatesDetail(id));
 };
 
 export default Candidate;

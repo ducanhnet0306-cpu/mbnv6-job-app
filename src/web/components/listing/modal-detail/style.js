@@ -21,7 +21,7 @@ export const DetailCompany = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  max-width: calc(100% - 28px);
+  max-width: calc(100%);
 
   img.avatar {
     border: solid 1px #ecedef;
@@ -34,6 +34,12 @@ export const DetailCompany = styled.div`
     font-weight: 500;
     line-height: 18px;
     color: #212325;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
   }
 `;
 
@@ -64,6 +70,14 @@ export const DetailTitle = styled.h2`
   font-weight: 700;
   line-height: 24px;
   color: #000;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: calc(100% - 28px);
+  overflow-wrap: break-word;
 `;
 
 export const DetailSalary = styled.div`
@@ -107,7 +121,7 @@ export const TimeAndLocation = styled.div`
 export const Buttons = styled.div`
   position: static;
   display: flex;
-  gap: 16px;
+  gap: 6px;
   margin-top: 16px;
 
   ${props =>
@@ -151,67 +165,6 @@ export const DetailBodyMain = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
-`;
-
-export const NoteService = styled.div`
-  width: 100%;
-  background-color: #ecedef;
-  padding: 12px;
-
-  .desktop-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    img {
-      width: 64px;
-      height: 64px;
-
-      ${device.down.lg`
-        width: 40px;
-        height: 40px;
-      `}
-    }
-
-    > div {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-
-      p.title {
-        color: #000000;
-        font-size: 14px;
-        line-height: 21px;
-        font-weight: 700;
-
-        .service-end {
-          color: #b31312;
-        }
-      }
-
-      ${device.down.lg`
-        p.title {
-          line-height: 18px;
-          font-size: 12px;
-        }
-      `}
-    }
-  }
-
-  .sub-title {
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #000000;
-
-    &.mobile-only {
-      margin-top: 4px;
-    }
-  }
-
-  ${device.down.md`
-    border-radius: 8px;
-  `}
 `;
 
 export const Divider = styled.div`
@@ -371,30 +324,6 @@ export const JobDescription = styled.div`
   }
 `;
 
-export const JobDescriptionContent = styled.div`
-  overflow-wrap: break-word;
-  word-break: break-word;
-  text-align: justify;
-  white-space: pre-line;
-  font-size: 15px;
-`;
-
-export const ButtonWrapper = styled.div`
-  display: flex;
-  margin-top: 8px;
-  gap: 12px;
-  justify-content: space-between;
-
-  button {
-    padding: 6px 8px !important;
-
-    span {
-      font-weight: 400 !important;
-      white-space: pre;
-    }
-  }
-`;
-
 export const CreatorWrapper = styled.div`
   padding: 12px;
   display: flex;
@@ -430,4 +359,54 @@ export const CreatorWrapper = styled.div`
 
 export const WarningContainer = styled.div`
   margin: 16px 10px;
+`;
+
+export const ContentBoxPartner = styled.div`
+  .box-partner {
+    ${device.down.md`
+     margin: 12px;
+    `}
+  }
+`;
+
+export const MoreOptions = styled.div`
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  box-shadow: 0px 2px 6px 2px #00000026;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  width: max-content;
+
+  ${props =>
+    props.scrollOver
+      ? css`
+          bottom: 48px;
+          right: 0px;
+        `
+      : css`
+          right: 0px;
+          top: 48px;
+        `}
+`;
+
+export const Option = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+
+  span {
+    font-size: 14px;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  ${device.up.lg`
+    &:hover {
+      background-color: #effff4;
+    }
+  `}
 `;

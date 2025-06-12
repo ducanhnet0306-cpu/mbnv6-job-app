@@ -1,60 +1,29 @@
-import { Container } from '@/components/common';
 import { FilterLeft, FilterWrapper } from '@/components/listing/filter/style';
-import React, { useEffect, useState } from 'react';
-import Slider from 'react-slick';
+import { useEffect, useState } from 'react';
 import {
   CandidatesFilterContainer,
   FilterMainCandidate,
   FilterRight,
   FilterSub,
-  FilterTitleWrapper,
   SelectedFilter
 } from './style';
-import ModalCandidatesFilter from './modals';
-import ModalCandidateLocation from './modals/location-modal';
 import { candidatesFilter } from '../data';
 import { useForm } from 'react-hook-form';
 import { useAppContext } from '@/context';
-import queryString from 'query-string';
 import { CandidatesSubFilter } from './modals/sub-modal';
 import { bodyOverflow } from '@/utils/common';
-import { CandidateTotalView } from '../listing/style';
 import { SortFilterCandidate } from '../style';
+import dynamic from 'next/dynamic';
+
+const ModalCandidatesFilter = dynamic(() => import('./modals'));
+const ModalCandidateLocation = dynamic(() => import('./modals/location-modal'));
 
 const fieldRenderJobTypes = ['job_types'];
 const fieldRenderExperience = ['experience'];
 
-const settings = {
-  dots: false,
-  infinite: false,
-  speed: 500,
-  slidesToShow: 2,
-  slidesToScroll: 2,
-  variableWidth: true,
-  arrows: true,
-  swipe: true,
-  responsive: [
-    {
-      breakpoint: 768,
-      settings: {
-        arrows: false,
-        slidesToScroll: 1,
-        slidesToShow: 1
-      }
-    }
-  ]
-};
-
 const CandidatesFilter = props => {
-  const {
-    setParams,
-    jobFilterConfig,
-    params,
-    citiesConfig,
-    filterConfig,
-    sortAll,
-    jobConfig
-  } = props;
+  const { setParams, jobFilterConfig, params, citiesConfig, filterConfig } =
+    props;
 
   const {
     handleSubmit,
@@ -82,21 +51,15 @@ const CandidatesFilter = props => {
   const [active, setActive] = useState(false);
   const [activeSubModal, setActiveSubModal] = useState(false);
   const [activeLocation, setActiveLocation] = useState(false);
-  const [valueInputLocation, setValueInputLocation] = useState('');
   const [typeInput, setTypeInput] = useState('tick');
   const [optionAll, setOptionAll] = useState('Tất cả');
   const [isAll, setIsAll] = useState(false);
 
-  //** Effects */
   useEffect(() => {
-    const hash = queryString.parse(location.hash, {
-      parseNumbers: true
-    });
-
-    if (hash) {
-      reset(hash);
+    if (params && Object.keys(params).length > 0) {
+      reset({ ...params });
     }
-  }, []);
+  }, [params]);
 
   useEffect(() => {
     bodyOverflow(activeSubModal);
@@ -104,6 +67,22 @@ const CandidatesFilter = props => {
   }, [activeSubModal]);
 
   //** Functions */
+  const getLocationValue = () => {
+    if (params && Object.keys(params).length > 0) {
+      const { city_id = 0, districts = [] } = params;
+      if (districts.length > 0) {
+        const v = districts.map(v => citiesConfig[v]?.name || '');
+        return v.join(', ');
+      }
+
+      if (city_id > 0) {
+        return citiesConfig[city_id]?.name;
+      }
+    }
+
+    return '';
+  };
+
   const openModal = () => {
     setActive(true);
   };
@@ -130,6 +109,8 @@ const CandidatesFilter = props => {
     setValue(item.name, 0);
   };
 
+  const valueInputLocation = getLocationValue();
+
   const filterLocationItem = filterConfig?.ids.map(id => {
     const item = filterConfig.filters[id];
 
@@ -144,17 +125,23 @@ const CandidatesFilter = props => {
         handleCLick={() => openModalLocation(item)}
         value={valueInputLocation}
         defaultValue="Toàn quốc"
-        icon="/icons/location-icon-fill-grey.svg"
-        count={Array.isArray(params.district_id) && params.district_id.length}
+        count={params?.districts?.length}
       />
     );
   });
 
   const filterJobItem = candidatesFilter.map(ele => {
+    const jobTypeValue = params?.job_types
+      ? Array.isArray(params.job_types)
+        ? params.job_types
+        : [params.job_types]
+      : [];
+
     let jobTypeName = [];
-    if (params.job_types && Array.isArray(params.job_types)) {
-      jobTypeName = params?.job_types?.map(
-        i => jobConfig[ele.name].find(e => e.id == i)?.name
+
+    if (jobTypeValue) {
+      jobTypeName = jobTypeValue?.map(
+        i => jobFilterConfig[ele.name].find(e => e.id == i)?.name
       );
     }
 
@@ -165,9 +152,9 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'checkbox', 'Tất cả ngành nghề')}
           value={jobTypeName.join(', ')}
-          defaultValue="Tất cả ngành nghề"
+          defaultValue="Ngành nghề"
           icon="/icons/job-icon-grey-2.svg"
-          count={Array.isArray(params.job_types) && params.job_types.length}
+          count={params?.job_types?.length}
         />
       );
     }
@@ -184,7 +171,7 @@ const CandidatesFilter = props => {
           item={ele}
           handleCLick={() => openSubModal(ele, 'radio', 'Tất cả kinh nghiệm')}
           value={experienceName}
-          defaultValue="Tất cả kinh nghiệm"
+          defaultValue="Kinh nghiệm"
           icon="/icons/clock-fill-grey-2.svg"
         />
       );
@@ -228,18 +215,13 @@ const CandidatesFilter = props => {
     delete newParams.job_types_group;
 
     Object.entries(newParams).forEach(([key, value]) => {
-      const find = jobFilterConfig[key]?.find(ele => ele.id == value);
+      const find = jobFilterConfig[key]?.find(
+        ele =>
+          ele.id ==
+          (Array.isArray(value) && value.length > 0 ? value[0] : value)
+      );
 
-      if (
-        Array.isArray(value) &&
-        value.length > 0 &&
-        key != 'district_id' &&
-        key != 'sort_types'
-      ) {
-        count++;
-      }
-
-      if (find && key != 'job_types') {
+      if (find) {
         count++;
       }
     });
@@ -250,18 +232,12 @@ const CandidatesFilter = props => {
   return (
     <>
       <CandidatesFilterContainer>
-        {!isMobile && (
-          <FilterTitleWrapper>
-            <span className="title">Tìm kiếm ứng viên phù hợp</span>
-          </FilterTitleWrapper>
-        )}
-
         <FilterWrapper isGap={selectedFilter.length > 0}>
           <FilterLeft>
             <FilterMainCandidate handleClick={openModal} count={getCount()} />
             {filterLocationItem}
             {filterJobItem}
-            {!isMobile && filterExperienceItem}
+            <div className="pc-only">{filterExperienceItem}</div>
           </FilterLeft>
 
           <FilterRight>
@@ -269,7 +245,6 @@ const CandidatesFilter = props => {
               flexDirection="row"
               params={params}
               setParams={setParams}
-              sortAll={sortAll}
               isMain={true}
               setValue={setValue}
               control={control}
@@ -292,8 +267,6 @@ const CandidatesFilter = props => {
           control={control}
           reset={reset}
           clearErrors={clearErrors}
-          sortAll={sortAll}
-          jobConfig={jobConfig}
           isAll={isAll}
           setIsAll={setIsAll}
         />
@@ -307,7 +280,6 @@ const CandidatesFilter = props => {
           setParams={setParams}
           citiesConfig={citiesConfig}
           item={itemLocation}
-          setValueInputLocation={setValueInputLocation}
           handleSubmit={handleSubmit}
           setValue={setValue}
           register={register}
@@ -321,7 +293,6 @@ const CandidatesFilter = props => {
         <CandidatesSubFilter
           active={activeSubModal}
           setActive={setActiveSubModal}
-          jobFilterConfig={jobFilterConfig}
           setValue={setValue}
           getValues={getValues}
           itemActive={currentItem}
@@ -331,7 +302,7 @@ const CandidatesFilter = props => {
           isMain={true}
           titleAll={optionAll}
           typeInput={typeInput}
-          jobConfig={jobConfig}
+          jobFilterConfig={jobFilterConfig}
           control={control}
           reset={reset}
           isAll={isAll}

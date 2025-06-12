@@ -1,5 +1,4 @@
-import Image from 'next/image';
-import React from 'react';
+import { friendlyOrgUrl } from '@/utils/organization';
 import {
   OrganizationCover,
   OrganizationInfoContent,
@@ -23,35 +22,28 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
   if (!data) {
     return <></>;
   }
+  const handleToOrganizationDetail = () => {
+    const url = friendlyOrgUrl(data.name, data.id);
+    window.open(url);
+  };
   return (
     <OrganizationWrapper>
       <OrganizationCover>
-        <Image
-          src="/images/bg-organization.png"
-          layout="fill"
-          quality={100}
-          alt=""
-        />
+        <img src="/images/bg-organization.png" alt="" />
       </OrganizationCover>
 
       <OrganizationInfoWrapper>
         <OrganizationLogo>
-          <Image src={data.logo || defaultLogo} layout="fill" quality={100} />
+          <img src={data.logo || defaultLogo} alt="" />
         </OrganizationLogo>
         <OrganizationName>
-          <span className="name">{data.name}</span>
-          <span
-            className="link"
-            onClick={() =>
-              window.open(`/doanh-nghiep/${data.tax_code}?org_id=${data.id}`)
-            }
-          >
+          <span className="name">{data.name?.toUpperCase()}</span>
+          <span className="link" onClick={handleToOrganizationDetail}>
             <span>Xem công ty</span>
-            <Image
+            <img
               src="/icons/16/arrow-right-blue.svg"
               width={16}
               height={16}
-              quality={100}
               alt="logo company"
             />
           </span>
@@ -64,7 +56,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
           </span>
           <span className="info">
             <span className="info-name">Lĩnh vực:</span>
-            <div className="info-value area">{industry}</div>
+            <div className="info-value area ellipsis">{industry}</div>
           </span>
           <span className="info">
             <span className="info-name">Địa điểm:</span>

@@ -5,17 +5,17 @@ import { useAppContext } from '@/context';
 import { getHash } from '@/utils/common';
 import { storage } from '@/browser/storage';
 import { Constant, Resources } from '@/resources';
-import { categoryServices, classifiedServices, userServices } from '@/services';
+import { classifiedServices, userServices } from '@/services';
 import { toast } from 'react-toastify';
 import { postingServices } from '@/services/posting-service';
 import BlockPosting from './block';
-import { PageLoader } from '../common';
-import ModalContinue from './modal-continue';
-import UpdateName from './customer/update-name';
 import { AccountNavigator } from '../account/style';
-import VerifyBusinessModal from './verify-business';
 import { userAction } from '@/context/actions/user-action';
-// import CustomerInfor from './customer';
+import dynamic from 'next/dynamic';
+import { PageLoader } from '../common/loader';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
+const ModalContinue = dynamic(() => import('./modal-continue'));
+const UpdateName = dynamic(() => import('./customer/update-name'));
 
 export const DISPLAY_TYPE = {
   default: 0,
@@ -25,15 +25,20 @@ export const DISPLAY_TYPE = {
 };
 
 const PostingLayout = props => {
-  const { cities } = props;
   const router = useRouter();
   const {
     state: {
-      common: { isMobile },
+      common: {
+        isMobile,
+        commonData: { cities, categories }
+      },
       user: { self, loginInfo }
     },
     dispatch
   } = useAppContext();
+
+  useCommon(UseCommonType.Cities);
+  useCommon(UseCommonType.Categories);
 
   const hashPath = getHash(router.asPath);
   const recordStorage = storage.getCache(Constant.storageKey.posting);
@@ -51,9 +56,7 @@ const PostingLayout = props => {
   const [displayType, setDisplayType] = useState(DISPLAY_TYPE.default);
   const [config, setConfig] = useState({});
   const [saveLocalStore, setSaveLocalStore] = useState(false);
-  const [categoryConfig, setCategoryConfig] = useState({});
   const [postByStaff, setPostByStaff] = useState(false);
-  const [verifyBusiness, setVerifyBusiness] = useState(false);
 
   useEffect(() => {
     if (!isEdit && record && saveLocalStore) {
@@ -69,7 +72,7 @@ const PostingLayout = props => {
 
   useEffect(() => {
     getListingConfig();
-    getCategoryConfig();
+
     getSelf();
   }, []);
 
@@ -179,6 +182,15 @@ const PostingLayout = props => {
           item['status'] = Constant.upload.image.status.success;
         });
       }
+
+      if (!result?.is_company) {
+        result[Constant.posting.job_business_type] =
+          Constant.job_business_type.personal.code;
+      } else {
+        result[Constant.posting.job_business_type] =
+          Constant.job_business_type.business.code;
+      }
+
       setRecord(result);
       setDisplayType(DISPLAY_TYPE.posting);
     } else {
@@ -199,19 +211,10 @@ const PostingLayout = props => {
     let resp = await userServices.getUser(id);
     if (resp && resp.success) {
       setUser({ ...resp.data, is_staff: true });
-    } else {
-      setIsLoading(false);
     }
   };
 
   const actionSaveLocalStore = () => !saveLocalStore && setSaveLocalStore(true);
-
-  const getCategoryConfig = async () => {
-    const resp = await categoryServices.getConfig();
-    if (resp.success) {
-      setCategoryConfig(resp.data);
-    }
-  };
 
   // Get thông tin user
   const getSelf = async () => {
@@ -233,7 +236,7 @@ const PostingLayout = props => {
         onPrev={onBack}
       />
       {isLoading && <PageLoader />}
-      {Object.keys(config).length > 0 && (
+      {config?.groups?.length > 0 && (
         <PageContainer>
           {!isMobile && (
             <TitlePost>
@@ -287,12 +290,13 @@ const PostingLayout = props => {
                         config={config}
                         cities={cities}
                         isEdit={isEdit}
-                        categoryConfig={categoryConfig}
+                        categoryConfig={categories}
                         user={user}
                         userInfo={userInfo}
                         actionSaveLocalStore={actionSaveLocalStore}
                         setSaveLocalStore={setSaveLocalStore}
-                        setVerifyBusiness={setVerifyBusiness}
+                        isLoading={isLoading}
+                        setIsLoading={setIsLoading}
                       />
                     ),
 
@@ -309,16 +313,6 @@ const PostingLayout = props => {
               </>
             )}
           </>
-
-          {verifyBusiness && (
-            <VerifyBusinessModal
-              setVerifyBusiness={setVerifyBusiness}
-              verifyBusiness={verifyBusiness}
-              record={record}
-              setRecord={setRecord}
-              actionSaveLocalStore={actionSaveLocalStore}
-            />
-          )}
         </PageContainer>
       )}
     </>

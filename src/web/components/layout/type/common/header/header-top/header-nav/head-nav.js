@@ -1,15 +1,15 @@
 import {
   MenuWrapper,
   TopbarIcon,
-  ButtonWrapper,
   UserMenuItem,
   UserMenuWrapper,
   DropdownWrapper,
   LineVertical,
-  Tooltip,
-  WrapperTooltip,
   TabWrapper,
-  TabItem
+  TabItem,
+  ButtonSale,
+  Badge,
+  WrapperButtonRight
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
@@ -22,6 +22,7 @@ import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button, ButtonVariant } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
+import { UnderlineButton } from '../../../style';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -137,9 +138,7 @@ const TopbarUser = ({
   };
 
   return (
-    <Button variant={ButtonVariant.outlineGray} onClick={onLogin}>
-      Đăng nhập
-    </Button>
+    <UnderlineButton content="Đăng nhập" onClick={onLogin} color={'#000000'} />
   );
 };
 
@@ -212,68 +211,91 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
+  const onDeposit = () => {
+    const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
+    if (authorized) {
+      router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
+    } else {
+      router.push(Resources.mbnPages.login(router.asPath));
+    }
+  };
+
+  const redirectToManageListing = () => {
+    router.push(
+      `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
+    );
+  };
+
   return (
     <MenuWrapper>
-      {isChatSandbox && (
-        <DropdownWrapper>
+      {config.desktop.header.hiddenRightIcon ? null : (
+        <>
+          {isChatSandbox && (
+            <DropdownWrapper>
+              <RightTopbarIcon
+                icon={
+                  <img
+                    src="/icons/message.svg"
+                    width="20px"
+                    height="20px"
+                    alt="chat"
+                  />
+                }
+                onClick={chatHandler}
+              />
+              <ChatNotification />
+            </DropdownWrapper>
+          )}
           <RightTopbarIcon
             icon={
               <img
-                src="/icons/message.svg"
+                src="/icons/heart.svg"
                 width="20px"
                 height="20px"
-                alt="chat"
+                alt="favorite"
               />
             }
-            onClick={chatHandler}
           />
-          <ChatNotification />
-        </DropdownWrapper>
+          <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
+          <WrapperButtonRight>
+            <Button
+              className="btn-posting"
+              variant={ButtonVariant.solidGreen}
+              onClick={redirectToManageListing}
+              size="small"
+            >
+              <span>Tạo hồ sơ miễn phí</span>
+            </Button>
+          </WrapperButtonRight>
+          <LineVertical color="#A3A3A3" />
+        </>
       )}
-
-      <RightTopbarIcon
-        icon={
-          <img
-            src="/icons/heart.svg"
-            width="20px"
-            height="20px"
-            alt="favorite"
-          />
-        }
+      <TopbarUser
+        authorized={authorized}
+        self={self}
+        menuConfig={menuConfig}
+        jobConfig={jobConfig}
+        citiesConfig={citiesConfig}
+        config={config}
+        authType={authType}
       />
 
-      <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
+      {self?.has_deposit_reward && (
+        <ButtonSale onClick={onDeposit}>
+          <img src="/images/newyear/gold.png" alt="" />
+          <span>Nạp tiền</span>
+          <Badge>+30%</Badge>
+        </ButtonSale>
+      )}
 
-      {!authorized && <LineVertical color="#A3A3A3" />}
-
-      <ButtonWrapper>
-        <TopbarUser
-          authorized={authorized}
-          self={self}
-          menuConfig={menuConfig}
-          jobConfig={jobConfig}
-          citiesConfig={citiesConfig}
-          config={config}
-          authType={authType}
+      {config.desktop.header.showToFindJob ? (
+        <UnderlineButton
+          onClick={() => router.push('/')}
+          content="Xem & Tìm kiếm tin đăng"
         />
-
-        <WrapperTooltip>
-          <Button
-            className="btn-switch"
-            variant={ButtonVariant.solidBlue}
-            onClick={onSwitch}
-          >
-            <span>Đến quản lý tin</span>
-          </Button>
-          {openTooltip && (
-            <Tooltip ref={refTooltip}>
-              <span>
-                Truy cập để đăng tin, quản lý tin và tìm kiếm ứng viên
-              </span>
-            </Tooltip>
-          )}
-        </WrapperTooltip>
-      </ButtonWrapper>
+      ) : (
+        <UnderlineButton onClick={onSwitch} content="Dành cho nhà tuyển dụng" />
+      )}
     </MenuWrapper>
   );
 };
