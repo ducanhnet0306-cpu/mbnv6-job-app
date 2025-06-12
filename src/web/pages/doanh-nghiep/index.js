@@ -13,7 +13,7 @@ import {
 } from '@/services';
 import SlickStyle from '@/styles/slick';
 
-const breadcrumb = [
+const BREADCRUMB = [
   { url: '/', name: 'Trang chủ' },
   { url: '/doanh-nghiep', name: 'Danh sách công ty' }
 ];
@@ -35,7 +35,7 @@ const BusinessListing = ({ banners, jobConfig = {} }) => {
       <SlickStyle />
       <Container>
         <Breadcrumb
-          data={breadcrumb}
+          data={BREADCRUMB}
           layoutStyle={Constant.layout.style.common}
         />
 
