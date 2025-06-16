@@ -1,6 +1,7 @@
 import { isBrowser } from '@/utils/common';
 import { storage } from '../browser/storage';
 import { Constant } from '../resources';
+import { cdnUrlUpload } from '@/utils/cnd-path';
 
 const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT;
 
@@ -77,10 +78,9 @@ export const privateApi = async (path, method, body = null) => {
   return await callApi(path, method, headers, body);
 };
 
-const UploadBase = process.env.NEXT_PUBLIC_CDN_UPLOAD_URL;
 export const uploadApi = async (prefix, body = null) => {
   const headers = {};
-  const url = UploadBase + prefix;
+  const url = cdnUrlUpload(prefix) + '/' + prefix;
   return await callApi(url, method.post, headers, body, true);
 };
 
@@ -96,7 +96,6 @@ export const getQueryString = p => {
     .join('&');
 };
 
-const UploadOrgs = process.env.NEXT_PUBLIC_CDN_UPLOAD_URL;
 export const uploadApiOrgs = async (prefix, header, body) => {
   const { time, mac, key } = header;
   let headersRequest = {};
@@ -106,6 +105,6 @@ export const uploadApiOrgs = async (prefix, header, body) => {
     'file-mac': mac,
     'file-key': key
   };
-  const url = UploadOrgs + prefix;
+  const url = cdnUrlUpload('orgs') + prefix;
   return await callApi(url, method.post, headersRequest, body, true);
 };
