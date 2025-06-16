@@ -80,7 +80,7 @@ export const privateApi = async (path, method, body = null) => {
 
 export const uploadApi = async (prefix, body = null) => {
   const headers = {};
-  const url = cdnUrlUpload() + prefix;
+  const url = cdnUrlUpload(prefix) + '/' + prefix;
   return await callApi(url, method.post, headers, body, true);
 };
 
