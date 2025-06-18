@@ -199,6 +199,7 @@ export const JobLocationAndTime = styled.div`
   gap: 8px 16px;
   max-width: 447px;
   flex-wrap: wrap;
+  flex-direction: column;
 
   .item {
     display: flex;
@@ -642,4 +643,53 @@ export const ContentWrapper = styled.div`
   ${device.down.md`
     padding: 40px 0px 16px 84px;
   `}
+`;
+
+export const WrapperBlockTime = styled.div`
+  width: 100%;
+  ${device.down.lg`
+   padding: 32px 0;
+   border-top: 1px solid #ecedef;
+   border-bottom: 1px solid #ecedef;
+  `}
+`;
+export const BlockTime = styled.div`
+  width: 100%;
+  padding: 16px;
+  background-color: var(--state-white);
+  border-radius: 8px;
+  border: 1px solid #e3e3e5;
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  justify-content: flex-start;
+
+  ${device.down.lg`
+     display: grid;
+     grid-template-columns: repeat(2, calc(100%/2));
+     gap: inherit;
+     row-gap: 16px;
+     padding: 0;
+     border: none;
+  `}
+  > div {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    gap: 4px;
+    ${device.down.lg`
+     width: 100%;
+     &:nth-child(even) {
+       align-items: flex-end;
+     }
+   `}
+    .label {
+      color: #717171;
+    }
+    .value {
+      color: #000;
+    }
+  }
 `;

@@ -15,7 +15,8 @@ import {
   ParameterList,
   ParameterListWrapper,
   SidebarDetailWrapper,
-  TimeAndLocation
+  TimeAndLocation,
+  BlockTime
 } from './style';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { copyToClipboard, toastUnimplementFeature } from '@/utils/common';
@@ -263,6 +264,13 @@ export const SidebarDetail = ({
     return friendlyOrgUrl(detail?.organization?.name, detail?.organization?.id);
   }, [detail]);
 
+  const LIST_TIME = [
+    { label: 'Ngày bắt đầu dịch vụ', field: 'service_start_display' },
+    { label: 'Ngày hết hạn', field: 'service_end_display' },
+    { label: 'Loại dịch vụ', field: 'service_display' },
+    { label: 'Mã tin', field: 'id' }
+  ];
+
   if (loadingDetail) {
     return (
       <SidebarDetailWrapper>
@@ -315,7 +323,7 @@ export const SidebarDetail = ({
 
           <div className="item">
             <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
-            <span>{detail.publish_display}</span>
+            <span>Cập nhật: {detail.update_date_display}</span>
           </div>
         </TimeAndLocation>
 
@@ -487,6 +495,16 @@ export const SidebarDetail = ({
               </DetailBlock>
             </>
           )}
+
+          <BlockTime>
+            {LIST_TIME.map((info, index) => (
+              <div key={index}>
+                <span className="label">{info.label}</span>
+                <span className="value">{detail?.[info.field]}</span>
+              </div>
+            ))}
+          </BlockTime>
+
           {!detail.allow_apply && (
             <>
               <SplitLine heightDesktop={8} heightMobile={0} />
