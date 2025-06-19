@@ -350,7 +350,7 @@ export const BuyViewModal = ({
       ecommerce: {
         transaction_id: data.id,
         currency: 'VND',
-        value: 0,
+        value: data.amount / 1000,
         coupon: null,
         service_type: 'Mua hồ sơ',
         discount,
@@ -362,7 +362,7 @@ export const BuyViewModal = ({
             item_category2: `${quantity} lượt`,
             coupon: null,
             price: 0,
-            quantity: 1,
+            quantity: data.quantity,
             discount
           }
         ]
