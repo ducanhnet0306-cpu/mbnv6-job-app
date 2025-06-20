@@ -342,7 +342,7 @@ const PopupPushAuto = ({
       event: 'purchase',
       ecommerce: {
         transaction_id: invoice.code,
-        value: invoice.amount,
+        value: invoice.amount / 1000,
         currency: 'VND',
         coupon: '',
         service_type: Constant.upService.name, // Cannot null or not set, need to use this value to differentiate orders
