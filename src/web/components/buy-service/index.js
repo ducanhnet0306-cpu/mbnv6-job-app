@@ -27,6 +27,7 @@ import {
   PurchaseServiceContainer,
   PurchaseTitle
 } from './style';
+import { RankInfo } from '@/utils/common';
 
 const DEFAULT_CART = {
   // Giá gốc chưa khuyến mãi.
@@ -50,7 +51,7 @@ const BuyService = () => {
   const {
     state: {
       common: { isMobile },
-      user: { self }
+      user: { self, loyalty }
     },
     dispatch
   } = useAppContext();
@@ -318,6 +319,35 @@ const BuyService = () => {
     setLoadingPayment(true);
 
     const body = preparePaymentBody();
+    const items = [];
+    cart?.items.forEach(item => {
+      items.push({
+        item_id: item.id,
+        service_type: item.service_type,
+        item_variant: `${item.quantity} ngày`,
+        discount: `${item.discount}%`,
+        item_list_id: null,
+        item_list_name: null,
+        quantity: item.quantity,
+        price: item.price
+      });
+    });
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'purchase',
+      ecommerce: {
+        transaction_id: null,
+        value: cart?.total / 1000 ?? 0,
+        currency: 'VND',
+        coupon: cart?.coupon ?? null,
+        service_type: 'Mua dịch vụ giỏ hàng',
+        userId: classified.user_id ?? self.id,
+        userType: RankInfo[loyalty?.loyalty_id]?.title || '',
+        discount: `${cart?.discount_amount}`,
+        items: items
+      }
+    });
 
     const resp = await serviceServices.buyService(body);
     if (resp.success) {
