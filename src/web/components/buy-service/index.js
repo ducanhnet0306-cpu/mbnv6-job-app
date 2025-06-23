@@ -315,6 +315,19 @@ const BuyService = () => {
     }
   };
 
+  const getServiceName = id => {
+    switch (id) {
+      case serviceSettings.addons[0]?.service_id:
+        return 'Bán nhanh nhất';
+      case serviceSettings.addons[1]?.service_id:
+        return 'Mua Bán đề xuất';
+      case serviceSettings.candidates[0]?.service_id:
+        return 'Lượt mở khóa hồ sơ';
+      default:
+        return 'Các gói dịch vụ đăng tin khác';
+    }
+  };
+
   const onPayment = async () => {
     setLoadingPayment(true);
 
@@ -322,12 +335,12 @@ const BuyService = () => {
     const items = [];
     cart?.items.forEach(item => {
       items.push({
-        item_id: item.id,
+        item_id: item.service_id,
         service_type: item.service_type,
         item_variant: `${item.quantity} ngày`,
         discount: `${item.discount}%`,
         item_list_id: null,
-        item_list_name: null,
+        item_list_name: getServiceName(item.service_id),
         quantity: item.quantity,
         price: item.price
       });
