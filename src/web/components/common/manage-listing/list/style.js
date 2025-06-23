@@ -953,29 +953,13 @@ const BadgeListWrapper = styled.div`
   }
 `;
 
-export const ClassifiedBadges = ({ serviceIds }) => {
-  // Loại bỏ duplicate serviceIds
-  const uniqueServiceIds = [...new Set(serviceIds?.filter(id => id > 0))];
-
-  const getPriority = serviceId => {
-    const label = Constant.badgeServicesManager[serviceId]?.label;
-    if (label === 'Top Ads') return 1; // Ưu tiên cao nhất
-    if (label === 'Tuyển gấp') return 2;
-    return 3; // Các badge khác
-  };
-
-  const sortedServiceIds = uniqueServiceIds.sort(
-    (a, b) => getPriority(a) - getPriority(b)
-  );
-
-  return (
-    <BadgeListWrapper>
-      {sortedServiceIds.map(serviceId => (
-        <ClassifiedBadge key={serviceId} serviceId={serviceId} />
-      ))}
-    </BadgeListWrapper>
-  );
-};
+export const ClassifiedBadges = ({ serviceIds }) => (
+  <BadgeListWrapper>
+    {serviceIds?.map(serviceId => (
+      <ClassifiedBadge key={serviceId} serviceId={serviceId} />
+    ))}
+  </BadgeListWrapper>
+);
 
 const ClassifiedBadge = ({ serviceId }) => {
   if (serviceId > 0)
