@@ -954,8 +954,6 @@ const BadgeListWrapper = styled.div`
 `;
 
 export const ClassifiedBadges = ({ serviceIds }) => {
-  console.log('ClassifiedBadges', serviceIds);
-
   // Loại bỏ duplicate serviceIds
   const uniqueServiceIds = [...new Set(serviceIds?.filter(id => id > 0))];
 
