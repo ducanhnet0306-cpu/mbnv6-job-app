@@ -66,7 +66,7 @@ const Layout = props => {
   const router = useRouter();
   const { socket } = useSocketContext();
 
-  const { key } = router.query;
+  const { key, return_from } = router.query;
 
   function handleResize() {
     const size = { width: window.innerWidth, height: window.innerHeight };
@@ -115,6 +115,7 @@ const Layout = props => {
 
     const url = new URL(decodeURIComponent(window.location.href));
     url.searchParams.delete('key');
+    url.searchParams.delete('return_from');
     router.replace(url.toString());
   };
 
@@ -125,7 +126,15 @@ const Layout = props => {
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
       });
-
+      // Gửi sự kiện đăng ký tài khoản.
+      if (return_from) {
+        dataLayer.push({
+          event: 'userRegister',
+          userId: resp.data.id ?? null,
+          userType: 'Cơ bản',
+          siteName: 'vieclam.net'
+        });
+      }
       actionsAfterLoginSuccess(resp.data);
     } else {
       actionsIfNotLogin();
