@@ -1807,6 +1807,7 @@ const mapServiceName = serviceItem => {
 
 export const PopupServiceHistory = ({ open, setOpen, classified }) => {
   const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
   const {
     state: {
       common: { isMobile }
@@ -1825,6 +1826,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
     if (resp.success) {
       setData(resp.data.items);
     }
+    setLoading(false);
   };
 
   return (
@@ -1843,15 +1845,17 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
           <ServiceHistoryWrapper>
             {data.length == 0 ? (
               <>
-                <ErrorWrapper>
-                  <img
-                    src="/images/error-boundary-v2.png"
-                    alt="error"
-                    width={240}
-                    height={240}
-                  />
-                  <p>Rất tiếc, bạn chưa có dịch vụ nào cả!</p>
-                </ErrorWrapper>
+                {!loading && (
+                  <ErrorWrapper>
+                    <img
+                      src="/images/error-boundary-v2.png"
+                      alt="error"
+                      width={240}
+                      height={240}
+                    />
+                    <p>Rất tiếc, bạn chưa có dịch vụ nào cả!</p>
+                  </ErrorWrapper>
+                )}
               </>
             ) : (
               <>
