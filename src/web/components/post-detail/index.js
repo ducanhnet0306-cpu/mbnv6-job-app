@@ -27,7 +27,9 @@ import {
   Option,
   NoteService,
   ContentWrapper,
-  NoteServiceWrapper
+  NoteServiceWrapper,
+  BlockTime,
+  WrapperBlockTime
 } from './style';
 import {
   bodyOverflow,
@@ -413,6 +415,13 @@ const PostDetail = ({
     return v;
   };
 
+  const LIST_TIME = [
+    { label: 'Ngày bắt đầu dịch vụ', field: 'service_start_display' },
+    { label: 'Ngày hết hạn', field: 'service_end_display' },
+    { label: 'Loại dịch vụ', field: 'service_display' },
+    { label: 'Mã tin', field: 'id' }
+  ];
+
   return (
     <Container>
       <PostInfoWrapper>
@@ -444,7 +453,7 @@ const PostDetail = ({
                     height={16}
                     alt="clock"
                   />
-                  <span>{detail.publish_display}</span>
+                  <span>Cập nhật: {detail?.update_date_display}</span>
                 </div>
               </JobLocationAndTime>
             </JobHeaderInfo>
@@ -661,6 +670,16 @@ const PostDetail = ({
                   <span>Báo vi phạm</span>
                 </Button>
               </ButtonWrapper> */}
+              <WrapperBlockTime>
+                <BlockTime>
+                  {LIST_TIME.map((info, index) => (
+                    <div key={index}>
+                      <span className="label">{info.label}</span>
+                      <span className="value">{detail?.[info.field]}</span>
+                    </div>
+                  ))}
+                </BlockTime>
+              </WrapperBlockTime>
 
               {/* Báo cáo vi phạm */}
               <ReportViolation detail={detail || {}} />
