@@ -22,7 +22,8 @@ import {
   BodyWrapper,
   ContentBoxPartner,
   MoreOptions,
-  Option
+  Option,
+  BlockTime
 } from './style';
 import { useEffect, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
@@ -295,6 +296,13 @@ export const ModalDetail = ({
     }
   };
 
+  const LIST_TIME = [
+    { label: 'Ngày bắt đầu dịch vụ', field: 'service_start_display' },
+    { label: 'Ngày hết hạn', field: 'service_end_display' },
+    { label: 'Loại dịch vụ', field: 'service_display' },
+    { label: 'Mã tin', field: 'id' }
+  ];
+
   const renderDetail = () => (
     <BodyWrapper isButtonFixed={scrollOver}>
       <CloseButton type="button" onClick={onClose}>
@@ -325,7 +333,7 @@ export const ModalDetail = ({
 
             <div className="item">
               <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
-              <span>{detail.publish_display}</span>
+              <span>Cập nhật: {detail.update_date_display}</span>
             </div>
           </TimeAndLocation>
         </DetailOverview>
@@ -511,6 +519,15 @@ export const ModalDetail = ({
             </Button>
           </ButtonWrapper> */}
         </DetailBodyMain>
+
+        <BlockTime>
+          {LIST_TIME.map((info, index) => (
+            <div key={index}>
+              <span className="label">{info.label}</span>
+              <span className="value">{detail?.[info.field]}</span>
+            </div>
+          ))}
+        </BlockTime>
       </DetailBody>
 
       {!detail.allow_apply && (
@@ -530,10 +547,9 @@ export const ModalDetail = ({
               </ContentWrapper>
             </NoteService>
           </NoteServiceWrapper>
+          <Divider />
         </>
       )}
-
-      <Divider />
 
       {detail.is_verify && detail.organization ? (
         <>
