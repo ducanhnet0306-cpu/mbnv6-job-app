@@ -438,7 +438,9 @@ const PopupPushAuto = ({
 
     if (service) {
       setTotalAmount(service.final_amount * quantity);
-      setDiscountPrice(service.amount * (service.discount / 100) * quantity);
+      setDiscountPrice(
+        Math.round(service.amount * (service.discount / 100) * quantity)
+      );
       setDiscountPercent(service.discount);
     } else {
       setTotalAmount(0);
