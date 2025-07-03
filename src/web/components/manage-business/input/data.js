@@ -100,8 +100,8 @@ export const InputSteps = {
         name: 'about',
         is_max_length: false,
         message:
-          'Thông tin mô tả không được vượt quá 2000 ký tự. Vui lòng thử lại',
-        length: 2000,
+          'Thông tin mô tả không được vượt quá 4000 ký tự. Vui lòng thử lại',
+        length: 4000,
         hidden_length: true
       },
       {
