@@ -154,7 +154,7 @@ export const ManageListingListMobileItem = ({
               />
             </span>
             <a
-              href={`${Resources.mbnPages.buyServiceJob}#classified_id=${item.id}`}
+              href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
               target="_blank"
             >
               Gia hạn tin

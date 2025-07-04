@@ -72,7 +72,8 @@ export const Resources = {
     },
     manageListing: `${MBNUrl}/dashboard/manage-listing`,
     mbpay: `${MBNUrl}/dashboard/mbpay`,
-    buyServiceJob: `${MBNUrl}/mua-dich-vu-viec-lam`,
+    buyServiceJob: id =>
+      `${MBNUrl}/dang-tin#classified_id=${id}&is_buy_service=true`,
     listingJob: `${MBNUrl}/viec-lam/viec-tim-nguoi`
   },
   config: {

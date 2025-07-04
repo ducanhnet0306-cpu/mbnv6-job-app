@@ -323,7 +323,7 @@ export const SidebarDetail = ({
 
           <div className="item">
             <img src="/icons/clock.svg" width={16} height={16} alt="clock" />
-            <span>Cập nhật: {detail.updated_date_display}</span>
+            <span>Cập nhật: {detail.publish_display}</span>
           </div>
         </TimeAndLocation>
 

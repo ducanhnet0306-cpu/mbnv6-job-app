@@ -453,7 +453,7 @@ const PostDetail = ({
                     height={16}
                     alt="clock"
                   />
-                  <span>Cập nhật: {detail?.updated_date_display}</span>
+                  <span>Cập nhật: {detail?.publish_display}</span>
                 </div>
               </JobLocationAndTime>
             </JobHeaderInfo>
