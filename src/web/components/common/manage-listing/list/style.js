@@ -532,9 +532,7 @@ const RenderExpand = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
-        window.open(
-          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
-        );
+        window.open(`${Resources.mbnPages.buyServiceJob(classified.id)}`);
         break;
 
       case Constant.manage_listing.keyCode.manage:
@@ -756,9 +754,7 @@ const RenderExpandMobile = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
-        window.open(
-          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
-        );
+        window.open(`${Resources.mbnPages.buyServiceJob(classified.id)}`);
         break;
 
       case Constant.manage_listing.keyCode.manage:
