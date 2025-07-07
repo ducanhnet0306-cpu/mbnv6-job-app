@@ -405,6 +405,11 @@ const PopupPushAuto = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
+      if (resp.data?.warning_code == 'account_balance_is_not_enough') {
+        setIsNotEnoughMoney(true);
+        toast.error('Số tiền trong ví không đủ để thanh toán');
+        return;
+      }
       trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
 
       const self = await userServices.getSelf();
@@ -425,9 +430,9 @@ const PopupPushAuto = ({
       setIsBuySucceed(true);
       setLoading(false);
       setActiveTab('waiting_push');
-    } else if (resp.error.code == 'account_balance_is_not_enough') {
-      setIsNotEnoughMoney(true);
+    } else {
       setLoading(false);
+      toast.error(resp.error.message);
     }
   };
 
