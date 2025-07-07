@@ -661,16 +661,13 @@ export const BlockTime = styled.div`
   border: 1px solid #e3e3e5;
   display: flex;
   flex-direction: row;
-  gap: 32px;
+  gap: 64px;
   justify-content: flex-start;
-
   ${device.down.lg`
-     display: grid;
-     grid-template-columns: repeat(2, calc(100%/2));
-     gap: inherit;
-     row-gap: 16px;
+     flex-direction: column;
      padding: 0;
      border: none;
+     gap: 16px;
   `}
   > div {
     display: flex;
@@ -680,13 +677,15 @@ export const BlockTime = styled.div`
     line-height: 21px;
     gap: 4px;
     ${device.down.lg`
-     width: 100%;
-     &:nth-child(even) {
-       align-items: flex-end;
-     }
+     flex-direction: row;
    `}
     .label {
       color: #717171;
+      ${device.down.lg`
+        &::after {
+        content: ':';
+       }
+     `}
     }
     .value {
       color: #000;
