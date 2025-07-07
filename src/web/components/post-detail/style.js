@@ -648,7 +648,7 @@ export const ContentWrapper = styled.div`
 export const WrapperBlockTime = styled.div`
   width: 100%;
   ${device.down.lg`
-   padding: 32px 0;
+   padding: 24px 0;
    border-top: 1px solid #ecedef;
    border-bottom: 1px solid #ecedef;
   `}
