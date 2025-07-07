@@ -140,6 +140,7 @@ const PopupDescribe = ({
 
   const [isNotEnoughMoney, setIsNotEnoughMoney] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [dataPayment, setDataPayment] = useState(null);
 
   const trackingPurchasePush = invoice => {
     const discount = `${dataDescribe.discount}%`;
@@ -192,9 +193,17 @@ const PopupDescribe = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
+      if (resp.data?.warning_code == 'account_balance_is_not_enough') {
+        setDataPayment(resp.data);
+        setIsNotEnoughMoney(true);
+        toast.error('Số tiền trong ví không đủ để thanh toán');
+        return;
+      }
+
       trackingPurchasePush(resp.data);
 
       const self = await userServices.getSelf();
+
       if (self.success) {
         dispatch({
           type: userAction.LOGIN,
@@ -216,11 +225,7 @@ const PopupDescribe = ({
       setLoading(false);
       setActiveTab('pushed');
     } else {
-      if (resp.error.code == 'account_balance_is_not_enough') {
-        setIsNotEnoughMoney(true);
-      } else {
-        toast.error(resp.error.message);
-      }
+      toast.error(resp.error.message);
     }
   };
 
@@ -233,7 +238,13 @@ const PopupDescribe = ({
       router.pathname
     }#${queryString.stringify(hash)}`;
 
-    router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
+    router.push(
+      Resources.mbnPages.deposit({
+        invoice_id: dataPayment.id,
+        returnUrl,
+        is_vln: 1
+      })
+    );
   };
 
   const renderFooter = () => (

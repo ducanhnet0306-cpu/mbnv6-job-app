@@ -421,7 +421,7 @@ export const BlockTime = styled.div`
   border: 1px solid #e3e3e5;
   display: flex;
   flex-direction: row;
-  gap: 32px;
+  gap: 64px;
   justify-content: flex-start;
 
   > div {
