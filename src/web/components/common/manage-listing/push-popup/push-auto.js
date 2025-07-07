@@ -70,6 +70,7 @@ const PopupPushAuto = ({
   const [openPriceTable, setOpenPriceTable] = useState(false);
   const [loading, setLoading] = useState(false);
   const [dataHistory, setDataHistory] = useState([]);
+  const [dataPayment, setDataPayment] = useState(null);
 
   //----------------Effects-------------------
   useEffect(() => {
@@ -405,6 +406,12 @@ const PopupPushAuto = ({
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
+      if (resp.data?.warning_code == 'account_balance_is_not_enough') {
+        setDataPayment(resp.data);
+        setIsNotEnoughMoney(true);
+        toast.error('Số tiền trong ví không đủ để thanh toán');
+        return;
+      }
       trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
 
       const self = await userServices.getSelf();
@@ -425,9 +432,9 @@ const PopupPushAuto = ({
       setIsBuySucceed(true);
       setLoading(false);
       setActiveTab('waiting_push');
-    } else if (resp.error.code == 'account_balance_is_not_enough') {
-      setIsNotEnoughMoney(true);
+    } else {
       setLoading(false);
+      toast.error(resp.error.message);
     }
   };
 
@@ -453,12 +460,17 @@ const PopupPushAuto = ({
     const hash = queryString.parse(location.hash);
     hash.classified_id = classified.id;
     hash.action = 'push_auto';
-
     const returnUrl = `${Resources.url.rootUrl}${
       router.pathname
     }#${queryString.stringify(hash)}`;
 
-    router.push(Resources.mbnPages.deposit({ returnUrl, is_vln: 1 }));
+    router.push(
+      Resources.mbnPages.deposit({
+        invoice_id: dataPayment.id,
+        returnUrl,
+        is_vln: 1
+      })
+    );
   };
 
   const getNextDate = day => {

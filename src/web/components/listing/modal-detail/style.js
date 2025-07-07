@@ -413,25 +413,25 @@ export const Option = styled.div`
 
 export const BlockTime = styled.div`
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, calc((100% - 16px) / 2));
-  gap: inherit;
-  row-gap: 16px;
-  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
   border-top: 1px solid #ecedef;
   border-bottom: 1px solid #ecedef;
+  gap: 16px;
   > div {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
     gap: 4px;
-    &:nth-child(even) {
-      align-items: flex-end;
-    }
+
     .label {
       color: #717171;
+      &::after {
+        content: ':';
+      }
     }
     .value {
       color: #000;
