@@ -412,3 +412,31 @@ export const OrganizationInformation = styled.div`
     }
   }
 `;
+
+export const BlockTime = styled.div`
+  width: 100%;
+  padding: 16px;
+  background-color: var(--state-white);
+  border-radius: 8px;
+  border: 1px solid #e3e3e5;
+  display: flex;
+  flex-direction: row;
+  gap: 64px;
+  justify-content: flex-start;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    gap: 4px;
+
+    .label {
+      color: #717171;
+    }
+    .value {
+      color: #000;
+    }
+  }
+`;

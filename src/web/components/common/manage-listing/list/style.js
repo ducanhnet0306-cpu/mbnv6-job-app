@@ -532,9 +532,7 @@ const RenderExpand = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
-        window.open(
-          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
-        );
+        window.open(`${Resources.mbnPages.buyServiceJob(classified.id)}`);
         break;
 
       case Constant.manage_listing.keyCode.manage:
@@ -756,9 +754,7 @@ const RenderExpandMobile = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
-        window.open(
-          `${Resources.mbnPages.buyServiceJob}#classified_id=${classified.id}`
-        );
+        window.open(`${Resources.mbnPages.buyServiceJob(classified.id)}`);
         break;
 
       case Constant.manage_listing.keyCode.manage:
@@ -1574,39 +1570,70 @@ const ServiceHistoryWrapper = styled.div`
 
   ${device.down.md`
     padding: 16px 12px;
+    .invoice-group-header {
+      font-size: 15px !important;
+      line-height: 22.5px !important;
+    }
   `}
+
+  .wrapper {
+    border: 1px solid var(--Bolder-Bolder-default, #dadcdf);
+    border-radius: 8px;
+  }
+
+  .invoice-group-header {
+    background: #f1f3f4;
+    padding: 12px 16px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: #202124;
+    border-radius: 8px 8px 0px 0px;
+  }
 `;
 
 const ServiceHistoryHeader = styled.div`
   display: flex;
   gap: 16px;
-  padding: 12px 16px;
-  background-color: #f4f3f6;
+  padding: 16px 16px 4px;
   border-radius: 8px;
+  justify-content: space-between;
 
   .title_header {
     font-family: Arial;
-    font-size: 14px;
-    font-weight: 700;
-    color: #717171;
+    font-size: 12px;
+    font-weight: 400;
+    color: #64646d;
     width: 90px;
   }
 
   .custom_width {
-    width: 132px;
+    width: 110px;
   }
 `;
 
 const ServiceHistoryContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: space-between;
+`;
+
+const ServiceNameContent = styled.div`
+  display: flex;
+  justify-content: space-between;
+  color: #000;
+  padding: 16px;
+
+  font-family: Arial;
+  font-size: 12px;
+  line-height: 18px;
 `;
 
 const ServiceHistoryContent = styled.div`
   display: flex;
+  justify-content: space-between;
   gap: 16px;
-  padding: 0 16px;
+  padding-top: 8px;
 
   font-family: Arial;
   font-size: 14px;
@@ -1617,7 +1644,7 @@ const ServiceHistoryContent = styled.div`
   }
 
   .custom_width {
-    width: 132px;
+    width: 110px;
   }
 `;
 
@@ -1627,14 +1654,56 @@ const ServiceHistoryMobileWrapper = styled.div`
   gap: 16px;
 `;
 
+const ErrorWrapper = styled.div`
+  margin: 50px auto;
+  max-width: 600px;
+  text-align: center;
+  padding: 16px;
+
+  p {
+    margin-top: 4px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #000;
+  }
+
+  ${device.down.md`
+    padding: 8px;
+  `}
+`;
+
 const ServiceHistoryContentMobileWrapper = styled(ServiceHistoryMobileWrapper)`
   gap: 8px;
   margin: 0 auto;
 `;
 
+const ServiceHistoryMobileHeader = styled.div`
+  display: flex;
+  gap: 16px;
+  padding: 0px 16px;
+  border-radius: 8px;
+  justify-content: space-between;
+
+  .title_header {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 400;
+    color: #64646d;
+    width: 90px;
+  }
+
+  .custom_width {
+    width: 110px;
+  }
+`;
+
 const ServiceHistoryContentMobile = styled.div`
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 16px 16px 16px;
 
   font-family: Arial;
   font-size: 14px;
@@ -1646,7 +1715,7 @@ const ServiceHistoryContentMobile = styled.div`
   }
 
   .content_mobile {
-    width: fit-content;
+    width: 110px;
     color: #000000;
   }
 `;
@@ -1734,6 +1803,7 @@ const mapServiceName = serviceItem => {
 
 export const PopupServiceHistory = ({ open, setOpen, classified }) => {
   const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
   const {
     state: {
       common: { isMobile }
@@ -1752,6 +1822,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
     if (resp.success) {
       setData(resp.data.items);
     }
+    setLoading(false);
   };
 
   return (
@@ -1759,90 +1830,161 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
       <Popup
         open={open}
         onClose={() => setOpen(false)}
-        type={PopupType.center}
+        type={isMobile ? PopupType.pinBottom : PopupType.center}
+        pinMarginTop="94px"
         scrollBody={true}
-        width="556px"
-        height={isMobile ? '331px' : '560px'}
+        width="677px"
+        height={!isMobile ? '560px' : null}
         headerConfig={{ title: 'Lịch sử dịch vụ', hasClose: true }}
         zIndex={8001}
         body={
           <ServiceHistoryWrapper>
-            {isMobile ? (
+            {data.length == 0 ? (
               <>
-                {data && (
-                  <ServiceHistoryMobileWrapper>
-                    {data.map((item, index) => (
-                      <ServiceHistoryContentWrapper key={item.id}>
-                        <ServiceHistoryContentMobileWrapper>
-                          <ServiceHistoryContentMobile>
-                            <span className="title_content_mobile">
-                              Mã hóa đơn
-                            </span>
-                            <span className="content_mobile">
-                              {item.invoice_code}
-                            </span>
-                          </ServiceHistoryContentMobile>
-                          <ServiceHistoryContentMobile>
-                            <span className="title_content_mobile">
-                              Loại dịch vụ
-                            </span>
-                            <span className="content_mobile">
-                              {mapServiceName(item)}
-                            </span>
-                          </ServiceHistoryContentMobile>
-                          <ServiceHistoryContentMobile>
-                            <span className="title_content_mobile">
-                              Ngày bắt đầu
-                            </span>
-                            <span className="content_mobile">
-                              {item.start_date_display}
-                            </span>
-                          </ServiceHistoryContentMobile>
-                          <ServiceHistoryContentMobile>
-                            <span className="title_content_mobile">
-                              Ngày kết thúc
-                            </span>
-                            <span className="content_mobile">
-                              {item.end_date_display}
-                            </span>
-                          </ServiceHistoryContentMobile>
-                        </ServiceHistoryContentMobileWrapper>
-
-                        {index !== data.length - 1 && <LineGrey height="1px" />}
-                      </ServiceHistoryContentWrapper>
-                    ))}
-                  </ServiceHistoryMobileWrapper>
+                {!loading && (
+                  <ErrorWrapper>
+                    <img
+                      src="/images/error-boundary-v2.png"
+                      alt="error"
+                      width={240}
+                      height={240}
+                    />
+                    <p>Rất tiếc, bạn chưa có dịch vụ nào cả!</p>
+                  </ErrorWrapper>
                 )}
               </>
             ) : (
               <>
-                <ServiceHistoryHeader>
-                  <span className="title_header">Mã hóa đơn</span>
-                  <span className="title_header">Loại dịch vụ</span>
-                  <span className="title_header custom_width">
-                    Ngày bắt đầu
-                  </span>
-                  <span className="title_header custom_width">
-                    Ngày kết thúc
-                  </span>
-                </ServiceHistoryHeader>
-                {data &&
-                  data.map((item, index) => (
-                    <ServiceHistoryContentWrapper key={item.id}>
-                      <ServiceHistoryContent>
-                        <span className="content">{item.invoice_code}</span>
-                        <span className="content">{mapServiceName(item)}</span>
-                        <span className="content custom_width">
-                          {item.start_date_display}
-                        </span>
-                        <span className="content custom_width">
-                          {item.end_date_display}
-                        </span>
-                      </ServiceHistoryContent>
+                {isMobile ? (
+                  <>
+                    <ServiceHistoryMobileWrapper>
+                      {Object.entries(
+                        data.reduce((groups, item) => {
+                          const invoiceCode = item.invoice_code;
+                          if (!groups[invoiceCode]) {
+                            groups[invoiceCode] = [];
+                          }
+                          groups[invoiceCode].push(item);
+                          return groups;
+                        }, {})
+                      )
+                        .sort(([, servicesA], [, servicesB]) => {
+                          return servicesB[0].id - servicesA[0].id;
+                        })
+                        .map(([invoiceCode, services]) => (
+                          <div className="wrapper" key={invoiceCode}>
+                            {/* Header cho mỗi nhóm invoice */}
+                            <div className="invoice-group-header">
+                              Mã hóa đơn {invoiceCode}
+                            </div>
 
-                      {index !== data.length - 1 && <LineGrey height="1px" />}
-                    </ServiceHistoryContentWrapper>
-                  ))}
+                            {/* Các services trong nhóm */}
+                            {services.map((item, serviceIndex) => {
+                              return (
+                                <>
+                                  <ServiceNameContent className="content">
+                                    {mapServiceName(item)}
+                                  </ServiceNameContent>
+                                  <ServiceHistoryMobileHeader>
+                                    <span className="title_header custom_width">
+                                      Ngày bắt đầu
+                                    </span>
+                                    <span className="title_header custom_width">
+                                      Ngày kết thúc
+                                    </span>
+                                    <span className="title_header custom_width">
+                                      Ngày còn lại
+                                    </span>
+                                  </ServiceHistoryMobileHeader>
+                                  <ServiceHistoryContentWrapper key={item.id}>
+                                    <ServiceHistoryContentMobile>
+                                      <span className="content content_mobile">
+                                        {item.start_date_display}
+                                      </span>
+                                      <span className="content content_mobile">
+                                        {item.end_date_display}
+                                      </span>{' '}
+                                      <span className="content content_mobile">
+                                        {/* {calculateRemainingTime(item.end_date)} */}
+                                        {item?.remain_days_display}
+                                      </span>
+                                    </ServiceHistoryContentMobile>
+                                    {/* Line separator giữa các services trong cùng 1 group */}
+                                    {serviceIndex !== services.length - 1 && (
+                                      <LineGrey height="1px" />
+                                    )}
+                                  </ServiceHistoryContentWrapper>
+                                </>
+                              );
+                            })}
+                          </div>
+                        ))}
+                    </ServiceHistoryMobileWrapper>
+                  </>
+                ) : (
+                  <>
+                    {Object.entries(
+                      data.reduce((groups, item) => {
+                        const invoiceCode = item.invoice_code;
+                        if (!groups[invoiceCode]) {
+                          groups[invoiceCode] = [];
+                        }
+                        groups[invoiceCode].push(item);
+                        return groups;
+                      }, {})
+                    )
+                      .sort(([, servicesA], [, servicesB]) => {
+                        return servicesB[0].id - servicesA[0].id;
+                      })
+                      .map(([invoiceCode, services]) => (
+                        <div className="wrapper" key={invoiceCode}>
+                          {/* Header cho mỗi nhóm invoice */}
+                          <div className="invoice-group-header">
+                            Mã hóa đơn {invoiceCode}
+                          </div>
+                          <ServiceHistoryHeader>
+                            <span className="title_header custom_width">
+                              Tên dịch vụ
+                            </span>
+                            <span className="title_header custom_width">
+                              Ngày bắt đầu
+                            </span>
+                            <span className="title_header custom_width">
+                              Ngày kết thúc
+                            </span>
+                            <span className="title_header custom_width">
+                              Ngày còn lại
+                            </span>
+                          </ServiceHistoryHeader>
+                          <div style={{ padding: '0px 16px 16px 16px' }}>
+                            {/* Các services trong nhóm */}
+                            {services.map(item => {
+                              return (
+                                <>
+                                  <ServiceHistoryContentWrapper key={item.id}>
+                                    <ServiceHistoryContent>
+                                      <span className="content custom_width">
+                                        {mapServiceName(item)}
+                                      </span>
+                                      <span className="content custom_width">
+                                        {item.start_date_display}
+                                      </span>
+                                      <span className="content custom_width">
+                                        {item.end_date_display}
+                                      </span>{' '}
+                                      <span className="content custom_width">
+                                        {item?.remain_days_display}
+                                      </span>
+                                    </ServiceHistoryContent>
+                                  </ServiceHistoryContentWrapper>
+                                </>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                  </>
+                )}
               </>
             )}
           </ServiceHistoryWrapper>

@@ -103,7 +103,7 @@ export const TimeAndLocation = styled.div`
   display: flex;
   gap: 8px 16px;
   flex-wrap: wrap;
-
+  flex-direction: column;
   .item {
     display: flex;
     gap: 2px;
@@ -409,4 +409,32 @@ export const Option = styled.div`
       background-color: #effff4;
     }
   `}
+`;
+
+export const BlockTime = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  border-top: 1px solid #ecedef;
+  border-bottom: 1px solid #ecedef;
+  gap: 16px;
+  > div {
+    display: flex;
+    flex-direction: row;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    gap: 4px;
+
+    .label {
+      color: #717171;
+      &::after {
+        content: ':';
+      }
+    }
+    .value {
+      color: #000;
+    }
+  }
 `;

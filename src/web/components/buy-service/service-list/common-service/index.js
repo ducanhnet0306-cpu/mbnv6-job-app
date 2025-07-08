@@ -33,7 +33,7 @@ const ServiceItem = ({ items, onShowDetail, title, subTitle }) => {
             <ServiceItemAction>
               <PriceWrapper>
                 <UnitPrice>{item.amount}</UnitPrice>
-                {item.display_amount && <span>{item.display_amount}</span>}
+                {/* {item.display_amount && <span>{item.display_amount}</span>} */}
               </PriceWrapper>
 
               <Button

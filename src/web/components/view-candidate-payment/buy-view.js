@@ -453,6 +453,9 @@ export const BuyViewModal = ({
       } else {
         setDataPayment(paymentResult);
         setOpenOtherPayment(true);
+        if (resp.data?.warning_code == 'account_balance_is_not_enough') {
+          toast.error('Số tiền trong ví không đủ để thanh toán');
+        }
       }
     } else {
       toast.error(resp.error.message);
@@ -584,6 +587,7 @@ export const BuyViewModal = ({
       />
 
       <Popup
+        closeWhenClickOutside={false}
         open={openOtherPayment}
         onClose={() => setOpenOtherPayment(false)}
         scrollBody={false}
