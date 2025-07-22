@@ -17,14 +17,6 @@ const PaginationDot = ({ total = 0, limit = 1, onPageChange }) => {
     setPaginationNumber(pagination);
   }, [total, limit]);
 
-  const handleChangePagination = index => {
-    if (index !== activeIndex) {
-      setActiveIndex(index);
-      const offset = index * limit;
-      onPageChange(offset, limit);
-    }
-  };
-
   const handleNextPagination = () => {
     const newIndex = activeIndex + 1;
 
@@ -46,6 +38,8 @@ const PaginationDot = ({ total = 0, limit = 1, onPageChange }) => {
       onPageChange(offset, limit);
     }
   };
+
+  if (paginationNumber <= 1) return <></>;
 
   return (
     <>
