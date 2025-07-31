@@ -191,6 +191,10 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const redirectToPosting = async () => {
+    if (!authorized) {
+      router.push(Resources.mbnPages.login(router.asPath));
+      return;
+    }
     const resp = await classifiedServices.postingCheckBlock();
 
     if (resp.success) {
