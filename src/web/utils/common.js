@@ -455,13 +455,9 @@ const urgentVln = [Constant.serviceIds.urgent];
 export const isPostingUrgent = classified => {
   // Case có `service_ids`.
   if (classified.service_ids?.length > 0) {
-    return classified.service_ids.some(
-      id => urgentMbn.includes(id) || urgentVln.includes(id)
-    );
+    return classified.service_ids.some(id => urgentVln.includes(id));
   }
-
-  // Case k có `service_ids` (phiên bản cũ) chỉ có tin từ muaban.
-  return urgentMbn.includes(classified.service_id);
+  return false;
 };
 
 export const VLNServices = [
