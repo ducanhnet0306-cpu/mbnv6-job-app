@@ -1,9 +1,15 @@
+import Meta from '@/components/common/seo/meta';
 import PromoComponent from '@/components/promo';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
 const Promo = () => {
-  return <PromoComponent />;
+  return (
+    <>
+      <Meta title="Giới thiệu" />
+      <PromoComponent />
+    </>
+  );
 };
 
 Promo.config = {
@@ -37,8 +43,10 @@ Promo.config = {
 Promo.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
 
+  const menuConfig = commonConfig.config;
   return {
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    menuConfig
   };
 };
 

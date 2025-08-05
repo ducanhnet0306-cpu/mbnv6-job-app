@@ -77,14 +77,12 @@ export const SpecialJobList = styled.div`
   gap: 24px;
   background-color: #ffffff;
   padding: 24px;
-  border-top-right-radius: 12px;
-  border-top-left-radius: 12px;
+  border-radius: 12px;
   margin-top: -8px;
   ${device.down.lg`
     gap: 16px;
     padding: 24px 16px;
-    border-top-right-radius: 0px;
-    border-top-left-radius: 0px;
+    border-radius: 0px;
     grid-template-columns: repeat(1, minmax(calc(100% - 32px), auto));
   `};
 `;

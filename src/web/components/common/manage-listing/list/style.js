@@ -949,13 +949,19 @@ const BadgeListWrapper = styled.div`
   }
 `;
 
-export const ClassifiedBadges = ({ serviceIds }) => (
-  <BadgeListWrapper>
-    {serviceIds?.map(serviceId => (
-      <ClassifiedBadge key={serviceId} serviceId={serviceId} />
-    ))}
-  </BadgeListWrapper>
-);
+export const ClassifiedBadges = ({ serviceIds }) => {
+  // Bỏ nhãn dịch vụ topads + tuyển gấp khi mua tin từ MBN
+  const excludedIds = [8, 16];
+  return (
+    <BadgeListWrapper>
+      {serviceIds
+        ?.filter(serviceId => !excludedIds.includes(serviceId))
+        .map(serviceId => (
+          <ClassifiedBadge key={serviceId} serviceId={serviceId} />
+        ))}
+    </BadgeListWrapper>
+  );
+};
 
 const ClassifiedBadge = ({ serviceId }) => {
   if (serviceId > 0)
