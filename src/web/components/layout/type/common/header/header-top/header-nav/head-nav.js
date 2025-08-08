@@ -282,9 +282,9 @@ const HeadNav = ({ menuConfig, config }) => {
 
       {self?.has_deposit_reward && (
         <ButtonSale onClick={onDeposit}>
-          <img src="/images/newyear/gold.png" alt="" />
+          {/* <img src="/images/newyear/gold.png" alt="" /> */}
           <span>Nạp tiền</span>
-          <Badge>+30%</Badge>
+          <Badge>+20%</Badge>
         </ButtonSale>
       )}
 
@@ -294,7 +294,11 @@ const HeadNav = ({ menuConfig, config }) => {
           content="Xem & Tìm kiếm tin đăng"
         />
       ) : (
-        <UnderlineButton onClick={onSwitch} content="Dành cho nhà tuyển dụng" />
+        <UnderlineButton
+          onClick={onSwitch}
+          content="Dành cho nhà tuyển dụng"
+          isCampaign={self?.has_deposit_reward}
+        />
       )}
     </MenuWrapper>
   );
