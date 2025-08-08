@@ -34,11 +34,12 @@ const ButtonWrapper = styled.div`
   justify-content: center;
   align-items: center;
   height: 40px;
+  ${props => (props.isCampaign ? 'width: 185px;' : '')}
 `;
 
-export const UnderlineButton = ({ content, onClick, color }) => {
+export const UnderlineButton = ({ content, onClick, color, isCampaign }) => {
   return (
-    <ButtonWrapper onClick={onClick} color={color}>
+    <ButtonWrapper onClick={onClick} color={color} isCampaign={isCampaign}>
       {content}
     </ButtonWrapper>
   );
