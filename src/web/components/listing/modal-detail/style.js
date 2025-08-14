@@ -214,6 +214,10 @@ export const ParameterItem = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  .link {
+    color: var(--default);
+  }
 `;
 
 export const ParameterIcon = styled.span`
