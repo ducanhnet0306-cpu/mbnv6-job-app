@@ -57,6 +57,7 @@ import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from '@/components/common/organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import Link from 'next/link';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -453,7 +454,13 @@ export const ModalDetail = ({
                 <ParameterItem key={index}>
                   <ParameterIcon position={item.pos} />
                   <span className="label">{item.label}</span>
-                  <span className="value">{item.value}</span>
+                  {item.url ? (
+                    <Link href={item.url ?? '#'}>
+                      <span className="link">{item.value}</span>
+                    </Link>
+                  ) : (
+                    <span className="value">{item.value}</span>
+                  )}
                 </ParameterItem>
               ))}
             </ParameterList>

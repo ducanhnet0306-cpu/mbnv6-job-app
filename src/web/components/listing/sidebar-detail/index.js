@@ -436,7 +436,13 @@ export const SidebarDetail = ({
                   <ParameterItem key={index}>
                     <ParameterIcon position={item.pos} />
                     <span className="label">{item.label}</span>
-                    <span className="value">{item.value}</span>
+                    {item.url ? (
+                      <Link href={item.url ?? '#'}>
+                        <span className="link">{item.value}</span>
+                      </Link>
+                    ) : (
+                      <span className="value">{item.value}</span>
+                    )}
                   </ParameterItem>
                 ))}
               </ParameterList>
