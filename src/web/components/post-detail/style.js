@@ -390,6 +390,10 @@ export const ParameterItem = styled.div`
       content: ':';
     }
   }
+
+  .link {
+    color: var(--default);
+  }
 `;
 
 export const ParameterIcon = styled.span`

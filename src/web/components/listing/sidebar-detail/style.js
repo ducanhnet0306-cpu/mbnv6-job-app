@@ -218,6 +218,10 @@ export const ParameterItem = styled.div`
     line-height: 21px;
     color: #000;
   }
+
+  span.link {
+    color: var(--default);
+  }
 `;
 
 export const JobDescription = styled.div`
