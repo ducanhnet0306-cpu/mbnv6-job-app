@@ -220,7 +220,8 @@ export const JobseekerBox = ({
             !jobseeker?.apply_auto &&
             isRecommendAutoApply &&
             !isHideAutoApply &&
-            isListing && (
+            isListing &&
+            !isJobTypeDelete && (
               <RecommendAutoApply
                 top="54px"
                 right="12px"

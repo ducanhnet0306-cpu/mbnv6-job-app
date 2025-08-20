@@ -134,7 +134,8 @@ const AutoApply = ({
         !jobseeker?.apply_auto &&
         active &&
         !isHideAutoApply &&
-        isShowTooltip && (
+        isShowTooltip &&
+        !isJobTypeDelete && (
           <RecommendAutoApply top="58px" right="12px" setActive={setActive} />
         )}
     </AutoApplyWrapper>
