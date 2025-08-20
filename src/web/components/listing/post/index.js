@@ -329,7 +329,8 @@ const ListingPosting = ({
     setShowLogin(!v);
     return v;
   };
-
+  const isJobTypeDelete =
+    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
   return (
     <JobListingContainer
       empty={classifieds.length === 0 && similars.length === 0}
@@ -481,7 +482,7 @@ const ListingPosting = ({
         />
       )}
 
-      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && !isJobTypeDelete && (
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}

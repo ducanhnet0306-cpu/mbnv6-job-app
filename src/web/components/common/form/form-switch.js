@@ -41,6 +41,11 @@ const InputCheck = styled.input`
     left: unset;
     right: 2px;
   }
+
+  &[aria-disabled='true'] {
+    cursor: text;
+    opacity: 0.5;
+  }
 `;
 
 const Switch = props => {
@@ -50,6 +55,7 @@ const Switch = props => {
       type="checkbox"
       isAutoApply={props.isAutoApply || false}
       {...props}
+      aria-disabled={props?.isDisable || false}
     />
   );
 };

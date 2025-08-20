@@ -84,6 +84,12 @@ const ClassifiedFromMBNWrapper = styled.div`
     text-underline-offset: 3px;
     color: var(--default);
   }
+  .link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--default);
+    cursor: pointer;
+  }
 `;
 
 const LineVertical = styled.div`
@@ -106,7 +112,8 @@ export const ManageListingListPCItem = ({
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  categoryConfig
+  categoryConfig,
+  setWarningJobType
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -150,6 +157,8 @@ export const ManageListingListPCItem = ({
     self?.[Constant.status_business.field] ==
       Constant.status_business.status_value.is_business;
 
+  const isCateDelete = item?.is_cate_delete || false;
+
   return (
     <ManageListingListPCItemWrapper key={item.id}>
       <ClassifiedBadges serviceIds={serviceIds} />
@@ -172,12 +181,22 @@ export const ManageListingListPCItem = ({
                     alt="logo MBN"
                   />
                 </span>
-                <a
-                  href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
-                  target="_blank"
-                >
-                  Gia hạn tin
-                </a>
+
+                {isCateDelete ? (
+                  <span
+                    className="link"
+                    onClick={() => setWarningJobType(true)}
+                  >
+                    Gia hạn tin
+                  </span>
+                ) : (
+                  <a
+                    href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
+                    target="_blank"
+                  >
+                    Gia hạn tin
+                  </a>
+                )}
               </ClassifiedFromMBNWrapper>
             ) : (
               <div>{!isVerifiedBusiness && <ViewBoxVerifyBusiness />}</div>
@@ -196,6 +215,7 @@ export const ManageListingListPCItem = ({
                 setIsOpenConfirmBox={setIsOpenConfirmBox}
                 setInfoConfirmBox={setInfoConfirmBox}
                 categoryConfig={categoryConfig}
+                setWarningJobType={setWarningJobType}
               />
               <RenderButtonsPopupClassified
                 item={item}
@@ -204,6 +224,7 @@ export const ManageListingListPCItem = ({
                 setSelectedClassified={setSelectedClassified}
                 setIsOpenConfirmBox={setIsOpenConfirmBox}
                 setInfoConfirmBox={setInfoConfirmBox}
+                setWarningJobType={setWarningJobType}
               />
             </div>
           </InfoClassifiedButtonsWrapper>

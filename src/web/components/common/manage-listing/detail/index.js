@@ -1,4 +1,4 @@
-import  { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AppliedActionTitle,
   ButtonBack,
@@ -48,6 +48,14 @@ import { Constant } from '@/resources';
 import { Resources } from '@/resources';
 import { PopupDescribe, PopupPushAuto } from '../push-popup';
 
+import dynamic from 'next/dynamic';
+const ModalWarningJob = dynamic(
+  () => import('../list/modal/modal-warning-job'),
+  {
+    ssr: false
+  }
+);
+
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
   { id: 2, label: 'Chờ liên hệ', color: '#FFD400', total: 0 },
@@ -96,6 +104,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [activeTabHistory, setActiveTabHistory] = useState('waiting_push');
+  const [warningJobType, setWarningJobType] = useState(false);
 
   const [categoryConfig, setCategoryConfig] = useState(null);
   //------------------Effects---------------------
@@ -383,6 +392,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
                     setIsOpenConfirmBox={setIsOpenConfirmBox}
                     setInfoConfirmBox={setInfoConfirmBox}
                     categoryConfig={categoryConfig}
+                    setWarningJobType={setWarningJobType}
                   />
 
                   <RenderButtonsPopupClassified
@@ -391,6 +401,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
                     setActiveServiceHistory={setActiveServiceHistory}
                     setIsOpenConfirmBox={setIsOpenConfirmBox}
                     setInfoConfirmBox={setInfoConfirmBox}
+                    setWarningJobType={setWarningJobType}
                   />
                 </ButtonsAction>
               )}
@@ -556,6 +567,13 @@ const ManageListingDetail = ({ citiesConfig }) => {
           image={infoConfirmBox.image}
           title={infoConfirmBox.title}
           onConfirm={infoConfirmBox.onConfirm}
+        />
+      )}
+
+      {warningJobType && (
+        <ModalWarningJob
+          visible={warningJobType}
+          onCancel={() => setWarningJobType(false)}
         />
       )}
     </>

@@ -246,7 +246,7 @@ export const Buttons = styled.div`
     margin-top: 16px;
     position: static;
     gap: 8px;
-
+    ${props => props.isJobDelete && `gap: 16px;`}
     ${props =>
       props.isFixed &&
       css`
