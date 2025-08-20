@@ -12,7 +12,15 @@ import { useEffect, useState } from 'react';
 import { Constant } from '@/resources';
 
 export const OptionApi = props => {
-  const { item, openOptions, errors, register, getValues, jobConfig } = props;
+  const {
+    item,
+    openOptions,
+    errors,
+    register,
+    getValues,
+    jobConfig,
+    isJobTypeDelete = false
+  } = props;
 
   // Value input render.
   const [value, setValue] = useState('');
@@ -50,6 +58,7 @@ export const OptionApi = props => {
             >
               {item.label}
               {item.is_required && <span>*</span>}
+              {isJobTypeDelete && <span className="option-error">*</span>}
             </InputPlaceholder>
 
             <InputSelect

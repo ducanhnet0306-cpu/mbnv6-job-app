@@ -88,6 +88,9 @@ export const EditInfoModal = ({
 
   const has_experience = watch('has_experience');
 
+  const isJobTypeDelete =
+    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+
   const hasReviewError =
     jobseeker?.process_state === Constant.reviewStatus.rejected &&
     jobseeker?.error_message_display &&
@@ -129,6 +132,16 @@ export const EditInfoModal = ({
       bodyOverflow(true);
     }
   }, [openEdit]);
+
+  useEffect(() => {
+    if (isJobTypeDelete) {
+      setValue('job_types', []);
+      setError('job_types', {
+        type: 'custom',
+        message: 'Bạn cần cập nhật ngành nghề mới'
+      });
+    }
+  }, [isJobTypeDelete]);
 
   const openOptions = item => {
     setItemActive(item);
@@ -289,7 +302,9 @@ export const EditInfoModal = ({
                           citiesConfig,
                           onOpenLocation,
                           initialValue: jobseeker[item.name],
-                          setUploading
+                          setUploading,
+                          isJobTypeDelete:
+                            isJobTypeDelete && item?.name === 'job_types'
                         }}
                       />
                     ))}
