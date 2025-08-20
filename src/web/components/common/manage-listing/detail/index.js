@@ -465,6 +465,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               isMobile={isMobile}
               dispatch={dispatch}
               fetchAfterChangeStatus={fetchAfterChangeStatus}
+              activeTab={activeTab}
             />
           ) : activeTab === 'tab2' ? (
             <CandidatesSuggestion

@@ -666,11 +666,13 @@ const RenderDate = ({ item, location, isFillIcon = true }) => {
   );
 };
 
-const JobTypesCandidates = ({ item, getJobNames, line, height }) => {
+const JobTypesCandidates = ({ item, getJobNames, line, height, tab = '' }) => {
   return (
     <JobTypes line={line} height={height}>
       <span className="icon"></span>
-      <span className="title">{getJobNames(item.job_types)}</span>
+      <span className="title">
+        {getJobNames(tab === 'tab1' ? item.job_type_ids : item.job_types)}
+      </span>
     </JobTypes>
   );
 };
@@ -682,7 +684,8 @@ export const CandidatesListMobile = ({
   self,
   updateStatus,
   setIsOpenPopup,
-  setCandidateId
+  setCandidateId,
+  activeTab
 }) => {
   const bgColor = getCoverBackgroundColor(item.user_id);
 
@@ -742,6 +745,7 @@ export const CandidatesListMobile = ({
             getJobNames={getJobNames}
             line={2}
             height={40}
+            tab={activeTab}
           />
         </CandidateInfo>
       </CandidatesInfoWrapper>
@@ -782,7 +786,8 @@ export const CandidatesListPC = ({
   self,
   updateStatus,
   setIsOpenPopup,
-  setCandidateId
+  setCandidateId,
+  activeTab
 }) => {
   const bgColor = getCoverBackgroundColor(item.user_id);
 
@@ -845,6 +850,7 @@ export const CandidatesListPC = ({
         getJobNames={getJobNames}
         line={3}
         height={63}
+        tab={activeTab}
       />
 
       <ContractWrapper>
