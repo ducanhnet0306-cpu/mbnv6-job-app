@@ -249,7 +249,7 @@ const ButtonsClassified = ({
         setSelectedClassified(classified);
       }
     } else if (item.code === 'buy') {
-      const isDelete = isDeleteCateManage(item);
+      const isDelete = isDeleteCateManage();
       if (isDelete) {
         setShowPushClassified(false);
         return;
@@ -261,7 +261,7 @@ const ButtonsClassified = ({
         })
       });
     } else if (item.code === Constant.manage_listing.keyCode.edit) {
-      const isDelete = isDeleteCateManage(item);
+      const isDelete = isDeleteCateManage();
       if (isDelete) {
         setShowPushClassified(false);
         return;
@@ -312,8 +312,8 @@ const ButtonsClassified = ({
     );
   };
 
-  const isDeleteCateManage = item => {
-    const isRemove = item?.is_cate_delete || false;
+  const isDeleteCateManage = () => {
+    const isRemove = classified?.is_cate_delete || false;
     if (isRemove) {
       setWarningJobType(true);
     }
@@ -499,7 +499,7 @@ const RenderExpand = ({
   const handleClickButton = item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
-        const isDelete = isDeleteCateManage(item);
+        const isDelete = isDeleteCateManage();
         if (isDelete) {
           return;
         }
@@ -558,7 +558,7 @@ const RenderExpand = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
-        const isDelete = isDeleteCateManage(item);
+        const isDelete = isDeleteCateManage();
         if (isDelete) {
           return;
         }
@@ -601,8 +601,8 @@ const RenderExpand = ({
     }
   };
 
-  const isDeleteCateManage = item => {
-    const isRemove = item?.is_cate_delete || false;
+  const isDeleteCateManage = () => {
+    const isRemove = classified?.is_cate_delete || false;
     if (isRemove) {
       setWarningJobType(true);
     }
@@ -735,7 +735,7 @@ const RenderExpandMobile = ({
   const handleClickButton = item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
-        const isDelete = isDeleteCateManage(item);
+        const isDelete = isDeleteCateManage();
         if (isDelete) {
           setExpand(false);
           return;
@@ -798,6 +798,11 @@ const RenderExpandMobile = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
+        const isDelete = isDeleteCateManage();
+        if (isDelete) {
+          setExpand(false);
+          return;
+        }
         window.open(`${Resources.mbnPages.buyServiceJob(classified.id)}`);
         break;
 
@@ -842,8 +847,8 @@ const RenderExpandMobile = ({
     setExpand(false);
   };
 
-  const isDeleteCateManage = item => {
-    const isRemove = item?.is_cate_delete || false;
+  const isDeleteCateManage = () => {
+    const isRemove = classified?.is_cate_delete || false;
     if (isRemove) {
       setWarningJobType(true);
     }
