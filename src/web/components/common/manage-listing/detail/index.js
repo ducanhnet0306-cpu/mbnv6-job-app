@@ -496,6 +496,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             setActiveHistory={setActiveHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
+            setWarningJobType={setWarningJobType}
           />
         </ButtonsActionMobile>
       )}
