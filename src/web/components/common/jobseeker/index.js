@@ -215,6 +215,9 @@ const Jobseeker = props => {
     }
   };
 
+  const isJobTypeDelete =
+    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+
   return (
     <>
       <AccountWrapper bgMobileWhite={false}>
@@ -302,13 +305,15 @@ const Jobseeker = props => {
                 onViewOffPopup={() => setIsOpenTurnOffPopup(true)}
               />
 
-              {isOpenEmailPopup && !jobseeker?.apply_auto && (
-                <InfoAutoApplyPopup
-                  onClose={() => setIsOpenEmailPopup(false)}
-                  jobseeker={jobseeker}
-                  sourceCode="vln-cv-detail"
-                />
-              )}
+              {isOpenEmailPopup &&
+                !jobseeker?.apply_auto &&
+                !isJobTypeDelete && (
+                  <InfoAutoApplyPopup
+                    onClose={() => setIsOpenEmailPopup(false)}
+                    jobseeker={jobseeker}
+                    sourceCode="vln-cv-detail"
+                  />
+                )}
               {isOpenTurnOffPopup && (
                 <TurnOffPopup
                   onClose={() => setIsOpenTurnOffPopup(false)}

@@ -9,6 +9,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
+import { useRouter } from 'next/router';
 
 const ContentWrapper = styled.div`
   display: flex;
@@ -21,6 +22,12 @@ const ContentWrapper = styled.div`
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;
+  }
+  .warning {
+    color: #bf1d28;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
   }
 `;
 
@@ -89,6 +96,18 @@ const BottomItem = styled.div`
 
     overflow: hidden;
     text-overflow: ellipsis;
+    &.update {
+      color: #bf1d28;
+      display: flex;
+      align-items: center;
+      .icon {
+        background: url(/icons/16/lineal-error.svg) center center no-repeat;
+        width: 20px;
+        height: 20px;
+        position: relative;
+        margin-left: 4px;
+      }
+    }
   }
 `;
 
@@ -146,6 +165,7 @@ export const ConfirmApplyExistInfoModal = ({
     onApplyJob(jobseeker);
     onClose();
   };
+  const router = useRouter();
 
   const avatar = jobseeker?.avatar || Resources.images.defaultAvatar;
   const candidateStatus = getCandidateStatus(jobseeker.is_ready, true);
@@ -161,6 +181,9 @@ export const ConfirmApplyExistInfoModal = ({
     jobseeker?.job_types.map(
       i => jobConfig?.job_types.find(j => j.id === i)?.name || ''
     ) || [];
+
+  const isJobTypeDelete =
+    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
 
   return (
     <>
@@ -199,7 +222,15 @@ export const ConfirmApplyExistInfoModal = ({
                   width={16}
                   height={16}
                 />
-                <span>{jobTypes.join(', ')}</span>
+                <span className={isJobTypeDelete ? 'update' : ''}>
+                  {isJobTypeDelete ? (
+                    <>
+                      Cần cập nhật ngành nghề <span className="icon" />
+                    </>
+                  ) : (
+                    jobTypes.join(', ')
+                  )}
+                </span>
               </BottomItem>
 
               <WrapperBottom>
@@ -219,40 +250,65 @@ export const ConfirmApplyExistInfoModal = ({
                     </span>
                   </BottomItem>
 
-                  <BottomItem>
-                    <img
-                      alt="view"
-                      src="/icons/eye-fill.svg"
-                      width={16}
-                      height={16}
-                    />
-                    <span>{numberWithDots(jobseeker?.view || 0)} lượt xem</span>
-                  </BottomItem>
+                  {!isJobTypeDelete && (
+                    <BottomItem>
+                      <img
+                        alt="view"
+                        src="/icons/eye-fill.svg"
+                        width={16}
+                        height={16}
+                      />
+                      <span>
+                        {numberWithDots(jobseeker?.view || 0)} lượt xem
+                      </span>
+                    </BottomItem>
+                  )}
                 </BottomInfo>
-                <span className="edit-info" onClick={onOpenEditInfo}>
-                  Chỉnh sửa hồ sơ
-                </span>
+
+                {!isJobTypeDelete && (
+                  <span className="edit-info" onClick={onOpenEditInfo}>
+                    Chỉnh sửa hồ sơ
+                  </span>
+                )}
               </WrapperBottom>
             </CandidateWrapper>
+            {isJobTypeDelete && (
+              <span className="warning">
+                Bạn cần cập nhật thông tin ngành nghề trước!
+              </span>
+            )}
           </ContentWrapper>
         }
         footer={
           <ModalFooter>
-            <Button
-              variant={ButtonVariant.solidGreen}
-              onClick={onApplyExistInfo}
-            >
-              {/* <img src="/icons/apply.svg" alt="apply" /> */}
-              Ứng tuyển bằng hồ sơ
-            </Button>
-
-            <Button
-              variant={ButtonVariant.outline}
-              onClick={onOpenCreateNewInfo}
-            >
-              <span>Tạo hồ sơ mới</span>
-              {/* {missingFieldCount && <EditBadge>{missingFieldCount}</EditBadge>} */}
-            </Button>
+            {isJobTypeDelete ? (
+              <Button
+                variant={ButtonVariant.solidGreen}
+                onClick={() =>
+                  router.push(Resources.pages.jobseeker + '#open_edit=1')
+                }
+              >
+                Cập nhật hồ sơ
+              </Button>
+            ) : (
+              <>
+                {' '}
+                <Button
+                  variant={ButtonVariant.solidGreen}
+                  onClick={onApplyExistInfo}
+                >
+                  {/* <img src="/icons/apply.svg" alt="apply" /> */}
+                  Ứng tuyển bằng hồ sơ
+                </Button>
+                <Button
+                  variant={ButtonVariant.outline}
+                  onClick={onOpenCreateNewInfo}
+                >
+                  <span>Tạo hồ sơ mới</span>
+                  {/* {missingFieldCount && <EditBadge>{missingFieldCount}</EditBadge>} */}
+                </Button>
+              </>
+            )}
           </ModalFooter>
         }
       />

@@ -109,6 +109,8 @@ const AutoApply = ({
     }
   };
 
+  const isJobTypeDelete =
+    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
   return (
     <AutoApplyWrapper className={className}>
       <TitleWrapper>
@@ -116,9 +118,12 @@ const AutoApply = ({
         <Switch
           checked={jobseeker?.apply_auto}
           isSmall
-          onChange={() => !loading && handleAutoApply(jobseeker?.email)}
+          onChange={() =>
+            !isJobTypeDelete && !loading && handleAutoApply(jobseeker?.email)
+          }
           isAutoApply={true}
           className={`switch ${loading ? 'disable' : ''}`}
+          isDisable={isJobTypeDelete}
         />
       </TitleWrapper>
       {renderContent && renderContent()}
@@ -129,7 +134,8 @@ const AutoApply = ({
         !jobseeker?.apply_auto &&
         active &&
         !isHideAutoApply &&
-        isShowTooltip && (
+        isShowTooltip &&
+        !isJobTypeDelete && (
           <RecommendAutoApply top="58px" right="12px" setActive={setActive} />
         )}
     </AutoApplyWrapper>

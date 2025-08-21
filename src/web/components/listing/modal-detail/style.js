@@ -152,6 +152,8 @@ export const Buttons = styled.div`
       height: 24px;
     }
   }
+
+  ${props => props.isJobDelete && `gap: 16px;`}
 `;
 
 export const DetailBody = styled.div`
