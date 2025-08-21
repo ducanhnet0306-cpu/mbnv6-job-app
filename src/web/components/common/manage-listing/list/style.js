@@ -205,7 +205,8 @@ const ButtonsClassified = ({
   setActiveHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  categoryConfig
+  categoryConfig,
+  setWarningJobType
 }) => {
   const {
     state: {
@@ -248,6 +249,11 @@ const ButtonsClassified = ({
         setSelectedClassified(classified);
       }
     } else if (item.code === 'buy') {
+      const isDelete = isDeleteCateManage();
+      if (isDelete) {
+        setShowPushClassified(false);
+        return;
+      }
       router.push({
         pathname: Resources.pages.buyService,
         hash: queryString.stringify({
@@ -255,6 +261,11 @@ const ButtonsClassified = ({
         })
       });
     } else if (item.code === Constant.manage_listing.keyCode.edit) {
+      const isDelete = isDeleteCateManage();
+      if (isDelete) {
+        setShowPushClassified(false);
+        return;
+      }
       if (classified?.source_id === Constant.sourceId.mbn) {
         window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
       } else {
@@ -299,6 +310,14 @@ const ButtonsClassified = ({
         userType: RankInfo[loyalty?.loyalty_id]?.title || ''
       })
     );
+  };
+
+  const isDeleteCateManage = () => {
+    const isRemove = classified?.is_cate_delete || false;
+    if (isRemove) {
+      setWarningJobType(true);
+    }
+    return isRemove;
   };
 
   return (
@@ -365,7 +384,8 @@ export const RenderButtonsClassified = ({
   setActiveHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  categoryConfig
+  categoryConfig,
+  setWarningJobType
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -387,6 +407,7 @@ export const RenderButtonsClassified = ({
               setIsOpenConfirmBox={setIsOpenConfirmBox}
               setInfoConfirmBox={setInfoConfirmBox}
               categoryConfig={categoryConfig}
+              setWarningJobType={setWarningJobType}
             />
           ))}
         </>
@@ -463,7 +484,8 @@ const RenderExpand = ({
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  trackingUpJob
+  trackingUpJob,
+  setWarningJobType
 }) => {
   const ref = useRef();
   const router = useRouter();
@@ -477,6 +499,10 @@ const RenderExpand = ({
   const handleClickButton = item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
+        const isDelete = isDeleteCateManage();
+        if (isDelete) {
+          return;
+        }
         if (classified?.source_id === Constant.sourceId.mbn) {
           window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
         } else {
@@ -532,6 +558,10 @@ const RenderExpand = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
+        const isDelete = isDeleteCateManage();
+        if (isDelete) {
+          return;
+        }
         window.open(`${Resources.mbnPages.buyServiceJob(classified.id)}`);
         break;
 
@@ -569,6 +599,14 @@ const RenderExpand = ({
         setExpand(false);
       }
     }
+  };
+
+  const isDeleteCateManage = () => {
+    const isRemove = classified?.is_cate_delete || false;
+    if (isRemove) {
+      setWarningJobType(true);
+    }
+    return isRemove;
   };
 
   return (
@@ -683,7 +721,8 @@ const RenderExpandMobile = ({
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  trackingUpJob
+  trackingUpJob,
+  setWarningJobType
 }) => {
   const ref = useRef();
   const router = useRouter();
@@ -696,6 +735,11 @@ const RenderExpandMobile = ({
   const handleClickButton = item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
+        const isDelete = isDeleteCateManage();
+        if (isDelete) {
+          setExpand(false);
+          return;
+        }
         if (classified?.source_id === Constant.sourceId.mbn) {
           window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
         } else {
@@ -754,6 +798,11 @@ const RenderExpandMobile = ({
         break;
 
       case Constant.manage_listing.keyCode.extend:
+        const isDelete = isDeleteCateManage();
+        if (isDelete) {
+          setExpand(false);
+          return;
+        }
         window.open(`${Resources.mbnPages.buyServiceJob(classified.id)}`);
         break;
 
@@ -798,6 +847,14 @@ const RenderExpandMobile = ({
     setExpand(false);
   };
 
+  const isDeleteCateManage = () => {
+    const isRemove = classified?.is_cate_delete || false;
+    if (isRemove) {
+      setWarningJobType(true);
+    }
+    return isRemove;
+  };
+
   return (
     <>
       <RenderExpandMobileBackDrop />
@@ -840,7 +897,8 @@ const ButtonClassifiedExpand = ({
   setActiveServiceHistory,
   setSelectedClassified,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  setWarningJobType
 }) => {
   const {
     state: {
@@ -872,6 +930,7 @@ const ButtonClassifiedExpand = ({
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             width="215px"
+            setWarningJobType={setWarningJobType}
           />
         )}
       </ButtonExpand>
@@ -886,6 +945,7 @@ const ButtonClassifiedExpand = ({
           setActiveServiceHistory={setActiveServiceHistory}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
+          setWarningJobType={setWarningJobType}
         />
       )}
     </>
@@ -898,7 +958,8 @@ export const RenderButtonsPopupClassified = ({
   setActiveServiceHistory,
   setSelectedClassified,
   setIsOpenConfirmBox,
-  setInfoConfirmBox
+  setInfoConfirmBox,
+  setWarningJobType
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.popup);
@@ -913,6 +974,7 @@ export const RenderButtonsPopupClassified = ({
           setSelectedClassified={setSelectedClassified}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
+          setWarningJobType={setWarningJobType}
         />
       );
     }

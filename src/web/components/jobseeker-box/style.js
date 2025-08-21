@@ -268,6 +268,19 @@ export const CardJobTypes = styled.div`
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    &.update {
+      color: #bf1d28;
+      display: flex;
+      align-items: center;
+      .icon {
+        background: url(/icons/16/lineal-error.svg) center center no-repeat;
+        width: 20px;
+        height: 20px;
+        position: relative;
+        margin-left: 4px;
+      }
+    }
   }
 `;
 

@@ -103,7 +103,9 @@ export const JobseekerBox = ({
   const onClickCard = () => {
     const redirect =
       authorized && jobseeker
-        ? Resources.pages.jobseeker
+        ? isJobTypeDelete
+          ? `${Resources.pages.jobseeker}#open_edit=1`
+          : Resources.pages.jobseeker
         : `${Resources.pages.createJobseeker}?is_reader=true`;
     router.push(redirect);
   };
@@ -112,6 +114,9 @@ export const JobseekerBox = ({
     jobseeker?.job_types.map(
       i => jobConfig?.job_types?.find(j => j.id === i)?.name || ''
     ) || [];
+
+  const isJobTypeDelete =
+    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
 
   const handleAutoApply = async email => {
     setLoading(true);
@@ -166,7 +171,15 @@ export const JobseekerBox = ({
             <span className="title">{jobseeker?.full_name}</span>
             <CardJobTypes>
               <img alt="" src="/icons/job-icon-grey.svg" />
-              <span className="job-types">{jobTypes.join(', ')}</span>
+              <span className={isJobTypeDelete ? 'update' : 'job-type'}>
+                {isJobTypeDelete ? (
+                  <>
+                    Cần cập nhật ngành nghề <span className="icon" />
+                  </>
+                ) : (
+                  jobTypes.join(', ')
+                )}
+              </span>
             </CardJobTypes>
           </CardInfo>
         </CardInfoWrapper>
@@ -180,7 +193,7 @@ export const JobseekerBox = ({
               alt=""
               width={24}
               height={24}
-              onClick={() => setIsOpenInfoAutoApply(true)}
+              onClick={() => !isJobTypeDelete && setIsOpenInfoAutoApply(true)}
             />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span className="title">Tự động ứng tuyển</span>
@@ -197,14 +210,18 @@ export const JobseekerBox = ({
           <Switch
             checked={jobseeker?.apply_auto}
             isSmall
-            onChange={() => !loading && handleAutoApply(jobseeker?.email)}
+            onChange={() =>
+              !isJobTypeDelete && !loading && handleAutoApply(jobseeker?.email)
+            }
             isAutoApply={true}
+            isDisable={isJobTypeDelete}
           />
           {jobseeker &&
             !jobseeker?.apply_auto &&
             isRecommendAutoApply &&
             !isHideAutoApply &&
-            isListing && (
+            isListing &&
+            !isJobTypeDelete && (
               <RecommendAutoApply
                 top="54px"
                 right="12px"
@@ -228,7 +245,7 @@ export const JobseekerBox = ({
   return (
     <Content style={contentStyle}>
       <Profile id="jobseeker-box">{renderContent()}</Profile>
-      {isOpenInfoAutoApply && (
+      {isOpenInfoAutoApply && !isJobTypeDelete && (
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}

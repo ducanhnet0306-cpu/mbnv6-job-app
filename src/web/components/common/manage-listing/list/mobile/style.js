@@ -66,6 +66,12 @@ const ClassifiedFromMBNWrapper = styled.div`
     z-index: 5;
     width: fit-content;
   }
+  .link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--default);
+    cursor: pointer;
+  }
 `;
 
 export const ManageListingListMobileItem = ({
@@ -82,7 +88,8 @@ export const ManageListingListMobileItem = ({
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  categoryConfig
+  categoryConfig,
+  setWarningJobType
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
@@ -125,6 +132,8 @@ export const ManageListingListMobileItem = ({
     self?.[Constant.status_business.field] ==
       Constant.status_business.status_value.is_business;
 
+  const isCateDelete = item?.is_cate_delete || false;
+
   return (
     <ManageListingListMobileItemWrapper key={item.id}>
       <ClassifiedBadges serviceIds={serviceIds} />
@@ -153,12 +162,19 @@ export const ManageListingListMobileItem = ({
                 alt="logo MBN"
               />
             </span>
-            <a
-              href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
-              target="_blank"
-            >
-              Gia hạn tin
-            </a>
+
+            {isCateDelete ? (
+              <span className="link" onClick={() => setWarningJobType(true)}>
+                Gia hạn tin
+              </span>
+            ) : (
+              <a
+                href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
+                target="_blank"
+              >
+                Gia hạn tin
+              </a>
+            )}
           </ClassifiedFromMBNWrapper>
         ) : (
           <div></div>
@@ -177,6 +193,7 @@ export const ManageListingListMobileItem = ({
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             categoryConfig={categoryConfig}
+            setWarningJobType={setWarningJobType}
           />
 
           <RenderButtonsPopupClassified
@@ -186,6 +203,7 @@ export const ManageListingListMobileItem = ({
             setSelectedClassified={setSelectedClassified}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
+            setWarningJobType={setWarningJobType}
           />
         </div>
       </ButtonsAction>

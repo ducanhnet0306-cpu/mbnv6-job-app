@@ -16,6 +16,10 @@ import {
 import { Constant } from '@/resources';
 import { PopupDescribe, PopupPushAuto } from '../../push-popup';
 import ClassifiedCardSkeleton from '../../skeleton';
+import dynamic from 'next/dynamic';
+const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
+  ssr: false
+});
 
 const ManageListingListMobile = ({
   classifieds,
@@ -41,7 +45,9 @@ const ManageListingListMobile = ({
   infoConfirmBox,
   setInfoConfirmBox,
   categoryConfig,
-  loading
+  loading,
+  warningJobType,
+  setWarningJobType
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -157,6 +163,7 @@ const ManageListingListMobile = ({
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             categoryConfig={categoryConfig}
+            setWarningJobType={setWarningJobType}
           />
         ))}
 
@@ -226,6 +233,13 @@ const ManageListingListMobile = ({
           image={infoConfirmBox.image}
           title={infoConfirmBox.title}
           onConfirm={infoConfirmBox.onConfirm}
+        />
+      )}
+
+      {warningJobType && (
+        <ModalWarningJob
+          visible={warningJobType}
+          onCancel={() => setWarningJobType(false)}
         />
       )}
     </ManageListingListMobileContainer>
