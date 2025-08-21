@@ -94,6 +94,8 @@ export const SidebarDetail = ({
   const headerRef = useRef(null);
   const expandRef = useRef();
 
+  const isJobDelete = useMemo(() => detail?.is_job_delete || false, [detail]);
+
   useOnClickOutside(expandRef, () => {
     if (expand) {
       setExpand(false);
@@ -328,16 +330,19 @@ export const SidebarDetail = ({
 
         <Buttons>
           <WrapperTooltipApply>
-            <Button
-              variant={ButtonVariant.solidGreen}
-              onClick={() => {
-                pushApplyGA();
-                handleWithServiceEnd(onApply);
-              }}
-              disabled={loadingApply}
-            >
-              Ứng tuyển ngay
-            </Button>
+            {!isJobDelete && (
+              <Button
+                variant={ButtonVariant.solidGreen}
+                onClick={() => {
+                  pushApplyGA();
+                  handleWithServiceEnd(onApply);
+                }}
+                disabled={loadingApply}
+              >
+                Ứng tuyển ngay
+              </Button>
+            )}
+
             {openTooltip && !jobseeker && !authorized && (
               <TooltipApply ref={refTooltip}>
                 <span>🌟 Tạo hồ sơ thông minh với AI</span>

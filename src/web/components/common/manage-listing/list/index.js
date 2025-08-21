@@ -39,6 +39,7 @@ const ManageListingList = ({
   const [selectedClassified, setSelectedClassified] = useState(null);
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
+  const [warningJobType, setWarningJobType] = useState(false);
 
   useEffect(() => {
     if (authorized && location.hash) {
@@ -120,6 +121,8 @@ const ManageListingList = ({
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
           categoryConfig={categoryConfig}
+          warningJobType={warningJobType}
+          setWarningJobType={setWarningJobType}
         />
       ) : (
         <ManageListingListPC
@@ -147,6 +150,8 @@ const ManageListingList = ({
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
           categoryConfig={categoryConfig}
+          warningJobType={warningJobType}
+          setWarningJobType={setWarningJobType}
         />
       )}
     </>

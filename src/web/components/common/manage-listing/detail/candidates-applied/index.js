@@ -25,7 +25,8 @@ const CandidatesApplied = ({
   self,
   isMobile,
   dispatch,
-  fetchAfterChangeStatus
+  fetchAfterChangeStatus,
+  activeTab
 }) => {
   const router = useRouter();
 
@@ -114,6 +115,7 @@ const CandidatesApplied = ({
                 updateStatus={updateStatus}
                 setIsOpenPopup={setIsOpenPopup}
                 setCandidateId={setCandidateId}
+                activeTab={activeTab}
               />
             ) : (
               <CandidatesListPC
@@ -124,6 +126,7 @@ const CandidatesApplied = ({
                 updateStatus={updateStatus}
                 setIsOpenPopup={setIsOpenPopup}
                 setCandidateId={setCandidateId}
+                activeTab={activeTab}
               />
             )}
           </Fragment>

@@ -422,6 +422,11 @@ const PostDetail = ({
     { label: 'Mã tin', field: 'id' }
   ];
 
+  const isJobTypeDelete =
+    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+
+  const isJobDelete = detail?.is_job_delete || false;
+
   return (
     <Container>
       <PostInfoWrapper>
@@ -458,42 +463,44 @@ const PostDetail = ({
               </JobLocationAndTime>
             </JobHeaderInfo>
 
-            <Buttons isFixed={scrollOver}>
-              <WrapperTooltipApply style={{ width: '100%' }}>
-                <Button
-                  variant={ButtonVariant.solidGreen}
-                  onClick={() => {
-                    pushApplyGA();
-                    handleWithServiceEnd(onApply);
-                  }}
-                  disabled={loadingApply}
-                  className="pc-only"
-                >
-                  Ứng tuyển ngay
-                </Button>
-
-                <Button
-                  variant={ButtonVariant.solidGreen}
-                  onClick={() => {
-                    pushApplyGA();
-                    handleWithServiceEnd(onApply);
-                  }}
-                  disabled={loadingApply}
-                  className="mobile-only"
-                  style={{ width: '100%', height: '40px' }}
-                >
-                  Ứng tuyển
-                </Button>
-
-                {checkAllowOpenApplyTooltip() && (
-                  <TooltipApply
-                    ref={refTooltip}
-                    positionBottom={!scrollOver ?? true}
+            <Buttons isFixed={scrollOver} isJobDelete={isJobDelete}>
+              {!isJobDelete && (
+                <WrapperTooltipApply style={{ width: '100%' }}>
+                  <Button
+                    variant={ButtonVariant.solidGreen}
+                    onClick={() => {
+                      pushApplyGA();
+                      handleWithServiceEnd(onApply);
+                    }}
+                    disabled={loadingApply}
+                    className="pc-only"
                   >
-                    <span>🌟 Tạo hồ sơ thông minh với AI</span>
-                  </TooltipApply>
-                )}
-              </WrapperTooltipApply>
+                    Ứng tuyển ngay
+                  </Button>
+
+                  <Button
+                    variant={ButtonVariant.solidGreen}
+                    onClick={() => {
+                      pushApplyGA();
+                      handleWithServiceEnd(onApply);
+                    }}
+                    disabled={loadingApply}
+                    className="mobile-only"
+                    style={{ width: '100%', height: '40px' }}
+                  >
+                    Ứng tuyển
+                  </Button>
+
+                  {checkAllowOpenApplyTooltip() && (
+                    <TooltipApply
+                      ref={refTooltip}
+                      positionBottom={!scrollOver ?? true}
+                    >
+                      <span>🌟 Tạo hồ sơ thông minh với AI</span>
+                    </TooltipApply>
+                  )}
+                </WrapperTooltipApply>
+              )}
 
               <WrapperTooltipApply style={{ width: '100%' }}>
                 <Button
@@ -741,7 +748,7 @@ const PostDetail = ({
         />
       )}
 
-      {isOpenInfoAutoApply && !jobseeker?.apply_auto && (
+      {isOpenInfoAutoApply && !jobseeker?.apply_auto && !isJobTypeDelete && (
         <InfoAutoApplyPopup
           onClose={() => setIsOpenInfoAutoApply(false)}
           jobseeker={jobseeker}

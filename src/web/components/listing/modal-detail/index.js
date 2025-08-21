@@ -25,7 +25,7 @@ import {
   Option,
   BlockTime
 } from './style';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
@@ -104,6 +104,8 @@ export const ModalDetail = ({
 
   const pinnedRef = useRef();
   const expandRef = useRef();
+
+  const isJobDelete = useMemo(() => detail?.is_job_delete || false, [detail]);
 
   useEffect(() => {
     bodyOverflow(true);
@@ -338,28 +340,30 @@ export const ModalDetail = ({
           </TimeAndLocation>
         </DetailOverview>
 
-        <Buttons isFixed={scrollOver}>
-          <WrapperTooltipApply style={{ width: '100%' }}>
-            <Button
-              variant={ButtonVariant.solidGreen}
-              onClick={() => {
-                pushApplyGA();
-                handleWithServiceEnd(onApply);
-              }}
-              disabled={loadingApply}
-              style={{ width: '100%', height: '40px' }}
-            >
-              Ứng tuyển
-            </Button>
-            {openTooltip && !jobseeker && (
-              <TooltipApply
-                ref={refTooltip}
-                positionBottom={!scrollOver ?? true}
+        <Buttons isFixed={scrollOver} isJobDelete={isJobDelete}>
+          {!isJobDelete && (
+            <WrapperTooltipApply style={{ width: '100%' }}>
+              <Button
+                variant={ButtonVariant.solidGreen}
+                onClick={() => {
+                  pushApplyGA();
+                  handleWithServiceEnd(onApply);
+                }}
+                disabled={loadingApply}
+                style={{ width: '100%', height: '40px' }}
               >
-                <span>🌟 Tạo hồ sơ thông minh với AI</span>
-              </TooltipApply>
-            )}
-          </WrapperTooltipApply>
+                Ứng tuyển
+              </Button>
+              {openTooltip && !jobseeker && (
+                <TooltipApply
+                  ref={refTooltip}
+                  positionBottom={!scrollOver ?? true}
+                >
+                  <span>🌟 Tạo hồ sơ thông minh với AI</span>
+                </TooltipApply>
+              )}
+            </WrapperTooltipApply>
+          )}
 
           <WrapperTooltipApply style={{ width: '100%' }}>
             <Button
