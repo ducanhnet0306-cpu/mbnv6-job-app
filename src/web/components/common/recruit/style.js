@@ -125,10 +125,6 @@ export const InputPlaceholder = styled.div`
     font-weight: 400;
     line-height: 15px;
   }
-  .option-error {
-    position: relative;
-    top: 2px;
-  }
 `;
 
 export const Input = styled.input`

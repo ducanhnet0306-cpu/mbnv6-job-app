@@ -302,9 +302,7 @@ export const EditInfoModal = ({
                           citiesConfig,
                           onOpenLocation,
                           initialValue: jobseeker[item.name],
-                          setUploading,
-                          isJobTypeDelete:
-                            isJobTypeDelete && item?.name === 'job_types'
+                          setUploading
                         }}
                       />
                     ))}
