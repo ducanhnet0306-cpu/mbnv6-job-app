@@ -1,6 +1,6 @@
 import { jobServices } from '@/services';
 import { useRouter } from 'next/router';
-import  { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import {
   CallButton,
   CandidateDetailWrapper,
@@ -377,7 +377,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
             </TagsWrapper>
           </InfoDetailItemWrapper>
 
-          <InfoDetailItemWrapper>
+          {/* <InfoDetailItemWrapper>
             <InfoTitleWrapper>
               <span className="title">Ngành nghề ứng tuyển</span>
             </InfoTitleWrapper>
@@ -388,7 +388,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
                 </span>
               ))}
             </TagsWrapper>
-          </InfoDetailItemWrapper>
+          </InfoDetailItemWrapper> */}
         </InfoDetailWrapper>
 
         {!candidateDetail.jobseeker?.contract_type &&

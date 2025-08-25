@@ -329,8 +329,7 @@ const ListingPosting = ({
     setShowLogin(!v);
     return v;
   };
-  const isJobTypeDelete =
-    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+  const isJobTypeDelete = jobseeker?.is_job_type_delete;
   return (
     <JobListingContainer
       empty={classifieds.length === 0 && similars.length === 0}
