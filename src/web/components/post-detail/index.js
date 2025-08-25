@@ -422,8 +422,7 @@ const PostDetail = ({
     { label: 'Mã tin', field: 'id' }
   ];
 
-  const isJobTypeDelete =
-    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+  const isJobTypeDelete = jobseeker?.is_job_type_delete;
 
   const isJobDelete = detail?.is_job_delete || false;
 
