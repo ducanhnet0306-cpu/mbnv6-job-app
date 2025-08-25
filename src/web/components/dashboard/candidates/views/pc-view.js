@@ -79,7 +79,7 @@ const PCItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
 
       <JobWrapper>
         <span className="icon"></span>
-        <span className="title">{item.job_type_names || ''}</span>
+        <span className="title">{item?.job_type_names?.join(', ') || ''}</span>
       </JobWrapper>
 
       <Status item={item} />

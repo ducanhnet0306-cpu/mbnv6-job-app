@@ -672,7 +672,7 @@ const JobTypesCandidates = ({ item, getJobNames, line, height, tab = '' }) => {
       <span className="icon"></span>
       <span className="title">
         {tab === 'tab1'
-          ? item.job_type_names || ''
+          ? item?.job_type_names?.join(', ') || ''
           : getJobNames(item.job_types)}
       </span>
     </JobTypes>
