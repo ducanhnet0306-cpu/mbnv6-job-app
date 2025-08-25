@@ -88,8 +88,7 @@ export const EditInfoModal = ({
 
   const has_experience = watch('has_experience');
 
-  const isJobTypeDelete =
-    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+  const isJobTypeDelete = jobseeker?.is_job_type_delete;
 
   const hasReviewError =
     jobseeker?.process_state === Constant.reviewStatus.rejected &&

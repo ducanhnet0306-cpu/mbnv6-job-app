@@ -671,7 +671,9 @@ const JobTypesCandidates = ({ item, getJobNames, line, height, tab = '' }) => {
     <JobTypes line={line} height={height}>
       <span className="icon"></span>
       <span className="title">
-        {getJobNames(tab === 'tab1' ? item.job_type_ids : item.job_types)}
+        {tab === 'tab1'
+          ? item.job_type_names || ''
+          : getJobNames(item.job_types)}
       </span>
     </JobTypes>
   );

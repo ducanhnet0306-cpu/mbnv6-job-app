@@ -215,8 +215,7 @@ const Jobseeker = props => {
     }
   };
 
-  const isJobTypeDelete =
-    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+  const isJobTypeDelete = jobseeker?.is_job_type_delete;
 
   return (
     <>

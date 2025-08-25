@@ -67,7 +67,7 @@ const MobileItem = ({ onClickItem, citiesConfig, getJobNames, item }) => {
 
       <JobWrapper>
         <span className="icon"></span>
-        <span className="title">{getJobNames(item.job_type_ids)}</span>
+        <span className="title">{item.job_type_names || ''}</span>
       </JobWrapper>
 
       <LineHR />

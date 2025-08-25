@@ -115,8 +115,7 @@ export const JobseekerBox = ({
       i => jobConfig?.job_types?.find(j => j.id === i)?.name || ''
     ) || [];
 
-  const isJobTypeDelete =
-    jobseeker?.job_types?.length === 1 && jobseeker?.is_job_type_delete;
+  const isJobTypeDelete = jobseeker?.is_job_type_delete;
 
   const handleAutoApply = async email => {
     setLoading(true);
