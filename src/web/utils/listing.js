@@ -16,25 +16,23 @@ export const SortItems = [
 ];
 
 export const trackingImpression = async list => {
-  if (list && list.length == 0) return;
-  let arr = [];
-  while (list.length > 0) {
-    arr.push(list.pop());
-  }
-
-  if (arr.length > 0) {
-    const ids = arr;
-    const k = Constant.storageKey.mbn_cid;
-    const p = { ids, client_id: localStorage.getItem(k) };
-
-    const resp = await classifiedServices.addTrackingImpression(p);
-    if (resp.success) {
-      const clientId = resp.data?.client_id || '';
-      if (clientId !== '') {
-        localStorage.setItem(k, clientId);
-      }
-    }
-  }
+  // if (list && list.length == 0) return;
+  // let arr = [];
+  // while (list.length > 0) {
+  //   arr.push(list.pop());
+  // }
+  // if (arr.length > 0) {
+  //   const ids = arr;
+  //   const k = Constant.storageKey.mbn_cid;
+  //   const p = { ids, client_id: localStorage.getItem(k) };
+  //   const resp = await classifiedServices.addTrackingImpression(p);
+  //   if (resp.success) {
+  //     const clientId = resp.data?.client_id || '';
+  //     if (clientId !== '') {
+  //       localStorage.setItem(k, clientId);
+  //     }
+  //   }
+  // }
 };
 
 export const trackingView = async (id, oid) => {
