@@ -153,7 +153,7 @@ export const UploadAvatar = forwardRef((props, ref) => {
 
   const handleRemoveImage = async (item, e) => {
     e.stopPropagation();
-    setFiles(currentFile => currentFile.filter(file => file != item));
+    setFiles([]);
   };
 
   const disableBtn = files.some(
