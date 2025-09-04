@@ -117,7 +117,7 @@ export const UploadAvatar = forwardRef((props, ref) => {
 
   const value = useWatch({ name, control }) || '';
 
-  const file = files.length > 1 ? files[1] : files[0] || null;
+  const file = files[files.length - 1] || null;
 
   useEffect(() => {
     if (!modalCropAvatar) {
