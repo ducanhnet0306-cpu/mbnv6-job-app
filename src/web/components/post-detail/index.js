@@ -784,28 +784,6 @@ const PostDetail = ({
           userInfo={userInfo}
           jobConfig={jobConfig}
         />
-
-        {detail.expired_over_30d && (
-          <>
-            <SplitLine heightDesktop={16} heightMobile={0} />
-            <NoteServiceWrapper>
-              <NoteService>
-                <img src="/images/oops-v2.png" alt="" />
-
-                <ContentWrapper>
-                  <div className="content title">
-                    Tin đăng này đã hết hạn trên Vieclam.net
-                  </div>
-                  <div className="content">
-                    Bạn có thể tham khảo những gợi ý dưới đây hoặc sử dụng công
-                    cụ tìm kiếm trên website để tìm những tin đăng mới nhất.
-                  </div>
-                  <button>Xem nội dung tin đăng</button>
-                </ContentWrapper>
-              </NoteService>
-            </NoteServiceWrapper>
-          </>
-        )}
       </PostInfoWrapper>
 
       {openApply && (
