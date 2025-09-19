@@ -602,33 +602,28 @@ export const NoteService = styled.div`
   background-color: #dbeeff;
   border-radius: 16px;
   position: relative;
-  height: 107px;
 
   > img {
     position: absolute;
     bottom: 0px;
-    left: 0px;
+    left: 16px;
 
     ${device.down.md`
-      width: 176px;
-      height: 107px
+      left: 8px;
     `}
   }
-
-  ${device.down.md`
-    margin: 0 16px;
-  `}
 `;
 
 export const ContentWrapper = styled.div`
   padding: 20px 160px 20px 116px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 
   .title {
     font-weight: 600;
     color: #02296a !important;
+    font-size: 16px !important;
     ${device.down.md`
       font-size: 12px !important;
     `}
@@ -642,6 +637,16 @@ export const ContentWrapper = styled.div`
     ${device.down.md`
       font-size: 10px;
     `}
+  }
+
+  button {
+    width: fit-content;
+    background: #ffffff;
+    border: 1px solid #e3e3e5;
+    border-radius: 8px;
+    padding: 3px 12px;
+    font-size: 12px;
+    line-height: 18px;
   }
 
   ${device.down.md`

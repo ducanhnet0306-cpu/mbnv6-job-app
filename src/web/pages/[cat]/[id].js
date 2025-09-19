@@ -244,7 +244,7 @@ Detail.getInitialProps = async ({ res, query }) => {
       if (index > -1) {
         similar.items.splice(index, 1);
       }
-      const limit = 8;
+      const limit = 9;
       if (similar.items.length > limit) {
         similar.items.splice(limit);
       }

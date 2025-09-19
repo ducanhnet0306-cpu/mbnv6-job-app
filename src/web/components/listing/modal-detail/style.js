@@ -49,8 +49,8 @@ export const BodyWrapper = styled.div`
 
 export const CloseButton = styled.button`
   position: sticky;
-  top: 14px;
-  left: 90%;
+  top: 8px;
+  left: 92%;
   background-color: var(--gray30);
   width: 24px;
   height: 24px;

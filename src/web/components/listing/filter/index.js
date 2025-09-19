@@ -18,6 +18,8 @@ import {
 /** Danh sách filter active không render vì đã thể hiện ở component khác (location, sort). */
 const FILTERS_NOT_RENDER = ['category_id', 'subcategory_id', 'sort', 'city_id'];
 
+const FILTERS_SHOW_INLINE = ['city_id'];
+
 const getCountRecord = (listFilter = {}, recordFilter) => {
   if (!listFilter.ids.length > 0) return 0;
   const filters = listFilter.filters;
@@ -105,7 +107,7 @@ const Filter = props => {
     filterConfig.ids.forEach(id => {
       const item = filterConfig.filters[id];
 
-      if (item.filter) {
+      if (item.filter && FILTERS_SHOW_INLINE.includes(item.field)) {
         renderFilterItems.push(
           <FilterSub
             key={id}

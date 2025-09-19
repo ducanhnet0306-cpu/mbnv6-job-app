@@ -69,7 +69,7 @@ const PostSidebar = ({
           )}
         </>
       )}
-      {similars?.length > 0 && (
+      {similars?.length > 0 && !detail?.expired_over_30d && (
         <SimilarPost items={similars} categoryConfig={categoryConfig} />
       )}
     </PostSidebarWrapper>

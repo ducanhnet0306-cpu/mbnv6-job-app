@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Container, SplitLine } from '../common';
+import { Container, LineHR, SplitLine } from '../common';
 import ImageSlide from './image-slide';
 import PostSidebar from './post-sidebar';
 import {
@@ -26,8 +26,6 @@ import {
   MoreOptions,
   Option,
   NoteService,
-  ContentWrapper,
-  NoteServiceWrapper,
   BlockTime,
   WrapperBlockTime
 } from './style';
@@ -62,6 +60,9 @@ import { useRouter } from 'next/router';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
+import SimilarPost from './similar-post';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -78,6 +79,53 @@ const notRenderParams = [
   'Các quyền lợi khác',
   'Tên công ty'
 ];
+
+const NoteServiceWrapper = styled.div`
+  ${device.down.md`
+  background: #ffffff;
+    padding: 16px 16px 0;
+  `}
+`;
+
+const ContentWrapper = styled.div`
+  padding: 29px 12px 29px 114px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .title {
+    font-weight: 600;
+    color: #02296a !important;
+    font-size: 16px !important;
+    ${device.down.md`
+      font-size: 12px !important;
+    `}
+  }
+
+  .content {
+    font-size: 14px;
+    line-height: 150%;
+    color: #212325;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
+
+  button {
+    width: fit-content;
+    background: #ffffff;
+    border: 1px solid #e3e3e5;
+    border-radius: 8px;
+    padding: 3px 12px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  ${device.down.md`
+    padding: 16px 8px 16px 106px;
+  `}
+`;
 
 const PostDetail = ({
   detail = {},
@@ -590,6 +638,28 @@ const PostDetail = ({
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
 
+          {!detail.allow_apply && !detail.expired_over_30d && (
+            <>
+              <SplitLine heightDesktop={16} heightMobile={0} />
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops-v2.png" alt="" />
+
+                  <ContentWrapper>
+                    <div className="content title">
+                      Tin này đã hết hạn nhưng có thể vẫn còn giá trị giao dịch
+                      hoặc tham khảo.
+                    </div>
+                    <div className="content">
+                      Hãy sử dụng công cụ tìm kiếm để tìm những tin đang mới
+                      nhất.
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+            </>
+          )}
+
           <SplitLine heightDesktop={16} heightMobile={0} />
 
           <JobBodyWrapper>
@@ -698,27 +768,6 @@ const PostDetail = ({
             </JobBodyMain>
           </JobBodyWrapper>
 
-          {!detail.allow_apply && (
-            <>
-              <SplitLine heightDesktop={38} heightMobile={0} />
-              <NoteServiceWrapper>
-                <NoteService>
-                  <img src="/images/oops.png" alt="" />
-
-                  <ContentWrapper>
-                    <div className="content title">
-                      Tin đăng này đã hết hạn dịch vụ!!!
-                    </div>
-                    <div className="content">
-                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
-                      chọn tin hết hạn quá lâu bạn nhé!
-                    </div>
-                  </ContentWrapper>
-                </NoteService>
-              </NoteServiceWrapper>
-            </>
-          )}
-
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 
           {/* {detail.seo_meta?.footer && (
@@ -735,6 +784,28 @@ const PostDetail = ({
           userInfo={userInfo}
           jobConfig={jobConfig}
         />
+
+        {detail.expired_over_30d && (
+          <>
+            <SplitLine heightDesktop={16} heightMobile={0} />
+            <NoteServiceWrapper>
+              <NoteService>
+                <img src="/images/oops-v2.png" alt="" />
+
+                <ContentWrapper>
+                  <div className="content title">
+                    Tin đăng này đã hết hạn trên Vieclam.net
+                  </div>
+                  <div className="content">
+                    Bạn có thể tham khảo những gợi ý dưới đây hoặc sử dụng công
+                    cụ tìm kiếm trên website để tìm những tin đăng mới nhất.
+                  </div>
+                  <button>Xem nội dung tin đăng</button>
+                </ContentWrapper>
+              </NoteService>
+            </NoteServiceWrapper>
+          </>
+        )}
       </PostInfoWrapper>
 
       {openApply && (

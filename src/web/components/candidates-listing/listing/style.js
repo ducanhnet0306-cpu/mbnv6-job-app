@@ -1,6 +1,9 @@
 import { FavoriteCandidateIcon } from '@/components/common';
+import { Button, ButtonVariant } from '@/components/common/form';
+import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
+import { otpServices, userServices } from '@/services';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateCoverLetter,
@@ -9,7 +12,15 @@ import {
   numberWithDots,
   toVnDate
 } from '@/utils/common';
+import { validationsFullName } from '@/utils/validation';
+import { useEffect, useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
 import styled, { css } from 'styled-components';
+import { InputText } from '@/components/common/recruit-ai';
+import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import OTPInput from '@/components/common/otp-input';
+import { useCountdown } from '@/hooks/use-countdown';
 
 const StyledFontSize = css`
   font-size: 14px;
@@ -633,7 +644,7 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
           {isMobile ? (
             <span className="title">Chưa có lượt xem nào</span>
           ) : (
-            <span className="title">Bạn hiện chưa có lượt xem nào</span>
+            <span className="title">Bạn hiện chưa có lượt xem nào!</span>
           )}
         </div>
       )}
@@ -643,5 +654,358 @@ export const CandidateTotalView = ({ onBuyView, totalView }) => {
         Mua ngay
       </span>
     </TotalView>
+  );
+};
+
+const BodyWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+`;
+
+const BodyTitle = styled.div`
+  font-size: 14px;
+  line-height: 150%;
+  text-align: center;
+`;
+
+export const UpdateInfo = ({
+  open,
+  onClose,
+  self,
+  setOpenOtp,
+  setPhone,
+  reloadSelf,
+  resetCounter,
+  refCaptcha
+}) => {
+  const {
+    handleSubmit,
+    setValue,
+    control,
+    watch,
+    clearErrors,
+    trigger,
+    formState: { errors }
+  } = useForm({ mode: 'onBlur' });
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  useEffect(() => {
+    if (self.full_name && self.full_name != '') {
+      setValue(Constant.posting.name, self.full_name);
+    }
+    if (self.phone && self.phone != '') {
+      setValue(Constant.posting.phone, self.phone);
+    }
+  }, []);
+
+  const updateName = async data => {
+    const resp = await userServices.updateUsername({
+      full_name: data[Constant.posting.name]
+    });
+    if (resp.success) {
+      toast.success('Cập nhật Họ và tên thành công');
+      reloadSelf();
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const sendOtp = async data => {
+    const captcha = await refCaptcha.current.execute();
+    const resp = await otpServices.send({
+      captcha: captcha,
+      phone: data[Constant.posting.phone],
+      is_register: true
+    });
+    if (resp.success) {
+      setOpenOtp(true);
+      resetCounter(60);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const submitForm = async data => {
+    if (!self.full_name && self.phone) {
+      updateName(data);
+      onClose();
+      return;
+    }
+
+    if (!self.full_name && !self.phone) {
+      updateName();
+      setPhone(data[Constant.posting.phone]);
+      sendOtp(data);
+      return;
+    }
+
+    if (self.full_name && !self.phone) {
+      setPhone(data[Constant.posting.phone]);
+      sendOtp(data);
+      return;
+    }
+  };
+
+  return (
+    <>
+      <Popup
+        open={open}
+        onClose={onClose}
+        width="380px"
+        type={!isMobile ? PopupType.center : PopupType.pinBottom70Percent}
+        height={!isMobile ? '' : '100%'}
+        headerConfig={{ title: 'Bổ sung thông tin' }}
+        body={
+          <BodyWrapper>
+            <BodyTitle>
+              Vui lòng nhập thông tin bên dưới để tiếp tục mua lượt mở khóa hồ
+              sơ
+            </BodyTitle>
+            <form onSubmit={handleSubmit(submitForm)} id="info">
+              <InputText
+                showRequired
+                item={{
+                  name: Constant.posting.name,
+                  label: 'Họ và tên',
+                  is_required: true,
+                  disabledWhenHasValue: !!self.full_name
+                }}
+                control={control}
+                watch={watch}
+                setValue={setValue}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                errors={errors}
+                validations={validationsFullName()}
+              />
+
+              <InputText
+                showRequired
+                item={{
+                  name: Constant.posting.phone,
+                  label: 'Số điện thoại',
+                  is_required: true,
+                  max_length: 10,
+                  disabledWhenHasValue: !!self.phone
+                }}
+                control={control}
+                watch={watch}
+                setValue={setValue}
+                trigger={trigger}
+                clearErrors={clearErrors}
+                errors={errors}
+              />
+            </form>
+          </BodyWrapper>
+        }
+        footer={
+          <Button variant={ButtonVariant.solidBlue} type="submit" form="info">
+            Tiếp tục
+          </Button>
+        }
+      />
+      <ReCaptcha ref={refCaptcha} executeOnLoad />
+    </>
+  );
+};
+
+const OTPWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+`;
+
+const Form = styled.form`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0;
+
+  .notice-otp {
+    font-size: 14px;
+    line-height: 150%;
+    text-align: left;
+    margin-top: 16px;
+    color: #212325;
+    .special {
+      font-weight: 600;
+    }
+  }
+`;
+
+const OTPCountdown = styled.div`
+  display: flex;
+  align-items: center;
+  span {
+    color: #808089;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+  }
+  p {
+    color: #808089;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+  }
+  button {
+    color: #0b74e5;
+    font-size: 14px;
+    font-style: normal;
+    line-height: 150%;
+    background-color: transparent;
+    border: none;
+  }
+`;
+
+export const AddPhone = ({
+  open,
+  onClose,
+  phone,
+  setOpenUpdateInfo,
+  reloadSelf,
+  counter,
+  resetCounter,
+  refCaptcha
+}) => {
+  const {
+    register,
+    setValue,
+    getValues,
+    handleSubmit,
+    formState: { errors }
+  } = useForm({ mode: 'onBlur' });
+
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(false);
+
+  const reSendOTP = async () => {
+    const captcha = await refCaptcha.current.execute();
+    const res = await otpServices.send({
+      captcha,
+      phone: phone,
+      is_register: true
+    });
+    if (res.success) {
+      resetCounter(60);
+    } else {
+      toast.error(res.error.message);
+    }
+  };
+
+  const verifyOtp = async data => {
+    setLoading(true);
+
+    try {
+      const captcha = await refCaptcha.current.execute();
+      const resp = await otpServices.verify({
+        captcha: captcha,
+        phone: phone,
+        otp: data.otp
+      });
+      if (resp.success) {
+        await onAddPhone({ ...resp.data, otp: data.otp });
+      } else {
+        toast.error(resp.error?.message);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+
+    setLoading(false);
+  };
+
+  const onAddPhone = async data => {
+    const resp = await userServices.addPhone({
+      phone: phone,
+      otp: data.otp,
+      otp_verify: data.otp_verify
+    });
+
+    if (resp.success) {
+      toast.success(resp.data.message);
+      reloadSelf();
+      onClose();
+      setOpenUpdateInfo(false);
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  return (
+    <>
+      <Popup
+        open={open}
+        onClose={onClose}
+        width="380px"
+        type={!isMobile ? PopupType.center : PopupType.pinBottom70Percent}
+        height={!isMobile ? '' : '100%'}
+        headerConfig={{ title: 'Xác thực OTP' }}
+        body={
+          <>
+            <OTPWrapper>
+              <Form onSubmit={handleSubmit(verifyOtp)} id="otp">
+                <p className="notice-otp">
+                  Bạn sẽ nhận được mã OTP qua{' '}
+                  <span className="special">cuộc gọi đến số {phone}</span>. Hãy
+                  kiểm tra tin nhắn <span className="special">SMS, Zalo</span>
+                </p>
+
+                <OTPInput
+                  onChange={v => setValue('otp', v)}
+                  value={getValues('otp')}
+                  error={errors?.otp?.message}
+                  register={register('otp', {
+                    required: 'Thiếu mã OTP',
+                    validate: value => value.length == 6 || 'OTP phải đủ 6 số'
+                  })}
+                />
+
+                <OTPCountdown>
+                  {counter > 0 ? (
+                    <span>Gửi lại mã ({counter})</span>
+                  ) : (
+                    <button type="button" onClick={reSendOTP}>
+                      Gửi lại mã
+                    </button>
+                  )}
+                </OTPCountdown>
+              </Form>
+            </OTPWrapper>
+          </>
+        }
+        footer={
+          <Button
+            disabled={loading}
+            variant={ButtonVariant.solidBlue}
+            type="submit"
+            form="otp"
+          >
+            Xác thực OTP
+          </Button>
+        }
+      />
+
+      <ReCaptcha ref={refCaptcha} executeOnLoad />
+    </>
   );
 };
