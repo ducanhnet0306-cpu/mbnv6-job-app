@@ -33,5 +33,8 @@ export const userServices = {
   updateUsername: p =>
     privateApi(`/identity/v1/users/full-name`, method.put, p),
   emailVerify: p =>
-    publicApi(`/identity/v1/user-email/verify/login`, method.post, p)
+    publicApi(`/identity/v1/user-email/verify/login`, method.post, p),
+  emailSend: p => privateApi(`/identity/v1/users/email/send`, method.post, p),
+  emailVerifySelf: p =>
+    privateApi(`/identity/v1/users/email/verify`, method.put, p)
 };

@@ -52,7 +52,8 @@ export const Resources = {
     cvDetail: id => `/dashboard/candidates/${id}`
   },
   mbnPages: {
-    deposit: p => `${MBNUrl}/dashboard/deposit#${queryString.stringify(p)}`,
+    deposit: p =>
+      `${MBNUrl}/dashboard/deposit${p ? `#${queryString.stringify(p)}` : ''}`,
     coupon: p => `${MBNUrl}/dashboard/coupon?${queryString.stringify(p)}`,
     transactions: p =>
       `${MBNUrl}/dashboard/transactions?${queryString.stringify(p)}`,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import queryString from 'query-string';
 import { useRouter } from 'next/router';
@@ -28,6 +28,11 @@ import {
   PurchaseTitle
 } from './style';
 import { RankInfo } from '@/utils/common';
+import dynamic from 'next/dynamic';
+
+const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
+  ssr: false
+});
 
 const DEFAULT_CART = {
   // Giá gốc chưa khuyến mãi.
@@ -87,6 +92,16 @@ const BuyService = () => {
   const [loadingPayment, setLoadingPayment] = useState(false);
   // Cờ xác định update giỏ hàng
   const [hasUpdate, setHasUpdate] = useState(false);
+  const [openEmail, setOpenEmail] = useState(false);
+  const serviceRefDisplay = useRef(null);
+
+  const isAddEmail = useMemo(
+    () =>
+      self.id === classified?.user_id &&
+      !self?.email &&
+      !classified?.is_second_free,
+    [self, classified]
+  );
 
   useEffect(() => {
     if (location.hash) {
@@ -135,6 +150,17 @@ const BuyService = () => {
       router.push(urlToChange);
     }
   }, [allowChangeUrl, urlToChange]);
+
+  useEffect(() => {
+    if (isAddEmail) {
+      const itemServiceDisplay = cart?.items.find(
+        item => item.service_id === Constant.serviceIds.display
+      );
+      if (itemServiceDisplay?.is_free) {
+        setOpenEmail(true);
+      }
+    }
+  }, [isAddEmail, cart]);
 
   const validateUrl = url => URL_WHITE_LIST.some(u => u.indexOf(url) >= 0);
 
@@ -442,6 +468,15 @@ const BuyService = () => {
   const DISABLED_PAYMENT =
     cart.items.length === 0 || invalidServiceIds.length > 0;
 
+  const onCancelModalEmail = (isSuccess = false) => {
+    if (!isSuccess) {
+      if (serviceRefDisplay?.current) {
+        serviceRefDisplay.current.updateOption();
+      }
+    }
+    setOpenEmail(false);
+  };
+
   const renderLoadingConfig = () => (
     <LoadingWrapper>
       <div className="block-spinner" />
@@ -476,6 +511,7 @@ const BuyService = () => {
           onRemoveFromCart={onRemoveFromCart}
           serviceSettings={serviceSettings}
           cart={cart}
+          serviceRefDisplay={serviceRefDisplay}
         />
       </PurchaseServiceContainer>
 
@@ -550,6 +586,13 @@ const BuyService = () => {
         <ExpiredServicePopup
           onClose={() => setOpenExpiredService(false)}
           onReSelectQuantity={onReSelectQuantity}
+        />
+      )}
+      {openEmail && (
+        <ConfirmEmail
+          open={openEmail}
+          onClose={onCancelModalEmail}
+          email={self?.email}
         />
       )}
     </>
