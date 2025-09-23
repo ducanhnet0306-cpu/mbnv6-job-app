@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Container, LineHR, SplitLine } from '../common';
+import { Container, SplitLine } from '../common';
 import ImageSlide from './image-slide';
 import PostSidebar from './post-sidebar';
 import {
@@ -27,7 +27,14 @@ import {
   Option,
   NoteService,
   BlockTime,
-  WrapperBlockTime
+  WrapperBlockTime,
+  TitleBoxMain,
+  BoxExpired,
+  NoticeContent,
+  WrapperExpire,
+  SimilarBoxExpired,
+  SimilarBoxExpiredList,
+  ArrowButtons
 } from './style';
 import {
   bodyOverflow,
@@ -40,7 +47,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { getDetailListingGA } from '@/utils/ga';
+import { getDetailListingGA, getSelectJobGA } from '@/utils/ga';
 import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
@@ -62,7 +69,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
-import SimilarPost from './similar-post';
+import CommonJobItemHome from '../common/common-job-item-home';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -210,11 +217,35 @@ const PostDetail = ({
   }, [showShareMethod]);
 
   useEffect(() => {
+    let timeScroll = null;
+    if (!window.scrollY) {
+      const boxExpiredElement = document.getElementById('box-expired');
+      const boxExpiredRect = boxExpiredElement?.getBoundingClientRect();
+
+      const header = document.getElementById('header-wrapper');
+      const headerRect = header?.getBoundingClientRect();
+
+      if (boxExpiredRect && headerRect.top > boxExpiredRect?.height)
+        timeScroll = setTimeout(() => {
+          setScrollOver(true);
+        }, 0);
+    }
+    return () => timeScroll && clearTimeout(timeScroll);
+  }, []);
+
+  useEffect(() => {
     const onScroll = event => {
       // 100px của header + breadcrumbs
       const offset = 100;
       const pinnedOffset = pinnedRef.current?.offsetTop + offset;
-      if (window.scrollY > pinnedOffset) {
+      const boxExpiredElement = document.getElementById('box-expired');
+      const boxExpiredRect = boxExpiredElement?.getBoundingClientRect();
+      const heightScroll = pinnedOffset + boxExpiredRect?.height || 0;
+
+      if (
+        window.scrollY > heightScroll ||
+        boxExpiredRect?.bottom > window.innerHeight - offset
+      ) {
         setScrollOver(true);
       } else {
         setScrollOver(false);
@@ -471,14 +502,39 @@ const PostDetail = ({
   ];
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
-
   const isJobDelete = detail?.is_job_delete || false;
+  const isExpiredOver30 = detail?.expired_over_30d || false;
+
+  const handleScrollToBoxPosting = () => {
+    const header = document.getElementById('header-wrapper');
+    setTimeout(() => {
+      window.scrollTo({
+        top: header.offsetTop - 20,
+        behavior: 'smooth'
+      });
+    }, 0);
+  };
+
+  const onTrackingGA = (item, post_listing) => {
+    const data = getSelectJobGA(item, categoryConfig);
+    dataLayer.push({
+      ...data,
+      post_listing
+    });
+  };
 
   return (
     <Container>
       <PostInfoWrapper>
+        {isExpiredOver30 && (
+          <ViewNotifyExpiredOver30
+            action={handleScrollToBoxPosting}
+            onTrackingGA={onTrackingGA}
+            similars={similars.slice(0, 9)}
+          />
+        )}
         <MainInfo>
-          <JobHeaderWrapper>
+          <JobHeaderWrapper id="header-wrapper">
             <JobHeaderInfo>
               <PostTitle>{detail.title}</PostTitle>
 
@@ -637,6 +693,16 @@ const PostDetail = ({
 
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
+
+          {detail?.is_expired && !isExpiredOver30 && (
+            <>
+              <SplitLine heightDesktop={16} heightMobile={0} />
+              <ViewNotifyExpired
+                topText="Tin đăng này đã hết hạn trên Vieclam.net"
+                bottomText="Bạn có thể tham khảo những gợi ý dưới đây hoặc sử dụng công cụ tìm kiếm trên website để tìm những tin đăng mới nhất."
+              />
+            </>
+          )}
 
           {!detail.allow_apply && !detail.expired_over_30d && (
             <>
@@ -818,3 +884,101 @@ const PostDetail = ({
 };
 
 export default PostDetail;
+
+const ViewNotifyExpiredOver30 = ({ action, onTrackingGA, similars }) => {
+  const [list, setList] = useState(similars);
+  const [page, setPage] = useState(1);
+  const totalPage = Math.max(Math.round(similars.length / 3), 0);
+
+  const sliceSimilars = page => {
+    const from = (page - 1) * 3;
+    return similars.slice(from, from + 3);
+  };
+
+  const onGetPrevs = () => {
+    if (page > 1) {
+      const newPage = page - 1;
+      setPage(newPage);
+      setList(sliceSimilars(newPage));
+    }
+  };
+
+  const onGetNexts = () => {
+    if (page < totalPage) {
+      const newPage = page + 1;
+      setPage(newPage);
+      setList(sliceSimilars(newPage));
+    }
+  };
+  return (
+    <BoxExpired id="box-expired">
+      <ViewNotifyExpired
+        topText="Tin đăng này đã hết hạn trên Vieclam.net"
+        bottomText="Bạn có thể tham khảo những gợi ý dưới đây hoặc sử dụng công cụ tìm
+              kiếm trên website để tìm những tin đăng mới nhất."
+        action={action}
+        isOver30={true}
+      />
+
+      {list?.length > 0 && (
+        <>
+          <SimilarBoxExpired>
+            <div className="top">
+              <h3 className="title">Việc làm dành cho bạn</h3>
+
+              <ArrowButtons className="arrow-button">
+                <button type="button" onClick={onGetPrevs} disabled={page < 2}>
+                  <img alt="" src="/icons/similar-arrow-left.svg" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onGetNexts}
+                  disabled={page === totalPage}
+                >
+                  <img alt="" src="/icons/similar-arrow-right.svg" />
+                </button>
+              </ArrowButtons>
+            </div>
+            <SimilarBoxExpiredList>
+              {list.map((item, index) => {
+                if (index >= 3) {
+                  item = {
+                    ...item,
+                    pcOnly: true
+                  };
+                }
+                return (
+                  <CommonJobItemHome
+                    key={item.id}
+                    item={item}
+                    onTrackingGA={onTrackingGA}
+                    post_listing={Constant.ga.post_list_name.similar}
+                  />
+                );
+              })}
+            </SimilarBoxExpiredList>
+          </SimilarBoxExpired>
+          <SplitLine heightDesktop={2} heightMobile={1} bgrcolor="#ECEDEF" />
+          <TitleBoxMain>Nội dung tin đăng:</TitleBoxMain>
+        </>
+      )}
+    </BoxExpired>
+  );
+};
+
+const ViewNotifyExpired = ({ topText, bottomText, action, isOver30 }) => (
+  <WrapperExpire isOver30={isOver30}>
+    <NoticeContent>
+      <img src="/images/detail/oops.png" alt="" />
+      <div className="description">
+        <div className="content">
+          <p className="special">{topText}</p>
+          <p>{bottomText}</p>
+        </div>
+        <div className="button-scroll" onClick={() => action()}>
+          Xem nội dung tin đăng
+        </div>
+      </div>
+    </NoticeContent>
+  </WrapperExpire>
+);
