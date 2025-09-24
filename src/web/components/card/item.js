@@ -134,7 +134,7 @@ const JobItemSalary = styled.div`
       css`
         &::after {
           position: absolute;
-          z-index: 20;
+          z-index: 15;
           content: '';
           inset: -1px;
         }
