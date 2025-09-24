@@ -863,3 +863,50 @@ export const SimilarBoxExpiredList = styled.div`
       row-gap: 16px;
   `}
 `;
+
+export const BannerPosting = styled.div`
+  width: 744px;
+  height: 136px;
+  position: relative;
+  margin: 0 auto;
+
+  ${device.down.md`
+    height: 100px;
+    width: 336px;
+  `}
+`;
+
+export const Banner = styled.div`
+  width: 100%;
+  height: 100%;
+  background: url(/images/banner/banner-posting.png) center no-repeat;
+
+  @media (max-width: 786px) {
+    background: url(/images/banner/banner-posting-mobile.png) center no-repeat;
+  }
+`;
+
+export const Click = styled.a`
+  display: block;
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  cursor: pointer;
+  z-index: 2;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 150%;
+  color: #084ab9;
+  background: #ffffff;
+  border: 1px solid #084ab9;
+  border-radius: 8px;
+  padding: 8px 16px;
+
+  ${device.down.md`
+    padding: 3px 12px;
+    bottom: 16px;
+    left: 16px;
+    font-size: 12px;
+    border-radius: 6px;
+  `}
+`;

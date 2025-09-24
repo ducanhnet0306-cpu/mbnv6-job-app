@@ -34,7 +34,10 @@ import {
   WrapperExpire,
   SimilarBoxExpired,
   SimilarBoxExpiredList,
-  ArrowButtons
+  ArrowButtons,
+  BannerPosting,
+  Banner,
+  Click
 } from './style';
 import {
   bodyOverflow,
@@ -833,6 +836,17 @@ const PostDetail = ({
               <ReportViolation detail={detail || {}} />
             </JobBodyMain>
           </JobBodyWrapper>
+
+          <SplitLine heightDesktop={16} heightMobile={0} />
+
+          {!isMobile && (
+            <BannerPosting>
+              <Banner />
+              <Click href={Resources.pages.postingFlow}>
+                Đăng tin miễn phí
+              </Click>
+            </BannerPosting>
+          )}
 
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 

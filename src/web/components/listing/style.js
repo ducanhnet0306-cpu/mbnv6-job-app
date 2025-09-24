@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 import { filterServices } from '@/services';
 import { device } from 'styles/break-points';
 
@@ -157,4 +157,99 @@ export const TooltipCopy = styled.div`
     left: 50%;
     transform: translateX(-50%);
   }
+`;
+
+const slideUp = keyframes`
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+`;
+
+// Keyframes cho slide down
+const slideDown = keyframes`
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+`;
+
+export const SuggestPosting = styled.div`
+  position: fixed;
+  bottom: 0;
+  box-shadow: 0px -1px 5px 0px #0000001a;
+  background: #ffffff;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  animation-duration: 0.5s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+
+  > div {
+    font-size: 16px;
+    line-height: 24px;
+    color: #212325;
+  }
+
+  > a {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 150%;
+    color: #084ab9;
+    background-color: #ffffff;
+    border: 1px solid #084ab9;
+    padding: 8px 16px;
+    width: fit-content;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  > button {
+    position: absolute;
+    bottom: 40px;
+    right: 6px;
+  }
+
+  ${props => {
+    if (props.slideUp && !props.isExiting) {
+      return css`
+        animation-name: ${slideUp};
+      `;
+    } else if (!props.slideUp && !props.isExiting) {
+      return css`
+        animation-name: ${slideDown};
+      `;
+    }
+  }}
+
+  ${device.down.md`
+    flex-direction: column;
+    width: 100vw;
+
+    >div {
+      font-size: 12px;
+    }
+
+    >a {
+      width: 100%;
+      text-align: center;
+    }
+
+    >button {
+      bottom: 82px;
+    }
+  `}
 `;
