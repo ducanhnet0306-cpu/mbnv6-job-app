@@ -99,7 +99,7 @@ const BuyService = () => {
     () =>
       self.id === classified?.user_id &&
       !self?.email &&
-      !classified?.is_second_free,
+      classified?.is_second_free,
     [self, classified]
   );
 
