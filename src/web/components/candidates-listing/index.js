@@ -379,8 +379,6 @@ const CandidatesListing = props => {
     return false;
   };
 
-  console.log('self: ', self);
-
   return (
     <>
       <Meta
