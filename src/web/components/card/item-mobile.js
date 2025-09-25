@@ -3,7 +3,7 @@ import {
   PartnerBadgeWrapper
 } from '@/components/common';
 import { device, size } from '@/styles/break-points';
-import { isPostingUrgent } from '@/utils/common';
+import { isMoreThan24Hours, isPostingUrgent } from '@/utils/common';
 import Link from 'next/link';
 import styled from 'styled-components';
 
@@ -370,7 +370,7 @@ export const CardItemMobile = ({
               className="logo"
             />
 
-            {item?.expired_over_1d && (
+            {isMoreThan24Hours(item.service_end) && (
               <ClassifiedExpired>
                 <img src="/icons/32/clock.svg" alt="" />
                 <span>Tin hết hạn</span>

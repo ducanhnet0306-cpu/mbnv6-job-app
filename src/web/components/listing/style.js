@@ -188,7 +188,7 @@ export const SuggestPosting = styled.div`
   box-shadow: 0px -1px 5px 0px #0000001a;
   background: #ffffff;
   width: 100%;
-  z-index: 1000;
+  z-index: 90;
   display: flex;
   justify-content: space-around;
   gap: 16px;
