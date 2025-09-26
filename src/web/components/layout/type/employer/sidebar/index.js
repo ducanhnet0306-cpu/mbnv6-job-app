@@ -49,15 +49,12 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
   };
 
   const onAddPosting = async () => {
-    const resp = await classifiedServices.postingCheckBlock();
+    const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
 
     if (resp.success) {
       router.push(Resources.pages.postingFlow);
     } else {
-      toast.error(
-        resp.error?.message ||
-          'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
-      );
+      toast.error(resp.error?.message || Resources.generalError);
     }
   };
 
@@ -92,7 +89,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
 
         <LineDot />
 
-        <ButtonClassified onClick={onAddPosting}>
+        {/* <ButtonClassified onClick={onAddPosting}>
           <img
             src="/icons/classified-icon-white.svg"
             width={24}
@@ -102,7 +99,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
           <span className="title">Đăng tin</span>
         </ButtonClassified>
 
-        <LineDot />
+        <LineDot /> */}
 
         <Utilities
           data={getMenuData(menuConfig?.utilities_employer)}

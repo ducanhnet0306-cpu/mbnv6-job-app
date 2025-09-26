@@ -283,7 +283,6 @@ const SidebarDetail = ({
         <NotEnoughView
           open={isNotEnoughView}
           onClose={() => setIsNotEnoughView(false)}
-          isSubModal={true}
           handleOpenNotEnoughView={handleOpenNotEnoughView}
         />
       )}

@@ -789,3 +789,20 @@ export const toPascalCaseWithSpaces = str => {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 };
+
+export const isMoreThan24Hours = datetimeString => {
+  try {
+    const givenDate = new Date(datetimeString);
+
+    const now = new Date();
+
+    const timeDifference = now.getTime() - givenDate.getTime();
+
+    const twentyFourHoursInMs = 24 * 60 * 60 * 1000;
+
+    return timeDifference > twentyFourHoursInMs;
+  } catch (error) {
+    console.error('Lỗi khi parse datetime:', error);
+    return false;
+  }
+};
