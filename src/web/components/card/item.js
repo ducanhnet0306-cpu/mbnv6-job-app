@@ -5,7 +5,7 @@ import {
   PartnerBadgeWrapper
 } from '@/components/common';
 import styled, { css } from 'styled-components';
-import { isPostingUrgent } from '@/utils/common';
+import { isMoreThan24Hours, isPostingUrgent } from '@/utils/common';
 import { device } from '@/styles/break-points';
 
 const JobItemWrapper = styled.div`
@@ -247,6 +247,17 @@ const QuickViewWrapper = styled.div`
   }
 `;
 
+const LogoWrapper = styled.div`
+  position: relative;
+  width: 88px;
+  height: 88px;
+
+  ${device.down.md`
+    width: 64px;
+    height: 64px;
+  `}
+`;
+
 const CompanyLogo = styled.img`
   width: 88px;
   height: 88px;
@@ -260,6 +271,32 @@ const CompanyLogo = styled.img`
     width: 64px;
     height: 64px;
   `}
+`;
+
+const ClassifiedExpired = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #00000080;
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  > img {
+    width: 24px;
+    height: 24px;
+  }
+
+  > span {
+    font-size: 12px;
+    line-height: 150%;
+    color: #ffffff;
+  }
 `;
 
 const Title = styled.div`
@@ -332,12 +369,21 @@ export const CardItem = ({
         )}
 
         <JobCompany isUrgent={isUrgent}>
-          <CompanyLogo
-            isUrgent={isUrgent}
-            src={item.company_image || defaultLogo}
-            alt="Company avatar"
-            className="logo"
-          />
+          <LogoWrapper>
+            <CompanyLogo
+              isUrgent={isUrgent}
+              src={item.company_image || defaultLogo}
+              alt="Company avatar"
+              className="logo"
+            />
+
+            {isMoreThan24Hours(item.service_end) && (
+              <ClassifiedExpired>
+                <img src="/icons/32/clock.svg" alt="" />
+                <span>Tin hết hạn</span>
+              </ClassifiedExpired>
+            )}
+          </LogoWrapper>
 
           <TitleWrapper>
             <Title>

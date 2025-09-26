@@ -19,6 +19,7 @@ const ModalCandidatesFilter = dynamic(() => import('./modals'));
 const ModalCandidateLocation = dynamic(() => import('./modals/location-modal'));
 
 const fieldRenderJobTypes = ['job_types'];
+const fieldNotRenderJobTypes = ['job_type'];
 const fieldRenderExperience = ['experience'];
 
 const CandidatesFilter = props => {
@@ -115,6 +116,10 @@ const CandidatesFilter = props => {
     const item = filterConfig.filters[id];
 
     if (!item.filter) {
+      return null;
+    }
+
+    if (fieldNotRenderJobTypes.includes(item.field)) {
       return null;
     }
 

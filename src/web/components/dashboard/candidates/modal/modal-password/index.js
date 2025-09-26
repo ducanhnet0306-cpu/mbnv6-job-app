@@ -170,15 +170,12 @@ export const ModalPassword = ({ onClose }) => {
   };
 
   const handlePosting = async () => {
-    const resp = await classifiedServices.postingCheckBlock();
+    const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
 
     if (resp.success) {
       window.open(Resources.pages.postingFlow);
     } else {
-      toast.error(
-        resp.error?.message ||
-          'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
-      );
+      toast.error(resp.error?.message || Resources.generalError);
     }
   };
 

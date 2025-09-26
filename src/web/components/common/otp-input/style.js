@@ -44,3 +44,29 @@ export const StyledOTPInput = styled.input`
     color: #b1b3b5;
   }
 `;
+export const OTPCountdown = styled.div`
+  display: flex;
+  align-items: center;
+  span {
+    color: #808089;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+  }
+  p {
+    color: #808089;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+  }
+  button {
+    color: #0b74e5;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    background-color: transparent;
+    border: none;
+  }
+`;

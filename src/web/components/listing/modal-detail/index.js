@@ -446,10 +446,31 @@ export const ModalDetail = ({
 
         <div ref={pinnedRef} />
       </DetailHeader>
-      <SplitLine heightDesktop={0} heightMobile={16} bgrcolor="transparent" />
+      <SplitLine heightDesktop={0} heightMobile={0} bgrcolor="transparent" />
       <DetailBody>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
         <DetailBodyMain>
+          {!detail.allow_apply && !detail.expired_over_30d && (
+            <>
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops-v2.png" alt="" />
+
+                  <ContentWrapper style={{ padding: '16px 8px 16px 106px' }}>
+                    <div className="content title">
+                      Tin này đã hết hạn nhưng có thể vẫn còn giá trị giao dịch
+                      hoặc tham khảo.
+                    </div>
+                    <div className="content">
+                      Hãy sử dụng công cụ tìm kiếm để tìm những tin đang mới
+                      nhất.
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+              <Divider />
+            </>
+          )}
           <DetailBlock>
             <h3>Thông tin cơ bản</h3>
 
@@ -539,27 +560,6 @@ export const ModalDetail = ({
           ))}
         </BlockTime>
       </DetailBody>
-
-      {!detail.allow_apply && (
-        <>
-          <NoteServiceWrapper style={{ paddingBottom: '16px' }}>
-            <NoteService>
-              <img src="/images/oops.png" alt="" />
-
-              <ContentWrapper>
-                <div className="content title">
-                  Tin đăng này đã hết hạn dịch vụ!!!
-                </div>
-                <div className="content">
-                  Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
-                  chọn tin hết hạn quá lâu bạn nhé!
-                </div>
-              </ContentWrapper>
-            </NoteService>
-          </NoteServiceWrapper>
-          <Divider />
-        </>
-      )}
 
       {detail.is_verify && detail.organization ? (
         <>
