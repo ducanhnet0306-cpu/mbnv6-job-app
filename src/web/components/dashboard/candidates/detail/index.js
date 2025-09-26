@@ -369,11 +369,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
               <span className="title">Khu vực muốn làm việc</span>
             </InfoTitleWrapper>
             <TagsWrapper>
-              {locations?.map(item => (
-                <span key={item} className="tag-item">
-                  {item}
-                </span>
-              ))}
+              <span className="tag-item">{location}</span>
             </TagsWrapper>
           </InfoDetailItemWrapper>
 

@@ -42,7 +42,7 @@ const Banner = ({ items }) => {
                   <picture>
                     <source media="(min-width:992px)" srcSet={item.media_url} />
                     <source
-                      media="(min-width:767px)"
+                      media="(min-width:768px)"
                       srcSet={item.media_tablet_url}
                     />
                     <img src={item.media_mobile_url} alt={item.title} />
