@@ -58,6 +58,75 @@ const Home = props => {
     }
   } = useAppContext();
 
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'EmploymentAgency',
+        '@id': 'https://vieclam.net/#employmentAgency',
+        name: 'vieclam.net',
+        legalName: 'Công Ty Cổ Phần Định Anh',
+        url: 'https://vieclam.net/',
+        logo: 'https://vieclam.net/logo/vieclam.svg',
+        image: 'https://vieclam.net/logo/vieclam.svg',
+        telephone: '+84-28-7300-1234',
+        priceRange: '$$$',
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+84-28-7300-1234',
+          contactType: 'Customer Service',
+          email: 'trogiup@vieclam.net',
+          availableLanguage: ['Vietnamese']
+        },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress:
+            'A35 Nam Quang 2, Phú Mỹ Hưng, P.Tân Phong, Quận 7, TP.Hồ Chí Minh',
+          addressLocality: 'Thành phố Hồ Chí Minh',
+          addressRegion: 'HCM',
+          postalCode: '700000',
+          addressCountry: 'VN'
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'https://schema.org/Monday',
+              'https://schema.org/Tuesday',
+              'https://schema.org/Wednesday',
+              'https://schema.org/Thursday',
+              'https://schema.org/Friday'
+            ],
+            opens: '08:30',
+            closes: '12:00'
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'https://schema.org/Monday',
+              'https://schema.org/Tuesday',
+              'https://schema.org/Wednesday',
+              'https://schema.org/Thursday',
+              'https://schema.org/Friday'
+            ],
+            opens: '13:00',
+            closes: '17:30'
+          }
+        ],
+        sameAs: [
+          'https://www.facebook.com/vieclamnet.official/',
+          'https://www.youtube.com/@Vieclam_net',
+          'https://www.tiktok.com/@vieclamnet',
+          'https://twitter.com/Vieclamnet1993',
+          'https://www.linkedin.com/in/vieclam-net-5b880b2b8/',
+          'https://www.instagram.com/vieclamnet.web1993/',
+          'https://www.behance.net/vieclamnet'
+        ],
+        foundingDate: '2008-12-11'
+      }
+    ]
+  };
+
   useCommon(UseCommonType.Categories);
   useCommon(UseCommonType.Cities);
 
@@ -90,6 +159,13 @@ const Home = props => {
   return (
     <>
       <Meta {...seo} />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationSchema)
+        }}
+      />
 
       <SlickStyle />
 
