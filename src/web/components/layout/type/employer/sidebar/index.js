@@ -92,7 +92,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
 
         <LineDot />
 
-        <ButtonClassified onClick={onAddPosting}>
+        {/* <ButtonClassified onClick={onAddPosting}>
           <img
             src="/icons/classified-icon-white.svg"
             width={24}
@@ -102,7 +102,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
           <span className="title">Đăng tin</span>
         </ButtonClassified>
 
-        <LineDot />
+        <LineDot /> */}
 
         <Utilities
           data={getMenuData(menuConfig?.utilities_employer)}
