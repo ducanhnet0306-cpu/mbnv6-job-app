@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useImperativeHandle, useState } from 'react';
 import {
   CheckboxWrapper,
   DisplayInfo,
@@ -18,11 +18,11 @@ const DisplayService = ({
   onRemoveFromCart,
   config,
   serviceSettings,
-  cart
+  cart,
+  serviceRefDisplay
 }) => {
   const [isCheckDisplay, setIsCheckDisplay] = useState(false);
-
-  const [valueDisplay, setValueDisplay] = useState(config?.price);
+  const [valueDisplay, setValueDisplay] = useState(null);
 
   // Thêm cờ is_disabled vào list prices
   const mapOptions = config?.prices?.map(price => {
@@ -35,21 +35,33 @@ const DisplayService = ({
     };
   });
 
+  useImperativeHandle(
+    serviceRefDisplay,
+    () => {
+      return {
+        updateOption() {
+          onChangeOptionsDisplay(config?.prices[1]);
+        }
+      };
+    },
+    [cart]
+  );
+
   //--------------------------Effects--------------------------
   useEffect(() => {
     // Set default value.
     if (serviceSettings && !valueDisplay) {
-      setValueDisplay(config?.price);
+      setValueDisplay(config?.prices[1]);
     }
   }, [serviceSettings]);
 
   useEffect(() => {
     if (classified?.is_expired) {
-      setValueDisplay(config?.price);
+      setValueDisplay(config?.prices[1]);
       onAddToCart({
-        ...config?.price,
+        ...config?.prices[1],
         service_id: config?.service_id,
-        service_type: getDisplayServiceType(config.price)
+        service_type: getDisplayServiceType(config.prices[1])
       });
     } else {
       setValueDisplay(null);
@@ -94,12 +106,12 @@ const DisplayService = ({
         onRemoveFromCart({ service_id: config?.service_id });
       } else {
         setIsCheckDisplay(true);
-        setValueDisplay(config?.price);
+        setValueDisplay(config?.prices[1]);
 
         onAddToCart({
-          ...config?.price,
+          ...config?.prices[1],
           service_id: config?.service_id,
-          service_type: getDisplayServiceType(config.price)
+          service_type: getDisplayServiceType(config?.prices[1])
         });
       }
     }
