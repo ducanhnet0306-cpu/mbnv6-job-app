@@ -1,5 +1,8 @@
 import {
   BadgeLoyal,
+  Banner,
+  BannerPosting,
+  Click,
   JobCompanyWrapper,
   NameWrapper,
   PostSidebarWrapper
@@ -8,6 +11,7 @@ import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
 import OrganizationInfo from '../common/organization-info';
 import { PartnerDescriptionCard } from '../common';
+import { useAppContext } from '@/context';
 
 const PostSidebar = ({
   detail,
@@ -16,6 +20,11 @@ const PostSidebar = ({
   userInfo,
   jobConfig
 }) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
   return (
@@ -69,6 +78,14 @@ const PostSidebar = ({
           )}
         </>
       )}
+
+      {isMobile && (
+        <BannerPosting>
+          <Banner />
+          <Click href={Resources.pages.postingFlow}>Đăng tin miễn phí</Click>
+        </BannerPosting>
+      )}
+
       {similars?.length > 0 && (
         <SimilarPost items={similars} categoryConfig={categoryConfig} />
       )}

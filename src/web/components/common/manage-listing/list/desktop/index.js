@@ -8,7 +8,6 @@ import { manageServices } from '@/services/manage-services';
 import Pagination from '@/components/common/pagination';
 import {
   ConfirmBox,
-  ManageListingNotFound,
   PopupHistory,
   PopupServiceHistory,
   PopupSucceed
@@ -17,6 +16,7 @@ import { Constant } from '@/resources';
 import { PopupDescribe, PopupPushAuto } from '../../push-popup';
 import ClassifiedCardSkeleton from '../../skeleton';
 import dynamic from 'next/dynamic';
+import { ListingNotFound } from '../not-found';
 
 const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
   ssr: false
@@ -139,7 +139,7 @@ const ManageListingListPC = ({
   }
 
   if (!loading && classifieds.length == 0) {
-    return <ManageListingNotFound minHeight="559px" />;
+    return <ListingNotFound minHeight="559px" />;
   }
 
   return (

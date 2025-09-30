@@ -6,6 +6,8 @@ import {
   Banner,
   BannerCoverWrapper,
   BannerWrapper,
+  BoxDescriptionPromotion,
+  ButtonClose,
   ManageListingContainer
 } from './style';
 import { manageServices } from '@/services/manage-services';
@@ -48,7 +50,8 @@ const ManageListingClassified = ({ filters }) => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { account }
     },
     dispatch
   } = useAppContext();
@@ -64,6 +67,7 @@ const ManageListingClassified = ({ filters }) => {
   });
   const [categoryConfig, setCategoryConfig] = useState(null);
   const [banners, setBanners] = useState([]);
+  const [showBoxPromotion, setShowBoxPromotion] = useState(false);
 
   //-------------Effects----------------------
   useEffect(() => {
@@ -106,6 +110,10 @@ const ManageListingClassified = ({ filters }) => {
       setPagination({ ...pagination, totalRows: item.total });
     }
   }, [params, filterTabs]);
+
+  useEffect(() => {
+    setShowBoxPromotion(account?.is_deposit ? false : true);
+  }, [account]);
 
   //-------------Functions----------------------
   const onBack = () => {
@@ -260,6 +268,22 @@ const ManageListingClassified = ({ filters }) => {
           loading={loading}
           categoryConfig={categoryConfig}
         />
+
+        {showBoxPromotion && (
+          <BoxDescriptionPromotion>
+            <ButtonClose onClick={() => setShowBoxPromotion(false)} />
+            <span className="content">
+              <b>Tặng bạn mới 50% giá trị nạp </b>(tối đa 50.000đ) cho lần nạp
+              đầu tiên từ 50.000đ.
+            </span>
+            <span className="link-deposit">
+              <a href={Resources.mbnPages.deposit()} target="_blank">
+                Nạp tiền ngay
+              </a>
+              <img src="/icons/quick-view-blue.svg" alt="" />
+            </span>
+          </BoxDescriptionPromotion>
+        )}
       </ManageListingContainer>
     </>
   );
