@@ -51,7 +51,7 @@ const ManageListingClassified = ({ filters }) => {
   const {
     state: {
       common: { isMobile },
-      user: { self }
+      user: { account }
     },
     dispatch
   } = useAppContext();
@@ -68,7 +68,7 @@ const ManageListingClassified = ({ filters }) => {
   const [categoryConfig, setCategoryConfig] = useState(null);
   const [banners, setBanners] = useState([]);
   const [showBoxPromotion, setShowBoxPromotion] = useState(
-    self?.is_deposit ? false : true
+    account?.is_deposit ? false : true
   );
 
   //-------------Effects----------------------
