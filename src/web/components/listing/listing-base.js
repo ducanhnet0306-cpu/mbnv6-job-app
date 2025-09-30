@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useAppContext } from '@/context';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   convertObjectToObjectByID,
   convertObjectToParam,
@@ -28,8 +28,10 @@ import {
   ListingContent,
   ListingMain,
   ListingSidebar,
-  ListingTitleWrapper
+  ListingTitleWrapper,
+  SuggestPosting
 } from './style';
+import { CloseIcon } from '../common/popup/style';
 
 const trackingIds = [];
 
@@ -115,6 +117,7 @@ const ListingBase = props => {
   );
 
   const [detail, setDetail] = useState(null);
+  const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
 
   const [sortValue, setSortValue] = useState(
     +query?.job_sort || Constant.sort_type_latest
@@ -128,6 +131,17 @@ const ListingBase = props => {
       page_platform: 'Web',
       page_category: 'Jobs'
     });
+  }, []);
+
+  useEffect(() => {
+    const isShowOnce = sessionStorage.getItem('is_show_once');
+    const timer = setTimeout(() => {
+      if (!isShowOnce) {
+        setIsShowSuggestPosting(true);
+      }
+    }, 3000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -267,6 +281,11 @@ const ListingBase = props => {
     dataLayer.push({ ...data, post_listing });
   };
 
+  const handleClose = () => {
+    setIsShowSuggestPosting(false);
+    sessionStorage.setItem('is_show_once', true);
+  };
+
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
@@ -363,6 +382,14 @@ const ListingBase = props => {
 
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>
+
+      {isShowSuggestPosting && (
+        <SuggestPosting slideUp={isShowSuggestPosting}>
+          <div>Muốn bán nhanh hơn? Đăng tin miễn phí ngay hôm nay</div>
+          <a href={Resources.pages.postingFlow}>Đăng tin miễn phí</a>
+          <CloseIcon onClick={handleClose} />
+        </SuggestPosting>
+      )}
     </>
   );
 };
