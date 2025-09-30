@@ -697,7 +697,7 @@ const PostDetail = ({
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
 
-          {detail?.is_expired && !isExpiredOver30 && (
+          {isExpiredOver30 && (
             <>
               <SplitLine heightDesktop={16} heightMobile={0} />
               <ViewNotifyExpired
@@ -707,7 +707,7 @@ const PostDetail = ({
             </>
           )}
 
-          {!detail.allow_apply && !detail.expired_over_30d && (
+          {!detail.allow_apply && !isExpiredOver30 && (
             <>
               <SplitLine heightDesktop={16} heightMobile={0} />
               <NoteServiceWrapper>
