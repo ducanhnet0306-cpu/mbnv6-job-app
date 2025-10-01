@@ -67,9 +67,7 @@ const ManageListingClassified = ({ filters }) => {
   });
   const [categoryConfig, setCategoryConfig] = useState(null);
   const [banners, setBanners] = useState([]);
-  const [showBoxPromotion, setShowBoxPromotion] = useState(
-    account?.is_deposit ? false : true
-  );
+  const [showBoxPromotion, setShowBoxPromotion] = useState(false);
 
   //-------------Effects----------------------
   useEffect(() => {
@@ -112,6 +110,10 @@ const ManageListingClassified = ({ filters }) => {
       setPagination({ ...pagination, totalRows: item.total });
     }
   }, [params, filterTabs]);
+
+  useEffect(() => {
+    setShowBoxPromotion(account?.is_deposit ? false : true);
+  }, [account]);
 
   //-------------Functions----------------------
   const onBack = () => {
