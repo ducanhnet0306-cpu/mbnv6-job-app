@@ -5,7 +5,7 @@ import {
   PartnerBadgeWrapper
 } from '@/components/common';
 import styled, { css } from 'styled-components';
-import { isMoreThan24Hours, isPostingUrgent } from '@/utils/common';
+import { isPostingUrgent } from '@/utils/common';
 import { device } from '@/styles/break-points';
 
 const JobItemWrapper = styled.div`
@@ -377,7 +377,7 @@ export const CardItem = ({
               className="logo"
             />
 
-            {isMoreThan24Hours(item.service_end) && (
+            {item.expired_24h && (
               <ClassifiedExpired>
                 <img src="/icons/32/clock.svg" alt="" />
                 <span>Tin hết hạn</span>

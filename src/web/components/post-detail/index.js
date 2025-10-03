@@ -836,7 +836,6 @@ const PostDetail = ({
               <ReportViolation detail={detail || {}} />
             </JobBodyMain>
           </JobBodyWrapper>
-
           <SplitLine heightDesktop={16} heightMobile={0} />
 
           {!isMobile && (

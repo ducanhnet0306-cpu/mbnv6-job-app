@@ -80,7 +80,7 @@ const GroupItem = props => {
           isShow={inputValue != ''}
           className={isDisable ? 'disable' : ''}
         >
-          {item.label} <span>*</span>
+          {item.label}
         </InputPlaceholder>
         <InputSelect
           value={inputValue}
