@@ -697,16 +697,6 @@ const PostDetail = ({
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
 
-          {isExpiredOver30 && (
-            <>
-              <SplitLine heightDesktop={16} heightMobile={0} />
-              <ViewNotifyExpired
-                topText="Tin đăng này đã hết hạn trên Vieclam.net"
-                bottomText="Bạn có thể tham khảo những gợi ý dưới đây hoặc sử dụng công cụ tìm kiếm trên website để tìm những tin đăng mới nhất."
-              />
-            </>
-          )}
-
           {!detail.allow_apply && !isExpiredOver30 && (
             <>
               <SplitLine heightDesktop={16} heightMobile={0} />
@@ -838,14 +828,10 @@ const PostDetail = ({
           </JobBodyWrapper>
           <SplitLine heightDesktop={16} heightMobile={0} />
 
-          {!isMobile && (
-            <BannerPosting>
-              <Banner />
-              <Click href={Resources.pages.postingFlow}>
-                Đăng tin miễn phí
-              </Click>
-            </BannerPosting>
-          )}
+          <BannerPosting className="pc-only">
+            <Banner />
+            <Click href={Resources.pages.postingFlow}>Đăng tin miễn phí</Click>
+          </BannerPosting>
 
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 
